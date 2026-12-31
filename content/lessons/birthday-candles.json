@@ -1,0 +1,557 @@
+{
+ "id": "birthday-candles",
+ "order": 467,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Üflenen mumlar",
+  "en": "Candles you can blow out"
+ },
+ "summary": {
+  "tr": "Beş LED mum gibi titreşir; mikrofona üfleyince birer birer söner, el çırpmak yetmez.",
+  "en": "Five LEDs flicker like candles; blow into the microphone and they go out one by one, while a clap does nothing."
+ },
+ "project": {
+  "format": 1,
+  "name": "Candles you can blow out",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-rp2040",
+    "at": [
+     -3.74,
+     12.06
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     51.47,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "candle1",
+    "item": "generic/led-5mm",
+    "at": [
+     60.6,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "candle2",
+    "item": "generic/led-5mm",
+    "at": [
+     75.84,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "candle3",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     97.19,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "candle4",
+    "item": "generic/led-5mm",
+    "at": [
+     106.32,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     112.43,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "candle5",
+    "item": "generic/led-5mm",
+    "at": [
+     121.56,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "mic",
+    "item": "adafruit/max4466-mic",
+    "at": [
+     136.65,
+     11.04
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "b38"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "b44"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a56"
+    ],
+    "to": [
+     "bb",
+     "L-45"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L+46"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Beş mum",
+    "en": "Five candles"
+   },
+   "text": {
+    "tr": "Her LED'in kendi pini ve 470 Ω direnci vardır: (3,3 - 2) / 470 = 2,8 mA, bu çipin pinleri için rahat bir akım.",
+    "en": "Each LED has its own pin and a 470 Ω resistor: (3.3 - 2) / 470 = 2.8 mA, an easy load for the pins of this chip."
+   },
+   "pins": [
+    [
+     "candle1",
+     "A"
+    ],
+    [
+     "candle5",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "feather",
+     "A1"
+    ],
+    [
+     "feather",
+     "D25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mikrofon",
+    "en": "The microphone"
+   },
+   "text": {
+    "tr": "OUT, A0'a gider. Sessizlikte beslemenin yarısında durur, ses gelince bunun iki yanında sallanır; program 20 ms'deki en yüksek ve en düşük değerin farkına bakar.",
+    "en": "OUT goes to A0. In silence it rests at half the supply, with sound it swings to both sides; the program looks at the gap between the highest and the lowest value in 20 ms."
+   },
+   "pins": [
+    [
+     "mic",
+     "OUT"
+    ],
+    [
+     "mic",
+     "VCC"
+    ],
+    [
+     "feather",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üfleme ile çırpma",
+    "en": "Blowing and clapping"
+   },
+   "text": {
+    "tr": "İkisi de yüksek sestir ama çırpma çok kısa sürer. Mum ancak art arda 8 gürültülü ölçümde, yani 160 ms üfleyince söner.",
+    "en": "Both are loud, but a clap is over in no time. A candle only goes out after 8 loud readings in a row, that is 160 ms of blowing."
+   },
+   "pins": [
+    [
+     "feather",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titreşim",
+    "en": "The flicker"
+   },
+   "text": {
+    "tr": "Her 20 ms'de her muma 90 ile 255 arasında rastgele bir parlaklık verilir. Alev de böyle düzensizdir.",
+    "en": "Every 20 ms each candle gets a random brightness from 90 to 255. A flame is just as restless."
+   },
+   "pins": [
+    [
+     "candle3",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int MIC_PIN = A0;\nconst int CANDLES[] = {A1, A2, A3, 24, 25};\nconst int LOUD = 500;  // 0 ile 1023 arasında\nconst int BLOW = 8;    // art arda bu kadar gürültülü ölçüm bir mum söndürür\n\nint burning = 5;\nint loudInARow = 0;\n\n// 20 ms boyunca en yüksek ve en düşük değerin farkı\nint swing() {\n  int low = 1023;\n  int high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 20) {\n    int value = analogRead(MIC_PIN);\n    low = min(low, value);\n    high = max(high, value);\n  }\n  return high - low;\n}\n\nvoid setup() {\n  for (int pin : CANDLES) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  if (swing() > LOUD) loudInARow++;\n  else loudInARow = 0;\n\n  if (loudInARow == BLOW) {\n    burning--;\n    loudInARow = 0;\n  }\n  for (int i = 0; i < 5; i++) {\n    analogWrite(CANDLES[i], i < burning ? random(90, 256) : 0);\n  }\n  if (burning == 0) {  // hepsi söndü: 5 saniye sonra yeniden yak\n    delay(5000);\n    burning = 5;\n  }\n}\n",
+  "en": "const int MIC_PIN = A0;\nconst int CANDLES[] = {A1, A2, A3, 24, 25};\nconst int LOUD = 500;  // from 0 to 1023\nconst int BLOW = 8;    // so many loud readings in a row put out a candle\n\nint burning = 5;\nint loudInARow = 0;\n\n// The gap between the highest and the lowest value in 20 ms\nint swing() {\n  int low = 1023;\n  int high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 20) {\n    int value = analogRead(MIC_PIN);\n    low = min(low, value);\n    high = max(high, value);\n  }\n  return high - low;\n}\n\nvoid setup() {\n  for (int pin : CANDLES) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  if (swing() > LOUD) loudInARow++;\n  else loudInARow = 0;\n\n  if (loudInARow == BLOW) {\n    burning--;\n    loudInARow = 0;\n  }\n  for (int i = 0; i < 5; i++) {\n    analogWrite(CANDLES[i], i < burning ? random(90, 256) : 0);\n  }\n  if (burning == 0) {  // all out: light them again after 5 seconds\n    delay(5000);\n    burning = 5;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yüksek sesli müzik mumları söndürüyor. Ne değiştirirsin?",
+    "en": "Loud music puts the candles out. What do you change?"
+   },
+   "answer": {
+    "tr": "LOUD değerini büyüt ve mikrofona yakından üfle; modülün arkasındaki vidayla duyarlılığı da kısabilirsin. Üfleme mikrofonun dibinde her müzikten güçlüdür.",
+    "en": "Raise LOUD and blow from close by, or turn down the gain with the little screw on the back of the module. Right at the microphone your breath is stronger than any music."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "candle1": true,
+    "candle2": true,
+    "candle3": true,
+    "candle4": true,
+    "candle5": true
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "candle1": true,
+    "candle5": true
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "candle1": true,
+    "candle3": true,
+    "candle4": false,
+    "candle5": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "candle1": true,
+    "candle3": true,
+    "candle4": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "candle1": false,
+    "candle3": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 5.2,
+   "lit": {
+    "candle1": true,
+    "candle5": true
+   }
+  }
+ ]
+}

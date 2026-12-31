@@ -487,5 +487,84 @@
     "en": "The motor needs about 180 mA, this small button carries 50 mA at most. The chip handles the big current, the buttons only tell it what to do. Put the pins of a board in place of the buttons and the same circuit drives the wheel of a robot."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -13500,
+     -11000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {},
+    "b2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     11000,
+     13500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "rpm": {
+    "motor": [
+     -50,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {},
+    "b2": {}
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -50,
+     50
+    ]
+   }
+  }
  ]
 }

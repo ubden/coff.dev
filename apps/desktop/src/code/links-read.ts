@@ -150,9 +150,12 @@ const LIBRARY: [by: RegExp, value: RegExp, Want][] = [
 
 /** Pins that go by the same names in every library, for the part of that library. */
 const ANY: [value: RegExp, Want][] = [
-  [/^(?:cs|ss|select|csn?pin)$/i, want('out', [], /\.select$/)],
+  [/^(?:cs|ss|select|strobe|csn?pin)$/i, want('out', [], /\.select$/)],
   [/^dc$/, want('out', [], /\.command$/)],
   [/^(?:rst|reset|resetPin)$/, want('out', [], /\.reset$/, false)],
+  [/^(?:clock|sclk|sck|clk)$/, want('out', ['sck'], /\.clock$/)],
+  [/^(?:data|din|mosi|dio)$/, want('out', ['mosi'], /\.data$/)],
+  [/^miso$/, want('digital', ['miso'], /\.(?:data|out)$/)],
 ];
 
 const CORE: Record<string, Want> = {

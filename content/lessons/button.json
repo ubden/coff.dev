@@ -252,5 +252,59 @@
     "en": "The pin is left open while the button is not pressed. The light may flicker by itself, even when you only move your hand close to it."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "uno.D2": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "btn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "uno.D2": [
+     0,
+     0.05
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     12,
+     13.3
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "btn": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  }
  ]
 }

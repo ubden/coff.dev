@@ -1,0 +1,330 @@
+{
+ "id": "record-player-speed",
+ "order": 413,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pikap doğru mu dönüyor?",
+  "en": "Is the turntable on speed?"
+ },
+ "summary": {
+  "tr": "Kart plağın üstünde döner, hızını telefonundan okursun.",
+  "en": "The board rides on the record, and you read the speed on your phone."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the turntable on speed?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/qt-py-esp32-s3",
+    "at": [
+     93.89,
+     14.48
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/lsm6dsox-breakout",
+    "at": [
+     126.19,
+     15.22
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dönmeyi ölçen çip",
+    "en": "A chip that feels turning"
+   },
+   "text": {
+    "tr": "LSM6DSOX'in içinde titreşen küçük bir parça vardır. Kart dönünce o parça yana kayar; çip bundan saniyede kaç derece döndüğünü bulur.",
+    "en": "Inside the LSM6DSOX a tiny part swings to and fro. When the board turns, that part is pushed sideways, and the chip tells from it how many degrees it turns in a second."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce sıfırı bul",
+    "en": "Find zero first"
+   },
+   "text": {
+    "tr": "Her sensör dururken de küçük bir dönme bildirir. Program açılışta 100 ölçümün ortalamasını alır ve sonra hep çıkarır. O iki saniye karta dokunma.",
+    "en": "Every sensor reports a little turning even at rest. At the start the program takes the mean of 100 readings and subtracts it from then on. Do not touch the board for those two seconds."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dereceden devire",
+    "en": "From degrees to turns"
+   },
+   "text": {
+    "tr": "Bir devir 360 derece, bir dakika 60 saniyedir: devir/dakika = derece/saniye / 6. Uzunçalar plak 33,3 ister, bu da saniyede 200 derecedir. Sensörün kendisi %1 kadar yanılabilir.",
+    "en": "One turn is 360 degrees and a minute has 60 seconds: turns per minute = degrees per second / 6. An LP needs 33.3, which is 200 degrees a second. The sensor itself may be about 1 % off."
+   },
+   "pins": [
+    [
+     "esp",
+     "SCL"
+    ],
+    [
+     "esp",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefondan oku",
+    "en": "Read it on the phone"
+   },
+   "text": {
+    "tr": "Kart döndüğü için kablo takılamaz. Onu küçük bir powerbank ile eski bir plağın üstüne koy, telefonunda \"Pikap\" ağına gir ve 192.168.4.1 adresini aç.",
+    "en": "The board spins, so no cable can stay in it. Put it on an old record with a small power bank, join the network \"Turntable\" with your phone and open 192.168.4.1."
+   },
+   "pins": [
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LSM6DSOX.h>\n#include <WebServer.h>\n#include <WiFi.h>\n\nconst float RIGHT = 100.0 / 3;   // uzunçalar: 33,3 devir/dakika\n\nAdafruit_LSM6DSOX sensor;\nWebServer server(80);\nfloat zero = 0;\n\nfloat turning() {\n  sensors_event_t pull, turn, warmth;\n  sensor.getEvent(&pull, &turn, &warmth);\n  return turn.gyro.z * 180 / PI;   // radyandan dereceye\n}\n\nString report() {\n  float sum = 0;\n  for (int i = 0; i < 20; i++) {\n    sum += turning() - zero;\n    delay(10);\n  }\n  float speed = abs(sum / 20) / 6;\n  if (speed < 1) return \"Duruyor\";\n  String text = String(speed, 1) + \"  devir/dakika, \";\n  int percent = round((speed / RIGHT - 1) * 100);\n  if (percent == 0) return text + \"tam doğru\";\n  return text + \"%\" + String(abs(percent)) + (percent > 0 ? \" hızlı\" : \" yavaş\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!sensor.begin_I2C()) Serial.println(\"Sensör yok\");\n  delay(100);\n  for (int i = 0; i < 100; i++) {\n    zero += turning() / 100;\n    delay(20);\n  }\n  WiFi.softAP(\"Pikap\");\n  server.on(\"/\", []() {\n    server.send(200, \"text/html; charset=utf-8\",\n                \"<meta name=viewport content='width=device-width'><meta http-equiv=refresh content=2><h1>\" + report() + \"</h1>\");\n  });\n  server.begin();\n  Serial.println(\"Hazır: http://192.168.4.1\");\n}\n\nvoid loop() {\n  server.handleClient();\n  delay(2);\n}\n",
+  "en": "#include <Adafruit_LSM6DSOX.h>\n#include <WebServer.h>\n#include <WiFi.h>\n\nconst float RIGHT = 100.0 / 3;   // LP: 33.3 turns a minute\n\nAdafruit_LSM6DSOX sensor;\nWebServer server(80);\nfloat zero = 0;\n\nfloat turning() {\n  sensors_event_t pull, turn, warmth;\n  sensor.getEvent(&pull, &turn, &warmth);\n  return turn.gyro.z * 180 / PI;   // from radians to degrees\n}\n\nString report() {\n  float sum = 0;\n  for (int i = 0; i < 20; i++) {\n    sum += turning() - zero;\n    delay(10);\n  }\n  float speed = abs(sum / 20) / 6;\n  if (speed < 1) return \"Standing still\";\n  String text = String(speed, 1) + \" turns a minute, \";\n  int percent = round((speed / RIGHT - 1) * 100);\n  if (percent == 0) return text + \"just right\";\n  return text + \"\" + String(abs(percent)) + (percent > 0 ? \"% too fast\" : \"% too slow\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!sensor.begin_I2C()) Serial.println(\"No sensor\");\n  delay(100);\n  for (int i = 0; i < 100; i++) {\n    zero += turning() / 100;\n    delay(20);\n  }\n  WiFi.softAP(\"Turntable\");\n  server.on(\"/\", []() {\n    server.send(200, \"text/html; charset=utf-8\",\n                \"<meta name=viewport content='width=device-width'><meta http-equiv=refresh content=2><h1>\" + report() + \"</h1>\");\n  });\n  server.begin();\n  Serial.println(\"Ready: http://192.168.4.1\");\n}\n\nvoid loop() {\n  server.handleClient();\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı plağın ortasına mı, kenarına mı koymalısın?",
+    "en": "Should the board sit in the middle of the record or at the edge?"
+   },
+   "answer": {
+    "tr": "Fark etmez. Kenar daha uzun yol alır ama aynı sürede aynı açıyı döner, sensör de açıyı ölçer.",
+    "en": "It makes no difference. The edge travels further, but it turns by the same angle in the same time, and the sensor measures the angle."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "spin": 4
+     }
+    }
+   },
+   "run": 3.5,
+   "said": "Ready",
+   "unsaid": "No sensor"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Turntable"
+   },
+   "page": "Standing still",
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "spin": 204
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Turntable"
+   },
+   "page": "33.3 turns a minute, just right",
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "spin": 210
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Turntable"
+   },
+   "page": [
+    "34.3",
+    ", 3% too fast"
+   ],
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "spin": -188
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Turntable"
+   },
+   "page": [
+    "32.0",
+    ", 4% too slow"
+   ],
+   "run": 0.5
+  }
+ ]
+}

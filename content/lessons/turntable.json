@@ -469,5 +469,94 @@
     "en": "The motor hums but does not turn. Its gears make the speed about 64 times smaller. For 30 turns of the shaft a minute, the part inside has to turn about 1900 times; it cannot keep up and misses steps. With 5 V this motor cannot go much above 15 turns a minute."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "joy": {
+     "sense": {
+      "across": 100
+     }
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "motor": [
+     164,
+     170
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     180,
+     220
+    ]
+   }
+  },
+  {
+   "hold": {
+    "joy": {
+     "sense": {
+      "across": 50
+     }
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "motor": [
+     206,
+     214
+    ]
+   }
+  },
+  {
+   "hold": {
+    "joy": {}
+   },
+   "run": 1,
+   "degrees": {
+    "motor": [
+     206,
+     215
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "joy": {
+     "sense": {
+      "across": -100
+     }
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "motor": [
+     38,
+     48
+    ]
+   }
+  }
  ]
 }

@@ -1,0 +1,308 @@
+{
+ "id": "phone-vote",
+ "order": 473,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Telefonla oylama",
+  "en": "Vote with your phone"
+ },
+ "summary": {
+  "tr": "Pico W kendi WiFi ağını kurar; herkes telefonundan bir oy verir, önde gidenin ışığı yanar.",
+  "en": "A Pico W makes its own WiFi, everybody votes once from a phone, and the light of the leader comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Vote with your phone",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "pizza",
+    "item": "generic/led-5mm",
+    "at": [
+     75.84,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     87.03,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "pasta",
+    "item": "generic/led-5mm",
+    "at": [
+     96.16,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ışık",
+    "en": "Two lights"
+   },
+   "text": {
+    "tr": "Kırmızı LED pizzanın, yeşil LED makarnanındır: GP15 ve GP14, ikisi de 470 Ω ile. Pinden (3,3 - 2) / 470 = 2,8 mA çıkar.",
+    "en": "The red LED stands for pizza, the green one for pasta: GP15 and GP14, both through 470 Ω. A pin gives (3.3 - 2) / 470 = 2.8 mA."
+   },
+   "pins": [
+    [
+     "pizza",
+     "A"
+    ],
+    [
+     "pasta",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ağa bağlan",
+    "en": "Join the network"
+   },
+   "text": {
+    "tr": "Telefonu Oylama ağına bağla (parola pizza1234), tarayıcıya 192.168.4.1 yaz. Telefon \"internet yok\" der; doğru, burada gerek de yok.",
+    "en": "Connect a phone to the network Vote (password pizza1234) and type 192.168.4.1 into the browser. The phone says there is no internet; that is true, and none is needed."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kişi başı bir oy",
+    "en": "One vote each"
+   },
+   "text": {
+    "tr": "votes bir sözlüktür: solda telefonun adresi, sağda seçimi. Aynı telefon yeniden basarsa yeni bir satır açılmaz, eski seçimi değişir.",
+    "en": "votes is a dictionary: the address of the phone on the left, its choice on the right. When the same phone presses again no new line appears; its old choice changes."
+   },
+   "pins": [
+    [
+     "pizza",
+     "A"
+    ],
+    [
+     "pasta",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport socket\nfrom machine import Pin\n\nPAGE = (\n    \"<!DOCTYPE html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\"\n    \"<title>Oylama</title>\"\n    \"<style>body { font: 28px sans-serif; text-align: center } \"\n    \"a { display: block; margin: 20px; padding: 24px; background: #dde; color: #000 }</style>\"\n    \"<h1>Akşama ne yiyelim?</h1>\"\n    \"<a href='/pizza'>Pizza: %d</a>\"\n    \"<a href='/pasta'>Makarna: %d</a>\"\n)\n\nred = Pin(15, Pin.OUT, value=0)\ngreen = Pin(14, Pin.OUT, value=0)\nvotes = {}  # telefonun adresi: seçimi\n\nwifi = network.WLAN(network.AP_IF)\nwifi.config(essid=\"Oylama\", password=\"pizza1234\")\nwifi.active(True)\n\nserver = socket.socket()\nserver.bind((\"\", 80))\nserver.listen(3)\n\nwhile True:\n    phone, address = server.accept()\n    phone.settimeout(2)\n    try:\n        words = phone.readline().split()  # \"GET /pizza HTTP/1.1\" gibi\n        while len(phone.readline()) > 2:  # isteğin kalanını oku, boş satıra kadar\n            pass\n        if len(words) > 1 and words[1] in (b\"/pizza\", b\"/pasta\"):\n            votes[address[0]] = words[1]\n        choices = list(votes.values())\n        pizza = choices.count(b\"/pizza\")\n        pasta = choices.count(b\"/pasta\")\n        phone.send(\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n\")\n        phone.send(PAGE % (pizza, pasta))\n        red.value(pizza > pasta)\n        green.value(pasta > pizza)\n        print(pizza, \":\", pasta)\n    except OSError:  # telefon vazgeçti\n        pass\n    phone.close()\n",
+  "en": "import network\nimport socket\nfrom machine import Pin\n\nPAGE = (\n    \"<!DOCTYPE html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\"\n    \"<title>Vote</title>\"\n    \"<style>body { font: 28px sans-serif; text-align: center } \"\n    \"a { display: block; margin: 20px; padding: 24px; background: #dde; color: #000 }</style>\"\n    \"<h1>What is for dinner?</h1>\"\n    \"<a href='/pizza'>Pizza: %d</a>\"\n    \"<a href='/pasta'>Pasta: %d</a>\"\n)\n\nred = Pin(15, Pin.OUT, value=0)\ngreen = Pin(14, Pin.OUT, value=0)\nvotes = {}  # address of the phone: its choice\n\nwifi = network.WLAN(network.AP_IF)\nwifi.config(essid=\"Vote\", password=\"pizza1234\")\nwifi.active(True)\n\nserver = socket.socket()\nserver.bind((\"\", 80))\nserver.listen(3)\n\nwhile True:\n    phone, address = server.accept()\n    phone.settimeout(2)\n    try:\n        words = phone.readline().split()  # such as \"GET /pizza HTTP/1.1\"\n        while len(phone.readline()) > 2:  # read the rest, up to the empty line\n            pass\n        if len(words) > 1 and words[1] in (b\"/pizza\", b\"/pasta\"):\n            votes[address[0]] = words[1]\n        choices = list(votes.values())\n        pizza = choices.count(b\"/pizza\")\n        pasta = choices.count(b\"/pasta\")\n        phone.send(\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n\")\n        phone.send(PAGE % (pizza, pasta))\n        red.value(pizza > pasta)\n        green.value(pasta > pizza)\n        print(pizza, \":\", pasta)\n    except OSError:  # the phone gave up\n        pass\n    phone.close()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri iki oy vermek isterse nasıl hile yapar?",
+    "en": "How could somebody cheat and vote twice?"
+   },
+   "answer": {
+    "tr": "İkinci bir telefonla bağlanır ya da ağdan çıkıp başka bir adres alır. Adres telefonu tanıtır, insanı değil; gerçek seçimlerde bu yüzden kimliğe bakılır.",
+    "en": "With a second phone, or by leaving the network and coming back with another address. An address tells which phone it is, not which person; that is why real elections check who you are."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3,
+   "lit": {
+    "pizza": false,
+    "pasta": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Vote",
+    "password": "pizza1234"
+   },
+   "page": [
+    "Pizza: 0",
+    "Pasta: 0"
+   ],
+   "run": 0.3,
+   "lit": {
+    "pizza": false,
+    "pasta": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/pizza",
+    "network": "Vote",
+    "password": "pizza1234"
+   },
+   "page": [
+    "Pizza: 1",
+    "Pasta: 0"
+   ],
+   "run": 0.3,
+   "lit": {
+    "pizza": true,
+    "pasta": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/pizza",
+    "network": "Vote",
+    "password": "pizza1234"
+   },
+   "page": [
+    "Pizza: 1",
+    "Pasta: 0"
+   ],
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/pasta",
+    "network": "Vote",
+    "password": "pizza1234"
+   },
+   "page": [
+    "Pizza: 0",
+    "Pasta: 1"
+   ],
+   "run": 0.3,
+   "lit": {
+    "pizza": false,
+    "pasta": true
+   }
+  }
+ ]
+}

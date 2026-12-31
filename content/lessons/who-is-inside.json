@@ -1,0 +1,618 @@
+{
+ "id": "who-is-inside",
+ "order": 414,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kaç tavuk içeride?",
+  "en": "How many hens are in?"
+ },
+ "summary": {
+  "tr": "Kümesin kapısındaki iki ışın, tavuğun girdiğini mi çıktığını mı anlar ve içeridekileri sayar.",
+  "en": "Two beams in the door of the henhouse tell whether a hen walked in or out, and count those inside."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many hens are in?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "outer",
+    "item": "adafruit/2168-break-beam",
+    "at": [
+     56,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "inner",
+    "item": "adafruit/2168-break-beam",
+    "at": [
+     150,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     4.465,
+     73.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "outer",
+     "LED+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "outer",
+     "LED-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "outer",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "outer",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "outer",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "inner",
+     "LED+"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "inner",
+     "LED-"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "inner",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "inner",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "inner",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "A2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "A3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Görünmeyen iki ip",
+    "en": "Two invisible strings"
+   },
+   "text": {
+    "tr": "Her sensörün bir yarısı kızılötesi ışık gönderir, öteki yarısı onu bekler. Araya tavuk girince OUT ucu GND'ye iner. Yarımları kapının iki yanına, karşı karşıya tak; araları 50 santimi geçmesin.",
+    "en": "One half of each sensor sends infrared light and the other half waits for it. When a hen steps between them, OUT goes down to GND. Fix the halves on both sides of the door, face to face and no more than 50 centimetres apart."
+   },
+   "pins": [
+    [
+     "outer",
+     "LED+"
+    ],
+    [
+     "outer",
+     "LED-"
+    ],
+    [
+     "outer",
+     "VCC"
+    ],
+    [
+     "outer",
+     "GND"
+    ],
+    [
+     "outer",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yan yana değil, arka arkaya",
+    "en": "One behind the other"
+   },
+   "text": {
+    "tr": "Dış ışın bahçe, iç ışın kümes tarafındadır; aralarında 10 santim olsun. Tavuğun gövdesi boyuna tak, yoksa her bacağı ayrı sayılır. OUT yalnız GND'ye çekebilir, 5 V'a çeken direnci Uno'nun içinde INPUT_PULLUP açar.",
+    "en": "The outer beam is on the garden side, the inner one on the side of the henhouse, 10 centimetres apart. Fix them as high as the body of a hen, or each leg is counted. OUT can only pull to GND; INPUT_PULLUP switches on a resistor inside the Uno that pulls to 5 V."
+   },
+   "pins": [
+    [
+     "inner",
+     "LED+"
+    ],
+    [
+     "inner",
+     "LED-"
+    ],
+    [
+     "inner",
+     "VCC"
+    ],
+    [
+     "inner",
+     "GND"
+    ],
+    [
+     "inner",
+     "OUT"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sırası yönü söyler",
+    "en": "The order tells the way"
+   },
+   "text": {
+    "tr": "Giren tavuk önce dış ışını keser, en son iç ışını bırakır. Çıkan tam tersini yapar. Kapıdan dönen ise aynı ışınla başlar ve bitirir: sayı değişmez.",
+    "en": "A hen that comes in breaks the outer beam first and leaves the inner one last. One that goes out does it the other way round. A hen that turns back starts and ends with the same beam, and the number stays."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int OUTER = 2;\nconst int INNER = 3;\nTM1637Display display(A2, A3);   // CLK, DIO\n\nint hens = 0;\nint first = 0;                   // ilk kesilen ışın, 0: kapı boş\nint last = 0;                    // en son bırakılan\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OUTER, INPUT_PULLUP);\n  pinMode(INNER, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(hens);\n}\n\nvoid loop() {\n  bool outer = digitalRead(OUTER) == LOW;\n  bool inner = digitalRead(INNER) == LOW;\n\n  if (outer != inner) {          // yalnız biri kesik\n    last = outer ? OUTER : INNER;\n    if (first == 0) first = last;\n  }\n  if (!outer && !inner && first != 0) {\n    if (first == OUTER && last == INNER) {\n      hens++;\n      Serial.print(\"Girdi: \");\n    } else if (first == INNER && last == OUTER) {\n      hens = max(hens - 1, 0);\n      Serial.print(\"Çıktı: \");\n    } else {\n      Serial.print(\"Vazgeçti: \");\n    }\n    Serial.println(hens);\n    display.showNumberDec(hens);\n    first = 0;\n  }\n  delay(5);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int OUTER = 2;\nconst int INNER = 3;\nTM1637Display display(A2, A3);   // CLK, DIO\n\nint hens = 0;\nint first = 0;                   // beam that was broken first, 0: nobody there\nint last = 0;                    // the one that was left last\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OUTER, INPUT_PULLUP);\n  pinMode(INNER, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(hens);\n}\n\nvoid loop() {\n  bool outer = digitalRead(OUTER) == LOW;\n  bool inner = digitalRead(INNER) == LOW;\n\n  if (outer != inner) {          // only one of them is broken\n    last = outer ? OUTER : INNER;\n    if (first == 0) first = last;\n  }\n  if (!outer && !inner && first != 0) {\n    if (first == OUTER && last == INNER) {\n      hens++;\n      Serial.print(\"In: \");\n    } else if (first == INNER && last == OUTER) {\n      hens = max(hens - 1, 0);\n      Serial.print(\"Out: \");\n    } else {\n      Serial.print(\"Turned back: \");\n    }\n    Serial.println(hens);\n    display.showNumberDec(hens);\n    first = 0;\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki tavuk yan yana geçerse ne olur?",
+    "en": "What happens when two hens walk through side by side?"
+   },
+   "answer": {
+    "tr": "Bir sayar, çünkü ışınlar bir kez kesilir. Çözümü dar kapıdır: aynı anda bir tavuk sığsın.",
+    "en": "It counts one, because each beam is broken once. The cure is a narrow door that lets one hen through at a time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "unsaid": [
+    "In",
+    "Out",
+    "Turned"
+   ],
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "unsaid": "In"
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "In: 1",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "Turned back: 1"
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "inner": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "outer": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "Out: 0",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  }
+ ]
+}

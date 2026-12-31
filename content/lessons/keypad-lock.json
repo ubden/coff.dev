@@ -408,5 +408,198 @@
     "en": "The program starts again and turns the arm to the closed position. Without power the servo does not hold the arm; this lock is a toy and cannot protect anything valuable."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "degrees": {
+    "servo": [
+     22,
+     26
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      13
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.4,
+   "degrees": {
+    "servo": [
+     110,
+     113
+    ]
+   },
+   "volts": {
+    "uno.D13": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      12
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.4,
+   "degrees": {
+    "servo": [
+     22,
+     26
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "uno.D13": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.13,
+   "volts": {
+    "uno.D13": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 0.15,
+   "volts": {
+    "uno.D13": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "degrees": {
+    "servo": [
+     22,
+     26
+    ]
+   },
+   "volts": {
+    "uno.D13": [
+     0,
+     0.1
+    ]
+   }
+  }
  ]
 }

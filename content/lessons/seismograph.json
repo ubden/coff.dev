@@ -1,0 +1,344 @@
+{
+ "id": "seismograph",
+ "order": 411,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Deprem yazıcısı",
+  "en": "A seismograph"
+ },
+ "summary": {
+  "tr": "Masanın titremesini, kâğıt yerine ekrana dalga dalga çizer.",
+  "en": "It draws the trembling of the table as waves, on a display instead of paper."
+ },
+ "project": {
+  "format": 1,
+  "name": "A seismograph",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/qt-py-esp32-s3",
+    "at": [
+     93.89,
+     14.48
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/lis3dh-breakout",
+    "at": [
+     126.19,
+     13.95
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "paper",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     126.35,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "paper",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "paper",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "paper",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "paper",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Titremeyi ölç",
+    "en": "Measure the trembling"
+   },
+   "text": {
+    "tr": "LIS3DH'nin içinde yaylı, küçücük bir kütle vardır. Zemin oynayınca kütle geride kalır, tıpkı eski sarkaçlı deprem yazıcılarındaki gibi.",
+    "en": "Inside the LIS3DH sits a tiny weight on springs. When the ground moves, the weight lags behind, just like the pendulum in an old seismograph."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kâğıt yerine ekran",
+    "en": "A display for paper"
+   },
+   "text": {
+    "tr": "Program her 25 milisaniyede bir sütun çizer: 128 sütun 3 saniyede dolar, sonra soldan yeniden başlar ve eski çizginin üstünü siler.",
+    "en": "The program draws one column every 25 milliseconds. All 128 are full after 3 seconds; then it starts again on the left and wipes out the old line."
+   },
+   "pins": [
+    [
+     "paper",
+     "SCL"
+    ],
+    [
+     "paper",
+     "SDA"
+    ],
+    [
+     "paper",
+     "VCC"
+    ],
+    [
+     "paper",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerçekimini çıkar",
+    "en": "Take gravity away"
+   },
+   "text": {
+    "tr": "Sensör dururken bile 1 g ölçer. Program yavaş bir ortalama tutar ve onu her ölçümden çıkarır: hızlı titreme kalır, yavaş değişen her şey sıfır olur. Böylece masa eğik olsa da çizgi ortadadır.",
+    "en": "Even at rest the sensor feels 1 g. The program keeps a slow mean and subtracts it from every reading: quick trembling stays, everything slow becomes zero. So the line is in the middle even on a sloping table."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LIS3DH.h>\n#include <Adafruit_SSD1306.h>\n\nconst int STEP = 25;          // ms, bir sütun\nconst int MIDDLE = 32;\nconst int SCALE = 50;         // 1 g kaç nokta\n\nAdafruit_LIS3DH sensor;\nAdafruit_SSD1306 paper(128, 64, &Wire);\nfloat calm;                   // yavaş ortalama: yerçekimi\nfloat strongest = 0;\nint column = 0;\nint before = MIDDLE;\nunsigned long next = 0;\n\nfloat feel() {\n  sensors_event_t now;\n  sensor.getEvent(&now);\n  return now.acceleration.z / 9.81;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  paper.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  paper.clearDisplay();\n  if (!sensor.begin(0x18)) Serial.println(\"Sensör yok\");\n  sensor.setRange(LIS3DH_RANGE_2_G);\n  delay(50);\n  calm = feel();\n}\n\nvoid loop() {\n  if (millis() < next) return;\n  next = millis() + STEP;\n\n  float now = feel();\n  calm += (now - calm) * 0.02;\n  float shake = now - calm;\n  strongest = max(strongest, abs(shake));\n\n  int row = constrain(MIDDLE - round(shake * SCALE), 0, 63);\n  paper.drawFastVLine(column, 0, 64, SSD1306_BLACK);\n  paper.drawLine(column, before, column, row, SSD1306_WHITE);\n  paper.display();\n  before = row;\n\n  if (++column == 128) {\n    column = 0;\n    Serial.print(\"En güçlü: \");\n    Serial.print(strongest, 1);\n    Serial.println(\" g\");\n    strongest = 0;\n  }\n}\n",
+  "en": "#include <Adafruit_LIS3DH.h>\n#include <Adafruit_SSD1306.h>\n\nconst int STEP = 25;          // ms for one column\nconst int MIDDLE = 32;\nconst int SCALE = 50;         // dots for 1 g\n\nAdafruit_LIS3DH sensor;\nAdafruit_SSD1306 paper(128, 64, &Wire);\nfloat calm;                   // slow mean: gravity\nfloat strongest = 0;\nint column = 0;\nint before = MIDDLE;\nunsigned long next = 0;\n\nfloat feel() {\n  sensors_event_t now;\n  sensor.getEvent(&now);\n  return now.acceleration.z / 9.81;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  paper.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  paper.clearDisplay();\n  if (!sensor.begin(0x18)) Serial.println(\"No sensor\");\n  sensor.setRange(LIS3DH_RANGE_2_G);\n  delay(50);\n  calm = feel();\n}\n\nvoid loop() {\n  if (millis() < next) return;\n  next = millis() + STEP;\n\n  float now = feel();\n  calm += (now - calm) * 0.02;\n  float shake = now - calm;\n  strongest = max(strongest, abs(shake));\n\n  int row = constrain(MIDDLE - round(shake * SCALE), 0, 63);\n  paper.drawFastVLine(column, 0, 64, SSD1306_BLACK);\n  paper.drawLine(column, before, column, row, SSD1306_WHITE);\n  paper.display();\n  before = row;\n\n  if (++column == 128) {\n    column = 0;\n    Serial.print(\"Strongest: \");\n    Serial.print(strongest, 1);\n    Serial.println(\" g\");\n    strongest = 0;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Masayı çok yavaş eğersen ne çizer?",
+    "en": "What does it draw if you tilt the table very slowly?"
+   },
+   "answer": {
+    "tr": "Neredeyse hiçbir şey. Ortalama da onunla birlikte yavaşça değişir, fark sıfır kalır.",
+    "en": "Almost nothing. The mean moves along just as slowly, and the difference stays zero."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3.8,
+   "said": "Strongest: 0.0 g",
+   "unsaid": "No sensor",
+   "drawn": {
+    "paper": [
+     1.4,
+     1.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 4,
+   "said": "Strongest: 0.5 g",
+   "drawn": {
+    "paper": [
+     13,
+     22
+    ]
+   },
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 0,
+      "roll": 20
+     }
+    }
+   },
+   "run": 7.5,
+   "said": "Strongest: 0.0 g",
+   "drawn": {
+    "paper": [
+     1.4,
+     1.8
+    ]
+   }
+  }
+ ]
+}

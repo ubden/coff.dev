@@ -1,0 +1,364 @@
+{
+ "id": "how-high-was-it",
+ "order": 412,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ne kadar yüksekten düştü?",
+  "en": "How far did it fall?"
+ },
+ "summary": {
+  "tr": "Düşme süresini ölçer ve yüksekliği hesaplar: cetvel yok, yalnız bir saat.",
+  "en": "It times the fall and works out the height: no ruler, just a clock."
+ },
+ "project": {
+  "format": 1,
+  "name": "How far did it fall?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/adxl345-breakout",
+    "at": [
+     55.88,
+     15.87
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     68.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b27"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düşen şey ağırlıksızdır",
+    "en": "Falling things weigh nothing"
+   },
+   "text": {
+    "tr": "Kart elindeyken sensör 1 g ölçer. Bıraktığın an sıfıra iner, yere değince yeniden yükselir. İki an arası düşme süresidir.",
+    "en": "In your hand the sensor feels 1 g. The moment you let go it drops to zero, and when it lands it rises again. The time between the two is the time of the fall."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreden yükseklik",
+    "en": "Height from time"
+   },
+   "text": {
+    "tr": "Dünya her şeyi aynı hızlandırır: yükseklik = 9,81 x süre x süre / 2. Yarım saniye 1,2 metre eder.",
+    "en": "The earth speeds everything up the same way: height = 9.81 x time x time / 2. Half a second makes 1.2 metres."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP12"
+    ],
+    [
+     "pico",
+     "GP13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak bir yere bırak",
+    "en": "Drop it onto something soft"
+   },
+   "text": {
+    "tr": "Kartı küçük bir powerbank ile bir havluya sar ve yatağa düşür. Sert zemine asla: powerbank'in içinde lityum pil vardır. 0,1 saniyeden kısa sıfırlar yalnız bir sarsıntıdır, program onları saymaz.",
+    "en": "Wrap the board and a small power bank in a towel and drop them onto a bed. Never onto a hard floor: there is a lithium battery in the power bank. Zeros shorter than 0.1 seconds are only a jolt, and the program ignores them."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nimport ssd1306\nimport struct\nimport time\n\nSENSOR = 0x53\nFALLING = 0.4           # g, bunun altı düşme demektir\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13), freq=400_000)\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\ni2c.writeto_mem(SENSOR, 0x2C, bytes([0x0D]))   # saniyede 800 ölçüm\ni2c.writeto_mem(SENSOR, 0x31, bytes([0x0B]))   # 16 g'ye kadar\ni2c.writeto_mem(SENSOR, 0x2D, bytes([0x08]))   # başla\n\n\ndef pull():\n    x, y, z = struct.unpack('<hhh', i2c.readfrom_mem(SENSOR, 0x32, 6))\n    return (x * x + y * y + z * z) ** 0.5 / 256   # 256 sayı 1 g eder\n\n\ndef show(top, bottom):\n    screen.fill(0)\n    screen.text(top, 8, 16)\n    screen.text(bottom, 8, 36)\n    screen.show()\n\n\ntime.sleep_ms(20)\nshow('Hazir', 'Birak!')\nwhile True:\n    while pull() > FALLING:\n        pass\n    start = time.ticks_us()\n    while pull() < FALLING:\n        pass\n    seconds = time.ticks_diff(time.ticks_us(), start) / 1_000_000\n    if seconds < 0.1:\n        continue\n    height = 9.81 * seconds * seconds / 2\n    print('{:.2f} s, {:.1f} m'.format(seconds, height))\n    show('{:.2f} s'.format(seconds), '{:.1f} m'.format(height))\n",
+  "en": "from machine import I2C, Pin\nimport ssd1306\nimport struct\nimport time\n\nSENSOR = 0x53\nFALLING = 0.4           # g, less than this means falling\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13), freq=400_000)\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\ni2c.writeto_mem(SENSOR, 0x2C, bytes([0x0D]))   # 800 readings a second\ni2c.writeto_mem(SENSOR, 0x31, bytes([0x0B]))   # up to 16 g\ni2c.writeto_mem(SENSOR, 0x2D, bytes([0x08]))   # start\n\n\ndef pull():\n    x, y, z = struct.unpack('<hhh', i2c.readfrom_mem(SENSOR, 0x32, 6))\n    return (x * x + y * y + z * z) ** 0.5 / 256   # 256 counts are 1 g\n\n\ndef show(top, bottom):\n    screen.fill(0)\n    screen.text(top, 8, 16)\n    screen.text(bottom, 8, 36)\n    screen.show()\n\n\ntime.sleep_ms(20)\nshow('Ready', 'Let it drop!')\nwhile True:\n    while pull() > FALLING:\n        pass\n    start = time.ticks_us()\n    while pull() < FALLING:\n        pass\n    seconds = time.ticks_diff(time.ticks_us(), start) / 1_000_000\n    if seconds < 0.1:\n        continue\n    height = 9.81 * seconds * seconds / 2\n    print('{:.2f} s, {:.1f} m'.format(seconds, height))\n    show('{:.2f} s'.format(seconds), '{:.1f} m'.format(height))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kat uzun düşen şey iki kat yüksekten mi düşmüştür?",
+    "en": "If something falls twice as long, was it twice as high?"
+   },
+   "answer": {
+    "tr": "Hayır, dört kat. Düşerken durmadan hızlanır; süre formülde iki kez çarpılır: 2 x 2 = 4.",
+    "en": "No, four times. It keeps getting faster as it falls, and the time is multiplied twice in the formula: 2 x 2 = 4."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "unsaid": " m",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 1
+     }
+    }
+   },
+   "run": 0.452
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "0.45 s, 1.0 m",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 1
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": " m"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 1
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "0.60 s, 1.8 m",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

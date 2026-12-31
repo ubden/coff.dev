@@ -1,0 +1,437 @@
+{
+ "id": "lie-detector-joke",
+ "order": 462,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yalan makinesi şakası",
+  "en": "A joke lie detector"
+ },
+ "summary": {
+  "tr": "Heyecanlanıp terleyen parmak akımı daha iyi iletir ve kırmızı ışığı yakar; yalanı değil teri ölçer.",
+  "en": "Excited fingers sweat, conduct better and turn on a red light; it measures sweat, not lies."
+ },
+ "project": {
+  "format": 1,
+  "name": "A joke lie detector",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     0.985
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "skin",
+    "item": "generic/potentiometer",
+    "at": [
+     51.45,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     66.03,
+     20.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     99.73,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "calm",
+    "item": "generic/led-5mm",
+    "at": [
+     108.86,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.13,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "excited",
+    "item": "generic/led-5mm",
+    "at": [
+     134.26,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "c22"
+    ],
+    "to": [
+     "bb",
+     "c26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "b39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "b49"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L-44"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Parmaklarının yerine",
+    "en": "In place of your fingers"
+   },
+   "text": {
+    "tr": "Masada tenini 1 MΩ potansiyometre canlandırır. Gerçekte onun yerine ucu açık iki kablo gelir: iki parmağınla birer ucu sık.",
+    "en": "On the table a 1 MΩ potentiometer stands in for your skin. On a real board put two wires with bare ends in its place and press a finger on each."
+   },
+   "pins": [
+    [
+     "skin",
+     "1"
+    ],
+    [
+     "skin",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bölücü",
+    "en": "The divider"
+   },
+   "text": {
+    "tr": "Tenin ile 1 MΩ direnç 5 voltu paylaşır; terleyince direncin düşer, A0 yükselir. Elinden en çok 5 / 1.000.000 = 5 mikroamper geçer. Kartı yalnız USB'den ya da pilden besle.",
+    "en": "Your skin and the 1 MΩ resistor share the 5 volts: sweat lowers the resistance of your skin, and A0 goes up. At most 5 / 1,000,000 = 5 microamps flow through your hand. Feed the board only from USB or a battery."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "skin",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uğultuyu yutan kondansatör",
+    "en": "A capacitor against the hum"
+   },
+   "text": {
+    "tr": "Bedenin, duvardaki kabloların saniyede 50 kez sallanan uğultusunu anten gibi toplar. 100 nF bu hızlı sallanmayı yutar, yavaş değişen ter kalır.",
+    "en": "Like an antenna your body picks up the hum of the wires in the wall, 50 or 60 swings a second. The 100 nF swallow that quick swinging and leave the slow change of your skin."
+   },
+   "pins": [
+    [
+     "c1",
+     "1"
+    ],
+    [
+     "c1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Senin normalin",
+    "en": "What is normal for you"
+   },
+   "text": {
+    "tr": "Kuru elli ile terli elli birinin sayıları hiç benzemez. Program bu yüzden seni sınırla değil, son birkaç saniyedeki kendi ortalamanla karşılaştırır.",
+    "en": "Dry hands and damp hands give quite different numbers. So the program does not use a fixed limit: it compares you with your own average of the last few seconds."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalanı bulur mu?",
+    "en": "Does it find lies?"
+   },
+   "text": {
+    "tr": "Hayır. Doğruyu söyleyen de heyecanlanır, sakin bir yalancı fark edilmez. Büyük cihazlar da heyecanı ölçer; bu yüzden birçok mahkeme onları kanıt saymaz.",
+    "en": "No. People who tell the truth get excited too, and a calm liar goes unnoticed. The big machines measure excitement as well, and so many courts do not take them as proof."
+   },
+   "pins": [
+    [
+     "excited",
+     "A"
+    ],
+    [
+     "calm",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SKIN_PIN = A0;\nconst int CALM_LED = A2;\nconst int EXCITED_LED = A3;\nconst float JUMP = 1.08;  // ortalamanın %8 üstü heyecan sayılır\n\nfloat usual;  // senin ortalaman\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(CALM_LED, OUTPUT);\n  pinMode(EXCITED_LED, OUTPUT);\n  delay(500);  // kondansatör dolsun\n  usual = analogRead(SKIN_PIN);\n}\n\nvoid loop() {\n  int now = analogRead(SKIN_PIN);\n  bool excited = now > usual * JUMP;\n  digitalWrite(EXCITED_LED, excited);\n  digitalWrite(CALM_LED, !excited);\n  usual += 0.01 * (now - usual);  // ortalama yavaşça peşinden gelir\n\n  Serial.print(\"ten:\");\n  Serial.print(now);\n  Serial.print(\",ortalama:\");\n  Serial.println(usual);\n  delay(50);\n}\n",
+  "en": "const int SKIN_PIN = A0;\nconst int CALM_LED = A2;\nconst int EXCITED_LED = A3;\nconst float JUMP = 1.08;  // 8% above the average counts as excited\n\nfloat usual;  // your average\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(CALM_LED, OUTPUT);\n  pinMode(EXCITED_LED, OUTPUT);\n  delay(500);  // let the capacitor charge\n  usual = analogRead(SKIN_PIN);\n}\n\nvoid loop() {\n  int now = analogRead(SKIN_PIN);\n  bool excited = now > usual * JUMP;\n  digitalWrite(EXCITED_LED, excited);\n  digitalWrite(CALM_LED, !excited);\n  usual += 0.01 * (now - usual);  // the average follows slowly\n\n  Serial.print(\"skin:\");\n  Serial.print(now);\n  Serial.print(\",average:\");\n  Serial.println(usual);\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Arkadaşın elini hiç oynatmadan \"yalan\" ışığını yakabilir misin?",
+    "en": "Can you make the red light come on without your friend moving a finger?"
+   },
+   "answer": {
+    "tr": "Evet: arkasından birden el çırp. İrkilince ter bezleri bir iki saniye sonra çalışır. Kabloyu daha sıkı tutmak da ışığı yakar, çünkü değen yüzey büyür.",
+    "en": "Yes: clap your hands behind your friend. A start sets the sweat glands going after a second or two. Squeezing the wires harder does it too, because more skin touches them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "skin": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "lit": {
+    "calm": true,
+    "excited": false
+   }
+  },
+  {
+   "hold": {
+    "skin": {
+     "turned": 0.7
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "calm": false,
+    "excited": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "excited": true
+   }
+  },
+  {
+   "run": 2.4,
+   "lit": {
+    "excited": false,
+    "calm": true
+   }
+  },
+  {
+   "hold": {
+    "skin": {
+     "turned": 0.95
+    }
+   },
+   "run": 1,
+   "lit": {
+    "excited": false,
+    "calm": true
+   }
+  },
+  {
+   "hold": {
+    "skin": {
+     "turned": 0.6
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "excited": true,
+    "calm": false
+   }
+  }
+ ]
+}

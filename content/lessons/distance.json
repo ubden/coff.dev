@@ -326,5 +326,83 @@
     "en": "A soft surface swallows the sound and the echo is too weak. A slanted surface sends the sound somewhere else."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   },
+   "said": "\n100."
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "said": "\n10.",
+   "milliamps": {
+    "led.A": [
+     12,
+     13.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 21
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   },
+   "said": "\n21."
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 19
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "said": "\n19."
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 400
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   },
+   "said": "\n0.00 cm"
+  }
  ]
 }

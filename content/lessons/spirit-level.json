@@ -1,0 +1,350 @@
+{
+ "id": "spirit-level",
+ "order": 315,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Işıklı su terazisi",
+  "en": "A spirit level of light"
+ },
+ "summary": {
+  "tr": "Işıktan bir kabarcık, camdaki hava kabarcığı gibi hep yüksek tarafa kaçar.",
+  "en": "A bubble of light runs to the higher side, just like the air bubble in a glass tube."
+ },
+ "project": {
+  "format": 1,
+  "name": "A spirit level of light",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "tilt",
+    "item": "adafruit/lis3dh-breakout",
+    "at": [
+     50.89,
+     14.45
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "tube",
+    "item": "adafruit/matrix-16x8-backpack-12",
+    "at": [
+     108,
+     23.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "tube",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b23"
+    ],
+    "to": [
+     "tube",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "tube",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "tube",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İkisini aynı tellere bağla",
+    "en": "Put both on the same wires"
+   },
+   "text": {
+    "tr": "Sensör de matris de I2C konuşur: SDA A4'e, SCL A5'e gider. Adresleri başkadır, sensörünki 0x18, matrisinki 0x70.",
+    "en": "The sensor and the matrix both speak I2C: SDA goes to A4 and SCL to A5. Their addresses differ, 0x18 for the sensor and 0x70 for the matrix."
+   },
+   "pins": [
+    [
+     "tilt",
+     "SDA"
+    ],
+    [
+     "tilt",
+     "SCL"
+    ],
+    [
+     "tube",
+     "SDA"
+    ],
+    [
+     "tube",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü bağla",
+    "en": "Connect the power"
+   },
+   "text": {
+    "tr": "İkisi de 5 V ile çalışır. Sensör kartının üstünde kendi regülatörü ve seviye çeviricisi vardır.",
+    "en": "Both run on 5 V. The sensor board has a regulator and a level shifter of its own."
+   },
+   "pins": [
+    [
+     "tilt",
+     "VIN"
+    ],
+    [
+     "tilt",
+     "GND"
+    ],
+    [
+     "tube",
+     "VCC"
+    ],
+    [
+     "tube",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yer çekiminden eğim",
+    "en": "From gravity to tilt"
+   },
+   "text": {
+    "tr": "Kart yatarken yer çekimi yalnız z yönündedir. Eğince bir kısmı y yönüne geçer; atan2 ikisinin oranından açıyı bulur.",
+    "en": "While the board lies flat, gravity pulls along z only. Tilt it and some of the pull moves to y; atan2 finds the angle from the two."
+   },
+   "pins": [
+    [
+     "tilt",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kabarcığı yürüt",
+    "en": "Move the bubble"
+   },
+   "text": {
+    "tr": "16 sıra ışığın içinde 4 ışık genişliğinde bir kabarcık gezer. Her 2 derece onu bir sıra kaydırır. İki çizginin arasına gelince masan düzdür. Ters yöne kaçıyorsa sensörü çevir.",
+    "en": "A bubble 4 lights wide moves along 16 columns, one column for every 2 degrees. Your table is level when it sits between the two lines. If it runs the wrong way, turn the sensor round."
+   },
+   "pins": [
+    [
+     "tube",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n#include <Adafruit_LIS3DH.h>\n#include <Adafruit_Sensor.h>\n\nAdafruit_8x16matrix tube = Adafruit_8x16matrix();\nAdafruit_LIS3DH tilt;\nfloat angle = 0;\nint shown = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  tilt.begin(0x18);\n  tube.begin(0x70);\n  tube.setBrightness(3);\n  tube.setRotation(1);               // uzun kenarı yatay\n}\n\nvoid loop() {\n  sensors_event_t pull;\n  tilt.getEvent(&pull);\n  float now = degrees(atan2(pull.acceleration.y, pull.acceleration.z));\n  angle += (now - angle) / 4;        // dörtte bir yaklaş: el titremesi görünmez\n\n  int column = constrain(6 + round(angle / 2), 0, 12);\n  if (column != shown) {\n    shown = column;\n    tube.clear();\n    tube.drawFastVLine(5, 0, 8, LED_ON);\n    tube.drawFastVLine(10, 0, 8, LED_ON);\n    tube.fillRect(column, 3, 4, 2, LED_ON);      // iki dikdörtgen yuvarlak bir kabarcık eder\n    tube.fillRect(column + 1, 2, 2, 4, LED_ON);\n    tube.writeDisplay();\n    Serial.println(column == 6 ? \"düz\" : column > 6 ? \"sağ yüksek\" : \"sol yüksek\");\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n#include <Adafruit_LIS3DH.h>\n#include <Adafruit_Sensor.h>\n\nAdafruit_8x16matrix tube = Adafruit_8x16matrix();\nAdafruit_LIS3DH tilt;\nfloat angle = 0;\nint shown = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  tilt.begin(0x18);\n  tube.begin(0x70);\n  tube.setBrightness(3);\n  tube.setRotation(1);               // the long side lies flat\n}\n\nvoid loop() {\n  sensors_event_t pull;\n  tilt.getEvent(&pull);\n  float now = degrees(atan2(pull.acceleration.y, pull.acceleration.z));\n  angle += (now - angle) / 4;        // go a quarter of the way: a shaky hand does not show\n\n  int column = constrain(6 + round(angle / 2), 0, 12);\n  if (column != shown) {\n    shown = column;\n    tube.clear();\n    tube.drawFastVLine(5, 0, 8, LED_ON);\n    tube.drawFastVLine(10, 0, 8, LED_ON);\n    tube.fillRect(column, 3, 4, 2, LED_ON);      // two rectangles make a round bubble\n    tube.fillRect(column + 1, 2, 2, 4, LED_ON);\n    tube.writeDisplay();\n    Serial.println(column == 6 ? \"level\" : column > 6 ? \"right side is higher\" : \"left side is higher\");\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden ölçülen açıyı olduğu gibi göstermiyoruz?",
+    "en": "Why do we not show the angle just as it was measured?"
+   },
+   "answer": {
+    "tr": "Elin hep biraz titrer. Program her seferinde aradaki farkın dörtte birini gider; küçük sıçramalar kaybolur, gerçek eğim yarım saniyeden kısa sürede yerine oturur.",
+    "en": "Your hand always shakes a little. The program goes a quarter of the way each time: small jumps vanish, and a real tilt settles in less than half a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "level",
+   "lit": {
+    "tube.0,5": true,
+    "tube.3,6": true,
+    "tube.3,9": true,
+    "tube.3,4": false
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 6
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "right side",
+   "lit": {
+    "tube.3,12": true,
+    "tube.3,7": false
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": -20
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "left side",
+   "lit": {
+    "tube.3,0": true,
+    "tube.3,3": true,
+    "tube.3,12": false
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "level",
+   "lit": {
+    "tube.3,0": false
+   }
+  }
+ ]
+}

@@ -312,5 +312,51 @@
    }
   }
  ],
- "language": "python"
+ "language": "python",
+ "check": [
+  {
+   "hold": {
+    "temp": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 2,
+   "drawn": {
+    "oled": [
+     2.77,
+     2.84
+    ]
+   }
+  },
+  {
+   "hold": {
+    "temp": {
+     "sense": {
+      "celsius": 19
+     }
+    }
+   },
+   "run": 56,
+   "drawn": {
+    "oled": [
+     2.77,
+     2.84
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     2.91,
+     2.98
+    ]
+   }
+  }
+ ]
 }

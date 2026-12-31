@@ -1,0 +1,368 @@
+{
+ "id": "parcel-black-box",
+ "order": 410,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kolinin kara kutusu",
+  "en": "Black box for a parcel"
+ },
+ "summary": {
+  "tr": "Kutunun yediği her darbeyi yazar; elektrik kesilse de kayıt silinmez.",
+  "en": "It writes down every knock the parcel gets, and the list survives when the power goes out."
+ },
+ "project": {
+  "format": 1,
+  "name": "Black box for a parcel",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/adxl345-breakout",
+    "at": [
+     94.44,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "memory",
+    "item": "adafruit/fram-i2c-breakout",
+    "at": [
+     130,
+     17.76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Darbeyi hissetmek",
+    "en": "Feeling a knock"
+   },
+   "text": {
+    "tr": "ADXL345 duran kutuda hep 1 g ölçer: yerçekimi. Kutu çarpınca sayı yükselir, düşerken sıfıra iner. Program 1 g'den ne kadar ayrıldığına bakar.",
+    "en": "In a parcel at rest the ADXL345 always feels 1 g: gravity. A knock makes the number jump, and in a fall it drops to zero. The program watches how far it gets from 1 g."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Unutmayan bellek",
+    "en": "A memory that does not forget"
+   },
+   "text": {
+    "tr": "FRAM elektrik olmadan da hatırlar. EEPROM'dan farkı hızıdır: yazmak için beklemez ve neredeyse hiç yıpranmaz. Bu yüzden kara kutulara yakışır.",
+    "en": "FRAM remembers without power. Unlike an EEPROM it writes without waiting and hardly ever wears out, which is just right for a black box."
+   },
+   "pins": [
+    [
+     "memory",
+     "VCC"
+    ],
+    [
+     "memory",
+     "GND"
+    ],
+    [
+     "memory",
+     "SCL"
+    ],
+    [
+     "memory",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı en son yazılır",
+    "en": "The count is written last"
+   },
+   "text": {
+    "tr": "Program önce darbenin değerlerini, sonra \"kaç darbe var\" sayısını yazar. Elektrik tam arada kesilirse yarım kayıt sayılmaz, listeyi bozmaz.",
+    "en": "The program writes the values of the knock first and the number of knocks after that. If the power fails in between, the half entry is not counted and the list stays sound."
+   },
+   "pins": [
+    [
+     "memory",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Listeyi oku",
+    "en": "Read the list"
+   },
+   "text": {
+    "tr": "Yolda kartı bir powerbank besler. Koli gelince onu bilgisayara tak ve seri pencereye r yaz: bütün darbeler dökülür. c listeyi siler.",
+    "en": "On its way a power bank feeds the board. When the parcel arrives, connect it to your computer and type r in the serial window: all knocks are listed. Type c to clear them."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_ADXL345_U.h>\n#include <Adafruit_FRAM_I2C.h>\n\nconst byte SIGN = 77;        // belleği bu program hazırladı demektir\nconst float ROUGH = 0.4;     // 1 g'den bu kadar ayrılınca darbe say\n\nAdafruit_ADXL345_Unified sensor(1);\nAdafruit_FRAM_I2C memory;    // 0: işaret, 1: kaç darbe, sonra darbe başına iki bayt\nbool moving = false;\nfloat highest, lowest;\nunsigned long last;\n\nvoid clearAll() {\n  memory.write(1, 0);\n  memory.write(0, SIGN);\n}\n\nvoid show(int i) {\n  Serial.print(i + 1);\n  Serial.print(\". darbe: en çok \");\n  Serial.print(memory.read(2 + 2 * i) / 10.0, 1);\n  Serial.print(\" g\");\n  if (memory.read(3 + 2 * i) < 3) Serial.print(\", düştü\");\n  Serial.println();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  if (!memory.begin()) Serial.println(\"Bellek yok\");\n  sensor.setRange(ADXL345_RANGE_16_G);\n  delay(50);                                   // ilk ölçüm hazır olana dek sıfır gelir\n  if (memory.read(0) != SIGN) clearAll();\n  Serial.print(\"Kayıtlı darbe: \");\n  Serial.println(memory.read(1));\n}\n\nvoid loop() {\n  sensors_event_t now;\n  sensor.getEvent(&now);\n  float g = sqrt(sq(now.acceleration.x) + sq(now.acceleration.y) + sq(now.acceleration.z)) / 9.81;\n\n  if (abs(g - 1) > ROUGH) {\n    if (!moving) highest = lowest = g;\n    moving = true;\n    last = millis();\n  }\n  if (moving) {\n    highest = max(highest, g);\n    lowest = min(lowest, g);\n    if (millis() - last > 500) {               // yarım saniye sakin: darbe bitti\n      moving = false;\n      int count = memory.read(1);\n      if (count < 255) {\n        memory.write(2 + 2 * count, min(255, (int)round(highest * 10)));   // bir bayta en çok 255 sığar\n        memory.write(3 + 2 * count, round(lowest * 10));\n        memory.write(1, count + 1);\n        show(count);\n      }\n    }\n  }\n\n  if (Serial.available()) {\n    char key = Serial.read();\n    if (key == 'c') clearAll();\n    if (key == 'r') for (int i = 0; i < memory.read(1); i++) show(i);\n  }\n}\n",
+  "en": "#include <Adafruit_ADXL345_U.h>\n#include <Adafruit_FRAM_I2C.h>\n\nconst byte SIGN = 77;        // says that this program has prepared the memory\nconst float ROUGH = 0.4;     // this far from 1 g is a knock\n\nAdafruit_ADXL345_Unified sensor(1);\nAdafruit_FRAM_I2C memory;    // 0: sign, 1: how many, then two bytes for each\nbool moving = false;\nfloat highest, lowest;\nunsigned long last;\n\nvoid clearAll() {\n  memory.write(1, 0);\n  memory.write(0, SIGN);\n}\n\nvoid show(int i) {\n  Serial.print(i + 1);\n  Serial.print(\": highest \");\n  Serial.print(memory.read(2 + 2 * i) / 10.0, 1);\n  Serial.print(\" g\");\n  if (memory.read(3 + 2 * i) < 3) Serial.print(\", it fell\");\n  Serial.println();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  if (!memory.begin()) Serial.println(\"No memory\");\n  sensor.setRange(ADXL345_RANGE_16_G);\n  delay(50);                                   // it gives zeros until the first reading is there\n  if (memory.read(0) != SIGN) clearAll();\n  Serial.print(\"Knocks so far: \");\n  Serial.println(memory.read(1));\n}\n\nvoid loop() {\n  sensors_event_t now;\n  sensor.getEvent(&now);\n  float g = sqrt(sq(now.acceleration.x) + sq(now.acceleration.y) + sq(now.acceleration.z)) / 9.81;\n\n  if (abs(g - 1) > ROUGH) {\n    if (!moving) highest = lowest = g;\n    moving = true;\n    last = millis();\n  }\n  if (moving) {\n    highest = max(highest, g);\n    lowest = min(lowest, g);\n    if (millis() - last > 500) {               // half a second of calm: it is over\n      moving = false;\n      int count = memory.read(1);\n      if (count < 255) {\n        memory.write(2 + 2 * count, min(255, (int)round(highest * 10)));   // a byte holds 255 at most\n        memory.write(3 + 2 * count, round(lowest * 10));\n        memory.write(1, count + 1);\n        show(count);\n      }\n    }\n  }\n\n  if (Serial.available()) {\n    char key = Serial.read();\n    if (key == 'c') clearAll();\n    if (key == 'r') for (int i = 0; i < memory.read(1); i++) show(i);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kutu düşerken sensör neden sıfır ölçer?",
+    "en": "Why does the sensor feel zero while the parcel falls?"
+   },
+   "answer": {
+    "tr": "İçindeki küçük ağırlık da kutuyla birlikte düşer, yayına basmaz. Astronotlar da aynı sebeple havada süzülür.",
+    "en": "The tiny weight inside falls together with the parcel and does not press on its spring. Astronauts float for the same reason."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Knocks so far: 0",
+   "unsaid": [
+    "No sensor",
+    "No memory",
+    "highest"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "1: highest 1.7 g",
+   "unsaid": "fell"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 1
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "falling": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "2: highest 1.0 g, it fell"
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 2.5,
+   "said": "Knocks so far: 2"
+  },
+  {
+   "send": "r",
+   "run": 0.5,
+   "said": [
+    "1: highest 1.7 g",
+    "2: highest 1.0 g, it fell"
+   ]
+  }
+ ]
+}

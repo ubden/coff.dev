@@ -231,5 +231,56 @@
     "en": "Five times a second means that one on and off takes 200 ms. Write 100 in both delay lines."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.25,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     12,
+     13.3
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 0.25,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 3,
+   "hertz": {
+    "uno.D8": [
+     0.98,
+     1.02
+    ]
+   }
+  }
  ]
 }

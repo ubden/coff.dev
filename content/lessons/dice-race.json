@@ -1,0 +1,349 @@
+{
+ "id": "dice-race",
+ "order": 475,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Zar yarışı",
+  "en": "Dice race"
+ },
+ "summary": {
+  "tr": "2'den 12'ye on bir yarışçıdan birini seç; iki zarın toplamı kimi gösterirse o bir adım ilerler.",
+  "en": "Pick a runner from 2 to 12: two dice are thrown, and the runner with their sum moves one step ahead."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dice race",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. Altta 2'den 12'ye sayılar durur, her birinin sütunu yarış yoludur.",
+    "en": "SDA goes to GP4 and SCL to GP5. The numbers from 2 to 12 stand at the bottom, and the column above each is its track."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The button"
+   },
+   "text": {
+    "tr": "Düğme GP15 ile GND arasındadır. Önce herkes bir yarışçı seçsin, sonra bas. Sonuç, yeniden basana kadar ekranda kalır.",
+    "en": "The button sits between GP15 and GND. Let everybody pick a runner first, then press. The result stays until you press again."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "7 neden güçlü?",
+    "en": "Why is 7 so strong?"
+   },
+   "text": {
+    "tr": "İki zar 36 türlü düşer. 7 altı yoldan gelir (1+6, 2+5, 3+4 ve tersleri), 2 ise yalnız 1+1 ile. Yani 7, 2'den altı kat sık gelir.",
+    "en": "Two dice can fall in 36 ways. Six of them make 7 (1+6, 2+5, 3+4 and the other way round), but only 1+1 makes 2. So 7 comes six times as often as 2."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yine de kesin değil",
+    "en": "Not for certain"
+   },
+   "text": {
+    "tr": "18 adımlık bu yarışı 7 aşağı yukarı iki yarıştan birinde kazanır, 6 ve 8 beşte birer. Şans kısa yarışta söz sahibidir; yol uzadıkça hesap kazanır.",
+    "en": "In this race of 18 steps 7 wins about every second time, 6 and 8 one time in five each. In a short race luck has its say; the longer the track, the more the numbers win."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 15;\nconst int GOAL = 18;   // bitişe kaç adım\nconst int STEP = 3;    // bir adım kaç nokta\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nint place[13];  // 2'den 12'ye yarışçıların yeri\n\n// 10, 11 ve 12 iki basamaklı, yolları daha geniş\nint left(int runner) {\n  return runner < 10 ? (runner - 2) * 10 : 80 + (runner - 10) * 16;\n}\n\nvoid drawTracks() {\n  oled.clearDisplay();\n  for (int runner = 2; runner <= 12; runner++) {\n    place[runner] = 0;\n    oled.setCursor(left(runner), 56);\n    oled.print(runner);\n  }\n  oled.display();\n}\n\nint race() {\n  while (true) {\n    int runner = random(1, 7) + random(1, 7);\n    place[runner]++;\n    oled.fillRect(left(runner), 54 - place[runner] * STEP, 8, STEP, SSD1306_WHITE);\n    oled.display();\n    if (place[runner] == GOAL) return runner;\n    delay(30);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.setSDA(4);\n  Wire.setSCL(5);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  oled.setTextColor(SSD1306_WHITE);\n  drawTracks();\n}\n\nvoid loop() {\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(10);\n  randomSeed(micros());  // bastığın an her yarışı başka yapar\n  drawTracks();\n  int winner = race();\n  Serial.print(\"Kazanan: \");\n  Serial.println(winner);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 15;\nconst int GOAL = 18;   // steps to the finish\nconst int STEP = 3;    // dots for one step\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nint place[13];  // where the runners from 2 to 12 are\n\n// 10, 11 and 12 have two digits, so their tracks are wider\nint left(int runner) {\n  return runner < 10 ? (runner - 2) * 10 : 80 + (runner - 10) * 16;\n}\n\nvoid drawTracks() {\n  oled.clearDisplay();\n  for (int runner = 2; runner <= 12; runner++) {\n    place[runner] = 0;\n    oled.setCursor(left(runner), 56);\n    oled.print(runner);\n  }\n  oled.display();\n}\n\nint race() {\n  while (true) {\n    int runner = random(1, 7) + random(1, 7);\n    place[runner]++;\n    oled.fillRect(left(runner), 54 - place[runner] * STEP, 8, STEP, SSD1306_WHITE);\n    oled.display();\n    if (place[runner] == GOAL) return runner;\n    delay(30);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.setSDA(4);\n  Wire.setSCL(5);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  oled.setTextColor(SSD1306_WHITE);\n  drawTracks();\n}\n\nvoid loop() {\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(10);\n  randomSeed(micros());  // the moment you press makes every race different\n  drawTracks();\n  int winner = race();\n  Serial.print(\"Winner: \");\n  Serial.println(winner);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Zar yerine 2 ile 12 arasında tek bir sayı çeksek yarış nasıl değişir?",
+    "en": "How would the race change if we drew one number from 2 to 12 in place of the dice?"
+   },
+   "answer": {
+    "tr": "Herkesin şansı eşit olur: 11'de bir. 7'yi güçlü yapan sayı değil, ona giden yolların çokluğudur.",
+    "en": "Everybody would have the same chance: one in 11. It is not the number that makes 7 strong but the many ways that lead to it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "oled": [
+     1.4,
+     2.8
+    ]
+   },
+   "unsaid": "Winner"
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 1.9,
+   "drawn": {
+    "oled": [
+     11,
+     16.5
+    ]
+   },
+   "unsaid": "Winner"
+  },
+  {
+   "run": 9,
+   "said": "Winner: ",
+   "unsaid": [
+    "Winner: 1",
+    "Winner: 2",
+    "Winner: 3",
+    "Winner: 4"
+   ],
+   "drawn": {
+    "oled": [
+     17,
+     41
+    ]
+   }
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 0.3,
+   "drawn": {
+    "oled": [
+     1.4,
+     5
+    ]
+   },
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Winner"
+  },
+  {
+   "run": 10,
+   "said": "Winner: ",
+   "unsaid": [
+    "Winner: 1",
+    "Winner: 2",
+    "Winner: 3",
+    "Winner: 4"
+   ],
+   "drawn": {
+    "oled": [
+     17,
+     41
+    ]
+   }
+  }
+ ]
+}

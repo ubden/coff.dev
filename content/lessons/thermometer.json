@@ -367,5 +367,64 @@
     "en": "The screen is drawn more often but the number does not change, because the DHT22 measures about once every two seconds. In between the library returns the old value."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": 23.5,
+      "humidity": 48
+     }
+    }
+   },
+   "run": 1,
+   "drawn": {
+    "oled": [
+     7,
+     7.07
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": 31.2,
+      "humidity": 70
+     }
+    }
+   },
+   "run": 4.5,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     6.61,
+     6.68
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": -4,
+      "humidity": 90
+     }
+    }
+   },
+   "run": 4.5,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     6.7,
+     6.77
+    ]
+   }
+  }
  ]
 }

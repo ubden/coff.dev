@@ -1,0 +1,526 @@
+{
+ "id": "little-runner",
+ "order": 304,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "LCD'de koşan adam",
+  "en": "A little runner on the LCD"
+ },
+ "summary": {
+  "tr": "Kendi çizdiğin üç küçük resimle bir adam ekran boyunca koşar, bırakınca durur.",
+  "en": "Three small pictures of your own make a man run across the display and stand still when you let go."
+ },
+ "project": {
+  "format": 1,
+  "name": "A little runner on the LCD",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-parallel",
+    "at": [
+     45.465,
+     73.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.65,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     107.81,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "lcd",
+     "RS"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "lcd",
+     "E"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lcd",
+     "D4"
+    ],
+    "to": [
+     "uno",
+     "A2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lcd",
+     "D5"
+    ],
+    "to": [
+     "uno",
+     "A3"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "lcd",
+     "D6"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lcd",
+     "D7"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lcd",
+     "VSS"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "V0"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "RW"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lcd",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "lcd",
+     "K"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı Uno'nun altına koy",
+    "en": "Put the display below the Uno"
+   },
+   "text": {
+    "tr": "A0-A5 yalnız gerilim ölçmez, sıradan dijital pin gibi de çalışır. RS A0'a, E A1'e, D4-D7 A2-A5'e gider. RW GND'dedir, çünkü ekrana yalnız yazarız.",
+    "en": "A0 to A5 do more than measure voltage, they also work as plain digital pins. RS goes to A0, E to A1 and D4 to D7 to A2 to A5. RW sits on GND because we only write to the display."
+   },
+   "pins": [
+    [
+     "lcd",
+     "RS"
+    ],
+    [
+     "lcd",
+     "E"
+    ],
+    [
+     "lcd",
+     "D4"
+    ],
+    [
+     "lcd",
+     "D5"
+    ],
+    [
+     "lcd",
+     "D6"
+    ],
+    [
+     "lcd",
+     "D7"
+    ],
+    [
+     "lcd",
+     "RW"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Koyuluğu iki dirençle ayarla",
+    "en": "Set the contrast with two resistors"
+   },
+   "text": {
+    "tr": "10 kΩ ile 1 kΩ, 5 V'u bölüp V0 pinine yaklaşık 0,45 V verir. V0 boş kalsa yazı görünmez.",
+    "en": "10 kΩ and 1 kΩ split the 5 V and give the V0 pin about 0.45 V. With V0 left open you would see no text."
+   },
+   "pins": [
+    [
+     "lcd",
+     "V0"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı ve düğmeyi bağla",
+    "en": "Connect the light and the button"
+   },
+   "text": {
+    "tr": "Arka ışığın akımını 220 Ω direnç sınırlar. Düğme D2 ile GND arasındadır.",
+    "en": "A resistor of 220 Ω limits the current of the backlight. The button sits between D2 and GND."
+   },
+   "pins": [
+    [
+     "lcd",
+     "A"
+    ],
+    [
+     "lcd",
+     "K"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adamı çiz",
+    "en": "Draw the man"
+   },
+   "text": {
+    "tr": "Her harfin yeri 5 x 8 noktadır. B01110 yazınca ortadaki üç nokta koyu olur. createChar bu sekiz satırı ekranın belleğine koyar.",
+    "en": "Every letter has a field of 5 x 8 dots. B01110 makes the three dots in the middle dark. createChar puts these eight lines into the memory of the display."
+   },
+   "pins": [
+    [
+     "lcd",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi basılı tut",
+    "en": "Hold the button"
+   },
+   "text": {
+    "tr": "İki adım resmi sırayla gelir, adam da her seferinde bir yer ilerler. Çizgi filmler de böyle yapılır.",
+    "en": "The two pictures of a stride take turns, and the man moves on by one place each time. Cartoons are made the same way."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(A0, A1, A2, A3, A4, A5);  // RS, E, D4, D5, D6, D7\nconst int BUTTON_PIN = 2;\n\n// Her satır 5 nokta: 1 koyu, 0 boş\nconst byte STANDING[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B01110,\n  B10101,\n  B00100,\n  B01010,\n  B01010,\n};\nconst byte STRIDE[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B01111,\n  B10100,\n  B00110,\n  B01001,\n  B10000,\n};\nconst byte PUSH[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B11110,\n  B00101,\n  B01100,\n  B00100,\n  B00110,\n};\n\nint column = 0;\nint laps = 0;\n\nvoid showLaps() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Tur \");\n  lcd.print(laps);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.begin(16, 2);\n  lcd.createChar(0, STANDING);\n  lcd.createChar(1, STRIDE);\n  lcd.createChar(2, PUSH);\n  showLaps();\n}\n\nvoid loop() {\n  bool runs = digitalRead(BUTTON_PIN) == LOW;\n  if (runs) {\n    lcd.setCursor(column, 0);\n    lcd.print(' ');  // eski yerini sil\n    column++;\n    if (column == 16) {\n      column = 0;\n      laps++;\n      showLaps();\n    }\n  }\n  lcd.setCursor(column, 0);\n  lcd.write(byte(runs ? 1 + column % 2 : 0));  // iki adım sırayla\n  delay(150);\n}\n",
+  "en": "#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(A0, A1, A2, A3, A4, A5);  // RS, E, D4, D5, D6, D7\nconst int BUTTON_PIN = 2;\n\n// Five dots in each line: 1 is dark, 0 is empty\nconst byte STANDING[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B01110,\n  B10101,\n  B00100,\n  B01010,\n  B01010,\n};\nconst byte STRIDE[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B01111,\n  B10100,\n  B00110,\n  B01001,\n  B10000,\n};\nconst byte PUSH[8] = {\n  B01110,\n  B01110,\n  B00100,\n  B11110,\n  B00101,\n  B01100,\n  B00100,\n  B00110,\n};\n\nint column = 0;\nint laps = 0;\n\nvoid showLaps() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Laps \");\n  lcd.print(laps);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.begin(16, 2);\n  lcd.createChar(0, STANDING);\n  lcd.createChar(1, STRIDE);\n  lcd.createChar(2, PUSH);\n  showLaps();\n}\n\nvoid loop() {\n  bool runs = digitalRead(BUTTON_PIN) == LOW;\n  if (runs) {\n    lcd.setCursor(column, 0);\n    lcd.print(' ');  // wipe the old place\n    column++;\n    if (column == 16) {\n      column = 0;\n      laps++;\n      showLaps();\n    }\n  }\n  lcd.setCursor(column, 0);\n  lcd.write(byte(runs ? 1 + column % 2 : 0));  // the two steps take turns\n  delay(150);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekran kaç tane kendi resmini aklında tutar?",
+    "en": "How many pictures of your own can the display remember?"
+   },
+   "answer": {
+    "tr": "Sekiz: 0'dan 7'ye kadar. Daha çoğu gerekirse birini createChar ile değiştirirsin; ekranda o resmin olduğu her yer de anında değişir.",
+    "en": "Eight, from 0 to 7. If you need more, change one with createChar; every place on the display that shows it changes at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "shows": {
+    "lcd": [
+     "#",
+     "Laps 0"
+    ]
+   },
+   "drawn": {
+    "lcd": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.2,
+   "shows": {
+    "lcd": [
+     "      #",
+     "Laps 0"
+    ]
+   },
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "run": 1.6,
+   "shows": {
+    "lcd": "Laps 1"
+   },
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "shows": {
+    "lcd": "Laps 1"
+   },
+   "changed": [
+    "lcd"
+   ]
+  }
+ ]
+}

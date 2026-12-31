@@ -1,491 +1,593 @@
 {
-  "id": "touch-piano",
-  "order": 51,
-  "minutes": 45,
-  "title": {
-    "tr": "Dokunmatik ksilofon",
-    "en": "A xylophone to touch"
-  },
-  "summary": {
-    "tr": "Renkli dokunmatik ekranda sekiz çubuk var. Hangisine dokunursan o parlar, adı yazılır ve sesi çıkar.",
-    "en": "Eight bars on a colour touch screen. Touch one and it lights up, shows its name and plays its note."
-  },
-  "project": {
-    "format": 1,
-    "name": "Touch xylophone",
-    "items": [
-      {
-        "uid": "bb",
-        "item": "generic/breadboard-830",
-        "at": [
-          0,
-          0
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "esp",
-        "item": "doit/esp32-devkit-v1",
-        "at": [
-          14,
-          -58
-        ],
-        "rot": 90
-      },
-      {
-        "uid": "screen",
-        "item": "generic/ili9341-touch-28",
-        "at": [
-          63.9,
-          -70.67
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "buzzer",
-        "item": "generic/buzzer-passive",
-        "at": [
-          131.01,
-          -3.67
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "r1",
-        "item": "generic/resistor",
-        "at": [
-          122.59,
-          17.11
-        ],
-        "rot": 0,
-        "props": {
-          "ohms": 220
-        }
-      }
+ "id": "touch-piano",
+ "order": 51,
+ "minutes": 45,
+ "title": {
+  "tr": "Dokunmatik ksilofon",
+  "en": "A xylophone to touch"
+ },
+ "summary": {
+  "tr": "Renkli dokunmatik ekranda sekiz çubuk var. Hangisine dokunursan o parlar, adı yazılır ve sesi çıkar.",
+  "en": "Eight bars on a colour touch screen. Touch one and it lights up, shows its name and plays its note."
+ },
+ "project": {
+  "format": 1,
+  "name": "Touch xylophone",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
     ],
-    "wires": [
-      {
-        "id": "w1",
-        "from": [
-          "esp",
-          "GND2"
-        ],
-        "to": [
-          "bb",
-          "L-1"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w2",
-        "from": [
-          "esp",
-          "VIN"
-        ],
-        "to": [
-          "bb",
-          "h28"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w3",
-        "from": [
-          "bb",
-          "f29"
-        ],
-        "to": [
-          "bb",
-          "L-23"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w4",
-        "from": [
-          "esp",
-          "D5"
-        ],
-        "to": [
-          "bb",
-          "h30"
-        ],
-        "color": "orange"
-      },
-      {
-        "id": "w5",
-        "from": [
-          "esp",
-          "D4"
-        ],
-        "to": [
-          "bb",
-          "h31"
-        ],
-        "color": "white"
-      },
-      {
-        "id": "w6",
-        "from": [
-          "esp",
-          "D2"
-        ],
-        "to": [
-          "bb",
-          "h32"
-        ],
-        "color": "purple"
-      },
-      {
-        "id": "w7",
-        "from": [
-          "esp",
-          "D23"
-        ],
-        "to": [
-          "bb",
-          "h33"
-        ],
-        "color": "blue"
-      },
-      {
-        "id": "w8",
-        "from": [
-          "esp",
-          "D18"
-        ],
-        "to": [
-          "bb",
-          "h34"
-        ],
-        "color": "yellow"
-      },
-      {
-        "id": "w9",
-        "from": [
-          "esp",
-          "3V3"
-        ],
-        "to": [
-          "bb",
-          "h35"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w10",
-        "from": [
-          "esp",
-          "D19"
-        ],
-        "to": [
-          "bb",
-          "h36"
-        ],
-        "color": "green"
-      },
-      {
-        "id": "w11",
-        "from": [
-          "esp",
-          "D15"
-        ],
-        "to": [
-          "bb",
-          "h38"
-        ],
-        "color": "orange"
-      },
-      {
-        "id": "w12",
-        "from": [
-          "esp",
-          "TX2"
-        ],
-        "to": [
-          "bb",
-          "h41"
-        ],
-        "color": "white"
-      },
-      {
-        "id": "w13",
-        "from": [
-          "bb",
-          "g34"
-        ],
-        "to": [
-          "bb",
-          "g37"
-        ],
-        "color": "yellow"
-      },
-      {
-        "id": "w14",
-        "from": [
-          "bb",
-          "f33"
-        ],
-        "to": [
-          "bb",
-          "f39"
-        ],
-        "color": "blue"
-      },
-      {
-        "id": "w15",
-        "from": [
-          "bb",
-          "g36"
-        ],
-        "to": [
-          "bb",
-          "g40"
-        ],
-        "color": "green"
-      },
-      {
-        "id": "w16",
-        "from": [
-          "esp",
-          "D22"
-        ],
-        "to": [
-          "bb",
-          "g48"
-        ],
-        "color": "purple"
-      },
-      {
-        "id": "w17",
-        "from": [
-          "bb",
-          "g55"
-        ],
-        "to": [
-          "bb",
-          "L-46"
-        ],
-        "color": "black"
-      }
-    ]
-  },
-  "steps": [
-    {
-      "title": {
-        "tr": "Ekranı breadboard'a tak",
-        "en": "Plug the display in"
-      },
-      "text": {
-        "tr": "Ekranın 14 pini üst sıradaki deliklere girer. VCC, VIN'den 5 V alır; modülün kendi regülatörü bunu 3,3 V'a düşürür. LED pini arka ışıktır ve 3V3'e bağlanır, bağlamazsan ekran karanlık kalır.",
-        "en": "The 14 pins of the display go into the upper row. VCC gets 5 V from VIN; a regulator on the module turns it into 3.3 V. LED is the light behind the picture and goes to 3V3. Without it the display stays dark."
-      },
-      "pins": [
-        [
-          "screen",
-          "VCC"
-        ],
-        [
-          "screen",
-          "GND"
-        ],
-        [
-          "screen",
-          "LED"
-        ],
-        [
-          "esp",
-          "VIN"
-        ],
-        [
-          "esp",
-          "3V3"
-        ],
-        [
-          "esp",
-          "GND2"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Resmin yolu",
-        "en": "The way of the picture"
-      },
-      "text": {
-        "tr": "Resim SPI ile gider: SCK D18'e, MOSI D23'e, MISO D19'a. CS (D5) ekrana \"sana söylüyorum\" der, DC (D2) gelenin komut mu resim mi olduğunu belirtir, RESET (D4) ekranı baştan başlatır.",
-        "en": "The picture travels over SPI: SCK to D18, MOSI to D23 and MISO to D19. CS (D5) tells the display that it is meant, DC (D2) says whether a command or a picture is coming, and RESET (D4) starts the display afresh."
-      },
-      "pins": [
-        [
-          "screen",
-          "SCK"
-        ],
-        [
-          "screen",
-          "MOSI"
-        ],
-        [
-          "screen",
-          "MISO"
-        ],
-        [
-          "screen",
-          "CS"
-        ],
-        [
-          "screen",
-          "DC"
-        ],
-        [
-          "screen",
-          "RESET"
-        ],
-        [
-          "esp",
-          "D18"
-        ],
-        [
-          "esp",
-          "D23"
-        ],
-        [
-          "esp",
-          "D19"
-        ],
-        [
-          "esp",
-          "D5"
-        ],
-        [
-          "esp",
-          "D2"
-        ],
-        [
-          "esp",
-          "D4"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Dokunmanın yolu",
-        "en": "The way of the touch"
-      },
-      "text": {
-        "tr": "Dokunmayı ayrı bir çip ölçer. Aynı üç hattı paylaşır, bu yüzden breadboard'da üç kısa kablo yeter: T_CLK SCK'ye, T_DIN MOSI'ye, T_DO MISO'ya. İki pin yalnız onundur: T_CS (D15) ve parmak değince 0 olan T_IRQ (TX2).",
-        "en": "A chip of its own measures the touch. It shares the same three lines, so three short wires on the breadboard are enough: T_CLK to SCK, T_DIN to MOSI and T_DO to MISO. Two pins are its own: T_CS (D15), and T_IRQ (TX2), which goes to 0 when a finger touches."
-      },
-      "pins": [
-        [
-          "screen",
-          "T_CLK"
-        ],
-        [
-          "screen",
-          "T_CS"
-        ],
-        [
-          "screen",
-          "T_DIN"
-        ],
-        [
-          "screen",
-          "T_DO"
-        ],
-        [
-          "screen",
-          "T_IRQ"
-        ],
-        [
-          "esp",
-          "D15"
-        ],
-        [
-          "esp",
-          "TX2"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Ses",
-        "en": "The sound"
-      },
-      "text": {
-        "tr": "Pasif buzzer 220 Ω dirençle D22'ye bağlanır. tone(pin, 440) pini saniyede 440 kez açıp kapatır, bu ses La notasıdır.",
-        "en": "The passive buzzer goes to D22 through 220 Ω. tone(pin, 440) switches the pin on and off 440 times a second, and that sound is the note A."
-      },
-      "pins": [
-        [
-          "buzzer",
-          "+"
-        ],
-        [
-          "buzzer",
-          "-"
-        ],
-        [
-          "esp",
-          "D22"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Sayıdan noktaya",
-        "en": "From a number to a dot"
-      },
-      "text": {
-        "tr": "Dokunma çipi nokta değil, 200 ile 3700 arasında bir sayı verir. map() bunu 0 ile 320 arasına çevirir. Çalıştır ve çubuklara bas. Gerçek ekranında yer kayarsa p.y sayısını seri ekrana yazdır, en üstteki ve en alttaki sayıyı map() içine koy.",
-        "en": "The touch chip gives no dots but a number from about 200 to 3700. map() turns it into 0 to 320. Run it and press the bars. If the place is off on your real display, print p.y to the serial monitor and put the numbers of the top and the bottom edge into map()."
-      },
-      "pins": [
-        [
-          "screen",
-          "T_CS"
-        ],
-        [
-          "screen",
-          "T_IRQ"
-        ]
-      ]
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     14,
+     -58
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ili9341-touch-28",
+    "at": [
+     63.9,
+     -70.67
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     131.01,
+     -3.67
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     122.59,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
     }
+   }
   ],
-  "code": {
-    "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 tft(5, 2, 4);        // CS, DC, RESET\nXPT2046_Touchscreen finger(15, 17);   // T_CS, T_IRQ\nconst int BUZZER = 22;\n\nconst int KEYS = 8;\nconst char* NAMES[KEYS] = {\"Do\", \"Si\", \"La\", \"Sol\", \"Fa\", \"Mi\", \"Re\", \"Do\"};\nconst int HERTZ[KEYS] = {523, 494, 440, 392, 349, 330, 294, 262};\nconst uint16_t INK[KEYS] = {0xF81F, 0x781F, 0x001F, 0x05FF, 0x07E0, 0xFFE0, 0xFC00, 0xF800};\n\nconst int TOP = 48;    // ilk çubuğun yeri\nconst int TALL = 34;   // bir çubuğun yüksekliği\nint playing = -1;      // -1: hiçbiri\n\nvoid drawBar(int key, uint16_t ink) {\n  int wide = 130 + key * 14;   // alttakiler daha uzun, sesleri daha kalın\n  tft.fillRoundRect((240 - wide) / 2, TOP + key * TALL, wide, TALL - 6, 8, ink);\n}\n\nvoid showName(const char* name) {\n  tft.fillRect(0, 0, 240, TOP - 6, ILI9341_BLACK);\n  tft.setCursor(90, 8);\n  tft.setTextSize(4);\n  tft.print(name);\n}\n\nint keyUnderFinger() {\n  if (!finger.touched()) return -1;\n  TS_Point p = finger.getPoint();\n  int y = map(p.y, 200, 3700, 0, 320);   // ölçülen sayıdan ekran noktasına\n  if (y < TOP) return -1;\n  return min((y - TOP) / TALL, KEYS - 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.begin();\n  tft.fillScreen(ILI9341_BLACK);\n  finger.begin();\n  finger.setRotation(0);   // ekran dik duruyor\n  for (int key = 0; key < KEYS; key++) drawBar(key, INK[key]);\n}\n\nvoid loop() {\n  int key = keyUnderFinger();\n  if (key != playing) {\n    if (playing >= 0) drawBar(playing, INK[playing]);\n    if (key >= 0) {\n      tone(BUZZER, HERTZ[key]);\n      drawBar(key, ILI9341_WHITE);\n      showName(NAMES[key]);\n      Serial.println(NAMES[key]);\n    } else {\n      noTone(BUZZER);\n    }\n    playing = key;\n  }\n  delay(10);\n}\n",
-    "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 tft(5, 2, 4);        // CS, DC, RESET\nXPT2046_Touchscreen finger(15, 17);   // T_CS, T_IRQ\nconst int BUZZER = 22;\n\nconst int KEYS = 8;\nconst char* NAMES[KEYS] = {\"C\", \"B\", \"A\", \"G\", \"F\", \"E\", \"D\", \"C\"};\nconst int HERTZ[KEYS] = {523, 494, 440, 392, 349, 330, 294, 262};\nconst uint16_t INK[KEYS] = {0xF81F, 0x781F, 0x001F, 0x05FF, 0x07E0, 0xFFE0, 0xFC00, 0xF800};\n\nconst int TOP = 48;    // where the first bar begins\nconst int TALL = 34;   // height of one bar\nint playing = -1;      // -1: none\n\nvoid drawBar(int key, uint16_t ink) {\n  int wide = 130 + key * 14;   // the lower ones are longer and sound deeper\n  tft.fillRoundRect((240 - wide) / 2, TOP + key * TALL, wide, TALL - 6, 8, ink);\n}\n\nvoid showName(const char* name) {\n  tft.fillRect(0, 0, 240, TOP - 6, ILI9341_BLACK);\n  tft.setCursor(90, 8);\n  tft.setTextSize(4);\n  tft.print(name);\n}\n\nint keyUnderFinger() {\n  if (!finger.touched()) return -1;\n  TS_Point p = finger.getPoint();\n  int y = map(p.y, 200, 3700, 0, 320);   // from the measured number to a dot\n  if (y < TOP) return -1;\n  return min((y - TOP) / TALL, KEYS - 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.begin();\n  tft.fillScreen(ILI9341_BLACK);\n  finger.begin();\n  finger.setRotation(0);   // the display stands upright\n  for (int key = 0; key < KEYS; key++) drawBar(key, INK[key]);\n}\n\nvoid loop() {\n  int key = keyUnderFinger();\n  if (key != playing) {\n    if (playing >= 0) drawBar(playing, INK[playing]);\n    if (key >= 0) {\n      tone(BUZZER, HERTZ[key]);\n      drawBar(key, ILI9341_WHITE);\n      showName(NAMES[key]);\n      Serial.println(NAMES[key]);\n    } else {\n      noTone(BUZZER);\n    }\n    playing = key;\n  }\n  delay(10);\n}\n"
-  },
-  "questions": [
-    {
-      "ask": {
-        "tr": "Bir ekran ve bir dokunma çipi aynı kabloları nasıl paylaşır?",
-        "en": "How can a display and a touch chip share the same wires?"
-      },
-      "answer": {
-        "tr": "Her birinin ayrı CS pini vardır. CS pini 1 olan çip hattı dinlemez. Kitaplıklar konuşacakları çipin CS pinini 0 yapar, bitince yeniden 1 yapar.",
-        "en": "Each has its own CS pin. A chip whose CS is 1 does not listen. The libraries set CS of the chip they talk to to 0, and back to 1 when they are done."
-      }
-    },
-    {
-      "ask": {
-        "tr": "Çubuk neden yalnız key != playing iken çiziliyor?",
-        "en": "Why is a bar drawn only when key != playing?"
-      },
-      "answer": {
-        "tr": "Yoksa parmağın dururken aynı çubuk saniyede onlarca kez yeniden çizilir; ekran titrer, ses kekeler.",
-        "en": "Otherwise the same bar would be drawn dozens of times a second while your finger rests: the picture would flicker and the sound would stutter."
-      }
-    },
-    {
-      "ask": {
-        "tr": "Kendi kendine şarkı çalması için ne yaparsın?",
-        "en": "How would you make it play a song by itself?"
-      },
-      "answer": {
-        "tr": "Çalınacak çubukların sırasını bir diziye yaz. Döngüde her biri için drawBar ve tone çağır, delay ile bekle, noTone ile sustur.",
-        "en": "Write the order of the bars into an array. In a loop call drawBar and tone for each one, wait with delay and stop it with noTone."
-      }
-    }
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "h30"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "h31"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "h32"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "bb",
+     "h33"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "h34"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "h35"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "bb",
+     "h36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "h38"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "TX2"
+    ],
+    "to": [
+     "bb",
+     "h41"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "g37"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f33"
+    ],
+    "to": [
+     "bb",
+     "f39"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "g36"
+    ],
+    "to": [
+     "bb",
+     "g40"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "bb",
+     "g48"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "g55"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   }
   ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı breadboard'a tak",
+    "en": "Plug the display in"
+   },
+   "text": {
+    "tr": "Ekranın 14 pini üst sıradaki deliklere girer. VCC, VIN'den 5 V alır; modülün kendi regülatörü bunu 3,3 V'a düşürür. LED pini arka ışıktır ve 3V3'e bağlanır, bağlamazsan ekran karanlık kalır.",
+    "en": "The 14 pins of the display go into the upper row. VCC gets 5 V from VIN; a regulator on the module turns it into 3.3 V. LED is the light behind the picture and goes to 3V3. Without it the display stays dark."
+   },
+   "pins": [
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "GND"
+    ],
+    [
+     "screen",
+     "LED"
+    ],
+    [
+     "esp",
+     "VIN"
+    ],
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Resmin yolu",
+    "en": "The way of the picture"
+   },
+   "text": {
+    "tr": "Resim SPI ile gider: SCK D18'e, MOSI D23'e, MISO D19'a. CS (D5) ekrana \"sana söylüyorum\" der, DC (D2) gelenin komut mu resim mi olduğunu belirtir, RESET (D4) ekranı baştan başlatır.",
+    "en": "The picture travels over SPI: SCK to D18, MOSI to D23 and MISO to D19. CS (D5) tells the display that it is meant, DC (D2) says whether a command or a picture is coming, and RESET (D4) starts the display afresh."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "MISO"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RESET"
+    ],
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "esp",
+     "D23"
+    ],
+    [
+     "esp",
+     "D19"
+    ],
+    [
+     "esp",
+     "D5"
+    ],
+    [
+     "esp",
+     "D2"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dokunmanın yolu",
+    "en": "The way of the touch"
+   },
+   "text": {
+    "tr": "Dokunmayı ayrı bir çip ölçer. Aynı üç hattı paylaşır, bu yüzden breadboard'da üç kısa kablo yeter: T_CLK SCK'ye, T_DIN MOSI'ye, T_DO MISO'ya. İki pin yalnız onundur: T_CS (D15) ve parmak değince 0 olan T_IRQ (TX2).",
+    "en": "A chip of its own measures the touch. It shares the same three lines, so three short wires on the breadboard are enough: T_CLK to SCK, T_DIN to MOSI and T_DO to MISO. Two pins are its own: T_CS (D15), and T_IRQ (TX2), which goes to 0 when a finger touches."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_CLK"
+    ],
+    [
+     "screen",
+     "T_CS"
+    ],
+    [
+     "screen",
+     "T_DIN"
+    ],
+    [
+     "screen",
+     "T_DO"
+    ],
+    [
+     "screen",
+     "T_IRQ"
+    ],
+    [
+     "esp",
+     "D15"
+    ],
+    [
+     "esp",
+     "TX2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ses",
+    "en": "The sound"
+   },
+   "text": {
+    "tr": "Pasif buzzer 220 Ω dirençle D22'ye bağlanır. tone(pin, 440) pini saniyede 440 kez açıp kapatır, bu ses La notasıdır.",
+    "en": "The passive buzzer goes to D22 through 220 Ω. tone(pin, 440) switches the pin on and off 440 times a second, and that sound is the note A."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "esp",
+     "D22"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıdan noktaya",
+    "en": "From a number to a dot"
+   },
+   "text": {
+    "tr": "Dokunma çipi nokta değil, 200 ile 3700 arasında bir sayı verir. map() bunu 0 ile 320 arasına çevirir. Çalıştır ve çubuklara bas. Gerçek ekranında yer kayarsa p.y sayısını seri ekrana yazdır, en üstteki ve en alttaki sayıyı map() içine koy.",
+    "en": "The touch chip gives no dots but a number from about 200 to 3700. map() turns it into 0 to 320. Run it and press the bars. If the place is off on your real display, print p.y to the serial monitor and put the numbers of the top and the bottom edge into map()."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_CS"
+    ],
+    [
+     "screen",
+     "T_IRQ"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 tft(5, 2, 4);        // CS, DC, RESET\nXPT2046_Touchscreen finger(15, 17);   // T_CS, T_IRQ\nconst int BUZZER = 22;\n\nconst int KEYS = 8;\nconst char* NAMES[KEYS] = {\"Do\", \"Si\", \"La\", \"Sol\", \"Fa\", \"Mi\", \"Re\", \"Do\"};\nconst int HERTZ[KEYS] = {523, 494, 440, 392, 349, 330, 294, 262};\nconst uint16_t INK[KEYS] = {0xF81F, 0x781F, 0x001F, 0x05FF, 0x07E0, 0xFFE0, 0xFC00, 0xF800};\n\nconst int TOP = 48;    // ilk çubuğun yeri\nconst int TALL = 34;   // bir çubuğun yüksekliği\nint playing = -1;      // -1: hiçbiri\n\nvoid drawBar(int key, uint16_t ink) {\n  int wide = 130 + key * 14;   // alttakiler daha uzun, sesleri daha kalın\n  tft.fillRoundRect((240 - wide) / 2, TOP + key * TALL, wide, TALL - 6, 8, ink);\n}\n\nvoid showName(const char* name) {\n  tft.fillRect(0, 0, 240, TOP - 6, ILI9341_BLACK);\n  tft.setCursor(90, 8);\n  tft.setTextSize(4);\n  tft.print(name);\n}\n\nint keyUnderFinger() {\n  if (!finger.touched()) return -1;\n  TS_Point p = finger.getPoint();\n  int y = map(p.y, 200, 3700, 0, 320);   // ölçülen sayıdan ekran noktasına\n  if (y < TOP) return -1;\n  return min((y - TOP) / TALL, KEYS - 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.begin();\n  tft.fillScreen(ILI9341_BLACK);\n  finger.begin();\n  finger.setRotation(0);   // ekran dik duruyor\n  for (int key = 0; key < KEYS; key++) drawBar(key, INK[key]);\n}\n\nvoid loop() {\n  int key = keyUnderFinger();\n  if (key != playing) {\n    if (playing >= 0) drawBar(playing, INK[playing]);\n    if (key >= 0) {\n      tone(BUZZER, HERTZ[key]);\n      drawBar(key, ILI9341_WHITE);\n      showName(NAMES[key]);\n      Serial.println(NAMES[key]);\n    } else {\n      noTone(BUZZER);\n    }\n    playing = key;\n  }\n  delay(10);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 tft(5, 2, 4);        // CS, DC, RESET\nXPT2046_Touchscreen finger(15, 17);   // T_CS, T_IRQ\nconst int BUZZER = 22;\n\nconst int KEYS = 8;\nconst char* NAMES[KEYS] = {\"C\", \"B\", \"A\", \"G\", \"F\", \"E\", \"D\", \"C\"};\nconst int HERTZ[KEYS] = {523, 494, 440, 392, 349, 330, 294, 262};\nconst uint16_t INK[KEYS] = {0xF81F, 0x781F, 0x001F, 0x05FF, 0x07E0, 0xFFE0, 0xFC00, 0xF800};\n\nconst int TOP = 48;    // where the first bar begins\nconst int TALL = 34;   // height of one bar\nint playing = -1;      // -1: none\n\nvoid drawBar(int key, uint16_t ink) {\n  int wide = 130 + key * 14;   // the lower ones are longer and sound deeper\n  tft.fillRoundRect((240 - wide) / 2, TOP + key * TALL, wide, TALL - 6, 8, ink);\n}\n\nvoid showName(const char* name) {\n  tft.fillRect(0, 0, 240, TOP - 6, ILI9341_BLACK);\n  tft.setCursor(90, 8);\n  tft.setTextSize(4);\n  tft.print(name);\n}\n\nint keyUnderFinger() {\n  if (!finger.touched()) return -1;\n  TS_Point p = finger.getPoint();\n  int y = map(p.y, 200, 3700, 0, 320);   // from the measured number to a dot\n  if (y < TOP) return -1;\n  return min((y - TOP) / TALL, KEYS - 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.begin();\n  tft.fillScreen(ILI9341_BLACK);\n  finger.begin();\n  finger.setRotation(0);   // the display stands upright\n  for (int key = 0; key < KEYS; key++) drawBar(key, INK[key]);\n}\n\nvoid loop() {\n  int key = keyUnderFinger();\n  if (key != playing) {\n    if (playing >= 0) drawBar(playing, INK[playing]);\n    if (key >= 0) {\n      tone(BUZZER, HERTZ[key]);\n      drawBar(key, ILI9341_WHITE);\n      showName(NAMES[key]);\n      Serial.println(NAMES[key]);\n    } else {\n      noTone(BUZZER);\n    }\n    playing = key;\n  }\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir ekran ve bir dokunma çipi aynı kabloları nasıl paylaşır?",
+    "en": "How can a display and a touch chip share the same wires?"
+   },
+   "answer": {
+    "tr": "Her birinin ayrı CS pini vardır. CS pini 1 olan çip hattı dinlemez. Kütüphaneler konuşacakları çipin CS pinini 0 yapar, bitince yeniden 1 yapar.",
+    "en": "Each has its own CS pin. A chip whose CS is 1 does not listen. The libraries set CS of the chip they talk to to 0, and back to 1 when they are done."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Çubuk neden yalnız key != playing iken çiziliyor?",
+    "en": "Why is a bar drawn only when key != playing?"
+   },
+   "answer": {
+    "tr": "Yoksa parmağın dururken aynı çubuk saniyede onlarca kez yeniden çizilir; ekran titrer, ses kekeler.",
+    "en": "Otherwise the same bar would be drawn dozens of times a second while your finger rests: the picture would flicker and the sound would stutter."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Kendi kendine şarkı çalması için ne yaparsın?",
+    "en": "How would you make it play a song by itself?"
+   },
+   "answer": {
+    "tr": "Çalınacak çubukların sırasını bir diziye yaz. Döngüde her biri için drawBar ve tone çağır, delay ile bekle, noTone ile sustur.",
+    "en": "Write the order of the bars into an array. In a loop call drawBar and tone for each one, wait with delay and stop it with noTone."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "changed": [
+    "screen"
+   ],
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.5,
+      0.406
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "A\n",
+   "changed": [
+    "screen"
+   ],
+   "sounds": {
+    "buzzer": [
+     435,
+     445
+    ]
+   }
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.3,
+   "unsaid": "\n",
+   "changed": [
+    "screen"
+   ],
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.5,
+      0.938
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "C\n",
+   "changed": [
+    "screen"
+   ],
+   "sounds": {
+    "buzzer": [
+     259,
+     265
+    ]
+   }
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.5,
+      0.194
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "C\n",
+   "changed": [
+    "screen"
+   ],
+   "sounds": {
+    "buzzer": [
+     518,
+     528
+    ]
+   }
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.5,
+      0.05
+     ]
+    }
+   },
+   "run": 0.3,
+   "unsaid": "\n",
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
 }

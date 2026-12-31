@@ -1,0 +1,468 @@
+{
+ "id": "maze-in-the-dark",
+ "order": 472,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Karanlıkta labirent",
+  "en": "A maze in the dark"
+ },
+ "summary": {
+  "tr": "Joystick ile çıkışı ara; fenerin yalnız iki kare ötesini aydınlatır.",
+  "en": "Find the way out with a joystick; your lamp lights up only two squares around you."
+ },
+ "project": {
+  "format": 1,
+  "name": "A maze in the dark",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     57.55,
+     -46
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "stick",
+     "VRx"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "stick",
+     "VRy"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Joystick",
+    "en": "The joystick"
+   },
+   "text": {
+    "tr": "Üstünde 5V yazan ucunu 3,3V raya bağla: Pico'nun pinleri 3,3 volttan fazlasına dayanmaz. VRx GP26'ya, VRy GP27'ye gider.",
+    "en": "Connect the pin marked 5V to the 3.3V rail: the pins of a Pico cannot take more than 3.3 volts. VRx goes to GP26 and VRy to GP27."
+   },
+   "pins": [
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ],
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "pico",
+     "GP27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. ssd1306.py dosyasını karta yükle.",
+    "en": "SDA goes to GP4 and SCL to GP5. Load the file ssd1306.py onto the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harita yazıdır",
+    "en": "The map is text"
+   },
+   "text": {
+    "tr": "Labirent sekiz satır yazıdır: # duvar, boşluk yol, E çıkış. Adım atmadan önce program gidilecek yerdeki harfe bakar; # ise yerinde kalırsın.",
+    "en": "The maze is eight lines of text: # is a wall, a space is a path and E the exit. Before each step the program looks at the letter you want to go to, and if it is a # you stay where you are."
+   },
+   "pins": [
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi labirentin",
+    "en": "A maze of your own"
+   },
+   "text": {
+    "tr": "Harfleri değiştir ve kendi labirentini çiz. Kenarda hep # kalsın, yoksa haritanın dışına çıkarsın.",
+    "en": "Change the letters and draw your own maze. Keep # all around the edge, or you walk off the map."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nMAP = [\n    \"################\",\n    \"#   #   #     ##\",\n    \"# # # # # ### ##\",\n    \"# #   # # #   ##\",\n    \"# ##### # # ####\",\n    \"# #       #    #\",\n    \"#   #####  ###E#\",\n    \"################\",\n]\nLAMP = 2  # fener kaç kare öteyi aydınlatır\n\nacross = ADC(26)\nalong = ADC(27)\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\n\n\ndef push(axis):\n    value = axis.read_u16() - 32768\n    if abs(value) < 16000:\n        return 0\n    return 1 if value > 0 else -1\n\n\ndef draw():\n    oled.fill(0)\n    for row in range(y - LAMP, y + LAMP + 1):\n        for column in range(x - LAMP, x + LAMP + 1):\n            if 0 <= row < 8 and 0 <= column < 16 and MAP[row][column] == \"#\":\n                oled.fill_rect(column * 8, row * 8, 8, 8, 1)\n    oled.fill_rect(x * 8 + 2, y * 8 + 2, 4, 4, 1)  # sen\n    oled.show()\n\n\nwhile True:\n    x = y = 1\n    steps = 0\n    while MAP[y][x] != \"E\":\n        draw()\n        dx = push(across)\n        dy = 0 if dx else -push(along)  # çapraz gidilmez; yukarı, satırı azaltır\n        if (dx or dy) and MAP[y + dy][x + dx] != \"#\":\n            x += dx\n            y += dy\n            steps += 1\n        sleep_ms(150)\n\n    oled.fill(0)\n    oled.text(\"Cikisi buldun!\", 8, 20)\n    oled.text(\"Adim: \" + str(steps), 8, 36)\n    oled.show()\n    print(\"Çıktın, adım:\", steps)\n    sleep_ms(4000)\n",
+  "en": "from machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nMAP = [\n    \"################\",\n    \"#   #   #     ##\",\n    \"# # # # # ### ##\",\n    \"# #   # # #   ##\",\n    \"# ##### # # ####\",\n    \"# #       #    #\",\n    \"#   #####  ###E#\",\n    \"################\",\n]\nLAMP = 2  # how many squares your lamp reaches\n\nacross = ADC(26)\nalong = ADC(27)\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\n\n\ndef push(axis):\n    value = axis.read_u16() - 32768\n    if abs(value) < 16000:\n        return 0\n    return 1 if value > 0 else -1\n\n\ndef draw():\n    oled.fill(0)\n    for row in range(y - LAMP, y + LAMP + 1):\n        for column in range(x - LAMP, x + LAMP + 1):\n            if 0 <= row < 8 and 0 <= column < 16 and MAP[row][column] == \"#\":\n                oled.fill_rect(column * 8, row * 8, 8, 8, 1)\n    oled.fill_rect(x * 8 + 2, y * 8 + 2, 4, 4, 1)  # you\n    oled.show()\n\n\nwhile True:\n    x = y = 1\n    steps = 0\n    while MAP[y][x] != \"E\":\n        draw()\n        dx = push(across)\n        dy = 0 if dx else -push(along)  # no diagonal steps; up means a smaller row\n        if (dx or dy) and MAP[y + dy][x + dx] != \"#\":\n            x += dx\n            y += dy\n            steps += 1\n        sleep_ms(150)\n\n    oled.fill(0)\n    oled.text(\"You are out!\", 8, 20)\n    oled.text(\"Steps: \" + str(steps), 8, 36)\n    oled.show()\n    print(\"Out, steps:\", steps)\n    sleep_ms(4000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çıkışa en az kaç adımda varılır?",
+    "en": "What is the smallest number of steps to the exit?"
+   },
+   "answer": {
+    "tr": "32. Baştaki iki yol alttaki uzun koridorda buluşur: oraya sağdan dolanmak 14, aşağıdan gitmek 12 adımdır. Kalan 20 adım ikisinde de aynıdır.",
+    "en": "32. The two ways at the start meet in the long corridor at the bottom: 14 steps if you turn right, 12 if you go down. The last 20 steps are the same for both."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "drawn": {
+    "oled": [
+     7,
+     7.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "drawn": {
+    "oled": [
+     7,
+     7.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 1.3,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 100
+     }
+    }
+   },
+   "run": 0.6,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100,
+      "along": 0
+     }
+    }
+   },
+   "run": 1.6,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 100
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100,
+      "along": 0
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": -100,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100,
+      "along": 0
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "Out"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Out, steps: 32"
+  }
+ ]
+}

@@ -373,5 +373,274 @@
     "en": "The milliseconds since the program started. Read it once at the start and once at the end; the difference is the time in between."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "led": false,
+    "digits.0a": false,
+    "digits.0b": false,
+    "digits.0c": false,
+    "digits.0d": false,
+    "digits.0e": false,
+    "digits.0f": false,
+    "digits.0g": false,
+    "digits.1a": false,
+    "digits.1b": false,
+    "digits.1c": false,
+    "digits.1d": false,
+    "digits.1e": false,
+    "digits.1f": false,
+    "digits.1g": false,
+    "digits.2a": false,
+    "digits.2b": false,
+    "digits.2c": false,
+    "digits.2d": false,
+    "digits.2e": false,
+    "digits.2f": false,
+    "digits.2g": false,
+    "digits.3a": true,
+    "digits.3b": true,
+    "digits.3c": true,
+    "digits.3d": true,
+    "digits.3e": true,
+    "digits.3f": true,
+    "digits.3g": false
+   }
+  },
+  {
+   "hold": {
+    "btn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "btn": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": false,
+    "digits.0a": false,
+    "digits.0b": false,
+    "digits.0c": false,
+    "digits.0d": false,
+    "digits.0e": false,
+    "digits.0f": false,
+    "digits.0g": false,
+    "digits.1a": false,
+    "digits.1b": false,
+    "digits.1c": false,
+    "digits.1d": false,
+    "digits.1e": false,
+    "digits.1f": false,
+    "digits.1g": false,
+    "digits.2a": false,
+    "digits.2b": false,
+    "digits.2c": false,
+    "digits.2d": false,
+    "digits.2e": false,
+    "digits.2f": false,
+    "digits.2g": false,
+    "digits.3a": false,
+    "digits.3b": false,
+    "digits.3c": false,
+    "digits.3d": false,
+    "digits.3e": false,
+    "digits.3f": false,
+    "digits.3g": false
+   }
+  },
+  {
+   "hold": {
+    "btn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false,
+    "digits.0a": true,
+    "digits.0b": true,
+    "digits.0c": true,
+    "digits.0d": true,
+    "digits.0e": false,
+    "digits.0f": true,
+    "digits.0g": true,
+    "digits.1a": true,
+    "digits.1b": true,
+    "digits.1c": true,
+    "digits.1d": true,
+    "digits.1e": false,
+    "digits.1f": true,
+    "digits.1g": true,
+    "digits.2a": true,
+    "digits.2b": true,
+    "digits.2c": true,
+    "digits.2d": true,
+    "digits.2e": false,
+    "digits.2f": true,
+    "digits.2g": true,
+    "digits.3a": true,
+    "digits.3b": true,
+    "digits.3c": true,
+    "digits.3d": true,
+    "digits.3e": false,
+    "digits.3f": true,
+    "digits.3g": true
+   }
+  },
+  {
+   "hold": {
+    "btn": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": false,
+    "digits.0a": true,
+    "digits.0b": true,
+    "digits.0c": true,
+    "digits.0d": true,
+    "digits.0e": false,
+    "digits.0f": true,
+    "digits.0g": true,
+    "digits.1a": true,
+    "digits.1b": true,
+    "digits.1c": true,
+    "digits.1d": true,
+    "digits.1e": false,
+    "digits.1f": true,
+    "digits.1g": true,
+    "digits.2a": true,
+    "digits.2b": true,
+    "digits.2c": true,
+    "digits.2d": true,
+    "digits.2e": false,
+    "digits.2f": true,
+    "digits.2g": true,
+    "digits.3a": true,
+    "digits.3b": true,
+    "digits.3c": true,
+    "digits.3d": true,
+    "digits.3e": false,
+    "digits.3f": true,
+    "digits.3g": true
+   }
+  },
+  {
+   "hold": {
+    "btn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "btn": {}
+   },
+   "run": 1.4,
+   "lit": {
+    "led": false,
+    "digits.0a": false,
+    "digits.0b": false,
+    "digits.0c": false,
+    "digits.0d": false,
+    "digits.0e": false,
+    "digits.0f": false,
+    "digits.0g": false,
+    "digits.1a": false,
+    "digits.1b": false,
+    "digits.1c": false,
+    "digits.1d": false,
+    "digits.1e": false,
+    "digits.1f": false,
+    "digits.1g": false,
+    "digits.2a": false,
+    "digits.2b": false,
+    "digits.2c": false,
+    "digits.2d": false,
+    "digits.2e": false,
+    "digits.2f": false,
+    "digits.2g": false,
+    "digits.3a": false,
+    "digits.3b": false,
+    "digits.3c": false,
+    "digits.3d": false,
+    "digits.3e": false,
+    "digits.3f": false,
+    "digits.3g": false
+   }
+  },
+  {
+   "run": 3.02,
+   "lit": {
+    "led": true,
+    "digits.0a": false,
+    "digits.0b": false,
+    "digits.0c": false,
+    "digits.0d": false,
+    "digits.0e": false,
+    "digits.0f": false,
+    "digits.0g": false,
+    "digits.1a": false,
+    "digits.1b": false,
+    "digits.1c": false,
+    "digits.1d": false,
+    "digits.1e": false,
+    "digits.1f": false,
+    "digits.1g": false,
+    "digits.2a": false,
+    "digits.2b": false,
+    "digits.2c": false,
+    "digits.2d": false,
+    "digits.2e": false,
+    "digits.2f": false,
+    "digits.2g": false,
+    "digits.3a": false,
+    "digits.3b": false,
+    "digits.3c": false,
+    "digits.3d": false,
+    "digits.3e": false,
+    "digits.3f": false,
+    "digits.3g": false
+   }
+  },
+  {
+   "hold": {
+    "btn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false,
+    "digits.0a": false,
+    "digits.0b": false,
+    "digits.0c": false,
+    "digits.0d": false,
+    "digits.0e": false,
+    "digits.0f": false,
+    "digits.0g": false,
+    "digits.1a": true,
+    "digits.1b": false,
+    "digits.1c": true,
+    "digits.1d": true,
+    "digits.1e": false,
+    "digits.1f": true,
+    "digits.1g": true
+   }
+  }
  ]
 }

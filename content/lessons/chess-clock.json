@@ -1,0 +1,340 @@
+{
+ "id": "chess-clock",
+ "order": 316,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Satranç saati",
+  "en": "A chess clock"
+ },
+ "summary": {
+  "tr": "Hamleni yapınca düğmene bas: senin süren durur, rakibininki işler.",
+  "en": "Press your button after each move: your time stops and the time of the other player runs."
+ },
+ "project": {
+  "format": 1,
+  "name": "A chess clock",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/huzzah32-feather",
+    "at": [
+     2.04,
+     14.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wing",
+    "item": "adafruit/featherwing-oled-128x64",
+    "at": [
+     73.66,
+     14.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "j44"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı karta bağla",
+    "en": "Connect the display to the board"
+   },
+   "text": {
+    "tr": "OLED kanadı gerçekte Feather'ın tam üstüne takılır; burada telleri görülsün diye yan yana duruyor. SDA ile SCL resmi taşır.",
+    "en": "In real life the OLED wing plugs right on top of the Feather; here they sit side by side so that you can see the wires. SDA and SCL carry the picture."
+   },
+   "pins": [
+    [
+     "wing",
+     "SDA"
+    ],
+    [
+     "wing",
+     "SCL"
+    ],
+    [
+     "wing",
+     "3V"
+    ],
+    [
+     "wing",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeler kanadın üstünde",
+    "en": "The buttons are on the wing"
+   },
+   "text": {
+    "tr": "A düğmesi D9 yerindedir ve bu kartta 15. pine, C düğmesi D5 yerindedir ve 14. pine denk gelir. Düğme pini GND'ye indirir, bu yüzden INPUT_PULLUP gerekir.",
+    "en": "Button A sits at the place D9, which is pin 15 on this board, and C at D5, which is pin 14. A button pulls its pin to GND, so the pins need INPUT_PULLUP."
+   },
+   "pins": [
+    [
+     "wing",
+     "D9"
+    ],
+    [
+     "wing",
+     "D5"
+    ],
+    [
+     "feather",
+     "GPIO15"
+    ],
+    [
+     "feather",
+     "GPIO14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız geçen süreyi çıkar",
+    "en": "Take away the time that passed"
+   },
+   "text": {
+    "tr": "Program her turda son bakışından beri kaç milisaniye geçtiğini bulur ve oynayanın süresinden çıkarır. Resim çizmek uzun sürse de saat şaşmaz.",
+    "en": "On each round the program finds how many milliseconds have passed since its last look and takes them from the player to move. The clock stays right even if drawing takes long."
+   },
+   "pins": [
+    [
+     "feather",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renkleri ters çevir",
+    "en": "Turn the colours round"
+   },
+   "text": {
+    "tr": "Sırası gelenin yarısı beyaz zemin üstüne siyah yazar. Masanın öbür ucundan bile kimin oynadığı görülür.",
+    "en": "The half of the player to move shows black on white. You can see whose turn it is even from across the table."
+   },
+   "pins": [
+    [
+     "wing",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SH110X.h>\n\nAdafruit_SH1107 screen(64, 128, &Wire);\nconst int KEYS[2] = {15, 14};         // A solun, C sağın\nconst long TIME = 15000;              // denerken 15 saniye; gerçek oyun için 300000 yaz\n\nlong left[2] = {TIME, TIME};\nint turn = -1;                        // kimin süresi işliyor; -1: hiç kimse\nunsigned long before = 0;\nconst char* NAMES[2] = {\"Sol\", \"Sağ\"};\n\nvoid drawSide(int side) {\n  int x = side * 64;\n  bool active = side == turn;\n  screen.fillRect(x, 0, 64, 64, active ? SH110X_WHITE : SH110X_BLACK);  // sırası gelen beyaz\n  screen.setTextColor(active ? SH110X_BLACK : SH110X_WHITE);\n  long seconds = (left[side] + 999) / 1000;\n  char text[6];\n  snprintf(text, sizeof(text), \"%ld:%02ld\", seconds / 60, seconds % 60);\n  screen.setCursor(x + 8, 24);\n  screen.print(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int key : KEYS) pinMode(key, INPUT_PULLUP);\n  screen.begin(0x3C, true);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (turn >= 0 && left[turn] > 0) {\n    left[turn] = max(0L, left[turn] - (long)(now - before));\n    if (left[turn] == 0) Serial.printf(\"%s oyuncunun süresi bitti\\n\", NAMES[turn]);\n  }\n  before = now;\n\n  bool over = left[0] == 0 || left[1] == 0;\n  for (int side = 0; side < 2; side++) {\n    if (!over && side != 1 - turn && digitalRead(KEYS[side]) == LOW) {\n      turn = 1 - side;                // basan durur, öteki başlar\n      Serial.printf(\"%s oynuyor\\n\", NAMES[turn]);\n    }\n  }\n  screen.clearDisplay();\n  drawSide(0);\n  drawSide(1);\n  screen.display();\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SH110X.h>\n\nAdafruit_SH1107 screen(64, 128, &Wire);\nconst int KEYS[2] = {15, 14};         // A for the left player, C for the right one\nconst long TIME = 15000;              // 15 seconds while testing; write 300000 for a real game\n\nlong left[2] = {TIME, TIME};\nint turn = -1;                        // whose time runs; -1: nobody\nunsigned long before = 0;\nconst char* NAMES[2] = {\"Left\", \"Right\"};\n\nvoid drawSide(int side) {\n  int x = side * 64;\n  bool active = side == turn;\n  screen.fillRect(x, 0, 64, 64, active ? SH110X_WHITE : SH110X_BLACK);  // the one to move is white\n  screen.setTextColor(active ? SH110X_BLACK : SH110X_WHITE);\n  long seconds = (left[side] + 999) / 1000;\n  char text[6];\n  snprintf(text, sizeof(text), \"%ld:%02ld\", seconds / 60, seconds % 60);\n  screen.setCursor(x + 8, 24);\n  screen.print(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int key : KEYS) pinMode(key, INPUT_PULLUP);\n  screen.begin(0x3C, true);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (turn >= 0 && left[turn] > 0) {\n    left[turn] = max(0L, left[turn] - (long)(now - before));\n    if (left[turn] == 0) Serial.printf(\"%s player is out of time\\n\", NAMES[turn]);\n  }\n  before = now;\n\n  bool over = left[0] == 0 || left[1] == 0;\n  for (int side = 0; side < 2; side++) {\n    if (!over && side != 1 - turn && digitalRead(KEYS[side]) == LOW) {\n      turn = 1 - side;                // who presses stops, the other one starts\n      Serial.printf(\"%s to move\\n\", NAMES[turn]);\n    }\n  }\n  screen.clearDisplay();\n  drawSide(0);\n  drawSide(1);\n  screen.display();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Her hamleden sonra oyuncuya 5 saniye eklemek istersen nereye ne yazarsın?",
+    "en": "Where do you add 5 seconds for a player after each move?"
+   },
+   "answer": {
+    "tr": "Düğmeye basılan yere left[side] += 5000; yazarsın. side basan oyuncudur, süresi hamlesinden sonra uzar.",
+    "en": "Write left[side] += 5000; where the button is handled. side is the player who pressed, so the time grows after the move."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "drawn": {
+    "wing": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wing": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Right to move",
+   "drawn": {
+    "wing": [
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wing": {}
+   },
+   "run": 4
+  },
+  {
+   "hold": {
+    "wing": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Left to move",
+   "changed": [
+    "wing"
+   ]
+  },
+  {
+   "hold": {
+    "wing": {}
+   },
+   "run": 2
+  },
+  {
+   "hold": {
+    "wing": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Right to move"
+  },
+  {
+   "hold": {
+    "wing": {}
+   },
+   "run": 9.8,
+   "unsaid": "out of time"
+  },
+  {
+   "run": 1.2,
+   "said": "Right player is out of time"
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "id": "pet-feeder",
+ "order": 374,
+ "minutes": 55,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kediye mama saati",
+  "en": "Dinner time for the cat"
+ },
+ "summary": {
+  "tr": "Saat 08.00 ve 18.00'de bir vida döner ve mama kabına bir öğün düşer, her öğün yalnız bir kez.",
+  "en": "At 8:00 and 18:00 a screw turns and one meal falls into the bowl, once for every meal."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dinner time for the cat",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/uln2003-stepper-driver",
+    "at": [
+     24,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/stepper-28byj-48",
+    "at": [
+     6,
+     -140
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     122,
+     -84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "clock",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     108,
+     66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "drv",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "drv",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "drv",
+     "IN3"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "drv",
+     "IN4"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "drv",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "drv",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "motor",
+     "B"
+    ],
+    "to": [
+     "drv",
+     "B"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "motor",
+     "C"
+    ],
+    "to": [
+     "drv",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "motor",
+     "D"
+    ],
+    "to": [
+     "drv",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saati hiç durmayan modül",
+    "en": "A clock that never stops"
+   },
+   "text": {
+    "tr": "DS3231'in kendi küçük pili vardır; elektrik kesilse de saati bilir. CR2032 şarj edilmez: takmadan önce modüldeki 200 Ω'luk küçük direncin sökülmüş olduğuna bak. SDA A4'e, SCL A5'e bağlanır.",
+    "en": "The DS3231 has a small battery of its own and knows the time even after a power cut. A CR2032 must not be charged: check that the small 200 Ω resistor on the module has been removed before you put one in. SDA goes to A4 and SCL to A5."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mamayı iten vida",
+    "en": "A screw that pushes the food"
+   },
+   "text": {
+    "tr": "Bir boru, içinde de motorun çevirdiği bir burgu düşün: her tur aynı miktarda mama çıkarır. Dişli motor yavaş ama güçlüdür. Yarım turda kaç gram çıktığını tart ve MEAL sayısını kedine göre seç.",
+    "en": "Think of a pipe with a big screw inside that the motor turns: every turn brings out the same amount of food. The geared motor is slow but strong. Weigh what half a turn gives and choose MEAL to suit your cat."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun gücü",
+    "en": "Power for the motor"
+   },
+   "text": {
+    "tr": "Motor 240 mA'e yakın akım çeker ve dört AA pilden beslenir. Pilin eksisi Uno'nun GND'siyle birleşir ki sürücü sinyalleri anlasın. Öğünler arasında program bobinleri bırakır, pil aylarca yeter.",
+    "en": "The motor draws about 240 mA and lives on four AA batteries. Their minus joins GND of the Uno so that the driver understands the signals. Between the meals the program lets go of the coils, so the batteries last for months."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce biraz geri",
+    "en": "A little back first"
+   },
+   "text": {
+    "tr": "Mama taneleri vidaya sıkışabilir. Program önce sekizde bir tur geri döner, sıkışanı gevşetir, sonra ileri gider.",
+    "en": "Pieces of food can get stuck in the screw. The program first turns back by an eighth of a turn, which loosens them, and then goes forward."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati kur ve dene",
+    "en": "Set the clock and try it"
+   },
+   "text": {
+    "tr": "Seri ekrana 07:59:57 yaz. Üç saniye sonra öğün gelir. fedAt o saatte mama verildiğini aklında tutar, yoksa saat 08.00 olduğu sürece motor durmazdı.",
+    "en": "Type 07:59:57 into the serial monitor. Three seconds later the meal comes. fedAt remembers that this hour has had its meal, or the motor would go on for as long as the clock says 8:00."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Stepper.h>\n#include <Wire.h>\n#include <RTClib.h>\n\nconst int TURN = 2048;                 // bir turda adım\nconst int MEAL = TURN / 2;\nconst int LOOSEN = TURN / 8;\nconst int COILS[] = {11, 9, 10, 8};    // IN1, IN3, IN2, IN4\n\nStepper screw(TURN, COILS[0], COILS[1], COILS[2], COILS[3]);\nRTC_DS3231 rtc;\nint fedAt = -1;                        // son öğünün saati\n\nvoid feed() {\n  screw.step(-LOOSEN);\n  screw.step(LOOSEN + MEAL);\n  delay(20);                           // son adım bitsin\n  for (int pin : COILS) digitalWrite(pin, LOW);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  screw.setSpeed(12);                  // dakikada tur\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n    delay(10);\n    while (Serial.read() >= 0) {}\n  }\n\n  DateTime now = rtc.now();\n  bool mealTime = now.minute() == 0 && (now.hour() == 8 || now.hour() == 18);\n  if (!mealTime) {\n    fedAt = -1;\n  } else if (fedAt != now.hour()) {\n    fedAt = now.hour();\n    Serial.println(\"Afiyet olsun\");\n    feed();\n  }\n  delay(100);\n}\n",
+  "en": "#include <Stepper.h>\n#include <Wire.h>\n#include <RTClib.h>\n\nconst int TURN = 2048;                 // steps in one turn\nconst int MEAL = TURN / 2;\nconst int LOOSEN = TURN / 8;\nconst int COILS[] = {11, 9, 10, 8};    // IN1, IN3, IN2, IN4\n\nStepper screw(TURN, COILS[0], COILS[1], COILS[2], COILS[3]);\nRTC_DS3231 rtc;\nint fedAt = -1;                        // the hour of the last meal\n\nvoid feed() {\n  screw.step(-LOOSEN);\n  screw.step(LOOSEN + MEAL);\n  delay(20);                           // let the last step end\n  for (int pin : COILS) digitalWrite(pin, LOW);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  screw.setSpeed(12);                  // turns a minute\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n    delay(10);\n    while (Serial.read() >= 0) {}\n  }\n\n  DateTime now = rtc.now();\n  bool mealTime = now.minute() == 0 && (now.hour() == 8 || now.hour() == 18);\n  if (!mealTime) {\n    fedAt = -1;\n  } else if (fedAt != now.hour()) {\n    fedAt = now.hour();\n    Serial.println(\"Food is ready\");\n    feed();\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik 08.00'de bir an gidip gelirse kedi kaç öğün yer?",
+    "en": "How many meals does the cat get if the power fails for a moment at 8:00?"
+   },
+   "answer": {
+    "tr": "İki öğün: fedAt Uno'nun hafızasındadır ve silinir. Son öğünün saatini EEPROM'a yazarsan bu olmaz.",
+    "en": "Two meals: fedAt lives in the memory of the Uno and is lost. If you write the hour of the last meal into the EEPROM, this cannot happen."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3
+  },
+  {
+   "send": "07:59:57\n",
+   "run": 2.5,
+   "unsaid": "Food",
+   "degrees": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 1.2,
+   "said": "Food is ready",
+   "degrees": {
+    "motor": [
+     -46,
+     -20
+    ]
+   }
+  },
+  {
+   "run": 3.6,
+   "degrees": {
+    "motor": [
+     179,
+     181
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "unsaid": "Food",
+   "degrees": {
+    "motor": [
+     179,
+     181
+    ]
+   }
+  },
+  {
+   "send": "12:00:00\n",
+   "run": 1,
+   "unsaid": "Food",
+   "degrees": {
+    "motor": [
+     179,
+     181
+    ]
+   }
+  },
+  {
+   "send": "18:00:00\n",
+   "run": 4.3,
+   "said": "Food is ready",
+   "degrees": {
+    "motor": [
+     359,
+     361
+    ]
+   }
+  }
+ ]
+}

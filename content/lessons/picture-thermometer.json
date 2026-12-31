@@ -1,0 +1,398 @@
+{
+ "id": "picture-thermometer",
+ "order": 301,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çizilmiş termometre",
+  "en": "A drawn thermometer"
+ },
+ "summary": {
+  "tr": "Çizilmiş bir termometrenin sıvısı gerçek sıcaklıkla yükselir, alçalır ve renk değiştirir.",
+  "en": "The liquid of a drawn thermometer rises and falls with the real temperature and changes its colour."
+ },
+ "project": {
+  "format": 1,
+  "name": "A drawn thermometer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     103.685,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "adafruit/st7735-tft-18",
+    "at": [
+     112.855,
+     -70.38
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "joy-it/ky-001",
+    "at": [
+     198,
+     -6.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "SCK"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "MOSI"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "TFT_CS"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "RESET"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "sensor",
+     "S"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "sensor",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "sensor",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+22"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-21"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nano'yu ve ekranı bağla",
+    "en": "Connect the Nano and the display"
+   },
+   "text": {
+    "tr": "Nano breadboard'un ortasındaki yarığın üstüne oturur. Ekranın MOSI pini D11'e, TFT_CS D10'a, RESET D9'a, DC D8'e gider. SCK D13'e gider; D13 öbür sırada olduğu için kablosu kartın kenarından dolaşır.",
+    "en": "The Nano sits across the gap of the breadboard. MOSI of the display goes to D11, TFT_CS to D10, RESET to D9 and DC to D8. SCK goes to D13; that pin is in the other row, so its wire runs around the board."
+   },
+   "pins": [
+    [
+     "nano",
+     "D13"
+    ],
+    [
+     "nano",
+     "D11"
+    ],
+    [
+     "nano",
+     "D10"
+    ],
+    [
+     "nano",
+     "D9"
+    ],
+    [
+     "nano",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü bağla",
+    "en": "Connect the sensor"
+   },
+   "text": {
+    "tr": "KY-001 kartındaki DS18B20 sıcaklığı tek kablodan, sayı olarak gönderir. S pini D2'ye gider.",
+    "en": "The DS18B20 on the KY-001 board sends the temperature as a number over a single wire. Its pin S goes to D2."
+   },
+   "pins": [
+    [
+     "sensor",
+     "S"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir derece iki nokta",
+    "en": "One degree is two dots"
+   },
+   "text": {
+    "tr": "Ölçek -10 ile 40 derece arasıdır: 50 derece, 100 nokta. Bir sıcaklığın yüksekliğini bulmak için dereceyi 2 ile çarpıp 0 çizgisinden yukarı çıkarsın.",
+    "en": "The scale goes from -10 to 40 degrees: 50 degrees, 100 dots. To find the height for a temperature, multiply the degrees by 2 and go up from the line at 0."
+   },
+   "pins": [
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü avucuna al",
+    "en": "Take the sensor in your hand"
+   },
+   "text": {
+    "tr": "Sıvı yavaşça yükselir. 10 derecenin altında mavi, 25'in altında yeşil, 25'ten sonra kırmızıdır.",
+    "en": "The liquid climbs slowly. It is blue below 10 degrees, green below 25 and red from there on."
+   },
+   "pins": [
+    [
+     "sensor",
+     "S"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nAdafruit_ST7735 screen(10, 8, 9);  // CS, DC, RESET\nOneWire wire(2);\nDallasTemperature sensor(&wire);\n\nconst int LEFT = 30, WIDE = 11;    // borunun içi\nconst int TOP = 18, FOOT = 128;    // borunun üst ucu ve haznenin başladığı yer\nint shown = -100;\n\n// Bir sıcaklığın ekrandaki yüksekliği; 0 derece 98. satırdadır\nint lineOf(int degrees) {\n  return 98 - 2 * constrain(degrees, -10, 40);\n}\n\nvoid drawGlass() {\n  screen.fillRoundRect(LEFT - 4, TOP - 8, WIDE + 8, FOOT - TOP + 10, 9, ST77XX_WHITE);\n  screen.fillCircle(LEFT + 5, FOOT + 10, 18, ST77XX_WHITE);\n  screen.setTextSize(1);\n  for (int degrees = -10; degrees <= 40; degrees += 10) {\n    screen.drawFastHLine(LEFT + WIDE + 6, lineOf(degrees), 8, ST77XX_WHITE);\n    screen.setCursor(LEFT + WIDE + 18, lineOf(degrees) - 3);\n    screen.print(degrees);\n  }\n}\n\nvoid drawLiquid(int degrees) {\n  uint16_t color = degrees < 10 ? ST77XX_BLUE : degrees < 25 ? ST77XX_GREEN : ST77XX_RED;\n  int line = lineOf(degrees);\n  screen.fillRect(LEFT, TOP, WIDE, line - TOP, ST77XX_BLACK);  // üstü boş\n  screen.fillRect(LEFT, line, WIDE, FOOT - line, color);       // altı dolu\n  screen.fillCircle(LEFT + 5, FOOT + 10, 14, color);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  screen.initR(INITR_BLACKTAB);\n  screen.fillScreen(ST77XX_BLACK);\n  drawGlass();\n}\n\nvoid loop() {\n  sensor.requestTemperatures();\n  float measured = sensor.getTempCByIndex(0);\n  if (measured == DEVICE_DISCONNECTED_C) return;\n  int degrees = round(measured);\n  if (degrees == shown) return;\n  shown = degrees;\n  drawLiquid(degrees);\n\n  screen.setTextSize(3);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setCursor(74, 128);\n  char text[4];\n  snprintf(text, sizeof(text), \"%-3d\", degrees);\n  screen.print(text);\n  Serial.println(degrees);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nAdafruit_ST7735 screen(10, 8, 9);  // CS, DC, RESET\nOneWire wire(2);\nDallasTemperature sensor(&wire);\n\nconst int LEFT = 30, WIDE = 11;    // the inside of the tube\nconst int TOP = 18, FOOT = 128;    // the top of the tube and where the bulb begins\nint shown = -100;\n\n// The height of a temperature on the display; 0 degrees is at line 98\nint lineOf(int degrees) {\n  return 98 - 2 * constrain(degrees, -10, 40);\n}\n\nvoid drawGlass() {\n  screen.fillRoundRect(LEFT - 4, TOP - 8, WIDE + 8, FOOT - TOP + 10, 9, ST77XX_WHITE);\n  screen.fillCircle(LEFT + 5, FOOT + 10, 18, ST77XX_WHITE);\n  screen.setTextSize(1);\n  for (int degrees = -10; degrees <= 40; degrees += 10) {\n    screen.drawFastHLine(LEFT + WIDE + 6, lineOf(degrees), 8, ST77XX_WHITE);\n    screen.setCursor(LEFT + WIDE + 18, lineOf(degrees) - 3);\n    screen.print(degrees);\n  }\n}\n\nvoid drawLiquid(int degrees) {\n  uint16_t color = degrees < 10 ? ST77XX_BLUE : degrees < 25 ? ST77XX_GREEN : ST77XX_RED;\n  int line = lineOf(degrees);\n  screen.fillRect(LEFT, TOP, WIDE, line - TOP, ST77XX_BLACK);  // empty above\n  screen.fillRect(LEFT, line, WIDE, FOOT - line, color);       // full below\n  screen.fillCircle(LEFT + 5, FOOT + 10, 14, color);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  screen.initR(INITR_BLACKTAB);\n  screen.fillScreen(ST77XX_BLACK);\n  drawGlass();\n}\n\nvoid loop() {\n  sensor.requestTemperatures();\n  float measured = sensor.getTempCByIndex(0);\n  if (measured == DEVICE_DISCONNECTED_C) return;\n  int degrees = round(measured);\n  if (degrees == shown) return;\n  shown = degrees;\n  drawLiquid(degrees);\n\n  screen.setTextSize(3);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setCursor(74, 128);\n  char text[4];\n  snprintf(text, sizeof(text), \"%-3d\", degrees);\n  screen.print(text);\n  Serial.println(degrees);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fırının içini ölçmek istesen ölçeği nasıl değiştirirsin?",
+    "en": "How would you change the scale to measure an oven?"
+   },
+   "answer": {
+    "tr": "Aynı 100 noktaya 0-250 derece sığmalı: 5 derece 2 nokta olur. Bu sensör de en çok 125 dereceye dayanır; fırın için başka bir sensör gerekir.",
+    "en": "The same 100 dots have to hold 0 to 250 degrees, so 5 degrees become 2 dots. This sensor only stands 125 degrees; an oven needs another one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 5
+     }
+    }
+   },
+   "run": 2.4,
+   "said": "5",
+   "drawn": {
+    "screen": [
+     13.2,
+     13.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 20
+     }
+    }
+   },
+   "run": 1.8,
+   "said": "20",
+   "drawn": {
+    "screen": [
+     15.6,
+     16.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 36.6
+     }
+    }
+   },
+   "run": 1.8,
+   "said": "37",
+   "drawn": {
+    "screen": [
+     17,
+     17.5
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "unsaid": "3"
+  }
+ ]
+}

@@ -53,7 +53,9 @@ describe('the programs of the lessons', () => {
   it.each(all.map((l) => [l.id, l] as const))('%s runs without a complaint', (_, lesson) => {
     const desk = new Desk(lesson).run(0.4);
     expect(desk.board.problem).toBeUndefined();
-    expect([...desk.board.notes.values()]).toEqual([]);
+    // What a check of the lesson expects to be told is no complaint.
+    const known = (lesson.check ?? []).flatMap((c) => c.noted ?? []);
+    expect([...desk.board.notes.values()].filter((n) => !known.some((k) => n.text.en.includes(k)))).toEqual([]);
     expect(desk.rig.bench.short).toBeFalsy();
   }, 30_000);
 });

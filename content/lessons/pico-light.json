@@ -123,8 +123,8 @@
     "en": "Build the light"
    },
    "text": {
-    "tr": "470 Ω direnci 26. sütundan 30. sütuna tak. LED'in uzun bacağı 30'a, kısa bacağı 31'e gelir. Pico'nun pini Arduino'nunkinden zayıftır: açıldığında 4 mA'e göre ayarlıdır. 470 Ω ile LED'den yaklaşık 3 mA geçer, ışık için bu yeter.",
-    "en": "Put the 470 Ω resistor from column 26 to column 30. The long leg of the LED goes into 30, the short one into 31. A pin of the Pico is weaker than one of an Arduino: after start-up it is set for 4 mA. With 470 Ω about 3 mA flow through the LED, which is enough to see it well."
+    "tr": "470 Ω direnci 26. sütundan 30. sütuna tak. LED'in uzun bacağı 30'a, kısa bacağı 31'e gelir. Pico'nun pini Arduino'nunkinden zayıftır: açıldığında 4 mA'e göre ayarlıdır. 470 Ω ile LED'den yaklaşık 2,5 mA geçer, ışık için bu yeter.",
+    "en": "Put the 470 Ω resistor from column 26 to column 30. The long leg of the LED goes into 30, the short one into 31. A pin of the Pico is weaker than one of an Arduino: after start-up it is set for 4 mA. With 470 Ω about 2.5 mA flow through the LED, which is enough to see it well."
    },
    "pins": [
     [
@@ -228,5 +228,40 @@
    }
   }
  ],
- "language": "python"
+ "language": "python",
+ "check": [
+  {
+   "run": 0.25,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     2.3,
+     2.7
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 3,
+   "hertz": {
+    "pico.GP15": [
+     0.98,
+     1.02
+    ]
+   }
+  }
+ ]
 }

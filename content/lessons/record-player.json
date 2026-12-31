@@ -1,0 +1,548 @@
+{
+ "id": "record-player",
+ "order": 367,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pikabın motoru",
+  "en": "The motor of a record player"
+ },
+ "summary": {
+  "tr": "Plağı 33 1/3 ya da 45 devirle döndürür; hızı kristal tutar, ayar gerekmez.",
+  "en": "It turns a record at 33 1/3 or 45 rpm; a crystal keeps the speed, so there is nothing to adjust."
+ },
+ "project": {
+  "format": 1,
+  "name": "The motor of a record player",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8825-carrier",
+    "at": [
+     83.82,
+     17.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     112.25,
+     -0.62
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     72,
+     -92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -104,
+     -72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     56.55,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+27"
+    ],
+    "to": [
+     "bb",
+     "j32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-28"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-34"
+    ],
+    "to": [
+     "bb",
+     "j39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "j35"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "j36"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "j37"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "g26"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a38"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücü",
+    "en": "Motor and driver"
+   },
+   "text": {
+    "tr": "Adaptörün 12 V'u üst raydan VMOT'a gider, motorun akımı oradan gelir. SLP ve RST, alt artı raydaki 3,3 V'a bağlıdır ki sürücü uyumasın. Bu iki artıyı asla birleştirme, 12 V Pico'yu yakar. Bütün eksiler birleşir, yoksa sürücü Pico'nun sinyalini okuyamaz.",
+    "en": "The 12 V of the adapter go over the upper rail to VMOT, and that is where the current of the motor comes from. SLP and RST get 3.3 V of the Pico from the lower plus rail, so that the driver stays awake. Never join these two plus rails, 12 V would burn the Pico. All the minus wires are joined, or the driver could not read the signal of the Pico."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "drv",
+     "RST"
+    ],
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "B+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük adımlar",
+    "en": "Small steps"
+   },
+   "text": {
+    "tr": "M2 de 3,3 V'tadır: sürücü her adımı 16'ya böler. Bir tur 200 yerine 3200 küçük adım olur ve plak çok daha az titrer.",
+    "en": "M2 is at 3.3 V too: the driver cuts every step into 16. One turn is 3200 small steps instead of 200, and the record shakes much less."
+   },
+   "pins": [
+    [
+     "drv",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sinyali donanım üretir",
+    "en": "The hardware makes the pulses"
+   },
+   "text": {
+    "tr": "33 1/3 devir, saniyede 3200 × 33,33 / 60 = 1778 sinyal eder. Bunları PWM birimi üretir; hızını Pico'nun kristalinden alır. Program başka iş yaparken bile plak ne hızlanır ne yavaşlar.",
+    "en": "33 1/3 turns a minute are 3200 × 33.33 / 60 = 1778 pulses a second. The PWM unit makes them and takes its time from the crystal of the Pico. Even while the program does something else the record gets neither faster nor slower."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP14"
+    ],
+    [
+     "drv",
+     "STEP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaş kalkış",
+    "en": "A slow start"
+   },
+   "text": {
+    "tr": "Düğme sırayla 33 1/3, 45 ve dur demektir. change hızı saniyenin yüzde birinde yarım devir değiştirir; ağır bir tabla birden dönmeye başlayamaz, motor adım kaçırırdı.",
+    "en": "The button chooses 33 1/3, 45 and stop in turn. change alters the speed by half a turn a minute every hundredth of a second; a heavy plate cannot start at once, and the motor would lose steps."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, PWM\nfrom time import sleep_ms\n\nSPEEDS = (0, 100 / 3, 45)      # dakikada tur\nPULSES = 200 * 16              # bir turda sinyal: 200 adım, her biri 16 parça\n\nstep = PWM(Pin(14))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nnow = 0\n\n\ndef turn(rpm):\n    if rpm > 0:\n        step.freq(round(rpm * PULSES / 60))\n        step.duty_u16(32768)\n    else:\n        step.duty_u16(0)\n\n\ndef change(goal):              # hıza yavaş yavaş çık\n    global now\n    while abs(goal - now) > 0.5:\n        now += 0.5 if goal > now else -0.5\n        turn(now)\n        sleep_ms(10)\n    now = goal\n    turn(now)\n\n\nchosen = 0\nwhile True:\n    if button.value() == 0:\n        chosen = (chosen + 1) % len(SPEEDS)\n        print(\"Devir:\", round(SPEEDS[chosen], 1))\n        change(SPEEDS[chosen])\n        while button.value() == 0:\n            sleep_ms(10)\n    sleep_ms(20)\n",
+  "en": "from machine import Pin, PWM\nfrom time import sleep_ms\n\nSPEEDS = (0, 100 / 3, 45)      # turns a minute\nPULSES = 200 * 16              # pulses in a turn: 200 steps of 16 parts\n\nstep = PWM(Pin(14))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nnow = 0\n\n\ndef turn(rpm):\n    if rpm > 0:\n        step.freq(round(rpm * PULSES / 60))\n        step.duty_u16(32768)\n    else:\n        step.duty_u16(0)\n\n\ndef change(goal):              # come up to speed slowly\n    global now\n    while abs(goal - now) > 0.5:\n        now += 0.5 if goal > now else -0.5\n        turn(now)\n        sleep_ms(10)\n    now = goal\n    turn(now)\n\n\nchosen = 0\nwhile True:\n    if button.value() == 0:\n        chosen = (chosen + 1) % len(SPEEDS)\n        print(\"Speed:\", round(SPEEDS[chosen], 1))\n        change(SPEEDS[chosen])\n        while button.value() == 0:\n            sleep_ms(10)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gerçek pikaplarda motor plağı neden çoğu zaman lastik bir kayışla çevirir?",
+    "en": "Why do real record players often turn the record with a rubber belt?"
+   },
+   "answer": {
+    "tr": "Motorun küçük titreşimleri iğneye geçerse uğultu olarak duyulur. Lastik kayış ve ağır tabla onları yutar.",
+    "en": "If the small shakes of the motor reach the needle you hear them as a rumble. A rubber belt and a heavy plate swallow them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "degrees": {
+    "motor": [
+     2,
+     3.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Speed: 33.3"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "hertz": {
+    "pico.GP14": [
+     1760,
+     1796
+    ]
+   },
+   "degrees": {
+    "motor": [
+     -160,
+     -142
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     -259,
+     -243
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Speed: 45"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.7,
+   "hertz": {
+    "pico.GP14": [
+     2376,
+     2424
+    ]
+   },
+   "degrees": {
+    "motor": [
+     -467,
+     -451
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Speed: 0"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "hertz": {
+    "pico.GP14": [
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

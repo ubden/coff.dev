@@ -1,0 +1,385 @@
+{
+ "id": "self-watering-plant",
+ "order": 416,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendini sulayan saksı",
+  "en": "A pot that waters itself"
+ },
+ "summary": {
+  "tr": "Toprak kuruyunca bir yudum su verir, bekler, yeniden bakar; depo boşsa pompayı yakmaz.",
+  "en": "When the soil is dry it gives a sip of water, waits and looks again; an empty tank does not burn out the pump."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pot that waters itself",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil",
+    "item": "dfrobot/sen0193",
+    "at": [
+     128.43,
+     9.67
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sw",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     36,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     84,
+     -112
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -62,
+     -92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "sw",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "sw",
+     "In"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pump",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "OUT+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pump",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "OUT-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "soil",
+     "A"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "soil",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "soil",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Toprağın nemi",
+    "en": "How wet is the soil?"
+   },
+   "text": {
+    "tr": "Sensörü çizgisine kadar toprağa sok. Nem arttıkça A ucundaki gerilim düşer: havada yaklaşık 520, suda 260 okunur. Kendi sensörünle ölçüp DRY ve WET sayılarını düzelt.",
+    "en": "Push the sensor into the soil up to its line. The wetter it is, the lower the voltage at A: about 520 in air and 260 in water. Measure with your own sensor and correct DRY and WET."
+   },
+   "pins": [
+    [
+     "soil",
+     "A"
+    ],
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "soil",
+     "GND"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pompanın kendi pili",
+    "en": "Batteries for the pump"
+   },
+   "text": {
+    "tr": "Pompa 220 mA ister, pin veremez. MOSFET kartı pil hattını açar, D8 ona yalnız söyler; pilin eksisi ile Uno'nun GND'si birleşir. Su deposu saksıdan alçakta dursun, yoksa pompa dursa da su akmaya devam eder.",
+    "en": "The pump wants 220 mA, more than a pin can give. The MOSFET board switches the battery line, and D8 only tells it when; minus of the batteries and GND of the Uno are joined. Keep the tank lower than the pot, or the water runs on after the pump has stopped."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "sw",
+     "In"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir yudum ve bekle",
+    "en": "A sip, then wait"
+   },
+   "text": {
+    "tr": "Su toprağa yavaş yayılır; pompa kuruluk geçene dek çalışsaydı saksı taşardı. Program 1 saniye sular, bekler ve yeniden ölçer. WAIT denemek için 4 saniyedir, gerçekte 600000 yaz: 10 dakika.",
+    "en": "Water spreads slowly in soil; if the pump ran until the sensor felt it, the pot would overflow. The program waters for 1 second, waits and measures again. WAIT is 4 seconds for trying; write 600000 for real, which is 10 minutes."
+   },
+   "pins": [
+    [
+     "soil",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç yudum boşa gittiyse",
+    "en": "Three sips for nothing"
+   },
+   "text": {
+    "tr": "Üç kez sulayıp toprak hâlâ kuruysa bir sorun vardır: depo boş ya da hortum çıkmış. Program durur ve karttaki L ışığını yakar. Düzeltince RESET'e bas.",
+    "en": "If the soil is still dry after three sips, something is wrong: the tank is empty or the hose came off. The program stops and lights the L on the board. Fix it and press RESET."
+   },
+   "pins": [
+    [
+     "uno",
+     "RESET"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SOIL = A0;\nconst int PUMP = 8;\nconst int DRY = 520;                  // sensör havadayken\nconst int WET = 260;                  // sensör sudayken\nconst int THIRSTY = 35;               // yüzde, bunun altında sula\nconst unsigned long SIP = 1000;       // ms, bir yudum\nconst unsigned long WAIT = 4000;      // gerçekte 600000\n\nint sips = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PUMP, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  int moist = constrain(map(analogRead(SOIL), DRY, WET, 0, 100), 0, 100);\n  Serial.print(\"Nem: %\");\n  Serial.println(moist);\n\n  if (moist >= THIRSTY) {\n    sips = 0;\n  } else if (sips < 3) {\n    sips++;\n    Serial.println(\"Bir yudum su\");\n    digitalWrite(PUMP, HIGH);\n    delay(SIP);\n    digitalWrite(PUMP, LOW);\n  } else {\n    Serial.println(\"Depo boş mu?\");\n    digitalWrite(LED_BUILTIN, HIGH);\n    while (true) {}                    // RESET'e basana dek dur\n  }\n  delay(WAIT);\n}\n",
+  "en": "const int SOIL = A0;\nconst int PUMP = 8;\nconst int DRY = 520;                  // sensor in air\nconst int WET = 260;                  // sensor in water\nconst int THIRSTY = 35;               // percent, water below this\nconst unsigned long SIP = 1000;       // ms for one sip\nconst unsigned long WAIT = 4000;      // 600000 for real\n\nint sips = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PUMP, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  int moist = constrain(map(analogRead(SOIL), DRY, WET, 0, 100), 0, 100);\n  Serial.print(\"Moisture: \");\n  Serial.println(moist);\n\n  if (moist >= THIRSTY) {\n    sips = 0;\n  } else if (sips < 3) {\n    sips++;\n    Serial.println(\"A sip of water\");\n    digitalWrite(PUMP, HIGH);\n    delay(SIP);\n    digitalWrite(PUMP, LOW);\n  } else {\n    Serial.println(\"Is the tank empty?\");\n    digitalWrite(LED_BUILTIN, HIGH);\n    while (true) {}                    // stop until somebody presses RESET\n  }\n  delay(WAIT);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pompa neden kuru çalışmamalı?",
+    "en": "Why must the pump not run dry?"
+   },
+   "answer": {
+    "tr": "İçinden geçen su onu soğutur ve yağlar. Susuz dönerse birkaç dakikada ısınır ve bozulur.",
+    "en": "The water that flows through cools it and keeps it slippery. Without water it gets hot and breaks within minutes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 60
+     }
+    }
+   },
+   "run": 1,
+   "said": "Moisture: ",
+   "unsaid": "sip",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 20
+     }
+    }
+   },
+   "run": 3.5,
+   "said": "A sip of water",
+   "milliamps": {
+    "pump.+": [
+     180,
+     240
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 60
+     }
+    }
+   },
+   "run": 4,
+   "unsaid": "sip",
+   "said": "Moisture: "
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 10
+     }
+    }
+   },
+   "run": 15,
+   "said": [
+    "A sip of water",
+    "A sip of water",
+    "A sip of water"
+   ],
+   "unsaid": "tank"
+  },
+  {
+   "run": 5,
+   "said": "Is the tank empty?",
+   "unsaid": "sip",
+   "volts": {
+    "uno.D13": [
+     4.5,
+     5.1
+    ]
+   },
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

@@ -476,8 +476,8 @@
     "en": "Try it"
    },
    "text": {
-    "tr": "Elektrik ver ve potansiyometreyi kaydır. Bir uçta ışıklar saniyede bir kereden az değişir, öbür uçta saniyede 50 kereye yaklaşır ve göz ikisini de hep yanıyor sanır. \"1/10\" ile zamanı yavaşlatınca yine sırayla yandıklarını görürsün.",
-    "en": "Turn the power on and move the slider of the potentiometer. At one end the lights change less than once a second, at the other close to 50 times a second, and to the eye both seem to be on all the time. Slow the time down with \"1/10\" and you see them take turns again."
+    "tr": "Elektrik ver ve potansiyometreyi kaydır. Bir uçta her ışık saniyede bir kereden az yanar, öbür uçta saniyede 50 kereye yaklaşır ve göz ikisini de hep yanıyor sanır. \"1/10\" ile zamanı yavaşlatınca yine sırayla yandıklarını görürsün.",
+    "en": "Turn the power on and move the slider of the potentiometer. At one end each light comes on less than once a second, at the other close to 50 times a second, and to the eye both seem to be on all the time. Slow the time down with \"1/10\" and you see them take turns again."
    },
    "pins": [
     [
@@ -514,6 +514,73 @@
    "answer": {
     "tr": "Evet. 10 µF yerine 100 nF takarsan 100 kat hızlanır, saniyede yüzlerce kez değişir. LED'in yerine pasif bir buzzer bağlarsan bunu ton olarak duyarsın.",
     "en": "Yes. With 100 nF instead of 10 µF it runs 100 times faster and changes hundreds of times a second. Put a passive buzzer in place of an LED and you hear it as a tone."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "red": true,
+    "blue": false
+   },
+   "milliamps": {
+    "red.A": [
+     7.5,
+     9.5
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "blue": true
+   },
+   "milliamps": {
+    "blue.A": [
+     7,
+     8.5
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "red": true,
+    "blue": false
+   }
+  },
+  {
+   "run": 4,
+   "hertz": {
+    "ic.OUT": [
+     0.67,
+     0.75
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "lit": {
+    "red": true,
+    "blue": true
+   },
+   "hertz": {
+    "ic.OUT": [
+     45,
+     50
+    ]
    }
   }
  ]

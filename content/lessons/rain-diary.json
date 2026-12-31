@@ -1,0 +1,415 @@
+{
+ "id": "rain-diary",
+ "order": 417,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yağmur günlüğü",
+  "en": "A rain diary"
+ },
+ "summary": {
+  "tr": "Devrilen kova her dolduğunda bir mıknatıs geçer; ekran saat saat kaç milimetre yağdığını çizer.",
+  "en": "Each time a little tipping bucket is full, a magnet goes by, and the display draws how many millimetres fell in each hour."
+ },
+ "project": {
+  "format": 1,
+  "name": "A rain diary",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "tip",
+    "item": "seeed/grove-magnetic-switch",
+    "at": [
+     102.55,
+     -43.83
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     78.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-50"
+    ],
+    "to": [
+     "bb",
+     "L-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+29"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-28"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "tip",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "tip",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "tip",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Devrilen kova",
+    "en": "The tipping bucket"
+   },
+   "text": {
+    "tr": "Huninin altına, tahterevalli gibi sallanan iki gözlü küçük bir kova koy. Bir göze 5 mililitre su dolunca kova devrilir, suyu döker ve öteki göz gelir. Kovaya yapışık mıknatıs her devrilişte sensörün önünden geçer.",
+    "en": "Under a funnel put a small bucket with two halves that rocks like a seesaw. With 5 millilitres in one half it tips over and empties, and the other half takes its place. A magnet glued to it passes the sensor each time."
+   },
+   "pins": [
+    [
+     "tip",
+     "SIG"
+    ],
+    [
+     "tip",
+     "VCC"
+    ],
+    [
+     "tip",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Milimetre ne demek?",
+    "en": "What is a millimetre of rain?"
+   },
+   "text": {
+    "tr": "Bir milimetre yağmur, her metrekareye bir litre su demektir. Huninin ağzı 10 cm genişse alanı 78,5 santimetrekaredir: 5 ml orada 0,64 mm derinlik yapar.",
+    "en": "One millimetre of rain is one litre on every square metre. A funnel 10 cm wide has an opening of 78.5 square centimetres: there, 5 ml make a depth of 0.64 mm."
+   },
+   "pins": [
+    [
+     "tip",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kesme hiçbir damlayı kaçırmaz",
+    "en": "An interrupt misses nothing"
+   },
+   "text": {
+    "tr": "Mıknatıs yalnız bir an geçer ve o sırada program ekranı çiziyor olabilir. Kesme, işi yarıda bırakıp hemen sayar. Kontak titrediği için 0,2 saniye içindeki ikinci sinyal sayılmaz.",
+    "en": "The magnet passes in a moment, just when the program may be drawing. The interrupt drops everything and counts at once. The contact chatters, so a second signal within 0.2 seconds does not count."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat saat çiz",
+    "en": "Hour by hour"
+   },
+   "text": {
+    "tr": "Ekranda son 12 saat durur. HOUR 5 iken bir saat beş saniyede geçer; gerçekte 3600 yap.",
+    "en": "The display shows the last 12 hours. With HOUR at 5 an hour takes five seconds; make it 3600 for real."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nimport ssd1306\nimport time\n\nHOUR = 5                       # saniye; gerçekte 3600\nBUCKET = 5                     # ml, bir devrilişte\nFUNNEL = 10                    # cm, huninin ağzı\nAREA = 3.1416 * (FUNNEL / 2) ** 2\nMM = BUCKET / AREA * 10        # bir devriliş kaç mm yağmur\n\nscreen = ssd1306.SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\ntips = 0\nlast = -1000\n\n\ndef tipped(pin):\n    global tips, last\n    now = time.ticks_ms()\n    if time.ticks_diff(now, last) > 200:\n        tips += 1\n        last = now\n\n\nPin(16, Pin.IN).irq(tipped, Pin.IRQ_RISING)\nhours = [0] * 12\ncounted = 0\nend = time.ticks_add(time.ticks_ms(), HOUR * 1000)\nwhile True:\n    if time.ticks_diff(time.ticks_ms(), end) >= 0:\n        end = time.ticks_add(end, HOUR * 1000)\n        print('Bu saat: {:.1f} mm'.format(hours[-1] * MM))\n        hours = hours[1:] + [0]\n    now = tips\n    hours[-1] += now - counted\n    counted = now\n\n    screen.fill(0)\n    screen.text('{:.1f} mm'.format(sum(hours) * MM), 0, 0)\n    for i, n in enumerate(hours):\n        tall = min(n * 6, 50)              # her devriliş 6 nokta\n        screen.fill_rect(i * 11, 63 - tall, 7, tall + 1, 1)\n    screen.show()\n    time.sleep_ms(100)\n",
+  "en": "from machine import I2C, Pin\nimport ssd1306\nimport time\n\nHOUR = 5                       # seconds; 3600 for real\nBUCKET = 5                     # ml for one tip\nFUNNEL = 10                    # cm, width of the funnel\nAREA = 3.1416 * (FUNNEL / 2) ** 2\nMM = BUCKET / AREA * 10        # mm of rain for one tip\n\nscreen = ssd1306.SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\ntips = 0\nlast = -1000\n\n\ndef tipped(pin):\n    global tips, last\n    now = time.ticks_ms()\n    if time.ticks_diff(now, last) > 200:\n        tips += 1\n        last = now\n\n\nPin(16, Pin.IN).irq(tipped, Pin.IRQ_RISING)\nhours = [0] * 12\ncounted = 0\nend = time.ticks_add(time.ticks_ms(), HOUR * 1000)\nwhile True:\n    if time.ticks_diff(time.ticks_ms(), end) >= 0:\n        end = time.ticks_add(end, HOUR * 1000)\n        print('This hour: {:.1f} mm'.format(hours[-1] * MM))\n        hours = hours[1:] + [0]\n    now = tips\n    hours[-1] += now - counted\n    counted = now\n\n    screen.fill(0)\n    screen.text('{:.1f} mm'.format(sum(hours) * MM), 0, 0)\n    for i, n in enumerate(hours):\n        tall = min(n * 6, 50)              # 6 dots for each tip\n        screen.fill_rect(i * 11, 63 - tall, 7, tall + 1, 1)\n    screen.show()\n    time.sleep_ms(100)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ağzı iki kat geniş bir huni takarsan bir devriliş kaç mm olur?",
+    "en": "With a funnel twice as wide, how many mm is one tip?"
+   },
+   "answer": {
+    "tr": "Dörtte biri, 0,16 mm. Alan dört katına çıkar, aynı 5 ml daha ince yayılır. FUNNEL sayısını değiştirince program kendisi hesaplar.",
+    "en": "A quarter, 0.16 mm. The area is four times as large, so the same 5 ml spread thinner. Change FUNNEL and the program works it out."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "run": 3.2,
+   "said": "This hour: 1.9 mm",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": -20
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "tip": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 5,
+   "said": "This hour: 0.6 mm"
+  },
+  {
+   "run": 5,
+   "said": "This hour: 0.0 mm"
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "id": "pocket-reader",
+ "order": 317,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Cep kitabı",
+  "en": "A pocket book"
+ },
+ "summary": {
+  "tr": "Program bir masalı satırlara ve sayfalara kendisi böler, düğme sayfayı çevirir.",
+  "en": "The program breaks a story into lines and pages by itself, and a button turns the page."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pocket book",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     10.29,
+     16.21
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "screen",
+    "item": "waveshare/lcd-154-module",
+    "at": [
+     34.5,
+     -68
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "turn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     57.91,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "RST"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "DIN"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "CS"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "BL"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "CLK 10'a, DIN 7'ye, CS 6'ya, DC 5'e, RST 20'ye gider. Bu kartta SPI hemen her pinden çalışır; hangilerini seçtiğini SPI.begin söyler.",
+    "en": "CLK goes to 10, DIN to 7, CS to 6, DC to 5 and RST to 20. On this board SPI works on almost any pin; SPI.begin tells which ones you picked."
+   },
+   "pins": [
+    [
+     "screen",
+     "CLK"
+    ],
+    [
+     "screen",
+     "DIN"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RST"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayfa düğmesi",
+    "en": "The page button"
+   },
+   "text": {
+    "tr": "Düğme 3. pin ile GND arasındadır. Program düğme bırakılana kadar bekler, yoksa bir basışta bütün masal geçerdi.",
+    "en": "The button sits between pin 3 and GND. The program waits until you let go; otherwise one press would run through the whole story."
+   },
+   "pins": [
+    [
+     "turn",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kelimeyi ölç, sonra yaz",
+    "en": "Measure a word, then write it"
+   },
+   "text": {
+    "tr": "Bu yazı tipinde i dar, m geniştir; harf saymak yetmez. Program her kelimenin kaç nokta tuttuğunu ölçer, sığmazsa alt satıra geçer.",
+    "en": "In these letters i is narrow and m is wide, so counting letters is not enough. The program measures how many dots each word takes and goes to the next line if it does not fit."
+   },
+   "pins": [
+    [
+     "screen",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaldığı yeri unutma",
+    "en": "Remember the place"
+   },
+   "text": {
+    "tr": "next sıradaki kelimenin yerini tutar. Sayfa dolunca olduğu yerde kalır; düğmeye basınca okumaya oradan devam edilir.",
+    "en": "next points to the word that comes next. When the page is full it stays where it is, and the next press goes on from there."
+   },
+   "pins": [
+    [
+     "turn",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Fonts/FreeSans12pt7b.h>\n\nAdafruit_ST7789 screen(6, 5, 20);  // CS, DC, RST\nconst int BUTTON_PIN = 3;\n\nconst char STORY[] =\n  \"Kedi Zeytin her gece pencereden aya bakar. Bir gece merak eder: Ay neden incelir? \"\n  \"Dede der ki: Ay kocaman bir peynirdir. Her gece bir fare gelir ve kenardan bir lokma yer. \"\n  \"Zeytin hemen plan yapar. Bir tabak peynir ister, onu balkona koyar ve bekler. \"\n  \"Fare gelir, tabaktaki peyniri yer, doyar ve eve gider. O geceden sonra ay yeniden tombul olur. \"\n  \"Zeytin ile fare mi? Onlar her gece birlikte balkonda oturur.\";\n\nconst char* next = STORY;          // sıradaki sayfanın ilk harfi\nint page = 0;\n\nint widthOf(const char* text) {\n  int16_t x, y;\n  uint16_t wide, tall;\n  screen.getTextBounds(text, 0, 0, &x, &y, &wide, &tall);\n  return wide;\n}\n\nvoid showPage() {\n  if (*next == '\\0') {             // masal bitti, başa dön\n    next = STORY;\n    page = 0;\n  }\n  screen.fillScreen(ST77XX_WHITE);\n  int x = 6, y = 24, words = 0;\n  while (*next != '\\0') {\n    char word[24];\n    int length = 0;\n    while (next[length] != ' ' && next[length] != '\\0') {\n      word[length] = next[length];\n      length++;\n    }\n    word[length] = '\\0';\n    int wide = widthOf(word);\n    if (x + wide > 234) {          // sığmıyor: alt satıra geç\n      x = 6;\n      y += 28;\n      if (y > 230) break;          // sayfa doldu; kelime sonraki sayfaya kalır\n    }\n    screen.setCursor(x, y);\n    screen.print(word);\n    x += wide + 7;                 // kelime arası\n    next += length;\n    if (*next == ' ') next++;\n    words++;\n  }\n  page++;\n  Serial.printf(\"Sayfa %d: %d kelime\\n\", page, words);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  SPI.begin(10, -1, 7);            // SCK, MISO, MOSI\n  screen.init(240, 240);\n  screen.setRotation(2);           // pinler altta dursun\n  screen.setFont(&FreeSans12pt7b);\n  screen.setTextColor(ST77XX_BLACK);\n  showPage();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    showPage();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(20);\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Fonts/FreeSans12pt7b.h>\n\nAdafruit_ST7789 screen(6, 5, 20);  // CS, DC, RST\nconst int BUTTON_PIN = 3;\n\nconst char STORY[] =\n  \"Olive the cat looks at the moon every night. One night she wonders: Why does the moon get thinner? \"\n  \"Grandpa says: The moon is one big cheese. Every night a mouse comes and takes a bite from its edge. \"\n  \"Olive makes a plan. She asks for a plate of cheese, puts it on the balcony and waits. \"\n  \"The mouse comes, eats the cheese on the plate and goes home full. From that night on the moon grows round again. \"\n  \"And Olive and the mouse? They sit on the balcony together every night.\";\n\nconst char* next = STORY;          // the first letter of the next page\nint page = 0;\n\nint widthOf(const char* text) {\n  int16_t x, y;\n  uint16_t wide, tall;\n  screen.getTextBounds(text, 0, 0, &x, &y, &wide, &tall);\n  return wide;\n}\n\nvoid showPage() {\n  if (*next == '\\0') {             // the story is over, back to the start\n    next = STORY;\n    page = 0;\n  }\n  screen.fillScreen(ST77XX_WHITE);\n  int x = 6, y = 24, words = 0;\n  while (*next != '\\0') {\n    char word[24];\n    int length = 0;\n    while (next[length] != ' ' && next[length] != '\\0') {\n      word[length] = next[length];\n      length++;\n    }\n    word[length] = '\\0';\n    int wide = widthOf(word);\n    if (x + wide > 234) {          // it does not fit: go to the next line\n      x = 6;\n      y += 28;\n      if (y > 230) break;          // the page is full; the word waits for the next one\n    }\n    screen.setCursor(x, y);\n    screen.print(word);\n    x += wide + 7;                 // the gap between words\n    next += length;\n    if (*next == ' ') next++;\n    words++;\n  }\n  page++;\n  Serial.printf(\"Page %d: %d words\\n\", page, words);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  SPI.begin(10, -1, 7);            // SCK, MISO, MOSI\n  screen.init(240, 240);\n  screen.setRotation(2);           // so that the pins are at the bottom\n  screen.setFont(&FreeSans12pt7b);\n  screen.setTextColor(ST77XX_BLACK);\n  showPage();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    showPage();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(20);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Masalda neden ı, ğ, ş, ü gibi harfler yok?",
+    "en": "Why are there no letters such as é or ü in this story?"
+   },
+   "answer": {
+    "tr": "FreeSans12pt7b dosyasında yalnız 95 işaret var: İngilizce harfler, rakamlar ve noktalama. Başka harf için kendi yazı tipi dosyanı hazırlaman gerekir.",
+    "en": "The file FreeSans12pt7b holds only 95 signs: English letters, digits and punctuation. For other letters you would have to make a font file of your own."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Page 1: 30 words",
+   "drawn": {
+    "screen": [
+     13,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Page 2: 32 words",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "turn": {}
+   },
+   "run": 0.2,
+   "unsaid": "Page"
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Page 3: 30 words",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "turn": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Page 1: 30 words",
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

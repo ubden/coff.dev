@@ -1,0 +1,312 @@
+{
+ "id": "game-of-life",
+ "order": 477,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yaşam oyunu",
+  "en": "Game of Life"
+ },
+ "summary": {
+  "tr": "64 noktalık bir dünyada doğan ve ölen hücreler: üç basit kuraldan yürüyen bir şekil çıkar.",
+  "en": "Cells live and die in a world of 64 dots, and three simple rules make a shape that walks."
+ },
+ "project": {
+  "format": 1,
+  "name": "Game of Life",
+  "items": [
+   {
+    "uid": "microbit",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "matrix",
+    "item": "adafruit/mini-8x8-matrix-backpack",
+    "at": [
+     31.64,
+     68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "microbit",
+     "3V"
+    ],
+    "to": [
+     "matrix",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "microbit",
+     "GND2"
+    ],
+    "to": [
+     "matrix",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "microbit",
+     "P20"
+    ],
+    "to": [
+     "matrix",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "microbit",
+     "P19"
+    ],
+    "to": [
+     "matrix",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Matris",
+    "en": "The matrix"
+   },
+   "text": {
+    "tr": "SDA P20'ye, SCL P19'a gider. 64 LED'i üstündeki çip sırayla yakar, micro:bit yalnız ne görüneceğini söyler.",
+    "en": "SDA goes to P20 and SCL to P19. The chip on it lights the 64 LEDs in turn; the micro:bit only says what to show."
+   },
+   "pins": [
+    [
+     "matrix",
+     "SDA"
+    ],
+    [
+     "matrix",
+     "SCL"
+    ],
+    [
+     "matrix",
+     "VCC"
+    ],
+    [
+     "matrix",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kural",
+    "en": "Three rules"
+   },
+   "text": {
+    "tr": "Her hücre sekiz komşusunu sayar. Canlı hücre 2 ya da 3 komşuyla yaşar, daha azıyla yalnızlıktan, daha çoğuyla kalabalıktan ölür. Boş yerde tam 3 komşu varsa yeni hücre doğar.",
+    "en": "Each cell counts its eight neighbours. A living cell with 2 or 3 of them stays alive; with fewer it dies of loneliness, with more it is crowded out. An empty place with exactly 3 gets a new cell."
+   },
+   "pins": [
+    [
+     "matrix",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yürüyen şekil",
+    "en": "A shape that walks"
+   },
+   "text": {
+    "tr": "Başta beş hücreli bir planör vardır. Hiçbir kural \"yürü\" demez, yine de dört adımda bir kare aşağı ve sağa kayar. Kenardan çıkan karşıdan girer.",
+    "en": "It starts with a glider of five cells. No rule says \"walk\", and still it moves one square down and to the right in four steps. What leaves at one edge comes in at the other."
+   },
+   "pins": [
+    [
+     "matrix",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeni dünya",
+    "en": "A new world"
+   },
+   "text": {
+    "tr": "A düğmesi rastgele bir dünya kurar, B planörü geri getirir. Bazı dünyalar ölür, bazıları donar, bazıları durmadan yanıp söner. Oyunu 1970'te matematikçi John Conway buldu.",
+    "en": "Button A makes a random world, button B brings the glider back. Some worlds die, some freeze, and some blink for ever. The mathematician John Conway invented this game in 1970."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P5"
+    ],
+    [
+     "microbit",
+     "P11"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LEDBackpack.h>\n\nconst int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nconst byte GLIDER[8] = {\n  0b00100000,\n  0b00010000,\n  0b01110000,\n  0b00000000,\n  0b00000000,\n  0b00000000,\n  0b00000000,\n  0b00000000\n};\n\nAdafruit_8x8matrix matrix;\nbyte world[8];  // her bayt bir satır, soldaki bit ilk sütun\n\nbool alive(int row, int column) {\n  return bitRead(world[(row + 8) % 8], 7 - (column + 8) % 8);  // kenarın ötesi karşı kenardır\n}\n\nvoid nextStep() {\n  byte next[8] = {0};\n  for (int row = 0; row < 8; row++) {\n    for (int column = 0; column < 8; column++) {\n      int neighbours = -alive(row, column);  // kendini sayma\n      for (int r = -1; r <= 1; r++) {\n        for (int c = -1; c <= 1; c++) neighbours += alive(row + r, column + c);\n      }\n      bool lives = neighbours == 3 || (neighbours == 2 && alive(row, column));\n      bitWrite(next[row], 7 - column, lives);\n    }\n  }\n  memcpy(world, next, 8);\n}\n\nvoid draw() {\n  matrix.clear();\n  for (int row = 0; row < 8; row++) {\n    for (int column = 0; column < 8; column++) matrix.drawPixel(column, row, alive(row, column) ? LED_ON : LED_OFF);\n  }\n  matrix.writeDisplay();\n}\n\nvoid setup() {\n  pinMode(BUTTON_A, INPUT);\n  pinMode(BUTTON_B, INPUT);\n  matrix.begin(0x70);\n  matrix.setBrightness(3);\n  memcpy(world, GLIDER, 8);\n}\n\nvoid loop() {\n  draw();\n  nextStep();\n  for (int i = 0; i < 30; i++) {  // 300 ms bekler, kısa bir basışı da kaçırmaz\n    delay(10);\n    if (digitalRead(BUTTON_A) == LOW) {\n      for (int row = 0; row < 8; row++) world[row] = random(256);\n    }\n    if (digitalRead(BUTTON_B) == LOW) memcpy(world, GLIDER, 8);\n  }\n}\n",
+  "en": "#include <Adafruit_LEDBackpack.h>\n\nconst int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nconst byte GLIDER[8] = {\n  0b00100000,\n  0b00010000,\n  0b01110000,\n  0b00000000,\n  0b00000000,\n  0b00000000,\n  0b00000000,\n  0b00000000\n};\n\nAdafruit_8x8matrix matrix;\nbyte world[8];  // each byte is a row, its left bit the first column\n\nbool alive(int row, int column) {\n  return bitRead(world[(row + 8) % 8], 7 - (column + 8) % 8);  // beyond an edge lies the opposite one\n}\n\nvoid nextStep() {\n  byte next[8] = {0};\n  for (int row = 0; row < 8; row++) {\n    for (int column = 0; column < 8; column++) {\n      int neighbours = -alive(row, column);  // do not count itself\n      for (int r = -1; r <= 1; r++) {\n        for (int c = -1; c <= 1; c++) neighbours += alive(row + r, column + c);\n      }\n      bool lives = neighbours == 3 || (neighbours == 2 && alive(row, column));\n      bitWrite(next[row], 7 - column, lives);\n    }\n  }\n  memcpy(world, next, 8);\n}\n\nvoid draw() {\n  matrix.clear();\n  for (int row = 0; row < 8; row++) {\n    for (int column = 0; column < 8; column++) matrix.drawPixel(column, row, alive(row, column) ? LED_ON : LED_OFF);\n  }\n  matrix.writeDisplay();\n}\n\nvoid setup() {\n  pinMode(BUTTON_A, INPUT);\n  pinMode(BUTTON_B, INPUT);\n  matrix.begin(0x70);\n  matrix.setBrightness(3);\n  memcpy(world, GLIDER, 8);\n}\n\nvoid loop() {\n  draw();\n  nextStep();\n  for (int i = 0; i < 30; i++) {  // waits 300 ms and does not miss a short press\n    delay(10);\n    if (digitalRead(BUTTON_A) == LOW) {\n      for (int row = 0; row < 8; row++) world[row] = random(256);\n    }\n    if (digitalRead(BUTTON_B) == LOW) memcpy(world, GLIDER, 8);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yan yana üç hücre ne yapar? Kâğıtta dene.",
+    "en": "What do three cells in a row do? Try it on paper."
+   },
+   "answer": {
+    "tr": "Ortadaki yaşar, uçtakiler ölür, üstte ve altta birer hücre doğar: çizgi dikleşir. Sonraki adımda yeniden yatar, sonsuza kadar döner.",
+    "en": "The middle one lives, the two ends die, and one is born above and one below: the line stands up. In the next step it lies down again, and so on for ever."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.15,
+   "lit": {
+    "matrix.0,2": true,
+    "matrix.1,3": true,
+    "matrix.2,1": true,
+    "matrix.2,2": true,
+    "matrix.2,3": true,
+    "matrix.0,1": false,
+    "matrix.0,3": false,
+    "matrix.1,1": false,
+    "matrix.1,2": false,
+    "matrix.3,2": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "matrix.1,1": true,
+    "matrix.1,3": true,
+    "matrix.2,2": true,
+    "matrix.2,3": true,
+    "matrix.3,2": true,
+    "matrix.0,2": false,
+    "matrix.2,1": false,
+    "matrix.1,2": false,
+    "matrix.3,1": false,
+    "matrix.3,3": false
+   }
+  },
+  {
+   "run": 0.92,
+   "lit": {
+    "matrix.1,3": true,
+    "matrix.2,4": true,
+    "matrix.3,2": true,
+    "matrix.3,3": true,
+    "matrix.3,4": true,
+    "matrix.0,2": false,
+    "matrix.1,2": false,
+    "matrix.2,2": false,
+    "matrix.2,3": false
+   }
+  },
+  {
+   "run": 8.57,
+   "lit": {
+    "matrix.0,2": true,
+    "matrix.1,3": true,
+    "matrix.2,1": true,
+    "matrix.2,2": true,
+    "matrix.2,3": true,
+    "matrix.0,1": false,
+    "matrix.0,3": false,
+    "matrix.1,1": false,
+    "matrix.1,2": false,
+    "matrix.3,2": false
+   }
+  },
+  {
+   "run": 0.1,
+   "milliamps": {
+    "matrix.VCC": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.3,
+   "milliamps": {
+    "matrix.VCC": [
+     10,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "matrix.0,2": true,
+    "matrix.1,3": true,
+    "matrix.2,1": true,
+    "matrix.2,2": true,
+    "matrix.2,3": true,
+    "matrix.0,0": false,
+    "matrix.3,3": false,
+    "matrix.2,4": false,
+    "matrix.5,5": false,
+    "matrix.7,7": false
+   }
+  }
+ ]
+}

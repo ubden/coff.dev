@@ -231,5 +231,80 @@
     "en": "Everybody who reads this example knows the password in it. A neighbour could join and switch your light. Leaving the factory password is also the most common mistake with real devices."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Lamp",
+    "password": "your-password"
+   },
+   "run": 0.2,
+   "page": [
+    "The light is off",
+    "Switch on"
+   ],
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/on",
+    "network": "Coff-Lamp",
+    "password": "your-password"
+   },
+   "run": 0.2,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Lamp",
+    "password": "your-password"
+   },
+   "run": 0.2,
+   "page": [
+    "The light is on",
+    "Switch off"
+   ],
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/off",
+    "network": "Coff-Lamp",
+    "password": "your-password"
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Lamp",
+    "password": "your-password"
+   },
+   "run": 0.2,
+   "page": "The light is off"
+  }
  ]
 }

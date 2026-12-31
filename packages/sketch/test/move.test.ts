@@ -32,6 +32,7 @@ describe('pins that a program uses', () => {
   });
   it('knows the pins of a library and of a bus', () => {
     expect(used('#include <Servo.h>\nServo arm;\nvoid setup() { arm.attach(9); }\nvoid loop() { arm.write(90); }')).toHaveProperty('D9');
+    expect(Object.keys(used('#include <TM1638plus.h>\nTM1638plus panel(A0, A1, A2, false);\nvoid setup() { panel.displayBegin(); }\nvoid loop() {}')).sort()).toEqual(['A0', 'A1', 'A2']);
     expect(used('#include <Wire.h>\nvoid setup() { Wire.begin(); }\nvoid loop() {}')).toMatchObject({ A4: { bus: 'I2C SDA' }, A5: { bus: 'I2C SCL' } });
   });
   it('leaves out the pins of a library that the program does not name', () => {

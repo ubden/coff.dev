@@ -1,0 +1,490 @@
+{
+ "id": "window-adviser",
+ "order": 409,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pencereyi açsam mı?",
+  "en": "Should I open the window?"
+ },
+ "summary": {
+  "tr": "Biri içeride, biri dışarıda iki termometre: dışarısı serinleyince ışık \"şimdi aç\" der.",
+  "en": "Two thermometers, one indoors and one outdoors: when it is cooler outside, a light says \"open it now\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "Should I open the window?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "inside",
+    "item": "adafruit/mcp9808-breakout",
+    "at": [
+     55.88,
+     15.87
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "outside",
+    "item": "adafruit/mcp9808-breakout",
+    "at": [
+     87.85,
+     -43.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     114.97,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "open",
+    "item": "generic/led-5mm",
+    "at": [
+     124.1,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-50"
+    ],
+    "to": [
+     "bb",
+     "L-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b26"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b27"
+    ],
+    "to": [
+     "bb",
+     "b38"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d37"
+    ],
+    "to": [
+     "bb",
+     "g37"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d38"
+    ],
+    "to": [
+     "bb",
+     "g38"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "outside",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "outside",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+27"
+    ],
+    "to": [
+     "outside",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-28"
+    ],
+    "to": [
+     "outside",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R+33"
+    ],
+    "to": [
+     "outside",
+     "A0"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "a45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a50"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İçerideki sensör",
+    "en": "The sensor indoors"
+   },
+   "text": {
+    "tr": "MCP9808 çeyrek derece kadar doğru ölçer. SCL GP13'e, SDA GP12'ye gider.",
+    "en": "The MCP9808 is right to about a quarter of a degree. SCL goes to GP13, SDA to GP12."
+   },
+   "pins": [
+    [
+     "inside",
+     "VIN"
+    ],
+    [
+     "inside",
+     "GND"
+    ],
+    [
+     "inside",
+     "SCL"
+    ],
+    [
+     "inside",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dışarıdaki ikizi",
+    "en": "Its twin outdoors"
+   },
+   "text": {
+    "tr": "İkisi aynı hatta ama ikisinin de adresi 0x18, Pico birini ötekinden ayıramaz. Dıştakinin A0 ucunu 3,3 V'a bağla: adresi 0x19 olur. Onu gölgeye as, kablosu 1 metreyi geçmesin.",
+    "en": "Both hang on the same line, and both have the address 0x18, so the Pico could not tell them apart. Connect A0 of the outer one to 3.3 V: its address becomes 0x19. Hang it in the shade, with no more than 1 metre of wire."
+   },
+   "pins": [
+    [
+     "outside",
+     "A0"
+    ],
+    [
+     "outside",
+     "VIN"
+    ],
+    [
+     "outside",
+     "GND"
+    ],
+    [
+     "outside",
+     "SCL"
+    ],
+    [
+     "outside",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki bayttan bir sıcaklık",
+    "en": "A temperature from two bytes"
+   },
+   "text": {
+    "tr": "Çip sıcaklığı 5 numaralı kutuda iki bayt olarak tutar, 16 sayı bir derece eder. Bir bit sıfırın altını gösterir. Program bunu kendisi çözer, kütüphane gerekmez.",
+    "en": "The chip keeps the temperature in box number 5 as two bytes, and 16 counts are one degree. One bit says that it is below zero. The program works this out by itself, no library needed."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP12"
+    ],
+    [
+     "pico",
+     "GP13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık",
+    "en": "The light"
+   },
+   "text": {
+    "tr": "İçerisi 23 dereceden sıcak ve dışarısı en az 1 derece serinse yeşil LED yanar. 470 Ω direnç akımı pin için güvenli tutar.",
+    "en": "The green LED comes on when it is above 23 degrees indoors and at least 1 degree cooler outdoors. The 470 Ω resistor keeps the current safe for the pin."
+   },
+   "pins": [
+    [
+     "open",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nimport time\n\nINSIDE = 0x18\nOUTSIDE = 0x19      # A0 3,3 V'a bağlı\nTOO_WARM = 23\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13))\nlight = Pin(15, Pin.OUT)\n\n\ndef celsius(address):\n    high, low = i2c.readfrom_mem(address, 5, 2)\n    count = (high & 0x0F) << 8 | low\n    if high & 0x10:          # sıfırın altında\n        count -= 4096\n    return count / 16\n\n\ntime.sleep_ms(300)           # ilk ölçüm 250 ms sürer\nwhile True:\n    inside = celsius(INSIDE)\n    outside = celsius(OUTSIDE)\n    better = inside > TOO_WARM and outside < inside - 1\n    light.value(better)\n    print('içeri {:.1f}  dışarı {:.1f}  {}'.format(inside, outside, 'aç' if better else 'kapalı kalsın'))\n    time.sleep(1)\n",
+  "en": "from machine import I2C, Pin\nimport time\n\nINSIDE = 0x18\nOUTSIDE = 0x19      # A0 is on 3.3 V\nTOO_WARM = 23\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13))\nlight = Pin(15, Pin.OUT)\n\n\ndef celsius(address):\n    high, low = i2c.readfrom_mem(address, 5, 2)\n    count = (high & 0x0F) << 8 | low\n    if high & 0x10:          # below zero\n        count -= 4096\n    return count / 16\n\n\ntime.sleep_ms(300)           # the first reading takes 250 ms\nwhile True:\n    inside = celsius(INSIDE)\n    outside = celsius(OUTSIDE)\n    better = inside > TOO_WARM and outside < inside - 1\n    light.value(better)\n    print('in {:.1f}  out {:.1f}  {}'.format(inside, outside, 'open' if better else 'keep it shut'))\n    time.sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu hatta üçüncü bir MCP9808 takabilir misin?",
+    "en": "Could you add a third MCP9808 to this line?"
+   },
+   "answer": {
+    "tr": "Evet. Çipin A0, A1 ve A2 adında üç adres ucu vardır, sekiz ayrı adres eder. Bu modülde A1 ve A2 lehim noktasıdır.",
+    "en": "Yes. The chip has three address pins, A0, A1 and A2, which make eight addresses. On this module A1 and A2 are solder pads."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 26
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 31.5
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "in 26.0  out 31.5  keep it shut",
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "outside": {
+     "sense": {
+      "celsius": 19
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "in 26.0  out 19.0  open",
+   "lit": {
+    "open": true
+   },
+   "milliamps": {
+    "open.A": [
+     0.3,
+     4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 21
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": -5.5
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "in 21.0  out -5.5  keep it shut",
+   "lit": {
+    "open": false
+   }
+  }
+ ]
+}

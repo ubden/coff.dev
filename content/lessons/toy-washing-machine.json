@@ -1,0 +1,592 @@
+{
+ "id": "toy-washing-machine",
+ "order": 358,
+ "minutes": 55,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Oyuncak çamaşır makinesi",
+  "en": "A toy washing machine"
+ },
+ "summary": {
+  "tr": "Su alır, tamburu bir sağa bir sola çevirir, sonunda hızla sıkar; bütün program bir tablodur.",
+  "en": "It takes in water, turns the drum right and left and spins at the end; the whole wash is one table."
+ },
+ "project": {
+  "format": 1,
+  "name": "A toy washing machine",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.65,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/tb6612fng-carrier",
+    "at": [
+     117.3,
+     16.49
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drum",
+    "item": "dfrobot/fit0016-gearmotor",
+    "at": [
+     111,
+     80
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     178,
+     92
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     226,
+     36
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "drum",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "drum",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "pump",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "pump",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sürücüyü tak",
+    "en": "Put in the driver"
+   },
+   "text": {
+    "tr": "TB6612 iki motoru birden sürer: A çıkışı tamburu, B çıkışı pompayı. Üst sırası Uno'nun sinyallerine, alt sırası motorlara bakar. VCC ve STBY 5V'a bağlanır; STBY boş kalırsa sürücü uyur.",
+    "en": "A TB6612 drives two motors at once: output A turns the drum, output B runs the pump. Its upper row faces the signals of the Uno, its lower row the motors. VCC and STBY go to 5V; with STBY left free the driver sleeps."
+   },
+   "pins": [
+    [
+     "drv",
+     "VCC"
+    ],
+    [
+     "drv",
+     "STBY"
+    ],
+    [
+     "drv",
+     "AO1"
+    ],
+    [
+     "drv",
+     "AO2"
+    ],
+    [
+     "drv",
+     "BO1"
+    ],
+    [
+     "drv",
+     "BO2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorların pili",
+    "en": "Batteries for the motors"
+   },
+   "text": {
+    "tr": "Dört AA pil yalnız VMOT'a gider. Pompa 220 mA, tambur boşta 170 mA çeker, kalkarken çok daha fazlasını; Uno'nun 5V pinini böyle zorlamayız. Pilin eksisi ile Uno'nun GND'si alt eksi rayda birleşir.",
+    "en": "The four AA batteries go to VMOT only. The pump draws 220 mA and the drum 170 mA when it runs free, and much more when they start; we do not strain the 5V pin of the Uno like that. Minus of the batteries and GND of the Uno meet on the lower minus rail."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "GND2"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kabloyla bir motor",
+    "en": "Three wires for a motor"
+   },
+   "text": {
+    "tr": "Her motorun iki yön pini ve bir hız pini vardır. Yön pinlerinden yalnız biri 1 iken tambur o yöne döner, hızı PWMA verir.",
+    "en": "Each motor has two pins for the direction and one for the speed. While just one of the two is 1 the drum turns that way, and PWMA sets how fast."
+   },
+   "pins": [
+    [
+     "drv",
+     "AIN1"
+    ],
+    [
+     "drv",
+     "AIN2"
+    ],
+    [
+     "drv",
+     "PWMA"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Program bir tablodur",
+    "en": "The program is a table"
+   },
+   "text": {
+    "tr": "Her satır bir aşamadır: adı, tamburun hızı ve yönü, pompa, süre. Yeni bir program için döngüye dokunmaz, yalnız satır eklersin. Yön değişirken tambur yarım saniye dinlenir; dönen motoru birden tersine çevirmek kalkış akımını ikiye katlar.",
+    "en": "Each line is a stage: its name, speed and direction of the drum, the pump, the time. For another wash you leave the loop alone and only add lines. Between the two directions the drum rests for half a second; throwing a turning motor into reverse takes twice the starting current."
+   },
+   "pins": [
+    [
+     "drum",
+     "M1"
+    ],
+    [
+     "drum",
+     "M2"
+    ],
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "struct Stage {\n  const char* name;\n  int drum;             // -255 ile 255 arası, eksi: öbür yöne\n  bool pump;\n  int milliseconds;\n};\n\n// Yıkama programı. Değiştirmek için yalnız bu tabloya dokun.\nconst Stage WASH[] = {\n  {\"su al\",      0, true, 1500},\n  {\"sağa\",    140, false, 1200},\n  {\"dinlen\",     0, false, 500},\n  {\"sola\",    -140, false, 1200},\n  {\"dinlen\",     0, false, 500},\n  {\"sık\",      255, false, 2000},\n};\n\nconst int START_PIN = 2;\nconst int DRUM_SPEED = 3, DRUM_LEFT = 4, DRUM_RIGHT = 5;\nconst int PUMP_PLUS = 6, PUMP_MINUS = 7, PUMP_ON = 8;\n\nvoid drum(int speed) {\n  digitalWrite(DRUM_RIGHT, speed > 0);\n  digitalWrite(DRUM_LEFT, speed < 0);\n  analogWrite(DRUM_SPEED, abs(speed));\n}\n\nvoid setup() {\n  pinMode(START_PIN, INPUT_PULLUP);\n  for (int pin = DRUM_SPEED; pin <= PUMP_ON; pin++) pinMode(pin, OUTPUT);\n  digitalWrite(PUMP_PLUS, HIGH);  // pompa hep aynı yöne döner\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(START_PIN) == HIGH) return;\n\n  for (const Stage& stage : WASH) {\n    Serial.println(stage.name);\n    drum(stage.drum);\n    digitalWrite(PUMP_ON, stage.pump);\n    delay(stage.milliseconds);\n  }\n  drum(0);\n  Serial.println(\"bitti\");\n}\n",
+  "en": "struct Stage {\n  const char* name;\n  int drum;             // from -255 to 255, minus: the other way\n  bool pump;\n  int milliseconds;\n};\n\n// The wash. To change it, touch only this table.\nconst Stage WASH[] = {\n  {\"fill\",      0, true, 1500},\n  {\"right\",    140, false, 1200},\n  {\"rest\",     0, false, 500},\n  {\"left\",    -140, false, 1200},\n  {\"rest\",     0, false, 500},\n  {\"spin\",      255, false, 2000},\n};\n\nconst int START_PIN = 2;\nconst int DRUM_SPEED = 3, DRUM_LEFT = 4, DRUM_RIGHT = 5;\nconst int PUMP_PLUS = 6, PUMP_MINUS = 7, PUMP_ON = 8;\n\nvoid drum(int speed) {\n  digitalWrite(DRUM_RIGHT, speed > 0);\n  digitalWrite(DRUM_LEFT, speed < 0);\n  analogWrite(DRUM_SPEED, abs(speed));\n}\n\nvoid setup() {\n  pinMode(START_PIN, INPUT_PULLUP);\n  for (int pin = DRUM_SPEED; pin <= PUMP_ON; pin++) pinMode(pin, OUTPUT);\n  digitalWrite(PUMP_PLUS, HIGH);  // the pump always turns the same way\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(START_PIN) == HIGH) return;\n\n  for (const Stage& stage : WASH) {\n    Serial.println(stage.name);\n    drum(stage.drum);\n    digitalWrite(PUMP_ON, stage.pump);\n    delay(stage.milliseconds);\n  }\n  drum(0);\n  Serial.println(\"done\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir durulama eklemek için ne yaparsın?",
+    "en": "What do you do to add a rinse?"
+   },
+   "answer": {
+    "tr": "Tabloya sıkmadan önce üç satır eklersin: su al, sağa, sola. Programın geri kalanı değişmez.",
+    "en": "Add three lines before the spin: fill, right, left. The rest of the program stays as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "rpm": {
+    "drum": [
+     -0.5,
+     0.5
+    ]
+   },
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "fill"
+  },
+  {
+   "hold": {
+    "start": {}
+   },
+   "run": 0.7,
+   "rpm": {
+    "drum": [
+     -0.5,
+     0.5
+    ]
+   },
+   "milliamps": {
+    "pump.+": [
+     205,
+     222
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "said": "right",
+   "rpm": {
+    "drum": [
+     88,
+     100
+    ]
+   },
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "said": "rest",
+   "rpm": {
+    "drum": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "said": "left",
+   "rpm": {
+    "drum": [
+     -100,
+     -88
+    ]
+   }
+  },
+  {
+   "run": 2.2,
+   "said": [
+    "rest",
+    "spin"
+   ],
+   "rpm": {
+    "drum": [
+     152,
+     161
+    ]
+   }
+  },
+  {
+   "run": 1.8,
+   "said": "done",
+   "rpm": {
+    "drum": [
+     -0.5,
+     0.5
+    ]
+   }
+  }
+ ]
+}

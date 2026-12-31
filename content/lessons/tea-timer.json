@@ -1,0 +1,580 @@
+{
+ "id": "tea-timer",
+ "order": 408,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çay ne zaman içilir?",
+  "en": "When is my tea ready?"
+ },
+ "summary": {
+  "tr": "Bardağa dokunmadan ölçer ve çayın kaç dakika sonra 60 dereceye ineceğini hesaplar.",
+  "en": "It measures without touching the cup and works out how many minutes it takes until the tea is down to 60 degrees."
+ },
+ "project": {
+  "format": 1,
+  "name": "When is my tea ready?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/qt-py-esp32-s3",
+    "at": [
+     93.89,
+     14.48
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/mlx90614-3v",
+    "at": [
+     119.44,
+     20.43
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     123.05,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     145.91,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ready",
+    "item": "generic/led-5mm",
+    "at": [
+     155.04,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     79,
+     -40.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+9"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R-8"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Uzaktan bakan termometre",
+    "en": "A thermometer that looks from afar"
+   },
+   "text": {
+    "tr": "MLX90614 çayın sıcaklığını saçtığı kızılötesi ışıktan bulur, aynı anda odanınkini de ölçer. Bu türü 3,3 V ister. 4,7 kΩ'luk iki direnç SDA ile SCL'yi boşta 3,3 V'ta tutar; kartın içindekiler bunun için zayıftır.",
+    "en": "The MLX90614 finds the temperature of the tea from the infrared light it gives off, and measures the room at the same time. This kind wants 3.3 V. Two 4.7 kΩ resistors hold SDA and SCL at 3.3 V while nobody talks; those inside the board are too weak for that."
+   },
+   "pins": [
+    [
+     "sensor",
+     "PWR"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "r3",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran ve ışık",
+    "en": "Display and light"
+   },
+   "text": {
+    "tr": "Ekran kalan dakikayı gösterir, yeşil LED \"içebilirsin\" der. 220 Ω dirençle LED'den yaklaşık 5 mA geçer.",
+    "en": "The display shows the minutes that are left, and the green LED says \"ready to drink\". With the 220 Ω resistor about 5 mA pass through the LED."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "ready",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Soğumanın kuralı",
+    "en": "The rule of cooling"
+   },
+   "text": {
+    "tr": "Çay ile oda arasındaki fark her dakika aynı oranda küçülür: 58 dereceden 57'ye indiyse sonraki dakikada da 57'nin 58'de birini kaybeder. Program bu oranı iki ölçümden bulur ve 60 dereceye kaç adım kaldığını hesaplar.",
+    "en": "The gap between tea and room shrinks by the same share every minute: if it went from 58 degrees to 57, it loses one 58th of the rest in the next minute too. The program finds this share from two readings and works out how many such steps are left to 60 degrees."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçek çay için",
+    "en": "For real tea"
+   },
+   "text": {
+    "tr": "Sensör bardağa yukarıdan, 5 santimden baksın. PAUSE 3 saniyeyken masada beklemeden denersin. Gerçek çayda 60000 yap: her adım bir dakika olur ve ekrandaki sayı gerçekten dakikadır.",
+    "en": "Let the sensor look down into the cup from 5 centimetres. With a PAUSE of 3 seconds you can try it without waiting. For real tea make it 60000: each step is then one minute, and the number on the display really means minutes."
+   },
+   "pins": [
+    [
+     "esp",
+     "SDA"
+    ],
+    [
+     "esp",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_MLX90614.h>\n#include <TM1637Display.h>\n#include <math.h>\n\nconst float GOAL = 60;      // bu sıcaklıkta içilir\nconst int PAUSE = 3000;     // gerçek çayda 60000 yaz\nconst int LIGHT_PIN = RX;   // kartın üstünde RX yazan pin\n\nAdafruit_MLX90614 sensor;\nTM1637Display display(MOSI, MISO);  // CLK, DIO\nfloat before;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  display.setBrightness(4);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  delay(300);\n  before = sensor.readObjectTempC();\n}\n\nvoid loop() {\n  delay(PAUSE);\n  float tea = sensor.readObjectTempC();\n  float room = sensor.readAmbientTempC();\n  digitalWrite(LIGHT_PIN, tea <= GOAL);\n\n  if (tea <= GOAL) {\n    display.showNumberDec(0);\n    Serial.println(\"Afiyet olsun\");\n  } else if (before - tea > 0.05) {\n    float share = (tea - room) / (before - room);          // fark ne kadar kaldı\n    int minutes = round(log((GOAL - room) / (tea - room)) / log(share));\n    display.showNumberDec(minutes);\n    Serial.printf(\"%.1f C, %d dk\\n\", tea, minutes);\n  } else {\n    Serial.println(\"Daha soğumuyor\");\n  }\n  before = tea;\n}\n",
+  "en": "#include <Adafruit_MLX90614.h>\n#include <TM1637Display.h>\n#include <math.h>\n\nconst float GOAL = 60;      // good to drink at this temperature\nconst int PAUSE = 3000;     // write 60000 for real tea\nconst int LIGHT_PIN = RX;   // the pin marked RX on the board\n\nAdafruit_MLX90614 sensor;\nTM1637Display display(MOSI, MISO);  // CLK, DIO\nfloat before;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  display.setBrightness(4);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  delay(300);\n  before = sensor.readObjectTempC();\n}\n\nvoid loop() {\n  delay(PAUSE);\n  float tea = sensor.readObjectTempC();\n  float room = sensor.readAmbientTempC();\n  digitalWrite(LIGHT_PIN, tea <= GOAL);\n\n  if (tea <= GOAL) {\n    display.showNumberDec(0);\n    Serial.println(\"Enjoy your tea\");\n  } else if (before - tea > 0.05) {\n    float share = (tea - room) / (before - room);          // how much of the gap is left\n    int minutes = round(log((GOAL - room) / (tea - room)) / log(share));\n    display.showNumberDec(minutes);\n    Serial.printf(\"%.1f C, %d min\\n\", tea, minutes);\n  } else {\n    Serial.println(\"Not cooling yet\");\n  }\n  before = tea;\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sütü hemen mi, yoksa beş dakika sonra mı katarsan çay daha çabuk soğur?",
+    "en": "Does the tea cool sooner if you add the milk at once or after five minutes?"
+   },
+   "answer": {
+    "tr": "Beş dakika sonra. Sıcak çay odaya daha hızlı ısı verir, çünkü fark büyüktür. Sütü baştan katarsan fark küçülür ve çay yavaş soğur.",
+    "en": "After five minutes. Hot tea loses warmth faster because the gap to the room is larger. With the milk in it from the start the gap is smaller and it cools more slowly."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "target": 80,
+      "celsius": 22
+     }
+    }
+   },
+   "run": 2,
+   "unsaid": "No sensor",
+   "lit": {
+    "ready": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "target": 79,
+      "celsius": 22
+     }
+    }
+   },
+   "run": 3,
+   "said": "79.0 C, 23 min",
+   "lit": {
+    "ready": false,
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "target": 78,
+      "celsius": 22
+     }
+    }
+   },
+   "run": 3,
+   "said": "78.0 C, 22 min",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": false,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "run": 3,
+   "said": "Not cooling yet"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "target": 59.5,
+      "celsius": 22
+     }
+    }
+   },
+   "run": 3,
+   "said": "Enjoy your tea",
+   "lit": {
+    "ready": true,
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   },
+   "milliamps": {
+    "ready.A": [
+     3,
+     8
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "id": "what-a-leaf-eats",
+ "order": 422,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yaprak hangi ışığı yer?",
+  "en": "What light do leaves eat?"
+ },
+ "summary": {
+  "tr": "Işığı sekiz renge böler: kısa kalan çubuklar, yaprağın yediği renklerdir.",
+  "en": "It splits light into eight colours: the short bars are the colours that the leaf has eaten."
+ },
+ "project": {
+  "format": 1,
+  "name": "What light do leaves eat?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-rp2040",
+    "at": [
+     93.775,
+     14.005
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/as7341-breakout",
+    "at": [
+     119.84,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "white",
+    "item": "generic/push-button-6mm",
+    "at": [
+     153.53,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "adafruit/oled-128x64-096",
+    "at": [
+     101.395,
+     71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "Clk"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "oled",
+     "Data"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "oled",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-11"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sekiz gözlü sensör",
+    "en": "A sensor with eight eyes"
+   },
+   "text": {
+    "tr": "Beyaz ışık bütün renklerin karışımıdır. AS7341'in sekiz gözünün her birinin önünde başka bir süzgeç vardır: ilki moru, sonuncusu koyu kırmızıyı görür.",
+    "en": "White light is a mixture of all colours. Each of the eight eyes of the AS7341 has another filter in front of it: the first one sees violet, the last one deep red."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce beyaz kâğıt",
+    "en": "White paper first"
+   },
+   "text": {
+    "tr": "Lambanın ışığında her renkten aynı miktar yoktur, gözler de eşit duyarlı değildir. Sensörü beyaz kâğıda tut ve düğmeye bas: program o sekiz sayıyı %100 sayar.",
+    "en": "A lamp does not give the same amount of every colour, and the eyes are not equally sensitive. Hold the sensor over white paper and press the button: the program takes those eight numbers as 100 %."
+   },
+   "pins": [
+    [
+     "white",
+     "1"
+    ],
+    [
+     "xiao",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonra yaprak",
+    "en": "Then the leaf"
+   },
+   "text": {
+    "tr": "Aynı ışıkta, aynı yükseklikten yaprağa bak. En kısa kalanlar mor, mavi ve kırmızıdır: yaprak en çok bunlarla besin yapar. Yeşilin daha çoğu geri gelir; yaprağı bu yüzden yeşil görürsün.",
+    "en": "Look at a leaf in the same light, from the same height. The shortest bars are violet, blue and red: the leaf makes most of its food from them. More of the green comes back, and that is why you see a leaf as green."
+   },
+   "pins": [
+    [
+     "oled",
+     "Data"
+    ],
+    [
+     "oled",
+     "Clk"
+    ],
+    [
+     "oled",
+     "VIN"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_AS7341.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON = D6;\nconst int PLACES[] = {0, 1, 2, 3, 6, 7, 8, 9};      // 4 ve 5: süzgeçsiz ve kızılötesi\nconst int WAVES[] = {415, 445, 480, 515, 555, 590, 630, 680};   // nm\n\nAdafruit_AS7341 sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nuint16_t seen[12];\nfloat white[8];\n\nbool look() {\n  return sensor.readAllChannels(seen);\n}\n\nvoid takeWhite() {\n  if (!look()) return;\n  for (int i = 0; i < 8; i++) white[i] = max((int)seen[PLACES[i]], 1);\n  Serial.println(\"Beyaz alındı\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3D);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  sensor.setATIME(29);                               // bir ölçüm 83 ms\n  sensor.setASTEP(999);\n  sensor.setGain(AS7341_GAIN_64X);\n  takeWhite();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    takeWhite();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (!look()) return;\n\n  screen.clearDisplay();\n  int best = 0;\n  int percent[8];\n  for (int i = 0; i < 8; i++) {\n    percent[i] = round(100 * seen[PLACES[i]] / white[i]);\n    if (percent[i] > percent[best]) best = i;\n    int tall = min(percent[i], 100) * 60 / 100;\n    screen.fillRect(i * 16 + 2, 63 - tall, 12, tall + 1, SSD1306_WHITE);\n    Serial.print(percent[i]);\n    Serial.print(\" \");\n  }\n  screen.display();\n  Serial.print(\"| en çok \");\n  Serial.print(WAVES[best]);\n  Serial.println(\" nm\");\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_AS7341.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON = D6;\nconst int PLACES[] = {0, 1, 2, 3, 6, 7, 8, 9};      // 4 and 5: no filter, and infrared\nconst int WAVES[] = {415, 445, 480, 515, 555, 590, 630, 680};   // nm\n\nAdafruit_AS7341 sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nuint16_t seen[12];\nfloat white[8];\n\nbool look() {\n  return sensor.readAllChannels(seen);\n}\n\nvoid takeWhite() {\n  if (!look()) return;\n  for (int i = 0; i < 8; i++) white[i] = max((int)seen[PLACES[i]], 1);\n  Serial.println(\"White taken\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3D);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  sensor.setATIME(29);                               // one reading takes 83 ms\n  sensor.setASTEP(999);\n  sensor.setGain(AS7341_GAIN_64X);\n  takeWhite();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    takeWhite();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (!look()) return;\n\n  screen.clearDisplay();\n  int best = 0;\n  int percent[8];\n  for (int i = 0; i < 8; i++) {\n    percent[i] = round(100 * seen[PLACES[i]] / white[i]);\n    if (percent[i] > percent[best]) best = i;\n    int tall = min(percent[i], 100) * 60 / 100;\n    screen.fillRect(i * 16 + 2, 63 - tall, 12, tall + 1, SSD1306_WHITE);\n    Serial.print(percent[i]);\n    Serial.print(\" \");\n  }\n  screen.display();\n  Serial.print(\"| most \");\n  Serial.print(WAVES[best]);\n  Serial.println(\" nm\");\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yaprağa yalnız yeşil ışık verirsen ne olur?",
+    "en": "What happens if you give a leaf nothing but green light?"
+   },
+   "answer": {
+    "tr": "Yaşar ama daha yavaş büyür, çünkü yeşilin daha azını tutar. Bazı seralar bu yüzden pembe görünür: lambaları yaprağın en çok tuttuğu renkleri, kırmızı ile maviyi verir.",
+    "en": "It lives but grows more slowly, because it catches less of the green. This is why some greenhouses look pink: their lamps give the colours that leaves catch best, red and blue."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 300,
+      "red": 50,
+      "green": 50,
+      "blue": 50
+     }
+    }
+   },
+   "run": 1.5,
+   "unsaid": "No sensor"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 300,
+      "red": 100,
+      "green": 100,
+      "blue": 100
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "white": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "White taken"
+  },
+  {
+   "hold": {
+    "white": {}
+   },
+   "run": 1,
+   "said": "100 100 100 100 100 100 100 100",
+   "drawn": {
+    "oled": [
+     27,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "red": 10,
+      "green": 30,
+      "blue": 10
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "10 10 20 30 30 20 10 10 | most",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "red": 90,
+      "green": 15,
+      "blue": 10
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "90 90 | most 630 nm",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

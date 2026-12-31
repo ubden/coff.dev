@@ -1,0 +1,684 @@
+{
+ "id": "simon-says",
+ "order": 450,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Işıkları tekrarla",
+  "en": "Repeat the lights"
+ },
+ "summary": {
+  "tr": "Kart ışık ve sesle bir sıra çalar, sen düğmelerle tekrarlarsın; her turda sıra bir adım uzar.",
+  "en": "The board plays a sequence of lights and notes, you repeat it with the buttons, and every round it gets one step longer."
+ },
+ "project": {
+  "format": 1,
+  "name": "Repeat the lights",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     -45,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     -39.25,
+     -52.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     -29.09,
+     -38.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light1",
+    "item": "generic/led-5mm",
+    "at": [
+     -19.96,
+     -56.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     -8.77,
+     -52.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     1.39,
+     -38.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light2",
+    "item": "generic/led-5mm",
+    "at": [
+     10.52,
+     -56.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button3",
+    "item": "generic/push-button-6mm",
+    "at": [
+     21.71,
+     -52.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     31.87,
+     -38.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light3",
+    "item": "generic/led-5mm",
+    "at": [
+     41,
+     -56.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button4",
+    "item": "generic/push-button-6mm",
+    "at": [
+     52.19,
+     -52.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     62.35,
+     -38.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light4",
+    "item": "generic/led-5mm",
+    "at": [
+     71.48,
+     -56.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     82.67,
+     -38.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     91.09,
+     -61.89
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a38"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a50"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört kez aynı şey",
+    "en": "Four times the same"
+   },
+   "text": {
+    "tr": "Her düğmenin yanında kendi LED'i ve 220 Ω direnci durur. Düğmeler D10, D8, D6 ve D4'e, ışıklar D9, D7, D5 ve D3'e gider.",
+    "en": "Each button has its own LED and 220 Ω resistor next to it. The buttons go to D10, D8, D6 and D4, the lights to D9, D7, D5 and D3."
+   },
+   "pins": [
+    [
+     "button1",
+     "1"
+    ],
+    [
+     "light1",
+     "A"
+    ],
+    [
+     "button2",
+     "1"
+    ],
+    [
+     "light2",
+     "A"
+    ],
+    [
+     "button3",
+     "1"
+    ],
+    [
+     "light3",
+     "A"
+    ],
+    [
+     "button4",
+     "1"
+    ],
+    [
+     "light4",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer",
+    "en": "The buzzer"
+   },
+   "text": {
+    "tr": "Her ışığın bir notası vardır; kulak, gözün kaçırdığını hatırlar. D2 ile buzzer arasındaki 220 Ω, akımı 19 mA'de tutar.",
+    "en": "Every light has a note of its own: the ear remembers what the eye has missed. The 220 Ω resistor between D2 and the buzzer keeps the current at 19 mA."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r5",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıra bir dizide durur",
+    "en": "The sequence lives in an array"
+   },
+   "text": {
+    "tr": "song dizisi 50 sayı tutar. Program her turda sonuna 0 ile 3 arasında yeni bir sayı yazar, baştan çalar ve basışlarını bu listeyle karşılaştırır.",
+    "en": "The array song has room for 50 numbers. Every round the program writes a new one from 0 to 3 at the end, plays all of them and compares your presses with the list."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTONS[] = {10, 8, 6, 4};\nconst int LIGHTS[] = {9, 7, 5, 3};\nconst int NOTES[] = {262, 330, 392, 523};  // do, mi, sol, ince do\nconst int BUZZER_PIN = 2;\nconst int LONGEST = 50;\n\nbyte song[LONGEST];  // hangi ışık kaçıncı sırada\nint length = 0;\n\nvoid on(int i) {\n  digitalWrite(LIGHTS[i], HIGH);\n  tone(BUZZER_PIN, NOTES[i]);\n}\n\nvoid off(int i) {\n  digitalWrite(LIGHTS[i], LOW);\n  noTone(BUZZER_PIN);\n}\n\nint waitForPress() {\n  while (true) {\n    for (int i = 0; i < 4; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        on(i);\n        delay(30);\n        while (digitalRead(BUTTONS[i]) == LOW) {}  // bırakana kadar çal\n        off(i);\n        delay(30);\n        return i;\n      }\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 4; i++) {\n    pinMode(BUTTONS[i], INPUT_PULLUP);\n    pinMode(LIGHTS[i], OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (length == LONGEST) length = 0;\n  song[length] = random(4);\n  length++;\n  Serial.print(\"Tur \");\n  Serial.println(length);\n  delay(600);\n\n  for (int i = 0; i < length; i++) {\n    on(song[i]);\n    delay(350);\n    off(song[i]);\n    delay(120);\n  }\n\n  for (int i = 0; i < length; i++) {\n    if (waitForPress() != song[i]) {\n      Serial.println(\"Yanlış, baştan!\");\n      tone(BUZZER_PIN, 110, 800);\n      delay(1500);\n      length = 0;\n      return;\n    }\n  }\n}\n",
+  "en": "const int BUTTONS[] = {10, 8, 6, 4};\nconst int LIGHTS[] = {9, 7, 5, 3};\nconst int NOTES[] = {262, 330, 392, 523};  // C, E, G and a high C\nconst int BUZZER_PIN = 2;\nconst int LONGEST = 50;\n\nbyte song[LONGEST];  // which light comes when\nint length = 0;\n\nvoid on(int i) {\n  digitalWrite(LIGHTS[i], HIGH);\n  tone(BUZZER_PIN, NOTES[i]);\n}\n\nvoid off(int i) {\n  digitalWrite(LIGHTS[i], LOW);\n  noTone(BUZZER_PIN);\n}\n\nint waitForPress() {\n  while (true) {\n    for (int i = 0; i < 4; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        on(i);\n        delay(30);\n        while (digitalRead(BUTTONS[i]) == LOW) {}  // sound until it is released\n        off(i);\n        delay(30);\n        return i;\n      }\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 4; i++) {\n    pinMode(BUTTONS[i], INPUT_PULLUP);\n    pinMode(LIGHTS[i], OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (length == LONGEST) length = 0;\n  song[length] = random(4);\n  length++;\n  Serial.print(\"Round \");\n  Serial.println(length);\n  delay(600);\n\n  for (int i = 0; i < length; i++) {\n    on(song[i]);\n    delay(350);\n    off(song[i]);\n    delay(120);\n  }\n\n  for (int i = 0; i < length; i++) {\n    if (waitForPress() != song[i]) {\n      Serial.println(\"Wrong, start again!\");\n      tone(BUZZER_PIN, 110, 800);\n      delay(1500);\n      length = 0;\n      return;\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı her açtığında ilk oyun aynı sırayla başlar. Neden, nasıl düzelir?",
+    "en": "After every start the first game has the same sequence. Why, and how do you change that?"
+   },
+   "answer": {
+    "tr": "random() şans bilmez, bir sayıdan öbürünü hesaplar ve hep aynı yerden başlar. Oyunu bir düğmeyle başlatıp o anda randomSeed(micros()) dersen başlangıcı senin parmağın seçer.",
+    "en": "random() knows nothing of luck: it works out each number from the last one, and always begins at the same place. Start the game with a button and call randomSeed(micros()) at that moment, and your finger picks the beginning."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.75,
+   "said": "Round 1",
+   "lit": {
+    "light4": true,
+    "light1": false
+   },
+   "sounds": {
+    "buzzer": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "light4": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "light4": true
+   },
+   "sounds": {
+    "buzzer": [
+     515,
+     531
+    ]
+   },
+   "unsaid": "Round"
+  },
+  {
+   "hold": {
+    "button4": {}
+   },
+   "run": 0.8,
+   "said": "Round 2",
+   "lit": {
+    "light4": true
+   }
+  },
+  {
+   "run": 0.45,
+   "lit": {
+    "light2": true,
+    "light4": false
+   },
+   "sounds": {
+    "buzzer": [
+     325,
+     335
+    ]
+   }
+  },
+  {
+   "run": 0.45,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button4": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button2": {}
+   },
+   "run": 2.3,
+   "said": "Round 3",
+   "lit": {
+    "light2": false
+   }
+  },
+  {
+   "hold": {
+    "button4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button4": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light1": true
+   },
+   "unsaid": "Wrong"
+  },
+  {
+   "hold": {
+    "button1": {}
+   },
+   "run": 0.3,
+   "said": "Wrong",
+   "sounds": {
+    "buzzer": [
+     107,
+     113
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "said": "Round 1"
+  }
+ ]
+}

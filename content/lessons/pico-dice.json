@@ -310,5 +310,59 @@
    }
   }
  ],
- "language": "python"
+ "language": "python",
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "oled": [
+     4.27,
+     4.32
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 0.3,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "run": 2.5,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     4.27,
+     10.43
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "drawn": {
+    "oled": [
+     4.27,
+     10.43
+    ]
+   }
+  }
+ ]
 }

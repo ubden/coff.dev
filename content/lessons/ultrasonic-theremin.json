@@ -1,0 +1,377 @@
+{
+ "id": "ultrasonic-theremin",
+ "order": 454,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Dokunmadan çalınan çalgı",
+  "en": "Play music without touching"
+ },
+ "summary": {
+  "tr": "Elini sensöre yaklaştır ve uzaklaştır: ses kayarak incelir, kalınlaşır.",
+  "en": "Move your hand to and from the sensor and the tone glides up and down."
+ },
+ "project": {
+  "format": 1,
+  "name": "Play music without touching",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     108.61,
+     13.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sonar",
+    "item": "generic/hc-sr04",
+    "at": [
+     121.5,
+     -40.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "sonar",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "sonar",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "sonar",
+     "Trig"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "sonar",
+     "Echo"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensör",
+    "en": "The sensor"
+   },
+   "text": {
+    "tr": "Trig D9'a, Echo D10'a gider. Sensör duyamayacağın kadar ince bir ses yollar; ses elinden geri dönene kadar Echo 1'de kalır.",
+    "en": "Trig goes to D9 and Echo to D10. The sensor sends out a sound too high for your ears, and Echo stays at 1 until it is back from your hand."
+   },
+   "pins": [
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "sonar",
+     "Echo"
+    ],
+    [
+     "sonar",
+     "VCC"
+    ],
+    [
+     "sonar",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer",
+    "en": "The buzzer"
+   },
+   "text": {
+    "tr": "D2, 220 Ω üzerinden buzzer'ı çalar. Direnç akımı 19 mA'de tutar.",
+    "en": "D2 plays the buzzer through a 220 Ω resistor, which keeps the current at 19 mA."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kulak toplamaz, çarpar",
+    "en": "Ears multiply"
+   },
+   "text": {
+    "tr": "Bir oktav yukarısı iki kat frekanstır: 220, 440, 880. pow(2, …) bu yüzden var: elin her 24 cm uzaklaşınca ses bir oktav incelir, her 2 cm tam yarım perdedir.",
+    "en": "One octave higher means twice the frequency: 220, 440, 880. That is what pow(2, …) is for: move your hand 24 cm away and the tone climbs an octave, and 2 cm always make a semitone."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kayma",
+    "en": "The glide"
+   },
+   "text": {
+    "tr": "Ses yeni yerine bir anda sıçramaz, her turda yolun %30'unu gider. Theremin denen eski çalgının sesi de böyle kayar.",
+    "en": "The tone does not jump to its new place: in each round it goes 30% of the way. The theremin, an old instrument you play without touching it, glides like this too."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUZZER_PIN = 2;\nconst int TRIG_PIN = 9;\nconst int ECHO_PIN = 10;\n\nfloat pitch = 0;  // çalan ses, 0 ise sessiz\n\nfloat distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 10000) / 58.0;  // ses 1 cm gidip gelmek için 58 mikrosaniye harcar\n}\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n}\n\nvoid loop() {\n  float cm = distance();\n  if (cm == 0 || cm > 60) {  // el yok\n    noTone(BUZZER_PIN);\n    pitch = 0;\n  } else {\n    float wanted = 220 * pow(2, (max(cm, 5.0) - 5) / 24);\n    if (pitch == 0) pitch = wanted;\n    pitch += 0.3 * (wanted - pitch);\n    tone(BUZZER_PIN, pitch);\n  }\n  delay(25);\n}\n",
+  "en": "const int BUZZER_PIN = 2;\nconst int TRIG_PIN = 9;\nconst int ECHO_PIN = 10;\n\nfloat pitch = 0;  // the tone that sounds, 0 for silence\n\nfloat distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 10000) / 58.0;  // sound needs 58 microseconds for 1 cm and back\n}\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n}\n\nvoid loop() {\n  float cm = distance();\n  if (cm == 0 || cm > 60) {  // no hand\n    noTone(BUZZER_PIN);\n    pitch = 0;\n  } else {\n    float wanted = 220 * pow(2, (max(cm, 5.0) - 5) / 24);\n    if (pitch == 0) pitch = wanted;\n    pitch += 0.3 * (wanted - pitch);\n    tone(BUZZER_PIN, pitch);\n  }\n  delay(25);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "pow yerine 220 + cm * 10 yazsaydık ne duyardık?",
+    "en": "What would we hear with 220 + cm * 10 in place of pow?"
+   },
+   "answer": {
+    "tr": "Yakında küçük bir hareket sesi çok, uzakta az değiştirirdi. İlk 22 cm 220'den 440'a, tam bir oktav çıkar; 44 ile 66 cm arası ise 660'tan 880'e, yarım oktavdan az.",
+    "en": "Close by, a small move would change the tone a lot, and far away only a little. The first 22 cm go from 220 to 440, a whole octave, but from 44 to 66 cm it is 660 to 880, less than half of one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 150
+     }
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.6,
+   "sounds": {
+    "buzzer": [
+     216,
+     226
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 29
+     }
+    }
+   },
+   "run": 0.07,
+   "sounds": {
+    "buzzer": [
+     240,
+     400
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "sounds": {
+    "buzzer": [
+     432,
+     450
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 53
+     }
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "buzzer": [
+     865,
+     905
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 150
+     }
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

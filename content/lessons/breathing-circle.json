@@ -1,0 +1,328 @@
+{
+ "id": "breathing-circle",
+ "order": 326,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Nefes dairesi",
+  "en": "A circle to breathe with"
+ },
+ "summary": {
+  "tr": "Daire büyürken nefes al, küçülürken ver: 4 saniye içeri, 6 saniye dışarı.",
+  "en": "Breathe in while the circle grows and out while it shrinks: 4 seconds in, 6 seconds out."
+ },
+ "project": {
+  "format": 1,
+  "name": "A circle to breathe with",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/st7789-ips-20",
+    "at": [
+     12.31,
+     74.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "screen",
+     "RES"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "screen",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "screen",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "BLK"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+30"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Bu ekranda SCL saat, SDA veri demektir ama I2C değil SPI konuşur: SCL GP2'ye, SDA GP3'e, CS GP5'e, DC GP6'ya, RES GP7'ye gider.",
+    "en": "On this display SCL is the clock and SDA the data, yet it speaks SPI and not I2C: SCL goes to GP2, SDA to GP3, CS to GP5, DC to GP6 and RES to GP7."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RES"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü ve arka ışığı ver",
+    "en": "Give it power and light"
+   },
+   "text": {
+    "tr": "VCC ve BLK 3,3 V alır. BLK resmin arkasındaki ışığın anahtarıdır: 3,3 V ışığı yakar, GND söndürür.",
+    "en": "VCC and BLK get 3.3 V. BLK is the switch of the light behind the picture: 3.3 V keeps it on, GND turns it off."
+   },
+   "pins": [
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "BLK"
+    ],
+    [
+     "screen",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nefesle birlikte",
+    "en": "Go along with it"
+   },
+   "text": {
+    "tr": "Daire 4 saniye büyür: nefes al. Sonra 6 saniye küçülür: nefes ver. Bir nefes 10 saniye, dakikada 6 nefes eder. Zorlanırsan IN ve OUT sürelerini kısalt.",
+    "en": "The circle grows for 4 seconds: breathe in. Then it shrinks for 6: breathe out. One breath takes 10 seconds, so that is 6 a minute. If it feels hard, make IN and OUT shorter."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız değişeni boya",
+    "en": "Paint only what changed"
+   },
+   "text": {
+    "tr": "En büyük daire 38.000 noktadır, onu her seferinde silip çizmek ekranı titretir. Program yalnız eski ve yeni daire arasındaki ince halkayı boyar, bu da en çok 700 kadar noktadır.",
+    "en": "The largest circle has 38,000 dots, and wiping and drawing it each time would make the picture flicker. The program paints only the thin ring between the old circle and the new one, about 700 dots at most."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 6, 7);  // CS, DC, RES\nconst unsigned long IN = 4000, OUT = 6000;  // içeri ve dışarı, milisaniye\nconst int SMALL = 20, LARGE = 110;\nint radius = -1;                            // henüz daire yok\nbool wasIn = false;\n\nint halfWidth(int size, int y) {            // dairenin y yüksekliğindeki yarı genişliği\n  return abs(y) <= size ? (int)sqrt(size * size - y * y) : -1;\n}\n\n// Yalnız eski daire ile yeni daire arasında kalan halkayı boyar\nvoid resize(int to) {\n  int big = max(radius, to), small = min(radius, to);\n  uint16_t color = to > radius ? 0x04BF : ST77XX_BLACK;\n  screen.startWrite();\n  for (int y = -big; y <= big; y++) {\n    int outer = halfWidth(big, y), inner = halfWidth(small, y);\n    if (inner < 0) screen.writeFastHLine(120 - outer, 130 + y, 2 * outer + 1, color);\n    else if (outer > inner) {\n      screen.writeFastHLine(120 - outer, 130 + y, outer - inner, color);\n      screen.writeFastHLine(121 + inner, 130 + y, outer - inner, color);\n    }\n  }\n  screen.endWrite();\n  radius = to;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  SPI.setSCK(2);\n  SPI.setTX(3);\n  screen.init(240, 320);\n  screen.setRotation(2);\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setTextSize(3);\n}\n\nvoid loop() {\n  unsigned long now = millis() % (IN + OUT);\n  bool in = now < IN;\n  if (in != wasIn) {\n    wasIn = in;\n    screen.setCursor(30, 270);\n    screen.print(in ? \"Nefes al \" : \"Nefes ver\");\n    Serial.println(in ? \"al\" : \"ver\");\n  }\n  float part = in ? now / (float)IN : 1 - (now - IN) / (float)OUT;  // 0 küçük, 1 büyük\n  int size = SMALL + part * (LARGE - SMALL);\n  if (size != radius) resize(size);\n  delay(10);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 6, 7);  // CS, DC, RES\nconst unsigned long IN = 4000, OUT = 6000;  // in and out, milliseconds\nconst int SMALL = 20, LARGE = 110;\nint radius = -1;                            // no circle yet\nbool wasIn = false;\n\nint halfWidth(int size, int y) {            // half the width of a circle at the height y\n  return abs(y) <= size ? (int)sqrt(size * size - y * y) : -1;\n}\n\n// Paints only the ring between the old circle and the new one\nvoid resize(int to) {\n  int big = max(radius, to), small = min(radius, to);\n  uint16_t color = to > radius ? 0x04BF : ST77XX_BLACK;\n  screen.startWrite();\n  for (int y = -big; y <= big; y++) {\n    int outer = halfWidth(big, y), inner = halfWidth(small, y);\n    if (inner < 0) screen.writeFastHLine(120 - outer, 130 + y, 2 * outer + 1, color);\n    else if (outer > inner) {\n      screen.writeFastHLine(120 - outer, 130 + y, outer - inner, color);\n      screen.writeFastHLine(121 + inner, 130 + y, outer - inner, color);\n    }\n  }\n  screen.endWrite();\n  radius = to;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  SPI.setSCK(2);\n  SPI.setTX(3);\n  screen.init(240, 320);\n  screen.setRotation(2);\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setTextSize(3);\n}\n\nvoid loop() {\n  unsigned long now = millis() % (IN + OUT);\n  bool in = now < IN;\n  if (in != wasIn) {\n    wasIn = in;\n    screen.setCursor(30, 270);\n    screen.print(in ? \"Breathe in \" : \"Breathe out\");\n    Serial.println(in ? \"in\" : \"out\");\n  }\n  float part = in ? now / (float)IN : 1 - (now - IN) / (float)OUT;  // 0 is small, 1 is large\n  int size = SMALL + part * (LARGE - SMALL);\n  if (size != radius) resize(size);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Daire küçülürken program ne çizer?",
+    "en": "What does the program draw while the circle shrinks?"
+   },
+   "answer": {
+    "tr": "Siyah bir halka. Ekranda silmek diye bir şey yoktur; silmek, üstünü arka planın rengiyle boyamaktır.",
+    "en": "A black ring. A display knows no wiping; to wipe something is to paint over it with the colour of the background."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "said": "in",
+   "drawn": {
+    "screen": [
+     16,
+     20
+    ]
+   }
+  },
+  {
+   "run": 1.95,
+   "drawn": {
+    "screen": [
+     48,
+     52
+    ]
+   }
+  },
+  {
+   "run": 3.05,
+   "said": "out",
+   "drawn": {
+    "screen": [
+     16,
+     21
+    ]
+   }
+  },
+  {
+   "run": 2.9,
+   "drawn": {
+    "screen": [
+     2,
+     5
+    ]
+   }
+  }
+ ]
+}

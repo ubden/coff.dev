@@ -364,5 +364,58 @@
    }
   }
  ],
- "language": "python"
+ "language": "python",
+ "check": [
+  {
+   "hold": {
+    "temp": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "21.5\n",
+   "drawn": {
+    "oled": [
+     4.03,
+     4.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "temp": {
+     "sense": {
+      "celsius": 30.25
+     }
+    }
+   },
+   "run": 2,
+   "said": "30.25\n",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "temp": {
+     "sense": {
+      "celsius": -4
+     }
+    }
+   },
+   "run": 2,
+   "said": "-4.0\n",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     3.87,
+     3.94
+    ]
+   }
+  }
+ ]
 }

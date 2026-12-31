@@ -1,379 +1,424 @@
 {
-  "id": "ball-game",
-  "order": 52,
-  "minutes": 45,
-  "title": {
-    "tr": "Topu kaçırma",
-    "en": "Do not miss the ball"
-  },
-  "summary": {
-    "tr": "Küçük renkli ekranda top zıplar, joystick ile raketi altına yetiştirirsin. Her vuruşta top hızlanır, rekorun ekranda durur.",
-    "en": "A ball bounces on a small colour display, and you move the bat under it with a joystick. It gets faster with every hit, and your best score stays on the display."
-  },
-  "project": {
-    "format": 1,
-    "name": "Catch the ball",
-    "items": [
-      {
-        "uid": "bb",
-        "item": "generic/breadboard-830",
-        "at": [
-          0,
-          0
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "esp",
-        "item": "doit/esp32-devkit-v1",
-        "at": [
-          5.23,
-          0.05
-        ],
-        "rot": 90
-      },
-      {
-        "uid": "stick",
-        "item": "generic/joystick-ky-023",
-        "at": [
-          4,
-          68
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "screen",
-        "item": "generic/st7789-ips-13",
-        "at": [
-          60,
-          66
-        ],
-        "rot": 0
-      }
+ "id": "ball-game",
+ "order": 52,
+ "minutes": 45,
+ "title": {
+  "tr": "Topu kaçırma",
+  "en": "Do not miss the ball"
+ },
+ "summary": {
+  "tr": "Küçük renkli ekranda top zıplar, joystick ile raketi altına yetiştirirsin. Her vuruşta top hızlanır, rekorun ekranda durur.",
+  "en": "A ball bounces on a small colour display, and you move the bat under it with a joystick. It gets faster with every hit, and your best score stays on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Catch the ball",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
     ],
-    "wires": [
-      {
-        "id": "w1",
-        "from": [
-          "bb",
-          "a1"
-        ],
-        "to": [
-          "bb",
-          "L+1"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w2",
-        "from": [
-          "bb",
-          "a2"
-        ],
-        "to": [
-          "bb",
-          "L-1"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w3",
-        "from": [
-          "stick",
-          "GND"
-        ],
-        "to": [
-          "bb",
-          "L-2"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w4",
-        "from": [
-          "stick",
-          "5V"
-        ],
-        "to": [
-          "bb",
-          "L+3"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w5",
-        "from": [
-          "stick",
-          "VRx"
-        ],
-        "to": [
-          "bb",
-          "a3"
-        ],
-        "color": "green"
-      },
-      {
-        "id": "w6",
-        "from": [
-          "screen",
-          "GND"
-        ],
-        "to": [
-          "bb",
-          "L-22"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w7",
-        "from": [
-          "screen",
-          "VCC"
-        ],
-        "to": [
-          "bb",
-          "L+23"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w8",
-        "from": [
-          "screen",
-          "SCL"
-        ],
-        "to": [
-          "bb",
-          "a9"
-        ],
-        "color": "yellow"
-      },
-      {
-        "id": "w9",
-        "from": [
-          "screen",
-          "SDA"
-        ],
-        "to": [
-          "bb",
-          "a15"
-        ],
-        "color": "blue"
-      },
-      {
-        "id": "w10",
-        "from": [
-          "screen",
-          "RES"
-        ],
-        "to": [
-          "bb",
-          "a5"
-        ],
-        "color": "white"
-      },
-      {
-        "id": "w11",
-        "from": [
-          "screen",
-          "DC"
-        ],
-        "to": [
-          "bb",
-          "a4"
-        ],
-        "color": "purple"
-      }
-    ]
-  },
-  "steps": [
-    {
-      "title": {
-        "tr": "Kart ve iki ray",
-        "en": "The board and two rails"
-      },
-      "text": {
-        "tr": "ESP32'yi breadboard'un sol ucuna tak: 3V3 pini 1. sütuna gelsin. a1'den artı raya, a2'den eksi raya birer kablo çek. Ekran da joystick de 3,3 V ile çalışır.",
-        "en": "Plug the ESP32 into the left end of the breadboard, with pin 3V3 in column 1. Run a wire from a1 to the plus rail and from a2 to the minus rail. Both the display and the joystick run on 3.3 V."
-      },
-      "pins": [
-        [
-          "esp",
-          "3V3"
-        ],
-        [
-          "esp",
-          "GND2"
-        ],
-        [
-          "bb",
-          "a1"
-        ],
-        [
-          "bb",
-          "a2"
-        ],
-        [
-          "bb",
-          "L+1"
-        ],
-        [
-          "bb",
-          "L-1"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Renkli ekran",
-        "en": "The colour display"
-      },
-      "text": {
-        "tr": "SCL ve SDA yazıları seni şaşırtmasın: bu ekran SPI ile konuşur. SCL D18'e, SDA D23'e, RES D4'e, DC D2'ye gider. CS pini yoktur, çünkü bu hatta tek başınadır. BLK boş kalırsa arka ışık açık olur.",
-        "en": "Do not let the names SCL and SDA fool you: this display speaks SPI. SCL goes to D18, SDA to D23, RES to D4 and DC to D2. It has no CS pin, because it is alone on these lines. With BLK left open the light behind it is on."
-      },
-      "pins": [
-        [
-          "screen",
-          "GND"
-        ],
-        [
-          "screen",
-          "VCC"
-        ],
-        [
-          "screen",
-          "SCL"
-        ],
-        [
-          "screen",
-          "SDA"
-        ],
-        [
-          "screen",
-          "RES"
-        ],
-        [
-          "screen",
-          "DC"
-        ],
-        [
-          "esp",
-          "D18"
-        ],
-        [
-          "esp",
-          "D23"
-        ],
-        [
-          "esp",
-          "D4"
-        ],
-        [
-          "esp",
-          "D2"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Joystick",
-        "en": "The joystick"
-      },
-      "text": {
-        "tr": "5V yazan pini 3,3 V'a bağla: çıkışı da böylece ESP32'ye uygun kalır. VRx D15'e gider. Kol ortadayken gerilim yarıdadır ve analogRead yaklaşık 2048 okur; sağa itince 4095'e, sola itince 0'a yaklaşır.",
-        "en": "Connect the pin marked 5V to 3.3 V, then its output suits the ESP32 too. VRx goes to D15. With the stick in the middle the voltage is one half and analogRead gives about 2048. Push it right and it goes towards 4095, left towards 0."
-      },
-      "pins": [
-        [
-          "stick",
-          "GND"
-        ],
-        [
-          "stick",
-          "5V"
-        ],
-        [
-          "stick",
-          "VRx"
-        ],
-        [
-          "esp",
-          "D15"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Hareket bir göz yanılmasıdır",
-        "en": "Movement is a trick"
-      },
-      "text": {
-        "tr": "Ekranda hiçbir şey yürümez. Program topu siyahla siler, yerini biraz değiştirir ve yeniden çizer; saniyede elliden çok kez. Yalnız topu silmek bütün ekranı silmekten yüzlerce kat hızlıdır, o yüzden görüntü titremez.",
-        "en": "Nothing really moves on a display. The program wipes the ball with black, changes its place a little and draws it again, more than fifty times a second. Wiping only the ball is hundreds of times faster than wiping everything, so the picture does not flicker."
-      },
-      "pins": [
-        [
-          "screen",
-          "SCL"
-        ],
-        [
-          "screen",
-          "SDA"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Oyna",
-        "en": "Play"
-      },
-      "text": {
-        "tr": "Çalıştır ve joystick'i sağa sola çek. Top raketin kenarına çarparsa yana sıçrar. Çok kolay geldiyse PAD sayısını küçült ya da 1.05 yerine 1.1 yaz.",
-        "en": "Run it and drag the joystick left and right. When the ball hits the edge of the bat it jumps sideways. If it is too easy, make PAD smaller or write 1.1 in place of 1.05."
-      },
-      "pins": [
-        [
-          "stick",
-          "VRx"
-        ]
-      ]
-    }
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     4,
+     68
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/st7789-ips-13",
+    "at": [
+     60,
+     66
+    ],
+    "rot": 0
+   }
   ],
-  "code": {
-    "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 tft(-1, 2, 4);   // CS yok, DC, RESET\nconst int STICK = 15;\n\nconst int SIZE = 240;    // ekran 240 x 240 nokta\nconst int PAD = 50;      // raketin genişliği\nconst int FLOOR = 228;   // raketin yüksekliği\n\nfloat x, y, dx, dy, pad;\nint score, best = 0;\n\nvoid showScore() {\n  tft.fillRect(0, 0, SIZE, 18, ST77XX_BLUE);\n  tft.setCursor(6, 2);\n  tft.setTextColor(ST77XX_WHITE);\n  tft.setTextSize(2);\n  tft.printf(\"Sayi %d   Rekor %d\", score, best);\n}\n\nvoid newGame() {\n  tft.fillScreen(ST77XX_BLACK);\n  x = random(20, SIZE - 20);\n  y = 40;\n  dx = 2.5;\n  dy = 3;\n  pad = SIZE / 2;\n  score = 0;\n  showScore();\n}\n\nvoid gameOver() {\n  best = max(best, score);\n  Serial.printf(\"Sayi: %d, rekor: %d\\n\", score, best);\n  tft.setCursor(30, 100);\n  tft.setTextColor(ST77XX_RED);\n  tft.setTextSize(4);\n  tft.print(\"KACTI!\");\n  delay(1500);\n  newGame();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(SIZE, SIZE, SPI_MODE3);\n  tft.setRotation(2);   // pinler yukarıda\n  newGame();\n}\n\nvoid loop() {\n  // Raket: kol ne kadar yana, o kadar hızlı.\n  float push = (analogRead(STICK) - 2048) / 2048.0;\n  float old = pad;\n  if (abs(push) > 0.1) pad = constrain(pad + push * 9, PAD / 2, SIZE - PAD / 2);\n  if (pad != old) tft.fillRect(old - PAD / 2, FLOOR, PAD, 8, ST77XX_BLACK);\n  tft.fillRect(pad - PAD / 2, FLOOR, PAD, 8, ST77XX_CYAN);\n\n  // Top: eskisini sil, yürüt, yenisini çiz.\n  tft.fillCircle(x, y, 5, ST77XX_BLACK);\n  x += dx;\n  y += dy;\n  if (x < 6 || x > SIZE - 6) dx = -dx;\n  if (y < 26) dy = abs(dy);\n  if (y > FLOOR - 6) {\n    if (abs(x - pad) > PAD / 2 + 4) return gameOver();\n    dy = -abs(dy) * 1.05;   // her vuruşta biraz daha hızlı\n    dx = (x - pad) / 8;     // raketin kenarı topu yana atar\n    score++;\n    showScore();\n  }\n  tft.fillCircle(x, y, 5, ST77XX_YELLOW);\n  delay(15);\n}\n",
-    "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 tft(-1, 2, 4);   // no CS, DC, RESET\nconst int STICK = 15;\n\nconst int SIZE = 240;    // the display has 240 x 240 dots\nconst int PAD = 50;      // width of the bat\nconst int FLOOR = 228;   // height of the bat\n\nfloat x, y, dx, dy, pad;\nint score, best = 0;\n\nvoid showScore() {\n  tft.fillRect(0, 0, SIZE, 18, ST77XX_BLUE);\n  tft.setCursor(6, 2);\n  tft.setTextColor(ST77XX_WHITE);\n  tft.setTextSize(2);\n  tft.printf(\"Score %d   Best %d\", score, best);\n}\n\nvoid newGame() {\n  tft.fillScreen(ST77XX_BLACK);\n  x = random(20, SIZE - 20);\n  y = 40;\n  dx = 2.5;\n  dy = 3;\n  pad = SIZE / 2;\n  score = 0;\n  showScore();\n}\n\nvoid gameOver() {\n  best = max(best, score);\n  Serial.printf(\"Score: %d, best: %d\\n\", score, best);\n  tft.setCursor(30, 100);\n  tft.setTextColor(ST77XX_RED);\n  tft.setTextSize(4);\n  tft.print(\"MISSED!\");\n  delay(1500);\n  newGame();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(SIZE, SIZE, SPI_MODE3);\n  tft.setRotation(2);   // the pins are at the top\n  newGame();\n}\n\nvoid loop() {\n  // The bat: the further the stick, the faster it goes.\n  float push = (analogRead(STICK) - 2048) / 2048.0;\n  float old = pad;\n  if (abs(push) > 0.1) pad = constrain(pad + push * 9, PAD / 2, SIZE - PAD / 2);\n  if (pad != old) tft.fillRect(old - PAD / 2, FLOOR, PAD, 8, ST77XX_BLACK);\n  tft.fillRect(pad - PAD / 2, FLOOR, PAD, 8, ST77XX_CYAN);\n\n  // The ball: wipe the old one, move it, draw the new one.\n  tft.fillCircle(x, y, 5, ST77XX_BLACK);\n  x += dx;\n  y += dy;\n  if (x < 6 || x > SIZE - 6) dx = -dx;\n  if (y < 26) dy = abs(dy);\n  if (y > FLOOR - 6) {\n    if (abs(x - pad) > PAD / 2 + 4) return gameOver();\n    dy = -abs(dy) * 1.05;   // a little faster with every hit\n    dx = (x - pad) / 8;     // the edge of the bat sends it sideways\n    score++;\n    showScore();\n  }\n  tft.fillCircle(x, y, 5, ST77XX_YELLOW);\n  delay(15);\n}\n"
-  },
-  "questions": [
-    {
-      "ask": {
-        "tr": "abs(push) > 0.1 neden var?",
-        "en": "Why is there abs(push) > 0.1?"
-      },
-      "answer": {
-        "tr": "Bıraktığın kol tam ortada durmaz, sayı 2048 yerine 2100 olabilir. Bu küçük farkı saymazsan raket kendi kendine kaymaz.",
-        "en": "A stick you let go does not rest exactly in the middle; it may give 2100 in place of 2048. Leaving out that small difference keeps the bat from drifting by itself."
-      }
-    },
-    {
-      "ask": {
-        "tr": "x ve y neden int değil float?",
-        "en": "Why are x and y float and not int?"
-      },
-      "answer": {
-        "tr": "Top her turda 2,5 nokta gider. int olsaydı buçuklar atılır, hızlanma ancak bir tam noktaya ulaşınca görünürdü.",
-        "en": "The ball moves 2.5 dots per round. With int the halves would be lost, and getting faster would only show once it adds up to a whole dot."
-      }
-    },
-    {
-      "ask": {
-        "tr": "Rekor kart kapanınca neden silinir?",
-        "en": "Why is the best score gone when the board is switched off?"
-      },
-      "answer": {
-        "tr": "best değişkeni RAM bellektedir, elektrik gidince boşalır. Kapı levhası örneğindeki Preferences ile kalıcı belleğe yazabilirsin.",
-        "en": "The variable best lives in RAM, which is emptied without power. With Preferences, as in the example about the door sign, you can write it into lasting memory."
-      }
-    }
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "stick",
+     "VRx"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "screen",
+     "RES"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "purple"
+   }
   ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart ve iki ray",
+    "en": "The board and two rails"
+   },
+   "text": {
+    "tr": "ESP32'yi breadboard'un sol ucuna tak: 3V3 pini 1. sütuna gelsin. a1'den artı raya, a2'den eksi raya birer kablo çek. Ekran da joystick de 3,3 V ile çalışır.",
+    "en": "Plug the ESP32 into the left end of the breadboard, with pin 3V3 in column 1. Run a wire from a1 to the plus rail and from a2 to the minus rail. Both the display and the joystick run on 3.3 V."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renkli ekran",
+    "en": "The colour display"
+   },
+   "text": {
+    "tr": "SCL ve SDA yazıları seni şaşırtmasın: bu ekran SPI ile konuşur. SCL D18'e, SDA D23'e, RES D4'e, DC D2'ye gider. CS pini yoktur, çünkü bu hatta tek başınadır. BLK boş kalırsa arka ışık açık olur.",
+    "en": "Do not let the names SCL and SDA fool you: this display speaks SPI. SCL goes to D18, SDA to D23, RES to D4 and DC to D2. It has no CS pin, because it is alone on these lines. With BLK left open the light behind it is on."
+   },
+   "pins": [
+    [
+     "screen",
+     "GND"
+    ],
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "RES"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "esp",
+     "D23"
+    ],
+    [
+     "esp",
+     "D4"
+    ],
+    [
+     "esp",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Joystick",
+    "en": "The joystick"
+   },
+   "text": {
+    "tr": "5V yazan pini 3,3 V'a bağla: çıkışı da böylece ESP32'ye uygun kalır. VRx D15'e gider. Kol ortadayken gerilim yarıdadır ve analogRead yaklaşık 2048 okur; sağa itince 4095'e, sola itince 0'a yaklaşır.",
+    "en": "Connect the pin marked 5V to 3.3 V, then its output suits the ESP32 too. VRx goes to D15. With the stick in the middle the voltage is one half and analogRead gives about 2048. Push it right and it goes towards 4095, left towards 0."
+   },
+   "pins": [
+    [
+     "stick",
+     "GND"
+    ],
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "esp",
+     "D15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareket bir göz yanılmasıdır",
+    "en": "Movement is a trick"
+   },
+   "text": {
+    "tr": "Ekranda hiçbir şey yürümez. Program topu siyahla siler, yerini biraz değiştirir ve yeniden çizer; saniyede elliden çok kez. Yalnız topu silmek bütün ekranı silmekten yüzlerce kat hızlıdır, o yüzden görüntü titremez.",
+    "en": "Nothing really moves on a display. The program wipes the ball with black, changes its place a little and draws it again, more than fifty times a second. Wiping only the ball is hundreds of times faster than wiping everything, so the picture does not flicker."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Çalıştır ve joystick'i sağa sola çek. Top raketin kenarına çarparsa yana sıçrar. Çok kolay geldiyse PAD sayısını küçült ya da 1.05 yerine 1.1 yaz.",
+    "en": "Run it and drag the joystick left and right. When the ball hits the edge of the bat it jumps sideways. If it is too easy, make PAD smaller or write 1.1 in place of 1.05."
+   },
+   "pins": [
+    [
+     "stick",
+     "VRx"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 tft(-1, 2, 4);   // CS yok, DC, RESET\nconst int STICK = 15;\n\nconst int SIZE = 240;    // ekran 240 x 240 nokta\nconst int PAD = 50;      // raketin genişliği\nconst int FLOOR = 228;   // raketin yüksekliği\n\nfloat x, y, dx, dy, pad;\nint score, best = 0;\n\nvoid showScore() {\n  tft.fillRect(0, 0, SIZE, 18, ST77XX_BLUE);\n  tft.setCursor(6, 2);\n  tft.setTextColor(ST77XX_WHITE);\n  tft.setTextSize(2);\n  tft.printf(\"Sayi %d   Rekor %d\", score, best);\n}\n\nvoid newGame() {\n  tft.fillScreen(ST77XX_BLACK);\n  x = random(20, SIZE - 20);\n  y = 40;\n  dx = 2.5;\n  dy = 3;\n  pad = SIZE / 2;\n  score = 0;\n  showScore();\n}\n\nvoid gameOver() {\n  best = max(best, score);\n  Serial.printf(\"Sayi: %d, rekor: %d\\n\", score, best);\n  tft.setCursor(30, 100);\n  tft.setTextColor(ST77XX_RED);\n  tft.setTextSize(4);\n  tft.print(\"KACTI!\");\n  delay(1500);\n  newGame();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(SIZE, SIZE, SPI_MODE3);\n  tft.setRotation(2);   // pinler yukarıda\n  newGame();\n}\n\nvoid loop() {\n  // Raket: kol ne kadar yana, o kadar hızlı.\n  float push = (analogRead(STICK) - 2048) / 2048.0;\n  float old = pad;\n  if (abs(push) > 0.1) pad = constrain(pad + push * 9, PAD / 2, SIZE - PAD / 2);\n  if (pad != old) tft.fillRect(old - PAD / 2, FLOOR, PAD, 8, ST77XX_BLACK);\n  tft.fillRect(pad - PAD / 2, FLOOR, PAD, 8, ST77XX_CYAN);\n\n  // Top: eskisini sil, yürüt, yenisini çiz.\n  tft.fillCircle(x, y, 5, ST77XX_BLACK);\n  x += dx;\n  y += dy;\n  if (x < 6 || x > SIZE - 6) dx = -dx;\n  if (y < 26) dy = abs(dy);\n  if (y > FLOOR - 6) {\n    if (abs(x - pad) > PAD / 2 + 4) return gameOver();\n    dy = -abs(dy) * 1.05;   // her vuruşta biraz daha hızlı\n    dx = (x - pad) / 8;     // raketin kenarı topu yana atar\n    score++;\n    showScore();\n  }\n  tft.fillCircle(x, y, 5, ST77XX_YELLOW);\n  delay(15);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 tft(-1, 2, 4);   // no CS, DC, RESET\nconst int STICK = 15;\n\nconst int SIZE = 240;    // the display has 240 x 240 dots\nconst int PAD = 50;      // width of the bat\nconst int FLOOR = 228;   // height of the bat\n\nfloat x, y, dx, dy, pad;\nint score, best = 0;\n\nvoid showScore() {\n  tft.fillRect(0, 0, SIZE, 18, ST77XX_BLUE);\n  tft.setCursor(6, 2);\n  tft.setTextColor(ST77XX_WHITE);\n  tft.setTextSize(2);\n  tft.printf(\"Score %d   Best %d\", score, best);\n}\n\nvoid newGame() {\n  tft.fillScreen(ST77XX_BLACK);\n  x = random(20, SIZE - 20);\n  y = 40;\n  dx = 2.5;\n  dy = 3;\n  pad = SIZE / 2;\n  score = 0;\n  showScore();\n}\n\nvoid gameOver() {\n  best = max(best, score);\n  Serial.printf(\"Score: %d, best: %d\\n\", score, best);\n  tft.setCursor(30, 100);\n  tft.setTextColor(ST77XX_RED);\n  tft.setTextSize(4);\n  tft.print(\"MISSED!\");\n  delay(1500);\n  newGame();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(SIZE, SIZE, SPI_MODE3);\n  tft.setRotation(2);   // the pins are at the top\n  newGame();\n}\n\nvoid loop() {\n  // The bat: the further the stick, the faster it goes.\n  float push = (analogRead(STICK) - 2048) / 2048.0;\n  float old = pad;\n  if (abs(push) > 0.1) pad = constrain(pad + push * 9, PAD / 2, SIZE - PAD / 2);\n  if (pad != old) tft.fillRect(old - PAD / 2, FLOOR, PAD, 8, ST77XX_BLACK);\n  tft.fillRect(pad - PAD / 2, FLOOR, PAD, 8, ST77XX_CYAN);\n\n  // The ball: wipe the old one, move it, draw the new one.\n  tft.fillCircle(x, y, 5, ST77XX_BLACK);\n  x += dx;\n  y += dy;\n  if (x < 6 || x > SIZE - 6) dx = -dx;\n  if (y < 26) dy = abs(dy);\n  if (y > FLOOR - 6) {\n    if (abs(x - pad) > PAD / 2 + 4) return gameOver();\n    dy = -abs(dy) * 1.05;   // a little faster with every hit\n    dx = (x - pad) / 8;     // the edge of the bat sends it sideways\n    score++;\n    showScore();\n  }\n  tft.fillCircle(x, y, 5, ST77XX_YELLOW);\n  delay(15);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "abs(push) > 0.1 neden var?",
+    "en": "Why is there abs(push) > 0.1?"
+   },
+   "answer": {
+    "tr": "Bıraktığın kol tam ortada durmaz, sayı 2048 yerine 2100 olabilir. Bu küçük farkı saymazsan raket kendi kendine kaymaz.",
+    "en": "A stick you let go does not rest exactly in the middle; it may give 2100 in place of 2048. Leaving out that small difference keeps the bat from drifting by itself."
+   }
+  },
+  {
+   "ask": {
+    "tr": "x ve y neden int değil float?",
+    "en": "Why are x and y float and not int?"
+   },
+   "answer": {
+    "tr": "Top her turda 2,5 nokta gider. int olsaydı buçuklar atılır, hızlanma ancak bir tam noktaya ulaşınca görünürdü.",
+    "en": "The ball moves 2.5 dots per round. With int the halves would be lost, and getting faster would only show once it adds up to a whole dot."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Rekor kart kapanınca neden silinir?",
+    "en": "Why is the best score gone when the board is switched off?"
+   },
+   "answer": {
+    "tr": "best değişkeni RAM bellektedir, elektrik gidince boşalır. Kapı levhası örneğindeki Preferences ile kalıcı belleğe yazabilirsin.",
+    "en": "The variable best lives in RAM, which is emptied without power. With Preferences, as in the example about the door sign, you can write it into lasting memory."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.7,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     8.34,
+     8.39
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Score",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 2,
+   "said": "Score: 1, best: 1",
+   "drawn": {
+    "screen": [
+     10.99,
+     11.06
+    ]
+   }
+  },
+  {
+   "run": 2.6,
+   "said": "Score: 0, best: 1"
+  }
+ ]
 }

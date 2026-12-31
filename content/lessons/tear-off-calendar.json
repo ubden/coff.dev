@@ -1,0 +1,396 @@
+{
+ "id": "tear-off-calendar",
+ "order": 324,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yaprak takvim",
+  "en": "A calendar on e-paper"
+ },
+ "summary": {
+  "tr": "E-kâğıt günün tarihini gösterir ve yalnız gece yarısı, gün değişince yenilenir.",
+  "en": "The e-paper shows the date and is drawn anew only at midnight, when the day changes."
+ },
+ "project": {
+  "format": 1,
+  "name": "A calendar on e-paper",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "paper",
+    "item": "waveshare/epaper-29-module",
+    "at": [
+     -41.65,
+     -56
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     29.45,
+     72.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "paper",
+     "DIN"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "paper",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "paper",
+     "CS"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "paper",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "paper",
+     "RST"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "paper",
+     "BUSY"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "paper",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "paper",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+30"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "E-kâğıdı bağla",
+    "en": "Connect the e-paper"
+   },
+   "text": {
+    "tr": "CLK GP18'e, DIN GP19'a, CS GP17'ye, DC GP20'ye, RST GP21'e gider. BUSY GP22'dedir: ekran resmi çizerken \"bekle\" der.",
+    "en": "CLK goes to GP18, DIN to GP19, CS to GP17, DC to GP20 and RST to GP21. BUSY is on GP22: with it the paper says \"wait\" while it draws."
+   },
+   "pins": [
+    [
+     "paper",
+     "CLK"
+    ],
+    [
+     "paper",
+     "DIN"
+    ],
+    [
+     "paper",
+     "CS"
+    ],
+    [
+     "paper",
+     "DC"
+    ],
+    [
+     "paper",
+     "RST"
+    ],
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati bağla",
+    "en": "Connect the clock"
+   },
+   "text": {
+    "tr": "DS3231 pilli bir saattir, Pico kapalıyken de saymayı sürdürür. SDA GP4'e, SCL GP5'e gider.",
+    "en": "The DS3231 is a clock with a battery that keeps counting while the Pico is off. SDA goes to GP4 and SCL to GP5."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız gün değişince çiz",
+    "en": "Draw only when the day changes"
+   },
+   "text": {
+    "tr": "Program saate saniyede birkaç kez bakar ama sayfayı yalnız gün değişince çizer. E-kâğıt çizerken yanıp söner ve bir iki saniye sürer; sonra resmi elektriksiz de tutar.",
+    "en": "The program looks at the clock a few times a second but draws only when the day is a new one. E-paper flashes while it draws and needs a second or two; after that it keeps the picture even without power."
+   },
+   "pins": [
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gece yarısını dene",
+    "en": "Try midnight"
+   },
+   "text": {
+    "tr": "Seri ekrana 2027 2 28 23 59 50 yaz ve on saniye bekle. Sayfa 1 Mart'a geçer, çünkü 2027 artık yıl değildir. Alttaki çubuk yılın ne kadarının geçtiğini gösterir.",
+    "en": "Type 2027 2 28 23 59 50 into the serial window and wait ten seconds. The page turns to 1 March, because 2027 is not a leap year. The bar at the bottom shows how much of the year is over."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold12pt7b.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n\nGxEPD2_BW<GxEPD2_290_GDEY029T94, GxEPD2_290_GDEY029T94::HEIGHT> paper(GxEPD2_290_GDEY029T94(17, 20, 21, 22));  // CS, DC, RST, BUSY\nRTC_DS3231 rtc;\n\nconst char* DAYS[7] = {\"Pazar\", \"Pazartesi\", \"Sali\", \"Carsamba\", \"Persembe\", \"Cuma\", \"Cumartesi\"};\nconst char* MONTHS[12] = {\"Ocak\", \"Subat\", \"Mart\", \"Nisan\", \"Mayis\", \"Haziran\",\n                          \"Temmuz\", \"Agustos\", \"Eylul\", \"Ekim\", \"Kasim\", \"Aralik\"};\nint shownDay = 0;\n\nvoid drawPage(const DateTime& now) {\n  int dayOfYear = (now - DateTime(now.year(), 1, 1)).days() + 1;\n  paper.setRotation(3);\n  paper.fillScreen(GxEPD_WHITE);\n  paper.fillRect(0, 0, 124, 128, GxEPD_BLACK);\n  paper.setTextColor(GxEPD_WHITE);\n  paper.setFont(&FreeSansBold24pt7b);\n  paper.setTextSize(2);                             // harfin her noktası 2 x 2 olur\n  paper.setCursor(now.day() < 10 ? 34 : 6, 96);\n  paper.print(now.day());\n\n  paper.setTextColor(GxEPD_BLACK);\n  paper.setFont(&FreeSansBold12pt7b);\n  paper.setTextSize(1);\n  paper.setCursor(136, 30);\n  paper.print(DAYS[now.dayOfTheWeek()]);\n  paper.setCursor(136, 62);\n  paper.print(MONTHS[now.month() - 1]);\n  paper.setCursor(136, 94);\n  paper.print(now.year());\n  paper.drawRect(136, 108, 148, 12, GxEPD_BLACK);\n  paper.fillRect(136, 108, 148 * dayOfYear / 365, 12, GxEPD_BLACK);  // yılın geçen bölümü\n  paper.display();\n  paper.hibernate();\n\n  Serial.printf(\"%s %d %s, yılın %d. günü\\n\", DAYS[now.dayOfTheWeek()], now.day(), MONTHS[now.month() - 1], dayOfYear);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // ilk açılışta bilgisayarın saati\n  paper.init();\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {                     // 2027 2 28 23 59 50 gibi\n    int part[6];\n    for (int& number : part) number = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    rtc.adjust(DateTime(part[0], part[1], part[2], part[3], part[4], part[5]));\n  }\n  DateTime now = rtc.now();\n  if (now.day() != shownDay) {\n    shownDay = now.day();\n    drawPage(now);\n  }\n  delay(200);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold12pt7b.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n\nGxEPD2_BW<GxEPD2_290_GDEY029T94, GxEPD2_290_GDEY029T94::HEIGHT> paper(GxEPD2_290_GDEY029T94(17, 20, 21, 22));  // CS, DC, RST, BUSY\nRTC_DS3231 rtc;\n\nconst char* DAYS[7] = {\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"};\nconst char* MONTHS[12] = {\"January\", \"February\", \"March\", \"April\", \"May\", \"June\",\n                          \"July\", \"August\", \"September\", \"October\", \"November\", \"December\"};\nint shownDay = 0;\n\nvoid drawPage(const DateTime& now) {\n  int dayOfYear = (now - DateTime(now.year(), 1, 1)).days() + 1;\n  paper.setRotation(3);\n  paper.fillScreen(GxEPD_WHITE);\n  paper.fillRect(0, 0, 124, 128, GxEPD_BLACK);\n  paper.setTextColor(GxEPD_WHITE);\n  paper.setFont(&FreeSansBold24pt7b);\n  paper.setTextSize(2);                             // each dot of a letter becomes 2 x 2\n  paper.setCursor(now.day() < 10 ? 34 : 6, 96);\n  paper.print(now.day());\n\n  paper.setTextColor(GxEPD_BLACK);\n  paper.setFont(&FreeSansBold12pt7b);\n  paper.setTextSize(1);\n  paper.setCursor(136, 30);\n  paper.print(DAYS[now.dayOfTheWeek()]);\n  paper.setCursor(136, 62);\n  paper.print(MONTHS[now.month() - 1]);\n  paper.setCursor(136, 94);\n  paper.print(now.year());\n  paper.drawRect(136, 108, 148, 12, GxEPD_BLACK);\n  paper.fillRect(136, 108, 148 * dayOfYear / 365, 12, GxEPD_BLACK);  // how much of the year is over\n  paper.display();\n  paper.hibernate();\n\n  Serial.printf(\"%s %d %s, day %d of the year\\n\", DAYS[now.dayOfTheWeek()], now.day(), MONTHS[now.month() - 1], dayOfYear);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // at first the time of your computer\n  paper.init();\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {                     // such as 2027 2 28 23 59 50\n    int part[6];\n    for (int& number : part) number = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    rtc.adjust(DateTime(part[0], part[1], part[2], part[3], part[4], part[5]));\n  }\n  DateTime now = rtc.now();\n  if (now.day() != shownDay) {\n    shownDay = now.day();\n    drawPage(now);\n  }\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sayfayı neden her saniye yeniden çizmiyoruz?",
+    "en": "Why not draw the page again every second?"
+   },
+   "answer": {
+    "tr": "E-kâğıtta küçük siyah ve beyaz tanecikler gerçekten yer değiştirir. Bu yavaştır, her seferinde göz kırpar ve ekranı yıpratır. Günde bir çizim yeter, yılda 365 eder.",
+    "en": "In e-paper tiny black and white grains really move. That is slow, flashes each time and wears the display out. One drawing a day is enough, 365 in a year."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 4,
+   "said": "day ",
+   "drawn": {
+    "paper": [
+     30,
+     50
+    ]
+   }
+  },
+  {
+   "send": "2027 2 28 23 59 54",
+   "run": 4,
+   "said": "Sunday 28 February, day 59 of the year",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "run": 6,
+   "said": "Monday 1 March, day 60 of the year",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "run": 1,
+   "unsaid": "day"
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "id": "oled-snake",
+ "order": 463,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ekranda yılan oyunu",
+  "en": "Snake on a display"
+ },
+ "summary": {
+  "tr": "Joystick ile yılanı elmaya götür: her elmada bir kare uzar, duvara ya da kendine çarpınca oyun biter.",
+  "en": "Steer the snake to the apple with a joystick: each apple makes it one square longer, and a wall or its own body ends the game."
+ },
+ "project": {
+  "format": 1,
+  "name": "Snake on a display",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     48.33,
+     -1.175
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     158.33,
+     -13.925
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     158.33,
+     36.975
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i25"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "stick",
+     "VRx"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b25"
+    ],
+    "to": [
+     "stick",
+     "VRy"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA D21'e, SCL D22'ye gider. 128 x 64 nokta, 8 noktalık karelerle 16 x 8 karelik bir tarladır.",
+    "en": "SDA goes to D21 and SCL to D22. In squares of 8 dots the 128 x 64 dots make a field of 16 x 8."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "esp",
+     "D21"
+    ],
+    [
+     "esp",
+     "D22"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Joystick",
+    "en": "The joystick"
+   },
+   "text": {
+    "tr": "Üstünde 5V yazsa da bu kartta 3V3'e bağla: çıkışları beslemesi kadar yükselir, ESP32'nin pinleri ise 3,3 volttan fazlasına dayanmaz.",
+    "en": "Its pin says 5V, but on this board connect it to 3V3: its outputs go as high as its supply, and the pins of an ESP32 cannot take more than 3.3 volts."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ],
+    [
+     "esp",
+     "D4"
+    ],
+    [
+     "esp",
+     "D15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yılan yürümez",
+    "en": "The snake does not walk"
+   },
+   "text": {
+    "tr": "Her adımda öne bir baş çizilir, kuyruğun son karesi silinir; aradaki kareler yerinde durur. Elma yenince kuyruk silinmez, yılan bu yüzden uzar.",
+    "en": "In every step a new head is drawn in front and the last square of the tail is wiped; all others stay where they are. After an apple the tail is not wiped, and that is how the snake grows."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Halka gibi bir dizi",
+    "en": "An array like a ring"
+   },
+   "text": {
+    "tr": "Karelerin yerleri 128 gözlü bir diziye sırayla yazılır, sona gelince baştan sürer (% CELLS). Yılan ne kadar uzun olursa olsun her adımda tek bir göz yazılır, hiçbiri kaydırılmaz.",
+    "en": "The position of each new square goes into the next slot of an array with 128 of them, and after the last slot comes the first again (% CELLS). However long the snake is, each step writes a single slot, and nothing has to be shifted."
+   },
+   "pins": [
+    [
+     "esp",
+     "D21"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int X_PIN = 4;\nconst int Y_PIN = 15;\nconst int CELL = 8;\nconst int COLUMNS = 16;\nconst int ROWS = 8;\nconst int CELLS = COLUMNS * ROWS;\nconst int STEP_MS = 150;\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nbyte xs[CELLS], ys[CELLS];  // yılanın kareleri, halka gibi\nint head, length;\nint dx, dy;                 // gittiği yön\nint appleX, appleY;\n\nvoid square(int x, int y, int color) {\n  oled.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1, color);\n}\n\nvoid apple(int x, int y) {\n  appleX = x;\n  appleY = y;\n  oled.fillCircle(x * CELL + 3, y * CELL + 3, 3, SSD1306_WHITE);\n}\n\nbool onSnake(int x, int y) {\n  for (int i = 0; i < length; i++) {\n    int k = (head - i + CELLS) % CELLS;\n    if (xs[k] == x && ys[k] == y) return true;\n  }\n  return false;\n}\n\nvoid newApple() {\n  int x, y;\n  do {\n    x = random(COLUMNS);\n    y = random(ROWS);\n  } while (onSnake(x, y));\n  apple(x, y);\n}\n\nvoid newGame() {\n  oled.clearDisplay();\n  length = 3;\n  head = 2;\n  for (int i = 0; i < length; i++) {\n    xs[i] = 1 + i;\n    ys[i] = 4;\n    square(xs[i], ys[i], SSD1306_WHITE);\n  }\n  dx = 1;\n  dy = 0;\n  apple(8, 4);\n  oled.display();\n}\n\nvoid steer() {\n  int x = analogRead(X_PIN) - 2048;\n  int y = analogRead(Y_PIN) - 2048;\n  if (abs(x) > 1000 && dx == 0) {  // geri dönüş yok, yalnız yana\n    dx = x > 0 ? 1 : -1;\n    dy = 0;\n  } else if (abs(y) > 1000 && dy == 0) {\n    dy = y > 0 ? -1 : 1;           // yukarı satır numarasını azaltır\n    dx = 0;\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  newGame();\n}\n\nvoid loop() {\n  delay(STEP_MS);\n  steer();\n  int x = xs[head] + dx;\n  int y = ys[head] + dy;\n  if (x < 0 || x >= COLUMNS || y < 0 || y >= ROWS || onSnake(x, y)) {\n    Serial.printf(\"Bitti. Elma: %d\\n\", length - 3);\n    delay(1500);\n    newGame();\n    return;\n  }\n\n  head = (head + 1) % CELLS;\n  xs[head] = x;\n  ys[head] = y;\n  square(x, y, SSD1306_WHITE);\n  if (x == appleX && y == appleY) {\n    length++;\n    newApple();\n  } else {\n    int tail = (head - length + CELLS) % CELLS;\n    square(xs[tail], ys[tail], SSD1306_BLACK);\n  }\n  oled.display();\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int X_PIN = 4;\nconst int Y_PIN = 15;\nconst int CELL = 8;\nconst int COLUMNS = 16;\nconst int ROWS = 8;\nconst int CELLS = COLUMNS * ROWS;\nconst int STEP_MS = 150;\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nbyte xs[CELLS], ys[CELLS];  // the squares of the snake, in a ring\nint head, length;\nint dx, dy;                 // where it is heading\nint appleX, appleY;\n\nvoid square(int x, int y, int color) {\n  oled.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1, color);\n}\n\nvoid apple(int x, int y) {\n  appleX = x;\n  appleY = y;\n  oled.fillCircle(x * CELL + 3, y * CELL + 3, 3, SSD1306_WHITE);\n}\n\nbool onSnake(int x, int y) {\n  for (int i = 0; i < length; i++) {\n    int k = (head - i + CELLS) % CELLS;\n    if (xs[k] == x && ys[k] == y) return true;\n  }\n  return false;\n}\n\nvoid newApple() {\n  int x, y;\n  do {\n    x = random(COLUMNS);\n    y = random(ROWS);\n  } while (onSnake(x, y));\n  apple(x, y);\n}\n\nvoid newGame() {\n  oled.clearDisplay();\n  length = 3;\n  head = 2;\n  for (int i = 0; i < length; i++) {\n    xs[i] = 1 + i;\n    ys[i] = 4;\n    square(xs[i], ys[i], SSD1306_WHITE);\n  }\n  dx = 1;\n  dy = 0;\n  apple(8, 4);\n  oled.display();\n}\n\nvoid steer() {\n  int x = analogRead(X_PIN) - 2048;\n  int y = analogRead(Y_PIN) - 2048;\n  if (abs(x) > 1000 && dx == 0) {  // no turning back, only sideways\n    dx = x > 0 ? 1 : -1;\n    dy = 0;\n  } else if (abs(y) > 1000 && dy == 0) {\n    dy = y > 0 ? -1 : 1;           // up means a smaller row\n    dx = 0;\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  newGame();\n}\n\nvoid loop() {\n  delay(STEP_MS);\n  steer();\n  int x = xs[head] + dx;\n  int y = ys[head] + dy;\n  if (x < 0 || x >= COLUMNS || y < 0 || y >= ROWS || onSnake(x, y)) {\n    Serial.printf(\"Game over. Apples: %d\\n\", length - 3);\n    delay(1500);\n    newGame();\n    return;\n  }\n\n  head = (head + 1) % CELLS;\n  xs[head] = x;\n  ys[head] = y;\n  square(x, y, SSD1306_WHITE);\n  if (x == appleX && y == appleY) {\n    length++;\n    newApple();\n  } else {\n    int tail = (head - length + CELLS) % CELLS;\n    square(xs[tail], ys[tail], SSD1306_BLACK);\n  }\n  oled.display();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oyun yılan uzadıkça zorlaşsın istiyorsun. En kolay yolu nedir?",
+    "en": "You want the game to get harder as the snake grows. What is the easiest way?"
+   },
+   "answer": {
+    "tr": "delay(STEP_MS) yerine delay(max(60, STEP_MS - 5 * length)) yaz: her elma adımı 5 ms kısaltır, 60 ms'nin altına inmez.",
+    "en": "Write delay(max(60, STEP_MS - 5 * length)) in place of delay(STEP_MS): every apple makes a step 5 ms shorter, but never less than 60 ms."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "drawn": {
+    "oled": [
+     2,
+     2.5
+    ]
+   }
+  },
+  {
+   "run": 0.75,
+   "drawn": {
+    "oled": [
+     2.6,
+     3.6
+    ]
+   },
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Game over"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Game over",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 1,
+   "said": "Game over. Apples: ",
+   "unsaid": "Apples: 0"
+  },
+  {
+   "run": 1.6,
+   "drawn": {
+    "oled": [
+     2,
+     2.5
+    ]
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": -100
+     }
+    }
+   },
+   "run": 0.55,
+   "unsaid": "Game over"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 100
+     }
+    }
+   },
+   "run": 0.13,
+   "unsaid": "Game over"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": -100,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.17,
+   "unsaid": "Game over"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 0.17,
+   "said": "Game over. Apples: 1"
+  }
+ ]
+}

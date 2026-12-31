@@ -345,5 +345,75 @@
     "en": "Make the 100 kΩ resistor bigger, for example 220 kΩ. The LDR then has to reach a higher resistance to open the transistor, so it has to be darker."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "q1.B": [
+     0.12,
+     0.18
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     0.4,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.0
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     7,
+     8.5
+    ]
+   },
+   "volts": {
+    "q1.B": [
+     0.55,
+     0.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  }
  ]
 }

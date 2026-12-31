@@ -486,5 +486,97 @@
     "en": "Swap the two wires of the motor. Leave the diode alone, it always points the same way. To change the direction from the program you need a motor driver such as the L298N."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": "\n0\n",
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.5,
+   "said": "\n0\n",
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.25
+    }
+   },
+   "run": 1,
+   "said": "\n63\n",
+   "rpm": {
+    "motor": [
+     -3800,
+     -3200
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.5
+    }
+   },
+   "run": 1,
+   "said": "\n127\n",
+   "rpm": {
+    "motor": [
+     -8600,
+     -7900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "said": "\n255\n",
+   "rpm": {
+    "motor": [
+     -18000,
+     -17000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 2,
+   "said": "\n0\n",
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   }
+  }
  ]
 }

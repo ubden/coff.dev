@@ -1,0 +1,500 @@
+{
+ "id": "times-table-trainer",
+ "order": 453,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çarpım tablosu antrenörü",
+  "en": "Times table trainer"
+ },
+ "summary": {
+  "tr": "Çarpım sorar; yanlış yaptığını unutmaz ve sana daha sık sorar.",
+  "en": "It quizzes you on your times tables, remembers what you got wrong and asks that more often."
+ },
+ "project": {
+  "format": 1,
+  "name": "Times table trainer",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pad",
+    "item": "adafruit/419-keypad-3x4",
+    "at": [
+     21,
+     -134
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     114.93,
+     34.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pad",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pad",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pad",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pad",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pad",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pad",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pad",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuş takımı",
+    "en": "The keypad"
+   },
+   "text": {
+    "tr": "12 tuş 7 pinle okunur: 4 satır D8, D7, D6 ve D5'e, 3 sütun D4, D3 ve D2'ye gider.",
+    "en": "Seven pins read the 12 keys: the 4 rows go to D8, D7, D6 and D5, the 3 columns to D4, D3 and D2."
+   },
+   "pins": [
+    [
+     "pad",
+     "R1"
+    ],
+    [
+     "pad",
+     "R4"
+    ],
+    [
+     "pad",
+     "C1"
+    ],
+    [
+     "pad",
+     "C3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e gider. Yanıtını yaz ve # ile gönder; * yazdığını siler.",
+    "en": "SDA goes to A4 and SCL to A5. Type your answer and send it with #; * wipes it."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çekiliş gibi",
+    "en": "Like a raffle"
+   },
+   "text": {
+    "tr": "Her sorunun başta bir bileti vardır, toplam 64. Yanlış yaptığın soru 20 bilet daha alır; artık yaklaşık dörtte bir olasılıkla o çıkar. Doğru yapınca 10 bilet geri verir.",
+    "en": "At first every question has one ticket, 64 in all. A question you got wrong gets 20 more, and then it comes up about one time in four. Each right answer takes 10 of them back."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Keypad.h>\n#include <LiquidCrystal_I2C.h>\n\nchar keys[4][3] = {\n  {'1', '2', '3'},\n  {'4', '5', '6'},\n  {'7', '8', '9'},\n  {'*', '0', '#'}\n};\nbyte rowPins[4] = {8, 7, 6, 5};\nbyte colPins[3] = {4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 3);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nbyte tickets[10][10];  // 2x2'den 9x9'a, her soru için\nint a, b;              // şimdiki soru\n\nvoid draw() {\n  int total = 0;\n  for (int i = 2; i < 10; i++) for (int k = 2; k < 10; k++) total += tickets[i][k];\n  int ticket = random(total);\n  for (a = 2; a < 10; a++) {\n    for (b = 2; b < 10; b++) {\n      if (ticket < tickets[a][b]) return;  // çekilen bilet bu sorunun\n      ticket -= tickets[a][b];\n    }\n  }\n}\n\nint readNumber() {\n  String text = \"\";\n  while (true) {\n    char key = pad.waitForKey();\n    if (key == '#' && text.length() > 0) return text.toInt();\n    if (key == '*') text = \"\";\n    else if (key != '#' && text.length() < 3) text += key;\n    lcd.setCursor(8, 0);\n    lcd.print(text + \"   \");\n  }\n}\n\nvoid setup() {\n  for (int i = 2; i < 10; i++) for (int k = 2; k < 10; k++) tickets[i][k] = 1;\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  draw();\n  lcd.clear();\n  lcd.print(String(a) + \" x \" + b + \" =\");\n\n  bool right = readNumber() == a * b;\n  lcd.setCursor(0, 1);\n  if (right) {\n    lcd.print(\"Dogru!\");\n    if (tickets[a][b] > 10) tickets[a][b] -= 10;\n  } else {\n    lcd.print(String(\"Hayir, \") + a * b);\n    if (tickets[a][b] < 200) tickets[a][b] += 20;\n  }\n  delay(1500);\n}\n",
+  "en": "#include <Keypad.h>\n#include <LiquidCrystal_I2C.h>\n\nchar keys[4][3] = {\n  {'1', '2', '3'},\n  {'4', '5', '6'},\n  {'7', '8', '9'},\n  {'*', '0', '#'}\n};\nbyte rowPins[4] = {8, 7, 6, 5};\nbyte colPins[3] = {4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 3);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nbyte tickets[10][10];  // from 2x2 to 9x9, for each question\nint a, b;              // the question now\n\nvoid draw() {\n  int total = 0;\n  for (int i = 2; i < 10; i++) for (int k = 2; k < 10; k++) total += tickets[i][k];\n  int ticket = random(total);\n  for (a = 2; a < 10; a++) {\n    for (b = 2; b < 10; b++) {\n      if (ticket < tickets[a][b]) return;  // the ticket belongs to this question\n      ticket -= tickets[a][b];\n    }\n  }\n}\n\nint readNumber() {\n  String text = \"\";\n  while (true) {\n    char key = pad.waitForKey();\n    if (key == '#' && text.length() > 0) return text.toInt();\n    if (key == '*') text = \"\";\n    else if (key != '#' && text.length() < 3) text += key;\n    lcd.setCursor(8, 0);\n    lcd.print(text + \"   \");\n  }\n}\n\nvoid setup() {\n  for (int i = 2; i < 10; i++) for (int k = 2; k < 10; k++) tickets[i][k] = 1;\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  draw();\n  lcd.clear();\n  lcd.print(String(a) + \" x \" + b + \" =\");\n\n  bool right = readNumber() == a * b;\n  lcd.setCursor(0, 1);\n  if (right) {\n    lcd.print(\"Right!\");\n    if (tickets[a][b] > 10) tickets[a][b] -= 10;\n  } else {\n    lcd.print(String(\"No, it is \") + a * b);\n    if (tickets[a][b] < 200) tickets[a][b] += 20;\n  }\n  delay(1500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "20 bilet yerine 1000 bilet verseydik ne olurdu?",
+    "en": "What if a wrong answer got 1000 tickets in place of 20?"
+   },
+   "answer": {
+    "tr": "Neredeyse hep aynı soru gelirdi, sıkılırdın. Üstelik byte türü 255'ten büyük sayı tutamaz; diziyi int yapmak gerekirdi.",
+    "en": "You would get almost nothing but that question and be bored. A byte cannot hold more than 255 either, so the array would have to be int."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.3,
+   "shows": {
+    "lcd": "6 x 9 ="
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.05,
+   "shows": {
+    "lcd": "6 x 9 = 5"
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "6 x 9 = 56",
+     "No, it is 54"
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "shows": {
+    "lcd": "6 x 9 ="
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "6 x 9 = 54",
+     "Right!"
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "shows": {
+    "lcd": "7 x 3 ="
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "7 x 3 = 21",
+     "Right!"
+    ]
+   }
+  }
+ ]
+}

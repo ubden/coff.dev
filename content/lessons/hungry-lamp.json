@@ -1,0 +1,468 @@
+{
+ "id": "hungry-lamp",
+ "order": 420,
+ "minutes": 35,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Lamba ne kadar yer?",
+  "en": "How hungry is the lamp?"
+ },
+ "summary": {
+  "tr": "Lambanın gücünü ve harcadığı enerjiyi ölçer, bir powerbank ile kaç saat yanacağını söyler.",
+  "en": "It measures the power and energy of a lamp and tells how many hours a power bank would last."
+ },
+ "project": {
+  "format": 1,
+  "name": "How hungry is the lamp?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "adafruit/ina219-breakout",
+    "at": [
+     96.98,
+     12.68
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mode",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "adafruit/neopixel-jewel-7",
+    "at": [
+     86,
+     -62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     103.5,
+     71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "meter",
+     "VIN-"
+    ],
+    "to": [
+     "lamp",
+     "PWR"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lamp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "lamp",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akım sayacın içinden geçer",
+    "en": "The current flows through the meter"
+   },
+   "text": {
+    "tr": "INA219 lambanın artı hattının arasına girer: akım VIN+ ucundan girer, VIN- ucundan çıkar. İçindeki 0,1 ohm'luk direnç üstünde kalan küçücük gerilim akımı ele verir.",
+    "en": "The INA219 sits in the plus line of the lamp: the current goes in at VIN+ and comes out at VIN-. The tiny voltage across its 0.1 ohm resistor gives the current away."
+   },
+   "pins": [
+    [
+     "meter",
+     "VIN+2"
+    ],
+    [
+     "meter",
+     "VIN-"
+    ],
+    [
+     "lamp",
+     "PWR"
+    ],
+    [
+     "lamp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç parlaklık",
+    "en": "Three levels of light"
+   },
+   "text": {
+    "tr": "Düğme lambayı gece ışığı, okuma ışığı ve tam parlak arasında değiştirir. Tam parlakta yedi LED birlikte 0,42 amper çeker; bu, USB'nin verebildiğinin sınırına yakındır.",
+    "en": "The button switches between night light, reading light and full. At full brightness the seven LEDs draw 0.42 amperes together, which is close to all that USB can give."
+   },
+   "pins": [
+    [
+     "mode",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "lamp",
+     "IN"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güç ile enerji",
+    "en": "Power and energy"
+   },
+   "text": {
+    "tr": "Güç, o anda ne kadar hızlı yediğidir: volt x amper = watt. Enerji, şimdiye kadar ne kadar yediğidir: watt x saniye = jul. Program her 0,2 saniyede bir lokma ekler.",
+    "en": "Power is how fast it eats right now: volts x amperes = watts. Energy is how much it has eaten so far: watts x seconds = joules. The program adds one bite every 0.2 seconds."
+   },
+   "pins": [
+    [
+     "meter",
+     "SCL"
+    ],
+    [
+     "meter",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaç saat yanar?",
+    "en": "How many hours?"
+   },
+   "text": {
+    "tr": "10 000 mAh'lik bir powerbank yaklaşık 30 watt saat verir. Bunu güce bölünce saat çıkar.",
+    "en": "A power bank with 10,000 mAh gives about 30 watt hours. Divide that by the power and you get the hours."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_INA219.h>\n#include <Adafruit_NeoPixel.h>\n#include <LiquidCrystal_I2C.h>\n\nconst float BANK = 30;                      // powerbank, watt saat\nconst int LEVELS[] = {25, 100, 255};\nconst unsigned long STEP = 200;             // ms\n\nAdafruit_INA219 meter;\nAdafruit_NeoPixel lamp(7, 3, NEO_GRB + NEO_KHZ800);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint level = 0;\nfloat joules = 0;\nunsigned long next = 0;\n\nvoid shine() {\n  int v = LEVELS[level];\n  lamp.fill(lamp.Color(v, v, v));\n  lamp.show();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  if (!meter.begin()) Serial.println(\"Sayaç yok\");\n  lcd.init();\n  lcd.backlight();\n  lamp.begin();\n  shine();\n  next = millis() + STEP;\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    level = (level + 1) % 3;\n    shine();\n    delay(20);\n    while (digitalRead(2) == LOW) {}\n    next = millis() + STEP;\n  }\n  if (millis() < next) return;\n  next += STEP;\n\n  float watts = meter.getBusVoltage_V() * meter.getCurrent_mA() / 1000;\n  joules += watts * STEP / 1000;\n  String now = String(watts, 2) + \" W, \" + String(BANK / watts, 0) + \" saat\";\n  String sum = String(joules, 1) + \" J\";\n  lcd.setCursor(0, 0);\n  lcd.print(now + \"   \");\n  lcd.setCursor(0, 1);\n  lcd.print(sum);\n  Serial.println(now + \", \" + sum);\n}\n",
+  "en": "#include <Adafruit_INA219.h>\n#include <Adafruit_NeoPixel.h>\n#include <LiquidCrystal_I2C.h>\n\nconst float BANK = 30;                      // power bank, watt hours\nconst int LEVELS[] = {25, 100, 255};\nconst unsigned long STEP = 200;             // ms\n\nAdafruit_INA219 meter;\nAdafruit_NeoPixel lamp(7, 3, NEO_GRB + NEO_KHZ800);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint level = 0;\nfloat joules = 0;\nunsigned long next = 0;\n\nvoid shine() {\n  int v = LEVELS[level];\n  lamp.fill(lamp.Color(v, v, v));\n  lamp.show();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  if (!meter.begin()) Serial.println(\"No meter\");\n  lcd.init();\n  lcd.backlight();\n  lamp.begin();\n  shine();\n  next = millis() + STEP;\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    level = (level + 1) % 3;\n    shine();\n    delay(20);\n    while (digitalRead(2) == LOW) {}\n    next = millis() + STEP;\n  }\n  if (millis() < next) return;\n  next += STEP;\n\n  float watts = meter.getBusVoltage_V() * meter.getCurrent_mA() / 1000;\n  joules += watts * STEP / 1000;\n  String now = String(watts, 2) + \" W, \" + String(BANK / watts, 0) + \" h\";\n  String sum = String(joules, 1) + \" J\";\n  lcd.setCursor(0, 0);\n  lcd.print(now + \"   \");\n  lcd.setCursor(0, 1);\n  lcd.print(sum);\n  Serial.println(now + \", \" + sum);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "1 watt saat kaç jul eder?",
+    "en": "How many joules are 1 watt hour?"
+   },
+   "answer": {
+    "tr": "3600, çünkü bir saatte 3600 saniye vardır. Powerbank'in 30 watt saati 108 000 jul demektir.",
+    "en": "3600, because an hour has 3600 seconds. The 30 watt hours of the power bank are 108,000 joules."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "said": [
+    "0.24 W, 127 h",
+    "0.3 J"
+   ],
+   "unsaid": "No meter",
+   "milliamps": {
+    "lamp.PWR": [
+     46.5,
+     48.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mode": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "mode": {}
+   },
+   "run": 1.5,
+   "said": "0.84 W, 36 h",
+   "milliamps": {
+    "lamp.PWR": [
+     166,
+     172
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mode": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "mode": {}
+   },
+   "run": 1.5,
+   "said": "2.07 W, 14 h",
+   "milliamps": {
+    "lamp.PWR": [
+     414,
+     426
+    ]
+   },
+   "shows": {
+    "lcd": "14 h"
+   }
+  }
+ ]
+}

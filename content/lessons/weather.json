@@ -329,5 +329,67 @@
     "en": "First VIN and GND, then whether SCL and SDA are swapped. If both are right, the module may use the address 0x77; try it in place of 0x76."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "bme": {
+     "sense": {
+      "celsius": 23.5,
+      "humidity": 48,
+      "hectopascal": 1008
+     }
+    }
+   },
+   "run": 0.8,
+   "drawn": {
+    "oled": [
+     12.17,
+     12.24
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bme": {
+     "sense": {
+      "celsius": 31,
+      "humidity": 80,
+      "hectopascal": 985
+     }
+    }
+   },
+   "run": 1.2,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     11.49,
+     11.56
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bme": {
+     "sense": {
+      "celsius": -6.5,
+      "humidity": 65,
+      "hectopascal": 1027
+     }
+    }
+   },
+   "run": 1.2,
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     11.34,
+     11.41
+    ]
+   }
+  }
  ]
 }

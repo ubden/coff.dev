@@ -344,5 +344,69 @@
     "en": "Write 45, 135 instead of 0, 180 at the end of the map line. The full turn of the knob now covers just that range."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "servo": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "servo": [
+     90,
+     94
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     2.45,
+     2.55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "servo": [
+     178,
+     180
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.25
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "servo": [
+     46,
+     50
+    ]
+   }
+  }
  ]
 }

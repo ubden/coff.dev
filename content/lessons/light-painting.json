@@ -1,0 +1,370 @@
+{
+ "id": "light-painting",
+ "order": 465,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Havaya ışıkla resim",
+  "en": "Light painting stick"
+ },
+ "summary": {
+  "tr": "Sekiz ışıklı çubuğu karanlıkta salla: uzun pozlu fotoğrafta havada kalpler belirir.",
+  "en": "Swing a stick with eight lights in the dark, and a photo with a long exposure shows hearts in the air."
+ },
+ "project": {
+  "format": 1,
+  "name": "Light painting stick",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/huzzah32-feather",
+    "at": [
+     -1.68,
+     14.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4007",
+    "at": [
+     50.29,
+     16.71
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     65.53,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "paint",
+    "item": "generic/push-button-6mm",
+    "at": [
+     57.91,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "strip",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     63.4,
+     -30.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-18"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkların gerilimi",
+    "en": "The voltage of the lights"
+   },
+   "text": {
+    "tr": "USB'nin 5 voltu diyottan geçince 4,2 volta iner. Böylece kartın 3,3 voltluk veri işareti ışıklara yeter: beslemenin %70'i olan 2,9 voltun üstündedir.",
+    "en": "The 5 volts of USB drop to 4.2 volts in the diode. Now the 3.3-volt data signal of the board is high enough for the lights: it is above 70% of their supply, which is 2.9 volts."
+   },
+   "pins": [
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "strip",
+     "5V"
+    ],
+    [
+     "feather",
+     "USB"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri ve düğme",
+    "en": "Data and button"
+   },
+   "text": {
+    "tr": "GPIO32, 330 Ω üzerinden çubuğun DIN ucuna gider. Düğme GPIO21 ile GND arasındadır.",
+    "en": "GPIO32 goes to DIN of the stick through 330 Ω. The button sits between GPIO21 and GND."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "feather",
+     "GPIO32"
+    ],
+    [
+     "paint",
+     "1"
+    ],
+    [
+     "feather",
+     "GPIO21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Resim sütunlardan oluşur",
+    "en": "A picture made of columns"
+   },
+   "text": {
+    "tr": "PICTURE dizisinde her bayt bir sütun, her bit bir ışıktır. Çubuk aynı yerde sütunları sırayla gösterir; onları yan yana dizen senin kolundur.",
+    "en": "In the array PICTURE every byte is a column and every bit a light. The stick shows the columns one after the other in one place; it is your arm that lays them side by side."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fotoğrafı çek",
+    "en": "Take the photo"
+   },
+   "text": {
+    "tr": "Kartı taşınabilir bir şarj cihazından besle. Karanlık odada telefonu sabitle, pozlamayı 2-4 saniye yap. Çubuğu DIN ucu altta dik tut, düğmeye basarken saniyede 65 cm hızla yana götür: 10 ms'lik sütun 6,5 mm olur, ışıkların arası kadar.",
+    "en": "Feed the board from a power bank. In a dark room prop up your phone and choose an exposure of 2 to 4 seconds. Hold the stick upright with DIN at the bottom, press the button and move it sideways at 65 cm a second: a column of 10 ms is then 6.5 mm wide, about the gap between the lights."
+   },
+   "pins": [
+    [
+     "paint",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int STRIP_PIN = 32;\nconst int BUTTON_PIN = 21;\nconst int COLUMN_MS = 10;\nAdafruit_NeoPixel strip(8, STRIP_PIN, NEO_GRB + NEO_KHZ800);\n\n// Bir kalp: her bayt bir sütun, soldaki bit en üstteki ışık\nconst byte PICTURE[] = {\n  0b01110000,\n  0b11111000,\n  0b11111100,\n  0b01111110,\n  0b01111110,\n  0b11111100,\n  0b11111000,\n  0b01110000,\n  0b00000000,\n  0b00000000\n};\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  strip.begin();\n  strip.setBrightness(80);\n  strip.show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  for (byte column : PICTURE) {\n    for (int i = 0; i < 8; i++) {\n      strip.setPixelColor(i, bitRead(column, i) ? strip.Color(255, 0, 40) : 0);\n    }\n    strip.show();\n    delay(COLUMN_MS);\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int STRIP_PIN = 32;\nconst int BUTTON_PIN = 21;\nconst int COLUMN_MS = 10;\nAdafruit_NeoPixel strip(8, STRIP_PIN, NEO_GRB + NEO_KHZ800);\n\n// A heart: each byte is a column, its left bit the light at the top\nconst byte PICTURE[] = {\n  0b01110000,\n  0b11111000,\n  0b11111100,\n  0b01111110,\n  0b01111110,\n  0b11111100,\n  0b11111000,\n  0b01110000,\n  0b00000000,\n  0b00000000\n};\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  strip.begin();\n  strip.setBrightness(80);\n  strip.show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  for (byte column : PICTURE) {\n    for (int i = 0; i < 8; i++) {\n      strip.setPixelColor(i, bitRead(column, i) ? strip.Color(255, 0, 40) : 0);\n    }\n    strip.show();\n    delay(COLUMN_MS);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fotoğrafta kalpler şişman çıktı. Ne yaptın?",
+    "en": "The hearts came out fat in the photo. What did you do?"
+   },
+   "answer": {
+    "tr": "Kolunu 65 cm/s'den hızlı götürdün, her sütun genişledi. Ya yavaşla ya da COLUMN_MS'yi küçült: 1,3 m/s için 5 ms.",
+    "en": "You moved your arm faster than 65 cm/s and every column got wider. Slow down or make COLUMN_MS smaller: 5 ms for 1.3 m/s."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "strip.4": false
+   },
+   "volts": {
+    "strip.5V": [
+     4,
+     4.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "paint": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.006,
+   "lit": {
+    "strip.3": false,
+    "strip.4": true,
+    "strip.5": true,
+    "strip.6": true,
+    "strip.7": false
+   }
+  },
+  {
+   "run": 0.031,
+   "lit": {
+    "strip.0": false,
+    "strip.1": true,
+    "strip.2": true,
+    "strip.6": true,
+    "strip.7": false
+   }
+  },
+  {
+   "run": 0.021,
+   "lit": {
+    "strip.1": false,
+    "strip.2": true,
+    "strip.7": true
+   }
+  },
+  {
+   "run": 0.031,
+   "lit": {
+    "strip.4": false,
+    "strip.5": false
+   }
+  },
+  {
+   "run": 0.021,
+   "lit": {
+    "strip.4": true,
+    "strip.7": false
+   }
+  },
+  {
+   "hold": {
+    "paint": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "strip.4": false,
+    "strip.5": false
+   }
+  }
+ ]
+}

@@ -541,7 +541,7 @@
     "en": "Build the beat"
    },
    "text": {
-    "tr": "Soldaki NE555, \"Sırayla yanan iki ışık\" örneğindeki devrenin aynısıdır, yalnız kondansatör 2,2 µF: beş kat hızlı sayar. Çıkışı OUT 12. sütundadır.",
+    "tr": "Soldaki NE555, \"Sırayla yanan iki ışık\" örneğindeki devrenin aynısıdır, yalnız kondansatör 2,2 µF: yaklaşık beş kat hızlı sayar. Çıkışı OUT 12. sütundadır.",
     "en": "The NE555 on the left is the circuit of the example \"Two lights take turns\", only with a 2.2 µF capacitor: it counts about five times as fast. Its output OUT is in column 12."
    },
    "pins": [
@@ -767,6 +767,114 @@
    "answer": {
     "tr": "Dirençten geçen akım ikisine bölünür, ikisi de sönük yanar. Biri biraz farklıysa akımın çoğunu o alır ve ışıkları eşit olmaz.",
     "en": "The current through the resistor would be split between them, and both would be dimmer. If one differs a little it takes most of the current, and they do not shine equally."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 0.25,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   },
+   "milliamps": {
+    "led1.A": [
+     3.5,
+     5
+    ]
+   }
+  },
+  {
+   "run": 0.305,
+   "lit": {
+    "led1": false,
+    "led2": true,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "run": 0.31,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": true,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "run": 0.31,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": true,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "run": 0.31,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": true,
+    "led6": false
+   }
+  },
+  {
+   "run": 0.31,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": true
+   }
+  },
+  {
+   "run": 0.31,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "hertz": {
+    "ic1.OUT": [
+     205,
+     222
+    ],
+    "ic2.0": [
+     34,
+     37
+    ]
    }
   }
  ]

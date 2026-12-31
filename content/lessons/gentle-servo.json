@@ -1,0 +1,435 @@
+{
+ "id": "gentle-servo",
+ "order": 351,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Canlı gibi dönen kol",
+  "en": "An arm that moves as if alive"
+ },
+ "summary": {
+  "tr": "İki servo aynı yolu gider: biri fırlar, öteki yavaş kalkıp yavaş durur.",
+  "en": "Two servos go the same way: one jumps, the other starts and stops gently."
+ },
+ "project": {
+  "format": 1,
+  "name": "An arm that moves as if alive",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     55.37,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hasty",
+    "item": "towerpro/sg90",
+    "at": [
+     -14,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "gentle",
+    "item": "towerpro/sg90",
+    "at": [
+     22,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     84,
+     -84
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "hasty",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "gentle",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "hasty",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "hasty",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "gentle",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "gentle",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki servo, bir pil kutusu",
+    "en": "Two servos, one battery box"
+   },
+   "text": {
+    "tr": "İki servonun kırmızı kablosu üst artı raya, kahverengisi üst eksi raya gider; gücü dört AA pil verir. İki servo birden kalkarken Nano'nun 5V pini yetmezdi. Pilin eksisi ile Nano'nun GND'si alt raydan birleşir.",
+    "en": "The red wires of both servos go to the upper plus rail, the brown ones to the upper minus rail, and four AA batteries give the power. The 5V pin of the Nano would be too weak for two servos that start together. Minus of the batteries and GND of the Nano meet through the lower rail."
+   },
+   "pins": [
+    [
+     "hasty",
+     "VCC"
+    ],
+    [
+     "hasty",
+     "GND"
+    ],
+    [
+     "gentle",
+     "VCC"
+    ],
+    [
+     "gentle",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "nano",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sinyaller",
+    "en": "The signals"
+   },
+   "text": {
+    "tr": "Aceleci servo D9'a (4. sütun), nazik servo D3'e (10. sütun) bağlanır. Düğme D2'dedir.",
+    "en": "The hasty servo goes to D9 (column 4), the gentle one to D3 (column 10). The button is on D2."
+   },
+   "pins": [
+    [
+     "hasty",
+     "Signal"
+    ],
+    [
+     "gentle",
+     "Signal"
+    ],
+    [
+     "nano",
+     "D9"
+    ],
+    [
+     "nano",
+     "D3"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak yol",
+    "en": "The gentle way"
+   },
+   "text": {
+    "tr": "s, sürenin ne kadarının geçtiğini söyler: başta 0, sonda 1. s × s × (3 - 2 × s) bu sayıyı büker: başta ve sonda yavaş, ortada hızlı artar. Sürenin dörtte biri geçince kol yolun ancak altıda birine yakınını gitmiştir.",
+    "en": "s says how much of the time has passed: 0 at the start, 1 at the end. s × s × (3 - 2 × s) bends that number: it grows slowly at the start and at the end and quickly in the middle. After a quarter of the time the arm has done only about a sixth of the way."
+   },
+   "pins": [
+    [
+     "gentle",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farkı gör",
+    "en": "See the difference"
+   },
+   "text": {
+    "tr": "Düğmeye bas ve iki kola bak. Kuklalar, robot eller ve kamera kolları nazik yolu kullanır: hem canlı görünür hem dişlileri yormaz.",
+    "en": "Press the button and watch both arms. Puppets, robot hands and camera arms take the gentle way: it looks alive and is kind to the gears."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int BUTTON_PIN = 2;\nconst int LEFT = 30;            // derece\nconst int RIGHT = 150;\nconst float JOURNEY = 2000;     // yol kaç milisaniye sürsün?\n\nServo hasty, gentle;\nint from = LEFT, to = LEFT;\nbool moving = false;\nunsigned long startedAt = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  hasty.attach(9, 500, 2400);\n  gentle.attach(3, 500, 2400);\n  hasty.write(LEFT);\n  gentle.write(LEFT);\n}\n\nvoid loop() {\n  if (!moving && digitalRead(BUTTON_PIN) == LOW) {\n    from = to;\n    to = LEFT + RIGHT - from;   // öbür uç\n    hasty.write(to);\n    startedAt = millis();\n    moving = true;\n  }\n\n  if (moving) {\n    float s = (millis() - startedAt) / JOURNEY;  // 0: başta, 1: vardı\n    if (s >= 1) {\n      s = 1;\n      moving = false;\n    }\n    float eased = s * s * (3 - 2 * s);\n    gentle.write(round(from + (to - from) * eased));\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nconst int BUTTON_PIN = 2;\nconst int LEFT = 30;            // degrees\nconst int RIGHT = 150;\nconst float JOURNEY = 2000;     // how many milliseconds the way takes\n\nServo hasty, gentle;\nint from = LEFT, to = LEFT;\nbool moving = false;\nunsigned long startedAt = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  hasty.attach(9, 500, 2400);\n  gentle.attach(3, 500, 2400);\n  hasty.write(LEFT);\n  gentle.write(LEFT);\n}\n\nvoid loop() {\n  if (!moving && digitalRead(BUTTON_PIN) == LOW) {\n    from = to;\n    to = LEFT + RIGHT - from;   // the other end\n    hasty.write(to);\n    startedAt = millis();\n    moving = true;\n  }\n\n  if (moving) {\n    float s = (millis() - startedAt) / JOURNEY;  // 0: at the start, 1: there\n    if (s >= 1) {\n      s = 1;\n      moving = false;\n    }\n    float eased = s * s * (3 - 2 * s);\n    gentle.write(round(from + (to - from) * eased));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yolun tam ortasında iki hesap neden aynı yeri verir?",
+    "en": "Why do both ways agree exactly in the middle?"
+   },
+   "answer": {
+    "tr": "s = 0,5 için 0,5 × 0,5 × (3 - 1) = 0,5 eder. Eğri ortaya kadar ne kadar geride kaldıysa orada yetişir.",
+    "en": "For s = 0.5 it is 0.5 × 0.5 × (3 - 1) = 0.5. In the middle the curve has caught up with what it lost at the start."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "degrees": {
+    "hasty": [
+     28.5,
+     31.5
+    ],
+    "gentle": [
+     28.5,
+     31.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "degrees": {
+    "hasty": [
+     148.5,
+     151.5
+    ],
+    "gentle": [
+     46,
+     50
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "degrees": {
+    "hasty": [
+     148.5,
+     151.5
+    ],
+    "gentle": [
+     87,
+     91.5
+    ]
+   }
+  },
+  {
+   "run": 1.1,
+   "degrees": {
+    "gentle": [
+     148.5,
+     151.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.9,
+   "degrees": {
+    "hasty": [
+     28.5,
+     31.5
+    ],
+    "gentle": [
+     88.5,
+     93
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "id": "machine-of-luck",
+ "order": 461,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hep kazanan makine",
+  "en": "The machine always wins"
+ },
+ "summary": {
+  "tr": "Üç resim aynı gelirse 10 jeton alırsın; oyna ve jetonların neden yine de bittiğini hesapla.",
+  "en": "Three pictures alike pay 10 coins; play, and work out why your coins run out all the same."
+ },
+ "project": {
+  "format": 1,
+  "name": "The machine always wins",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     0.985
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     61.63,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     79.41,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     87.83,
+     14.11
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     60.05,
+     72.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a31"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e gider. LCD'nin harfleri 5 x 8 noktadan oluşur; sekiz tanesini createChar ile kendin çizebilirsin.",
+    "en": "SDA goes to A4 and SCL to A5. The letters of the LCD are made of 5 x 8 dots, and createChar lets you draw eight of your own."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "nano",
+     "A4"
+    ],
+    [
+     "nano",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme ve buzzer",
+    "en": "Button and buzzer"
+   },
+   "text": {
+    "tr": "Düğme A2 ile GND arasındadır, her basış bir jetondur. Buzzer A3'te 220 Ω ile çalar.",
+    "en": "The button sits between A2 and GND, and every press costs a coin. The buzzer plays on A3 through 220 Ω."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "nano",
+     "A2"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "nano",
+     "A3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hesabı yap",
+    "en": "Do the sums"
+   },
+   "text": {
+    "tr": "Üç çarkta 4'er resim: 4 x 4 x 4 = 64 sonuç vardır ve yalnız 4'ünde üçü aynıdır, yani 16 oyunda bir. 16 oyun 16 jeton yutar, 10 jeton verir.",
+    "en": "Three wheels with 4 pictures each make 4 x 4 x 4 = 64 results, and only 4 of them are three alike: one game in 16. So 16 games swallow 16 coins and pay back 10."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basılı tut",
+    "en": "Hold it down"
+   },
+   "text": {
+    "tr": "Düğmeyi bırakmazsan makine durmadan oynar. Jetonlar arada zıplar ama sonunda hep biter: gerçek makineler de böyle hesaplanır. 0 olunca RESET'e bas.",
+    "en": "Keep the button down and the machine plays on and on. Your coins jump up now and then but always run out: real machines are calculated the same way. At 0, press RESET."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst int BUTTON_PIN = A2;\nconst int BUZZER_PIN = A3;\nconst int PRIZE = 10;\n\nbyte pictures[4][8] = {\n  {0b00000, 0b01010, 0b11111, 0b11111, 0b01110, 0b00100, 0b00000, 0b00000},  // kalp\n  {0b00100, 0b00100, 0b11111, 0b01110, 0b01110, 0b11011, 0b10001, 0b00000},  // yıldız\n  {0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000},  // zil\n  {0b00010, 0b00100, 0b01010, 0b01010, 0b11011, 0b11011, 0b00000, 0b00000}   // kiraz\n};\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint coins = 20;\n\nvoid showCoins() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Jeton: \");\n  lcd.print(coins);\n  lcd.print(\"  \");\n}\n\nint turnWheel(int column) {\n  for (int i = 0; i < 8; i++) {\n    lcd.setCursor(column, 0);\n    lcd.write(byte(i % 4));\n    tone(BUZZER_PIN, 300, 10);\n    delay(40);\n  }\n  int picture = random(4);\n  lcd.setCursor(column, 0);\n  lcd.write(byte(picture));\n  return picture;\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  for (int i = 0; i < 4; i++) lcd.createChar(i, pictures[i]);\n  showCoins();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH || coins == 0) return;\n\n  coins--;\n  showCoins();\n  int a = turnWheel(3);\n  int b = turnWheel(7);\n  int c = turnWheel(11);\n  if (a == b && b == c) {\n    coins += PRIZE;\n    showCoins();\n    tone(BUZZER_PIN, 1047, 400);\n  }\n  delay(400);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst int BUTTON_PIN = A2;\nconst int BUZZER_PIN = A3;\nconst int PRIZE = 10;\n\nbyte pictures[4][8] = {\n  {0b00000, 0b01010, 0b11111, 0b11111, 0b01110, 0b00100, 0b00000, 0b00000},  // heart\n  {0b00100, 0b00100, 0b11111, 0b01110, 0b01110, 0b11011, 0b10001, 0b00000},  // star\n  {0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000},  // bell\n  {0b00010, 0b00100, 0b01010, 0b01010, 0b11011, 0b11011, 0b00000, 0b00000}   // cherries\n};\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint coins = 20;\n\nvoid showCoins() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"Coins: \");\n  lcd.print(coins);\n  lcd.print(\"  \");\n}\n\nint turnWheel(int column) {\n  for (int i = 0; i < 8; i++) {\n    lcd.setCursor(column, 0);\n    lcd.write(byte(i % 4));\n    tone(BUZZER_PIN, 300, 10);\n    delay(40);\n  }\n  int picture = random(4);\n  lcd.setCursor(column, 0);\n  lcd.write(byte(picture));\n  return picture;\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  for (int i = 0; i < 4; i++) lcd.createChar(i, pictures[i]);\n  showCoins();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH || coins == 0) return;\n\n  coins--;\n  showCoins();\n  int a = turnWheel(3);\n  int b = turnWheel(7);\n  int c = turnWheel(11);\n  if (a == b && b == c) {\n    coins += PRIZE;\n    showCoins();\n    tone(BUZZER_PIN, 1047, 400);\n  }\n  delay(400);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uzun sürede kimsenin kazanmadığı, kaybetmediği ödül kaç jetondur?",
+    "en": "Which prize would leave nobody better or worse off in the long run?"
+   },
+   "answer": {
+    "tr": "16 jeton: 16 oyunda ortalama bir kez kazanırsın, giren de çıkan da 16 olur. Şans böyle bir makinede de bir gün seni, bir gün onu öne geçirir.",
+    "en": "16 coins: you win once in 16 games on average, so 16 go in and 16 come out. Even then luck puts you ahead one day and the machine the next."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "shows": {
+    "lcd": "Coins: 20"
+   }
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 1.6,
+   "shows": {
+    "lcd": "Coins: 19"
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 8.2,
+   "shows": {
+    "lcd": "Coins: 13"
+   }
+  },
+  {
+   "run": 0.7,
+   "shows": {
+    "lcd": "Coins: 12"
+   }
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 1.1,
+   "shows": {
+    "lcd": "Coins: 22"
+   },
+   "sounds": {
+    "buzzer": [
+     1020,
+     1075
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "shows": {
+    "lcd": "Coins: 22"
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "camera-light-meter",
+ "order": 405,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Fotoğrafçının ışık ölçeri",
+  "en": "A light meter for photographers"
+ },
+ "summary": {
+  "tr": "Işığı ölçer ve fotoğraf makinesinde hangi poz süresini seçeceğini söyler.",
+  "en": "It measures the light and tells you which shutter speed to choose on your camera."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light meter for photographers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-rp2040",
+    "at": [
+     93.775,
+     14.005
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/tsl2591-breakout",
+    "at": [
+     119.84,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     153.53,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "sparkfun/oled-13-qwiic",
+    "at": [
+     98.22,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "oled",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ne kadar ışık var?",
+    "en": "How much light is there?"
+   },
+   "text": {
+    "tr": "TSL2591 ışığı ölçer, kütüphanesi de insan gözünün gördüğü kadarını lüks olarak hesaplar. Akşam lambasının altı 100, gündüz gölge 10 000 lükstür; 100 000'e çıkan doğrudan güneş ona fazla gelir. Sensörü fotoğrafını çekeceğin şeyin yanına, yüzü makineye dönük tut.",
+    "en": "The TSL2591 measures light, and its library works out in lux how much of it a human eye sees. Under an evening lamp there are 100, in the shade by day 10,000; direct sun with its 100,000 is too much for it. Hold it next to what you want to photograph, facing the camera."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "Ekran aynı iki I2C kablosuna bağlanır. Bu modül yalnız 3,3 V ister; XIAO'nun 3V3 pini ikisini de besler.",
+    "en": "The display hangs on the same two I2C wires. This module wants 3.3 V only; the 3V3 pin of the XIAO feeds both."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "3V3"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diyaframı seç",
+    "en": "Choose the aperture"
+   },
+   "text": {
+    "tr": "Düğme objektifin açıklığını değiştirir: f/2,8, f/4, f/5,6... Her basamakta açıklığın alanı yarıya iner, bu yüzden aynı fotoğraf için iki kat uzun süre gerekir.",
+    "en": "The button changes the opening of the lens: f/2.8, f/4, f/5.6... With each step the opening has half the area, so the same picture needs twice the time."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "xiao",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hesap",
+    "en": "The sum"
+   },
+   "text": {
+    "tr": "ISO 100'de süre = 2,5 x f x f / lüks. Program sonucu makinelerdeki sürelerin en yakınına yuvarlar: 1/125, 1/250 gibi. Işık çok fazlaysa PARLAK yazar.",
+    "en": "At ISO 100 the time is 2.5 x f x f / lux. The program picks the nearest of the times found on cameras, such as 1/125 or 1/250. If there is too much light it says BRIGHT."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_TSL2591.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = D6;\nconst float STOPS[] = {2.8, 4, 5.6, 8, 11, 16};\nconst int SPEEDS[] = {1, 2, 4, 8, 15, 30, 60, 125, 250, 500, 1000, 2000, 4000};  // saniyenin kaçta biri\n\nAdafruit_TSL2591 sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint stop = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3D);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  sensor.setGain(TSL2591_GAIN_LOW);                        // gün ışığı için en düşük kazanç\n  sensor.setTiming(TSL2591_INTEGRATIONTIME_200MS);\n}\n\nfloat readLux() {\n  uint32_t both = sensor.getFullLuminosity();\n  uint16_t infrared = both >> 16;                          // gözün görmediği kısım\n  uint16_t all = both & 0xFFFF;\n  return sensor.calculateLux(all, infrared);               // taşınca -1\n}\n\nString shutter(float seconds) {\n  if (seconds > 1.41) return String(seconds, 0) + \" s\";\n  for (int speed : SPEEDS) {\n    // iki basamağın ortası 1,41 kattır\n    if (seconds * 1.41 >= 1.0 / speed) return \"1/\" + String(speed);\n  }\n  return \"PARLAK\";\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    stop = (stop + 1) % 6;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  float lux = readLux();\n  float f = STOPS[stop];\n  float seconds = lux < 0 ? 0 : 2.5 * f * f / max(lux, 0.1f);\n  String answer = shutter(seconds);\n\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"ISO 100   f/\" + String(f, 1));\n  screen.setCursor(0, 52);\n  screen.print(String(lux, 0) + \" lux\");\n  screen.setTextSize(3);\n  screen.setCursor(0, 20);\n  screen.print(answer);\n  screen.display();\n  Serial.println(\"f/\" + String(f, 1) + \"  \" + answer);\n}\n",
+  "en": "#include <Adafruit_TSL2591.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = D6;\nconst float STOPS[] = {2.8, 4, 5.6, 8, 11, 16};\nconst int SPEEDS[] = {1, 2, 4, 8, 15, 30, 60, 125, 250, 500, 1000, 2000, 4000};  // parts of a second\n\nAdafruit_TSL2591 sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint stop = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3D);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  sensor.setGain(TSL2591_GAIN_LOW);                        // the lowest gain, for daylight\n  sensor.setTiming(TSL2591_INTEGRATIONTIME_200MS);\n}\n\nfloat readLux() {\n  uint32_t both = sensor.getFullLuminosity();\n  uint16_t infrared = both >> 16;                          // the part that eyes do not see\n  uint16_t all = both & 0xFFFF;\n  return sensor.calculateLux(all, infrared);               // -1 when it overflows\n}\n\nString shutter(float seconds) {\n  if (seconds > 1.41) return String(seconds, 0) + \" s\";\n  for (int speed : SPEEDS) {\n    // the middle between two steps is 1.41 times\n    if (seconds * 1.41 >= 1.0 / speed) return \"1/\" + String(speed);\n  }\n  return \"BRIGHT\";\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    stop = (stop + 1) % 6;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  float lux = readLux();\n  float f = STOPS[stop];\n  float seconds = lux < 0 ? 0 : 2.5 * f * f / max(lux, 0.1f);\n  String answer = shutter(seconds);\n\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"ISO 100   f/\" + String(f, 1));\n  screen.setCursor(0, 52);\n  screen.print(String(lux, 0) + \" lux\");\n  screen.setTextSize(3);\n  screen.setCursor(0, 20);\n  screen.print(answer);\n  screen.display();\n  Serial.println(\"f/\" + String(f, 1) + \"  \" + answer);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Koşan bir köpeği çekeceksin. Diyaframı açar mısın, kısar mısın?",
+    "en": "You want to photograph a running dog. Do you open the lens or close it?"
+   },
+   "answer": {
+    "tr": "Açarsın: f/2,8 daha çok ışık alır, süre kısalır ve köpek bulanık çıkmaz.",
+    "en": "Open it: f/2.8 lets in more light, the time gets shorter and the dog is not blurred."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 4,
+   "said": "f/2.8  1/15",
+   "unsaid": "No sensor",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "said": "f/4.0  1/8",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 80000
+     }
+    }
+   },
+   "run": 4,
+   "said": "f/4.0  1/2000",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "button": {},
+    "sensor": {
+     "sense": {
+      "lux": 1000
+     }
+    }
+   },
+   "run": 4,
+   "said": "f/5.6  1/15",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 40
+     }
+    }
+   },
+   "run": 3,
+   "said": "f/5.6  2 s",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

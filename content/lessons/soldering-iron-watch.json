@@ -1,0 +1,547 @@
+{
+ "id": "soldering-iron-watch",
+ "order": 421,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Havya hazır mı?",
+  "en": "Is the soldering iron ready?"
+ },
+ "summary": {
+  "tr": "Ucun sıcaklığını yazar; lehim için hazır olunca yeşil, fazla ısınınca kırmızı yanar.",
+  "en": "It shows how hot the tip is: green when it is ready for solder, red when it is too hot."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the soldering iron ready?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/max31855-breakout",
+    "at": [
+     96.98,
+     9.62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ready",
+    "item": "generic/led-5mm",
+    "at": [
+     137.26,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     148.45,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "hot",
+    "item": "generic/led-5mm",
+    "at": [
+     157.58,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     4.465,
+     73.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "f23"
+    ],
+    "to": [
+     "bb",
+     "e23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki metalden termometre",
+    "en": "A thermometer of two metals"
+   },
+   "text": {
+    "tr": "Termokupl, uçları birbirine kaynatılmış iki ayrı metal teldir. Kaynak yeri ısınınca teller arasında çok küçük bir gerilim doğar: derece başına voltun milyonda 41'i, MAX31855 bunu ölçer. K tipi, cam örgülü bir termokupl al: yaklaşık 480 dereceye dayanır.",
+    "en": "A thermocouple is two wires of different metals welded together at the tip. When the weld gets hot, a tiny voltage appears between them: 41 millionths of a volt for each degree, which the MAX31855 measures. Get a type K thermocouple with glass braid: it stands about 480 degrees."
+   },
+   "pins": [
+    [
+     "sensor",
+     "Vin"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "DO"
+    ],
+    [
+     "sensor",
+     "CS"
+    ],
+    [
+     "sensor",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız farkı bilir",
+    "en": "It only knows the difference"
+   },
+   "text": {
+    "tr": "Termokupl ucun, takıldığı yerden kaç derece sıcak olduğunu söyler. Çip bu yüzden kendi sıcaklığını da ölçer ve ikisini toplar.",
+    "en": "A thermocouple only tells how much hotter the tip is than the place where it is plugged in. So the chip measures its own temperature as well and adds the two."
+   },
+   "pins": [
+    [
+     "sensor",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıklar ve ekran",
+    "en": "Lights and display"
+   },
+   "text": {
+    "tr": "Kurşunsuz lehim yaklaşık 220 derecede erir; havyanın ucu 330 ile 370 arasında iyi çalışır. Çok sıcak uç lehimin temizleyicisini yakar ve çabuk eskir.",
+    "en": "Lead-free solder melts at about 220 degrees, and a tip between 330 and 370 works well. A tip that is too hot burns the flux in the solder and wears out quickly."
+   },
+   "pins": [
+    [
+     "ready",
+     "A"
+    ],
+    [
+     "hot",
+     "A"
+    ],
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dikkat",
+    "en": "Take care"
+   },
+   "text": {
+    "tr": "Havyayı standından ayırma ve termokuplun ucunu pense ile tut. Bu iş bir büyükle yapılır. Uno'yu powerbank ile besle: havyanın ucu topraklıdır, bilgisayara bağlıyken çip bunu kısa devre sanıp ölçmeyebilir.",
+    "en": "Leave the iron in its stand and hold the thermocouple with pliers. Do this together with an adult. Feed the Uno from a power bank: the tip of the iron is earthed, and with a computer connected the chip may take that for a short circuit and refuse to measure."
+   },
+   "pins": [
+    [
+     "sensor",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_MAX31855.h>\n#include <TM1637Display.h>\n\nconst int READY_LIGHT = 3;\nconst int HOT_LIGHT = 2;\nconst int FROM = 330;                    // derece, lehim için iyi\nconst int TO = 370;\n\nAdafruit_MAX31855 sensor(A3, A2, A1);    // CLK, CS, DO\nTM1637Display display(A4, A5);           // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(READY_LIGHT, OUTPUT);\n  pinMode(HOT_LIGHT, OUTPUT);\n  display.setBrightness(4);\n  sensor.begin();\n  delay(500);                            // çip uyansın\n}\n\nvoid loop() {\n  double tip = sensor.readCelsius();\n  if (isnan(tip)) {                      // tel kopuk ya da yanlış takılı\n    digitalWrite(READY_LIGHT, LOW);\n    digitalWrite(HOT_LIGHT, LOW);\n    display.clear();\n    Serial.println(\"Termokuplu kontrol et\");\n  } else {\n    int degrees = round(tip);\n    digitalWrite(READY_LIGHT, degrees >= FROM && degrees <= TO);\n    digitalWrite(HOT_LIGHT, degrees > TO);\n    display.showNumberDec(degrees);\n    Serial.print(\"Uç \");\n    Serial.print(degrees);\n    Serial.print(\", çip \");\n    Serial.println((int)round(sensor.readInternal()));\n  }\n  delay(500);\n}\n",
+  "en": "#include <Adafruit_MAX31855.h>\n#include <TM1637Display.h>\n\nconst int READY_LIGHT = 3;\nconst int HOT_LIGHT = 2;\nconst int FROM = 330;                    // degrees, good for solder\nconst int TO = 370;\n\nAdafruit_MAX31855 sensor(A3, A2, A1);    // CLK, CS, DO\nTM1637Display display(A4, A5);           // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(READY_LIGHT, OUTPUT);\n  pinMode(HOT_LIGHT, OUTPUT);\n  display.setBrightness(4);\n  sensor.begin();\n  delay(500);                            // let the chip wake up\n}\n\nvoid loop() {\n  double tip = sensor.readCelsius();\n  if (isnan(tip)) {                      // a wire is broken or loose\n    digitalWrite(READY_LIGHT, LOW);\n    digitalWrite(HOT_LIGHT, LOW);\n    display.clear();\n    Serial.println(\"Check the thermocouple\");\n  } else {\n    int degrees = round(tip);\n    digitalWrite(READY_LIGHT, degrees >= FROM && degrees <= TO);\n    digitalWrite(HOT_LIGHT, degrees > TO);\n    display.showNumberDec(degrees);\n    Serial.print(\"Tip \");\n    Serial.print(degrees);\n    Serial.print(\", chip \");\n    Serial.println((int)round(sensor.readInternal()));\n  }\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çip kendi sıcaklığını ölçmeseydi 25 derecelik odada 350 derecelik uç için ne yazardı?",
+    "en": "If the chip did not measure itself, what would it show for a 350 degree tip in a 25 degree room?"
+   },
+   "answer": {
+    "tr": "325. Yalnız farkı görürdü.",
+    "en": "325. It would only see the difference."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "tip": 25,
+      "celsius": 25
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Tip 25, chip 25",
+   "lit": {
+    "ready": false,
+    "hot": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "tip": 240,
+      "celsius": 27
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Tip 240, chip 27",
+   "lit": {
+    "ready": false,
+    "hot": false,
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "tip": 350
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Tip 350",
+   "lit": {
+    "ready": true,
+    "hot": false,
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": false,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   },
+   "milliamps": {
+    "ready.A": [
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "tip": 415
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Tip 415",
+   "lit": {
+    "ready": false,
+    "hot": true
+   }
+  }
+ ]
+}

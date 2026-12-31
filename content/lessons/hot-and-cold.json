@@ -1,0 +1,492 @@
+{
+ "id": "hot-and-cold",
+ "order": 460,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıcak, soğuk",
+  "en": "Hot and cold"
+ },
+ "summary": {
+  "tr": "Arkadaşın iki ayar düğmesiyle bir hazine saklar; yaklaştıkça bipler sıklaşır.",
+  "en": "A friend hides a treasure with two knobs, and the beeps come faster the nearer you get."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hot and cold",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     0.985
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "generic/potentiometer",
+    "at": [
+     51.45,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/potentiometer",
+    "at": [
+     71.77,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "hide",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.19,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     112.43,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     120.85,
+     14.11
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a38"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a44"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Harita iki düğmedir",
+    "en": "Two knobs make a map"
+   },
+   "text": {
+    "tr": "Soldaki düğme yerini sağa sola, sağdaki yukarı aşağı değiştirir. A0 ve A1 her birini 0 ile 1023 arasında bir sayı olarak okur.",
+    "en": "The left knob moves you left and right, the right one up and down. A0 and A1 read each of them as a number from 0 to 1023."
+   },
+   "pins": [
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saklama düğmesi ve ses",
+    "en": "The hide button and the sound"
+   },
+   "text": {
+    "tr": "Düğme A2 ile GND arasındadır, buzzer 220 Ω üzerinden A3'tedir. Nano'nun A0 ile A5 arasındaki pinleri dijital pin gibi de çalışır.",
+    "en": "The button sits between A2 and GND, the buzzer on A3 through 220 Ω. The pins A0 to A5 of the Nano also work as digital pins."
+   },
+   "pins": [
+    [
+     "hide",
+     "1"
+    ],
+    [
+     "nano",
+     "A2"
+    ],
+    [
+     "nano",
+     "A3"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kuş uçuşu uzaklık",
+    "en": "As the crow flies"
+   },
+   "text": {
+    "tr": "Hazine dx yana, dy yukarıda ise uzaklık √(dx² + dy²) olur: Pisagor. Program iki bip arasında o kadar milisaniye, üstüne bir de 60 bekler.",
+    "en": "With the treasure dx to the side and dy up, the distance is √(dx² + dy²): that is Pythagoras. The program waits that many milliseconds between two beeps, plus 60."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Arkadaşın yeri ayarlar, saklama düğmesine basar, basılı tutarken iki düğmeyi başka yere çevirir ve bırakır. Şimdi ara: seri ekran kaç saniye sürdüğünü yazar.",
+    "en": "Your friend sets the place, presses the hide button, turns both knobs away while holding it and lets go. Now search: the serial window tells how many seconds you took."
+   },
+   "pins": [
+    [
+     "hide",
+     "1"
+    ],
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LEFT_KNOB = A0;\nconst int RIGHT_KNOB = A1;\nconst int HIDE_PIN = A2;\nconst int BUZZER_PIN = A3;\nconst int CLOSE = 30;  // bu kadar yaklaşan bulmuş sayılır\n\nint treasureX, treasureY;\nbool hidden = false;\nunsigned long start;\nunsigned long lastBeep = 0;\n\nvoid hide() {\n  treasureX = analogRead(LEFT_KNOB);\n  treasureY = analogRead(RIGHT_KNOB);\n  delay(30);\n  while (digitalRead(HIDE_PIN) == LOW) {}  // bırakana kadar bekle\n  delay(30);                               // düğmenin titremesi yeniden saklamasın\n  hidden = true;\n  start = millis();\n}\n\nvoid found() {\n  Serial.print(\"Buldun! Saniye: \");\n  Serial.println((millis() - start) / 1000.0, 1);\n  for (int note : {523, 659, 784}) {\n    tone(BUZZER_PIN, note);\n    delay(150);\n  }\n  noTone(BUZZER_PIN);\n  hidden = false;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(HIDE_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(HIDE_PIN) == LOW) hide();\n  if (!hidden) return;\n\n  float dx = analogRead(LEFT_KNOB) - treasureX;\n  float dy = analogRead(RIGHT_KNOB) - treasureY;\n  float distance = sqrt(dx * dx + dy * dy);\n  if (distance < CLOSE) {\n    found();\n  } else if (millis() - lastBeep > 60 + distance) {\n    tone(BUZZER_PIN, 880, 30);\n    lastBeep = millis();\n  }\n}\n",
+  "en": "const int LEFT_KNOB = A0;\nconst int RIGHT_KNOB = A1;\nconst int HIDE_PIN = A2;\nconst int BUZZER_PIN = A3;\nconst int CLOSE = 30;  // this near counts as found\n\nint treasureX, treasureY;\nbool hidden = false;\nunsigned long start;\nunsigned long lastBeep = 0;\n\nvoid hide() {\n  treasureX = analogRead(LEFT_KNOB);\n  treasureY = analogRead(RIGHT_KNOB);\n  delay(30);\n  while (digitalRead(HIDE_PIN) == LOW) {}  // wait until it is released\n  delay(30);                               // or the bouncing button hides it again, right here\n  hidden = true;\n  start = millis();\n}\n\nvoid found() {\n  Serial.print(\"Found! Seconds: \");\n  Serial.println((millis() - start) / 1000.0, 1);\n  for (int note : {523, 659, 784}) {\n    tone(BUZZER_PIN, note);\n    delay(150);\n  }\n  noTone(BUZZER_PIN);\n  hidden = false;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(HIDE_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(HIDE_PIN) == LOW) hide();\n  if (!hidden) return;\n\n  float dx = analogRead(LEFT_KNOB) - treasureX;\n  float dy = analogRead(RIGHT_KNOB) - treasureY;\n  float distance = sqrt(dx * dx + dy * dy);\n  if (distance < CLOSE) {\n    found();\n  } else if (millis() - lastBeep > 60 + distance) {\n    tone(BUZZER_PIN, 880, 30);\n    lastBeep = millis();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "dx ve dy neden int değil de float?",
+    "en": "Why are dx and dy float and not int?"
+   },
+   "answer": {
+    "tr": "Nano'da int en çok 32.767 tutar, oysa 182 x 182 bile 33.124 eder. Sonuç taşar ve uzaklık saçmalar; float böyle büyük sayıları taşır.",
+    "en": "On a Nano an int holds up to 32,767, but even 182 x 182 makes 33,124. It would overflow and the distance would be nonsense; a float holds such large numbers."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "left": {
+     "turned": 0.2
+    },
+    "right": {
+     "turned": 0.8
+    }
+   },
+   "run": 1.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "hide": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "left": {
+     "turned": 0.9
+    },
+    "right": {
+     "turned": 0.1
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "hide": {}
+   },
+   "run": 0.05,
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.45,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.122,
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "turned": 0.3
+    },
+    "right": {
+     "turned": 0.8
+    }
+   },
+   "run": 0.155,
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "run": 0.08,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.08,
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "turned": 0.205
+    }
+   },
+   "run": 0.1,
+   "said": "Found! Seconds: 1.",
+   "sounds": {
+    "buzzer": [
+     510,
+     536
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "buzzer": [
+     770,
+     800
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   },
+   "unsaid": "Found"
+  }
+ ]
+}

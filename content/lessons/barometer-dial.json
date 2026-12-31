@@ -1,0 +1,406 @@
+{
+ "id": "barometer-dial",
+ "order": 403,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İbreli hava tahmini",
+  "en": "A barometer with a pointer"
+ },
+ "summary": {
+  "tr": "Son üç saatte basınç düştüyse ibre fırtınaya, yükseldiyse güneşe döner.",
+  "en": "The pointer turns to storm when the pressure has fallen over the last three hours, and to sun when it has risen."
+ },
+ "project": {
+  "format": 1,
+  "name": "A barometer with a pointer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/lps22-breakout",
+    "at": [
+     58.42,
+     15.87
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -4.2,
+     -77.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     97.55,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "i40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Basınç sensörü",
+    "en": "The pressure sensor"
+   },
+   "text": {
+    "tr": "LPS22, Pico'nun 3,3 V'uyla çalışır. SCK ucu I2C'de SCL olur ve GP13'e, SDI ucu SDA olur ve GP12'ye gider.",
+    "en": "The LPS22 runs on the 3.3 V of the Pico. In I2C its pin SCK becomes SCL and goes to GP13, SDI becomes SDA and goes to GP12."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCK"
+    ],
+    [
+     "sensor",
+     "SDI"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İbre",
+    "en": "The pointer"
+   },
+   "text": {
+    "tr": "Servonun koluna kâğıttan bir ibre yapıştır, arkasına bir kadran çiz: 0 derecede fırtına, 90'da \"değişmiyor\", 180'de güneş. Servo dönerken çok akım çeker, bu yüzden dört pilden beslenir; eksi uçlar birleşir.",
+    "en": "Glue a paper pointer to the arm of the servo and draw a dial behind it: storm at 0 degrees, \"steady\" at 90 and sun at 180. A servo draws a lot of current while it turns, so four batteries feed it; the minus sides are joined."
+   },
+   "pins": [
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çiple kütüphanesiz konuş",
+    "en": "Talk to a chip without a library"
+   },
+   "text": {
+    "tr": "Çipin içi numaralı kutular gibidir. Program 0x10 numaralı kutuya yazarak ölçümü başlatır, 0x28'den üç baytı okuyup birleştirir; 4096 sayı 1 hPa eder. Bu numaralar çipin veri sayfasında yazar.",
+    "en": "The inside of the chip is like a row of numbered boxes. Writing to box 0x10 starts the measuring, and three bytes from box 0x28 on give the pressure; 4096 counts are 1 hPa. All these numbers are in the data sheet of the chip."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDI"
+    ],
+    [
+     "sensor",
+     "SCK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç saatlik hafıza",
+    "en": "A memory of three hours"
+   },
+   "text": {
+    "tr": "Program son 13 ölçümü bir listede tutar: ilki üç saat öncesi, sonuncusu şimdi. PAUSE 1000 ms iken üç saat 12 saniyede geçer; duvara asınca 900000 yaz (15 dakika).",
+    "en": "The program keeps the last 13 readings in a list: the first is three hours old, the last is from now. With a PAUSE of 1000 ms three hours pass in 12 seconds; write 900000 (15 minutes) when it hangs on the wall."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP12"
+    ],
+    [
+     "pico",
+     "GP13"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, PWM, Pin\nimport time\n\nSENSOR = 0x5D          # LPS22'nin I2C adresi\nPAUSE = 1000           # ölçümler arası, ms\nKEEP = 13              # 13 ölçümün arasında 12 aralık var: 12 x 15 dakika = 3 saat\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13))\nservo = PWM(Pin(16))\nservo.freq(50)\n\n\ndef pressure():\n    low, middle, high = i2c.readfrom_mem(SENSOR, 0x28, 3)\n    return (high << 16 | middle << 8 | low) / 4096\n\n\ndef turn_to(angle):\n    servo.duty_ns(500_000 + int(angle * 1_900_000 / 180))\n\n\ni2c.writeto_mem(SENSOR, 0x10, b'\\x10')   # saniyede bir ölç\ntime.sleep_ms(1100)\nhistory = []\n\nwhile True:\n    history.append(pressure())\n    if len(history) > KEEP:\n        history.pop(0)                    # en eskisini at\n    change = history[-1] - history[0]\n    turn_to(max(0, min(180, 90 + 15 * change)))   # 6 hPa çeyrek tur eder\n    print('{:.1f} hPa  {:+.1f}'.format(history[-1], change))\n    time.sleep_ms(PAUSE)\n",
+  "en": "from machine import I2C, PWM, Pin\nimport time\n\nSENSOR = 0x5D          # I2C address of the LPS22\nPAUSE = 1000           # ms between two readings\nKEEP = 13              # 13 readings have 12 gaps: 12 x 15 minutes = 3 hours\n\ni2c = I2C(0, sda=Pin(12), scl=Pin(13))\nservo = PWM(Pin(16))\nservo.freq(50)\n\n\ndef pressure():\n    low, middle, high = i2c.readfrom_mem(SENSOR, 0x28, 3)\n    return (high << 16 | middle << 8 | low) / 4096\n\n\ndef turn_to(angle):\n    servo.duty_ns(500_000 + int(angle * 1_900_000 / 180))\n\n\ni2c.writeto_mem(SENSOR, 0x10, b'\\x10')   # measure once a second\ntime.sleep_ms(1100)\nhistory = []\n\nwhile True:\n    history.append(pressure())\n    if len(history) > KEEP:\n        history.pop(0)                    # drop the oldest one\n    change = history[-1] - history[0]\n    turn_to(max(0, min(180, 90 + 15 * change)))   # 6 hPa make a quarter turn\n    print('{:.1f} hPa  {:+.1f}'.format(history[-1], change))\n    time.sleep_ms(PAUSE)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden basıncın kendisine değil de değişimine bakıyoruz?",
+    "en": "Why do we look at the change and not at the pressure itself?"
+   },
+   "answer": {
+    "tr": "Basınç yaşadığın yerin yüksekliğine de bağlıdır: Ankara'da deniz kıyısından yaklaşık 100 hPa düşüktür. Havanın bozacağını, düşüşün hızı söyler.",
+    "en": "The pressure also depends on how high your town lies: in Ankara it is about 100 hPa lower than at the sea. What announces bad weather is how fast it falls."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1013
+     }
+    }
+   },
+   "run": 3,
+   "said": "1013.0 hPa  +0.0",
+   "degrees": {
+    "servo": [
+     87,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1010
+     }
+    }
+   },
+   "run": 3,
+   "said": "1010.0 hPa  -3.0",
+   "degrees": {
+    "servo": [
+     42,
+     48
+    ]
+   }
+  },
+  {
+   "run": 12,
+   "said": "1010.0 hPa  +0.0",
+   "degrees": {
+    "servo": [
+     87,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1014
+     }
+    }
+   },
+   "run": 3,
+   "said": "1014.0 hPa  +4.0",
+   "degrees": {
+    "servo": [
+     147,
+     153
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "id": "round-watch",
+ "order": 310,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yuvarlak saat",
+  "en": "A round watch"
+ },
+ "summary": {
+  "tr": "Minik kart ile yuvarlak ekran, akrebi ve yelkovanı gerçek saat gibi yavaşça ilerleyen bir saat olur.",
+  "en": "A tiny board and a round display become a watch whose hands creep on like those of a real one."
+ },
+ "project": {
+  "format": 1,
+  "name": "A round watch",
+  "items": [
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/gc9a01-round-128",
+    "at": [
+     -10.125,
+     -71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "BLK"
+    ],
+    "to": [
+     "xiao",
+     "D0"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "CS"
+    ],
+    "to": [
+     "xiao",
+     "D1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "xiao",
+     "D2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "RES"
+    ],
+    "to": [
+     "xiao",
+     "D3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "SDA"
+    ],
+    "to": [
+     "xiao",
+     "D10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "SCL"
+    ],
+    "to": [
+     "xiao",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "xiao",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "xiao",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Bu modülde SCL yazan pin SPI saatidir ve D8'e gider, SDA yazan veridir ve D10'a gider. İsimleri I2C'yi andırsa da ekran SPI konuşur.",
+    "en": "On this module the pin called SCL is the SPI clock and goes to D8, and SDA is the data and goes to D10. The names look like I2C, but the display speaks SPI."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RES"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı da pinden yak",
+    "en": "Let a pin light it"
+   },
+   "text": {
+    "tr": "BLK arka ışığın anahtarıdır. D0'a bağlı olduğu için program ışığı, resim hazır olunca açar.",
+    "en": "BLK is the switch of the backlight. It hangs on D0, so the program can turn the light on once the picture is ready."
+   },
+   "pins": [
+    [
+     "screen",
+     "BLK"
+    ],
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akrebin açısı",
+    "en": "The angle of the hour hand"
+   },
+   "text": {
+    "tr": "Akrep 12 saatte bir tur atar: saatte 30 derece, dakikada yarım derece. Saat 3:30'da 3,5 x 30 = 105 derecededir, tam 3'ün üstünde değil.",
+    "en": "The hour hand goes round once in 12 hours: 30 degrees an hour, half a degree a minute. At 3:30 it stands at 3.5 x 30 = 105 degrees and not right on the 3."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titremeyen resim",
+    "en": "A picture without flicker"
+   },
+   "text": {
+    "tr": "Saat önce bellekteki picture üstüne çizilir, sonra bir kerede ekrana gider. Böylece göz yarım resim görmez. 240 x 240 nokta, 2 bayttan 115.200 bayt eder; Uno'ya sığmaz, bu karta sığar.",
+    "en": "The watch is first drawn onto picture in memory and then sent in one go, so you never see half a picture. 240 x 240 dots of 2 bytes make 115,200 bytes: too much for an Uno, but not for this board."
+   },
+   "pins": [
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "Seri ekrana 15:30 gibi bir saat yaz.",
+    "en": "Type a time such as 15:30 into the serial window."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nconst int LIGHT_PIN = D0;\nAdafruit_GC9A01A screen(D1, D2, D3);  // CS, DC, RES\nGFXcanvas16 picture(240, 240);        // resim burada hazırlanır\n\nlong start = 10 * 3600L + 9 * 60;     // açılıştaki saat 10:09, saniye olarak\nlong shown = -1;\n\nvoid drawHand(float turns, int length, int half, uint16_t color) {\n  float x = sin(turns * TWO_PI), y = -cos(turns * TWO_PI);  // 0 yukarıda, saat yönünde döner\n  picture.fillTriangle(120 - y * half, 120 + x * half, 120 + y * half, 120 - x * half,\n                       120 + x * length, 120 + y * length, color);\n}\n\nvoid drawWatch(long now) {\n  picture.fillScreen(0x0000);\n  for (int mark = 0; mark < 60; mark++) {\n    float x = sin(mark * TWO_PI / 60), y = -cos(mark * TWO_PI / 60);\n    int size = mark % 5 == 0 ? 5 : 1;\n    picture.fillCircle(120 + 108 * x, 120 + 108 * y, size, 0xFFFF);\n  }\n  drawHand(now % 43200 / 43200.0, 62, 6, 0xFFFF);  // akrep: 12 saatte bir tur\n  drawHand(now % 3600 / 3600.0, 92, 4, 0x07FF);    // yelkovan: saatte bir tur\n  drawHand(now % 60 / 60.0, 98, 2, 0xF800);        // saniye: dakikada bir tur\n  picture.fillCircle(120, 120, 7, 0xF800);\n  screen.drawRGBBitmap(0, 0, picture.getBuffer(), 240, 240);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  screen.begin();\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    long hours = Serial.parseInt();\n    long minutes = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    start = hours * 3600 + minutes * 60 - millis() / 1000;\n    Serial.printf(\"Akrep %.0f derecede\\n\", (hours % 12 + minutes / 60.0) * 30);\n  }\n  long now = start + millis() / 1000;\n  if (now != shown) {\n    shown = now;\n    drawWatch(now);\n    digitalWrite(LIGHT_PIN, HIGH);\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nconst int LIGHT_PIN = D0;\nAdafruit_GC9A01A screen(D1, D2, D3);  // CS, DC, RES\nGFXcanvas16 picture(240, 240);        // the picture is made here\n\nlong start = 10 * 3600L + 9 * 60;     // the time at power-up, 10:09, in seconds\nlong shown = -1;\n\nvoid drawHand(float turns, int length, int half, uint16_t color) {\n  float x = sin(turns * TWO_PI), y = -cos(turns * TWO_PI);  // 0 is at the top, it turns clockwise\n  picture.fillTriangle(120 - y * half, 120 + x * half, 120 + y * half, 120 - x * half,\n                       120 + x * length, 120 + y * length, color);\n}\n\nvoid drawWatch(long now) {\n  picture.fillScreen(0x0000);\n  for (int mark = 0; mark < 60; mark++) {\n    float x = sin(mark * TWO_PI / 60), y = -cos(mark * TWO_PI / 60);\n    int size = mark % 5 == 0 ? 5 : 1;\n    picture.fillCircle(120 + 108 * x, 120 + 108 * y, size, 0xFFFF);\n  }\n  drawHand(now % 43200 / 43200.0, 62, 6, 0xFFFF);  // hour hand: once in 12 hours\n  drawHand(now % 3600 / 3600.0, 92, 4, 0x07FF);    // minute hand: once an hour\n  drawHand(now % 60 / 60.0, 98, 2, 0xF800);        // second hand: once a minute\n  picture.fillCircle(120, 120, 7, 0xF800);\n  screen.drawRGBBitmap(0, 0, picture.getBuffer(), 240, 240);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  screen.begin();\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    long hours = Serial.parseInt();\n    long minutes = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    start = hours * 3600 + minutes * 60 - millis() / 1000;\n    Serial.printf(\"Hour hand at %.0f degrees\\n\", (hours % 12 + minutes / 60.0) * 30);\n  }\n  long now = start + millis() / 1000;\n  if (now != shown) {\n    shown = now;\n    drawWatch(now);\n    digitalWrite(LIGHT_PIN, HIGH);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu saat bir hafta sonra neden biraz şaşar?",
+    "en": "Why is this watch a little wrong after a week?"
+   },
+   "answer": {
+    "tr": "Kartın kristali günde bir iki saniye kayabilir, güç kesilince de saat unutulur. Pilli bir saat çipi ya da internetten alınan saat bunu düzeltir.",
+    "en": "The crystal of the board may be off by a second or two a day, and the time is lost with the power. A clock chip with a battery or the time from the internet solves that."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "drawn": {
+    "screen": [
+     25.6,
+     25.9
+    ]
+   }
+  },
+  {
+   "send": "3:30",
+   "run": 0.4,
+   "said": "at 105 degrees",
+   "drawn": {
+    "screen": [
+     25.7,
+     26
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "send": "7:38",
+   "run": 0.3,
+   "said": "at 229 degrees",
+   "drawn": {
+    "screen": [
+     25.1,
+     25.35
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 1,
+   "changed": [
+    "screen"
+   ],
+   "unsaid": "degrees"
+  }
+ ]
+}

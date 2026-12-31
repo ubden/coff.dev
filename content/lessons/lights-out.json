@@ -1,0 +1,462 @@
+{
+ "id": "lights-out",
+ "order": 471,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bütün ışıkları söndür",
+  "en": "Lights out"
+ },
+ "summary": {
+  "tr": "Her tuş kendi karesini ve komşularını çevirir; 16 karenin hepsini karartmaya çalış.",
+  "en": "Each key turns over its square and the ones next to it; try to make all 16 dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights out",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "pad",
+    "item": "generic/keypad-4x4",
+    "at": [
+     -1.95,
+     -135
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pad",
+     "R1"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pad",
+     "R2"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pad",
+     "R3"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pad",
+     "R4"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "pad",
+     "C1"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "pad",
+     "C2"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "pad",
+     "C3"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "pad",
+     "C4"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuş takımı",
+    "en": "The keypad"
+   },
+   "text": {
+    "tr": "16 tuş 8 pinle okunur. Satırlar GP26, GP22, GP21 ve GP20'ye, sütunlar GP19, GP18, GP17 ve GP16'ya gider.",
+    "en": "8 pins read 16 keys. The rows go to GP26, GP22, GP21 and GP20, the columns to GP19, GP18, GP17 and GP16."
+   },
+   "pins": [
+    [
+     "pad",
+     "R1"
+    ],
+    [
+     "pad",
+     "R4"
+    ],
+    [
+     "pad",
+     "C1"
+    ],
+    [
+     "pad",
+     "C4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. ssd1306.py dosyasını karta yükle.",
+    "en": "SDA goes to GP4 and SCL to GP5. Load the file ssd1306.py onto the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "16 kare, bir sayı",
+    "en": "16 squares, one number"
+   },
+   "text": {
+    "tr": "tiles sayısının her biti bir karedir: 1 açık, 0 karanlık. ^= işareti yalnız seçilen biti çevirir; sayı 0 olunca hepsi sönmüştür.",
+    "en": "Every bit of the number tiles is a square: 1 is lit, 0 is dark. The sign ^= turns over only the bit you pick, and when the number is 0 all are out."
+   },
+   "pins": [
+    [
+     "pad",
+     "R1"
+    ],
+    [
+     "pad",
+     "C1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her bulmaca çözülür",
+    "en": "Every puzzle can be solved"
+   },
+   "text": {
+    "tr": "Bulmacalar resim olarak değil, basışlar olarak yazılıdır: program karanlıktan başlar ve onlara kendisi basar. Aynı tuşlara bir kez daha basmak hep geri götürür.",
+    "en": "The puzzles are not kept as pictures but as presses: the program starts in the dark and presses them itself. Pressing the same keys once more always leads back."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nROWS = [Pin(n, Pin.OPEN_DRAIN, value=1) for n in (26, 22, 21, 20)]\nCOLUMNS = [Pin(n, Pin.IN, Pin.PULL_UP) for n in (19, 18, 17, 16)]\n# Her satır bir bulmaca: hangi tuşlara basılmış (0 sol üst, 15 sağ alt)\nPUZZLES = [(5,), (0, 10), (1, 7, 12), (2, 5, 8, 15), (0, 3, 6, 9, 13)]\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\ntiles = 0\n\n\ndef flip(key):\n    global tiles\n    row, column = divmod(key, 4)\n    for r, c in ((row, column), (row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)):\n        if 0 <= r < 4 and 0 <= c < 4:\n            tiles ^= 1 << (r * 4 + c)\n\n\ndef draw():\n    oled.fill(0)\n    for key in range(16):\n        row, column = divmod(key, 4)\n        if tiles >> key & 1:\n            oled.fill_rect(32 + column * 16, row * 16, 14, 14, 1)\n        else:\n            oled.rect(32 + column * 16, row * 16, 14, 14, 1)\n    oled.show()\n\n\ndef pressed_key():\n    for r in range(4):\n        ROWS[r].value(0)\n        found = [c for c in range(4) if COLUMNS[c].value() == 0]\n        ROWS[r].value(1)\n        if found:\n            return r * 4 + found[0]\n    return None\n\n\ndef wait_for_key():\n    while pressed_key() is not None:  # önceki bırakılsın\n        sleep_ms(20)\n    while True:\n        key = pressed_key()\n        if key is not None:\n            return key\n        sleep_ms(20)\n\n\nwhile True:\n    for level, puzzle in enumerate(PUZZLES, 1):\n        for key in puzzle:\n            flip(key)\n        draw()\n        moves = 0\n        while tiles:\n            flip(wait_for_key())\n            moves += 1\n            draw()\n        print(\"Bölüm\", level, \"bitti, hamle:\", moves)\n        sleep_ms(800)\n    print(\"Hepsini söndürdün!\")\n",
+  "en": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nROWS = [Pin(n, Pin.OPEN_DRAIN, value=1) for n in (26, 22, 21, 20)]\nCOLUMNS = [Pin(n, Pin.IN, Pin.PULL_UP) for n in (19, 18, 17, 16)]\n# Each line is a puzzle: the keys that were pressed (0 is top left, 15 bottom right)\nPUZZLES = [(5,), (0, 10), (1, 7, 12), (2, 5, 8, 15), (0, 3, 6, 9, 13)]\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\ntiles = 0\n\n\ndef flip(key):\n    global tiles\n    row, column = divmod(key, 4)\n    for r, c in ((row, column), (row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)):\n        if 0 <= r < 4 and 0 <= c < 4:\n            tiles ^= 1 << (r * 4 + c)\n\n\ndef draw():\n    oled.fill(0)\n    for key in range(16):\n        row, column = divmod(key, 4)\n        if tiles >> key & 1:\n            oled.fill_rect(32 + column * 16, row * 16, 14, 14, 1)\n        else:\n            oled.rect(32 + column * 16, row * 16, 14, 14, 1)\n    oled.show()\n\n\ndef pressed_key():\n    for r in range(4):\n        ROWS[r].value(0)\n        found = [c for c in range(4) if COLUMNS[c].value() == 0]\n        ROWS[r].value(1)\n        if found:\n            return r * 4 + found[0]\n    return None\n\n\ndef wait_for_key():\n    while pressed_key() is not None:  # let go of the last one first\n        sleep_ms(20)\n    while True:\n        key = pressed_key()\n        if key is not None:\n            return key\n        sleep_ms(20)\n\n\nwhile True:\n    for level, puzzle in enumerate(PUZZLES, 1):\n        for key in puzzle:\n            flip(key)\n        draw()\n        moves = 0\n        while tiles:\n            flip(wait_for_key())\n            moves += 1\n            draw()\n        print(\"Level\", level, \"done, moves:\", moves)\n        sleep_ms(800)\n    print(\"All of them are out!\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tuşlara hangi sırayla bastığın fark eder mi?",
+    "en": "Does it matter in which order you press?"
+   },
+   "answer": {
+    "tr": "Hayır. Bir kare tek sayıda çevrildiyse değişir, çift sayıda çevrildiyse eski haline döner; sıra buna karışmaz. Bu yüzden aynı tuşa iki kez basmak hiç basmamakla aynıdır.",
+    "en": "No. A square that is turned over an odd number of times changes, an even number of times brings it back, and the order has no say in that. So pressing a key twice is the same as not pressing it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "drawn": {
+    "oled": [
+     18.7,
+     19.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "drawn": {
+    "oled": [
+     17,
+     17.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "drawn": {
+    "oled": [
+     18.7,
+     19.2
+    ]
+   },
+   "unsaid": "Level"
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Level 1 done, moves: 3",
+   "drawn": {
+    "oled": [
+     10,
+     10.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.9,
+   "drawn": {
+    "oled": [
+     24,
+     24.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      10
+     ]
+    }
+   },
+   "run": 0.15,
+   "unsaid": "done"
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Level 2 done, moves: 2"
+  }
+ ]
+}

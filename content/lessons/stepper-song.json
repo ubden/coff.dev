@@ -1,0 +1,545 @@
+{
+ "id": "stepper-song",
+ "order": 362,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Şarkı söyleyen motor",
+  "en": "A motor that sings"
+ },
+ "summary": {
+  "tr": "Adım motorunun vınlaması bir sestir; adımları nota hızında atınca motor bir ezgi çalar.",
+  "en": "The hum of a stepper is a tone; let it step as fast as the notes and the motor plays a tune."
+ },
+ "project": {
+  "format": 1,
+  "name": "A motor that sings",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8825-carrier",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     88,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     131.76,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "c1"
+    ],
+    "to": [
+     "bb",
+     "h1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ses nereden gelir?",
+    "en": "Where does the sound come from?"
+   },
+   "text": {
+    "tr": "Her adımda motorun gövdesi biraz titrer. Saniyede 440 adım, saniyede 440 titreşimdir; kulağın bunu la notası olarak duyar.",
+    "en": "With every step the body of the motor shakes a little. 440 steps a second are 440 shakes a second, and your ear hears the note A."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "drv",
+     "STEP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sürücü",
+    "en": "The driver"
+   },
+   "text": {
+    "tr": "DRV8825'te SLP ve RST 5 V'a bağlanmalıdır, yoksa sürücü uyur. M0 da 5 V'tadır: motor yarım adım atar. Böylece en ince notada bile saniyede yalnız 392 tam adım eder ve motor geride kalmaz.",
+    "en": "On a DRV8825 SLP and RST must go to 5 V, or the driver sleeps. M0 is at 5 V too, so the motor makes half steps. Even the highest note is then only 392 full steps a second, and the motor can keep up."
+   },
+   "pins": [
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "drv",
+     "RST"
+    ],
+    [
+     "drv",
+     "M0"
+    ],
+    [
+     "uno",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun gücü",
+    "en": "Power for the motor"
+   },
+   "text": {
+    "tr": "12 V adaptörden alt artı raya, oradan VMOT'a gelir; kondansatör yanında durur. Üst artı rayda Uno'nun 5 V'u vardır, bu iki artıyı asla birleştirme. Eksiler birleşir ki sürücü STEP sinyalini okuyabilsin.",
+    "en": "12 V go from the adapter to the lower plus rail and on to VMOT, with the capacitor beside it. The upper plus rail has the 5 V of the Uno; never join these two. The minus wires are joined, so that the driver can read the STEP signal."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çal",
+    "en": "Play it"
+   },
+   "text": {
+    "tr": "tone() normalde hoparlör içindir: bir pini istenen hızda açıp kapatır. Burada o pin STEP'tir. Düğmeye basınca Beethoven'ın Neşeye Övgü ezgisi başlar. Motoru tahta bir kutunun üstüne koyarsan sesi büyür.",
+    "en": "tone() is made for speakers: it switches a pin on and off at the speed you ask for. Here that pin is STEP. Press the button and Beethoven's Ode to Joy begins. Put the motor on a wooden box and it gets louder."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şarkı bitince",
+    "en": "After the song"
+   },
+   "text": {
+    "tr": "EN pini 1 olunca sürücü bobinleri bırakır. Bırakmasaydı motor dururken de 0,4 A'e yakın akım çeker ve ısınırdı.",
+    "en": "When EN becomes 1 the driver lets go of the coils. Otherwise the motor would draw almost 0.4 A while it stands still, and get hot."
+   },
+   "pins": [
+    [
+     "drv",
+     "EN"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int STEP_PIN = 3;\nconst int OFF_PIN = 4;        // 1: motor boşta\nconst int BUTTON_PIN = 5;\nconst int EIGHTH = 150;       // sekizlik nota, milisaniye\n\nconst int C = 523, D = 587, E = 659, F = 698, G = 784;\n\nstruct Note {\n  int hertz;\n  int eighths;\n};\n\nconst Note SONG[] = {\n  {E, 2}, {E, 2}, {F, 2}, {G, 2}, {G, 2}, {F, 2}, {E, 2}, {D, 2},\n  {C, 2}, {C, 2}, {D, 2}, {E, 2}, {E, 3}, {D, 1}, {D, 4},\n};\n\nvoid setup() {\n  pinMode(STEP_PIN, OUTPUT);\n  pinMode(OFF_PIN, OUTPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  digitalWrite(OFF_PIN, HIGH);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  digitalWrite(OFF_PIN, LOW);\n  for (const Note& note : SONG) {\n    tone(STEP_PIN, note.hertz);\n    delay(note.eighths * EIGHTH - 20);\n    noTone(STEP_PIN);\n    delay(20);                // aynı iki nota birbirine karışmasın\n  }\n  digitalWrite(OFF_PIN, HIGH);\n}\n",
+  "en": "const int STEP_PIN = 3;\nconst int OFF_PIN = 4;        // 1: the motor is off\nconst int BUTTON_PIN = 5;\nconst int EIGHTH = 150;       // an eighth note, milliseconds\n\nconst int C = 523, D = 587, E = 659, F = 698, G = 784;\n\nstruct Note {\n  int hertz;\n  int eighths;\n};\n\nconst Note SONG[] = {\n  {E, 2}, {E, 2}, {F, 2}, {G, 2}, {G, 2}, {F, 2}, {E, 2}, {D, 2},\n  {C, 2}, {C, 2}, {D, 2}, {E, 2}, {E, 3}, {D, 1}, {D, 4},\n};\n\nvoid setup() {\n  pinMode(STEP_PIN, OUTPUT);\n  pinMode(OFF_PIN, OUTPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  digitalWrite(OFF_PIN, HIGH);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  digitalWrite(OFF_PIN, LOW);\n  for (const Note& note : SONG) {\n    tone(STEP_PIN, note.hertz);\n    delay(note.eighths * EIGHTH - 20);\n    noTone(STEP_PIN);\n    delay(20);                // keeps two equal notes apart\n  }\n  digitalWrite(OFF_PIN, HIGH);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir oktav daha ince çalmak istersen ne olur?",
+    "en": "What happens if you want to play an octave higher?"
+   },
+   "answer": {
+    "tr": "Sayılar iki katına çıkar: sol için saniyede 1568 yarım adım. Motorların çoğu o kadar hızlı kalkamaz, yerinde titrer. Yüksek nota için hızı yavaş yavaş artırman gerekir.",
+    "en": "The numbers double: G needs 1568 half steps a second. Most motors cannot start that fast and only tremble. For high notes you have to speed up slowly."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "milliamps": {
+    "motor.A+": [
+     -1,
+     1
+    ],
+    "motor.B+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "hertz": {
+    "uno.D3": [
+     640,
+     678
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.6,
+   "hertz": {
+    "uno.D3": [
+     678,
+     718
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "hertz": {
+    "uno.D3": [
+     762,
+     806
+    ]
+   }
+  },
+  {
+   "run": 4.2,
+   "degrees": {
+    "motor": [
+     -2640,
+     -2560
+    ]
+   },
+   "milliamps": {
+    "motor.A+": [
+     -1,
+     1
+    ],
+    "motor.B+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

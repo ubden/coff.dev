@@ -1,0 +1,458 @@
+{
+ "id": "curious-eye",
+ "order": 314,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Meraklı göz",
+  "en": "A curious eye"
+ },
+ "summary": {
+  "tr": "Yuvarlak ekrandaki göz joystick'in gösterdiği yere bakar ve arada kendiliğinden kırpışır.",
+  "en": "An eye on a round display looks where the joystick points and blinks by itself now and then."
+ },
+ "project": {
+  "format": 1,
+  "name": "A curious eye",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     17.835,
+     -56.14
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "screen",
+    "item": "generic/gc9a01-round-128",
+    "at": [
+     72.985,
+     -61.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     108,
+     28.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "screen",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "TX2"
+    ],
+    "to": [
+     "screen",
+     "RES"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "RX2"
+    ],
+    "to": [
+     "screen",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "screen",
+     "BLK"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "stick",
+     "VRx"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "stick",
+     "VRy"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "i28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L-19"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yuvarlak ekranı bağla",
+    "en": "Connect the round display"
+   },
+   "text": {
+    "tr": "SCL D18'e, SDA D23'e, CS D5'e, DC RX2'ye, RES TX2'ye gider. BLK arka ışıktır, 3,3 V hattına bağlanır.",
+    "en": "SCL goes to D18, SDA to D23, CS to D5, DC to RX2 and RES to TX2. BLK is the backlight and goes to the 3.3 V rail."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RES"
+    ],
+    [
+     "screen",
+     "BLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Joystick'e 3,3 volt ver",
+    "en": "Give the joystick 3.3 volts"
+   },
+   "text": {
+    "tr": "Üstünde +5V yazsa da 3,3 V'a bağla: ESP32'nin pinleri 3,6 V'tan çoğuna dayanmaz. VRx D4'e, VRy D15'e gider; ikisi de Wi-Fi kapalıyken gerilim ölçer.",
+    "en": "It says +5V, but connect it to 3.3 V: the pins of an ESP32 stand no more than 3.6 V. VRx goes to D4 and VRy to D15; both can measure a voltage as long as Wi-Fi is off."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "stick",
+     "GND"
+    ],
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üst üste boya",
+    "en": "Paint in layers"
+   },
+   "text": {
+    "tr": "Önce beyaz, üstüne mavi halka, üstüne siyah göz bebeği, en son parıltı. Sıra önemlidir: sonra çizilen öncekini örter.",
+    "en": "White first, then the blue ring, then the black pupil and the sparkle last. The order matters: what comes later covers what was there."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız gezdiği kareyi yolla",
+    "en": "Send only the square it moves in"
+   },
+   "text": {
+    "tr": "Bütün ekranın resmi 115.200 bayttır ve ESP32'nin belleğinde tek parça olarak yer bulamaz. Göz yalnız ortadaki 200 x 200 karede gezer; o 80.000 bayttır ve sığar.",
+    "en": "A picture of the whole display is 115,200 bytes, and an ESP32 has no single free piece that large. The eye only moves in the middle 200 x 200 square: 80,000 bytes, and that fits."
+   },
+   "pins": [
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nAdafruit_GC9A01A screen(5, 16, 17);  // CS, DC, RES\nGFXcanvas16 picture(200, 200);       // göz yalnız bu karenin içinde gezer\n\nconst int ACROSS_PIN = 4, ALONG_PIN = 15;\nconst unsigned long EVERY = 3000, SHUT = 150;  // 3 saniyede bir, 150 ms\nunsigned long lastBlink = 0;\n\n// Çubuğun yerinden gözün kayma miktarına: -45 ile 45 nokta\nint lookOf(int pin) {\n  int value = analogRead(pin) - 2048;\n  if (abs(value) < 150) return 0;    // bırakılan çubuk tam ortaya dönmez\n  return constrain(value * 45 / 2048, -45, 45);\n}\n\nvoid drawEye(int x, int y) {\n  // Sonra çizilen, öncekini örter\n  picture.fillScreen(0xFFFF);\n  picture.fillCircle(100 + x, 100 + y, 50, 0x0373);         // renkli halka\n  picture.fillCircle(100 + x, 100 + y, 26, 0x0000);         // göz bebeği\n  picture.fillCircle(88 + x, 86 + y, 8, 0xFFFF);            // parıltı\n  screen.drawRGBBitmap(20, 20, picture.getBuffer(), 200, 200);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  screen.fillScreen(0xFFFF);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - lastBlink >= EVERY) {\n    lastBlink = now;\n    screen.fillScreen(0xFD0E);       // göz kapağı\n    screen.fillRect(20, 150, 200, 6, 0x8A27);\n    Serial.println(\"göz kırptı\");\n    delay(SHUT);\n    screen.fillScreen(0xFFFF);\n  }\n  int x = lookOf(ACROSS_PIN), y = lookOf(ALONG_PIN);\n  drawEye(x, y);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nAdafruit_GC9A01A screen(5, 16, 17);  // CS, DC, RES\nGFXcanvas16 picture(200, 200);       // the eye only moves within this square\n\nconst int ACROSS_PIN = 4, ALONG_PIN = 15;\nconst unsigned long EVERY = 3000, SHUT = 150;  // every 3 seconds, for 150 ms\nunsigned long lastBlink = 0;\n\n// From the place of the stick to the shift of the eye: -45 to 45 dots\nint lookOf(int pin) {\n  int value = analogRead(pin) - 2048;\n  if (abs(value) < 150) return 0;    // a stick that is let go never sits exactly in the middle\n  return constrain(value * 45 / 2048, -45, 45);\n}\n\nvoid drawEye(int x, int y) {\n  // What is drawn later covers what was there\n  picture.fillScreen(0xFFFF);\n  picture.fillCircle(100 + x, 100 + y, 50, 0x0373);         // the coloured ring\n  picture.fillCircle(100 + x, 100 + y, 26, 0x0000);         // the pupil\n  picture.fillCircle(88 + x, 86 + y, 8, 0xFFFF);            // the sparkle\n  screen.drawRGBBitmap(20, 20, picture.getBuffer(), 200, 200);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  screen.fillScreen(0xFFFF);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - lastBlink >= EVERY) {\n    lastBlink = now;\n    screen.fillScreen(0xFD0E);       // the eyelid\n    screen.fillRect(20, 150, 200, 6, 0x8A27);\n    Serial.println(\"blink\");\n    delay(SHUT);\n    screen.fillScreen(0xFFFF);\n  }\n  int x = lookOf(ACROSS_PIN), y = lookOf(ALONG_PIN);\n  drawEye(x, y);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Parıltıyı göz bebeğinden önce çizersen ne olur?",
+    "en": "What happens if you draw the sparkle before the pupil?"
+   },
+   "answer": {
+    "tr": "Görünmez: göz bebeği üstüne gelir ve onu örter. Parıltı en üstteki kattır, bu yüzden en son çizilir.",
+    "en": "You will not see it: the pupil comes on top and covers it. The sparkle is the top layer, so it is drawn last."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "screen": [
+     33,
+     37
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100
+     }
+    }
+   },
+   "run": 0.3,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     33,
+     37
+    ]
+   }
+  },
+  {
+   "run": 1.8,
+   "said": "blink",
+   "drawn": {
+    "screen": [
+     23,
+     24
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 0.4,
+   "drawn": {
+    "screen": [
+     33,
+     37
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": -100
+     }
+    }
+   },
+   "run": 0.5,
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

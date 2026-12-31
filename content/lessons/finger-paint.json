@@ -1,0 +1,424 @@
+{
+ "id": "finger-paint",
+ "order": 313,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Parmakla resim",
+  "en": "Finger painting"
+ },
+ "summary": {
+  "tr": "Üstteki renklerden birine dokun, sonra parmağınla ekrana çiz.",
+  "en": "Touch one of the colours at the top and draw on the display with your finger."
+ },
+ "project": {
+  "format": 1,
+  "name": "Finger painting",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     76.385,
+     68.79
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ili9341-touch-32",
+    "at": [
+     81.7,
+     -73.97
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+42"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L+28"
+    ],
+    "to": [
+     "bb",
+     "f36"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+35"
+    ],
+    "to": [
+     "bb",
+     "f43"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "f37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "f38"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "f39"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "f40"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "bb",
+     "f41"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "f42"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "bb",
+     "f44"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "f46"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "h42"
+    ],
+    "to": [
+     "bb",
+     "h45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "g41"
+    ],
+    "to": [
+     "bb",
+     "g47"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "h44"
+    ],
+    "to": [
+     "bb",
+     "h48"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı tak, resmi bağla",
+    "en": "Plug in the display and connect the picture"
+   },
+   "text": {
+    "tr": "CS D5'e, RESET D4'e, DC D2'ye, MOSI D23'e, SCK D18'e gider. VCC ile LED 3,3 V hattındadır.",
+    "en": "CS goes to D5, RESET to D4, DC to D2, MOSI to D23 and SCK to D18. VCC and LED sit on the 3.3 V rail."
+   },
+   "pins": [
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "RESET"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "LED"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dokunma çipi aynı tellerde",
+    "en": "The touch chip shares the wires"
+   },
+   "text": {
+    "tr": "Camın altında ayrı bir çip var. Saat ve veri tellerini ekranla paylaşır: T_CLK SCK'ye, T_DIN MOSI'ye, T_DO MISO'ya kısa birer kabloyla bağlanır. Yalnız seçme teli ayrıdır: T_CS D15'e.",
+    "en": "Another chip sits under the glass. It shares the clock and data wires with the display: short wires join T_CLK to SCK, T_DIN to MOSI and T_DO to MISO. Only its select wire is its own: T_CS goes to D15."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_CLK"
+    ],
+    [
+     "screen",
+     "T_DIN"
+    ],
+    [
+     "screen",
+     "T_DO"
+    ],
+    [
+     "screen",
+     "T_CS"
+    ],
+    [
+     "screen",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölçümü noktaya çevir",
+    "en": "From the reading to a dot"
+   },
+   "text": {
+    "tr": "Dokunma çipi enine 240 ile 3800, boyuna 200 ile 3700 arası sayılar verir. map bunları 240 x 320 noktaya çevirir. Kendi ekranında çizgi parmağının yanına düşerse bu dört sayıyı düzelt.",
+    "en": "The touch chip gives numbers from 240 to 3800 across and from 200 to 3700 down. map turns them into 240 x 320 dots. If the line lands next to your finger, correct these four numbers for your own display."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Noktaları birleştir",
+    "en": "Join the dots"
+   },
+   "text": {
+    "tr": "Hızlı parmak iki ölçüm arasında 30 nokta atlayabilir. Program son yeri aklında tutar, aradaki yolu 3 noktada bir daireyle doldurur.",
+    "en": "A quick finger may jump 30 dots between two readings. The program remembers the last place and fills the way with a circle every 3 dots."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_DO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 screen(5, 2, 4);  // CS, DC, RESET\nXPT2046_Touchscreen finger(15);    // T_CS\n\nconst int BAR = 40;                // renk kutularının boyu\nconst uint16_t COLORS[6] = {ILI9341_BLACK, ILI9341_RED, ILI9341_YELLOW, ILI9341_GREEN, ILI9341_BLUE, ILI9341_WHITE};\nconst char* NAMES[6] = {\"siyah\", \"kırmızı\", \"sarı\", \"yeşil\", \"mavi\", \"temiz sayfa\"};\n\nint pick = 0;\nbool drawing = false;\nint lastX, lastY;\n\nvoid cleanPage() {\n  screen.fillRect(0, BAR, 240, 320 - BAR, ILI9341_WHITE);\n}\n\n// Eski noktadan yenisine, 3 nokta arayla daireler\nvoid drawStroke(int x, int y) {\n  int steps = max(abs(x - lastX), abs(y - lastY)) / 3 + 1;\n  for (int i = 1; i <= steps; i++) {\n    int dotX = lastX + (x - lastX) * i / steps;\n    int dotY = max(lastY + (y - lastY) * i / steps, BAR + 4);\n    screen.fillCircle(dotX, dotY, 3, COLORS[pick]);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  finger.begin();\n  finger.setRotation(0);\n  for (int i = 0; i < 6; i++) screen.fillRect(i * 40, 0, 40, BAR, COLORS[i]);\n  screen.setTextColor(ILI9341_BLACK);\n  screen.setTextSize(3);\n  screen.setCursor(212, 9);\n  screen.print(\"X\");\n  cleanPage();\n}\n\nvoid loop() {\n  if (!finger.touched()) {\n    drawing = false;\n    return;\n  }\n  TS_Point point = finger.getPoint();\n  int x = constrain(map(point.x, 240, 3800, 0, 240), 0, 239);  // ölçülen sayıdan ekran noktasına\n  int y = constrain(map(point.y, 200, 3700, 0, 320), 0, 319);\n\n  if (!drawing && y < BAR) {\n    int box = x / 40;\n    if (box == 5) cleanPage();\n    else pick = box;\n    Serial.println(NAMES[box]);\n    while (finger.touched()) delay(10);  // parmak kalksın\n    return;\n  }\n  if (drawing) drawStroke(x, y);\n  drawing = true;\n  lastX = x;\n  lastY = y;\n  delay(10);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nAdafruit_ILI9341 screen(5, 2, 4);  // CS, DC, RESET\nXPT2046_Touchscreen finger(15);    // T_CS\n\nconst int BAR = 40;                // height of the colour boxes\nconst uint16_t COLORS[6] = {ILI9341_BLACK, ILI9341_RED, ILI9341_YELLOW, ILI9341_GREEN, ILI9341_BLUE, ILI9341_WHITE};\nconst char* NAMES[6] = {\"black\", \"red\", \"yellow\", \"green\", \"blue\", \"clean page\"};\n\nint pick = 0;\nbool drawing = false;\nint lastX, lastY;\n\nvoid cleanPage() {\n  screen.fillRect(0, BAR, 240, 320 - BAR, ILI9341_WHITE);\n}\n\n// Circles from the old dot to the new one, 3 dots apart\nvoid drawStroke(int x, int y) {\n  int steps = max(abs(x - lastX), abs(y - lastY)) / 3 + 1;\n  for (int i = 1; i <= steps; i++) {\n    int dotX = lastX + (x - lastX) * i / steps;\n    int dotY = max(lastY + (y - lastY) * i / steps, BAR + 4);\n    screen.fillCircle(dotX, dotY, 3, COLORS[pick]);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  finger.begin();\n  finger.setRotation(0);\n  for (int i = 0; i < 6; i++) screen.fillRect(i * 40, 0, 40, BAR, COLORS[i]);\n  screen.setTextColor(ILI9341_BLACK);\n  screen.setTextSize(3);\n  screen.setCursor(212, 9);\n  screen.print(\"X\");\n  cleanPage();\n}\n\nvoid loop() {\n  if (!finger.touched()) {\n    drawing = false;\n    return;\n  }\n  TS_Point point = finger.getPoint();\n  int x = constrain(map(point.x, 240, 3800, 0, 240), 0, 239);  // from the measured number to a dot\n  int y = constrain(map(point.y, 200, 3700, 0, 320), 0, 319);\n\n  if (!drawing && y < BAR) {\n    int box = x / 40;\n    if (box == 5) cleanPage();\n    else pick = box;\n    Serial.println(NAMES[box]);\n    while (finger.touched()) delay(10);  // wait for the finger to leave\n    return;\n  }\n  if (drawing) drawStroke(x, y);\n  drawing = true;\n  lastX = x;\n  lastY = y;\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Daireleri 3 yerine 20 nokta arayla koysan çizgi nasıl görünürdü?",
+    "en": "What would the line look like with a circle every 20 dots in place of 3?"
+   },
+   "answer": {
+    "tr": "Daireler 7 nokta geniştir; 20 nokta arayla aralarında boşluk kalır ve hızlı çizilen çizgi noktalı görünür.",
+    "en": "The circles are 7 dots wide, so 20 dots apart leaves gaps, and a quick line looks dotted."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "drawn": {
+    "screen": [
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.25,
+      0.05
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "red"
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.2,
+      0.5
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.8,
+      0.5
+     ]
+    }
+   },
+   "run": 0.2,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     11.4,
+     12.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.92,
+      0.05
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "clean page",
+   "drawn": {
+    "screen": [
+     10,
+     11
+    ]
+   }
+  }
+ ]
+}

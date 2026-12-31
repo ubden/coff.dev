@@ -1,0 +1,352 @@
+{
+ "id": "bus-stop-board",
+ "order": 303,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Durak tabelası",
+  "en": "A bus stop board"
+ },
+ "summary": {
+  "tr": "Grafik ekran üç otobüsün kaç dakika sonra geleceğini yazar; en yakını hep en üstte durur.",
+  "en": "A graphic LCD shows in how many minutes three buses come, always with the next one on top."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bus stop board",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/lcd12864-st7920",
+    "at": [
+     83.5,
+     -88.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "E"
+    ],
+    "to": [
+     "uno",
+     "D13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "RW"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "RS"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "RST"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "VSS"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "PSB"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "BLA"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "BLK"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı seri çalıştır",
+    "en": "Put the display into serial mode"
+   },
+   "text": {
+    "tr": "PSB GND'ye bağlanınca ekran sekiz veri kablosu yerine üçle yetinir: E saat, RW veri, RS seçme kablosudur. Bazı modüllerde arkadaki R9 direnci PSB'yi 5 V'a bağlar; o varsa önce onu sök.",
+    "en": "With PSB on GND the display gets by with three wires in place of eight: E is the clock, RW the data and RS the select line. On some modules a resistor R9 on the back ties PSB to 5 V; if there is one, remove it first."
+   },
+   "pins": [
+    [
+     "screen",
+     "PSB"
+    ],
+    [
+     "screen",
+     "E"
+    ],
+    [
+     "screen",
+     "RW"
+    ],
+    [
+     "screen",
+     "RS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü ve arka ışığı bağla",
+    "en": "Connect power and backlight"
+   },
+   "text": {
+    "tr": "VDD ile BLA 5 V'a, VSS ile BLK GND'ye gider. Bu ekran 3,3 V kartlarla çalışmaz, Uno gibi 5 V'luk bir kart ister.",
+    "en": "VDD and BLA go to 5 V, VSS and BLK to GND. This display wants a board with 5 V signals such as the Uno; 3.3 V is too little for it."
+   },
+   "pins": [
+    [
+     "screen",
+     "VDD"
+    ],
+    [
+     "screen",
+     "VSS"
+    ],
+    [
+     "screen",
+     "BLA"
+    ],
+    [
+     "screen",
+     "BLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Resmi şerit şerit çiz",
+    "en": "Draw the picture in strips"
+   },
+   "text": {
+    "tr": "128 x 64 noktalık resim 1024 bayt tutar, Uno'nun bütün belleği 2048 bayttır. Program bu yüzden 128 baytlık bir şerit kullanır: firstPage ile nextPage arasında aynı çizim sekiz kez yapılır, her seferinde bir şerit ekrana gider.",
+    "en": "A picture of 128 x 64 dots takes 1024 bytes, and an Uno has 2048 in all. So the program works with a strip of 128 bytes: between firstPage and nextPage it draws the same thing eight times, and each time one strip goes to the display."
+   },
+   "pins": [
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıraya koy",
+    "en": "Put them in order"
+   },
+   "text": {
+    "tr": "Her dakika bütün sayılar bir azalır. Sonra program yan yana duran iki otobüse bakar; öndeki daha geç geliyorsa yerlerini değiştirir.",
+    "en": "Each minute all numbers go down by one. Then the program looks at two neighbours at a time and swaps them if the first one comes later."
+   },
+   "pins": [
+    [
+     "screen",
+     "E"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <U8g2lib.h>\n\nU8G2_ST7920_128X64_1_HW_SPI screen(U8G2_R0, 10, 8);  // RS, RST; 1: bir şeritlik bellek\n\nconst unsigned long MINUTE = 2000;  // denerken 2 saniye; gerçeği için 60000 yaz\n\nstruct Bus {\n  const char* number;\n  const char* goal;\n  int minutes;  // gelmesine kaç dakika var\n  int every;    // kaç dakikada bir gelir\n};\nBus buses[3] = {\n  {\"12\", \"Pazar\", 2, 15},\n  {\"7\", \"Sahil\", 5, 20},\n  {\"31\", \"Okul\", 9, 30},\n};\n\nvoid drawBoard() {\n  screen.firstPage();\n  do {\n    screen.setFont(u8g2_font_7x13B_tf);\n    screen.drawBox(0, 0, 128, 15);\n    screen.setDrawColor(0);  // kutunun içine silerek yaz\n    screen.drawStr(4, 12, \"OTOBUS     dakika\");\n    screen.setDrawColor(1);\n    for (int i = 0; i < 3; i++) {\n      int line = 29 + i * 16;\n      screen.drawStr(4, line, buses[i].number);\n      screen.drawStr(28, line, buses[i].goal);\n      screen.setCursor(92, line);  // \"geldi\" de sığsın\n      if (buses[i].minutes == 0) screen.print(\"geldi\");\n      else screen.print(buses[i].minutes);\n    }\n  } while (screen.nextPage());\n}\n\nvoid oneMinuteLater() {\n  for (int i = 0; i < 3; i++) {\n    if (--buses[i].minutes < 0) {\n      buses[i].minutes = buses[i].every - 1;\n      Serial.print(buses[i].number);\n      Serial.println(\"  kalktı\");\n    }\n  }\n  for (int turn = 0; turn < 2; turn++) {\n    for (int i = 0; i < 2; i++) {\n      if (buses[i].minutes > buses[i + 1].minutes) {\n        Bus later = buses[i];\n        buses[i] = buses[i + 1];\n        buses[i + 1] = later;\n      }\n    }\n  }\n  Serial.print(\"Sıradaki: \");\n  Serial.println(buses[0].number);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n}\n\nvoid loop() {\n  drawBoard();\n  delay(MINUTE);\n  oneMinuteLater();\n}\n",
+  "en": "#include <SPI.h>\n#include <U8g2lib.h>\n\nU8G2_ST7920_128X64_1_HW_SPI screen(U8G2_R0, 10, 8);  // RS, RST; 1: memory for one strip\n\nconst unsigned long MINUTE = 2000;  // 2 seconds while testing; write 60000 for a real one\n\nstruct Bus {\n  const char* number;\n  const char* goal;\n  int minutes;  // minutes until it comes\n  int every;    // minutes from one to the next\n};\nBus buses[3] = {\n  {\"12\", \"Market\", 2, 15},\n  {\"7\", \"Beach\", 5, 20},\n  {\"31\", \"School\", 9, 30},\n};\n\nvoid drawBoard() {\n  screen.firstPage();\n  do {\n    screen.setFont(u8g2_font_7x13B_tf);\n    screen.drawBox(0, 0, 128, 15);\n    screen.setDrawColor(0);  // write into the box by wiping\n    screen.drawStr(4, 12, \"BUS       minutes\");\n    screen.setDrawColor(1);\n    for (int i = 0; i < 3; i++) {\n      int line = 29 + i * 16;\n      screen.drawStr(4, line, buses[i].number);\n      screen.drawStr(28, line, buses[i].goal);\n      screen.setCursor(92, line);  // so that \"now\" fits as well\n      if (buses[i].minutes == 0) screen.print(\"now\");\n      else screen.print(buses[i].minutes);\n    }\n  } while (screen.nextPage());\n}\n\nvoid oneMinuteLater() {\n  for (int i = 0; i < 3; i++) {\n    if (--buses[i].minutes < 0) {\n      buses[i].minutes = buses[i].every - 1;\n      Serial.print(buses[i].number);\n      Serial.println(\"  has left\");\n    }\n  }\n  for (int turn = 0; turn < 2; turn++) {\n    for (int i = 0; i < 2; i++) {\n      if (buses[i].minutes > buses[i + 1].minutes) {\n        Bus later = buses[i];\n        buses[i] = buses[i + 1];\n        buses[i + 1] = later;\n      }\n    }\n  }\n  Serial.print(\"Next: \");\n  Serial.println(buses[0].number);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n}\n\nvoid loop() {\n  drawBoard();\n  delay(MINUTE);\n  oneMinuteLater();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mega'nın 8192 bayt belleği var. Orada nasıl daha hızlı çizersin?",
+    "en": "A Mega has 8192 bytes of memory. How could it draw faster?"
+   },
+   "answer": {
+    "tr": "Adındaki 1 yerine F yazıp bütün resme yer ayırırsın. clearBuffer ile sendBuffer arasında bir kez çizmek yeter.",
+    "en": "Write F in place of the 1 in the name to keep the whole picture in memory. Drawing once between clearBuffer and sendBuffer is then enough."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "screen": [
+     20,
+     40
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "run": 2,
+   "said": "Next: 12",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 4,
+   "said": [
+    "Next: 12",
+    "12  has left",
+    "Next: 7"
+   ],
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 6,
+   "said": [
+    "7  has left",
+    "Next: 31"
+   ],
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

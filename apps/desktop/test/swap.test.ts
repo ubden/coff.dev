@@ -38,6 +38,18 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
   'remote-dimmer': { fresh: ['led-dim'] },
   'resistor-tester': { fresh: ['bus-volts'] },
   'two-tempos': { fresh: ['led-dim'] },
+  'board-that-never-loses': { fresh: ['bus-volts'] },
+  'machine-of-luck': { fresh: ['bus-volts'] },
+  'times-table-trainer': { fresh: ['bus-volts'] },
+  'water-tank-bar': { fresh: ['bus-volts'] },
+  'drum-machine': { fresh: ['too-many-volts'] },
+  'secret-knock': { fresh: ['too-many-volts'] },
+  'floor-finder': { fresh: ['bus-volts', 'bus-volts'] },
+  'wind-vane': { fresh: ['bus-volts', 'bus-volts'] },
+  'hungry-lamp': { fresh: ['bus-volts', 'bus-volts', 'supply-low'] },
+  'little-runner': { fresh: ['too-many-volts', 'too-many-volts', 'too-many-volts', 'too-many-volts'] },
+  'score-board': { fresh: ['too-many-volts'] },
+  'simon-says': { fresh: ['led-dim'] },
 };
 
 describe('the lessons on an ESP32', () => {

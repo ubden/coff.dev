@@ -318,5 +318,78 @@
     "en": "The number turns round: it grows in the dark and shrinks in the light. You then have to change < to > in the program."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   },
+   "said": "\n81",
+   "volts": {
+    "uno.A0": [
+     3.9,
+     4.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   },
+   "said": "\n45"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.176
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "said": "\n32"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.0
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "said": "\n10\n",
+   "milliamps": {
+    "led.A": [
+     11.8,
+     13
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  }
  ]
 }

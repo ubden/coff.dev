@@ -1,0 +1,433 @@
+{
+ "id": "mind-reader",
+ "order": 476,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sayını bulan kart",
+  "en": "The mind reader"
+ },
+ "summary": {
+  "tr": "1 ile 100 arasında bir sayı tut; micro:bit en çok yedi soruda bulur.",
+  "en": "Think of a number from 1 to 100 and the micro:bit finds it with seven questions at most."
+ },
+ "project": {
+  "format": 1,
+  "name": "The mind reader",
+  "items": [
+   {
+    "uid": "microbit",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     26.15,
+     68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "microbit",
+     "3V"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "microbit",
+     "GND2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "microbit",
+     "P19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "microbit",
+     "P20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SCL P19'a, SDA P20'ye gider. Bu uçlar kartın kenarında incedir; bir kenar yuvası (edge connector) işini kolaylaştırır.",
+    "en": "SCL goes to P19 and SDA to P20. These pins are narrow strips on the edge of the board; an edge connector makes it easy."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "microbit",
+     "P19"
+    ],
+    [
+     "microbit",
+     "P20"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanıt ver",
+    "en": "Answer it"
+   },
+   "text": {
+    "tr": "Sayın ekrandakinden küçükse A'ya, büyükse B'ye bas. Bulduysa ikisine birden bas ve bırak.",
+    "en": "Press A if your number is smaller than the one on the display, B if it is bigger. If it is right, press both and let go."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P5"
+    ],
+    [
+     "microbit",
+     "P11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarısını at",
+    "en": "Throw half away"
+   },
+   "text": {
+    "tr": "Kart hep ortadaki sayıyı sorar, böylece her yanıt kalan sayıların yarısını eler: 100, 50, 25, 12, 6, 3, 1. Yedi soru bu yüzden yeter.",
+    "en": "The board always asks for the number in the middle, so each answer throws out half of what is left: 100, 50, 25, 12, 6, 3, 1. That is why seven questions are enough."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nvoid show(String line, String big) {\n  oled.clearDisplay();\n  oled.setTextSize(1);\n  oled.setCursor(0, 0);\n  oled.print(line);\n  oled.setCursor(0, 56);\n  oled.print(\"A: kucuk   B: buyuk\");\n  oled.setTextSize(4);\n  oled.setCursor(28, 18);\n  oled.print(big);\n  oled.display();\n}\n\n// -1: A, 1: B, 0: ikisi birden. Parmaklar kalkana kadar basılanları toplar.\nint answer() {\n  bool a = false;\n  bool b = false;\n  while (true) {\n    bool downA = digitalRead(BUTTON_A) == LOW;\n    bool downB = digitalRead(BUTTON_B) == LOW;\n    a = a || downA;\n    b = b || downB;\n    if ((a || b) && !downA && !downB) break;\n    delay(20);\n  }\n  if (a && b) return 0;\n  return a ? -1 : 1;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_A, INPUT);  // dirençleri kartın üstünde\n  pinMode(BUTTON_B, INPUT);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  oled.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  int low = 1;\n  int high = 100;\n  int questions = 0;\n  while (low <= high) {\n    int guess = (low + high) / 2;\n    questions++;\n    show(\"Tuttugun sayi mi?\", String(guess));\n    Serial.println(guess);\n    int reply = answer();\n    if (reply == 0) {\n      show(String(\"Buldum! Soru: \") + questions, String(guess));\n      Serial.println(String(\"Buldum! Soru: \") + questions);\n      delay(3000);\n      return;\n    }\n    if (reply < 0) high = guess - 1;\n    else low = guess + 1;\n  }\n  Serial.println(\"Böyle bir sayı kalmadı: yanıtlardan biri yanlış\");\n  show(\"Bir yanit yanlis!\", \"?\");\n  delay(3000);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\n\nvoid show(String line, String big) {\n  oled.clearDisplay();\n  oled.setTextSize(1);\n  oled.setCursor(0, 0);\n  oled.print(line);\n  oled.setCursor(0, 56);\n  oled.print(\"A: smaller  B: bigger\");\n  oled.setTextSize(4);\n  oled.setCursor(28, 18);\n  oled.print(big);\n  oled.display();\n}\n\n// -1: A, 1: B, 0: both. Collects what is pressed until all fingers are off.\nint answer() {\n  bool a = false;\n  bool b = false;\n  while (true) {\n    bool downA = digitalRead(BUTTON_A) == LOW;\n    bool downB = digitalRead(BUTTON_B) == LOW;\n    a = a || downA;\n    b = b || downB;\n    if ((a || b) && !downA && !downB) break;\n    delay(20);\n  }\n  if (a && b) return 0;\n  return a ? -1 : 1;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_A, INPUT);  // their resistors are on the board\n  pinMode(BUTTON_B, INPUT);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  oled.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  int low = 1;\n  int high = 100;\n  int questions = 0;\n  while (low <= high) {\n    int guess = (low + high) / 2;\n    questions++;\n    show(\"Is this your number?\", String(guess));\n    Serial.println(guess);\n    int reply = answer();\n    if (reply == 0) {\n      show(String(\"Found! Questions: \") + questions, String(guess));\n      Serial.println(String(\"Found! Questions: \") + questions);\n      delay(3000);\n      return;\n    }\n    if (reply < 0) high = guess - 1;\n    else low = guess + 1;\n  }\n  Serial.println(\"No such number is left: one of your answers was wrong\");\n  show(\"One was wrong!\", \"?\");\n  delay(3000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "1000 sayıdan kaç soruda bulur? Ya bir milyondan?",
+    "en": "How many questions for 1000 numbers? And for a million?"
+   },
+   "answer": {
+    "tr": "10 ve 20. Her soru iki katı kadar sayıya yeter: 2 x 2 x ... on kez 1024, yirmi kez 1.048.576 eder. Sözlükte kelime aramak da böyledir.",
+    "en": "10 and 20. Every extra question is good for twice as many numbers: ten times 2 x 2 x ... makes 1024, twenty times 1,048,576. Finding a word in a dictionary works the same way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "50",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "75",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "62"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "68"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "71"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "73",
+   "unsaid": "Found"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5",
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "Found! Questions: 6"
+  },
+  {
+   "run": 3,
+   "said": "50"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "25",
+   "unsaid": "No such"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "12",
+   "unsaid": "No such"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "6",
+   "unsaid": "No such"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "3",
+   "unsaid": "No such"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "1",
+   "unsaid": "No such"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.002
+  },
+  {
+   "run": 0.15,
+   "said": "No such number is left"
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "id": "screen-saver",
+ "order": 325,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ekran koruyucu",
+  "en": "A screen saver"
+ },
+ "summary": {
+  "tr": "On saniye dokunmazsan küçük bir roket ekranda gezmeye başlar, düğmeye basınca yazı geri gelir.",
+  "en": "Leave it alone for ten seconds and a small rocket starts to roam; a press brings the words back."
+ },
+ "project": {
+  "format": 1,
+  "name": "A screen saver",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     20.9,
+     72.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     81.95,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+30"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı ve düğmeyi bağla",
+    "en": "Connect the display and the button"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. Düğme GP15 ile GND arasındadır.",
+    "en": "SDA goes to GP4 and SCL to GP5. The button sits between GP15 and GND."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden koruyalım?",
+    "en": "Why save it at all?"
+   },
+   "text": {
+    "tr": "OLED ekranda her nokta küçük bir ışıktır ve yandıkça eskir. Aynı yazı aylarca durursa o noktalar solar, yazının izi kalır.",
+    "en": "On an OLED every dot is a small light that ages while it glows. If the same words stay for months, those dots fade and leave a mark."
+   },
+   "pins": [
+    [
+     "screen",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son dokunuşu hatırla",
+    "en": "Remember the last touch"
+   },
+   "text": {
+    "tr": "lastTouch son basışın zamanını tutar. Şimdiki zamandan çıkarınca 10 saniyeyi geçtiyse roket gezmeye başlar. Uyurken yapılan basış sayılmaz, yalnız ekranı uyandırır.",
+    "en": "lastTouch holds the time of the last press. When more than 10 seconds have gone by since then, the rocket starts to roam. A press during that time is not counted; it only wakes the display."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Roketi sektir",
+    "en": "Let the rocket bounce"
+   },
+   "text": {
+    "tr": "Her adımda roket 2 nokta yana, 1 nokta aşağı gider. Kenara değince o yöndeki adımın işareti değişir. Resim 16 sayıdır: 1 olan bitler yanar, istersen kendi resmini çiz.",
+    "en": "With each step the rocket goes 2 dots sideways and 1 down. When it touches an edge, the step in that direction changes its sign. The picture is 16 numbers in which every 1 is a lit dot, so draw your own if you like."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire);\nconst int BUTTON_PIN = 15;\nconst unsigned long WAIT = 10000;    // 10 saniye dokunulmazsa\nconst int SIZE = 16;\n\nconst uint16_t ROCKET[SIZE] = {      // her satır 16 nokta\n  0b0000000110000000,\n  0b0000001111000000,\n  0b0000011111100000,\n  0b0000011111100000,\n  0b0000110000110000,\n  0b0000110000110000,\n  0b0000111111110000,\n  0b0000111111110000,\n  0b0000111111110000,\n  0b0001111111111000,\n  0b0011111111111100,\n  0b0111011111101110,\n  0b0110001111000110,\n  0b0000001111000000,\n  0b0000000110000000,\n  0b0000000110000000,\n};\n\nunsigned long lastTouch = 0;\nint presses = 0;\nint x = 20, y = 5, stepX = 2, stepY = 1;\nbool roaming = false;\n\nvoid showWords() {\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(8, 12);\n  screen.print(\"Dokunma\");\n  screen.setTextSize(3);\n  screen.setCursor(8, 30);\n  screen.print(presses);\n  screen.display();\n}\n\nvoid moveRocket() {\n  x += stepX;\n  y += stepY;\n  if (x <= 0 || x >= 128 - SIZE) stepX = -stepX;  // yan kenara çarptı\n  if (y <= 0 || y >= 64 - SIZE) stepY = -stepY;   // üste ya da alta çarptı\n  screen.clearDisplay();\n  for (int row = 0; row < SIZE; row++) {\n    for (int dot = 0; dot < SIZE; dot++) {\n      if (bitRead(ROCKET[row], 15 - dot)) screen.drawPixel(x + dot, y + row, SSD1306_WHITE);\n    }\n  }\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  showWords();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    lastTouch = millis();\n    if (roaming) Serial.println(\"uyandı\");  // bu basış yalnız uyandırır\n    else presses++;\n    roaming = false;\n    showWords();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  if (millis() - lastTouch > WAIT) {\n    if (!roaming) Serial.println(\"roket geziyor\");\n    roaming = true;\n    moveRocket();\n  }\n  delay(30);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire);\nconst int BUTTON_PIN = 15;\nconst unsigned long WAIT = 10000;    // after 10 seconds without a touch\nconst int SIZE = 16;\n\nconst uint16_t ROCKET[SIZE] = {      // 16 dots in each row\n  0b0000000110000000,\n  0b0000001111000000,\n  0b0000011111100000,\n  0b0000011111100000,\n  0b0000110000110000,\n  0b0000110000110000,\n  0b0000111111110000,\n  0b0000111111110000,\n  0b0000111111110000,\n  0b0001111111111000,\n  0b0011111111111100,\n  0b0111011111101110,\n  0b0110001111000110,\n  0b0000001111000000,\n  0b0000000110000000,\n  0b0000000110000000,\n};\n\nunsigned long lastTouch = 0;\nint presses = 0;\nint x = 20, y = 5, stepX = 2, stepY = 1;\nbool roaming = false;\n\nvoid showWords() {\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(8, 12);\n  screen.print(\"Presses\");\n  screen.setTextSize(3);\n  screen.setCursor(8, 30);\n  screen.print(presses);\n  screen.display();\n}\n\nvoid moveRocket() {\n  x += stepX;\n  y += stepY;\n  if (x <= 0 || x >= 128 - SIZE) stepX = -stepX;  // it hit a side\n  if (y <= 0 || y >= 64 - SIZE) stepY = -stepY;   // it hit the top or the bottom\n  screen.clearDisplay();\n  for (int row = 0; row < SIZE; row++) {\n    for (int dot = 0; dot < SIZE; dot++) {\n      if (bitRead(ROCKET[row], 15 - dot)) screen.drawPixel(x + dot, y + row, SSD1306_WHITE);\n    }\n  }\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  showWords();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    lastTouch = millis();\n    if (roaming) Serial.println(\"awake\");  // this press only wakes it\n    else presses++;\n    roaming = false;\n    showWords();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  if (millis() - lastTouch > WAIT) {\n    if (!roaming) Serial.println(\"the rocket roams\");\n    roaming = true;\n    moveRocket();\n  }\n  delay(30);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Roket gezerken ekran neden daha az akım çeker?",
+    "en": "Why does the display need less current while the rocket roams?"
+   },
+   "answer": {
+    "tr": "OLED'de yalnız yanan noktalar akım ister. Roket 8192 noktanın 100'ünü yakar, yazı ise bunun neredeyse iki katını.",
+    "en": "On an OLED only the lit dots need current. The rocket lights 100 of the 8192 dots, the words almost twice as many."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "screen": [
+     2,
+     7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     2.18,
+     2.24
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 9,
+   "unsaid": "rocket"
+  },
+  {
+   "run": 2,
+   "said": "the rocket roams",
+   "drawn": {
+    "screen": [
+     1.2,
+     1.3
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     1.2,
+     1.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "awake",
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     2.18,
+     2.24
+    ]
+   }
+  }
+ ]
+}

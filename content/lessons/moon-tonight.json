@@ -1,0 +1,381 @@
+{
+ "id": "moon-tonight",
+ "order": 322,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ayın evreleri",
+  "en": "The phases of the moon"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevirdikçe ay büyür, dolunay olur ve yeniden incelir; gri tonlu ekran kraterlerini de gösterir.",
+  "en": "Turn the knob and the moon grows, gets full and thins again; a display with greys even shows the craters."
+ },
+ "project": {
+  "format": 1,
+  "name": "The phases of the moon",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "waveshare/oled-gray-15-module",
+    "at": [
+     46.3,
+     -55
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     97.17,
+     23.19
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "screen",
+     "DIN"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "screen",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "screen",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "screen",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "screen",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i40"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "CLK GP18'e, DIN GP19'a, CS GP17'ye, DC GP20'ye, RST GP21'e gider. Bu ekranın her noktası 16 ayrı parlaklıkta yanabilir.",
+    "en": "CLK goes to GP18, DIN to GP19, CS to GP17, DC to GP20 and RST to GP21. Each dot of this display can glow at 16 different levels."
+   },
+   "pins": [
+    [
+     "screen",
+     "CLK"
+    ],
+    [
+     "screen",
+     "DIN"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RST"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gün düğmesi",
+    "en": "A knob for the day"
+   },
+   "text": {
+    "tr": "Orta bacak GP26'ya gider. Düğmenin bir ucu yeni ay, öbür ucu bir sonraki yeni aydır; aralarında 29,5 gün var.",
+    "en": "The middle leg goes to GP26. One end of the knob is a new moon and the other end the next one, 29.5 days later."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayı ve kraterleri çiz",
+    "en": "Draw the moon and its craters"
+   },
+   "text": {
+    "tr": "Ay 14 parlaklığında, kraterler 9 parlaklığında birer dairedir. Bir bayt iki nokta taşır, bütün resim 8192 bayttır.",
+    "en": "The moon is a circle at level 14 and the craters are circles at level 9. One byte holds two dots, so the whole picture takes 8192 bytes."
+   },
+   "pins": [
+    [
+     "screen",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gölgeyi üstüne koy",
+    "en": "Lay the shadow over it"
+   },
+   "text": {
+    "tr": "Güneş ayın hep yarısını aydınlatır, biz o yarının yalnız bir kısmını görürüz. Program her satırda gölgenin nerede bittiğini kosinüsle bulur ve oraya kadar siler. Büyüyen ayın sağı parlar; güney yarımkürede ise solu.",
+    "en": "The sun always lights half of the moon, but we see only some of that half. For each row the program finds with a cosine where the shadow ends and wipes up to there. A growing moon shines on its right side; south of the equator, on its left."
+   },
+   "pins": [
+    [
+     "screen",
+     "CS"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, Pin, SPI\nfrom math import cos, pi, sqrt\nfrom time import sleep_ms\nimport framebuf\n\nspi = SPI(0, baudrate=8000000, sck=Pin(18), mosi=Pin(19))\nselect, kind, reset = Pin(17, Pin.OUT, value=1), Pin(20, Pin.OUT), Pin(21, Pin.OUT)\nknob = ADC(26)\n\ngreys = bytearray(128 * 128 // 2)                 # bir bayt iki nokta, her nokta 0-15\nscreen = framebuf.FrameBuffer(greys, 128, 128, framebuf.GS4_HMSB)\n\ndef send(is_data, data):\n    kind.value(is_data)\n    select.value(0)\n    spi.write(data)\n    select.value(1)\n\ndef start():\n    reset.value(0)\n    sleep_ms(10)\n    reset.value(1)\n    sleep_ms(10)\n    # kapat, 128 satır, yön, parlaklık, aç\n    send(0, b'\\xAE\\xA8\\x7F\\xA0\\x51\\xA1\\x00\\xA2\\x00\\xAB\\x01\\x81\\x80\\xA4\\xAF')\n\nDAYS = 29.5                                       # yeni aydan yeni aya\nSIZE = 50\nCRATERS = ((-18, -20, 11), (14, -8, 14), (-22, 14, 8), (8, 24, 9), (28, 16, 5))  # x, y, yarıçap\n\ndef draw_moon(day):\n    turn = 2 * pi * day / DAYS\n    screen.fill(0)\n    for y in range(-SIZE, SIZE + 1):\n        half = int(sqrt(SIZE * SIZE - y * y))\n        screen.hline(64 - half, 56 + y, 2 * half + 1, 14)\n    for x, y, size in CRATERS:\n        screen.ellipse(64 + x, 56 + y, size, size, 9, True)\n    for y in range(-SIZE, SIZE + 1):              # güneşin değmediği yeri karart\n        half = int(sqrt(SIZE * SIZE - y * y))\n        edge = int(half * cos(turn))              # gölgenin sınırı\n        if turn < pi:\n            screen.hline(64 - half, 56 + y, half + edge + 1, 0)\n        else:\n            screen.hline(64 - edge, 56 + y, half + edge + 1, 0)\n    lit = round((1 - cos(turn)) * 50)\n    screen.text('%{}'.format(lit), 52, 116, 15)\n    send(0, b'\\x15\\x00\\x3F\\x75\\x00\\x7F')         # bütün ekran: sütunlar ve satırlar\n    send(1, greys)\n    return lit\n\nstart()\nshown = -1\nwhile True:\n    day = int(knob.read_u16() * DAYS / 65536)\n    if day != shown:\n        shown = day\n        print('gün', day, '-', draw_moon(day), '%')\n    sleep_ms(20)\n",
+  "en": "from machine import ADC, Pin, SPI\nfrom math import cos, pi, sqrt\nfrom time import sleep_ms\nimport framebuf\n\nspi = SPI(0, baudrate=8000000, sck=Pin(18), mosi=Pin(19))\nselect, kind, reset = Pin(17, Pin.OUT, value=1), Pin(20, Pin.OUT), Pin(21, Pin.OUT)\nknob = ADC(26)\n\ngreys = bytearray(128 * 128 // 2)                 # one byte holds two dots from 0 to 15\nscreen = framebuf.FrameBuffer(greys, 128, 128, framebuf.GS4_HMSB)\n\ndef send(is_data, data):\n    kind.value(is_data)\n    select.value(0)\n    spi.write(data)\n    select.value(1)\n\ndef start():\n    reset.value(0)\n    sleep_ms(10)\n    reset.value(1)\n    sleep_ms(10)\n    # off, 128 rows, direction, brightness, on\n    send(0, b'\\xAE\\xA8\\x7F\\xA0\\x51\\xA1\\x00\\xA2\\x00\\xAB\\x01\\x81\\x80\\xA4\\xAF')\n\nDAYS = 29.5                                       # from new moon to new moon\nSIZE = 50\nCRATERS = ((-18, -20, 11), (14, -8, 14), (-22, 14, 8), (8, 24, 9), (28, 16, 5))  # x, y, radius\n\ndef draw_moon(day):\n    turn = 2 * pi * day / DAYS\n    screen.fill(0)\n    for y in range(-SIZE, SIZE + 1):\n        half = int(sqrt(SIZE * SIZE - y * y))\n        screen.hline(64 - half, 56 + y, 2 * half + 1, 14)\n    for x, y, size in CRATERS:\n        screen.ellipse(64 + x, 56 + y, size, size, 9, True)\n    for y in range(-SIZE, SIZE + 1):              # darken what the sun does not reach\n        half = int(sqrt(SIZE * SIZE - y * y))\n        edge = int(half * cos(turn))              # the border of the shadow\n        if turn < pi:\n            screen.hline(64 - half, 56 + y, half + edge + 1, 0)\n        else:\n            screen.hline(64 - edge, 56 + y, half + edge + 1, 0)\n    lit = round((1 - cos(turn)) * 50)\n    screen.text('{}%'.format(lit), 52, 116, 15)\n    send(0, b'\\x15\\x00\\x3F\\x75\\x00\\x7F')         # the whole display: columns and rows\n    send(1, greys)\n    return lit\n\nstart()\nshown = -1\nwhile True:\n    day = int(knob.read_u16() * DAYS / 65536)\n    if day != shown:\n        shown = day\n        print('day', day, '-', draw_moon(day), '%')\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "7. günde ayın yarısı aydınlık mı?",
+    "en": "Is half of the moon lit on day 7?"
+   },
+   "answer": {
+    "tr": "Neredeyse: ekranda %46 yazar. 29,5 günün dörtte biri 7,4 gündür, tam yarım ay o an olur.",
+    "en": "Almost: the display says 46%. A quarter of 29.5 days is 7.4 days, and that is when it is exactly half."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.8,
+   "said": "day 0 - 0 %",
+   "drawn": {
+    "screen": [
+     0.2,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.25
+    }
+   },
+   "run": 0.5,
+   "said": "day 7 - 46 %",
+   "drawn": {
+    "screen": [
+     22.2,
+     23
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.52
+    }
+   },
+   "run": 0.5,
+   "said": "day 15 - 100 %",
+   "drawn": {
+    "screen": [
+     47,
+     47.7
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.5,
+   "said": "day 26 - 13 %",
+   "drawn": {
+    "screen": [
+     6.6,
+     7.3
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

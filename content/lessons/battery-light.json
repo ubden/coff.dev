@@ -264,5 +264,47 @@
     "en": "The LED takes about 2 V, which leaves 7 V for the resistor. For 12 mA that is 7 V ÷ 0.012 A = 583 Ω. The nearest value you can buy is 560 Ω."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     11.5,
+     13
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   },
+   "milliamps": {
+    "led.A": [
+     0,
+     0.01
+    ]
+   }
+  }
  ]
 }

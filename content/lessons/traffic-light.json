@@ -325,5 +325,99 @@
     "en": "Put the button between a pin and GND and use INPUT_PULLUP, as in the next example. The program must look at the button while it waits; repeat short waits instead of one long delay and read the button in each of them."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "lit": {
+    "led": true,
+    "yellow": false,
+    "green": false
+   },
+   "milliamps": {
+    "led.A": [
+     12,
+     13.3
+    ]
+   }
+  },
+  {
+   "run": 2.5,
+   "lit": {
+    "led": true,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 2.5,
+   "lit": {
+    "led": false,
+    "yellow": false,
+    "green": true
+   },
+   "milliamps": {
+    "green.A": [
+     10.8,
+     12
+    ]
+   }
+  },
+  {
+   "run": 2.8,
+   "lit": {
+    "led": false,
+    "yellow": true,
+    "green": false
+   },
+   "milliamps": {
+    "yellow.A": [
+     11.8,
+     13
+    ]
+   }
+  },
+  {
+   "run": 1.2,
+   "lit": {
+    "led": true,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "run": 6,
+   "lit": {
+    "led": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "led": true,
+    "yellow": false,
+    "green": false
+   }
+  }
  ]
 }

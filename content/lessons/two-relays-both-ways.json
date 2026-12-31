@@ -1,0 +1,526 @@
+{
+ "id": "two-relays-both-ways",
+ "order": 359,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki röleyle iki yön",
+  "en": "Both ways with two relays"
+ },
+ "summary": {
+  "tr": "İki röle küçük bir vinci yukarı ve aşağı çevirir; ikisine birden basınca bile kısa devre olmaz.",
+  "en": "Two relays turn a small winch up and down, and even pressing both at once makes no short circuit."
+ },
+ "project": {
+  "format": 1,
+  "name": "Both ways with two relays",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "up",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "down",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.67,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relays",
+    "item": "generic/relay-module-5v-2",
+    "at": [
+     98,
+     76
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/1094-micro-gearmotor-298-1",
+    "at": [
+     196,
+     68
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     196,
+     -16
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "relays",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "relays",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "relays",
+     "IN1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "relays",
+     "IN2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "relays",
+     "NO1"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "relays",
+     "NO2"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "relays",
+     "NC1"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "relays",
+     "NC2"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relays",
+     "COM1"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relays",
+     "COM2"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motorun iki ucu, iki röle",
+    "en": "Two ends, two relays"
+   },
+   "text": {
+    "tr": "Her rölenin ortası (COM) motorun bir ucuna gider. Röle çekili değilken COM eksiye (NC), çekiliyken artıya (NO) bağlıdır. Bir röle çekince motorun bir ucu artıda, öbürü ekside olur ve motor döner; öteki röle çekince uçlar yer değiştirir.",
+    "en": "The middle of each relay (COM) goes to one end of the motor. At rest COM is joined with minus (NC), and with plus (NO) when the relay pulls. With one relay on, one end of the motor is at plus and the other at minus, and it turns; with the other relay the ends change places."
+   },
+   "pins": [
+    [
+     "relays",
+     "COM1"
+    ],
+    [
+     "relays",
+     "COM2"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "relays",
+     "NC1"
+    ],
+    [
+     "relays",
+     "NO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkisi birden basılırsa",
+    "en": "Both at once"
+   },
+   "text": {
+    "tr": "O zaman motorun iki ucu da artıdadır, arada gerilim kalmaz ve motor durur. Artı ile eksi hiçbir zaman birbirine değmez; bu devre programın hatasını affeder.",
+    "en": "Then both ends of the motor are at plus, there is no voltage between them and it stands still. Plus and minus never touch; this circuit forgives a mistake in the program."
+   },
+   "pins": [
+    [
+     "relays",
+     "NO1"
+    ],
+    [
+     "relays",
+     "NO2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun kendi pili",
+    "en": "Batteries for the motor"
+   },
+   "text": {
+    "tr": "Motor dört AA pille çalışır; Uno yalnız rölelerin bobinlerini besler, bu yüzden motorun akımı karta hiç uğramaz. Pilin eksisi ile Uno'nun GND'si yine de birleşir: röle bunsuz da çalışır, ama ileride buraya bir sensör ya da transistör eklersen hepsi aynı sıfırdan ölçer.",
+    "en": "The motor runs from four AA batteries; the Uno only feeds the coils of the relays, so the current of the motor never comes near the board. Minus of the batteries and GND of the Uno are joined all the same: the relays would work without it, but a sensor or a transistor that you add later needs the same zero for everything."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "relays",
+     "VCC"
+    ],
+    [
+     "relays",
+     "GND1"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "0 ile çeken röle",
+    "en": "A relay that pulls at 0"
+   },
+   "text": {
+    "tr": "Bu modülde IN pini 0 olunca röle çeker. Basılı düğme de 0 verir; program okuduğunu olduğu gibi yazar. A0 ve A1 burada sıradan çıkış pinleridir.",
+    "en": "On this module a relay pulls when its IN pin is 0. A pressed button gives a 0 too, so the program just writes what it reads. A0 and A1 are ordinary outputs here."
+   },
+   "pins": [
+    [
+     "relays",
+     "IN1"
+    ],
+    [
+     "relays",
+     "IN2"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "up",
+     "1"
+    ],
+    [
+     "down",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int UP_BUTTON = 2;\nconst int DOWN_BUTTON = 3;\nconst int UP_RELAY = A0;\nconst int DOWN_RELAY = A1;\n\nvoid setup() {\n  pinMode(UP_BUTTON, INPUT_PULLUP);\n  pinMode(DOWN_BUTTON, INPUT_PULLUP);\n  pinMode(UP_RELAY, OUTPUT);\n  pinMode(DOWN_RELAY, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(UP_RELAY, digitalRead(UP_BUTTON));      // basılı düğme 0 verir, röle 0 ile çeker\n  digitalWrite(DOWN_RELAY, digitalRead(DOWN_BUTTON));\n  delay(10);\n}\n",
+  "en": "const int UP_BUTTON = 2;\nconst int DOWN_BUTTON = 3;\nconst int UP_RELAY = A0;\nconst int DOWN_RELAY = A1;\n\nvoid setup() {\n  pinMode(UP_BUTTON, INPUT_PULLUP);\n  pinMode(DOWN_BUTTON, INPUT_PULLUP);\n  pinMode(UP_RELAY, OUTPUT);\n  pinMode(DOWN_RELAY, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(UP_RELAY, digitalRead(UP_BUTTON));      // a pressed button gives 0, and the relay pulls at 0\n  digitalWrite(DOWN_RELAY, digitalRead(DOWN_BUTTON));\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu devreyle motorun hızını PWM ile ayarlayabilir misin?",
+    "en": "Can you set the speed with PWM in this circuit?"
+   },
+   "answer": {
+    "tr": "Hayır. Röle saniyede en çok birkaç kez açılıp kapanabilir, PWM ise yüzlerce kez ister; kontaklar kısa sürede yanar. Hız için transistörlü sürücü gerekir.",
+    "en": "No. A relay can switch a few times a second at most, and PWM wants hundreds; its contacts would soon burn. For the speed you need a driver with transistors."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     43,
+     46
+    ]
+   }
+  },
+  {
+   "hold": {
+    "down": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {}
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     -46,
+     -43
+    ]
+   }
+  },
+  {
+   "hold": {
+    "down": {}
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  }
+ ]
+}

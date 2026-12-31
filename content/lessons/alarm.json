@@ -364,5 +364,107 @@
     "en": "Add a 220 Ω resistor and an LED to a free pin, for example D7. Set this pin to OUTPUT in setup as well. Switch the LED on where the program switches on the buzzer, and off where it switches it off. An LED needs little current, so it does not need a transistor."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 20,
+   "sounds": {
+    "buzzer": false
+   },
+   "volts": {
+    "uno.D2": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 40,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.04,
+   "sounds": {
+    "buzzer": [
+     2200,
+     2400
+    ]
+   },
+   "milliamps": {
+    "buzzer.+": [
+     25,
+     35
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.15,
+   "sounds": {
+    "buzzer": [
+     2200,
+     2400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 2.5,
+   "hertz": {
+    "uno.D8": [
+     2.4,
+     2.6
+    ]
+   }
+  },
+  {
+   "run": 1.5
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   },
+   "milliamps": {
+    "buzzer.+": [
+     0,
+     0.1
+    ]
+   }
+  }
  ]
 }

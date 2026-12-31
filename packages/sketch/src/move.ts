@@ -186,7 +186,7 @@ const CORE: Record<string, PinUse> = {
   touchRead: INPUT, dacWrite: OUTPUT, ledcAttach: { drives: true, pulses: true }, ledcAttachPin: { drives: true, pulses: true }, ledcWriteTone: OUTPUT, digitalToggle: OUTPUT,
 };
 /** Names that libraries give to their values when these are pins. */
-const PIN = /pin\d?$|Pin$|^(?:sda|scl|sck|sclk|miso|mosi|ss|cs|dc|rst|reset|clock|data|select|busy|irq|rs|rw|enable|d[0-7]|rx|tx|dio0|rowPins|columnPins|trigger|echo)$/;
+const PIN = /pin\d?$|Pin$|^(?:sda|scl|sck|sclk|miso|mosi|ss|cs|dc|rst|reset|clock|data|strobe|din|dataIn|dataOut|nCS|nINT|sram|select|busy|irq|rs|rw|enable|d[0-7]|rx|tx|dio0|rowPins|columnPins|trigger|echo)$/;
 /** Methods that take pins. The others may have values with the same names. */
 const SETTERS = /^(?:begin|attach|setup|setPins|setPin|setReceivePin|setEnablePin)$/;
 /** An address on the I2C bus among the values of a library. */

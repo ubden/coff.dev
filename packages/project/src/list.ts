@@ -27,6 +27,8 @@ export const ohmText = (ohms: number, lang: Lang): string => (ohms < 1000 ? `${f
 export function settingsOf(item: Item, props: Placed['props'], lang: Lang): string[] {
   return Object.entries(item.props ?? {}).flatMap(([name, p]) => {
     const value = propOf(item, props, name);
+    // Bridges for the address matter only where somebody changed them, and there the number says it all.
+    if (name === 'address' && p.type === 'choice') return value === p.default ? [] : `${lang === 'tr' ? 'adres' : 'address'} ${value}`;
     if (p.type === 'choice') return p.options.find((o) => o.value === value)?.label[lang].toLocaleLowerCase(lang) ?? [];
     return p.unit === 'Ω' ? ohmText(Number(value), lang) : `${figure(Number(value), lang)} ${p.unit}`;
   });

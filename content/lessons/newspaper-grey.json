@@ -1,0 +1,364 @@
+{
+ "id": "newspaper-grey",
+ "order": 321,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki renkle gri top",
+  "en": "A grey ball without grey"
+ },
+ "summary": {
+  "tr": "Yalnız siyah ve boş nokta bilen ekran, gazete fotoğrafı gibi noktalarla gölgeli bir top çizer.",
+  "en": "A display that only knows black and empty dots shades a ball with dots, like a photo in a newspaper."
+ },
+ "project": {
+  "format": 1,
+  "name": "A grey ball without grey",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/nokia-5110-84x48",
+    "at": [
+     25.175,
+     -63.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     97.17,
+     23.19
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "DIN"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "CE"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "RST"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i40"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Ekran SPI ile konuşur: CLK GP18'e, DIN GP19'a, CE GP17'ye, DC GP20'ye, RST GP21'e gider. 3,3 V ister, 5 V verme.",
+    "en": "The display speaks SPI: CLK goes to GP18, DIN to GP19, CE to GP17, DC to GP20 and RST to GP21. It wants 3.3 V, so do not give it 5 V."
+   },
+   "pins": [
+    [
+     "screen",
+     "CLK"
+    ],
+    [
+     "screen",
+     "DIN"
+    ],
+    [
+     "screen",
+     "CE"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RST"
+    ],
+    [
+     "screen",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığın düğmesi",
+    "en": "A knob for the light"
+   },
+   "text": {
+    "tr": "Orta bacak GP26'ya, kenarlar 3,3 V ile GND'ye gider. Çevirince ışık topun solundan sağına geçer.",
+    "en": "The middle leg goes to GP26, the outer ones to 3.3 V and GND. Turning it moves the light from the left of the ball to the right."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Topun aydınlığını hesapla",
+    "en": "Work out how bright it is"
+   },
+   "text": {
+    "tr": "Program topun her noktasında ışığın ne kadar dik geldiğini bulur: karşıdan alan yer 1, yandan alan yer 0 olur.",
+    "en": "For each dot of the ball the program finds how straight the light falls on it: 1 where it hits head-on, 0 where it only grazes."
+   },
+   "pins": [
+    [
+     "screen",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Griyi noktalarla kur",
+    "en": "Make grey out of dots"
+   },
+   "text": {
+    "tr": "4 x 4 noktalık karede 16 noktanın kaçı siyahsa göz o kadar koyu gri görür. ORDER hangi noktanın önce boş kalacağını söyler; komşu noktalar sırayla değil dağınık seçilir ki çizgi oluşmasın.",
+    "en": "In a square of 4 x 4 dots, the more of the 16 are black, the darker the grey you see. ORDER says which dot is left empty first; they are spread out instead of side by side, so no stripes appear."
+   },
+   "pins": [
+    [
+     "screen",
+     "CE"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, Pin, SPI\nfrom math import cos, pi, sin, sqrt\nfrom time import sleep_ms\nimport framebuf\n\nspi = SPI(0, baudrate=2000000, sck=Pin(18), mosi=Pin(19))\nselect, kind, reset = Pin(17, Pin.OUT, value=1), Pin(20, Pin.OUT), Pin(21, Pin.OUT)\nknob = ADC(26)\n\ndots = bytearray(84 * 48 // 8)                    # bir bayt alt alta 8 nokta tutar\nscreen = framebuf.FrameBuffer(dots, 84, 48, framebuf.MONO_VLSB)\n\ndef send(is_data, data):\n    kind.value(is_data)\n    select.value(0)\n    spi.write(data)\n    select.value(1)\n\ndef start():\n    reset.value(0)\n    sleep_ms(10)\n    reset.value(1)\n    send(0, b'\\x21\\xB8\\x14\\x20\\x0C')             # koyuluk ayarı, sonra olağan çalışma\n\n# 4 x 4 karedeki noktaların siyahtan vazgeçme sırası\nORDER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))\nSIZE = 22\n\ndef draw_ball(angle):\n    side, front = sin(angle), cos(angle)\n    black = 0\n    screen.fill(0)\n    for y in range(-SIZE, SIZE + 1):\n        half = int(sqrt(SIZE * SIZE - y * y))\n        for x in range(-half, half + 1):\n            depth = sqrt(SIZE * SIZE - y * y - x * x)\n            light = (x * side + depth * front) / SIZE  # 0 karanlık, 1 aydınlık\n            if light * 16 <= ORDER[y % 4][x % 4]:\n                screen.pixel(42 + x, 24 + y, 1)\n                black += 1\n    send(0, b'\\x40\\x80')                          # sol üst köşeden başla\n    send(1, dots)\n    return black\n\nstart()\nshown = -100\nwhile True:\n    degrees = round(knob.read_u16() * 180 / 65535) - 90\n    if abs(degrees - shown) > 2:                  # küçük oynamaları umursama\n        shown = degrees\n        black = draw_ball(degrees * pi / 180)\n        print('ışık', degrees, '-', black, 'siyah nokta')\n    sleep_ms(20)\n",
+  "en": "from machine import ADC, Pin, SPI\nfrom math import cos, pi, sin, sqrt\nfrom time import sleep_ms\nimport framebuf\n\nspi = SPI(0, baudrate=2000000, sck=Pin(18), mosi=Pin(19))\nselect, kind, reset = Pin(17, Pin.OUT, value=1), Pin(20, Pin.OUT), Pin(21, Pin.OUT)\nknob = ADC(26)\n\ndots = bytearray(84 * 48 // 8)                    # one byte holds 8 dots below each other\nscreen = framebuf.FrameBuffer(dots, 84, 48, framebuf.MONO_VLSB)\n\ndef send(is_data, data):\n    kind.value(is_data)\n    select.value(0)\n    spi.write(data)\n    select.value(1)\n\ndef start():\n    reset.value(0)\n    sleep_ms(10)\n    reset.value(1)\n    send(0, b'\\x21\\xB8\\x14\\x20\\x0C')             # contrast first, then normal work\n\n# The order in which the dots of a 4 x 4 square stop being black\nORDER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))\nSIZE = 22\n\ndef draw_ball(angle):\n    side, front = sin(angle), cos(angle)\n    black = 0\n    screen.fill(0)\n    for y in range(-SIZE, SIZE + 1):\n        half = int(sqrt(SIZE * SIZE - y * y))\n        for x in range(-half, half + 1):\n            depth = sqrt(SIZE * SIZE - y * y - x * x)\n            light = (x * side + depth * front) / SIZE  # 0 is dark, 1 is bright\n            if light * 16 <= ORDER[y % 4][x % 4]:\n                screen.pixel(42 + x, 24 + y, 1)\n                black += 1\n    send(0, b'\\x40\\x80')                          # begin at the top left corner\n    send(1, dots)\n    return black\n\nstart()\nshown = -100\nwhile True:\n    degrees = round(knob.read_u16() * 180 / 65535) - 90\n    if abs(degrees - shown) > 2:                  # do not mind small wobbles\n        shown = degrees\n        black = draw_ball(degrees * pi / 180)\n        print('light', degrees, '-', black, 'black dots')\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Işık tam karşıdayken bile neden siyah noktalar var?",
+    "en": "Why are there black dots even with the light straight ahead?"
+   },
+   "answer": {
+    "tr": "Topun kenarı senden uzağa döner, ışık oraya eğik düşer. 1517 noktanın 465'i siyah kalır ve çoğu kenardadır; ışık soldan gelince siyahlar 1186'ya çıkar.",
+    "en": "The edge of the ball turns away from you, so the light only slants across it. 465 of its 1517 dots stay black, most of them at the edge; with the light from the left there are 1186."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1.5,
+   "said": "light 0 - 465 black dots",
+   "drawn": {
+    "screen": [
+     49,
+     49.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 1.2,
+   "said": "light -90 - 1186 black dots",
+   "drawn": {
+    "screen": [
+     58,
+     58.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 1.2,
+   "said": "light 90 - 1187 black dots",
+   "drawn": {
+    "screen": [
+     58,
+     58.7
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

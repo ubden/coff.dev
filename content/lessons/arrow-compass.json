@@ -1,0 +1,342 @@
+{
+ "id": "arrow-compass",
+ "order": 308,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Oklu pusula",
+  "en": "A compass with an arrow"
+ },
+ "summary": {
+  "tr": "Nereye dönersen dön, 64 ışıklı ekrandaki ok hep kuzeyi gösterir.",
+  "en": "Whichever way you turn, the arrow on a display of 64 lights keeps pointing north."
+ },
+ "project": {
+  "format": 1,
+  "name": "A compass with an arrow",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "matrix",
+    "item": "adafruit/mini-8x8-matrix-backpack",
+    "at": [
+     101.84,
+     69.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "compass",
+    "item": "generic/gy-271",
+    "at": [
+     194,
+     39.9
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "matrix",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "matrix",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "matrix",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "matrix",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "compass",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "compass",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "compass",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "compass",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pusulayı düz tut",
+    "en": "Keep the compass flat"
+   },
+   "text": {
+    "tr": "GY-271 yerin manyetik alanını iki yönde ölçer, yönü bu ikisinden hesaplar. Eğik durursa yön kayar. Modül 5 V ile çalışır, çünkü üstünde kendi 3,3 V regülatörü var.",
+    "en": "The GY-271 measures the magnetic field of the earth along two directions and works out the heading from both. If it is tilted, the heading is off. The module runs on 5 V because it has a 3.3 V regulator of its own."
+   },
+   "pins": [
+    [
+     "compass",
+     "VCC"
+    ],
+    [
+     "compass",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki parça, aynı iki tel",
+    "en": "Two parts on the same two wires"
+   },
+   "text": {
+    "tr": "Matris ile pusula SDA ve SCL tellerini paylaşır. Adresleri başka olduğu için karışmazlar: matris 0x70, pusula 0x0D.",
+    "en": "The matrix and the compass share the wires SDA and SCL. They do not mix because their addresses differ: 0x70 for the matrix and 0x0D for the compass."
+   },
+   "pins": [
+    [
+     "compass",
+     "SDA"
+    ],
+    [
+     "compass",
+     "SCL"
+    ],
+    [
+     "matrix",
+     "SDA"
+    ],
+    [
+     "matrix",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıyı yöne çevir",
+    "en": "From an angle to a direction"
+   },
+   "text": {
+    "tr": "Tam tur 360 derece, sekiz yönün payına 45 derece düşer. 22 eklemek her yönü ortalar: 338 ile 22 arası kuzey olur.",
+    "en": "A full turn is 360 degrees, so each of the eight directions gets 45. Adding 22 centres them: everything from 338 to 22 counts as north."
+   },
+   "pins": [
+    [
+     "compass",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki resimden sekiz ok",
+    "en": "Eight arrows from two pictures"
+   },
+   "text": {
+    "tr": "Bellekte bir düz, bir çapraz ok var. setRotation resmi çeyrek çeyrek döndürür: 2 resim x 4 dönüş = 8 ok.",
+    "en": "The memory holds one straight arrow and one slanted. setRotation turns a picture by quarters: 2 pictures x 4 turns = 8 arrows."
+   },
+   "pins": [
+    [
+     "matrix",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <QMC5883LCompass.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nQMC5883LCompass compass;\nAdafruit_8x8matrix matrix = Adafruit_8x8matrix();\n\nconst uint8_t STRAIGHT[8] = {\n  B00011000,\n  B00111100,\n  B01111110,\n  B11011011,\n  B00011000,\n  B00011000,\n  B00011000,\n  B00011000,\n};\nconst uint8_t SLANTED[8] = {\n  B00111111,\n  B00000111,\n  B00001111,\n  B00011101,\n  B00111001,\n  B01110001,\n  B11100000,\n  B01000000,\n};\nconst char* WAYS[8] = {\"K\", \"KD\", \"D\", \"GD\", \"G\", \"GB\", \"B\", \"KB\"};\nint shown = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  compass.init();\n  matrix.begin(0x70);\n  matrix.setBrightness(4);\n}\n\nvoid loop() {\n  compass.read();\n  int heading = (compass.getAzimuth() + 360) % 360;  // 0 kuzey, 90 doğu\n  int facing = (heading + 22) / 45 % 8;              // sekiz yönden en yakını\n  if (facing != shown) {\n    shown = facing;\n    int turns = (8 - facing) % 8;                    // sen sağa dönünce ok sola döner\n    matrix.clear();\n    matrix.setRotation(turns / 2);                   // her biri çeyrek tur\n    matrix.drawBitmap(0, 0, turns % 2 ? SLANTED : STRAIGHT, 8, 8, LED_ON);\n    matrix.writeDisplay();\n    Serial.print(heading);\n    Serial.print(\" \");\n    Serial.println(WAYS[facing]);\n  }\n  delay(100);\n}\n",
+  "en": "#include <Wire.h>\n#include <QMC5883LCompass.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nQMC5883LCompass compass;\nAdafruit_8x8matrix matrix = Adafruit_8x8matrix();\n\nconst uint8_t STRAIGHT[8] = {\n  B00011000,\n  B00111100,\n  B01111110,\n  B11011011,\n  B00011000,\n  B00011000,\n  B00011000,\n  B00011000,\n};\nconst uint8_t SLANTED[8] = {\n  B00111111,\n  B00000111,\n  B00001111,\n  B00011101,\n  B00111001,\n  B01110001,\n  B11100000,\n  B01000000,\n};\nconst char* WAYS[8] = {\"N\", \"NE\", \"E\", \"SE\", \"S\", \"SW\", \"W\", \"NW\"};\nint shown = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  compass.init();\n  matrix.begin(0x70);\n  matrix.setBrightness(4);\n}\n\nvoid loop() {\n  compass.read();\n  int heading = (compass.getAzimuth() + 360) % 360;  // 0 is north, 90 is east\n  int facing = (heading + 22) / 45 % 8;              // the nearest of the eight ways\n  if (facing != shown) {\n    shown = facing;\n    int turns = (8 - facing) % 8;                    // you turn right, the arrow turns left\n    matrix.clear();\n    matrix.setRotation(turns / 2);                   // a quarter of a turn each\n    matrix.drawBitmap(0, 0, turns % 2 ? SLANTED : STRAIGHT, 8, 8, LED_ON);\n    matrix.writeDisplay();\n    Serial.print(heading);\n    Serial.print(\" \");\n    Serial.println(WAYS[facing]);\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pusulanın yanına telefon koyarsan ok neden şaşar?",
+    "en": "Why does the arrow go wrong when you put a phone next to the compass?"
+   },
+   "answer": {
+    "tr": "Telefonun hoparlöründe mıknatıs vardır. Sensör en güçlü alanı kuzey sanır. Demir, motor ve pil de onu şaşırtır.",
+    "en": "There is a magnet in the speaker of a phone, and the sensor takes the strongest field for north. Iron, motors and batteries confuse it too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "N",
+   "lit": {
+    "matrix.0,4": true,
+    "matrix.4,7": false
+   }
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 90
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "E",
+   "lit": {
+    "matrix.0,3": true,
+    "matrix.4,0": true,
+    "matrix.4,7": true,
+    "matrix.0,4": false
+   }
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 135
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "SE",
+   "lit": {
+    "matrix.7,0": true,
+    "matrix.0,7": false
+   }
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 180
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "S",
+   "lit": {
+    "matrix.7,4": true,
+    "matrix.4,7": true,
+    "matrix.3,0": false
+   }
+  }
+ ]
+}

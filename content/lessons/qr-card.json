@@ -1,0 +1,321 @@
+{
+ "id": "qr-card",
+ "order": 320,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ekranda QR kod",
+  "en": "A QR code on the display"
+ },
+ "summary": {
+  "tr": "OLED ekran telefonun okuyabileceği gerçek bir QR kod gösterir, düğme onu yazıya çevirir.",
+  "en": "An OLED shows a real QR code that a phone can read, and a button swaps it for words."
+ },
+ "project": {
+  "format": 1,
+  "name": "A QR code on the display",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     16.85,
+     72.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     81.95,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+30"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. Ekran 3,3 V ile çalışır; Pico bu gerilimi 3V3 pininden verir.",
+    "en": "SDA goes to GP4 and SCL to GP5. The display runs on 3.3 V, which the Pico gives on its 3V3 pin."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi tak",
+    "en": "Add the button"
+   },
+   "text": {
+    "tr": "Düğme GP15 ile GND arasındadır. Her basışta kod ile yazı yer değiştirir.",
+    "en": "The button sits between GP15 and GND. Each press swaps the code and the words."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kodu sayılarla yaz",
+    "en": "Write the code as numbers"
+   },
+   "text": {
+    "tr": "En küçük QR kod 21 x 21 karedir. Her satır tek bir sayıya sığar: sayının 21 bitinden 1 olanlar siyah karedir.",
+    "en": "The smallest QR code has 21 x 21 squares. Each row fits into one number: of its 21 bits, every 1 is a black square."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beyaz kenar bırak",
+    "en": "Leave a white edge"
+   },
+   "text": {
+    "tr": "Ekranın hepsi önce beyaz yanar, kareler sonra silinir. Telefon kodu bulmak için çevresinde en az 4 kare genişliğinde boşluk ister; kod 42 nokta, ekran 64 nokta yüksek olduğu için üstte ve altta 11 nokta kalır.",
+    "en": "The whole display is lit first, then the squares are switched off. To find the code a phone needs a gap of at least 4 squares around it; the code is 42 dots high and the display 64, so 11 dots stay free above and below."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom time import sleep_ms\nimport sh1106\n\nscreen = sh1106.SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n# Her sayı bir satır, 21 bit: 1 siyah kare, 0 beyaz. İçinde HTTPS://COFF.DEV yazar\nROWS = (\n    0x1FD97F, 0x104941, 0x17555D, 0x17525D, 0x175C5D, 0x104041, 0x1FD57F,\n    0x000C00, 0x1E549D, 0x192D81, 0x08612C, 0x0BA918, 0x14D280, 0x0016B2,\n    0x1FC41A, 0x10457C, 0x174E88, 0x17547A, 0x175090, 0x105FE8, 0x1FD1AE,\n)\n\ndef show_code():\n    screen.fill(1)                                # kodun çevresi beyaz kalmalı\n    for y, row in enumerate(ROWS):\n        for x in range(21):\n            if row >> (20 - x) & 1:\n                screen.fill_rect(43 + 2 * x, 11 + 2 * y, 2, 2, 0)\n    screen.show()\n\ndef show_words():\n    screen.fill(0)\n    screen.text('Kodu okut,', 8, 20)\n    screen.text('site gelsin', 8, 36)\n    screen.show()\n\ncode_on = True\nshow_code()\nwhile True:\n    if not button.value():\n        code_on = not code_on\n        if code_on:\n            show_code()\n        else:\n            show_words()\n        print('kod' if code_on else 'yazı')\n        while not button.value():                 # düğme bırakılsın\n            sleep_ms(10)\n    sleep_ms(20)\n",
+  "en": "from machine import I2C, Pin\nfrom time import sleep_ms\nimport sh1106\n\nscreen = sh1106.SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n# Each number is a row of 21 bits: 1 is a black square, 0 a white one. It says HTTPS://COFF.DEV\nROWS = (\n    0x1FD97F, 0x104941, 0x17555D, 0x17525D, 0x175C5D, 0x104041, 0x1FD57F,\n    0x000C00, 0x1E549D, 0x192D81, 0x08612C, 0x0BA918, 0x14D280, 0x0016B2,\n    0x1FC41A, 0x10457C, 0x174E88, 0x17547A, 0x175090, 0x105FE8, 0x1FD1AE,\n)\n\ndef show_code():\n    screen.fill(1)                                # the code needs white all around\n    for y, row in enumerate(ROWS):\n        for x in range(21):\n            if row >> (20 - x) & 1:\n                screen.fill_rect(43 + 2 * x, 11 + 2 * y, 2, 2, 0)\n    screen.show()\n\ndef show_words():\n    screen.fill(0)\n    screen.text('Scan the code', 8, 20)\n    screen.text('to open it', 8, 36)\n    screen.show()\n\ncode_on = True\nshow_code()\nwhile True:\n    if not button.value():\n        code_on = not code_on\n        if code_on:\n            show_code()\n        else:\n            show_words()\n        print('code' if code_on else 'words')\n        while not button.value():                 # wait until the button is let go\n            sleep_ms(10)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefon kodu ters tutsan da nasıl okur?",
+    "en": "How can a phone read the code even upside down?"
+   },
+   "answer": {
+    "tr": "Üç köşede büyük birer kare var, dördüncü köşede yok. Telefon önce bu üç kareyi arar, boş köşeye bakıp kodun ne yöne döndüğünü anlar.",
+    "en": "Three corners have a large square and the fourth has none. The phone looks for those three first, and the empty corner tells it which way the code is turned."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "drawn": {
+    "screen": [
+     10.24,
+     10.27
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "words",
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     3,
+     9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "unsaid": "code"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "code",
+   "drawn": {
+    "screen": [
+     10.24,
+     10.27
+    ]
+   }
+  }
+ ]
+}

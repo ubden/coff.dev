@@ -1,5 +1,6 @@
+import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { namesOf, partsList, seatList, standsIn, toCsv, wireList } from '../src/index.ts';
+import { namesOf, partsList, seatList, settingsOf, standsIn, toCsv, wireList } from '../src/index.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const project = build({ u: 'uno', a: 'led', b: 'led', c: { item: 'led', props: { color: 'blue' } }, d: { item: 'led', name: 'Kapı' }, r: { item: 'resistor', props: { ohms: 4700 } } }, 'u.D2-r.1 r.2-a.A u.GND-a.K');
@@ -17,6 +18,11 @@ describe('lists of a circuit', () => {
     expect(lines.find((l) => l.value === '4,7 kΩ')?.count).toBe(1);
     expect(lines.at(-1)).toMatchObject({ count: 3, name: 'Jumper kablo' });
     expect(partsList(project, catalogue, 'en').find((l) => l.value === '4.7 kΩ')).toBeDefined();
+  });
+
+  it('tells an address only where somebody changed it', () => {
+    const item = { props: { address: { type: 'choice', label: { tr: 'Köprüler', en: 'Bridges' }, default: '0x70', options: [{ value: '0x70', label: { tr: 'Hepsi açık (0x70)', en: 'All open (0x70)' } }, { value: '0x71', label: { tr: 'A0 lehimli (0x71)', en: 'A0 soldered (0x71)' } }] } } } as unknown as Item;
+    expect([settingsOf(item, undefined, 'tr'), settingsOf(item, { address: '0x71' }, 'tr'), settingsOf(item, { address: '0x71' }, 'en')]).toEqual([[], ['adres 0x71'], ['address 0x71']]);
   });
 
   it('writes each wire with both ends', () => {

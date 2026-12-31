@@ -1,0 +1,440 @@
+{
+ "id": "spice-turntable",
+ "order": 366,
+ "minutes": 60,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Baharatı getiren tabla",
+  "en": "A turntable that brings the spice"
+ },
+ "summary": {
+  "tr": "Telefonda bir baharata dokun: sekiz kavanozluk tabla hep kısa yoldan dönüp onu önüne getirir.",
+  "en": "Tap a spice on your phone: the table with eight jars always turns the short way and brings it to the front."
+ },
+ "project": {
+  "format": 1,
+  "name": "A turntable that brings the spice",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     50,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/uln2003-stepper-driver",
+    "at": [
+     34,
+     -54
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/stepper-28byj-48",
+    "at": [
+     20,
+     -144
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     98,
+     -86
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "drv",
+     "IN1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "drv",
+     "IN2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "drv",
+     "IN3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "drv",
+     "IN4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "drv",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "drv",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "B"
+    ],
+    "to": [
+     "drv",
+     "B"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "C"
+    ],
+    "to": [
+     "drv",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "D"
+    ],
+    "to": [
+     "drv",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve pil",
+    "en": "The motor and its batteries"
+   },
+   "text": {
+    "tr": "Dört AA pil sürücüyü besler; motorun 240 mA'i ESP32'den geçmez. Pilin eksisi ile ESP32'nin GND'si breadboard'da birleşir, yoksa sürücü sinyalleri anlayamaz.",
+    "en": "Four AA batteries feed the driver, so the 240 mA of the motor do not pass the ESP32. Minus of the batteries and GND of the ESP32 meet on the breadboard, or the driver would not understand the signals."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "motor",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört sinyal",
+    "en": "Four signals"
+   },
+   "text": {
+    "tr": "IN1-IN4, ESP32'nin D23, D22, D21 ve D19 pinlerindedir. Sürücünün açılması için 2,4 V yeter, ESP32 3,3 V verir.",
+    "en": "IN1 to IN4 are on D23, D22, D21 and D19 of the ESP32. The driver needs only 2.4 V to switch on, and the ESP32 gives 3.3 V."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "IN3"
+    ],
+    [
+     "drv",
+     "IN4"
+    ],
+    [
+     "esp",
+     "D23"
+    ],
+    [
+     "esp",
+     "D22"
+    ],
+    [
+     "esp",
+     "D21"
+    ],
+    [
+     "esp",
+     "D19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kısa yol",
+    "en": "The short way"
+   },
+   "text": {
+    "tr": "1. kavanozdan 8.'ye gitmek için yedi durak ileri değil, bir durak geri gidilir. Program farkı 8'e bölünce kalanı alır; kalan 4'ten büyükse 8 çıkarır. Eksi sayı geri demektir. Tabla en çok yarım tur döner.",
+    "en": "From jar 1 to jar 8 you do not go seven stops forward but one stop back. The program takes the remainder of the difference divided by 8; if it is more than 4 it subtracts 8. A minus means backwards. The table never turns more than half way round."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefondan iste",
+    "en": "Ask with the phone"
+   },
+   "text": {
+    "tr": "Telefonunu Spices ağına bağla ve 192.168.4.1 adresini aç. Parolayı kendin seç. Motor yavaş kalkıp yavaş durur ki kavanozlar devrilmesin.",
+    "en": "Join the network Spices with your phone and open 192.168.4.1. Choose a password of your own. The motor starts and stops slowly so that no jar falls over."
+   },
+   "pins": [
+    [
+     "esp",
+     "D23"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <AccelStepper.h>\n\nconst int JARS = 8;\nconst int STOP = 2048 / JARS;      // iki kavanoz arası, adım\nconst char* NAMES[JARS] = {\"Tuz\", \"Karabiber\", \"Nane\", \"Kekik\", \"Kimyon\", \"Pul biber\", \"Tarçın\", \"Zerdeçal\"};\n\nAccelStepper table(AccelStepper::FULL4WIRE, 23, 21, 22, 19);  // IN1, IN3, IN2, IN4\nWebServer server(80);\nint now = 0;                       // öndeki kavanoz\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>\";\n  page += NAMES[now];\n  page += \"</h1>\";\n  for (int jar = 0; jar < JARS; jar++) {\n    page += \"<p><a href='/bring?jar=\" + String(jar) + \"'>\" + NAMES[jar] + \"</a></p>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid bring() {\n  int jar = constrain(server.arg(\"jar\").toInt(), 0, JARS - 1);\n  int way = (jar - now + JARS) % JARS;\n  if (way > JARS / 2) way -= JARS;  // geriden daha kısa\n  now = jar;\n  showPage();\n\n  table.enableOutputs();\n  table.move(way * STOP);\n  table.runToPosition();\n  delay(20);                       // son adım bitsin\n  table.disableOutputs();          // dişliler tutar, motor soğuk kalır\n}\n\nvoid setup() {\n  table.setMaxSpeed(300);\n  table.setAcceleration(300);\n  table.disableOutputs();\n  WiFi.softAP(\"Spices\", \"kendi-parolan\");\n  server.on(\"/\", showPage);\n  server.on(\"/bring\", bring);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <AccelStepper.h>\n\nconst int JARS = 8;\nconst int STOP = 2048 / JARS;      // steps from jar to jar\nconst char* NAMES[JARS] = {\"Salt\", \"Pepper\", \"Mint\", \"Thyme\", \"Cumin\", \"Chilli\", \"Cinnamon\", \"Turmeric\"};\n\nAccelStepper table(AccelStepper::FULL4WIRE, 23, 21, 22, 19);  // IN1, IN3, IN2, IN4\nWebServer server(80);\nint now = 0;                       // the jar at the front\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>\";\n  page += NAMES[now];\n  page += \"</h1>\";\n  for (int jar = 0; jar < JARS; jar++) {\n    page += \"<p><a href='/bring?jar=\" + String(jar) + \"'>\" + NAMES[jar] + \"</a></p>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid bring() {\n  int jar = constrain(server.arg(\"jar\").toInt(), 0, JARS - 1);\n  int way = (jar - now + JARS) % JARS;\n  if (way > JARS / 2) way -= JARS;  // shorter backwards\n  now = jar;\n  showPage();\n\n  table.enableOutputs();\n  table.move(way * STOP);\n  table.runToPosition();\n  delay(20);                       // let the last step end\n  table.disableOutputs();          // the gears hold, the motor stays cool\n}\n\nvoid setup() {\n  table.setMaxSpeed(300);\n  table.setAcceleration(300);\n  table.disableOutputs();\n  WiFi.softAP(\"Spices\", \"your-password\");\n  server.on(\"/\", showPage);\n  server.on(\"/bring\", bring);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik gidip gelirse tabla hangi kavanozun önde olduğunu bilir mi?",
+    "en": "After a power cut, does the table know which jar is at the front?"
+   },
+   "answer": {
+    "tr": "Hayır, tuzu önde sanır. Tuzu öne çevirip açarsın ya da tablaya bir mıknatıs, altına bir Hall sensörü koyup sıfırı aratırsın.",
+    "en": "No, it believes that salt is. Turn salt to the front before you switch it on, or put a magnet on the table and a Hall sensor below it and let it look for zero."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Spices",
+    "password": "your-password"
+   },
+   "page": [
+    "Salt",
+    "Turmeric"
+   ],
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/bring?jar=2",
+    "network": "Spices",
+    "password": "your-password"
+   },
+   "page": "<h1>Mint",
+   "run": 3.2,
+   "degrees": {
+    "motor": [
+     89,
+     91
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/bring?jar=7",
+    "network": "Spices",
+    "password": "your-password"
+   },
+   "page": "<h1>Turmeric",
+   "run": 4.2,
+   "degrees": {
+    "motor": [
+     -46,
+     -44
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

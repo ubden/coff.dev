@@ -469,5 +469,81 @@
     "en": "The light stays on until you let go. As long as TRIG is at 0 V, the chip keeps its output on."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "ic.TRIG": [
+     5.9,
+     6.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 4.7,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "c1.+": [
+     3.6,
+     4
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "c1.+": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 6,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  }
  ]
 }

@@ -1,0 +1,367 @@
+{
+ "id": "strong-push-gentle-hold",
+ "order": 356,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Güçlü it, hafif tut",
+  "en": "Push hard, hold gently"
+ },
+ "summary": {
+  "tr": "Mıknatıslı itici bilye kapağını tam güçle açar, sonra beşte birden az ısıyla açık tutar.",
+  "en": "A solenoid opens a marble hatch with full power, then holds it with less than a fifth of the heat."
+ },
+ "project": {
+  "format": 1,
+  "name": "Push hard, hold gently",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     125.59,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sw",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     36,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bolt",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     84,
+     -112
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -150,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "sw",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "sw",
+     "In"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bolt",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "OUT+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bolt",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "OUT-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "12 V'luk itici",
+    "en": "A 12 V pusher"
+   },
+   "text": {
+    "tr": "İçinden akım geçince bobin mıknatıs olur ve çubuğu dışarı iter, akım kesilince yay onu geri çeker. Bobin 12 V'ta 300 mA ister; gücü adaptörden gelir, Uno'dan değil.",
+    "en": "With a current in it the coil becomes a magnet and pushes the rod out; without it a spring pulls the rod back. At 12 V it wants 300 mA, and that comes from the adapter, not from the Uno."
+   },
+   "pins": [
+    [
+     "bolt",
+     "+"
+    ],
+    [
+     "bolt",
+     "-"
+    ],
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtar kartı",
+    "en": "The switch board"
+   },
+   "text": {
+    "tr": "Karttaki MOSFET bobini açar, hazır diyodu da bobinin kapanırken verdiği gerilim darbesini yutar. Adaptörün eksisi ile Uno'nun GND'si burada birleşir, yoksa D9'un sinyali bir şey ifade etmez.",
+    "en": "The MOSFET on the board switches the coil, and its diode swallows the voltage kick that the coil gives when it is switched off. Minus of the adapter and GND of the Uno meet here, or the signal of D9 would mean nothing."
+   },
+   "pins": [
+    [
+     "sw",
+     "In"
+    ],
+    [
+     "sw",
+     "V+"
+    ],
+    [
+     "sw",
+     "GND"
+    ],
+    [
+     "sw",
+     "OUT+"
+    ],
+    [
+     "sw",
+     "OUT-"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce güçlü, sonra hafif",
+    "en": "Hard first, then gentle"
+   },
+   "text": {
+    "tr": "Çubuğu yerinden kaldırmak zordur, dışarıda tutmak kolaydır. Program 0,2 saniye tam güç verir, sonra PWM ile sürenin yüzde 40'ında açık tutar. Akım 300 mA'den 120 mA'e iner; bobinin ısısı akımın karesiyle değiştiği için altıda bire düşer.",
+    "en": "Getting the rod to move is hard, keeping it out is easy. The program gives full power for 0.2 seconds, then PWM keeps the coil on for 40 percent of the time. The current falls from 300 mA to 120 mA; the heat in the coil goes with the square of the current, so only a sixth is left."
+   },
+   "pins": [
+    [
+     "bolt",
+     "+"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bilyeleri bırak",
+    "en": "Let the marbles go"
+   },
+   "text": {
+    "tr": "Düğmeye bas: kapak 3 saniye açık kalır. Arabalardaki yakıt enjektörleri ve büyük röleler de aynı yolu kullanır.",
+    "en": "Press the button: the hatch stays open for 3 seconds. The fuel injectors of cars and big relays use the same trick."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int COIL_PIN = 9;\nconst int PUSH = 255;                  // tam güç\nconst int HOLD = 102;                  // 255'in yüzde 40'ı\nconst unsigned long PUSH_TIME = 200;   // milisaniye\nconst unsigned long OPEN_TIME = 3000;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(COIL_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    analogWrite(COIL_PIN, PUSH);\n    delay(PUSH_TIME);\n    analogWrite(COIL_PIN, HOLD);\n    delay(OPEN_TIME - PUSH_TIME);\n    analogWrite(COIL_PIN, 0);\n  }\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int COIL_PIN = 9;\nconst int PUSH = 255;                  // full power\nconst int HOLD = 102;                  // 40 percent of 255\nconst unsigned long PUSH_TIME = 200;   // milliseconds\nconst unsigned long OPEN_TIME = 3000;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(COIL_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    analogWrite(COIL_PIN, PUSH);\n    delay(PUSH_TIME);\n    analogWrite(COIL_PIN, HOLD);\n    delay(OPEN_TIME - PUSH_TIME);\n    analogWrite(COIL_PIN, 0);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tutma gücünü yüzde 5'e indirsen ne olur?",
+    "en": "What if you hold with only 5 percent?"
+   },
+   "answer": {
+    "tr": "Mıknatıs yaydan zayıf kalır ve çubuk geri döner. En küçük yeterli gücü deneyerek bulursun.",
+    "en": "The magnet becomes weaker than the spring and the rod slips back. You find the smallest power that is enough by trying."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "milliamps": {
+    "bolt.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "milliamps": {
+    "bolt.+": [
+     290,
+     303
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "milliamps": {
+    "bolt.+": [
+     113,
+     125
+    ]
+   }
+  },
+  {
+   "run": 2.2,
+   "milliamps": {
+    "bolt.+": [
+     113,
+     125
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "milliamps": {
+    "bolt.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

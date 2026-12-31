@@ -284,5 +284,90 @@
    }
   }
  ],
- "language": "python"
+ "language": "python",
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Get ready...",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "The winner is player 2    0 - 1",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 3.5,
+   "said": "Get ready...",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 5,
+   "lit": {
+    "led": true
+   },
+   "unsaid": "winner"
+  },
+  {
+   "hold": {
+    "b2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "The winner is player 2    0 - 2"
+  },
+  {
+   "hold": {
+    "b2": {}
+   },
+   "run": 3.5,
+   "said": "Get ready...",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 5,
+   "lit": {
+    "led": true
+   },
+   "unsaid": "winner"
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "The winner is player 1    1 - 2"
+  },
+  {
+   "hold": {
+    "b1": {}
+   },
+   "run": 0.1
+  }
+ ]
 }

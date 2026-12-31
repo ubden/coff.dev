@@ -1,0 +1,400 @@
+{
+ "id": "needle-gauge",
+ "order": 300,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İbreli gösterge",
+  "en": "A gauge with a needle"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevir, renkli ekrandaki ibre arabadaki hız göstergesi gibi dönsün.",
+  "en": "Turn a knob and the needle on a colour display swings like the one in a car."
+ },
+ "project": {
+  "format": 1,
+  "name": "A gauge with a needle",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "adafruit/ili9341-tft-22",
+    "at": [
+     19.145,
+     -82.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     120.49,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "MOSI"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "CS"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "RST"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Resim SCK ve MOSI kablolarından akar; Uno'da bunlar hep D13 ve D11'dir. CS ekranı seçer, DC gelenin komut mu nokta mı olduğunu söyler, RST ekranı baştan başlatır.",
+    "en": "The picture flows through SCK and MOSI; on an Uno these are always D13 and D11. CS picks the display, DC tells commands from dots, and RST makes the display start afresh."
+   },
+   "pins": [
+    [
+     "uno",
+     "D13"
+    ],
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin kenar bacakları 5 V ile GND'ye, orta bacağı A0'a gider. Çevirdikçe A0'daki gerilim 0 ile 5 V arasında değişir.",
+    "en": "The outer legs of the potentiometer go to 5 V and GND, the middle one to A0. As you turn it, the voltage at A0 moves between 0 and 5 V."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıdan noktaya",
+    "en": "From an angle to a dot"
+   },
+   "text": {
+    "tr": "cos bir açının ne kadar sağa, sin ne kadar yukarı gittiğini söyler. İkisini ibrenin boyuyla çarpınca ibrenin ucunun yeri bulunur. Ekranda satırlar aşağı doğru sayılır, bu yüzden sin çıkarılır.",
+    "en": "cos tells how far an angle goes to the right, sin how far up. Multiply both by the length of the needle and you have the place of its tip. Rows on a display are counted downwards, so sin is subtracted."
+   },
+   "pins": [
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız ibreyi sil",
+    "en": "Wipe only the needle"
+   },
+   "text": {
+    "tr": "Bütün ekranı silmek 76.800 nokta göndermek demektir ve resim titrer. Program eski ibreyi siyahla çizip siler, sonra yenisini çizer; kadran yerinde kalır.",
+    "en": "Wiping the whole display means sending 76,800 dots, and the picture flickers. The program draws the old needle in black and then the new one; the dial stays as it is."
+   },
+   "pins": [
+    [
+     "screen",
+     "MOSI"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n\nAdafruit_ILI9341 screen(10, 8, 9);  // CS, DC, RST\nconst int KNOB_PIN = A0;\nconst int X = 120, Y = 170;         // ibre bu noktanın çevresinde döner\nint shown = -1;                     // ekrandaki yüzde\n\nfloat angleOf(int percent) {\n  return radians(180 - percent * 1.8);  // 0 solda, 100 sağda\n}\n\nvoid drawNeedle(int percent, uint16_t color) {\n  float angle = angleOf(percent);\n  int sideX = round(5 * sin(angle)), sideY = round(5 * cos(angle));  // dibi 10 nokta geniş\n  screen.fillTriangle(X - sideX, Y - sideY, X + sideX, Y + sideY,\n                      X + 80 * cos(angle), Y - 80 * sin(angle), color);\n}\n\nvoid drawDial() {\n  for (int percent = 0; percent <= 100; percent++) {\n    float angle = angleOf(percent);\n    uint16_t color = percent < 60 ? ILI9341_GREEN : percent < 80 ? ILI9341_YELLOW : ILI9341_RED;\n    int from = percent % 10 == 0 ? 88 : 98;  // her onda uzun çizgi\n    screen.drawLine(X + from * cos(angle), Y - from * sin(angle), X + 112 * cos(angle), Y - 112 * sin(angle), color);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.fillScreen(ILI9341_BLACK);\n  screen.setTextSize(4);\n  screen.setTextColor(ILI9341_WHITE, ILI9341_BLACK);  // ikinci renk eski sayıyı örter\n  drawDial();\n}\n\nvoid loop() {\n  int percent = round(analogRead(KNOB_PIN) / 10.23);\n  if (percent == shown) return;\n  if (shown >= 0) drawNeedle(shown, ILI9341_BLACK);\n  drawNeedle(percent, ILI9341_WHITE);\n  screen.fillCircle(X, Y, 9, ILI9341_RED);\n  shown = percent;\n\n  char text[6];\n  snprintf(text, sizeof(text), \"%3d %%\", percent);\n  screen.setCursor(60, 210);\n  screen.print(text);\n  Serial.println(text);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n\nAdafruit_ILI9341 screen(10, 8, 9);  // CS, DC, RST\nconst int KNOB_PIN = A0;\nconst int X = 120, Y = 170;         // the needle turns around this dot\nint shown = -1;                     // the percentage on the display\n\nfloat angleOf(int percent) {\n  return radians(180 - percent * 1.8);  // 0 is on the left, 100 on the right\n}\n\nvoid drawNeedle(int percent, uint16_t color) {\n  float angle = angleOf(percent);\n  int sideX = round(5 * sin(angle)), sideY = round(5 * cos(angle));  // 10 dots wide at its foot\n  screen.fillTriangle(X - sideX, Y - sideY, X + sideX, Y + sideY,\n                      X + 80 * cos(angle), Y - 80 * sin(angle), color);\n}\n\nvoid drawDial() {\n  for (int percent = 0; percent <= 100; percent++) {\n    float angle = angleOf(percent);\n    uint16_t color = percent < 60 ? ILI9341_GREEN : percent < 80 ? ILI9341_YELLOW : ILI9341_RED;\n    int from = percent % 10 == 0 ? 88 : 98;  // a long line at every ten\n    screen.drawLine(X + from * cos(angle), Y - from * sin(angle), X + 112 * cos(angle), Y - 112 * sin(angle), color);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.fillScreen(ILI9341_BLACK);\n  screen.setTextSize(4);\n  screen.setTextColor(ILI9341_WHITE, ILI9341_BLACK);  // the second colour covers the old number\n  drawDial();\n}\n\nvoid loop() {\n  int percent = round(analogRead(KNOB_PIN) / 10.23);\n  if (percent == shown) return;\n  if (shown >= 0) drawNeedle(shown, ILI9341_BLACK);\n  drawNeedle(percent, ILI9341_WHITE);\n  screen.fillCircle(X, Y, 9, ILI9341_RED);\n  shown = percent;\n\n  char text[6];\n  snprintf(text, sizeof(text), \"%3d %%\", percent);\n  screen.setCursor(60, 210);\n  screen.print(text);\n  Serial.println(text);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İbre 0 ile 100 arasında yarım değil, çeyrek tur dönsün istersen neyi değiştirirsin?",
+    "en": "What do you change to make the needle swing a quarter of a turn from 0 to 100?"
+   },
+   "answer": {
+    "tr": "Yüzde başına 1,8 derece yerine 0,9 derece yazarsın: 100 x 0,9 = 90. 180 yerine 135 yazarsan kadran ortada kalır.",
+    "en": "Use 0.9 degrees for each percent in place of 1.8: 100 x 0.9 = 90. Write 135 in place of 180 to keep the dial in the middle."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 1.2,
+   "said": "  0 %",
+   "drawn": {
+    "screen": [
+     3.36,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "said": " 50 %",
+   "drawn": {
+    "screen": [
+     3.71,
+     3.75
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.3,
+   "said": " 90 %",
+   "drawn": {
+    "screen": [
+     3.75,
+     3.78
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 0.3,
+   "unsaid": "%",
+   "drawn": {
+    "screen": [
+     3.75,
+     3.78
+    ]
+   }
+  }
+ ]
+}

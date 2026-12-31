@@ -1,0 +1,368 @@
+{
+ "id": "water-tank-bar",
+ "order": 305,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Su deposu göstergesi",
+  "en": "How full is the tank?"
+ },
+ "summary": {
+  "tr": "Sensör suya yukarıdan bakar, LCD doluluğu yüzde bir adımlarla uzayan bir çubukla gösterir.",
+  "en": "A sensor looks down at the water, and an LCD shows the level as a bar that grows one percent at a time."
+ },
+ "project": {
+  "format": 1,
+  "name": "How full is the tank?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     86.93,
+     -0.48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd2004-i2c",
+    "at": [
+     92.43,
+     71.82
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     20.965,
+     79.34
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "eye",
+     "Trig"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "eye",
+     "Echo"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü deponun kapağına koy",
+    "en": "Put the sensor in the lid"
+   },
+   "text": {
+    "tr": "HC-SR04 suya yukarıdan bakar: su yükseldikçe mesafe kısalır. Trig A1'e, Echo A0'a gider. Uno'da tek 5 V pini var; breadboard'un artı hattı onu sensörle LCD arasında paylaştırır.",
+    "en": "The HC-SR04 looks down at the water: the higher the water, the shorter the distance. Trig goes to A1 and Echo to A0. The Uno has only one 5 V pin; the plus rail of the breadboard shares it between the sensor and the LCD."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LCD'yi bağla",
+    "en": "Connect the LCD"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e gider. Bu ekranda 4 satır, her satırda 20 karakter vardır.",
+    "en": "SDA goes to A4 and SCL to A5. This display has 4 lines of 20 characters each."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi deponu ölç",
+    "en": "Measure your own tank"
+   },
+   "text": {
+    "tr": "Dip sensörden 120 cm, dolu deponun yüzü 20 cm uzakta. Arada 100 cm su var, yani her santimetre yüzde birdir. Kendi deponun iki sayısını programa yaz.",
+    "en": "The floor is 120 cm from the sensor and the water of a full tank 20 cm. That leaves 100 cm of water, so each centimetre is one percent. Write the two numbers of your own tank into the program."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çubuğu inceden uzat",
+    "en": "Let the bar grow in fine steps"
+   },
+   "text": {
+    "tr": "Bir karakter 5 sütun genişliktedir. Program 1, 2, 3, 4 ve 5 sütunu dolu beş yeni karakter yapar; 20 karakter böylece 100 adım eder.",
+    "en": "A character is 5 columns wide. The program makes five new ones with 1, 2, 3, 4 and 5 full columns; so 20 characters give 100 steps."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Litreyi hesapla",
+    "en": "Work out the litres"
+   },
+   "text": {
+    "tr": "Deponun tabanı 1 m x 1 m. 1 cm su orada 10 litre eder, bu yüzden litre yüzdenin on katıdır.",
+    "en": "The floor of the tank is 1 m by 1 m. There 1 cm of water makes 10 litres, so the litres are ten times the percentage."
+   },
+   "pins": [
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 20, 4);\nconst int TRIG_PIN = A1;\nconst int ECHO_PIN = A0;\nconst float TO_FLOOR = 120;  // sensörden deponun dibine, cm\nconst float TO_BRIM = 20;    // sensörden dolu deponun yüzüne, cm\n\nfloat measureDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) / 58.3;  // ses 1 cm gidip gelirken 58,3 µs geçer\n}\n\nvoid makeBlocks() {\n  for (int wide = 1; wide <= 5; wide++) {\n    byte dots[8];\n    for (int row = 0; row < 8; row++) dots[row] = (B11111 << (5 - wide)) & B11111;  // soldan wide sütun dolu\n    lcd.createChar(wide, dots);\n  }\n}\n\nvoid drawBar(int percent) {\n  lcd.setCursor(0, 1);\n  for (int place = 0; place < 20; place++) {\n    int columns = constrain(percent - place * 5, 0, 5);\n    if (columns == 0) lcd.print(' ');\n    else lcd.write(byte(columns));\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  lcd.init();\n  lcd.backlight();\n  makeBlocks();\n  lcd.setCursor(0, 0);\n  lcd.print(\"SU DEPOSU\");\n}\n\nvoid loop() {\n  float distance = measureDistance();\n  if (distance > 0) {\n    int percent = constrain(round((TO_FLOOR - distance) * 100 / (TO_FLOOR - TO_BRIM)), 0, 100);\n    drawBar(percent);\n    char text[21];\n    snprintf(text, sizeof(text), \"%3d %%    %4d litre\", percent, percent * 10);\n    lcd.setCursor(0, 2);\n    lcd.print(text);\n    lcd.setCursor(0, 3);\n    lcd.print(percent < 10 ? \"Doldurma zamanı!\" : \"                \");\n    Serial.println(percent);\n  }\n  delay(500);\n}\n",
+  "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 20, 4);\nconst int TRIG_PIN = A1;\nconst int ECHO_PIN = A0;\nconst float TO_FLOOR = 120;  // from the sensor to the floor of the tank, cm\nconst float TO_BRIM = 20;    // from the sensor to the water of a full tank, cm\n\nfloat measureDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) / 58.3;  // sound takes 58.3 µs for 1 cm there and back\n}\n\nvoid makeBlocks() {\n  for (int wide = 1; wide <= 5; wide++) {\n    byte dots[8];\n    for (int row = 0; row < 8; row++) dots[row] = (B11111 << (5 - wide)) & B11111;  // the first columns are full\n    lcd.createChar(wide, dots);\n  }\n}\n\nvoid drawBar(int percent) {\n  lcd.setCursor(0, 1);\n  for (int place = 0; place < 20; place++) {\n    int columns = constrain(percent - place * 5, 0, 5);\n    if (columns == 0) lcd.print(' ');\n    else lcd.write(byte(columns));\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  lcd.init();\n  lcd.backlight();\n  makeBlocks();\n  lcd.setCursor(0, 0);\n  lcd.print(\"WATER TANK\");\n}\n\nvoid loop() {\n  float distance = measureDistance();\n  if (distance > 0) {\n    int percent = constrain(round((TO_FLOOR - distance) * 100 / (TO_FLOOR - TO_BRIM)), 0, 100);\n    drawBar(percent);\n    char text[21];\n    snprintf(text, sizeof(text), \"%3d %%    %4d litres\", percent, percent * 10);\n    lcd.setCursor(0, 2);\n    lcd.print(text);\n    lcd.setCursor(0, 3);\n    lcd.print(percent < 10 ? \"Time to fill it!\" : \"                \");\n    Serial.println(percent);\n  }\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Beş yeni karakter olmasa çubuk kaç adımda dolardı?",
+    "en": "In how many steps would the bar fill without the five new characters?"
+   },
+   "answer": {
+    "tr": "Yirmi: her adım bir karakter, yani yüzde 5 olurdu. Şimdi her karakter beş sütuna bölündüğü için 20 x 5 = 100 adım var.",
+    "en": "In twenty: each step would be a whole character, that is 5 percent. Now each character is split into five columns, which gives 20 x 5 = 100 steps."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 57
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "63",
+   "shows": {
+    "lcd": [
+     "WATER TANK",
+     "#############",
+     " 63 %     630 litres"
+    ]
+   },
+   "drawn": {
+    "lcd": [
+     19.1,
+     19.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 114
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "6",
+   "shows": {
+    "lcd": [
+     "##",
+     "  6 %",
+     "Time to fill it!"
+    ]
+   },
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 20
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "100",
+   "shows": {
+    "lcd": [
+     "####################",
+     "100 %    1000 litres"
+    ]
+   },
+   "changed": [
+    "lcd"
+   ]
+  }
+ ]
+}

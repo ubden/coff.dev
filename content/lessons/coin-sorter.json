@@ -1,0 +1,481 @@
+{
+ "id": "coin-sorter",
+ "order": 373,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Paraları ayıran kol",
+  "en": "An arm that sorts coins"
+ },
+ "summary": {
+  "tr": "Para ışığın önünden yuvarlanır; ışık ne kadar uzun kesilirse para o kadar büyüktür.",
+  "en": "A coin rolls past a light; the longer it blocks the light, the bigger it is."
+ },
+ "project": {
+  "format": 1,
+  "name": "An arm that sorts coins",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "arm",
+    "item": "towerpro/sg90",
+    "at": [
+     -8,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "joy-it/ky-010",
+    "at": [
+     36,
+     -42
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     84,
+     -88
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "arm",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "arm",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "arm",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "light",
+     "S"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "light",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "light",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eğik yol",
+    "en": "A sloping track"
+   },
+   "text": {
+    "tr": "Kartondan eğik bir oluk yap: para ışıklı kapıya varana kadar 2 cm alçalsın. Işın oluğun 1 cm üstünden geçmeli. Kolu ışıktan en az 10 cm sonraya koy ki dönmeye vakti olsun.",
+    "en": "Make a sloping track from cardboard: the coin comes down by 2 cm before it reaches the light gate. The beam should pass 1 cm above the track. Put the arm at least 10 cm behind the light, so that it has time to turn."
+   },
+   "pins": [
+    [
+     "light",
+     "S"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güç",
+    "en": "The power"
+   },
+   "text": {
+    "tr": "Işıklı kapı Nano'nun 5V'uyla çalışır. Servo ise dört AA pilden beslenir, çünkü kalkarken Nano'nun veremeyeceği kadar akım çeker. Eksiler birleşiktir ki servo sinyali doğru ölçsün.",
+    "en": "The light gate runs from the 5V of the Nano. The servo lives on four AA batteries, because when it starts it draws more than the Nano can give. The minus sides are joined so that the servo measures its signal correctly."
+   },
+   "pins": [
+    [
+     "light",
+     "+"
+    ],
+    [
+     "light",
+     "-"
+    ],
+    [
+     "arm",
+     "VCC"
+    ],
+    [
+     "arm",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "nano",
+     "5V"
+    ],
+    [
+     "nano",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süre çap demektir",
+    "en": "Time means size"
+   },
+   "text": {
+    "tr": "Büyük para da küçük para da 2 cm indikten sonra aynı hızla yuvarlanır: saniyede yaklaşık 51 cm. 18,5 mm'lik para ışığı 36, 23,85 mm'lik 46, 26,15 mm'lik 50 milisaniye keser. pulseIn bu süreyi ölçer.",
+    "en": "After 2 cm downhill a big coin rolls just as fast as a small one: about 51 cm a second. A coin of 18.5 mm blocks the light for 36 milliseconds, one of 23.85 mm for 46 and one of 26.15 mm for 50. pulseIn measures that time."
+   },
+   "pins": [
+    [
+     "light",
+     "S"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi oluğuna göre ayarla",
+    "en": "Set it for your own track"
+   },
+   "text": {
+    "tr": "Program ölçtüğü süreyi yazar. Her paradan birkaç kez yuvarla, süreleri not et ve LIMITS sayılarını tam aralarına koy.",
+    "en": "The program prints the time it measured. Roll each coin a few times, write the times down and put the numbers in LIMITS right between them."
+   },
+   "pins": [
+    [
+     "arm",
+     "Signal"
+    ],
+    [
+     "nano",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int LIGHT_PIN = 2;                 // ışık kesilince 1\nconst int KINDS = 3;\nconst float LIMITS[KINDS] = {41, 48, 60};  // milisaniye: en çok bu kadar\nconst int ANGLES[KINDS] = {45, 90, 135};\nconst char* NAMES[KINDS] = {\"küçük\", \"orta\", \"büyük\"};\n\nServo arm;\n\nvoid setup() {\n  pinMode(LIGHT_PIN, INPUT);\n  Serial.begin(9600);\n  arm.attach(9, 500, 2400);\n  arm.write(90);\n}\n\nvoid loop() {\n  float dark = pulseIn(LIGHT_PIN, HIGH) / 1000.0;  // mikrosaniyeden milisaniyeye\n  if (dark == 0) return;                           // bir saniyedir para yok\n\n  int kind = 0;\n  while (kind < KINDS && dark > LIMITS[kind]) kind++;\n\n  Serial.print(dark, 1);\n  Serial.print(\" ms: \");\n  if (kind == KINDS) {\n    Serial.println(\"para değil\");\n  } else {\n    Serial.println(NAMES[kind]);\n    arm.write(ANGLES[kind]);\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nconst int LIGHT_PIN = 2;                 // 1 while the light is blocked\nconst int KINDS = 3;\nconst float LIMITS[KINDS] = {41, 48, 60};  // milliseconds: at most this long\nconst int ANGLES[KINDS] = {45, 90, 135};\nconst char* NAMES[KINDS] = {\"small\", \"medium\", \"big\"};\n\nServo arm;\n\nvoid setup() {\n  pinMode(LIGHT_PIN, INPUT);\n  Serial.begin(9600);\n  arm.attach(9, 500, 2400);\n  arm.write(90);\n}\n\nvoid loop() {\n  float dark = pulseIn(LIGHT_PIN, HIGH) / 1000.0;  // from microseconds to milliseconds\n  if (dark == 0) return;                           // no coin for a second\n\n  int kind = 0;\n  while (kind < KINDS && dark > LIMITS[kind]) kind++;\n\n  Serial.print(dark, 1);\n  Serial.print(\" ms: \");\n  if (kind == KINDS) {\n    Serial.println(\"not a coin\");\n  } else {\n    Serial.println(NAMES[kind]);\n    arm.write(ANGLES[kind]);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Büyük para daha ağır. Neden daha hızlı yuvarlanmaz?",
+    "en": "A big coin is heavier. Why does it not roll faster?"
+   },
+   "answer": {
+    "tr": "Ağır parayı yer çekimi daha çok çeker, ama onu hızlandırmak da o kadar zordur. İkisi birbirini götürür; hızı yalnız ne kadar aşağı indiği belirler.",
+    "en": "The earth pulls harder on it, but it is also just as much harder to speed up. The two cancel out, and only the height it came down decides the speed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "degrees": {
+    "arm": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.036
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.35,
+   "said": "small",
+   "degrees": {
+    "arm": [
+     44,
+     46
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.35,
+   "said": "big",
+   "degrees": {
+    "arm": [
+     134,
+     136
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.046
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.35,
+   "said": "medium",
+   "degrees": {
+    "arm": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.036
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.35,
+   "said": "small"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.35,
+   "said": "not a coin",
+   "degrees": {
+    "arm": [
+     44,
+     46
+    ]
+   }
+  }
+ ]
+}

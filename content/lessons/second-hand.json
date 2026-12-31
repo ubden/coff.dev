@@ -1,0 +1,429 @@
+{
+ "id": "second-hand",
+ "order": 365,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Saniye ibresi",
+  "en": "The second hand of a clock"
+ },
+ "summary": {
+  "tr": "Motorun 2048 adımı 60'a bölünmez; program artan parçaları unutmaz ve ibre hiç kaymaz.",
+  "en": "The 2048 steps of the motor cannot be divided by 60; the program keeps the rest in mind and the hand never drifts."
+ },
+ "project": {
+  "format": 1,
+  "name": "The second hand of a clock",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drv",
+    "item": "generic/uln2003-stepper-driver",
+    "at": [
+     1,
+     -56
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/stepper-28byj-48",
+    "at": [
+     -14,
+     -146
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     62,
+     -92
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "drv",
+     "IN1"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "drv",
+     "IN2"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "drv",
+     "IN3"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "drv",
+     "IN4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "drv",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "drv",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "B"
+    ],
+    "to": [
+     "drv",
+     "B"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "C"
+    ],
+    "to": [
+     "drv",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "D"
+    ],
+    "to": [
+     "drv",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücüsü",
+    "en": "The motor and its driver"
+   },
+   "text": {
+    "tr": "Bu küçük motorun içinde dişliler vardır: bir tur 2048 adımdır. Sürücünün IN1-IN4 pinleri Nano'nun D11-D8 pinlerine gider.",
+    "en": "This small motor has gears inside: one turn is 2048 steps. IN1 to IN4 of the driver go to D11 to D8 of the Nano."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN4"
+    ],
+    [
+     "nano",
+     "D11"
+    ],
+    [
+     "nano",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi pili",
+    "en": "Its own batteries"
+   },
+   "text": {
+    "tr": "Motor adım atarken 240 mA'e yakın akım çeker, bir pinin verebileceğinin on katından çok. Dört AA pil sürücüyü besler; pilin eksisi Nano'nun GND'siyle birleşir ki sinyaller anlaşılsın.",
+    "en": "While it steps the motor draws about 240 mA, more than ten times what a pin may give. Four AA batteries feed the driver; their minus joins GND of the Nano so that the signals make sense."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "nano",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "34 adım yetmez",
+    "en": "34 steps are not enough"
+   },
+   "text": {
+    "tr": "2048 / 60 = 34,13. Her saniye 34 adım atsan bir dakikada 8 adım, bir saatte 480 adım geri kalırsın: ibre 84 derece kayar. Program bu yüzden ibrenin bulunması gereken yeri her saniye baştan hesaplar ve aradaki fark kadar adım atar.",
+    "en": "2048 / 60 = 34.13. With 34 steps every second you lose 8 steps a minute and 480 in an hour: the hand would be 84 degrees off. So every second the program works out afresh where the hand should be, and makes just the steps that are missing."
+   },
+   "pins": [
+    [
+     "nano",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arada dinlen",
+    "en": "Rest in between"
+   },
+   "text": {
+    "tr": "Adımlar saniyenin onda birinde biter. Program sonra dört pini 0 yapar; dişliler ibreyi tutar, pil boşuna harcanmaz.",
+    "en": "The steps take a tenth of a second. Then the program sets all four pins to 0; the gears hold the hand, and the batteries are not wasted."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "IN3"
+    ],
+    [
+     "drv",
+     "IN4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Stepper.h>\n\nconst int TURN = 2048;               // bir turda adım\nconst int COILS[] = {11, 9, 10, 8};  // IN1, IN3, IN2, IN4\n\nStepper hand(TURN, COILS[0], COILS[1], COILS[2], COILS[3]);\n\nunsigned long seconds = 0;\nlong walked = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  hand.setSpeed(10);                 // dakikada tur: saniyede 341 adım\n}\n\nvoid loop() {\n  if (millis() < (seconds + 1) * 1000) return;\n  seconds++;\n\n  long goal = (seconds * TURN + 30) / 60;  // +30: en yakın adıma yuvarla\n  hand.step(goal - walked);\n  walked = goal;\n\n  delay(20);                         // son adım bitsin, sonra bobinleri bırak\n  for (int pin : COILS) digitalWrite(pin, LOW);\n  Serial.println(seconds % 60);\n}\n",
+  "en": "#include <Stepper.h>\n\nconst int TURN = 2048;               // steps in one turn\nconst int COILS[] = {11, 9, 10, 8};  // IN1, IN3, IN2, IN4\n\nStepper hand(TURN, COILS[0], COILS[1], COILS[2], COILS[3]);\n\nunsigned long seconds = 0;\nlong walked = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  hand.setSpeed(10);                 // turns a minute: 341 steps a second\n}\n\nvoid loop() {\n  if (millis() < (seconds + 1) * 1000) return;\n  seconds++;\n\n  long goal = (seconds * TURN + 30) / 60;  // +30: round to the nearest step\n  hand.step(goal - walked);\n  walked = goal;\n\n  delay(20);                         // let the last step end, then let go of the coils\n  for (int pin : COILS) digitalWrite(pin, LOW);\n  Serial.println(seconds % 60);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İbre kaymıyor, saat yine de şaşar mı?",
+    "en": "The hand does not drift. Can the clock still be wrong?"
+   },
+   "answer": {
+    "tr": "Evet. Nano'nun kendi saati günde birkaç dakika şaşabilir; doğru saat için DS3231 gibi bir modül ekle. Bazı 28BYJ-48'lerin dişlisi de 64 yerine 63,68'e 1'dir. İbre her dakika 2 dereceye yakın ileri kayıyorsa TURN yerine 2038 yaz.",
+    "en": "Yes. The clock inside the Nano can be off by some minutes a day; for the right time add a module such as a DS3231. And some 28BYJ-48 motors have a gear of 63.68 to 1 instead of 64 to 1. If the hand gains almost 2 degrees every minute, write 2038 for TURN."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.9,
+   "degrees": {
+    "motor": [
+     -0.4,
+     0.4
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.15,
+   "milliamps": {
+    "motor.+": [
+     150,
+     300
+    ]
+   }
+  },
+  {
+   "run": 2.35,
+   "said": [
+    "1",
+    "2",
+    "3"
+   ],
+   "degrees": {
+    "motor": [
+     17.6,
+     18.3
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 12,
+   "said": "15",
+   "degrees": {
+    "motor": [
+     89.8,
+     90.3
+    ]
+   }
+  }
+ ]
+}

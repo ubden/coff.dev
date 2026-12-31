@@ -1,0 +1,541 @@
+{
+ "id": "three-knob-colour",
+ "order": 302,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Üç düğmeyle renk",
+  "en": "A colour from three knobs"
+ },
+ "summary": {
+  "tr": "Kırmızı, yeşil ve mavi düğmelerini çevir; ekran karışımı ve renk kodunu gösterir.",
+  "en": "Turn the knobs for red, green and blue; the display shows the mix and its colour code."
+ },
+ "project": {
+  "format": 1,
+  "name": "A colour from three knobs",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     72.035,
+     3.525
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "red",
+    "item": "generic/potentiometer",
+    "at": [
+     5.73,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "green",
+    "item": "generic/potentiometer",
+    "at": [
+     20.97,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "blue",
+    "item": "generic/potentiometer",
+    "at": [
+     36.21,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "screen",
+    "item": "adafruit/ssd1351-oled-15",
+    "at": [
+     66.96,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "h4"
+    ],
+    "to": [
+     "bb",
+     "j35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "h10"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "h16"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R+16"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R-15"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "screen",
+     "MOSI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "f43"
+    ],
+    "to": [
+     "bb",
+     "e43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "screen",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "screen",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "screen",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "screen",
+     "TFT_CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "screen",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç düğme, üç renk",
+    "en": "Three knobs, three colours"
+   },
+   "text": {
+    "tr": "Üç potansiyometrenin orta bacakları A0, A1 ve A2'ye gider; kenar bacaklar 5 V ile GND arasındadır.",
+    "en": "The middle legs of the three potentiometers go to A0, A1 and A2; the outer legs sit between 5 V and GND."
+   },
+   "pins": [
+    [
+     "red",
+     "2"
+    ],
+    [
+     "green",
+     "2"
+    ],
+    [
+     "blue",
+     "2"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ],
+    [
+     "nano",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "MOSI D11'e, TFT_CS D10'a, RST D9'a, DC D8'e gider. SCK D13'e gider; D13 üst sırada olduğu için kablosu kartın yanından dolaşır. Bu bir OLED: her nokta kendi ışığını verir, siyah noktalar hiç yanmaz.",
+    "en": "MOSI goes to D11, TFT_CS to D10, RST to D9 and DC to D8. SCK goes to D13; that pin is in the upper row, so its wire runs around the board. This is an OLED: each dot makes its own light, and black dots stay off."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "TFT_CS"
+    ],
+    [
+     "screen",
+     "RST"
+    ],
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renk kodunu oku",
+    "en": "Read the colour code"
+   },
+   "text": {
+    "tr": "#FF7F00 üç sayıdır: kırmızı FF, yeşil 7F, mavi 00. Her biri iki haneyle 0'dan (00) 255'e (FF) kadar gider. İnternet sayfaları da renkleri böyle yazar.",
+    "en": "#FF7F00 is three numbers: red FF, green 7F, blue 00. Two digits each are enough for 0 (00) to 255 (FF). Web pages write their colours the same way."
+   },
+   "pins": [
+    [
+     "screen",
+     "MOSI"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "24 bitten 16 bite",
+    "en": "From 24 bits to 16"
+   },
+   "text": {
+    "tr": "Ekran bir noktayı 16 bitle alır: 5 kırmızı, 6 yeşil, 5 mavi. color565 her rengin en küçük basamaklarını atar; göz bunu zor fark eder, gönderilecek veri ise üçte bir azalır. Seri ekranda ok işaretinden sonra bu sayı yazar.",
+    "en": "The display takes 16 bits for each dot: 5 for red, 6 for green, 5 for blue. color565 drops the smallest digits of each colour; the eye hardly notices, and there is a third less to send. The serial window shows this number after the arrow."
+   },
+   "pins": [
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "nano",
+     "D11"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1351.h>\n\nAdafruit_SSD1351 screen(128, 128, &SPI, 10, 8, 9);  // CS, DC, RST\nuint32_t shown = 0xFFFFFFFF;\n\nvoid drawBar(int y, int level, uint16_t color) {\n  screen.fillRect(0, y, level / 2, 8, color);                    // 256 kademe, 128 nokta\n  screen.fillRect(level / 2, y, 128 - level / 2, 8, 0x2104);     // koyu gri\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.fillScreen(0);\n  screen.setTextSize(2);\n  screen.setTextColor(0xFFFF, 0);\n}\n\nvoid loop() {\n  int red = analogRead(A0) / 4;    // 0-1023 yerine 0-255\n  int green = analogRead(A1) / 4;\n  int blue = analogRead(A2) / 4;\n  uint32_t code = ((uint32_t)red << 16) | ((uint32_t)green << 8) | blue;\n  if (code == shown) return;\n  shown = code;\n\n  uint16_t color = screen.color565(red, green, blue);\n  screen.fillRoundRect(4, 4, 120, 62, 8, color);\n  drawBar(98, red, 0xF800);\n  drawBar(108, green, 0x07E0);\n  drawBar(118, blue, 0x001F);\n\n  char text[8];\n  snprintf(text, sizeof(text), \"#%06lX\", code);\n  screen.setCursor(22, 74);\n  screen.print(text);\n  Serial.print(text);\n  Serial.print(\" -> \");\n  Serial.println(color, HEX);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1351.h>\n\nAdafruit_SSD1351 screen(128, 128, &SPI, 10, 8, 9);  // CS, DC, RST\nuint32_t shown = 0xFFFFFFFF;\n\nvoid drawBar(int y, int level, uint16_t color) {\n  screen.fillRect(0, y, level / 2, 8, color);                    // 256 steps, 128 dots\n  screen.fillRect(level / 2, y, 128 - level / 2, 8, 0x2104);     // dark grey\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.fillScreen(0);\n  screen.setTextSize(2);\n  screen.setTextColor(0xFFFF, 0);\n}\n\nvoid loop() {\n  int red = analogRead(A0) / 4;    // 0 to 255 in place of 0 to 1023\n  int green = analogRead(A1) / 4;\n  int blue = analogRead(A2) / 4;\n  uint32_t code = ((uint32_t)red << 16) | ((uint32_t)green << 8) | blue;\n  if (code == shown) return;\n  shown = code;\n\n  uint16_t color = screen.color565(red, green, blue);\n  screen.fillRoundRect(4, 4, 120, 62, 8, color);\n  drawBar(98, red, 0xF800);\n  drawBar(108, green, 0x07E0);\n  drawBar(118, blue, 0x001F);\n\n  char text[8];\n  snprintf(text, sizeof(text), \"#%06lX\", code);\n  screen.setCursor(22, 74);\n  screen.print(text);\n  Serial.print(text);\n  Serial.print(\" -> \");\n  Serial.println(color, HEX);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç düğme de sonuna kadar açıkken ne görürsün? Üçü de yarıdayken?",
+    "en": "What do you see with all three knobs turned right up? And with all three halfway?"
+   },
+   "answer": {
+    "tr": "Hepsi açıkken beyaz, yarıdayken gri. Üç renk eşitse karışım hep beyaz ile siyah arasında bir gridir.",
+    "en": "White at the top, grey halfway. When the three are equal, the mix is always a grey between black and white."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "red": {
+     "turned": 1
+    },
+    "green": {
+     "turned": 0.5
+    },
+    "blue": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "said": [
+    "#FF7F00",
+    "FBE0"
+   ],
+   "drawn": {
+    "screen": [
+     54.8,
+     55.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "green": {
+     "turned": 0
+    },
+    "red": {
+     "turned": 0
+    },
+    "blue": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "#0000FF",
+    "1F"
+   ],
+   "drawn": {
+    "screen": [
+     48.6,
+     49
+    ]
+   }
+  },
+  {
+   "hold": {
+    "green": {
+     "turned": 1
+    },
+    "red": {
+     "turned": 0
+    },
+    "blue": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "#00FF00",
+    "7E0"
+   ],
+   "drawn": {
+    "screen": [
+     48.6,
+     49
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "unsaid": "#"
+  }
+ ]
+}

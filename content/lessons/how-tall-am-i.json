@@ -1,0 +1,618 @@
+{
+ "id": "how-tall-am-i",
+ "order": 415,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Boyum kaç?",
+  "en": "How tall am I?"
+ },
+ "summary": {
+  "tr": "Kapının üstünden lazerle bakar: altına gir, boyun santim olarak ekrana gelsin.",
+  "en": "A laser looks down from the door frame: step under it and the display shows your height in centimetres."
+ },
+ "project": {
+  "format": 1,
+  "name": "How tall am I?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/vl53l1x-breakout",
+    "at": [
+     132.54,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "floor",
+    "item": "generic/push-button-6mm",
+    "at": [
+     158.61,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     85,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığın yolunu ölçen sensör",
+    "en": "A stopwatch for light"
+   },
+   "text": {
+    "tr": "VL53L1X gözü yakmayan, görünmez bir lazer ışığı yollar ve geri dönüşünü bekler. Işık 1 metreyi saniyenin 300 milyonda birinde alır; çip bu süreyi ölçer. 4 metreye kadar görür.",
+    "en": "The VL53L1X sends invisible laser light that is safe for eyes and waits for it to come back. Light covers a metre in a 300 millionth of a second, and the chip measures this time. It sees up to 4 metres."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce zemini öğret",
+    "en": "Teach it the floor first"
+   },
+   "text": {
+    "tr": "Sensörü kapı kasasının üstüne, yere bakacak biçimde tak ve altı boşken düğmeye bas. Program zemine olan mesafeyi saklar.",
+    "en": "Fix the sensor to the top of the door frame, looking down, and press the button while nobody is under it. The program keeps the distance to the floor."
+   },
+   "pins": [
+    [
+     "floor",
+     "1"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boy = zemin - baş",
+    "en": "Height = floor - head"
+   },
+   "text": {
+    "tr": "Altına girince mesafe kısalır. Zemin 210 cm, başının üstü 68 cm ise boyun 142 cm'dir.",
+    "en": "When you step under it, the distance gets shorter. With the floor at 210 cm and the top of your head at 68 cm you are 142 cm tall."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortadaki değer",
+    "en": "The one in the middle"
+   },
+   "text": {
+    "tr": "Saçın bazen ışığı yanlış yansıtır. Program 9 ölçüm alır, sıralar ve ortadakini seçer: tek bir saçma ölçüm sonucu bozamaz. Ortalama alsaydı bozardı.",
+    "en": "Hair sometimes sends the light back wrongly. The program takes 9 readings, sorts them and picks the one in the middle: a single silly reading cannot spoil the result. It would spoil a mean."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n#include <VL53L1X.h>\n#include <Wire.h>\n\nconst int BUTTON = 2;\nconst int TIMES = 9;\n\nVL53L1X sensor;\nTM1637Display display(A2, A3); // CLK, DIO\nint ground = 0;                // mm, zemine mesafe\n\nint distance() {\n  int list[TIMES];\n  for (int i = 0; i < TIMES; i++) {\n    int now = sensor.read();\n    int at = i;\n    while (at > 0 && list[at - 1] > now) {   // büyükleri sağa it, yerine koy\n      list[at] = list[at - 1];\n      at--;\n    }\n    list[at] = now;\n  }\n  return list[TIMES / 2];\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  Wire.begin();\n  if (!sensor.init()) Serial.println(\"Sensör yok\");\n  sensor.startContinuous(50);\n  ground = distance();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    ground = distance();\n    Serial.print(\"Zemin, cm: \");\n    Serial.println(round(ground / 10.0));\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  int height = round((ground - distance()) / 10.0);\n  if (height < 5) height = 0;            // altında kimse yok\n  display.showNumberDec(height);\n  Serial.print(\"Boy, cm: \");\n  Serial.println(height);\n}\n",
+  "en": "#include <TM1637Display.h>\n#include <VL53L1X.h>\n#include <Wire.h>\n\nconst int BUTTON = 2;\nconst int TIMES = 9;\n\nVL53L1X sensor;\nTM1637Display display(A2, A3); // CLK, DIO\nint ground = 0;                // mm down to the floor\n\nint distance() {\n  int list[TIMES];\n  for (int i = 0; i < TIMES; i++) {\n    int now = sensor.read();\n    int at = i;\n    while (at > 0 && list[at - 1] > now) {   // push the larger ones right and slip it in\n      list[at] = list[at - 1];\n      at--;\n    }\n    list[at] = now;\n  }\n  return list[TIMES / 2];\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  Wire.begin();\n  if (!sensor.init()) Serial.println(\"No sensor\");\n  sensor.startContinuous(50);\n  ground = distance();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    ground = distance();\n    Serial.print(\"Floor, cm: \");\n    Serial.println(round(ground / 10.0));\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  int height = round((ground - distance()) / 10.0);\n  if (height < 5) height = 0;            // nobody is under it\n  display.showNumberDec(height);\n  Serial.print(\"Height, cm: \");\n  Serial.println(height);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sensörü 5 cm aşağı kaydırırsan boyun değişir mi?",
+    "en": "Does your height change if you move the sensor down by 5 cm?"
+   },
+   "answer": {
+    "tr": "Zemini yeniden öğretirsen değişmez: iki mesafe de 5 cm kısalır, farkları aynı kalır.",
+    "en": "Not if you teach it the floor again: both distances get 5 cm shorter, and the difference stays the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 150
+     }
+    }
+   },
+   "run": 2,
+   "unsaid": "No sensor"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 210
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "floor": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": "Floor, cm: 210"
+  },
+  {
+   "hold": {
+    "floor": {}
+   },
+   "run": 1.5,
+   "said": "Height, cm: 0",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 2,
+   "said": "Height, cm: 142",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": false,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 68
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "run": 0.5,
+   "said": "Height, cm: 142",
+   "unsaid": [
+    "cm: 0",
+    "cm: 6",
+    "cm: 9",
+    "cm: 11"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 35
+     }
+    }
+   },
+   "run": 2,
+   "said": "Height, cm: 175",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": false,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 210
+     }
+    }
+   },
+   "run": 2,
+   "said": "Height, cm: 0"
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "id": "head-that-checks-sums",
+ "order": 370,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hesap bilen kafa",
+  "en": "A head that checks sums"
+ },
+ "summary": {
+  "tr": "Bir işlem yaz: doğruysa karton kafa öne eğilip evet der, yanlışsa iki yana dönüp hayır der.",
+  "en": "Type a sum: the cardboard head nods if it is right and shakes if it is wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "A head that checks sums",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "turn",
+    "item": "towerpro/sg90",
+    "at": [
+     28,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nod",
+    "item": "towerpro/sg90",
+    "at": [
+     66,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     122,
+     -84
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "nod",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "nod",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "nod",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "turn",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "turn",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "turn",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Boyun için iki servo",
+    "en": "Two servos for a neck"
+   },
+   "text": {
+    "tr": "Alttaki servo kafayı sağa sola çevirir (D10). Onun koluna ikinci servoyu yapıştır; o da kafayı öne arkaya eğer (D9). Kafayı kartondan kesip ikincinin koluna tak.",
+    "en": "The lower servo turns the head left and right (D10). Glue the second servo to its arm; that one tips the head forwards and back (D9). Cut a head from cardboard and fix it to the arm of the second."
+   },
+   "pins": [
+    [
+     "turn",
+     "Signal"
+    ],
+    [
+     "nod",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoların kendi pili",
+    "en": "Batteries for the servos"
+   },
+   "text": {
+    "tr": "Bir servo dönerken yarım ampere yakın, sıkışırsa daha çok akım çeker. Dört AA pil bunu verir, Uno'nun 5V pini veremez. Pilin eksisi Uno'nun GND'siyle birleşir ki servolar sinyali anlasın.",
+    "en": "A servo draws up to half an ampere while it turns, and more when it is stuck. Four AA batteries can give that, the 5V pin of the Uno cannot. Minus of the batteries joins GND of the Uno so that the servos understand the signal."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "turn",
+     "VCC"
+    ],
+    [
+     "turn",
+     "GND"
+    ],
+    [
+     "nod",
+     "VCC"
+    ],
+    [
+     "nod",
+     "GND"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İşlemi oku",
+    "en": "Read the sum"
+   },
+   "text": {
+    "tr": "parseInt yazıdan sıradaki sayıyı alır ve sayı olmayan ilk işarette durur. O işareti ayrıca okuruz: +, - ya da *. Sonraki parseInt eşittir işaretini kendisi atlar.",
+    "en": "parseInt takes the next number from the text and stops at the first sign that is not a digit. We read that sign ourselves: +, - or *. The next parseInt skips the equals sign on its own."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sor bakalım",
+    "en": "Ask it"
+   },
+   "text": {
+    "tr": "Seri ekrana 7*8=56 yaz ve gönder, sonra 12+5=18 dene; arada boşluk bırakma. swing işlevine hangi servoyu verirsen o sallanır; aynı birkaç satır hem evet hem hayır demeye yeter.",
+    "en": "Type 7*8=56 into the serial monitor and send it, then try 12+5=18; leave no spaces. swing moves whichever servo you hand to it, so the same few lines can say both yes and no."
+   },
+   "pins": [
+    [
+     "nod",
+     "Signal"
+    ],
+    [
+     "turn",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int MIDDLE = 90;\nconst int SWING = 30;          // iki yana kaç derece\n\nServo turn;                    // hayır der\nServo nod;                     // evet der\n\nvoid swing(Servo& neck) {\n  for (int i = 0; i < 3; i++) {\n    neck.write(MIDDLE - SWING);\n    delay(250);\n    neck.write(MIDDLE + SWING);\n    delay(250);\n  }\n  neck.write(MIDDLE);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  turn.attach(10, 500, 2400);\n  nod.attach(9, 500, 2400);\n  turn.write(MIDDLE);\n  nod.write(MIDDLE);\n  Serial.println(\"Bir işlem yaz: 7*8=56\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n\n  long a = Serial.parseInt();\n  char sign = Serial.read();\n  long b = Serial.parseInt();\n  long answer = Serial.parseInt();\n  delay(10);\n  while (Serial.read() >= 0) {}  // satırın sonunu at\n\n  long truth = a + b;\n  if (sign == '-') truth = a - b;\n  if (sign == '*') truth = a * b;\n\n  if (answer == truth) {\n    Serial.println(\"Doğru\");\n    swing(nod);\n  } else {\n    Serial.print(\"Yanlış, doğrusu \");\n    Serial.println(truth);\n    swing(turn);\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nconst int MIDDLE = 90;\nconst int SWING = 30;          // degrees to each side\n\nServo turn;                    // says no\nServo nod;                     // says yes\n\nvoid swing(Servo& neck) {\n  for (int i = 0; i < 3; i++) {\n    neck.write(MIDDLE - SWING);\n    delay(250);\n    neck.write(MIDDLE + SWING);\n    delay(250);\n  }\n  neck.write(MIDDLE);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  turn.attach(10, 500, 2400);\n  nod.attach(9, 500, 2400);\n  turn.write(MIDDLE);\n  nod.write(MIDDLE);\n  Serial.println(\"Type a sum: 7*8=56\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n\n  long a = Serial.parseInt();\n  char sign = Serial.read();\n  long b = Serial.parseInt();\n  long answer = Serial.parseInt();\n  delay(10);\n  while (Serial.read() >= 0) {}  // throw away the end of the line\n\n  long truth = a + b;\n  if (sign == '-') truth = a - b;\n  if (sign == '*') truth = a * b;\n\n  if (answer == truth) {\n    Serial.println(\"Right\");\n    swing(nod);\n  } else {\n    Serial.print(\"Wrong, it is \");\n    Serial.println(truth);\n    swing(turn);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kafaya bölmeyi de öğretmek istersen nelere dikkat etmelisin?",
+    "en": "What must you watch out for when you teach the head to divide?"
+   },
+   "answer": {
+    "tr": "long tam sayıdır: 7/2 işleminin sonucu 3 olur, 3,5 değil. Sıfıra bölmeyi de sormadan geçirme, sonucu yoktur.",
+    "en": "A long is a whole number: 7/2 gives 3 and not 3.5. And check for a division by zero first, because it has no answer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Type a sum",
+   "degrees": {
+    "turn": [
+     89,
+     91
+    ],
+    "nod": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "send": "7*8=56\n",
+   "run": 0.22,
+   "said": "Right",
+   "degrees": {
+    "nod": [
+     59,
+     61
+    ],
+    "turn": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "degrees": {
+    "nod": [
+     119,
+     121
+    ],
+    "turn": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "run": 1.3,
+   "degrees": {
+    "nod": [
+     89,
+     91
+    ],
+    "turn": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "send": "12+5=18\n",
+   "run": 0.22,
+   "said": "Wrong, it is 17",
+   "degrees": {
+    "turn": [
+     59,
+     61
+    ],
+    "nod": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "degrees": {
+    "turn": [
+     119,
+     121
+    ],
+    "nod": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "run": 1.3,
+   "degrees": {
+    "turn": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "send": "3-10=-7\n",
+   "run": 0.22,
+   "said": "Right",
+   "degrees": {
+    "nod": [
+     59,
+     61
+    ]
+   }
+  }
+ ]
+}

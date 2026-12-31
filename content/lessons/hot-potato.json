@@ -1,0 +1,623 @@
+{
+ "id": "hot-potato",
+ "order": 464,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıcak patates",
+  "en": "Hot potato"
+ },
+ "summary": {
+  "tr": "İki kart arasında uçan bir patates: düğmeye basıp ötekine at, elinde patlayan kaybeder.",
+  "en": "A potato flies between two boards: press to throw it to the other one, and whoever holds it when it goes off loses."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hot potato",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     3.09,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     29.97,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1a",
+    "item": "generic/resistor",
+    "at": [
+     42.67,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     51.8,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1b",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     68.87,
+     13.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "friend",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     3.09,
+     92.95
+    ],
+    "rot": 270,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D2;\nconst int BUZZER_PIN = D3;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // whoever hears it\n\nenum { NOBODY, MINE, YOURS, LOST };\nvolatile int potato = NOBODY;      // who holds the potato\nvolatile unsigned long goesOffAt;  // by the clock of this board\nbool wasPressed = false;\nunsigned long lastBeep = 0;\n\n// Time that is left: you have it. -1: I have it. 0: it went off here.\nvoid tell(long left) {\n  esp_now_send(everyone, (uint8_t*)&left, sizeof(left));\n}\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  long left;\n  memcpy(&left, message, sizeof(left));\n  if (left > 0) {\n    goesOffAt = millis() + left;\n    potato = MINE;\n  } else {\n    potato = left == 0 ? NOBODY : YOURS;\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  bool click = pressed && !wasPressed;\n  wasPressed = pressed;\n\n  if ((potato == NOBODY || potato == LOST) && click) {  // a new game\n    goesOffAt = millis() + random(6000, 12000);\n    potato = MINE;\n    tell(-1);\n  } else if (potato == MINE) {\n    long left = goesOffAt - millis();\n    if (left <= 0) {\n      potato = LOST;\n      tell(0);\n      tone(BUZZER_PIN, 110, 1500);\n    } else if (click) {\n      potato = YOURS;\n      tell(left);\n    } else if (millis() - lastBeep > left / 10) {  // faster and faster\n      tone(BUZZER_PIN, 1500, 30);\n      lastBeep = millis();\n    }\n  }\n  digitalWrite(LIGHT_PIN, potato == MINE || potato == LOST);  // the light of the loser stays on\n  delay(10);\n}\n"
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     29.97,
+     101.29
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2a",
+    "item": "generic/resistor",
+    "at": [
+     42.67,
+     118.12
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     51.8,
+     97.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2b",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     118.12
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer2",
+    "item": "generic/buzzer-passive",
+    "at": [
+     68.87,
+     92.26
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R-13"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb2",
+     "j2"
+    ],
+    "to": [
+     "bb2",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb2",
+     "R-13"
+    ],
+    "to": [
+     "bb2",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb2",
+     "a2"
+    ],
+    "to": [
+     "bb2",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb2",
+     "a13"
+    ],
+    "to": [
+     "bb2",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb2",
+     "b3"
+    ],
+    "to": [
+     "bb2",
+     "b16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb2",
+     "a21"
+    ],
+    "to": [
+     "bb2",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb2",
+     "b4"
+    ],
+    "to": [
+     "bb2",
+     "b23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb2",
+     "a30"
+    ],
+    "to": [
+     "bb2",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynısından iki tane",
+    "en": "Two of the same"
+   },
+   "text": {
+    "tr": "Her oyuncunun bir kartı, D1'de bir düğmesi, D2'de bir ışığı ve D3'te bir buzzer'ı var. İkisine de aynı program yüklenir.",
+    "en": "Each player has a board with a button on D1, a light on D2 and a buzzer on D3. The same program goes on both."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "button2",
+     "1"
+    ],
+    [
+     "lamp2",
+     "A"
+    ],
+    [
+     "buzzer2",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört durum",
+    "en": "Four states"
+   },
+   "text": {
+    "tr": "Patates ya kimsede değildir (NOBODY), ya bende (MINE), ya sende (YOURS), ya da bende patlamıştır (LOST). Kartlar bunu birbirine bildirir: patates ötekindeyken düğmen yenisini çıkarmaz.",
+    "en": "The potato is with nobody (NOBODY), with me (MINE), with you (YOURS), or it went off here (LOST). The boards tell each other: while your friend has the potato, your button does not make a second one."
+   },
+   "pins": [
+    [
+     "esp",
+     "D1"
+    ],
+    [
+     "friend",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat değil, kalan süre",
+    "en": "Not the time, but what is left"
+   },
+   "text": {
+    "tr": "Patatesle birlikte \"3200 ms kaldı\" gibi bir sayı uçar. \"Saat 45.000 olunca\" demek işe yaramaz: iki kart ayrı anda açılmıştır, millis() ikisinde başka sayı verir.",
+    "en": "With the potato flies a number such as \"3200 ms left\". Saying \"at 45,000\" would not work: the boards were switched on at different moments, so millis() is a different number on each."
+   },
+   "pins": [
+    [
+     "esp",
+     "D2"
+    ],
+    [
+     "friend",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Biri düğmesine basınca patates doğar ve 6 ile 12 saniye arasında bir süre alır. Bipler sıklaşırken at! Kalın sesi çıkaran kaybeder, ışığı da yanık kalır.",
+    "en": "When one of you presses, a potato appears that lasts between 6 and 12 seconds. The beeps come faster: throw it! Whoever gets the low note has lost, and that light stays on."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D2;\nconst int BUZZER_PIN = D3;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // duyan herkes\n\nenum { NOBODY, MINE, YOURS, LOST };\nvolatile int potato = NOBODY;      // patates kimde\nvolatile unsigned long goesOffAt;  // bu kartın saatiyle\nbool wasPressed = false;\nunsigned long lastBeep = 0;\n\n// Kalan süre: patates sende. -1: bende. 0: bende patladı.\nvoid tell(long left) {\n  esp_now_send(everyone, (uint8_t*)&left, sizeof(left));\n}\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  long left;\n  memcpy(&left, message, sizeof(left));\n  if (left > 0) {\n    goesOffAt = millis() + left;\n    potato = MINE;\n  } else {\n    potato = left == 0 ? NOBODY : YOURS;\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  bool click = pressed && !wasPressed;\n  wasPressed = pressed;\n\n  if ((potato == NOBODY || potato == LOST) && click) {  // yeni oyun\n    goesOffAt = millis() + random(6000, 12000);\n    potato = MINE;\n    tell(-1);\n  } else if (potato == MINE) {\n    long left = goesOffAt - millis();\n    if (left <= 0) {\n      potato = LOST;\n      tell(0);\n      tone(BUZZER_PIN, 110, 1500);\n    } else if (click) {\n      potato = YOURS;\n      tell(left);\n    } else if (millis() - lastBeep > left / 10) {  // az kaldıkça sıklaşır\n      tone(BUZZER_PIN, 1500, 30);\n      lastBeep = millis();\n    }\n  }\n  digitalWrite(LIGHT_PIN, potato == MINE || potato == LOST);  // kaybedenin ışığı yanık kalır\n  delay(10);\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D2;\nconst int BUZZER_PIN = D3;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // whoever hears it\n\nenum { NOBODY, MINE, YOURS, LOST };\nvolatile int potato = NOBODY;      // who holds the potato\nvolatile unsigned long goesOffAt;  // by the clock of this board\nbool wasPressed = false;\nunsigned long lastBeep = 0;\n\n// Time that is left: you have it. -1: I have it. 0: it went off here.\nvoid tell(long left) {\n  esp_now_send(everyone, (uint8_t*)&left, sizeof(left));\n}\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  long left;\n  memcpy(&left, message, sizeof(left));\n  if (left > 0) {\n    goesOffAt = millis() + left;\n    potato = MINE;\n  } else {\n    potato = left == 0 ? NOBODY : YOURS;\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  bool click = pressed && !wasPressed;\n  wasPressed = pressed;\n\n  if ((potato == NOBODY || potato == LOST) && click) {  // a new game\n    goesOffAt = millis() + random(6000, 12000);\n    potato = MINE;\n    tell(-1);\n  } else if (potato == MINE) {\n    long left = goesOffAt - millis();\n    if (left <= 0) {\n      potato = LOST;\n      tell(0);\n      tone(BUZZER_PIN, 110, 1500);\n    } else if (click) {\n      potato = YOURS;\n      tell(left);\n    } else if (millis() - lastBeep > left / 10) {  // faster and faster\n      tone(BUZZER_PIN, 1500, 30);\n      lastBeep = millis();\n    }\n  }\n  digitalWrite(LIGHT_PIN, potato == MINE || potato == LOST);  // the light of the loser stays on\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mesaj yolda kaybolursa ne olur?",
+    "en": "What happens if a message gets lost?"
+   },
+   "answer": {
+    "tr": "İki kart da patatesi ötekinde sanır, oyun donar; RESET'e basmak gerekir. Herkese değil arkadaşının adresine gönderirsen ESP-NOW mesajın varıp varmadığını bildirir ve yeniden gönderebilirsin.",
+    "en": "Both boards think the other one has the potato and the game is stuck until you press RESET. If you send to the address of your friend and not to everybody, ESP-NOW reports whether the message has arrived, and you can send it again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button2": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "lit": {
+    "lamp": false,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button2": {}
+   },
+   "run": 1,
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "run": 5.05,
+   "sounds": {
+    "buzzer": [
+     1450,
+     1550
+    ],
+    "buzzer2": false
+   },
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "run": 0.9,
+   "sounds": {
+    "buzzer": [
+     105,
+     115
+    ],
+    "buzzer2": false
+   },
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "run": 1.2,
+   "sounds": {
+    "buzzer": false,
+    "buzzer2": false
+   },
+   "lit": {
+    "lamp": true,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false,
+    "lamp2": true
+   }
+  }
+ ]
+}

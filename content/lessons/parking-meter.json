@@ -1,0 +1,300 @@
+{
+ "id": "parking-meter",
+ "order": 307,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Park sayacı",
+  "en": "A parking meter"
+ },
+ "summary": {
+  "tr": "Düğme bozuk para yerine geçer: her basış süre ekler, süre bitince ekran para ister.",
+  "en": "The button stands for a coin: each press adds time, and when it runs out the display asks for money."
+ },
+ "project": {
+  "format": 1,
+  "name": "A parking meter",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "adafruit/alphanumeric-backpack-054",
+    "at": [
+     34.065,
+     71.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "coin",
+    "item": "generic/push-button-6mm",
+    "at": [
+     125.59,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "meter",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "meter",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "meter",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "meter",
+     "VIO"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört harfi bağla",
+    "en": "Connect the four letters"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e, VIO 5 V'a gider. Arkadaki çip 56 çizgiyi kendi yakar, karta iki sinyal kablosu yeter. VHi boş kalır.",
+    "en": "SDA goes to A4, SCL to A5 and VIO to 5 V. The chip on the back lights the 56 strokes by itself, so two signal wires are enough. VHi stays open."
+   },
+   "pins": [
+    [
+     "meter",
+     "SDA"
+    ],
+    [
+     "meter",
+     "SCL"
+    ],
+    [
+     "meter",
+     "VIO"
+    ],
+    [
+     "meter",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Para yerine düğme",
+    "en": "A button for the coin"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Program basılı kalmasına değil, basıldığı ana bakar; böylece bir basış bir para sayılır.",
+    "en": "The button sits between D2 and GND. The program looks at the moment of the press and not at how long you hold it, so one press is one coin."
+   },
+   "pins": [
+    [
+     "coin",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harf yaz",
+    "en": "Write letters"
+   },
+   "text": {
+    "tr": "Bir hanede 14 çizgi var; yedi çizgili göstergelerin çizemediği K, M, X gibi harfler de olur. Süre bitince ekranda para istediği yazar.",
+    "en": "Each place has 14 strokes, enough for letters such as K, M and X that seven strokes cannot draw. When the time is up, the display asks for money."
+   },
+   "pins": [
+    [
+     "meter",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son beş saniye",
+    "en": "The last five seconds"
+   },
+   "text": {
+    "tr": "Son 5 saniyede yazı saniyede iki kez yanıp söner. blinkRate bunu bir kez söyler; yanıp sönmeyi göstergenin çipi yapar.",
+    "en": "In the last 5 seconds the display blinks twice a second. blinkRate says so once; the chip of the display does the blinking."
+   },
+   "pins": [
+    [
+     "meter",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AlphaNum4 meter;\nconst int COIN_PIN = 2;\nconst long COIN = 10000;  // bir para 10 saniye; gerçek sayaç için 600000 yaz\n\nlong left = 0;            // kalan süre, milisaniye\nunsigned long before = 0;\nbool wasDown = false;\nint shown = -1;\n\nvoid show(const char* text, bool dot) {\n  for (int place = 0; place < 4; place++) meter.writeDigitAscii(place, text[place], dot && place == 1);\n  meter.writeDisplay();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(COIN_PIN, INPUT_PULLUP);\n  meter.begin(0x70);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  left = max(0L, left - (long)(now - before));\n  before = now;\n\n  bool down = digitalRead(COIN_PIN) == LOW;\n  if (down && !wasDown) left += COIN;  // yalnız basıldığı an\n  wasDown = down;\n\n  int seconds = (left + 999) / 1000;\n  if (seconds != shown) {\n    shown = seconds;\n    char text[5] = \"PARA\";\n    if (seconds > 0) snprintf(text, sizeof(text), \"%2d%02d\", seconds / 60, seconds % 60);\n    show(text, seconds > 0);\n    meter.blinkRate(seconds > 0 && seconds <= 5 ? HT16K33_BLINK_2HZ : HT16K33_BLINK_OFF);\n    Serial.println(text);\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AlphaNum4 meter;\nconst int COIN_PIN = 2;\nconst long COIN = 10000;  // 10 seconds for a coin; write 600000 for a real meter\n\nlong left = 0;            // time that is left, milliseconds\nunsigned long before = 0;\nbool wasDown = false;\nint shown = -1;\n\nvoid show(const char* text, bool dot) {\n  for (int place = 0; place < 4; place++) meter.writeDigitAscii(place, text[place], dot && place == 1);\n  meter.writeDisplay();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(COIN_PIN, INPUT_PULLUP);\n  meter.begin(0x70);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  left = max(0L, left - (long)(now - before));\n  before = now;\n\n  bool down = digitalRead(COIN_PIN) == LOW;\n  if (down && !wasDown) left += COIN;  // only at the moment of the press\n  wasDown = down;\n\n  int seconds = (left + 999) / 1000;\n  if (seconds != shown) {\n    shown = seconds;\n    char text[5] = \"PAY \";\n    if (seconds > 0) snprintf(text, sizeof(text), \"%2d%02d\", seconds / 60, seconds % 60);\n    show(text, seconds > 0);\n    meter.blinkRate(seconds > 0 && seconds <= 5 ? HT16K33_BLINK_2HZ : HT16K33_BLINK_OFF);\n    Serial.println(text);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Süre bitmeden bir para daha atarsan ne olur?",
+    "en": "What happens if you put in another coin before the time is up?"
+   },
+   "answer": {
+    "tr": "Kalan süreye 10 saniye eklenir. Program süreyi baştan başlatmaz, left değişkenine ekler.",
+    "en": "Ten more seconds are added to the time that is left. The program does not start over, it adds to the variable left."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "PAY",
+   "lit": {
+    "meter.0a": true,
+    "meter.3a": false
+   }
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": " 010",
+   "lit": {
+    "meter.1dp": true,
+    "meter.0a": false
+   }
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 2
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": " 018"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 13
+  },
+  {
+   "run": 5,
+   "said": [
+    " 001",
+    "PAY"
+   ],
+   "lit": {
+    "meter.0a": true,
+    "meter.1dp": false
+   }
+  }
+ ]
+}

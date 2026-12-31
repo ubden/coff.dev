@@ -236,5 +236,59 @@
     "en": "Both see the same page. The board answers one after the other; four devices can join this network at the same time."
    }
   }
+ ],
+ "check": [
+  {
+   "hold": {
+    "bme": {
+     "sense": {
+      "celsius": 23.5,
+      "humidity": 48,
+      "hectopascal": 1008
+     }
+    }
+   },
+   "run": 0.3,
+   "unsaid": "No sensor"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Weather",
+    "password": "your-password"
+   },
+   "run": 0.1,
+   "page": [
+    "23.5 °C",
+    "Humidity 48 %",
+    "1008 hPa"
+   ]
+  },
+  {
+   "hold": {
+    "bme": {
+     "sense": {
+      "celsius": 5,
+      "humidity": 71,
+      "hectopascal": 1021
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Weather",
+    "password": "your-password"
+   },
+   "run": 0.1,
+   "page": [
+    "content='5'",
+    "5.0 °C",
+    "Humidity 71 %",
+    "1021 hPa"
+   ]
+  }
  ]
 }

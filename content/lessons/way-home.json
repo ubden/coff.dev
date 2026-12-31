@@ -1,0 +1,440 @@
+{
+ "id": "way-home",
+ "order": 423,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Eve dönüş",
+  "en": "The way home"
+ },
+ "summary": {
+  "tr": "Kapıdan çıkarken düğmeye bas; gezerken ev kaç metre ötede ve hangi yönde, hep yazar.",
+  "en": "Press the button as you leave; on your walk it always shows how far away home is and in which direction."
+ },
+ "project": {
+  "format": 1,
+  "name": "The way home",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/qt-py-esp32-s3",
+    "at": [
+     93.89,
+     14.48
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gps",
+    "item": "adafruit/ultimate-gps-breakout",
+    "at": [
+     121.11,
+     -1.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "home",
+    "item": "generic/push-button-6mm",
+    "at": [
+     153.53,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     102.35,
+     71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f10"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Uydulardan yerini bul",
+    "en": "Your place from satellites"
+   },
+   "text": {
+    "tr": "GPS modülü uydulardan gelen saat sinyallerini karşılaştırır ve yerini saniyede bir kez yazı olarak yollar. TX ucundan çıkan yazı kartın RX ucuna gider.",
+    "en": "The GPS module compares time signals from satellites and sends its position as text once a second. The text leaves at TX and goes to RX of the board."
+   },
+   "pins": [
+    [
+     "gps",
+     "VIN"
+    ],
+    [
+     "gps",
+     "GND"
+    ],
+    [
+     "gps",
+     "TX"
+    ],
+    [
+     "esp",
+     "RX"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açık havaya çık",
+    "en": "Go outside"
+   },
+   "text": {
+    "tr": "Kartı küçük bir powerbank ile yanına al, seramik kare gökyüzüne baksın. Modül ilk açılışta yerini yarım dakikadan önce bulamaz; bulunca ekranda \"Hazir\" yazar.",
+    "en": "Take the board along on a small power bank and let the ceramic square look at the sky. After switching on, the module needs at least half a minute to find its place; then the display says \"Ready\"."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Evi kaydet",
+    "en": "Save your home"
+   },
+   "text": {
+    "tr": "Düğmeye basınca enlem ve boylam saklanır. Sonra kütüphane iki nokta arasını yuvarlak dünyanın üstünden hesaplar.",
+    "en": "Press the button and latitude and longitude are kept. From then on the library works out the way between two points along the round earth."
+   },
+   "pins": [
+    [
+     "home",
+     "1"
+    ],
+    [
+     "esp",
+     "A3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı oku",
+    "en": "Read the display"
+   },
+   "text": {
+    "tr": "Büyük sayı evin kaç metre ötede olduğunu, alttaki söz oraya gitmek için hangi yöne yürüyeceğini söyler. GPS birkaç metre yanılır; evdeyken 3 ya da 5 m yazması olağandır.",
+    "en": "The large number says how many metres it is to your home, the word below which way to walk. GPS is a few metres off, so 3 or 5 m at home are normal."
+   },
+   "pins": [
+    [
+     "gps",
+     "TX"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SSD1306.h>\n#include <TinyGPSPlus.h>\n\nconst char* NAMES[] = {\"kuzey\", \"kuzeydogu\", \"dogu\", \"guneydogu\", \"guney\", \"guneybati\", \"bati\", \"kuzeybati\"};\nconst int BUTTON = A3;\n\nTinyGPSPlus gps;\nAdafruit_SSD1306 screen(128, 64, &Wire);\ndouble homeLat, homeLng;\nbool saved = false;\n\nvoid show(const String& top, const String& bottom) {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  screen.print(top);\n  screen.setTextSize(1);\n  screen.setCursor(0, 44);\n  screen.print(bottom);\n  screen.display();\n  Serial.println(top + \" \" + bottom);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial1.begin(9600, SERIAL_8N1, RX, TX);   // GPS'in hattı\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  show(\"Bekle\", \"uydular araniyor\");\n}\n\nvoid loop() {\n  while (Serial1.available()) gps.encode(Serial1.read());\n\n  if (digitalRead(BUTTON) == LOW && gps.location.isValid()) {\n    homeLat = gps.location.lat();\n    homeLng = gps.location.lng();\n    saved = true;\n  }\n  if (gps.location.isUpdated()) {\n    double lat = gps.location.lat();\n    double lng = gps.location.lng();\n    if (!saved) {\n      show(\"Hazir\", \"evdeyken dugmeye bas\");\n    } else {\n      double metres = TinyGPSPlus::distanceBetween(lat, lng, homeLat, homeLng);\n      double course = TinyGPSPlus::courseTo(lat, lng, homeLat, homeLng);\n      show(String(metres, 0) + \" m\", metres < 10 ? \"evdesin\" : NAMES[(int)round(course / 45) % 8]);\n    }\n  }\n  delay(10);\n}\n",
+  "en": "#include <Adafruit_SSD1306.h>\n#include <TinyGPSPlus.h>\n\nconst char* NAMES[] = {\"north\", \"north-east\", \"east\", \"south-east\", \"south\", \"south-west\", \"west\", \"north-west\"};\nconst int BUTTON = A3;\n\nTinyGPSPlus gps;\nAdafruit_SSD1306 screen(128, 64, &Wire);\ndouble homeLat, homeLng;\nbool saved = false;\n\nvoid show(const String& top, const String& bottom) {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  screen.print(top);\n  screen.setTextSize(1);\n  screen.setCursor(0, 44);\n  screen.print(bottom);\n  screen.display();\n  Serial.println(top + \" \" + bottom);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial1.begin(9600, SERIAL_8N1, RX, TX);   // the line of the GPS\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  show(\"Wait\", \"looking for satellites\");\n}\n\nvoid loop() {\n  while (Serial1.available()) gps.encode(Serial1.read());\n\n  if (digitalRead(BUTTON) == LOW && gps.location.isValid()) {\n    homeLat = gps.location.lat();\n    homeLng = gps.location.lng();\n    saved = true;\n  }\n  if (gps.location.isUpdated()) {\n    double lat = gps.location.lat();\n    double lng = gps.location.lng();\n    if (!saved) {\n      show(\"Ready\", \"press the button at home\");\n    } else {\n      double metres = TinyGPSPlus::distanceBetween(lat, lng, homeLat, homeLng);\n      double course = TinyGPSPlus::courseTo(lat, lng, homeLat, homeLng);\n      show(String(metres, 0) + \" m\", metres < 10 ? \"you are home\" : NAMES[(int)round(course / 45) % 8]);\n    }\n  }\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "GPS neden binanın içinde çalışmaz?",
+    "en": "Why does GPS not work indoors?"
+   },
+   "answer": {
+    "tr": "Uydular 20 000 km uzaktadır, sinyalleri çok zayıf gelir. Beton ve çatı bu kadarını bile keser.",
+    "en": "The satellites are 20,000 km away and their signals arrive very weak. Concrete and roofs swallow even that little."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 0
+     }
+    }
+   },
+   "run": 2,
+   "said": "looking for satellites",
+   "unsaid": "Ready"
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9251,
+      "longitude": 32.8369
+     }
+    }
+   },
+   "run": 12,
+   "said": "Ready press the button at home",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "home": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "home": {}
+   },
+   "run": 2.2,
+   "said": "0 m you are home",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9341,
+      "longitude": 32.8369
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "1001 m south",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9251,
+      "longitude": 32.8469
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "853 m west",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

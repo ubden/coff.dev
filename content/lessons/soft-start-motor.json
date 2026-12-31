@@ -1,0 +1,475 @@
+{
+ "id": "soft-start-motor",
+ "order": 352,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yumuşak kalkan motor",
+  "en": "A motor that starts softly"
+ },
+ "summary": {
+  "tr": "Büyük motor iki saniyede hızlanır, iki saniyede yavaşlar; besleme zorlanmaz.",
+  "en": "A big motor takes two seconds to speed up and two to slow down, and its supply does not suffer."
+ },
+ "project": {
+  "format": 1,
+  "name": "A motor that starts softly",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/bts7960-module",
+    "at": [
+     30,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "tsl-motor/rs-775-1280",
+    "at": [
+     96,
+     -192
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "korad/ka3005d",
+    "at": [
+     -104,
+     -256
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 12,
+     "milliamps": 5000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "B+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "drv",
+     "B-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "drv",
+     "M+"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "drv",
+     "M-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "drv",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "drv",
+     "R_EN"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "drv",
+     "L_EN"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "drv",
+     "LPWM"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "drv",
+     "RPWM"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motorun kendi beslemesi",
+    "en": "A supply of its own"
+   },
+   "text": {
+    "tr": "Bu motor boşta yarım amper, kalkarken bir an 10 A'den çok ister; karta bağlanmaz. 12 V ve 5 A'e ayarlı güç kaynağı kalın kablolarla sürücünün B+ ve B- vidalarına gider. Motoru çalıştırmadan önce masaya sıkıca vidala, kalkarken yerinden sıçrar.",
+    "en": "This motor takes half an ampere when it runs free and wants more than 10 A for a moment when it starts. It is never joined to a board. A bench supply set to 12 V and 5 A goes to the screws B+ and B- of the driver with thick wires. Screw the motor down firmly before it runs, or it jumps when it starts."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "B+"
+    ],
+    [
+     "drv",
+     "B-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sürücünün küçük tarafı",
+    "en": "The small side of the driver"
+   },
+   "text": {
+    "tr": "VCC, R_EN ve L_EN 5 V'a, GND eksiye bağlanır; sürücünün iki tarafı böylece aynı GND'yi paylaşır. Motor hep aynı yöne döneceği için LPWM de eksiye gider.",
+    "en": "VCC, R_EN and L_EN go to 5 V and GND to minus, so both sides of the driver share the same GND. The motor only ever turns one way, so LPWM goes to minus too."
+   },
+   "pins": [
+    [
+     "drv",
+     "VCC"
+    ],
+    [
+     "drv",
+     "R_EN"
+    ],
+    [
+     "drv",
+     "L_EN"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "drv",
+     "LPWM"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızı veren pin",
+    "en": "The pin for the speed"
+   },
+   "text": {
+    "tr": "RPWM, D5'e gider. analogWrite'a verdiğin 0 ile 255 arası sayı, motorun zamanın ne kadarında açık kalacağını söyler.",
+    "en": "RPWM goes to D5. With a number from 0 to 255 analogWrite says how much of the time the motor is on."
+   },
+   "pins": [
+    [
+     "drv",
+     "RPWM"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basamak basamak",
+    "en": "One step at a time"
+   },
+   "text": {
+    "tr": "Düğme yalnız hedefi değiştirir: 0 ya da 255. Döngü her 8 milisaniyede hedefe bir basamak yaklaşır, 255 basamak iki saniye sürer. Duran motor çok akım çeker; hızı yavaşça artırınca bu tepe küçülür, güç kaynağı kendini korumaya almaz.",
+    "en": "The button changes only the goal: 0 or 255. Every 8 milliseconds the loop goes one step towards it, and 255 steps take two seconds. A motor that stands still draws a lot; raising the speed slowly makes that peak small, and the supply does not have to protect itself."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int MOTOR_PIN = 5;\n\nint level = 0;      // şimdiki hız, 0-255\nint goal = 0;       // gitmek istediği hız\nbool wasDown = false;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(MOTOR_PIN, OUTPUT);\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON_PIN) == LOW;\n  if (down && !wasDown) goal = (goal == 0) ? 255 : 0;\n  wasDown = down;\n\n  if (level < goal) level++;\n  if (level > goal) level--;\n  analogWrite(MOTOR_PIN, level);\n  delay(8);         // 255 basamak iki saniye eder\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int MOTOR_PIN = 5;\n\nint level = 0;      // the speed now, 0-255\nint goal = 0;       // the speed it is on its way to\nbool wasDown = false;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(MOTOR_PIN, OUTPUT);\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON_PIN) == LOW;\n  if (down && !wasDown) goal = (goal == 0) ? 255 : 0;\n  wasDown = down;\n\n  if (level < goal) level++;\n  if (level > goal) level--;\n  analogWrite(MOTOR_PIN, level);\n  delay(8);         // 255 steps make two seconds\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hızlanırken düğmeye yeniden basarsan ne olur?",
+    "en": "What happens when you press again while it speeds up?"
+   },
+   "answer": {
+    "tr": "Hedef 0 olur ve motor bulunduğu hızdan yavaşlamaya başlar. level hiç sıçramadığı için sarsıntı olmaz.",
+    "en": "The goal becomes 0 and the motor slows down from the speed it has. level never jumps, so there is no jolt."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     3000,
+     3700
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "rpm": {
+    "motor": [
+     7700,
+     8050
+    ]
+   },
+   "volts": {
+    "motor.M1": [
+     11.7,
+     12.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     4200,
+     5000
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "motor.M1": [
+     -0.05,
+     0.1
+    ]
+   }
+  }
+ ]
+}

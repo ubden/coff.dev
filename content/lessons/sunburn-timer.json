@@ -1,0 +1,548 @@
+{
+ "id": "sunburn-timer",
+ "order": 401,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Güneş yanığı sayacı",
+  "en": "Sunburn timer"
+ },
+ "summary": {
+  "tr": "Tenine düşen morötesi ışığı toplar ve gölgeye kaçmana kaç dakika kaldığını gösterir.",
+  "en": "It adds up the ultraviolet light that falls on your skin and shows how many minutes are left before you belong in the shade."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sunburn timer",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "adafruit/feather-esp32-s3",
+    "at": [
+     0,
+     28
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     70,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/ltr390-breakout",
+    "at": [
+     84.06,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     91.9,
+     -36.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "adafruit/seven-segment-backpack-056",
+    "at": [
+     86.98,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f1"
+    ],
+    "to": [
+     "bb",
+     "e1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f2"
+    ],
+    "to": [
+     "bb",
+     "e2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "b10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "display",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b11"
+    ],
+    "to": [
+     "display",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L+12"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-13"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "esp",
+     "GPIO13"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "buzzer",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "buzzer",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Göremediğin ışık",
+    "en": "Light you cannot see"
+   },
+   "text": {
+    "tr": "LTR390, gözün göremediği morötesi ışığı ölçer. Cildi yakan budur; hava serin ya da bulutluyken de vardır. Sensör ile ekran aynı iki I2C kablosunu paylaşır.",
+    "en": "The LTR390 measures ultraviolet light, which your eyes cannot see. That is what burns the skin, even on a cool or cloudy day. The sensor and the display share the same two I2C wires."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "display",
+     "SCL"
+    ],
+    [
+     "display",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer",
+    "en": "The buzzer"
+   },
+   "text": {
+    "tr": "Buzzer modülünün üstünde bir transistor vardır; pin yalnız küçük bir işaret verir, akımı 3,3 V hattı taşır.",
+    "en": "The buzzer module has a transistor on board; the pin only gives a small signal and the 3.3 V line carries the current."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "buzzer",
+     "VCC"
+    ],
+    [
+     "buzzer",
+     "GND"
+    ],
+    [
+     "esp",
+     "GPIO13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doz: güç ile süre",
+    "en": "Dose: power and time"
+   },
+   "text": {
+    "tr": "UV indeksi 1, cildin her metrekaresine 0,025 watt düşüyor demektir. Program bunu süreyle çarpıp toplar. Açık tende kızarıklık metrekare başına yaklaşık 250 jul dolunca başlar.",
+    "en": "A UV index of 1 means that 0.025 watts fall on every square metre of skin. The program multiplies this by the time and adds it up. Fair skin starts to turn red at about 250 joules per square metre."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Masada dene",
+    "en": "Try it on the table"
+   },
+   "text": {
+    "tr": "SPEED 60 iken bir saniye bir dakika sayılır, böylece beklemeden denersin. Dışarıda 1 yap. Bu bir deneydir: süre herkeste başkadır, gölgeyi ve güneş kremini onun sözüyle bırakma.",
+    "en": "With SPEED 60 one second counts as a minute, so you can try it without waiting. Set it to 1 outdoors. This is an experiment: every skin is different, so do not give up shade or sun cream because of it."
+   },
+   "pins": [
+    [
+     "display",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LTR390.h>\n#include <Adafruit_LEDBackpack.h>\n\nconst int BUZZER_PIN = 13;\nconst float LIMIT = 250;           // açık ten bu dozda kızarır, J/m2\nconst float WATTS_PER_STEP = 0.025;  // UV indeksinin her basamağı, W/m2\nconst int SPEED = 60;              // 1 saniye 1 dakika sayılır; dışarıda 1 yaz\n\nAdafruit_LTR390 sensor;\nAdafruit_7segment display;\nfloat dose = 0;\nunsigned long before = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n  display.begin(0x70);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  sensor.setMode(LTR390_MODE_UVS);\n  sensor.setGain(LTR390_GAIN_18);\n  sensor.setResolution(LTR390_RESOLUTION_20BIT);\n  before = millis();\n}\n\nvoid loop() {\n  if (!sensor.newDataAvailable()) return;\n  float uvIndex = sensor.readUVS() / 2300.0;  // bu ayarda 1 basamak 2300 sayı eder\n  float power = uvIndex * WATTS_PER_STEP;\n  unsigned long now = millis();\n  dose += power * (now - before) / 1000.0 * SPEED;\n  before = now;\n\n  Serial.print(\"UV \");\n  Serial.print(uvIndex, 1);\n  display.clear();\n  if (dose >= LIMIT) {\n    display.print(0);\n    Serial.println(\"  Gölgeye!\");\n  } else if (uvIndex < 0.5) {\n    Serial.println(\"  yakmaz\");     // ekran boş kalır\n  } else {\n    int minutes = (LIMIT - dose) / power / 60;\n    display.print(minutes);\n    Serial.print(\"  kalan dakika: \");\n    Serial.println(minutes);\n  }\n  display.writeDisplay();\n  digitalWrite(BUZZER_PIN, dose >= LIMIT);\n}\n",
+  "en": "#include <Adafruit_LTR390.h>\n#include <Adafruit_LEDBackpack.h>\n\nconst int BUZZER_PIN = 13;\nconst float LIMIT = 250;           // fair skin turns red at this dose, J/m2\nconst float WATTS_PER_STEP = 0.025;  // each step of the UV index, W/m2\nconst int SPEED = 60;              // 1 second counts as 1 minute; write 1 outdoors\n\nAdafruit_LTR390 sensor;\nAdafruit_7segment display;\nfloat dose = 0;\nunsigned long before = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n  display.begin(0x70);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  sensor.setMode(LTR390_MODE_UVS);\n  sensor.setGain(LTR390_GAIN_18);\n  sensor.setResolution(LTR390_RESOLUTION_20BIT);\n  before = millis();\n}\n\nvoid loop() {\n  if (!sensor.newDataAvailable()) return;\n  float uvIndex = sensor.readUVS() / 2300.0;  // with these settings one step is 2300 counts\n  float power = uvIndex * WATTS_PER_STEP;\n  unsigned long now = millis();\n  dose += power * (now - before) / 1000.0 * SPEED;\n  before = now;\n\n  Serial.print(\"UV \");\n  Serial.print(uvIndex, 1);\n  display.clear();\n  if (dose >= LIMIT) {\n    display.print(0);\n    Serial.println(\"  Into the shade!\");\n  } else if (uvIndex < 0.5) {\n    Serial.println(\"  no danger\");     // the display stays dark\n  } else {\n    int minutes = (LIMIT - dose) / power / 60;\n    display.print(minutes);\n    Serial.print(\"  minutes left: \");\n    Serial.println(minutes);\n  }\n  display.writeDisplay();\n  digitalWrite(BUZZER_PIN, dose >= LIMIT);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gölgede dakika sayısı yeniden baştan başlar mı?",
+    "en": "Does the count start again after a rest in the shade?"
+   },
+   "answer": {
+    "tr": "Hayır. Cilt aldığı dozu gün boyu unutmaz, bu yüzden program da toplamı silmez. Yeni güne RESET ile başlarsın.",
+    "en": "No. The skin does not forget its dose during the day, so the program keeps the sum. Press RESET for a new day."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "uv": 8
+     }
+    }
+   },
+   "run": 1,
+   "said": [
+    "UV 8.0",
+    "minutes left: 20"
+   ],
+   "unsaid": "No sensor"
+  },
+  {
+   "run": 4,
+   "said": [
+    "minutes left: 18",
+    "minutes left: 16"
+   ],
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "uv": 0
+     }
+    }
+   },
+   "run": 4,
+   "said": "no danger",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": false,
+    "display.3c": false,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "uv": 11
+     }
+    }
+   },
+   "run": 5,
+   "said": [
+    "UV 11.0",
+    "minutes left: 11",
+    "minutes left: 7"
+   ],
+   "unsaid": "Into the shade",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 6,
+   "said": [
+    "minutes left: 1",
+    "minutes left: 0"
+   ],
+   "unsaid": "Into the shade",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 2.5,
+   "said": "Into the shade!",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   },
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  }
+ ]
+}

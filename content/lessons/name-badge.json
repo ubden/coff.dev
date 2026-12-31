@@ -1,0 +1,297 @@
+{
+ "id": "name-badge",
+ "order": 312,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Adına göre yaka kartı",
+  "en": "A badge that fits your name"
+ },
+ "summary": {
+  "tr": "Adını yaz, kart sığan en büyük yazıyı kendisi seçsin; kabloyu çeksen de isim ekranda kalır.",
+  "en": "Type your name and the board picks the largest letters that fit; the name stays even when you pull the plug."
+ },
+ "project": {
+  "format": 1,
+  "name": "A badge that fits your name",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "paper",
+    "item": "waveshare/epaper-213b-module",
+    "at": [
+     50.33,
+     -29.025
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "paper",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "paper",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "paper",
+     "DIN"
+    ],
+    "to": [
+     "esp",
+     "D23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "paper",
+     "CLK"
+    ],
+    "to": [
+     "esp",
+     "D18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "paper",
+     "CS"
+    ],
+    "to": [
+     "esp",
+     "D5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "paper",
+     "DC"
+    ],
+    "to": [
+     "esp",
+     "TX2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "paper",
+     "RST"
+    ],
+    "to": [
+     "esp",
+     "RX2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "paper",
+     "BUSY"
+    ],
+    "to": [
+     "esp",
+     "D4"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "E-kâğıdı bağla",
+    "en": "Connect the e-paper"
+   },
+   "text": {
+    "tr": "DIN D23'e, CLK D18'e, CS D5'e, DC TX2'ye, RST RX2'ye gider. BUSY D4'e gider: ekran işini bitirene kadar karta \"bekle\" der.",
+    "en": "DIN goes to D23, CLK to D18, CS to D5, DC to TX2 and RST to RX2. BUSY goes to D4: with it the display tells the board to wait until it is done."
+   },
+   "pins": [
+    [
+     "paper",
+     "DIN"
+    ],
+    [
+     "paper",
+     "CLK"
+    ],
+    [
+     "paper",
+     "CS"
+    ],
+    [
+     "paper",
+     "DC"
+    ],
+    [
+     "paper",
+     "RST"
+    ],
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "3,3 volt ver",
+    "en": "Give it 3.3 volts"
+   },
+   "text": {
+    "tr": "Modül 5 V ile de çalışır, ama o zaman sinyallerin de 5 V olmasını bekler. ESP32'nin sinyali 3,3 V olduğu için VCC de 3,3 V'a gider.",
+    "en": "The module also runs on 5 V, but then it expects 5 V signals. The signals of an ESP32 are 3.3 V, so VCC goes to 3.3 V as well."
+   },
+   "pins": [
+    [
+     "paper",
+     "VCC"
+    ],
+    [
+     "paper",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yazıyı kutusuyla ölç",
+    "en": "Measure the box of the text"
+   },
+   "text": {
+    "tr": "getTextBounds yazıyı çizmeden kaç nokta yer tutacağını söyler. Program 24 puntodan başlar, 234 noktaya sığmazsa bir küçüğüne geçer.",
+    "en": "getTextBounds tells how many dots the text will take without drawing it. The program begins with 24 points and takes the next smaller letters if 234 dots are not enough."
+   },
+   "pins": [
+    [
+     "paper",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adını yaz ve bekle",
+    "en": "Type your name and wait"
+   },
+   "text": {
+    "tr": "Kırmızılı e-kâğıt 15 saniye kadar yanıp söner; siyah ve kırmızı tanecikler o sırada yerlerine yürür. Resim sonra hiç akım istemez. Bu yazı tipinde ı, ğ, ş yoktur; i, g, s yaz.",
+    "en": "E-paper with red flickers for some 15 seconds while the black and red grains walk to their places. After that the picture needs no current at all. These letters are plain English ones: no accents."
+   },
+   "pins": [
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <GxEPD2_3C.h>\n#include <Fonts/FreeSansBold9pt7b.h>\n#include <Fonts/FreeSansBold12pt7b.h>\n#include <Fonts/FreeSansBold18pt7b.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n\nGxEPD2_3C<GxEPD2_213_Z98c, GxEPD2_213_Z98c::HEIGHT> paper(GxEPD2_213_Z98c(5, 17, 16, 4));  // CS, DC, RST, BUSY\n\nconst GFXfont* FONTS[4] = {&FreeSansBold24pt7b, &FreeSansBold18pt7b, &FreeSansBold12pt7b, &FreeSansBold9pt7b};\nconst int SIZES[4] = {24, 18, 12, 9};\n\nvoid drawBadge(const String& name) {\n  int16_t x, y;\n  uint16_t wide, tall;\n  int pick = 0;\n  for (; pick < 4; pick++) {       // büyükten küçüğe dene\n    paper.setFont(FONTS[pick]);\n    paper.getTextBounds(name, 0, 0, &x, &y, &wide, &tall);\n    if (wide <= 234) break;        // 250 noktanın iki yanında 8 nokta boşluk\n  }\n  if (pick == 4) {\n    Serial.println(\"Bu isim sığmıyor\");\n    return;\n  }\n  Serial.printf(\"%d punto, %d nokta geniş\\n\", SIZES[pick], wide);\n\n  paper.fillScreen(GxEPD_WHITE);\n  paper.fillRect(0, 0, 250, 40, GxEPD_RED);\n  paper.setTextColor(GxEPD_BLACK);\n  paper.setCursor((250 - wide) / 2 - x, 81 - tall / 2 - y);  // kutusu ortaya gelsin\n  paper.print(name);\n  paper.setFont(&FreeSansBold12pt7b);\n  paper.setTextColor(GxEPD_WHITE);\n  paper.setCursor(12, 28);\n  paper.print(\"MERHABA, BEN\");\n  paper.display();\n  paper.hibernate();               // ekran uykuda, resim durur\n  Serial.println(\"Hazır, kabloyu çekebilirsin\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  paper.init();\n  paper.setRotation(3);\n  Serial.println(\"Adını yaz\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    String name = Serial.readStringUntil('\\n');\n    name.trim();\n    if (name.length() > 0) drawBadge(name);\n  }\n}\n",
+  "en": "#include <GxEPD2_3C.h>\n#include <Fonts/FreeSansBold9pt7b.h>\n#include <Fonts/FreeSansBold12pt7b.h>\n#include <Fonts/FreeSansBold18pt7b.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n\nGxEPD2_3C<GxEPD2_213_Z98c, GxEPD2_213_Z98c::HEIGHT> paper(GxEPD2_213_Z98c(5, 17, 16, 4));  // CS, DC, RST, BUSY\n\nconst GFXfont* FONTS[4] = {&FreeSansBold24pt7b, &FreeSansBold18pt7b, &FreeSansBold12pt7b, &FreeSansBold9pt7b};\nconst int SIZES[4] = {24, 18, 12, 9};\n\nvoid drawBadge(const String& name) {\n  int16_t x, y;\n  uint16_t wide, tall;\n  int pick = 0;\n  for (; pick < 4; pick++) {       // try from large to small\n    paper.setFont(FONTS[pick]);\n    paper.getTextBounds(name, 0, 0, &x, &y, &wide, &tall);\n    if (wide <= 234) break;        // 8 dots free on both sides of 250\n  }\n  if (pick == 4) {\n    Serial.println(\"This name does not fit\");\n    return;\n  }\n  Serial.printf(\"%d points, %d dots wide\\n\", SIZES[pick], wide);\n\n  paper.fillScreen(GxEPD_WHITE);\n  paper.fillRect(0, 0, 250, 40, GxEPD_RED);\n  paper.setTextColor(GxEPD_BLACK);\n  paper.setCursor((250 - wide) / 2 - x, 81 - tall / 2 - y);  // puts its box into the middle\n  paper.print(name);\n  paper.setFont(&FreeSansBold12pt7b);\n  paper.setTextColor(GxEPD_WHITE);\n  paper.setCursor(12, 28);\n  paper.print(\"HELLO, I AM\");\n  paper.display();\n  paper.hibernate();               // the display sleeps, the picture stays\n  Serial.println(\"Ready, you can pull the plug\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  paper.init();\n  paper.setRotation(3);\n  Serial.println(\"Type your name\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    String name = Serial.readStringUntil('\\n');\n    name.trim();\n    if (name.length() > 0) drawBadge(name);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "E-kâğıt saniyesi değişen bir saat için neden kötüdür?",
+    "en": "Why is e-paper a bad choice for a clock that shows the seconds?"
+   },
+   "answer": {
+    "tr": "Bu ekranın bir resmi 15 saniye sürer ve o sırada yanıp söner. Yaka kartı, etiket, takvim gibi az değişen şeyler için biçilmiş kaftandır.",
+    "en": "One picture takes this display 15 seconds, and it flickers all the while. It is made for things that seldom change: badges, price tags, calendars."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Type your name"
+  },
+  {
+   "send": "Bartholomew the Third of Ankara",
+   "run": 0.3,
+   "said": "does not fit",
+   "unsaid": "points"
+  },
+  {
+   "send": "Ada",
+   "run": 18,
+   "said": [
+    "24 points",
+    "Ready"
+   ],
+   "drawn": {
+    "paper": [
+     34,
+     35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.5,
+   "said": "Type your name",
+   "drawn": {
+    "paper": [
+     34,
+     35
+    ]
+   }
+  },
+  {
+   "send": "Christopher",
+   "run": 0.5,
+   "said": "18 points"
+  }
+ ]
+}

@@ -1,0 +1,637 @@
+{
+ "id": "screw-counter",
+ "order": 419,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Vida sayan tartı",
+  "en": "A scale that counts screws"
+ },
+ "summary": {
+  "tr": "On vida koy ve düğmeye bas; sonra kaba ne kadar dökersen dök, kaç tane olduğunu söyler.",
+  "en": "Put in ten screws and press the button; then pour in as many as you like, and it tells you how many there are."
+ },
+ "project": {
+  "format": 1,
+  "name": "A scale that counts screws",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "sparkfun/hx711-amplifier",
+    "at": [
+     66,
+     -44
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     -58,
+     -64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "learn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     109,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cell",
+     "E+"
+    ],
+    "to": [
+     "amp",
+     "RED"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "cell",
+     "E-"
+    ],
+    "to": [
+     "amp",
+     "BLK"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "cell",
+     "A-"
+    ],
+    "to": [
+     "amp",
+     "WHT"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cell",
+     "A+"
+    ],
+    "to": [
+     "amp",
+     "GRN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "amp",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "amp",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "amp",
+     "DAT"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "amp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+21"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "b22"
+    ],
+    "to": [
+     "uno",
+     "A2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört renk, dört uç",
+    "en": "Four colours, four pins"
+   },
+   "text": {
+    "tr": "Yük hücresinin üstündeki teller eğilince direnci değişir. Bu modülde uçların adı kablonun rengidir: kırmızıyı RED'e, siyahı BLK'ye, beyazı WHT'ye, yeşili GRN'ye tak.",
+    "en": "The load cell carries thin wires whose resistance changes as it bends. On this module the pins are named after the colours: red to RED, black to BLK, white to WHT, green to GRN."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ],
+    [
+     "cell",
+     "E-"
+    ],
+    [
+     "cell",
+     "A-"
+    ],
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "amp",
+     "RED"
+    ],
+    [
+     "amp",
+     "BLK"
+    ],
+    [
+     "amp",
+     "WHT"
+    ],
+    [
+     "amp",
+     "GRN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "HX711'i Uno'ya bağla",
+    "en": "Connect the HX711 to the Uno"
+   },
+   "text": {
+    "tr": "HX711 voltun milyonda birini bile ayırır. Sonucu DAT ucundan bit bit verir, CLK her biti sorar.",
+    "en": "The HX711 tells apart even a millionth of a volt. It gives its result bit by bit at DAT, and CLK asks for each one."
+   },
+   "pins": [
+    [
+     "amp",
+     "VDD"
+    ],
+    [
+     "amp",
+     "VCC"
+    ],
+    [
+     "amp",
+     "DAT"
+    ],
+    [
+     "amp",
+     "CLK"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden on tane?",
+    "en": "Why ten of them?"
+   },
+   "text": {
+    "tr": "Tek vidayı tartarken 0,3 gram yanılırsan 100 vidada 30 gram yanılırsın. On tanesini birlikte tartıp ona bölünce hata da ona bölünür.",
+    "en": "If you are 0.3 grams off with a single screw, you are 30 grams off with a hundred. Weigh ten together and divide by ten, and the error is divided by ten as well."
+   },
+   "pins": [
+    [
+     "learn",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kullan",
+    "en": "Use it"
+   },
+   "text": {
+    "tr": "Boş kapla aç, sıfırlansın. İçine 10 vida koy ve düğmeye bas; ekranda 10 yazar, şimdi gerisini dök. Gramı hiç bilmesi gerekmez, vida yerine madeni para da olur.",
+    "en": "Switch it on with the empty bowl. Put in 10 screws and press the button; the display says 10, and now you pour in the rest. It never needs to know the grams, and coins work just as well."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <HX711.h>\n#include <TM1637Display.h>\n\nconst int BUTTON = 2;\nconst int SAMPLE = 10;        // düğmeye basarken kapta kaç tane var\n\nHX711 scale;\nTM1637Display display(A2, A1);  // CLK, DIO\nfloat one = 0;                // bir vidanın ağırlığı, HX711'in sayısıyla\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  scale.begin(4, 5);          // DAT, CLK\n  scale.tare(5);              // boş kap sıfırdır\n  Serial.println(\"10 tane koy ve düğmeye bas\");\n}\n\nvoid loop() {\n  float weight = scale.get_value(3);\n  if (digitalRead(BUTTON) == LOW) {\n    one = scale.get_value(10) / SAMPLE;\n    Serial.println(\"Öğrendim\");\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (one > 0) {\n    int count = max(0, (int)round(weight / one));\n    display.showNumberDec(count);\n    Serial.print(\"Adet: \");\n    Serial.println(count);\n  }\n}\n",
+  "en": "#include <HX711.h>\n#include <TM1637Display.h>\n\nconst int BUTTON = 2;\nconst int SAMPLE = 10;        // how many are in the bowl when you press\n\nHX711 scale;\nTM1637Display display(A2, A1);  // CLK, DIO\nfloat one = 0;                // weight of one screw in counts of the HX711\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  scale.begin(4, 5);          // DAT, CLK\n  scale.tare(5);              // the empty bowl is zero\n  Serial.println(\"Put in 10 and press the button\");\n}\n\nvoid loop() {\n  float weight = scale.get_value(3);\n  if (digitalRead(BUTTON) == LOW) {\n    one = scale.get_value(10) / SAMPLE;\n    Serial.println(\"Learned\");\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (one > 0) {\n    int count = max(0, (int)round(weight / one));\n    display.showNumberDec(count);\n    Serial.print(\"Count: \");\n    Serial.println(count);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Vidaların her biri biraz farklıysa sayım yanılır mı?",
+    "en": "If the screws are not all alike, does the count go wrong?"
+   },
+   "answer": {
+    "tr": "Azda yanılmaz, çokta yanılabilir. Vidalar %1 oynuyorsa 100 tanede hata bir vidayı bulabilir; o zaman 50 taneyle öğret ve SAMPLE'a 50 yaz.",
+    "en": "Not with a few, but with many it can. If they differ by 1 %, a hundred may be off by one screw; then teach it with 50 and write 50 for SAMPLE."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {},
+    "amp": {
+     "sense": {
+      "grams": 120
+     }
+    }
+   },
+   "run": 2,
+   "said": "Put in 10",
+   "unsaid": "Count"
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 155
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "learn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2,
+   "said": "Learned"
+  },
+  {
+   "hold": {
+    "learn": {}
+   },
+   "run": 1,
+   "said": "Count: 10",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 207.5
+     }
+    }
+   },
+   "run": 1,
+   "said": "Count: 25",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": false,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 270.5
+     }
+    }
+   },
+   "run": 1,
+   "said": "Count: 43",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 120
+     }
+    }
+   },
+   "run": 1,
+   "said": "Count: 0"
+  }
+ ]
+}

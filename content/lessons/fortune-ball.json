@@ -1,0 +1,446 @@
+{
+ "id": "fortune-ball",
+ "order": 466,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Fal küresi",
+  "en": "Fortune ball"
+ },
+ "summary": {
+  "tr": "Aklından bir soru geçirip küreyi salla: şansın seçtiği yanıt yuvarlak ekranda belirir.",
+  "en": "Think of a question and shake the ball: an answer picked by luck appears on its round display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fortune ball",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     3.03,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "motion",
+    "item": "adafruit/lis3dh-breakout",
+    "at": [
+     50.89,
+     14.45
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "screen",
+    "item": "generic/gc9a01-round-128",
+    "at": [
+     0.985,
+     -71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "screen",
+     "CS"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yuvarlak ekran",
+    "en": "The round display"
+   },
+   "text": {
+    "tr": "1,28 inçlik ekranda 240 x 240 renkli nokta vardır. Veri D10'dan, saat D8'den, DC D7'den gelir. CS \"seni dinliyorum\" ucudur; başka SPI parçası olmadığından GND'ye bağlanır ve ekran hep dinler.",
+    "en": "The display of 1.28 inches has 240 x 240 dots in colour. Data comes from D10, the clock from D8 and DC from D7. CS says who has to listen; there is no other SPI part, so it goes to GND and the display always listens."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareket sensörü",
+    "en": "The motion sensor"
+   },
+   "text": {
+    "tr": "LIS3DH üç yöndeki ivmeyi ölçer. SDA D4'e, SCL D5'e gider, 3,3 voltla çalışır.",
+    "en": "The LIS3DH measures the acceleration in three directions. SDA goes to D4 and SCL to D5, and it runs on 3.3 volts."
+   },
+   "pins": [
+    [
+     "motion",
+     "SDA"
+    ],
+    [
+     "motion",
+     "SCL"
+    ],
+    [
+     "motion",
+     "VIN"
+    ],
+    [
+     "esp",
+     "D4"
+    ],
+    [
+     "esp",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sallandığını nasıl anlar?",
+    "en": "How does it know a shake?"
+   },
+   "text": {
+    "tr": "Üç yönün toplam uzunluğu √(x² + y² + z²), küre dururken hangi yana dönük olursa olsun 9,8 m/s²'dir: yerçekimi. Bundan 4'ten çok saparsa biri sallıyor demektir.",
+    "en": "The length of all three together, √(x² + y² + z²), is 9.8 m/s² as long as the ball lies still, whichever way it is turned: that is gravity. If it is off by more than 4, somebody is shaking."
+   },
+   "pins": [
+    [
+     "motion",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sor",
+    "en": "Ask"
+   },
+   "text": {
+    "tr": "Salla ve dur: yarım saniye hareketsiz kalınca yanıt gelir. Küre geleceği bilmez, random() sekiz yanıttan birini seçer; ANSWERS dizisine kendi yanıtlarını yaz.",
+    "en": "Shake and stop: after half a second of rest the answer comes. The ball does not know the future, random() picks one of eight answers; write your own into ANSWERS."
+   },
+   "pins": [
+    [
+     "screen",
+     "DC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n#include <Adafruit_LIS3DH.h>\n\nconst char* ANSWERS[] = {\n  \"Evet\", \"Hayir\", \"Olabilir\", \"Kesinlikle\",\n  \"Sanmam\", \"Tekrar sor\", \"Sabret\", \"Yarin belki\"\n};\n\nAdafruit_GC9A01A screen(-1, D7);  // CS yok (GND'de), DC\nAdafruit_LIS3DH motion;\n\nvoid say(const char* text, uint16_t background) {\n  int16_t x, y;\n  uint16_t width, height;\n  screen.fillScreen(background);\n  screen.getTextBounds(text, 0, 0, &x, &y, &width, &height);\n  screen.setCursor(120 - width / 2, 120 - height / 2);  // tam ortaya\n  screen.print(text);\n}\n\nbool shaken() {\n  sensors_event_t event;\n  motion.getEvent(&event);\n  float x = event.acceleration.x;\n  float y = event.acceleration.y;\n  float z = event.acceleration.z;\n  return abs(sqrt(x * x + y * y + z * z) - 9.8) > 4;\n}\n\nvoid setup() {\n  screen.begin();\n  screen.setTextColor(GC9A01A_WHITE);\n  screen.setTextSize(3);\n  motion.begin(0x18);\n  say(\"Salla beni\", GC9A01A_BLACK);\n}\n\nvoid loop() {\n  if (!shaken()) return;\n\n  say(\"...\", GC9A01A_PURPLE);\n  unsigned long still = millis();\n  while (millis() - still < 500) {\n    if (shaken()) still = millis();\n  }\n  say(ANSWERS[random(8)], GC9A01A_BLUE);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n#include <Adafruit_LIS3DH.h>\n\nconst char* ANSWERS[] = {\n  \"Yes\", \"No\", \"Maybe\", \"For sure\",\n  \"I doubt it\", \"Ask again\", \"Be patient\", \"Tomorrow\"\n};\n\nAdafruit_GC9A01A screen(-1, D7);  // no CS (it is on GND), DC\nAdafruit_LIS3DH motion;\n\nvoid say(const char* text, uint16_t background) {\n  int16_t x, y;\n  uint16_t width, height;\n  screen.fillScreen(background);\n  screen.getTextBounds(text, 0, 0, &x, &y, &width, &height);\n  screen.setCursor(120 - width / 2, 120 - height / 2);  // right in the middle\n  screen.print(text);\n}\n\nbool shaken() {\n  sensors_event_t event;\n  motion.getEvent(&event);\n  float x = event.acceleration.x;\n  float y = event.acceleration.y;\n  float z = event.acceleration.z;\n  return abs(sqrt(x * x + y * y + z * z) - 9.8) > 4;\n}\n\nvoid setup() {\n  screen.begin();\n  screen.setTextColor(GC9A01A_WHITE);\n  screen.setTextSize(3);\n  motion.begin(0x18);\n  say(\"Shake me\", GC9A01A_BLACK);\n}\n\nvoid loop() {\n  if (!shaken()) return;\n\n  say(\"...\", GC9A01A_PURPLE);\n  unsigned long still = millis();\n  while (millis() - still < 500) {\n    if (shaken()) still = millis();\n  }\n  say(ANSWERS[random(8)], GC9A01A_BLUE);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden yalnız x'e bakmıyoruz?",
+    "en": "Why not look at x alone?"
+   },
+   "answer": {
+    "tr": "Küreyi yana çevirince x yavaşça 0'dan 9,8'e çıkar ve program bunu sallama sanırdı. Üç yönün toplam uzunluğu çevirmekle değişmez.",
+    "en": "Turn the ball on its side and x goes from 0 to 9.8, which the program would take for a shake. The length of all three together does not change when you turn it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     22.6,
+     23.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motion": {
+     "sense": {
+      "pitch": 90
+     }
+    }
+   },
+   "run": 0.5,
+   "drawn": {
+    "screen": [
+     22.6,
+     23.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motion": {
+     "sense": {
+      "pitch": 0,
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.7,
+   "drawn": {
+    "screen": [
+     21.5,
+     21.75
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "motion": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "drawn": {
+    "screen": [
+     21.5,
+     21.75
+    ]
+   }
+  },
+  {
+   "run": 0.9,
+   "drawn": {
+    "screen": [
+     21.8,
+     22.2
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "motion": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.7,
+   "drawn": {
+    "screen": [
+     21.5,
+     21.75
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motion": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 1.2,
+   "drawn": {
+    "screen": [
+     22.6,
+     23.4
+    ]
+   }
+  }
+ ]
+}

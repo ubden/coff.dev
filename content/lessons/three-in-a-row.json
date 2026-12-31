@@ -1,0 +1,446 @@
+{
+ "id": "three-in-a-row",
+ "order": 456,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kartla üç taş",
+  "en": "Noughts and crosses"
+ },
+ "summary": {
+  "tr": "Tuş takımında yerini seç; sen kırmızısın, kart yeşil, üç taşı bir çizgiye dizen kazanır.",
+  "en": "Pick your square on a keypad; you are red, the board is green, and three in a row wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "Noughts and crosses",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pad",
+    "item": "adafruit/419-keypad-3x4",
+    "at": [
+     21,
+     -134
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "matrix",
+    "item": "adafruit/bicolor-8x8-matrix-backpack",
+    "at": [
+     114.93,
+     26.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pad",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pad",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pad",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pad",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pad",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pad",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pad",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "matrix",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "matrix",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "matrix",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "matrix",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Matris",
+    "en": "The matrix"
+   },
+   "text": {
+    "tr": "Her noktasında bir kırmızı, bir yeşil LED vardır; ikisi birden yanınca sarı görünür. Izgara sarı, senin taşların kırmızı, kartınkiler yeşildir.",
+    "en": "Every dot has a red and a green LED; both together look yellow. The grid is yellow, your stones are red and those of the board green."
+   },
+   "pins": [
+    [
+     "matrix",
+     "SDA"
+    ],
+    [
+     "matrix",
+     "SCL"
+    ],
+    [
+     "matrix",
+     "VCC"
+    ],
+    [
+     "matrix",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tuş takımı",
+    "en": "The keypad"
+   },
+   "text": {
+    "tr": "1 ile 9 arasındaki tuşlar dokuz kareyle aynı düzendedir: 1 sol üst, 9 sağ alt.",
+    "en": "The keys from 1 to 9 lie just like the nine squares: 1 is at the top left, 9 at the bottom right."
+   },
+   "pins": [
+    [
+     "pad",
+     "R1"
+    ],
+    [
+     "pad",
+     "R4"
+    ],
+    [
+     "pad",
+     "C1"
+    ],
+    [
+     "pad",
+     "C3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kural",
+    "en": "Three rules"
+   },
+   "text": {
+    "tr": "Kart önce kazanabileceği kareyi arar, sonra senin kazanacağın kareyi kapatır. İkisi de yoksa ortayı, köşeleri, en son kenarları seçer. Üç kareden oluşan 8 çizgi LINES dizisindedir.",
+    "en": "First the board looks for a square that wins, then it blocks the one that you need. Otherwise it prefers the middle, then the corners, then the sides. The 8 lines of three squares are in the array LINES."
+   },
+   "pins": [
+    [
+     "pad",
+     "R2"
+    ],
+    [
+     "matrix",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LEDBackpack.h>\n#include <Keypad.h>\n\nchar keys[4][3] = {\n  {'1', '2', '3'},\n  {'4', '5', '6'},\n  {'7', '8', '9'},\n  {'*', '0', '#'}\n};\nbyte rowPins[4] = {8, 7, 6, 5};\nbyte colPins[3] = {4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 3);\nAdafruit_BicolorMatrix matrix;\n\nenum { NOBODY, YOU, BOARD };\nconst byte LINES[8][3] = {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, {0, 4, 8}, {2, 4, 6}};\nconst byte FAVOURITES[9] = {4, 0, 2, 6, 8, 1, 3, 5, 7};\nbyte squares[9];\n\nvoid draw() {\n  matrix.clear();\n  for (int i = 2; i < 8; i += 3) {\n    matrix.drawLine(i, 0, i, 7, LED_YELLOW);\n    matrix.drawLine(0, i, 7, i, LED_YELLOW);\n  }\n  for (int i = 0; i < 9; i++) {\n    if (squares[i] != NOBODY) matrix.fillRect(i % 3 * 3, i / 3 * 3, 2, 2, squares[i] == YOU ? LED_RED : LED_GREEN);\n  }\n  matrix.writeDisplay();\n}\n\n// Bu oyuncunun iki taşı olan çizgide boş kalan kare, yoksa -1\nint missing(byte who) {\n  for (int i = 0; i < 8; i++) {\n    int stones = 0;\n    int empty = -1;\n    for (byte square : LINES[i]) {\n      if (squares[square] == who) stones++;\n      if (squares[square] == NOBODY) empty = square;\n    }\n    if (stones == 2 && empty >= 0) return empty;\n  }\n  return -1;\n}\n\nbool hasLine(byte who) {\n  for (int i = 0; i < 8; i++) {\n    if (squares[LINES[i][0]] == who && squares[LINES[i][1]] == who && squares[LINES[i][2]] == who) return true;\n  }\n  return false;\n}\n\nint boardsChoice() {\n  int square = missing(BOARD);\n  if (square < 0) square = missing(YOU);\n  for (int i = 0; square < 0; i++) {\n    if (squares[FAVOURITES[i]] == NOBODY) square = FAVOURITES[i];\n  }\n  return square;\n}\n\nint yourChoice() {\n  while (true) {\n    char key = pad.waitForKey();\n    if (key >= '1' && key <= '9' && squares[key - '1'] == NOBODY) return key - '1';\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  matrix.begin(0x70);\n  matrix.setBrightness(5);\n}\n\nvoid loop() {\n  for (int i = 0; i < 9; i++) squares[i] = NOBODY;\n  draw();\n  for (int turn = 0; turn < 9; turn++) {\n    byte who = turn % 2 == 0 ? YOU : BOARD;\n    if (who == BOARD) delay(500);\n    squares[who == YOU ? yourChoice() : boardsChoice()] = who;\n    draw();\n    if (hasLine(who)) {\n      Serial.println(who == YOU ? \"Sen kazandın!\" : \"Kart kazandı\");\n      break;\n    }\n    if (turn == 8) Serial.println(\"Berabere\");\n  }\n  delay(3000);\n}\n",
+  "en": "#include <Adafruit_LEDBackpack.h>\n#include <Keypad.h>\n\nchar keys[4][3] = {\n  {'1', '2', '3'},\n  {'4', '5', '6'},\n  {'7', '8', '9'},\n  {'*', '0', '#'}\n};\nbyte rowPins[4] = {8, 7, 6, 5};\nbyte colPins[3] = {4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 3);\nAdafruit_BicolorMatrix matrix;\n\nenum { NOBODY, YOU, BOARD };\nconst byte LINES[8][3] = {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, {0, 4, 8}, {2, 4, 6}};\nconst byte FAVOURITES[9] = {4, 0, 2, 6, 8, 1, 3, 5, 7};\nbyte squares[9];\n\nvoid draw() {\n  matrix.clear();\n  for (int i = 2; i < 8; i += 3) {\n    matrix.drawLine(i, 0, i, 7, LED_YELLOW);\n    matrix.drawLine(0, i, 7, i, LED_YELLOW);\n  }\n  for (int i = 0; i < 9; i++) {\n    if (squares[i] != NOBODY) matrix.fillRect(i % 3 * 3, i / 3 * 3, 2, 2, squares[i] == YOU ? LED_RED : LED_GREEN);\n  }\n  matrix.writeDisplay();\n}\n\n// The empty square of a line with two stones of this player, or -1\nint missing(byte who) {\n  for (int i = 0; i < 8; i++) {\n    int stones = 0;\n    int empty = -1;\n    for (byte square : LINES[i]) {\n      if (squares[square] == who) stones++;\n      if (squares[square] == NOBODY) empty = square;\n    }\n    if (stones == 2 && empty >= 0) return empty;\n  }\n  return -1;\n}\n\nbool hasLine(byte who) {\n  for (int i = 0; i < 8; i++) {\n    if (squares[LINES[i][0]] == who && squares[LINES[i][1]] == who && squares[LINES[i][2]] == who) return true;\n  }\n  return false;\n}\n\nint boardsChoice() {\n  int square = missing(BOARD);\n  if (square < 0) square = missing(YOU);\n  for (int i = 0; square < 0; i++) {\n    if (squares[FAVOURITES[i]] == NOBODY) square = FAVOURITES[i];\n  }\n  return square;\n}\n\nint yourChoice() {\n  while (true) {\n    char key = pad.waitForKey();\n    if (key >= '1' && key <= '9' && squares[key - '1'] == NOBODY) return key - '1';\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  matrix.begin(0x70);\n  matrix.setBrightness(5);\n}\n\nvoid loop() {\n  for (int i = 0; i < 9; i++) squares[i] = NOBODY;\n  draw();\n  for (int turn = 0; turn < 9; turn++) {\n    byte who = turn % 2 == 0 ? YOU : BOARD;\n    if (who == BOARD) delay(500);\n    squares[who == YOU ? yourChoice() : boardsChoice()] = who;\n    draw();\n    if (hasLine(who)) {\n      Serial.println(who == YOU ? \"You win!\" : \"The board wins\");\n      break;\n    }\n    if (turn == 8) Serial.println(\"A draw\");\n  }\n  delay(3000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı yenebilir misin?",
+    "en": "Can you beat the board?"
+   },
+   "answer": {
+    "tr": "Evet: 1'e, sonra 9'a bas. Kart köşe sevdiği için 3'ü seçer; sen 7'ye basınca aynı anda iki yerden tehdit edersin ve o yalnız birini kapatabilir. Köşeler yerine kenarı seçseydi bu tuzağa düşmezdi.",
+    "en": "Yes: press 1 and then 9. The board likes corners and takes 3; with 7 you now threaten two lines at once, and it can block only one. With a side in place of the corner it would not walk into this trap."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "matrix.0,2": true,
+    "matrix.0,0": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      7
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.6,3": "#ff0000",
+    "matrix.3,3": "#3fd63f"
+   },
+   "unsaid": "win"
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.0,3": "#ff0000",
+    "matrix.0,0": "#3fd63f"
+   },
+   "unsaid": "win"
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.0,6": "#ff0000",
+    "matrix.6,6": "#3fd63f",
+    "matrix.6,0": false
+   },
+   "said": "The board wins"
+  },
+  {
+   "run": 3,
+   "lit": {
+    "matrix.0,0": false,
+    "matrix.6,6": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.3,3": "#3fd63f"
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.0,6": "#3fd63f"
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "matrix.6,3": "#3fd63f",
+    "matrix.3,0": false
+   },
+   "unsaid": "win"
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "You win!",
+   "lit": {
+    "matrix.3,0": "#ff0000"
+   }
+  }
+ ]
+}

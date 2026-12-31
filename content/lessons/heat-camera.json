@@ -1,0 +1,346 @@
+{
+ "id": "heat-camera",
+ "order": 407,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Isı kamerası",
+  "en": "A camera for warmth"
+ },
+ "summary": {
+  "tr": "64 noktalı sensör sıcaklığı görür, 64 ışık onu gösterir: karanlıkta elini, kediyi, sıcak bardağı bul.",
+  "en": "A sensor with 64 dots sees warmth and 64 lights show it: find your hand, the cat or a hot cup in the dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "A camera for warmth",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "camera",
+    "item": "adafruit/amg8833-breakout",
+    "at": [
+     96.98,
+     7.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "matrix",
+    "item": "adafruit/bicolor-8x8-matrix-backpack",
+    "at": [
+     112,
+     -58
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "matrix",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "matrix",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "matrix",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "matrix",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Isıyı gören göz",
+    "en": "An eye for warmth"
+   },
+   "text": {
+    "tr": "Sıcak her şey, gözün görmediği bir ışık saçar: kızılötesi. AMG8833'ün içinde bunu gören 8 x 8 küçük termometre vardır. Dokunmadan, birkaç metre öteden ölçer.",
+    "en": "Everything warm gives off a light that eyes cannot see: infrared. The AMG8833 has 8 x 8 tiny thermometers that see it. It measures from metres away, without touching."
+   },
+   "pins": [
+    [
+     "camera",
+     "VIN"
+    ],
+    [
+     "camera",
+     "GND"
+    ],
+    [
+     "camera",
+     "SCL"
+    ],
+    [
+     "camera",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık matrisi",
+    "en": "The matrix"
+   },
+   "text": {
+    "tr": "Matris de I2C konuşur, adresi 0x70. Kameranınki 0x69 olduğu için aynı hatta anlaşırlar. Her karede bir yeşil, bir kırmızı LED vardır; ikisi birden yanınca sarı görünür.",
+    "en": "The matrix talks I2C too, with the address 0x70. The camera has 0x69, so both get along on the same line. Each square holds a green and a red LED; together they look yellow."
+   },
+   "pins": [
+    [
+     "matrix",
+     "VCC"
+    ],
+    [
+     "matrix",
+     "GND"
+    ],
+    [
+     "matrix",
+     "SDA"
+    ],
+    [
+     "matrix",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renkleri dağıt",
+    "en": "Hand out the colours"
+   },
+   "text": {
+    "tr": "Program önce en soğuk noktayı bulur, sonra her noktanın ondan kaç derece sıcak olduğuna bakar: 2 dereceden çoksa yeşil, 5'ten çoksa sarı, 9'dan çoksa kırmızı. Böylece yazın da kışın da çalışır.",
+    "en": "The program first finds the coldest dot and then looks how many degrees warmer each other one is: green above 2, yellow above 5, red above 9. That way it works in summer and in winter."
+   },
+   "pins": [
+    [
+     "camera",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_AMG88xx.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AMG88xx camera;\nAdafruit_BicolorMatrix matrix;\nfloat dots[64];\n\nvoid setup() {\n  Serial.begin(9600);\n  matrix.begin(0x70);\n  matrix.setBrightness(5);\n  if (!camera.begin()) Serial.println(\"Kamera yok\");\n  delay(200);                       // ilk resim hazır olsun\n}\n\nvoid loop() {\n  camera.readPixels(dots);\n  float coldest = dots[0];\n  float hottest = dots[0];\n  for (float dot : dots) {\n    coldest = min(coldest, dot);\n    hottest = max(hottest, dot);\n  }\n\n  matrix.clear();\n  for (int i = 0; i < 64; i++) {\n    float warmer = dots[i] - coldest;\n    int color = LED_OFF;\n    if (warmer > 9) color = LED_RED;\n    else if (warmer > 5) color = LED_YELLOW;\n    else if (warmer > 2) color = LED_GREEN;\n    matrix.drawPixel(i % 8, i / 8, color);\n  }\n  matrix.writeDisplay();\n  Serial.print(\"En sıcak: \");\n  Serial.println(hottest, 1);\n  delay(100);\n}\n",
+  "en": "#include <Adafruit_AMG88xx.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AMG88xx camera;\nAdafruit_BicolorMatrix matrix;\nfloat dots[64];\n\nvoid setup() {\n  Serial.begin(9600);\n  matrix.begin(0x70);\n  matrix.setBrightness(5);\n  if (!camera.begin()) Serial.println(\"No camera\");\n  delay(200);                       // until the first picture is there\n}\n\nvoid loop() {\n  camera.readPixels(dots);\n  float coldest = dots[0];\n  float hottest = dots[0];\n  for (float dot : dots) {\n    coldest = min(coldest, dot);\n    hottest = max(hottest, dot);\n  }\n\n  matrix.clear();\n  for (int i = 0; i < 64; i++) {\n    float warmer = dots[i] - coldest;\n    int color = LED_OFF;\n    if (warmer > 9) color = LED_RED;\n    else if (warmer > 5) color = LED_YELLOW;\n    else if (warmer > 2) color = LED_GREEN;\n    matrix.drawPixel(i % 8, i / 8, color);\n  }\n  matrix.writeDisplay();\n  Serial.print(\"Hottest: \");\n  Serial.println(hottest, 1);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kamera bir pencere camının arkasındaki insanı görür mü?",
+    "en": "Can the camera see a person behind a window?"
+   },
+   "answer": {
+    "tr": "Hayır. Cam bu ışığı geçirmez, kamera yalnız camın kendi sıcaklığını görür. İnce bir çöp torbası ise geçirir.",
+    "en": "No. Glass does not let this kind of light through, so the camera only sees how warm the glass is. A thin bin bag does let it through."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "camera": {
+     "sense": {
+      "celsius": 22,
+      "target": 22
+     }
+    }
+   },
+   "run": 1,
+   "said": "Hottest: 22.0",
+   "unsaid": "No camera",
+   "lit": {
+    "matrix.3,3": false
+   }
+  },
+  {
+   "hold": {
+    "camera": {
+     "sense": {
+      "celsius": 22,
+      "target": 36
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Hottest: 36.0",
+   "lit": {
+    "matrix.3,3": "#ff3b2e",
+    "matrix.4,4": "#ff3b2e",
+    "matrix.2,3": "#ffd23a",
+    "matrix.1,3": "#3fd63f",
+    "matrix.0,0": false
+   }
+  },
+  {
+   "hold": {
+    "camera": {
+     "sense": {
+      "celsius": 10,
+      "target": 14
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Hottest: 14.0",
+   "lit": {
+    "matrix.3,3": "#3fd63f",
+    "matrix.1,3": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "id": "pump-that-learns",
+ "order": 357,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bardağını öğrenen pompa",
+  "en": "A pump that learns your glass"
+ },
+ "summary": {
+  "tr": "Bardağı bir kez elle doldur; pompa süreyi unutmaz ve hep o kadar su verir.",
+  "en": "Fill the glass by hand once; the pump remembers how long it took and pours the same every time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pump that learns your glass",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "learn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pour",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sw",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     36,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     80,
+     -112
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -62,
+     -90
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "sw",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "sw",
+     "In"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pump",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "OUT+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pump",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "OUT-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pompanın gücü",
+    "en": "Power for the pump"
+   },
+   "text": {
+    "tr": "Pompa 6 V'ta 220 mA çeker. Bunu dört AA pil verir; Uno yalnız anahtar kartına aç ya da kapa der. Pilin eksisi ile Uno'nun GND'si anahtar kartında birleşir.",
+    "en": "At 6 V the pump draws 220 mA. Four AA batteries give it; the Uno only tells the switch board on or off. Minus of the batteries and GND of the Uno meet at the switch board."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ],
+    [
+     "sw",
+     "In"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Suyu elektrikten uzak tut",
+    "en": "Keep the water away"
+   },
+   "text": {
+    "tr": "Pompa suyun içinde durur, kart ve piller masada, sudan uzakta. Hortumun ucu su yüzünden yukarıda olsun; yoksa pompa durunca su kendiliğinden akmaya devam eder.",
+    "en": "The pump stands in the water, the board and the batteries on the table, away from it. Keep the end of the hose above the water level, or the water goes on flowing by itself after the pump has stopped."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğret",
+    "en": "Teach it"
+   },
+   "text": {
+    "tr": "Soldaki düğmeyi bardak dolana kadar basılı tut. Program süreyi ölçer ve EEPROM'a yazar; bu hafıza elektrik gidince de silinmez.",
+    "en": "Hold the left button until the glass is full. The program measures the time and writes it into the EEPROM, a memory that stays when the power is gone."
+   },
+   "pins": [
+    [
+     "learn",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doldur",
+    "en": "Let it pour"
+   },
+   "text": {
+    "tr": "Artık sağdaki düğmeye bir dokunuş yeter: pompa aynı süre çalışır. Piller zayıflayınca pompa yavaşlar ve bardak eksik kalır; o zaman yeniden öğret.",
+    "en": "From now on a touch of the right button is enough: the pump runs for the same time. When the batteries get weak the pump slows down and the glass stays short; then teach it again."
+   },
+   "pins": [
+    [
+     "pour",
+     "1"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <EEPROM.h>\n\nconst int LEARN_PIN = 2;\nconst int POUR_PIN = 3;\nconst int PUMP_PIN = 8;\nconst unsigned long LONGEST = 60000;   // bir dakikadan uzun çalışmaz\n\nunsigned long pourTime = 0;            // milisaniye\n\nvoid setup() {\n  pinMode(LEARN_PIN, INPUT_PULLUP);\n  pinMode(POUR_PIN, INPUT_PULLUP);\n  pinMode(PUMP_PIN, OUTPUT);\n  Serial.begin(9600);\n  EEPROM.get(0, pourTime);\n  if (pourTime > LONGEST) pourTime = 0;  // hiç yazılmamış hafıza kocaman bir sayı verir\n}\n\nvoid loop() {\n  if (digitalRead(LEARN_PIN) == LOW) {\n    unsigned long start = millis();\n    digitalWrite(PUMP_PIN, HIGH);\n    delay(50);                         // düğmenin titremesi geçsin\n    while (digitalRead(LEARN_PIN) == LOW && millis() - start < LONGEST) {}\n    digitalWrite(PUMP_PIN, LOW);\n    pourTime = millis() - start;\n    EEPROM.put(0, pourTime);\n    Serial.print(\"Öğrendim, saniye: \");\n    Serial.println(pourTime / 1000.0, 1);\n    delay(50);\n  }\n\n  if (digitalRead(POUR_PIN) == LOW) {\n    if (pourTime == 0) Serial.println(\"Önce öğret\");\n    digitalWrite(PUMP_PIN, HIGH);\n    delay(pourTime);\n    digitalWrite(PUMP_PIN, LOW);\n    delay(300);\n  }\n}\n",
+  "en": "#include <EEPROM.h>\n\nconst int LEARN_PIN = 2;\nconst int POUR_PIN = 3;\nconst int PUMP_PIN = 8;\nconst unsigned long LONGEST = 60000;   // never longer than a minute\n\nunsigned long pourTime = 0;            // milliseconds\n\nvoid setup() {\n  pinMode(LEARN_PIN, INPUT_PULLUP);\n  pinMode(POUR_PIN, INPUT_PULLUP);\n  pinMode(PUMP_PIN, OUTPUT);\n  Serial.begin(9600);\n  EEPROM.get(0, pourTime);\n  if (pourTime > LONGEST) pourTime = 0;  // a memory that was never written gives a huge number\n}\n\nvoid loop() {\n  if (digitalRead(LEARN_PIN) == LOW) {\n    unsigned long start = millis();\n    digitalWrite(PUMP_PIN, HIGH);\n    delay(50);                         // let the button stop bouncing\n    while (digitalRead(LEARN_PIN) == LOW && millis() - start < LONGEST) {}\n    digitalWrite(PUMP_PIN, LOW);\n    pourTime = millis() - start;\n    EEPROM.put(0, pourTime);\n    Serial.print(\"Learned, seconds: \");\n    Serial.println(pourTime / 1000.0, 1);\n    delay(50);\n  }\n\n  if (digitalRead(POUR_PIN) == LOW) {\n    if (pourTime == 0) Serial.println(\"Teach me first\");\n    digitalWrite(PUMP_PIN, HIGH);\n    delay(pourTime);\n    digitalWrite(PUMP_PIN, LOW);\n    delay(300);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Süre yerine mililitre yazmak istersen neyi ölçersin?",
+    "en": "What do you measure if you want to give millilitres?"
+   },
+   "answer": {
+    "tr": "Pompayı 10 saniye çalıştırır, çıkan suyu bir ölçü kabıyla ölçersin. 200 ml çıktıysa saniyede 20 ml verir; 150 ml için 7,5 saniye gerekir.",
+    "en": "Run the pump for 10 seconds and measure the water in a jug. If it is 200 ml, the pump gives 20 ml a second, and 150 ml take 7.5 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pour": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Teach me first"
+  },
+  {
+   "hold": {
+    "pour": {}
+   },
+   "run": 0.5,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "learn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "milliamps": {
+    "pump.+": [
+     205,
+     225
+    ]
+   }
+  },
+  {
+   "hold": {
+    "learn": {}
+   },
+   "run": 0.3,
+   "said": "Learned, seconds: 1.5",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 2.2,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pour": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Teach"
+  },
+  {
+   "hold": {
+    "pour": {}
+   },
+   "run": 1.3,
+   "milliamps": {
+    "pump.+": [
+     205,
+     225
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

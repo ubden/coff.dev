@@ -1,0 +1,448 @@
+{
+ "id": "drum-machine",
+ "order": 455,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Davul makinesi",
+  "en": "Drum machine"
+ },
+ "summary": {
+  "tr": "Sekiz tuşla ritmini diz, kart durmadan çalsın; bas davul, trampet ve zil hazır.",
+  "en": "Lay out your beat with eight keys and the board keeps playing it, with a bass drum, a snare and a hi-hat."
+ },
+ "project": {
+  "format": 1,
+  "name": "Drum machine",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -5,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "choose",
+    "item": "generic/push-button-6mm",
+    "at": [
+     7.19,
+     -53.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     32.59,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     41.01,
+     -62.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "panel",
+    "item": "generic/tm1638-led-key",
+    "at": [
+     130.93,
+     6.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "panel",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "panel",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "panel",
+     "STB"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "panel",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "panel",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Panel",
+    "en": "The panel"
+   },
+   "text": {
+    "tr": "TM1638 panelinde sekiz tuş, sekiz ışık ve sekiz hane vardır, hepsine üç veri kablosu yeter: STB D4'e, CLK D3'e, DIO D2'ye.",
+    "en": "The TM1638 panel has eight keys, eight lights and eight digits, and three data wires serve them all: STB on D4, CLK on D3 and DIO on D2."
+   },
+   "pins": [
+    [
+     "panel",
+     "STB"
+    ],
+    [
+     "panel",
+     "CLK"
+    ],
+    [
+     "panel",
+     "DIO"
+    ],
+    [
+     "panel",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer ve seçme düğmesi",
+    "en": "Buzzer and choose button"
+   },
+   "text": {
+    "tr": "Buzzer 220 Ω ile D8'dedir. D12'deki düğme sırayla bas davulu, trampeti ve zili seçer; adı panelde yazar.",
+    "en": "The buzzer is on D8 through 220 Ω. The button on D12 goes through bass drum, snare and hi-hat; the panel shows the name."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "choose",
+     "1"
+    ],
+    [
+     "uno",
+     "D12"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir davul, bir bayt",
+    "en": "One drum, one byte"
+   },
+   "text": {
+    "tr": "Bir baytta sekiz bit vardır, ritimde de sekiz adım: 1 olan adımda davul çalar. Tuşa basınca ^= yalnız o biti ters çevirir.",
+    "en": "A byte has eight bits, the beat has eight steps: the drum plays where there is a 1. When you press a key, ^= turns over just that one bit."
+   },
+   "pins": [
+    [
+     "panel",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç davul, tek buzzer",
+    "en": "Three drums, one buzzer"
+   },
+   "text": {
+    "tr": "Bas davul hızla kalınlaşan bir sestir. Trampet rastgele frekanslardan bir hışırtı, zil ise çok kısa ve ince bir tıktır.",
+    "en": "The bass drum is a tone that falls quickly. The snare is a hiss of random frequencies, the hi-hat a very short, high click."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1638plus.h>\n\nconst int BUZZER_PIN = 8;\nconst int CHOOSE_PIN = 12;\nconst int STEP_MS = 200;  // küçük sayı, hızlı ritim\n\nTM1638plus panel(4, 3, 2, false);\n\nconst char* NAMES[] = {\"bAS     \", \"trAnPEt \", \"ZIL     \"};  // yedi çizgiyle M yazılamaz\nbyte beat[] = {0b00010001, 0b01000100, 0b10101010};  // sağdaki bit ilk adımdır\nint chosen = 0;\nbyte heldKeys = 0;\nbool wasPressed = false;\n\nvoid bass() {\n  for (int hertz : {160, 110, 80, 60}) {\n    tone(BUZZER_PIN, hertz);\n    delay(20);\n  }\n  noTone(BUZZER_PIN);\n}\n\nvoid snare() {\n  for (int i = 0; i < 20; i++) {\n    tone(BUZZER_PIN, random(500, 3000));\n    delay(2);\n  }\n  noTone(BUZZER_PIN);\n}\n\nvoid hat() {\n  tone(BUZZER_PIN, 6000);\n  delay(15);\n  noTone(BUZZER_PIN);\n}\n\nvoid showStep(int step) {\n  for (int i = 0; i < 8; i++) panel.setLED(i, bitRead(beat[chosen], i) != (i == step));  // sıradaki adım ters yanar\n}\n\nvoid readKeys() {\n  byte keys = panel.readButtons();\n  beat[chosen] ^= keys & ~heldKeys;  // yeni basılan tuşun biti ters döner\n  heldKeys = keys;\n\n  bool pressed = digitalRead(CHOOSE_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    chosen = (chosen + 1) % 3;\n    panel.displayText(NAMES[chosen]);\n  }\n  wasPressed = pressed;\n}\n\nvoid setup() {\n  pinMode(CHOOSE_PIN, INPUT_PULLUP);\n  panel.displayBegin();\n  panel.displayText(NAMES[chosen]);\n}\n\nvoid loop() {\n  static unsigned long next = millis();\n  for (int step = 0; step < 8; step++) {\n    showStep(step);\n    if (bitRead(beat[0], step)) bass();\n    if (bitRead(beat[1], step)) snare();\n    if (bitRead(beat[2], step)) hat();\n    next += STEP_MS;\n    while ((long)(next - millis()) > 0) {\n      readKeys();\n      delay(5);\n    }\n  }\n}\n",
+  "en": "#include <TM1638plus.h>\n\nconst int BUZZER_PIN = 8;\nconst int CHOOSE_PIN = 12;\nconst int STEP_MS = 200;  // a small number for a fast beat\n\nTM1638plus panel(4, 3, 2, false);\n\nconst char* NAMES[] = {\"bASS    \", \"SnArE   \", \"HAt     \"};  // seven bars cannot show every letter\nbyte beat[] = {0b00010001, 0b01000100, 0b10101010};  // the bit on the right is the first step\nint chosen = 0;\nbyte heldKeys = 0;\nbool wasPressed = false;\n\nvoid bass() {\n  for (int hertz : {160, 110, 80, 60}) {\n    tone(BUZZER_PIN, hertz);\n    delay(20);\n  }\n  noTone(BUZZER_PIN);\n}\n\nvoid snare() {\n  for (int i = 0; i < 20; i++) {\n    tone(BUZZER_PIN, random(500, 3000));\n    delay(2);\n  }\n  noTone(BUZZER_PIN);\n}\n\nvoid hat() {\n  tone(BUZZER_PIN, 6000);\n  delay(15);\n  noTone(BUZZER_PIN);\n}\n\nvoid showStep(int step) {\n  for (int i = 0; i < 8; i++) panel.setLED(i, bitRead(beat[chosen], i) != (i == step));  // the step that plays is turned over\n}\n\nvoid readKeys() {\n  byte keys = panel.readButtons();\n  beat[chosen] ^= keys & ~heldKeys;  // a key that was just pressed turns its bit over\n  heldKeys = keys;\n\n  bool pressed = digitalRead(CHOOSE_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    chosen = (chosen + 1) % 3;\n    panel.displayText(NAMES[chosen]);\n  }\n  wasPressed = pressed;\n}\n\nvoid setup() {\n  pinMode(CHOOSE_PIN, INPUT_PULLUP);\n  panel.displayBegin();\n  panel.displayText(NAMES[chosen]);\n}\n\nvoid loop() {\n  static unsigned long next = millis();\n  for (int step = 0; step < 8; step++) {\n    showStep(step);\n    if (bitRead(beat[0], step)) bass();\n    if (bitRead(beat[1], step)) snare();\n    if (bitRead(beat[2], step)) hat();\n    next += STEP_MS;\n    while ((long)(next - millis()) > 0) {\n      readKeys();\n      delay(5);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ritim dakikada kaç vuruş eder?",
+    "en": "How many beats a minute is this?"
+   },
+   "answer": {
+    "tr": "Bir adım 200 ms, iki adım bir vuruştur: 60000 / 400 = 150. Dakikada 100 vuruş için STEP_MS değerini 300 yap.",
+    "en": "One step takes 200 ms and two steps make a beat: 60000 / 400 = 150. For 100 beats a minute set STEP_MS to 300."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.09,
+   "sounds": {
+    "buzzer": [
+     55,
+     65
+    ]
+   },
+   "lit": {
+    "panel.led1": false,
+    "panel.led5": true,
+    "panel.led2": false,
+    "panel.left:0a": false,
+    "panel.left:0b": false,
+    "panel.left:0c": true,
+    "panel.left:0d": true,
+    "panel.left:0e": true,
+    "panel.left:0f": true,
+    "panel.left:0g": true
+   }
+  },
+  {
+   "run": 0.122,
+   "sounds": {
+    "buzzer": [
+     5900,
+     6100
+    ]
+   },
+   "lit": {
+    "panel.led1": true,
+    "panel.led2": true,
+    "panel.led5": true
+   }
+  },
+  {
+   "run": 0.208,
+   "sounds": {
+    "buzzer": [
+     500,
+     3000
+    ]
+   }
+  },
+  {
+   "run": 0.13,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 3
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "panel.led1": false,
+    "panel.led3": true,
+    "panel.led5": true
+   }
+  },
+  {
+   "run": 0.44,
+   "sounds": {
+    "buzzer": [
+     55,
+     65
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choose": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "choose": {}
+   },
+   "run": 0.21,
+   "lit": {
+    "panel.led3": true,
+    "panel.led7": true,
+    "panel.led1": false,
+    "panel.left:0a": true,
+    "panel.left:0b": false,
+    "panel.left:0c": true,
+    "panel.left:0d": true,
+    "panel.left:0e": false,
+    "panel.left:0f": true,
+    "panel.left:0g": true
+   }
+  },
+  {
+   "hold": {
+    "choose": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "choose": {}
+   },
+   "run": 0.35,
+   "lit": {
+    "panel.led2": true,
+    "panel.led3": false,
+    "panel.led4": true,
+    "panel.led6": true,
+    "panel.left:0a": false,
+    "panel.left:0b": true,
+    "panel.left:0c": true,
+    "panel.left:0d": false,
+    "panel.left:0e": true,
+    "panel.left:0f": true,
+    "panel.left:0g": true
+   }
+  }
+ ]
+}

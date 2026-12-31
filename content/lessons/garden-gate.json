@@ -1,0 +1,644 @@
+{
+ "id": "garden-gate",
+ "order": 354,
+ "minutes": 60,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kimseyi sıkıştırmayan kapı",
+  "en": "A gate that squeezes nobody"
+ },
+ "summary": {
+  "tr": "Bahçe kapısı açılır, bekler, kapanır; araya biri girerse hemen yeniden açılır.",
+  "en": "The garden gate opens, waits and closes; if somebody steps in between, it opens again at once."
+ },
+ "project": {
+  "format": 1,
+  "name": "A gate that squeezes nobody",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/l298n-module",
+    "at": [
+     6,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/jgb37-520-12v",
+    "at": [
+     -58,
+     -128
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -174,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shut",
+    "item": "omron/ss-5gl",
+    "at": [
+     112,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "open",
+    "item": "omron/ss-5gl",
+    "at": [
+     92,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/e18-d80nk",
+    "at": [
+     168,
+     -122
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "12V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "drv",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "drv",
+     "OUT1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "drv",
+     "OUT2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "drv",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "drv",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "shut",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "shut",
+     "NC"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "open",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "open",
+     "NC"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "eye",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve 12 V",
+    "en": "The motor and its 12 V"
+   },
+   "text": {
+    "tr": "Dişli motor gücünü 12 V adaptörden alır, sürücü yönü değiştirir. Sürücüdeki ENA köprüsü takılı kalsın, motor hep tam hızla döner. Adaptörün eksisi, sürücünün GND'si ve Uno'nun GND'si birleşir; Uno kendi USB'sinden çalışır. 12 V'u Uno'nun 5V pinine asla değdirme.",
+    "en": "The gear motor gets its power from a 12 V adapter and the driver changes its direction. Leave the ENA jumper on the driver, the motor always runs at full speed. Minus of the adapter, GND of the driver and GND of the Uno are joined; the Uno runs from its USB. Never let 12 V touch the 5V pin of the Uno."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "12V"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "uno",
+     "GND1"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki uçta iki anahtar",
+    "en": "A switch at each end"
+   },
+   "text": {
+    "tr": "Kapı uca gelince kollu anahtara basar. NC bacağını kullanırız: kapı yoldayken pin GND'ye bağlı, yani 0'dır; uçta 1 olur. Kablo koparsa da 1 okunur ve kapı durur.",
+    "en": "At each end the gate presses a switch with a lever. We use its NC leg: on the way the pin is joined with GND and reads 0, at the end it reads 1. A broken wire reads 1 as well, and the gate stops."
+   },
+   "pins": [
+    [
+     "shut",
+     "COM"
+    ],
+    [
+     "shut",
+     "NC"
+    ],
+    [
+     "open",
+     "COM"
+    ],
+    [
+     "open",
+     "NC"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geçidi gören göz",
+    "en": "An eye on the gap"
+   },
+   "text": {
+    "tr": "Kızılötesi sensör 30 cm'den yakında bir şey görünce çıkışını GND'ye çeker. Sensörü kapının kapandığı yere koy; ayarını arkasındaki küçük vidadan yaparsın.",
+    "en": "The infrared sensor pulls its output to GND when something is closer than 30 cm. Put it where the gate shuts; a small screw at its back sets the distance."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört durum",
+    "en": "Four states"
+   },
+   "text": {
+    "tr": "Kapı hep dört durumdan birindedir: kapalı, açılıyor, açık, kapanıyor. Program her durumda yalnız önemli olana bakar. Kapanırken göz bir şey görürse durum yeniden açılıyor olur. Bu bir model, 3 saniye bekler. Gerçek kapı daha uzun bekler ve bir şeye dayanınca da durur.",
+    "en": "The gate is always in one of four states: closed, opening, open, closing. In each of them the program looks only at what matters there. When the eye sees something while the gate is closing, the state goes back to opening. This is a model and waits 3 seconds. A real gate waits longer, and it also stops when it pushes against something."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SHUT_END = 2;               // uçta 1 okunur\nconst int OPEN_END = 3;\nconst int EYE_PIN = 4;                // arada bir şey varsa 0\nconst int BUTTON_PIN = 5;\nconst int CLOSE_PIN = 8;\nconst int OPEN_PIN = 9;\nconst unsigned long WAIT = 3000;\n\nenum State { CLOSED, OPENING, OPEN, CLOSING };\nconst char* NAMES[] = {\"kapalı\", \"açılıyor\", \"açık\", \"kapanıyor\"};\nState state = CLOSED;\nunsigned long since = 0;\n\nvoid enter(State next) {\n  state = next;\n  since = millis();\n  digitalWrite(OPEN_PIN, state == OPENING);\n  digitalWrite(CLOSE_PIN, state == CLOSING);\n  Serial.println(NAMES[state]);\n}\n\nvoid setup() {\n  for (int pin = SHUT_END; pin <= BUTTON_PIN; pin++) pinMode(pin, INPUT_PULLUP);\n  pinMode(CLOSE_PIN, OUTPUT);\n  pinMode(OPEN_PIN, OUTPUT);\n  Serial.begin(9600);\n  enter(digitalRead(SHUT_END) ? CLOSED : CLOSING);  // yarıda kaldıysa kapat\n}\n\nvoid loop() {\n  bool blocked = digitalRead(EYE_PIN) == LOW;\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n\n  switch (state) {\n    case CLOSED:\n      if (pressed) enter(OPENING);\n      break;\n    case OPENING:\n      if (digitalRead(OPEN_END)) enter(OPEN);\n      break;\n    case OPEN:\n      if (blocked) since = millis();  // biri varken süre işlemez\n      if (millis() - since > WAIT) enter(CLOSING);\n      break;\n    case CLOSING:\n      if (blocked || pressed) enter(OPENING);\n      else if (digitalRead(SHUT_END)) enter(CLOSED);\n      break;\n  }\n  delay(5);\n}\n",
+  "en": "const int SHUT_END = 2;               // read 1 at the end\nconst int OPEN_END = 3;\nconst int EYE_PIN = 4;                // 0 when something is in between\nconst int BUTTON_PIN = 5;\nconst int CLOSE_PIN = 8;\nconst int OPEN_PIN = 9;\nconst unsigned long WAIT = 3000;\n\nenum State { CLOSED, OPENING, OPEN, CLOSING };\nconst char* NAMES[] = {\"closed\", \"opening\", \"open\", \"closing\"};\nState state = CLOSED;\nunsigned long since = 0;\n\nvoid enter(State next) {\n  state = next;\n  since = millis();\n  digitalWrite(OPEN_PIN, state == OPENING);\n  digitalWrite(CLOSE_PIN, state == CLOSING);\n  Serial.println(NAMES[state]);\n}\n\nvoid setup() {\n  for (int pin = SHUT_END; pin <= BUTTON_PIN; pin++) pinMode(pin, INPUT_PULLUP);\n  pinMode(CLOSE_PIN, OUTPUT);\n  pinMode(OPEN_PIN, OUTPUT);\n  Serial.begin(9600);\n  enter(digitalRead(SHUT_END) ? CLOSED : CLOSING);  // half open? close it\n}\n\nvoid loop() {\n  bool blocked = digitalRead(EYE_PIN) == LOW;\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n\n  switch (state) {\n    case CLOSED:\n      if (pressed) enter(OPENING);\n      break;\n    case OPENING:\n      if (digitalRead(OPEN_END)) enter(OPEN);\n      break;\n    case OPEN:\n      if (blocked) since = millis();  // the time does not run while somebody is there\n      if (millis() - since > WAIT) enter(CLOSING);\n      break;\n    case CLOSING:\n      if (blocked || pressed) enter(OPENING);\n      else if (digitalRead(SHUT_END)) enter(CLOSED);\n      break;\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Göz bozulup hep \"biri var\" derse ne olur?",
+    "en": "What happens when the eye breaks and always says \"somebody is there\"?"
+   },
+   "answer": {
+    "tr": "Kapı açık kalır. Güvenlik için doğru taraf budur: bozuk bir sensör kapıyı kapattırmamalı.",
+    "en": "The gate stays open. That is the safe side: a broken sensor must not make a gate close."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "shut": {
+     "closed": [
+      1
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "closed",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "opening"
+  },
+  {
+   "hold": {
+    "button": {},
+    "shut": {}
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     29,
+     32
+    ]
+   }
+  },
+  {
+   "hold": {
+    "open": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.8,
+   "said": "open",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "unsaid": "closing",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "open": {}
+   },
+   "run": 1,
+   "said": "closing",
+   "rpm": {
+    "motor": [
+     -32,
+     -29
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "opening",
+   "rpm": {
+    "motor": [
+     29,
+     32
+    ]
+   }
+  },
+  {
+   "hold": {
+    "open": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 3.5,
+   "said": "open",
+   "unsaid": "closing",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 60
+     }
+    },
+    "open": {}
+   },
+   "run": 3.8,
+   "said": "closing",
+   "rpm": {
+    "motor": [
+     -32,
+     -29
+    ]
+   }
+  },
+  {
+   "hold": {
+    "shut": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.8,
+   "said": "closed",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  }
+ ]
+}

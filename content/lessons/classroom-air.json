@@ -1,0 +1,361 @@
+{
+ "id": "classroom-air",
+ "order": 400,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sınıfın havası için trafik ışığı",
+  "en": "A traffic light for air"
+ },
+ "summary": {
+  "tr": "Sınıfın havası solundukça ışık yeşilden sarıya, sonra kırmızıya döner: pencereyi açma zamanı.",
+  "en": "The more the air has been breathed, the further the light goes from green to yellow to red: time to open a window."
+ },
+ "project": {
+  "format": 1,
+  "name": "A traffic light for air",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/scd40-breakout",
+    "at": [
+     95.71,
+     10.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "generic/traffic-light-module",
+    "at": [
+     47.87,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "light",
+     "G"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "light",
+     "Y"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "light",
+     "R"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Karbondioksit sensörü",
+    "en": "The carbon dioxide sensor"
+   },
+   "text": {
+    "tr": "Her nefeste havadan oksijen alır, karbondioksit veririz. SCD40 bu gazı ölçer: SCL A5'e, SDA A4'e gider, gücünü 5 V'tan alır.",
+    "en": "With every breath we take oxygen from the air and give back carbon dioxide. The SCD40 measures that gas: SCL goes to A5, SDA to A4, and it gets its power from 5 V."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Trafik ışığı",
+    "en": "The traffic light"
+   },
+   "text": {
+    "tr": "Modülün dirençleri üstündedir, bu yüzden pinlere doğrudan bağlanır. Yeşil D6, sarı D5, kırmızı D4.",
+    "en": "The module has its resistors on board, so it goes straight to the pins. Green is D6, yellow D5 and red D4."
+   },
+   "pins": [
+    [
+     "light",
+     "G"
+    ],
+    [
+     "light",
+     "Y"
+    ],
+    [
+     "light",
+     "R"
+    ],
+    [
+     "light",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayılar ne diyor?",
+    "en": "What the numbers say"
+   },
+   "text": {
+    "tr": "Dışarıdaki havada yaklaşık 430 ppm karbondioksit vardır: bir milyon tanecikten 430'u. 1000'in altı iyidir. 2000'in üstünde baş ağrısı ve uyku başlar.",
+    "en": "Fresh air holds about 430 ppm of carbon dioxide: 430 out of a million particles. Below 1000 is good. Above 2000 people get sleepy and heads begin to ache."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sabırlı ol",
+    "en": "Be patient"
+   },
+   "text": {
+    "tr": "Sensör 5 saniyede bir ölçer. readMeasurement() yeni bir ölçüm yoksa \"hayır\" der, program da biraz sonra yine sorar. Kütüphane: SparkFun SCD4x.",
+    "en": "The sensor measures once every 5 seconds. readMeasurement() says \"no\" while there is nothing new, and the program asks again a little later. Library: SparkFun SCD4x."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nconst int GREEN_PIN = 6;\nconst int YELLOW_PIN = 5;\nconst int RED_PIN = 4;\n\nSCD4x sensor(SCD4x_SENSOR_SCD40);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN_PIN, OUTPUT);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(RED_PIN, OUTPUT);\n  Wire.begin();\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  if (!sensor.readMeasurement()) {  // daha yeni bir ölçüm yok\n    delay(100);\n    return;\n  }\n  int co2 = sensor.getCO2();\n  digitalWrite(GREEN_PIN, co2 < 1000);\n  digitalWrite(YELLOW_PIN, co2 >= 1000 && co2 < 2000);\n  digitalWrite(RED_PIN, co2 >= 2000);\n  Serial.print(co2);\n  Serial.println(\" ppm\");\n}\n",
+  "en": "#include <Wire.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nconst int GREEN_PIN = 6;\nconst int YELLOW_PIN = 5;\nconst int RED_PIN = 4;\n\nSCD4x sensor(SCD4x_SENSOR_SCD40);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN_PIN, OUTPUT);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(RED_PIN, OUTPUT);\n  Wire.begin();\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  if (!sensor.readMeasurement()) {  // nothing new yet\n    delay(100);\n    return;\n  }\n  int co2 = sensor.getCO2();\n  digitalWrite(GREEN_PIN, co2 < 1000);\n  digitalWrite(YELLOW_PIN, co2 >= 1000 && co2 < 2000);\n  digitalWrite(RED_PIN, co2 >= 2000);\n  Serial.print(co2);\n  Serial.println(\" ppm\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Işık kırmızı oldu. Pencereyi 5 dakika mı açarsın, yoksa bütün ders boyunca aralık mı bırakırsın?",
+    "en": "The light is red. Do you open the window wide for 5 minutes, or leave it ajar for the whole lesson?"
+   },
+   "answer": {
+    "tr": "Beş dakika sonuna kadar açmak daha iyidir: hava hemen değişir, duvarlar ise soğumaya vakit bulamaz.",
+    "en": "Wide open for five minutes is better: the air changes quickly and the walls have no time to get cold."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 650
+     }
+    }
+   },
+   "run": 3,
+   "unsaid": "ppm",
+   "lit": {
+    "light.G": false,
+    "light.Y": false,
+    "light.R": false
+   }
+  },
+  {
+   "run": 3,
+   "said": "650 ppm",
+   "unsaid": "No sensor",
+   "lit": {
+    "light.G": true,
+    "light.Y": false,
+    "light.R": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 1300
+     }
+    }
+   },
+   "run": 5,
+   "said": "1300 ppm",
+   "lit": {
+    "light.G": false,
+    "light.Y": true,
+    "light.R": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 2300
+     }
+    }
+   },
+   "run": 5,
+   "said": "2300 ppm",
+   "lit": {
+    "light.G": false,
+    "light.Y": false,
+    "light.R": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 700
+     }
+    }
+   },
+   "run": 5,
+   "said": "700 ppm",
+   "lit": {
+    "light.G": true,
+    "light.Y": false,
+    "light.R": false
+   }
+  }
+ ]
+}

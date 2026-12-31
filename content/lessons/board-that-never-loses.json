@@ -1,0 +1,437 @@
+{
+ "id": "board-that-never-loses",
+ "order": 452,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hiç yenilmeyen kart",
+  "en": "The board that never loses"
+ },
+ "summary": {
+  "tr": "16 çubuktan sırayla 1, 2 ya da 3 tane alırsınız; son çubuğu alan kazanır ve o hep karttır.",
+  "en": "Take turns picking 1, 2 or 3 of 16 sticks: whoever gets the last one wins, and that is always the board."
+ },
+ "project": {
+  "format": 1,
+  "name": "The board that never loses",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -5,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "one",
+    "item": "generic/push-button-6mm",
+    "at": [
+     14.81,
+     -53.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "generic/push-button-6mm",
+    "at": [
+     32.59,
+     -53.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "three",
+    "item": "generic/push-button-6mm",
+    "at": [
+     50.37,
+     -53.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     114.93,
+     34.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "LCD'nin bir satırında 16 harf yeri vardır, 16 çubuk tam sığar. SDA A4'e, SCL A5'e gider.",
+    "en": "A row of the LCD has room for 16 letters, just right for 16 sticks. SDA goes to A4 and SCL to A5."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç düğme",
+    "en": "Three buttons"
+   },
+   "text": {
+    "tr": "Soldan sağa düğmeler 1, 2 ve 3 çubuk alır. D12, D11 ve D10 ile GND arasındadırlar.",
+    "en": "From left to right the buttons take 1, 2 and 3 sticks. They sit between D12, D11 and D10 and GND."
+   },
+   "pins": [
+    [
+     "one",
+     "1"
+    ],
+    [
+     "two",
+     "1"
+    ],
+    [
+     "three",
+     "1"
+    ],
+    [
+     "uno",
+     "D12"
+    ],
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartın sırrı",
+    "en": "The secret of the board"
+   },
+   "text": {
+    "tr": "16, dörde tam bölünür. Sen 1 alırsan kart 3, sen 2 alırsan 2, sen 3 alırsan 1 alır: ikiniz birlikte hep 4. Geriye 12, 8, 4 ve sonunda 0 kalır.",
+    "en": "16 can be divided by four. You take 1, the board takes 3; you take 2, it takes 2; you take 3, it takes 1: always 4 together. That leaves 12, 8, 4 and in the end 0."
+   },
+   "pins": [
+    [
+     "uno",
+     "D12"
+    ],
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst int STICKS = 16;\nconst int BUTTONS[] = {12, 11, 10};  // 1, 2, 3 çubuk alır\nconst bool YOU_START = true;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint left;  // kalan çubuk\n\nvoid write(String text) {\n  lcd.setCursor(0, 1);\n  lcd.print(text + \"                \");  // boşluklar eski yazıyı siler\n}\n\nvoid take(int count) {\n  for (int i = 0; i < count && left > 0; i++) {\n    left--;\n    lcd.setCursor(left, 0);\n    lcd.print(' ');\n    delay(300);\n  }\n}\n\nint yourChoice() {\n  while (true) {\n    for (int i = 0; i < 3; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        delay(30);\n        while (digitalRead(BUTTONS[i]) == LOW) {}\n        return i + 1;\n      }\n    }\n  }\n}\n\nint boardsChoice() {\n  int rest = left % 4;          // dörde bölünce kalan\n  return rest > 0 ? rest : 1;   // kalan yoksa kart kaybediyor demektir; bir tane alıp hata yapmanı bekler\n}\n\nvoid setup() {\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  left = STICKS;\n  lcd.setCursor(0, 0);\n  for (int i = 0; i < STICKS; i++) lcd.print('|');\n\n  bool yourTurn = YOU_START;\n  while (left > 0) {\n    if (yourTurn) {\n      write(String(left) + \" kaldi, 1-3?\");\n      take(yourChoice());\n    } else {\n      delay(500);\n      int count = boardsChoice();\n      write(String(\"Kart aldi: \") + count);\n      take(count);\n      delay(500);\n    }\n    yourTurn = !yourTurn;\n  }\n  // Son çubuğu alan, sırası biten kişidir.\n  write(yourTurn ? \"Kart kazandi!\" : \"Sen kazandin!\");\n  delay(3000);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst int STICKS = 16;\nconst int BUTTONS[] = {12, 11, 10};  // take 1, 2 or 3 sticks\nconst bool YOU_START = true;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint left;  // sticks that are left\n\nvoid write(String text) {\n  lcd.setCursor(0, 1);\n  lcd.print(text + \"                \");  // the spaces wipe the old text\n}\n\nvoid take(int count) {\n  for (int i = 0; i < count && left > 0; i++) {\n    left--;\n    lcd.setCursor(left, 0);\n    lcd.print(' ');\n    delay(300);\n  }\n}\n\nint yourChoice() {\n  while (true) {\n    for (int i = 0; i < 3; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        delay(30);\n        while (digitalRead(BUTTONS[i]) == LOW) {}\n        return i + 1;\n      }\n    }\n  }\n}\n\nint boardsChoice() {\n  int rest = left % 4;          // what is left over after dividing by four\n  return rest > 0 ? rest : 1;   // no rest means it is losing: it takes one and hopes for your mistake\n}\n\nvoid setup() {\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  left = STICKS;\n  lcd.setCursor(0, 0);\n  for (int i = 0; i < STICKS; i++) lcd.print('|');\n\n  bool yourTurn = YOU_START;\n  while (left > 0) {\n    if (yourTurn) {\n      write(String(left) + \" left, 1-3?\");\n      take(yourChoice());\n    } else {\n      delay(500);\n      int count = boardsChoice();\n      write(String(\"The board: \") + count);\n      take(count);\n      delay(500);\n    }\n    yourTurn = !yourTurn;\n  }\n  // The last stick went to the one whose turn has just ended.\n  write(yourTurn ? \"The board wins!\" : \"You win!\");\n  delay(3000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı nasıl yenersin?",
+    "en": "How can you beat the board?"
+   },
+   "answer": {
+    "tr": "YOU_START değerini false yap: ilk hamleyi kart yapar ve 1 alır, 15 kalır. Sen 3 al, 12 kalsın; bundan sonra onun sırrını sen kullanırsın.",
+    "en": "Set YOU_START to false: the board goes first and takes 1, which leaves 15. Take 3 to make it 12, and from then on its secret is yours."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.3,
+   "shows": {
+    "lcd": [
+     "||||||||||||||||",
+     "16 left, 1-3?"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "two": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "two": {}
+   },
+   "run": 1.4,
+   "shows": {
+    "lcd": [
+     "||||||||||||",
+     "The board: 2"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "shows": {
+    "lcd": "12 left, 1-3?"
+   }
+  },
+  {
+   "hold": {
+    "three": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "three": {}
+   },
+   "run": 1.6,
+   "shows": {
+    "lcd": "The board: 1"
+   }
+  },
+  {
+   "run": 0.8,
+   "shows": {
+    "lcd": [
+     "||||||||",
+     "8 left, 1-3?"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "one": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 1.2,
+   "shows": {
+    "lcd": "The board: 3"
+   }
+  },
+  {
+   "run": 1.2,
+   "shows": {
+    "lcd": [
+     "||||",
+     "4 left, 1-3?"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "three": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "three": {}
+   },
+   "run": 2.4,
+   "shows": {
+    "lcd": "The board wins!"
+   }
+  },
+  {
+   "run": 3,
+   "shows": {
+    "lcd": [
+     "||||||||||||||||",
+     "16 left, 1-3?"
+    ]
+   }
+  }
+ ]
+}

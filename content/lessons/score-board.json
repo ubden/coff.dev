@@ -1,0 +1,298 @@
+{
+ "id": "score-board",
+ "order": 309,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Basketbol skor tabelası",
+  "en": "A basketball scoreboard"
+ },
+ "summary": {
+  "tr": "Sekiz düğme iki takımın sayısını tutar, önde olanın üstündeki dört ışık yanar.",
+  "en": "Eight keys keep the score of two teams, and four lights shine above the one that leads."
+ },
+ "project": {
+  "format": 1,
+  "name": "A basketball scoreboard",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "panel",
+    "item": "generic/tm1638-led-key",
+    "at": [
+     100.93,
+     36.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "panel",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "panel",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "panel",
+     "STB"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "panel",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "panel",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "A2"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Paneli bağla",
+    "en": "Connect the panel"
+   },
+   "text": {
+    "tr": "Sekiz hane, sekiz ışık ve sekiz düğme için üç sinyal teli yeter: STB A0'a, CLK A1'e, DIO A2'ye gider. Düğmeler de aynı tellerden okunur. A pinleri sıradan birer dijital pin olarak da çalışır.",
+    "en": "Three signal wires serve eight digits, eight lights and eight keys: STB goes to A0, CLK to A1 and DIO to A2. The keys are read over the same wires. The A pins also work as plain digital pins."
+   },
+   "pins": [
+    [
+     "panel",
+     "STB"
+    ],
+    [
+     "panel",
+     "CLK"
+    ],
+    [
+     "panel",
+     "DIO"
+    ],
+    [
+     "panel",
+     "VCC"
+    ],
+    [
+     "panel",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeleri paylaştır",
+    "en": "Share out the keys"
+   },
+   "text": {
+    "tr": "S1-S4 ev sahibinin, S5-S8 konuğundur. Her takımın düğmeleri sırayla 1, 2 ve 3 sayı ekler, sonuncusu yanlış basışı geri alır.",
+    "en": "S1 to S4 belong to the home team, S5 to S8 to the guests. The keys of a team add 1, 2 and 3 points, and the last one takes back a wrong press."
+   },
+   "pins": [
+    [
+     "panel",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız yeni basışı say",
+    "en": "Count only a new press"
+   },
+   "text": {
+    "tr": "readButtons bir bayt verir, her düğmeye bir bit düşer. keys & ~before yalnız şimdi basılı olup az önce basılı olmayan düğmeleri bırakır.",
+    "en": "readButtons gives one byte with a bit for each key. keys & ~before leaves only the keys that are down now and were not a moment ago."
+   },
+   "pins": [
+    [
+     "panel",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önde olanı göster",
+    "en": "Show who leads"
+   },
+   "text": {
+    "tr": "Dört ışık soldaki takımın, dört ışık sağdakinindir. Beraberlikte hiçbiri yanmaz.",
+    "en": "Four lights belong to the team on the left, four to the team on the right. In a draw all stay dark."
+   },
+   "pins": [
+    [
+     "panel",
+     "STB"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1638plus.h>\n\nTM1638plus panel(A0, A1, A2, false);  // STB, CLK, DIO\nconst int POINTS[4] = {1, 2, 3, -1};  // her takımın dört düğmesi\nint home = 0, guest = 0;\nbyte before = 0;\n\nvoid showScore() {\n  char text[9];\n  snprintf(text, sizeof(text), \"%-4d%4d\", home, guest);\n  panel.displayText(text);\n  for (int light = 0; light < 8; light++) {\n    bool leads = light < 4 ? home > guest : guest > home;\n    panel.setLED(light, leads);\n  }\n  Serial.print(home);\n  Serial.print(\" - \");\n  Serial.println(guest);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n  showScore();\n}\n\nvoid loop() {\n  byte keys = panel.readButtons();  // her düğme için bir bit\n  byte fresh = keys & ~before;      // şimdi basılı, az önce değildi\n  before = keys;\n  if (fresh != 0) {\n    for (int key = 0; key < 8; key++) {\n      if (!bitRead(fresh, key)) continue;\n      int points = POINTS[key % 4];\n      if (key < 4) home = max(0, home + points);\n      else guest = max(0, guest + points);\n    }\n    showScore();\n  }\n  delay(20);\n}\n",
+  "en": "#include <TM1638plus.h>\n\nTM1638plus panel(A0, A1, A2, false);  // STB, CLK, DIO\nconst int POINTS[4] = {1, 2, 3, -1};  // the four keys of each team\nint home = 0, guest = 0;\nbyte before = 0;\n\nvoid showScore() {\n  char text[9];\n  snprintf(text, sizeof(text), \"%-4d%4d\", home, guest);\n  panel.displayText(text);\n  for (int light = 0; light < 8; light++) {\n    bool leads = light < 4 ? home > guest : guest > home;\n    panel.setLED(light, leads);\n  }\n  Serial.print(home);\n  Serial.print(\" - \");\n  Serial.println(guest);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n  showScore();\n}\n\nvoid loop() {\n  byte keys = panel.readButtons();  // one bit for each key\n  byte fresh = keys & ~before;      // down now, but not a moment ago\n  before = keys;\n  if (fresh != 0) {\n    for (int key = 0; key < 8; key++) {\n      if (!bitRead(fresh, key)) continue;\n      int points = POINTS[key % 4];\n      if (key < 4) home = max(0, home + points);\n      else guest = max(0, guest + points);\n    }\n    showScore();\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "before değişkeni olmasa ne olurdu?",
+    "en": "What would happen without the variable before?"
+   },
+   "answer": {
+    "tr": "Düğmeyi yarım saniye basılı tutmak 25 basket sayılırdı, çünkü program saniyede yaklaşık 50 kez bakar.",
+    "en": "Holding a key for half a second would count as 25 baskets, because the program looks about 50 times a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "0 - 0",
+   "lit": {
+    "panel.led1": false,
+    "panel.led5": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 3
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "3 - 0",
+   "unsaid": "6 - 0",
+   "lit": {
+    "panel.led1": true,
+    "panel.led4": true,
+    "panel.led5": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "unsaid": "-"
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 7
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "3 - 3"
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 5
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "3 - 4",
+   "lit": {
+    "panel.led1": false,
+    "panel.led8": true
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 8
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "3 - 3",
+   "lit": {
+    "panel.led1": false,
+    "panel.led8": false
+   }
+  }
+ ]
+}

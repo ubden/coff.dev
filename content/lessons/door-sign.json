@@ -1,362 +1,411 @@
 {
-  "id": "door-sign",
-  "order": 53,
-  "minutes": 30,
-  "title": {
-    "tr": "Elektriksiz de yazan levha",
-    "en": "A sign that needs no power"
-  },
-  "summary": {
-    "tr": "Odanın kapısı için bir e-kâğıt levha: düğmeye bastıkça yazı değişir. Kartın elektriğini kessen de son yazı ekranda kalır.",
-    "en": "An e-paper sign for the door of your room: press a button and the word changes. Even without power the last word stays on the display."
-  },
-  "project": {
-    "format": 1,
-    "name": "Door sign",
-    "items": [
-      {
-        "uid": "bb",
-        "item": "generic/breadboard-830",
-        "at": [
-          0,
-          0
-        ],
-        "rot": 0
-      },
-      {
-        "uid": "esp",
-        "item": "doit/esp32-devkit-v1",
-        "at": [
-          5.23,
-          0.05
-        ],
-        "rot": 90
-      },
-      {
-        "uid": "paper",
-        "item": "waveshare/epaper-154-module",
-        "at": [
-          56,
-          68
-        ],
-        "rot": 270
-      }
+ "id": "door-sign",
+ "order": 53,
+ "minutes": 30,
+ "title": {
+  "tr": "Elektriksiz de yazan levha",
+  "en": "A sign that needs no power"
+ },
+ "summary": {
+  "tr": "Odanın kapısı için bir e-kâğıt levha: düğmeye bastıkça yazı değişir. Kartın elektriğini kessen de son yazı ekranda kalır.",
+  "en": "An e-paper sign for the door of your room: press a button and the word changes. Even without power the last word stays on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Door sign",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
     ],
-    "wires": [
-      {
-        "id": "w1",
-        "from": [
-          "bb",
-          "a1"
-        ],
-        "to": [
-          "bb",
-          "L+1"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w2",
-        "from": [
-          "bb",
-          "a2"
-        ],
-        "to": [
-          "bb",
-          "L-1"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w3",
-        "from": [
-          "paper",
-          "VCC"
-        ],
-        "to": [
-          "bb",
-          "L+23"
-        ],
-        "color": "red"
-      },
-      {
-        "id": "w4",
-        "from": [
-          "paper",
-          "GND"
-        ],
-        "to": [
-          "bb",
-          "L-22"
-        ],
-        "color": "black"
-      },
-      {
-        "id": "w5",
-        "from": [
-          "paper",
-          "DIN"
-        ],
-        "to": [
-          "bb",
-          "a15"
-        ],
-        "color": "blue"
-      },
-      {
-        "id": "w6",
-        "from": [
-          "paper",
-          "CLK"
-        ],
-        "to": [
-          "bb",
-          "a9"
-        ],
-        "color": "yellow"
-      },
-      {
-        "id": "w7",
-        "from": [
-          "paper",
-          "CS"
-        ],
-        "to": [
-          "bb",
-          "a8"
-        ],
-        "color": "orange"
-      },
-      {
-        "id": "w8",
-        "from": [
-          "paper",
-          "DC"
-        ],
-        "to": [
-          "bb",
-          "a7"
-        ],
-        "color": "purple"
-      },
-      {
-        "id": "w9",
-        "from": [
-          "paper",
-          "RST"
-        ],
-        "to": [
-          "bb",
-          "a6"
-        ],
-        "color": "white"
-      },
-      {
-        "id": "w10",
-        "from": [
-          "paper",
-          "BUSY"
-        ],
-        "to": [
-          "bb",
-          "a5"
-        ],
-        "color": "green"
-      }
-    ]
-  },
-  "steps": [
-    {
-      "title": {
-        "tr": "Kart ve iki ray",
-        "en": "The board and two rails"
-      },
-      "text": {
-        "tr": "ESP32'yi breadboard'un sol ucuna tak: 3V3 pini 1. sütuna gelsin. a1'den artı raya, a2'den eksi raya birer kablo çek.",
-        "en": "Plug the ESP32 into the left end of the breadboard, with pin 3V3 in column 1. Run a wire from a1 to the plus rail and from a2 to the minus rail."
-      },
-      "pins": [
-        [
-          "esp",
-          "3V3"
-        ],
-        [
-          "esp",
-          "GND2"
-        ],
-        [
-          "bb",
-          "a1"
-        ],
-        [
-          "bb",
-          "a2"
-        ],
-        [
-          "bb",
-          "L+1"
-        ],
-        [
-          "bb",
-          "L-1"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Sekiz kablo",
-        "en": "Eight wires"
-      },
-      "text": {
-        "tr": "VCC artı raya, GND eksi raya. Resim SPI ile gider: DIN D23'e, CLK D18'e, CS D5'e. DC TX2'ye, RST RX2'ye, BUSY D4'e bağlanır.",
-        "en": "VCC goes to the plus rail and GND to the minus rail. The picture travels over SPI: DIN to D23, CLK to D18 and CS to D5. DC goes to TX2, RST to RX2 and BUSY to D4."
-      },
-      "pins": [
-        [
-          "paper",
-          "VCC"
-        ],
-        [
-          "paper",
-          "GND"
-        ],
-        [
-          "paper",
-          "DIN"
-        ],
-        [
-          "paper",
-          "CLK"
-        ],
-        [
-          "paper",
-          "CS"
-        ],
-        [
-          "paper",
-          "DC"
-        ],
-        [
-          "paper",
-          "RST"
-        ],
-        [
-          "paper",
-          "BUSY"
-        ],
-        [
-          "esp",
-          "D23"
-        ],
-        [
-          "esp",
-          "D18"
-        ],
-        [
-          "esp",
-          "D5"
-        ],
-        [
-          "esp",
-          "TX2"
-        ],
-        [
-          "esp",
-          "RX2"
-        ],
-        [
-          "esp",
-          "D4"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Kâğıt gibi bir ekran",
-        "en": "A display like paper"
-      },
-      "text": {
-        "tr": "Ekranın içinde küçücük siyah ve beyaz taneler var. Gerilim taneleri öne ya da arkaya çeker, sonra yerlerinde kalırlar. Bu yüzden ışığı yoktur, güneşte de okunur ve yalnız yazı değişirken elektrik harcar.",
-        "en": "Inside the display are tiny black and white grains. A voltage pulls them to the front or to the back, and there they stay. That is why it has no light of its own, is easy to read in the sun and uses power only while the picture changes."
-      },
-      "pins": [
-        [
-          "paper",
-          "VCC"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "BUSY: bekle, çiziyorum",
-        "en": "BUSY: wait, I am drawing"
-      },
-      "text": {
-        "tr": "Taneler yavaştır, yeni bir resim yaklaşık iki saniye sürer ve bu sırada ekran birkaç kez yanıp söner. BUSY pini o sürede 1 kalır; kitaplık yeni bir şey göndermeden önce onu bekler.",
-        "en": "The grains are slow. A new picture takes about two seconds, and the display flashes a few times on the way. BUSY stays 1 all that time, and the library waits for it before it sends anything new."
-      },
-      "pins": [
-        [
-          "paper",
-          "BUSY"
-        ],
-        [
-          "esp",
-          "D4"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "tr": "Bas, sonra elektriği kes",
-        "en": "Press, then cut the power"
-      },
-      "text": {
-        "tr": "Çalıştır, yazı gelsin. Karttaki BOOT düğmesine bas: sıradaki yazı çıkar. Şimdi durdur: ekran yazıyı göstermeye devam eder. Yeniden çalıştırınca kart hangi yazıda kaldığını da bilir, çünkü Preferences onu kalıcı belleğe yazdı.",
-        "en": "Run it and wait for the word. Press the BOOT button on the board: the next word appears. Now stop it: the display goes on showing the word. When you run it again the board also knows where it was, because Preferences wrote it into lasting memory."
-      },
-      "pins": [
-        [
-          "paper",
-          "RST"
-        ]
-      ]
-    }
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "paper",
+    "item": "waveshare/epaper-154-module",
+    "at": [
+     56,
+     68
+    ],
+    "rot": 270
+   }
   ],
-  "code": {
-    "tr": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n#include <Preferences.h>\n\n// CS 5, DC 17, RST 16, BUSY 4\nGxEPD2_BW<GxEPD2_154_D67, GxEPD2_154_D67::HEIGHT> display(GxEPD2_154_D67(5, 17, 16, 4));\nPreferences memory;\n\nconst int NEXT = 0;   // karttaki BOOT düğmesi\nconst char* SIGNS[3] = {\"Gelin\", \"Sessiz\", \"Uykuda\"};\nint sign = 0;\n\nvoid show(const char* text) {\n  int16_t x, y;\n  uint16_t w, h;\n  display.getTextBounds(text, 0, 0, &x, &y, &w, &h);\n  display.setFullWindow();\n  display.firstPage();\n  do {\n    display.fillScreen(GxEPD_WHITE);\n    display.drawRoundRect(4, 4, 192, 192, 16, GxEPD_BLACK);\n    display.setCursor((200 - w) / 2 - x, (200 - h) / 2 - y);\n    display.print(text);\n  } while (display.nextPage());\n  display.hibernate();   // ekran uyur, yazı kalır\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(NEXT, INPUT_PULLUP);\n  display.init(115200, true, 2, false);\n  display.setRotation(0);   // pinler yukarıda\n  display.setFont(&FreeSansBold24pt7b);\n  display.setTextColor(GxEPD_BLACK);\n  memory.begin(\"sign\");\n  sign = memory.getInt(\"last\", 0);\n  show(SIGNS[sign]);\n}\n\nvoid loop() {\n  if (digitalRead(NEXT) == HIGH) return;\n  sign = (sign + 1) % 3;\n  memory.putInt(\"last\", sign);\n  show(SIGNS[sign]);\n  while (digitalRead(NEXT) == LOW) delay(10);\n}\n",
-    "en": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n#include <Preferences.h>\n\n// CS 5, DC 17, RST 16, BUSY 4\nGxEPD2_BW<GxEPD2_154_D67, GxEPD2_154_D67::HEIGHT> display(GxEPD2_154_D67(5, 17, 16, 4));\nPreferences memory;\n\nconst int NEXT = 0;   // the BOOT button on the board\nconst char* SIGNS[3] = {\"Enter\", \"Quiet\", \"Asleep\"};\nint sign = 0;\n\nvoid show(const char* text) {\n  int16_t x, y;\n  uint16_t w, h;\n  display.getTextBounds(text, 0, 0, &x, &y, &w, &h);\n  display.setFullWindow();\n  display.firstPage();\n  do {\n    display.fillScreen(GxEPD_WHITE);\n    display.drawRoundRect(4, 4, 192, 192, 16, GxEPD_BLACK);\n    display.setCursor((200 - w) / 2 - x, (200 - h) / 2 - y);\n    display.print(text);\n  } while (display.nextPage());\n  display.hibernate();   // the display sleeps, the word stays\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(NEXT, INPUT_PULLUP);\n  display.init(115200, true, 2, false);\n  display.setRotation(0);   // the pins are at the top\n  display.setFont(&FreeSansBold24pt7b);\n  display.setTextColor(GxEPD_BLACK);\n  memory.begin(\"sign\");\n  sign = memory.getInt(\"last\", 0);\n  show(SIGNS[sign]);\n}\n\nvoid loop() {\n  if (digitalRead(NEXT) == HIGH) return;\n  sign = (sign + 1) % 3;\n  memory.putInt(\"last\", sign);\n  show(SIGNS[sign]);\n  while (digitalRead(NEXT) == LOW) delay(10);\n}\n"
-  },
-  "questions": [
-    {
-      "ask": {
-        "tr": "Bu ekranla oyun yapılır mı?",
-        "en": "Could you make a game with this display?"
-      },
-      "answer": {
-        "tr": "Pek olmaz: her resim iki saniye sürer. E-kâğıt fiyat etiketi, kitap okuyucu ve yaka kartı gibi seyrek değişen şeyler içindir.",
-        "en": "Hardly: each picture takes two seconds. E-paper is for things that seldom change, such as price tags, book readers and name badges."
-      }
-    },
-    {
-      "ask": {
-        "tr": "Neden firstPage ve nextPage var?",
-        "en": "What are firstPage and nextPage for?"
-      },
-      "answer": {
-        "tr": "Resim parça parça çizilip gönderilebilir. ESP32'nin belleği bütün resme yeter ve döngü bir kez döner; Uno'da aynı program resmi küçük şeritlerle gönderir.",
-        "en": "The picture can be drawn and sent in strips. The ESP32 has room for all of it, so the loop runs once; on an Uno the same program sends the picture in small strips."
-      }
-    },
-    {
-      "ask": {
-        "tr": "Levhayı pille aylarca nasıl çalıştırırsın?",
-        "en": "How would you run the sign on a battery for months?"
-      },
-      "answer": {
-        "tr": "Ekran zaten harcamıyor, harcayan ESP32'dir. esp_deep_sleep_start() ile kartı uyut, düğmeye basınca uyansın.",
-        "en": "The display uses nothing between two words, the ESP32 does. Let the board sleep with esp_deep_sleep_start() and have the button wake it."
-      }
-    }
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "paper",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "paper",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "paper",
+     "DIN"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "paper",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "paper",
+     "CS"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "paper",
+     "DC"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "paper",
+     "RST"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "paper",
+     "BUSY"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   }
   ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart ve iki ray",
+    "en": "The board and two rails"
+   },
+   "text": {
+    "tr": "ESP32'yi breadboard'un sol ucuna tak: 3V3 pini 1. sütuna gelsin. a1'den artı raya, a2'den eksi raya birer kablo çek.",
+    "en": "Plug the ESP32 into the left end of the breadboard, with pin 3V3 in column 1. Run a wire from a1 to the plus rail and from a2 to the minus rail."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz kablo",
+    "en": "Eight wires"
+   },
+   "text": {
+    "tr": "VCC artı raya, GND eksi raya. Resim SPI ile gider: DIN D23'e, CLK D18'e, CS D5'e. DC TX2'ye, RST RX2'ye, BUSY D4'e bağlanır.",
+    "en": "VCC goes to the plus rail and GND to the minus rail. The picture travels over SPI: DIN to D23, CLK to D18 and CS to D5. DC goes to TX2, RST to RX2 and BUSY to D4."
+   },
+   "pins": [
+    [
+     "paper",
+     "VCC"
+    ],
+    [
+     "paper",
+     "GND"
+    ],
+    [
+     "paper",
+     "DIN"
+    ],
+    [
+     "paper",
+     "CLK"
+    ],
+    [
+     "paper",
+     "CS"
+    ],
+    [
+     "paper",
+     "DC"
+    ],
+    [
+     "paper",
+     "RST"
+    ],
+    [
+     "paper",
+     "BUSY"
+    ],
+    [
+     "esp",
+     "D23"
+    ],
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "esp",
+     "D5"
+    ],
+    [
+     "esp",
+     "TX2"
+    ],
+    [
+     "esp",
+     "RX2"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kâğıt gibi bir ekran",
+    "en": "A display like paper"
+   },
+   "text": {
+    "tr": "Ekranın içinde küçücük siyah ve beyaz taneler var. Gerilim taneleri öne ya da arkaya çeker, sonra yerlerinde kalırlar. Bu yüzden ışığı yoktur, güneşte de okunur ve yalnız yazı değişirken elektrik harcar.",
+    "en": "Inside the display are tiny black and white grains. A voltage pulls them to the front or to the back, and there they stay. That is why it has no light of its own, is easy to read in the sun and uses power only while the picture changes."
+   },
+   "pins": [
+    [
+     "paper",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "BUSY: bekle, çiziyorum",
+    "en": "BUSY: wait, I am drawing"
+   },
+   "text": {
+    "tr": "Taneler yavaştır, yeni bir resim yaklaşık iki saniye sürer ve bu sırada ekran birkaç kez yanıp söner. BUSY pini o sürede 1 kalır; kütüphane yeni bir şey göndermeden önce onu bekler.",
+    "en": "The grains are slow. A new picture takes about two seconds, and the display flashes a few times on the way. BUSY stays 1 all that time, and the library waits for it before it sends anything new."
+   },
+   "pins": [
+    [
+     "paper",
+     "BUSY"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bas, sonra elektriği kes",
+    "en": "Press, then cut the power"
+   },
+   "text": {
+    "tr": "Çalıştır, yazı gelsin. Karttaki BOOT düğmesine bas: sıradaki yazı çıkar. Şimdi durdur: ekran yazıyı göstermeye devam eder. Yeniden çalıştırınca kart hangi yazıda kaldığını da bilir, çünkü Preferences onu kalıcı belleğe yazdı.",
+    "en": "Run it and wait for the word. Press the BOOT button on the board: the next word appears. Now stop it: the display goes on showing the word. When you run it again the board also knows where it was, because Preferences wrote it into lasting memory."
+   },
+   "pins": [
+    [
+     "paper",
+     "RST"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n#include <Preferences.h>\n\n// CS 5, DC 17, RST 16, BUSY 4\nGxEPD2_BW<GxEPD2_154_D67, GxEPD2_154_D67::HEIGHT> display(GxEPD2_154_D67(5, 17, 16, 4));\nPreferences memory;\n\nconst int NEXT = 0;   // karttaki BOOT düğmesi\nconst char* SIGNS[3] = {\"Gelin\", \"Sessiz\", \"Uykuda\"};\nint sign = 0;\n\nvoid show(const char* text) {\n  int16_t x, y;\n  uint16_t w, h;\n  display.getTextBounds(text, 0, 0, &x, &y, &w, &h);\n  display.setFullWindow();\n  display.firstPage();\n  do {\n    display.fillScreen(GxEPD_WHITE);\n    display.drawRoundRect(4, 4, 192, 192, 16, GxEPD_BLACK);\n    display.setCursor((200 - w) / 2 - x, (200 - h) / 2 - y);\n    display.print(text);\n  } while (display.nextPage());\n  display.hibernate();   // ekran uyur, yazı kalır\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(NEXT, INPUT_PULLUP);\n  display.init(115200, true, 2, false);\n  display.setRotation(0);   // pinler yukarıda\n  display.setFont(&FreeSansBold24pt7b);\n  display.setTextColor(GxEPD_BLACK);\n  memory.begin(\"sign\");\n  sign = memory.getInt(\"last\", 0);\n  show(SIGNS[sign]);\n}\n\nvoid loop() {\n  if (digitalRead(NEXT) == HIGH) return;\n  sign = (sign + 1) % 3;\n  memory.putInt(\"last\", sign);\n  show(SIGNS[sign]);\n  while (digitalRead(NEXT) == LOW) delay(10);\n}\n",
+  "en": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold24pt7b.h>\n#include <Preferences.h>\n\n// CS 5, DC 17, RST 16, BUSY 4\nGxEPD2_BW<GxEPD2_154_D67, GxEPD2_154_D67::HEIGHT> display(GxEPD2_154_D67(5, 17, 16, 4));\nPreferences memory;\n\nconst int NEXT = 0;   // the BOOT button on the board\nconst char* SIGNS[3] = {\"Enter\", \"Quiet\", \"Asleep\"};\nint sign = 0;\n\nvoid show(const char* text) {\n  int16_t x, y;\n  uint16_t w, h;\n  display.getTextBounds(text, 0, 0, &x, &y, &w, &h);\n  display.setFullWindow();\n  display.firstPage();\n  do {\n    display.fillScreen(GxEPD_WHITE);\n    display.drawRoundRect(4, 4, 192, 192, 16, GxEPD_BLACK);\n    display.setCursor((200 - w) / 2 - x, (200 - h) / 2 - y);\n    display.print(text);\n  } while (display.nextPage());\n  display.hibernate();   // the display sleeps, the word stays\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(NEXT, INPUT_PULLUP);\n  display.init(115200, true, 2, false);\n  display.setRotation(0);   // the pins are at the top\n  display.setFont(&FreeSansBold24pt7b);\n  display.setTextColor(GxEPD_BLACK);\n  memory.begin(\"sign\");\n  sign = memory.getInt(\"last\", 0);\n  show(SIGNS[sign]);\n}\n\nvoid loop() {\n  if (digitalRead(NEXT) == HIGH) return;\n  sign = (sign + 1) % 3;\n  memory.putInt(\"last\", sign);\n  show(SIGNS[sign]);\n  while (digitalRead(NEXT) == LOW) delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu ekranla oyun yapılır mı?",
+    "en": "Could you make a game with this display?"
+   },
+   "answer": {
+    "tr": "Pek olmaz: her resim iki saniye sürer. E-kâğıt fiyat etiketi, kitap okuyucu ve yaka kartı gibi seyrek değişen şeyler içindir.",
+    "en": "Hardly: each picture takes two seconds. E-paper is for things that seldom change, such as price tags, book readers and name badges."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Neden firstPage ve nextPage var?",
+    "en": "What are firstPage and nextPage for?"
+   },
+   "answer": {
+    "tr": "Resim parça parça çizilip gönderilebilir. ESP32'nin belleği bütün resme yeter ve döngü bir kez döner; Uno'da aynı program resmi küçük şeritlerle gönderir.",
+    "en": "The picture can be drawn and sent in strips. The ESP32 has room for all of it, so the loop runs once; on an Uno the same program sends the picture in small strips."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Levhayı pille aylarca nasıl çalıştırırsın?",
+    "en": "How would you run the sign on a battery for months?"
+   },
+   "answer": {
+    "tr": "Ekran zaten harcamıyor, harcayan ESP32'dir. esp_deep_sleep_start() ile kartı uyut, düğmeye basınca uyansın.",
+    "en": "The display uses nothing between two words, the ESP32 does. Let the board sleep with esp_deep_sleep_start() and have the button wake it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.3,
+   "said": "Enter\n",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 2.2,
+   "said": "Quiet\n",
+   "unsaid": "Asleep",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3,
+   "unsaid": "\n"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 2.3,
+   "said": "Quiet\n",
+   "unsaid": "Enter"
+  }
+ ]
 }

@@ -265,7 +265,8 @@ describe('any number that is off by one', () => {
       const written = new Map(readPins(good, place.item, place.language === 'python' ? 'python' : undefined)!.asks.flatMap((a) => a.pins).filter((p) => !p.loop).map((p) => [p.at, p.length]));
       for (const [at, length] of written) {
         const word = good.slice(at, at + length);
-        if (!/^A?\d+$/.test(word)) continue;
+        // Noise for random numbers comes from any open pin, so no number is wrong there.
+        if (!/^A?\d+$/.test(word) || /randomSeed\s*\(\s*analogRead\s*\($/.test(good.slice(0, at))) continue;
         all++;
         const source = good.slice(0, at) + word.replace(/\d+/, (n) => String(Number(n) + 1)) + good.slice(at + length);
         const fixes = mismatches(source, place).flatMap((m) => m.fixes ?? []).map((f) => apply(source, f.edit));

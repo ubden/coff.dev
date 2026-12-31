@@ -1,0 +1,392 @@
+{
+ "id": "wind-vane",
+ "order": 418,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Rüzgâr nereden esiyor?",
+  "en": "Where is the wind from?"
+ },
+ "summary": {
+  "tr": "Rüzgâr gülü mıknatısı çevirir; ekran, sallanıp duran okun ortalama yönünü yazar.",
+  "en": "A vane turns a magnet, and the display names the mean direction of an arrow that never holds still."
+ },
+ "project": {
+  "format": 1,
+  "name": "Where is the wind from?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/as5600-breakout",
+    "at": [
+     96.98,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     88,
+     -52
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dokunmadan açı ölçmek",
+    "en": "An angle without touching"
+   },
+   "text": {
+    "tr": "Rüzgâr gülünün milinin ucuna, kuzeyi bir yanında güneyi öbür yanında olan (diametrik) yuvarlak bir mıknatıs yapıştır; sensör 2 mm altında dursun. AS5600 mıknatısın yönünü 0,1 derece kadar ince ölçer. Birbirlerine değmedikleri için aşınmazlar.",
+    "en": "Glue a round magnet to the end of the axle of the vane, one with north on one side and south on the other (called diametric), and put the sensor 2 mm below it. The AS5600 measures which way the magnet points, as fine as 0.1 degrees. Nothing touches, so nothing wears out."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "LCD de aynı I2C hattını kullanır: Uno'nun üstteki SDA ve SCL pinleri A4 ve A5 ile birdir. Kurarken oku kuzeye çevir ve ekranda 0 yazana dek mıknatısı döndür.",
+    "en": "The LCD uses the same I2C line: SDA and SCL at the top of the Uno are the same as A4 and A5. When you set it up, point the arrow north and turn the magnet until the display says 0."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıların ortalaması tuzaktır",
+    "en": "The mean of angles is a trap"
+   },
+   "text": {
+    "tr": "Rüzgâr 350 ile 10 derece arasında sallanıyorsa kuzeyden esiyordur. Ama (350 + 10) / 2 = 180 eder: tam güney! Program açıyı bir ok gibi düşünür, okların uçlarını toplar ve toplam okun yönüne bakar.",
+    "en": "When the wind swings between 350 and 10 degrees it comes from the north. But (350 + 10) / 2 = 180, which is south! The program treats each angle as an arrow, adds up the arrows and looks where the sum points."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AS5600.h>\n#include <LiquidCrystal_I2C.h>\n#include <Wire.h>\n\nconst char* NAMES[] = {\"K \", \"KD\", \"D \", \"GD\", \"G \", \"GB\", \"B \", \"KB\"};\n\nAS5600 sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat north = 0;               // okların toplamı\nfloat east = 0;\nint turns = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Ruzgar yonu\");\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  float now = sensor.readAngle() * AS5600_RAW_TO_RADIANS;\n  north = north * 0.98 + cos(now);      // eski oklar yavaş yavaş kısalır\n  east = east * 0.98 + sin(now);\n\n  if (++turns == 20) {\n    turns = 0;\n    float mean = degrees(atan2(east, north));\n    if (mean < 0) mean += 360;\n    const char* name = NAMES[(int)round(mean / 45) % 8];\n    lcd.setCursor(0, 1);\n    lcd.print(name);\n    lcd.print(\" \");\n    lcd.print((int)round(mean) % 360);\n    lcd.print(\"  \");\n    Serial.print(name);\n    Serial.print(\" \");\n    Serial.println((int)round(mean) % 360);\n  }\n  delay(20);\n}\n",
+  "en": "#include <AS5600.h>\n#include <LiquidCrystal_I2C.h>\n#include <Wire.h>\n\nconst char* NAMES[] = {\"N \", \"NE\", \"E \", \"SE\", \"S \", \"SW\", \"W \", \"NW\"};\n\nAS5600 sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat north = 0;               // the sum of the arrows\nfloat east = 0;\nint turns = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Wind from\");\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  float now = sensor.readAngle() * AS5600_RAW_TO_RADIANS;\n  north = north * 0.98 + cos(now);      // old arrows slowly get shorter\n  east = east * 0.98 + sin(now);\n\n  if (++turns == 20) {\n    turns = 0;\n    float mean = degrees(atan2(east, north));\n    if (mean < 0) mean += 360;\n    const char* name = NAMES[(int)round(mean / 45) % 8];\n    lcd.setCursor(0, 1);\n    lcd.print(name);\n    lcd.print(\" \");\n    lcd.print((int)round(mean) % 360);\n    lcd.print(\"  \");\n    Serial.print(name);\n    Serial.print(\" \");\n    Serial.println((int)round(mean) % 360);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Haberlerde \"kuzey rüzgârı\" denince hava nereye gider?",
+    "en": "The news says \"north wind\". Which way does the air move?"
+   },
+   "answer": {
+    "tr": "Güneye. Rüzgâra geldiği yönün adı verilir; gülün oku da rüzgârın geldiği yeri gösterir.",
+    "en": "To the south. A wind is named after where it comes from, and the arrow of a vane points there too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 350
+     }
+    }
+   },
+   "run": 5,
+   "said": "N  350",
+   "unsaid": "No sensor",
+   "shows": {
+    "lcd": "N  350"
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 10
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "N ",
+   "unsaid": [
+    "S",
+    "E",
+    "W",
+    "N  10\r"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 350
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "N ",
+   "unsaid": [
+    "S",
+    "E",
+    "W",
+    "N  350"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 10
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "N ",
+   "unsaid": [
+    "S",
+    "E",
+    "W",
+    "N  10\r"
+   ],
+   "shows": {
+    "lcd": "N "
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 135
+     }
+    }
+   },
+   "run": 8,
+   "said": "SE 135",
+   "shows": {
+    "lcd": "SE 135"
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "magnet": 270
+     }
+    }
+   },
+   "run": 8,
+   "said": "W  270",
+   "shows": {
+    "lcd": "W  270"
+   }
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "id": "type-a-tune",
+ "order": 470,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yazdığın şarkıyı çalar",
+  "en": "Type a tune"
+ },
+ "summary": {
+  "tr": "Seri ekrana notaları harfle yaz, hoparlör çalsın; her notanın frekansını formül bulur.",
+  "en": "Type notes as letters into the serial window and the speaker plays them; a formula finds the frequency of each."
+ },
+ "project": {
+  "format": 1,
+  "name": "Type a tune",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     57.31,
+     -50.83
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlör",
+    "en": "The speaker"
+   },
+   "text": {
+    "tr": "SIG, GP16'ya gider; gücünü 3,3V raydan alır. Modülün küçük yükselteci sesi büyütür.",
+    "en": "SIG goes to GP16, and the 3.3V rail feeds the module. Its little amplifier makes the sound louder."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Notaları yaz",
+    "en": "Write the notes"
+   },
+   "text": {
+    "tr": "c do, d re, e mi, f fa, g sol, a la, b si demektir; yanındaki sayı oktavdır. \"c4 d4 e4 c4 c4 d4 e4 c4\" yazıp gönder. # yarım perde inceltir, - susar.",
+    "en": "c, d, e, f, g, a and b are the notes, and the number is the octave. Send \"c4 d4 e4 c4 c4 d4 e4 c4\". A # raises the note by a semitone, a - is a rest."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek sayıdan bütün piyano",
+    "en": "A whole piano from one number"
+   },
+   "text": {
+    "tr": "Bir oktavda 12 yarım perde vardır ve bir oktav frekansı ikiye katlar. Bu yüzden her yarım perde 2^(1/12) = 1,0595 katıdır; a4'ün 440 Hz olduğunu bilmek hepsine yeter.",
+    "en": "An octave has 12 semitones and doubles the frequency. So each semitone is 2^(1/12) = 1.0595 times the last one, and knowing that a4 is 440 Hz is enough for all of them."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import PWM, Pin\nfrom time import sleep_ms\n\nBEAT = 250  # bir notanın süresi, milisaniye\nSEMITONES = {\"c\": 0, \"d\": 2, \"e\": 4, \"f\": 5, \"g\": 7, \"a\": 9, \"b\": 11}\n\nspeaker = PWM(Pin(16), freq=440, duty_u16=0)\n\n\ndef hertz(note):\n    # a4'ten kaç yarım perde uzakta?\n    steps = SEMITONES[note[0]] + 12 * int(note[-1]) - 57\n    if \"#\" in note:\n        steps += 1\n    return round(440 * 2 ** (steps / 12))\n\n\ndef play(note):\n    if note != \"-\":\n        speaker.freq(hertz(note))\n        speaker.duty_u16(32768)\n    sleep_ms(BEAT)\n    speaker.duty_u16(0)\n    sleep_ms(30)\n\n\nwhile True:\n    for note in input(\"Notalar: \").lower().split():\n        try:\n            play(note)\n        except (KeyError, ValueError):\n            print(\"Bunu bilmiyorum:\", note)\n",
+  "en": "from machine import PWM, Pin\nfrom time import sleep_ms\n\nBEAT = 250  # how long a note lasts, in milliseconds\nSEMITONES = {\"c\": 0, \"d\": 2, \"e\": 4, \"f\": 5, \"g\": 7, \"a\": 9, \"b\": 11}\n\nspeaker = PWM(Pin(16), freq=440, duty_u16=0)\n\n\ndef hertz(note):\n    # How many semitones away from a4?\n    steps = SEMITONES[note[0]] + 12 * int(note[-1]) - 57\n    if \"#\" in note:\n        steps += 1\n    return round(440 * 2 ** (steps / 12))\n\n\ndef play(note):\n    if note != \"-\":\n        speaker.freq(hertz(note))\n        speaker.duty_u16(32768)\n    sleep_ms(BEAT)\n    speaker.duty_u16(0)\n    sleep_ms(30)\n\n\nwhile True:\n    for note in input(\"Notes: \").lower().split():\n        try:\n            play(note)\n        except (KeyError, ValueError):\n            print(\"I do not know\", note)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "c5 kaç Hz'dir? Önce a4'ten say.",
+    "en": "What is c5 in Hz? Count from a4 first."
+   },
+   "answer": {
+    "tr": "a4'ten c5'e 3 yarım perde vardır: 440 x 2^(3/12) = 523 Hz.",
+    "en": "From a4 to c5 there are 3 semitones: 440 x 2^(3/12) = 523 Hz."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Notes: ",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "send": "c4 a4 - F#5 x4 b3\n",
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     258,
+     266
+    ]
+   }
+  },
+  {
+   "run": 0.28,
+   "sounds": {
+    "speaker": [
+     434,
+     446
+    ]
+   }
+  },
+  {
+   "run": 0.28,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 0.28,
+   "sounds": {
+    "speaker": [
+     730,
+     750
+    ]
+   },
+   "unsaid": "know"
+  },
+  {
+   "run": 0.28,
+   "said": "I do not know x4",
+   "sounds": {
+    "speaker": [
+     243,
+     251
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "said": "Notes: ",
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

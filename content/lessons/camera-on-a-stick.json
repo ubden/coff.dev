@@ -1,0 +1,489 @@
+{
+ "id": "camera-on-a-stick",
+ "order": 371,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kamerayı çubukla çevir",
+  "en": "Steer a camera with a stick"
+ },
+ "summary": {
+  "tr": "Çubuk açıyı değil hızı söyler: iterken kamera döner, bırakınca baktığı yerde kalır.",
+  "en": "The stick gives a speed, not an angle: push and the camera turns, let go and it keeps looking there."
+ },
+ "project": {
+  "format": 1,
+  "name": "Steer a camera with a stick",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     13,
+     -50
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "pan",
+    "item": "towerpro/sg90",
+    "at": [
+     28,
+     72
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "tilt",
+    "item": "towerpro/sg90",
+    "at": [
+     82,
+     72
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -92,
+     10
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "stick",
+     "VRx"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "stick",
+     "VRy"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "stick",
+     "SW"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pan",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pan",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pan",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "tilt",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "tilt",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "tilt",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Joystick 3,3 V ister",
+    "en": "The stick gets 3.3 V"
+   },
+   "text": {
+    "tr": "Joystick'in 5V yazan pinini Pico'nun 3V3 pinine bağla. 5 V verirsen çubuk uçtayken Pico'nun pinine 5 V gelir; bu pinler en çok 3,3 V'a dayanır.",
+    "en": "Join the pin of the stick marked 5V with 3V3 of the Pico. With 5 V the Pico would get 5 V on its pin when the stick is at the end, and these pins stand 3.3 V at most."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "stick",
+     "GND"
+    ],
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "pico",
+     "GND5"
+    ],
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoların pili",
+    "en": "Batteries for the servos"
+   },
+   "text": {
+    "tr": "İki servo dört AA pilden beslenir. Pilin eksisi ile Pico'nun GND'si alt eksi rayda birleşir; sinyalin 0'ı iki taraf için de aynı olur.",
+    "en": "Two servos live on four AA batteries. Minus of the batteries and GND of the Pico meet on the lower minus rail, so that 0 means the same on both sides."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "pan",
+     "VCC"
+    ],
+    [
+     "pan",
+     "GND"
+    ],
+    [
+     "tilt",
+     "VCC"
+    ],
+    [
+     "tilt",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açı değil, hız",
+    "en": "A speed, not an angle"
+   },
+   "text": {
+    "tr": "Çubuk doğrudan açıyı söyleseydi bıraktığın an kamera ortaya dönerdi. Program çubuğun ne kadar itildiğini her 20 milisaniyede açıya ekler. Az itersen yavaş, çok itersen hızlı döner; gerçek kamera kumandaları da böyledir.",
+    "en": "If the stick gave the angle itself, the camera would jump back to the middle when you let go. Instead the program adds the push of the stick to the angle every 20 milliseconds. A small push turns slowly, a big one fast; real camera controls work like this."
+   },
+   "pins": [
+    [
+     "pan",
+     "Signal"
+    ],
+    [
+     "tilt",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortadaki ölü bölge",
+    "en": "The dead zone in the middle"
+   },
+   "text": {
+    "tr": "Bırakılan çubuk hiç tam ortada durmaz. Yüzde 10'dan küçük itişi 0 sayarız, yoksa kamera kendi kendine yavaşça kayar. Çubuğa bastırınca kamera ortaya bakar.",
+    "en": "A stick that is let go never stands exactly in the middle. We count a push below 10 percent as 0, or the camera would creep away by itself. Press the stick down and the camera looks to the middle."
+   },
+   "pins": [
+    [
+     "stick",
+     "SW"
+    ],
+    [
+     "pico",
+     "GP22"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, PWM, Pin\nfrom time import sleep_ms\n\nFASTEST = 2                    # 20 milisaniyede en çok derece\n\n\nclass Axis:\n    def __init__(self, stick_pin, servo_pin):\n        self.stick = ADC(stick_pin)\n        self.servo = PWM(Pin(servo_pin), freq=50)\n        self.look(90)\n\n    def look(self, angle):\n        self.angle = min(170, max(10, angle))\n        self.servo.duty_ns(500_000 + int(self.angle * 1_900_000 / 180))\n\n    def follow(self):\n        push = self.stick.read_u16() / 32768 - 1     # -1 ile 1 arası\n        if abs(push) > 0.1:\n            self.look(self.angle + push * FASTEST)\n\n\npan = Axis(27, 14)\ntilt = Axis(26, 15)\npress = Pin(22, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    pan.follow()\n    tilt.follow()\n    if press.value() == 0:\n        pan.look(90)\n        tilt.look(90)\n    sleep_ms(20)\n",
+  "en": "from machine import ADC, PWM, Pin\nfrom time import sleep_ms\n\nFASTEST = 2                    # degrees in 20 milliseconds at most\n\n\nclass Axis:\n    def __init__(self, stick_pin, servo_pin):\n        self.stick = ADC(stick_pin)\n        self.servo = PWM(Pin(servo_pin), freq=50)\n        self.look(90)\n\n    def look(self, angle):\n        self.angle = min(170, max(10, angle))\n        self.servo.duty_ns(500_000 + int(self.angle * 1_900_000 / 180))\n\n    def follow(self):\n        push = self.stick.read_u16() / 32768 - 1     # from -1 to 1\n        if abs(push) > 0.1:\n            self.look(self.angle + push * FASTEST)\n\n\npan = Axis(27, 14)\ntilt = Axis(26, 15)\npress = Pin(22, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    pan.follow()\n    tilt.follow()\n    if press.value() == 0:\n        pan.look(90)\n        tilt.look(90)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Açıyı neden 10 ile 170 arasında tutuyoruz?",
+    "en": "Why do we keep the angle between 10 and 170?"
+   },
+   "answer": {
+    "tr": "Ucuz servolar 0 ve 180'e varmadan dişlinin sonuna dayanabilir. Orada zorlanır, ısınır ve pili bitirir.",
+    "en": "Cheap servos can hit the end of their gears before 0 and 180. There they push, get hot and empty the batteries."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "degrees": {
+    "pan": [
+     89,
+     91
+    ],
+    "tilt": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 50
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "pan": [
+     114,
+     121
+    ],
+    "tilt": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "pan": [
+     114,
+     123
+    ],
+    "tilt": [
+     89,
+     91
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": -100
+     }
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "tilt": [
+     9,
+     11
+    ],
+    "pan": [
+     114,
+     123
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 5
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "tilt": [
+     9,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "closed": [
+      0
+     ],
+     "sense": {
+      "along": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "pan": [
+     89,
+     91
+    ],
+    "tilt": [
+     89,
+     91
+    ]
+   }
+  }
+ ]
+}

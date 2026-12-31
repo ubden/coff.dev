@@ -760,5 +760,143 @@
     "en": "None. Connect SER of a second 74HC595 to QH' of the first one and give the other two signals to both. Then you send sixteen digits instead of eight."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 0.04,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   },
+   "milliamps": {
+    "led1.A": [
+     2.8,
+     3.3
+    ]
+   }
+  },
+  {
+   "run": 0.08,
+   "lit": {
+    "led1": false,
+    "led2": true,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  },
+  {
+   "run": 0.24,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": true,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  },
+  {
+   "run": 0.24,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": true
+   }
+  },
+  {
+   "run": 0.08,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": true,
+    "led8": false
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "led1": false,
+    "led2": true,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  },
+  {
+   "run": 0.08,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  },
+  {
+   "run": 0.24,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": true,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 0.04,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false,
+    "led7": false,
+    "led8": false
+   }
+  }
  ]
 }
