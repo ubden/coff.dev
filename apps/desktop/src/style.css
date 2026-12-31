@@ -137,6 +137,7 @@ button:disabled { cursor: default; opacity: .35; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { padding: 4px 11px; border-radius: 99px; border: 1px solid var(--edge); color: var(--soft); font-size: 13.5px; }
 :root[data-look='light'] .chip { border-color: var(--edge-strong); }
+.chip.apart { margin-left: 14px; }
 .chip:hover { color: var(--text); border-color: var(--edge-strong); }
 .chip[aria-pressed='true'] { background: var(--text); color: var(--deep); border-color: var(--text); }
 .search { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 40px; border-radius: 9px; background: var(--deep); border: 1px solid var(--edge); color: var(--soft); }

@@ -77,6 +77,8 @@ export const T = {
   sample: t('Örnek değerler', 'Sample values'),
   search: t('Ara', 'Search'),
   searchParts: t('Kart ya da parça ara', 'Search boards and parts'),
+  searchLessons: t('Ders, parça ya da kütüphane ara', 'Search lessons, parts and libraries'),
+  robotsOnly: t('Robotlar', 'Robots'),
   nothingFound: t('Bununla eşleşen bir şey yok.', 'Nothing matches this.'),
   all: t('Hepsi', 'All'),
   allKinds: t('Bütün türler', 'All kinds'),
