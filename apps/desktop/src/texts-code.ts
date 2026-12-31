@@ -19,6 +19,8 @@ export const CODE = {
   unfold: t('Alt bölümü aç', 'Open the lower part'),
   dock: t('Program ile alt bölümün arasındaki sınır', 'Border between the program and the lower part'),
   hint: t('@ parçalarını listeler, pin yerine yazılan # pinleri. Satır numarasına tıkla: program orada durur.', '@ lists your parts. In place of a pin, # lists the pins. Click a line number to stop the program there.'),
+  blink: t('Kartın ışığını yakıp söndür', 'Blink the light on the board'),
+  blinkHint: t('Hazır bir ilk program yazar. Kablo gerekmez.', 'Writes a first program for you. No wires needed.'),
   toLine: t('Bu satıra git', 'Go to this line'),
   stop: t('Program burada dursun (F9)', 'Stop the program here (F9)'),
   insert: t('Programa {} yaz', 'Write {} into the program'),

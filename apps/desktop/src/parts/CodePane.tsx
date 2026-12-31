@@ -9,6 +9,7 @@ import type { Finding } from '../code/cm-findings.ts';
 import { setRoom, useRoom } from '../code/cm-kept.ts';
 import { dockAt, LETTERS, USUAL } from '../code/cm-room.ts';
 import { Ink } from '../code/Ink.tsx';
+import { blinkFor } from '../code/start.ts';
 import type { Place } from '../code/types.ts';
 import { useCheck } from '../code/use-check.ts';
 import { MOD } from '../files.ts';
@@ -117,6 +118,8 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const starter = (l: Language) => (l === 'python' ? STARTER_PYTHON : STARTER)[lang];
   // The editor knows only one kind of line end, and whoever changes the text counts in it.
   const value = (placed.code ?? starter(language)).replace(/\r\n?/g, '\n');
+  /** Offered as long as nothing was written. */
+  const blink = value === starter(language) ? blinkFor(item, language)?.[lang] : undefined;
   /** What was written in the other language, for the way back. */
   const other = useRef<string>(undefined);
   const editor = useRef<EditorHandle>(null);
@@ -246,7 +249,14 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             <code>{help.way ?? help.name}</code> {COMMANDS[help.name] && text(COMMANDS[help.name]!)}
           </p>
         ) : (
-          <p>{text(CODE.hint)}</p>
+          <>
+            {blink && (
+              <button type="button" className="cm-fix" title={text(CODE.blinkHint)} onClick={() => (editor.current ? editor.current.put({ changes: [{ from: 0, to: value.length, insert: blink }] }, value) : onCode(uid, blink))}>
+                {text(CODE.blink)}
+              </button>
+            )}
+            <p>{text(CODE.hint)}</p>
+          </>
         )}
       </div>
       <div className="code-run">

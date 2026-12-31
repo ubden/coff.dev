@@ -152,6 +152,7 @@
 /* Always two lines high, so that the program does not move while the cursor walks from word to word. */
 .code-help { display: flex; align-items: center; height: 46px; padding: 4px 14px 0; font-size: 13.5px; line-height: 1.4; color: var(--soft); }
 .code-help p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.code-help .cm-fix { flex: none; margin-right: 10px; }
 .code-help code { color: var(--text); }
 .code-run { display: flex; align-items: center; gap: 4px; padding: 4px 12px 8px; }
 .code-run .button.main, .code-run .button.soft { margin-right: 4px; }

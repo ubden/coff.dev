@@ -1,0 +1,71 @@
+import { colorLight, type Item } from '@coff/catalog';
+import { boardOf, type Language } from '@coff/sketch';
+
+/** A first program that blinks the light on the board itself, so nothing has to be wired. Undefined for a board without a light. */
+export function blinkFor(item: Item, language: Language): { tr: string; en: string } | undefined {
+  const board = boardOf(item);
+  const light = board?.names['LED_BUILTIN'];
+  if (!board || light === undefined) return undefined;
+  // A light that takes any colour needs a message with three numbers, not a level. On some boards the core means another pin than
+  // the one with the light, so the light itself is asked.
+  const color = light === board.chip.rgb?.alias ? colorLight(item) : undefined;
+  const at = color && [...board.ids].find(([, ids]) => ids.includes(color.data))?.[0];
+  const both = (write: (say: (tr: string, en: string) => string) => string) => ({ tr: write((tr) => tr), en: write((_, en) => en) });
+  if (language === 'arduino')
+    return both((say) =>
+      at !== undefined
+        ? `const int LIGHT_PIN = ${at};  // ${say('kartın üstündeki ışık', 'the light on the board')}
+
+void setup() {
+}
+
+void loop() {
+  rgbLedWrite(LIGHT_PIN, 0, 40, 0);  // ${say('kırmızı, yeşil, mavi', 'red, green, blue')}
+  delay(500);  // ${say('yarım saniye bekle', 'wait for half a second')}
+  rgbLedWrite(LIGHT_PIN, 0, 0, 0);
+  delay(500);
+}
+`
+        : `void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);  // ${say('kartın üstündeki ışık', 'the light on the board')}
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(500);  // ${say('yarım saniye bekle', 'wait for half a second')}
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(500);
+}
+`,
+    );
+  if (at !== undefined)
+    return both(
+      (say) => `from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+light = NeoPixel(Pin(${at}), 1)  # ${say('kartın üstündeki ışık', 'the light on the board')}
+
+while True:
+    light[0] = (0, 40, 0)  # ${say('kırmızı, yeşil, mavi', 'red, green, blue')}
+    light.write()
+    sleep(0.5)  # ${say('yarım saniye bekle', 'wait for half a second')}
+    light[0] = (0, 0, 0)
+    light.write()
+    sleep(0.5)
+`,
+    );
+  // Boards from Raspberry Pi have a name for it, because on those with WiFi it is not on a pin of the chip.
+  const named = item.id.startsWith('raspberry-pi/pico');
+  return both(
+    (say) => `from machine import Pin
+from time import sleep
+
+light = Pin(${named ? '"LED"' : light}, Pin.OUT)  # ${say('kartın üstündeki ışık', 'the light on the board')}
+
+while True:
+    light.toggle()  # ${say('yanıksa söner, sönükse yanar', 'on becomes off, off becomes on')}
+    sleep(0.5)  # ${say('yarım saniye bekle', 'wait for half a second')}
+`,
+  );
+}
