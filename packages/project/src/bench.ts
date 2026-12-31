@@ -51,6 +51,10 @@ export interface Hands {
 export type AllHands = ReadonlyMap<string, Hands>;
 
 const SOURCE_OHMS = 0.05;
+/** Siemens of a supply that holds its current, or that something else lifts above its own volts. Without any it would not know where to stay with nothing connected. */
+const SUPPLY_SEEPS = 1e-6;
+/** What a regulated supply gives when its output is `under` volts too low. Above `most` amperes it lowers the voltage. */
+const regulated = (under: number, most = Infinity): number => (under < 0 ? under * SUPPLY_SEEPS : Math.min(under / SOURCE_OHMS, most + under * SUPPLY_SEEPS));
 /** Typical for an output of a chip: at 5 V an ATmega328P loses half a volt when 20 mA go through its pin. */
 const PIN_OHMS = 25;
 const CONTACT_OHMS = 0.05;
@@ -307,6 +311,9 @@ export class Bench {
   private readonly heavy: Float64Array;
   /** Nodes that were connected to something at some time since the last look. */
   private readonly held: Uint8Array;
+  /** When each node was connected to something for the last time, and when somebody last looked at that. */
+  private readonly heldAt: Float64Array;
+  private lookedAt = -Infinity;
   private trace: Trace | undefined;
   private readonly known = new Map<string, State>();
   /** The state that is known, when the circuit is in one. */
@@ -366,6 +373,7 @@ export class Bench {
     const n = this.count;
     this.fixed = new Uint8Array(n);
     this.held = new Uint8Array(n);
+    this.heldAt = new Float64Array(n).fill(-Infinity);
     this.holds = new Uint8Array(n);
     this.island = new Links(n);
     this.v = new Float64Array(n);
@@ -601,7 +609,8 @@ export class Bench {
     const [node, zero] = [this.nets.of(uid, pin)?.id, this.nets.of(uid, ground)?.id];
     if (node === undefined) return undefined;
     if (this.seen !== this.moves) {
-      this.holds.set(this.mask());
+      this.holds.fill(0);
+      this.grip(this.holds);
       this.seen = this.moves;
     }
     return this.holds[node] ? this.v[node]! - (zero === undefined ? 0 : this.v[zero]!) : undefined;
@@ -738,15 +747,14 @@ export class Bench {
       if (this.dead) continue;
       if (!into) {
         const most = currentLimit({ placed, item, pin: p });
-        // Above its current it lowers the voltage, and it never takes anything back.
-        if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(Math.max(0, Math.min(most / 1000, (own - (o! - b!)) / SOURCE_OHMS))));
+        if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(regulated(own - (o! - b!), most / 1000)));
         else this.source(uid, p.id, base, own, SOURCE_OHMS, limitOf(item, 'railMilliampsMax', { ...placed, pin: p })?.value);
         continue;
       }
       // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
       const less = limit('dropoutVolts') ?? 0;
       const switching = !!set && 'prop' in set;
-      const give = ([i, b, o]: readonly number[]) => Math.max(0, Math.min(b! + own - o!, i! - less - o!) / SOURCE_OHMS);
+      const give = ([i, b, o]: readonly number[]) => regulated(Math.min(b! + own - o!, i! - less - o!));
       this.block(uid, [into.id, base, p.id], (at) => {
         const amps = give(at);
         const takes = switching ? amps * clamp((at[2]! - at[1]!) / Math.max(1, at[0]! - at[1]!)) : amps;
@@ -1255,9 +1263,28 @@ export class Bench {
     return false;
   }
 
-  private hold(): void {
+  private hold = (): void => this.grip(this.held);
+
+  /**
+   * Marks the nodes that something holds. Where a signal swings that lasts for one wave: a bridge of diodes lets go
+   * of what it feeds whenever its input is low, but nobody would say that the smoothed voltage hangs in the air.
+   */
+  private grip(into: Uint8Array): void {
     const mask = this.mask();
-    for (let n = 0; n < mask.length; n++) this.held[n]! |= mask[n]!;
+    const since = this.time - 1.1 * this.wave;
+    for (let n = 0; n < mask.length; n++) {
+      if (mask[n]) this.heldAt[n] = this.time;
+      else if (!(this.heldAt[n]! > since)) continue;
+      into[n] = 1;
+    }
+    this.lookedAt = this.time;
+  }
+
+  /** Seconds of the longest wave of all signals. 0: none swings. */
+  private get wave(): number {
+    let long = 0;
+    for (const s of this.signals) long = Math.max(long, s.wave);
+    return long;
   }
 
   /** The nodes that something conducting holds now. The others hang in the air, whatever number came out. */
@@ -1371,6 +1398,7 @@ export class Bench {
     this.hear(h);
     this.time = h === most ? Math.min(end, edge) : this.time + h;
     this.soft = false;
+    if (this.signals.length && this.time - this.lookedAt > this.wave / 20) this.hold();
     this.trace?.add(this.time, this.v);
     if (this.answer()) {
       this.time += ANSWER;

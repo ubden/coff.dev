@@ -151,15 +151,13 @@ void loop() { ${loop} }`);
     expect(t.notes).toEqual([]);
   });
 
-  it('brings a text in and out with every effect', () => {
-    for (const effect of ['PRINT', 'SCROLL_UP', 'SCROLL_DOWN', 'SCROLL_LEFT', 'SCROLL_RIGHT', 'SLICE', 'MESH', 'FADE', 'DISSOLVE', 'BLINDS', 'RANDOM', 'WIPE', 'WIPE_CURSOR', 'SCAN_HORIZ', 'SCAN_HORIZX', 'SCAN_VERT', 'SCAN_VERTX', 'OPENING', 'OPENING_CURSOR', 'CLOSING', 'CLOSING_CURSOR', 'SCROLL_UP_LEFT', 'SCROLL_UP_RIGHT', 'SCROLL_DOWN_LEFT', 'SCROLL_DOWN_RIGHT', 'GROW_UP', 'GROW_DOWN']) {
-      const t = parola(`P.displayText("Hi", PA_CENTER, 5, 2000, PA_${effect}, PA_${effect}); while (!P.displayAnimate()) if (millis() > 1500 && millis() < 1520) Serial.print("."); Serial.println(); Serial.println(millis());`).run(1.6);
-      expect(still(t), effect).toBe(middle);
-      t.run(2.4);
-      expect(Number(t.text.split('\n')[1]), effect).toBeGreaterThanOrEqual(2000);
-      expect(still(t).includes('#'), effect).toBe(false);
-      expect(t.notes).toEqual([]);
-    }
+  it.each(['PRINT', 'SCROLL_UP', 'SCROLL_DOWN', 'SCROLL_LEFT', 'SCROLL_RIGHT', 'SLICE', 'MESH', 'FADE', 'DISSOLVE', 'BLINDS', 'RANDOM', 'WIPE', 'WIPE_CURSOR', 'SCAN_HORIZ', 'SCAN_HORIZX', 'SCAN_VERT', 'SCAN_VERTX', 'OPENING', 'OPENING_CURSOR', 'CLOSING', 'CLOSING_CURSOR', 'SCROLL_UP_LEFT', 'SCROLL_UP_RIGHT', 'SCROLL_DOWN_LEFT', 'SCROLL_DOWN_RIGHT', 'GROW_UP', 'GROW_DOWN'])('brings a text in and out with the effect %s', (effect) => {
+    const t = parola(`P.displayText("Hi", PA_CENTER, 5, 2000, PA_${effect}, PA_${effect}); while (!P.displayAnimate()) if (millis() > 1500 && millis() < 1520) Serial.print("."); Serial.println(); Serial.println(millis());`).run(1.6);
+    expect(still(t)).toBe(middle);
+    t.run(2.4);
+    expect(Number(t.text.split('\n')[1])).toBeGreaterThanOrEqual(2000);
+    expect(still(t).includes('#')).toBe(false);
+    expect(t.notes).toEqual([]);
   });
 
   it('reads the text again after a reset, and shows two zones', () => {

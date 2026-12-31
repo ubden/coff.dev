@@ -62,6 +62,11 @@ export class Signal {
     this.step = shape === 'square' || shape === 'flat' ? Infinity : 1 / hertz / STEPS;
   }
 
+  /** Seconds of a whole wave. */
+  get wave(): number {
+    return this.shape === 'flat' ? 0 : 1 / this.hertz;
+  }
+
   /** When the present piece ends. */
   get next(): number {
     return this.long === Infinity ? Infinity : (this.piece + 1) * this.long;

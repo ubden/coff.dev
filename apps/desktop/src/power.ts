@@ -28,8 +28,9 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
       const light = supplyLight(item, placed.get(uid)!, pin, mean);
       if (light) return light;
     }
+    if (pin === 'lit' && !item.pins.some((x) => x.id === 'A')) return mixed(COLOURS.map((id) => brightness(solved.light(uid, id) ?? 0)));
     const amps = solved.light(uid, pin === 'lit' ? 'A' : pin);
-    if (amps !== undefined) return { on: amps > 1e-4, level: Math.min(1, Math.sqrt(Math.max(0, amps) / 0.01)), ...voltsOf(mean.volts(uid, pin)) };
+    if (amps !== undefined) return { on: amps > LIT_AMPS, level: brightness(amps), ...voltsOf(mean.volts(uid, pin)) };
     const p = item.pins.find((x) => x.id === pin);
     const volts = solved.volts(uid, pin);
     const asked = item.kind === 'board' && !runs(uid) ? undefined : hands.get(uid)?.pins?.[pin];
@@ -49,6 +50,16 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     return { on, volts: Math.abs(shown) < 5e-4 ? 0 : shown };
   };
   return { kind: 'simulation', read, wire: (id) => (works ? mean.wire(id) : undefined), subscribe: () => () => undefined };
+}
+
+const LIT_AMPS = 1e-4;
+const brightness = (amps: number): number => (amps > LIT_AMPS ? Math.min(1, Math.sqrt(amps / 0.01)) : 0);
+
+/** The legs of a part with three lights in one lens, and what the eye makes of them together. */
+const COLOURS = ['R', 'G', 'B'];
+function mixed(levels: readonly number[]): PinState {
+  const level = Math.max(...levels);
+  return { on: level > 0, level, ...(level && { color: levels.reduce((color, l) => color * 256 + Math.round((l / level) * 255), 0) }) };
 }
 
 /** Whether a contact is closed or the button of a pin on a board is held down. `name`: place in the list of contacts, or the pin. */
