@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "pololu/qtr-1a-reflectance-sensor",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "QTR-1A reflectance sensor (item 2458)",
+  "title": {"tr": "Küçük çizgi sensörü (QTR-1A)", "en": "Tiny line sensor (QTR-1A)"},
+  "category": "sensor",
+  "summary": {"tr": "Beyazı siyahtan ayıran, tırnak büyüklüğünde bir sensör. Beyazda çıkışı neredeyse 0 V'a iner, bu yüzden siyah çizgi çok belirgin görünür. Çizgi izleyen robotun altına ya da masanın kenarını fark etmek için takılır. Yerden 6 mm'den yükseğe çıkınca ayırt edemez.", "en": "A sensor the size of a fingernail that tells white from black. Over white its output falls nearly to 0 V, so a black line shows very clearly. Mount it under a line-following robot or to notice the edge of a table. Higher than 6 mm above the floor it can no longer tell them apart."},
+  "chip": "QTR-1A",
+  "aliases": ["2458", "QTR-1A", "QTR", "QRE1113", "çizgi sensörü", "çizgi izleyen", "kızılötesi", "yansıma", "line sensor", "line follower", "reflectance", "infrared", "IR", "Pololu"],
+  "size": [7.62, 12.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "OUT", "at": [1.27, 11.43], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beyazda küçük, siyahta büyük sayı okursun. Kartta VIN'e giden 47 kΩ direnç vardır.", "en": "You read a small number over white and a large one over black. A 47 kΩ resistor on the board leads to VIN."}, "source": "product"}]},
+    {"id": "VIN", "at": [3.81, 11.43], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "5 V için yapılmıştır. 17 mA çeker; pil harcamasın diye bu pini kartının bir çıkış pininden de besleyebilirsin.", "en": "It is made for 5 V. It draws 17 mA; to save the battery you can also feed this pin from an output of your board."}, "source": "product"}]},
+    {"id": "GND", "at": [6.35, 11.43], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.81, 1.92], "d": 2.18, "ring": 0.25},
+    {"use": "silk-frame", "at": [1.27, 4.83], "w": 1.5, "h": 2.4, "width": 0.15},
+    {"use": "silk-frame", "at": [6.35, 4.83], "w": 1.5, "h": 2.4, "width": 0.15},
+    {"use": "silk-frame", "at": [3.81, 5.0], "w": 2.4, "h": 1.4, "width": 0.15},
+    {"use": "passive", "at": [1.27, 4.83], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "id": "led-resistor", "at": [6.35, 4.83], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "220 Ω direnç", "en": "220 Ω resistor"}, "info": {"tr": "Kızılötesi LED'in akımını 17 mA'de sınırlar.", "en": "Limits the current of the infrared LED to 17 mA."}},
+    {"use": "passive", "at": [3.81, 5.0], "kind": "r", "size": "0603"},
+    {"use": "block", "at": [1.95, 7.32], "w": 1.1, "h": 0.5, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [1.95, 9.12], "w": 1.1, "h": 0.5, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.67, 7.32], "w": 1.1, "h": 0.5, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.67, 9.12], "w": 1.1, "h": 0.5, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [3.81, 8.22], "w": 2.8, "h": 3.6, "tone": "#1a1c1f", "r": 0.15, "height": 1.7, "title": {"tr": "Algılayıcı", "en": "Sensor"}, "info": {"tr": "Bir yarısında kızılötesi LED, öbür yarısında ışığı gören bir transistör vardır. Yere bakan yüz budur.", "en": "One half holds an infrared LED, the other a transistor that sees light. This is the face that looks at the floor."}},
+    {"use": "block", "at": [3.81, 7.5], "w": 2, "h": 1.25, "tone": "#2e3338", "r": 0.1, "height": 1.72},
+    {"use": "block", "at": [3.81, 8.94], "w": 2, "h": 1.25, "tone": "#0b0c0e", "r": 0.1, "height": 1.72},
+    {"use": "silk-text", "at": [1.2, 10.1], "text": "OUT", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [6.4, 10.1], "text": "GND", "size": 0.8, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "product", "where": "Specifications, operating voltage 5.0 V", "when": {"tr": "Kartın yapıldığı gerilim.", "en": "The voltage the board is made for."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Specifications, operating voltage 5.0 V", "when": {"tr": "Kartın yapıldığı gerilim.", "en": "The voltage the board is made for."}},
+    "supplyMilliamps": {"value": 17, "source": "product", "where": "Specifications, supply current 17 mA", "when": {"tr": "5 V ile, kızılötesi LED yanarken.", "en": "With 5 V, while the infrared LED is on."}}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "white", "at": [[0, 0.91], [100, 0.03]], "share": true, "ohms": 47000}},
+    "source": "product",
+    "where": "Oscilloscope picture, output 1/8 inch away from a spinning white disk with a black line; schematic: 47 kΩ to VIN"
+  },
+  "guide": [
+    {"text": {"tr": "VIN'i 5 V'a, GND'yi kartın GND pinine bağla.", "en": "Connect VIN to 5 V and GND to GND of your board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "OUT'u bir analog girişe bağla, örneğin Uno'da A0.", "en": "Connect OUT to an analog input, for example A0 on an Uno."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sensörü yüzü yere bakacak biçimde, yerden yaklaşık 3 mm yukarıya tak.", "en": "Mount the sensor facing the floor, about 3 mm above it."}},
+    {"text": {"tr": "Beyazın ve siyahın üstünde okuduğun iki sayıyı yaz ve sınırı ortasından seç. Üç sensörü yan yana dizersen robot çizginin hangi yana kaydığını anlar.", "en": "Write down the two numbers you read over white and over black and choose the limit in the middle. With three sensors side by side the robot knows to which side the line has moved."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "QTR-1A Reflectance Sensor (2-Pack), item 2458, Pololu", "url": "https://www.pololu.com/product/2458", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2458, Pololu", "url": "https://www.pololu.com/file/0J1287/qtr-1x-reflectance-sensor-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes and the places of all parts: Pololu dimension diagram. Names, colours and prints: labelled picture and photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The two voltages of the calculation, 0.15 V over white and 4.55 V over black, are read from the oscilloscope picture of the maker with the sensor 3 mm above a disk; between them a straight line is used. The page names 5.0 V only and says nothing about 3.3 V. Sold as a pack of two."
+  }
+}

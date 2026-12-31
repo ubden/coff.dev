@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "adafruit/tmp235-stemma",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit TMP235 Plug-and-Play STEMMA Analog Temperature Sensor",
+  "title": {"tr": "Sıcaklık sensörü, analog, kablolu (Adafruit 4686)", "en": "Temperature sensor, analog, with a cable (Adafruit 4686)"},
+  "category": "sensor",
+  "summary": {"tr": "TMP36 ile aynı hesabı kullanan, lehimsiz takılan bir sıcaklık sensörü: 10 mV bir derecedir. Kablosuyla bir kutunun içine ya da pencere kenarına uzatabilirsin. Sensörün iki yanındaki yarıklar kartın kendi ısısını ondan uzak tutar. Tuzağı beslemedir: gerilimi titreyen bir kaynakta ölçüm birkaç derece oynar.", "en": "A temperature sensor that uses the same sum as the TMP36 and needs no soldering: 10 mV is one degree. With its cable you can reach into a box or to a window. The slots on both sides of the sensor keep the heat of the board away. The trap is the supply: if its voltage trembles, the reading moves by a few degrees."},
+  "chip": "TMP235",
+  "aliases": ["4686", "TMP235", "TMP36", "sıcaklık sensörü", "termometre", "temperature sensor", "thermometer", "STEMMA", "JST PH", "analog"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "path", "d": "M0 2.54V15.24A2.54 2.54 0 0 0 2.54 17.78H22.73A2.6 2.6 0 0 0 25.4 15.24V13.08A1.27 1.27 0 0 0 24.13 11.81H20.32V11.05H24.13A1.27 1.27 0 0 0 25.4 9.78V8A1.27 1.27 0 0 0 24.13 6.73H20.32V5.97H24.13A1.27 1.27 0 0 0 25.4 4.7V2.54A2.6 2.6 0 0 0 22.73 0H2.54A2.54 2.54 0 0 0 0 2.54z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "OUT", "label": "Signal", "at": [1.2, 6.89], "kind": "output", "side": "left", "style": "socket", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kablonun beyaz teli. 0 °C'de 0,5 V verir, her derece için 0,01 V artar.", "en": "The white wire of the cable. It gives 0.5 V at 0 °C and 0.01 V more for each degree."}, "source": "product"}]},
+    {"id": "V+", "at": [1.2, 8.89], "kind": "supply", "side": "left", "style": "socket", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kablonun kırmızı teli. Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "The red wire of the cable. Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "GND", "at": [1.2, 10.89], "kind": "ground", "side": "left", "style": "socket", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kablonun siyah teli.", "en": "The black wire of the cable."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [7.4, 8.89], "w": 2.6, "h": 6.2, "tone": "#d5d9dc", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "id": "plug", "at": [3.55, 8.89], "w": 6.3, "h": 9.9, "tone": "#efe6c8", "r": 0.3, "height": 5, "material": "plastic-white", "title": {"tr": "Kablo yuvası (JST PH)", "en": "Cable plug (JST PH)"}, "info": {"tr": "Üç telli STEMMA kablosu buraya takılır: beyaz sinyal, kırmızı besleme, siyah GND.", "en": "The STEMMA cable with three wires goes here: white signal, red supply, black GND."}},
+    {"use": "block", "at": [1.6, 8.89], "w": 1.9, "h": 7.4, "tone": "#8f8b7c", "r": 0.2, "height": 5.02},
+    {"use": "passive", "at": [11.18, 9.84], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "led-chip", "id": "power-led", "at": [4.45, 2.16], "color": "green", "size": "0805", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "at": [7.87, 2.16], "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "sot23", "id": "sensor", "at": [22.86, 8.89], "rot": 180, "pins": 5, "title": {"tr": "TMP235 sensör", "en": "TMP235 sensor"}, "info": {"tr": "Sıcaklığı bu küçük çip ölçer. İki yanındaki yarıklar kartın ısısını ondan uzak tutar.", "en": "This little chip measures the temperature. The slots beside it keep the heat of the board away."}},
+    {"use": "silk-text", "at": [15.6, 13.6], "text": "TMP235", "size": 1.7, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [16.9, 4.6], "text": "ANALOG", "size": 1.2, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [15.2, 4.6], "text": "TEMP", "size": 1.2, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [13.5, 4.6], "text": "SENSOR", "size": 1.2, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [1.9, 2.16], "text": "On", "size": 1.1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Red goes to 3V to 5V DC power", "when": {"tr": "V+ pini için, çalışma aralığının alt ucu.", "en": "For the V+ pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Red goes to 3V to 5V DC power", "when": {"tr": "V+ pini için, çalışma aralığının üst ucu.", "en": "For the V+ pin, upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "celsius", "at": [[-40, 0.1], [125, 1.75]], "ohms": 20}},
+    "source": "datasheet",
+    "where": "Features: 10 mV/°C, 500 mV at 0 °C (TMP235); electrical characteristics, output impedance 20 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "Kablonun kırmızı telini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah telini GND'ye bağla.", "en": "Connect the red wire of the cable to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, and the black wire to GND."}, "pins": ["V+", "GND"]},
+    {"text": {"tr": "OUT pinini kartının bir analog girişine bağla: Uno'da A0, ESP32'de 34.", "en": "Connect OUT to an analog input of your board: A0 on an Uno, 34 on an ESP32."}, "pins": ["OUT"]},
+    {"text": {"tr": "Gerilimi volt olarak bul ve hesapla: sıcaklık = 100 × gerilim − 50. 0,75 V, 25 °C demektir.", "en": "Find the voltage in volts and work it out: temperature = 100 × voltage − 50. 0.75 V means 25 °C."}},
+    {"text": {"tr": "Sayı yerinde durmuyorsa on ölçüm yapıp ortalamasını al.", "en": "If the number does not stand still, take ten readings and use their average."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit TMP235 - Plug-and-Play STEMMA Analog Temperature Sensor, product 4686, Adafruit", "url": "https://www.adafruit.com/product/4686", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "TMP23x low-power, high-accuracy analog output temperature sensors, data sheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tmp235.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit TMP235 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-TMP235-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board outline, holes, plug and parts: read from the open Eagle file of the maker, print from the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The chip can go to 150 °C, but the maker of the board names the range only up to 125 °C."
+  }
+}

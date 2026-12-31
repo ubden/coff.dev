@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "sparkfun/bme680-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Environmental Sensor Breakout - BME680 (Qwiic)",
+  "title": {"tr": "Isı, nem, basınç ve gaz sensörü, Qwiic kablolu (SparkFun BME680)", "en": "Heat, humidity, pressure and gas sensor with Qwiic plugs (SparkFun BME680)"},
+  "category": "sensor",
+  "summary": {"tr": "Tek çipte dört ölçüm: sıcaklık, nem, hava basıncı ve odadaki kokulu gazlar. Pencere açma zamanını söyleyen bir oda istasyonu için iyidir. Gaz değeri bir direnç sayısıdır, büyüdükçe hava temizdir; ona bakarak kesin bir kalite notu çıkarılmaz. Yeni kardeşi BME688 0x76 adresinde gelir, bu ise 0x77.", "en": "Four measurements in one chip: temperature, humidity, air pressure and smelly gases in the room. Good for a room station that says when to open the window. The gas value is a resistance, a larger one means cleaner air; it is not an exact mark for the air. The newer sister BME688 comes at address 0x76, this one at 0x77."},
+  "chip": "BME680",
+  "aliases": ["SEN-16466", "16466", "BME680", "BME68x", "hava istasyonu", "sıcaklık", "nem", "basınç", "gaz sensörü", "hava kalitesi", "weather station", "temperature", "humidity", "pressure", "gas", "SPI", "Qwiic", "I2C", "SparkFun"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "Geldiği gibi (0x77)", "en": "As delivered (0x77)"}}, {"value": "0x76", "label": {"tr": "ADR lehimli (0x76)", "en": "ADR joined (0x76)"}}]}},
+  "pins": [
+    {"id": "GND", "at": [8.89, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [11.43, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "CS", "label": "!CS", "at": [6.35, 1.27], "kind": "control", "side": "top", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI içindir. Boş kalınca kartın direnci 1 yapar ve çip I2C ile konuşur.", "en": "Only for SPI. Left open, a resistor on the board holds it at 1 and the chip speaks I2C."}, "source": "design"}]},
+    {"id": "MOSI", "at": [8.89, 1.27], "kind": "input", "side": "top", "optional": true, "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "SPI ile bağlarken veri buradan girer. SDA ile aynı hattır, I2C kullanırken boş bırak.", "en": "With SPI the data comes in here. It is the same line as SDA; leave it open with I2C."}, "source": "design"}]},
+    {"id": "MISO", "at": [11.43, 1.27], "kind": "io", "side": "top", "optional": true, "functions": ["SPI MISO", "I2C address"], "notes": [{"level": "info", "text": {"tr": "SPI ile bağlarken veri buradan çıkar. I2C kullanırken GND'ye bağlarsan adres 0x76 olur, boş kalırsa 0x77.", "en": "With SPI the data comes out here. With I2C, connecting it to GND makes the address 0x76; open it is 0x77."}, "source": "design"}]},
+    {"id": "SCK", "at": [13.97, 1.27], "kind": "input", "side": "top", "optional": true, "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "SPI saat hattı. SCL ile aynı hattır, I2C kullanırken boş bırak.", "en": "The clock of SPI. It is the same line as SCL; leave it open with I2C."}, "source": "design"}]},
+    {"id": "3V3B", "label": "3V3", "at": [16.51, 1.27], "kind": "passive", "side": "top", "optional": true, "functions": ["Supply"], "notes": [{"level": "info", "text": {"tr": "Alttaki 3V3 pini ile aynı hattır.", "en": "The same line as the pin 3V3 at the bottom."}, "source": "design"}]},
+    {"id": "GND2", "label": "GND", "at": [19.05, 1.27], "kind": "ground", "side": "top", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["GND", "GND2"], ["3V3", "3V3B"], ["SDA", "MOSI"], ["SCL", "SCK"]],
+  "resistors": [["CS", "3V3", 4700], ["MISO", "3V3", 4700]],
+  "drawing": [
+    {"use": "passive", "at": [8.89, 12.7], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.51, 12.7], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.51, 8.89], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [16.51, 17.78], "kind": "r", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [8.89, 17.78], "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.05},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.05},
+    {"use": "plug", "id": "qwiic-left", "at": [2.98, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "plug", "id": "qwiic-right", "at": [22.42, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "passive", "at": [8.89, 8.89], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [22.86, 20.7], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "power-led", "at": [22.86, 19.05], "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "pads", "at": [12.7, 17.78], "cols": 3, "rows": 1, "pitch": [1.04, 1.04], "size": [0.7, 1.2], "tone": "tin"},
+    {"use": "pads", "at": [22.86, 22.86], "cols": 1, "rows": 2, "pitch": [1.04, 1.04], "size": [1.2, 0.7], "tone": "tin"},
+    {"use": "block", "id": "chip", "at": [12.7, 12.7], "w": 3, "h": 3, "tone": "#c9ced2", "r": 0.15, "height": 0.95, "material": "metal", "title": {"tr": "BME680 çipi", "en": "BME680 chip"}, "info": {"tr": "Metal kapağın köşesindeki küçük delikten hava girer. Gaz ölçerken içindeki plaka ısınır, bu yüzden sıcaklığı biraz yüksek gösterebilir.", "en": "Air enters through the tiny hole in a corner of the metal lid. For the gas value a plate inside gets hot, so the temperature can read a little high."}},
+    {"use": "disc", "at": [13.5, 13.6], "d": 0.45, "tone": "#2b2e30", "height": 0.97},
+    {"use": "silk-text", "at": [6.35, 3.9], "text": "CS", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.89, 3.9], "text": "MOSI", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.43, 3.9], "text": "MISO", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.97, 3.9], "text": "SCK", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [16.51, 3.9], "text": "3V3", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [19.05, 3.9], "text": "GND", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.89, 21.4], "text": "GND", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.43, 21.4], "text": "3V3", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.97, 21.4], "text": "SDA", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [16.51, 21.4], "text": "SCL", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [12.7, 15.9], "text": "I2C", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [22.86, 17.6], "text": "PWR", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [3.4, 19.0], "text": "BME680", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [2.2, 20.3], "text": "Air", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.1, 21.6], "text": "Quality", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.15, 22.9], "text": "Sensor", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.71, "source": "hookup", "where": "Hardware Overview: VDD 1.71V to 3.6V, 3.3V on the Qwiic system", "when": {"tr": "3V3 pini için, çalışma aralığının alt ucu.", "en": "For the 3V3 pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview: VDD 1.71V to 3.6V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "Table 2, supply current of the gas sensor with the heater at 320 °C in constant operation, typical 12 mA, max 13 mA", "when": {"tr": "Yalnız çip, gaz için ısınırken. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it heats for the gas value. The power light is not included."}}
+  },
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "MISO", "ground": "0x76", "plus": "0x77"}, "source": "hookup"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"},
+    {"id": "hectopascal"},
+    {"id": "gas", "start": 10}
+  ],
+  "works": {
+    "as": "bme680",
+    "source": "datasheet",
+    "where": "Section 5 global memory map and register description, sections 3.3 and 3.4 how to compute the values, section 6 digital interfaces"
+  },
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_BME680 kütüphanesinde begin(0x77) yaz. performReading() dört değeri birden ölçer, bu sırada gaz ısıtıcısı çalışır.", "en": "In the library Adafruit_BME680 write begin(0x77). performReading() measures all four values, the gas heater works meanwhile."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "SPI için CS, SCK, MISO ve MOSI pinlerini kullan ve arkadaki ADR köprüsünü lehimleme. 5 V'luk bir kartın sinyallerini doğrudan bağlama.", "en": "For SPI use CS, SCK, MISO and MOSI and leave the pads ADR on the back open. Do not connect the signals of a 5 V board directly."}, "pins": ["CS", "SCK", "MISO", "MOSI"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Environmental Sensor Breakout - BME680 (Qwiic), product 16466, SparkFun", "url": "https://www.sparkfun.com/products/16466", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "SparkFun Environmental Sensor Breakout - BME68x (Qwiic) Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/1168/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "BME680 Low power gas, pressure, temperature and humidity sensor, Bosch Sensortec", "url": "https://cdn.sparkfun.com/assets/6/a/6/e/9/bst-bme680-ds001.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Qwiic_Environmental_Sensor_BME680", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The pad ADR on the back is a setting here. The pads that switch off the pull-ups and the power light are only drawn."
+  }
+}

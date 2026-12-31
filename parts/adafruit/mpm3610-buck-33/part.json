@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "adafruit/mpm3610-buck-33",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MPM3610 3.3V Buck Converter Breakout - 21V In 3.3V Out at 1.2A",
+  "title": {"tr": "21 V'tan 3,3 V'a düşürücü (MPM3610)", "en": "Step-down from 21 V to 3.3 V (MPM3610)"},
+  "category": "power",
+  "summary": {"tr": "4,5 V ile 21 V arasını 3,3 V'a çevirir ve 1,2 A verir. 12 V'luk bir adaptörden Wi-Fi kartını ve sensörleri birlikte beslemek için uygundur. Bobini çipin içindedir, o yüzden bu kadar küçüktür.", "en": "It turns 4.5 V to 21 V into 3.3 V and gives 1.2 A. Good for feeding a Wi-Fi board and its sensors from a 12 V adapter. Its coil sits inside the chip, that is why it is so small."},
+  "chip": "MPM3610",
+  "aliases": ["4683", "MPM3610", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "3.3V", "LM1117 yerine", "LM1117 replacement", "12V", "Adafruit"],
+  "size": [10.16, 17.14],
+  "pcb": {"outline": {"shape": "path", "d": "M0 17.14V2.54A2.54 2.54 0 0 1 2.54 0H7.62A2.54 2.54 0 0 1 10.16 2.54V17.14H0z"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.27, 14.6], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Hem girişin hem çıkışın eksisidir.", "en": "The minus of the input and of the output."}, "source": "design"}]},
+    {"id": "3V", "at": [3.81, 14.61], "kind": "rail", "converts": "down", "enable": "EN", "side": "bottom", "functions": ["3.3 V"], "volts": 3.3, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkış, en çok 1200 mA. Kartının 3,3 V pinine ya da 3,3 V isteyen parçalara gider.", "en": "The 3.3 V output, 1200 mA at most. It goes to the 3.3 V pin of your board or to parts that want 3.3 V."}, "source": "product"}]},
+    {"id": "VIN", "label": "Vin", "at": [6.35, 14.61], "kind": "supply", "side": "bottom", "functions": ["Input 4.5-21 V"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı, 4,5 V ile 21 V arası.", "en": "The plus of the battery or the adapter, 4.5 V to 21 V."}, "source": "product"}, {"level": "caution", "text": {"tr": "Artı ile eksiyi karıştırma, kartta ters bağlantıya karşı koruma parçası yoktur.", "en": "Do not mix up plus and minus, no part on the board protects it from that."}, "source": "design"}]},
+    {"id": "EN", "label": "En", "at": [8.89, 14.61], "kind": "control", "side": "right", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken kart çalışır. GND'ye bağlayınca çıkış kapanır, pil neredeyse hiç harcanmaz.", "en": "Open, the board works. Joined with GND the output is off and the battery is hardly used."}, "source": "product"}, {"level": "caution", "text": {"tr": "Karttaki dirençler bu pini Vin'den besler; üstündeki gerilim 3,3 V'un çok üstüne çıkabilir. 3,3 V ile çalışan bir pine doğrudan bağlama.", "en": "Resistors on the board feed this pin from Vin, so its voltage can be far above 3.3 V. Do not connect it straight to a pin of a 3.3 V board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [3.43, 12.32], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.24, 10.79], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "mounting-hole", "at": [5.08, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "passive", "at": [7.87, 8.38], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.86, 6.35], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.81, 6.35], "kind": "r", "size": "0603"},
+    {"use": "chip", "id": "regulator", "at": [3.43, 9.52], "w": 5, "h": 3, "sides": [7, 7], "pitch": 0.6, "lead": "flat", "height": 1.6, "text": ["MPM3610"], "textSize": 0.6, "title": {"tr": "Düşürücü çip, bobini içinde", "en": "Step-down chip with its coil inside"}, "info": {"tr": "Girişi saniyede milyonlarca kez açıp kapatır. Böylece fazla gerilimi ısıya çevirmeden düşürür.", "en": "It switches the input on and off millions of times each second. This lowers the voltage without turning the rest into heat."}},
+    {"use": "silk-text", "at": [1.52, 16.38], "text": "GND", "size": 0.89, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 16.38], "text": "3V", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 16.38], "text": "Vin", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [9.02, 16.38], "text": "En", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [7.75, 3.9], "text": "MPM", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [9.0, 3.9], "text": "3610", "size": 1, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "product", "where": "Description, input voltage range 4.5 to 21 V", "when": {"tr": "Vin için, tam akımda.", "en": "For Vin, at the full current."}},
+    "supplyVoltsMax": {"value": 21, "source": "product", "where": "Description, input voltage range 4.5 to 21 V", "when": {"tr": "Vin için üst sınır.", "en": "The upper edge for Vin."}},
+    "dropoutVolts": {"value": 1.2, "source": "product", "where": "Description, input from 4.5 V for 3.3 V at the output", "when": {"tr": "Çıkışın 3,3 V kalması için girişte gereken fazlalık.", "en": "What the input needs on top so that the output stays at 3.3 V."}},
+    "railMilliampsMax": {"value": 1200, "source": "product", "where": "Description, up to 1.2 A across the entire input voltage range", "when": {"tr": "3V için, sürekli.", "en": "For 3V, continuous."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını Vin'e, eksisini GND'ye bağla.", "en": "Connect the plus of the supply to Vin and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Takmadan önce multimetreyle 3V ile GND arasını ölç, 3,3 V görmelisin.", "en": "Before you plug anything in, measure between 3V and GND with a multimeter. You should see 3.3 V."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "3V'u kartının 3,3 V pinine bağla. Kart o sırada USB'ye de bağlıysa bu kabloyu çıkar.", "en": "Connect 3V to the 3.3 V pin of your board. If the board is on USB at the same time, take this wire out."}, "pins": ["3V"]},
+    {"text": {"tr": "Takacağın parçaların çektiği akımları topla; 1200 mA'i geçmesin.", "en": "Add up the currents of the parts you connect; stay below 1200 mA."}, "pins": ["3V"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "MPM3610 3.3V Buck Converter Breakout - 21V In 3.3V Out at 1.2A, product 4683, Adafruit", "url": "https://www.adafruit.com/product/4683", "accessed": "2026-12-31"},
+    {"id": "design", "title": "MPM3610 3.3V Buck Converter Breakout - 21V In 3.3V Out at 1.2A (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MPM3610-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and the places of all parts: read from the open Eagle file of the maker. Colours and prints: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation takes 90 % as the share of the power that comes out. No data sheet of the chip could be opened; all numbers come from the shop."
+  }
+}

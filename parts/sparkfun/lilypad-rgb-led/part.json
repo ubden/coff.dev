@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "sparkfun/lilypad-rgb-led",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun LilyPad RGB LED",
+  "title": {"tr": "Kumaşa dikilen üç renkli LED (LilyPad)", "en": "Three-colour LED to sew on (LilyPad)"},
+  "category": "led",
+  "summary": {"tr": "Kırmızı, yeşil ve mavi üç ışığı tek çiçekte toplar, dirençleri üstündedir. Sıcaklığa göre renk değiştiren bir atkı yapabilirsin. Üç PWM pini ister. 3,3 V'ta yeşil ile mavi neredeyse hiç yanmaz, çünkü onların kendisi 3,2 V ister.", "en": "Red, green and blue in one flower, with their resistors on the board. Make a scarf that changes its colour with the temperature. It wants three PWM pins. At 3.3 V green and blue hardly glow, because they need 3.2 V themselves."},
+  "aliases": ["DEV-13735", "13735", "LilyPad", "RGB LED", "Tri-Color LED", "renkli LED", "giyilebilir", "dikilebilir", "e-tekstil", "wearable", "e-textile", "common cathode", "ortak katot", "SparkFun"],
+  "size": [20, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10z"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "-", "label": "−", "at": [10, 2.51], "kind": "ground", "side": "top", "style": "flat", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Üç rengin ortak eksisi, GND'ye gider.", "en": "The common minus of the three colours; it goes to GND."}, "source": "product"}]},
+    {"id": "R", "at": [3.5, 13.76], "kind": "input", "side": "left", "style": "flat", "functions": ["PWM", "Red"], "limits": {"forwardVolts": {"value": 2.2, "source": "datasheet", "where": "Operating characteristics, forward voltage typical, red, IF = 20 mA"}, "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "Absolute maximum ratings, forward current, red", "when": {"tr": "Kesin üst sınır.", "en": "The absolute upper edge."}}}, "notes": [{"level": "info", "text": {"tr": "Kırmızı. 200 Ω direnci kartın üstündedir.", "en": "Red. Its resistor of 200 Ω is on the board."}, "source": "design"}]},
+    {"id": "G", "at": [10, 17.62], "kind": "input", "side": "bottom", "style": "flat", "functions": ["PWM", "Green"], "limits": {"forwardVolts": {"value": 3.2, "source": "datasheet", "where": "Operating characteristics, forward voltage typical, green, IF = 20 mA"}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "Absolute maximum ratings, forward current, green", "when": {"tr": "Kesin üst sınır.", "en": "The absolute upper edge."}}}, "notes": [{"level": "info", "text": {"tr": "Yeşil. 100 Ω direnci kartın üstündedir.", "en": "Green. Its resistor of 100 Ω is on the board."}, "source": "design"}]},
+    {"id": "B", "at": [16.5, 13.76], "kind": "input", "side": "right", "style": "flat", "functions": ["PWM", "Blue"], "limits": {"forwardVolts": {"value": 3.3, "source": "datasheet", "where": "Operating characteristics, forward voltage typical, blue, IF = 20 mA"}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "Absolute maximum ratings, forward current, blue", "when": {"tr": "Kesin üst sınır.", "en": "The absolute upper edge."}}}, "notes": [{"level": "info", "text": {"tr": "Mavi. 100 Ω direnci kartın üstündedir.", "en": "Blue. Its resistor of 100 Ω is on the board."}, "source": "design"}]}
+  ],
+  "leds": [[".r", "-"], [".g", "-"], [".b", "-"]],
+  "resistors": [["R", ".r", 200], ["G", ".g", 100], ["B", ".b", 100]],
+  "drawing": [
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-10 0A10 10 0 1 1 10 0A10 10 0 1 1 -10 0zM-2.7 -4.68A2.75 2.75 0 0 0 -5.4 0A2.75 2.75 0 0 0 -2.7 4.68A2.75 2.75 0 0 0 2.7 4.68A2.75 2.75 0 0 0 5.4 0A2.75 2.75 0 0 0 2.7 -4.68A2.75 2.75 0 0 0 -2.7 -4.68z", "fill": true, "color": "#8e9482"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-2.18 -6.62A2.35 2.35 0 1 1 2.18 -6.62A2.75 2.75 0 0 0 -2.18 -6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 2.5], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [10, 2.5], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M4.65 -5.2A2.35 2.35 0 1 1 6.83 -1.42A2.75 2.75 0 0 0 4.65 -5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M6.83 1.42A2.35 2.35 0 1 1 4.65 5.2A2.75 2.75 0 0 0 6.83 1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [16.5, 13.75], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [16.5, 13.75], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M2.18 6.62A2.35 2.35 0 1 1 -2.18 6.62A2.75 2.75 0 0 0 2.18 6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 17.5], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [10, 17.5], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-4.65 5.2A2.35 2.35 0 1 1 -6.83 1.42A2.75 2.75 0 0 0 -4.65 5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [3.5, 13.75], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [3.5, 13.75], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-6.83 -1.42A2.35 2.35 0 1 1 -4.65 -5.2A2.75 2.75 0 0 0 -6.83 -1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "passive", "at": [6.19, 10], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13.81, 10], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10, 12.54], "kind": "r", "size": "0603"},
+    {"use": "rgb-chip", "id": "lamp", "at": [10, 10], "w": 3.5, "h": 2.8, "red": "light:R", "green": "light:G", "blue": "light:B", "title": {"tr": "Üç renkli ışık", "en": "Lamp with three colours"}, "info": {"tr": "Tek kutunun içinde üç küçük ışık vardır. Üstüne ince bir kumaş gelirse renkler birbirine karışır.", "en": "Three small lights sit in one case. With thin cloth over it the colours mix."}},
+    {"use": "silk-text", "at": [5.96, 12.03], "text": "R", "size": 1.78, "weight": 700},
+    {"use": "silk-text", "at": [13.71, 12.29], "text": "B", "size": 1.78, "weight": 700},
+    {"use": "silk-text", "at": [9.9, 14.7], "text": "G", "size": 1.78, "weight": 700},
+    {"use": "silk-text", "at": [9.9, 4.67], "text": "-", "size": 1.78, "weight": 700}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.2, "source": "datasheet", "where": "Operating characteristics, forward voltage typical at 20 mA, green; red and blue have their own"},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "Operating characteristics, IF = 20 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "− ucunu GND'ye, R, G ve B uçlarını PWM yapabilen üç pine bağla. Ayrı direnç gerekmez.", "en": "Connect − to GND and R, G and B to three pins that can do PWM. No extra resistors are needed."}, "pins": ["-", "R", "G", "B"]},
+    {"text": {"tr": "Her renge analogWrite ile 0 ile 255 arası bir değer ver: 255, 0, 255 mor yapar.", "en": "Give each colour a value from 0 to 255 with analogWrite: 255, 0, 255 makes purple."}, "pins": ["R", "G", "B"]},
+    {"text": {"tr": "Gömleğe, çantaya, şapkaya dikilir: gümüş halkadan iletken iplikle üç dört kez geç ve sıkı bağla. Denerken iplik yerine timsah kablo tak.", "en": "It is sewn onto a shirt, a bag or a hat: pass three or four times through the silver ring with conductive thread and tie it tight. While trying things out use crocodile clips."}},
+    {"text": {"tr": "Dört ipliğin hiçbiri ötekine değmesin. Kesişmeleri gerekiyorsa araya bir parça keçe koy.", "en": "None of the four threads may touch another. Where they have to cross put a piece of felt in between."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "LilyPad RGB LED, product 13735, SparkFun", "url": "https://www.sparkfun.com/products/13735", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "XZM2CRKM2DGFBB45SCCB three-colour LED data sheet, SunLED, copy at SparkFun", "url": "https://cdn.sparkfun.com/assets/4/2/4/a/4/XZM2CRKM2DGFBB45SCCB-Dec2020.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LilyPad_Tri-Color_LED", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size and holes: open Eagle file of the maker and the size on the product page. Shape of the silver tabs, places of the parts and the print: measured in the picture of the shop. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Older versions of this board had a common plus; this is the version with a common minus. The colours are mixed only by the brightness of three separate lights in this program."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "adafruit/als-pt19-light-sensor",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit ALS-PT19 Analog Light Sensor Breakout",
+  "title": {"tr": "Işık sensörü, analog (Adafruit 2748)", "en": "Light sensor, analog (Adafruit 2748)"},
+  "category": "sensor",
+  "summary": {"tr": "Tırnak kadar bir ışık sensörü: ortam aydınlandıkça çıkışındaki gerilim yükselir. LDR ile direnç kurmaya göre daha kolaydır ve gözün gördüğü ışığa yakın ölçer. Hava kararınca yanan bir gece lambası için yeter. Tuzağı doymasıdır: güneş altında gerilim en üste dayanır, fark göremezsin.", "en": "A light sensor the size of a fingernail: the brighter it gets, the higher the voltage at its output. Easier than an LDR with a resistor, and close to what your eye sees. Enough for a night lamp that comes on in the dark. The trap is that it fills up: in sunlight the voltage sticks at the top and shows no more differences."},
+  "chip": "ALS-PT19",
+  "aliases": ["2748", "ALS-PT19", "ışık sensörü", "ışık", "ortam ışığı", "light sensor", "ambient light", "phototransistor", "LDR yerine", "analog"],
+  "size": [7.62, 10.16],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "-", "at": [1.27, 8.13], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "OUT", "label": "out", "at": [3.81, 8.13], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Işık arttıkça gerilimi yükselir. 5 V beslemede oda ışığında 1 V'un altında, pencere önünde birkaç volttur.", "en": "The voltage rises with the light. With 5 V supply it is below 1 V in the light of a room and a few volts by a window."}, "source": "datasheet"}]},
+    {"id": "V+", "label": "+", "at": [6.35, 8.13], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "2,5 ile 5,5 V arası verilebilir. ESP32 ya da Pico ile 3,3 V kullan.", "en": "It takes 2.5 to 5.5 V. Use 3.3 V with an ESP32 or a Pico."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "id": "resistor", "at": [2.16, 5.46], "kind": "r", "size": "0603", "title": {"tr": "10 kΩ direnç", "en": "10 kΩ resistor"}, "info": {"tr": "Sensörden geçen akımı gerilime çevirir. LDR'deki gibi ayrı direnç takman gerekmez.", "en": "Turns the current through the sensor into a voltage. You do not need to add a resistor as with an LDR."}},
+    {"use": "mounting-hole", "at": [3.81, 2.29], "d": 2.2, "ring": 0.4},
+    {"use": "block", "id": "sensor", "at": [5.33, 5.46], "w": 1.7, "h": 0.85, "tone": "#e9e6dd", "r": 0.05, "height": 0.65, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Ortasındaki koyu nokta ışığı görür. Üstünü kapatırsan çıkış 0 V'a iner.", "en": "The dark spot in the middle sees the light. Cover it and the output falls to 0 V."}},
+    {"use": "block", "at": [5.33, 5.46], "w": 0.7, "h": 0.6, "tone": "#4a2f3a", "r": 0.05, "height": 0.7},
+    {"use": "silk-text", "at": [1.27, 6.73], "text": "-", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.48, 6.73], "text": "+", "size": 0.94, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 6.6], "text": "out", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [1.02, 2.54], "rot": 90, "text": "ALS", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.6, 2.54], "rot": 90, "text": "PT19", "size": 0.89, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "product", "where": "Connect - to ground, + to 2.5V-5.5V or so to power it", "when": {"tr": "+ pini için, çalışma aralığının alt ucu.", "en": "For the + pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Connect - to ground, + to 2.5V-5.5V or so to power it", "when": {"tr": "+ pini için, çalışma aralığının üst ucu.", "en": "For the + pin, upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "lux", "at": [[0, 0], [100, 0.15], [1000, 1.5], [3067, 4.6]], "below": 0.4, "ohms": 10000}},
+    "source": "datasheet",
+    "where": "Light current typical 15 µA at 100 lx and 150 µA at 1000 lx, times the 10 kΩ on the board; saturation output voltage 0.4 V below the supply"
+  },
+  "guide": [
+    {"text": {"tr": "V+ pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect V+ to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["V+", "GND"]},
+    {"text": {"tr": "OUT pinini kartının bir analog girişine bağla: Uno'da A0, ESP32'de 34.", "en": "Connect OUT to an analog input of your board: A0 on an Uno, 34 on an ESP32."}, "pins": ["OUT"]},
+    {"text": {"tr": "Programda analogRead değerini yazdır, elinle sensörü kapatıp aç. Bu iki sayının ortası karanlık ile aydınlığı ayıran sınır olur.", "en": "Print the value of analogRead in the program and cover the sensor with your hand. The middle of the two numbers is the limit between dark and bright."}},
+    {"text": {"tr": "Yaktığın lambanın kendi ışığı sensöre gelmesin, yoksa lamba durmadan yanıp söner.", "en": "Keep the light of your own lamp away from the sensor, or the lamp will flicker on and off."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit ALS-PT19 Analog Light Sensor Breakout, product 2748, Adafruit", "url": "https://www.adafruit.com/product/2748", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "ALS-PT19-315C ambient light sensor data sheet, Everlight, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/2748/2748+datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit ALS-PT19 Sensor Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-ALS-PT19-Sensor-Breakout-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The curve holds for a white fluorescent lamp in the data sheet; other lamps give other values. The end of the range is 0.4 V below the supply."
+  }
+}

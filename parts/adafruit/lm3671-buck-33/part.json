@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "adafruit/lm3671-buck-33",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "LM3671 3.3V Buck Converter Breakout - 3.3V Output 600mA Max",
+  "title": {"tr": "3,3 V 600 mA düşürücü (LM3671)", "en": "3.3 V 600 mA step-down (LM3671)"},
+  "category": "power",
+  "summary": {"tr": "Tek hücreli lityum pili ya da USB'nin 5 V'unu 3,3 V'a çevirir. LM1117 ile aynı pin sırasındadır ama ısınmaz, pil daha uzun dayanır. Küçük bir pilli sensör için uygundur. En çok 5,5 V alır; 9 V pil ya da adaptör onu bozar.", "en": "It turns a single lithium cell or the 5 V of USB into 3.3 V. It has the pin order of an LM1117 but stays cool, and the battery lasts longer. Good for a small sensor on a battery. It takes 5.5 V at most; a 9 V battery or an adapter destroys it."},
+  "chip": "LM3671",
+  "aliases": ["2745", "LM3671", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "3.3V", "LM1117 yerine", "LM1117 replacement", "Li-Ion", "LiPo", "Adafruit"],
+  "size": [10.16, 15.24],
+  "pcb": {"outline": {"shape": "path", "d": "M0 15.24V2.54A2.54 2.54 0 0 1 2.54 0H7.62A2.54 2.54 0 0 1 10.16 2.54V15.24H0z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.27, 12.7], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Hem girişin hem çıkışın eksisidir.", "en": "The minus of the input and of the output."}, "source": "design"}]},
+    {"id": "3V", "at": [3.81, 12.7], "kind": "rail", "converts": "down", "enable": "EN", "side": "bottom", "functions": ["3.3 V"], "volts": 3.3, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkış, en çok 600 mA. Kartının 3,3 V pinine ya da 3,3 V isteyen parçalara gider.", "en": "The 3.3 V output, 600 mA at most. It goes to the 3.3 V pin of your board or to parts that want 3.3 V."}, "source": "product"}]},
+    {"id": "VIN", "label": "Vin", "at": [6.35, 12.7], "kind": "supply", "side": "bottom", "functions": ["Input 3.5-5.5 V"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı, 3,5 V ile 5,5 V arası.", "en": "The plus of the battery or the adapter, 3.5 V to 5.5 V."}, "source": "product"}, {"level": "caution", "text": {"tr": "Artı ile eksiyi karıştırma, kartta ters bağlantıya karşı koruma parçası yoktur.", "en": "Do not mix up plus and minus, no part on the board protects it from that."}, "source": "design"}]},
+    {"id": "EN", "label": "En", "at": [8.89, 12.7], "kind": "control", "side": "right", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken kart çalışır. GND'ye bağlayınca çıkış kapanır, pil neredeyse hiç harcanmaz.", "en": "Open, the board works. Joined with GND the output is off and the battery is hardly used."}, "source": "product"}, {"level": "caution", "text": {"tr": "Karttaki bir direnç bu pini Vin'e bağlar, yani üstünde giriş gerilimi görülür. 3,3 V ile çalışan bir pine doğrudan bağlama.", "en": "A resistor on the board joins this pin with Vin, so it shows the input voltage. Do not connect it straight to a pin of a 3.3 V board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "sot23", "id": "regulator", "at": [5.46, 8.64], "rot": 180, "pins": 5, "title": {"tr": "Düşürücü çip", "en": "Step-down chip"}, "info": {"tr": "Girişi saniyede milyonlarca kez açıp kapatır. Böylece fazla gerilimi ısıya çevirmeden düşürür.", "en": "It switches the input on and off millions of times each second. This lowers the voltage without turning the rest into heat."}},
+    {"use": "passive", "at": [3.05, 6.1], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [8.51, 9.14], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "mounting-hole", "at": [5.08, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "passive", "at": [8.26, 5.33], "kind": "r", "size": "0805"},
+    {"use": "block", "id": "coil", "at": [1.91, 8.64], "w": 2.4, "h": 2.4, "tone": "#3c4046", "r": 0.5, "height": 1.2, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Açılıp kapanan akımı düzgün hâle getirir.", "en": "Turns the switched current into a smooth one."}},
+    {"use": "silk-text", "at": [3.43, 11.05], "text": "LM3671", "size": 1.14, "weight": 700},
+    {"use": "silk-text", "at": [1.52, 14.48], "text": "GND", "size": 0.89, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 14.48], "text": "3V", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.48, 14.48], "text": "Vin", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [9.02, 14.48], "text": "En", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "product", "where": "Description, input voltage range 3.5 to 5.5 V", "when": {"tr": "Vin için, tam akımda.", "en": "For Vin, at the full current."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Description, input voltage range 3.5 to 5.5 V", "when": {"tr": "Vin için üst sınır.", "en": "The upper edge for Vin."}},
+    "dropoutVolts": {"value": 0.2, "source": "product", "where": "Description, input from 3.5 V for 3.3 V at the output", "when": {"tr": "Çıkışın 3,3 V kalması için girişte gereken fazlalık.", "en": "What the input needs on top so that the output stays at 3.3 V."}},
+    "railMilliampsMax": {"value": 600, "source": "product", "where": "Description, up to 600 mA across the entire input voltage range", "when": {"tr": "3V için, sürekli.", "en": "For 3V, continuous."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını Vin'e, eksisini GND'ye bağla.", "en": "Connect the plus of the supply to Vin and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Takmadan önce multimetreyle 3V ile GND arasını ölç, 3,3 V görmelisin.", "en": "Before you plug anything in, measure between 3V and GND with a multimeter. You should see 3.3 V."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "3V'u kartının 3,3 V pinine bağla. Kart o sırada USB'ye de bağlıysa bu kabloyu çıkar.", "en": "Connect 3V to the 3.3 V pin of your board. If the board is on USB at the same time, take this wire out."}, "pins": ["3V"]},
+    {"text": {"tr": "Takacağın parçaların çektiği akımları topla; 600 mA'i geçmesin.", "en": "Add up the currents of the parts you connect; stay below 600 mA."}, "pins": ["3V"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "LM3671 3.3V Buck Converter Breakout - 3.3V Output 600mA Max, product 2745, Adafruit", "url": "https://www.adafruit.com/product/2745", "accessed": "2026-12-31"},
+    {"id": "design", "title": "LM3671 3.3V Buck Converter Breakout - 3.3V Output 600mA Max (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LM3671-Buck-Converter-PCB", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "LM3671 2-MHz 600-mA step-down converter data sheet, Texas Instruments, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/2745/P2745_Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and the places of all parts: read from the open Eagle file of the maker. Colours and prints: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation takes 90 % as the share of the power that comes out. The 3.5 V for the input come from the shop; the data sheet lets it work from 2.7 V with a lower output."
+  }
+}

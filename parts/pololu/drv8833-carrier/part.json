@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "pololu/drv8833-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "DRV8833 carrier (item 2130)",
+  "title": {"tr": "İki motor sürücü (DRV8833)", "en": "Driver for two motors (DRV8833)"},
+  "category": "driver",
+  "summary": {"tr": "Pille çalışan küçük robotlar için iki motorluk sürücü. İki motoru iki yöne döndürür ve hızlarını ayarlar ya da bir adım motoru sürer. Ayrı mantık beslemesi istemez, hepsi motor pilinden çalışır.", "en": "A driver for two motors, made for small robots that run on batteries. It turns two motors both ways and sets their speed, or drives one stepper motor. It needs no separate logic supply, everything runs from the motor battery."},
+  "chip": "DRV8833",
+  "aliases": ["2130", "DRV8833", "2 motor", "çift motor", "dual motor driver", "iki tekerlekli robot", "step motor", "Texas Instruments", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [12.7, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "GND1", "label": "GND", "at": [1.27, 1.27], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "VMM", "at": [1.27, 3.81], "kind": "supply", "side": "left", "optional": true, "functions": ["Motor supply"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Motor kaynağının artısı, koruma parçasından sonraki yer. Başka bir parçayı buradan besleyebilirsin. Boş kalabilir; kartının sinyal pinlerine bağlama.", "en": "The plus of the motor supply, behind the protection. You can feed another part from here. It may stay free; do not connect it to signal pins of your board."}, "source": "product"}]},
+    {"id": "BIN1", "at": [1.27, 6.35], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Yön ve hız pini. BIN1 1, BIN2 0 iken motor B bir yöne döner. Hızı ayarlamak için 1 olan pine PWM ver.", "en": "A pin for direction and speed. With BIN1 at 1 and BIN2 at 0 motor B turns one way. To set the speed give PWM to the pin that is at 1."}, "source": "product"}]},
+    {"id": "BIN2", "at": [1.27, 8.89], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Yön ve hız pini. BIN2 1, BIN1 0 iken motor B öteki yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta kalıp yavaşlayarak durur.", "en": "A pin for direction and speed. With BIN2 at 1 and BIN1 at 0 motor B turns the other way. Both at 1 brake it, both at 0 let it run out and stop slowly."}, "source": "product"}]},
+    {"id": "AIN2", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Yön ve hız pini. AIN2 1, AIN1 0 iken motor A öteki yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta kalıp yavaşlayarak durur.", "en": "A pin for direction and speed. With AIN2 at 1 and AIN1 at 0 motor A turns the other way. Both at 1 brake it, both at 0 let it run out and stop slowly."}, "source": "product"}]},
+    {"id": "AIN1", "at": [1.27, 13.97], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Yön ve hız pini. AIN1 1, AIN2 0 iken motor A bir yöne döner. Hızı ayarlamak için 1 olan pine PWM ver.", "en": "A pin for direction and speed. With AIN1 at 1 and AIN2 at 0 motor A turns one way. To set the speed give PWM to the pin that is at 1."}, "source": "product"}]},
+    {"id": "SLP", "at": [1.27, 16.51], "kind": "control", "side": "left", "optional": true, "functions": ["Sleep"], "notes": [{"level": "info", "text": {"tr": "Uyku pini. Kart onu 1'de tutar, yani boş kalabilir. 0 yaparsan sürücü uyur ve motorlar boşta kalır.", "en": "The sleep pin. The board holds it at 1, so it may stay free. At 0 the driver sleeps and the motors run out."}, "source": "product"}]},
+    {"id": "FLT", "at": [1.27, 19.05], "kind": "output", "side": "left", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini. Akım çok yükselince ya da çip aşırı ısınınca 0 olur. Okumak istersen pini INPUT_PULLUP olarak ayarla, yoksa boşta kalır.", "en": "The fault pin. It goes to 0 when the current is far too high or the chip gets too hot. If you want to read it, set the pin of your board to INPUT_PULLUP, otherwise it floats."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [11.43, 1.27], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. İki GND kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The two GND pins are joined on the board."}, "source": "product"}]},
+    {"id": "VIN", "at": [11.43, 3.81], "kind": "supply", "side": "right", "functions": ["Motor supply 2.7-10.8 V"], "ownSupply": true, "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 2,7 V ile 10,8 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker.", "en": "The plus of the motor supply goes here, 2.7 V to 10.8 V. Do not take this voltage from a pin of your board, a motor draws a lot of current."}, "source": "product"}]},
+    {"id": "BOUT1", "at": [11.43, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "Motor B burası ile BOUT2 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and BOUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "BOUT2", "at": [11.43, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "Motor B burası ile BOUT1 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and BOUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "AOUT2", "at": [11.43, 11.43], "kind": "output", "side": "right", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "Motor A burası ile AOUT1 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and AOUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "AOUT1", "at": [11.43, 13.97], "kind": "output", "side": "right", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "Motor A burası ile AOUT2 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and AOUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "AISEN", "at": [11.43, 16.51], "kind": "passive", "side": "right", "optional": true, "functions": ["Current sense"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Motor A için akım ölçme noktasıdır ve kartta GND'ye bağlıdır. Karta ölçme direnci lehimlenirse sürücü akımı sınırlar.", "en": "Leave it free. It is the place where the current of motor A can be measured and is joined to GND on the board. With a sense resistor soldered to the board the driver limits the current."}, "source": "product"}]},
+    {"id": "BISEN", "at": [11.43, 19.05], "kind": "passive", "side": "right", "optional": true, "functions": ["Current sense"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Motor B için akım ölçme noktasıdır ve kartta GND'ye bağlıdır. Karta ölçme direnci lehimlenirse sürücü akımı sınırlar.", "en": "Leave it free. It is the place where the current of motor B can be measured and is joined to GND on the board. With a sense resistor soldered to the board the driver limits the current."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2", "AISEN", "BISEN"], ["VIN", "VMM"]],
+  "drawing": [
+    {"use": "passive", "at": [7.94, 1.65], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [4.06, 2.02], "kind": "r", "size": "0603"},
+    {"use": "diode-smd", "at": [4.72, 3.81], "rot": 180, "w": 1.7, "h": 1.3},
+    {"use": "sot23", "id": "protection", "at": [8.14, 4.56], "title": {"tr": "Ters bağlantı koruması", "en": "Reverse protection"}, "info": {"tr": "Kaynağın artısı ile eksisi yanlışlıkla ters bağlanırsa akımı keser. Yalnız VIN pini için.", "en": "Cuts the current if plus and minus of the supply are connected the wrong way round by mistake. Only for the VIN pin."}},
+    {"use": "passive", "at": [4.44, 5.33], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.38, 6.85], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.3, 9.65], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [6.85, 10.79], "rot": 180, "w": 4, "h": 4, "sides": [4, 4], "pitch": 0.5, "lead": "flat", "height": 0.9, "mark": "top-left", "text": ["DRV8833"], "textSize": 0.72, "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "İki motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Bu kartta motor akımı sınırlanmaz: sıkışan bir motor çok akım çeker. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the two motors on and off are in here. This board does not limit the motor current: a motor that is stuck draws a lot. It can get hot enough to burn your finger while it works; do not touch it."}},
+    {"use": "passive", "at": [3.43, 13.84], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [3.68, 17.27], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "pads", "at": [7.3, 17.76], "cols": 2, "rows": 2, "pitch": [2.88, 2.1], "size": [1.75, 1.9], "tone": "tin"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Features, operating voltage 2.7 V to 10.8 V", "when": {"tr": "VIN için. 5 V altında verebileceği akım biraz azalır.", "en": "For VIN. Below 5 V it can give a little less current."}},
+    "supplyVoltsMax": {"value": 10.8, "source": "product", "where": "Features, operating voltage 2.7 V to 10.8 V", "when": {"tr": "VIN için üst sınır. Altı AA pil (9 V) olur, 12 V adaptör fazladır.", "en": "The upper edge for VIN. Six AA cells (9 V) are fine, a 12 V adapter is too much."}},
+    "supplyMilliamps": {"value": 3, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, VM operating supply current at 5 V, max", "when": {"tr": "Çipin kendisi için. Motorların akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motors is not included."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, input high voltage VIH, min 2 V for all pins except nSLEEP", "when": {"tr": "AIN ve BIN girişleri için. SLP pinine kendin 1 vereceksen en az 2,5 V gerekir. 3,3 V ile çalışan kartlar ikisine de yeter.", "en": "For the AIN and BIN inputs. If you drive SLP yourself it needs 2.5 V at least. Boards with 3.3 V are enough for both."}},
+    "ioVoltsMax": {"value": 5.75, "source": "datasheet", "where": "Section 6.3, Recommended operating conditions, digital input pin voltage range, max", "when": {"tr": "Sinyal girişleri için üst sınır. 5 V ile çalışan kartlar uygundur.", "en": "The upper edge for the signal inputs. Boards with 5 V are fine."}},
+    "switchMilliampsMax": {"value": 1200, "source": "product", "where": "Features, output current 1.2 A continuous (2 A peak) per motor", "when": {"tr": "Bir motor için, sürekli. Motor kalkarken birkaç saniye 2 A verebilir.", "en": "For one motor, continuous. While the motor starts it can give 2 A for a few seconds."}},
+    "switchVoltsMax": {"value": 10.8, "source": "product", "where": "Features, operating voltage 2.7 V to 10.8 V"}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": ["AIN1", "AIN2", "BIN1", "BIN2"], "out": ["AOUT1", "AOUT2", "BOUT1", "BOUT2"], "on": "SLP", "power": "VIN"},
+    "levels": {"up": 2, "down": 0.7, "of": "volts"},
+    "open": ["SLP"],
+    "drive": [{"supply": 2.7, "high": [[0.125, 500]], "low": [[0.1, 500]]}, {"supply": 5, "high": [[0.1, 500]], "low": [[0.08, 500]]}],
+    "source": "datasheet",
+    "where": "Section 6.5, FET on resistance at 500 mA and 25 °C, typical: 200 and 160 mΩ at 5 V, 250 and 200 mΩ at 2.7 V; H-bridge logic table"
+  },
+  "guide": [
+    {"text": {"tr": "Motor pilinin artısını VIN'e, eksisini yanındaki GND'ye bağla. 4 tane AA pil (6 V) küçük motorlar için uygundur.", "en": "Connect the plus of the motor battery to VIN and the minus to the GND next to it. Four AA cells (6 V) suit small motors."}, "pins": ["VIN", "GND2"]},
+    {"text": {"tr": "Soldaki GND'yi kartının GND pinine bağla. SLP boş kalabilir, sürücü zaten uyanıktır.", "en": "Connect the GND on the left to GND of your board. SLP may stay free, the driver is awake already."}, "pins": ["GND1", "SLP"]},
+    {"text": {"tr": "Birinci motorun iki ucunu AOUT1 ve AOUT2 pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the first motor to AOUT1 and AOUT2. If it turns the wrong way, swap the two ends."}, "pins": ["AOUT1", "AOUT2"]},
+    {"text": {"tr": "AIN1 ve AIN2'yi kartının PWM verebilen iki pinine bağla. AIN2'yi 0 yap ve AIN1'e PWM ver, motor döner. Yerlerini değiştirince ters yöne döner.", "en": "Connect AIN1 and AIN2 to two pins of your board that can do PWM. Set AIN2 to 0 and give PWM to AIN1, and the motor turns. Swap the two and it turns the other way."}, "pins": ["AIN1", "AIN2"]},
+    {"text": {"tr": "İkinci motor için BIN1, BIN2, BOUT1 ve BOUT2 pinlerini aynı şekilde kullan.", "en": "For a second motor use BIN1, BIN2, BOUT1 and BOUT2 in the same way."}, "pins": ["BIN1", "BIN2", "BOUT1", "BOUT2"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "DRV8833 Dual Motor Driver Carrier, item 2130, Pololu", "url": "https://www.pololu.com/product/2130", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "DRV8833 Dual H-Bridge Motor Driver datasheet, Texas Instruments (SLVSAR1E, revised July 2015)", "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2130, Pololu", "url": "https://www.pololu.com/file/0J1615/drv8833-dual-motor-driver-carrier-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board 0.5 x 0.8 inch, 16 holes of 1.02 mm in two rows 10.16 mm apart, and the places of all parts: Pololu dimension diagram. Pin order: labelled picture on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The board comes without soldered pins. The calculation does not know the heat of the chip or its overcurrent switch-off, and FLT never goes to 0 in it."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "sparkfun/buck-regulator-ap63203",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Buck Regulator Breakout - 3.3V (AP63203)",
+  "title": {"tr": "3,3 V 2 A düşürücü (SparkFun AP63203)", "en": "3.3 V 2 A step-down (SparkFun AP63203)"},
+  "category": "power",
+  "summary": {"tr": "4-32 V arası bir pil ya da adaptörden düzgün 3,3 V yapar ve 2 A'e kadar verir. Wi-Fi açılınca akımı birden artan ESP32 kartları ya da çok sayıda 3,3 V'luk sensör için iyidir. Vidalı klemensi ve pin sırası aynı hatlardır. Tuzağı: 3,3 V'tan küçük gerilimi yükseltmez, iki AA pil ona yetmez.", "en": "It makes a clean 3.3 V from a battery or adapter of 4 V to 32 V and gives up to 2 A. Good for ESP32 boards, whose current jumps when Wi-Fi starts, or for many 3.3 V sensors. The screw terminal and the pin row are the same lines. The trap: it does not raise a lower voltage, two AA cells are not enough for it."},
+  "chip": "AP63203",
+  "aliases": ["COM-18356", "18356", "AP63203", "düşürücü", "regülatör", "gerilim düşürücü", "3.3V", "güç kaynağı", "buck", "step-down", "regulator", "DC-DC", "SparkFun"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VOUT", "label": "3V3", "at": [1.27, 7.62], "kind": "rail", "converts": "down", "enable": "EN", "side": "left", "functions": ["3.3 V output"], "volts": 3.3, "notes": [{"level": "caution", "text": {"tr": "Kartının 3V3 pinine bağlanır, VIN ya da 5V pinine değil. Aynı anda USB takma.", "en": "Goes to the 3V3 pin of your board, not to VIN or 5V. Do not plug in USB at the same time."}, "source": "hookup"}]},
+    {"id": "GND", "at": [1.27, 10.16], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "GND2", "label": "GND", "at": [1.27, 12.7], "kind": "ground", "side": "left", "optional": true, "functions": ["GND"]},
+    {"id": "VIN", "at": [1.27, 15.24], "kind": "supply", "side": "left", "functions": ["Input 3.8-32 V"], "ownSupply": true, "notes": [{"level": "danger", "text": {"tr": "Artı ile eksiyi karıştırma, kartta ters bağlantı koruması yoktur.", "en": "Do not mix up plus and minus, the board has no protection against it."}, "source": "design"}]},
+    {"id": "EN", "at": [1.27, 17.78], "kind": "control", "side": "left", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boş bırak: iki direnç onu VIN'in yarısında tutar ve kart çalışır. GND'ye bağlayınca çıkış kapanır.", "en": "Leave it open: two resistors hold it at half of VIN and the board works. Connected to GND the output switches off."}, "source": "hookup"}]},
+    {"id": "VOUT2", "label": "3V3", "at": [21.84, 7.41], "kind": "passive", "side": "right", "style": "socket", "optional": true, "functions": ["3.3 V output"], "notes": [{"level": "info", "text": {"tr": "Soldaki 3V3 ile aynı hattır.", "en": "The same line as 3V3 at the left."}, "source": "design"}]},
+    {"id": "GND3", "label": "GND", "at": [21.84, 10.91], "kind": "ground", "side": "right", "style": "socket", "optional": true, "functions": ["GND"]},
+    {"id": "GND4", "label": "GND", "at": [21.84, 14.41], "kind": "ground", "side": "right", "style": "socket", "optional": true, "functions": ["GND"]},
+    {"id": "VIN2", "label": "VIN", "at": [21.84, 17.91], "kind": "passive", "side": "right", "style": "socket", "optional": true, "functions": ["Input 3.8-32 V"], "notes": [{"level": "info", "text": {"tr": "Soldaki VIN ile aynı hattır. Pilin artısını buraya sıkıştırabilirsin.", "en": "The same line as VIN at the left. You can clamp the plus of the battery here."}, "source": "design"}]}
+  ],
+  "joined": [["VOUT", "VOUT2"], ["GND", "GND2", "GND3", "GND4"], ["VIN", "VIN2"]],
+  "drawing": [
+    {"use": "passive", "at": [9.27, 6.86], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [13.72, 13.08], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [13.72, 11.56], "kind": "c", "size": "0603"},
+    {"use": "sot23", "id": "chip", "at": [8.13, 9.27], "pins": 6, "title": {"tr": "AP63203 çipi", "en": "AP63203 chip"}, "info": {"tr": "Saniyede yaklaşık bir milyon kez açılıp kapanarak gerilimi düşürür.", "en": "Lowers the voltage by switching on and off about a million times a second."}},
+    {"use": "passive", "at": [7.62, 14.86], "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "passive", "at": [10.92, 14.86], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [17.02, 13.97], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "power-led", "at": [14.35, 14.86], "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Kart çalışırken yanar.", "en": "Glows while the board works."}},
+    {"use": "terminal", "id": "terminal", "at": [21.5, 12.66], "rot": -90, "ways": 4, "pitch": 3.5, "tone": "#25292c", "title": {"tr": "Vidalı klemens", "en": "Screw terminal"}, "info": {"tr": "Yukarıdan aşağıya: 3V3, GND, GND, VIN. Girişle çıkışı karıştırma.", "en": "From top to bottom: 3V3, GND, GND, VIN. Do not mix up input and output."}},
+    {"use": "block", "id": "coil", "at": [13.72, 8.51], "w": 4, "h": 4, "tone": "#4a4d50", "r": 0.4, "height": 2, "text": ["4R7"], "textColor": "#c9ced2", "textSize": 1.1, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Enerjiyi kısa süre saklar ve düzgün akıma çevirir. Düşürücünün ısınmadan çalışması bunun sayesindedir.", "en": "Stores energy for a moment and turns it into a steady current. It is the reason why this kind of regulator stays cool."}},
+    {"use": "block", "at": [8.64, 12.32], "w": 3.2, "h": 2.5, "tone": "#c9ced2", "r": 0.1, "height": 1.9, "material": "metal"},
+    {"use": "block", "at": [8.64, 12.32], "w": 2.1, "h": 2.5, "tone": "#a98052", "r": 0.05, "height": 1.95},
+    {"use": "mounting-hole", "at": [12.7, 24], "d": 1.6, "ring": 0.5},
+    {"use": "mounting-hole", "at": [12.7, 18.03], "d": 1.6, "ring": 0.5},
+    {"use": "mounting-hole", "at": [17.4, 20.95], "d": 1.2, "ring": 0.5},
+    {"use": "mounting-hole", "at": [8, 20.95], "d": 1.2, "ring": 0.5},
+    {"use": "silk-text", "at": [4, 7.62], "text": "3V3", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 10.16], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 12.7], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 15.24], "text": "VIN", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [3.7, 17.78], "text": "EN", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [11.6, 2.2], "text": "Buck Regulator", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [9, 3.95], "text": "AP63203", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [14.4, 16.2], "text": "PWR", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.8, "source": "product", "where": "Features: VIN 3.8V to 32V", "when": {"tr": "VIN için, alt sınır.", "en": "For VIN, the lower edge."}},
+    "supplyVoltsMax": {"value": 32, "source": "product", "where": "Features: VIN 3.8V to 32V", "when": {"tr": "VIN için, üst sınır.", "en": "For VIN, the upper edge."}},
+    "dropoutVolts": {"value": 0.5, "source": "product", "where": "Features: VIN 3.8V to 32V, VOUT 3.3V, so at least 0.5 V more at the input", "when": {"tr": "Girişin çıkıştan en az bu kadar büyük olması gerekir.", "en": "The input has to be larger than the output by at least this much."}},
+    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Features: up to 2A continuous output current", "when": {"tr": "3V3 için, en çok. Uzun süre 2 A çekersen arkadaki bakır alana soğutucu yapıştır.", "en": "For 3V3, at most. For a long time at 2 A stick a heat sink on the copper area on the back."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilin ya da adaptörün artısını VIN'e, eksisini GND'ye bağla; vidalı klemensi ya da pin sırasını kullanabilirsin.", "en": "Connect the plus of a battery or adapter to VIN and its minus to GND; use either the screw terminal or the pin row."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Kırmızı ışık yanınca 3V3 ile GND arasını multimetreyle ölç: 3,3 V görmelisin.", "en": "When the red light glows, measure between 3V3 and GND with a multimeter: you should see 3.3 V."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Gücü kes, 3V3'ü kartının 3V3 pinine, GND'yi GND'sine bağla, sonra gücü yeniden ver.", "en": "Switch the power off, connect 3V3 to the 3V3 pin of your board and GND to GND, then switch it on again."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Uzaktan kapatmak istersen EN'i bir anahtarla GND'ye bağla.", "en": "To switch it off from afar connect EN to GND with a switch."}, "pins": ["EN"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Buck Regulator Breakout - 3.3V (AP63203), product 18356, SparkFun", "url": "https://www.sparkfun.com/products/18356", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "SparkFun Buck Regulator Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/1890/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "AP63200/AP63201/AP63203/AP63205 32V, 2A Low IQ Synchronous DC-DC Buck Converter, Diodes Incorporated", "url": "https://cdn.sparkfun.com/assets/e/3/d/9/d/AP63200-AP63201-AP63203-AP63205.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Buck_Regulator_AP63203", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, terminal and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation takes 90 % as the share of the power that comes out. The empty holes of the barrel jack are drawn as rings only."
+  }
+}

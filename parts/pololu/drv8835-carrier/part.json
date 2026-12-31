@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "pololu/drv8835-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "DRV8835 carrier (item 2135)",
+  "title": {"tr": "Küçük iki motor sürücü (DRV8835)", "en": "Small driver for two motors (DRV8835)"},
+  "category": "driver",
+  "summary": {"tr": "Parmak ucu kadar bir kartta iki motorluk sürücü. İki AA pille bile çalışan oyuncak ve robotlara uyar. İstersen her motorun hızını tek pinle, yönünü öteki pinle verirsin.", "en": "A driver for two motors on a board the size of a fingertip. It suits toys and robots that run on as little as two AA cells. If you like, one pin sets the speed of each motor and the other its direction."},
+  "chip": "DRV8835",
+  "aliases": ["2135", "DRV8835", "2 motor", "çift motor", "dual motor driver", "düşük voltaj", "low voltage", "mini robot", "PHASE ENABLE", "Texas Instruments", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [10.16, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "GND1", "label": "GND", "at": [1.27, 1.27], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "VCC", "at": [1.27, 3.81], "kind": "supply", "side": "left", "functions": ["Logic supply"], "limits": {"supplyVoltsMax": {"value": 7, "source": "product", "where": "Features, logic supply voltage 2 V to 7 V", "when": {"tr": "VCC için üst sınır.", "en": "The upper edge for VCC."}}}, "notes": [{"level": "info", "text": {"tr": "Çipin kendi beslemesi, 2 V ile 7 V arası. Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "The supply of the chip itself, 2 V to 7 V. Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}, {"level": "caution", "text": {"tr": "Boş kalırsa motorlar hiç dönmez. Motor pilini buraya bağlama; ters bağlantı koruması yalnız VIN pinindedir.", "en": "If it stays free the motors never turn. Do not connect the motor battery here; only the VIN pin has a protection against a reversed supply."}, "source": "product"}]},
+    {"id": "BIN2", "label": "BIN2/EN", "at": [1.27, 6.35], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "BIN2/BEN. MODE boş ya da 0 iken ikinci yön pinidir. MODE 1 iken hız pinidir: 0 iken motor fren yapar, PWM verince hızı ayarlar.", "en": "BIN2/BEN. With MODE open or at 0 it is the second direction pin. With MODE at 1 it is the speed pin: at 0 the motor brakes, PWM sets the speed."}, "source": "product"}]},
+    {"id": "BIN1", "label": "BIN1/PH", "at": [1.27, 8.89], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "BIN1/BPH. MODE boş ya da 0 iken BIN1 1, BIN2 0 olunca motor B döner. MODE 1 iken yalnız yönü seçer.", "en": "BIN1/BPH. With MODE open or at 0, BIN1 at 1 and BIN2 at 0 turn motor B. With MODE at 1 it only chooses the direction."}, "source": "product"}]},
+    {"id": "AIN2", "label": "AIN2/EN", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "AIN2/AEN. MODE boş ya da 0 iken ikinci yön pinidir. MODE 1 iken hız pinidir: 0 iken motor fren yapar, PWM verince hızı ayarlar.", "en": "AIN2/AEN. With MODE open or at 0 it is the second direction pin. With MODE at 1 it is the speed pin: at 0 the motor brakes, PWM sets the speed."}, "source": "product"}]},
+    {"id": "AIN1", "label": "AIN1/PH", "at": [1.27, 13.97], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "AIN1/APH. MODE boş ya da 0 iken AIN1 1, AIN2 0 olunca motor A döner. MODE 1 iken yalnız yönü seçer.", "en": "AIN1/APH. With MODE open or at 0, AIN1 at 1 and AIN2 at 0 turn motor A. With MODE at 1 it only chooses the direction."}, "source": "product"}]},
+    {"id": "MODE", "at": [1.27, 16.51], "kind": "control", "side": "left", "optional": true, "functions": ["Mode"], "notes": [{"level": "info", "text": {"tr": "Çalışma biçimini seçer. Boş ya da 0 iken IN/IN: iki yön pini. 1 iken PH/EN: bir yön pini, bir hız pini. VCC'ye bağlayarak 1 yapabilirsin.", "en": "Chooses how the inputs work. Open or at 0 it is IN/IN: two direction pins. At 1 it is PH/EN: one pin for direction and one for speed. Join it with VCC to hold it at 1."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [8.89, 1.27], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. İki GND kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The two GND pins are joined on the board."}, "source": "product"}]},
+    {"id": "VIN", "at": [8.89, 3.81], "kind": "supply", "side": "right", "functions": ["Motor supply 1.5-11 V"], "ownSupply": true, "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 1,5 V ile 11 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker.", "en": "The plus of the motor supply goes here, 1.5 V to 11 V. Do not take this voltage from a pin of your board, a motor draws a lot of current."}, "source": "product"}]},
+    {"id": "BOUT2", "at": [8.89, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "Motor B burası ile BOUT1 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and BOUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "BOUT1", "at": [8.89, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "Motor B burası ile BOUT2 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and BOUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "AOUT2", "at": [8.89, 11.43], "kind": "output", "side": "right", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "Motor A burası ile AOUT1 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and AOUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "AOUT1", "at": [8.89, 13.97], "kind": "output", "side": "right", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "Motor A burası ile AOUT2 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and AOUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "VMM", "at": [8.89, 16.51], "kind": "supply", "side": "right", "optional": true, "functions": ["Motor supply"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Motor kaynağının artısı, koruma parçasından sonraki yer. Başka bir parçayı buradan besleyebilirsin. Boş kalabilir; kartının sinyal pinlerine bağlama.", "en": "The plus of the motor supply, behind the protection. You can feed another part from here. It may stay free; do not connect it to signal pins of your board."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"], ["VIN", "VMM"]],
+  "drawing": [
+    {"use": "passive", "at": [5.46, 1.27], "kind": "r", "size": "0603"},
+    {"use": "sot23", "id": "protection", "at": [5.8, 3.57], "title": {"tr": "Ters bağlantı koruması", "en": "Reverse protection"}, "info": {"tr": "Kaynağın artısı ile eksisi yanlışlıkla ters bağlanırsa akımı keser. Yalnız VIN pini için.", "en": "Cuts the current if plus and minus of the supply are connected the wrong way round by mistake. Only for the VIN pin."}},
+    {"use": "diode-smd", "at": [3.31, 3.65], "rot": 90, "w": 1.7, "h": 1.3},
+    {"use": "passive", "at": [4.2, 6.48], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [5.09, 10.16], "w": 2, "h": 3, "sides": [6, 0], "pitch": 0.5, "lead": "flat", "height": 0.9, "mark": "none", "text": ["8835"], "textSize": 0.6, "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "İki motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the two motors on and off are in here. It can get hot enough to burn your finger while it works; do not touch it."}},
+    {"use": "passive", "at": [5.09, 14.91], "rot": 90, "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [3.31, 14.73], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [6.87, 15.75], "rot": 90, "kind": "r", "size": "0603"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "product", "where": "Features, logic supply voltage 2 V to 7 V", "when": {"tr": "VCC için. Motor kaynağı VIN 1,5 V'a kadar inebilir.", "en": "For VCC. The motor supply at VIN can go down to 1.5 V."}},
+    "supplyVoltsMax": {"value": 11, "source": "product", "where": "Features, motor supply voltage 0 V to 11 V", "when": {"tr": "Yalnız VIN için üst sınır. VCC en çok 7 V olmalı.", "en": "The upper edge only for VIN. VCC must stay at 7 V or below."}},
+    "supplyMilliamps": {"value": 2, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, VCC operating supply current, max", "when": {"tr": "Yalnız VCC. Motorların akımı bunun içinde değildir.", "en": "Only VCC. The current of the motors is not included."}},
+    "inputHighVoltsMin": {"value": 2.5, "ofSupply": 0.5, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, input high voltage VIH, min 0.5 x VCC", "when": {"tr": "VCC 5 V iken. VCC 3,3 V iken 1,7 V yeter.", "en": "With VCC at 5 V. With VCC at 3.3 V it is 1.7 V."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 6.3, Recommended operating conditions, logic level input voltage VIN, max VCC", "when": {"tr": "VCC 5 V iken. Girişlere VCC'den yüksek gerilim verme.", "en": "With VCC at 5 V. Do not give the inputs more than VCC."}},
+    "switchMilliampsMax": {"value": 1200, "source": "product", "where": "Features, output current 1.2 A continuous (1.5 A peak) per motor", "when": {"tr": "Bir motor için, sürekli.", "en": "For one motor, continuous."}},
+    "switchVoltsMax": {"value": 11, "source": "product", "where": "Features, motor supply voltage 0 V to 11 V"}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": [".1A", ".2A", ".1B", ".2B"], "out": ["AOUT1", "AOUT2", "BOUT1", "BOUT2"], "power": "VIN"},
+    "gates": {".in": ["not", "MODE"], ".xA": ["nand", "AIN1", "AIN2"], ".pA": ["not", "AIN1"], ".yA": ["nand", "AIN2", ".pA"], ".aA": ["and", "MODE", ".xA"], ".bA": ["and", "MODE", ".yA"], ".cA": ["and", ".in", "AIN1"], ".dA": ["and", ".in", "AIN2"], ".1A": ["or", ".aA", ".cA"], ".2A": ["or", ".bA", ".dA"], ".xB": ["nand", "BIN1", "BIN2"], ".pB": ["not", "BIN1"], ".yB": ["nand", "BIN2", ".pB"], ".aB": ["and", "MODE", ".xB"], ".bB": ["and", "MODE", ".yB"], ".cB": ["and", ".in", "BIN1"], ".dB": ["and", ".in", "BIN2"], ".1B": ["or", ".aB", ".cB"], ".2B": ["or", ".bB", ".dB"]},
+    "levels": {"up": 0.5, "down": 0.3},
+    "drive": [{"supply": 3, "high": [[0.148, 800]], "low": [[0.148, 800]]}, {"supply": 5, "high": [[0.122, 800]], "low": [[0.122, 800]]}],
+    "source": "datasheet",
+    "where": "Section 6.5, FET on resistance of both sides together, typical at 800 mA: 370 mΩ at 3 V and 305 mΩ at 5 V, half for each side here. Truth tables: product page, IN/IN mode and PHASE/ENABLE mode"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V ile çalışan kartta 5 V, 3,3 V ile çalışan kartta 3,3 V pinine; soldaki GND'yi kartın GND pinine bağla.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board, and the GND on the left to GND of the board."}, "pins": ["VCC", "GND1"]},
+    {"text": {"tr": "Motor pilinin artısını VIN'e, eksisini yanındaki GND'ye bağla. İki ile yedi arası AA pil olur.", "en": "Connect the plus of the motor battery to VIN and the minus to the GND next to it. Two to seven AA cells are fine."}, "pins": ["VIN", "GND2"]},
+    {"text": {"tr": "Birinci motorun iki ucunu AOUT1 ve AOUT2 pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the first motor to AOUT1 and AOUT2. If it turns the wrong way, swap the two ends."}, "pins": ["AOUT1", "AOUT2"]},
+    {"text": {"tr": "Kolay yol: MODE pinini VCC'ye bağla. AIN1 yönü seçer, AIN2'ye verdiğin PWM hızı ayarlar.", "en": "The easy way: join MODE with VCC. AIN1 chooses the direction and the PWM you give to AIN2 sets the speed."}, "pins": ["MODE", "AIN1", "AIN2"]},
+    {"text": {"tr": "İkinci motor için BIN1, BIN2, BOUT1 ve BOUT2 pinlerini aynı şekilde kullan.", "en": "For a second motor use BIN1, BIN2, BOUT1 and BOUT2 in the same way."}, "pins": ["BIN1", "BIN2", "BOUT1", "BOUT2"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "DRV8835 Dual Motor Driver Carrier, item 2135, Pololu", "url": "https://www.pololu.com/product/2135", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "DRV8835 Dual Low-Voltage H-Bridge IC datasheet, Texas Instruments (SLVSB18H, revised August 2016)", "url": "https://www.ti.com/lit/ds/symlink/drv8835.pdf", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2135, Pololu", "url": "https://www.pololu.com/file/0J1536/drv8835-dual-motor-driver-carrier-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board 0.4 x 0.7 inch, 14 holes of 1.02 mm in two rows 7.62 mm apart, and the places of all parts: Pololu dimension diagram. Pin order: labelled picture on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page names 2 V in its list and 1.8 V in the text as the lowest logic supply; the 2 V of the data sheet stand here. The upper value for seven AA cells holds for 1.5 V each. The calculation does not know the heat of the chip."
+  }
+}

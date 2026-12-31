@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "adafruit/at42qt1010-touch",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit Standalone Momentary Capacitive Touch Sensor Breakout - AT42QT1010",
+  "title": {"tr": "Dokunma düğmesi (Adafruit 1374)", "en": "Touch button (Adafruit 1374)"},
+  "category": "sensor",
+  "summary": {"tr": "Parmağını koyunca açılan, çekince kapanan bir dokunma düğmesi; program bile istemez. Ortadaki deliğe tel lehimleyip bir meyveyi ya da folyoyu düğme yapabilirsin. İnce plastik ya da camın arkasından da çalışır. Tuzağı uzun basmaktır: çip yaklaşık bir dakika sonra dokunuşu normal sayar ve bırakır.", "en": "A touch button that is on while your finger is there; it does not even need a program. Solder a wire into the middle hole and a piece of fruit or foil becomes the button. It also works behind thin plastic or glass. The trap is a long press: after about a minute the chip takes the touch for normal and lets go."},
+  "chip": "AT42QT1010",
+  "aliases": ["1374", "AT42QT1010", "QT1010", "dokunmatik", "dokunma", "dokunma düğmesi", "touch", "touch sensor", "capacitive", "kapasitif", "button"],
+  "size": [20.32, 27.94],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "LED", "at": [6.42, 26.04], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Light"], "notes": [{"level": "info", "text": {"tr": "Işığın hattı, kartın üstünde OUT ile birleşiktir. Boş bırak.", "en": "The line of the light, joined to OUT on the board. Leave it open."}, "source": "design"}]},
+    {"id": "VDD", "at": [8.96, 26.04], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "1,8 ile 5,5 V arası verilebilir. Kartının sinyal gerilimi neyse onu ver.", "en": "It takes 1.8 to 5.5 V. Give it the signal voltage of your board."}, "source": "product"}]},
+    {"id": "OUT", "at": [11.5, 26.04], "kind": "output", "side": "bottom", "functions": ["Touch"], "notes": [{"level": "info", "text": {"tr": "Dokunurken 1, bırakınca 0 olur. Doğrudan dijital bir pine bağlanır.", "en": "1 while you touch, 0 when you let go. It goes straight to a digital pin."}, "source": "product"}]},
+    {"id": "GND", "at": [14.04, 26.04], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "joined": [["OUT", "LED"]],
+  "leds": [["OUT", ".k"]],
+  "resistors": [[".k", "GND", 1000]],
+  "drawing": [
+    {"use": "silk-frame", "id": "pad", "at": [10.16, 11.9], "w": 12.4, "h": 11.1, "hand": "feel:touch", "r": 1, "width": 0.2, "color": "#3f79c4", "title": {"tr": "Dokunma alanı", "en": "Touch area"}, "info": {"tr": "Parmağını buraya koy. Bakır yüzey kartın arkasındadır, önden de algılar.", "en": "Put your finger here. The copper is on the back of the board and feels you from the front as well."}},
+    {"use": "sot23", "id": "chip", "at": [10.22, 23.12], "rot": 180, "pins": 6, "title": {"tr": "AT42QT1010 çipi", "en": "AT42QT1010 chip"}, "info": {"tr": "Bakır yüzeyin elektrik yükünü ölçer, parmak yaklaşınca farkı anlar.", "en": "Measures the electric charge of the copper and notices the change when a finger comes near."}},
+    {"use": "passive", "at": [10.23, 20.54], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [13.41, 20.39], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [4.46, 20.74], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [16.91, 20.35], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "mounting-hole", "at": [2.54, 25.4], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [17.78, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [17.78, 25.4], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "id": "wire-hole", "at": [10.96, 18.62], "d": 0.9, "ring": 0.39, "title": {"tr": "Tel deliği", "en": "Hole for a wire"}, "info": {"tr": "Dokunma alanına bağlıdır. Buraya lehimlediğin telin ucundaki folyo ya da meyve de düğme olur.", "en": "Joined to the touch area. Foil or fruit at the end of a wire that you solder in here becomes a button too."}},
+    {"use": "led-chip", "id": "touch-led", "at": [10.21, 2.18], "color": "red", "size": "1206", "light": "light:OUT", "title": {"tr": "Dokunma ışığı", "en": "Touch light"}, "info": {"tr": "Dokunduğun sürece yanar.", "en": "Lit as long as you touch."}},
+    {"use": "pads", "at": [1.68, 19.56], "cols": 1, "rows": 2, "pitch": [1.5, 1.5], "size": [1.3, 1.2], "tone": "gold"},
+    {"use": "pads", "at": [6.86, 22.1], "cols": 1, "rows": 3, "pitch": [1.4, 1.4], "size": [1.5, 1.1], "tone": "gold"},
+    {"use": "silk-text", "at": [10.2, 10.67], "text": "VDD: 1.8-5V", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [10.2, 5.65], "text": "AT42QT1010", "size": 1.65, "weight": 700},
+    {"use": "silk-text", "at": [10.2, 7.24], "text": "Momentary", "size": 1.65, "weight": 700},
+    {"use": "silk-text", "at": [10.2, 9.02], "text": "Cap. Switch", "size": 1.65, "weight": 700},
+    {"use": "silk-text", "at": [6.6, 18.08], "rot": -90, "text": "Mode", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [1.5, 12.7], "rot": -90, "text": "Cut jumper to", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [2.9, 12.7], "rot": -90, "text": "disable LED", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "product", "where": "Just power with 1.8 to 5.5VDC", "when": {"tr": "VDD için, çalışma aralığının alt ucu.", "en": "For VDD, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Just power with 1.8 to 5.5VDC", "when": {"tr": "VDD için, çalışma aralığının üst ucu.", "en": "For VDD, upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.5, "source": "product", "where": "the more-responsive \"fast mode\" which draws about 0.5mA", "when": {"tr": "Yaklaşık değer. Işık bunun içinde değildir.", "en": "A rough value. The light is not included."}}
+  },
+  "senses": [
+    {"id": "touch"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "touch", "at": [[0, 0], [1, 1]], "share": true, "ohms": 200}},
+    "source": "datasheet",
+    "where": "5.5 DC specifications: high output voltage at 1 mA source; description of the output: high on touch"
+  },
+  "guide": [
+    {"text": {"tr": "VDD pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VDD to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "OUT pinini bir dijital pine bağla ve programda digitalRead ile oku. Direnç gerekmez.", "en": "Connect OUT to a digital pin and read it with digitalRead. No resistor is needed."}, "pins": ["OUT"]},
+    {"text": {"tr": "Güç verirken parmağını yüzeyden uzak tut. Çip ilk anda neyi görürse onu boş sayar.", "en": "Keep your finger away while you switch on. The chip takes what it sees in the first moment as untouched."}},
+    {"text": {"tr": "Her dokunuşta açılıp kapanan bir lamba istersen bunu programda yap ya da AT42QT1012 kartını seç.", "en": "If you want a lamp that changes with each touch, do it in the program or choose the board with the AT42QT1012."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Standalone Momentary Capacitive Touch Sensor Breakout - AT42QT1010, product 1374, Adafruit", "url": "https://www.adafruit.com/product/1374", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "AT42QT1010 one-channel touch sensor IC data sheet DS40001946A, Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/40001946A.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit Standalone Capacitive Sensor PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-Standalone-Capacitive-Sensor-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "That the chip lets go after about 60 s of touching is not calculated. The strength of the output is taken from the guaranteed value of the data sheet; a real one is probably stronger."
+  }
+}

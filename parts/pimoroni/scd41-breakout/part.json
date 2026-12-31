@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "pimoroni/scd41-breakout",
+  "kind": "part",
+  "brand": "Pimoroni",
+  "name": "Pimoroni SCD41 CO2 Sensor Breakout",
+  "title": {"tr": "Karbondioksit sensörü (Pimoroni SCD41)", "en": "Carbon dioxide sensor (Pimoroni SCD41)"},
+  "category": "sensor",
+  "summary": {"tr": "Havadaki karbondioksiti gerçekten ölçer, yanında sıcaklık ve nemi de verir. İnsanlar odaya girince sayının nasıl arttığını izleyebilirsin; pencereyi açma zamanını böyle anlarsın. Karbondioksiti tahmin eden ucuz gaz sensörleriyle karıştırma.", "en": "Really measures the carbon dioxide in the air and gives temperature and humidity too. You can watch the number rise when people enter the room, and that tells you when to open the window. Do not mix it up with cheap gas sensors that only guess it."},
+  "chip": "SCD41",
+  "aliases": ["PIM587", "SCD41", "SCD4x", "CO2", "karbondioksit", "sınıf havası", "havalandırma", "carbon dioxide", "ventilation", "air quality", "I2C", "Pimoroni", "Breakout Garden", "Qwiic", "STEMMA QT", "QW/ST"],
+  "size": [21, 24],
+  "pcb": {"outline": {"shape": "path", "d": "M1 0H20A1 1 0 0 1 21 1V17.1A1 1 0 0 1 20 18.1H18.9A0.8 0.8 0 0 0 18.1 18.9V23A1 1 0 0 1 17.1 24H3.9A1 1 0 0 1 2.9 23V18.9A0.8 0.8 0 0 0 2.1 18.1H1A1 1 0 0 1 0 17.1V1A1 1 0 0 1 1 0z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "label": "3-5V", "at": [5.42, 22.55], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "SDA", "at": [7.96, 22.55], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "schematic"}]},
+    {"id": "SCL", "at": [10.5, 22.55], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "schematic"}]},
+    {"id": "NC", "at": [13.04, 22.55], "kind": "nc", "side": "bottom", "optional": true, "functions": [], "notes": [{"level": "info", "text": {"tr": "Kartta yanında yasak işareti gibi bir daire vardır: hiçbir yere bağlı değildir, boş bırak.", "en": "On the board it is marked with a crossed circle: it is connected to nothing, leave it open."}, "source": "photo"}]},
+    {"id": "GND", "at": [15.58, 22.55], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.7, 2.7], "d": 2.5},
+    {"use": "mounting-hole", "at": [18.35, 2.7], "d": 2.5},
+    {"use": "block", "at": [10.5, 5.3], "w": 10.1, "h": 10.1, "tone": "#17733f", "r": 0.1, "height": 0.8},
+    {"use": "block", "id": "sensor", "at": [10.5, 5.2], "w": 8.5, "h": 8.5, "tone": "#a4a9ae", "r": 1.6, "material": "metal", "height": 6.5, "title": {"tr": "SCD41 çipi", "en": "SCD41 chip"}, "info": {"tr": "Hava, kapağın ortasındaki beyaz zardan girer. İçinde küçük bir ışık kaynağı ve bir mikrofon vardır: karbondioksit ışığı yutunca ısınıp genleşir, mikrofon da bunun çıkardığı çok hafif sesi duyar.", "en": "Air enters through the white membrane in the middle of the cap. Inside are a small light source and a microphone: carbon dioxide takes in the light, gets warm and expands, and the microphone hears the very faint sound of that."}},
+    {"use": "block", "at": [10.5, 4.8], "w": 5.4, "h": 5.6, "tone": "#f1f2f0", "r": 0.3, "height": 6.55},
+    {"use": "passive", "at": [4.5, 7.4], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.6, 7.4], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [18.2, 7.4], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "plug", "id": "qwst", "at": [3.1, 14.1], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#2b3138", "title": {"tr": "QW/ST girişi", "en": "QW/ST port"}, "info": {"tr": "Lehimsiz bağlantı için. Qwiic ve STEMMA QT kabloları buraya uyar. Telleri: siyah GND, kırmızı güç, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Cables for Qwiic and STEMMA QT fit in here. The wires: black GND, red power, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "passive", "at": [6.9, 16.4], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "regulator", "at": [8.95, 16.4], "w": 2, "h": 2, "sides": [3, 3], "pitch": 0.65, "lead": "none", "height": 0.8, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "Karta gelen gerilimi sensörün istediği 2,8 V'a düşürür.", "en": "Lowers the voltage that comes in to the 2.8 V the sensor wants."}},
+    {"use": "passive", "at": [11.1, 16.4], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "shifter", "at": [13.3, 16.3], "w": 1.4, "h": 1.2, "sides": [0, 0], "pitch": 0.5, "height": 0.6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "SDA ve SCL hatlarını 5 V'luk kartla düşük gerilimli çip arasında çevirir.", "en": "Translates SDA and SCL between a 5 V board and the chip with its low voltage."}},
+    {"use": "pads", "at": [15.75, 16.3], "cols": 4, "rows": 2, "pitch": [0.5, 1.1], "size": [0.3, 0.35], "tone": "tin"},
+    {"use": "block", "id": "pull-ups", "at": [15.75, 16.3], "w": 2, "h": 1, "tone": "#1b1d1f", "r": 0.1, "height": 0.45, "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "Dört direnç tek parçada. SDA ve SCL hatlarını boştayken 1 yapar, bu yüzden ayrıca direnç takman gerekmez.", "en": "Four resistors in one part. They hold SDA and SCL at 1 while nobody talks, so you do not need to add any."}},
+    {"use": "block", "at": [18.6, 16.3], "w": 0.9, "h": 1.2, "tone": "#1b1d1f", "r": 0.08, "height": 0.5},
+    {"use": "silk-path", "at": [13.04, 20.2], "d": "M0.8 0A0.8 0.8 0 1 1 -0.8 0A0.8 0.8 0 1 1 0.8 0M-0.56 0.56L0.56 -0.56", "width": 0.22},
+    {"use": "silk-text", "at": [2.8, 9.9], "text": "QW/ST", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [10.7, 13], "text": "CO2+", "size": 2.9, "weight": 700},
+    {"use": "silk-text", "at": [5.42, 20.1], "text": "3-5V", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [7.96, 20.1], "text": "SDA", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [10.5, 20.1], "text": "SCL", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [15.58, 20.1], "text": "GND", "size": 1.2, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "photo", "where": "Photo of the front, print beside the first hole: 3-5V", "when": {"tr": "3-5V pini için, çalışma aralığının alt ucu.", "en": "For the pin 3-5V, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "photo", "where": "Photo of the front, print beside the first hole: 3-5V", "when": {"tr": "3-5V pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the pin 3-5V, upper end of the working range. The chip runs on less, the regulator takes care of that."}},
+    "supplyMilliamps": {"value": 15, "source": "datasheet", "where": "Table 4, average supply current for periodic measurement at 3.3 V, typical 15 mA", "when": {"tr": "Ölçüm sürerken ortalama.", "en": "On average while it measures."}},
+    "supplyMilliampsPeak": {"value": 205, "source": "datasheet", "where": "Table 4, peak supply current at 3.3 V, max 205 mA", "when": {"tr": "Işık kaynağı yandığı kısa anda, en çok. Zayıf bir besleme bu anda düşer.", "en": "For the short moment when the light source is on, at most. A weak supply drops at this moment."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Features: 3-5V compatible", "when": {"tr": "SCL ve SDA için, kart 5 V ile beslenirken. 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA while the board gets 5 V. If you give it 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x62"], "source": "product"},
+  "senses": [
+    {"id": "co2", "min": 400, "max": 5000, "source": "product"},
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "scd4x",
+    "source": "datasheet",
+    "where": "Section 3: overview of commands, periodic measurement, single shot of the SCD41, checksum"
+  },
+  "guide": [
+    {"text": {"tr": "3-5V yazan pini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect the pin 3-5V to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Sensirion I2C SCD4x kütüphanesinin exampleUsage örneğini aç. Yeni değer beş saniyede bir gelir, daha sık okuma.", "en": "Open the example exampleUsage of the library Sensirion I2C SCD4x. A new value comes every five seconds, do not read more often."}},
+    {"text": {"tr": "Açık havada yaklaşık 400 ppm vardır. Kapalı ve kalabalık bir odada değer 1000 ppm'i geçince pencereyi aç.", "en": "Outdoor air has about 400 ppm. When a closed and crowded room passes 1000 ppm, open the window."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Havasız kalmaya karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from bad air use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SCD41 CO2 Sensor Breakout, shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/scd41-co2-sensor-breakout", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "SCD41 CO2 Sensor Breakout, photos of the front and back on the product page, shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/scd41-co2-sensor-breakout", "accessed": "2026-12-31"},
+    {"id": "schematic", "title": "SCD41 CO2 sensor breakout, circuit diagram, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/scd41_breakout_schematic.pdf?v=1643203877", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SCD4x data sheet version 1.1, Sensirion, copy at Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf?v=1642503159", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and pins measured on the frontal photo of the shop, scaled with the size on the product page and the 2.54 mm distance of the holes. On the real board the holes stand in a slight zigzag of 0.25 mm that holds the header; here they are in one line. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The board runs the sensor at 2.8 V, the currents in the data sheet are for 3.3 V."
+  }
+}

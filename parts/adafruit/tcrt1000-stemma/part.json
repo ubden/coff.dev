@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "adafruit/tcrt1000-stemma",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit STEMMA Reflective Photo Interrupt Sensor - TCRT1000",
+  "title": {"tr": "Yansıma sensörü, kablolu (Adafruit 5913)", "en": "Reflective sensor, with a cable (Adafruit 5913)"},
+  "category": "sensor",
+  "summary": {"tr": "Kendi görünmez ışığını gönderir ve geri dönüp dönmediğine bakar. Tekerleğe yapıştırdığın beyaz bir çizgiyle dönüş sayabilir ya da dolan bir çöp kutusunu fark edebilirsin. Işığın gücü vidayla ayarlanır. Tuzağı uzaklıktır: cisim sensöre birkaç milimetre kadar yakın olmalı ve siyah yüzeyler ışığı geri göndermez.", "en": "It sends out its own invisible light and looks whether it comes back. With a white line on a wheel it can count turns, or it can notice that a bin is full. A screw sets the strength of the light. The trap is the distance: the thing has to be within a few millimetres, and black surfaces do not send the light back."},
+  "chip": "TCRT1000",
+  "aliases": ["5913", "TCRT1000", "yansıma sensörü", "çizgi sensörü", "kızılötesi", "reflective sensor", "line sensor", "infrared", "photo interrupter", "STEMMA", "JST PH"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "path", "d": "M0 2.54V15.24A2.54 2.54 0 0 0 2.54 17.78H22.73A2.6 2.6 0 0 0 25.4 15.24V2.54A2.6 2.6 0 0 0 22.73 0H2.54A2.54 2.54 0 0 0 0 2.54z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "SIG", "label": "Signal", "at": [1.2, 6.89], "kind": "output", "side": "left", "style": "socket", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kablonun beyaz teli. Önü boşken besleme gerilimine yakındır, ışık geri dönünce 0 V'a doğru iner.", "en": "The white wire of the cable. Close to the supply voltage while nothing is in front, it falls towards 0 V when light comes back."}, "source": "pinouts"}]},
+    {"id": "V+", "at": [1.2, 8.89], "kind": "supply", "side": "left", "style": "socket", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kablonun kırmızı teli. Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "The red wire of the cable. Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [1.2, 10.89], "kind": "ground", "side": "left", "style": "socket", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kablonun siyah teli.", "en": "The black wire of the cable."}, "source": "pinouts"}]},
+    {"id": "SIG2", "label": "SIG", "at": [10.16, 15.88], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Signal"], "notes": [{"level": "info", "text": {"tr": "Kablonun beyaz teliyle aynı hattır.", "en": "The same line as the white wire of the cable."}, "source": "design"}]},
+    {"id": "VIN", "at": [12.7, 15.88], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Supply"], "notes": [{"level": "info", "text": {"tr": "Kablonun kırmızı teliyle aynı hattır.", "en": "The same line as the red wire of the cable."}, "source": "design"}]},
+    {"id": "GND2", "label": "GND", "at": [15.24, 15.88], "kind": "ground", "side": "bottom", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["GND", "GND2"], ["V+", "VIN"], ["SIG", "SIG2"]],
+  "leds": [[".s", "SIG"]],
+  "resistors": [["V+", ".s", 10000]],
+  "drawing": [
+    {"use": "block", "at": [7.4, 8.89], "w": 2.6, "h": 6.2, "tone": "#d5d9dc", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "id": "plug", "at": [3.55, 8.89], "w": 6.3, "h": 9.9, "tone": "#efe6c8", "r": 0.3, "height": 5, "material": "plastic-white", "title": {"tr": "Kablo yuvası (JST PH)", "en": "Cable plug (JST PH)"}, "info": {"tr": "Üç telli STEMMA kablosu buraya takılır: beyaz sinyal, kırmızı besleme, siyah GND.", "en": "The STEMMA cable with three wires goes here: white signal, red supply, black GND."}},
+    {"use": "block", "at": [1.6, 8.89], "w": 1.9, "h": 7.4, "tone": "#8f8b7c", "r": 0.2, "height": 5.02},
+    {"use": "passive", "at": [11.05, 10.48], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "led-chip", "id": "power-led", "at": [4.45, 2.16], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "at": [7.37, 2.16], "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "led-chip", "id": "signal-led", "at": [3.94, 15.88], "color": "red", "size": "0603", "light": "light:V+", "title": {"tr": "Sinyal ışığı", "en": "Signal light"}, "info": {"tr": "Işık geri dönünce, yani önünde bir şey varken yanar.", "en": "Lit when light comes back, that is while something is in front."}},
+    {"use": "passive", "at": [6.86, 15.88], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [18.16, 12.57], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.92, 6.86], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "block", "id": "eye", "at": [24.2, 8.89], "w": 2.6, "h": 7, "tone": "#17181a", "r": 0.15, "height": 5, "title": {"tr": "TCRT1000 göz", "en": "TCRT1000 eye"}, "info": {"tr": "Yarısı görünmez ışık gönderir, yarısı geri dönen ışığa bakar. Kartın dışına, sağa doğru bakar.", "en": "One half sends invisible light, the other half looks for the light that comes back. It looks out of the board, to the right."}},
+    {"use": "trimmer", "id": "strength", "at": [16.13, 8.89], "w": 4.3, "h": 4.3, "tone": "#d8d5cc", "title": {"tr": "Işık gücü vidası", "en": "Screw for the light"}, "info": {"tr": "Gönderilen ışığı ayarlar: kısınca birkaç mA, sonuna kadar açınca yaklaşık 100 mA çeker. Pille çalışıyorsan kısık tut.", "en": "Sets the light that is sent out: it takes a few mA when turned down and about 100 mA when turned up all the way. Keep it low when you run on batteries."}},
+    {"use": "silk-text", "at": [2.4, 2.16], "text": "ON", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [1.7, 15.9], "text": "Sig", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [15.5, 1.6], "text": "Optical", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [15.5, 3.3], "text": "Reflective", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [15.5, 5], "text": "Sensor", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [21.6, 8.89], "text": "TCRT1000", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [10.16, 13.7], "text": "SIG", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [12.7, 13.7], "text": "VIN", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [15.24, 13.7], "text": "GND", "size": 1, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Power it with 3 to 5V DC", "when": {"tr": "V+ pini için, çalışma aralığının alt ucu.", "en": "For the V+ pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Power it with 3 to 5V DC", "when": {"tr": "V+ pini için, çalışma aralığının üst ucu.", "en": "For the V+ pin, upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "white", "at": [[0, 1], [100, 0.06]], "share": true, "ohms": 300}},
+    "source": "pinouts",
+    "where": "SIG: high without reflected light, drops towards 0V with it; 10K pull-up from the product page; lowest voltage from the data sheet, collector emitter saturation voltage 0.3 V at most of 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah teli GND'ye bağla.", "en": "Connect the red wire to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, and the black wire to GND."}, "pins": ["V+", "GND"]},
+    {"text": {"tr": "SIG pinini kartının bir analog girişine bağla: Uno'da A0, ESP32'de 34. Yalnız var ya da yok bilgisi yeterse dijital pin de olur.", "en": "Connect SIG to an analog input of your board: A0 on an Uno, 34 on an ESP32. If you only need yes or no, a digital pin will do."}, "pins": ["SIG"]},
+    {"text": {"tr": "Beyaz kâğıdı birkaç milimetre öne koy ve vidayı, kırmızı ışık tam yanacak kadar aç.", "en": "Hold white paper a few millimetres in front and open the screw just until the red light comes on."}},
+    {"text": {"tr": "Güneş ve ampul de bu ışıktan yayar. Sayılar gündüz kayıyorsa sensöre küçük bir gölgelik yap.", "en": "The sun and light bulbs also give off this kind of light. If the numbers move by day, build a small shade for the sensor."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit STEMMA Reflective Photo Interrupt Sensor - TCRT1000, product 5913, Adafruit", "url": "https://www.adafruit.com/product/5913", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit STEMMA Reflective Photo Interrupt Sensor, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-stemma-reflective-photo-interrupt-sensor/pinouts", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "TCRT1000/TCRT1010 reflective optical sensor data sheet, Vishay, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/129/122/original/tcrt1000.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit STEMMA Reflective Photo Interrupt Sensor PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-STEMMA-Reflective-Photo-Interrupt-Sensor-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board outline, holes, plug and parts: read from the open Eagle file of the maker, print from the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The voltage between black and white is calculated as a straight line; a real board also follows the distance and the screw, which is only drawn here. The 300 Ω at the output are rounded. For the lowest light the shop says 1 mA, the guide 10 mA."
+  }
+}

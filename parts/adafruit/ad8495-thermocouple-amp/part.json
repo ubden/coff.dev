@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "adafruit/ad8495-thermocouple-amp",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit Analog Output K-Type Thermocouple Amplifier AD8495",
+  "title": {"tr": "Yüksek sıcaklık için analog yükselteç (Adafruit 1778)", "en": "Analog amplifier for high temperatures (Adafruit 1778)"},
+  "category": "sensor",
+  "summary": {"tr": "K tipi termokupl telinin çok küçük gerilimini büyütür. Fırın, havya ya da kamp ateşi gibi, sıradan sensörün dayanamayacağı yerler içindir. Kütüphane istemez, tek bir analog pin yeter. Tuzağı uçların yeridir: kırmızı tel eksiye, sarı tel artıya gider; ters takarsan ısıtınca sayı düşer.", "en": "It enlarges the tiny voltage of a K-type thermocouple wire. Made for places a normal sensor would not survive, such as an oven, a soldering iron or a camp fire. No library, one analog pin is enough. The trap is the order of the wires: red goes to minus and yellow to plus; swapped, the number falls when it gets hotter."},
+  "chip": "AD8495",
+  "aliases": ["1778", "AD8495", "termokupl", "thermocouple", "K tipi", "K-type", "yüksek sıcaklık", "fırın", "high temperature", "analog"],
+  "size": [20.32, 16.51],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "T-", "label": "Red -", "at": [3.3, 9.93], "kind": "passive", "side": "left", "style": "socket", "optional": true, "functions": ["Thermocouple"], "notes": [{"level": "info", "text": {"tr": "Termokuplun kırmızı (eksi) teli.", "en": "The red (minus) wire of the thermocouple."}, "source": "pinouts"}]},
+    {"id": "T+", "label": "Yellow +", "at": [3.3, 6.43], "kind": "passive", "side": "left", "style": "socket", "optional": true, "functions": ["Thermocouple"], "notes": [{"level": "info", "text": {"tr": "Termokuplun sarı (artı) teli.", "en": "The yellow (plus) wire of the thermocouple."}, "source": "pinouts"}]},
+    {"id": "V+", "at": [17.78, 4.83], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "3 ile 18 V arası verilebilir. ESP32 ya da Pico ile 3,3 V kullan, çıkış beslemeden yukarı çıkamaz.", "en": "It takes 3 to 18 V. Use 3.3 V with an ESP32 or a Pico, the output cannot rise above the supply."}, "source": "product"}]},
+    {"id": "GND", "at": [17.78, 7.37], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "OUT", "at": [17.78, 9.91], "kind": "output", "side": "right", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "0 °C'de 1,25 V verir, her derece için 5 mV artar.", "en": "It gives 1.25 V at 0 °C and 5 mV more for each degree."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [17.78, 12.45], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "chip", "id": "amp", "at": [12.7, 8.13], "w": 3, "h": 3, "text": ["AD8495ARMZ "], "sides": [0, 4], "pitch": 0.64, "lead": "gull", "height": 1.0, "mark": "bottom-left", "title": {"tr": "AD8495 yükselteç", "en": "AD8495 amplifier"}, "info": {"tr": "Telin gerilimini büyütür ve kartın kendi sıcaklığını hesaba katar.", "en": "It enlarges the voltage of the wire and allows for the temperature of the board itself."}},
+    {"use": "passive", "at": [11.94, 2.54], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [10.16, 13.72], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.02, 8.13], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.91, 2.54], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.14, 5.33], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [9.14, 10.92], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [8.13, 13.72], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "sot23", "id": "reference", "at": [12.74, 13.13], "rot": 90, "pins": 3, "title": {"tr": "1,25 V kaynağı", "en": "1.25 V reference"}, "info": {"tr": "0 °C'nin gerilimini 1,25 V yapar, böylece eksi sıcaklıklar da ölçülür.", "en": "It sets the voltage of 0 °C to 1.25 V, so that temperatures below zero can be measured too."}},
+    {"use": "passive", "at": [15.52, 13], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [2.54, 13.97], "d": 2.5, "ring": 0.35},
+    {"use": "passive", "at": [15.49, 4.32], "rot": 90, "kind": "l", "size": "0805"},
+    {"use": "terminal", "id": "terminal", "at": [3.6, 8.18], "rot": 90, "ways": 2, "pitch": 3.5, "tone": "#3f9a4a", "title": {"tr": "Termokupl yuvası", "en": "Socket for the thermocouple"}, "info": {"tr": "Yalnız K tipi termokupl takılır. Kırmızı tel eksi uçtur.", "en": "Only a K-type thermocouple goes here. Its red wire is the minus."}},
+    {"use": "silk-text", "at": [16.7, 1.01], "text": "AD8495", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [19.46, 4.5], "rot": -90, "text": "V+", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [19.46, 7.25], "rot": -90, "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [16.1, 9.81], "rot": 90, "text": "OUT", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [19.46, 12.49], "rot": -90, "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.9, 1.5], "text": "Yellow", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.1, 14.99], "text": "Red", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Supply Voltage: 3-18VDC", "when": {"tr": "V+ pini için, çalışma aralığının alt ucu.", "en": "For the V+ pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 18, "source": "product", "where": "Supply Voltage: 3-18VDC", "when": {"tr": "V+ pini için, çalışma aralığının üst ucu.", "en": "For the V+ pin, upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "tip"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "tip", "at": [[-250, 0], [1350, 8]], "ohms": 1}},
+    "source": "product",
+    "where": "Temperature = (Vout - 1.25) / 0.005 V; with 5 V supply -250 to +750 °C, with 3.3 V -250 to +410 °C"
+  },
+  "guide": [
+    {"text": {"tr": "K tipi termokuplun kırmızı telini Red −, sarı telini Yellow + yuvasına vidala.", "en": "Screw the red wire of a K-type thermocouple into Red − and the yellow one into Yellow +."}, "pins": ["T-", "T+"]},
+    {"text": {"tr": "V+ pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect V+ to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["V+", "GND"]},
+    {"text": {"tr": "OUT pinini kartının bir analog girişine bağla: Uno'da A0, ESP32'de 34.", "en": "Connect OUT to an analog input of your board: A0 on an Uno, 34 on an ESP32."}, "pins": ["OUT"]},
+    {"text": {"tr": "Gerilimi bul ve hesapla: sıcaklık = (gerilim − 1,25) / 0,005. 1,5 V, 50 °C demektir.", "en": "Find the voltage and work it out: temperature = (voltage − 1.25) / 0.005. 1.5 V means 50 °C."}},
+    {"text": {"tr": "Uno'da bir analogRead basamağı yaklaşık 1 °C eder. 3,3 V beslemede en çok 410 °C ölçülür.", "en": "On an Uno one step of analogRead is about 1 °C. With a 3.3 V supply it measures 410 °C at most."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Analog Output K-Type Thermocouple Amplifier - AD8495 Breakout, product 1778, Adafruit", "url": "https://www.adafruit.com/product/1778", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "AD8495 Thermocouple Amplifier, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/ad8495-thermocouple-amplifier/pinouts", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "AD8494/AD8495/AD8496/AD8497 thermocouple amplifiers data sheet, Analog Devices, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/AD8494_8495_8496_8497.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit AD8495 Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-AD8495-Breakout-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The thermocouple is not a part of its own here: you set the temperature of its tip on the board. The output is calculated without the offset and the error of the amplifier."
+  }
+}

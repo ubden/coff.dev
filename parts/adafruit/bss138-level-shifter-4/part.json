@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "id": "adafruit/bss138-level-shifter-4",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "4-channel I2C-safe Bi-directional Logic Level Converter - BSS138",
+  "title": {"tr": "4 kanallı seviye çevirici (BSS138)", "en": "4-channel level shifter (BSS138)"},
+  "category": "module",
+  "summary": {"tr": "5 V'luk bir Arduino ile 3,3 V'luk bir sensörü ya da ekranı buluşturur. Dört kanalı da iki yönlüdür, bu yüzden I2C ile de çalışır. 1,8 V'a kadar iner, 10 V'a kadar çıkar. Hızlı SPI için yavaş kalır; 2 MHz'in altında kullan.", "en": "It brings a 5 V Arduino together with a 3.3 V sensor or display. All four channels work both ways, so it also does I2C. It goes down to 1.8 V and up to 10 V. It is slow for fast SPI; stay below 2 MHz."},
+  "chip": "BSS138",
+  "aliases": ["757", "BSS138", "seviye dönüştürücü", "lojik seviye dönüştürücü", "level converter", "logic level", "level shifter", "çift yönlü", "bidirectional", "3.3 V", "5 V", "I2C", "1.8 V", "Adafruit"],
+  "size": [15.24, 20.45],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "LV", "at": [2.54, 3.94], "kind": "supply", "side": "left", "functions": ["1.8-10 V"], "limits": {"supplyVoltsMin": {"value": 1.8, "source": "product", "where": "Description, works down to 1.8 V on the low side"}}, "notes": [{"level": "caution", "text": {"tr": "Düşük gerilim buraya gelir: 3,3 V'luk parçanın beslemesi. Boş bırakma, kart LV ve HV ikisi de bağlıyken çalışır.", "en": "The lower voltage goes in here: the supply of the 3.3 V part. Do not leave it open, the board works with both LV and HV connected."}, "source": "product"}]},
+    {"id": "A1", "at": [2.54, 6.48], "kind": "passive", "side": "left", "functions": ["Channel 1"], "notes": [{"level": "info", "text": {"tr": "1. kanalın düşük gerilimli tarafı. Karşısındaki B1 ile çalışır.", "en": "The low side of channel 1. It works together with B1 on the other side."}, "source": "design"}]},
+    {"id": "A2", "at": [2.54, 9.02], "kind": "passive", "side": "left", "optional": true, "functions": ["Channel 2"], "notes": [{"level": "info", "text": {"tr": "2. kanalın düşük gerilimli tarafı. Karşısındaki B2 ile çalışır.", "en": "The low side of channel 2. It works together with B2 on the other side."}, "source": "design"}]},
+    {"id": "A3", "at": [2.54, 11.56], "kind": "passive", "side": "left", "optional": true, "functions": ["Channel 3"], "notes": [{"level": "info", "text": {"tr": "3. kanalın düşük gerilimli tarafı. Karşısındaki B3 ile çalışır.", "en": "The low side of channel 3. It works together with B3 on the other side."}, "source": "design"}]},
+    {"id": "A4", "at": [2.54, 14.1], "kind": "passive", "side": "left", "optional": true, "functions": ["Channel 4"], "notes": [{"level": "info", "text": {"tr": "4. kanalın düşük gerilimli tarafı. Karşısındaki B4 ile çalışır.", "en": "The low side of channel 4. It works together with B4 on the other side."}, "source": "design"}]},
+    {"id": "GND", "at": [2.54, 16.64], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "HV", "at": [12.7, 3.94], "kind": "supply", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Yüksek gerilim buraya gelir, çoğunlukla 5 V. LV'den düşük olmasın.", "en": "The higher voltage goes in here, mostly 5 V. It must not be lower than LV."}, "source": "product"}]},
+    {"id": "B1", "at": [12.7, 6.48], "kind": "passive", "side": "right", "functions": ["Channel 1"], "notes": [{"level": "info", "text": {"tr": "1. kanalın yüksek gerilimli tarafı. Karşısındaki A1 ile çalışır.", "en": "The high side of channel 1. It works together with A1 on the other side."}, "source": "design"}]},
+    {"id": "B2", "at": [12.7, 9.02], "kind": "passive", "side": "right", "optional": true, "functions": ["Channel 2"], "notes": [{"level": "info", "text": {"tr": "2. kanalın yüksek gerilimli tarafı. Karşısındaki A2 ile çalışır.", "en": "The high side of channel 2. It works together with A2 on the other side."}, "source": "design"}]},
+    {"id": "B3", "at": [12.7, 11.56], "kind": "passive", "side": "right", "optional": true, "functions": ["Channel 3"], "notes": [{"level": "info", "text": {"tr": "3. kanalın yüksek gerilimli tarafı. Karşısındaki A3 ile çalışır.", "en": "The high side of channel 3. It works together with A3 on the other side."}, "source": "design"}]},
+    {"id": "B4", "at": [12.7, 14.1], "kind": "passive", "side": "right", "optional": true, "functions": ["Channel 4"], "notes": [{"level": "info", "text": {"tr": "4. kanalın yüksek gerilimli tarafı. Karşısındaki A4 ile çalışır.", "en": "The high side of channel 4. It works together with A4 on the other side."}, "source": "design"}]},
+    {"id": "GND2", "label": "GND", "at": [12.7, 16.64], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "sot23", "id": "channel-2", "at": [6.1, 8.51], "pins": 3, "title": {"tr": "Transistör (2. kanal)", "en": "Transistor (channel 2)"}, "info": {"tr": "Bir taraf 0 V olunca öbür tarafı da 0 V yapar. Bırakınca dirençler her tarafı kendi gerilimine çıkarır.", "en": "When one side goes to 0 V it brings the other side to 0 V too. When it lets go, the resistors lift each side to its own voltage."}},
+    {"use": "sot23", "id": "channel-1", "at": [9.4, 5.97], "pins": 3, "title": {"tr": "Transistör (1. kanal)", "en": "Transistor (channel 1)"}, "info": {"tr": "Bir taraf 0 V olunca öbür tarafı da 0 V yapar. Bırakınca dirençler her tarafı kendi gerilimine çıkarır.", "en": "When one side goes to 0 V it brings the other side to 0 V too. When it lets go, the resistors lift each side to its own voltage."}},
+    {"use": "passive", "at": [9.91, 8.51], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [9.4, 3.43], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [5.59, 5.46], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [5.59, 3.43], "kind": "r", "size": "0805"},
+    {"use": "sot23", "id": "channel-3", "at": [9.65, 13.33], "pins": 3, "title": {"tr": "Transistör (3. kanal)", "en": "Transistor (channel 3)"}, "info": {"tr": "Bir taraf 0 V olunca öbür tarafı da 0 V yapar. Bırakınca dirençler her tarafı kendi gerilimine çıkarır.", "en": "When one side goes to 0 V it brings the other side to 0 V too. When it lets go, the resistors lift each side to its own voltage."}},
+    {"use": "passive", "at": [5.59, 11.3], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [9.91, 10.54], "kind": "r", "size": "0805"},
+    {"use": "sot23", "id": "channel-4", "at": [5.84, 16.38], "pins": 3, "title": {"tr": "Transistör (4. kanal)", "en": "Transistor (channel 4)"}, "info": {"tr": "Bir taraf 0 V olunca öbür tarafı da 0 V yapar. Bırakınca dirençler her tarafı kendi gerilimine çıkarır.", "en": "When one side goes to 0 V it brings the other side to 0 V too. When it lets go, the resistors lift each side to its own voltage."}},
+    {"use": "passive", "at": [9.65, 16.38], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [5.59, 13.59], "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [14.35, 3.53], "rot": 90, "text": "HV", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.89, 4.09], "rot": -90, "text": "LV", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [14.35, 8.61], "rot": 90, "text": "B2", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [14.35, 6.07], "rot": 90, "text": "B1", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.89, 9.17], "rot": -90, "text": "A2", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.89, 6.63], "rot": -90, "text": "A1", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.04, 1.14], "text": "4 Bi-Directional", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.19, 19.17], "text": "Level Shifters", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.89, 14.25], "rot": -90, "text": "A4", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.89, 11.71], "rot": -90, "text": "A3", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [14.35, 11.15], "rot": 90, "text": "B3", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [14.35, 13.69], "rot": 90, "text": "B4", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [1, 16.64], "text": "GND", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [14.24, 16.64], "text": "GND", "size": 1, "weight": 700, "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "product", "where": "Description, works down to 1.8 V on the low side", "when": {"tr": "LV için, alt uç.", "en": "For LV, the lower end."}},
+    "supplyVoltsMax": {"value": 10, "source": "product", "where": "Description, up to 10 V on the high side", "when": {"tr": "HV için, üst uç.", "en": "For HV, the upper end."}}
+  },
+  "works": {
+    "as": "level-shifter",
+    "pins": {"high": ["B1", "B2", "B3", "B4"], "low": ["A1", "A2", "A3", "A4"], "above": "HV", "below": "LV"},
+    "source": "design",
+    "where": "Eagle file: a BSS138 and two resistors of 10 kΩ for each channel"
+  },
+  "guide": [
+    {"text": {"tr": "LV'yi 3,3 V'a, HV'yi 5 V'a bağla. Karıştırma: HV her zaman yüksek gerilimin tarafıdır.", "en": "Connect LV to 3.3 V and HV to 5 V. Do not mix them up: HV is always the side of the higher voltage."}, "pins": ["LV", "HV"]},
+    {"text": {"tr": "İki tarafın GND hatlarını birleştir. Karttaki iki GND zaten aynı hattır.", "en": "Join GND of both sides. The two GND holes on the board are the same line."}, "pins": ["GND", "GND2"]},
+    {"text": {"tr": "I2C için: sensörün SDA pinini A1'e, SCL pinini A2'ye; Arduino'nun SDA pinini B1'e, SCL pinini B2'ye bağla.", "en": "For I2C: SDA of the sensor to A1 and SCL to A2; SDA of the Arduino to B1 and SCL to B2."}, "pins": ["A1", "A2", "B1", "B2"]},
+    {"text": {"tr": "Yalnız dijital sinyal içindir. Motoru, LED şeridini ya da analog bir gerilimi buradan geçirme.", "en": "It is for digital signals only. Do not run a motor, an LED strip or an analog voltage through it."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "4-channel I2C-safe Bi-directional Logic Level Converter - BSS138, product 757, Adafruit", "url": "https://www.adafruit.com/product/757", "accessed": "2026-12-31"},
+    {"id": "design", "title": "4-Channel Level Shifter (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/4-Channel-Level-Shifter-PCB", "accessed": "2026-12-31"},
+    {"id": "transistor", "title": "BSS138 N-Channel MOSFET data sheet, copy at SparkFun", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/BSS138.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and the places of all parts: read from the open Eagle file of the maker. Colours and prints: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The check does not notice when HV and LV are swapped. The time a line needs to rise through the 10 kΩ resistors is not calculated, so a fast signal that would fail on the real board still works here."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "id": "pimoroni/bme680-breakout",
+  "kind": "part",
+  "brand": "Pimoroni",
+  "name": "Pimoroni BME680 Air Quality, Temperature & Humidity Sensor",
+  "title": {"tr": "Hava kalitesi, sıcaklık, nem ve basınç sensörü (Pimoroni BME680)", "en": "Air quality, temperature, humidity and pressure sensor (Pimoroni BME680)"},
+  "category": "sensor",
+  "summary": {"tr": "Dört ölçümü tek çipte toplar: sıcaklık, nem, hava basıncı ve havadaki kokulu gazlar. Gaz için içindeki küçük plakayı ısıtır, bu yüzden sıcaklığı biraz yüksek gösterebilir. Gaz değeri bir direnç sayısıdır; büyüdükçe hava daha temizdir.", "en": "Puts four measurements in one chip: temperature, humidity, air pressure and smelly gases in the air. For the gas it heats a tiny plate inside, so the temperature can read a little high. The gas value is a resistance; the larger it is, the cleaner the air."},
+  "chip": "BME680",
+  "aliases": ["PIM357", "BME680", "BME68x", "hava kalitesi", "gaz sensörü", "sıcaklık", "nem", "basınç", "air quality", "gas", "temperature", "humidity", "pressure", "I2C", "Pimoroni", "Breakout Garden", "Qwiic", "STEMMA QT", "QW/ST"],
+  "size": [19, 19],
+  "pcb": {"outline": {"shape": "path", "d": "M1 0H18A1 1 0 0 1 19 1V11.9A1 1 0 0 1 18 12.9H17.9A0.8 0.8 0 0 0 17.1 13.7V18A1 1 0 0 1 16.1 19H2.9A1 1 0 0 1 1.9 18V13.7A0.8 0.8 0 0 0 1.1 12.9H1A1 1 0 0 1 0 11.9V1A1 1 0 0 1 1 0z"}, "color": "black", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki ADDR noktaları", "en": "Pads ADDR on the back"}, "default": "0x76", "options": [{"value": "0x76", "label": {"tr": "Geldiği gibi (0x76)", "en": "As delivered (0x76)"}}, {"value": "0x77", "label": {"tr": "Lehimli ya da kesik (0x77)", "en": "Soldered or cut (0x77)"}}]}},
+  "pins": [
+    {"id": "VIN", "label": "2-5V", "at": [4.42, 17.6], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "SDA", "at": [6.96, 17.6], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır.", "en": "Goes to the SDA pin of your board."}, "source": "product"}]},
+    {"id": "SCL", "at": [9.5, 17.6], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "product"}]},
+    {"id": "NC", "at": [12.04, 17.6], "kind": "nc", "side": "bottom", "optional": true, "functions": [], "notes": [{"level": "info", "text": {"tr": "Kartta yanında yasak işareti gibi bir daire vardır: hiçbir yere bağlı değildir, boş bırak.", "en": "On the board it is marked with a crossed circle: it is connected to nothing, leave it open."}, "source": "photo"}]},
+    {"id": "GND", "at": [14.58, 17.6], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.75, 2.8], "d": 2.5},
+    {"use": "mounting-hole", "at": [16.25, 2.8], "d": 2.5},
+    {"use": "block", "id": "sensor", "at": [9.5, 2.9], "w": 3, "h": 3, "tone": "#c9ced2", "r": 0.15, "height": 0.95, "material": "metal", "title": {"tr": "BME680 çipi", "en": "BME680 chip"}, "info": {"tr": "Metal kapağın köşesindeki küçük delikten hava girer. Gaz ölçerken içindeki plaka ısınır. Üstüne sprey ya da su değdirme.", "en": "Air enters through the tiny hole in a corner of the metal lid. For the gas value a plate inside gets hot. Keep spray and water away from it."}},
+    {"use": "disc", "at": [8.85, 2.2], "d": 0.4, "tone": "#2b2e30", "height": 0.97},
+    {"use": "passive", "at": [6.9, 2.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [12.05, 2.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "plug", "id": "qwst", "at": [2.75, 8.95], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#2b3138", "title": {"tr": "QW/ST girişi", "en": "QW/ST port"}, "info": {"tr": "Lehimsiz bağlantı için. Qwiic ve STEMMA QT kabloları buraya uyar. Telleri: siyah GND, kırmızı güç, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Cables for Qwiic and STEMMA QT fit in here. The wires: black GND, red power, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "passive", "at": [6.6, 11.25], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "regulator", "at": [8.25, 11.3], "w": 1.2, "h": 1.4, "sides": [0, 0], "pitch": 0.7, "lead": "none", "height": 0.6, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "Karta gelen gerilimi çipin istediği daha düşük gerilime indirir.", "en": "Lowers the voltage that comes in to the lower one the chip wants."}},
+    {"use": "passive", "at": [9.95, 11.25], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "shifter", "at": [11.85, 11.25], "w": 1.4, "h": 1.2, "sides": [0, 0], "pitch": 0.5, "height": 0.6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "SDA ve SCL hatlarını 5 V'luk kartla düşük gerilimli çip arasında çevirir.", "en": "Translates SDA and SCL between a 5 V board and the chip with its low voltage."}},
+    {"use": "pads", "at": [14.3, 11.25], "cols": 4, "rows": 2, "pitch": [0.5, 1.1], "size": [0.3, 0.35], "tone": "tin"},
+    {"use": "block", "id": "pull-ups", "at": [14.3, 11.25], "w": 2, "h": 1, "tone": "#1b1d1f", "r": 0.1, "height": 0.45, "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "Dört direnç tek parçada. SDA ve SCL hatlarını boştayken 1 yapar, bu yüzden ayrıca direnç takman gerekmez.", "en": "Four resistors in one part. They hold SDA and SCL at 1 while nobody talks, so you do not need to add any."}},
+    {"use": "block", "at": [16.6, 11.2], "w": 0.9, "h": 1.2, "tone": "#1b1d1f", "r": 0.08, "height": 0.5},
+    {"use": "passive", "at": [18.1, 11.2], "rot": 90, "kind": "c", "size": "0402"},
+    {"use": "silk-path", "at": [12.04, 15.1], "d": "M0.8 0A0.8 0.8 0 1 1 -0.8 0A0.8 0.8 0 1 1 0.8 0M-0.56 0.56L0.56 -0.56", "width": 0.22},
+    {"use": "silk-text", "at": [2.75, 4.9], "text": "QW/ST", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [11.9, 6.7], "text": "BME680", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [4.42, 15.0], "text": "2-5V", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [6.96, 15.0], "text": "SDA", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [9.5, 15.0], "text": "SCL", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [14.58, 15.0], "text": "GND", "size": 1.2, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "photo", "where": "Photo of the front, print beside the first hole: 2-5V", "when": {"tr": "2-5V pini için, çalışma aralığının alt ucu.", "en": "For the pin 2-5V, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "photo", "where": "Photo of the front, print beside the first hole: 2-5V", "when": {"tr": "2-5V pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the pin 2-5V, upper end of the working range. The chip runs on less, the regulator takes care of that."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "Table 2, supply current during heater operation, heater at 320 °C in constant operation, typical 12 mA, max 13 mA", "when": {"tr": "Yalnız çip, gaz için ısınırken.", "en": "The chip alone while it heats for the gas value."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Features: 3.3V or 5V compatible", "when": {"tr": "SCL ve SDA için, kart 5 V ile beslenirken. 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA while the board gets 5 V. If you give it 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x76", "0x77"], "source": "product"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"},
+    {"id": "hectopascal"},
+    {"id": "gas", "start": 10}
+  ],
+  "works": {
+    "as": "bme680",
+    "source": "datasheet",
+    "where": "Section 5 global memory map and register description, sections 3.3 and 3.4 how to compute the values, section 6 digital interfaces"
+  },
+  "guide": [
+    {"text": {"tr": "2-5V yazan pini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect the pin 2-5V to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_BME680 kütüphanesinde begin(0x76) yaz. performReading() dört değeri birden ölçer.", "en": "In the library Adafruit_BME680 write begin(0x76). performReading() measures all four values at once."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Gaz sayısına bakarak hemen karar verme. Üretici ilk çalıştırmada en az 20 dakika ısınma payı verir.", "en": "Do not judge by the gas number at once. The maker gives the sensor at least 20 minutes the first time."}},
+    {"text": {"tr": "Arkadaki iki ADDR noktasını lehimle birleştirirsen adres 0x77 olur, böylece aynı hatta iki kart kullanırsın. Yeni kartlarda noktalar baştan birleşiktir; orada aradaki ince yolu kesersin.", "en": "Join the two pads ADDR on the back with solder and the address becomes 0x77; then you can use two boards on the same wires. On newer boards the pads come joined; there you cut the thin trace between them."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "BME680 Air Quality, Temperature & Humidity Sensor, shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/bme680-breakout", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "BME680 Air Quality, Temperature & Humidity Sensor, photos of the front and back on the product page, shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/bme680-breakout", "accessed": "2026-12-31"},
+    {"id": "guide", "title": "Getting Started with BME680 Breakout, changing the default I2C address, Pimoroni", "url": "https://learn.pimoroni.com/article/getting-started-with-bme680-breakout", "accessed": "2026-12-31"},
+    {"id": "schematic", "title": "BME280 breakout, circuit diagram, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/BME280_breakout_schematic.pdf?v=1650376945", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "BME680 data sheet BST-BME680-DS001, Bosch Sensortec, copy at Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/bst-bme680-ds001.pdf?v=1629474140", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and pins measured on the frontal photo of the shop, scaled with the size on the product page and the 2.54 mm distance of the holes. On the real board the holes stand in a slight zigzag of 0.25 mm that holds the header; here they are in one line. The product page shows no circuit; resistors, level shifter and regulator were recognised on the photo with the circuit of the sister board BME280. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "That SDA and SCL have pull-ups is taken from the circuit of the sister board BME280. Boards made before November 2021 have no QW/ST port. The shop names pads to solder for the address, the guide a trace to cut on newer boards."
+  }
+}

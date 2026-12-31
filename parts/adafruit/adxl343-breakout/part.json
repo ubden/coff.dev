@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "adafruit/adxl343-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit ADXL343 Triple-Axis Accelerometer",
+  "title": {"tr": "İvme ve eğim sensörü (Adafruit 4097)", "en": "Acceleration and tilt sensor (Adafruit 4097)"},
+  "category": "sensor",
+  "summary": {"tr": "Hangi yana eğildiğini, sarsıldığını, vurulduğunu ya da düştüğünü anlar. ADXL345'in daha ucuz kardeşidir ve onun programlarıyla çalışır; sallayınca zar atan bir kutu ya da devrilince haber veren bir saksı yapılır. Tuzağı dönüştür: yerinde dönen bir şeyi göremez, onun için jiroskop gerekir.", "en": "It knows which way it leans, and notices when it is shaken, knocked or dropped. It is the cheaper sister of the ADXL345 and runs its programs; make a box that rolls dice when you shake it or a flower pot that calls when it falls over. The trap is turning: it cannot see something spin on the spot, that takes a gyroscope."},
+  "chip": "ADXL343",
+  "aliases": ["4097", "ADXL343", "ADXL345", "ivmeölçer", "ivme sensörü", "eğim", "accelerometer", "tilt", "shake", "tap", "STEMMA QT", "Qwiic", "I2C"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [6.35, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinout"}]},
+    {"id": "3Vo", "at": [8.89, 15.24], "kind": "rail", "side": "bottom", "optional": true, "functions": ["3.3 V"], "volts": 3.3, "limits": {"railMilliampsMax": {"value": 100, "source": "pinout", "where": "3V3: can be used to provide 3.3V power to other parts of your project if required (<100mA)", "when": {"tr": "En çok. Bu pinden beslediğin parçaların toplamı.", "en": "At most. All parts you supply from this pin together."}}}, "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Kartı beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the board."}, "source": "pinout"}]},
+    {"id": "GND", "at": [11.43, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [13.97, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinout"}]},
+    {"id": "SDA", "at": [16.51, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinout"}]},
+    {"id": "INT1", "label": "INT", "at": [19.05, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 1. Vuruş, düşme ya da yeni ölçüm olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 1. It gives a signal at a knock, a fall or a new measurement. Most projects leave it open."}, "source": "pinout"}]},
+    {"id": "GND2", "label": "GND", "at": [8.89, 2.54], "kind": "ground", "side": "top", "optional": true, "functions": ["GND"]},
+    {"id": "INT2", "label": "I2", "at": [11.43, 2.54], "kind": "output", "side": "top", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 2, INT1 gibi çalışır.", "en": "Alarm pin 2, works like INT1."}, "source": "pinout"}]},
+    {"id": "SDO", "at": [13.97, 2.54], "kind": "io", "side": "top", "optional": true, "functions": ["I2C address", "SPI MISO"], "limits": {"ioVoltsMax": {"value": 3.3, "source": "pinout", "where": "Only CS, SCL and SDA are 5V safe on this board"}}, "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x53 olur, 3,3 V'a bağlarsan 0x1D. 5 V verme, bu pin doğrudan 3,3 V'luk çipe gider.", "en": "Left open, the address is 0x53; connected to 3.3 V it is 0x1D. Do not give it 5 V, this pin leads straight to the 3.3 V chip."}, "source": "pinout"}]},
+    {"id": "CS", "at": [16.51, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile bağlarken gerekir. I2C kullanıyorsan boş bırak.", "en": "Only needed when you connect it over SPI. Leave it open with I2C."}, "source": "pinout"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "passive", "at": [7.37, 12.26], "kind": "c", "size": "0805"},
+    {"use": "sot23", "id": "regulator", "at": [7.75, 9.27], "rot": 270, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "passive", "at": [5.84, 5.21], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [12.95, 6.6], "kind": "c", "size": "0603"},
+    {"use": "resistor-array", "id": "pull-ups", "at": [17.72, 8.06], "rot": 90, "w": 3.2, "h": 1.6, "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 10 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 10 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "sot23", "id": "shifter", "at": [17.78, 11.68], "rot": 180, "pins": 6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "SDA ve SCL hatlarını 5 V'luk kartla 3,3 V'luk çip arasında çevirir.", "en": "Translates SDA and SCL between a 5 V board and the 3.3 V chip."}},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "plug", "id": "stemma-right", "at": [22.69, 8.84], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.71, 8.94], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "diode-smd", "at": [19.68, 5.08], "w": 2, "h": 1.4},
+    {"use": "chip", "id": "sensor", "at": [12.7, 9.14], "w": 5, "h": 3, "text": ["ADXL343"], "sides": [1, 6], "pitch": 0.5, "lead": "flat", "height": 1.0, "mark": "top-right", "title": {"tr": "ADXL343 sensör", "en": "ADXL343 sensor"}, "info": {"tr": "İçindeki minik yaylı kütle kayınca çip bunu ölçer. Yerçekimini de hisseder, eğim buradan bulunur.", "en": "A tiny mass on springs shifts inside and the chip measures that. It feels gravity as well, which gives the tilt."}},
+    {"use": "resistor-array", "at": [8.64, 5.72], "w": 3.2, "h": 1.6},
+    {"use": "silk-text", "at": [6.35, 16.89], "text": "VIN", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 13.65], "text": "3Vo", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 16.89], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 13.59], "text": "SCL", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [16.64, 16.89], "text": "SDA", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 13.59], "text": "INT", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [14.1, 4.7], "text": "ADXL343", "size": 1.12, "weight": 700},
+    {"use": "silk-text", "at": [0.99, 4.82], "text": "on", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 0.89], "text": "I2", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 0.89], "text": "SDO", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [16.64, 0.89], "text": "CS", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 0.89], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [18.18, 2.86], "text": "Y", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [18.98, 3.62], "text": "X", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [20.68, 0.9], "text": "Z", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "pinout", "where": "VIN: connect this to 3.3V for 3.3V boards or 5.0V for 5V Arduinos", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinout", "where": "VIN: connect this to 3.3V for 3.3V boards or 5.0V for 5V Arduinos", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the VIN pin, upper end of the working range. The chip runs on less, the regulator takes care of that."}},
+    "supplyMilliamps": {"value": 0.14, "source": "datasheet", "where": "Table 1, Power Supply, Supply Current at an output rate of 100 Hz or more, typical 140 µA", "when": {"tr": "Yalnız çip, ölçüm yaparken. Regülatör ve ışık bunun içinde değildir.", "en": "The chip alone while it measures. The regulator and the light are not included."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinout", "where": "Only CS, SCL and SDA are 5V safe on this board", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x53", "0x1d"], "legs": ["SDO"], "source": "pinout"},
+  "senses": [
+    {"id": "roll"},
+    {"id": "pitch"},
+    {"id": "shaking"},
+    {"id": "falling"}
+  ],
+  "works": {
+    "as": "adxl345",
+    "pins": {"out": ["INT1", "INT2"]},
+    "source": "datasheet",
+    "where": "Register map, the same as on the ADXL345"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit ADXL345 kütüphanesinde Adafruit_ADXL345_Unified olcer = Adafruit_ADXL345_Unified(1); olcer.begin(); yaz, olcer.getEvent(&olay) üç yönün ivmesini verir.", "en": "With the library Adafruit ADXL345 write Adafruit_ADXL345_Unified meter = Adafruit_ADXL345_Unified(1); meter.begin(); then meter.getEvent(&event) gives the acceleration of the three directions."}},
+    {"text": {"tr": "Kart masada düz dururken Z yaklaşık 9,8 gösterir. Bu bir hata değil, yerçekimidir.", "en": "With the board flat on the table Z shows about 9.8. That is no fault, it is gravity."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "ADXL343 - Triple-Axis Accelerometer with I2C/SPI - STEMMA QT / Qwiic, product 4097, Adafruit", "url": "https://www.adafruit.com/product/4097", "accessed": "2026-12-31"},
+    {"id": "pinout", "title": "Adafruit ADXL343 Breakout Learning Guide, Pinout, Adafruit Learning System", "url": "https://learn.adafruit.com/adxl343-breakout-learning-guide/pinout", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "ADXL343 3-axis digital MEMS accelerometer data sheet, Analog Devices, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/070/556/original/adxl343.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit ADXL343 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit_ADXL343_PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The library Adafruit_ADXL343 is not known to the program; the libraries for the ADXL345 work. Regulator and light are not in the supply current."
+  }
+}

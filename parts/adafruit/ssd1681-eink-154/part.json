@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "adafruit/ssd1681-eink-154",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 1.54\" Monochrome eInk / ePaper Display with SRAM",
+  "title": {"tr": "1,54 inç kare e-kâğıt (Adafruit 4196)", "en": "1.54 inch square e-paper (Adafruit 4196)"},
+  "category": "display",
+  "summary": {"tr": "200 x 200 noktalı kare bir e-kâğıt. Resim elektrik kesilince de durur; yaka kartı, raf etiketi ya da günde bir değişen hava durumu için uygundur. Tuzağı hızıdır: her yeni resim birkaç saniye yanıp söner, saniyeleri gösteren bir saat yapılmaz.", "en": "A square e-paper with 200 x 200 dots. The picture stays when the power is gone; it suits a name badge, a shelf label or a weather note that changes once a day. The trap is its speed: every new picture flickers for a few seconds, so it cannot be a clock that shows seconds."},
+  "chip": "SSD1681",
+  "aliases": ["4196", "SSD1681", "eInk", "E-Ink", "ePaper", "e-kağıt", "e-kâğıt", "elektronik kağıt", "1.54", "1,54", "200x200", "EYESPI", "yaka kartı", "badge"],
+  "size": [43.18, 43.18],
+  "pcb": {"outline": {"shape": "path", "d": "M40.64 43.18H2.54A2.54 2.54 0 0 1 0 40.64A2.54 2.54 0 0 1 2.54 38.1H5.08V5.08H2.54A2.54 2.54 0 0 1 0 2.54A2.54 2.54 0 0 1 2.54 0H40.64A2.54 2.54 0 0 1 43.18 2.54A2.54 2.54 0 0 1 40.64 5.08H38.1V38.1H40.64A2.54 2.54 0 0 1 43.18 40.64A2.54 2.54 0 0 1 40.64 43.18z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [6.35, 40.64], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "3V", "label": "3V3", "at": [8.89, 40.64], "kind": "rail", "side": "bottom", "optional": true, "functions": ["3.3 V"], "volts": 3.3, "limits": {"railMilliampsMax": {"value": 100, "source": "pinouts", "where": "3.3V out: you can 'borrow' about 100mA if you need to power some other 3.3V logic devices", "when": {"tr": "En çok. Bu pinden beslediğin parçaların toplamı.", "en": "At most. All parts you supply from this pin together."}}}, "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörden çıkan 3,3 V'tur, besleme girişi değildir. Boş kalabilir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply. It may stay open."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [11.43, 40.64], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCK", "at": [13.97, 40.64], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "MISO", "at": [16.51, 40.64], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız kartın arkasındaki bellek çipi ve microSD yuvası içindir. Ekran bu pini kullanmaz.", "en": "Only for the memory chip and the microSD slot on the back. The screen does not use it."}, "source": "pinouts"}]},
+    {"id": "MOSI", "at": [19.05, 40.64], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "ECS", "at": [21.59, 40.64], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. SRCS ve SDCS başka çiplerindir, onlarla karıştırma.", "en": "Selects the screen. SRCS and SDCS belong to other chips; do not mix them up."}, "source": "pinouts"}]},
+    {"id": "DC", "label": "D/C", "at": [24.13, 40.64], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "SRCS", "at": [26.67, 40.64], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Memory"], "notes": [{"level": "info", "text": {"tr": "Arkadaki bellek çipini seçer. Belleği az olan kartlarda resim orada hazırlanır.", "en": "Selects the memory chip on the back. On boards with little memory the picture is prepared there."}, "source": "pinouts"}]},
+    {"id": "SDCS", "at": [29.21, 40.64], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot. Leave it open if you do not use a card."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [31.75, 40.64], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Uyuyan ekranı uyandırmak için de gerekir.", "en": "The display restarts when this is 0. It is also needed to wake a sleeping display."}, "source": "pinouts"}]},
+    {"id": "BUSY", "at": [34.29, 40.64], "kind": "output", "side": "bottom", "optional": true, "functions": ["Busy"], "notes": [{"level": "info", "text": {"tr": "1 iken ekran resmi değiştiriyordur. Boş bırakırsan program sabit bir süre bekler.", "en": "While this is 1 the display is changing the picture. If you leave it open the program waits for a fixed time."}, "source": "pinouts"}]},
+    {"id": "ENA", "at": [36.83, 40.64], "kind": "input", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken kart çalışır. GND'ye bağlarsan karttaki her şeyin gücü kesilir, resim yine durur.", "en": "Left open the board works. Connected to GND it cuts the power of everything on the board; the picture stays."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 40.64], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [40.64, 40.64], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [40.64, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "screen", "id": "screen", "at": [21.59, 21.4], "w": 28, "h": 28, "frame": [2, 5.7, 2, 2], "kind": "epaper", "pixels": [200, 200], "height": 1.05, "title": {"tr": "E-kâğıt ekran", "en": "E-paper screen"}, "info": {"tr": "Her nokta içinde minik siyah ve beyaz taneler vardır; elektrik onları öne ya da arkaya iter ve orada kalırlar. Bu yüzden resim elektriksiz de durur. Kendi ışığı yoktur, karanlıkta okunmaz. Cam incedir, üstüne bastırma.", "en": "Every dot holds tiny black and white grains. Electricity pushes them to the front or the back and there they stay, so the picture remains without power. It has no light of its own and cannot be read in the dark. The glass is thin, do not press on it."}},
+    {"use": "silk-text", "at": [6.35, 38.95], "text": "VIN", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 42.35], "text": "3V3", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 38.95], "text": "GND", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 42.35], "text": "SCK", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 38.95], "text": "MISO", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 42.35], "text": "MOSI", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [21.59, 38.95], "text": "ECS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [24.13, 42.35], "text": "D/C", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [26.67, 38.95], "text": "SRCS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [29.21, 42.35], "text": "SDCS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [31.75, 38.95], "text": "RST", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [34.29, 42.35], "text": "BUSY", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [36.83, 38.95], "text": "ENA", "size": 0.85, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power pins, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power pins, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The screen itself gets 3.3 V from the regulator."}}
+  },
+  "works": {
+    "as": "ssd1681",
+    "pins": {"command": "DC", "select": "ECS", "reset": "RST", "busy": "BUSY"},
+    "source": "pinouts",
+    "where": "Data control pins: ECS, D/C, RST, BUSY"
+  },
+  "guide": [
+    {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23. ECS, D/C, RST ve BUSY dört boş dijital pine gider.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32. ECS, D/C, RST and BUSY go to four free digital pins."}, "pins": ["SCK", "MOSI", "ECS", "DC", "RST", "BUSY"]},
+    {"text": {"tr": "GxEPD2 kütüphanesinde GxEPD2_154_D67 sınıfını seç; bu sınıf SSD1681 çipli 200 x 200 cam içindir.", "en": "In the library GxEPD2 choose the class GxEPD2_154_D67; it is for a glass of 200 x 200 dots with the chip SSD1681."}},
+    {"text": {"tr": "Resim çizilirken ekran birkaç kez siyah beyaz yanıp söner, bozuk değildir. Pille çalışırken yalnız değişiklik olunca yenile.", "en": "While the picture is drawn the screen flashes black and white a few times; it is not broken. On a battery refresh only when something has changed."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 1.54\" Monochrome eInk / ePaper Display with SRAM, product 4196, Adafruit", "url": "https://www.adafruit.com/product/4196", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit 1.54\" eInk Display Breakouts, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-1-54-eink-display-breakouts/pinouts", "accessed": "2026-12-31"},
+    {"id": "panel", "title": "SSD1681 data sheet, Solomon Systech, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/099/573/original/SSD1681.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit E-Paper Display Breakout PCBs (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-E-Paper-Display-Breakout-PCBs", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes and pins: read from the open Eagle file of the maker, seen from the screen side. Glass and print measured on the photo of the shop; picture 28 x 28 mm from the product page. The card slot and the memory chip are on the back. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The memory chip, the card slot and ENA are not calculated. The library Adafruit EPD is not offered for this glass here; GxEPD2 is."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "adafruit/spw2430-mems-mic",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit Silicon MEMS Microphone Breakout - SPW2430",
+  "title": {"tr": "Silikon (MEMS) mikrofon (Adafruit 2716)", "en": "Silicon MEMS microphone (Adafruit 2716)"},
+  "category": "sensor",
+  "summary": {"tr": "Telefonlardaki gibi pirinç tanesi kadar bir mikrofon. Konuşma ve müziği temiz verir, ses kaydı ve frekans çözümlemesi (FFT) için iyidir. Tuzağı kısık sinyalidir: yanında konuşunca çıkışı yalnız 0,1 V kadar sallanır, Uno'da bu 20 basamak eder. Uzaktaki sesi duymak için yükselteçli bir mikrofon seç.", "en": "A microphone the size of a grain of rice, like the ones in phones. It gives clean speech and music, good for recording and for finding frequencies (FFT). The trap is its weak signal: when you talk next to it the output only swings by about 0.1 V, which is 20 steps on an Uno. To hear sounds from far away choose a microphone with an amplifier."},
+  "chip": "SPW2430",
+  "aliases": ["2716", "SPW2430", "MEMS", "mikrofon", "ses sensörü", "ses", "microphone", "mic", "sound sensor", "FFT"],
+  "size": [13.97, 15.75],
+  "pcb": {"outline": {"shape": "path", "d": "M0 15.75V2.54A2.54 2.54 0 0 1 2.54 0H11.43A2.54 2.54 0 0 1 13.97 2.54V15.75H0z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.91, 13.21], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "3V", "at": [4.45, 13.21], "kind": "rail", "side": "bottom", "optional": true, "functions": ["3.3 V"], "volts": 3.3, "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Kartı beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the board."}, "source": "product"}]},
+    {"id": "GND", "at": [6.99, 13.21], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "AC", "at": [9.53, 13.21], "kind": "output", "side": "bottom", "optional": true, "functions": ["Audio"], "notes": [{"level": "info", "text": {"tr": "Aynı ses, 10 µF'lık bir kondansatörden geçmiş hâli: 0 V'un çevresinde sallanır. Ses aygıtlarının girişi içindir, kartın pinine bağlama.", "en": "The same sound after a capacitor of 10 µF: it swings around 0 V. Meant for the input of audio gear, do not connect it to a pin of your board."}, "source": "product"}]},
+    {"id": "DC", "at": [12.07, 13.21], "kind": "output", "side": "right", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kartına bunu bağla. Sessizlikte 0,67 V'ta durur, ses gelince çevresinde sallanır.", "en": "Connect this one to your board. It rests at 0.67 V in silence and swings around that when there is sound."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [10.92, 10.67], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.11, 10.67], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.56, 10.67], "kind": "c", "size": "0805"},
+    {"use": "sot23", "id": "regulator", "at": [3.05, 7.62], "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "passive", "at": [10.16, 7.49], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "mounting-hole", "at": [6.99, 3.05], "d": 2.5, "ring": 0.35},
+    {"use": "block", "id": "microphone", "at": [6.99, 7.62], "w": 2.95, "h": 3.76, "tone": "#c9b98d", "r": 0.25, "height": 1.1, "material": "metal", "title": {"tr": "MEMS mikrofon", "en": "MEMS microphone"}, "info": {"tr": "Ses üstündeki küçük delikten girer. Deliği kapatma ve lehim yaparken içine bir şey kaçırma.", "en": "Sound enters through the little hole on top. Do not cover it, and keep dirt out when you solder."}},
+    {"use": "block", "at": [6.99, 6.7], "w": 0.85, "h": 0.85, "tone": "#23211d", "r": 0.42, "height": 1.12},
+    {"use": "silk-text", "at": [1.65, 2.79], "text": "SPW", "size": 1.27, "weight": 700},
+    {"use": "silk-text", "at": [2.03, 4.58], "text": "2430", "size": 1.27, "weight": 700},
+    {"use": "silk-text", "at": [4.57, 14.99], "text": "3V", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [7.11, 14.99], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [9.78, 14.99], "text": "AC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.32, 14.99], "text": "DC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [2.03, 14.99], "text": "Vin", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [10.29, 2.67], "text": "Si", "size": 1.27, "weight": 700},
+    {"use": "silk-text", "at": [10.67, 4.45], "text": "Mic", "size": 1.27, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Connect GND to ground, Vin to 3.3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Connect GND to ground, Vin to 3.3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the Vin pin, upper end of the working range. The chip runs on less, the regulator takes care of that."}}
+  },
+  "senses": [
+    {"id": "loudness"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DC": {"of": "loudness", "at": [[0, 0.67], [100, 0.72]], "ohms": 100, "swings": 500}},
+    "source": "product",
+    "where": "Description: 0.67 V DC bias and about 100 mVpp when talking near the microphone"
+  },
+  "guide": [
+    {"text": {"tr": "GND'yi GND'ye, Vin'i kartının 3,3 V pinine bağla. Uno'da da en sessiz kaynak 3,3 V pinidir.", "en": "Connect GND to GND and Vin to the 3.3 V pin of your board. On an Uno the 3.3 V pin is the quietest supply as well."}, "pins": ["GND", "VIN"]},
+    {"text": {"tr": "DC pinini kartının bir analog girişine bağla: Uno'da A0, ESP32'de 34.", "en": "Connect DC to an analog input of your board: A0 on an Uno, 34 on an ESP32."}, "pins": ["DC"]},
+    {"text": {"tr": "50 ms boyunca durmadan ölç ve en büyük ile en küçük değerin farkını al. Fark büyüdükçe ses yükselmiştir.", "en": "Keep measuring for 50 ms and take the gap between the largest and the smallest value. The bigger the gap, the louder the sound."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Silicon MEMS Microphone Breakout - SPW2430, product 2716, Adafruit", "url": "https://www.adafruit.com/product/2716", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit SPW2430 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-SPW2430-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The pin AC gives nothing in the calculation. The full loudness stands for talking next to the microphone (about 100 mV from peak to peak); shouting gives more on a real board. What the 3V pin may supply is not written anywhere."
+  }
+}

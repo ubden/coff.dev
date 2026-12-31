@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "sparkfun/rtc-ds1307",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Real Time Clock Module",
+  "title": {"tr": "Saat modülü, pili takılı (SparkFun DS1307)", "en": "Clock module with its battery (SparkFun DS1307)"},
+  "category": "module",
+  "summary": {"tr": "Tarihi ve saati tutar, elektrik gitse de arkasındaki pille saymaya devam eder; pil en az 9 yıl yeter. Sınıf için bir zil saati ya da ölçümlere tarih yazmak için iyidir. Yalnız 5 V ile çalışır, bu yüzden Uno içindir. Tuzağı ayarıdır: saati bir kez kur, sonra o satırı programdan sil.", "en": "It keeps the date and the time and goes on counting with the battery on its back when the power is gone; the battery lasts at least 9 years. Good for a school bell clock, or for writing the time next to measurements. It works with 5 V only, so it is one for the Uno. The trap is the setting: set the time once, then delete that line from the program."},
+  "chip": "DS1307",
+  "aliases": ["BOB-12708", "12708", "DS1307", "RTC", "saat", "gerçek zamanlı saat", "tarih", "real time clock", "clock", "date", "CR1225", "0x68", "I2C", "SparkFun"],
+  "size": [19.05, 19.05],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SDA", "at": [2.54, 17.78], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [5.08, 17.78], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "SQW", "at": [7.62, 17.78], "kind": "output", "side": "bottom", "optional": true, "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Programla açarsan saniyede bir vuruş verir. Kartta direnci yoktur: kullanırken pini INPUT_PULLUP yap. Boş kalabilir.", "en": "Gives one pulse a second when you switch it on in the program. It has no resistor on the board: use INPUT_PULLUP with it. It can stay open."}, "source": "hookup"}]},
+    {"id": "GND", "at": [10.16, 17.78], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "5V", "at": [12.7, 17.78], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Yalnız 5 V. 3,3 V ile saat pille çalışmaya devam eder ama kartınla konuşmaz.", "en": "5 V only. With 3.3 V the clock goes on running from its battery but does not talk to your board."}, "source": "hookup"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [16.51, 16.51], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "chip", "id": "chip", "at": [7.62, 6.35], "w": 4.32, "h": 6.2, "text": ["DS1307"], "sides": [0, 4], "pitch": 1.27, "lead": "gull", "height": 1.0, "mark": "top-right", "title": {"tr": "DS1307 saat çipi", "en": "DS1307 clock chip"}, "info": {"tr": "Yılı, ayı, günü ve saati tutar; artık yılları bilir. İçinde pille korunan 56 baytlık küçük bir hafıza da vardır.", "en": "Keeps year, month, day and time and knows leap years. It also holds a small memory of 56 bytes that the battery keeps."}},
+    {"use": "passive", "at": [16.51, 10.16], "kind": "c", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [7.62, 11.68], "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "passive", "at": [3.81, 11.68], "kind": "r", "size": "0603"},
+    {"use": "crystal", "id": "crystal", "at": [12.7, 6.35], "w": 2.4, "h": 6.6, "title": {"tr": "Saat kristali", "en": "Clock crystal"}, "info": {"tr": "Saniyede 32768 kez titreşir. Çip bu titreşimleri sayarak saniyeyi bulur.", "en": "It vibrates 32768 times a second. The chip counts these to find a second."}},
+    {"use": "pads", "at": [16.51, 12.7], "cols": 1, "rows": 3, "pitch": [1, 0.81], "size": [1, 0.6], "tone": "tin"},
+    {"use": "silk-text", "at": [12.73, 15.53], "rot": -90, "text": "5V", "size": 1.21, "weight": 700},
+    {"use": "silk-text", "at": [10.18, 15.17], "rot": -90, "text": "GND", "size": 1.21, "weight": 700},
+    {"use": "silk-text", "at": [7.65, 15.17], "rot": -90, "text": "SQW", "size": 1.21, "weight": 700},
+    {"use": "silk-text", "at": [5.11, 15.17], "rot": -90, "text": "SCL", "size": 1.21, "weight": 700},
+    {"use": "silk-text", "at": [2.56, 15.17], "rot": -90, "text": "SDA", "size": 1.21, "weight": 700},
+    {"use": "silk-text", "at": [8.58, 1.42], "text": "RTC Module", "size": 1.21, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "Recommended DC operating conditions, supply voltage VCC min 4.5 V", "when": {"tr": "5V pini için, çalışma aralığının alt ucu.", "en": "For the pin 5V, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended DC operating conditions, supply voltage VCC max 5.5 V", "when": {"tr": "5V pini için, çalışma aralığının üst ucu.", "en": "For the pin 5V, upper end of the working range."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "DC electrical characteristics, active supply current ICCA max 1.5 mA at 100 kHz", "when": {"tr": "En çok, veri konuşulurken.", "en": "At most, while data is sent."}}
+  },
+  "i2c": {"addresses": ["0x68"], "source": "product"},
+  "works": {
+    "as": "ds1307",
+    "pins": {"out": "SQW"},
+    "source": "datasheet",
+    "where": "Table 2, Timekeeper Registers; Control Register; I2C Data Bus"
+  },
+  "guide": [
+    {"text": {"tr": "5V pinini kartının 5V pinine, GND'yi GND'ye bağla.", "en": "Connect 5V to the 5V pin of your board and GND to GND."}, "pins": ["5V", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı adlı pinlerine bağla: Uno'da A4 ve A5.", "en": "Connect SDA and SCL to the pins with the same names: A4 and A5 on an Uno."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "RTClib kütüphanesindeki RTC_DS1307 sınıfını kullan. Saati ilk seferde rtc.adjust ile kur, sonra o satırı sil; yoksa her açılışta eski saate döner.", "en": "Use the class RTC_DS1307 of the library RTClib. Set the time once with rtc.adjust, then delete that line; otherwise every start brings back the old time."}},
+    {"text": {"tr": "Pil bitince arkadaki yuvaya CR1225 tak, artı yüzü dışarı baksın.", "en": "When the battery is empty put a CR1225 into the holder on the back, plus side facing out."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Real Time Clock Module, product 12708, SparkFun", "url": "https://www.sparkfun.com/products/12708", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "Real Time Clock Module Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/real-time-clock-module-hookup-guide/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "DS1307 64 x 8, Serial, I2C Real-Time Clock, Maxim Integrated", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/DS1307.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/RTC-Module", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The battery holder on the back is not drawn. The clock can be some seconds a day off; the shop gives no figure. SDA and SCL are pulled to 5 V, so 3.3 V boards need a level shifter."
+  }
+}

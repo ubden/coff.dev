@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "id": "pololu/mp6500-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "MP6500 stepper motor driver carrier, potentiometer current control (item 2966)",
+  "title": {"tr": "Adım motoru sürücüsü, 1,5 A (MP6500)", "en": "Stepper driver, 1.5 A (MP6500)"},
+  "category": "driver",
+  "summary": {"tr": "A4988'in yerine takılan, daha serin çalışan bir adım motoru sürücüsü: soğutucu olmadan bobin başına 1,5 A verir. 4,5 V'la bile çalıştığı için pilli projelere de uyar. En küçük adımı 1/8'dir.", "en": "A stepper driver that fits into the place of an A4988 and stays cooler: 1.5 A for each coil without a heat sink. It works from as little as 4.5 V, so it also suits projects with a battery. Its smallest step is 1/8."},
+  "chip": "MP6500",
+  "aliases": ["2966", "MP6500", "MPS", "Monolithic Power Systems", "pilli adım motoru", "düşük voltaj", "step motoru sürücü", "adım motoru sürücü", "stepper driver", "stepper motor", "NEMA 17", "A4988 yerine", "CNC", "3D yazıcı", "3D printer", "microstep", "Pololu"],
+  "size": [15.24, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "EN", "at": [1.27, 1.27], "kind": "control", "side": "left", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Ters çalışan açma pini: 0 ya da boş iken sürücü açık, 1 iken motor boşta kalır.", "en": "An enable pin that works the other way round: at 0 or open the driver is on, at 1 the motor is let go."}, "source": "product"}]},
+    {"id": "MS1", "at": [1.27, 3.81], "kind": "control", "side": "left", "optional": true, "functions": ["Step size"], "notes": [{"level": "info", "text": {"tr": "MS1 ve MS2 adım boyunu seçer. İkisi de boş ya da 0 iken tam adım, yalnız MS1 1 iken yarım, yalnız MS2 1 iken çeyrek, ikisi 1 iken 1/8 adım.", "en": "MS1 and MS2 choose the size of a step. Both open or at 0 give full steps, only MS1 at 1 half steps, only MS2 quarter steps, both at 1 give 1/8."}, "source": "product"}]},
+    {"id": "MS2", "at": [1.27, 6.35], "kind": "control", "side": "left", "optional": true, "functions": ["Step size"], "notes": [{"level": "info", "text": {"tr": "Hangi adım boyunun nasıl seçildiği MS1 pininde yazar. Boşken 0 sayılır.", "en": "The sizes are explained at MS1. Open it counts as 0."}, "source": "product"}]},
+    {"id": "I1", "at": [1.27, 8.89], "kind": "nc", "side": "left", "optional": true, "functions": ["Current"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Yalnız bu kartın dijital akım ayarlı kardeşinde işe yarar.", "en": "Leave it free. It is only used on the sister board with digital current control."}, "source": "product"}]},
+    {"id": "I2", "at": [1.27, 11.43], "kind": "nc", "side": "left", "optional": true, "functions": ["Current"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Yalnız bu kartın dijital akım ayarlı kardeşinde işe yarar.", "en": "Leave it free. It is only used on the sister board with digital current control."}, "source": "product"}]},
+    {"id": "SLP", "at": [1.27, 13.97], "kind": "control", "side": "left", "functions": ["Sleep"], "notes": [{"level": "caution", "text": {"tr": "Boş kalırsa sürücü uyur ve motor dönmez. Kartının 5 V ya da 3,3 V pinine bağla.", "en": "If it stays open the driver sleeps and the motor does not turn. Connect it to the 5 V or 3.3 V pin of your board."}, "source": "product"}]},
+    {"id": "STEP", "at": [1.27, 16.51], "kind": "input", "side": "left", "functions": ["Step"], "notes": [{"level": "info", "text": {"tr": "Her 0'dan 1'e geçiş motoru bir adım ilerletir. Vuruşlar hızlandıkça motor hızlanır.", "en": "Every change from 0 to 1 moves the motor by one step. Faster pulses make it turn faster."}, "source": "product"}]},
+    {"id": "DIR", "at": [1.27, 19.05], "kind": "input", "side": "left", "functions": ["Direction"], "notes": [{"level": "info", "text": {"tr": "Dönüş yönü: 0 bir yön, 1 öteki yön. Boşken 0 sayılır.", "en": "Direction: 0 is one way, 1 the other. Open it counts as 0."}, "source": "product"}]},
+    {"id": "VMOT", "at": [13.97, 1.27], "kind": "supply", "side": "right", "functions": ["Motor supply 4.5-35 V"], "ownSupply": true, "notes": [{"level": "danger", "text": {"tr": "Uzun güç kablolarında anlık gerilim tepeleri olur ve 40 V'u aşarsa sürücü bozulur. VMOT ile GND arasına, karta yakın, en az 47 µF bir elektrolitik kondansatör koy. Pololu'nun bağlantı çiziminde 100 µF vardır.", "en": "Long power wires make short voltage peaks, and above 40 V they destroy the driver. Put an electrolytic capacitor of at least 47 µF between VMOT and GND, close to the board. The wiring picture of Pololu shows 100 µF."}, "source": "product"}, {"level": "caution", "text": {"tr": "4,5 V ile 35 V arası ayrı bir kaynak kullan, karttan besleme. Şemada ters bağlantı koruması yok; artı ile eksiyi karıştırma.", "en": "Use a separate supply of 4.5 V to 35 V, not your board. The schematic has no protection against a reversed supply; do not mix up plus and minus."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [13.97, 3.81], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir.", "en": "The minus of the motor supply goes here."}, "source": "product"}]},
+    {"id": "B2", "at": [13.97, 6.35], "kind": "output", "side": "right", "functions": ["Motor coil B"], "notes": [{"level": "info", "text": {"tr": "Motorun B bobininin iki ucu B1 ve B2 pinlerine gider. İki ucu yer değişirse motor ters döner, başka zararı olmaz.", "en": "The two ends of coil B of the motor go to B1 and B2. If they are swapped the motor only turns the other way."}, "source": "product"}, {"level": "danger", "text": {"tr": "Güç açıkken motoru takma ya da çıkarma, sürücü bozulur.", "en": "Do not plug the motor in or out while the power is on, this destroys the driver."}, "source": "product"}]},
+    {"id": "B1", "at": [13.97, 8.89], "kind": "output", "side": "right", "functions": ["Motor coil B"], "notes": [{"level": "info", "text": {"tr": "Motorun B bobininin iki ucu B1 ve B2 pinlerine gider. İki ucu yer değişirse motor ters döner, başka zararı olmaz.", "en": "The two ends of coil B of the motor go to B1 and B2. If they are swapped the motor only turns the other way."}, "source": "product"}, {"level": "danger", "text": {"tr": "Güç açıkken motoru takma ya da çıkarma, sürücü bozulur.", "en": "Do not plug the motor in or out while the power is on, this destroys the driver."}, "source": "product"}]},
+    {"id": "A1", "at": [13.97, 11.43], "kind": "output", "side": "right", "functions": ["Motor coil A"], "notes": [{"level": "info", "text": {"tr": "Motorun A bobininin iki ucu A1 ve A2 pinlerine gider. İki ucu yer değişirse motor ters döner, başka zararı olmaz.", "en": "The two ends of coil A of the motor go to A1 and A2. If they are swapped the motor only turns the other way."}, "source": "product"}, {"level": "danger", "text": {"tr": "Güç açıkken motoru takma ya da çıkarma, sürücü bozulur.", "en": "Do not plug the motor in or out while the power is on, this destroys the driver."}, "source": "product"}]},
+    {"id": "A2", "at": [13.97, 13.97], "kind": "output", "side": "right", "functions": ["Motor coil A"], "notes": [{"level": "info", "text": {"tr": "Motorun A bobininin iki ucu A1 ve A2 pinlerine gider. İki ucu yer değişirse motor ters döner, başka zararı olmaz.", "en": "The two ends of coil A of the motor go to A1 and A2. If they are swapped the motor only turns the other way."}, "source": "product"}, {"level": "danger", "text": {"tr": "Güç açıkken motoru takma ya da çıkarma, sürücü bozulur.", "en": "Do not plug the motor in or out while the power is on, this destroys the driver."}, "source": "product"}]},
+    {"id": "FLT", "at": [13.97, 16.51], "kind": "output", "side": "right", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini. Akım ya da ısı çok yükselince 0 olur. SLP 1 iken karttaki direnç onu 1'de tutar. A4988 kartında bu yerde VDD vardır; buraya 5 V gelmesi zarar vermez.", "en": "The fault pin. It goes to 0 when the current or the heat is far too high. While SLP is at 1 a resistor on the board holds it at 1. On the A4988 board VDD is in this place; 5 V here do no harm."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [13.97, 19.05], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"]],
+  "drawing": [
+    {"use": "passive", "at": [8.08, 1.58], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [3.44, 2.04], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.83, 2.04], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11.8, 2.03], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.44, 6.74], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.83, 6.74], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [8.47, 8.69], "rot": 180, "w": 5, "h": 5, "sides": [6, 6], "pitch": 0.8, "lead": "flat", "height": 0.9, "mark": "top-left", "text": ["MP6500"], "textSize": 0.9, "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "Bobinlerin akımını adım adım değiştiren çip. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The chip that changes the current of the coils step by step. It can get hot enough to burn your finger while it works; do not touch it."}},
+    {"use": "passive", "at": [4.83, 10.68], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11.8, 14.86], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "id": "vref", "at": [5.93, 14.86], "d": 0.51, "ring": 0.22, "title": {"tr": "VREF ölçüm noktası", "en": "VREF measuring point"}, "info": {"tr": "Akım sınırını gösteren gerilim burada ölçülür. Multimetrenin siyah ucunu GND'ye, kırmızı ucunu bu küçük deliğe değdir. Akım sınırı VREF x 3,17'dir.", "en": "The voltage that shows the current limit is measured here. Hold the black tip of a multimeter to GND and the red one to this small hole. The current limit is VREF x 3.17."}},
+    {"use": "passive", "at": [10.15, 16.0], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "block", "at": [5.29, 17.79], "w": 3.1, "h": 3.1, "tone": "#e9e7e0", "r": 0.2, "height": 0.7},
+    {"use": "disc", "id": "current-limit", "at": [5.29, 17.79], "d": 2.3, "tone": "#c4c8cc", "height": 1.3, "material": "metal", "title": {"tr": "Akım ayarı", "en": "Current adjuster"}, "info": {"tr": "Motorun en çok kaç amper çekeceğini belirler. Küçük bir tornavidayla azar azar çevir ve VREF gerilimini ölç: akım sınırı VREF x 3,17'dir.", "en": "It sets how many amperes the motor may draw. Turn it a little at a time with a small screwdriver and measure the VREF voltage: the current limit is VREF x 3.17."}},
+    {"use": "silk-path", "at": [5.29, 17.79], "w": 1.4, "h": 1.4, "width": 0.36, "color": "#4b5157", "d": "M0 -0.65V0.65M-0.65 0H0.65"},
+    {"use": "disc", "at": [5.29, 17.79], "d": 0.5, "tone": "#2a2d31", "height": 1.32},
+    {"use": "passive", "at": [11.8, 17.65], "rot": 90, "kind": "r", "size": "0603"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "product", "where": "Minimal wiring diagram, motor power supply 4.5-35 V", "when": {"tr": "VMOT için. Ayrı bir mantık beslemesi yoktur.", "en": "For VMOT. There is no separate logic supply."}},
+    "supplyVoltsMax": {"value": 35, "source": "product", "where": "Minimal wiring diagram, motor power supply 4.5-35 V", "when": {"tr": "VMOT için üst sınır.", "en": "The upper edge for VMOT."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "Page 4, Electrical characteristics, quiescent current IQ, max", "when": {"tr": "Çipin kendisi için. Motorun akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motor is not included."}},
+    "inputHighVoltsMin": {"value": 2.1, "source": "datasheet", "where": "Page 4, Electrical characteristics, logic inputs, high level VIH, min", "when": {"tr": "3,3 V ile çalışan kartlar yeter.", "en": "Boards with 3.3 V are enough."}},
+    "ioVoltsMax": {"value": 5, "source": "product", "where": "Control inputs: SLEEP can be connected directly to a logic high voltage between 2.5 V and 5 V", "when": {"tr": "Sinyal girişleri için.", "en": "For the signal inputs."}},
+    "switchMilliampsMax": {"value": 1500, "source": "product", "where": "Features: can deliver 1.5 A per phase continuously without additional cooling", "when": {"tr": "Her bobin için yaklaşık değer, soğutucu olmadan. İyi soğutulursa çip en çok 2,5 A verir.", "en": "For each coil, roughly, without a heat sink. With good cooling the chip gives 2.5 A at most."}},
+    "switchVoltsMax": {"value": 35, "source": "product", "where": "Minimal wiring diagram, motor power supply 4.5-35 V", "when": {"tr": "VMOT için üst sınır. Kısa gerilim tepeleri hiçbir zaman 40 V'u aşmamalı.", "en": "The upper edge for VMOT. Short voltage peaks must never exceed 40 V."}}
+  },
+  "senses": [
+    {"id": "amps", "max": 2.5, "source": "product"}
+  ],
+  "works": {
+    "as": "step-driver",
+    "pins": {"step": "STEP", "direction": "DIR", "size": ["MS1", "MS2"], "off": "EN", "sleep": "SLP", "fault": "FLT", "power": "VMOT", "out": ["A1", "A2", "B1", "B2"]},
+    "levels": {"up": 2.1, "down": 0.8, "of": "volts"},
+    "drive": [{"supply": 24, "high": [[0.195, 1000]], "low": [[0.17, 1000]]}],
+    "sizes": [1, 2, 4, 8],
+    "source": "datasheet",
+    "where": "Page 4, output on resistance 195 mΩ (high side) and 170 mΩ (low side) typical at 1 A, and logic inputs. Step sizes: table on the product page. The current limit starts at 0.4 A as in the example of the guide"
+  },
+  "guide": [
+    {"text": {"tr": "SLP pinini kartının sinyal gerilimine (5 V ya da 3,3 V), alttaki GND'yi kartın GND pinine bağla.", "en": "Connect SLP to the signal voltage of your board (5 V or 3.3 V) and the lower GND to its GND."}, "pins": ["SLP", "GND2"]},
+    {"text": {"tr": "Motorun iki bobinini bul: aralarında küçük bir direnç ölçülen iki kablo aynı bobindir. Birini A1 ile A2'ye, ötekini B1 ile B2'ye bağla.", "en": "Find the two coils of the motor: two wires with a small resistance between them belong to the same coil. Connect one coil to A1 and A2, the other to B1 and B2."}, "pins": ["A1", "A2", "B1", "B2"]},
+    {"text": {"tr": "VMOT ile GND arasına 100 µF kondansatörü tak, sonra motor kaynağını bağla.", "en": "Put the 100 µF capacitor between VMOT and GND, then connect the motor supply."}, "pins": ["VMOT", "GND1"]},
+    {"text": {"tr": "Akım sınırını ayarla: VREF'i ölç ve vidayı azar azar çevir. Akım sınırı VREF x 3,17'dir; 0,126 V, 0,4 A eder.", "en": "Set the current limit: measure VREF and turn the screw a little at a time. The limit is VREF x 3.17; 0.126 V gives 0.4 A."}},
+    {"text": {"tr": "STEP pinine vuruş gönder, DIR ile yönü seç. AccelStepper kütüphanesinde AccelStepper motor(1, STEP, DIR); yazılır.", "en": "Send pulses to STEP and choose the direction with DIR. With the library AccelStepper write AccelStepper motor(1, STEP, DIR);"}, "pins": ["STEP", "DIR"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "MP6500 Stepper Motor Driver Carrier, Potentiometer Current Control, item 2966, Pololu", "url": "https://www.pololu.com/product/2966", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "MP6500 35V, 2.5A Stepper Motor Driver with integrated current sense datasheet, Rev. 1.01, Monolithic Power Systems (copy at Pololu)", "url": "https://www.pololu.com/file/0J1447/MP6500.pdf", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2966, Pololu", "url": "https://www.pololu.com/file/0J1444/mp6500-stepper-motor-driver-carrier-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board 0.6 x 0.8 inch, 16 holes of 1.02 mm in two rows 12.7 mm apart, and the places of all parts: Pololu dimension diagram. Pin order: labelled picture on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sister board with digital current control (item 2968) has no trimmer and uses I1 and I2. Empty pads of the board are not drawn. The heat of the chip is not calculated, so the program does not stop at too much current."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "sparkfun/sgp40-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Air Quality Sensor - SGP40 (Qwiic)",
+  "title": {"tr": "Hava kalitesi sensörü, Qwiic kablolu (SparkFun SGP40)", "en": "Air quality sensor with Qwiic plugs (SparkFun SGP40)"},
+  "category": "sensor",
+  "summary": {"tr": "Odadaki kokulu gazların çoğaldığını fark eder: kolonya, yapıştırıcı, keçeli kalem, yemek. Havalandırma zamanı gelince ışık yakan bir kutu için uygundur. Hangi gaz olduğunu ya da ne kadar olduğunu söylemez, yalnız öncekine göre arttığını söyler. Tuzağı sabırsızlıktır: ilk bir dakikanın değerleri işe yaramaz.", "en": "It notices when smelly gases in a room rise: perfume, glue, felt pens, cooking. Good for a box that lights a lamp when it is time to open a window. It does not tell which gas it is or how much, only that there is more than before. The trap is impatience: the values of the first minute are of no use."},
+  "chip": "SGP40",
+  "aliases": ["SEN-18345", "18345", "SGP40", "hava kalitesi", "gaz sensörü", "koku", "VOC", "uçucu gaz", "air quality", "gas sensor", "VOC index", "0x59", "Qwiic", "I2C", "SparkFun"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [8.89, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [11.43, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "plug", "id": "qwiic-left", "at": [2.98, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "passive", "at": [16.26, 14.73], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "plug", "id": "qwiic-right", "at": [22.42, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "passive", "at": [6.6, 19.05], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "power-led", "at": [3.17, 19.05], "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "id": "pull-ups", "at": [9.14, 9.65], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "passive", "at": [16.26, 9.65], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.14, 14.73], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.26, 12.19], "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "block", "id": "chip", "at": [12.7, 12.7], "w": 2.45, "h": 2.45, "tone": "#26292b", "r": 0.1, "height": 0.85, "title": {"tr": "SGP40 gaz çipi", "en": "SGP40 gas chip"}, "info": {"tr": "Beyaz noktanın altındaki zardan hava girer. İçindeki çok küçük ısıtıcı bir metal oksit katmanı ısıtır; gaz değdikçe katmanın direnci değişir. Üstünü kapatma.", "en": "Air enters through the membrane under the white dot. A tiny heater warms a layer of metal oxide, and its resistance changes when gas touches it. Do not cover it."}},
+    {"use": "disc", "at": [12.7, 12.7], "d": 1, "tone": "#eceeee", "height": 0.9},
+    {"use": "silk-text", "at": [12.7, 4.3], "text": "Air Quality Sensor", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 5.85], "text": "SGP40", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.17, 17.5], "text": "PWR", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 21.3], "text": "GND", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.43, 21.3], "text": "3.3V", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.97, 21.3], "text": "SDA", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [16.51, 21.3], "text": "SCL", "size": 0.95, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.7, "source": "hookup", "where": "Hardware Overview: accepts a supply voltage between 1.7V and 3.6V, intended to run at 3.3V", "when": {"tr": "3V3 pini için, çalışma aralığının alt ucu.", "en": "For the 3V3 pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview: accepts a supply voltage between 1.7V and 3.6V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
+    "supplyMilliamps": {"value": 2.6, "source": "hookup", "where": "Hardware Overview: 2.6mA at 3.3V (typ.) during operation, 34 µA while idling", "when": {"tr": "Yalnız çip, saniyede bir ölçerken. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it measures once a second. The power light is not included."}}
+  },
+  "i2c": {"addresses": ["0x59"], "source": "hookup"},
+  "senses": [
+    {"id": "gas", "start": 10}
+  ],
+  "works": {
+    "as": "sgp40",
+    "source": "datasheet",
+    "where": "Section 4: commands in Table 8 to Table 16, address in 4.1, checksum"
+  },
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_SGP40 kütüphanesini kur. measureVocIndex() saniyede bir çağrılırsa 0 ile 500 arasında bir sayı verir; 100 odanın olağan havası demektir.", "en": "Install the library Adafruit_SGP40. Called once a second, measureVocIndex() gives a number from 0 to 500; 100 is the usual air of the room."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Açılınca bir dakika bekle, sayı önce 0 kalır. Sonra yanına kapağı açık bir keçeli kalem tut ve sayının yükselişini izle.", "en": "Wait a minute after switching on, the number stays at 0 at first. Then hold an open felt pen next to it and watch the number rise."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Air Quality Sensor - SGP40 (Qwiic), product 18345, SparkFun", "url": "https://www.sparkfun.com/products/18345", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "Air Quality Sensor - SGP40 (Qwiic) Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/air-quality-sensor---sgp40-qwiic-hookup-guide/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "Sensirion Gas Sensors Datasheet SGP40", "url": "https://cdn.sparkfun.com/assets/e/6/2/6/d/Sensirion_Gas_Sensors_SGP40_Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Qwiic_Air_Quality_Sensor_SGP40", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The guide speaks of 1 kΩ pull-ups, the design file has 4.7 kΩ; the design file is used. The solder pads that switch off the resistors and the power light are left out."
+  }
+}

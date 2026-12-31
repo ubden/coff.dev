@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "adafruit/pct2075-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit PCT2075 Temperature Sensor",
+  "title": {"tr": "Sıcaklık sensörü (Adafruit 4369)", "en": "Temperature sensor (Adafruit 4369)"},
+  "category": "sensor",
+  "summary": {"tr": "Eski LM75 çipinin yeni hâli: 0,125 °C'lik adımlarla ölçer ve LM75 programlarıyla konuşur. Tek hatta 27 tanesi yan yana çalışabilir; bir seranın ya da bilgisayar kutusunun her köşesine bir tane koyabilirsin. Tuzağı adresidir: LM75 kitaplarında yazan 0x48 yerine 0x37'dedir.", "en": "The new form of the old LM75: it measures in steps of 0.125 °C and understands programs for the LM75. As many as 27 can share one pair of wires, so every corner of a greenhouse or a computer case can have its own. The trap is its address: 0x37, not the 0x48 that books about the LM75 name."},
+  "chip": "PCT2075",
+  "aliases": ["4369", "PCT2075", "LM75", "sıcaklık sensörü", "termometre", "temperature sensor", "thermometer", "STEMMA QT", "Qwiic", "I2C"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [7.62, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. Bu kartta regülatör yoktur, gerilim doğrudan çipe gider.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. This board has no regulator, the voltage goes straight to the chip."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [10.16, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [12.7, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [15.24, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
+    {"id": "INT", "at": [17.78, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Alarm pini: sıcaklık, programda verdiğin sınırı geçince değişir. Bir fanı açmak için kullanılabilir. Çoğu projede boş kalır.", "en": "Alarm pin: it changes when the temperature passes the limit you set in the program. It can start a fan. Most projects leave it open."}, "source": "pinouts"}]},
+    {"id": "A0", "at": [10.16, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres pini. Boş, GND'ye ya da VCC'ye bağlı olması ayrı ayrı sayılır; üç pinle birbirinden farklı 27 adres seçilir. Boş bırakınca adres 0x37 olur.", "en": "Address pin. Open, on GND and on VCC all count differently; the three pins give 27 different addresses. Left open the address is 0x37."}, "source": "pinouts"}]},
+    {"id": "A1", "at": [12.7, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres pini. Boş, GND'ye ya da VCC'ye bağlı olması ayrı ayrı sayılır; üç pinle birbirinden farklı 27 adres seçilir. Boş bırakınca adres 0x37 olur.", "en": "Address pin. Open, on GND and on VCC all count differently; the three pins give 27 different addresses. Left open the address is 0x37."}, "source": "pinouts"}]},
+    {"id": "A2", "at": [15.24, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres pini. Boş, GND'ye ya da VCC'ye bağlı olması ayrı ayrı sayılır; üç pinle birbirinden farklı 27 adres seçilir. Boş bırakınca adres 0x37 olur.", "en": "Address pin. Open, on GND and on VCC all count differently; the three pins give 27 different addresses. Left open the address is 0x37."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "resistor-array", "at": [7.49, 8.89], "rot": 90, "w": 3.2, "h": 1.6},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "plug", "id": "stemma-right", "at": [22.82, 8.84], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.58, 8.94], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.35},
+    {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "chip", "id": "sensor", "at": [12.83, 10.16], "w": 6.2, "h": 4.8, "text": ["PCT2075D"], "sides": [4, 0], "pitch": 1.26, "lead": "gull", "height": 1.0, "mark": "top-left", "title": {"tr": "PCT2075 sensör", "en": "PCT2075 sensor"}, "info": {"tr": "Sıcaklığı bu küçük çip ölçer.", "en": "This little chip measures the temperature."}},
+    {"use": "passive", "at": [17.53, 9.02], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [7.24, 11.94], "kind": "c", "size": "0805"},
+    {"use": "silk-text", "at": [7.75, 13.72], "text": "VCC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [10.29, 16.89], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 13.72], "text": "SCL", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [15.49, 16.89], "text": "SDA", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [17.91, 13.72], "text": "INT", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 4.32], "text": "PCT2075", "size": 1.27, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 5.59], "text": "Temperature Sensor", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 0.89], "text": "A1", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 0.89], "text": "A0", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 0.89], "text": "A2", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [0.99, 4.82], "text": "on", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "pinouts", "where": "VCC: 2.7V to 5.5V", "when": {"tr": "VCC için, çalışma aralığının alt ucu.", "en": "For VCC, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "VCC: 2.7V to 5.5V", "when": {"tr": "VCC için, çalışma aralığının üst ucu.", "en": "For VCC, upper end of the working range."}}
+  },
+  "i2c": {"addresses": ["0x37"], "source": "pinouts"},
+  "senses": [
+    {"id": "celsius"}
+  ],
+  "works": {
+    "as": "lm75",
+    "pins": {"out": "INT"},
+    "source": "pinouts",
+    "where": "Pinouts: INT, and the overview: a drop-in replacement for the LM75"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Temperature_LM75_Derived kütüphanesinde NXP_PCT2075 sicaklik(&Wire, 0x37); yaz ve sicaklik.readTemperatureC() ile oku.", "en": "With the library Temperature_LM75_Derived write NXP_PCT2075 heat(&Wire, 0x37); and read heat.readTemperatureC()."}},
+    {"text": {"tr": "Kartı ısınan bir regülatörden ya da güneşten uzağa koy. Sensör havayı değil, kendi kartının sıcaklığını ölçer.", "en": "Keep the board away from a warm regulator and from the sun. The sensor feels the heat of its own board, not of the air."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit PCT2075 Temperature Sensor - STEMMA QT / Qwiic, product 4369, Adafruit", "url": "https://www.adafruit.com/product/4369", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit PCT2075 Temperature Sensor, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-pct2075-temperature-sensor/pinouts", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit PCT2075 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-PCT2075-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The data sheet of NXP could not be opened today; step size and addresses are from the pages of Adafruit. Only the address with A0 to A2 open is given. The library Adafruit_PCT2075 is not known to the program yet."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "adafruit/st7789-tft-147",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 1.47\" 320x172 Round Rectangle Color IPS TFT Display",
+  "title": {"tr": "1,47 inç köşeleri yuvarlak ekran (Adafruit 5393)", "en": "1.47 inch screen with round corners (Adafruit 5393)"},
+  "category": "display",
+  "summary": {"tr": "Köşeleri telefon ekranı gibi yuvarlak, 320 x 172 noktalı renkli bir ekran. Müzik çalar ya da akıllı bileklik gibi görünmesini istediğin işlere yakışır. Tuzağı köşelerdedir: tam köşeye yazdığın harfin bir parçası camın dışında kalır.", "en": "A colour screen of 320 x 172 dots whose corners are round like those of a phone. It suits things that should look like a music player or a smart band. The trap is in the corners: part of a letter written right into a corner falls outside the glass."},
+  "chip": "ST7789",
+  "aliases": ["5393", "1.47", "1,47", "320x172", "172x320", "yuvarlak köşe", "round corners", "EYESPI", "ST7789", "renkli ekran", "ekran", "display", "colour screen", "color screen", "TFT", "LCD", "IPS", "microSD"],
+  "size": [36.83, 30.48],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "label": "V+", "at": [5.72, 28.58], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "3V", "at": [8.26, 28.58], "kind": "rail", "side": "bottom", "optional": true, "functions": ["3.3 V"], "volts": 3.3, "limits": {"railMilliampsMax": {"value": 100, "source": "pinouts", "where": "3V / 3Vo: it can provide at least 100mA output", "when": {"tr": "En çok. Bu pinden beslediğin parçaların toplamı.", "en": "At most. All parts you supply from this pin together."}}}, "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörden çıkan 3,3 V'tur, besleme girişi değildir. Boş kalabilir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply. It may stay open."}, "source": "pinouts"}]},
+    {"id": "GND", "label": "G", "at": [10.79, 28.58], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCK", "label": "CK", "at": [13.34, 28.58], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "MISO", "label": "SO", "at": [15.88, 28.57], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
+    {"id": "MOSI", "label": "SI", "at": [18.42, 28.57], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "TFT_CS", "label": "TC", "at": [20.95, 28.57], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
+    {"id": "RST", "label": "RT", "at": [23.5, 28.57], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Kart bunu her açılışta kendisi de yapar, ama üretici pini boş bir dijital pine bağlamanı önerir.", "en": "The display restarts when this is 0. The board also does this by itself at power-on, but the maker advises to connect the pin to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "DC", "at": [26.04, 28.57], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "SD_CS", "label": "CC", "at": [28.58, 28.57], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
+    {"id": "BL", "at": [31.12, 28.57], "kind": "input", "side": "bottom", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [34.29, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 27.94], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [34.29, 27.94], "d": 2.5, "ring": 0.55},
+    {"use": "block", "at": [18.5, 15.2], "w": 36.3, "h": 19.4, "tone": "#0d0f11", "r": 2.6, "height": 1.4},
+    {"use": "screen", "id": "screen", "at": [17.4, 15.2], "rot": -90, "w": 17.68, "h": 32.9, "frame": [0.8, 0.6, 0.8, 0.8], "kind": "tft", "pixels": [172, 320], "height": 1.45, "corner": 2.6, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "Noktalar kendi ışığını vermez, arkalarındaki beyaz ışık yanmazsa görünmezler. Her nokta kırmızı, yeşil ve mavi üç parçadan oluşur.", "en": "The dots do not make light themselves; without the white light behind them you cannot see them. Each dot has a red, a green and a blue part."}},
+    {"use": "silk-text", "at": [18.4, 1.6], "text": "1.47\" 172x320", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [18.4, 4.1], "text": "ST7789 TFT", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [5.72, 26.4], "text": "V+", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.26, 26.4], "text": "3V", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [10.8, 26.4], "text": "G", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.34, 26.4], "text": "CK", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [15.879999999999999, 26.4], "text": "SO", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [18.419999999999998, 26.4], "text": "SI", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [20.96, 26.4], "text": "TC", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [23.5, 26.4], "text": "RT", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [26.04, 26.4], "text": "DC", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [28.58, 26.4], "text": "CC", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [31.119999999999997, 26.4], "text": "BL", "size": 1, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The display itself gets 3.3 V from the regulator."}},
+    "logicVolts": {"value": 3.3, "source": "pinouts", "where": "MISO: 3.3V logic out (but can be read by 5V logic)", "when": {"tr": "MISO pininin verdiği sinyal.", "en": "The signal that the MISO pin gives."}},
+    "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts: use 3-5V logic level", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
+  },
+  "works": {
+    "as": "st7789",
+    "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST", "light": "BL"},
+    "open": ["BL"],
+    "source": "pinouts",
+    "where": "Pinouts: TFTCS, RST, DC; backlight pin by default pulled high (backlight on)"
+  },
+  "guide": [
+    {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
+    {"text": {"tr": "Ekranın CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC of the display to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesiyle ekranı tft.init(172, 320); diyerek başlat. Resim, dar kenarı üstte olacak biçimde başlar. Yan çevirmek için tft.setRotation(1); ekle, ters durursa 3 yaz.", "en": "In the program start the screen with tft.init(172, 320); from the library Adafruit_ST7789. The picture starts with a short side on top. To lay it on its side add tft.setRotation(1); and write 3 if it is upside down."}},
+    {"text": {"tr": "Arkadaki yassı yuva EYESPI kablosu içindir. Tek kabloyla bağlanır, ama kartında da aynı yuva olmalı.", "en": "The flat socket on the back is for an EYESPI cable. It connects with a single cable, but your board needs the same socket."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 1.47\" 320x172 Round Rectangle Color IPS TFT Display, product 5393, Adafruit", "url": "https://www.adafruit.com/product/5393", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit 1.47\" 320x172 Round Rectangle TFT Display, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-1-47-round-rectangle-tft-display/pinouts-2", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit 1.47in 320x172 Round Rectangle TFT PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.47in-320x172-Round-Rectangle-TFT-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes and pins: read from the open Eagle file of the maker, seen from the screen side. Glass and print measured on the photo of the shop, picture worked out from the 1.47 inch diagonal. The card slot is on the back. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The pages give no supply current. The card slot is not calculated."
+  }
+}

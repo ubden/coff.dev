@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "id": "adafruit/pcf8591-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit PCF8591 Quad 8-bit ADC + 8-bit DAC",
+  "title": {"tr": "Analog giriş ve çıkış (Adafruit 4648)", "en": "Analog inputs and an output (Adafruit 4648)"},
+  "category": "module",
+  "summary": {"tr": "Dört analog giriş ile gerçek bir analog çıkışı iki tele sığdırır. Analog pini az olan ESP8266 ya da hiç olmayan Raspberry Pi için birebirdir; çıkışıyla bir LED'i yavaşça yakabilirsin. Tuzağı inceliğidir: yalnız 256 basamak ölçer. Küçük farkları görmek istersen ADS1115 daha iyidir.", "en": "It puts four analog inputs and one real analog output on two wires. Right for an ESP8266 with few analog pins or a Raspberry Pi with none; its output can fade an LED. The trap is how coarse it is: it only knows 256 steps. To see small differences an ADS1115 is better."},
+  "chip": "PCF8591",
+  "aliases": ["4648", "PCF8591", "ADC", "DAC", "analog giriş", "analog çıkış", "analog input", "analog output", "STEMMA QT", "Qwiic", "I2C"],
+  "size": [25.4, 22.86],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüleri", "en": "Address bridges on the back"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Hepsi açık (0x48)", "en": "All open (0x48)"}}, {"value": "0x49", "label": {"tr": "AD0 lehimli (0x49)", "en": "AD0 soldered (0x49)"}}, {"value": "0x4a", "label": {"tr": "AD1 lehimli (0x4a)", "en": "AD1 soldered (0x4a)"}}, {"value": "0x4b", "label": {"tr": "AD0 + AD1 lehimli (0x4b)", "en": "AD0 + AD1 soldered (0x4b)"}}, {"value": "0x4c", "label": {"tr": "AD2 lehimli (0x4c)", "en": "AD2 soldered (0x4c)"}}, {"value": "0x4d", "label": {"tr": "AD0 + AD2 lehimli (0x4d)", "en": "AD0 + AD2 soldered (0x4d)"}}, {"value": "0x4e", "label": {"tr": "AD1 + AD2 lehimli (0x4e)", "en": "AD1 + AD2 soldered (0x4e)"}}, {"value": "0x4f", "label": {"tr": "AD0 + AD1 + AD2 lehimli (0x4f)", "en": "AD0 + AD1 + AD2 soldered (0x4f)"}}]}},
+  "pins": [
+    {"id": "VCC", "at": [7.62, 20.32], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. Ölçümün en büyük değeri de bu gerilimdir.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. It is also the highest voltage it can measure."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [10.16, 20.32], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [12.7, 20.32], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [15.24, 20.32], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
+    {"id": "OSC", "at": [17.78, 20.32], "kind": "io", "side": "bottom", "optional": true, "functions": ["Clock"], "notes": [{"level": "info", "text": {"tr": "Çipin kendi saatinin çıkışı. Boş bırak.", "en": "The output of the clock inside the chip. Leave it open."}, "source": "pinouts"}]},
+    {"id": "VCC2", "label": "VCC", "at": [5.08, 2.54], "kind": "passive", "side": "top", "optional": true, "functions": ["Supply"], "notes": [{"level": "info", "text": {"tr": "Alttaki VCC ile aynı hattır.", "en": "The same line as VCC at the bottom."}, "source": "design"}]},
+    {"id": "OUT", "label": "Out", "at": [7.62, 2.54], "kind": "output", "side": "top", "optional": true, "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 5, "source": "pinouts", "where": "VCC: for a 5V microcontroller use 5V; the voltage at VCC is the reference", "when": {"tr": "VCC 5 V iken; çıkış VCC'nin üstüne çıkamaz.", "en": "With VCC at 5 V; the output cannot rise above VCC."}}}, "notes": [{"level": "info", "text": {"tr": "Programın verdiği sayıyı gerilime çevirir: 0 sayısı 0 V, 255 ise neredeyse VCC demektir. Çok az akım verir, motor ya da lamba bağlama.", "en": "Turns the number from the program into a voltage: 0 means 0 V and 255 nearly VCC. It gives very little current, so do not connect a motor or a lamp."}, "source": "pinouts"}]},
+    {"id": "A3", "at": [10.16, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["ANALOG IN"], "notes": [{"level": "info", "text": {"tr": "A0 gibi çalışır. Kullanmıyorsan boş bırak.", "en": "Works like A0. Leave it open if you do not use it."}, "source": "pinouts"}]},
+    {"id": "A2", "at": [12.7, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["ANALOG IN"], "notes": [{"level": "info", "text": {"tr": "A0 gibi çalışır. Kullanmıyorsan boş bırak.", "en": "Works like A0. Leave it open if you do not use it."}, "source": "pinouts"}]},
+    {"id": "A1", "at": [15.24, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["ANALOG IN"], "notes": [{"level": "info", "text": {"tr": "A0 gibi çalışır. Kullanmıyorsan boş bırak.", "en": "Works like A0. Leave it open if you do not use it."}, "source": "pinouts"}]},
+    {"id": "A0", "at": [17.78, 2.54], "kind": "input", "side": "top", "functions": ["ANALOG IN"], "notes": [{"level": "info", "text": {"tr": "Analog giriş. 0 ile VCC arasında bir gerilim bağlanır, program 0 ile 255 arasında bir sayı okur.", "en": "Analog input. It takes a voltage between 0 and VCC, and the program reads a number from 0 to 255."}, "source": "pinouts"}]},
+    {"id": "GND2", "label": "GND", "at": [20.32, 2.54], "kind": "ground", "side": "top", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["VCC", "VCC2"], ["GND", "GND2"]],
+  "drawing": [
+    {"use": "passive", "at": [7.37, 11.56], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [20.83, 15.49], "kind": "c", "size": "0603"},
+    {"use": "plug", "id": "stemma-right", "at": [22.82, 11.38], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.58, 11.48], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#e8e2d2", "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.54},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.54},
+    {"use": "mounting-hole", "at": [2.54, 20.32], "d": 2.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [22.86, 20.32], "d": 2.5, "ring": 0.35},
+    {"use": "led-chip", "id": "power-led", "at": [3.68, 7.24], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "at": [20.83, 17.02], "kind": "r", "size": "0603"},
+    {"use": "resistor-array", "at": [6.86, 7.56], "rot": 90, "w": 3.2, "h": 1.6},
+    {"use": "resistor-array", "at": [6.86, 16.07], "rot": 90, "w": 3.2, "h": 1.6},
+    {"use": "chip", "id": "chip", "at": [13.97, 11.43], "rot": 90, "w": 7.5, "h": 10.4, "sides": [8, 0], "pitch": 1.27, "height": 2.4, "text": ["PCF8591T"], "title": {"tr": "PCF8591 çipi", "en": "PCF8591 chip"}, "info": {"tr": "Dört girişi sırayla ölçer ve çıkıştaki gerilimi tutar.", "en": "Measures the four inputs one after the other and holds the voltage at the output."}},
+    {"use": "silk-text", "at": [7.62, 21.97], "text": "VCC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [17.91, 21.97], "text": "OSC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 18.67], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 21.97], "text": "SCL", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [15.37, 18.67], "text": "SDA", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [8.32, 4.64], "text": "PCF8591", "size": 1.27, "weight": 700},
+    {"use": "silk-text", "at": [1.25, 7.11], "text": "on", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [20.57, 0.89], "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [7.75, 0.89], "text": "Out", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 0.89], "text": "A0", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 0.89], "text": "A1", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 0.89], "text": "A2", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 0.89], "text": "A3", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [18.92, 4.7], "text": "8-bit ADC/DAC", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [4.83, 0.89], "text": "VCC", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "VCC with 3.3V or 5V power and logic", "when": {"tr": "VCC için.", "en": "For VCC."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "VCC: for a 5V microcontroller like Arduino, use 5V", "when": {"tr": "VCC için.", "en": "For VCC."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "source": "pinouts"},
+  "works": {
+    "as": "pcf8591",
+    "pins": {"in": ["A0", "A1", "A2", "A3"], "out": "OUT"},
+    "source": "pinouts",
+    "where": "Pinouts: ADC inputs, DAC output, VCC as the reference"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Bir potun orta ucunu A0 pinine, iki yan ucunu VCC ve GND'ye bağla.", "en": "Connect the middle leg of a potentiometer to A0 and its two outer legs to VCC and GND."}, "pins": ["A0"]},
+    {"text": {"tr": "Adafruit_PCF8591 kütüphanesinde pcf.analogRead(0) girişi okur. Çıkış için önce pcf.enableDAC(true); sonra pcf.analogWrite(128); yaz.", "en": "With the library Adafruit_PCF8591 pcf.analogRead(0) reads the input. For the output write pcf.enableDAC(true); and then pcf.analogWrite(128);"}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit PCF8591 Quad 8-bit ADC + 8-bit DAC - STEMMA QT / Qwiic, product 4648, Adafruit", "url": "https://www.adafruit.com/product/4648", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit PCF8591 Quad 8-bit ADC and 8-bit DAC, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-pcf8591-adc-dac/pinouts", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit PCF8591 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-PCF8591-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The data sheet of NXP could not be opened today, so no output strength and no limits of the chip are given."
+  }
+}

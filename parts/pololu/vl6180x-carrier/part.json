@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "pololu/vl6180x-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "VL6180X time-of-flight distance sensor carrier (item 2489)",
+  "title": {"tr": "Yakın mesafe ve ışık sensörü (VL6180X)", "en": "Short range distance and light sensor (VL6180X)"},
+  "category": "sensor",
+  "summary": {"tr": "Işığın gidip gelme süresini ölçer ve 1-10 cm arasını milimetre milimetre söyler; cismin rengi sonucu değiştirmez. Bardağın dolduğunu ya da kapağın kapandığını anlamak için iyidir. Aynı çip ortamın ışığını da ölçer. Metreler için VL53L1X kullan.", "en": "It measures how long light takes to come back and tells 1 cm to 10 cm to the millimetre; the colour of the thing does not matter. Good to notice that a cup is full or a lid is closed. The same chip also measures the light in the room. For metres use a VL53L1X."},
+  "chip": "VL6180X",
+  "aliases": ["2489", "VL6180X", "VL6180", "mesafe sensörü", "uzaklık sensörü", "lazer", "ToF", "time of flight", "distance sensor", "proximity", "ışık sensörü", "light sensor", "ALS", "I2C", "Pololu"],
+  "size": [12.7, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VDD", "at": [1.27, 1.27], "kind": "rail", "side": "left", "optional": true, "functions": ["2.8 V"], "volts": 2.8, "limits": {"railMilliampsMax": {"value": 100, "source": "product", "where": "Connections, VDD: up to around 100 mA is available to power external components", "when": {"tr": "Yaklaşık.", "en": "Roughly."}}}, "notes": [{"level": "info", "text": {"tr": "Kartın 2,8 V'luk çıkışı, yaklaşık 100 mA verir. Çoğu projede boş kalır.", "en": "The 2.8 V output of the board, about 100 mA. Most projects leave it open."}, "source": "product"}]},
+    {"id": "VIN", "at": [1.27, 3.81], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "GND", "at": [1.27, 6.35], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.27, 8.89], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "product"}]},
+    {"id": "SCL", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "product"}]},
+    {"id": "CE", "label": "GPIO0/CE", "at": [1.27, 13.97], "kind": "control", "side": "left", "optional": true, "functions": ["XSHUT"], "limits": {"ioVoltsMax": {"value": 2.8, "source": "product", "where": "Connections, GPIO0/CE: pulled up to VDD (2.8 V), not level-shifted and not 5V-tolerant", "when": {"tr": "VDD kendi regülatöründen gelirken.", "en": "With VDD from the regulator of the board."}}}, "notes": [{"level": "caution", "text": {"tr": "Boş bırak, sensör açık kalır. 0 yaparsan sensör durur. Bu pin en çok 2,8 V kaldırır: Uno'nun 5 V'unu ya da ESP32'nin 3,3 V'unu doğrudan bağlama.", "en": "Leave it open and the sensor stays on. At 0 the sensor stops. This pin takes 2.8 V at most: do not connect the 5 V of an Uno or the 3.3 V of an ESP32 directly."}, "source": "product"}]},
+    {"id": "GPIO1", "at": [1.27, 16.51], "kind": "output", "side": "left", "optional": true, "functions": ["INTERRUPT"], "limits": {"outputVoltsMax": {"value": 2.8, "source": "product", "where": "Connections, GPIO1: programmable interrupt output, VDD logic level", "when": {"tr": "VDD kendi regülatöründen gelirken.", "en": "With VDD from the regulator of the board."}}}, "notes": [{"level": "info", "text": {"tr": "Haber pini: ölçüm bitince 0 olabilir. 2,8 V verir. Çoğu projede boş kalır.", "en": "Alarm pin: it can go to 0 when a measurement is ready. It gives 2.8 V. Most projects leave it open."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "sot23", "id": "regulator", "at": [4.32, 2.54], "rot": 90, "pins": 5, "title": {"tr": "2,8 V regülatörü", "en": "2.8 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 2,8 V'a düşürür.", "en": "Lowers the voltage at VIN to the 2.8 V the chip wants."}},
+    {"use": "passive", "at": [6.7, 1.91], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "mounting-hole", "at": [10.16, 2.54], "d": 2.19, "ring": 0.55},
+    {"use": "passive", "at": [6.98, 5.08], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.44, 5.33], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11.55, 6.36], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.27, 6.1], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [3.56, 7.75], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "at": [7.24, 8.9], "w": 4.8, "h": 2.8, "tone": "#17191c", "r": 0.1, "height": 1, "title": {"tr": "VL6180X sensör", "en": "VL6180X sensor"}, "info": {"tr": "Bir penceresinden gözle görülmeyen lazer ışığı çıkar, öteki geri dönen ışığa bakar. Işık çok zayıftır ve göze zarar vermez. Pencerelerin üstünü kapatma.", "en": "One window sends laser light that the eye cannot see, the other looks at the light that comes back. The light is very weak and does not harm the eye. Do not cover the windows."}},
+    {"use": "chip", "at": [11.17, 9.52], "w": 1.25, "h": 2, "sides": [3, 0], "pitch": 0.65, "lead": "flat", "height": 0.9, "mark": "none"},
+    {"use": "disc", "at": [6.53, 8.9], "d": 0.55, "tone": "#6b4a1f", "height": 1.02},
+    {"use": "disc", "at": [9.09, 8.89], "d": 0.45, "tone": "#c79a3a", "height": 1.02},
+    {"use": "passive", "at": [9.4, 11.68], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.56, 12.32], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.05, 12.32], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.13, 12.83], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.19, 15.25], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.13, 15.88], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.19, 16.64], "kind": "r", "size": "0603"},
+    {"use": "mounting-hole", "at": [10.16, 15.24], "d": 2.19, "ring": 0.55}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "product", "where": "Specifications, operating voltage 2.6 V to 5.5 V", "when": {"tr": "VIN için, çalışma aralığının alt ucu.", "en": "For VIN, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Specifications, operating voltage 2.6 V to 5.5 V", "when": {"tr": "VIN için, çalışma aralığının üst ucu.", "en": "For VIN, upper end of the working range."}},
+    "supplyMilliamps": {"value": 25, "source": "product", "where": "Specifications, typical active-ranging supply current 25 mA", "when": {"tr": "Mesafe ölçerken, genelde.", "en": "While it measures a distance, as a rule."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "product", "where": "Specifications: peak current can reach 40 mA", "when": {"tr": "Kısa anlar için.", "en": "For short moments."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Connections, SDA and SCL: level-shifted, HIGH is VIN", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "datasheet"},
+  "senses": [
+    {"id": "centimetres", "start": 5, "max": 20, "source": "product"},
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "vl6180x",
+    "pins": {"off": "CE", "out": "GPIO1"},
+    "source": "datasheet",
+    "where": "Chapter 2, how it measures, and the description of the registers"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "VL6180X kütüphanesinde sensor.init(); sensor.configureDefault(); yaz. sensor.readRangeSingleMillimeters() mesafeyi, sensor.readAmbientSingle() ışığı verir.", "en": "With the library VL6180X write sensor.init(); sensor.configureDefault(); Then sensor.readRangeSingleMillimeters() gives the distance and sensor.readAmbientSingle() the light."}},
+    {"text": {"tr": "Kütüphanenin adına dikkat et: VL53L0X ya da VL53L1X kütüphanesi bu sensörle çalışmaz, adresleri aynı olsa bile.", "en": "Mind the name of the library: one for the VL53L0X or the VL53L1X does not work with this sensor, even though the address is the same."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "VL6180X Time-of-Flight Distance Sensor Carrier with Voltage Regulator, 60cm max, item 2489, Pololu", "url": "https://www.pololu.com/product/2489", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "VL6180X proximity and ambient light sensing (ALS) module datasheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J961/vl6180x.pdf", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2489, Pololu", "url": "https://www.pololu.com/file/0J1191/vl6180x-carrier-dimension-diagram.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes and the places of all parts: Pololu dimension diagram. Names, colours and prints: labelled picture and photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page names 2.6 V in the specifications and 2.8 V at the pin as the lowest supply. The sensor can often see up to 20 cm; only 10 cm are promised."
+  }
+}

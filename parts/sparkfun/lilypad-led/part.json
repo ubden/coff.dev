@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "sparkfun/lilypad-led",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun LilyPad LED",
+  "title": {"tr": "Kumaşa dikilen LED, dirençli (LilyPad)", "en": "LED to sew on, with resistor (LilyPad)"},
+  "category": "led",
+  "summary": {"tr": "Direnci üstünde olan, kumaşa dikilen minik LED. Beşli şerit hâlinde satılır, elinle tek tek kırıp ayırırsın. Şapkaya takımyıldız yapmak için idealdir. 3 V'luk düğme pille kırmızı rahat yanar; mavi, yeşil ve beyaz 3 V civarı istediği için pil zayıflayınca ilk onlar söner.", "en": "A tiny LED with its resistor on the board, to be sewn onto cloth. Sold as a strip of five that you snap apart by hand. Just right for a constellation on a hat. On a 3 V coin cell red glows with ease; blue, green and white want about 3 V and are the first to go dark when the battery gets weak."},
+  "aliases": ["DEV-13902", "13902", "14011", "14012", "14013", "LilyPad", "LED", "giyilebilir", "dikilebilir", "e-tekstil", "ışıklı giysi", "wearable", "e-textile", "sewable LED", "kostüm", "SparkFun"],
+  "size": [5.08, 12.96],
+  "pcb": {"outline": {"shape": "path", "d": "M0 2.54A2.54 2.54 0 0 1 5.08 2.54V10.42A2.54 2.54 0 0 1 0 10.42z"}, "color": "purple", "pinText": null},
+  "props": {"color": {"type": "choice", "label": {"tr": "Renk", "en": "Colour"}, "default": "white", "options": [{"value": "white", "label": {"tr": "Beyaz", "en": "White"}}, {"value": "red", "label": {"tr": "Kırmızı", "en": "Red"}}, {"value": "green", "label": {"tr": "Yeşil", "en": "Green"}}, {"value": "blue", "label": {"tr": "Mavi", "en": "Blue"}}]}},
+  "pins": [
+    {"id": "+", "at": [2.49, 2.26], "kind": "passive", "side": "top", "style": "flat", "functions": ["LED +"], "notes": [{"level": "info", "text": {"tr": "Artı ucu. Pilin artısına ya da kartının bir pinine gider. 150 Ω direnci kartın üstündedir, ayrı direnç takma.", "en": "The plus end. It goes to the plus of the battery or to a pin of your board. Its resistor of 150 Ω is on the board, do not add another."}, "source": "design"}]},
+    {"id": "-", "label": "−", "at": [2.52, 10.72], "kind": "passive", "side": "bottom", "style": "flat", "functions": ["LED −"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, GND'ye gider. Ters dikersen yanmaz ama bozulmaz da.", "en": "The minus end; it goes to GND. Sewn the wrong way round it stays dark but is not harmed."}, "source": "red"}]}
+  ],
+  "leds": [["+", ".k"]],
+  "resistors": [[".k", "-", 150]],
+  "drawing": [
+    {"use": "silk-path", "at": [2.5, 2.4], "w": 5, "h": 5, "d": "M-2.2 0.35A2.23 2.23 0 1 1 2.2 0.35Q0 1.6 -2.2 0.35z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [2.5, 10.58], "w": 5, "h": 5, "d": "M-2.2 -0.35A2.23 2.23 0 1 0 2.2 -0.35Q0 -1.6 -2.2 -0.35z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [2.49, 2.26], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [2.49, 2.26], "d": 2.2},
+    {"use": "silk-path", "at": [2.52, 10.72], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [2.52, 10.72], "d": 2.2},
+    {"use": "silk-frame", "at": [2.54, 5.41], "w": 4.3, "h": 2.1, "width": 0.15},
+    {"use": "led-chip", "id": "lamp", "at": [2.54, 5.41], "color": "$color", "size": "1206", "light": "light:+", "title": {"tr": "Işık", "en": "Light"}, "info": {"tr": "Akım + ucundan − ucuna geçince yanar.", "en": "Glows while current flows from + to −."}},
+    {"use": "passive", "id": "resistor", "at": [2.52, 7.49], "kind": "r", "size": "0603", "title": {"tr": "150 Ω direnç", "en": "150 Ω resistor"}, "info": {"tr": "LED'in akımını sınırlar. Bu yüzden LED'i doğrudan pile ya da pine bağlayabilirsin.", "en": "Limits the current of the LED. That is why you can connect it straight to a battery or a pin."}},
+    {"use": "silk-text", "at": [4.35, 3.95], "text": "+", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [4.2, 8.6], "text": "−", "size": 1.5, "weight": 700}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.3, "by": {"prop": "color", "values": {"red": 2.2, "green": 3.2, "blue": 3.2}}, "source": "white", "where": "page 2, forward voltage typical 3.3 V at 20 mA; the other colours: IN-S126AT, page 3, middle of min and max at 20 mA", "when": {"tr": "20 mA geçerken. Beyaz için tipik değer, öteki renkler için en küçük ile en büyük değerin ortası.", "en": "While 20 mA flow. For white the typical value, for the other colours the middle of the smallest and the largest."}},
+    "forwardMilliamps": {"value": 20, "source": "white", "where": "page 2, test condition IF = 20 mA; the same in IN-S126AT, page 3"},
+    "forwardMilliampsMax": {"value": 30, "by": {"prop": "color", "values": {"red": 25, "green": 25, "blue": 25}}, "source": "white", "where": "page 2, Absolute Maximum Ratings, DC forward current; the other colours: IN-S126AT, page 2", "when": {"tr": "Kesin üst sınır. Öteki renklerde 25 mA. Karttaki 150 Ω, 5 V'ta akımı 20 mA dolayında tutar.", "en": "The absolute upper edge. 25 mA for the other colours. The 150 Ω on the board keep the current near 20 mA at 5 V."}},
+    "reverseVoltsMax": {"value": 5, "source": "white", "where": "page 2, Absolute Maximum Ratings, reverse voltage; the same in IN-S126AT, page 2", "when": {"tr": "Kesin üst sınır, bütün renkler için aynı.", "en": "The absolute upper edge, the same for all colours."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce + ucunun hangi tarafta olduğuna bak, sonra dik. + pilin artısına, − eksisine gider.", "en": "First look which side is +, then sew. + goes to the plus of the battery, − to its minus."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Gömleğe, çantaya, şapkaya dikilir: gümüş halkadan iletken iplikle üç dört kez geç ve sıkı bağla. Denerken iplik yerine timsah kablo tak.", "en": "It is sewn onto a shirt, a bag or a hat: pass three or four times through the silver ring with conductive thread and tie it tight. While trying things out use crocodile clips."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Birkaç tane takacaksan yan yana bağla: bütün + uçları bir iplikte, bütün − uçları ötekinde. Art arda bağlarsan 3 V yetmez.", "en": "For several of them connect them side by side: all + ends on one thread, all − ends on the other. One after the other, 3 V are not enough."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kartınla yakıp söndürmek için + ucunu bir PWM pinine tak, analogWrite ile kalp atışı gibi parlayıp sönsün.", "en": "To fade it with your board put + on a PWM pin and use analogWrite to let it glow like a heartbeat."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "LilyPad LED - White (5pcs), product 13902, SparkFun", "url": "https://www.sparkfun.com/products/13902", "accessed": "2026-12-31"},
+    {"id": "white", "title": "APT3216QWF/D white LED, Kingbright, copy at SparkFun", "url": "https://cdn.sparkfun.com/assets/6/2/c/3/b/APT3216QWF-D.pdf", "accessed": "2026-12-31"},
+    {"id": "red", "title": "IN-S126AT series 1206 LED, Inolux, copy at SparkFun", "url": "https://cdn.sparkfun.com/assets/4/d/b/5/f/IN-S126AT_Series_V1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LilyPad_LED_5pcs", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Size, holes and parts of one of the five lights: read from the open Eagle file. Shape of the silver tabs: measured in the picture of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The shop calls 1.8 V and 2.8 V typical for red, green and blue; the data sheet lists them as the smallest values, so the middle is used. Pink and purple versions are left out. The drawing shows one light after snapping it off."
+  }
+}

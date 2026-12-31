@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "sparkfun/lilypad-light-sensor",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun LilyPad Light Sensor",
+  "title": {"tr": "Kumaşa dikilen ışık sensörü (LilyPad)", "en": "Light sensor to sew on (LilyPad)"},
+  "category": "sensor",
+  "summary": {"tr": "Çantaya ya da şapkaya dikilen ışık sensörü: hava aydınlandıkça S ucundaki gerilim yükselir. Hava kararınca kendiliğinden yanan bir bisiklet yeleği yapabilirsin. Üstüne kolun ya da kumaş düşerse akşam oldu sanır, açıkta kalacak bir yere dik.", "en": "A light sensor to sew onto a bag or a hat: the brighter it gets, the higher the voltage at S. Make a cycling vest that lights up by itself in the dark. When your sleeve covers it, it believes that night has come, so sew it where it stays free."},
+  "chip": "ALS-PT19",
+  "aliases": ["DEV-14629", "14629", "LilyPad", "ışık sensörü", "ortam ışığı", "giyilebilir", "dikilebilir", "e-tekstil", "light sensor", "wearable", "e-textile", "ALS-PT19", "SparkFun"],
+  "size": [20, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M0 10A10 10 0 1 1 20 10A10 10 0 1 1 0 10z"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [10, 2.5], "kind": "output", "side": "top", "style": "flat", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Işık arttıkça gerilimi yükselir: karanlıkta 0 V, 1000 lx'te yaklaşık 1,5 V.", "en": "The voltage rises with the light: 0 V in the dark, about 1.5 V at 1000 lx."}, "source": "datasheet"}]},
+    {"id": "+", "at": [3.5, 13.75], "kind": "supply", "side": "left", "style": "flat", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "2,5 ile 5,5 V arası verilebilir. ESP32 gibi 3,3 V'luk kartla 3,3 V kullan.", "en": "It takes 2.5 to 5.5 V. Use 3.3 V with a 3.3 V board such as an ESP32."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [16.5, 13.75], "kind": "ground", "side": "right", "style": "flat", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, GND'ye gider.", "en": "The minus end; it goes to GND."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-10 0A10 10 0 1 1 10 0A10 10 0 1 1 -10 0zM-2.7 -4.68A2.75 2.75 0 0 0 -5.4 0A2.75 2.75 0 0 0 -2.7 4.68A2.75 2.75 0 0 0 2.7 4.68A2.75 2.75 0 0 0 5.4 0A2.75 2.75 0 0 0 2.7 -4.68A2.75 2.75 0 0 0 -2.7 -4.68z", "fill": true, "color": "#8e9482"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-2.18 -6.62A2.35 2.35 0 1 1 2.18 -6.62A2.75 2.75 0 0 0 -2.18 -6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 2.5], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [10, 2.5], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M4.65 -5.2A2.35 2.35 0 1 1 6.83 -1.42A2.75 2.75 0 0 0 4.65 -5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M6.83 1.42A2.35 2.35 0 1 1 4.65 5.2A2.75 2.75 0 0 0 6.83 1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [16.5, 13.75], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [16.5, 13.75], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M2.18 6.62A2.35 2.35 0 1 1 -2.18 6.62A2.75 2.75 0 0 0 2.18 6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-4.65 5.2A2.35 2.35 0 1 1 -6.83 1.42A2.75 2.75 0 0 0 -4.65 5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [3.5, 13.75], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [3.5, 13.75], "d": 2.2},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-6.83 -1.42A2.35 2.35 0 1 1 -4.65 -5.2A2.75 2.75 0 0 0 -6.83 -1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "block", "id": "chip", "at": [10, 9.95], "w": 0.8, "h": 1.7, "tone": "#d9cfb8", "r": 0.05, "height": 0.6, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Üstüne düşen ışık arttıkça içinden daha çok akım geçer. Göze yakın bir duyarlılığı vardır.", "en": "The more light falls on it, the more current flows through it. It is about as sensitive as the eye."}},
+    {"use": "passive", "id": "resistor", "at": [12.5, 9.8], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "10 kΩ direnç", "en": "10 kΩ resistor"}, "info": {"tr": "Sensörden geçen akımı gerilime çevirir. Ayrıca direnç takman gerekmez.", "en": "Turns the current through the sensor into a voltage. You do not need to add a resistor."}},
+    {"use": "silk-text", "at": [10, 5.7], "text": "S", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 13.2], "text": "+", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [13.65, 13.2], "text": "−", "size": 1.9, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage, min", "when": {"tr": "+ ucu için, çalışma aralığının alt ucu.", "en": "For the + end, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage, max", "when": {"tr": "+ ucu için, çalışma aralığının üst ucu.", "en": "For the + end, upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"S": {"of": "lux", "at": [[0, 0], [100, 0.15], [1000, 1.5], [3067, 4.6]], "below": 0.4, "ohms": 10000}},
+    "source": "datasheet",
+    "where": "Light current typical 15 µA at 100 lx and 150 µA at 1000 lx, times the 10 kΩ on the board; saturation output voltage 0.4 V below the supply"
+  },
+  "guide": [
+    {"text": {"tr": "+ ucunu 3,3 V'a ya da 5 V'a, − ucunu GND'ye bağla.", "en": "Connect + to 3.3 V or 5 V and − to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "S ucunu A0 gibi bir analog girişe bağla ve analogRead ile oku.", "en": "Connect S to an analog input such as A0 and read it with analogRead."}, "pins": ["S"]},
+    {"text": {"tr": "Önce normal odada, sonra elinle kapatıp oku. İki sayının ortası, ışıkları yakacağın sınırdır.", "en": "Read it first in the room, then with your hand over it. The middle of the two numbers is the limit for switching your lights on."}, "pins": ["S"]},
+    {"text": {"tr": "Gömleğe, çantaya, şapkaya dikilir: gümüş halkadan iletken iplikle üç dört kez geç ve sıkı bağla. Denerken iplik yerine timsah kablo tak.", "en": "It is sewn onto a shirt, a bag or a hat: pass three or four times through the silver ring with conductive thread and tie it tight. While trying things out use crocodile clips."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "LilyPad Light Sensor, product 14629, SparkFun", "url": "https://www.sparkfun.com/products/14629", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "ALS-PT19-315C/L177/TR8 ambient light sensor data sheet, Everlight, copy at SparkFun", "url": "https://cdn.sparkfun.com/assets/0/b/3/7/e/DLS-0000039.pdf", "accessed": "2026-12-31"},
+    {"id": "schematic", "title": "LilyPad Light Sensor v20, schematic, SparkFun", "url": "https://cdn.sparkfun.com/assets/6/4/f/3/0/LilyPad_Light_Sensor_v20.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LilyPad_Light_Sensor", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size and holes: open Eagle file of the maker and the size on the product page. Shape of the silver tabs, places of the parts and the print: measured in the picture of the shop. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The Eagle file on GitHub is the older board with a TEMT6000; the order of the tabs here follows the photo and the schematic v20. In a room the page speaks of 1 V to 2 V, the data sheet with 10 kΩ gives less for 300 lx, used here."
+  }
+}

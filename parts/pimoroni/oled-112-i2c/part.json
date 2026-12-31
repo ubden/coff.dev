@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "pimoroni/oled-112-i2c",
+  "kind": "part",
+  "brand": "Pimoroni",
+  "name": "Pimoroni 1.12\" Mono OLED Breakout (128x128, white/black) - I2C",
+  "title": {"tr": "Kare siyah beyaz OLED ekran, 1,12 inç (Pimoroni)", "en": "Square black and white OLED, 1.12 inch (Pimoroni)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı küçük kare bir ekran. Siyah zeminde beyaz yazı ve basit çizimler gösterir, karanlıkta bile iyi okunur. Yalnız iki veri teliyle çalışır. Tuzağı çipidir: içindeki SH1107, yaygın SSD1306 kütüphanesiyle çalışmaz.", "en": "A small square screen of 128 x 128 dots. It shows white writing and simple drawings on black and reads well even in the dark. It works with only two data wires. The trap is its chip: the SH1107 inside does not work with the common SSD1306 library."},
+  "chip": "SH1107",
+  "aliases": ["PIM374", "SH1107", "1.12", "1,12", "128x128", "OLED", "ekran", "siyah beyaz", "display", "monochrome", "I2C", "Pimoroni", "Breakout Garden"],
+  "size": [28, 42],
+  "pcb": {"outline": {"shape": "path", "d": "M1 0H27A1 1 0 0 1 28 1V35.1A1 1 0 0 1 27 36.1H22.5A0.8 0.8 0 0 0 21.7 36.9V41A1 1 0 0 1 20.7 42H7.45A1 1 0 0 1 6.45 41V36.9A0.8 0.8 0 0 0 5.65 36.1H1A1 1 0 0 1 0 35.1V1A1 1 0 0 1 1 0z"}, "color": "black", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres yolu", "en": "Address trace on the back"}, "default": "0x3c", "options": [{"value": "0x3c", "label": {"tr": "Geldiği gibi (0x3C)", "en": "As delivered (0x3C)"}}, {"value": "0x3d", "label": {"tr": "Yol kesik (0x3D)", "en": "Trace cut (0x3D)"}}]}},
+  "pins": [
+    {"id": "VIN", "label": "3-6V", "at": [8.92, 40.35], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "SDA", "at": [11.46, 40.35], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır.", "en": "Goes to the SDA pin of your board."}, "source": "product"}]},
+    {"id": "SCL", "at": [14.0, 40.35], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "product"}]},
+    {"id": "NC", "at": [16.54, 40.35], "kind": "nc", "side": "bottom", "optional": true, "functions": [], "notes": [{"level": "info", "text": {"tr": "Kartta yanında yasak işareti gibi bir daire vardır: hiçbir yere bağlı değildir, boş bırak.", "en": "On the board it is marked with a crossed circle: it is connected to nothing, leave it open."}, "source": "photo"}]},
+    {"id": "GND", "at": [19.08, 40.35], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.75, 33.5], "d": 2.5},
+    {"use": "mounting-hole", "at": [25.35, 33.5], "d": 2.5},
+    {"use": "block", "at": [13.95, 27.8], "w": 27.2, "h": 5.9, "tone": "#1a1c1f", "r": 0.2, "height": 0.8},
+    {"use": "block", "at": [14, 28.1], "w": 10.2, "h": 6.6, "tone": "#26292d", "r": 0.1, "height": 0.9},
+    {"use": "screen", "id": "screen", "at": [14, 12.5], "w": 20, "h": 20, "frame": [3.4, 2.3, 3.4, 2.3], "kind": "oled", "pixels": [128, 128], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, bu yüzden siyah yerler gerçekten karanlıktır. Cam incedir, köşelerinden bastırma.", "en": "Each dot makes its own light, so black areas are really dark. The glass is thin, do not press on its corners."}},
+    {"use": "silk-path", "at": [16.54, 37.7], "d": "M0.8 0A0.8 0.8 0 1 1 -0.8 0A0.8 0.8 0 1 1 0.8 0M-0.56 0.56L0.56 -0.56", "width": 0.22},
+    {"use": "silk-text", "at": [14.1, 33.2], "text": "1.12\" OLED", "size": 2.2, "weight": 700},
+    {"use": "silk-text", "at": [8.92, 37.5], "text": "3-6V", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.46, 37.5], "text": "SDA", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [14, 37.5], "text": "SCL", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [19.08, 37.5], "text": "GND", "size": 1.2, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "photo", "where": "Photo of the front, print beside the first hole: 3-6V", "when": {"tr": "3-6V pini için, çalışma aralığının alt ucu.", "en": "For the pin 3-6V, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 6, "source": "photo", "where": "Photo of the front, print beside the first hole: 3-6V", "when": {"tr": "3-6V pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the pin 3-6V, upper end of the working range. The chip runs on less, the regulator takes care of that."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Features: 3.3V or 5V compatible", "when": {"tr": "SCL ve SDA için, kart 5 V ile beslenirken. 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA while the board gets 5 V. If you give it 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x3c", "0x3d"], "source": "product"},
+  "works": {
+    "as": "sh1107",
+    "source": "datasheet",
+    "where": "Command table; I2C bus interface; display data RAM 128 x 128 bits"
+  },
+  "guide": [
+    {"text": {"tr": "3-6V yazan pini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect the pin 3-6V to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "Connect SDA to SDA and SCL to SCL of your board: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SH110X kütüphanesini kur. Ekranı Adafruit_SH1107(128, 128, &Wire) ile tanımla, display.begin(0x3C, true) ile başlat.", "en": "Install the library Adafruit_SH110X. Define the display with Adafruit_SH1107(128, 128, &Wire) and start it with display.begin(0x3C, true)."}},
+    {"text": {"tr": "Önce display.clearDisplay() yaz, sonra çizimini yap. Hiçbir şey display.display() satırından önce görünmez.", "en": "Begin with display.clearDisplay(), then draw. Nothing shows before the line display.display()."}},
+    {"text": {"tr": "Resim 2048 bayt yer tutar. Uno'nun belleği de bu kadardır, bu yüzden bu ekranı ESP32 ya da Pico ile kullan.", "en": "The picture takes 2048 bytes. An Uno has just as much memory in all, so use this screen with an ESP32 or a Pico."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "1.12\" Mono OLED Breakout (128x128, white/black), shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/1-12-oled-breakout", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "1.12\" Mono OLED Breakout (128x128, white/black), photos of the front and back on the product page, shop for resellers of Pimoroni", "url": "https://wholesale.pimoroni.com/products/1-12-oled-breakout", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SH1107 data sheet, Sino Wealth, copy at DisplayFuture", "url": "https://www.displayfuture.com/Display/datasheet/controller/SH1107.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and pins measured on the frontal photo of the shop, scaled with the size on the product page and the 2.54 mm distance of the holes. On the real board the holes stand in a slight zigzag of 0.25 mm that holds the header; here they are in one line. The picture is 20 x 20 mm as on the page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page gives no supply current, so none is counted. That SDA and SCL have pull-ups is not on the page. That the picture starts upright follows from other boards with this chip."
+  }
+}

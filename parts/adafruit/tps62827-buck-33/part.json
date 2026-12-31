@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "adafruit/tps62827-buck-33",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "TPS62827 3.3V Buck Converter Breakout - 3.3V Output 2 Amp Max",
+  "title": {"tr": "3,3 V 2 A düşürücü (TPS62827)", "en": "3.3 V 2 A step-down (TPS62827)"},
+  "category": "power",
+  "summary": {"tr": "5 V'luk bir adaptörden 3,3 V üretir ve 2 A verir. Ekran ya da kamera takılı, çok akım isteyen 3,3 V'luk kartlar için seçilir. En çok 5,5 V alır; daha yükseği için MPM3610 kullanılır.", "en": "It makes 3.3 V from a 5 V adapter and gives 2 A. The choice for hungry 3.3 V boards that carry a display or a camera. It takes 5.5 V at most; for more use an MPM3610."},
+  "chip": "TPS62827",
+  "aliases": ["4920", "TPS62827", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "3.3V", "LM1117 yerine", "LM1117 replacement", "2A", "LiPo", "Adafruit"],
+  "size": [10.16, 16.51],
+  "pcb": {"outline": {"shape": "path", "d": "M0 16.51V2.54A2.54 2.54 0 0 1 2.54 0H7.62A2.54 2.54 0 0 1 10.16 2.54V16.51H0z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.27, 13.97], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Hem girişin hem çıkışın eksisidir.", "en": "The minus of the input and of the output."}, "source": "design"}]},
+    {"id": "3V", "at": [3.81, 13.97], "kind": "rail", "converts": "down", "enable": "EN", "side": "bottom", "functions": ["3.3 V"], "volts": 3.3, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkış, en çok 2000 mA. Kartının 3,3 V pinine ya da 3,3 V isteyen parçalara gider.", "en": "The 3.3 V output, 2000 mA at most. It goes to the 3.3 V pin of your board or to parts that want 3.3 V."}, "source": "product"}]},
+    {"id": "VIN", "label": "Vin", "at": [6.35, 13.97], "kind": "supply", "side": "bottom", "functions": ["Input 3.4-5.5 V"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı, 3,4 V ile 5,5 V arası.", "en": "The plus of the battery or the adapter, 3.4 V to 5.5 V."}, "source": "product"}, {"level": "caution", "text": {"tr": "Artı ile eksiyi karıştırma, kartta ters bağlantıya karşı koruma parçası yoktur.", "en": "Do not mix up plus and minus, no part on the board protects it from that."}, "source": "design"}]},
+    {"id": "EN", "label": "En", "at": [8.89, 13.97], "kind": "control", "side": "right", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken kart çalışır. GND'ye bağlayınca çıkış kapanır, pil neredeyse hiç harcanmaz.", "en": "Open, the board works. Joined with GND the output is off and the battery is hardly used."}, "source": "product"}, {"level": "caution", "text": {"tr": "Karttaki bir direnç bu pini Vin'e bağlar, yani üstünde giriş gerilimi görülür. 3,3 V ile çalışan bir pine doğrudan bağlama.", "en": "A resistor on the board joins this pin with Vin, so it shows the input voltage. Do not connect it straight to a pin of a 3.3 V board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [1.14, 6.99], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [5.46, 7.68], "kind": "c", "size": "0805"},
+    {"use": "mounting-hole", "at": [7.62, 2.54], "d": 2.5, "ring": 0.35},
+    {"use": "passive", "at": [8.51, 12.07], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.67, 3.11], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.16, 4.64], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.92, 6.99], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [2.22, 1.59], "kind": "c", "size": "0603"},
+    {"use": "led-chip", "id": "good", "at": [9.4, 9.21], "rot": 90, "color": "green", "size": "0603", "title": {"tr": "PG ışığı", "en": "PG light"}, "info": {"tr": "Çıkış doğru gerilime ulaşınca yanar.", "en": "Lights up once the output has reached its voltage."}, "light": "power"},
+    {"use": "passive", "at": [8.7, 7.37], "kind": "r", "size": "0603"},
+    {"use": "block", "id": "coil", "at": [4.45, 10.73], "w": 4.4, "h": 4.2, "tone": "#a9adb0", "r": 0.5, "height": 1.8, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Açılıp kapanan akımı düzgün hâle getirir.", "en": "Turns the switched current into a smooth one."}},
+    {"use": "silk-text", "at": [4.45, 10.73], "text": "R47", "size": 1.1, "color": "#33373b"},
+    {"use": "chip", "id": "regulator", "at": [5.46, 5.78], "w": 1.5, "h": 1.5, "sides": [3, 3], "pitch": 0.5, "lead": "flat", "height": 0.7, "title": {"tr": "Düşürücü çip", "en": "Step-down chip"}, "info": {"tr": "Girişi saniyede milyonlarca kez açıp kapatır. Böylece fazla gerilimi ısıya çevirmeden düşürür.", "en": "It switches the input on and off millions of times each second. This lowers the voltage without turning the rest into heat."}},
+    {"use": "silk-text", "at": [1.52, 15.75], "text": "GND", "size": 0.89, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 15.75], "text": "3V", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [6.48, 15.75], "text": "Vin", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [9.02, 15.75], "text": "En", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [8.19, 9.14], "rot": -90, "text": "PG", "size": 1.02, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.4, "source": "product", "where": "Description, input voltage range 3.4 to 5.5 V", "when": {"tr": "Vin için, tam akımda.", "en": "For Vin, at the full current."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Description, input voltage range 3.4 to 5.5 V", "when": {"tr": "Vin için üst sınır.", "en": "The upper edge for Vin."}},
+    "dropoutVolts": {"value": 0.1, "source": "product", "where": "Description, input from 3.4 V for 3.3 V at the output", "when": {"tr": "Çıkışın 3,3 V kalması için girişte gereken fazlalık.", "en": "What the input needs on top so that the output stays at 3.3 V."}},
+    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Description, up to 2 A across the entire input voltage range", "when": {"tr": "3V için, sürekli.", "en": "For 3V, continuous."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını Vin'e, eksisini GND'ye bağla.", "en": "Connect the plus of the supply to Vin and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Takmadan önce multimetreyle 3V ile GND arasını ölç, 3,3 V görmelisin.", "en": "Before you plug anything in, measure between 3V and GND with a multimeter. You should see 3.3 V."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "3V'u kartının 3,3 V pinine bağla. Kart o sırada USB'ye de bağlıysa bu kabloyu çıkar.", "en": "Connect 3V to the 3.3 V pin of your board. If the board is on USB at the same time, take this wire out."}, "pins": ["3V"]},
+    {"text": {"tr": "Takacağın parçaların çektiği akımları topla; 2000 mA'i geçmesin.", "en": "Add up the currents of the parts you connect; stay below 2000 mA."}, "pins": ["3V"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "TPS62827 3.3V Buck Converter Breakout - 3.3V Output 2 Amp Max, product 4920, Adafruit", "url": "https://www.adafruit.com/product/4920", "accessed": "2026-12-31"},
+    {"id": "design", "title": "TPS62827 3.3V Buck Converter Breakout - 3.3V Output 2 Amp Max (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-TPS62827-PCB", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "TPS62827 4-A step-down converter data sheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tps62827.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and the places of all parts: read from the open Eagle file of the maker. Colours and prints: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation takes 90 % as the share of the power that comes out. The chip itself can give 4 A; the maker advises 2 A for a steady load on this board. The light PG simply follows the supply."
+  }
+}

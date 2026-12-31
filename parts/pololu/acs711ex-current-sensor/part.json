@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "pololu/acs711ex-current-sensor",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "ACS711EX current sensor carrier -31A to +31A (item 2453)",
+  "title": {"tr": "Akım sensörü, 31 A (ACS711EX)", "en": "Current sensor, 31 A (ACS711EX)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir motorun ya da pilin çektiği büyük akımı ölçer: iki yönde 31 A'e kadar. Kabloyu kesip arasına takarsın, akım sensörün kendi devresine hiç karışmaz. Birkaç yüz miliamperi ölçmek için uygun değildir, çünkü 1 A yalnız 0,045 V'luk bir fark yapar.", "en": "It measures the large current of a motor or a battery: up to 31 A in both directions. You cut a wire and put it in between, and the current never mixes with the circuit of the sensor. It is not made for a few hundred milliamperes, because 1 A only makes a difference of 0.045 V."},
+  "chip": "ACS711KEXLT-31AB",
+  "aliases": ["2453", "ACS711", "ACS711KEXLT", "akım sensörü", "amper ölçer", "current sensor", "ammeter", "Hall", "31 A", "motor akımı", "motor current", "Allegro", "Pololu"],
+  "size": [17.78, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "IPN", "label": "IP−", "at": [7.62, 6.1], "kind": "passive", "side": "top", "functions": ["Current out"], "notes": [{"level": "info", "text": {"tr": "Ölçülen akım buradan çıkar ve yüke gider.", "en": "The measured current leaves here and goes to the load."}, "source": "product"}]},
+    {"id": "IPP", "label": "IP+", "at": [10.16, 6.1], "kind": "passive", "side": "top", "functions": ["Current in"], "notes": [{"level": "danger", "text": {"tr": "Ölçülen akım buraya girer. IP+ ile IP− arasında neredeyse hiç direnç yoktur: pilin iki ucuna doğrudan bağlarsan kısa devre olur. Her zaman bir yükle art arda bağla.", "en": "The measured current enters here. There is almost no resistance between IP+ and IP−: straight across a battery they are a short circuit. Always put a load in line with them."}, "source": "product"}, {"level": "caution", "text": {"tr": "En çok 30 V'luk devrelerde kullan.", "en": "Use it in circuits of 30 V at most."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [3.81, 18.8], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "GND2", "label": "GND", "at": [6.35, 18.8], "kind": "ground", "side": "bottom", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Öteki GND ile kartın içinde birleşiktir.", "en": "Joined with the other GND on the board."}, "source": "product"}]},
+    {"id": "VCC", "at": [8.89, 18.8], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. Çıkış bununla orantılıdır: 3,3 V ile her amper 0,045 V, 5 V ile 0,068 V eder.", "en": "Give it the signal voltage of your board. The output follows it: each ampere makes 0.045 V with 3.3 V and 0.068 V with 5 V."}, "source": "product"}]},
+    {"id": "OUT", "at": [11.43, 18.8], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Akım yokken VCC'nin yarısıdır. Akım IP+ ucundan girerse yükselir, ters yönde azalır.", "en": "Half of VCC without a current. It rises when the current enters at IP+ and falls the other way round."}, "source": "product"}]},
+    {"id": "FLT", "label": "FAULT", "at": [13.97, 18.8], "kind": "output", "side": "bottom", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "31 A aşılınca 0 olur ve öyle kalır. Eski hâline dönmesi için VCC'yi kesip yeniden vermen gerekir. Kart onu 1'de tutar; boş kalabilir.", "en": "Goes to 0 above 31 A and stays there. To reset it, VCC must be switched off and on again. The board holds it at 1; it may stay free."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.81, 3.82], "d": 3.56, "ring": 1},
+    {"use": "mounting-hole", "at": [13.97, 3.82], "d": 3.56, "ring": 1},
+    {"use": "mounting-hole", "at": [3.18, 8.26], "d": 2.19, "ring": 0.8},
+    {"use": "mounting-hole", "at": [14.61, 8.26], "d": 2.19, "ring": 0.8},
+    {"use": "mounting-hole", "at": [7.11, 3.81], "d": 1.27, "ring": 0.35},
+    {"use": "mounting-hole", "at": [10.67, 3.81], "d": 1.27, "ring": 0.35},
+    {"use": "mounting-hole", "at": [6.35, 1.78], "d": 1.27, "ring": 0.35},
+    {"use": "mounting-hole", "at": [11.43, 1.78], "d": 1.27, "ring": 0.35},
+    {"use": "mounting-hole", "at": [2.55, 15.25], "d": 2.19, "ring": 0.5},
+    {"use": "mounting-hole", "at": [15.25, 15.25], "d": 2.19, "ring": 0.5},
+    {"use": "chip", "id": "sensor", "at": [8.9, 11.66], "w": 3, "h": 3, "sides": [2, 4], "pitch": 0.65, "lead": "flat", "height": 0.75, "mark": "top-right", "text": ["711"], "textSize": 0.9, "title": {"tr": "Akım sensörü çipi", "en": "Current sensor chip"}, "info": {"tr": "Ölçülen akım çipin içindeki kalın bir bakır yoldan geçer ve küçük bir mıknatıs alanı yapar. Çip bu alanı ölçer; iki devre birbirine değmez.", "en": "The measured current flows through a thick copper path inside the chip and makes a small magnetic field. The chip measures the field; the two circuits do not touch."}},
+    {"use": "passive", "at": [7.12, 16.26], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [10.29, 16.26], "kind": "r", "size": "0603"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Electrical connections: supply voltage of 3 V to 5.5 V", "when": {"tr": "VCC için.", "en": "For VCC."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Electrical connections: supply voltage of 3 V to 5.5 V", "when": {"tr": "VCC için.", "en": "For VCC."}},
+    "supplyMilliamps": {"value": 5.5, "source": "datasheet", "where": "Electrical characteristics, supply current ICC at 3.3 V, output open, max", "when": {"tr": "Ölçülen akım bunun içinde değildir.", "en": "The measured current is not included."}},
+    "switchMilliampsMax": {"value": 31000, "source": "product", "where": "Description: made for input currents from -31 A to 31 A; 31 A continuous stayed below 100 °C in tests of the maker", "when": {"tr": "IP uçları için, ölçüm aralığının sonu. İnce breadboard kabloları ve pin sıraları bu akımı taşıyamaz; kalın kablo lehimle.", "en": "For the IP ends, the end of the measuring range. Thin jumper wires and pin rows cannot carry it; solder thick wires."}},
+    "switchVoltsMax": {"value": 30, "source": "product", "where": "Warning: this product is intended for use below 30 V", "when": {"tr": "Ölçülen devre için. Bu program prizdeki elektrikle ilgili değildir.", "en": "For the measured circuit. This program is not about the mains."}}
+  },
+  "works": {
+    "as": "current-sensor",
+    "pins": {"plus": "IPP", "minus": "IPN", "out": "OUT"},
+    "perAmp": 0.01364,
+    "ohms": 0.0006,
+    "source": "product",
+    "where": "Relationship between output and current: VCC/2 + i x VCC/73.3 A; 0.6 mΩ typical in the way of the current"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi kartının sinyal gerilimine, GND'yi GND'ye bağla: Uno'da 5 V, ESP32'de 3,3 V.", "en": "Connect VCC to the signal voltage of your board and GND to GND: 5 V on an Uno, 3.3 V on an ESP32."}, "pins": ["VCC", "GND1"]},
+    {"text": {"tr": "Kaynağın artısı ile motor arasındaki kabloyu kes. Kaynaktan geleni IP+ deliğine, motora gideni IP− deliğine lehimle.", "en": "Cut the wire between the plus of the supply and the motor. Solder the end from the supply to IP+ and the end to the motor to IP−."}, "pins": ["IPP", "IPN"]},
+    {"text": {"tr": "OUT pinini bir analog girişe bağla: Uno'da A0, ESP32'de 34.", "en": "Connect OUT to an analog input: A0 on an Uno, 34 on an ESP32."}, "pins": ["OUT"]},
+    {"text": {"tr": "Akımı hesapla: önce motor dururken okuduğun değeri not et. Sonra akım = 73,3 x (okuma - dururken okuma) / 1023 (Uno'da).", "en": "Work out the current: first note what you read while the motor stands. Then current = 73.3 x (reading - reading at rest) / 1023 (on an Uno)."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "ACS711EX Current Sensor Carrier -31A to +31A, item 2453, Pololu", "url": "https://www.pololu.com/product/2453", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "ACS711 Hall Effect Linear Current Sensor with Overcurrent Fault Output for <100 V Isolation Applications datasheet, Allegro MicroSystems", "url": "https://www.allegromicro.com/~/media/files/datasheets/acs711-datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2453, Pololu", "url": "https://www.pololu.com/file/0J1998/acs711ex-current-sensor-carrier-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes and the places of all parts: Pololu dimension diagram. Names, colours and prints: labelled picture and photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The two current pins sit in the pair of holes with 2.54 mm between them; the larger holes for screw terminals and thick wires are drawn but have no pins. FAULT never goes to 0 in the calculation. The version for 15.5 A (item 2452) uses the same board."
+  }
+}

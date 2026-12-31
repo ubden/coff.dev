@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "sparkfun/grid-eye-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Grid-EYE Infrared Array Breakout - AMG8833 (Qwiic)",
+  "title": {"tr": "64 noktalı ısı kamerası, Qwiic kablolu (SparkFun AMG8833)", "en": "Heat camera with 64 points and Qwiic plugs (SparkFun AMG8833)"},
+  "category": "sensor",
+  "summary": {"tr": "Önüne dokunmadan bakar ve 8 x 8 noktanın sıcaklığını verir. Kapının önünde insan var mı, ocak açık mı kalmış gibi sorulara yanıt verir; yedi metreye kadar insanı ayırt eder. Tuzağı gerilimdir: Adafruit'in benzer kartından farklı olarak regülatörü yoktur, yalnız 3,3 V ile çalışır.", "en": "It looks without touching and gives the temperature of 8 x 8 points. It answers questions like: is a person at the door, was the cooker left on; it can tell a person up to seven metres away. The trap is the voltage: unlike the similar board of Adafruit it has no regulator and only works with 3.3 V."},
+  "chip": "AMG8833",
+  "aliases": ["SEN-14607", "14607", "AMG8833", "Grid-EYE", "termal kamera", "ısı kamerası", "kızılötesi", "temassız sıcaklık", "thermal camera", "infrared", "heat", "8x8", "Qwiic", "I2C", "SparkFun"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x69", "options": [{"value": "0x69", "label": {"tr": "Geldiği gibi (0x69)", "en": "As delivered (0x69)"}}, {"value": "0x68", "label": {"tr": "ADDR lehimli (0x68)", "en": "ADDR joined (0x68)"}}]}},
+  "pins": [
+    {"id": "GND", "at": [7.62, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "label": "3.3V", "at": [10.16, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. Sensörün bu türü 3,3 V için yapılmıştır ve kartta regülatör yoktur; 5 V verme.", "en": "3.3 V only. This kind of the sensor is made for 3.3 V and the board has no regulator; do not give it 5 V."}, "source": "datasheet"}]},
+    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "INT", "at": [17.78, 24.13], "kind": "output", "side": "bottom", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Bir nokta senin verdiğin sınırı aşınca 0 olur, yoksa 1 kalır. Boş kalabilir.", "en": "Goes to 0 when a point passes a limit you set, otherwise it stays at 1. It can stay open."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "passive", "at": [16.51, 3.81], "kind": "r", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [8.89, 3.81], "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "plug", "id": "qwiic-left", "at": [3, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "passive", "at": [7.62, 19.05], "kind": "c", "size": "0603"},
+    {"use": "plug", "id": "qwiic-right", "at": [22.4, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "passive", "at": [17.78, 19.05], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [15.24, 6.35], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [10.16, 6.35], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [19.05, 6.35], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.35, 6.35], "kind": "c", "size": "0603"},
+    {"use": "pads", "at": [12.7, 3.81], "cols": 3, "rows": 1, "pitch": [0.81, 0.81], "size": [0.6, 1.2], "tone": "tin"},
+    {"use": "block", "at": [12.7, 12.7], "w": 11.6, "h": 8, "tone": "#c4a14b", "r": 0.3, "height": 1.2, "material": "gold"},
+    {"use": "block", "at": [12.7, 12.7], "w": 10.4, "h": 6.6, "tone": "#a9afb5", "r": 0.5, "height": 1.7, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [12.5, 12.7], "w": 9.2, "h": 5.6, "tone": "#b9bfc5", "r": 0.5, "height": 4.3, "material": "metal", "title": {"tr": "AMG8833 sensörü", "en": "AMG8833 sensor"}, "info": {"tr": "Karanlık pencerenin arkasında 8 sıra ve 8 sütun halinde 64 küçük ısı ölçer vardır. Saniyede en çok 10 görüntü verir.", "en": "Behind the dark window are 64 tiny heat meters in 8 rows and 8 columns. It gives up to 10 pictures a second."}},
+    {"use": "block", "at": [14.6, 12.7], "w": 2.6, "h": 2.6, "tone": "#4f5a4c", "r": 0.1, "height": 4.34, "material": "glass"},
+    {"use": "silk-text", "at": [10.16, 21.64], "rot": -90, "text": "3.3V", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.94], "rot": -90, "text": "SDA", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.94], "rot": -90, "text": "SCL", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 21.94], "rot": -90, "text": "GND", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 18.29], "text": "GridEYE", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 21.94], "rot": -90, "text": "INT", "size": 1.02, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 5.53], "text": "I2C", "size": 0.81, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 6.67], "text": "PU", "size": 0.81, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "Rating table, applied voltage 3.3 V ±0.3 V", "when": {"tr": "3V3 pini için, çalışma aralığının alt ucu.", "en": "For the 3V3 pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Rating table, applied voltage 3.3 V ±0.3 V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
+    "supplyMilliamps": {"value": 4.5, "source": "datasheet", "where": "Performance table, current consumption in normal mode, typical 4.5 mA", "when": {"tr": "Sensör ölçüm yaparken, tipik değer.", "en": "While the sensor measures, typical value."}}
+  },
+  "i2c": {"addresses": ["0x69", "0x68"], "source": "product"},
+  "senses": [
+    {"id": "target"},
+    {"id": "celsius"}
+  ],
+  "works": {
+    "as": "amg8833",
+    "pins": {"out": "INT"},
+    "source": "datasheet",
+    "where": "Section 4-10, registers and data formats, section 4-11, register map"
+  },
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit AMG88xx kütüphanesini kur. amg.begin() adres olarak 0x69 kullanır; readPixels() 64 sıcaklığı birden okur.", "en": "Install the library Adafruit AMG88xx. amg.begin() uses the address 0x69; readPixels() reads all 64 temperatures at once."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Açıldıktan sonra 15 saniye bekle, değerler ancak o zaman durulur. Saniyede 10 görüntüden sık okuma, yenisi gelmez.", "en": "Wait 15 seconds after switching on, only then the values settle. Do not read more often than 10 times a second, there is nothing new."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Grid-EYE Infrared Array Breakout - AMG8833 (Qwiic), product 14607, SparkFun", "url": "https://www.sparkfun.com/products/14607", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "Qwiic GRID-Eye Infrared Array (AMG88xx) Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/qwiic-grid-eye-infrared-array-amg88xx-hookup-guide/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "Infrared Array Sensor Grid-EYE (AMG88), Panasonic", "url": "https://cdn.sparkfun.com/assets/4/1/c/0/1/Grid-EYE_Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Qwiic_GRIDEye", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The address pads on the back are a setting here and not in the drawing. The jumper of the pull-up resistors is only drawn."
+  }
+}

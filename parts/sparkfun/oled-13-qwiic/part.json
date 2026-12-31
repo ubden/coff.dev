@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "sparkfun/oled-13-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Qwiic OLED - (1.3in., 128x64)",
+  "title": {"tr": "1,3 inç OLED ekran, Qwiic kablolu (SparkFun)", "en": "1.3 inch OLED screen with Qwiic plugs (SparkFun)"},
+  "category": "display",
+  "summary": {"tr": "Beyaz yazılı, 128 x 64 noktalı ekran. Soketleri arkada olduğu için ön yüzü tertemiz kalır; dört kulağından bir kutunun kapağına vidalanır. Ölçtüğün sıcaklığı ya da oyunun puanını göstermek için iyidir. Tuzağı gerilimdir: 3,3 V ister, regülatörü yoktur. Sinyal hatları da en çok 3,3 V olmalı.", "en": "A screen with 128 x 64 white dots. Its sockets are on the back, so the front stays clean, and four ears let you screw it to the lid of a box. Good for showing a temperature or the score of a game. The trap is the voltage: it wants 3.3 V and has no regulator. The signal lines must stay at 3.3 V too."},
+  "chip": "SSD1306",
+  "aliases": ["LCD-23453", "23453", "SSD1306", "OLED", "ekran", "1.3 inç", "128x64", "display", "screen", "monochrome", "0x3D", "Qwiic", "I2C", "SparkFun"],
+  "size": [35.56, 36.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0 34.29V2.54A2.54 2.54 0 0 1 2.54 0A2.54 2.54 0 0 1 5.08 2.54V5.71H30.48V2.54A2.54 2.54 0 0 1 33.02 0A2.54 2.54 0 0 1 35.56 2.54V34.29A2.54 2.54 0 0 1 33.02 36.83A2.54 2.54 0 0 1 30.48 34.29V31.11H5.08V34.29A2.54 2.54 0 0 1 2.54 36.83A2.54 2.54 0 0 1 0 34.29z"}, "color": "red", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x3d", "options": [{"value": "0x3d", "label": {"tr": "Geldiği gibi (0x3d)", "en": "As delivered (0x3d)"}}, {"value": "0x3c", "label": {"tr": "ADDR lehimli (0x3c)", "en": "ADDR joined (0x3c)"}}]}},
+  "pins": [
+    {"id": "SCL", "at": [1.27, 6.98], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. 2,2 kΩ direnci kartın arkasında hazırdır.", "en": "Goes to the SCL pin of your board. Its 2.2 kΩ resistor is ready on the back."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [1.27, 9.52], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2,2 kΩ direnci kartın arkasında hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is ready on the back."}, "source": "hookup"}]},
+    {"id": "3V3", "at": [1.27, 12.06], "kind": "supply", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "hookup"}]},
+    {"id": "GND", "at": [1.27, 14.6], "kind": "ground", "side": "left", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [33.02, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 34.29], "d": 3.3},
+    {"use": "mounting-hole", "at": [33.02, 34.29], "d": 3.3},
+    {"use": "screen", "id": "screen", "at": [17.65, 15.5], "w": 29.42, "h": 14.71, "frame": [1, 1.2, 2.2, 6.2], "kind": "oled", "pixels": [128, 64], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "128 x 64 beyaz nokta. Her nokta kendi ışığını verir, siyah nokta sönük noktadır. Yazılar bant altta kalınca düz durur.", "en": "128 x 64 white dots. Every dot makes its own light, a black dot is simply off. The writing is upright with the ribbon at the bottom."}},
+    {"use": "block", "at": [17.65, 29.7], "w": 11.5, "h": 2, "tone": "#8a5a1e", "r": 0.1, "height": 0.4},
+    {"use": "block", "at": [17.65, 26.3], "w": 15.2, "h": 3.4, "tone": "#24272a", "r": 0.2, "height": 1.7}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 3.3, "source": "hookup", "where": "Hardware Overview, Power: input voltage should not exceed 3.3V, there is no voltage regulation", "when": {"tr": "3V3 pini için, üst sınır.", "en": "For the 3V3 pin, the upper edge."}}
+  },
+  "i2c": {"addresses": ["0x3d", "0x3c"], "source": "hookup"},
+  "works": {
+    "as": "ssd1306",
+    "source": "datasheet",
+    "where": "Command table and graphic display data RAM"
+  },
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_SSD1306 kütüphanesinde boyu 128 x 64, adresi 0x3D yap. İnternetteki örneklerin çoğu 0x3C ile başlar, onu değiştir.", "en": "In the library Adafruit_SSD1306 set the size to 128 x 64 and the address to 0x3D. Most examples on the net start with 0x3C, change that."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Çizdiklerin display.display() satırına gelince görünür. Ekranı kutunun içine kulaklarından vidala, camın üstüne bastırma.", "en": "What you draw shows when the program reaches display.display(). Screw it into a box by its ears and do not press on the glass."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Qwiic OLED - (1.3in., 128x64), product 23453, SparkFun", "url": "https://www.sparkfun.com/products/23453", "accessed": "2026-12-31"},
+    {"id": "hookup", "title": "SparkFun Qwiic OLED (1.3in., 128x64) Hookup Guide, Hardware Overview, SparkFun", "url": "https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/hardware_overview/", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SSD1306 128 x 64 Dot Matrix OLED driver, Solomon Systech", "url": "https://cdn.sparkfun.com/assets/1/2/7/8/7/SSD1306.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/SparkFun_Qwiic_OLED_1.3in", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board shape, holes and pins: read from the open Eagle file of the maker, seen from the front. Glass: measured on the picture of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The glass really reaches over the inner half of the four holes at the left; it is drawn a little shorter so that they stay visible. The sockets and parts of the back are left out. No figure for the current was found."
+  }
+}

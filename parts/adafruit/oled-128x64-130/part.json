@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "adafruit/oled-128x64-130",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit Monochrome 1.3\" 128x64 OLED Graphic Display - STEMMA QT",
+  "title": {"tr": "1,3 inç OLED ekran (Adafruit 938)", "en": "1.3 inch OLED display (Adafruit 938)"},
+  "category": "display",
+  "summary": {"tr": "0,96 inçlik ekranla aynı 128 x 64 nokta, ama camı üçte bir daha büyük; gözlüksüz de rahat okunur. Kendi ışığını verdiği için karanlık odada saat ya da menü ekranı olur. Tuzağı adresidir: öteki 1,3 inç ekranların çoğu SH1106 çiplidir ve 0x3C ister, bu ise SSD1306 çiplidir ve 0x3D adresindedir.", "en": "The same 128 x 64 dots as the 0.96 inch screen on a glass that is a third larger, easy to read. It makes its own light, so it can be a clock or a menu screen in a dark room. The trap is its address: most other 1.3 inch screens have the chip SH1106 and want 0x3C, this one has an SSD1306 at 0x3D."},
+  "chip": "SSD1306",
+  "aliases": ["938", "SSD1306", "OLED", "ekran", "gösterge", "display", "screen", "1.3", "1,3", "128x64", "monochrome", "STEMMA QT", "Qwiic", "I2C"],
+  "size": [35.56, 33.02],
+  "pcb": {"outline": {"shape": "path", "d": "M35.56 2.54V30.48A2.54 2.54 0 0 1 33.02 33.02A2.54 2.54 0 0 1 30.48 30.48V27.94H5.08V30.48A2.54 2.54 0 0 1 2.54 33.02A2.54 2.54 0 0 1 0 30.48V2.54A2.54 2.54 0 0 1 2.54 0H33.02A2.54 2.54 0 0 1 35.56 2.54z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "Data", "at": [8.89, 2.54], "kind": "io", "side": "top", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır.", "en": "Goes to the SDA pin of your board."}, "source": "wiring"}]},
+    {"id": "Clk", "at": [11.43, 2.54], "kind": "input", "side": "top", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "wiring"}]},
+    {"id": "DC", "at": [13.97, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["SPI data / command", "I2C address"], "notes": [{"level": "info", "text": {"tr": "Kartta A0 da yazar. I2C'de boşken adres 0x3D olur; GND'ye bağlarsan 0x3C.", "en": "The board also says A0. With I2C the address is 0x3D while it is open; connected to GND it is 0x3C."}, "source": "design"}]},
+    {"id": "Rst", "at": [16.51, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "Boş bırakabilirsin, bu sürüm açılışta kendini sıfırlar. Programda OLED_RESET yerine -1 yaz.", "en": "You can leave it open, this version resets itself at the start. Write -1 for OLED_RESET in the program."}, "source": "wiring"}]},
+    {"id": "CS", "at": [19.05, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile kullanırken gerekir. I2C'de boş bırak.", "en": "Only needed when you use it over SPI. Leave it open with I2C."}, "source": "wiring"}]},
+    {"id": "3Vo", "at": [21.59, 2.54], "kind": "rail", "side": "top", "optional": true, "functions": ["3.3 V"], "volts": 3.3, "notes": [{"level": "caution", "text": {"tr": "Ekranın regülatöründen çıkan 3,3 V'tur. Kartı beslemek için VIN pinini kullan.", "en": "The 3.3 V that comes out of the regulator of the display. Use VIN to supply the board."}, "source": "design"}]},
+    {"id": "VIN", "at": [24.13, 2.54], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "power"}]},
+    {"id": "GND", "at": [26.67, 2.54], "kind": "ground", "side": "top", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [33.02, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [33.02, 30.48], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 30.48], "d": 2.5, "ring": 0.55},
+    {"use": "screen", "id": "screen", "at": [17.8, 14.4], "w": 29.42, "h": 14.71, "frame": [2.5, 2.1, 2.5, 8.3], "kind": "oled", "pixels": [128, 64], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "128 x 64 nokta. Her nokta kendi ışığını verir, arkasında lamba yoktur; siyah nokta sönük noktadır.", "en": "128 x 64 dots. Every dot makes its own light and there is no lamp behind them; a black dot is a dot that is off."}},
+    {"use": "silk-text", "at": [8.89, 4.4], "text": "Data", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 0.85], "text": "Clk", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 0.85], "text": "A0", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 4.4], "text": "DC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 0.85], "text": "Rst", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 4.4], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [21.59, 0.85], "text": "3Vo", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [24.13, 4.4], "text": "VIN", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [26.67, 0.85], "text": "GND", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "power", "where": "Connect GND to ground, and Vin to a 3 to 5V power supply", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "power", "where": "Connect GND to ground, and Vin to a 3 to 5V power supply", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
+    "supplyMilliamps": {"value": 40, "source": "product", "where": "on average the display uses about 40mA from the 3.3V supply", "when": {"tr": "Ortalama. Ne kadar çok nokta yanarsa o kadar çok akım çeker.", "en": "On average. The more dots are lit, the more current it takes."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "power", "where": "5V-ready 128x64 OLEDs: the STEMMA QT version has level shifting", "when": {"tr": "Data ve Clk için, VIN 5 V iken. VIN 3,3 V ise sinyal de 3,3 V olmalı.", "en": "For Data and Clk with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x3d", "0x3c"], "legs": ["DC"], "source": "design"},
+  "works": {
+    "as": "ssd1306",
+    "source": "datasheet",
+    "where": "Command table and graphic display data RAM"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Data pinini kartının SDA pinine, Clk pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect Data to the SDA pin of your board and Clk to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["Data", "Clk"]},
+    {"text": {"tr": "Adafruit_SSD1306 kütüphanesinde ekran boyunu 128 x 64, adresi 0x3D yap. Arkadaki yazı SH1106 olan ekranların kütüphanesi burada çalışmaz.", "en": "In the library Adafruit_SSD1306 set the size to 128 x 64 and the address to 0x3D. The library for screens with an SH1106 does not suit this one."}},
+    {"text": {"tr": "Çizdiklerin display.display() satırına gelince görünür. Aynı yazıyı günlerce açık bırakma, OLED noktaları kullandıkça solar.", "en": "What you draw shows when the program reaches display.display(). Do not leave the same text on for days, the dots of an OLED fade with use."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit Monochrome 1.3\" 128x64 OLED Graphic Display - STEMMA QT, product 938, Adafruit", "url": "https://www.adafruit.com/product/938", "accessed": "2026-12-31"},
+    {"id": "power", "title": "Monochrome OLED Breakouts, Power Requirements, Adafruit Learning System", "url": "https://learn.adafruit.com/monochrome-oled-breakouts/power-requirements", "accessed": "2026-12-31"},
+    {"id": "wiring", "title": "Monochrome OLED Breakouts, Wiring 128x64 OLEDs, Adafruit Learning System", "url": "https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SSD1306 data sheet, Solomon Systech, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit 1.3inch 128x64 Mono OLED PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.3inch-128x64-Mono-OLED-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes and pins: read from the open Eagle file of the STEMMA QT version, seen from the side with the screen. The plugs and the small parts are on the other side. Glass measured on the photo, lit area worked out from the 1.3 inch diagonal. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "SPI, which needs two bridges on the back to be cut, is not calculated. For the current the shop says 40 mA for this screen, the guide 20 mA for the whole family."
+  }
+}

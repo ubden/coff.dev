@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "pololu/d24v5f5",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "D24V5F5 5 V 500 mA step-down regulator (item 2843)",
+  "title": {"tr": "5 V 500 mA düşürücü (D24V5F5)", "en": "5 V 500 mA step-down (D24V5F5)"},
+  "category": "power",
+  "summary": {"tr": "Pil ya da adaptörün 6-36 V'unu 5 V'a çevirir. 7805'in yerine kullanılır: tırnak kadardır, ısınmaz ve pili boşa harcamaz. 9 V pille çalışan bir Arduino projesi ya da küçük bir sensör kutusu için yeterlidir. Servo ve motorlar için zayıftır.", "en": "It turns the 6 V to 36 V of a battery or an adapter into 5 V. It takes the place of a 7805: it is as small as a fingernail, stays cool and does not waste the battery. Enough for an Arduino project on a 9 V battery or a small sensor box. It is too weak for servos and motors."},
+  "chip": "D24V5F5",
+  "aliases": ["2843", "D24V5F5", "7805 yerine", "7805 replacement", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "5V", "Pololu"],
+  "size": [10.16, 12.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "SHDN", "at": [1.27, 11.43], "kind": "control", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken modül çalışır. 0,4 V'un altına inince çıkış kapanır ve pil harcanmaz.", "en": "Open, the module works. Below 0.4 V the output is off and the battery is saved."}, "source": "product"}, {"level": "caution", "text": {"tr": "Bu pinde bir direnç üzerinden giriş gerilimi görülür. Kartının pinine doğrudan bağlama, arada bir transistör kullan.", "en": "Through a resistor this pin shows the input voltage. Do not connect it straight to a pin of your board, use a transistor in between."}, "source": "product"}]},
+    {"id": "VIN", "at": [3.81, 11.43], "kind": "supply", "side": "bottom", "functions": ["Input 5.6-36 V"], "ownSupply": true, "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı. 5 V çıkış için girişin en az 5,6 V olması gerekir.", "en": "The plus of the battery or the adapter. For 5 V at the output it needs at least 5.6 V."}, "source": "product"}, {"level": "caution", "text": {"tr": "Ters bağlantı koruması yoktur, artı ile eksiyi karıştırma. 20 V'tan yüksek bir kaynakla VIN ve GND arasına 33 µF ya da daha büyük bir kondansatör koy.", "en": "There is no protection against a reversed supply, do not mix up plus and minus. With a source above 20 V put a capacitor of 33 µF or more between VIN and GND."}, "source": "product"}]},
+    {"id": "GND", "at": [6.35, 11.43], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Hem girişin hem çıkışın eksisidir.", "en": "The minus of the input and of the output."}, "source": "product"}]},
+    {"id": "VOUT", "at": [8.89, 11.43], "kind": "rail", "converts": "down", "enable": "SHDN", "side": "bottom", "functions": ["5 V"], "volts": 5, "notes": [{"level": "info", "text": {"tr": "5 V çıkış, en çok 500 mA. Kartının 5 V pinine bağlanır. Kart o sırada USB'ye de bağlıysa bu kabloyu çıkar.", "en": "The 5 V output, 500 mA at most. It goes to the 5 V pin of your board. If the board is on USB at the same time, take this wire out."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [3.42, 1.02], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [8.3, 1.02], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [1.27, 2.67], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.3, 2.29], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "regulator", "at": [4.57, 3.86], "w": 4, "h": 3, "sides": [0, 6], "pitch": 0.5, "lead": "flat", "height": 0.8, "mark": "bottom-left", "title": {"tr": "Düşürücü çip", "en": "Step-down chip"}, "info": {"tr": "Girişi saniyede yüz binlerce kez açıp kapatır. Böylece fazla gerilimi ısıya çevirmeden düşürür.", "en": "It switches the input on and off hundreds of thousands of times each second. This lowers the voltage without turning the rest into heat."}},
+    {"use": "passive", "at": [8.21, 3.68], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [8.21, 5.21], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [1.14, 5.72], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "block", "id": "coil", "at": [7.62, 8.0], "w": 4, "h": 4, "tone": "#4a4e54", "r": 1.1, "height": 1.8, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Açılıp kapanan akımı düzgün hâle getirir.", "en": "Turns the switched current into a smooth one."}},
+    {"use": "disc", "at": [7.62, 8.0], "d": 3.1, "tone": "#5b6067", "height": 1.82},
+    {"use": "passive", "at": [4.06, 7.14], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.59, 9.02], "kind": "c", "size": "1206"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.6, "source": "product", "where": "Details for item 2843, graph of the typical dropout voltage: about 0.6 V at 500 mA", "when": {"tr": "500 mA için. Az akımda 5,2 V yeter.", "en": "For 500 mA. At a small current 5.2 V are enough."}},
+    "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. Kısa gerilim tepeleri de bunu aşmamalı.", "en": "The upper edge. Short voltage peaks must not exceed it either."}},
+    "dropoutVolts": {"value": 0.6, "source": "product", "where": "Details for item 2843, graph of the typical dropout voltage", "when": {"tr": "500 mA çekerken. 100 mA'de yaklaşık 0,2 V.", "en": "At 500 mA. At 100 mA about 0.2 V."}},
+    "railMilliampsMax": {"value": 500, "source": "product", "where": "Features, maximum output current 500 mA", "when": {"tr": "VOUT için, en çok.", "en": "For VOUT, at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kabloları ya da verilen pinleri deliklere lehimle.", "en": "Solder wires or the supplied pins into the holes."}},
+    {"text": {"tr": "9 V pilin ya da 12 V adaptörün artısını VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V battery or a 12 V adapter to VIN and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VOUT'u kartının 5 V pinine, GND'yi kartın GND pinine bağla. Takmadan önce çıkışın 5 V olduğunu multimetreyle ölç.", "en": "Connect VOUT to the 5 V pin of your board and GND to its GND. Before you plug it in, check with a multimeter that the output is 5 V."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Takacağın parçaların çektiği akımları topla; 500 mA'i geçmesin.", "en": "Add up the currents of the parts you connect; stay below 500 mA."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pololu 5V, 500mA Step-Down Voltage Regulator D24V5F5, item 2843, Pololu", "url": "https://www.pololu.com/product/2843", "accessed": "2026-12-31"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2842-2849, Pololu", "url": "https://www.pololu.com/file/0J1498/d24v5fx-step-down-voltage-regulator-dimensions.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board size, holes and the places of all parts: Pololu dimension diagram. Names, colours and prints: labelled picture and photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation takes 90 % as the share of the power that comes out. The names of the pins are printed on the underside; the sister boards for other voltages look the same."
+  }
+}
