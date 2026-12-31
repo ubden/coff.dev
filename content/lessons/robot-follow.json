@@ -1,0 +1,614 @@
+{
+  "id": "robot-follow",
+  "order": 59,
+  "minutes": 35,
+  "title": {
+    "tr": "Beni izle",
+    "en": "Follow me"
+  },
+  "summary": {
+    "tr": "Robot önündeki şeyi yaklaşık 20 cm geriden izler. O uzaklaşınca robot hızlanır, yaklaşınca geri gider.",
+    "en": "The robot follows whatever is in front of it, about 20 cm behind. It speeds up when that goes away and backs off when it comes closer."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.179999999999996,
+          95.18
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "chase"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Arabayı hazırla",
+        "en": "Get the car ready"
+      },
+      "text": {
+        "tr": "Mumu söndüren robotla başla: pilleri çıkar, iki alev sensörünü, MOSFET modülünü, küçük motoru ve diyodu sök. Kalan araba şöyledir. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir.",
+        "en": "Start from the robot that puts out a candle: take the batteries out and remove the two flame sensors, the MOSFET module, the small motor and the diode. This is the car that stays. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Tek bir sensör yeter",
+        "en": "One sensor is enough"
+      },
+      "text": {
+        "tr": "HC-SR04'ün bacakları j6, j7, j8 ve j9 deliklerindedir. VCC alttaki artı raya, GND alttaki eksi raya iner; raylar kartın 5V ve GND pinlerinden gelir. Sarı kablo Trig'i D12'ye, turuncu kablo Echo'yu D11'e bağlar. Robotta sensör önün ortasında durur, tekerleklerin 11,5 cm önünde, dümdüz öne bakar.",
+        "en": "The legs of the HC-SR04 are in the holes j6, j7, j8 and j9. VCC goes down to the lower plus rail and GND to the lower minus rail; the rails come from 5V and GND of the board. The yellow wire takes Trig to D12, the orange one takes Echo to D11. On the robot the sensor is in the middle of the front, 11.5 cm ahead of the wheels, and looks straight ahead."
+      },
+      "pins": [
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "bb",
+          "L+4"
+        ],
+        [
+          "bb",
+          "L-7"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Hata ne kadar?",
+        "en": "How large is the error?"
+      },
+      "text": {
+        "tr": "Robot 20 cm geride kalmak ister. Ölçtüğü uzaklıktan 20 çıkarınca kalan sayıya hata denir. Uzaklık 25 cm ise hata 5'tir: robot geride kalmış, ileri gitmeli. Uzaklık 12 cm ise hata -8'dir: robot fazla yaklaşmış, geri gitmeli. Hatanın işareti yönü söyler.",
+        "en": "The robot wants to stay 20 cm behind. Take 20 away from the distance it measures, and what is left is called the error. At 25 cm the error is 5: the robot has fallen behind and has to go ahead. At 12 cm the error is -8: it is too near and has to go back. The sign of the error tells the direction."
+      },
+      "pins": [
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çok hataya çok hız",
+        "en": "More error, more speed"
+      },
+      "text": {
+        "tr": "Önceki robotların ileri hızı hep aynıydı. Burada hız hatanın 10 katıdır: 5 cm hatada 50, 15 cm hatada 150, -8 cm hatada -80, yani geri. Robot böylece yavaş yürüyeni yavaş, hızlı yürüyeni hızlı izler. Buna orantılı denetim denir, 10 sayısı da kazançtır, programda adı GAIN. Çok küçük hızda motor dönmez, yalnız vızıldar; bu yüzden program 40'ın altını 0 sayar.",
+        "en": "The robots before always went ahead at the same speed. Here the speed is 10 times the error: 50 for 5 cm, 150 for 15 cm, and -80 for -8 cm, which means backwards. That way the robot follows a slow walker slowly and a quick one quickly. This is called proportional control, and the number 10 is the gain, GAIN in the program. At a very small speed the motors do not turn but only hum, so the program takes everything below 40 as 0."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "ENB"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Peşine takıl",
+        "en": "Off you go"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Levha gider, robot peşinden gelir; levha dönünce robot geri geri kaçar. Levhayı tutup kendin de gezdirebilirsin. Aradaki uzaklık burada 10 ile 30 cm arasında kalır. Gerçek robotun önüne düz bir kitap tut ve yavaşça yürüt. Robot yalnız ileri ve geri gider, kitabı yana çekersen onu kaybeder. 80 cm'den uzaktaki şeyi izlemez, durup bekler.",
+        "en": "Turn the power on and press \"Follow\". The board drives off and the robot comes after it; when the board turns back, the robot backs away. You can also take the board and move it yourself. Here the distance stays between 10 and 30 cm. In front of a real robot hold a flat book and move it slowly. The robot only goes ahead and back; pull the book to the side and it loses it. It does not follow things more than 80 cm away but stands still and waits."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int TRIG = 12, ECHO = 11;\nconst float WISH = 20;  // tutulacak uzaklık, cm\nconst float GAIN = 10;  // her santimetre hata için hız\nconst int FAR = 80;     // bundan uzaktaki şeyi izleme, cm\nconst int LEAST = 40;   // daha azıyla motor dönmez, yalnız vızıldar\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nfloat distance() {  // santimetre\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  if (time == 0) return 400;  // yankı yok\n  return time / 58.0;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n}\n\nvoid loop() {\n  float gap = distance();\n  float error = gap - WISH;  // artı: çok uzak, eksi: çok yakın\n  int speed = constrain(error * GAIN, -255, 255);\n\n  if (gap > FAR || abs(speed) < LEAST) speed = 0;\n  drive(speed, speed);\n  delay(40);  // önceki sesin yankısı sönsün\n}\n",
+    "en": "const int TRIG = 12, ECHO = 11;\nconst float WISH = 20;  // the distance to keep, cm\nconst float GAIN = 10;  // speed for every centimetre of error\nconst int FAR = 80;     // do not follow things further than this, cm\nconst int LEAST = 40;   // with less a motor only hums\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nfloat distance() {  // in centimetres\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  if (time == 0) return 400;  // no echo\n  return time / 58.0;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n}\n\nvoid loop() {\n  float gap = distance();\n  float error = gap - WISH;  // plus: too far, minus: too near\n  int speed = constrain(error * GAIN, -255, 255);\n\n  if (gap > FAR || abs(speed) < LEAST) speed = 0;\n  drive(speed, speed);\n  delay(40);  // let the last echo fade\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Levha giderken uzaklık neden 20 değil de 30 cm'ye çıkıyor?",
+        "en": "While the board drives off, why does the distance grow to 30 cm and not stay at 20?"
+      },
+      "answer": {
+        "tr": "Levha burada saniyede en çok 17 cm gider. Robotun ona yetişmesi için hızın yaklaşık 100 olması gerekir. Hız 10 x hata olduğuna göre hata 10 cm olmalıdır: 20 + 10 = 30 cm. Hata sıfır olsaydı hız da sıfır olurdu. Bu yöntem hareket eden bir şeyi hep biraz geriden izler.",
+        "en": "Here the board does 17 cm a second at most. To keep up the robot needs a speed of about 100. The speed is 10 x the error, so the error has to be 10 cm: 20 + 10 = 30 cm. With no error there would be no speed. This method always stays a little behind something that moves."
+      }
+    },
+    {
+      "ask": {
+        "tr": "GAIN 20 olursa ne değişir?",
+        "en": "What changes if GAIN is 20?"
+      },
+      "answer": {
+        "tr": "Aynı hız için 100 / 20 = 5 cm hata yeter. Burada uzaklık 15 ile 25 cm arasında kaldı. Ama kazanç büyüdükçe ölçümdeki küçük oynamalar da büyür: ölçüm 1 cm şaşarsa hız 20 değişir ve gerçek robot sarsılmaya başlar.",
+        "en": "For the same speed an error of 100 / 20 = 5 cm is enough. Here the distance stayed between 15 and 25 cm. But a larger gain also makes small jumps of the measurement larger: if it is 1 cm off, the speed changes by 20, and a real robot starts to jerk."
+      }
+    }
+  ]
+}

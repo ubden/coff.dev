@@ -1,0 +1,597 @@
+{
+  "id": "robot-mecanum",
+  "order": 69,
+  "minutes": 75,
+  "title": {
+    "tr": "Yana da giden robot",
+    "en": "A robot that also moves sideways"
+  },
+  "summary": {
+    "tr": "Dört motor ve dört mecanum tekerlek: robot burnunu hiç çevirmeden yana ve çapraz gider. Telefonundaki sayfa sekiz yön ve iki dönüş düğmesi gösterir.",
+    "en": "Four motors and four mecanum wheels: the robot moves sideways and across without ever turning its nose. The page on your phone shows eight ways to go and two buttons to turn."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "backleft",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          92
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "backright",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          92
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "driver2",
+        "item": "generic/l298n-module",
+        "at": [
+          28,
+          90
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "backleft",
+          "M1"
+        ],
+        "to": [
+          "driver2",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "backleft",
+          "M2"
+        ],
+        "to": [
+          "driver2",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "backright",
+          "M1"
+        ],
+        "to": [
+          "driver2",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "backright",
+          "M2"
+        ],
+        "to": [
+          "driver2",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver2",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver2",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "driver2",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "driver2",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "driver2",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "driver2",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "driver2",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D27"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "driver2",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D13"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "room",
+      "build": "mecanum"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "İki motor ve bir sürücü daha",
+        "en": "Two more motors and one more driver"
+      },
+      "text": {
+        "tr": "Telefonla sürülen robotla başla. Onun iki motoru artık ön tekerlekleri çevirir; motorların ve sürücünün kablolarına dokunma. Arkaya iki motor ve ikinci bir L298N ekle. Arka sol motorun M1 ucu OUT3'e, M2 ucu OUT4'e gider. Arka sağ motorun M1 ucu OUT1'e, M2 ucu OUT2'ye gider.",
+        "en": "Start with the robot that you drive with your phone. Its two motors now turn the front wheels; leave the wires of the motors and of the driver alone. Add two motors and a second L298N at the back. End M1 of the back left motor goes to OUT3 and M2 to OUT4. End M1 of the back right motor goes to OUT1 and M2 to OUT2."
+      },
+      "pins": [
+        [
+          "backleft",
+          "M1"
+        ],
+        [
+          "backleft",
+          "M2"
+        ],
+        [
+          "backright",
+          "M1"
+        ],
+        [
+          "backright",
+          "M2"
+        ],
+        [
+          "driver2",
+          "OUT1"
+        ],
+        [
+          "driver2",
+          "OUT2"
+        ],
+        [
+          "driver2",
+          "OUT3"
+        ],
+        [
+          "driver2",
+          "OUT4"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Pil iki sürücüyü besler",
+        "en": "One battery for both drivers"
+      },
+      "text": {
+        "tr": "AA pillerin artısından ikinci bir kabloyu yeni sürücünün 12V vidasına, eksisinden bir kabloyu GND vidasına götür. Eksi böylece iki sürücüde ve ESP32'de ortaktır. Kart yine USB ile power bank'ten beslenir. Dört motor pilleri daha çabuk bitirir; şarjlı AA pil kullan.",
+        "en": "Run a second wire from the plus of the AA cells to the 12V screw of the new driver and one from their minus to its GND screw. This way both drivers and the ESP32 share the same minus. The board still gets its power from a power bank over USB. Four motors empty the cells sooner, so use rechargeable ones."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver2",
+          "12V"
+        ],
+        [
+          "driver2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Altı komut kablosu daha",
+        "en": "Six more wires for the orders"
+      },
+      "text": {
+        "tr": "Yeni sürücünün kabloları kartın öbür kenarına gider: ENB D32'ye, IN4 D33'e, IN3 D25'e, IN2 D26'ya, IN1 D27'ye, ENA D13'e. Aradaki D14 ile D12 boş kalır; ESP32 açılırken D12'ye baktığı için oraya motor kablosu takılmaz. ENA ve ENB'deki iki küçük köprüyü bu sürücüden de çıkar.",
+        "en": "The wires of the new driver go to the other side of the board: ENB to D32, IN4 to D33, IN3 to D25, IN2 to D26, IN1 to D27 and ENA to D13. D14 and D12 in between stay free; the ESP32 looks at D12 while it starts, so no motor wire belongs there. Take the two small bridges off ENA and ENB on this driver as well."
+      },
+      "pins": [
+        [
+          "driver2",
+          "ENA"
+        ],
+        [
+          "driver2",
+          "IN1"
+        ],
+        [
+          "driver2",
+          "IN2"
+        ],
+        [
+          "driver2",
+          "IN3"
+        ],
+        [
+          "driver2",
+          "IN4"
+        ],
+        [
+          "driver2",
+          "ENB"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "esp",
+          "D27"
+        ],
+        [
+          "esp",
+          "D13"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çapraz iten tekerlek",
+        "en": "A wheel that pushes at an angle"
+      },
+      "text": {
+        "tr": "Mecanum tekerleğin çevresinde 45 derece yatık küçük makaralar vardır. Bu yüzden tekerlek dönünce robotu düz değil, çapraz iter. Tekerlekleri öyle tak ki makaralar üstten bakınca bir X çizsin. Sola gitmek için ön sol ve arka sağ geri, öteki ikisi ileri döner. Öne ve arkaya itişler birbirini götürür, geriye yalnız sola itiş kalır.",
+        "en": "A mecanum wheel has small rollers around it that lie at 45 degrees. That is why it does not push the robot straight on but at an angle. Mount the wheels so that the rollers form an X when you look from above. To go left, the front left and back right wheels turn back and the other two ahead. The pushes ahead and back cancel each other, and only the push to the left remains."
+      }
+    },
+    {
+      "title": {
+        "tr": "Üç istek, dört tekerlek",
+        "en": "Three wishes, four wheels"
+      },
+      "text": {
+        "tr": "Düğmeler karta üç sayı gönderir: ahead, left ve turn. Her biri 1, 0 ya da -1 olur. drive() bunlardan her tekerleğin gücünü toplama ve çıkarma ile bulur; ön sol için ahead − left − turn. ← düğmesi 0, 1, 0 gönderir: ön sol −200, ön sağ 200, arka sol 200, arka sağ −200 alır. Yüklemeden önce parolayı kendi parolanla değiştir.",
+        "en": "The buttons send three numbers to the board: ahead, left and turn. Each is 1, 0 or -1. drive() finds the power of every wheel by adding and subtracting them; for the front left wheel it is ahead − left − turn. The button ← sends 0, 1, 0: front left gets −200, front right 200, back left 200 and back right −200. Before you upload, replace the password with your own."
+      }
+    },
+    {
+      "title": {
+        "tr": "Her yöne sür",
+        "en": "Drive in every direction"
+      },
+      "text": {
+        "tr": "Elektrik ver, yandaki telefonda \"Coff-Mecanum\" ağına bağlan, 192.168.4.1 sayfasını aç ve oklara bas. Robot yana giderken burnu hep aynı yöne bakar. Telefon ağdan çıkınca durur. Gerçek robotta bir tekerlek ters dönüyorsa o motorun iki kablosunu yer değiştir. Yana gitmek için düz ve sert bir zemin seç, makaralar halıda zor döner.",
+        "en": "Turn the power on, connect the phone at the side to the network \"Coff-Mecanum\", open 192.168.4.1 and press the arrows. While the robot moves sideways, its nose always points the same way. It stops when the phone leaves the network. If a wheel of a real robot turns the wrong way, swap the two wires of that motor. Choose a smooth, hard floor for going sideways, the rollers turn badly on a carpet."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Mecanum\";\nconst char* WIFI_PASSWORD = \"kendi-parolan\";  // en az 8 karakter, kendininkini yaz\nconst int SPEED = 200;\nconst int PINS[] = {23, 22, 21, 19, 18, 4, 13, 27, 26, 25, 33, 32};\n\nWebServer server(80);\n\n// Dokuz düğme yön için, iki düğme dönmek için. go() üç sayıyı karta gönderir.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 76px; height: 76px; margin: 3px; font-size: 32px }\n</style>\n<script>\n  const go = (ahead, left, turn) => fetch('/go?ahead=' + ahead + '&left=' + left + '&turn=' + turn);\n</script>\n<button onclick=\"go(1, 1, 0)\">↖</button>\n<button onclick=\"go(1, 0, 0)\">↑</button>\n<button onclick=\"go(1, -1, 0)\">↗</button><br>\n<button onclick=\"go(0, 1, 0)\">←</button>\n<button onclick=\"go(0, 0, 0)\">■</button>\n<button onclick=\"go(0, -1, 0)\">→</button><br>\n<button onclick=\"go(-1, 1, 0)\">↙</button>\n<button onclick=\"go(-1, 0, 0)\">↓</button>\n<button onclick=\"go(-1, -1, 0)\">↘</button><br>\n<button onclick=\"go(0, 0, 1)\">↺</button>\n<button onclick=\"go(0, 0, -1)\">↻</button>\n)html\";\n\n// Tek tekerlek. Güç eksiyse geri döner.\nvoid wheel(int speedPin, int aheadPin, int backPin, int power) {\n  power = constrain(power, -255, 255);\n  digitalWrite(aheadPin, power > 0);\n  digitalWrite(backPin, power < 0);\n  analogWrite(speedPin, abs(power));\n}\n\n// Üç isteği dört tekerleğe böler.\nvoid drive(int ahead, int left, int turn) {\n  wheel(23, 22, 21, ahead - left - turn);  // ön sol\n  wheel(4, 19, 18, ahead + left + turn);   // ön sağ\n  wheel(32, 25, 33, ahead + left - turn);  // arka sol\n  wheel(13, 27, 26, ahead - left + turn);  // arka sağ\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\n\nvoid go() {\n  int ahead = server.arg(\"ahead\").toInt();  // 1, 0 ya da -1\n  int left = server.arg(\"left\").toInt();\n  int turn = server.arg(\"turn\").toInt();\n  drive(SPEED * ahead, SPEED * left, SPEED * turn);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // kendi ağını kur\n  server.on(\"/\", showPage);\n  server.on(\"/go\", go);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // telefondan istek geldi mi?\n  if (WiFi.softAPgetStationNum() == 0) drive(0, 0, 0);  // telefon koptuysa dur\n}\n",
+    "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Mecanum\";\nconst char* WIFI_PASSWORD = \"your-password\";  // 8 characters or more, write your own\nconst int SPEED = 200;\nconst int PINS[] = {23, 22, 21, 19, 18, 4, 13, 27, 26, 25, 33, 32};\n\nWebServer server(80);\n\n// Nine buttons for the way, two for turning. go() sends three numbers to the board.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 76px; height: 76px; margin: 3px; font-size: 32px }\n</style>\n<script>\n  const go = (ahead, left, turn) => fetch('/go?ahead=' + ahead + '&left=' + left + '&turn=' + turn);\n</script>\n<button onclick=\"go(1, 1, 0)\">↖</button>\n<button onclick=\"go(1, 0, 0)\">↑</button>\n<button onclick=\"go(1, -1, 0)\">↗</button><br>\n<button onclick=\"go(0, 1, 0)\">←</button>\n<button onclick=\"go(0, 0, 0)\">■</button>\n<button onclick=\"go(0, -1, 0)\">→</button><br>\n<button onclick=\"go(-1, 1, 0)\">↙</button>\n<button onclick=\"go(-1, 0, 0)\">↓</button>\n<button onclick=\"go(-1, -1, 0)\">↘</button><br>\n<button onclick=\"go(0, 0, 1)\">↺</button>\n<button onclick=\"go(0, 0, -1)\">↻</button>\n)html\";\n\n// A single wheel. With a power below zero it turns back.\nvoid wheel(int speedPin, int aheadPin, int backPin, int power) {\n  power = constrain(power, -255, 255);\n  digitalWrite(aheadPin, power > 0);\n  digitalWrite(backPin, power < 0);\n  analogWrite(speedPin, abs(power));\n}\n\n// Shares three wishes among four wheels.\nvoid drive(int ahead, int left, int turn) {\n  wheel(23, 22, 21, ahead - left - turn);  // front left\n  wheel(4, 19, 18, ahead + left + turn);   // front right\n  wheel(32, 25, 33, ahead + left - turn);  // back left\n  wheel(13, 27, 26, ahead - left + turn);  // back right\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\n\nvoid go() {\n  int ahead = server.arg(\"ahead\").toInt();  // 1, 0 or -1\n  int left = server.arg(\"left\").toInt();\n  int turn = server.arg(\"turn\").toInt();\n  drive(SPEED * ahead, SPEED * left, SPEED * turn);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // make its own network\n  server.on(\"/\", showPage);\n  server.on(\"/go\", go);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // has the phone asked for something?\n  if (WiFi.softAPgetStationNum() == 0) drive(0, 0, 0);  // stop when the phone is gone\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "↖ düğmesine basınca hangi tekerlekler döner?",
+        "en": "Which wheels turn when you press ↖?"
+      },
+      "answer": {
+        "tr": "ahead 1, left 1, turn 0 gelir. Ön sol 200 − 200 = 0 ve arka sağ 200 − 200 = 0 alır, ikisi de durur. Ön sağ ve arka sol 200 + 200 = 400 ister, wheel() bunu 255'te tutar. Robotu bu iki tekerlek çapraz iter.",
+        "en": "ahead is 1, left is 1 and turn is 0. Front left gets 200 − 200 = 0 and back right 200 − 200 = 0, so both stand still. Front right and back left ask for 200 + 200 = 400, and wheel() keeps this at 255. These two wheels push the robot at an angle."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Bu robota sıradan tekerlek taksan ← düğmesi ne yapar?",
+        "en": "What would the button ← do if this robot had ordinary wheels?"
+      },
+      "answer": {
+        "tr": "Robot yana gitmez. Soldaki iki tekerlek birbirine karşı çalışır, sağdaki ikisi de öyle: biri ileri, öteki geri iter. Motorlar zorlanır, robot yerinde kalır. Yana itişi yatık makaralar sağlar.",
+        "en": "The robot would not move sideways. The two wheels on the left work against each other and so do the two on the right: one pushes ahead, the other back. The motors strain and the robot stays where it is. The push to the side comes from the rollers."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Sayfaya go(0, 1, -1) gönderen bir düğme ekle. Robot ne yapar?",
+        "en": "Add a button to the page that sends go(0, 1, -1). What does the robot do?"
+      },
+      "answer": {
+        "tr": "Hem sola gider hem sağa döner. Burnu hep aynı noktaya bakarak bir daire çizer. Yalnız arka tekerlekler döner: ön sol 0 − 200 + 200 = 0, ön sağ 0 + 200 − 200 = 0.",
+        "en": "It moves to the left and turns right at the same time. It drives in a circle with its nose always pointing to the same spot. Only the back wheels turn: front left gets 0 − 200 + 200 = 0 and front right 0 + 200 − 200 = 0."
+      }
+    }
+  ]
+}

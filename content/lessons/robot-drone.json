@@ -1,0 +1,810 @@
+{
+  "id": "robot-drone",
+  "order": 83,
+  "minutes": 60,
+  "title": {
+    "tr": "Havada duran dron",
+    "en": "A drone that hovers"
+  },
+  "summary": {
+    "tr": "Dört küçük pervane bir dronu kaldırır. Saniyede yüzlerce düzeltmeyle düz durur, 60 cm yukarıda asılı kalır ve kendi kendine iner.",
+    "en": "Four small propellers lift a drone. Hundreds of corrections a second keep it level; it hangs in the air at 60 cm and lands by itself."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "dfrobot/beetle-esp32-c3",
+        "at": [
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "fl",
+        "item": "generic/coreless-motor-8520",
+        "at": [
+          -150,
+          -95
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "fr",
+        "item": "generic/coreless-motor-8520",
+        "at": [
+          95,
+          -95
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bl",
+        "item": "generic/coreless-motor-8520",
+        "at": [
+          -150,
+          55
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "br",
+        "item": "generic/coreless-motor-8520",
+        "at": [
+          95,
+          55
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sfl",
+        "item": "adafruit/mosfet-driver",
+        "at": [
+          -75,
+          -28
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sfr",
+        "item": "adafruit/mosfet-driver",
+        "at": [
+          66,
+          -34
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sbl",
+        "item": "adafruit/mosfet-driver",
+        "at": [
+          -75,
+          32
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sbr",
+        "item": "adafruit/mosfet-driver",
+        "at": [
+          66,
+          38
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "mpu",
+        "item": "generic/gy-521",
+        "at": [
+          36,
+          -26
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "dist",
+        "item": "pololu/vl53l0x-carrier",
+        "at": [
+          36,
+          6
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "cell",
+        "item": "generic/battery-holder-18650",
+        "at": [
+          -31,
+          78
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "GPIO0"
+        ],
+        "to": [
+          "sfl",
+          "In"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GPIO4"
+        ],
+        "to": [
+          "sbl",
+          "In"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "esp",
+          "GPIO1"
+        ],
+        "to": [
+          "sfr",
+          "In"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "esp",
+          "GPIO6"
+        ],
+        "to": [
+          "sbr",
+          "In"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "cell",
+          "+"
+        ],
+        "to": [
+          "sbl",
+          "V+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "sbl",
+          "V+"
+        ],
+        "to": [
+          "sfl",
+          "V+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "cell",
+          "+"
+        ],
+        "to": [
+          "sbr",
+          "V+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "sbr",
+          "V+"
+        ],
+        "to": [
+          "sfr",
+          "V+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "cell",
+          "-"
+        ],
+        "to": [
+          "sbl",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "sbl",
+          "GND"
+        ],
+        "to": [
+          "sfl",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "cell",
+          "-"
+        ],
+        "to": [
+          "sbr",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "sbr",
+          "GND"
+        ],
+        "to": [
+          "sfr",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "cell",
+          "+"
+        ],
+        "to": [
+          "esp",
+          "BAT"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "cell",
+          "-"
+        ],
+        "to": [
+          "esp",
+          "GND_2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "fl",
+          "+"
+        ],
+        "to": [
+          "sfl",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "fl",
+          "-"
+        ],
+        "to": [
+          "sfl",
+          "OUT-"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "fr",
+          "-"
+        ],
+        "to": [
+          "sfr",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "fr",
+          "+"
+        ],
+        "to": [
+          "sfr",
+          "OUT-"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bl",
+          "-"
+        ],
+        "to": [
+          "sbl",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bl",
+          "+"
+        ],
+        "to": [
+          "sbl",
+          "OUT-"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "br",
+          "+"
+        ],
+        "to": [
+          "sbr",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "br",
+          "-"
+        ],
+        "to": [
+          "sbr",
+          "OUT-"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "mpu",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "3V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "mpu",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND_1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "mpu",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "GPIO8"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "mpu",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "GPIO9"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "dist",
+          "VIN"
+        ],
+        "to": [
+          "mpu",
+          "VCC"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "dist",
+          "GND"
+        ],
+        "to": [
+          "mpu",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "dist",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "GPIO8"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "dist",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "GPIO9"
+        ],
+        "color": "yellow"
+      }
+    ],
+    "drive": {
+      "place": "sky"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Pili ve kartı yerleştir",
+        "en": "Place the cell and the board"
+      },
+      "text": {
+        "tr": "Bu robotun gövdesi yok, dört kolu var. Ortaya küçük Beetle ESP32-C3 kartını koy. Tek hücreli 3,7 V lityum pilin artısı kartın BAT ucuna, eksisi yanındaki GND ucuna gider; kart pilden 3,3 V yapar. Pili en son tak: artı ile eksi birbirine değerse pil çok ısınır, yanabilir.",
+        "en": "This robot has no body, it has four arms. Put the small Beetle ESP32-C3 in the middle. Plus of the single 3.7 V lithium cell goes to BAT of the board, minus to GND beside it; the board makes 3.3 V from it. Connect the cell last: if plus and minus touch the cell gets very hot and can catch fire."
+      },
+      "pins": [
+        [
+          "cell",
+          "+"
+        ],
+        [
+          "cell",
+          "-"
+        ],
+        [
+          "esp",
+          "BAT"
+        ],
+        [
+          "esp",
+          "GND_2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dört motor, dört anahtar",
+        "en": "Four motors, four switches"
+      },
+      "text": {
+        "tr": "8520 motoru pervaneyle dönerken 1,75 A çekebilir. Kartın bir pini bunun yüzde birini bile zor verir, bu yüzden her motorun önünde bir MOSFET kartı var. V+ ve GND uçları pile gider, motor OUT+ ile OUT- arasına bağlanır. Bu kablolar kalın ve kısa olsun, sıkıca lehimle: dört motorun akımı buradan geçer.",
+        "en": "An 8520 motor with its propeller can draw 1.75 A. A pin of the board can hardly give a hundredth of that, so there is a MOSFET board in front of each motor. V+ and GND go to the cell, the motor goes between OUT+ and OUT-. Keep these wires thick and short and solder them well: the current of four motors flows here."
+      },
+      "pins": [
+        [
+          "sfl",
+          "V+"
+        ],
+        [
+          "sfl",
+          "GND"
+        ],
+        [
+          "sfr",
+          "V+"
+        ],
+        [
+          "sfr",
+          "GND"
+        ],
+        [
+          "sbl",
+          "V+"
+        ],
+        [
+          "sbl",
+          "GND"
+        ],
+        [
+          "sbr",
+          "V+"
+        ],
+        [
+          "sbr",
+          "GND"
+        ],
+        [
+          "cell",
+          "+"
+        ],
+        [
+          "cell",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki pervane sola, iki pervane sağa",
+        "en": "Two turn left, two turn right"
+      },
+      "text": {
+        "tr": "Dönen her pervane dronu ters yöne çevirmek ister. Bu yüzden ön sol ile arka sağ sola, ön sağ ile arka sol sağa döner ve birbirini dengeler. Sağa dönen iki motorun kabloları ters bağlıdır: artı ucu OUT-, eksi ucu OUT+. Pervaneler de iki çeşittir; hepsi havayı aşağı üflemeli.",
+        "en": "Each propeller that turns wants to turn the drone the other way. That is why front left and back right turn to the left, front right and back left to the right, and they cancel each other. The two motors that turn right are connected the other way round: plus to OUT-, minus to OUT+. There are two kinds of propellers as well; all of them have to blow the air down."
+      },
+      "pins": [
+        [
+          "fl",
+          "+"
+        ],
+        [
+          "fl",
+          "-"
+        ],
+        [
+          "sfl",
+          "OUT+"
+        ],
+        [
+          "sfl",
+          "OUT-"
+        ],
+        [
+          "fr",
+          "+"
+        ],
+        [
+          "fr",
+          "-"
+        ],
+        [
+          "sfr",
+          "OUT+"
+        ],
+        [
+          "sfr",
+          "OUT-"
+        ],
+        [
+          "bl",
+          "+"
+        ],
+        [
+          "bl",
+          "-"
+        ],
+        [
+          "sbl",
+          "OUT+"
+        ],
+        [
+          "sbl",
+          "OUT-"
+        ],
+        [
+          "br",
+          "+"
+        ],
+        [
+          "br",
+          "-"
+        ],
+        [
+          "sbr",
+          "OUT+"
+        ],
+        [
+          "sbr",
+          "OUT-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dört sinyal kablosu",
+        "en": "Four signal wires"
+      },
+      "text": {
+        "tr": "Kartın sol kenarından her sürücünün In ucuna bir kablo gider: ön sol 0, ön sağ 1, arka sol 4, arka sağ 6. Program bu pinlere PWM ile 0 ile 230 arasında bir güç yazar. 21 numaralı pini motorda kullanma: kart açılırken oradan yazı gönderir ve pervane kendiliğinden döner.",
+        "en": "One wire goes from the left edge of the board to In of each driver: front left 0, front right 1, back left 4, back right 6. The program writes a power from 0 to 230 to these pins with PWM. Do not use pin 21 for a motor: the board sends text there while it starts and a propeller would turn by itself."
+      },
+      "pins": [
+        [
+          "esp",
+          "GPIO0"
+        ],
+        [
+          "esp",
+          "GPIO1"
+        ],
+        [
+          "esp",
+          "GPIO4"
+        ],
+        [
+          "esp",
+          "GPIO6"
+        ],
+        [
+          "sfl",
+          "In"
+        ],
+        [
+          "sfr",
+          "In"
+        ],
+        [
+          "sbl",
+          "In"
+        ],
+        [
+          "sbr",
+          "In"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Eğimi ve yüksekliği duyan sensörler",
+        "en": "Sensors for leaning and height"
+      },
+      "text": {
+        "tr": "MPU6050 dronun tam ortasında durur, X oku öne bakar. VL53L0X altta, camı yere bakar ve ışığın gidip gelme süresinden yüksekliği bulur. İkisi aynı iki kabloyu paylaşır: SDA 8'e, SCL 9'a. Beslemeleri 3V3, eksileri GND ucudur.",
+        "en": "The MPU6050 sits right in the middle of the drone with its X arrow to the front. The VL53L0X hangs below with its glass towards the floor and finds the height from the time that light needs. Both share the same two wires: SDA to 8, SCL to 9. They get 3V3, and their minus is GND."
+      },
+      "pins": [
+        [
+          "mpu",
+          "VCC"
+        ],
+        [
+          "mpu",
+          "GND"
+        ],
+        [
+          "mpu",
+          "SDA"
+        ],
+        [
+          "mpu",
+          "SCL"
+        ],
+        [
+          "dist",
+          "VIN"
+        ],
+        [
+          "dist",
+          "GND"
+        ],
+        [
+          "dist",
+          "SDA"
+        ],
+        [
+          "dist",
+          "SCL"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND_1"
+        ],
+        [
+          "esp",
+          "GPIO8"
+        ],
+        [
+          "esp",
+          "GPIO9"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dron neden düşmez?",
+        "en": "Why does it not fall over?"
+      },
+      "text": {
+        "tr": "Düşer, eğer kimse düzeltmezse. Öne eğildiğinde program öndeki iki pervaneye biraz güç ekler, arkadakilerden o kadar alır. KP ne kadar eğik olduğuna, KD ne kadar hızlı eğildiğine bakar. Yükseklik de böyle ayarlanır: hedeften aşağıdaysa dört pervane birden hızlanır.",
+        "en": "It does if nobody corrects it. When it leans ahead the program gives the two propellers in front a little more power and takes the same from the two behind. KP looks at how far it leans, KD at how quickly. The height works in the same way: below its goal all four propellers speed up."
+      }
+    },
+    {
+      "title": {
+        "tr": "Kalkış",
+        "en": "Take-off"
+      },
+      "text": {
+        "tr": "Elektrik ver ve üç saniye bekle. Dron yavaşça 60 cm'ye çıkar, 10 saniye asılı kalır ve iner. Çok eğilirse motorlar hemen durur. Gerçek dronda programı önce pervanesiz dene. İlk uçuşta dronu kısa bir iple yere bağla, gözlük tak, yanında bir yetişkin olsun; ayar sayıları gerçekte başka çıkar.",
+        "en": "Switch the power on and wait three seconds. The drone slowly rises to 60 cm, hangs there for 10 seconds and lands. If it leans too far the motors stop at once. With a real drone try the program without propellers first. For the first flight tie the drone to the floor with a short string, wear glasses and have an adult with you; the settings will be different in reality."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_VL53L0X.h>\n\nconst int MPU = 0x68;\nconst int FRONT_LEFT = 0, FRONT_RIGHT = 1, BACK_LEFT = 4, BACK_RIGHT = 6;\nconst int MOTORS[] = {FRONT_LEFT, FRONT_RIGHT, BACK_LEFT, BACK_RIGHT};\n\nconst float HEIGHT = 600;     // uçacağı yükseklik, mm\nconst float HOVER_TIME = 10;  // havada kalacağı süre, saniye\nconst float LIMIT = 45;       // bundan çok eğilirse motorlar durur, derece\n\n// Dengenin ayarları: ne kadar eğik, ne kadar hızlı eğiliyor\nconst float KP = 0.4, KD = 0.1, KTURN = 0.3;\n// Yüksekliğin ayarları\nconst float UP_P = 0.10, UP_D = 0.05, UP_I = 0.05;\n\nAdafruit_VL53L0X eye;\nfloat pitch = 0, roll = 0;          // öne ve sağa eğim, derece\nfloat pitchRate, rollRate, turnRate; // derece/saniye\nfloat height = 0, climb = 0;         // mm, mm/s\nfloat base = 150;                    // havada tutan güç, kendini bulur\nfloat goal = 0;\nunsigned long last, seen;\n\nvoid stopMotors() {\n  for (int pin : MOTORS) analogWrite(pin, 0);\n}\n\nvoid spin(int pin, float power) { analogWrite(pin, constrain((int)power, 0, 230)); }\n\nvoid readLean(float seconds) {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x3B);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 14);\n  int16_t raw[7];\n  for (int i = 0; i < 7; i++) {\n    int high = Wire.read();\n    raw[i] = high << 8 | Wire.read();\n  }\n  rollRate = raw[4] / 131.0;\n  pitchRate = raw[5] / 131.0;\n  turnRate = raw[6] / 131.0;\n  // Jiroskop hızlıdır, ivmeölçer yavaş yavaş düzeltir\n  pitch = 0.99 * (pitch + pitchRate * seconds) + 0.01 * atan2(-raw[0], raw[2]) * 57.3;\n  roll = 0.99 * (roll + rollRate * seconds) + 0.01 * atan2(raw[1], raw[2]) * 57.3;\n}\n\n// Yeni bir ölçüm varsa alır, yoksa beklemez: denge işi durmamalı\nvoid readHeight() {\n  if (!eye.isRangeComplete()) return;\n  float now = eye.readRangeResult();\n  float seconds = (millis() - seen) / 1000.0;\n  seen = millis();\n  if (now > 2000) return;\n  climb = 0.6 * climb + 0.4 * (now - height) / seconds;\n  height = now;\n}\n\n// Dört pervaneye güç: denge, dönüş ve yükseklik\nvoid fly(float seconds, float toPitch, float toRoll) {\n  float error = goal - height;\n  base = constrain(base + UP_I * error * seconds, 100, 200);\n  float gas = base + constrain(UP_P * error, -40, 40) - UP_D * climb;\n  float nod = KP * (pitch - toPitch) + KD * pitchRate;  // öne eğikse öne güç\n  float lean = KP * (roll - toRoll) + KD * rollRate;    // sağa eğikse sağa güç\n  float turn = KTURN * turnRate;                        // sola dönüyorsa sola dönenlere güç\n  spin(FRONT_LEFT, gas + nod - lean + turn);\n  spin(FRONT_RIGHT, gas + nod + lean - turn);\n  spin(BACK_LEFT, gas - nod - lean - turn);\n  spin(BACK_RIGHT, gas - nod + lean + turn);\n}\n\nvoid startSensors() {\n  Wire.begin(8, 9);\n  Wire.beginTransmission(MPU);  // hareket sensörünü uyandır\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  while (!eye.begin()) {\n    Serial.println(\"Mesafe sensörü yok\");\n    delay(1000);\n  }\n  eye.configSensor(Adafruit_VL53L0X::VL53L0X_SENSE_HIGH_SPEED);\n  eye.startRangeContinuous(20);\n  Wire.setClock(400000);\n}\n\nvoid setup() {\n  for (int pin : MOTORS) pinMode(pin, OUTPUT);\n  stopMotors();\n  Serial.begin(115200);\n  startSensors();\n  Serial.println(\"3 saniye sonra kalkıyor, uzak dur\");\n  delay(3000);\n  last = micros();\n  seen = millis();\n}\n\nvoid loop() {\n  static unsigned long start = millis();\n  static bool done = false;\n  if (done) return;\n  float seconds = (micros() - last) / 1e6;\n  last = micros();\n  readLean(seconds);\n  readHeight();\n\n  bool tipped = abs(pitch) > LIMIT || abs(roll) > LIMIT;\n  bool goesDown = millis() - start > HOVER_TIME * 1000;\n  if (tipped || (goesDown && height < 40)) {\n    stopMotors();\n    Serial.println(tipped ? \"Çok eğildi, motorları durdurdum\" : \"İndi\");\n    done = true;\n    return;\n  }\n  // Hedef yavaş yavaş yükselir, süre dolunca yavaş yavaş iner\n  if (goesDown) goal -= 250 * seconds;\n  else goal = min(HEIGHT, goal + 400 * seconds);\n  fly(seconds, 0, 0);\n  delay(3);\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_VL53L0X.h>\n\nconst int MPU = 0x68;\nconst int FRONT_LEFT = 0, FRONT_RIGHT = 1, BACK_LEFT = 4, BACK_RIGHT = 6;\nconst int MOTORS[] = {FRONT_LEFT, FRONT_RIGHT, BACK_LEFT, BACK_RIGHT};\n\nconst float HEIGHT = 600;     // how high it flies, mm\nconst float HOVER_TIME = 10;  // seconds in the air\nconst float LIMIT = 45;       // motors stop beyond this angle, degrees\n\n// Settings for the balance: how far it leans, how fast it leans\nconst float KP = 0.4, KD = 0.1, KTURN = 0.3;\n// Settings for the height\nconst float UP_P = 0.10, UP_D = 0.05, UP_I = 0.05;\n\nAdafruit_VL53L0X eye;\nfloat pitch = 0, roll = 0;          // leaning ahead and to the right, degrees\nfloat pitchRate, rollRate, turnRate; // degrees a second\nfloat height = 0, climb = 0;         // mm, mm/s\nfloat base = 150;                    // power that carries it, finds itself\nfloat goal = 0;\nunsigned long last, seen;\n\nvoid stopMotors() {\n  for (int pin : MOTORS) analogWrite(pin, 0);\n}\n\nvoid spin(int pin, float power) { analogWrite(pin, constrain((int)power, 0, 230)); }\n\nvoid readLean(float seconds) {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x3B);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 14);\n  int16_t raw[7];\n  for (int i = 0; i < 7; i++) {\n    int high = Wire.read();\n    raw[i] = high << 8 | Wire.read();\n  }\n  rollRate = raw[4] / 131.0;\n  pitchRate = raw[5] / 131.0;\n  turnRate = raw[6] / 131.0;\n  // The gyroscope is quick, the accelerometer slowly corrects it\n  pitch = 0.99 * (pitch + pitchRate * seconds) + 0.01 * atan2(-raw[0], raw[2]) * 57.3;\n  roll = 0.99 * (roll + rollRate * seconds) + 0.01 * atan2(raw[1], raw[2]) * 57.3;\n}\n\n// Takes a new measurement if there is one and never waits: the balance must go on\nvoid readHeight() {\n  if (!eye.isRangeComplete()) return;\n  float now = eye.readRangeResult();\n  float seconds = (millis() - seen) / 1000.0;\n  seen = millis();\n  if (now > 2000) return;\n  climb = 0.6 * climb + 0.4 * (now - height) / seconds;\n  height = now;\n}\n\n// Power for the four propellers: balance, turning and height\nvoid fly(float seconds, float toPitch, float toRoll) {\n  float error = goal - height;\n  base = constrain(base + UP_I * error * seconds, 100, 200);\n  float gas = base + constrain(UP_P * error, -40, 40) - UP_D * climb;\n  float nod = KP * (pitch - toPitch) + KD * pitchRate;  // leans ahead: more power in front\n  float lean = KP * (roll - toRoll) + KD * rollRate;    // leans right: more power on the right\n  float turn = KTURN * turnRate;                        // turns left: more power to those that turn left\n  spin(FRONT_LEFT, gas + nod - lean + turn);\n  spin(FRONT_RIGHT, gas + nod + lean - turn);\n  spin(BACK_LEFT, gas - nod - lean - turn);\n  spin(BACK_RIGHT, gas - nod + lean + turn);\n}\n\nvoid startSensors() {\n  Wire.begin(8, 9);\n  Wire.beginTransmission(MPU);  // wake the motion sensor up\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  while (!eye.begin()) {\n    Serial.println(\"No distance sensor\");\n    delay(1000);\n  }\n  eye.configSensor(Adafruit_VL53L0X::VL53L0X_SENSE_HIGH_SPEED);\n  eye.startRangeContinuous(20);\n  Wire.setClock(400000);\n}\n\nvoid setup() {\n  for (int pin : MOTORS) pinMode(pin, OUTPUT);\n  stopMotors();\n  Serial.begin(115200);\n  startSensors();\n  Serial.println(\"Taking off in 3 seconds, stand clear\");\n  delay(3000);\n  last = micros();\n  seen = millis();\n}\n\nvoid loop() {\n  static unsigned long start = millis();\n  static bool done = false;\n  if (done) return;\n  float seconds = (micros() - last) / 1e6;\n  last = micros();\n  readLean(seconds);\n  readHeight();\n\n  bool tipped = abs(pitch) > LIMIT || abs(roll) > LIMIT;\n  bool goesDown = millis() - start > HOVER_TIME * 1000;\n  if (tipped || (goesDown && height < 40)) {\n    stopMotors();\n    Serial.println(tipped ? \"Leaned too far, motors stopped\" : \"Landed\");\n    done = true;\n    return;\n  }\n  // The goal rises slowly, and sinks slowly when the time is up\n  if (goesDown) goal -= 250 * seconds;\n  else goal = min(HEIGHT, goal + 400 * seconds);\n  fly(seconds, 0, 0);\n  delay(3);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "KD sayısını 0 yaparsan ne olur?",
+        "en": "What happens if you set KD to 0?"
+      },
+      "answer": {
+        "tr": "Dron eğimini düzeltir ama hep geç durur, bu yüzden öbür yana geçer. Her sallanış biraz daha büyür; burada birkaç saniye sonra devrilir. KD, eğim azalırken gücü önceden kısar.",
+        "en": "The drone corrects its lean but always stops too late, so it goes over to the other side. Each swing is a little bigger; here it falls over after a few seconds. KD takes the power back early while the lean gets smaller."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Ön iki motorun pinlerini karıştırırsan ne olur?",
+        "en": "What if you mix up the pins of the two motors in front?"
+      },
+      "answer": {
+        "tr": "Program sağa güç vermek isterken güç sola gider. Düzeltmeler eğimi büyütür, dron kalkar kalkmaz ters döner. İlk denemeyi bu yüzden pervanesiz yap: dronu elinle öne eğ, öndeki motorlar hızlanmalı.",
+        "en": "The program wants more power on the right, but it goes to the left. The corrections make the lean bigger, and the drone flips as soon as it takes off. That is why the first try is without propellers: lean the drone ahead by hand, and the motors in front must speed up."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Mesafe sensörünü neden beklemiyoruz?",
+        "en": "Why do we not wait for the distance sensor?"
+      },
+      "answer": {
+        "tr": "Bir ölçüm 20 milisaniye sürer. Program bu sürede dursaydı dengeyi saniyede 50 kere bile düzeltemezdi. isRangeComplete() yeni sonuç var mı diye sorar; yoksa denge işi sürer.",
+        "en": "One measurement takes 20 milliseconds. If the program stood still for that long it could not even correct the balance 50 times a second. isRangeComplete() asks whether there is a new result; if not, the balance goes on."
+      }
+    }
+  ]
+}

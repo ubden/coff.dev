@@ -1,0 +1,933 @@
+{
+  "id": "robot-candle",
+  "order": 58,
+  "minutes": 60,
+  "title": {
+    "tr": "Mumu söndüren robot",
+    "en": "A robot that puts out a candle"
+  },
+  "summary": {
+    "tr": "Robot odada mumu arar, alevi görünce ona yönelir, önünde durur ve vantilatörüyle üfleyip söndürür.",
+    "en": "The robot looks for a candle in a room, turns to the flame when it sees it, stops in front of it and blows it out with a fan."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.18,
+          95.18
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "flame1",
+        "item": "generic/flame-sensor-module",
+        "at": [
+          6,
+          176
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "flame2",
+        "item": "generic/flame-sensor-module",
+        "at": [
+          58,
+          176
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "gate",
+        "item": "generic/aod4184-module",
+        "at": [
+          73.5,
+          -1.5
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "fan",
+        "item": "generic/dc-motor-130",
+        "at": [
+          115,
+          -8
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "diode",
+        "item": "vishay/1n4007",
+        "at": [
+          101,
+          27
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "flame1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "flame1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "flame1",
+          "AO"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "flame2",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "flame2",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "flame2",
+          "AO"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "driver",
+          "12V"
+        ],
+        "to": [
+          "gate",
+          "VIN+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "gate",
+          "VIN-"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "gate",
+          "PWM"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "fan",
+          "M1"
+        ],
+        "to": [
+          "gate",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "fan",
+          "M2"
+        ],
+        "to": [
+          "gate",
+          "OUT-"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "diode",
+          "K"
+        ],
+        "to": [
+          "gate",
+          "OUT+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w34",
+        "from": [
+          "diode",
+          "A"
+        ],
+        "to": [
+          "gate",
+          "OUT-"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "fire",
+      "seats": {
+        "flame1": {
+          "at": [
+            106,
+            35
+          ],
+          "turned": 25
+        },
+        "flame2": {
+          "at": [
+            106,
+            -35
+          ],
+          "turned": -25
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Arabayı hazırla",
+        "en": "Get the car ready"
+      },
+      "text": {
+        "tr": "Sumo robotuyla ya da çim biçen robotla başla. Pilleri çıkar ve yere bakan iki gözü sök, gerisi kalsın. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir. Öndeki HC-SR04'ün Trig pini D12'de, Echo pini D11'dedir; VCC'si artı raydan, GND'si eksi raydan gelir.",
+        "en": "Start from the sumo robot or the robot that mows. Take the batteries out and remove the two eyes that look at the floor; the rest stays. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board. On the HC-SR04 in front, Trig is on D12 and Echo on D11; VCC comes from the plus rail and GND from the minus rail."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki alev sensörü",
+        "en": "Two flame sensors"
+      },
+      "text": {
+        "tr": "Alev sensörü alevden gelen, gözle görülmeyen kızılötesi ışığı ölçer. İkisinin de VCC'sini alttaki artı raya, GND'sini alttaki eksi raya bağla; raylar kartın 5V ve GND pinlerinden gelir. Sol sensörün AO pini yeşil kabloyla A0'a, sağdakinin AO pini mavi kabloyla A2'ye gider. DO pinleri boş kalır: bize alev var mı yok mu değil, ne kadar güçlü olduğu gerekiyor.",
+        "en": "A flame sensor measures the infrared light of a flame, which your eyes cannot see. Connect VCC of both to the lower plus rail and GND of both to the lower minus rail; the rails come from 5V and GND of the board. AO of the left sensor goes to A0 with a green wire, AO of the right one to A2 with a blue wire. The DO pins stay free: we do not want to know whether there is a flame, but how strong it is."
+      },
+      "pins": [
+        [
+          "flame1",
+          "VCC"
+        ],
+        [
+          "flame1",
+          "GND"
+        ],
+        [
+          "flame1",
+          "AO"
+        ],
+        [
+          "flame2",
+          "VCC"
+        ],
+        [
+          "flame2",
+          "GND"
+        ],
+        [
+          "flame2",
+          "AO"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A2"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Vantilatörü bağla",
+        "en": "Connect the fan"
+      },
+      "text": {
+        "tr": "Küçük motor 250 mA çeker, kartın bir pini ise yalnız 20 mA'i rahatça verir. Araya AOD4184'lü MOSFET modülünü koy. Sürücünün 12V vidasından kırmızı kablo VIN+'ya, GND vidasından siyah kablo VIN−'ye gider. Sarı kablo PWM'i D3'e bağlar. Motorun kırmızı kablosunu OUT+'ya, mavi kablosunu OUT−'ye tak. Diyodun iki bacağını da aynı vidalara sıkıştır: çizgili ucu OUT+'ya, öbür ucu OUT−'ye. Ters takarsan vantilatör açılınca pil kısa devre olur. Modülün GND deliği boş kalabilir, VIN− ile aynı hattır.",
+        "en": "The small motor draws 250 mA, but a pin of the board gives only 20 mA safely. Put the MOSFET module with the AOD4184 in between. A red wire goes from the 12V screw of the driver to VIN+, a black one from its GND screw to VIN−. The yellow wire takes PWM to D3. Put the red wire of the motor into OUT+ and the blue one into OUT−. Clamp the two legs of the diode into the same screws: the end with the stripe into OUT+, the other end into OUT−. The wrong way round it shorts the battery when the fan turns on. The GND hole of the module can stay free, it is the same line as VIN−."
+      },
+      "pins": [
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "gate",
+          "VIN+"
+        ],
+        [
+          "gate",
+          "VIN-"
+        ],
+        [
+          "gate",
+          "PWM"
+        ],
+        [
+          "uno",
+          "D3"
+        ],
+        [
+          "fan",
+          "M1"
+        ],
+        [
+          "fan",
+          "M2"
+        ],
+        [
+          "gate",
+          "OUT+"
+        ],
+        [
+          "gate",
+          "OUT-"
+        ],
+        [
+          "diode",
+          "K"
+        ],
+        [
+          "diode",
+          "A"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Robotun yüzü",
+        "en": "The face of the robot"
+      },
+      "text": {
+        "tr": "Alev sensörlerini tekerleklerin 10,6 cm önüne, ortadan 3,5 cm sola ve sağa koy. İkisini de 25 derece dışa çevir: soldaki sola, sağdaki sağa baksın. Motoru önün ortasına, mesafe sensörünün üstüne koy, mili öne baksın. Pervaneyi motor dururken mile tak. Hava geriye gidiyorsa motorun iki kablosunun yerini değiştir, diyoda dokunma.",
+        "en": "Put the flame sensors 10.6 cm ahead of the wheels, 3.5 cm to the left and to the right of the middle. Turn both 25 degrees outwards: the left one looks to the left, the right one to the right. Put the motor in the middle of the front, above the distance sensor, with its shaft pointing ahead. Push the propeller on while the motor stands still. If the air goes backwards, swap the two wires of the motor and leave the diode as it is."
+      },
+      "pins": [
+        [
+          "flame1",
+          "AO"
+        ],
+        [
+          "flame2",
+          "AO"
+        ],
+        [
+          "fan",
+          "M1"
+        ],
+        [
+          "fan",
+          "M2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Alevi iki gözle bul",
+        "en": "Find the flame with two eyes"
+      },
+      "text": {
+        "tr": "AO'nun gerilimi alev yaklaştıkça düşer. Program okuduğu sayıyı 1023'ten çıkarır; böylece 0 \"alev yok\" demektir, büyük sayı \"yakın\" demektir. Sağdaki sayı büyükse mum sağdadır. Solda 200, sağda 500 varsa fark 300'dür, üçe bölünce 100 eder: sol tekerlek 220, sağ tekerlek 20 ile döner ve robot sağa kıvrılır. İki sayı eşitse mum tam karşıdadır. Toplam 1150'yi geçince robot durur ve üfler.",
+        "en": "The voltage at AO falls when the flame comes nearer. The program takes the number it reads away from 1023, so 0 means \"no flame\" and a large number means \"near\". If the right number is larger the candle is on the right. With 200 on the left and 500 on the right the difference is 300, and a third of it is 100: the left wheel runs at 220, the right one at 20, and the robot curves to the right. If both are equal the candle is straight ahead. When the sum gets above 1150 the robot stops and blows."
+      },
+      "pins": [
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Mumu söndür",
+        "en": "Put the candle out"
+      },
+      "text": {
+        "tr": "Elektrik ver. Robot düz gider, duvara gelirse döner. Kutu mumu gizler, robot alevi ancak kutunun yanından geçince görür. Burada mumun 27 cm önünde durur ve onu söndürür. Gerçek mumu yalnız bir büyüğünle dene. Mumu taş ya da metal bir tabağa koy, alevi sensörlerle aynı yükseklikte olsun. Yakında kâğıt ve perde olmasın, bir kova su hazır dursun. Güneş ve eski tip ampuller de kızılötesi ışık verir, perdeyi kapat. Robot erken ya da geç duruyorsa CLOSE sayısını değiştir.",
+        "en": "Turn the power on. The robot goes straight and turns if it comes to a wall. The box hides the candle, so the robot sees the flame only once it has passed the box. Here it stops 27 cm in front of the candle and puts it out. Try a real candle only together with an adult. Put it on a stone or a metal plate, with the flame as high as the sensors. Keep paper and curtains away and have a bucket of water ready. The sun and old style bulbs give infrared light too, so close the curtains. If the robot stops too early or too late, change the number CLOSE."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int FLAME_LEFT = A0, FLAME_RIGHT = A2;\nconst int TRIG = 12, ECHO = 11;\nconst int FAN = 3;\nconst int BLOW = 150;    // vantilatörün gücü, 0 ile 255 arası\nconst int SPEED = 150;\nconst int NEAR = 15;     // duvara bu kadar kalınca dön, cm\nconst int SEEN = 80;     // bundan çoksa bir alev var\nconst int CLOSE = 1150;  // bundan çoksa mum tam önünde\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint flame(int pin) {  // 0: alev yok, büyüdükçe daha yakın\n  return 1023 - analogRead(pin);\n}\n\nbool wall() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);  // önceki sesin yankısı sönsün\n  return time > 0 && time / 58 < NEAR;\n}\n\n// Alev kaybolana kadar üfler, sonra durur.\nvoid blowOut() {\n  drive(0, 0);\n  Serial.println(\"Mumu buldum\");\n  analogWrite(FAN, BLOW);\n  while (flame(FLAME_LEFT) + flame(FLAME_RIGHT) > SEEN) {}\n  delay(1000);  // yeniden yanmasın\n  analogWrite(FAN, 0);\n  Serial.println(\"Söndü\");\n  while (true) {}  // iş bitti\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(FAN, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int left = flame(FLAME_LEFT);\n  int right = flame(FLAME_RIGHT);\n\n  if (left + right > CLOSE) blowOut();\n\n  if (wall()) {\n    drive(-SPEED, SPEED);\n    delay(random(200, 600));\n    while (wall()) {}\n  } else if (left + right > SEEN) {\n    int turn = constrain((right - left) / 3, -100, 100);  // sıfırdan büyükse sağa\n    drive(120 + turn, 120 - turn);\n  } else {\n    drive(SPEED, SPEED);  // alev görünmüyor, aramayı sürdür\n  }\n}\n",
+    "en": "const int FLAME_LEFT = A0, FLAME_RIGHT = A2;\nconst int TRIG = 12, ECHO = 11;\nconst int FAN = 3;\nconst int BLOW = 150;    // power of the fan, 0 to 255\nconst int SPEED = 150;\nconst int NEAR = 15;     // turn this near to a wall, cm\nconst int SEEN = 80;     // more than this is a flame\nconst int CLOSE = 1150;  // more than this: the candle is right ahead\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint flame(int pin) {  // 0: no flame, the larger the nearer\n  return 1023 - analogRead(pin);\n}\n\nbool wall() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);  // let the last echo fade\n  return time > 0 && time / 58 < NEAR;\n}\n\n// Blows until the flame is gone, then stops.\nvoid blowOut() {\n  drive(0, 0);\n  Serial.println(\"Found the candle\");\n  analogWrite(FAN, BLOW);\n  while (flame(FLAME_LEFT) + flame(FLAME_RIGHT) > SEEN) {}\n  delay(1000);  // so that it does not light up again\n  analogWrite(FAN, 0);\n  Serial.println(\"It is out\");\n  while (true) {}  // the job is done\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(FAN, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int left = flame(FLAME_LEFT);\n  int right = flame(FLAME_RIGHT);\n\n  if (left + right > CLOSE) blowOut();\n\n  if (wall()) {\n    drive(-SPEED, SPEED);\n    delay(random(200, 600));\n    while (wall()) {}\n  } else if (left + right > SEEN) {\n    int turn = constrain((right - left) / 3, -100, 100);  // above zero: to the right\n    drive(120 + turn, 120 - turn);\n  } else {\n    drive(SPEED, SPEED);  // no flame in sight, go on searching\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Neden IRF520'li MOSFET modülü değil?",
+        "en": "Why not the MOSFET module with the IRF520?"
+      },
+      "answer": {
+        "tr": "IRF520 tam açılmak için 10 V ister, kartın pini 5 V verir. 5 V ile yarım açılır ve ancak yaklaşık 2 A geçirir. AOD4184 ise 3,3 V'ta bile açılır, 5 V ona rahat rahat yeter. Bu küçük motor 250 mA çeker, ama benzer motorlar mili tutulunca 2 A'i geçer.",
+        "en": "The IRF520 needs 10 V to open fully, and the pin of the board gives 5 V. With 5 V it opens halfway and passes only about 2 A. The AOD4184 opens at 3.3 V already, so 5 V is plenty. This small motor draws 250 mA, but similar motors need more than 2 A when their shaft is held."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Motor 3 V için yapılmış, piller ise 6 V verir. BLOW neden 150?",
+        "en": "The motor is made for 3 V, but the cells give 6 V. Why is BLOW 150?"
+      },
+      "answer": {
+        "tr": "Pin zamanın 150 / 255 = %59'unda açıktır. Motor ortalama 6 x 0,59 = 3,5 V görür. 255 yazarsan 6 V alır; bu onun en üst sınırıdır, çabuk ısınır ve yıpranır.",
+        "en": "The pin is on for 150 / 255 = 59% of the time. On average the motor gets 6 x 0.59 = 3.5 V. With 255 it gets 6 V, which is the most it stands; it warms up quickly and wears out."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robot neden önce durup sonra üflüyor?",
+        "en": "Why does the robot stop first and blow after that?"
+      },
+      "answer": {
+        "tr": "Giderken üfleseydi her an biraz daha yaklaşırdı ve sensörler aleve değip eriyebilirdi. Dururken de alevi ölçmeyi sürdürür: iki sayının toplamı 80'in altına düşünce mumun söndüğünü anlar, bir saniye daha üfler ve vantilatörü kapatır.",
+        "en": "If it blew while driving it would get nearer all the time, and the sensors could touch the flame and melt. While it stands still it goes on measuring: when the sum of both numbers falls below 80 it knows that the candle is out, blows for one more second and turns the fan off."
+      }
+    }
+  ]
+}

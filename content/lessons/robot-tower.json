@@ -1,0 +1,512 @@
+{
+  "id": "robot-tower",
+  "order": 74,
+  "minutes": 45,
+  "title": {
+    "tr": "Kule yapan kol",
+    "en": "An arm that builds a tower"
+  },
+  "summary": {
+    "tr": "Kol masadaki üç küpü sırayla alır ve yeşil karede üst üste koyar. Her küp bir öncekinden 3 cm yukarı gider, bunun için kolun kat kat açıları vardır.",
+    "en": "The arm takes three cubes from the table and stacks them on the green square. Each one goes 3 cm higher than the last, and for that the arm has a list of angles, level by level."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "base",
+        "item": "towerpro/sg90",
+        "at": [
+          -8,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "shoulder",
+        "item": "towerpro/sg90",
+        "at": [
+          26,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "elbow",
+        "item": "towerpro/sg90",
+        "at": [
+          60,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "claw",
+        "item": "towerpro/sg90",
+        "at": [
+          94,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          128,
+          84
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "base",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "base",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "base",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "shoulder",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "shoulder",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-11"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "shoulder",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "elbow",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "elbow",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "elbow",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "claw",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "claw",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "claw",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "table",
+      "build": "arm",
+      "things": {
+        "walls": [],
+        "stripes": [],
+        "lamps": [],
+        "cubes": [
+          {
+            "at": [
+              490,
+              280
+            ],
+            "size": 30,
+            "look": "red"
+          },
+          {
+            "at": [
+              469,
+              360
+            ],
+            "size": 30,
+            "turned": 30,
+            "look": "green"
+          },
+          {
+            "at": [
+              469,
+              200
+            ],
+            "size": 30,
+            "turned": -30,
+            "look": "blue"
+          }
+        ],
+        "goals": [
+          {
+            "at": [
+              330,
+              440
+            ],
+            "size": 60
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Renk sensörünü çıkar",
+        "en": "Take the colour sensor out"
+      },
+      "text": {
+        "tr": "\"Renk ayıran kol\" dersindeki TCS34725'i dört kablosuyla birlikte çıkar, bu derste renge bakmayacağız. Servolar yerinde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; turuncu sinyal kabloları D32, D33, D25 ve D26'da.",
+        "en": "Take out the TCS34725 of \"An arm that sorts by colour\" with its four wires; colours do not matter in this lesson. The servos stay where they are: base, shoulder, elbow and claw from left to right, with their orange signal wires on D32, D33, D25 and D26."
+      },
+      "pins": [
+        [
+          "base",
+          "Signal"
+        ],
+        [
+          "shoulder",
+          "Signal"
+        ],
+        [
+          "elbow",
+          "Signal"
+        ],
+        [
+          "claw",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güce bir bak",
+        "en": "Look at the power"
+      },
+      "text": {
+        "tr": "Dört servonun kırmızı kablosu alttaki artı rayda, siyah kablosu alttaki eksi rayda. Dört AA pilin artısı ve eksisi de aynı iki rayda. Kartın GND'si üstteki eksi raya gider, soldaki siyah kablo iki eksi rayı birleştirir. Bu kablo çıkarsa servolar kartın sinyalini doğru okuyamaz.",
+        "en": "The red wires of the four servos are on the lower plus rail, their black wires on the lower minus rail. Plus and minus of the four AA cells are on the same two rails. GND of the board goes to the upper minus rail, and the black wire on the left joins the two minus rails. Without that wire the servos cannot read the signal of the board correctly."
+      },
+      "pins": [
+        [
+          "base",
+          "VCC"
+        ],
+        [
+          "base",
+          "GND"
+        ],
+        [
+          "shoulder",
+          "VCC"
+        ],
+        [
+          "shoulder",
+          "GND"
+        ],
+        [
+          "elbow",
+          "VCC"
+        ],
+        [
+          "elbow",
+          "GND"
+        ],
+        [
+          "claw",
+          "VCC"
+        ],
+        [
+          "claw",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Her katın iki açısı",
+        "en": "Two angles for each level"
+      },
+      "text": {
+        "tr": "Üç küp de kule de kolun döndüğü noktadan 16 cm uzakta. Bu yüzden taban yalnız yönü seçer, yüksekliği omuz ile dirsek belirler. LEVELS listesinin her satırı bir kattır ve bir öncekinden 3 cm, yani bir küp boyu yukarıdadır. Kendi masanda bu açıları \"Düğmelerle yönetilen kol\" programıyla kat kat dene ve yaz.",
+        "en": "The three cubes and the tower are all 16 cm from the point around which the arm turns. So the base only chooses the direction, and the shoulder and the elbow set the height. Every line of the list LEVELS is one level, 3 cm above the last, which is the height of one cube. For your own table try these angles level by level with the program of \"An arm you steer with knobs\" and write them down."
+      }
+    },
+    {
+      "title": {
+        "tr": "Birlikte çık, birlikte var",
+        "en": "Leave together, arrive together"
+      },
+      "text": {
+        "tr": "Üst üste koyarken yol da önemlidir. go() önce en uzun yolu bulur: kaç derece varsa o kadar adım atılır. Her adımda dört eklem de kendi yolunun aynı parçasını gider, böylece hepsi aynı anda durur. Kısa yolu olan eklem yavaş, uzun yolu olan hızlı döner.",
+        "en": "When you stack things the way matters too. go() first looks for the longest way: it makes as many steps as that way has degrees. In every step all four joints go the same part of their own way, so they all stop at the same moment. A joint with a short way turns slowly, one with a long way fast."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yolculuk hep en üstten",
+        "en": "Always travel at the top"
+      },
+      "text": {
+        "tr": "Kol her küpü önce TOP katına kaldırır, orada döner, sonra kulenin üstüne düz iner. Bırakınca da önce yukarı çıkar. Döngüdeki n hem küpün hem katın numarasıdır: 0 numaralı küp masaya, 1 numaralı onun üstüne, 2 numaralı en üste gider.",
+        "en": "The arm lifts every cube to the level TOP first, turns there and then goes straight down onto the tower. After letting go it goes up first, too. In the loop n is the number of the cube and of the level: cube 0 goes on the table, cube 1 on top of it, cube 2 to the very top."
+      }
+    },
+    {
+      "title": {
+        "tr": "Kuleyi kur",
+        "en": "Build the tower"
+      },
+      "text": {
+        "tr": "Elektrik ver ve yandan bak. Kırmızı, yeşil ve mavi küp yaklaşık 19 saniyede üst üste dizilir, seri ekran her küpten sonra kat sayısını yazar. Gerçek kolda sg90'ın birkaç derecelik boşluğu vardır: küpler biraz kayık durabilir. Kule devrilirse önce kolun ayağını masaya sabitle, sonra delay(15)'i büyütüp kolu yavaşlat.",
+        "en": "Turn the power on and look from the side. In about 19 seconds the red, the green and the blue cube stand on top of each other, and the serial monitor gives the number of levels after each one. A real arm has a few degrees of play in every sg90, so the cubes may stand a little crooked. If the tower falls, first fix the foot of the arm to the table, then make delay(15) longer to slow the arm down."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // taban, omuz, dirsek, kıskaç\nconst int OPEN = 80, SHUT = 55;        // kıskaç\n\nconst int COUNT = 3;\nconst int CUBES[COUNT] = {90, 120, 60};  // küplerin durduğu yönler\nconst int TOWER = 180;                   // kulenin yönü\n\n// Kat 0 masadadır, her kat 3 cm yukarıda: omuz ve dirsek\nconst int LEVELS[COUNT + 1][2] = { {136, 19}, {113, 36}, {95, 56}, {85, 75} };\nconst int TOP = COUNT;  // kol bu kattan yolculuk eder\n\nServo joints[4];\nint now[4] = {90, 90, 90, OPEN};\n\n// Dört eklem birlikte yola çıkar ve aynı anda varır.\nvoid go(int base, int level, int claw) {\n  int target[4] = {base, LEVELS[level][0], LEVELS[level][1], claw};\n  int steps = 0;  // en uzun yol kaç derece?\n  for (int i = 0; i < 4; i++) steps = max(steps, abs(target[i] - now[i]));\n\n  for (int s = 1; s <= steps; s++) {\n    for (int i = 0; i < 4; i++) joints[i].write(now[i] + (target[i] - now[i]) * s / steps);\n    delay(15);\n  }\n  for (int i = 0; i < 4; i++) now[i] = target[i];\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  delay(500);\n\n  for (int n = 0; n < COUNT; n++) {\n    go(CUBES[n], TOP, OPEN);  // küpün üstüne gel\n    go(CUBES[n], 0, OPEN);    // in\n    go(CUBES[n], 0, SHUT);    // tut\n    go(CUBES[n], TOP, SHUT);  // en üst kata kaldır\n    go(TOWER, TOP, SHUT);     // kuleye dön\n    go(TOWER, n, SHUT);       // n numaralı küp n. kata\n    go(TOWER, n, OPEN);       // bırak\n    go(TOWER, TOP, OPEN);     // dümdüz yukarı çekil\n    Serial.print(\"Kule \");\n    Serial.print(n + 1);\n    Serial.println(\" katlı\");\n  }\n}\n\nvoid loop() {\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // base, shoulder, elbow, claw\nconst int OPEN = 80, SHUT = 55;        // the claw\n\nconst int COUNT = 3;\nconst int CUBES[COUNT] = {90, 120, 60};  // the directions of the cubes\nconst int TOWER = 180;                   // the direction of the tower\n\n// Level 0 is the table, each level is 3 cm higher: shoulder and elbow\nconst int LEVELS[COUNT + 1][2] = { {136, 19}, {113, 36}, {95, 56}, {85, 75} };\nconst int TOP = COUNT;  // the arm travels on this level\n\nServo joints[4];\nint now[4] = {90, 90, 90, OPEN};\n\n// All four joints set out together and arrive at the same moment.\nvoid go(int base, int level, int claw) {\n  int target[4] = {base, LEVELS[level][0], LEVELS[level][1], claw};\n  int steps = 0;  // how many degrees is the longest way?\n  for (int i = 0; i < 4; i++) steps = max(steps, abs(target[i] - now[i]));\n\n  for (int s = 1; s <= steps; s++) {\n    for (int i = 0; i < 4; i++) joints[i].write(now[i] + (target[i] - now[i]) * s / steps);\n    delay(15);\n  }\n  for (int i = 0; i < 4; i++) now[i] = target[i];\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  delay(500);\n\n  for (int n = 0; n < COUNT; n++) {\n    go(CUBES[n], TOP, OPEN);  // go above the cube\n    go(CUBES[n], 0, OPEN);    // down\n    go(CUBES[n], 0, SHUT);    // take hold\n    go(CUBES[n], TOP, SHUT);  // lift it to the top level\n    go(TOWER, TOP, SHUT);     // turn to the tower\n    go(TOWER, n, SHUT);       // cube number n goes to level n\n    go(TOWER, n, OPEN);       // let go\n    go(TOWER, TOP, OPEN);     // back away straight up\n    Serial.print(\"The tower has \");\n    Serial.print(n + 1);\n    Serial.println(\" levels\");\n  }\n}\n\nvoid loop() {\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "TOP sayısını 1 yaparsan ne olur?",
+        "en": "What happens if you set TOP to 1?"
+      },
+      "answer": {
+        "tr": "İlk iki küp yerine oturur. Üçüncüsü ise ancak bir küp boyu yüksekten gelir, ikinci katta duran yeşil küpe yandan çarpar ve onu düşürür. Kule iki katlı kalır.",
+        "en": "The first two cubes find their place. The third one comes only one cube high above the table, hits the green cube on the second level from the side and pushes it off. The tower keeps two levels."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Son küp gelirken kulenin ne kadar üstünden geçer?",
+        "en": "How far above the tower does the last cube pass?"
+      },
+      "answer": {
+        "tr": "TOP katında kıskaç masadan 10,8 cm yukarıda ve küpü ortasından tutar. Küpün altı 10,8 - 1,5 = 9,3 cm'dedir. Kule o anda iki küp, yani 6 cm boyundadır. Arada 9,3 - 6 = 3,3 cm kalır.",
+        "en": "On the level TOP the claw is 10.8 cm above the table and holds the cube in the middle. The bottom of the cube is at 10.8 - 1.5 = 9.3 cm. The tower has two cubes by then, which makes 6 cm. That leaves 9.3 - 6 = 3.3 cm."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Eklemler birlikte varmasaydı ne değişirdi?",
+        "en": "What would change if the joints did not arrive together?"
+      },
+      "answer": {
+        "tr": "Her eklem saniyede aynı kadar dönseydi yolu kısa olan önce durur, öbürü tek başına devam ederdi. 1. kata inerken kıskaç o zaman 14 mm öne kaçar, birlikte varınca ise yalnız 5 mm. Kaçış ne kadar azsa alttaki küpe çarpma tehlikesi de o kadar azdır.",
+        "en": "If every joint turned equally fast, the one with the short way would stop first and the other would go on alone. On the way down to level 1 the claw then swings 14 mm forward, but only 5 mm when they arrive together. The less it swings, the smaller the danger of hitting the cube below."
+      }
+    }
+  ]
+}

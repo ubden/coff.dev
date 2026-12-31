@@ -1,0 +1,681 @@
+{
+  "id": "robot-edge",
+  "order": 54,
+  "minutes": 45,
+  "title": {
+    "tr": "Masadan düşmeyen robot",
+    "en": "A robot that does not fall off the table"
+  },
+  "summary": {
+    "tr": "İki göz yere bakar. Masa bitince robot geri gider, başka yöne döner ve gezmeye devam eder.",
+    "en": "Two eyes look down. Where the table ends the robot backs up, turns another way and drives on."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          12,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          64,
+          172
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "edge",
+      "seats": {
+        "eye1": {
+          "at": [
+            105,
+            60
+          ]
+        },
+        "eye3": {
+          "at": [
+            105,
+            -60
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Çizgi izleyen robottan başla",
+        "en": "Start from the line follower"
+      },
+      "text": {
+        "tr": "Çizgi izleyen robotun duruyorsa yalnız ortadaki gözü çıkar. Yeni başlıyorsan önce arabayı kur. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlanır. Dört AA pilin artısı sürücünün 12V vidasına, eksisi GND vidasına gider. Sürücünün GND'si kartın GND'sine de bağlanır. 9 V pilin artısı VIN'e, eksisi GND'ye gelir. Komut kabloları sırayla ENA, IN1, IN2, IN3, IN4 ve ENB'den D10, D9, D8, D7, D6 ve D5'e uzanır.",
+        "en": "If you still have the line follower, just take out the eye in the middle. If you begin here, build the car first. The left motor goes to OUT1 and OUT2, the right one to OUT3 and OUT4. Plus of the four AA cells goes to the 12V screw of the driver and minus to its GND screw. GND of the driver also goes to GND of the board. Plus of the 9 V battery goes to VIN and its minus to GND. The wires for the orders run from ENA, IN1, IN2, IN3, IN4 and ENB to D10, D9, D8, D7, D6 and D5, in this order."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki göz",
+        "en": "Two eyes"
+      },
+      "text": {
+        "tr": "Kartın 5V pini breadboard'un alttaki artı rayına, GND pini alttaki eksi rayına bağlıdır. İki TCRT5000 modülünün de VCC pini artı raya, GND pini eksi raya gider. Sol gözün DO pini yeşil kabloyla A0'a, sağ gözünki mavi kabloyla A2'ye bağlanır.",
+        "en": "The 5V pin of the board goes to the lower plus rail of the breadboard, a GND pin to the lower minus rail. VCC of both TCRT5000 modules goes to the plus rail, GND to the minus rail. A green wire takes DO of the left eye to A0, a blue one takes DO of the right eye to A2."
+      },
+      "pins": [
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ],
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye3",
+          "VCC"
+        ],
+        [
+          "eye3",
+          "GND"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Gözler tekerleklerden önce görsün",
+        "en": "The eyes must see it before the wheels"
+      },
+      "text": {
+        "tr": "Çizgi izlerken gözler ortada yan yanaydı. Şimdi onları ön köşelere vidala: tekerleklerin 10,5 cm önüne, ortadan 6 cm sola ve 6 cm sağa, yerden 3 ile 8 mm yukarıya. Robot kenara eğik gelirse önce bir tekerleği kenara yaklaşır. Köşedeki göz o tekerleğin önünden gider ve boşluğu ondan önce görür.",
+        "en": "On the line the eyes sat side by side in the middle. Now screw them to the front corners: 10.5 cm ahead of the wheels, 6 cm to the left and 6 cm to the right of the middle, 3 to 8 mm above the table. When the robot comes to the edge at a slant, one wheel gets there first. The eye in the corner runs ahead of that wheel and sees the gap before it."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Boşluk siyah gibidir",
+        "en": "A gap looks black"
+      },
+      "text": {
+        "tr": "Göz yere görünmez bir ışık yollar ve geri dönene bakar. Açık renkli masa ışığı geri yollar, DO 0 olur. Masanın bittiği yerde ışık aşağı gider ve dönmez. Göz bunu siyah çizgiden ayıramaz, DO 1 olur. Demek ki aynı parça hem çizgi hem uçurum bulur.",
+        "en": "The eye sends light you cannot see to the floor and looks at what comes back. A light table sends it back and DO is 0. Where the table ends the light goes down and never returns. The eye cannot tell this from a black line, and DO is 1. So the same part finds lines and cliffs."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Önce geri, sonra dön",
+        "en": "First back, then turn"
+      },
+      "text": {
+        "tr": "Göz 1 derse robot 0,4 saniye geri gider. Geldiği yol masanın üstünde olduğu için orası güvenlidir. Sonra kenardan öbür yana döner: soldaki göz gördüyse sağa, yoksa sola. Dönüş süresini random(500, 900) seçer, yani her dönüş biraz farklıdır. Böylece robot hep aynı yolu gidip gelmez, masanın her köşesine uğrar.",
+        "en": "When an eye says 1 the robot goes back for 0.4 seconds. That is safe, because the way it came is on the table. Then it turns away from the edge: to the right if the left eye saw it, otherwise to the left. random(500, 900) picks how long it turns, so every turn is a little different. That way the robot does not go back and forth on the same path but gets to every corner of the table."
+      }
+    },
+    {
+      "title": {
+        "tr": "Masaya bırak",
+        "en": "Put it on the table"
+      },
+      "text": {
+        "tr": "Elektrik ver ve mavi ize bak: robot kenarlara kadar gider ama düşmez. Gerçek robotu önce elinde tut ve gözleri masanın kenarından dışarı çıkar, seri ekranda dönüş yazısını görmelisin. Görmüyorsan modülün arkasındaki mavi düğmeyi küçük bir tornavidayla çevir. İlk sürüşte ellerini kenarda hazır tut. Koyu renkli bir masa ışığı geri yollamaz, robot onu boşluk sanır; üstüne beyaz kâğıt ser.",
+        "en": "Turn the power on and watch the blue trail: the robot goes right up to the edges but does not fall. Hold a real robot in your hand first and move its eyes over the edge of the table; the serial monitor should tell you that it turns. If it does not, turn the blue knob on the back of the module with a small screwdriver. On the first drive keep your hands ready at the edge. A dark table sends no light back and the robot takes it for a gap; cover it with white paper."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int EYE_LEFT = A0, EYE_RIGHT = A2;\nconst int SPEED = 150;\nconst int BACK = 400;  // geri gitme süresi, milisaniye\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  bool left = digitalRead(EYE_LEFT);  // masada 0, boşlukta 1\n  bool right = digitalRead(EYE_RIGHT);\n\n  if (!left && !right) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  drive(-SPEED, -SPEED);  // geldiğin yoldan geri\n  delay(BACK);\n\n  Serial.println(left ? \"Sağa dönüyorum\" : \"Sola dönüyorum\");\n  if (left) drive(SPEED, -SPEED);\n  else drive(-SPEED, SPEED);\n  delay(random(500, 900));\n  while (digitalRead(EYE_LEFT) || digitalRead(EYE_RIGHT)) {\n    // önünde masayı görene kadar dön\n  }\n}\n",
+    "en": "const int EYE_LEFT = A0, EYE_RIGHT = A2;\nconst int SPEED = 150;\nconst int BACK = 400;  // how long to go back, milliseconds\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  bool left = digitalRead(EYE_LEFT);  // 0 over the table, 1 over the gap\n  bool right = digitalRead(EYE_RIGHT);\n\n  if (!left && !right) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  drive(-SPEED, -SPEED);  // back the way it came\n  delay(BACK);\n\n  Serial.println(left ? \"Turning right\" : \"Turning left\");\n  if (left) drive(SPEED, -SPEED);\n  else drive(-SPEED, SPEED);\n  delay(random(500, 900));\n  while (digitalRead(EYE_LEFT) || digitalRead(EYE_RIGHT)) {\n    // turn until there is table ahead\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robotun arkasında göz yok. Geri giderken neden düşmez?",
+        "en": "The robot has no eye at the back. Why does it not fall while it goes back?"
+      },
+      "answer": {
+        "tr": "Çünkü çok az geri gider. Hızı burada saniyede yaklaşık 26 cm, 0,4 saniyede en çok 10 cm eder. Bu yolun üstünden az önce geçti. BACK sayısını çok büyütürsen karşı kenara kadar gidebilir ve orada onu durduracak göz yoktur.",
+        "en": "Because it goes back so little. Here it does about 26 cm a second, which makes 10 cm at most in 0.4 seconds. It has just driven along this way. If you make BACK very large it can get to the opposite edge, and no eye would stop it there."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Gözler ortada, 1,7 cm sağda ve solda kalsaydı ne olurdu?",
+        "en": "What if the eyes had stayed in the middle, 1.7 cm to each side?"
+      },
+      "answer": {
+        "tr": "Kenara dik gelince yine görürlerdi. Kenarla arasındaki açı yaklaşık 26 dereceden küçükse tekerlek kenarı gözden önce geçerdi: tekerlek ortadan 6,75 cm yandadır, göz ise yalnız 1,7 cm. Ön köşelerde bu ancak yaklaşık 4 dereceden küçük açılarda olur.",
+        "en": "Coming straight at the edge they would still see it. But below an angle of about 26 degrees a wheel would pass the edge before the eye: the wheel is 6.75 cm beside the middle, the eye only 1.7 cm. In the front corners this only happens below about 4 degrees."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robotu siyah bir masaya koyarsan ne yapar?",
+        "en": "What does the robot do on a black table?"
+      },
+      "answer": {
+        "tr": "İki göz de hep 1 der. Robot bir kez geri gider, sonra döner ve masa göreceği anı bekler. O an gelmediği için durmadan döner.",
+        "en": "Both eyes always say 1. The robot goes back once, then turns and waits for the moment when it sees a table. That moment never comes, so it turns forever."
+      }
+    }
+  ]
+}

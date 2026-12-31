@@ -1,0 +1,409 @@
+{
+  "id": "robot-hills",
+  "order": 67,
+  "minutes": 60,
+  "title": {
+    "tr": "Yokuşu hisseden robot",
+    "en": "A robot that feels the slope"
+  },
+  "summary": {
+    "tr": "Robot bir yokuşa gelince en dik yönü bulur, o yöne döner ve tepeye çıkar. Orada yer düzleşince durur. Gözü yoktur, yalnız eğimi hisseder.",
+    "en": "When the robot comes to a hill it finds the steepest way, turns there and climbs to the top. Where the ground gets level again it stops. It has no eyes, it only feels the slope."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "mpu",
+        "item": "generic/gy-521",
+        "at": [
+          33,
+          72
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "mpu",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "mpu",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "mpu",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "mpu",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "slopes",
+      "start": [
+        260,
+        260,
+        25
+      ]
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Tek yeni parça",
+        "en": "Only one new part"
+      },
+      "text": {
+        "tr": "Telefonla sürülen robotla başla: motorlar, sürücü, AA piller ve ESP32 olduğu gibi kalır. Yanına bir eğim sensörü ekle: GY-521, üstündeki çip MPU6050. VCC pini VIN'e, GND pini hemen yanındaki GND'ye gider. SCL D25'e, SDA D26'ya bağlanır. ESP32'de bu iki kablo çoğu zaman D22 ve D21'e takılır, ama orada sürücünün kabloları var. Program yeni pinleri Wire.begin(26, 25) ile söyler.",
+        "en": "Start with the robot that you drive with your phone: the motors, the driver, the AA cells and the ESP32 stay as they are. Add a tilt sensor: a GY-521, the chip on it is an MPU6050. VCC goes to VIN, GND to the GND right next to it. SCL goes to D25 and SDA to D26. On an ESP32 these two wires mostly go to D22 and D21, but the wires of the driver are there. The program names the new pins with Wire.begin(26, 25)."
+      },
+      "pins": [
+        [
+          "mpu",
+          "VCC"
+        ],
+        [
+          "mpu",
+          "GND"
+        ],
+        [
+          "mpu",
+          "SCL"
+        ],
+        [
+          "mpu",
+          "SDA"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Düz ve ortada",
+        "en": "Level and in the middle"
+      },
+      "text": {
+        "tr": "Sensörü robotun ortasına, iki tekerleğin arasına vidala. Kart yere paralel dursun ve üstündeki X oku robotun önüne baksın. Sensör eğri durursa robot düz yeri yokuş sanır.",
+        "en": "Screw the sensor down in the middle of the robot, between the two wheels. Let the board lie parallel to the floor, with the X arrow on it pointing to the front of the robot. If the sensor sits at an angle, the robot takes level ground for a slope."
+      }
+    },
+    {
+      "title": {
+        "tr": "Tepe ne yanda?",
+        "en": "Where is the top?"
+      },
+      "text": {
+        "tr": "Sensör yukarının hangi yönde olduğunu hisseder ve bunu üç sayıyla söyler: ahead, left ve up. Düz yerde yalnız up büyüktür. Robotun burnu kalkınca ahead büyür, sol yanı kalkınca left büyür. İkisi eşitse tepe tam sol öndedir, yani 45 derece solda. Bu hesabı atan2(left, ahead) yapar. Robot giderken sarsılır, bu yüzden feel() on ölçümü toplar.",
+        "en": "The sensor feels which way is up and says so with three numbers: ahead, left and up. On level ground only up is large. When the nose of the robot rises, ahead grows; when its left side rises, left grows. If both are the same, the top is ahead and to the left, at 45 degrees. atan2(left, ahead) does this sum. The robot shakes on its way, so feel() adds up ten measurements."
+      }
+    },
+    {
+      "title": {
+        "tr": "Ara, tırman, dur",
+        "en": "Search, climb, stop"
+      },
+      "text": {
+        "tr": "Düzlükte robot dümdüz gider. Eğim 8 dereceyi (HILL) geçince yokuş başlamıştır. Artık tepenin yönüne döner: tepe ne kadar yandaysa o kadar sert. Yokuştan sonra eğim 4 derecenin (FLAT) altına inerse robot tepededir ve durur. climbing değişkeni olmasaydı program daha başlangıçtaki düzlüğü tepe sanırdı.",
+        "en": "On level ground the robot goes straight on. When the slope gets above 8 degrees (HILL), a hill has begun. Now the robot turns to where the top is: the further to the side, the harder it turns. When the slope drops below 4 degrees (FLAT) after that, the robot is on top and stops. Without the variable climbing the program would take the level ground at the start for the top."
+      }
+    },
+    {
+      "title": {
+        "tr": "Tırmandır",
+        "en": "Let it climb"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Robot tepenin yanından geçecekken sola döner, yukarı çıkar ve durur. Seri ekrana en dik yeri yazar, burada yaklaşık 21 derece. Gerçek robotu bahçede yayvan bir tümsekte dene. Yokuşta motorlar zorlanır; robot durup kalırsa SPEED sayısını biraz artır.",
+        "en": "Turn the power on and press \"Follow\". The robot is about to pass beside the top, but turns left, climbs up and stops. It writes the steepest place to the serial monitor, about 21 degrees here. Try a real robot on a broad mound in the garden. The motors have to work harder on a slope; if the robot gets stuck, raise SPEED a little."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n\nconst int MPU = 0x68;  // sensörün adresi\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 170;\nconst float KP = 3;     // tepe yana düştükçe o kadar sert dön\nconst float HILL = 8;   // bu kadar derece eğim: yokuş başladı\nconst float FLAT = 4;   // yokuştan sonra bu kadar az: tepedeyim\n\nfloat ahead, left, up;  // sensörün üç yönde hissettiği\nbool climbing = false;\nfloat steepest = 0;\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  left = constrain(left, -255, 255);\n  right = constrain(right, -255, 255);\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\nint16_t number() {\n  int high = Wire.read();\n  return high << 8 | Wire.read();\n}\n\n// On ölçümü toplar: robot titrese de sonuç sakin kalır.\nvoid feel() {\n  ahead = left = up = 0;\n  for (int i = 0; i < 10; i++) {\n    Wire.beginTransmission(MPU);\n    Wire.write(0x3B);\n    Wire.endTransmission(false);\n    Wire.requestFrom(MPU, 6);\n    ahead += number();\n    left += number();\n    up += number();\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin(26, 25);  // SDA, SCL\n  Wire.beginTransmission(MPU);  // sensörü uyandır\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(1000);\n}\n\nvoid loop() {\n  feel();\n  float slope = atan2(sqrt(ahead * ahead + left * left), up) * 57.3;\n  float way = atan2(left, ahead) * 57.3;  // tepe ne yanda? 0: önümde, 90: solumda\n  steepest = max(steepest, slope);\n\n  if (slope > HILL) climbing = true;\n  if (!climbing) {\n    drive(SPEED, SPEED);  // düzlükteyim, yokuş ara\n  } else if (slope > FLAT) {\n    int turn = constrain(KP * way, -SPEED, SPEED);  // en çok: bir tekerlek durur\n    drive(SPEED - turn, SPEED + turn);\n  } else {\n    drive(0, 0);\n    Serial.print(\"Tepedeyim. En dik yer (derece): \");\n    Serial.println(steepest);\n    while (true) delay(1000);\n  }\n}\n",
+    "en": "#include <Wire.h>\n\nconst int MPU = 0x68;  // address of the sensor\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 170;\nconst float KP = 3;     // the further the top is to the side, the harder the turn\nconst float HILL = 8;   // so many degrees: a hill has begun\nconst float FLAT = 4;   // as little as this after a hill: I am on top\n\nfloat ahead, left, up;  // what the sensor feels in three directions\nbool climbing = false;\nfloat steepest = 0;\n\n// A speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  left = constrain(left, -255, 255);\n  right = constrain(right, -255, 255);\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\nint16_t number() {\n  int high = Wire.read();\n  return high << 8 | Wire.read();\n}\n\n// Adds up ten measurements: the result stays calm even if the robot shakes.\nvoid feel() {\n  ahead = left = up = 0;\n  for (int i = 0; i < 10; i++) {\n    Wire.beginTransmission(MPU);\n    Wire.write(0x3B);\n    Wire.endTransmission(false);\n    Wire.requestFrom(MPU, 6);\n    ahead += number();\n    left += number();\n    up += number();\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin(26, 25);  // SDA, SCL\n  Wire.beginTransmission(MPU);  // wake the sensor up\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(1000);\n}\n\nvoid loop() {\n  feel();\n  float slope = atan2(sqrt(ahead * ahead + left * left), up) * 57.3;\n  float way = atan2(left, ahead) * 57.3;  // where is the top? 0: ahead, 90: to my left\n  steepest = max(steepest, slope);\n\n  if (slope > HILL) climbing = true;\n  if (!climbing) {\n    drive(SPEED, SPEED);  // on flat ground: look for a hill\n  } else if (slope > FLAT) {\n    int turn = constrain(KP * way, -SPEED, SPEED);  // at most one wheel stops\n    drive(SPEED - turn, SPEED + turn);\n  } else {\n    drive(0, 0);\n    Serial.print(\"On top. Steepest place (degrees): \");\n    Serial.println(steepest);\n    while (true) delay(1000);\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Sensör ahead ve left için aynı sayıyı veriyor. Tekerlekler hangi gücü alır?",
+        "en": "The sensor gives the same number for ahead and left. What power do the wheels get?"
+      },
+      "answer": {
+        "tr": "Tepe 45 derece solda. turn = 3 × 45 = 135 olur. Sol tekerlek 170 − 135 = 35 alır. Sağ tekerleğe 170 + 135 = 305 düşer, ama drive() onu en büyük güç olan 255'te tutar. Robot sola döner.",
+        "en": "The top is 45 degrees to the left. turn is 3 × 45 = 135. The left wheel gets 170 − 135 = 35. The right one would get 170 + 135 = 305, but drive() keeps it at 255, the most there is. The robot turns left."
+      }
+    },
+    {
+      "ask": {
+        "tr": "KP sayısını 1 yaparsan robot ne yapar?",
+        "en": "What does the robot do if you set KP to 1?"
+      },
+      "answer": {
+        "tr": "Yeterince sert dönmez. Burada tepenin yanından geçer ve çevresinde dolanıp durur, çünkü tepe hep yanında kalır. Daha sert dönen robot tepeyi tam önüne alır.",
+        "en": "It does not turn hard enough. Here it passes beside the top and goes round and round it, because the top always stays at its side. A robot that turns harder gets the top straight ahead."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robot tepeye çıkmasın, aşağı insin istiyorsan hangi sayıyı değiştirirsin?",
+        "en": "Which number do you change to make the robot go down instead of up?"
+      },
+      "answer": {
+        "tr": "KP sayısını -3 yap. Robot artık tepeye değil, tam tersine döner. Burada yokuşa girince geri döner, aşağı iner ve dipte yer düzleşince durur. Ama yine \"Tepedeyim\" yazar, çünkü program yalnız yokuşun bittiğini bilir.",
+        "en": "Set KP to -3. Now the robot turns away from the top. Here it enters the slope, turns round, comes down and stops at the foot, where the ground is level. It still writes \"On top\", because all the program knows is that the slope has ended."
+      }
+    }
+  ]
+}

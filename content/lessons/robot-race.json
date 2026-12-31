@@ -1,0 +1,603 @@
+{
+  "id": "robot-race",
+  "order": 70,
+  "minutes": 75,
+  "title": {
+    "tr": "Direksiyonlu yarış arabası",
+    "en": "A racing car that steers"
+  },
+  "summary": {
+    "tr": "Gerçek bir araba gibi: arkada tek motor, önde bir servonun çevirdiği tekerlekler. İki mesafe sensörü duvarların ortasını bulur, araba virajda yavaşlar ve tur atar.",
+    "en": "Like a real car: a single motor at the back and front wheels that are turned by a servo. Two distance sensors find the middle between the walls; the car slows down in the bends and does its laps."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sl",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -22,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sr",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          82,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "steer",
+        "item": "towerpro/sg90",
+        "at": [
+          80,
+          -6
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "sl",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "sl",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "sl",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "sr",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "sr",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "sr",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "steer",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "steer",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "steer",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D13"
+        ],
+        "color": "orange"
+      }
+    ],
+    "drive": {
+      "place": "track",
+      "build": "car",
+      "seats": {
+        "sl": {
+          "at": [
+            95,
+            -30
+          ],
+          "turned": 45
+        },
+        "sr": {
+          "at": [
+            95,
+            30
+          ],
+          "turned": -45
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Tek motor kalır",
+        "en": "One motor stays"
+      },
+      "text": {
+        "tr": "Labirentten çıkan robotla başla. Sağ motoru, öne bakan mesafe sensörünü ve yere bakan sensörü kablolarıyla birlikte sök. IN3, IN4 ve ENB kablolarını da çıkar; sürücünün yalnız yarısı çalışacak. Kalan motor arka dingili çevirir. M1 OUT1'de, M2 OUT2'de, ENA D23'te, IN1 D22'de, IN2 D21'de kalır.",
+        "en": "Start with the robot that finds its way out of a maze. Take off the right motor, the distance sensor in front and the sensor that looks at the floor, together with their wires. Remove the wires of IN3, IN4 and ENB as well; only one half of the driver has work to do. The motor that is left turns the back axle. M1 stays on OUT1, M2 on OUT2, ENA on D23, IN1 on D22 and IN2 on D21."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "esp",
+          "D23"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki kırmızı çizgi, iki gerilim",
+        "en": "Two red lines, two voltages"
+      },
+      "text": {
+        "tr": "Servo güçlü akım çeker, bu yüzden AA pillerden beslenir. İki kırmızı çizgiyi birleştiren kabloyu sök. Pilin artısı üst kırmızı çizgiye, eksisi üst mavi çizgiye gider. ESP32'nin VIN kablosunu alt kırmızı çizgiye taşı: üstte 6 V, altta sensörler için 5 V olur. Kartın GND'si üst mavi çizgide kalır, iki mavi çizgi de birbirine bağlı kalır.",
+        "en": "A servo draws a strong current, so it runs on the AA cells. Take out the wire that joins the two red lines. Plus of the battery goes to the upper red line, minus to the upper blue line. Move the VIN wire of the ESP32 to the lower red line: now there are 6 V at the top and 5 V for the sensors at the bottom. GND of the board stays on the upper blue line, and the two blue lines stay joined."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "R+2"
+        ],
+        [
+          "bb",
+          "R-3"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "bb",
+          "L+16"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Direksiyon servosu",
+        "en": "The steering servo"
+      },
+      "text": {
+        "tr": "Servonun sinyal kablosu D13'e, VCC'si üst kırmızı çizgiye, GND'si üst mavi çizgiye gider. Kolunu bir çubukla ön tekerleklere bağla. Program 90 yazınca tekerlekler düz durmalı, daha büyük sayı arabayı sola, daha küçüğü sağa çevirmeli. Ön tekerlekler en çok 35 derece döner.",
+        "en": "The signal wire of the servo goes to D13, VCC to the upper red line and GND to the upper blue line. Join its arm to the front wheels with a rod. When the program writes 90 the wheels should point straight ahead; a larger number should turn the car left, a smaller one right. The front wheels turn by 35 degrees at most."
+      },
+      "pins": [
+        [
+          "steer",
+          "Signal"
+        ],
+        [
+          "steer",
+          "VCC"
+        ],
+        [
+          "steer",
+          "GND"
+        ],
+        [
+          "esp",
+          "D13"
+        ],
+        [
+          "bb",
+          "R+25"
+        ],
+        [
+          "bb",
+          "R-24"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çapraz bakan iki göz",
+        "en": "Two eyes that look across"
+      },
+      "text": {
+        "tr": "İki mesafe sensörünün kabloları aynı kalır: sola bakan D34'e, sağa bakan D32'ye. İkisini de ön kenarın 2 cm gerisine tak ve 45 derece dışa çevir. Sola bakanı ortanın 3 cm sağına, sağa bakanı 3 cm soluna koy; bakışları robotun önünde kesişir. Böylece araba duvara çok yaklaşınca bile arada sensörün istediği 10 cm kalır.",
+        "en": "The wires of the two distance sensors stay the same: the one that looks left goes to D34, the one that looks right to D32. Mount both 2 cm behind the front edge and turn them outwards by 45 degrees. Put the one that looks left 3 cm to the right of the middle and the one that looks right 3 cm to the left; their views cross in front of the robot. This way the 10 cm that the sensor needs remain even when the car gets very close to a wall."
+      },
+      "pins": [
+        [
+          "sl",
+          "VO"
+        ],
+        [
+          "sr",
+          "VO"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D32"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Yer neredeyse oraya dön",
+        "en": "Steer to where there is room"
+      },
+      "text": {
+        "tr": "Bu araba olduğu yerde dönemez, dönmek için ilerlemesi gerekir. Bu yüzden durmadan küçük düzeltmeler yapar. Solda 50 cm, sağda 30 cm yer varsa fark 20 olur; direksiyonu 0,6 × 20 = 12 derece sola çevirir ve servoya 102 yazar. İki yan eşitse ortadadır, düz gider. Direksiyonu ne kadar çevirirse o kadar yavaşlar: düzde 255, en keskin virajda 150.",
+        "en": "This car cannot turn on the spot, it has to move to turn. That is why it makes small corrections all the time. With 50 cm of room on the left and 30 cm on the right the difference is 20; it steers 0.6 × 20 = 12 degrees to the left and writes 102 to the servo. If both sides are the same it is in the middle and goes straight on. The more it steers, the slower it gets: 255 on a straight road, 150 in the sharpest bend."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yarış başlasın",
+        "en": "Start the race"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Araba turunu burada yaklaşık 13 saniyede tamamlar ve duvara değmez. Gerçek pisti mukavvadan yap: yol 50 cm geniş, duvarlar sensörden yüksek olsun. Araba duvara doğru dönüyorsa servo ters takılmıştır; 90 + turn yerine 90 - turn yaz.",
+        "en": "Turn the power on and press \"From above\". Here the car finishes its lap in about 13 seconds and does not touch a wall. Build a real track from cardboard: make the road 50 cm wide and the walls higher than the sensors. If the car steers towards the wall, the servo is mounted the other way round; write 90 - turn in place of 90 + turn."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 32;  // sola ve sağa çapraz bakan sensörler\nconst int ENA = 23, IN1 = 22, IN2 = 21, STEER = 13;\n\nconst int FAST = 255;     // düz yolda\nconst int SLOW = 150;     // en keskin virajda\nconst int MOST = 35;      // ön tekerlekler en çok bu kadar derece döner\nconst float KP = 0.6;     // iki yan arasındaki her 1 cm fark için bu kadar derece dön\n\nServo steering;\n\n// Sensörün gerilimini santimetreye çevirir.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid setup() {\n  pinMode(ENA, OUTPUT);\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  steering.attach(STEER, 500, 2400);\n  steering.write(90);  // 90: düz\n  delay(1000);\n  digitalWrite(IN1, HIGH);  // motor hep ileri\n  digitalWrite(IN2, LOW);\n}\n\nvoid loop() {\n  float error = distance(LEFT) - distance(RIGHT);  // artı: solda daha çok yer var\n  float turn = constrain(KP * error, -MOST, MOST);\n  steering.write(90 + turn);\n  analogWrite(ENA, map(abs(turn), 0, MOST, FAST, SLOW));  // çok dönüyorsam yavaşla\n  delay(40);  // sensör yaklaşık 40 ms'de bir ölçer\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 32;  // the sensors that look ahead to the left and to the right\nconst int ENA = 23, IN1 = 22, IN2 = 21, STEER = 13;\n\nconst int FAST = 255;     // on a straight road\nconst int SLOW = 150;     // in the sharpest bend\nconst int MOST = 35;      // the front wheels turn by this many degrees at most\nconst float KP = 0.6;     // steer by so many degrees for each centimetre of difference\n\nServo steering;\n\n// Turns the voltage of the sensor into centimetres.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid setup() {\n  pinMode(ENA, OUTPUT);\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  steering.attach(STEER, 500, 2400);\n  steering.write(90);  // 90: straight on\n  delay(1000);\n  digitalWrite(IN1, HIGH);  // the motor always runs ahead\n  digitalWrite(IN2, LOW);\n}\n\nvoid loop() {\n  float error = distance(LEFT) - distance(RIGHT);  // plus: there is more room on the left\n  float turn = constrain(KP * error, -MOST, MOST);\n  steering.write(90 + turn);\n  analogWrite(ENA, map(abs(turn), 0, MOST, FAST, SLOW));  // steering a lot: slow down\n  delay(40);  // the sensor measures about every 40 ms\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Direksiyon 12 derece dönmüşken motor hangi gücü alır?",
+        "en": "What power does the motor get while the car steers by 12 degrees?"
+      },
+      "answer": {
+        "tr": "map() 0 ile 35 dereceyi 255 ile 150 arasına yayar. Arada 105 birim vardır, derece başına 105 / 35 = 3 düşer. 12 derece için 255 − 12 × 3 = 219 olur.",
+        "en": "map() spreads 0 to 35 degrees over 255 to 150. That is a range of 105, so the power drops by 105 / 35 = 3 for each degree. For 12 degrees this gives 255 − 12 × 3 = 219."
+      }
+    },
+    {
+      "ask": {
+        "tr": "KP sayısını önce 0.2, sonra 2 yap. Araba neden iki durumda da duvara değer?",
+        "en": "Set KP to 0.2 first and then to 2. Why does the car touch a wall in both cases?"
+      },
+      "answer": {
+        "tr": "0,2 ile direksiyonu çok az çevirir, virajda geç kalır ve dış duvara sürter. 2 ile küçük bir farkta bile sonuna kadar çevirir; virajlarda bir sola bir sağa savrulur ve ilk turun sonunda iç duvarın köşesine değer. İyi sayı ikisinin arasındadır.",
+        "en": "With 0.2 it steers too little, is late in the bend and scrapes along the outer wall. With 2 it steers as far as it can even for a small difference; it swings from left to right in the bends and touches the corner of the inner wall at the end of the first lap. A good number lies between the two."
+      }
+    },
+    {
+      "ask": {
+        "tr": "SLOW sayısını da 255 yaparsan ne kazanırsın, ne kaybedersin?",
+        "en": "What do you win and what do you lose if you set SLOW to 255 as well?"
+      },
+      "answer": {
+        "tr": "Tur burada yaklaşık 1 saniye kısalır, çünkü buradaki tekerlekler hiç kaymaz. Gerçek araba virajda hızlı giderse ön tekerlekleri kayar ve dışa savrulur. Bu yüzden yarışçılar viraja girmeden yavaşlar.",
+        "en": "The lap gets about 1 second shorter here, because the wheels never slip here. If a real car takes a bend too fast, its front wheels slide and it drifts outwards. That is why racing drivers slow down before a bend."
+      }
+    }
+  ]
+}

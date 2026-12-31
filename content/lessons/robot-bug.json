@@ -1,0 +1,1114 @@
+{
+  "id": "robot-bug",
+  "order": 78,
+  "minutes": 60,
+  "title": {
+    "tr": "Telefonla gezen altı bacaklı",
+    "en": "Six legs and a phone"
+  },
+  "summary": {
+    "tr": "Altı bacaklı robot kendi WiFi ağını açar. Telefonundaki oklara basarsın; ileri ve geri yürür, olduğu yerde sola ya da sağa döner.",
+    "en": "The robot with six legs opens its own WiFi network. You press the arrows on your phone; it walks ahead and back and turns left or right on the spot."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          62,
+          6
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "pwm",
+        "item": "adafruit/pca9685-servo-driver",
+        "at": [
+          46,
+          70
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -60,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s0",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s1",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s2",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s3",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s4",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s5",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s6",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s7",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s8",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s9",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s10",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s11",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          282
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "pwm",
+          "VCC"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "pwm",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "esp",
+          "D21"
+        ],
+        "to": [
+          "pwm",
+          "SDA"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "esp",
+          "D22"
+        ],
+        "to": [
+          "pwm",
+          "SCL"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "pwm",
+          "VSERVO"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "pwm",
+          "GNDSERVO"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "s0",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM0"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "s0",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V0"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "s0",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G0"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "s1",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "s1",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "s1",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "s2",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "s2",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "s2",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "s3",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "s3",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "s3",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "s4",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM4"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "s4",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "s4",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "s5",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM5"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "s5",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "s5",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "s6",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM6"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "s6",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "s6",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G6"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "s7",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM7"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "s7",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "s7",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "s8",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM8"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "s8",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V8"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "s8",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w34",
+        "from": [
+          "s9",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM9"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w35",
+        "from": [
+          "s9",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V9"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w36",
+        "from": [
+          "s9",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w37",
+        "from": [
+          "s10",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM10"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w38",
+        "from": [
+          "s10",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w39",
+        "from": [
+          "s10",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G10"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w40",
+        "from": [
+          "s11",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w41",
+        "from": [
+          "s11",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w42",
+        "from": [
+          "s11",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G11"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "walk",
+      "build": "six"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Altı bacak yine",
+        "en": "Six legs again"
+      },
+      "text": {
+        "tr": "Devre \"Altı bacaklı böcek robot\" dersindekinin aynısı. Örümcekten geliyorsan en alttaki dört servoyu çıkarman yeter. ESP32 ile PCA9685 arasında dört kablo var: 3V3 pini VCC'ye, GND GND'ye, D21 SDA'ya, D22 SCL'ye gider. WiFi ESP32'nin içinde olduğu için telefonla sürmek ek parça istemez.",
+        "en": "The circuit is the same as in the lesson \"An insect robot with six legs\". If you come from the spider, just take out the four lowest servos. Four wires join the ESP32 and the PCA9685: 3V3 goes to VCC, GND to GND, D21 to SDA and D22 to SCL. WiFi is inside the ESP32, so driving by phone needs no extra part."
+      },
+      "pins": [
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "pwm",
+          "VCC"
+        ],
+        [
+          "pwm",
+          "GND"
+        ],
+        [
+          "pwm",
+          "SDA"
+        ],
+        [
+          "pwm",
+          "SCL"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "On iki servo, on iki kanal",
+        "en": "Twelve servos, twelve channels"
+      },
+      "text": {
+        "tr": "Servolar okuma sırasıyla 0 ile 11 arasındaki kanallara takılır: sol ön kalça 0, sol ön uyluk 1, sağ ön kalça 2, sağ ön uyluk 3; alttaki iki sıra da böyle sürer. Her fişte turuncu kablo PWM sırasına, kırmızı V+ sırasına, siyah ya da kahverengi kablo kartın kenarındaki GND sırasına gelir.",
+        "en": "The servos go to channels 0 to 11 in reading order: front left hip 0, front left thigh 1, front right hip 2, front right thigh 3, and so on in the two rows below. On every plug the orange wire goes to the PWM row, the red one to the V+ row, the black or brown one to the GND row at the edge of the board."
+      },
+      "pins": [
+        [
+          "s0",
+          "Signal"
+        ],
+        [
+          "s0",
+          "VCC"
+        ],
+        [
+          "s0",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM0"
+        ],
+        [
+          "pwm",
+          "V0"
+        ],
+        [
+          "pwm",
+          "G0"
+        ],
+        [
+          "s1",
+          "Signal"
+        ],
+        [
+          "s1",
+          "VCC"
+        ],
+        [
+          "s1",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM1"
+        ],
+        [
+          "pwm",
+          "V1"
+        ],
+        [
+          "pwm",
+          "G1"
+        ],
+        [
+          "s2",
+          "Signal"
+        ],
+        [
+          "s2",
+          "VCC"
+        ],
+        [
+          "s2",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM2"
+        ],
+        [
+          "pwm",
+          "V2"
+        ],
+        [
+          "pwm",
+          "G2"
+        ],
+        [
+          "s3",
+          "Signal"
+        ],
+        [
+          "s3",
+          "VCC"
+        ],
+        [
+          "s3",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM3"
+        ],
+        [
+          "pwm",
+          "V3"
+        ],
+        [
+          "pwm",
+          "G3"
+        ],
+        [
+          "s4",
+          "Signal"
+        ],
+        [
+          "s4",
+          "VCC"
+        ],
+        [
+          "s4",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM4"
+        ],
+        [
+          "pwm",
+          "V4"
+        ],
+        [
+          "pwm",
+          "G4"
+        ],
+        [
+          "s5",
+          "Signal"
+        ],
+        [
+          "s5",
+          "VCC"
+        ],
+        [
+          "s5",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM5"
+        ],
+        [
+          "pwm",
+          "V5"
+        ],
+        [
+          "pwm",
+          "G5"
+        ],
+        [
+          "s6",
+          "Signal"
+        ],
+        [
+          "s6",
+          "VCC"
+        ],
+        [
+          "s6",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM6"
+        ],
+        [
+          "pwm",
+          "V6"
+        ],
+        [
+          "pwm",
+          "G6"
+        ],
+        [
+          "s7",
+          "Signal"
+        ],
+        [
+          "s7",
+          "VCC"
+        ],
+        [
+          "s7",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM7"
+        ],
+        [
+          "pwm",
+          "V7"
+        ],
+        [
+          "pwm",
+          "G7"
+        ],
+        [
+          "s8",
+          "Signal"
+        ],
+        [
+          "s8",
+          "VCC"
+        ],
+        [
+          "s8",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM8"
+        ],
+        [
+          "pwm",
+          "V8"
+        ],
+        [
+          "pwm",
+          "G8"
+        ],
+        [
+          "s9",
+          "Signal"
+        ],
+        [
+          "s9",
+          "VCC"
+        ],
+        [
+          "s9",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM9"
+        ],
+        [
+          "pwm",
+          "V9"
+        ],
+        [
+          "pwm",
+          "G9"
+        ],
+        [
+          "s10",
+          "Signal"
+        ],
+        [
+          "s10",
+          "VCC"
+        ],
+        [
+          "s10",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM10"
+        ],
+        [
+          "pwm",
+          "V10"
+        ],
+        [
+          "pwm",
+          "G10"
+        ],
+        [
+          "s11",
+          "Signal"
+        ],
+        [
+          "s11",
+          "VCC"
+        ],
+        [
+          "s11",
+          "GND"
+        ],
+        [
+          "pwm",
+          "PWM11"
+        ],
+        [
+          "pwm",
+          "V11"
+        ],
+        [
+          "pwm",
+          "G11"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki ayrı güç",
+        "en": "Two supplies"
+      },
+      "text": {
+        "tr": "Pilin artısı karttaki yeşil girişin V+ vidasına, eksisi GND vidasına gelir; servolar yalnız buradan beslenir. On iki servo birden dönerse 12 x 0,5 = 6 A çeker. AA piller simülasyonda yeter, gerçekte en az 6 A verebilen bir 5 V kaynak kullan. ESP32'yi USB'den besle, örneğin küçük bir power bank ile: servolar kendi gerilimini bir an düşürse bile kart kapanmaz, ağ da kopmaz.",
+        "en": "Plus of the battery goes to the V+ screw of the green terminal on the board, minus to the GND screw; the servos are fed only from here. If all twelve turn at once they draw 12 x 0.5 = 6 A. The AA cells are enough for the simulation; for a real robot use a 5 V supply that can give at least 6 A. Feed the ESP32 over USB, for example from a small power bank: even if the servos pull their voltage down for a moment, the board does not switch off and the network stays."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "pwm",
+          "VSERVO"
+        ],
+        [
+          "pwm",
+          "GNDSERVO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Her yanın kendi adımı",
+        "en": "Each side has its own step"
+      },
+      "text": {
+        "tr": "Bacaklı robotun direksiyonu yoktur. Dönmek için sol ve sağ bacaklar farklı adım atar. Programda her yanın bir sayısı var: 1 tam ileri adım, 0 dur, -1 tam geri adım. Sol tuşu \"sol -1, sağ 1\" demektir: soldaki ayaklar yeri öne, sağdakiler arkaya iter ve gövde olduğu yerde sola döner. Bacakların kalkma sırası hiç değişmez.",
+        "en": "A robot with legs has no steering wheel. To turn, its left and right legs take different steps. The program has one number for each side: 1 is a full step ahead, 0 is stop, -1 is a full step back. The left button means \"left -1, right 1\": the feet on the left push the floor to the front, those on the right to the back, and the body turns left on the spot. The order in which the legs lift never changes."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yumuşak geçiş",
+        "en": "A gentle change"
+      },
+      "text": {
+        "tr": "Tuşa bastığında bacaklar adımın ortasında olabilir. Yeni adıma bir anda geçerlerse gövde sarsılır. Bu yüzden telefon yalnız hedefi yazar (leftGoal, rightGoal). Program saniyede yaklaşık 50 kez çalışır ve her seferinde aradaki farkın onda birini kapatır. Dururken adım sıfıra iner, ayaklar da kalkmaz.",
+        "en": "When you press a button the legs may be in the middle of a step. If they changed to the new step at once, the body would jerk. So the phone only writes down the goal (leftGoal, rightGoal). The program runs about 50 times a second and closes a tenth of the gap each time. On stop the step shrinks to zero and the feet no longer lift."
+      }
+    },
+    {
+      "title": {
+        "tr": "Parolanı yaz ve yükle",
+        "en": "Write your password and upload"
+      },
+      "text": {
+        "tr": "Programın başındaki parolayı kendi parolanla değiştir. En az 8 karakter olmalı, yoksa ağ açılmaz. Telefonun göreceği sayfa programın içinde durur. Sayfadaki beş düğmenin her biri karta bir adres gönderir, kart da o adresin fonksiyonunu çalıştırır.",
+        "en": "Replace the password at the top of the program with your own. It needs 8 characters or more, otherwise the network does not start. The page your phone will show is inside the program. Each of its five buttons sends an address to the board, and the board runs the function for that address."
+      }
+    },
+    {
+      "title": {
+        "tr": "Gezdir",
+        "en": "Take it for a walk"
+      },
+      "text": {
+        "tr": "Telefonda \"Coff-Bug\" ağını seç, parolanı yaz ve tarayıcıda 192.168.4.1 adresini aç. Burada da dene: elektriği ver, yandaki telefonla ağa bağlan, sayfayı aç ve oklara bas. Robot dur düğmesine basana kadar yürür; burada 3 saniyede yaklaşık 120 derece döner. Telefon ağdan çıkarsa kendiliğinden durur. Gerçek robotta ayakların ucuna silikon ya da lastik geçir: ayak kayarsa robot daha az döner.",
+        "en": "Choose the network \"Coff-Bug\" on your phone, type your password and open 192.168.4.1 in the browser. Try it here as well: turn the power on, connect the phone at the side, open the page and press the arrows. The robot walks until you press stop; here it turns about 120 degrees in 3 seconds. When the phone leaves the network it stops by itself. Put silicone or rubber on the tips of real feet: a foot that slips turns the robot less."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst char* WIFI_NAME = \"Coff-Bug\";\nconst char* WIFI_PASSWORD = \"kendi-parolan\";  // en az 8 karakter, kendininkini yaz\n\nconst float STEP = 900;   // bir adım, milisaniye\nconst float FLOOR = 0.6;  // ayak adımın bu kadarında yerde\nconst float SWING = 22;   // kalça ne kadar öne ve arkaya gider\nconst float LIFT = 30;    // havadaki ayak ne kadar kalkar\nconst float STAND = 90;   // ayaktayken uylukların açısı\n\nAdafruit_PWMServoDriver pwm;\nWebServer server(80);\n\n// Adım boyu: 1 tam ileri, 0 dur, -1 tam geri.\nfloat leftGoal = 0, rightGoal = 0;  // telefonun istediği\nfloat left = 0, right = 0;          // bacakların şimdi yaptığı\n\n// Telefonun göstereceği sayfa. Her düğme karta kendi adresini sorar.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 88px; height: 88px; margin: 3px; font-size: 34px }\n</style>\n<button onclick=\"fetch('/ileri')\">▲</button><br>\n<button onclick=\"fetch('/sol')\">◀</button>\n<button onclick=\"fetch('/dur')\">■</button>\n<button onclick=\"fetch('/sag')\">▶</button><br>\n<button onclick=\"fetch('/geri')\">▼</button>\n)html\";\n\nvoid order(float l, float r) {\n  leftGoal = l;\n  rightGoal = r;\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\nvoid ahead() { order(1, 1); }\nvoid back() { order(-1, -1); }\nvoid turnLeft() { order(-1, 1); }\nvoid turnRight() { order(1, -1); }\nvoid halt() { order(0, 0); }\n\n// Kanal 2 x bacak: kalça, bir sonraki: uyluk.\nvoid joint(int channel, float degrees) {\n  pwm.writeMicroseconds(channel, 500 + degrees * 1900 / 180);\n}\n\nvoid setup() {\n  pwm.begin();\n  pwm.setPWMFreq(50);\n  for (int leg = 0; leg < 6; leg++) {\n    joint(leg * 2, 90);\n    joint(leg * 2 + 1, STAND);\n    delay(150);\n  }\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // kendi ağını kur\n  server.on(\"/\", showPage);\n  server.on(\"/ileri\", ahead);\n  server.on(\"/geri\", back);\n  server.on(\"/sol\", turnLeft);\n  server.on(\"/sag\", turnRight);\n  server.on(\"/dur\", halt);\n  server.begin();\n}\n\nvoid walk() {\n  // Yeni komuta yavaşça geç, gövde sarsılmasın.\n  left += (leftGoal - left) * 0.1;\n  right += (rightGoal - right) * 0.1;\n  float lift = LIFT * max(fabs(left), fabs(right));  // dururken ayak da kalkmaz\n\n  for (int leg = 0; leg < 6; leg++) {\n    int pair = leg / 2;  // 0 ön, 1 orta, 2 arka\n    int side = leg % 2;  // 0 sol, 1 sağ\n    float t = millis() / STEP + ((pair + side) % 2 == 0 ? 0 : 0.5);\n    t = t - floor(t);\n\n    float swing = SWING * (side == 0 ? left : right);  // her yanın kendi adımı\n    float hip, up = 0;\n    if (t < FLOOR) {\n      hip = swing * (1 - 2 * t / FLOOR);  // yerde: gövdeyi it\n    } else {\n      float air = (t - FLOOR) / (1 - FLOOR);\n      hip = swing * (2 * air - 1);  // havada: başa dön\n      up = lift * sin(air * PI);\n    }\n    joint(leg * 2, 90 + hip);\n    joint(leg * 2 + 1, STAND + up);\n  }\n}\n\nvoid loop() {\n  server.handleClient();  // telefondan istek geldi mi?\n  if (WiFi.softAPgetStationNum() == 0) leftGoal = rightGoal = 0;  // telefon koptuysa dur\n  walk();\n  delay(20);\n}\n",
+    "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst char* WIFI_NAME = \"Coff-Bug\";\nconst char* WIFI_PASSWORD = \"your-password\";  // at least 8 characters, use your own\n\nconst float STEP = 900;   // one step, milliseconds\nconst float FLOOR = 0.6;  // a foot stands for this part of a step\nconst float SWING = 22;   // how far the hip goes ahead and back\nconst float LIFT = 30;    // how far a foot lifts in the air\nconst float STAND = 90;   // angle of the thighs while standing\n\nAdafruit_PWMServoDriver pwm;\nWebServer server(80);\n\n// Length of the steps: 1 full ahead, 0 stop, -1 full back.\nfloat leftGoal = 0, rightGoal = 0;  // what the phone asks for\nfloat left = 0, right = 0;          // what the legs do now\n\n// The page the phone shows. Each button asks the board for its own address.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 88px; height: 88px; margin: 3px; font-size: 34px }\n</style>\n<button onclick=\"fetch('/ahead')\">▲</button><br>\n<button onclick=\"fetch('/left')\">◀</button>\n<button onclick=\"fetch('/stop')\">■</button>\n<button onclick=\"fetch('/right')\">▶</button><br>\n<button onclick=\"fetch('/back')\">▼</button>\n)html\";\n\nvoid order(float l, float r) {\n  leftGoal = l;\n  rightGoal = r;\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\nvoid ahead() { order(1, 1); }\nvoid back() { order(-1, -1); }\nvoid turnLeft() { order(-1, 1); }\nvoid turnRight() { order(1, -1); }\nvoid halt() { order(0, 0); }\n\n// Channel 2 x leg: hip, the next one: thigh.\nvoid joint(int channel, float degrees) {\n  pwm.writeMicroseconds(channel, 500 + degrees * 1900 / 180);\n}\n\nvoid setup() {\n  pwm.begin();\n  pwm.setPWMFreq(50);\n  for (int leg = 0; leg < 6; leg++) {\n    joint(leg * 2, 90);\n    joint(leg * 2 + 1, STAND);\n    delay(150);\n  }\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // start a network of its own\n  server.on(\"/\", showPage);\n  server.on(\"/ahead\", ahead);\n  server.on(\"/back\", back);\n  server.on(\"/left\", turnLeft);\n  server.on(\"/right\", turnRight);\n  server.on(\"/stop\", halt);\n  server.begin();\n}\n\nvoid walk() {\n  // Go over to a new order gently, without a jerk.\n  left += (leftGoal - left) * 0.1;\n  right += (rightGoal - right) * 0.1;\n  float lift = LIFT * max(fabs(left), fabs(right));  // no foot lifts while it stands\n\n  for (int leg = 0; leg < 6; leg++) {\n    int pair = leg / 2;  // 0 front, 1 middle, 2 back\n    int side = leg % 2;  // 0 left, 1 right\n    float t = millis() / STEP + ((pair + side) % 2 == 0 ? 0 : 0.5);\n    t = t - floor(t);\n\n    float swing = SWING * (side == 0 ? left : right);  // each side has its own step\n    float hip, up = 0;\n    if (t < FLOOR) {\n      hip = swing * (1 - 2 * t / FLOOR);  // on the floor: push the body\n    } else {\n      float air = (t - FLOOR) / (1 - FLOOR);\n      hip = swing * (2 * air - 1);  // in the air: back to the start\n      up = lift * sin(air * PI);\n    }\n    joint(leg * 2, 90 + hip);\n    joint(leg * 2 + 1, STAND + up);\n  }\n}\n\nvoid loop() {\n  server.handleClient();  // has the phone asked for something?\n  if (WiFi.softAPgetStationNum() == 0) leftGoal = rightGoal = 0;  // stop when the phone is gone\n  walk();\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robot olduğu yerde değil, bir yay çizerek sola dönsün istersen ne yazarsın?",
+        "en": "What do you write if the robot should turn left along a curve and not on the spot?"
+      },
+      "answer": {
+        "tr": "turnLeft içinde order(0.3, 1) yaz. İki yan da ileri yürür ama soldakiler daha kısa adım atar. Burada robot 6 saniyede yaklaşık 85 derece döner ve bunu yarıçapı 23 cm kadar olan bir yayda yapar.",
+        "en": "Write order(0.3, 1) in turnLeft. Both sides walk ahead, but the left legs take shorter steps. Here the robot turns about 85 degrees in 6 seconds along a curve with a radius of about 23 cm."
+      }
+    },
+    {
+      "ask": {
+        "tr": "0.1 yerine 1 yazarsan ne olur?",
+        "en": "What happens if you write 1 in place of 0.1?"
+      },
+      "answer": {
+        "tr": "Aradaki fark tek seferde kapanır, bacaklar yeni yerlerine sıçrar. Burada gövde komut anında 50 milisaniyede 8 mm yerine 16 mm'ye kadar kayar. Gerçek robotta bütün servolar aynı anda hızlanır; hem sarsıntı hem akım artar.",
+        "en": "The whole gap closes in one go and the legs jump to their new places. Here the body then moves up to 16 mm in 50 milliseconds when an order comes, and not 8 mm. On a real robot all servos speed up at the same moment, which means more shaking and more current."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Yengeç gibi yan yan yürüyebilir mi?",
+        "en": "Can it walk sideways like a crab?"
+      },
+      "answer": {
+        "tr": "Bu devreyle zor. Kalça ayağı öne ve arkaya, uyluk yukarı ve aşağı götürür; ayağı gövdeden uzaklaştırıp yaklaştıracak bir eklem yok. Her bacağa üçüncü bir servo, yani diz eklersen olur.",
+        "en": "Hardly with this circuit. The hip moves the foot ahead and back, the thigh up and down; no joint moves the foot away from the body and closer to it. It works with a third servo in every leg, a knee."
+      }
+    }
+  ]
+}

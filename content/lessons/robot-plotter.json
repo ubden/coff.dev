@@ -1,0 +1,722 @@
+{
+  "id": "robot-plotter",
+  "order": 85,
+  "minutes": 90,
+  "title": {
+    "tr": "Çizim makinesi",
+    "en": "Drawing machine"
+  },
+  "summary": {
+    "tr": "İki adım motoru kalemi kâğıdın üstünde gezdirir, bir servo onu indirip kaldırır. Makine bir kare, bir üçgen ve çatısı olan bir ev çizer.",
+    "en": "Two stepper motors move a pen over the paper and a servo puts it down and lifts it. The machine draws a square, a triangle and a house with a roof."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-830",
+        "at": [
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pico",
+        "item": "raspberry-pi/pico",
+        "at": [
+          16.79,
+          1.15
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "drvx",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          2,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motorx",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          2.6,
+          101
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "drvy",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          46,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motory",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          46.6,
+          101
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "pen",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -85,
+          2
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "a3"
+        ],
+        "to": [
+          "bb",
+          "L-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "drvx",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "drvx",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-6"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "drvx",
+          "IN1"
+        ],
+        "to": [
+          "bb",
+          "a9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "drvx",
+          "IN2"
+        ],
+        "to": [
+          "bb",
+          "a10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "drvx",
+          "IN3"
+        ],
+        "to": [
+          "bb",
+          "a11"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "drvx",
+          "IN4"
+        ],
+        "to": [
+          "bb",
+          "a12"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "motorx",
+          "A"
+        ],
+        "to": [
+          "drvx",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "motorx",
+          "B"
+        ],
+        "to": [
+          "drvx",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "motorx",
+          "C"
+        ],
+        "to": [
+          "drvx",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "motorx",
+          "D"
+        ],
+        "to": [
+          "drvx",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "motorx",
+          "+"
+        ],
+        "to": [
+          "drvx",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "drvy",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "drvy",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-20"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "drvy",
+          "IN1"
+        ],
+        "to": [
+          "bb",
+          "a14"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "drvy",
+          "IN2"
+        ],
+        "to": [
+          "bb",
+          "a15"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "drvy",
+          "IN3"
+        ],
+        "to": [
+          "bb",
+          "a16"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "drvy",
+          "IN4"
+        ],
+        "to": [
+          "bb",
+          "a17"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "motory",
+          "A"
+        ],
+        "to": [
+          "drvy",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "motory",
+          "B"
+        ],
+        "to": [
+          "drvy",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "motory",
+          "C"
+        ],
+        "to": [
+          "drvy",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "motory",
+          "D"
+        ],
+        "to": [
+          "drvy",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "motory",
+          "+"
+        ],
+        "to": [
+          "drvy",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "pen",
+          "Signal"
+        ],
+        "to": [
+          "bb",
+          "a20"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "pen",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+24"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "pen",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "paper",
+      "build": "plotter"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Pico ve pilin rayları",
+        "en": "The Pico and the rails of the battery"
+      },
+      "text": {
+        "tr": "Breadboard'da yalnız Pico kalsın: sol uçta durur, USB girişi sola bakar, GP0 1. sütundadır. Önceki derslerin kablolarını sök. Alttaki artı raya bir 3,3 V kablosu kalmasın, çünkü bu raya şimdi 6 V gelecek. Pil yuvasının kırmızı kablosu alttaki artı raya, siyah kablosu alttaki eksi raya gider. Pico'nun GND'si 3. sütundadır; onu da siyah bir kabloyla aynı eksi raya bağla. Pilleri yuvaya en son takacaksın.",
+        "en": "Leave only the Pico on the breadboard: at the left end, with its USB socket to the left and GP0 in column 1. Take out the wires of earlier lessons. No wire with 3.3 V may stay in the lower plus rail, because 6 V go there now. The red wire of the battery holder goes to the lower plus rail, the black one to the lower minus rail. GND of the Pico is in column 3; join it to the same minus rail with a black wire. The batteries go in last."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "pico",
+          "GND1"
+        ],
+        [
+          "bb",
+          "a3"
+        ],
+        [
+          "bb",
+          "L-2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki motor, iki sürücü",
+        "en": "Two motors, two drivers"
+      },
+      "text": {
+        "tr": "Her motorun beyaz fişini kendi sürücüsünün yuvasına tak, fiş tek yönde girer. İki sürücünün + ucunu alttaki artı raya, − ucunu alttaki eksi raya bağla. Motorun bir bobininden 100 mA geçer, Pico'nun bir pini ise 4 mA'e göre ayarlıdır. Bu yüzden akım pilden gelir, sürücü onu açıp kapatır. Dört pil 6 V verir, sürücü yaklaşık 1 V'unu kendinde tutar ve motora 5 V kalır.",
+        "en": "Push the white plug of each motor into the socket of its own driver, it fits in one direction only. Join the + contact of both drivers to the lower plus rail and the − contact to the lower minus rail. 100 mA flow through one coil of the motor, but a pin of the Pico is set for 4 mA. So the current comes from the battery and the driver switches it. Four cells give 6 V, the driver keeps about 1 V of it and 5 V are left for the motor."
+      },
+      "pins": [
+        [
+          "motorx",
+          "A"
+        ],
+        [
+          "motorx",
+          "B"
+        ],
+        [
+          "motorx",
+          "C"
+        ],
+        [
+          "motorx",
+          "D"
+        ],
+        [
+          "motorx",
+          "+"
+        ],
+        [
+          "motory",
+          "A"
+        ],
+        [
+          "motory",
+          "B"
+        ],
+        [
+          "motory",
+          "C"
+        ],
+        [
+          "motory",
+          "D"
+        ],
+        [
+          "motory",
+          "+"
+        ],
+        [
+          "drvx",
+          "VIN"
+        ],
+        [
+          "drvx",
+          "GND"
+        ],
+        [
+          "drvy",
+          "VIN"
+        ],
+        [
+          "drvy",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Sekiz sinyal kablosu",
+        "en": "Eight signal wires"
+      },
+      "text": {
+        "tr": "Soldaki sürücünün IN1, IN2, IN3 ve IN4 pinleri sırayla 9, 10, 11 ve 12. sütuna gider: GP6, GP7, GP8 ve GP9. Sağdaki sürücününkiler 14, 15, 16 ve 17. sütuna gider: GP10, GP11, GP12 ve GP13. Aradaki 13. sütun GND'dir, onu boş bırak. Bir ucu dişi kablo kullan.",
+        "en": "IN1, IN2, IN3 and IN4 of the driver on the left go to columns 9, 10, 11 and 12 in this order: GP6, GP7, GP8 and GP9. Those of the driver on the right go to columns 14, 15, 16 and 17: GP10, GP11, GP12 and GP13. Column 13 in between is GND, leave it empty. Use wires with a socket at one end."
+      },
+      "pins": [
+        [
+          "drvx",
+          "IN1"
+        ],
+        [
+          "drvx",
+          "IN2"
+        ],
+        [
+          "drvx",
+          "IN3"
+        ],
+        [
+          "drvx",
+          "IN4"
+        ],
+        [
+          "bb",
+          "a9"
+        ],
+        [
+          "bb",
+          "a10"
+        ],
+        [
+          "bb",
+          "a11"
+        ],
+        [
+          "bb",
+          "a12"
+        ],
+        [
+          "drvy",
+          "IN1"
+        ],
+        [
+          "drvy",
+          "IN2"
+        ],
+        [
+          "drvy",
+          "IN3"
+        ],
+        [
+          "drvy",
+          "IN4"
+        ],
+        [
+          "bb",
+          "a14"
+        ],
+        [
+          "bb",
+          "a15"
+        ],
+        [
+          "bb",
+          "a16"
+        ],
+        [
+          "bb",
+          "a17"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kalemi indiren servo",
+        "en": "The servo that puts the pen down"
+      },
+      "text": {
+        "tr": "Servonun turuncu ya da sarı sinyal kablosu 20. sütuna, GP15'e gider. Kırmızı kablosunu alttaki artı raya, kahverengi kablosunu alttaki eksi raya bağla. Kalem 70 derecede havadadır, 110 derecede kâğıda değer.",
+        "en": "The orange or yellow signal wire of the servo goes to column 20, that is GP15. Join its red wire to the lower plus rail and its brown wire to the lower minus rail. At 70 degrees the pen is up in the air, at 110 degrees it touches the paper."
+      },
+      "pins": [
+        [
+          "pen",
+          "Signal"
+        ],
+        [
+          "pen",
+          "VCC"
+        ],
+        [
+          "pen",
+          "GND"
+        ],
+        [
+          "bb",
+          "a20"
+        ],
+        [
+          "bb",
+          "L+24"
+        ],
+        [
+          "bb",
+          "L-25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dönmekten çizgiye",
+        "en": "From turning to a line"
+      },
+      "text": {
+        "tr": "Soldaki motor kalemi kâğıdın uzun kenarı boyunca (x), sağdaki kısa kenarı boyunca (y) götürür. Burada gövde hazırdır. Gerçeğinde motorun miline 20 dişli bir kasnak, üstüne dişleri 2 mm aralıklı bir kayış takılır: bir tam tur 20 × 2 = 40 mm yol eder. Bir tur 2048 adım olduğu için 1 mm yaklaşık 51 adımdır. Kalem nerede olduğunu bilmez, program onu sol alt köşede sanır. Kâğıdı, sol alt köşesi kalemin ucuna gelecek şekilde koy.",
+        "en": "The motor on the left moves the pen along the long side of the paper (x), the one on the right along the short side (y). Here the frame is ready. On a real one a pulley with 20 teeth sits on the shaft and carries a belt with its teeth 2 mm apart: one full turn makes 20 × 2 = 40 mm. A turn has 2048 steps, so 1 mm is about 51 steps. The pen does not know where it is, the program believes it stands in the lower left corner. Lay the paper so that its lower left corner is below the tip of the pen."
+      }
+    },
+    {
+      "title": {
+        "tr": "İki motorla düz çizgi",
+        "en": "A straight line with two motors"
+      },
+      "text": {
+        "tr": "Karenin kenarında tek motor döner. Eğik çizgide ikisi birlikte döner, ama aynı hızda değil. Diyelim ki x 4 adım, y 3 adım gidecek. go() uzun yol kadar, yani 4 kez döner. Her seferinde x'in sayacına 4, y'nin sayacına 3 ekler. Sayacı 4'e varan motor bir adım atar ve sayacından 4 düşülür. Böylece x dört kez, y üç kez adım atar ve ikisi aynı anda varır. Kâğıt üstünde birkaç satır dene. Bu yöntemi Jack Bresenham 1962'de bir çizim makinesi için buldu.",
+        "en": "Along the side of the square only one motor turns. For a slanted line both turn together, but not equally fast. Say x has to go 4 steps and y 3 steps. go() repeats as often as the longer way needs, that is 4 times. Each time it adds 4 to the counter of x and 3 to the counter of y. A motor whose counter reaches 4 makes a step, and 4 is taken off its counter. So x steps four times and y three times, and both arrive together. Try a few rounds on paper. Jack Bresenham found this method in 1962 for a drawing machine."
+      }
+    },
+    {
+      "title": {
+        "tr": "Çizdir",
+        "en": "Let it draw"
+      },
+      "text": {
+        "tr": "Kabloları bir daha denetle, pilleri tak ve programı çalıştır. Burada \"Robot\" görünümünü aç ve elektriği ver. Kalem kareyi, üçgeni ve evi çizer, yaklaşık 45 saniyede köşesine döner. Sonra evine bir kapı ekle: DOOR = [(67, 10), (67, 18), (73, 18), (73, 10)] listesini yaz ve draw(HOUSE) satırının altına draw(DOOR) koy. Gerçek makinede resim aynadaki gibi ters çıkarsa, ters giden motorun dört pin numarasını programda tersten yaz: (9, 8, 7, 6) gibi.",
+        "en": "Check the wires once more, put the batteries in and run the program. Here, open the view \"Robot\" and switch the power on. The pen draws the square, the triangle and the house and is back in its corner after about 45 seconds. Then give your house a door: write the list DOOR = [(67, 10), (67, 18), (73, 18), (73, 10)] and put draw(DOOR) below the line draw(HOUSE). If a real machine draws everything as in a mirror, write the four pin numbers of the motor that goes the wrong way in reverse order, like (9, 8, 7, 6)."
+      }
+    }
+  ],
+  "language": "python",
+  "code": {
+    "tr": "from machine import Pin, PWM\nfrom time import sleep, sleep_ms, sleep_us\n\nSTEPS = 2048 / 40   # 1 mm için adım: bir tur 2048 adım, 40 mm yol\nPAUSE = 2300        # iki adım arası bekleme, mikrosaniye\nUP, DOWN = 70, 110  # kalemin servosu, derece\n\nX = [Pin(n, Pin.OUT) for n in (6, 7, 8, 9)]\nY = [Pin(n, Pin.OUT) for n in (10, 11, 12, 13)]\nCOILS = ((1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1))  # her adımda açık olan bobinler\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # kalemin yeri, adım olarak: sol alt köşe\n\n# Şekiller: kalemin sırayla gideceği köşeler, (x, y), mm\nSQUARE = [(10, 10), (25, 10), (25, 25), (10, 25), (10, 10)]\nTRIANGLE = [(35, 10), (50, 10), (42.5, 25), (35, 10)]\nHOUSE = [(60, 25), (60, 10), (80, 10), (80, 25), (60, 25), (70, 35), (80, 25)]\n\n\ndef turn(motor, step):\n    for pin, on in zip(motor, COILS[step % 4]):\n        pin.value(on)\n\n\ndef pen(angle):     # 0 derece 500, 180 derece 2400 mikrosaniyelik vuruştur\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # düz bir çizgiyle (x, y) noktasına git\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for _ in range(longest):\n        for i, motor in ((0, X), (1, Y)):\n            count[i] += way[i]\n            if count[i] >= longest:          # sayaç doldu: bir adım at\n                count[i] -= longest\n                at[i] += 1 if goal[i] > at[i] else -1\n                turn(motor, at[i])\n        sleep_us(PAUSE)\n\n\ndef draw(corners):\n    pen(UP)\n    go(*corners[0])\n    pen(DOWN)\n    for x, y in corners[1:]:\n        go(x, y)\n    pen(UP)\n\n\ndraw(SQUARE)\ndraw(TRIANGLE)\ndraw(HOUSE)\ngo(0, 0)            # köşeye dön, bir sonraki resim de oradan başlasın\nfor pin in X + Y:   # akımı kes, motorlar ısınmasın\n    pin.off()\nwhile True:\n    sleep(1)\n",
+    "en": "from machine import Pin, PWM\nfrom time import sleep, sleep_ms, sleep_us\n\nSTEPS = 2048 / 40   # steps for 1 mm: a turn has 2048 steps and makes 40 mm\nPAUSE = 2300        # wait between two steps, microseconds\nUP, DOWN = 70, 110  # servo of the pen, degrees\n\nX = [Pin(n, Pin.OUT) for n in (6, 7, 8, 9)]\nY = [Pin(n, Pin.OUT) for n in (10, 11, 12, 13)]\nCOILS = ((1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1))  # coils that are on in each step\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # where the pen is, in steps: lower left corner\n\n# Shapes: the corners the pen goes to one after the other, (x, y), mm\nSQUARE = [(10, 10), (25, 10), (25, 25), (10, 25), (10, 10)]\nTRIANGLE = [(35, 10), (50, 10), (42.5, 25), (35, 10)]\nHOUSE = [(60, 25), (60, 10), (80, 10), (80, 25), (60, 25), (70, 35), (80, 25)]\n\n\ndef turn(motor, step):\n    for pin, on in zip(motor, COILS[step % 4]):\n        pin.value(on)\n\n\ndef pen(angle):     # 0 degrees is a pulse of 500, 180 degrees one of 2400 microseconds\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # go to the point (x, y) in a straight line\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for _ in range(longest):\n        for i, motor in ((0, X), (1, Y)):\n            count[i] += way[i]\n            if count[i] >= longest:          # the counter is full: make a step\n                count[i] -= longest\n                at[i] += 1 if goal[i] > at[i] else -1\n                turn(motor, at[i])\n        sleep_us(PAUSE)\n\n\ndef draw(corners):\n    pen(UP)\n    go(*corners[0])\n    pen(DOWN)\n    for x, y in corners[1:]:\n        go(x, y)\n    pen(UP)\n\n\ndraw(SQUARE)\ndraw(TRIANGLE)\ndraw(HOUSE)\ngo(0, 0)            # back to the corner, the next picture begins there too\nfor pin in X + Y:   # switch the current off so that the motors stay cool\n    pin.off()\nwhile True:\n    sleep(1)\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Karenin bir kenarını çizmek kaç saniye sürer?",
+        "en": "How many seconds does one side of the square take?"
+      },
+      "answer": {
+        "tr": "1 mm için 2048 / 40 = 51,2 adım gerekir. Kenar 15 mm olduğuna göre 15 × 51,2 = 768 adımdır. Bir adım, beklemesi ve hesabıyla birlikte yaklaşık 2,5 milisaniye sürer: 768 × 2,5 = 1920 milisaniye, yani 2 saniyeden biraz az.",
+        "en": "1 mm takes 2048 / 40 = 51.2 steps. The side is 15 mm long, so it has 15 × 51.2 = 768 steps. A step with its wait and its sums takes about 2.5 milliseconds: 768 × 2.5 = 1920 milliseconds, a little less than 2 seconds."
+      }
+    },
+    {
+      "ask": {
+        "tr": "PAUSE'u 1500 yaparsan ne olur?",
+        "en": "What happens if you set PAUSE to 1500?"
+      },
+      "answer": {
+        "tr": "Bir adım yaklaşık 1,7 milisaniyeye iner, bu saniyede 600 adıma yakındır. Bu motor 5 V ile saniyede en çok 500 adıma yetişir. Yetişemeyince adım kaçırır, ama program bunu bilmez ve her adımı atılmış sayar. Burada şekiller küçülür, yerleri kayar ve üçgenin kenarları birleşmez.",
+        "en": "A step then takes about 1.7 milliseconds, which is close to 600 steps a second. With 5 V this motor can follow 500 steps a second at most. When it cannot keep up it misses steps, but the program does not know that and counts every one of them. Here the shapes get smaller and move away from their places, and the sides of the triangle do not meet."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Program bitince neden bütün pinleri kapatır?",
+        "en": "Why does the program switch all pins off at the end?"
+      },
+      "answer": {
+        "tr": "Adım motoru dururken de akım çeker, çünkü bobinleri mili yerinde tutar. Burada iki motorun ikişer bobini açık kalırdı: 4 × 100 = 400 mA. Resim bittiği hâlde motorlar ısınır, piller boşuna biterdi.",
+        "en": "A stepper motor takes current even while it stands still, because its coils hold the shaft in place. Here two coils of each motor would stay on: 4 × 100 = 400 mA. The motors would get warm and the batteries run down although the picture is done."
+      }
+    }
+  ]
+}

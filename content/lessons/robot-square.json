@@ -1,0 +1,404 @@
+{
+  "id": "robot-square",
+  "order": 68,
+  "minutes": 60,
+  "title": {
+    "tr": "Dümdüz giden robot",
+    "en": "A robot that drives dead straight"
+  },
+  "summary": {
+    "tr": "İki motor hiçbir zaman tam eşit dönmez, robot da bu yüzden yavaş yavaş yana kayar. Jiroskop ne kadar döndüğünü söyler; robot sapmasını düzeltir ve düzgün bir kare çizer.",
+    "en": "Two motors never turn at exactly the same speed, so a robot slowly drifts to one side. A gyroscope tells how far it has turned; the robot corrects itself and drives a neat square."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "mpu",
+        "item": "generic/gy-521",
+        "at": [
+          33,
+          72
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "mpu",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "mpu",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "mpu",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "mpu",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "room"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Kablolar aynı kalır",
+        "en": "The wires stay the same"
+      },
+      "text": {
+        "tr": "Yokuşu hisseden robotla başla, bu derste hiçbir kablo değişmez. Yalnız sensörün dört kablosuna bir daha bak: VCC VIN'e, GND yanındaki GND'ye, SCL D25'e, SDA D26'ya gider. Sensör robotun ortasında düz dursun.",
+        "en": "Start with the robot that feels the slope; no wire changes in this lesson. Only check the four wires of the sensor once more: VCC goes to VIN, GND to the GND next to it, SCL to D25 and SDA to D26. The sensor should lie level in the middle of the robot."
+      },
+      "pins": [
+        [
+          "mpu",
+          "VCC"
+        ],
+        [
+          "mpu",
+          "GND"
+        ],
+        [
+          "mpu",
+          "SCL"
+        ],
+        [
+          "mpu",
+          "SDA"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Biri hep daha zayıf",
+        "en": "One is always weaker"
+      },
+      "text": {
+        "tr": "Aynı kutudan çıkan iki motor bile aynı güçle biraz farklı hızda döner. Buradaki motorlar birbirinin aynısı, bu yüzden farkı program yapar: WEAK sayısı sağ motora gücün yalnız %85'ini verir. Gerçek robotta WEAK sayısını 1 yaz, fark zaten vardır.",
+        "en": "Even two motors from the same box turn at slightly different speeds with the same power. The motors here are exactly alike, so the program makes the difference: WEAK gives the right motor only 85% of the power. On a real robot write 1 for WEAK, the difference is there anyway."
+      }
+    },
+    {
+      "title": {
+        "tr": "Hızı topla, açı çıksın",
+        "en": "Add up the speed to get the angle"
+      },
+      "text": {
+        "tr": "Geçen derste sensörün eğim ölçen yanını kullandın. Aynı çipte bir de jiroskop vardır: robotun saniyede kaç derece döndüğünü söyler. Robot yarım saniye boyunca saniyede 20 derece döndüyse 20 × 0,5 = 10 derece dönmüştür. feel() bunu çok kısa aralıklarla yapar ve hepsini angle içinde toplar. Sola dönüş artı, sağa dönüş eksidir.",
+        "en": "In the last lesson you used the side of the sensor that measures a slope. The same chip also holds a gyroscope: it tells how many degrees a second the robot turns. If the robot has turned at 20 degrees a second for half a second, it has turned 20 × 0.5 = 10 degrees. feel() does this at very short intervals and adds everything up in angle. A turn to the left is plus, a turn to the right is minus."
+      }
+    },
+    {
+      "title": {
+        "tr": "Önce düzeltmeden dene",
+        "en": "First without correcting"
+      },
+      "text": {
+        "tr": "CORRECT değerini false yap ve elektrik ver. Robot sağa kıvrılır; seri ekran ilk kenarın sonunda yaklaşık 44 derece sapma gösterir ve mavi izin kenarları yay gibi kıvrık olur. Sonra yeniden true yap. Artık her turda bakması gereken yön (target) ile baktığı yön (angle) karşılaştırılır. Aradaki fark KP ile çarpılır: sol tekerlek o kadar yavaşlar, sağ tekerlek o kadar hızlanır.",
+        "en": "Set CORRECT to false and turn the power on. The robot curves to the right; at the end of the first side the serial monitor shows that it is about 44 degrees off, and the sides of the blue trail are bent like a bow. Then set it back to true. Now every round compares the way the robot should look (target) with the way it does look (angle). The difference is multiplied by KP: the left wheel gets slower by that much and the right one faster."
+      }
+    },
+    {
+      "title": {
+        "tr": "Kareyi çiz",
+        "en": "Drive the square"
+      },
+      "text": {
+        "tr": "\"Üstten\" düğmesine bas. Sapma her kenarda 2 derecenin altında kalır ve robot başladığı yerin 2 cm yakınında durur. Köşelerde target 90 artar, robot oraya kadar olduğu yerde döner. Gerçek robotta açtıktan sonra bir saniye robota dokunma: program o sırada sensörün dururken gösterdiği küçük hızı (rest) ölçer. Kenarın uzunluğunu SIDE belirler.",
+        "en": "Press \"From above\". The robot stays less than 2 degrees off on every side and stops within 2 cm of where it began. At a corner target grows by 90 and the robot turns on the spot until it gets there. Do not touch a real robot for one second after you switch it on: during that time the program measures the small speed that the sensor shows at rest (rest). SIDE sets the length of a side."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n\nconst int MPU = 0x68;  // sensörün adresi\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst bool CORRECT = true;  // false yap: robot sapmasını düzeltmez\nconst float WEAK = 0.85;    // sağ motor zayıfmış gibi yap; gerçek robotta 1 yaz\nconst int SPEED = 170;\nconst int SIDE = 2000;      // bir kenar kaç milisaniye sürer\nconst float KP = 8;         // ne kadar saparsa o kadar sert düzelt\n\nfloat rest = 0;    // robot dururken sensörün gösterdiği hız\nfloat angle = 0;   // başlangıçtan beri kaç derece döndüm? sol artı\nfloat target = 0;  // bakmam gereken yön\nunsigned long last;\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  left = constrain(left, -255, 255);\n  right = constrain(right, -255, 255) * WEAK;\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Robot şu anda saniyede kaç derece dönüyor?\nfloat spin() {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x47);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 2);\n  int high = Wire.read();\n  int16_t raw = high << 8 | Wire.read();\n  return raw / 131.0;\n}\n\n// Hızı geçen süreyle çarpar ve açıya ekler.\nvoid feel() {\n  float speed = spin() - rest;\n  unsigned long now = micros();\n  angle += speed * (now - last) / 1000000;\n  last = now;\n}\n\nvoid halt() {\n  drive(0, 0);\n  for (int i = 0; i < 100; i++) {  // dururken de saymaya devam et\n    feel();\n    delay(3);\n  }\n}\n\nvoid straight() {\n  unsigned long start = millis();\n  while (millis() - start < SIDE) {\n    feel();\n    float turn = CORRECT ? KP * (target - angle) : 0;\n    drive(SPEED - turn, SPEED + turn);\n  }\n  halt();\n}\n\nvoid corner() {\n  target += 90;\n  while (target - angle > 5) {  // motorlar hemen durmaz, biraz önce kes\n    feel();\n    drive(-120, 120);\n  }\n  halt();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin(26, 25);  // SDA, SCL\n  Wire.beginTransmission(MPU);  // sensörü uyandır\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(500);\n  for (int i = 0; i < 200; i++) {  // robot dururken ölç: sensör tam sıfır göstermez\n    rest += spin() / 200;\n    delay(2);\n  }\n  last = micros();\n\n  for (int side = 1; side <= 4; side++) {\n    straight();\n    Serial.print(\"Kenar \");\n    Serial.print(side);\n    Serial.print(\", sapma (derece): \");\n    Serial.println(angle - target);\n    corner();\n  }\n}\n\nvoid loop() {}\n",
+    "en": "#include <Wire.h>\n\nconst int MPU = 0x68;  // address of the sensor\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst bool CORRECT = true;  // set it to false: the robot does not correct itself\nconst float WEAK = 0.85;    // pretend that the right motor is weak; write 1 on a real robot\nconst int SPEED = 170;\nconst int SIDE = 2000;      // how many milliseconds one side takes\nconst float KP = 8;         // the further off, the harder the correction\n\nfloat rest = 0;    // speed that the sensor shows while the robot stands still\nfloat angle = 0;   // how many degrees have I turned since the start? left is plus\nfloat target = 0;  // the way I should look\nunsigned long last;\n\n// A speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  left = constrain(left, -255, 255);\n  right = constrain(right, -255, 255) * WEAK;\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// How many degrees a second does the robot turn right now?\nfloat spin() {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x47);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 2);\n  int high = Wire.read();\n  int16_t raw = high << 8 | Wire.read();\n  return raw / 131.0;\n}\n\n// Multiplies the speed by the time that has passed and adds it to the angle.\nvoid feel() {\n  float speed = spin() - rest;\n  unsigned long now = micros();\n  angle += speed * (now - last) / 1000000;\n  last = now;\n}\n\nvoid halt() {\n  drive(0, 0);\n  for (int i = 0; i < 100; i++) {  // keep counting while it comes to rest\n    feel();\n    delay(3);\n  }\n}\n\nvoid straight() {\n  unsigned long start = millis();\n  while (millis() - start < SIDE) {\n    feel();\n    float turn = CORRECT ? KP * (target - angle) : 0;\n    drive(SPEED - turn, SPEED + turn);\n  }\n  halt();\n}\n\nvoid corner() {\n  target += 90;\n  while (target - angle > 5) {  // the motors do not stop at once, so end a little early\n    feel();\n    drive(-120, 120);\n  }\n  halt();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin(26, 25);  // SDA, SCL\n  Wire.beginTransmission(MPU);  // wake the sensor up\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(500);\n  for (int i = 0; i < 200; i++) {  // measure at rest: the sensor does not show exactly zero\n    rest += spin() / 200;\n    delay(2);\n  }\n  last = micros();\n\n  for (int side = 1; side <= 4; side++) {\n    straight();\n    Serial.print(\"Side \");\n    Serial.print(side);\n    Serial.print(\", off by (degrees): \");\n    Serial.println(angle - target);\n    corner();\n  }\n}\n\nvoid loop() {}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robot sapmasını düzeltiyor. Neden yine de 1,75 derece sapmış kalıyor?",
+        "en": "The robot corrects itself. Why does it still stay 1.75 degrees off?"
+      },
+      "answer": {
+        "tr": "İki tekerleğin eşit dönmesi için turn yaklaşık 14 olmalı: sol 170 − 14 = 156, sağ (170 + 14) × 0,85 = 156. turn da ancak sapma varsa oluşur: 8 × 1,75 = 14. KP sayısını 20 yaparsan 0,7 derece yeter, çünkü 20 × 0,7 = 14.",
+        "en": "For both wheels to turn alike, turn has to be about 14: 170 − 14 = 156 on the left and (170 + 14) × 0.85 = 156 on the right. But there is only a turn while the robot is off: 8 × 1.75 = 14. With KP at 20 it takes no more than 0.7 degrees, because 20 × 0.7 = 14."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Sensör dururken saniyede 0,5 derece gösteriyor ve program bunu çıkarmıyor. Kare 12 saniye sürerse ne olur?",
+        "en": "At rest the sensor shows 0.5 degrees a second and the program does not subtract it. What happens if the square takes 12 seconds?"
+      },
+      "answer": {
+        "tr": "Açı 0,5 × 12 = 6 derece yanlış çıkar. Robot kendini doğru sanır ama son kenarı 6 derece yamuk çizer. rest bu yüzden ölçülür. Yine de jiroskopla bulunan açı uzun sürede yavaş yavaş kayar.",
+        "en": "The angle comes out wrong by 0.5 × 12 = 6 degrees. The robot believes that it is right, but its last side is 6 degrees askew. That is why rest is measured. Even so, an angle from a gyroscope drifts slowly over a long time."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Kare yerine üçgen çizsin istersen neyi değiştirirsin?",
+        "en": "What do you change to get a triangle in place of a square?"
+      },
+      "answer": {
+        "tr": "Tam bir turda robot 360 derece döner. Üç köşeye bölünce 360 / 3 = 120 olur. target += 120 ve side <= 3 yaz.",
+        "en": "In a full round the robot turns by 360 degrees. Shared among three corners this gives 360 / 3 = 120. Write target += 120 and side <= 3."
+      }
+    }
+  ]
+}

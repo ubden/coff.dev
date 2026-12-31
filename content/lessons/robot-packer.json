@@ -1,0 +1,702 @@
+{
+  "id": "robot-packer",
+  "order": 82,
+  "minutes": 90,
+  "title": {
+    "tr": "Sayan paketleme hattı",
+    "en": "A packing line that counts"
+  },
+  "summary": {
+    "tr": "Bir sensör bandın üstünden geçen küpleri sayar. Her üç küpte bir kapı öbür kutuya geçer, küçük ekran sayıyı gösterir ve küp gelmezse haber verir.",
+    "en": "A sensor counts the cubes that go by on the belt. After every three cubes the gate changes to the other box. A small display shows the count and tells you when no cube comes."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          -56
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          22,
+          76
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motor",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -62,
+          72
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          6
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "gate",
+        "item": "towerpro/sg90",
+        "at": [
+          40,
+          -134
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye",
+        "item": "generic/e18-d80nk",
+        "at": [
+          -72,
+          -1
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "oled",
+        "item": "generic/ssd1306-128x64-i2c",
+        "at": [
+          -34,
+          -5
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pull",
+        "item": "generic/resistor",
+        "at": [
+          20.65,
+          -21.26
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 10000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D27"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "motor",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "motor",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "gate",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "gate",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-10"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "gate",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "eye",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "eye",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye",
+          "OUT"
+        ],
+        "to": [
+          "bb",
+          "b3"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "a3"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "a7"
+        ],
+        "to": [
+          "bb",
+          "L+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "oled",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "oled",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "oled",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "oled",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "belt",
+      "things": {
+        "cubes": [
+          {
+            "at": [
+              360,
+              290
+            ],
+            "size": 30,
+            "look": "red"
+          },
+          {
+            "at": [
+              328,
+              290
+            ],
+            "size": 30,
+            "look": "green"
+          },
+          {
+            "at": [
+              296,
+              290
+            ],
+            "size": 30,
+            "look": "blue"
+          },
+          {
+            "at": [
+              264,
+              290
+            ],
+            "size": 30,
+            "look": "green"
+          },
+          {
+            "at": [
+              232,
+              290
+            ],
+            "size": 30,
+            "look": "red"
+          },
+          {
+            "at": [
+              200,
+              290
+            ],
+            "size": 30,
+            "look": "blue"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Konveyörden başla",
+        "en": "Start from the conveyor"
+      },
+      "text": {
+        "tr": "\"Renkleri ayıran konveyör\" dersinin devresinden renk sensörünü ve iki servoyu sök. Önce pilleri çıkar ve USB'yi çek. Bandı yürüten motor yerinde kalır: OUT3 ile OUT4 motora, ENB D25'e, IN4 D26'ya, IN3 D27'ye gider. Üstteki raylar pilden 6 V taşır, alttakiler ESP32'nin 3V3 ve GND pininden 3,3 V. İki eksi ray siyah bir kabloyla birleşiktir.",
+        "en": "Take the colour sensor and the two servos out of the circuit of \"A conveyor that sorts by colour\". Before that, take the batteries out and unplug USB. The motor that moves the belt stays: OUT3 and OUT4 go to the motor, ENB to D25, IN4 to D26, IN3 to D27. The upper rails carry 6 V from the batteries, the lower ones 3.3 V from the pins 3V3 and GND of the ESP32. A black wire joins the two minus rails."
+      },
+      "pins": [
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "motor",
+          "M1"
+        ],
+        [
+          "motor",
+          "M2"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "esp",
+          "D27"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kapı",
+        "en": "The gate"
+      },
+      "text": {
+        "tr": "Servonun kırmızı kablosunu üstteki artı raya, kahverengisini üstteki eksi raya, turuncusunu D19'a bağla. 45 derecede kol bandın üstüne uzanır ve küp yandaki kutuya kayar. 90 derecede kol bandın yanında durur, küp düz gider ve sondaki kutuya düşer. Bir kutu dolarken öbürünü boşaltabilirsin, bant hiç durmaz.",
+        "en": "Join the red wire of the servo to the upper plus rail, the brown one to the upper minus rail and the orange one to D19. At 45 degrees the arm reaches across the belt and the cube slides into the box at the side. At 90 degrees the arm lies beside the belt, and the cube goes straight on and drops into the box at the end. While one box fills up you can empty the other one, and the belt never stops."
+      },
+      "pins": [
+        [
+          "gate",
+          "VCC"
+        ],
+        [
+          "gate",
+          "GND"
+        ],
+        [
+          "gate",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D19"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Cisim sensörü",
+        "en": "The object sensor"
+      },
+      "text": {
+        "tr": "E18-D80NK önünde bir cisim olup olmadığını söyler. Kahverengi kablosu 5 V ister, onu VIN'e bağla: kart USB'deyken bu pin 5 V'a yakındır. Mavi kablosu GND'dir, alttaki eksi raya gider. Siyah kablosu burada eksi değil, çıkıştır: onu 3. sütuna tak. Çizimde bu üç kablo kırmızı, siyah ve sarı görünür. Bazı satıcıların renkleri başkadır, etikete bak. Sensör bandın yanından karşıya bakar: bandın ortasından 62 mm uzakta, bandın 15 mm üstünde ve kapının milinden 70 mm önce.",
+        "en": "The E18-D80NK tells you whether something is in front of it. Its brown wire wants 5 V, so join it to VIN: with the board on USB this pin has nearly 5 V. Its blue wire is GND and goes to the lower minus rail. Its black wire is not the minus here, it is the output: plug it into column 3. In the drawing these three wires are red, black and yellow. Some sellers use other colours, so read the label. The sensor looks across the belt from the side: 62 mm from the middle of the belt, 15 mm above it and 70 mm before the shaft of the gate."
+      },
+      "pins": [
+        [
+          "eye",
+          "VCC"
+        ],
+        [
+          "eye",
+          "GND"
+        ],
+        [
+          "eye",
+          "OUT"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "bb",
+          "b3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çıkışı 10 kΩ tutar",
+        "en": "10 kΩ holds the output"
+      },
+      "text": {
+        "tr": "Bu sensör bir cisim görünce çıkışını GND'ye bağlar, görmeyince bırakır. Kendisi 1 veremez. Bu işi bir direnç yapar: 10 kΩ'u 3 ile 7. sütun arasına tak, 7. sütunu alttaki artı raya bağla. 3. sütundan D23'e sarı bir kablo çek. Artık küp yokken 1, küp varken 0 okursun. Direnci 5 V'a bağlama: ESP32'nin pinleri 3,3 V'tan fazlasını kaldırmaz.",
+        "en": "When this sensor sees something it joins its output to GND, otherwise it lets go of it. It cannot give a 1 by itself. A resistor does that: plug 10 kΩ between columns 3 and 7 and join column 7 to the lower plus rail. Run a yellow wire from column 3 to D23. Now you read 1 without a cube and 0 with a cube. Do not join the resistor to 5 V: the pins of the ESP32 cannot take more than 3.3 V."
+      },
+      "pins": [
+        [
+          "pull",
+          "1"
+        ],
+        [
+          "pull",
+          "2"
+        ],
+        [
+          "bb",
+          "a3"
+        ],
+        [
+          "bb",
+          "a7"
+        ],
+        [
+          "esp",
+          "D23"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Ekran",
+        "en": "The display"
+      },
+      "text": {
+        "tr": "Ekranın VCC'si alttaki artı raya, GND'si alttaki eksi raya, SCL'si D22'ye, SDA'sı D21'e gider. Kütüphane Yöneticisi'nden \"Adafruit SSD1306\" kütüphanesini kur ve istediği öbür kütüphaneleri de kabul et. ESP32Servo konveyör dersinden kuruludur. Ekranın yazı tipinde ü harfi yoktur, o yüzden programda KUP yazar.",
+        "en": "VCC of the display goes to the lower plus rail, GND to the lower minus rail, SCL to D22 and SDA to D21. Install the library \"Adafruit SSD1306\" from the Library Manager and accept the other libraries it asks for. You already have ESP32Servo from the lesson with the conveyor."
+      },
+      "pins": [
+        [
+          "oled",
+          "VCC"
+        ],
+        [
+          "oled",
+          "GND"
+        ],
+        [
+          "oled",
+          "SCL"
+        ],
+        [
+          "oled",
+          "SDA"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Her küpü bir kez say",
+        "en": "Count every cube once"
+      },
+      "text": {
+        "tr": "Program sensöre saniyede onlarca kez bakar. Bir küp önünden geçerken hepsinde 0 okur, ama küp yine tek küptür. Bu yüzden 0'ları değil, değişme anını sayarız. now şimdiki bakıştır, before bir önceki. Şimdi küp varsa ve az önce yoksa, yeni bir küp gelmiştir. Bu değişme anına kenar denir. Kapının yeri de hep bu anda seçilir.",
+        "en": "The program looks at the sensor dozens of times a second. While a cube goes by it reads 0 every time, but it is still one cube. So we do not count the zeros, we count the moment of change. now is this look, before is the one before it. If there is a cube now and there was none just before, a new cube has come. This moment of change is called an edge. The place of the gate is also chosen at this moment."
+      }
+    },
+    {
+      "title": {
+        "tr": "Hattı çalıştır",
+        "en": "Start the line"
+      },
+      "text": {
+        "tr": "Pilleri tak, \"Robot\" görünümünü aç ve elektriği ver. İlk üç küp yandaki kutuya, sonraki üçü sondaki kutuya gider. Burada altı küp vardır: hepsi kutuya girince biri kutuları boşaltıp küpleri yeniden sıraya koyar. O arada 4 saniye küp gelmez ve ekranda KUP YOK yazar. Gerçek sensörün arkasında küçük bir vida vardır: küp önündeyken kırmızı ışığı yanacak, küp gidince sönecek kadar çevir. Karşıda yakın bir duvar ya da elin varsa onu da küp sanır.",
+        "en": "Put the batteries in, open the view \"Robot\" and switch the power on. The first three cubes go into the box at the side, the next three into the one at the end. There are six cubes here: when all of them are in the boxes, somebody empties the boxes and puts the cubes back into the row. Meanwhile no cube comes for 4 seconds and the display says NO CUBE. A real sensor has a small screw at its back: turn it until the red light is on with a cube in front and off when the cube is gone. If a wall or your hand is close on the other side, it takes that for a cube too."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <ESP32Servo.h>\n\nconst int EYE = 23;                      // cisim sensörü: önünde küp varken 0\nconst int GATE = 19;                     // kapının servosu\nconst int ENB = 25, IN3 = 27, IN4 = 26;  // bandın motoru\nconst int SPEED = 200;                   // bandın hızı, 0 ile 255 arası\nconst int IN_BOX = 3;                    // bir kutuya girecek küp\nconst int OPEN = 45, SHUT = 90;          // 45: küp yandaki kutuya kayar, 90: düz gider\nconst unsigned long LATE = 4000;         // bu kadar milisaniye küp gelmezse uyar\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nServo gate;\nint box = 1;               // dolan kutu: 1 yandaki, 2 sondaki\nint inBox = 0;             // o kutuya giden küpler\nint total = 0;\nbool before = false;       // bir önceki bakışta küp var mıydı?\nbool warned = false;\nunsigned long last = 0;    // son küpün geldiği an\n\nvoid show() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  if (warned) {\n    screen.print(\"KUP YOK\");\n  } else {\n    screen.print(\"Kutu \");\n    screen.print(box);\n  }\n  screen.setTextSize(3);\n  screen.setCursor(0, 22);\n  screen.print(inBox);\n  screen.print(\" / \");\n  screen.print(IN_BOX);\n  screen.setTextSize(1);\n  screen.setCursor(0, 54);\n  screen.print(\"Toplam \");\n  screen.print(total);\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(EYE, INPUT);\n  gate.attach(GATE, 500, 2400);\n  gate.write(SHUT);\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Ekran açılamadı\");\n    while (true) delay(100);\n  }\n  screen.setTextColor(SSD1306_WHITE);\n  show();\n  pinMode(ENB, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  digitalWrite(IN3, HIGH);\n  digitalWrite(IN4, LOW);\n  analogWrite(ENB, SPEED);\n}\n\nvoid loop() {\n  bool now = digitalRead(EYE) == LOW;\n  if (now && !before) {            // kenar: küp tam şimdi geldi\n    if (inBox == IN_BOX) {         // kutu dolmuştu: bu küp öbür kutunun ilki\n      box = 3 - box;\n      inBox = 0;\n    }\n    inBox++;\n    total++;\n    gate.write(box == 1 ? OPEN : SHUT);\n    last = millis();\n    warned = false;\n    show();\n    Serial.println(total);\n  }\n  before = now;\n\n  if (!warned && millis() - last > LATE) {\n    warned = true;\n    show();\n  }\n  delay(10);\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <ESP32Servo.h>\n\nconst int EYE = 23;                      // object sensor: 0 while a cube is in front of it\nconst int GATE = 19;                     // servo of the gate\nconst int ENB = 25, IN3 = 27, IN4 = 26;  // motor of the belt\nconst int SPEED = 200;                   // speed of the belt, from 0 to 255\nconst int IN_BOX = 3;                    // cubes for one box\nconst int OPEN = 45, SHUT = 90;          // 45: the cube slides into the side box, 90: it goes straight on\nconst unsigned long LATE = 4000;         // warn when no cube comes for so many milliseconds\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nServo gate;\nint box = 1;               // the box that fills up: 1 at the side, 2 at the end\nint inBox = 0;             // cubes that went into it\nint total = 0;\nbool before = false;       // was there a cube at the last look?\nbool warned = false;\nunsigned long last = 0;    // the moment when the last cube came\n\nvoid show() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  if (warned) {\n    screen.print(\"NO CUBE\");\n  } else {\n    screen.print(\"Box \");\n    screen.print(box);\n  }\n  screen.setTextSize(3);\n  screen.setCursor(0, 22);\n  screen.print(inBox);\n  screen.print(\" / \");\n  screen.print(IN_BOX);\n  screen.setTextSize(1);\n  screen.setCursor(0, 54);\n  screen.print(\"Total \");\n  screen.print(total);\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(EYE, INPUT);\n  gate.attach(GATE, 500, 2400);\n  gate.write(SHUT);\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"The display did not start\");\n    while (true) delay(100);\n  }\n  screen.setTextColor(SSD1306_WHITE);\n  show();\n  pinMode(ENB, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  digitalWrite(IN3, HIGH);\n  digitalWrite(IN4, LOW);\n  analogWrite(ENB, SPEED);\n}\n\nvoid loop() {\n  bool now = digitalRead(EYE) == LOW;\n  if (now && !before) {            // the edge: a cube has just arrived\n    if (inBox == IN_BOX) {         // that box was full: this cube is the first of the other one\n      box = 3 - box;\n      inBox = 0;\n    }\n    inBox++;\n    total++;\n    gate.write(box == 1 ? OPEN : SHUT);\n    last = millis();\n    warned = false;\n    show();\n    Serial.println(total);\n  }\n  before = now;\n\n  if (!warned && millis() - last > LATE) {\n    warned = true;\n    show();\n  }\n  delay(10);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "if (now && !before) yerine if (now) yazarsan ne olur?",
+        "en": "What happens when you write if (now) in place of if (now && !before)?"
+      },
+      "answer": {
+        "tr": "Program küpü her bakışta yeniden sayar. Burada tek küp 12 kez sayılır. Kapı da her üç sayıda bir döner, sallanıp durur ve küpü yanlış kutuya yollar.",
+        "en": "The program counts the cube again at every look. Here a single cube is counted 12 times. The gate turns after every three counts, so it swings to and fro and sends the cube into the wrong box."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Kapı neden üçüncü küp sayılınca hemen dönmüyor da dördüncüyü bekliyor?",
+        "en": "Why does the gate not turn as soon as the third cube is counted, but wait for the fourth?"
+      },
+      "answer": {
+        "tr": "Üçüncü küp sayıldığı anda daha sensörün önündedir, kapı 7 cm ileridedir. Kapı o anda dönerse üçüncü küp de sondaki kutuya gider, yandaki kutuda iki küp kalır.",
+        "en": "When the third cube is counted it is still in front of the sensor, and the gate is 7 cm further on. If the gate turned at that moment, the third cube would go to the end too, and only two cubes would be in the box at the side."
+      }
+    },
+    {
+      "ask": {
+        "tr": "SPEED sayısını 100 yaparsan ekranda neden her yeni küpten hemen önce KUP YOK yazar?",
+        "en": "When you set SPEED to 100, why does the display say NO CUBE just before every new cube?"
+      },
+      "answer": {
+        "tr": "Şimdi küpler yaklaşık 2 saniyede bir gelir. Bant yavaşlayınca iki küpün arası 4 saniyeyi biraz geçer, yani LATE sayısından uzun olur. Uyarının süresi bandın hızına uymalıdır: yavaş bantta LATE'i de büyüt.",
+        "en": "Now a cube comes about every 2 seconds. On the slower belt the time between two cubes is a little more than 4 seconds, which is longer than LATE. The time of a warning has to fit the speed of the belt: with a slow belt make LATE bigger too."
+      }
+    }
+  ]
+}

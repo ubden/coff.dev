@@ -1,0 +1,7 @@
+{
+  "id": "robot-tasks",
+  "order": 11,
+  "title": { "tr": "Görevli robotlar kiti", "en": "Robots with a job kit" },
+  "summary": { "tr": "Uno'lu robot araba işe girer: masadan düşmez, sumo yapar, odayı süpürür, çimi biçer, mumu söndürür, seni izler ve başını çevirip en açık yolu bulur. Yedisini de burada çalıştırabilirsin.", "en": "The Uno robot car gets a job: it stays on the table, does sumo, sweeps a room, mows the lawn, puts out a candle, follows you and turns its head to find the clearest way. You can run all seven right here." },
+  "lessons": ["robot-edge", "robot-sumo", "robot-vacuum", "robot-mower", "robot-candle", "robot-follow", "robot-look"]
+}

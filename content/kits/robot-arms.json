@@ -1,0 +1,7 @@
+{
+  "id": "robot-arms",
+  "order": 14,
+  "title": { "tr": "Kol, el ve dans kiti", "en": "Arm, hand and dance kit" },
+  "summary": { "tr": "Servolarla hareket: düğmeyle yönetilen, hareketi öğrenen, renk ayıran ve kule yapan bir robot kol, beş parmaklı bir kukla el ve kendi şarkısıyla dans eden iki bacaklı bir robot. Beyinleri ESP32.", "en": "Moves made with servos: a robot arm that you steer with knobs, that learns a move, sorts by colour and builds a tower, a puppet hand with five fingers and a robot on two legs that dances to its own song. An ESP32 is their brain." },
+  "lessons": ["robot-knobs", "robot-teach", "robot-sorter", "robot-tower", "robot-puppet", "robot-dance"]
+}

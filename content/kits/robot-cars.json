@@ -1,0 +1,7 @@
+{
+  "id": "robot-cars",
+  "order": 13,
+  "title": { "tr": "ESP32 akıllı arabalar kiti", "en": "ESP32 clever cars kit" },
+  "summary": { "tr": "ESP32 ile altı araba: renkli duraklarda duran tren, kendi park eden, yokuşu hisseden, dümdüz giden, yana da kayabilen ve direksiyonuyla yarışan. Renk, eğim, dönüş ve mesafe sensörlerini öğrenirsin.", "en": "Six cars with an ESP32: a train that stops at coloured stops, one that parks itself, one that feels a slope, one that drives dead straight, one that also slides sideways and one that races with steering. You learn sensors for colour, tilt, turning and distance." },
+  "lessons": ["robot-stops", "robot-park", "robot-hills", "robot-square", "robot-mecanum", "robot-race"]
+}

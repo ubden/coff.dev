@@ -1,0 +1,841 @@
+{
+  "id": "robot-flower",
+  "order": 87,
+  "minutes": 90,
+  "title": {
+    "tr": "Çiçek çizen makine",
+    "en": "The machine that draws flowers"
+  },
+  "summary": {
+    "tr": "Çizim makinesine iki hızlı step motor takılır. Pico bir eğriyi 120 kısa çizgiye böler ve yarım dakikadan kısa sürede altı yapraklı bir çiçek çizer.",
+    "en": "The drawing machine gets two quick stepper motors. The Pico cuts a curve into 120 short lines and draws a flower with six petals in less than half a minute."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-830",
+        "at": [
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pico",
+        "item": "raspberry-pi/pico",
+        "at": [
+          16.79,
+          1.15
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "pen",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -85,
+          2
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "psu",
+        "item": "mean-well/gst25a12-p1j",
+        "at": [
+          -166,
+          -58
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "motorx",
+        "item": "stepperonline/17hs13-0404s1",
+        "at": [
+          52,
+          -84
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "motory",
+        "item": "stepperonline/17hs13-0404s1",
+        "at": [
+          98,
+          -84
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "drvx",
+        "item": "pololu/a4988-carrier",
+        "at": [
+          68.58,
+          17.14
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "capx",
+        "item": "generic/capacitor-electrolytic",
+        "at": [
+          65.88,
+          1.63
+        ],
+        "rot": 0,
+        "props": {
+          "microfarads": 100
+        }
+      },
+      {
+        "uid": "drvy",
+        "item": "pololu/a4988-carrier",
+        "at": [
+          114.3,
+          17.14
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "capy",
+        "item": "generic/capacitor-electrolytic",
+        "at": [
+          111.6,
+          1.63
+        ],
+        "rot": 0,
+        "props": {
+          "microfarads": 100
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "a3"
+        ],
+        "to": [
+          "bb",
+          "L-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "pen",
+          "Signal"
+        ],
+        "to": [
+          "bb",
+          "a20"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "pen",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+24"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "pen",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "psu",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "psu",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "bb",
+          "R-17"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "bb",
+          "R+19"
+        ],
+        "to": [
+          "bb",
+          "i26"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "bb",
+          "R-22"
+        ],
+        "to": [
+          "bb",
+          "i27"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "bb",
+          "R-26"
+        ],
+        "to": [
+          "bb",
+          "j33"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "bb",
+          "a30"
+        ],
+        "to": [
+          "bb",
+          "a31"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "bb",
+          "a14"
+        ],
+        "to": [
+          "bb",
+          "a32"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "a15"
+        ],
+        "to": [
+          "bb",
+          "a33"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "motorx",
+          "A+"
+        ],
+        "to": [
+          "bb",
+          "j30"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "motorx",
+          "A-"
+        ],
+        "to": [
+          "bb",
+          "j31"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "motorx",
+          "B+"
+        ],
+        "to": [
+          "bb",
+          "j29"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "motorx",
+          "B-"
+        ],
+        "to": [
+          "bb",
+          "j28"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "R+34"
+        ],
+        "to": [
+          "bb",
+          "i44"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "R-37"
+        ],
+        "to": [
+          "bb",
+          "i45"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "R-41"
+        ],
+        "to": [
+          "bb",
+          "j51"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "a48"
+        ],
+        "to": [
+          "bb",
+          "a49"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bb",
+          "a16"
+        ],
+        "to": [
+          "bb",
+          "a50"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "bb",
+          "a17"
+        ],
+        "to": [
+          "bb",
+          "a51"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "motory",
+          "A+"
+        ],
+        "to": [
+          "bb",
+          "j48"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "motory",
+          "A-"
+        ],
+        "to": [
+          "bb",
+          "j49"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "motory",
+          "B+"
+        ],
+        "to": [
+          "bb",
+          "j47"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "motory",
+          "B-"
+        ],
+        "to": [
+          "bb",
+          "j46"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "bb",
+          "j5"
+        ],
+        "to": [
+          "bb",
+          "h32"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "bb",
+          "i32"
+        ],
+        "to": [
+          "bb",
+          "h50"
+        ],
+        "color": "red"
+      }
+    ],
+    "drive": {
+      "place": "paper",
+      "build": "plotter"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Eski motorları sök",
+        "en": "Take out the old motors"
+      },
+      "text": {
+        "tr": "Pilleri yuvadan çıkar, USB'yi çek. Bir önceki dersten iki sürücüyü ve iki motoru kablolarıyla birlikte sök. Şunlar yerinde kalır: servonun sinyali 20. sütunda (GP15), kırmızı ve kahverengi kablosu alttaki raylarda; pil yuvası alttaki raylarda; Pico'nun GND'si 3. sütundan alttaki eksi rayda.",
+        "en": "Take the batteries out of their holder and unplug USB. Remove the two drivers and the two motors of the last lesson with their wires. These stay: the signal of the servo in column 20 (GP15), its red and brown wires in the lower rails; the battery holder in the lower rails; GND of the Pico from column 3 to the lower minus rail."
+      },
+      "pins": [
+        [
+          "pen",
+          "Signal"
+        ],
+        [
+          "pen",
+          "VCC"
+        ],
+        [
+          "pen",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "a20"
+        ],
+        [
+          "bb",
+          "a3"
+        ],
+        [
+          "bb",
+          "L-2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Motorlara 12 V",
+        "en": "12 V for the motors"
+      },
+      "text": {
+        "tr": "Adaptörün + ucunu üstteki artı raya, − ucunu üstteki eksi raya bağla, ama prize henüz takma. Üstteki eksi rayı siyah bir kabloyla alttaki eksi raya bağla. Şimdi breadboard'da iki ayrı artı ray var: üstte 12 V, altta 6 V. İkisini birbirine değdirme ve 12 V'u Pico'nun hiçbir pinine bağlama. Tahtandaki çizgiler ortada kesikse üstteki iki rayın yarılarını birer kabloyla birleştir.",
+        "en": "Join the + end of the adapter to the upper plus rail and the − end to the upper minus rail, but do not plug it into the wall yet. Join the upper minus rail to the lower minus rail with a black wire. Now the breadboard has two different plus rails: 12 V at the top, 6 V at the bottom. Do not let them touch, and never join 12 V to a pin of the Pico. If the lines on your breadboard have a gap in the middle, join the halves of both upper rails with a wire each."
+      },
+      "pins": [
+        [
+          "psu",
+          "+"
+        ],
+        [
+          "psu",
+          "-"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "R-17"
+        ],
+        [
+          "bb",
+          "L-17"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki A4988 sürücü",
+        "en": "Two A4988 drivers"
+      },
+      "text": {
+        "tr": "Sürücüleri ortadaki boşluğun üstüne tak, VMOT pini üstte ve solda kalsın. Soldaki 26 ile 33. sütunlar arasında, sağdaki 44 ile 51 arasında durur. VMOT 26 ve 44. sütundadır, üstteki artı raya gider. GND'ler 27 ve 33, sağda 45 ve 51. sütundadır, hepsi üstteki eksi raya gider. Her sürücüye 100 µF bir kondansatör koy: uzun bacağı VMOT'un sütununa, kısa bacağı yanındaki GND'nin sütununa. Kondansatör, sürücüyü bozabilecek ani gerilim sıçramalarını yumuşatır.",
+        "en": "Put the drivers across the gap in the middle with the pin VMOT at the top left. The left one stands in columns 26 to 33, the right one in columns 44 to 51. VMOT is in columns 26 and 44 and goes to the upper plus rail. The GND pins are in columns 27 and 33, on the right in 45 and 51, and all go to the upper minus rail. Give each driver a capacitor of 100 µF: its long leg in the column of VMOT, its short leg in the column of the GND beside it. The capacitor softens sudden jumps of the voltage that could damage the driver."
+      },
+      "pins": [
+        [
+          "drvx",
+          "VMOT"
+        ],
+        [
+          "drvx",
+          "GND1"
+        ],
+        [
+          "drvx",
+          "GND2"
+        ],
+        [
+          "drvy",
+          "VMOT"
+        ],
+        [
+          "drvy",
+          "GND1"
+        ],
+        [
+          "drvy",
+          "GND2"
+        ],
+        [
+          "capx",
+          "+"
+        ],
+        [
+          "capx",
+          "-"
+        ],
+        [
+          "capy",
+          "+"
+        ],
+        [
+          "capy",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki pinle bir motor",
+        "en": "A motor on two pins"
+      },
+      "text": {
+        "tr": "Sürücünün çipi 3,3 V ister: Pico'nun 3V3 pininden (üst sıra, 5. sütun) VDD'ye, yani 32. sütuna kırmızı bir kablo çek, oradan da 50. sütuna. Alt sırada RST ile SLP yan yanadır: 30 ile 31'i, sağda 48 ile 49'u kısa bir kabloyla birleştir, yoksa sürücü uyur. Bu sürücü bobinleri kendisi sıralar. STEP'e gelen her vuruşta motor bir adım atar, DIR yönü seçer. İkisi de alt sıradadır: STEP 32 ve 50, DIR 33 ve 51. sütunda. Soldaki STEP GP10'a, DIR GP11'e; sağdaki STEP GP12'ye, DIR GP13'e gider. Pico'da bunlar 14, 15, 16 ve 17. sütundur.",
+        "en": "The chip of the driver wants 3.3 V: run a red wire from pin 3V3 of the Pico (upper row, column 5) to VDD, that is column 32, and another one from there to column 50. In the lower row RST and SLP are side by side: join 30 to 31, and on the right 48 to 49, with a short wire, or the driver sleeps. This driver puts the coils in order by itself. With every pulse on STEP the motor makes one step, DIR chooses the direction. Both are in the lower row: STEP in columns 32 and 50, DIR in columns 33 and 51. On the left STEP goes to GP10 and DIR to GP11, on the right STEP goes to GP12 and DIR to GP13. On the Pico these are columns 14, 15, 16 and 17."
+      },
+      "pins": [
+        [
+          "pico",
+          "3V3"
+        ],
+        [
+          "drvx",
+          "VDD"
+        ],
+        [
+          "drvx",
+          "RST"
+        ],
+        [
+          "drvx",
+          "SLP"
+        ],
+        [
+          "drvx",
+          "STEP"
+        ],
+        [
+          "drvx",
+          "DIR"
+        ],
+        [
+          "drvy",
+          "VDD"
+        ],
+        [
+          "drvy",
+          "RST"
+        ],
+        [
+          "drvy",
+          "SLP"
+        ],
+        [
+          "drvy",
+          "STEP"
+        ],
+        [
+          "drvy",
+          "DIR"
+        ],
+        [
+          "pico",
+          "GP10"
+        ],
+        [
+          "pico",
+          "GP11"
+        ],
+        [
+          "pico",
+          "GP12"
+        ],
+        [
+          "pico",
+          "GP13"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Motorlar ve akım sınırı",
+        "en": "The motors and the current limit"
+      },
+      "text": {
+        "tr": "Güç kapalıyken motorları bağla. Soldaki yine x, sağdaki y yönü içindir. Motorun siyah kablosu 1A'ya, yeşili 1B'ye, kırmızısı 2A'ya, mavisi 2B'ye gider: solda 30, 31, 29 ve 28. sütun, sağda 48, 49, 47 ve 46. Çizimde siyah kablo beyaz, kırmızı kablo turuncudur. Bu motorun bir bobini en çok 0,4 A ister. Gerçek sürücüde sınırı üstündeki küçük vidayla sen ayarlarsın: GND ile VREF noktası arasında yaklaşık 0,22 V ölçmelisin. Başka bir üreticinin kartında bu sayı farklı olabilir. Burada sınır 0,4 A'e ayarlıdır.",
+        "en": "Connect the motors while the power is off. The left one is for the direction x again, the right one for y. The black wire of the motor goes to 1A, the green one to 1B, the red one to 2A and the blue one to 2B: on the left these are columns 30, 31, 29 and 28, on the right 48, 49, 47 and 46. In the drawing the black wire is white and the red wire is orange. A coil of this motor wants 0.4 A at most. On a real driver you set the limit with the small screw on it: between GND and the point VREF you should measure about 0.22 V. On a board of another maker this number can be different. Here the limit is set to 0.4 A."
+      },
+      "pins": [
+        [
+          "motorx",
+          "A+"
+        ],
+        [
+          "motorx",
+          "A-"
+        ],
+        [
+          "motorx",
+          "B+"
+        ],
+        [
+          "motorx",
+          "B-"
+        ],
+        [
+          "drvx",
+          "1A"
+        ],
+        [
+          "drvx",
+          "1B"
+        ],
+        [
+          "drvx",
+          "2A"
+        ],
+        [
+          "drvx",
+          "2B"
+        ],
+        [
+          "motory",
+          "A+"
+        ],
+        [
+          "motory",
+          "A-"
+        ],
+        [
+          "motory",
+          "B+"
+        ],
+        [
+          "motory",
+          "B-"
+        ],
+        [
+          "drvy",
+          "1A"
+        ],
+        [
+          "drvy",
+          "1B"
+        ],
+        [
+          "drvy",
+          "2A"
+        ],
+        [
+          "drvy",
+          "2B"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Eğri, kısa çizgilerdir",
+        "en": "A curve is many short lines"
+      },
+      "text": {
+        "tr": "Makine yalnız düz çizgi çizebilir. Bu yüzden eğriyi parçalara böleriz. Kalem çiçeğin ortasının çevresinde döner ve program her 3 derecede bir, ortadan ne kadar uzakta olacağını hesaplar: r = 30 + 18 × sin(6 × açı). sin() 1 ile −1 arasında gidip gelir, uzaklık da 48 mm ile 12 mm arasında. Bir turda bunu 6 kez yapar: altı yaprak. cos() ve sin() bu uzaklıktan x ve y'yi bulur, go() da oraya düz gider. 360 / 3 = 120 kısa çizgi göze yuvarlak görünür.",
+        "en": "The machine can only draw straight lines. So we cut the curve into pieces. The pen goes round the middle of the flower, and every 3 degrees the program works out how far from the middle it should be: r = 30 + 18 × sin(6 × angle). sin() swings between 1 and −1, so the distance swings between 48 mm and 12 mm. In one round it does so 6 times: six petals. cos() and sin() turn this distance into x and y, and go() moves there in a straight line. 360 / 3 = 120 short lines look round to the eye."
+      }
+    },
+    {
+      "title": {
+        "tr": "Çiçeği çizdir",
+        "en": "Draw the flower"
+      },
+      "text": {
+        "tr": "Kâğıdı, sol alt köşesi kalemin ucuna gelecek şekilde koy. Pilleri ve adaptörü en son tak, sonra programı çalıştır. Burada \"Robot\" görünümünü aç ve elektriği ver: kalem saniyede yaklaşık 40 mm gider, önceki makineden beş kat hızlıdır. Sonra flower(30, 18, 6) satırındaki sayıları değiştir. İlk iki sayının toplamı 75'i geçmesin, yoksa çiçek kâğıttan taşar. Gerçek makinede motorlar resim bitince de akım çeker ve ısınır; işin bitince adaptörü çek. Bir motor ters yöne giderse gücü kes ve onun siyah kablosuyla yeşil kablosunun yerini değiştir.",
+        "en": "Lay the paper so that its lower left corner is below the tip of the pen. Put the batteries and the adapter in last, then run the program. Here, open the view \"Robot\" and switch the power on: the pen moves about 40 mm a second, five times as fast as the machine before. Then change the numbers in the line flower(30, 18, 6). The first two together must not be more than 75, or the flower does not fit on the paper. On a real machine the motors take current and get warm even when the picture is done; unplug the adapter when you have finished. If a motor goes the wrong way, switch the power off and swap its black and green wires."
+      }
+    }
+  ],
+  "language": "python",
+  "code": {
+    "tr": "from machine import Pin, PWM\nfrom math import cos, sin, radians\nfrom time import sleep, sleep_ms, sleep_us\n\nSTEPS = 200 / 40    # 1 mm için adım: bir tur 200 adım, 40 mm yol\nPAUSE = 4700        # iki adım arası bekleme, mikrosaniye\nEACH = 3            # eğri kaç derecede bir hesaplansın\nUP, DOWN = 70, 110  # kalemin servosu, derece\n\nSTEP = [Pin(10, Pin.OUT), Pin(12, Pin.OUT)]  # önce x, sonra y\nDIR = [Pin(11, Pin.OUT), Pin(13, Pin.OUT)]\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # kalemin yeri, adım olarak: sol alt köşe\n\n\ndef pen(angle):     # 0 derece 500, 180 derece 2400 mikrosaniyelik vuruştur\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # düz bir çizgiyle (x, y) noktasına git, mm\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for i in (0, 1):\n        DIR[i].value(goal[i] > at[i])\n    for _ in range(longest):\n        for i in (0, 1):\n            count[i] += way[i]\n            if count[i] >= longest:\n                count[i] -= longest\n                STEP[i].on()         # bir vuruş: motor bir adım atar\n                STEP[i].off()\n        sleep_us(PAUSE)\n    at[0], at[1] = goal\n\n\ndef flower(size, swing, petals):     # ortası kâğıdın ortası: (100, 75)\n    pen(UP)\n    for degree in range(0, 361, EACH):\n        angle = radians(degree)\n        r = size + swing * sin(petals * angle)\n        go(100 + r * cos(angle), 75 + r * sin(angle))\n        if degree == 0:\n            pen(DOWN)\n    pen(UP)\n\n\nflower(30, 18, 6)   # altı yaprak\nflower(8, 0, 0)     # ortası\ngo(0, 0)\nwhile True:\n    sleep(1)\n",
+    "en": "from machine import Pin, PWM\nfrom math import cos, sin, radians\nfrom time import sleep, sleep_ms, sleep_us\n\nSTEPS = 200 / 40    # steps for 1 mm: a turn has 200 steps and makes 40 mm\nPAUSE = 4700        # wait between two steps, microseconds\nEACH = 3            # the curve is worked out every so many degrees\nUP, DOWN = 70, 110  # servo of the pen, degrees\n\nSTEP = [Pin(10, Pin.OUT), Pin(12, Pin.OUT)]  # first x, then y\nDIR = [Pin(11, Pin.OUT), Pin(13, Pin.OUT)]\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # where the pen is, in steps: lower left corner\n\n\ndef pen(angle):     # 0 degrees is a pulse of 500, 180 degrees one of 2400 microseconds\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # go to the point (x, y) in a straight line, mm\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for i in (0, 1):\n        DIR[i].value(goal[i] > at[i])\n    for _ in range(longest):\n        for i in (0, 1):\n            count[i] += way[i]\n            if count[i] >= longest:\n                count[i] -= longest\n                STEP[i].on()         # one pulse: the motor makes a step\n                STEP[i].off()\n        sleep_us(PAUSE)\n    at[0], at[1] = goal\n\n\ndef flower(size, swing, petals):     # its middle is the middle of the paper: (100, 75)\n    pen(UP)\n    for degree in range(0, 361, EACH):\n        angle = radians(degree)\n        r = size + swing * sin(petals * angle)\n        go(100 + r * cos(angle), 75 + r * sin(angle))\n        if degree == 0:\n            pen(DOWN)\n    pen(UP)\n\n\nflower(30, 18, 6)   # six petals\nflower(8, 0, 0)     # the middle\ngo(0, 0)\nwhile True:\n    sleep(1)\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "flower(8, 0, 0) neden çember çizer?",
+        "en": "Why does flower(8, 0, 0) draw a circle?"
+      },
+      "answer": {
+        "tr": "İkinci sayı 0 olunca r = 8 + 0 × sin(...) her açıda 8 kalır. Ortadan hep aynı uzaklıkta dönen kalem çember çizer.",
+        "en": "With 0 as the second number r = 8 + 0 × sin(...) stays 8 at every angle. A pen that goes round at the same distance from the middle draws a circle."
+      }
+    },
+    {
+      "ask": {
+        "tr": "EACH'i 30 yaparsan yapraklar neden kaybolur?",
+        "en": "Why do the petals disappear when you set EACH to 30?"
+      },
+      "answer": {
+        "tr": "Program uzaklığa yalnız 0, 30, 60, 90... derecede bakar. Bunların 6 katı 0, 180, 360, 540... eder ve bu açıların hepsinde sin() 0'dır. Uzaklık hep 30 mm çıkar, kalem 12 kenarlı bir şekil çizer. Yaprakların ucu ve dibi tam baktığı yerlerin arasında kalmıştır. Hızlı değişen bir şeyi görmek için sık bakmak gerekir.",
+        "en": "The program looks at the distance only at 0, 30, 60, 90... degrees. Six times that is 0, 180, 360, 540... and sin() is 0 at all of these angles. The distance is always 30 mm and the pen draws a shape with 12 sides. The tips and the feet of the petals lie right between the places where it looked. To see something that changes quickly you have to look often."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Kalemin çizgisi daha pürüzsüz olabilir mi?",
+        "en": "Can the line get smoother?"
+      },
+      "answer": {
+        "tr": "Evet. Şimdi bir adım 40 / 200 = 0,2 mm eder. Sürücünün MS2 pinini (alt sırada, 28 ve 46. sütun) 3,3 V'a bağlarsan motor çeyrek adım atar: bir tur 800 adım, bir adım 0,05 mm olur. Bunu iki sürücüde de yap, programda STEPS = 800 / 40 yaz ve hız aynı kalsın diye PAUSE'u 1000 yap.",
+        "en": "Yes. A step is 40 / 200 = 0.2 mm now. If you join pin MS2 of the driver (lower row, columns 28 and 46) to 3.3 V, the motor makes quarter steps: a turn has 800 steps and one step is 0.05 mm. Do this on both drivers, write STEPS = 800 / 40 in the program and set PAUSE to 1000 to keep the speed."
+      }
+    }
+  ]
+}

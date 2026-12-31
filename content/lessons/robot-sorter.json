@@ -1,0 +1,559 @@
+{
+  "id": "robot-sorter",
+  "order": 73,
+  "minutes": 75,
+  "title": {
+    "tr": "Renk ayıran kol",
+    "en": "An arm that sorts by colour"
+  },
+  "summary": {
+    "tr": "Kol üç küpü sırayla alır, masadaki renk sensörüne gösterir ve her birini kendi renginin karesine koyar.",
+    "en": "The arm takes three cubes one after the other, shows each to the colour sensor on the table and puts it on the square of its colour."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "base",
+        "item": "towerpro/sg90",
+        "at": [
+          -8,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "shoulder",
+        "item": "towerpro/sg90",
+        "at": [
+          26,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "elbow",
+        "item": "towerpro/sg90",
+        "at": [
+          60,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "claw",
+        "item": "towerpro/sg90",
+        "at": [
+          94,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          128,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "eye",
+        "item": "adafruit/tcs34725-breakout",
+        "at": [
+          30,
+          -22
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "eye",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "eye",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "eye",
+          "VIN"
+        ],
+        "to": [
+          "esp",
+          "3V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "eye",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "base",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "base",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "base",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "shoulder",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "shoulder",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-11"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "shoulder",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "elbow",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "elbow",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "elbow",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "claw",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "claw",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "claw",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "sort",
+      "build": "arm"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Kol yerinde kalsın",
+        "en": "The arm stays"
+      },
+      "text": {
+        "tr": "\"Hareketi öğrenen kol\" dersindeki potansiyometreleri, düğmeyi, LED'i ve direnci kablolarıyla birlikte çıkar. Servolar aynı yerde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; sinyalleri D32, D33, D25 ve D26'da. Kırmızı kabloları alttaki artı rayda, siyahları alttaki eksi rayda, dört AA pil de aynı iki rayda. Kartın GND'si üstteki eksi raya bağlı, soldaki siyah kablo iki eksi rayı birleştirir.",
+        "en": "Take out the potentiometers, the button, the LED and the resistor of \"An arm that learns a move\" with their wires. The servos stay where they are: base, shoulder, elbow and claw from left to right, with their signals on D32, D33, D25 and D26. Their red wires are on the lower plus rail, the black ones on the lower minus rail, and the four AA cells feed the same two rails. GND of the board goes to the upper minus rail, and the black wire on the left joins the two minus rails."
+      },
+      "pins": [
+        [
+          "base",
+          "Signal"
+        ],
+        [
+          "shoulder",
+          "Signal"
+        ],
+        [
+          "elbow",
+          "Signal"
+        ],
+        [
+          "claw",
+          "Signal"
+        ],
+        [
+          "base",
+          "VCC"
+        ],
+        [
+          "base",
+          "GND"
+        ],
+        [
+          "shoulder",
+          "VCC"
+        ],
+        [
+          "shoulder",
+          "GND"
+        ],
+        [
+          "elbow",
+          "VCC"
+        ],
+        [
+          "elbow",
+          "GND"
+        ],
+        [
+          "claw",
+          "VCC"
+        ],
+        [
+          "claw",
+          "GND"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Masadaki renk sensörü",
+        "en": "The colour sensor on the table"
+      },
+      "text": {
+        "tr": "TCS34725'i dört kabloyla karta bağla: SCL D22'ye sarı, SDA D21'e yeşil, VIN 3V3'e kırmızı, GND kartın öbür GND pinine siyah. Sensör masada yatar ve yukarı bakar. Yeri, kolun döndüğü noktadan 11,8 cm önde ve 11,8 cm sağdadır. Beyaz ışığı üstüne gelen küpü alttan aydınlatır.",
+        "en": "Join the TCS34725 to the board with four wires: SCL to D22 in yellow, SDA to D21 in green, VIN to 3V3 in red, GND to the other GND pin of the board in black. The sensor lies on the table and looks up. Its place is 11.8 cm ahead and 11.8 cm to the right of the point around which the arm turns. Its white light shines on the cube above it from below."
+      },
+      "pins": [
+        [
+          "eye",
+          "SCL"
+        ],
+        [
+          "eye",
+          "SDA"
+        ],
+        [
+          "eye",
+          "VIN"
+        ],
+        [
+          "eye",
+          "GND"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bir yer, üç açıdır",
+        "en": "A place is three angles"
+      },
+      "text": {
+        "tr": "Programda her yer bir Spot'tur: taban, omuz ve dirsek açısı. RED, GREEN ve BLUE kareler, CUBES küplerin yerleridir. Bu sayılar buradaki masa içindir. Kendi masanda deneyerek bul: \"Düğmelerle yönetilen kol\" programıyla kıskacı o yere indir ve seri ekrandaki ilk üç sayıyı buraya yaz.",
+        "en": "In the program each place is a Spot: an angle for the base, the shoulder and the elbow. RED, GREEN and BLUE are the squares, CUBES are the places of the cubes. These numbers fit the table here. Find those for your own table by trying: with the program of \"An arm you steer with knobs\" lower the claw to the place and copy the first three numbers from the serial monitor."
+      }
+    },
+    {
+      "title": {
+        "tr": "Önce üstüne, sonra aşağı",
+        "en": "First above, then down"
+      },
+      "text": {
+        "tr": "Kol masaya yakın dönseydi öbür küplere çarpıp onları iterdi. Bu yüzden above() önce yerin üstüne götürür: omuz 40 derece geri, dirsek 35 derece yukarı. down() oradan iner. take() ve put() bu ikisinden yapılmıştır; tek fark, aşağıda kıskacın kapanması ya da açılmasıdır.",
+        "en": "If the arm turned close to the table, it would hit the other cubes and push them away. So above() first takes it over the place: the shoulder 40 degrees back, the elbow 35 degrees up. down() goes down from there. take() and put() are made of these two; the only difference is whether the claw shuts or opens down there."
+      }
+    },
+    {
+      "title": {
+        "tr": "Renk üç sayıdır",
+        "en": "A colour is three numbers"
+      },
+      "text": {
+        "tr": "Sensör küpten dönen kırmızı, yeşil ve mavi ışığı ayrı ayrı sayar: r, g ve b. En büyük sayı rengi söyler. all bütün ışığın sayısıdır: burada küp varken 540'tan çok, boşken yaklaşık 12'dir. DARK'tan azsa kıskaç boş gelmiştir, kol o turda hiçbir kareye gitmez. Kendi odanda seri ekrana yazılan sayılara bak ve DARK'ı ikisinin arasında seç.",
+        "en": "The sensor counts the red, green and blue light that comes back from the cube: r, g and b. The largest number tells the colour. all is the count of all light: here it is above 540 with a cube and about 12 without one. Below DARK the claw came empty, and the arm goes to no square in that round. In your own room look at the numbers in the serial monitor and choose DARK between the two."
+      }
+    },
+    {
+      "title": {
+        "tr": "Küpleri karıştır",
+        "en": "Mix the cubes"
+      },
+      "text": {
+        "tr": "Elektrik ver. Kol yaklaşık 20 saniyede üç küpü de yerine koyar; seri ekranda her küpün ışığını ve rengini okursun. Sonra elektriği kes, küplerin yerini fareyle değiştir ve yeniden elektrik ver: her renk yine kendi karesine gider. Gerçek masada küplerin, karelerin ve sensörün yerini bantla işaretle, kolun ayağını da masaya sabitle.",
+        "en": "Turn the power on. In about 20 seconds the arm has put all three cubes in place; the serial monitor shows the light and the colour of each. Then cut the power, swap the cubes with the mouse and turn it on again: every colour still goes to its own square. On a real table mark the places of the cubes, the squares and the sensor with tape, and fix the foot of the arm to the table."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // taban, omuz, dirsek, kıskaç\nconst int OPEN = 80, SHUT = 55;        // kıskaç\nconst int DARK = 300;                  // bundan az ışık: sensörün üstü boş\n\n// Masada bir yer: kol oraya bu üç açıyla iner.\nstruct Spot {\n  int base, shoulder, elbow;\n};\nconst Spot CUBES[3] = { {90, 136, 19}, {112, 136, 19}, {133, 136, 19} };\nconst Spot EYE = {45, 127, 29};  // küp sensörün 1,5 cm üstünde\nconst Spot RED = {180, 136, 19};\nconst Spot GREEN = {0, 136, 19};\nconst Spot BLUE = {160, 153, 41};\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_24MS, TCS34725_GAIN_4X);\nServo joints[4];\nint now[4] = {90, 90, 90, OPEN};\n\n// Dört eklemi birlikte, birer derece götürür.\nvoid go(int base, int shoulder, int elbow, int claw) {\n  int target[4] = {base, shoulder, elbow, claw};\n  bool moving = true;\n  while (moving) {\n    moving = false;\n    for (int i = 0; i < 4; i++) {\n      if (now[i] < target[i]) now[i]++;\n      if (now[i] > target[i]) now[i]--;\n      if (now[i] != target[i]) moving = true;\n      joints[i].write(now[i]);\n    }\n    delay(12);\n  }\n}\n\nvoid down(Spot s, int claw) {\n  go(s.base, s.shoulder, s.elbow, claw);\n}\n\nvoid above(Spot s, int claw) {\n  go(s.base, s.shoulder - 40, s.elbow + 35, claw);\n}\n\nvoid take(Spot s) {\n  above(s, OPEN);\n  down(s, OPEN);\n  down(s, SHUT);\n  above(s, SHUT);\n}\n\nvoid put(Spot s) {\n  above(s, SHUT);\n  down(s, SHUT);\n  down(s, OPEN);\n  above(s, OPEN);\n}\n\n// Küpü alır, rengine bakar ve kendi karesine koyar.\nvoid sortCube(Spot cube) {\n  take(cube);\n  above(EYE, SHUT);\n  down(EYE, SHUT);\n  delay(100);\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  Serial.print(all);\n  above(EYE, SHUT);\n\n  if (all < DARK) {\n    Serial.println(\" küp yok\");\n  } else if (r > g && r > b) {\n    Serial.println(\" kırmızı\");\n    put(RED);\n  } else if (g > b) {\n    Serial.println(\" yeşil\");\n    put(GREEN);\n  } else {\n    Serial.println(\" mavi\");\n    put(BLUE);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  if (!eye.begin()) {\n    Serial.println(\"Renk sensörü bulunamadı\");\n    while (true) delay(100);\n  }\n  delay(500);\n\n  for (int i = 0; i < 3; i++) sortCube(CUBES[i]);\n}\n\nvoid loop() {\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // base, shoulder, elbow, claw\nconst int OPEN = 80, SHUT = 55;        // the claw\nconst int DARK = 300;                  // less light than this: nothing above the sensor\n\n// A place on the table: with these three angles the arm goes down there.\nstruct Spot {\n  int base, shoulder, elbow;\n};\nconst Spot CUBES[3] = { {90, 136, 19}, {112, 136, 19}, {133, 136, 19} };\nconst Spot EYE = {45, 127, 29};  // the cube is 1.5 cm above the sensor\nconst Spot RED = {180, 136, 19};\nconst Spot GREEN = {0, 136, 19};\nconst Spot BLUE = {160, 153, 41};\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_24MS, TCS34725_GAIN_4X);\nServo joints[4];\nint now[4] = {90, 90, 90, OPEN};\n\n// Moves all four joints together, one degree at a time.\nvoid go(int base, int shoulder, int elbow, int claw) {\n  int target[4] = {base, shoulder, elbow, claw};\n  bool moving = true;\n  while (moving) {\n    moving = false;\n    for (int i = 0; i < 4; i++) {\n      if (now[i] < target[i]) now[i]++;\n      if (now[i] > target[i]) now[i]--;\n      if (now[i] != target[i]) moving = true;\n      joints[i].write(now[i]);\n    }\n    delay(12);\n  }\n}\n\nvoid down(Spot s, int claw) {\n  go(s.base, s.shoulder, s.elbow, claw);\n}\n\nvoid above(Spot s, int claw) {\n  go(s.base, s.shoulder - 40, s.elbow + 35, claw);\n}\n\nvoid take(Spot s) {\n  above(s, OPEN);\n  down(s, OPEN);\n  down(s, SHUT);\n  above(s, SHUT);\n}\n\nvoid put(Spot s) {\n  above(s, SHUT);\n  down(s, SHUT);\n  down(s, OPEN);\n  above(s, OPEN);\n}\n\n// Takes a cube, looks at its colour and puts it on its square.\nvoid sortCube(Spot cube) {\n  take(cube);\n  above(EYE, SHUT);\n  down(EYE, SHUT);\n  delay(100);\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  Serial.print(all);\n  above(EYE, SHUT);\n\n  if (all < DARK) {\n    Serial.println(\" no cube\");\n  } else if (r > g && r > b) {\n    Serial.println(\" red\");\n    put(RED);\n  } else if (g > b) {\n    Serial.println(\" green\");\n    put(GREEN);\n  } else {\n    Serial.println(\" blue\");\n    put(BLUE);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  if (!eye.begin()) {\n    Serial.println(\"No colour sensor found\");\n    while (true) delay(100);\n  }\n  delay(500);\n\n  for (int i = 0; i < 3; i++) sortCube(CUBES[i]);\n}\n\nvoid loop() {\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Küpü sensörün 1,5 cm değil 6 cm üstünde tutsan ne olur?",
+        "en": "What happens if the cube is held 6 cm above the sensor in place of 1.5 cm?"
+      },
+      "answer": {
+        "tr": "Uzaktaki küpten sensöre çok az ışık döner. Burada sayı 600 yerine 12 olur ve seri ekranda \"küp yok\" yazar. EYE satırında {45, 96, 54} yazarak dene.",
+        "en": "From a cube that is far away very little light comes back to the sensor. Here the number is 12 in place of 600, and the serial monitor says \"no cube\". Try it with {45, 96, 54} in the line of EYE."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Tahta renginde bir küp hangi kareye gider?",
+        "en": "To which square does a cube of plain wood go?"
+      },
+      "answer": {
+        "tr": "Kırmızı kareye. Burada tahta küpte r 342, g 242, b 134 okunur, en büyük sayı yine r'dir. İkisini ayırmak için r / g oranına bak: tahtada 342 / 242 = 1,4, kırmızı küpte 436 / 81 = 5,4 eder.",
+        "en": "To the red one. Here a wooden cube reads r 342, g 242 and b 134, so r is still the largest number. To tell the two apart look at r / g: it is 342 / 242 = 1.4 for wood and 436 / 81 = 5.4 for the red cube."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Neden önce sensöre en yakın küp alınır?",
+        "en": "Why does the arm take the cube nearest to the sensor first?"
+      },
+      "answer": {
+        "tr": "Sensör sağdadır, küpler solda sıralanır. Kol en uzaktaki küpten başlasaydı onu her seferinde öbür küplerin üstünden taşırdı. Yeterince yüksekten geçerse sorun olmaz, ama yakındakinden başlayınca yol hep boştur.",
+        "en": "The sensor is on the right and the cubes stand in a row to the left. If the arm began with the farthest one, it would carry it over the others every time. That is fine as long as it passes high enough, but beginning with the nearest keeps the way clear."
+      }
+    }
+  ]
+}

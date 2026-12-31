@@ -1,0 +1,744 @@
+{
+  "id": "robot-bluetooth",
+  "order": 62,
+  "minutes": 50,
+  "title": {
+    "tr": "Bluetooth ile sürülen robot",
+    "en": "A robot you drive over Bluetooth"
+  },
+  "summary": {
+    "tr": "Telefonundan bir harf gönder, robot araba onu yapsın ve sana yanıt versin. Telefon koparsa kendiliğinden durur.",
+    "en": "Send a letter from your phone; the robot car does what it says and answers you. When the phone is gone it stops by itself."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bt",
+        "item": "generic/hc-05-module",
+        "at": [
+          98,
+          104
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "r1",
+        "item": "generic/resistor",
+        "at": [
+          56.83,
+          119.5
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 1000
+        }
+      },
+      {
+        "uid": "r2",
+        "item": "generic/resistor",
+        "at": [
+          66.99,
+          114.42
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 2000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bt",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bt",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bt",
+          "TXD"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "uno",
+          "A1"
+        ],
+        "to": [
+          "bb",
+          "j20"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "j24"
+        ],
+        "to": [
+          "bt",
+          "RXD"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "f28"
+        ],
+        "to": [
+          "bb",
+          "L-23"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bt",
+          "STATE"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "room"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Arabadan başla",
+        "en": "Start with the car"
+      },
+      "text": {
+        "tr": "\"Kumandayla sürülen robot\" dersindeki araba ve breadboard kalır. Kızılötesi alıcıyı ve üç kablosunu çıkar. Breadboard'un alt artı rayı kartın 5V pininde, alt eksi rayı GND pinindedir. Sürücünün kabloları da değişmez: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider; sürücünün GND vidası kartın GND pinine de bağlıdır.",
+        "en": "The car and the breadboard from the lesson \"A robot with a remote control\" stay. Take out the infrared receiver and its three wires. The lower plus rail of the breadboard is on the 5V pin of the board, the lower minus rail on GND. The wires of the driver do not change either: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board; the GND screw of the driver is also joined to a GND pin of the board."
+      },
+      "pins": [
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bluetooth modülünü bağla",
+        "en": "Connect the Bluetooth module"
+      },
+      "text": {
+        "tr": "HC-05 modülünün pin adları arkasında yazar. Bir ucu dişi kablolarla VCC'yi alt artı raya, GND'yi alt eksi raya bağla. TXD modülün konuştuğu pindir, A0'a gider. STATE telefonun bağlı olup olmadığını söyler, A2'ye gider. TXD ve STATE 3,3 V verir; Uno 3 V'tan yükseğini 1 saydığı için ikisi de karta doğrudan bağlanır. EN boş kalır.",
+        "en": "The pin names of the HC-05 module are printed on its back. Use wires with one female end: VCC goes to the lower plus rail and GND to the lower minus rail. TXD is the pin the module talks with, it goes to A0. STATE tells whether a phone is connected, it goes to A2. TXD and STATE give 3.3 V; an Uno takes everything above 3 V for a 1, so both connect straight to the board. EN stays empty."
+      },
+      "pins": [
+        [
+          "bt",
+          "VCC"
+        ],
+        [
+          "bt",
+          "GND"
+        ],
+        [
+          "bt",
+          "TXD"
+        ],
+        [
+          "bt",
+          "STATE"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "RXD için iki direnç",
+        "en": "Two resistors for RXD"
+      },
+      "text": {
+        "tr": "RXD modülün dinlediği pindir ve en çok 3,6 V alabilir. Uno ise 1 derken 5 V verir. Bu yüzden A1'den gelen kabloyu j20'ye tak ve gerilimi iki dirençle böl: 1 kΩ g20 ile g24 arasında, 2 kΩ i24 ile i28 arasında durur. f28'den alt eksi raya bir kablo çek. Dirençlerin birleştiği yerden, j24'ten, RXD'ye bir kablo gider. Oraya düşen gerilim 5 × 2 ÷ (1 + 2) = 3,3 V olur.",
+        "en": "RXD is the pin the module listens with, and it can take 3.6 V at most. But an Uno gives 5 V for a 1. So plug the wire from A1 into j20 and divide the voltage with two resistors: 1 kΩ sits between g20 and g24, 2 kΩ between i24 and i28. Run a wire from f28 to the lower minus rail. The place where the resistors meet, j24, is joined to RXD. The voltage there is 5 × 2 ÷ (1 + 2) = 3.3 V."
+      },
+      "pins": [
+        [
+          "uno",
+          "A1"
+        ],
+        [
+          "bb",
+          "j20"
+        ],
+        [
+          "r1",
+          "1"
+        ],
+        [
+          "r1",
+          "2"
+        ],
+        [
+          "r2",
+          "1"
+        ],
+        [
+          "r2",
+          "2"
+        ],
+        [
+          "bb",
+          "f28"
+        ],
+        [
+          "bb",
+          "L-23"
+        ],
+        [
+          "bb",
+          "j24"
+        ],
+        [
+          "bt",
+          "RXD"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Her harf bir komut",
+        "en": "Each letter is an order"
+      },
+      "text": {
+        "tr": "Telefonda yazdığın harf modülden karta seri veri olarak gelir. Uno'nun kendi seri pinleri D0 ve D1'dir, ama onları USB kullanır. SoftwareSerial kütüphanesi A0 ile A1'i ikinci bir seri hat yapar; Arduino IDE ile birlikte gelir. F (forward) ileri, B (back) geri, L (left) sola, R (right) sağa, S (stop) dur demektir. Birçok robot uygulaması bu harfleri gönderir. Robot yaptığı işi telefona bir sözcükle yazar, böylece komutun ulaştığını görürsün.",
+        "en": "The letter you type on the phone comes from the module to the board as serial data. The serial pins of an Uno are D0 and D1, but USB uses them. The SoftwareSerial library makes a second serial line out of A0 and A1; it comes with the Arduino IDE. F means forward, B back, L left, R right and S stop. Many robot apps send these letters. The robot writes one word back to the phone, so you can see that your order arrived."
+      },
+      "pins": [
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A1"
+        ],
+        [
+          "bt",
+          "TXD"
+        ],
+        [
+          "bt",
+          "RXD"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Telefon koparsa dur",
+        "en": "Stop when the phone is gone"
+      },
+      "text": {
+        "tr": "Harf bir kez gelir ve robot yeni bir harfe kadar onu yapar. Peki telefonun pili biterse ya da robot çok uzaklaşırsa? O zaman S harfi hiç gelmez. STATE pini telefon bağlıyken 1, değilken 0 verir. Program sürekli bu pine bakar ve 0 görünce motorları durdurur.",
+        "en": "A letter comes once, and the robot does what it says until the next one. But what if the battery of the phone runs out, or the robot gets too far away? Then no S will ever come. The STATE pin gives 1 while a phone is connected and 0 while none is. The program looks at this pin all the time and stops the motors when it sees a 0."
+      },
+      "pins": [
+        [
+          "bt",
+          "STATE"
+        ],
+        [
+          "uno",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bağlan ve sür",
+        "en": "Connect and drive"
+      },
+      "text": {
+        "tr": "Elektriği ver. Burada \"Telefon: Bluetooth\" kutusunda \"Bağlan\" düğmesine bas; F, B, L, R ve S düğmeleri çıkar. Sürerken bağlantıyı kes, robotun durduğunu gör. Gerçek robotta Android telefonunun Bluetooth ayarlarından HC-05'i seç, parolası 1234'tür. Sonra bir Bluetooth seri terminal uygulaması aç ve harfleri büyük yaz. iPhone bu modülle konuşamaz.",
+        "en": "Turn the power on. Here, press \"Connect\" in the box \"Phone: Bluetooth\"; the buttons F, B, L, R and S appear. Disconnect while you drive and see the robot stop. With a real robot, choose HC-05 in the Bluetooth settings of your Android phone; the password is 1234. Then open a Bluetooth serial terminal app and type the letters as capitals. An iPhone cannot talk to this module."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <SoftwareSerial.h>\n\nconst int FROM_PHONE = A0;  // modülün TXD pini\nconst int TO_PHONE = A1;    // modülün RXD pini, iki dirençle\nconst int CONNECTED = A2;   // modülün STATE pini\nconst int SPEED = 200;      // düz giderken\nconst int TURN = 140;       // dönerken\n\nSoftwareSerial phone(FROM_PHONE, TO_PHONE);\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid obey(char letter) {\n  if (letter == 'F') {\n    drive(SPEED, SPEED);\n    phone.println(\"ileri\");\n  } else if (letter == 'B') {\n    drive(-SPEED, -SPEED);\n    phone.println(\"geri\");\n  } else if (letter == 'L') {\n    drive(-TURN, TURN);\n    phone.println(\"sola\");\n  } else if (letter == 'R') {\n    drive(TURN, -TURN);\n    phone.println(\"sağa\");\n  } else if (letter == 'S') {\n    drive(0, 0);\n    phone.println(\"dur\");\n  }\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(CONNECTED, INPUT);\n  phone.begin(9600);\n}\n\nvoid loop() {\n  if (phone.available()) obey(phone.read());         // telefondan bir harf geldi mi?\n  if (digitalRead(CONNECTED) == LOW) drive(0, 0);  // telefon koptuysa dur\n}\n",
+    "en": "#include <SoftwareSerial.h>\n\nconst int FROM_PHONE = A0;  // TXD of the module\nconst int TO_PHONE = A1;    // RXD of the module, with two resistors\nconst int CONNECTED = A2;   // STATE of the module\nconst int SPEED = 200;      // going straight\nconst int TURN = 140;       // turning\n\nSoftwareSerial phone(FROM_PHONE, TO_PHONE);\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid obey(char letter) {\n  if (letter == 'F') {\n    drive(SPEED, SPEED);\n    phone.println(\"ahead\");\n  } else if (letter == 'B') {\n    drive(-SPEED, -SPEED);\n    phone.println(\"back\");\n  } else if (letter == 'L') {\n    drive(-TURN, TURN);\n    phone.println(\"left\");\n  } else if (letter == 'R') {\n    drive(TURN, -TURN);\n    phone.println(\"right\");\n  } else if (letter == 'S') {\n    drive(0, 0);\n    phone.println(\"stop\");\n  }\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(CONNECTED, INPUT);\n  phone.begin(9600);\n}\n\nvoid loop() {\n  if (phone.available()) obey(phone.read());         // did a letter arrive from the phone?\n  if (digitalRead(CONNECTED) == LOW) drive(0, 0);  // stop when the phone is gone\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "loop içindeki son satırı silersen ne olur?",
+        "en": "What happens if you delete the last line in loop?"
+      },
+      "answer": {
+        "tr": "Bağlantı kopunca robot son harfi yapmayı sürdürür. F göndermişsen duvara kadar gider ve ona dayanıp kalır.",
+        "en": "When the connection is lost, the robot keeps doing what the last letter said. If that was F, it goes on until it runs into a wall and keeps pushing."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Küçük f harfi gönderince robot neden gitmez?",
+        "en": "Why does the robot not move when you send a small f?"
+      },
+      "answer": {
+        "tr": "Kart için F ile f iki ayrı sayıdır: 70 ve 102. obey fonksiyonunun ilk satırına letter = toupper(letter); yazarsan küçük harf büyüğe çevrilir ve ikisi de çalışır.",
+        "en": "For the board F and f are two different numbers: 70 and 102. Write letter = toupper(letter); as the first line of obey: small letters are turned into capitals and both work."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Uno yerine 3,3 V ile çalışan bir kart olsaydı iki direnç gerekir miydi?",
+        "en": "Would you need the two resistors with a board that works with 3.3 V in place of the Uno?"
+      },
+      "answer": {
+        "tr": "Hayır. Böyle bir kart 1 derken 3,3 V verir, bu RXD için uygundur. Kablo pinden RXD'ye doğrudan gider.",
+        "en": "No. Such a board gives 3.3 V for a 1, and that is right for RXD. The wire goes straight from the pin to RXD."
+      }
+    }
+  ]
+}

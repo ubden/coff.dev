@@ -1,0 +1,7 @@
+{
+  "id": "robot-watchers",
+  "order": 15,
+  "title": { "tr": "Bacaklılar ve gözcüler kiti", "en": "Walkers and watchers kit" },
+  "summary": { "tr": "ESP32 ile altı makine: sekiz bacaklı bir örümcek, telefonla gezen altı bacaklı, yuvarlak ekranlı bir radar, güneşi izleyen bir panel, nöbet tutan bir taret ve küpleri sayıp ayıran bir paketleme hattı.", "en": "Six machines with an ESP32: a spider with eight legs, a walker with six that follows your phone, a radar with a round screen, a panel that follows the sun, a turret that stands guard and a packing line that counts cubes." },
+  "lessons": ["robot-octopod", "robot-bug", "robot-radar", "robot-sun", "robot-guard", "robot-packer"]
+}

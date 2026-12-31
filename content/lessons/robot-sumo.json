@@ -1,0 +1,760 @@
+{
+  "id": "robot-sumo",
+  "order": 55,
+  "minutes": 45,
+  "title": {
+    "tr": "Sumo robotu",
+    "en": "A sumo robot"
+  },
+  "summary": {
+    "tr": "Robot halkanın ortasından kutulara saldırır, onları dışarı iter ve siyah çizgiden ortaya geri döner.",
+    "en": "From the middle of a ring the robot charges at boxes, pushes them out and comes back from the black line."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          12,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          64,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.18,
+          95.18
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "ring",
+      "seats": {
+        "eye1": {
+          "at": [
+            105,
+            60
+          ]
+        },
+        "eye3": {
+          "at": [
+            105,
+            -60
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Önceki robotu bozma",
+        "en": "Keep the last robot"
+      },
+      "text": {
+        "tr": "Masadan düşmeyen robotla başla, hiçbir kablosunu sökme. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlıdır. Sürücünün GND'si kartın GND'siyle birleşir. Sol gözün DO pini A0'da, sağ gözünki A2'dedir; VCC'leri artı raya, GND'leri eksi raya gider.",
+        "en": "Start from the robot that does not fall off the table and leave all its wires in place. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells are on the 12V and GND screws of the driver, the 9 V battery is on VIN and GND of the board. GND of the driver is joined with GND of the board. DO of the left eye is on A0, that of the right eye on A2; their VCC pins go to the plus rail and their GND pins to the minus rail."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "eye3",
+          "VCC"
+        ],
+        [
+          "eye3",
+          "GND"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bir mesafe sensörü ekle",
+        "en": "Add a distance sensor"
+      },
+      "text": {
+        "tr": "HC-SR04'ü breadboard'un üst yarısına tak: VCC, Trig, Echo ve GND bacakları j6, j7, j8 ve j9 deliklerine gelir. Aynı sütunlardan VCC alttaki artı raya, GND alttaki eksi raya iner. Sarı kablo Trig'i D12'ye, turuncu kablo Echo'yu D11'e bağlar. Artı ray kartın 5V pininden, eksi ray GND pininden gelir.",
+        "en": "Plug the HC-SR04 into the upper half of the breadboard: its legs VCC, Trig, Echo and GND go to the holes j6, j7, j8 and j9. From the same columns VCC goes down to the lower plus rail and GND to the lower minus rail. The yellow wire takes Trig to D12, the orange one takes Echo to D11. The plus rail comes from the 5V pin of the board, the minus rail from a GND pin."
+      },
+      "pins": [
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "bb",
+          "L+4"
+        ],
+        [
+          "bb",
+          "L-7"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Alçağa ve ortaya",
+        "en": "Low and in the middle"
+      },
+      "text": {
+        "tr": "Gerçek robotta sensörü önün tam ortasına koy: tekerleklerin 11,5 cm önünde, yerden 5 ile 6 cm yukarıda, dümdüz öne baksın. Buradaki kutular 7 cm yüksek. Sensör daha yukarıda olsaydı üstlerinden bakardı. Gözler önceki dersteki gibi ön köşelerde kalır.",
+        "en": "On a real robot put the sensor right in the middle of the front: 11.5 cm ahead of the wheels, 5 to 6 cm above the floor, looking straight ahead. The boxes here are 7 cm high. Any higher and the sensor would look over them. The eyes stay in the front corners as in the lesson before."
+      },
+      "pins": [
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kutuyu nişanla",
+        "en": "Aim at a box"
+      },
+      "text": {
+        "tr": "Sensör yalnız tam önünü değil, 15 derece soluna ve sağına kadar olan yeri görür. Robot sağa dönerken kutunun kenarını bu yüzden erken fark eder. O anda motorları durdurur, ama robot birden durmaz: birkaç derece daha kayar ve burnu kutunun ortasına gelir. Eğik duran bir kutudan yankı dönmeyebilir. Program bir saniye kutu görmezse beklemez, yine de ileri atılır.",
+        "en": "The sensor does not only see what is straight ahead, but up to 15 degrees to the left and to the right. That is why it notices the edge of a box early while the robot turns right. At that moment the program stops the motors, but the robot does not stop at once: it slides on a few degrees, until its nose is at the middle of the box. A slanting box may send no echo back. After one second without a box the program does not wait any longer and charges ahead anyway."
+      }
+    },
+    {
+      "title": {
+        "tr": "Çizgi bir cetveldir",
+        "en": "The line is a ruler"
+      },
+      "text": {
+        "tr": "Bir göz siyah çizgiyi görünce robot 0,2 saniye daha iter. Kutu çizginin dışına çıkar, tekerlekler içeride kalır. Sonra hep aynı süre geri gider: BACK = 1550 milisaniye, çizgiden halkanın ortasına kadar olan yol. Robot ortadan biraz kaymış olsa da her seferinde çizgiden ölçtüğü için birkaç saldırı sonra yeniden ortayı bulur.",
+        "en": "When an eye sees the black line the robot pushes on for another 0.2 seconds. The box gets across the line, the wheels stay inside. Then it always goes back for the same time: BACK = 1550 milliseconds, the way from the line to the middle of the ring. Even if the robot has drifted off the middle a little, it measures from the line every time and finds the middle again after a few charges."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Halkayı boşalt",
+        "en": "Clear the ring"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robot önce önündeki kutuyu iter, sonra döner ve sıradakine gider. Kutunun ortasına vuramazsa kutu yana kayar, robot onu sonraki turlarda yakalar. Burada beş kutunun hepsi iki dakikadan kısa sürede dışarıdadır. Gerçek halka için açık renkli bir yere 3 cm geniş siyah bantla 1 metreden biraz büyük bir daire yap, içine boş karton kutular koy. Robot geri gelince ortada durmuyorsa BACK sayısını değiştir.",
+        "en": "Turn the power on and press \"From above\". The robot first pushes the box in front of it, then turns and goes for the next one. If it does not hit the middle of a box, the box slips to the side and the robot gets it on a later round. Here all five boxes are outside in less than two minutes. For a real ring, stick a circle a little wider than 1 metre on a light floor with black tape 3 cm wide and put empty cardboard boxes inside. If the robot does not come back to the middle, change the number BACK."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int EYE_LEFT = A0, EYE_RIGHT = A2;\nconst int TRIG = 12, ECHO = 11;\nconst int PUSH = 200;     // iterken hız\nconst int TURN = 120;     // ararken hız\nconst int NEAR = 40;      // halkadaki kutu bundan yakındır, cm\nconst int SEARCH = 1000;  // en çok bu kadar arar, ms\nconst int FURTHER = 200;  // çizgiyi görünce biraz daha iter, ms\nconst int BACK = 1550;    // çizgiden ortaya dönme süresi, ms\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nbool line() {\n  return digitalRead(EYE_LEFT) || digitalRead(EYE_RIGHT);\n}\n\nbool box() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);  // önceki sesin yankısı sönsün\n  return time > 0 && time / 58 < NEAR;\n}\n\n// Bir kutu arar ve burnunu ona çevirir.\nvoid aim() {\n  drive(-TURN, TURN);\n  while (box()) {}  // kutunun sol kenarını geçene kadar\n\n  drive(TURN, -TURN);\n  unsigned long began = millis();\n  while (!box()) {\n    if (millis() - began > SEARCH) return;  // görünmedi, yine de dene\n  }\n  drive(0, 0);  // hemen durmaz, burnu kutunun ortasına kayar\n  delay(200);\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n}\n\nvoid loop() {\n  drive(PUSH, PUSH);\n  while (!line()) {}\n  delay(FURTHER);\n  drive(-PUSH, -PUSH);\n  delay(BACK);\n  aim();\n}\n",
+    "en": "const int EYE_LEFT = A0, EYE_RIGHT = A2;\nconst int TRIG = 12, ECHO = 11;\nconst int PUSH = 200;     // speed while pushing\nconst int TURN = 120;     // speed while searching\nconst int NEAR = 40;      // a box in the ring is nearer than this, cm\nconst int SEARCH = 1000;  // how long it searches at most, ms\nconst int FURTHER = 200;  // pushes on a little at the line, ms\nconst int BACK = 1550;    // time from the line back to the middle, ms\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nbool line() {\n  return digitalRead(EYE_LEFT) || digitalRead(EYE_RIGHT);\n}\n\nbool box() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);  // let the last echo fade\n  return time > 0 && time / 58 < NEAR;\n}\n\n// Looks for a box and turns its nose to it.\nvoid aim() {\n  drive(-TURN, TURN);\n  while (box()) {}  // until it is past the left edge of a box\n\n  drive(TURN, -TURN);\n  unsigned long began = millis();\n  while (!box()) {\n    if (millis() - began > SEARCH) return;  // nothing seen, try anyway\n  }\n  drive(0, 0);  // it slides on until its nose is at the middle\n  delay(200);\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n}\n\nvoid loop() {\n  drive(PUSH, PUSH);\n  while (!line()) {}\n  delay(FURTHER);\n  drive(-PUSH, -PUSH);\n  delay(BACK);\n  aim();\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robot çizgiyi gördükten sonra 0,2 saniye daha iter. Tekerlekleri neden halkadan çıkmaz?",
+        "en": "The robot pushes on for 0.2 seconds after it sees the line. Why do its wheels not leave the ring?"
+      },
+      "answer": {
+        "tr": "Gözler tekerleklerin 10,5 cm önündedir. Robot burada saniyede 35 cm gider, 0,2 saniyede 7 cm yol alır. Durup geri dönmesi 1 cm daha sürer. Toplam 8 cm eder, tekerleklerin önünde hâlâ 2 cm'den fazla yer kalır.",
+        "en": "The eyes are 10.5 cm ahead of the wheels. Here the robot does 35 cm a second, so 7 cm in 0.2 seconds. It needs one more centimetre to stop and turn back. That makes 8 cm, and the wheels still have more than 2 cm left."
+      }
+    },
+    {
+      "ask": {
+        "tr": "NEAR neden 40?",
+        "en": "Why is NEAR 40?"
+      },
+      "answer": {
+        "tr": "Halkanın ortasından çizginin iç kenarına 52,5 cm vardır. Sensör ortadan 11,5 cm öndedir, yani çizgi ondan 41 cm uzaktadır. 40 yazınca robot yalnız halkanın içindeki kutulara bakar. 80 yazsaydın dışarı attığı kutuları ve odanın duvarını da kutu sanırdı.",
+        "en": "From the middle of the ring it is 52.5 cm to the inner edge of the line. The sensor sits 11.5 cm ahead of the middle, so the line is 41 cm away from it. With 40 the robot only looks at boxes inside the ring. With 80 it would also take the boxes it has pushed out and the wall of the room for boxes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "robot-pico",
+  "order": 17,
+  "title": { "tr": "Pico çizim ve hız kiti", "en": "Pico drawing and speed kit" },
+  "summary": { "tr": "Pico ve MicroPython ile dört makine: kare, üçgen ve ev çizen bir çizim makinesi, adını yazan, çiçek çizen hâlleri ve çizgiyi beş gözle hızlıca izleyen bir araba.", "en": "Four machines with a Pico and MicroPython: a drawing machine that draws a square, a triangle and a house, then writes your name and draws a flower, and a car that follows a line quickly with five eyes." },
+  "lessons": ["robot-plotter", "robot-writer", "robot-flower", "robot-pid"]
+}

@@ -1,0 +1,880 @@
+{
+  "id": "robot-puppet",
+  "order": 75,
+  "minutes": 60,
+  "title": {
+    "tr": "Kukla el",
+    "en": "A puppet hand"
+  },
+  "summary": {
+    "tr": "Beş düğme, beş parmak: her düğme robot elin bir parmağını açar ve kapatır. Seri ekran kaç parmağın açık olduğunu söyler.",
+    "en": "Five knobs, five fingers: each knob opens and closes one finger of the robot hand. The serial monitor says how many fingers are open."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "thumb",
+        "item": "towerpro/sg90",
+        "at": [
+          -23,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "index",
+        "item": "towerpro/sg90",
+        "at": [
+          11,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "tall",
+        "item": "towerpro/sg90",
+        "at": [
+          45,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "ring",
+        "item": "towerpro/sg90",
+        "at": [
+          79,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "small",
+        "item": "towerpro/sg90",
+        "at": [
+          113,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          146,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob1",
+        "item": "generic/potentiometer",
+        "at": [
+          15.55,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob2",
+        "item": "generic/potentiometer",
+        "at": [
+          30.79,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob3",
+        "item": "generic/potentiometer",
+        "at": [
+          46.03,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob4",
+        "item": "generic/potentiometer",
+        "at": [
+          61.27,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob5",
+        "item": "generic/potentiometer",
+        "at": [
+          76.51,
+          89.04
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "thumb",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "thumb",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "thumb",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D13"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "index",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+8"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "index",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "index",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "tall",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+13"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "tall",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-14"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "tall",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "ring",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "ring",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "ring",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "small",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "small",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "small",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D27"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "j2"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "j4"
+        ],
+        "to": [
+          "bb",
+          "R-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "i3"
+        ],
+        "to": [
+          "esp",
+          "VP"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "j8"
+        ],
+        "to": [
+          "bb",
+          "R+6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bb",
+          "j10"
+        ],
+        "to": [
+          "bb",
+          "R-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "bb",
+          "i9"
+        ],
+        "to": [
+          "esp",
+          "VN"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "bb",
+          "j14"
+        ],
+        "to": [
+          "bb",
+          "R+11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "bb",
+          "j16"
+        ],
+        "to": [
+          "bb",
+          "R-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "bb",
+          "i15"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "bb",
+          "j20"
+        ],
+        "to": [
+          "bb",
+          "R+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "bb",
+          "j22"
+        ],
+        "to": [
+          "bb",
+          "R-18"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "bb",
+          "i21"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "bb",
+          "j26"
+        ],
+        "to": [
+          "bb",
+          "R+21"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "bb",
+          "j28"
+        ],
+        "to": [
+          "bb",
+          "R-23"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w34",
+        "from": [
+          "bb",
+          "i27"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w35",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      }
+    ],
+    "drive": {
+      "place": "hand",
+      "build": "hand"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Robot eli kur",
+        "en": "Build the robot hand"
+      },
+      "text": {
+        "tr": "\"Taş, kâğıt, makas oynayan el\" dersindeki devreyle başla. Servolar soldan sağa başparmak, işaret, orta, yüzük ve serçe parmağınındır. Tek değişiklik: başparmağın turuncu kablosunu D32'den D13'e taşı, çünkü D32 bir düğmeye lazım olacak. Öbürleri D33, D25, D26 ve D27'de kalır.",
+        "en": "Start from the circuit of \"A hand that plays rock, paper, scissors\". From left to right the servos belong to the thumb, the index, the middle, the ring and the little finger. Only one thing changes: move the orange wire of the thumb from D32 to D13, because a knob will need D32. The others stay on D33, D25, D26 and D27."
+      },
+      "pins": [
+        [
+          "thumb",
+          "Signal"
+        ],
+        [
+          "index",
+          "Signal"
+        ],
+        [
+          "tall",
+          "Signal"
+        ],
+        [
+          "ring",
+          "Signal"
+        ],
+        [
+          "small",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D13"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "esp",
+          "D27"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güç kabloları",
+        "en": "The power wires"
+      },
+      "text": {
+        "tr": "Beş servo ile dört AA pilin kırmızı kabloları alttaki artı rayda, siyah kabloları alttaki eksi rayda. Kartın GND'si üstteki eksi raya gider, soldaki siyah kablo iki eksi rayı birleştirir. Pil yalnız servoları besler, ESP32 USB'den çalışır.",
+        "en": "The red wires of the five servos and of the four AA cells are on the lower plus rail, their black wires on the lower minus rail. GND of the board goes to the upper minus rail, and the black wire on the left joins the two minus rails. The battery feeds only the servos, the ESP32 runs on USB."
+      },
+      "pins": [
+        [
+          "thumb",
+          "VCC"
+        ],
+        [
+          "thumb",
+          "GND"
+        ],
+        [
+          "index",
+          "VCC"
+        ],
+        [
+          "index",
+          "GND"
+        ],
+        [
+          "tall",
+          "VCC"
+        ],
+        [
+          "tall",
+          "GND"
+        ],
+        [
+          "ring",
+          "VCC"
+        ],
+        [
+          "ring",
+          "GND"
+        ],
+        [
+          "small",
+          "VCC"
+        ],
+        [
+          "small",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Her parmağa bir düğme",
+        "en": "A knob for each finger"
+      },
+      "text": {
+        "tr": "Beş potansiyometreyi, bacakları karta bakacak biçimde f sırasına tak; orta bacaklar 3, 9, 15, 21 ve 27. sütuna gelir. Soldaki bacaklar kırmızı kabloyla üstteki artı raya, sağdakiler siyah kabloyla üstteki eksi raya gider. Sarı kablolar ortadakileri VP, VN, D34, D35 ve D32'ye bağlar. 3V3 pini üstteki artı rayı besler. Alttaki artı rayda 6 V var, ikisini sakın birleştirme.",
+        "en": "Push the five potentiometers into row f with their legs towards the board; the middle legs land in columns 3, 9, 15, 21 and 27. The left legs go to the upper plus rail with red wires, the right ones to the upper minus rail with black wires. Yellow wires join the middle ones to VP, VN, D34, D35 and D32. Pin 3V3 feeds the upper plus rail. The lower plus rail has 6 V, so never join the two."
+      },
+      "pins": [
+        [
+          "knob1",
+          "1"
+        ],
+        [
+          "knob1",
+          "2"
+        ],
+        [
+          "knob1",
+          "3"
+        ],
+        [
+          "knob2",
+          "1"
+        ],
+        [
+          "knob2",
+          "2"
+        ],
+        [
+          "knob2",
+          "3"
+        ],
+        [
+          "knob3",
+          "1"
+        ],
+        [
+          "knob3",
+          "2"
+        ],
+        [
+          "knob3",
+          "3"
+        ],
+        [
+          "knob4",
+          "1"
+        ],
+        [
+          "knob4",
+          "2"
+        ],
+        [
+          "knob4",
+          "3"
+        ],
+        [
+          "knob5",
+          "1"
+        ],
+        [
+          "knob5",
+          "2"
+        ],
+        [
+          "knob5",
+          "3"
+        ],
+        [
+          "esp",
+          "VP"
+        ],
+        [
+          "esp",
+          "VN"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "bb",
+          "R+25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Sayıdan açıya",
+        "en": "From a number to an angle"
+      },
+      "text": {
+        "tr": "analogRead() düğmenin yerine göre 0 ile 4095 arasında bir sayı verir. map() bunu 20 ile 160 derece arasına çevirir: düğme en soldayken parmak düz, en sağdayken avucun içindedir. Bütün parmaklar aynı işi yaptığı için tek bir for döngüsü beşine de yeter.",
+        "en": "analogRead() gives a number from 0 to 4095 for the position of the knob. map() turns it into 20 to 160 degrees: with the knob all the way left the finger is straight, all the way right it lies in the palm. All fingers do the same job, so one for loop is enough for the five of them."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yalnız değişince",
+        "en": "Only when it changes"
+      },
+      "text": {
+        "tr": "Düğmeye dokunmasan da okunan sayı birazcık oynar. Buna gürültü denir ve servoları titretir. Program bu yüzden son açıyı now dizisinde tutar ve yalnız 3 derece ya da daha çok değişince servoya yazar. Seri ekranda da aynı fikir var: told son yazılan sayıdır, sayı değişmedikçe yeni satır gelmez.",
+        "en": "The reading wobbles a little even when nobody touches the knob. That is called noise, and it makes servos tremble. So the program keeps the last angle in the list now and writes to the servo only after a change of 3 degrees or more. The serial monitor follows the same idea: told is the number written last, and no new line comes while it stays the same."
+      }
+    },
+    {
+      "title": {
+        "tr": "Eli oynat",
+        "en": "Play with the hand"
+      },
+      "text": {
+        "tr": "Elektrik ver ve düğmeleri birer birer çevir. Seri ekranda \"Açık parmak\" sayısını izle. İşaret ve orta parmağı aç, ötekileri kapat: bu makastır. Sonra bir arkadaşın sayı söylesin, sen o kadar parmak aç. Gerçek elde ip çok gerilirse servo vızıldar ve ısınır; o zaman SHUT sayısını 160'tan küçült.",
+        "en": "Turn the power on and turn the knobs one by one. Watch the number of \"Open fingers\" in the serial monitor. Open the index and the middle finger and close the others: that is scissors. Then let a friend call a number and open that many fingers. In a real hand a servo buzzes and gets hot when its string is too tight; make SHUT smaller than 160 in that case."
+      },
+      "pins": [
+        [
+          "knob1",
+          "2"
+        ],
+        [
+          "knob2",
+          "2"
+        ],
+        [
+          "knob3",
+          "2"
+        ],
+        [
+          "knob4",
+          "2"
+        ],
+        [
+          "knob5",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\n// Sıra hep aynı: başparmak, işaret, orta, yüzük, serçe\nconst int KNOBS[5] = {36, 39, 34, 35, 32};  // VP, VN, D34, D35, D32\nconst int PINS[5] = {13, 33, 25, 26, 27};\nconst int OPEN = 20, SHUT = 160;  // parmak düz, parmak kapalı\nconst int STRAIGHT = 60;          // bundan küçük açıda parmak açık sayılır\nconst int QUIET = 3;              // bundan küçük değişiklik gürültüdür\n\nServo fingers[5];\nint now[5] = {OPEN, OPEN, OPEN, OPEN, OPEN};\nint told = -1;  // ekrana en son yazılan sayı\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) {\n    fingers[i].attach(PINS[i], 500, 2400);\n    fingers[i].write(now[i]);\n  }\n}\n\nvoid loop() {\n  int count = 0;\n  for (int i = 0; i < 5; i++) {\n    int angle = map(analogRead(KNOBS[i]), 0, 4095, OPEN, SHUT);\n    if (abs(angle - now[i]) >= QUIET) {  // düğme gerçekten döndü mü?\n      now[i] = angle;\n      fingers[i].write(angle);\n    }\n    if (now[i] < STRAIGHT) count++;\n  }\n\n  if (count != told) {  // yalnız sayı değişince yaz\n    told = count;\n    Serial.print(\"Açık parmak: \");\n    Serial.println(count);\n  }\n  delay(20);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\n// Always in this order: thumb, index, middle, ring, little finger\nconst int KNOBS[5] = {36, 39, 34, 35, 32};  // VP, VN, D34, D35, D32\nconst int PINS[5] = {13, 33, 25, 26, 27};\nconst int OPEN = 20, SHUT = 160;  // straight finger, bent finger\nconst int STRAIGHT = 60;          // below this angle a finger counts as open\nconst int QUIET = 3;              // a smaller change is only noise\n\nServo fingers[5];\nint now[5] = {OPEN, OPEN, OPEN, OPEN, OPEN};\nint told = -1;  // the number written last\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) {\n    fingers[i].attach(PINS[i], 500, 2400);\n    fingers[i].write(now[i]);\n  }\n}\n\nvoid loop() {\n  int count = 0;\n  for (int i = 0; i < 5; i++) {\n    int angle = map(analogRead(KNOBS[i]), 0, 4095, OPEN, SHUT);\n    if (abs(angle - now[i]) >= QUIET) {  // did the knob really turn?\n      now[i] = angle;\n      fingers[i].write(angle);\n    }\n    if (now[i] < STRAIGHT) count++;\n  }\n\n  if (count != told) {  // write only when the number changes\n    told = count;\n    Serial.print(\"Open fingers: \");\n    Serial.println(count);\n  }\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Düğme tam ortadayken parmak ne yapar?",
+        "en": "What does the finger do when the knob is right in the middle?"
+      },
+      "answer": {
+        "tr": "Sayı yaklaşık 2047, açı 20 + 140 / 2 = 90 derece olur. Parmak yarı kapalı durur. 90, 60'tan büyük olduğu için program onu açık saymaz: beş düğme de ortadayken seri ekranda 0 yazar.",
+        "en": "The number is about 2047 and the angle 20 + 140 / 2 = 90 degrees. The finger is half bent. 90 is more than 60, so the program does not count it as open: with all five knobs in the middle the serial monitor says 0."
+      }
+    },
+    {
+      "ask": {
+        "tr": "3 derecelik değişiklik okunan sayıda ne kadar eder?",
+        "en": "How much is a change of 3 degrees in the reading?"
+      },
+      "answer": {
+        "tr": "140 derece 4095 basamağa yayılır, bir derece 4095 / 140 = 29 basamak eder. 3 derece 88 basamaktır. Bundan küçük bir titreme parmağı da ekrandaki sayıyı da oynatmaz.",
+        "en": "140 degrees are spread over 4095 steps, so one degree is 4095 / 140 = 29 steps. 3 degrees are 88 steps. A wobble smaller than that moves neither the finger nor the number on the screen."
+      }
+    },
+    {
+      "ask": {
+        "tr": "QUIET sayısını 1 yaparsan ne görürsün?",
+        "en": "What do you see if you set QUIET to 1?"
+      },
+      "answer": {
+        "tr": "Parmaklar her küçük oynamayı izler. Düğme tam 60 derecenin çevresinde duruyorsa parmak bir açık bir kapalı sayılır, seri ekrana da durmadan 0 ve 1 yazılır.",
+        "en": "The fingers follow every small wobble. If a knob stands right around 60 degrees, its finger counts as open one moment and as closed the next, and the serial monitor keeps writing 0 and 1."
+      }
+    }
+  ]
+}

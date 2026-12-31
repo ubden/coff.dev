@@ -1,0 +1,594 @@
+{
+  "id": "robot-radar",
+  "order": 79,
+  "minutes": 60,
+  "title": {
+    "tr": "Döner radar",
+    "en": "A radar that turns"
+  },
+  "summary": {
+    "tr": "Bir servo mesafe sensörünü sağdan sola çevirir. Yuvarlak ekranda yeşil bir çizgi süpürür ve bulduğu her şeyi kırmızı noktalarla gösterir.",
+    "en": "A servo turns a distance sensor from right to left. On a round display a green line sweeps along and shows everything it finds as red dots."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          16,
+          20
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "screen",
+        "item": "generic/gc9a01-round-128",
+        "at": [
+          64,
+          8
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye",
+        "item": "pololu/vl53l0x-carrier",
+        "at": [
+          -24,
+          62
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "pan",
+        "item": "towerpro/sg90",
+        "at": [
+          18,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          84
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "R-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "eye",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "eye",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "eye",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "eye",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "pan",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "RX2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "pan",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "pan",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "screen",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "screen",
+          "BLK"
+        ],
+        "to": [
+          "bb",
+          "R+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "screen",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "screen",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "screen",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "screen",
+          "RES"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "screen",
+          "DC"
+        ],
+        "to": [
+          "esp",
+          "D2"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "screen",
+          "CS"
+        ],
+        "to": [
+          "esp",
+          "D5"
+        ],
+        "color": "green"
+      }
+    ],
+    "drive": {
+      "place": "around"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Önce iki güç hattı",
+        "en": "Two power lines first"
+      },
+      "text": {
+        "tr": "Boş bir breadboard ile başla. ESP32'nin 3V3 pini üstteki kırmızı çizgiye, GND pini üstteki mavi çizgiye gelir; sensör ve ekran buradan beslenir. Dört AA pilin artısı alttaki kırmızı çizgiye, eksisi alttaki mavi çizgiye gelir; servo buradan beslenir. Soldaki uzun siyah kablo iki mavi çizgiyi birleştirir. İki kırmızı çizgiyi birbirine bağlama: üstte 3,3 V, altta 6 V var.",
+        "en": "Start with an empty breadboard. The 3V3 pin of the ESP32 goes to the upper red line and its GND pin to the upper blue line; they feed the sensor and the display. Plus of the four AA cells goes to the lower red line and minus to the lower blue line; they feed the servo. The long black wire on the left joins the two blue lines. Do not join the two red lines: there are 3.3 V at the top and 6 V at the bottom."
+      },
+      "pins": [
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "bb",
+          "R+4"
+        ],
+        [
+          "bb",
+          "R-5"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dönen baş",
+        "en": "The head that turns"
+      },
+      "text": {
+        "tr": "Servonun kırmızı kablosu alttaki kırmızı çizgiye, siyah ya da kahverengi kablosu alttaki mavi çizgiye gelir. Turuncu sinyal kablosunu kartta RX2 yazan pine tak. Bu pinin numarası 16'dır, programda da 16 yazar. Servoyu masaya mili yukarı bakacak biçimde sabitle. Kolu takmadan önce servoyu 90 dereceye getir, sonra kolu tam öne bakacak biçimde tak.",
+        "en": "The red wire of the servo goes to the lower red line, the black or brown one to the lower blue line. Plug the orange signal wire into the pin marked RX2 on the board. Its number is 16, and that is what the program says. Fix the servo to the table with its shaft looking up. Bring the servo to 90 degrees before you put the arm on, then fit the arm so that it looks straight ahead."
+      },
+      "pins": [
+        [
+          "pan",
+          "VCC"
+        ],
+        [
+          "pan",
+          "GND"
+        ],
+        [
+          "pan",
+          "Signal"
+        ],
+        [
+          "bb",
+          "L+7"
+        ],
+        [
+          "bb",
+          "L-8"
+        ],
+        [
+          "esp",
+          "RX2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Işıkla ölçen göz",
+        "en": "An eye that measures with light"
+      },
+      "text": {
+        "tr": "VL53L0X görünmeyen bir ışık gönderir ve ışığın gidip gelme süresinden uzaklığı bulur. VIN pini üstteki kırmızı çizgiye, GND üstteki mavi çizgiye, SDA D21'e, SCL D22'ye gelir; öbür pinleri boş kalır. Sensörü servonun koluna, milin 34 mm önüne, kolla aynı yöne bakacak biçimde yapıştır. Kabloları biraz bol bırak, baş dönerken gerilmesin.",
+        "en": "The VL53L0X sends out light that you cannot see and works out the distance from the time it takes to come back. Its VIN goes to the upper red line, GND to the upper blue line, SDA to D21 and SCL to D22; its other pins stay free. Glue the sensor to the arm of the servo, 34 mm in front of the shaft and looking the same way as the arm. Leave the wires a little loose, so that they do not pull when the head turns."
+      },
+      "pins": [
+        [
+          "eye",
+          "VIN"
+        ],
+        [
+          "eye",
+          "GND"
+        ],
+        [
+          "eye",
+          "SDA"
+        ],
+        [
+          "eye",
+          "SCL"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R-2"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Yuvarlak ekran",
+        "en": "The round display"
+      },
+      "text": {
+        "tr": "VCC ve BLK üstteki kırmızı çizgiye, GND üstteki mavi çizgiye gelir. BLK arka ışıktır, boş kalırsa ekran karanlık durur. Resim beş kabloyla gelir: SCL D18'e, SDA D23'e, RES D4'e, DC D2'ye, CS D5'e. Ekrandaki SCL ve SDA adlarına aldanma: bunlar sensörün iki kablosu değil, daha hızlı olan SPI hattıdır.",
+        "en": "VCC and BLK go to the upper red line, GND to the upper blue line. BLK is the backlight; without it the display stays dark. The picture comes over five wires: SCL to D18, SDA to D23, RES to D4, DC to D2 and CS to D5. Do not be fooled by the names SCL and SDA on the display: these are not the two wires of the sensor but SPI, which is faster."
+      },
+      "pins": [
+        [
+          "screen",
+          "VCC"
+        ],
+        [
+          "screen",
+          "BLK"
+        ],
+        [
+          "screen",
+          "GND"
+        ],
+        [
+          "screen",
+          "SCL"
+        ],
+        [
+          "screen",
+          "SDA"
+        ],
+        [
+          "screen",
+          "RES"
+        ],
+        [
+          "screen",
+          "DC"
+        ],
+        [
+          "screen",
+          "CS"
+        ],
+        [
+          "bb",
+          "R+23"
+        ],
+        [
+          "bb",
+          "R+18"
+        ],
+        [
+          "bb",
+          "R-24"
+        ],
+        [
+          "esp",
+          "D18"
+        ],
+        [
+          "esp",
+          "D23"
+        ],
+        [
+          "esp",
+          "D4"
+        ],
+        [
+          "esp",
+          "D2"
+        ],
+        [
+          "esp",
+          "D5"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Açıdan noktaya",
+        "en": "From an angle to a dot"
+      },
+      "text": {
+        "tr": "Radar iki şey bilir: yön ve uzaklık. Ekran ise yana ve aşağı kaç nokta gidileceğini ister. cos yana, sin yukarı ne kadar gidileceğini söyler. Baş sağa bakarken açı 0, öne bakarken 90, sola bakarken 180 derecedir. 80 cm 112 nokta eder, yani 1 cm 1,4 noktadır: tam önde, 40 cm uzaktaki şey ortanın 56 nokta üstüne çizilir. Sensör milin 3,4 cm önünde olduğu için program ölçüme 3,4 ekler.",
+        "en": "The radar knows two things: a direction and a distance. The display wants to know how many dots to go sideways and down. cos tells how far to go sideways, sin how far up. The angle is 0 when the head looks right, 90 straight ahead and 180 to the left. 80 cm are 112 dots, so 1 cm is 1.4 dots: something 40 cm straight ahead is drawn 56 dots above the middle. The sensor sits 3.4 cm in front of the shaft, so the program adds 3.4 to every reading."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yalnız bir dilim sil",
+        "en": "Wipe only a slice"
+      },
+      "text": {
+        "tr": "Bütün ekranı her adımda silmek en az 38 milisaniye sürer ve ekran göz kırpar. Program bunun yerine yalnız eski çizgiyi ve yeni çizginin önündeki ince dilimi siler. O dilimde geçen turun noktaları vardır. Böylece her nokta, çizgi yeniden üstünden geçene kadar ekranda kalır. Gerçek radar ekranları da böyle görünür.",
+        "en": "To wipe the whole display at every step takes at least 38 milliseconds and makes it flicker. The program wipes only the old line and a thin slice ahead of the new one. That slice holds the dots of the last sweep. So every dot stays until the line comes past again, just like on the display of a real radar."
+      }
+    },
+    {
+      "title": {
+        "tr": "Süpür",
+        "en": "Sweep"
+      },
+      "text": {
+        "tr": "Kütüphane yöneticisinden VL53L0X (Pololu), Adafruit GC9A01A ve ESP32Servo kütüphanelerini kur, programı yükle ve elektriği ver. Bir tur burada yaklaşık 4,5 saniye sürer. Üç levha üç kırmızı yay olur: sağda 39 cm, önde 58 cm, solda 35 cm. Halkaların arası 20 cm, alttaki sayı turda bulunan en yakın şeydir. Bir levhayı tutup başka yere koy ve çizgi oradan geçince ne olduğuna bak. Gerçekte koyu renkli şeyler ve parlak güneş sensörün gördüğü uzaklığı kısaltır.",
+        "en": "Install the libraries VL53L0X (Pololu), Adafruit GC9A01A and ESP32Servo with the library manager, upload the program and turn the power on. One sweep takes about 4.5 seconds here. The three boards become three red arcs: 39 cm on the right, 58 cm ahead, 35 cm on the left. The rings are 20 cm apart, and the number below is the nearest thing of the sweep. Take a board, put it somewhere else and watch what happens when the line comes past. In real life dark things and bright sunlight shorten the range of the sensor."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <SPI.h>\n#include <VL53L0X.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n#include <ESP32Servo.h>\n\nconst int FROM = 14, TO = 166;  // servo bu açılar arasında döner\nconst int STEP = 2;             // her ölçümde kaç derece\nconst int FAR = 80;             // ekranın kenarı kaç cm\nconst float AHEAD = 3.4;        // sensör servo milinin kaç cm önünde\n\nconst int MID = 120;     // radarın ortası: 120, 120\nconst int RADIUS = 112;  // radarın yarıçapı, nokta\nconst uint16_t BLACK = 0x0000, GREEN = 0x07E0, DIM = 0x0480, RED = 0xF800;\n\nAdafruit_GC9A01A screen(5, 2, 4);  // CS, DC, RES\nVL53L0X eye;\nServo pan;\n\nint angle = FROM, way = STEP;\nfloat seen = 0;         // çizginin son boyu, cm\nfloat nearest = FAR;    // bu turda en yakın şey\n\n// Açı ve uzaklıktan ekrandaki noktaya.\nint dotX(int degrees, float cm) { return MID + cm * RADIUS / FAR * cos(radians(degrees)); }\nint dotY(int degrees, float cm) { return MID - cm * RADIUS / FAR * sin(radians(degrees)); }\n\nvoid drawLine(int degrees, float cm, uint16_t color) {\n  screen.drawLine(MID, MID, dotX(degrees, cm), dotY(degrees, cm), color);\n}\n\n// Her 20 cm için bir nokta; yan yana gelince halka olurlar.\nvoid drawRings(int degrees) {\n  for (int cm = 20; cm <= FAR; cm += 20) screen.drawPixel(dotX(degrees, cm), dotY(degrees, cm), DIM);\n}\n\nvoid showNearest() {\n  screen.fillRect(70, 144, 100, 28, BLACK);\n  screen.setCursor(75, 146);\n  if (nearest < FAR) screen.printf(\"%2.0f cm\", nearest);\n  else screen.print(\" --\");\n  Serial.printf(\"En yakin: %.0f cm\\n\", nearest);\n  nearest = FAR;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  screen.begin();\n  screen.fillScreen(BLACK);\n  screen.setTextColor(GREEN);\n  screen.setTextSize(3);\n  eye.setTimeout(500);\n  if (!eye.init()) Serial.println(\"Sensor bulunamadi\");\n  pan.attach(16, 500, 2400);\n  pan.write(angle);\n  delay(500);\n}\n\nvoid loop() {\n  pan.write(angle);\n  delay(20);  // baş yerine varsın\n  float cm = eye.readRangeSingleMillimeters() / 10.0 + AHEAD;\n\n  drawLine(angle - way, seen, BLACK);  // eski çizgiyi sil\n  drawRings(angle - way);\n  // Çizginin önündeki dilimi sil: orada geçen turun noktaları var.\n  screen.fillTriangle(MID, MID, dotX(angle, FAR + 3), dotY(angle, FAR + 3), dotX(angle + 3 * way, FAR + 3), dotY(angle + 3 * way, FAR + 3), BLACK);\n  if (cm < FAR) screen.fillCircle(dotX(angle, cm), dotY(angle, cm), 3, RED);\n  seen = min(cm, float(FAR)) - 3;\n  drawLine(angle, seen, GREEN);\n\n  nearest = min(nearest, cm);\n  angle += way;\n  if (angle > TO || angle < FROM) {\n    way = -way;\n    showNearest();\n  }\n}\n",
+    "en": "#include <Wire.h>\n#include <SPI.h>\n#include <VL53L0X.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n#include <ESP32Servo.h>\n\nconst int FROM = 14, TO = 166;  // the servo turns between these angles\nconst int STEP = 2;             // degrees from one reading to the next\nconst int FAR = 80;             // distance at the edge of the picture, cm\nconst float AHEAD = 3.4;        // how far the sensor sits in front of the shaft, cm\n\nconst int MID = 120;     // middle of the radar: 120, 120\nconst int RADIUS = 112;  // radius of the radar in dots\nconst uint16_t BLACK = 0x0000, GREEN = 0x07E0, DIM = 0x0480, RED = 0xF800;\n\nAdafruit_GC9A01A screen(5, 2, 4);  // CS, DC, RES\nVL53L0X eye;\nServo pan;\n\nint angle = FROM, way = STEP;\nfloat seen = 0;         // last length of the line, cm\nfloat nearest = FAR;    // nearest thing of this sweep\n\n// From an angle and a distance to a dot on the screen.\nint dotX(int degrees, float cm) { return MID + cm * RADIUS / FAR * cos(radians(degrees)); }\nint dotY(int degrees, float cm) { return MID - cm * RADIUS / FAR * sin(radians(degrees)); }\n\nvoid drawLine(int degrees, float cm, uint16_t color) {\n  screen.drawLine(MID, MID, dotX(degrees, cm), dotY(degrees, cm), color);\n}\n\n// One dot for every 20 cm; side by side they make rings.\nvoid drawRings(int degrees) {\n  for (int cm = 20; cm <= FAR; cm += 20) screen.drawPixel(dotX(degrees, cm), dotY(degrees, cm), DIM);\n}\n\nvoid showNearest() {\n  screen.fillRect(70, 144, 100, 28, BLACK);\n  screen.setCursor(75, 146);\n  if (nearest < FAR) screen.printf(\"%2.0f cm\", nearest);\n  else screen.print(\" --\");\n  Serial.printf(\"Nearest: %.0f cm\\n\", nearest);\n  nearest = FAR;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  screen.begin();\n  screen.fillScreen(BLACK);\n  screen.setTextColor(GREEN);\n  screen.setTextSize(3);\n  eye.setTimeout(500);\n  if (!eye.init()) Serial.println(\"Sensor not found\");\n  pan.attach(16, 500, 2400);\n  pan.write(angle);\n  delay(500);\n}\n\nvoid loop() {\n  pan.write(angle);\n  delay(20);  // let the head get there\n  float cm = eye.readRangeSingleMillimeters() / 10.0 + AHEAD;\n\n  drawLine(angle - way, seen, BLACK);  // wipe the old line\n  drawRings(angle - way);\n  // Wipe the slice ahead: it holds the dots of the last sweep.\n  screen.fillTriangle(MID, MID, dotX(angle, FAR + 3), dotY(angle, FAR + 3), dotX(angle + 3 * way, FAR + 3), dotY(angle + 3 * way, FAR + 3), BLACK);\n  if (cm < FAR) screen.fillCircle(dotX(angle, cm), dotY(angle, cm), 3, RED);\n  seen = min(cm, float(FAR)) - 3;\n  drawLine(angle, seen, GREEN);\n\n  nearest = min(nearest, cm);\n  angle += way;\n  if (angle > TO || angle < FROM) {\n    way = -way;\n    showNearest();\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Sağdaki levha yalnız 10 cm geniş. Ekranda neden çok daha geniş bir yay olur?",
+        "en": "The board on the right is only 10 cm wide. Why does it make a much wider arc on the display?"
+      },
+      "answer": {
+        "tr": "Sensör ince bir çizgiye değil, 25 derecelik bir koniye bakar. Levha bu koninin kenarına girdiği anda ölçülür, orta çizgi daha ona varmamıştır. Levha o uzaklıkta yaklaşık 15 derece yer tutar, burada ise 35 derece boyunca görülür.",
+        "en": "The sensor does not look along a thin line but into a cone of 25 degrees. The board is measured as soon as it enters the edge of the cone, before the middle has reached it. At that distance the board takes up about 15 degrees, but here it is seen over 35 degrees."
+      }
+    },
+    {
+      "ask": {
+        "tr": "STEP 2 yerine 6 olursa ne kazanır, ne kaybedersin?",
+        "en": "What do you win and what do you lose when STEP is 6 and not 2?"
+      },
+      "answer": {
+        "tr": "Baş üçte bir sayıda ölçümle turu bitirir: burada 4,5 saniye yerine 1,6 saniye. Ama noktalar seyrekleşir, uzaktaki levhada araları açılır ve kenarların yeri 6 dereceye kadar şaşar.",
+        "en": "The head finishes its sweep with a third of the readings: here in 1.6 seconds and not 4.5. But there are fewer dots, those of the far board no longer touch, and the place of an edge can be wrong by up to 6 degrees."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Bir levhayı kaldırırsan kırmızı yayı ne zaman kaybolur?",
+        "en": "When does the red arc of a board disappear after you take the board away?"
+      },
+      "answer": {
+        "tr": "Çizgi yeniden oradan geçince. En kötü durumda çizgi az önce geçmiştir: sona gidip geri dönmesi iki tur, yani burada yaklaşık 9 saniye sürer.",
+        "en": "When the line comes past again. At worst it has just gone by: it has to go to the end and all the way back, two sweeps, which is about 9 seconds here."
+      }
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "id": "robot-park",
+  "order": 66,
+  "minutes": 60,
+  "title": {
+    "tr": "Kendi park eden araba",
+    "en": "A car that parks itself"
+  },
+  "summary": {
+    "tr": "Robot sıra sıra duran kutuların yanından geçerken aradaki boşlukları ölçer. Sığacağı yeri bulunca durur, ortasına geri gider, sağa döner ve içeri girer.",
+    "en": "The robot drives past a row of boxes and measures the gaps between them. When it finds one that is wide enough it stops, goes back to the middle, turns right and drives in."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sf",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          30,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sr",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          82,
+          152
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "bb",
+          "R+1"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "sf",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+12"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "sf",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "sf",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "sr",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "sr",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "sr",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "park",
+      "seats": {
+        "sf": {
+          "at": [
+            20,
+            0
+          ],
+          "turned": 0
+        },
+        "sr": {
+          "at": [
+            0,
+            -58
+          ],
+          "turned": -90
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "İki sensör yeter",
+        "en": "Two sensors are enough"
+      },
+      "text": {
+        "tr": "Labirentten çıkan robotla başla. Soldaki mesafe sensörünü ve yere bakan sensörü kablolarıyla birlikte sök; D34 ile D33 boş kalır. Geri kalan her şey yerinde durur. Öndeki mesafe sensörünün VO çıkışı D35'e, sağdakininki D32'ye gider. İkisi de 5 V'unu ve GND'sini breadboard'un alt raylarından alır.",
+        "en": "Start with the robot that finds its way out of a maze. Take off the distance sensor on the left and the sensor that looks at the floor, together with their wires; D34 and D33 are free now. All the rest stays in its place. The output VO of the distance sensor in front goes to D35, that of the one on the right to D32. Both get their 5 V and GND from the lower rails of the breadboard."
+      },
+      "pins": [
+        [
+          "sf",
+          "VO"
+        ],
+        [
+          "sf",
+          "VCC"
+        ],
+        [
+          "sf",
+          "GND"
+        ],
+        [
+          "sr",
+          "VO"
+        ],
+        [
+          "sr",
+          "VCC"
+        ],
+        [
+          "sr",
+          "GND"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "D32"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Sensörlerin yeni yeri",
+        "en": "New places for the sensors"
+      },
+      "text": {
+        "tr": "Sağdaki sensörü robotun sağ kenarına, tekerleklerin mili hizasına tak; tam sağa baksın. Öndekini ön kenardan 9,5 cm geriye al ve öndeki parçaların üstünden bakacak kadar yükseğe koy. Sharp sensörü 10 cm'den yakını doğru ölçemez, burnunun dibindeki duvarı uzakta sanabilir. Sensör geride durunca robotun burnu duvara değse bile arada 10 cm kalır.",
+        "en": "Mount the sensor on the right at the right edge of the robot, in line with the axle of the wheels, so that it looks straight to the right. Move the one in front back by 9.5 cm from the front edge, high enough to look over the parts before it. A Sharp sensor cannot measure anything closer than 10 cm correctly; it may take a wall right in front of it for one far away. Set back like this, it still has 10 cm before it when the nose of the robot touches the wall."
+      }
+    },
+    {
+      "title": {
+        "tr": "Boşluğu saatle ölç",
+        "en": "Measure a gap with a clock"
+      },
+      "text": {
+        "tr": "Robot kutulara 20 cm uzaktan gider, labirentteki gibi KP ve KD ile. Sağdaki uzaklık birden artarsa kutu bitmiştir: program saate bakar ve düz gider. Yeni kutu başlayınca saate yine bakar. Geçen süre ile hızı çarpınca boşluğun uzunluğu çıkar. Buradaki geniş boşluk 1,4 saniye sürer: 1,4 × 26 = 36 cm. NEEDED 25 olduğu için robot buraya sığar.",
+        "en": "The robot stays 20 cm away from the boxes, with KP and KD as in the maze. When the distance on the right suddenly grows, the box has ended: the program looks at the clock and drives straight on. When the next box begins it looks at the clock again. The time that has passed, multiplied by the speed, is the length of the gap. The wide gap here takes 1.4 seconds: 1.4 × 26 = 36 cm. NEEDED is 25, so the robot fits in."
+      }
+    },
+    {
+      "title": {
+        "tr": "Ortasına dön ve gir",
+        "en": "Back to the middle and in"
+      },
+      "text": {
+        "tr": "Robot boşluğun sonunda durur. Ortası nerede? Boşluğu geçmek ne kadar sürdüyse onun yarısı kadar geri giderse ortadadır. Sonra QUARTER kadar milisaniye olduğu yerde sağa döner. En son düz gider ve öndeki sensör 15 cm gösterince motorları durdurur. Hemen duramadığı için biraz daha kayar; burnu duvara az kala durur.",
+        "en": "The robot stops at the end of the gap. Where is the middle? When it goes back for half of the time that it took to pass the gap, it is there. Then it turns right on the spot for QUARTER milliseconds. Last it drives ahead and switches the motors off when the sensor in front shows 15 cm. It cannot stop at once and rolls on a little; its nose comes to rest just before the wall."
+      }
+    },
+    {
+      "title": {
+        "tr": "Park et",
+        "en": "Park the car"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robot ilk iki kutunun arasındaki dar boşluğu geçer, sonraki geniş boşluğa girer ve seri ekrana ölçtüğünü yazar. Gerçek robotta önce iki sayıyı bul. Robotu bu güçle 2 saniye düz sür, yolu cetvelle ölç ve ikiye böl: bu CM_PER_SECOND sayısıdır. QUARTER sayısını robot tam çeyrek dönene kadar değiştir. Piller zayıflayınca ikisi de değişir.",
+        "en": "Turn the power on and press \"From above\". The robot passes the narrow gap between the first two boxes, drives into the wide one after it and writes what it has measured to the serial monitor. With a real robot find two numbers first. Let it drive straight on for 2 seconds at this power, measure the way with a ruler and halve it: that is CM_PER_SECOND. Change QUARTER until the robot makes exactly a quarter turn. When the batteries get weak, both numbers change."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int FRONT = 35, SIDE = 32;  // öne ve sağa bakan mesafe sensörleri\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 150;\nconst float CM_PER_SECOND = 26;  // robot bu güçle saniyede kaç cm gider? ölç ve yaz\nconst int QUARTER = 445;         // çeyrek dönüş kaç milisaniye sürer? dene ve yaz\nconst float NEEDED = 25;         // sığmak için gereken boşluk, cm\nconst float LANE = 20;           // kutulara bu kadar uzaktan git, cm\nconst float KP = 4, KD = 120;\n\nfloat before = LANE;\nunsigned long gapStart = 0;  // 0: yanımda kutu var\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Sensörün gerilimini santimetreye çevirir.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid finish(const char* text) {\n  drive(0, 0);\n  Serial.println(text);\n  while (true) delay(1000);\n}\n\n// Bu kadar milisaniye git, sonra dur.\nvoid go(int left, int right, unsigned long time) {\n  drive(left, right);\n  delay(time);\n  drive(0, 0);\n  delay(300);\n}\n\n// Boşluğun ortasına dön, sağa çeyrek dönüş yap, duvara kadar gir.\nvoid park(unsigned long passed) {\n  drive(0, 0);\n  delay(500);\n  go(-SPEED, -SPEED, passed / 2);\n  go(SPEED, -SPEED, QUARTER);\n  drive(SPEED, SPEED);\n  while (distance(FRONT) > 15) delay(10);\n  finish(\"Park ettim.\");\n}\n\n// Kutuların yanında aynı uzaklıkta kalır.\nvoid follow(float side) {\n  float change = side - before;\n  before = side;\n  float turn = constrain(KP * (side - LANE) + KD * change, -40, 40);\n  if (abs(change) > 0.5) turn = 0;  // kutunun kenarı: robot değil, kutu değişti\n  drive(SPEED + turn, SPEED - turn);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  delay(500);\n}\n\nvoid loop() {\n  if (distance(FRONT) < 25) finish(\"Yol bitti, yer bulamadım.\");\n\n  float side = distance(SIDE);\n  if (side > LANE + 5) {  // kutu yok: boşluktayım, düz git\n    if (gapStart == 0) gapStart = millis();\n    drive(SPEED, SPEED);\n  } else {\n    if (gapStart > 0) {  // boşluk bitti\n      unsigned long passed = millis() - gapStart;\n      float gap = passed * CM_PER_SECOND / 1000;\n      Serial.print(\"Boşluk (cm): \");\n      Serial.println(gap);\n      if (gap > NEEDED) park(passed);\n      gapStart = 0;\n    }\n    follow(side);\n  }\n  delay(40);  // sensör yaklaşık 40 ms'de bir ölçer\n}\n",
+    "en": "const int FRONT = 35, SIDE = 32;  // distance sensors that look ahead and to the right\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 150;\nconst float CM_PER_SECOND = 26;  // how far does it go in a second at this power? measure it\nconst int QUARTER = 445;         // how many milliseconds does a quarter turn take? try it\nconst float NEEDED = 25;         // gap that the robot needs, cm\nconst float LANE = 20;           // keep this far from the boxes, cm\nconst float KP = 4, KD = 120;\n\nfloat before = LANE;\nunsigned long gapStart = 0;  // 0: there is a box beside me\n\n// A speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Turns the voltage of the sensor into centimetres.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid finish(const char* text) {\n  drive(0, 0);\n  Serial.println(text);\n  while (true) delay(1000);\n}\n\n// Drive for so many milliseconds, then stop.\nvoid go(int left, int right, unsigned long time) {\n  drive(left, right);\n  delay(time);\n  drive(0, 0);\n  delay(300);\n}\n\n// Back to the middle of the gap, a quarter turn to the right, in up to the wall.\nvoid park(unsigned long passed) {\n  drive(0, 0);\n  delay(500);\n  go(-SPEED, -SPEED, passed / 2);\n  go(SPEED, -SPEED, QUARTER);\n  drive(SPEED, SPEED);\n  while (distance(FRONT) > 15) delay(10);\n  finish(\"Parked.\");\n}\n\n// Keeps the same distance to the boxes.\nvoid follow(float side) {\n  float change = side - before;\n  before = side;\n  float turn = constrain(KP * (side - LANE) + KD * change, -40, 40);\n  if (abs(change) > 0.5) turn = 0;  // the edge of a box: the box has changed, not the robot\n  drive(SPEED + turn, SPEED - turn);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  delay(500);\n}\n\nvoid loop() {\n  if (distance(FRONT) < 25) finish(\"End of the road, no space found.\");\n\n  float side = distance(SIDE);\n  if (side > LANE + 5) {  // no box: this is a gap, go straight\n    if (gapStart == 0) gapStart = millis();\n    drive(SPEED, SPEED);\n  } else {\n    if (gapStart > 0) {  // the gap has ended\n      unsigned long passed = millis() - gapStart;\n      float gap = passed * CM_PER_SECOND / 1000;\n      Serial.print(\"Gap (cm): \");\n      Serial.println(gap);\n      if (gap > NEEDED) park(passed);\n      gapStart = 0;\n    }\n    follow(side);\n  }\n  delay(40);  // the sensor measures about every 40 ms\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Buradaki boşluk aslında 47 cm. Robot neden 36 cm yazıyor?",
+        "en": "The gap here is really 47 cm long. Why does the robot write 36 cm?"
+      },
+      "answer": {
+        "tr": "Sensör ince bir çizgi değil, bir koni görür. Boşluğa girdikten sonra bir süre arkadaki kutunun kenarını, çıkmadan önce de yeni kutunun kenarını görür. İki uçtan da birkaç santimetre eksilir. Robot böylece boşluğu olduğundan geniş sanmaz.",
+        "en": "The sensor does not see a thin line but a cone. For a moment after the gap has begun it still sees the edge of the box behind, and before the gap ends it already sees the edge of the next one. Some centimetres are lost at both ends. This way the robot never takes a gap for wider than it is."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robot yavaşlarsa aynı boşluğu kaç cm ölçer? SPEED sayısını 120 yap ve dene.",
+        "en": "What does the robot measure when it gets slower? Set SPEED to 120 and try."
+      },
+      "answer": {
+        "tr": "Daha uzun ölçer. Burada aynı boşluk için 36 yerine 48 cm yazar, çünkü yol daha çok zaman alır ama program hâlâ saniyede 26 cm ile çarpar. Çeyrek dönüş de eksik kalır. SPEED değişince iki sayıyı yeniden ölçmek gerekir.",
+        "en": "More than before. Here it writes 48 cm in place of 36 for the same gap, because the way takes more time but the program still multiplies by 26 cm a second. The quarter turn falls short as well. After a change of SPEED both numbers have to be measured again."
+      }
+    },
+    {
+      "ask": {
+        "tr": "passed / 2 yerine 0 yazarsan ne olur?",
+        "en": "What happens if you write 0 in place of passed / 2?"
+      },
+      "answer": {
+        "tr": "Robot boşluğun sonunda döner ve karşısına yeşil kutunun köşesi çıkar. Sensör 15 cm gösterir, robot dışarıda durur ama yine de \"Park ettim.\" yazar. Program nerede olduğunu bilmez, yalnız önündeki uzaklığa bakar.",
+        "en": "The robot turns at the end of the gap and has the corner of the green box in front of it. The sensor shows 15 cm, the robot halts outside and still writes \"Parked.\" The program does not know where it is, it only looks at the distance ahead."
+      }
+    }
+  ]
+}

@@ -1,0 +1,701 @@
+{
+  "id": "robot-vacuum",
+  "order": 56,
+  "minutes": 40,
+  "title": {
+    "tr": "Süpürge robot",
+    "en": "A robot that sweeps"
+  },
+  "summary": {
+    "tr": "Robot haritasız bir odayı temizler: düz gider, duvara gelince rastgele bir açıyla döner.",
+    "en": "The robot cleans a room without a map: it goes straight, and at a wall it turns by a random angle."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.179999999999996,
+          95.18
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear2",
+        "item": "generic/hc-sr04",
+        "at": [
+          48.900000000000006,
+          95.18
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "f24"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "f25"
+        ],
+        "to": [
+          "uno",
+          "D4"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bb",
+          "f26"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "bb",
+          "f27"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "dusty",
+      "seats": {
+        "ear1": {
+          "at": [
+            115,
+            45
+          ],
+          "turned": 0
+        },
+        "ear2": {
+          "at": [
+            115,
+            -45
+          ],
+          "turned": 0
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Arabayı hazırla",
+        "en": "Get the car ready"
+      },
+      "text": {
+        "tr": "Bu derste çarpmayan robotun devresi yeniden kurulur. Sumo robotun duruyorsa yere bakan iki gözü çıkar, gerisini bırak. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir.",
+        "en": "This lesson uses the circuit of the robot that hits nothing. If you still have the sumo robot, take off the two eyes that look at the floor and leave the rest. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki mesafe sensörü",
+        "en": "Two distance sensors"
+      },
+      "text": {
+        "tr": "İki HC-SR04 breadboard'un üst sırasına yan yana oturur: soldakinin bacakları j6'dan j9'a, sağdakininki j24'ten j27'ye kadar olan deliklere gelir. VCC'leri alttaki artı raya, GND'leri alttaki eksi raya iner; raylar kartın 5V ve GND pinlerinden beslenir. Sol sensörün Trig pini sarı kabloyla D12'ye, Echo pini turuncu kabloyla D11'e gider. Sağdakinin Trig pini aynı renklerle D4'e, Echo pini D3'e bağlanır.",
+        "en": "Two HC-SR04 sit side by side in the upper row of the breadboard: the legs of the left one go to the holes j6 to j9, those of the right one to j24 to j27. Both VCC go down to the lower plus rail and both GND to the lower minus rail; the rails are fed by 5V and GND of the board. On the left sensor a yellow wire takes Trig to D12 and an orange one takes Echo to D11. On the right one Trig goes to D4 and Echo to D3, with the same colours."
+      },
+      "pins": [
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "ear2",
+          "VCC"
+        ],
+        [
+          "ear2",
+          "Trig"
+        ],
+        [
+          "ear2",
+          "Echo"
+        ],
+        [
+          "ear2",
+          "GND"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "uno",
+          "D4"
+        ],
+        [
+          "uno",
+          "D3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dümdüz öne baksınlar",
+        "en": "Let them look straight ahead"
+      },
+      "text": {
+        "tr": "Çarpmayan robotta sensörler dışa bakıyordu. Süpürge robot duvara iyice yaklaşmalı, yoksa duvar dibi tozlu kalır. İki sensörü de tekerleklerin 11,5 cm önüne, ortadan 4,5 cm sola ve sağa koy ve dümdüz öne çevir. Program ancak 8 cm kalınca döner. Gerçek robotun altına bir toz bezi tak. Buradaki robot 14 cm genişlikte bir şerit temizler.",
+        "en": "On the robot that hits nothing the sensors looked outwards. A robot that sweeps has to get close to the wall, or the dust there stays. Put both sensors 11.5 cm ahead of the wheels, 4.5 cm to the left and to the right of the middle, and point them straight ahead. The program only turns when 8 cm are left. Fix a dust cloth under a real robot. The robot here cleans a strip 14 cm wide."
+      },
+      "pins": [
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear2",
+          "Trig"
+        ],
+        [
+          "ear2",
+          "Echo"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Rastgele neden işe yarar?",
+        "en": "Why does random work?"
+      },
+      "text": {
+        "tr": "Odayı sıra sıra temizlemek daha düzgün görünür. Ama bunun için robot nerede olduğunu bilmelidir; bu robot bilmez, dönüşleri de her seferinde biraz şaşar. Hep aynı süre dönerse bir süre sonra aynı yolu dolaşmaya başlar. random(200, 600) her duvarda başka bir süre seçer. Robot böylece takıldığı yoldan çıkar ve odayı durmadan yeni yönlerde geçer. Zar atmak burada bir plandır.",
+        "en": "Cleaning row by row looks tidier. But for that a robot must know where it is; this one does not, and its turns are a little off every time. If it always turned for the same time, it would soon drive the same path over and over. random(200, 600) picks another time at every wall. That way the robot gets out of any loop and keeps crossing the room in new directions. Rolling dice is a plan here."
+      }
+    },
+    {
+      "title": {
+        "tr": "Odayı temizle",
+        "en": "Clean the room"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Panel odanın yüzde kaçının temizlendiğini yazar. İlk yarım dakikada sayı hızla artar, sonra yavaşlar: robot gittikçe daha sık, zaten temiz olan yerlerden geçer. Bazen duvara yandan sürtünür, çünkü eğik gelen ses duvardan başka yöne gider ve yankısı dönmez. Gerçek robotu merdivenin yakınında çalıştırma, bu robot aşağıyı görmez.",
+        "en": "Turn the power on and press \"From above\". The panel tells how much of the room is clean. In the first half minute the number grows quickly, then more slowly: more and more often the robot drives over clean floor. Sometimes it scrapes along a wall, because sound that meets the wall at a slant goes another way and no echo returns. Do not run a real robot near stairs, this one does not see what is below."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int LEFT_TRIG = 12, LEFT_ECHO = 11;\nconst int RIGHT_TRIG = 4, RIGHT_ECHO = 3;\nconst int SPEED = 200;\nconst int TURN = 150;\nconst int NEAR = 8;  // duvara bu kadar kalınca dön, cm\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint freeWay(int trig, int echo) {  // boşluk, santimetre\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long time = pulseIn(echo, HIGH, 25000);\n  delay(10);                   // önceki sesin yankısı sönsün\n  if (time == 0) return 400;   // yankı yok, yol boş\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(LEFT_TRIG, OUTPUT);\n  pinMode(LEFT_ECHO, INPUT);\n  pinMode(RIGHT_TRIG, OUTPUT);\n  pinMode(RIGHT_ECHO, INPUT);\n}\n\nvoid loop() {\n  int left = freeWay(LEFT_TRIG, LEFT_ECHO);\n  int right = freeWay(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left > NEAR && right > NEAR) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  if (left > right) drive(-TURN, TURN);  // sola\n  else drive(TURN, -TURN);               // sağa\n  delay(random(200, 600));               // her duvarda başka bir açı\n  while (freeWay(LEFT_TRIG, LEFT_ECHO) <= NEAR || freeWay(RIGHT_TRIG, RIGHT_ECHO) <= NEAR) {\n    // önü açılana kadar dön\n  }\n}\n",
+    "en": "const int LEFT_TRIG = 12, LEFT_ECHO = 11;\nconst int RIGHT_TRIG = 4, RIGHT_ECHO = 3;\nconst int SPEED = 200;\nconst int TURN = 150;\nconst int NEAR = 8;  // turn this near to a wall, cm\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint freeWay(int trig, int echo) {  // free space in centimetres\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long time = pulseIn(echo, HIGH, 25000);\n  delay(10);                   // let the last echo fade\n  if (time == 0) return 400;   // no echo, nothing there\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(LEFT_TRIG, OUTPUT);\n  pinMode(LEFT_ECHO, INPUT);\n  pinMode(RIGHT_TRIG, OUTPUT);\n  pinMode(RIGHT_ECHO, INPUT);\n}\n\nvoid loop() {\n  int left = freeWay(LEFT_TRIG, LEFT_ECHO);\n  int right = freeWay(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left > NEAR && right > NEAR) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  if (left > right) drive(-TURN, TURN);  // to the left\n  else drive(TURN, -TURN);               // to the right\n  delay(random(200, 600));               // another angle at every wall\n  while (freeWay(LEFT_TRIG, LEFT_ECHO) <= NEAR || freeWay(RIGHT_TRIG, RIGHT_ECHO) <= NEAR) {\n    // turn until the way is free\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "delay(random(200, 600)) yerine delay(300) yazarsan ne olur?",
+        "en": "What happens if you write delay(300) in place of delay(random(200, 600))?"
+      },
+      "answer": {
+        "tr": "Robot her duvarda aynı açıyla döner ve sonunda aynı yolu dolaşır. Burada bir buçuk dakikada odanın %48'i temizlendi ve sayı orada kaldı. Rastgele dönen robot aynı sürede %67'ye vardı ve artmaya devam etti.",
+        "en": "The robot turns by the same angle at every wall and ends up driving the same loop. Here 48% of the room was clean after a minute and a half, and the number stayed there. In the same time the robot with random turns got to 67% and went on."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robot burada ilk yarım dakikada odanın %41'ini, ikinci yarım dakikada yalnız %19'unu temizledi. Neden yavaşladı?",
+        "en": "Here the robot cleaned 41% of the room in the first half minute, but only 19% in the second. Why did it slow down?"
+      },
+      "answer": {
+        "tr": "Hızı değişmedi. Ama artık yolunun büyük bölümü temizlenmiş yerlerden geçiyor. Yarısı temiz bir odada rastgele giden robotun yolunun da aşağı yukarı yarısı boşa gider.",
+        "en": "Its speed did not change. But now much of its way leads over places that are clean already. In a room that is half clean, about half of the way of a robot that drives at random is wasted."
+      }
+    }
+  ]
+}

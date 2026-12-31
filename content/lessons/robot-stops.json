@@ -1,0 +1,666 @@
+{
+  "id": "robot-stops",
+  "order": 65,
+  "minutes": 75,
+  "title": {
+    "tr": "Renkli durakta duran tren",
+    "en": "A train with coloured stops"
+  },
+  "summary": {
+    "tr": "Siyah çizgiyi izleyen bir tren. Yere bakan renk sensörü durakları renginden tanır; tren durur, durağın adını yazar ve yoluna devam eder.",
+    "en": "A train that follows a black line. A colour sensor that looks at the floor knows each stop by its colour; the train stops, writes the name of the stop and goes on."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          4,
+          138
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye2",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          26,
+          138
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          48,
+          138
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "color",
+        "item": "adafruit/tcs34725-breakout",
+        "at": [
+          80,
+          129
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "bb",
+          "R+1"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye2",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye2",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-10"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye2",
+          "DO"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "color",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "color",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-23"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "color",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "color",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "green"
+      }
+    ],
+    "drive": {
+      "place": "stops",
+      "seats": {
+        "color": {
+          "at": [
+            125,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Araba labirentten geliyor",
+        "en": "The car comes from the maze"
+      },
+      "text": {
+        "tr": "Labirentten çıkan robotun arabası, ESP32'si ve breadboard'u yerinde kalır. Üç mesafe sensörünü ve yere bakan sensörü sök. VIN pininden artı raya giden kırmızı kabloyu çıkar, yerine 3V3 pininden artı raya bir kablo tak. Üst ve alt raylar birbirine bağlı kalır. Bu dersin sensörleri 3,3 V ile çalışır; ESP32'nin pinleri de daha fazlasına dayanmaz.",
+        "en": "The car, the ESP32 and the breadboard stay as they are in the robot that finds its way out of a maze. Take off the three distance sensors and the one that looks at the floor. Pull out the red wire from the VIN pin to the plus rail and put one from the 3V3 pin to the plus rail in its place. The upper and lower rails stay joined. The sensors of this lesson run on 3.3 V, and the pins of the ESP32 do not survive more either."
+      },
+      "pins": [
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "bb",
+          "R+18"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çizgi için üç göz",
+        "en": "Three eyes for the line"
+      },
+      "text": {
+        "tr": "Üç TCRT5000 modülünün VCC pini breadboard'un alt artı rayına, GND pini alt eksi rayına gider. DO pinleri soldan sağa D34, D35 ve D32'ye bağlanır. DO, siyah çizgide 1, beyaz yerde 0 verir. Modülleri robotun önüne, yerden 3 ile 8 mm yukarıya tak; gözlerin arası 2 cm olsun.",
+        "en": "VCC of the three TCRT5000 modules goes to the lower plus rail of the breadboard, GND to the lower minus rail. The DO pins go to D34, D35 and D32 from left to right. DO gives 1 over the black line and 0 over the white floor. Mount the modules at the front of the robot, 3 to 8 mm above the floor and 2 cm apart."
+      },
+      "pins": [
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ],
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye2",
+          "VCC"
+        ],
+        [
+          "eye2",
+          "GND"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "eye3",
+          "VCC"
+        ],
+        [
+          "eye3",
+          "GND"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "D32"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Duraklar için renk sensörü",
+        "en": "A colour sensor for the stops"
+      },
+      "text": {
+        "tr": "TCS34725'in VIN pini alt artı raya, GND pini alt eksi raya gider. SCL D25'e, SDA D26'ya bağlanır; öteki üç pini boş kalır. I2C'nin alışılmış pinleri D21 ve D22'yi burada motor sürücü kullanıyor. ESP32'de bu sorun değildir: Wire.begin(26, 25) önce SDA'nın, sonra SCL'nin yeni pinini söyler. Sensörü orta gözün 2 cm önüne, yüzü yere bakacak ve yere değmeyecek biçimde tak.",
+        "en": "VIN of the TCS34725 goes to the lower plus rail, GND to the lower minus rail. SCL goes to D25 and SDA to D26; the other three pins stay free. The usual pins for I2C, D21 and D22, are taken by the motor driver here. On an ESP32 that is no problem: Wire.begin(26, 25) names the new pin of SDA first, then that of SCL. Mount the sensor 2 cm in front of the middle eye with its face down, close to the floor but not touching it."
+      },
+      "pins": [
+        [
+          "color",
+          "VIN"
+        ],
+        [
+          "color",
+          "GND"
+        ],
+        [
+          "color",
+          "SCL"
+        ],
+        [
+          "color",
+          "SDA"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Rengi payından tanı",
+        "en": "Know a colour by its share"
+      },
+      "text": {
+        "tr": "Adafruit'in TCS34725 kütüphanesi üç sayı verir: yerden dönen kırmızı, yeşil ve mavi ışık. Sensör yere yaklaşınca üçü birden büyür. Bu yüzden program sayının kendisine değil, toplamdaki payına bakar. Beyaz yerde her renk toplamın üçte biri kadardır. Buradaki kırmızı yerde kırmızının payı 0,75 olur. Payı 0,45'i geçen renk bir duraktır. Siyah çizgide toplam çok küçük kalır; program ona renk demez.",
+        "en": "The TCS34725 library by Adafruit gives three numbers: the red, green and blue light that comes back from the floor. When the sensor gets closer to the floor, all three grow together. So the program does not look at a number itself but at its share of the sum. Over a white floor each colour is about a third of the sum. Over the red patch here the share of red is 0.75. A colour with a share above 0.45 is a stop. Over the black line the sum stays very small, and the program does not call that a colour."
+      }
+    },
+    {
+      "title": {
+        "tr": "Aynı durakta bir kez dur",
+        "en": "Stop only once at each stop"
+      },
+      "text": {
+        "tr": "Tren kalkarken hâlâ renkli yerin üstündedir. Orada yeniden durmamalı. Program en son ne zaman renk gördüğünü seen değişkeninde tutar. Yarım saniyeden uzun süredir renk görmediyse bu yeni bir duraktır: durur, adını yazar, 2 saniye bekler. Sonra renk bitene kadar düz gider, çünkü renkli kâğıt çizgiyi örtmüş olabilir.",
+        "en": "When the train leaves, it is still above the coloured patch. It must not stop there again. The program keeps the time when it last saw a colour in the variable seen. If it has seen none for more than half a second, this is a new stop: it halts, writes the name and waits 2 seconds. Then it drives straight on until the colour ends, because the coloured paper may cover the line."
+      }
+    },
+    {
+      "title": {
+        "tr": "Treni yürüt",
+        "en": "Let the train run"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Tren önce kırmızı, sonra yeşil, sonra mavi durakta durur; adları seri ekranda sırayla çıkar. Kendi pistin için beyaz kâğıda 2 cm geniş siyah bant, duraklara da 9 cm uzunluğunda renkli kâğıt yapıştır. Her kâğıdın payı başkadır: önce r, g ve b sayılarını seri ekrana yazdır, COLORED sayısını ona göre seç.",
+        "en": "Turn the power on and press \"Follow\". The train stops at the red patch first, then at the green and the blue one; their names appear in the serial monitor one after the other. For a track of your own, stick black tape, 2 cm wide, on white paper and pieces of coloured paper, 9 cm long, at the stops. Every paper has other shares: print the numbers r, g and b to the serial monitor first and choose COLORED to suit them."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n\nconst int EYE_LEFT = 34, EYE_MIDDLE = 35, EYE_RIGHT = 32;  // çizgi sensörleri\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 200;\nconst int WAIT = 2000;       // durakta bekleme, milisaniye\nconst float COLORED = 0.45;  // bir rengin payı bundan çoksa yer renklidir\nconst int DARK = 80;         // bundan az ışık: siyah çizgi\n\nconst char* NAMES[] = {\"\", \"Kırmızı durak\", \"Yeşil durak\", \"Mavi durak\"};\n\nAdafruit_TCS34725 color(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_16X);\nunsigned long seen = 0;  // en son ne zaman renk gördüm?\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Yerin rengi: 1 kırmızı, 2 yeşil, 3 mavi, 0 beyaz ya da siyah.\nint colorBelow() {\n  uint16_t r, g, b, all;\n  color.getRawData(&r, &g, &b, &all);\n  float sum = r + g + b;\n  if (sum < DARK) return 0;\n  if (r / sum > COLORED) return 1;\n  if (g / sum > COLORED) return 2;\n  if (b / sum > COLORED) return 3;\n  return 0;\n}\n\nvoid followLine() {\n  bool left = digitalRead(EYE_LEFT);  // siyahta 1\n  bool middle = digitalRead(EYE_MIDDLE);\n  bool right = digitalRead(EYE_RIGHT);\n  if (left && !right) drive(60, SPEED);\n  else if (right && !left) drive(SPEED, 60);\n  else if (middle) drive(SPEED, SPEED);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_MIDDLE, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  Wire.begin(26, 25);  // SDA 26, SCL 25\n  if (!color.begin()) {\n    Serial.println(\"Renk sensörü bulunamadı\");\n    while (true) delay(100);\n  }\n}\n\nvoid loop() {\n  int stop = colorBelow();\n  if (stop == 0) {\n    followLine();\n    return;\n  }\n  if (millis() - seen > 500) {  // yeni bir durak\n    drive(0, 0);\n    Serial.println(NAMES[stop]);\n    delay(WAIT);\n  }\n  seen = millis();\n  drive(SPEED, SPEED);  // renkli yerin sonuna kadar düz git\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n\nconst int EYE_LEFT = 34, EYE_MIDDLE = 35, EYE_RIGHT = 32;  // line sensors\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 200;\nconst int WAIT = 2000;       // time at a stop, milliseconds\nconst float COLORED = 0.45;  // a colour with a larger share than this means a stop\nconst int DARK = 80;         // less light than this: the black line\n\nconst char* NAMES[] = {\"\", \"Red stop\", \"Green stop\", \"Blue stop\"};\n\nAdafruit_TCS34725 color(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_16X);\nunsigned long seen = 0;  // when did I last see a colour?\n\n// A speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// The colour of the floor: 1 red, 2 green, 3 blue, 0 white or black.\nint colorBelow() {\n  uint16_t r, g, b, all;\n  color.getRawData(&r, &g, &b, &all);\n  float sum = r + g + b;\n  if (sum < DARK) return 0;\n  if (r / sum > COLORED) return 1;\n  if (g / sum > COLORED) return 2;\n  if (b / sum > COLORED) return 3;\n  return 0;\n}\n\nvoid followLine() {\n  bool left = digitalRead(EYE_LEFT);  // 1 over black\n  bool middle = digitalRead(EYE_MIDDLE);\n  bool right = digitalRead(EYE_RIGHT);\n  if (left && !right) drive(60, SPEED);\n  else if (right && !left) drive(SPEED, 60);\n  else if (middle) drive(SPEED, SPEED);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_MIDDLE, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n  Wire.begin(26, 25);  // SDA 26, SCL 25\n  if (!color.begin()) {\n    Serial.println(\"No colour sensor found\");\n    while (true) delay(100);\n  }\n}\n\nvoid loop() {\n  int stop = colorBelow();\n  if (stop == 0) {\n    followLine();\n    return;\n  }\n  if (millis() - seen > 500) {  // a new stop\n    drive(0, 0);\n    Serial.println(NAMES[stop]);\n    delay(WAIT);\n  }\n  seen = millis();\n  drive(SPEED, SPEED);  // straight on to the end of the colour\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "COLORED 0,45 yerine 0,65 olursa tren hangi durakta durmaz?",
+        "en": "At which stop does the train not halt with COLORED at 0.65 in place of 0.45?"
+      },
+      "answer": {
+        "tr": "Yeşilde. Buradaki yeşil yerde yeşilin payı 58 ÷ (16 + 58 + 24) = 0,59 olur ve sınırın altında kalır. Kırmızının payı 0,75, mavinin payı 0,67 olduğu için tren o ikisinde durur.",
+        "en": "At the green one. Over the green patch here the share of green is 58 ÷ (16 + 58 + 24) = 0.59, which is below the limit. Red has a share of 0.75 and blue one of 0.67, so the train still halts at those two."
+      }
+    },
+    {
+      "ask": {
+        "tr": "millis() - seen > 500 yerine true yazarsan ne olur?",
+        "en": "What happens if you write true in place of millis() - seen > 500?"
+      },
+      "answer": {
+        "tr": "Tren ilk durakta kalır. 2 saniye bekler, daha kıpırdamadan yine renk görür ve yeniden bekler. Seri ekrana durmadan aynı adı yazar.",
+        "en": "The train gets stuck at the first stop. It waits 2 seconds, sees the colour again before it has moved and waits once more. It writes the same name over and over."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Sensörün ölçüm süresi neden bu kadar kısa (2_4MS)?",
+        "en": "Why does the sensor measure for such a short time (2_4MS)?"
+      },
+      "answer": {
+        "tr": "Program her ölçümün bitmesini bekler ve o sırada çizgiye bakmaz. Süreyi 154MS yaparsan tren her turda yaklaşık 5 cm yolu gözü kapalı gider ve çizginin iki yanında yalpalar.",
+        "en": "The program waits for the end of each measurement and does not look at the line meanwhile. With 154MS the train goes about 5 cm with its eyes closed in every round and swings from one side of the line to the other."
+      }
+    }
+  ]
+}

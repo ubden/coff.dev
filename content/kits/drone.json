@@ -1,0 +1,7 @@
+{
+  "id": "drone",
+  "order": 16,
+  "title": { "tr": "Dron kiti", "en": "Drone kit" },
+  "summary": { "tr": "Avuç içi kadar bir ESP32 kartı, dört küçük motor ve bir hareket sensörü: önce kendi kendine havada duran, sonra telefonla uçan bir dron. Burada düşürmek bedava.", "en": "An ESP32 board as small as a stamp, four little motors and a motion sensor: first a drone that hovers by itself, then one that you fly with your phone. Crashing it here costs nothing." },
+  "lessons": ["robot-drone", "robot-drone-phone"]
+}

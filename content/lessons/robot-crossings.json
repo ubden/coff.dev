@@ -1,0 +1,852 @@
+{
+  "id": "robot-crossings",
+  "order": 63,
+  "minutes": 50,
+  "title": {
+    "tr": "Kavşak sayan kurye",
+    "en": "A courier that counts crossings"
+  },
+  "summary": {
+    "tr": "Robota bir adres ver: düz, düz, sola, düz, dur. Çizgiyi izler, kavşakları sayar ve adresi kendisi bulur.",
+    "en": "Give the robot an address: straight, straight, left, straight, stop. It follows the line, counts the crossings and finds the place by itself."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          4,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye2",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          22,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          40,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye4",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          58,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye5",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          76,
+          172
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye2",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+9"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye2",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye2",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A1"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+15"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-14"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "eye4",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "eye4",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "eye4",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "eye5",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "eye5",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "eye5",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A4"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "cross"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Çizgi izleyen arabadan başla",
+        "en": "Start with the car that follows a line"
+      },
+      "text": {
+        "tr": "\"Çizgi izleyen robot\" dersindeki araba ve breadboard kalır: alt artı ray kartın 5V pininde, alt eksi ray GND pinindedir. Sürücünün kabloları da aynıdır: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider; sürücünün GND vidası kartın GND pinine de bağlıdır.",
+        "en": "The car and the breadboard from the lesson \"A robot that follows a line\" stay: the lower plus rail is on the 5V pin of the board, the lower minus rail on GND. The wires of the driver are the same too: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board; the GND screw of the driver is also joined to a GND pin of the board."
+      },
+      "pins": [
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Üç göz beş olur",
+        "en": "Three eyes become five"
+      },
+      "text": {
+        "tr": "Üç TCRT5000 modülünün yanına iki tane daha ekle. Her birinin VCC pini alt artı raya, GND pini alt eksi raya gider. Modüllerin D0 pinlerini soldan sağa kartın A0, A1, A2, A3 ve A4 pinlerine bağla. Modüllerin kendi A0 pinleri boş kalır. Beşini robotun önüne yan yana vidala: tekerleklerin 10,5 cm önünde, yerden 3 ile 8 mm yukarıda dursunlar. Modüller 14 mm geniştir, birbirine değince ortaları da 14 mm aralıklı olur.",
+        "en": "Put two more TCRT5000 modules next to the three you have. VCC of each goes to the lower plus rail and GND to the lower minus rail. Connect the D0 pins of the modules to A0, A1, A2, A3 and A4 of the board, from left to right. The A0 pins of the modules themselves stay empty. Screw all five side by side to the front of the robot, 10.5 cm ahead of the wheels and 3 to 8 mm above the floor. The modules are 14 mm wide, so when they touch, their middles are 14 mm apart."
+      },
+      "pins": [
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ],
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "eye2",
+          "VCC"
+        ],
+        [
+          "eye2",
+          "GND"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "uno",
+          "A1"
+        ],
+        [
+          "eye3",
+          "VCC"
+        ],
+        [
+          "eye3",
+          "GND"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "uno",
+          "A2"
+        ],
+        [
+          "eye4",
+          "VCC"
+        ],
+        [
+          "eye4",
+          "GND"
+        ],
+        [
+          "eye4",
+          "DO"
+        ],
+        [
+          "uno",
+          "A3"
+        ],
+        [
+          "eye5",
+          "VCC"
+        ],
+        [
+          "eye5",
+          "GND"
+        ],
+        [
+          "eye5",
+          "DO"
+        ],
+        [
+          "uno",
+          "A4"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kavşak nasıl anlaşılır?",
+        "en": "How does it know a crossing?"
+      },
+      "text": {
+        "tr": "Çizgi 20 mm geniştir. Robot onun üstünde giderken yalnız bir ya da iki göz siyah görür. Kavşakta ise yandan gelen çizgi beş gözün hepsinin altına girer: beş siyah, bir kavşak demektir. follow fonksiyonu iki iş yapar: çizgi hangi yandaysa o yana biraz döner ve kaç gözün siyah gördüğünü söyler.",
+        "en": "The line is 20 mm wide. While the robot drives along it, only one or two eyes see black. At a crossing the line from the side lies under all five eyes: five times black means one crossing. The function follow does two jobs: it turns a little to the side where the line is, and it tells how many eyes see black."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "eye4",
+          "DO"
+        ],
+        [
+          "eye5",
+          "DO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Adres bir dizidir",
+        "en": "The address is an array"
+      },
+      "text": {
+        "tr": "ROUTE dizisinde her kavşak için bir harf durur: F düz, L sola, R sağa, S dur. \"FFLFS\" şunu söyler: iki kavşağı düz geç, üçüncüde sola dön, dördüncüyü düz geç, beşincide dur. Robot nerede olduğunu göremez, yalnız sayar. crossing değişkeni kaç kavşak geçtiğini aklında tutar; buna robotun durumu denir. Aynı kavşağı iki kez saymamak için program, gözler kavşaktan çıkana kadar bekler.",
+        "en": "The array ROUTE holds one letter for each crossing: F straight, L left, R right, S stop. \"FFLFS\" says: go straight over two crossings, turn left at the third, go straight over the fourth, stop at the fifth. The robot cannot see where it is, it only counts. The variable crossing remembers how many crossings it has passed; this is called the state of the robot. So that no crossing is counted twice, the program waits until the eyes have left it."
+      }
+    },
+    {
+      "title": {
+        "tr": "Köşede dön",
+        "en": "Turn at the corner"
+      },
+      "text": {
+        "tr": "Gözler kavşağı gördüğünde tekerlekler daha 10,5 cm geridedir. Hemen dönse robot köşeyi keserdi. Bu yüzden önce TO_AXLE kadar ilerler: robot saniyede yaklaşık 30 cm gider, 10,5 ÷ 30 = 0,35 saniye, yani 350 milisaniye. Sonra olduğu yerde döner. Dönüşün ne zaman biteceğine orta göz karar verir: önce eski çizgiden çıkar, yeni çizgiyi görünce robot dönmeyi bırakır.",
+        "en": "When the eyes see the crossing, the wheels are still 10.5 cm behind it. A robot that turned right away would cut the corner. So it first drives on for the time TO_AXLE: it covers about 30 cm in a second, 10.5 ÷ 30 = 0.35 seconds, or 350 milliseconds. Then it turns on the spot. The middle eye decides when the turn is over: first it leaves the old line, and as soon as it sees the new one the robot stops turning."
+      }
+    },
+    {
+      "title": {
+        "tr": "Kuryeyi yola çıkar",
+        "en": "Send the courier off"
+      },
+      "text": {
+        "tr": "Elektriği ver ve \"Robotu izle\" düğmesine bas. Robot yaklaşık 9 saniyede adrese varır, her kavşakta seri ekrana bir satır yazar. Sonra kendi adresini yaz. Gerçek robotta beyaz zemine 2 cm genişliğinde siyah elektrik bandı yapıştır, yollar birbirini dik kessin. Dönüş köşenin gerisinde kalıyorsa TO_AXLE'ı büyüt, köşeyi geçiyorsa küçült.",
+        "en": "Turn the power on and press \"Follow\". The robot reaches its address after about 9 seconds and writes a line to the serial monitor at each crossing. Then write an address of your own. For a real robot, stick black electrical tape, 2 cm wide, on a white floor and let the roads cross at right angles. If it turns before the corner, make TO_AXLE larger; if it turns behind it, make it smaller."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int EYES[] = {A0, A1, A2, A3, A4};  // soldan sağa\n\n// Adres: her kavşakta yapılacak iş. F düz git, L sola dön, R sağa dön, S dur.\nconst char ROUTE[] = \"FFLFS\";\n\nconst int SPEED = 170;    // düz giderken\nconst int TURN = 120;     // dönerken\nconst int TO_AXLE = 350;  // gözlerden tekerleklere kadar kaç milisaniye sürer?\n\nint crossing = 0;         // durum: kaç kavşak geçtim?\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\n// Çizgiyi izler ve kaç gözün siyah gördüğünü söyler.\nint follow() {\n  int black = 0;\n  int sum = 0;\n  for (int i = 0; i < 5; i++) {\n    if (digitalRead(EYES[i])) {  // siyahta 1\n      black++;\n      sum += i - 2;              // sol uç -2, orta 0, sağ uç 2\n    }\n  }\n  if (black > 0) {\n    int bend = 40 * sum / black;  // çizgi sağdaysa artı\n    drive(SPEED + bend, SPEED - bend);\n  }\n  return black;\n}\n\nvoid turn(int left, int right) {\n  unsigned long begin = millis();\n  while (millis() - begin < TO_AXLE) follow();  // tekerlekler kavşağa gelsin\n  drive(left, right);\n  while (digitalRead(EYES[2])) {}   // orta göz eski çizgiden çıksın\n  while (!digitalRead(EYES[2])) {}  // yeni çizgiyi bulsun\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  for (int eye : EYES) pinMode(eye, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (follow() < 5) return;  // kavşak değil, çizgiyi izle\n\n  char order = ROUTE[crossing];\n  crossing++;\n  Serial.print(\"Kavşak \");\n  Serial.print(crossing);\n  Serial.print(\": \");\n  Serial.println(order);\n\n  if (order == 'S') {\n    drive(0, 0);\n    while (true) {}          // vardın, burada kal\n  }\n  if (order == 'L') turn(-TURN, TURN);\n  else if (order == 'R') turn(TURN, -TURN);\n  while (follow() == 5) {}   // aynı kavşağı iki kez sayma\n}\n",
+    "en": "const int EYES[] = {A0, A1, A2, A3, A4};  // from left to right\n\n// The address: what to do at each crossing. F go straight, L turn left, R turn right, S stop.\nconst char ROUTE[] = \"FFLFS\";\n\nconst int SPEED = 170;    // going straight\nconst int TURN = 120;     // turning\nconst int TO_AXLE = 350;  // milliseconds from the eyes to the wheels\n\nint crossing = 0;         // the state: how many crossings have I passed?\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\n// Follows the line and tells how many eyes see black.\nint follow() {\n  int black = 0;\n  int sum = 0;\n  for (int i = 0; i < 5; i++) {\n    if (digitalRead(EYES[i])) {  // 1 over black\n      black++;\n      sum += i - 2;              // far left -2, middle 0, far right 2\n    }\n  }\n  if (black > 0) {\n    int bend = 40 * sum / black;  // above 0 when the line is on the right\n    drive(SPEED + bend, SPEED - bend);\n  }\n  return black;\n}\n\nvoid turn(int left, int right) {\n  unsigned long begin = millis();\n  while (millis() - begin < TO_AXLE) follow();  // bring the wheels to the crossing\n  drive(left, right);\n  while (digitalRead(EYES[2])) {}   // the middle eye leaves the old line\n  while (!digitalRead(EYES[2])) {}  // and finds the new one\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  for (int eye : EYES) pinMode(eye, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (follow() < 5) return;  // no crossing, keep following\n\n  char order = ROUTE[crossing];\n  crossing++;\n  Serial.print(\"Crossing \");\n  Serial.print(crossing);\n  Serial.print(\": \");\n  Serial.println(order);\n\n  if (order == 'S') {\n    drive(0, 0);\n    while (true) {}          // you are there, stay\n  }\n  if (order == 'L') turn(-TURN, TURN);\n  else if (order == 'R') turn(TURN, -TURN);\n  while (follow() == 5) {}   // do not count the same crossing twice\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "ROUTE için \"LFS\" yazarsan robot nerede durur?",
+        "en": "Where does the robot stop when ROUTE is \"LFS\"?"
+      },
+      "answer": {
+        "tr": "İlk kavşakta sola döner, ikinciyi düz geçer ve üçüncüde durur. Bu, soldaki ilk yolun sonundaki kavşaktır.",
+        "en": "It turns left at the first crossing, goes straight over the second and stops at the third. That is the last crossing on the first road to the left."
+      }
+    },
+    {
+      "ask": {
+        "tr": "loop içindeki son satırı silersen ne olur?",
+        "en": "What happens if you delete the last line in loop?"
+      },
+      "answer": {
+        "tr": "Robot ilk kavşağı üst üste üç kez sayar: F, F ve hemen L. Üçüncü kavşak yerine ilkinde sola döner ve yanlış yere gider. Kart bir turu milisaniyeler içinde bitirir, gözler ise o sırada hâlâ aynı çizginin üstündedir.",
+        "en": "The robot counts the first crossing three times in a row: F, F and L right after. It turns left at the first crossing in place of the third and ends up in the wrong place. The board finishes one round within milliseconds, while the eyes are still above the same line."
+      }
+    },
+    {
+      "ask": {
+        "tr": "SPEED için 120 yazarsan TO_AXLE kaç olmalı?",
+        "en": "What should TO_AXLE be when SPEED is 120?"
+      },
+      "answer": {
+        "tr": "Yaklaşık 525. Robot burada bu hızla saniyede 20 cm gider: 10,5 ÷ 20 = 0,525 saniye. Yavaş giden robot aynı yol için daha uzun süre ister.",
+        "en": "About 525. At this speed the robot covers 20 cm in a second here: 10.5 ÷ 20 = 0.525 seconds. A slower robot needs more time for the same way."
+      }
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+{
+  "id": "robot-writer",
+  "order": 86,
+  "minutes": 45,
+  "title": {
+    "tr": "Adını yazan makine",
+    "en": "The machine that writes your name"
+  },
+  "summary": {
+    "tr": "Çizim makinesi bu kez yazı yazar: her harf birkaç çizgidir ve bir tabloda durur. Önce PICO yazar, sonra senin adını.",
+    "en": "This time the drawing machine writes: every letter is a few lines and stands in a table. First it writes PICO, then your name."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-830",
+        "at": [
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pico",
+        "item": "raspberry-pi/pico",
+        "at": [
+          16.79,
+          1.15
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "drvx",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          2,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motorx",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          2.6,
+          101
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "drvy",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          46,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motory",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          46.6,
+          101
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "pen",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          64
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -85,
+          2
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "a3"
+        ],
+        "to": [
+          "bb",
+          "L-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "drvx",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "drvx",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-6"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "drvx",
+          "IN1"
+        ],
+        "to": [
+          "bb",
+          "a9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "drvx",
+          "IN2"
+        ],
+        "to": [
+          "bb",
+          "a10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "drvx",
+          "IN3"
+        ],
+        "to": [
+          "bb",
+          "a11"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "drvx",
+          "IN4"
+        ],
+        "to": [
+          "bb",
+          "a12"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "motorx",
+          "A"
+        ],
+        "to": [
+          "drvx",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "motorx",
+          "B"
+        ],
+        "to": [
+          "drvx",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "motorx",
+          "C"
+        ],
+        "to": [
+          "drvx",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "motorx",
+          "D"
+        ],
+        "to": [
+          "drvx",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "motorx",
+          "+"
+        ],
+        "to": [
+          "drvx",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "drvy",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "drvy",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-20"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "drvy",
+          "IN1"
+        ],
+        "to": [
+          "bb",
+          "a14"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "drvy",
+          "IN2"
+        ],
+        "to": [
+          "bb",
+          "a15"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "drvy",
+          "IN3"
+        ],
+        "to": [
+          "bb",
+          "a16"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "drvy",
+          "IN4"
+        ],
+        "to": [
+          "bb",
+          "a17"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "motory",
+          "A"
+        ],
+        "to": [
+          "drvy",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "motory",
+          "B"
+        ],
+        "to": [
+          "drvy",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "motory",
+          "C"
+        ],
+        "to": [
+          "drvy",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "motory",
+          "D"
+        ],
+        "to": [
+          "drvy",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "motory",
+          "+"
+        ],
+        "to": [
+          "drvy",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "pen",
+          "Signal"
+        ],
+        "to": [
+          "bb",
+          "a20"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "pen",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+24"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "pen",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "paper",
+      "build": "plotter"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Devre aynı",
+        "en": "The same circuit"
+      },
+      "text": {
+        "tr": "Çizim makinesi dersindeki devreyi hiç değiştirme. Soldaki sürücünün dört sinyali GP6, GP7, GP8 ve GP9'da, sağdakininkiler GP10, GP11, GP12 ve GP13'te, servonunki GP15'tedir. Yeni bir kâğıt koy: sol alt köşesi kalemin ucuna gelsin.",
+        "en": "Leave the circuit of the lesson \"Drawing machine\" as it is. The four signals of the driver on the left are on GP6, GP7, GP8 and GP9, those of the driver on the right on GP10, GP11, GP12 and GP13, that of the servo on GP15. Lay a new sheet of paper so that its lower left corner is below the tip of the pen."
+      },
+      "pins": [
+        [
+          "drvx",
+          "IN1"
+        ],
+        [
+          "drvx",
+          "IN2"
+        ],
+        [
+          "drvx",
+          "IN3"
+        ],
+        [
+          "drvx",
+          "IN4"
+        ],
+        [
+          "drvy",
+          "IN1"
+        ],
+        [
+          "drvy",
+          "IN2"
+        ],
+        [
+          "drvy",
+          "IN3"
+        ],
+        [
+          "drvy",
+          "IN4"
+        ],
+        [
+          "pen",
+          "Signal"
+        ],
+        [
+          "pico",
+          "GP6"
+        ],
+        [
+          "pico",
+          "GP7"
+        ],
+        [
+          "pico",
+          "GP8"
+        ],
+        [
+          "pico",
+          "GP9"
+        ],
+        [
+          "pico",
+          "GP10"
+        ],
+        [
+          "pico",
+          "GP11"
+        ],
+        [
+          "pico",
+          "GP12"
+        ],
+        [
+          "pico",
+          "GP13"
+        ],
+        [
+          "pico",
+          "GP15"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Harf de bir çizimdir",
+        "en": "A letter is a drawing too"
+      },
+      "text": {
+        "tr": "Kareli bir kâğıda L harfi çiz: 4 kare geniş, 6 kare yüksek. Her köşeyi iki rakamla yazarız. İlki kaç kare sağda, ikincisi kaç kare yukarıda olduğudur. Harfin altı 1, üstü 7'dir. L, \"07 01 41\" olur: yukarıdan başla, aşağı in, sağa git. Altta kalan 0 Ç ve Ş'nin kuyruğu, üstteki 8 ve 9 İ, Ö, Ü ve Ğ'nin işareti içindir.",
+        "en": "Draw the letter L on squared paper: 4 squares wide and 6 squares tall. We write every corner with two digits. The first says how many squares to the right it is, the second how many squares up. The foot of a letter is at 1, its top at 7. So L is \"07 01 41\": begin at the top, go down, go right. The 0 below is for the tails of Ç and Ş, the 8 and 9 above for the marks of İ, Ö, Ü and Ğ."
+      }
+    },
+    {
+      "title": {
+        "tr": "Harf tablosu",
+        "en": "The table of letters"
+      },
+      "text": {
+        "tr": "LETTERS bir sözlüktür (dictionary): bir harf sorarsın, sana çizgilerini verir. A iki çizgidir: \"01 27 41\" çatısı, \"14 34\" ortasındaki kısa çizgi. Kalem iki çizginin arasında kalkar. Ç'yi baştan yazmak gerekmez, C'nin çizgilerine kuyruğu eklemek yeter. Böylece harfler programdan ayrı durur: yeni bir işaret için yalnız tabloya bir satır yazarsın, go() ve draw() değişmez.",
+        "en": "LETTERS is a dictionary: you ask for a letter and it gives you its lines. A has two lines: \"01 27 41\" is the roof, \"14 34\" the short line across. The pen is lifted between two lines. There is no need to write Ç from the beginning, it is enough to add the tail to the lines of C. This keeps the letters apart from the program: for a new sign you only write one more line in the table, go() and draw() stay as they are."
+      }
+    },
+    {
+      "title": {
+        "tr": "Harften harfe",
+        "en": "From letter to letter"
+      },
+      "text": {
+        "tr": "write() sözcüğün harflerini sırayla alır. Tablodaki kareyi SIZE ile çarpar, çünkü bir kare 2 mm'dir: harf 8 mm geniş, 12 mm yüksek olur. Her harften sonra x'e 6 kare ekler: 4 kare harfin kendisi, 2 kare boşluk. Tabloda olmayan bir harf gelirse Konsola yazar ve yerini boş bırakır.",
+        "en": "write() takes the letters of the word one after the other. It multiplies the squares of the table by SIZE, because one square is 2 mm: a letter gets 8 mm wide and 12 mm tall. After each letter it adds 6 squares to x: 4 for the letter itself, 2 for the gap. When a letter is not in the table it says so in the Shell and leaves its place empty."
+      }
+    },
+    {
+      "title": {
+        "tr": "Adını yazdır",
+        "en": "Let it write your name"
+      },
+      "text": {
+        "tr": "Burada \"Robot\" görünümünü aç ve elektriği ver: makine yaklaşık yarım dakikada PICO yazar ve köşesine döner. Şimdi WORD satırına kendi adını yaz. Hepsi büyük harf olsun, küçük harfler tabloda yok; iki sözcüğün arasına boşluk koyabilirsin. Bir satıra 16 harf sığar. Gerçek makinede kalemin ucu kâğıda hafifçe değsin. Çok bastırırsa motor zorlanıp adım kaçırır, harfler kayar.",
+        "en": "Here, open the view \"Robot\" and switch the power on: the machine writes PICO in about half a minute and goes back to its corner. Now put your own name in the line with WORD. Use capital letters only, there are no small ones in the table; you can put a space between two words. One line holds 16 letters. On a real machine the tip of the pen should touch the paper gently. If it presses too hard the motor struggles and misses steps, and the letters move out of place."
+      }
+    }
+  ],
+  "language": "python",
+  "code": {
+    "tr": "from machine import Pin, PWM\nfrom time import sleep, sleep_ms, sleep_us\n\nWORD = \"PICO\"       # yazılacak sözcük, büyük harfle\nSIZE = 2            # harf tablosundaki bir kare kaç mm\n\nSTEPS = 2048 / 40   # 1 mm için adım: bir tur 2048 adım, 40 mm yol\nPAUSE = 2300        # iki adım arası bekleme, mikrosaniye\nUP, DOWN = 70, 110  # kalemin servosu, derece\n\nX = [Pin(n, Pin.OUT) for n in (6, 7, 8, 9)]\nY = [Pin(n, Pin.OUT) for n in (10, 11, 12, 13)]\nCOILS = ((1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1))\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # kalemin yeri, adım olarak: sol alt köşe\n\n# Her harf birkaç çizgidir. \"27\": 2 kare sağda, 7 kare yukarıda\nLETTERS = {\n    \" \": [],\n    \"A\": [\"01 27 41\", \"14 34\"],\n    \"B\": [\"01 07 37 46 45 34 04\", \"34 43 42 31 01\"],\n    \"C\": [\"46 37 17 06 02 11 31 42\"],\n    \"D\": [\"01 07 27 45 43 21 01\"],\n    \"E\": [\"47 07 01 41\", \"04 34\"],\n    \"F\": [\"47 07 01\", \"04 34\"],\n    \"G\": [\"46 37 17 06 02 11 31 42 44 24\"],\n    \"H\": [\"07 01\", \"04 44\", \"47 41\"],\n    \"I\": [\"27 21\"],\n    \"J\": [\"47 42 31 11 02\"],\n    \"K\": [\"07 01\", \"47 04 41\"],\n    \"L\": [\"07 01 41\"],\n    \"M\": [\"01 07 24 47 41\"],\n    \"N\": [\"01 07 41 47\"],\n    \"O\": [\"17 06 02 11 31 42 46 37 17\"],\n    \"P\": [\"01 07 37 46 45 34 04\"],\n    \"Q\": [\"17 06 02 11 31 42 46 37 17\", \"23 41\"],\n    \"R\": [\"01 07 37 46 45 34 04\", \"24 41\"],\n    \"S\": [\"46 37 17 06 05 14 34 43 42 31 11 02\"],\n    \"T\": [\"07 47\", \"27 21\"],\n    \"U\": [\"07 02 11 31 42 47\"],\n    \"V\": [\"07 21 47\"],\n    \"W\": [\"07 11 25 31 47\"],\n    \"X\": [\"07 41\", \"47 01\"],\n    \"Y\": [\"07 24 47\", \"24 21\"],\n    \"Z\": [\"07 47 01 41\"],\n}\nLETTERS[\"Ç\"] = LETTERS[\"C\"] + [\"21 20 10\"]\nLETTERS[\"Ş\"] = LETTERS[\"S\"] + [\"21 20 10\"]\nLETTERS[\"Ğ\"] = LETTERS[\"G\"] + [\"19 28 39\"]\nLETTERS[\"İ\"] = LETTERS[\"I\"] + [\"28 29\"]\nLETTERS[\"Ö\"] = LETTERS[\"O\"] + [\"18 19\", \"38 39\"]\nLETTERS[\"Ü\"] = LETTERS[\"U\"] + [\"18 19\", \"38 39\"]\n\n\ndef turn(motor, step):\n    for pin, on in zip(motor, COILS[step % 4]):\n        pin.value(on)\n\n\ndef pen(angle):     # 0 derece 500, 180 derece 2400 mikrosaniyelik vuruştur\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # düz bir çizgiyle (x, y) noktasına git, mm\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for _ in range(longest):\n        for i, motor in ((0, X), (1, Y)):\n            count[i] += way[i]\n            if count[i] >= longest:\n                count[i] -= longest\n                at[i] += 1 if goal[i] > at[i] else -1\n                turn(motor, at[i])\n        sleep_us(PAUSE)\n\n\ndef draw(corners):\n    pen(UP)\n    go(*corners[0])\n    pen(DOWN)\n    for x, y in corners[1:]:\n        go(x, y)\n    pen(UP)\n\n\ndef write(word, x, y):\n    for letter in word:\n        if letter not in LETTERS:\n            print(\"Tabloda yok:\", letter)\n        for line in LETTERS.get(letter, []):\n            draw([(x + int(c[0]) * SIZE, y + int(c[1]) * SIZE) for c in line.split()])\n        x += 6 * SIZE   # harf 4 kare, boşluk 2 kare\n\n\nwrite(WORD, 10, 10)\ngo(0, 0)            # köşeye dön, bir sonraki yazı da oradan başlasın\nfor pin in X + Y:   # akımı kes, motorlar ısınmasın\n    pin.off()\nwhile True:\n    sleep(1)\n",
+    "en": "from machine import Pin, PWM\nfrom time import sleep, sleep_ms, sleep_us\n\nWORD = \"PICO\"       # the word to write, in capital letters\nSIZE = 2            # how many mm one square of the letter table is\n\nSTEPS = 2048 / 40   # steps for 1 mm: a turn has 2048 steps and makes 40 mm\nPAUSE = 2300        # wait between two steps, microseconds\nUP, DOWN = 70, 110  # servo of the pen, degrees\n\nX = [Pin(n, Pin.OUT) for n in (6, 7, 8, 9)]\nY = [Pin(n, Pin.OUT) for n in (10, 11, 12, 13)]\nCOILS = ((1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1))\nservo = PWM(Pin(15))\nservo.freq(50)\nat = [0, 0]         # where the pen is, in steps: lower left corner\n\n# Every letter is a few lines. \"27\": 2 squares to the right, 7 squares up\nLETTERS = {\n    \" \": [],\n    \"A\": [\"01 27 41\", \"14 34\"],\n    \"B\": [\"01 07 37 46 45 34 04\", \"34 43 42 31 01\"],\n    \"C\": [\"46 37 17 06 02 11 31 42\"],\n    \"D\": [\"01 07 27 45 43 21 01\"],\n    \"E\": [\"47 07 01 41\", \"04 34\"],\n    \"F\": [\"47 07 01\", \"04 34\"],\n    \"G\": [\"46 37 17 06 02 11 31 42 44 24\"],\n    \"H\": [\"07 01\", \"04 44\", \"47 41\"],\n    \"I\": [\"27 21\"],\n    \"J\": [\"47 42 31 11 02\"],\n    \"K\": [\"07 01\", \"47 04 41\"],\n    \"L\": [\"07 01 41\"],\n    \"M\": [\"01 07 24 47 41\"],\n    \"N\": [\"01 07 41 47\"],\n    \"O\": [\"17 06 02 11 31 42 46 37 17\"],\n    \"P\": [\"01 07 37 46 45 34 04\"],\n    \"Q\": [\"17 06 02 11 31 42 46 37 17\", \"23 41\"],\n    \"R\": [\"01 07 37 46 45 34 04\", \"24 41\"],\n    \"S\": [\"46 37 17 06 05 14 34 43 42 31 11 02\"],\n    \"T\": [\"07 47\", \"27 21\"],\n    \"U\": [\"07 02 11 31 42 47\"],\n    \"V\": [\"07 21 47\"],\n    \"W\": [\"07 11 25 31 47\"],\n    \"X\": [\"07 41\", \"47 01\"],\n    \"Y\": [\"07 24 47\", \"24 21\"],\n    \"Z\": [\"07 47 01 41\"],\n}\nLETTERS[\"Ç\"] = LETTERS[\"C\"] + [\"21 20 10\"]\nLETTERS[\"Ş\"] = LETTERS[\"S\"] + [\"21 20 10\"]\nLETTERS[\"Ğ\"] = LETTERS[\"G\"] + [\"19 28 39\"]\nLETTERS[\"İ\"] = LETTERS[\"I\"] + [\"28 29\"]\nLETTERS[\"Ö\"] = LETTERS[\"O\"] + [\"18 19\", \"38 39\"]\nLETTERS[\"Ü\"] = LETTERS[\"U\"] + [\"18 19\", \"38 39\"]\n\n\ndef turn(motor, step):\n    for pin, on in zip(motor, COILS[step % 4]):\n        pin.value(on)\n\n\ndef pen(angle):     # 0 degrees is a pulse of 500, 180 degrees one of 2400 microseconds\n    servo.duty_ns((500 + angle * 1900 // 180) * 1000)\n    sleep_ms(250)\n\n\ndef go(x, y):       # go to the point (x, y) in a straight line, mm\n    goal = [round(x * STEPS), round(y * STEPS)]\n    way = [abs(goal[0] - at[0]), abs(goal[1] - at[1])]\n    longest = max(way)\n    count = [0, 0]\n    for _ in range(longest):\n        for i, motor in ((0, X), (1, Y)):\n            count[i] += way[i]\n            if count[i] >= longest:\n                count[i] -= longest\n                at[i] += 1 if goal[i] > at[i] else -1\n                turn(motor, at[i])\n        sleep_us(PAUSE)\n\n\ndef draw(corners):\n    pen(UP)\n    go(*corners[0])\n    pen(DOWN)\n    for x, y in corners[1:]:\n        go(x, y)\n    pen(UP)\n\n\ndef write(word, x, y):\n    for letter in word:\n        if letter not in LETTERS:\n            print(\"Not in the table:\", letter)\n        for line in LETTERS.get(letter, []):\n            draw([(x + int(c[0]) * SIZE, y + int(c[1]) * SIZE) for c in line.split()])\n        x += 6 * SIZE   # the letter 4 squares, the gap 2 squares\n\n\nwrite(WORD, 10, 10)\ngo(0, 0)            # back to the corner, the next word begins there too\nfor pin in X + Y:   # switch the current off so that the motors stay cool\n    pin.off()\nwhile True:\n    sleep(1)\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Bir satıra neden 16 harf sığar? SIZE 3 olursa kaç harf sığar?",
+        "en": "Why does one line hold 16 letters? How many are there with SIZE at 3?"
+      },
+      "answer": {
+        "tr": "Kâğıt 200 mm geniştir ve yazı 10 mm'den başlar, 190 mm kalır. Bir harf boşluğuyla birlikte 6 × 2 = 12 mm tutar. Son harfin arkasında boşluk gerekmediği için ona 8 mm yeter: 15 × 12 + 8 = 188 mm, yani 16 harf. SIZE 3 olursa harf 18 mm tutar ve 10 harf sığar: 9 × 18 + 12 = 174 mm.",
+        "en": "The paper is 200 mm wide and the word begins at 10 mm, so 190 mm are left. A letter with its gap takes 6 × 2 = 12 mm. The last one needs no gap behind it, 8 mm are enough: 15 × 12 + 8 = 188 mm, that is 16 letters. With SIZE at 3 a letter takes 18 mm and 10 of them fit: 9 × 18 + 12 = 174 mm."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Tabloya bir kalp nasıl eklersin?",
+        "en": "How do you add a heart to the table?"
+      },
+      "answer": {
+        "tr": "Kareli kâğıda çiz ve köşelerini sırayla yaz: LETTERS[\"*\"] = [\"21 04 06 17 26 37 46 44 21\"]. Bu satır Ü satırının altına gelir. Artık WORD = \"PICO*\" yazınca sonunda bir kalp çizer.",
+        "en": "Draw it on squared paper and write its corners one after the other: LETTERS[\"*\"] = [\"21 04 06 17 26 37 46 44 21\"]. This line goes below the one with Ü. Now WORD = \"PICO*\" ends with a heart."
+      }
+    },
+    {
+      "ask": {
+        "tr": "H harfi üç çizgidir. Hiç kaldırmadan, tek çizgiyle yazılabilir mi?",
+        "en": "The letter H has three lines. Can it be written in one line without lifting the pen?"
+      },
+      "answer": {
+        "tr": "Evet, ama bazı yerlerden iki kez geçer: \"07 01 04 44 47 41\". Kalem aşağı indikten sonra ortaya geri çıkar, sağda da önce yukarı, sonra aşağı gider. Üç çizgili hâlinde hiçbir yerin üstünden iki kez geçilmez, bu yüzden çizgilerin hepsi aynı kalınlıkta olur.",
+        "en": "Yes, but it passes some places twice: \"07 01 04 44 47 41\". After going down the pen climbs back to the middle, and on the right it goes up first and then down. With three lines no place is passed twice, so all lines get equally thick."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "robot-ways",
+  "order": 12,
+  "title": { "tr": "Robotu yönetme kiti", "en": "Ways to steer a robot kit" },
+  "summary": { "tr": "Aynı robot araba, dört ayrı komut yolu: kızılötesi kumanda, Bluetooth'lu telefon, kavşak kavşak yazılmış bir adres ve bir yıldız çizdiren adım motorları. Hepsi Uno ile.", "en": "The same robot car and four ways to tell it what to do: an infrared remote, a phone with Bluetooth, an address written crossing by crossing, and stepper motors that make it draw a star. All with an Uno." },
+  "lessons": ["robot-ir", "robot-bluetooth", "robot-crossings", "robot-star"]
+}

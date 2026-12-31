@@ -1,0 +1,1000 @@
+{
+  "id": "robot-sun",
+  "order": 80,
+  "minutes": 75,
+  "title": {
+    "tr": "Güneşi izleyen panel",
+    "en": "A panel that follows the sun"
+  },
+  "summary": {
+    "tr": "Dört ışık sensörü güneşin hangi yanda olduğunu söyler, iki servo küçük bir güneş panelini ona çevirir. Panel güneş batana kadar yüzünü ondan ayırmaz.",
+    "en": "Four light sensors tell on which side the sun is, and two servos turn a small solar panel towards it. The panel keeps facing the sun until it sets."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          16,
+          20
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "upLeft",
+        "item": "generic/bh1750-gy-302",
+        "at": [
+          -72,
+          34
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "upRight",
+        "item": "generic/bh1750-gy-302",
+        "at": [
+          -44,
+          50
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "downLeft",
+        "item": "generic/bh1750-gy-302",
+        "at": [
+          -72,
+          86
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "downRight",
+        "item": "generic/bh1750-gy-302",
+        "at": [
+          -44,
+          102
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "panel",
+        "item": "voltaic/p123-solar-panel",
+        "at": [
+          74,
+          -16
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pan",
+        "item": "towerpro/sg90",
+        "at": [
+          18,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "tilt",
+        "item": "towerpro/sg90",
+        "at": [
+          56,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "ra",
+        "item": "generic/resistor",
+        "at": [
+          66.37,
+          82.96
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 22000
+        }
+      },
+      {
+        "uid": "rb",
+        "item": "generic/resistor",
+        "at": [
+          56.21,
+          85.5
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 10000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "R-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "pan",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "RX2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "pan",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "pan",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "tilt",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "TX2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "tilt",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "tilt",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "upLeft",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "upLeft",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "upLeft",
+          "SDA"
+        ],
+        "to": [
+          "bb",
+          "h3"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "upLeft",
+          "SCL"
+        ],
+        "to": [
+          "bb",
+          "h5"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "upRight",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "upRight",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "upRight",
+          "SDA"
+        ],
+        "to": [
+          "bb",
+          "g3"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "upRight",
+          "SCL"
+        ],
+        "to": [
+          "bb",
+          "g5"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "downLeft",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "downLeft",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "downLeft",
+          "SDA"
+        ],
+        "to": [
+          "bb",
+          "b3"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "downLeft",
+          "SCL"
+        ],
+        "to": [
+          "bb",
+          "b5"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "downRight",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "downRight",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "downRight",
+          "SDA"
+        ],
+        "to": [
+          "bb",
+          "a3"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "downRight",
+          "SCL"
+        ],
+        "to": [
+          "bb",
+          "a5"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "esp",
+          "D21"
+        ],
+        "to": [
+          "bb",
+          "j3"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "esp",
+          "D22"
+        ],
+        "to": [
+          "bb",
+          "j5"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "esp",
+          "D18"
+        ],
+        "to": [
+          "bb",
+          "e3"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "esp",
+          "D19"
+        ],
+        "to": [
+          "bb",
+          "e5"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "upRight",
+          "ADDR"
+        ],
+        "to": [
+          "bb",
+          "R+6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "downRight",
+          "ADDR"
+        ],
+        "to": [
+          "bb",
+          "R+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w34",
+        "from": [
+          "panel",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "j25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w35",
+        "from": [
+          "panel",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w36",
+        "from": [
+          "esp",
+          "D34"
+        ],
+        "to": [
+          "bb",
+          "j21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w37",
+        "from": [
+          "bb",
+          "j17"
+        ],
+        "to": [
+          "bb",
+          "R-17"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "sun"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Dönen ve eğilen baş",
+        "en": "A head that turns and tilts"
+      },
+      "text": {
+        "tr": "\"Döner radar\" devresinden ekranı ve mesafe sensörünü çıkar. ESP32'nin 3V3 ve GND pinleri üstteki çizgilerde, dört AA pil alttaki çizgilerde kalsın; soldaki uzun siyah kablo iki mavi çizgiyi birleştirir. Başı sağa sola çeviren servonun sinyali RX2 pinindedir (16). İkinci servo başı yukarı aşağı eğer: kırmızı kablosu alttaki kırmızı çizgiye, siyah ya da kahverengi kablosu alttaki mavi çizgiye, turuncu kablosu TX2 pinine (17) gelir. Kolları takmadan önce iki servoyu da 90 dereceye getir: baş o zaman düz öne bakmalı.",
+        "en": "Take the display and the distance sensor out of the circuit of \"A radar that turns\". The pins 3V3 and GND of the ESP32 stay on the upper lines and the four AA cells on the lower ones; the long black wire on the left joins the two blue lines. The servo that turns the head from side to side has its signal on the pin RX2 (16). The second servo tilts the head up and down: its red wire goes to the lower red line, the black or brown one to the lower blue line and the orange one to the pin TX2 (17). Bring both servos to 90 degrees before you put the arms on: the head should then look straight ahead."
+      },
+      "pins": [
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "bb",
+          "R+4"
+        ],
+        [
+          "bb",
+          "R-5"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ],
+        [
+          "pan",
+          "Signal"
+        ],
+        [
+          "pan",
+          "VCC"
+        ],
+        [
+          "pan",
+          "GND"
+        ],
+        [
+          "bb",
+          "L+7"
+        ],
+        [
+          "bb",
+          "L-8"
+        ],
+        [
+          "esp",
+          "RX2"
+        ],
+        [
+          "tilt",
+          "Signal"
+        ],
+        [
+          "tilt",
+          "VCC"
+        ],
+        [
+          "tilt",
+          "GND"
+        ],
+        [
+          "bb",
+          "L+18"
+        ],
+        [
+          "bb",
+          "L-19"
+        ],
+        [
+          "esp",
+          "TX2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dört göz",
+        "en": "Four eyes"
+      },
+      "text": {
+        "tr": "Dört GY-302'nin VCC pinleri üstteki kırmızı çizgiye, yani 3,3 V'a gelir. Alttaki kırmızı çizgide 6 V var, onu bu sensörlere verme. Üst ikisinin GND'si üstteki, alt ikisinin GND'si alttaki mavi çizgiye gider. Gerçek robotta dördünü panelin çevresine, başla birlikte dönecek biçimde yapıştır ve dışa doğru çevir: soldakiler 30 derece sola, sağdakiler 30 derece sağa, üsttekiler 30 derece yukarı, alttakiler 30 derece aşağı baksın. Sol ve sağ, panelin arkasından bakınca gördüğün yönlerdir. Aynı yöne baksalar hep aynı sayıyı verirlerdi.",
+        "en": "The VCC pins of the four GY-302 go to the upper red line, which is 3.3 V. The lower red line has 6 V, so keep these sensors away from it. GND of the upper two goes to the upper blue line, GND of the lower two to the lower one. On the real robot glue all four around the panel, so that they turn with the head, and point them outwards: the left ones 30 degrees to the left, the right ones 30 degrees to the right, the upper ones 30 degrees up and the lower ones 30 degrees down. Left and right are as you see them from behind the panel. If they all looked the same way, they would always give the same number."
+      },
+      "pins": [
+        [
+          "upLeft",
+          "VCC"
+        ],
+        [
+          "upLeft",
+          "GND"
+        ],
+        [
+          "upRight",
+          "VCC"
+        ],
+        [
+          "upRight",
+          "GND"
+        ],
+        [
+          "downLeft",
+          "VCC"
+        ],
+        [
+          "downLeft",
+          "GND"
+        ],
+        [
+          "downRight",
+          "VCC"
+        ],
+        [
+          "downRight",
+          "GND"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R+2"
+        ],
+        [
+          "bb",
+          "R+3"
+        ],
+        [
+          "bb",
+          "R+5"
+        ],
+        [
+          "bb",
+          "R-2"
+        ],
+        [
+          "bb",
+          "R-3"
+        ],
+        [
+          "bb",
+          "L-2"
+        ],
+        [
+          "bb",
+          "L-3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki adres, iki hat",
+        "en": "Two addresses, two lines"
+      },
+      "text": {
+        "tr": "Bu sensörün yalnız iki adresi vardır: ADDR boşken 0x23, 3,3 V'a bağlıyken 0x5C. Dört sensör için ESP32'nin iki I2C hattını birden kullanırsın. Üst ikisinin SDA ve SCL kabloları breadboard'da D21 ve D22 ile, alt ikisininkiler D18 ve D19 ile birleşir. Sağdaki iki sensörün ADDR pinini üstteki kırmızı çizgiye bağla, soldakilerinkini boş bırak. Böylece aynı hatta aynı adres iki kez bulunmaz.",
+        "en": "This sensor has only two addresses: 0x23 while ADDR is open and 0x5C when it is connected to 3.3 V. For four sensors you use both I2C lines of the ESP32. On the breadboard SDA and SCL of the upper two meet D21 and D22, those of the lower two meet D18 and D19. Connect ADDR of the two sensors on the right to the upper red line and leave it open on the left ones. This way no line has the same address twice."
+      },
+      "pins": [
+        [
+          "upLeft",
+          "SDA"
+        ],
+        [
+          "upLeft",
+          "SCL"
+        ],
+        [
+          "upRight",
+          "SDA"
+        ],
+        [
+          "upRight",
+          "SCL"
+        ],
+        [
+          "downLeft",
+          "SDA"
+        ],
+        [
+          "downLeft",
+          "SCL"
+        ],
+        [
+          "downRight",
+          "SDA"
+        ],
+        [
+          "downRight",
+          "SCL"
+        ],
+        [
+          "upRight",
+          "ADDR"
+        ],
+        [
+          "downRight",
+          "ADDR"
+        ],
+        [
+          "bb",
+          "h3"
+        ],
+        [
+          "bb",
+          "h5"
+        ],
+        [
+          "bb",
+          "g3"
+        ],
+        [
+          "bb",
+          "g5"
+        ],
+        [
+          "bb",
+          "b3"
+        ],
+        [
+          "bb",
+          "b5"
+        ],
+        [
+          "bb",
+          "a3"
+        ],
+        [
+          "bb",
+          "a5"
+        ],
+        [
+          "bb",
+          "j3"
+        ],
+        [
+          "bb",
+          "j5"
+        ],
+        [
+          "bb",
+          "e3"
+        ],
+        [
+          "bb",
+          "e5"
+        ],
+        [
+          "bb",
+          "R+6"
+        ],
+        [
+          "bb",
+          "R+7"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D18"
+        ],
+        [
+          "esp",
+          "D19"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Panelin gerilimi",
+        "en": "The voltage of the panel"
+      },
+      "text": {
+        "tr": "Panel boştayken 7,25 V'a kadar çıkar, ESP32'nin pini ise en çok 3,3 V kaldırır. Panelin artısı 22 kΩ dirence, onun öbür ucu 10 kΩ dirence, onun da ucu siyah kabloyla üstteki mavi çizgiye gider. Panelin eksisi de aynı çizgiye gelir. İki direncin birleştiği yerden çıkan yeşil kablo D34'e gider. Orada gerilimin 32'de 10'u vardır: panelde 7,25 V varken pine 2,3 V gelir. Program okuduğunu 3,2 ile çarpıp geri büyütür.",
+        "en": "With nothing connected the panel gives up to 7.25 V, but a pin of the ESP32 takes 3.3 V at most. Plus of the panel goes to the 22 kΩ resistor, its other end to the 10 kΩ resistor, and from there a black wire leads to the upper blue line. Minus of the panel goes to the same line. The green wire from the point where the resistors meet goes to D34. There you find 10 of 32 parts of the voltage, so with 7.25 V on the panel the pin gets 2.3 V. The program multiplies its reading by 3.2 to get the real one."
+      },
+      "pins": [
+        [
+          "panel",
+          "+"
+        ],
+        [
+          "panel",
+          "-"
+        ],
+        [
+          "bb",
+          "j25"
+        ],
+        [
+          "ra",
+          "1"
+        ],
+        [
+          "ra",
+          "2"
+        ],
+        [
+          "rb",
+          "1"
+        ],
+        [
+          "rb",
+          "2"
+        ],
+        [
+          "bb",
+          "j21"
+        ],
+        [
+          "bb",
+          "j17"
+        ],
+        [
+          "bb",
+          "R-17"
+        ],
+        [
+          "bb",
+          "R-24"
+        ],
+        [
+          "esp",
+          "D34"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Farktan adıma",
+        "en": "From a difference to a step"
+      },
+      "text": {
+        "tr": "Program soldaki iki sensörün toplamından sağdakilerin toplamını çıkarır, sonucu dördünün toplamına böler. Güneş 30 derece soldaysa sonuç yaklaşık üçte birdir ve baş tek adımda 7 dereceye yakın döner. Yaklaştıkça fark küçülür, adımlar da küçülür ve baş güneşin karşısında durur. Yukarı aşağı için aynı hesap üst ve alt sensörlerle yapılır. Toplama bölmek önemlidir: bulut gelip bütün sayıları yarıya indirse de adım aynı kalır.",
+        "en": "The program takes the sum of the two left sensors minus the sum of the two right ones and divides it by the sum of all four. If the sun is 30 degrees to the left, the result is about one third, and the head turns by almost 7 degrees in one step. The closer it gets, the smaller the difference and the steps, until the head stands still facing the sun. The same is done with the upper and the lower sensors for up and down. Dividing by the sum matters: even when a cloud halves all the numbers, the step stays the same."
+      }
+    },
+    {
+      "title": {
+        "tr": "Güneşi izle",
+        "en": "Follow the sun"
+      },
+      "text": {
+        "tr": "BH1750 ve ESP32Servo kütüphanelerini kur, programı yükle ve elektriği ver. Baş burada bir saniyeden kısa sürede güneşi bulur ve 40 saniye boyunca en çok 2,5 derece geride kalır. Seri ekranda yön 159'dan 23'e iner, eğim öğlen 140 olur, panel 6,2 V'ta kalır. Gerçek güneş saatte yalnız 15 derece ilerler. Bu yüzden önce karanlık bir odada el feneriyle dene: feneri başın çevresinde gezdir, panel peşinden gelsin. Panel ışıktan kaçıyorsa programda o yönün += işaretini -= yap.",
+        "en": "Install the libraries BH1750 and ESP32Servo, upload the program and turn the power on. Here the head finds the sun in less than a second and stays within 2.5 degrees of it for 40 seconds. In the serial monitor pan goes from 159 down to 23, tilt reaches 140 at noon and the panel stays at 6.2 V. The real sun moves only 15 degrees in an hour. So first try it in a dark room with a torch: move it around the head and the panel should follow. If the panel runs away from the light, change += to -= for that direction in the program."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <BH1750.h>\n#include <ESP32Servo.h>\n\nconst float GAIN = 20;     // fark ne kadar büyükse adım o kadar büyük\nconst float DARK = 2000;   // dört sensörün toplamı, lüks; altında bekler\nconst float SPLIT = 3.2;   // dirençler panelin gerilimini 3,2'ye böler\n\nBH1750 upLeft, upRight, downLeft, downRight;\nServo pan, tilt;\n\nfloat panAngle = 90, tiltAngle = 90;  // 90, 90: düz öne\nunsigned long told = 0;\n\nvoid wake(BH1750 &eye, int address, TwoWire &wire) {\n  eye.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, address, &wire);\n  eye.setMTreg(31);  // kısa ölçüm: 54.000 yerine 121.000 lükse kadar ölçer\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(21, 22);\n  Wire1.begin(18, 19);\n  wake(upLeft, 0x23, Wire);\n  wake(upRight, 0x5C, Wire);\n  wake(downLeft, 0x23, Wire1);\n  wake(downRight, 0x5C, Wire1);\n  pan.attach(16, 500, 2400);\n  tilt.attach(17, 500, 2400);\n  pan.write(panAngle);\n  tilt.write(tiltAngle);\n}\n\nvoid loop() {\n  delay(60);  // sensörler 55 ms'de bir yeni sayı verir\n  float a = upLeft.readLightLevel(), b = upRight.readLightLevel();\n  float c = downLeft.readLightLevel(), d = downRight.readLightLevel();\n  float sum = a + b + c + d;\n\n  if (sum > DARK) {\n    panAngle += GAIN * ((a + c) - (b + d)) / sum;   // sol daha aydınlıksa sola\n    tiltAngle += GAIN * ((a + b) - (c + d)) / sum;  // üst daha aydınlıksa yukarı\n    panAngle = constrain(panAngle, 10, 170);\n    tiltAngle = constrain(tiltAngle, 80, 140);\n    pan.write(panAngle);\n    tilt.write(tiltAngle);\n  }\n\n  if (millis() - told > 2000) {\n    told = millis();\n    float volts = analogReadMilliVolts(34) * SPLIT / 1000;\n    Serial.printf(\"yon %.0f  egim %.0f  panel %.1f V\\n\", panAngle, tiltAngle, volts);\n  }\n}\n",
+    "en": "#include <Wire.h>\n#include <BH1750.h>\n#include <ESP32Servo.h>\n\nconst float GAIN = 20;     // the bigger the difference, the bigger the step\nconst float DARK = 2000;   // sum of the four sensors in lux; waits below it\nconst float SPLIT = 3.2;   // the resistors divide the voltage of the panel by 3.2\n\nBH1750 upLeft, upRight, downLeft, downRight;\nServo pan, tilt;\n\nfloat panAngle = 90, tiltAngle = 90;  // 90, 90: straight ahead\nunsigned long told = 0;\n\nvoid wake(BH1750 &eye, int address, TwoWire &wire) {\n  eye.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, address, &wire);\n  eye.setMTreg(31);  // short measurement: up to 121,000 lux and not 54,000\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(21, 22);\n  Wire1.begin(18, 19);\n  wake(upLeft, 0x23, Wire);\n  wake(upRight, 0x5C, Wire);\n  wake(downLeft, 0x23, Wire1);\n  wake(downRight, 0x5C, Wire1);\n  pan.attach(16, 500, 2400);\n  tilt.attach(17, 500, 2400);\n  pan.write(panAngle);\n  tilt.write(tiltAngle);\n}\n\nvoid loop() {\n  delay(60);  // the sensors have a new number every 55 ms\n  float a = upLeft.readLightLevel(), b = upRight.readLightLevel();\n  float c = downLeft.readLightLevel(), d = downRight.readLightLevel();\n  float sum = a + b + c + d;\n\n  if (sum > DARK) {\n    panAngle += GAIN * ((a + c) - (b + d)) / sum;   // to the left when the left is brighter\n    tiltAngle += GAIN * ((a + b) - (c + d)) / sum;  // upwards when the top is brighter\n    panAngle = constrain(panAngle, 10, 170);\n    tiltAngle = constrain(tiltAngle, 80, 140);\n    pan.write(panAngle);\n    tilt.write(tiltAngle);\n  }\n\n  if (millis() - told > 2000) {\n    told = millis();\n    float volts = analogReadMilliVolts(34) * SPLIT / 1000;\n    Serial.printf(\"pan %.0f  tilt %.0f  panel %.1f V\\n\", panAngle, tiltAngle, volts);\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Güneşi izlemek ne kadar kazandırır?",
+        "en": "How much do you win by following the sun?"
+      },
+      "answer": {
+        "tr": "Burada ölçülen bir günde izleyen panel, alabileceği en çok ışığın %99,6'sını aldı. 35 derece yukarı bakan sabit bir panel aynı günde %79 alır, yani izleyen %26 fazla enerji toplar. Dimdik duran, hep öne bakan panel yalnız %55 alır.",
+        "en": "Over one day measured here the panel that follows got 99.6% of all the light it could get. A fixed panel that looks 35 degrees upwards gets 79% on the same day, so following gives 26% more energy. A panel that stands upright and always looks straight ahead gets only 55%."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Işık dörtte bire inince panelin gerilimi neden dörtte bire inmez?",
+        "en": "Why does the voltage of the panel not fall to a quarter when the light does?"
+      },
+      "answer": {
+        "tr": "Işıkla birlikte azalan şey akımdır: 39 mA yerine yaklaşık 10 mA. Boştaki gerilim ise çok az değişir, burada 6,2 V'tan 5,4 V'a iner. Güç gerilim ile akımın çarpımıdır, bu yüzden panel yine de dörtte birden az güç verir.",
+        "en": "What falls with the light is the current: about 10 mA and not 39 mA. The voltage with nothing connected changes very little, here from 6.2 V to 5.4 V. Power is voltage times current, so the panel still gives less than a quarter of the power."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Çok daha ucuz olan LDR burada neden işe yaramaz?",
+        "en": "Why is an LDR, which is much cheaper, no use here?"
+      },
+      "answer": {
+        "tr": "LDR oda ışığı içindir. 100 lükste 2500 Ω olan LDR 40.000 lükste hesaba göre 40 Ω dolayına iner. 10 kΩ dirençle birlikte pinde 3,29 V okunur, ışık yarıya inince de 3,28 V. Bu kadar küçük farktan yön çıkmaz. GY-302 ise ışığı lüks olarak sayar.",
+        "en": "An LDR is made for the light in a room. One that has 2500 Ω at 100 lux falls to about 40 Ω at 40,000 lux, if you work it out. Together with 10 kΩ the pin then reads 3.29 V, and 3.28 V when the light is halved. Such a small difference does not tell a direction. The GY-302 counts the light in lux."
+      }
+    }
+  ]
+}

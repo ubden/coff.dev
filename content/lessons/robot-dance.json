@@ -1,0 +1,541 @@
+{
+  "id": "robot-dance",
+  "order": 76,
+  "minutes": 60,
+  "title": {
+    "tr": "Dans eden robot",
+    "en": "A dancing robot"
+  },
+  "summary": {
+    "tr": "İki bacaklı robot kendi çaldığı şarkıyla dans eder: adım atar, sallanır, döner ve ayağını sallar. Müzik ile hareketler hiç kaymaz, çünkü ikisi de aynı saate bakar.",
+    "en": "The robot on two legs dances to a song that it plays itself: it steps, sways, turns and waves its foot. Music and moves never drift apart, because both look at the same clock."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "hipL",
+        "item": "towerpro/sg90",
+        "at": [
+          -8,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "hipR",
+        "item": "towerpro/sg90",
+        "at": [
+          26,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "footL",
+        "item": "towerpro/sg90",
+        "at": [
+          60,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "footR",
+        "item": "towerpro/sg90",
+        "at": [
+          94,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          128,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "r1",
+        "item": "generic/resistor",
+        "at": [
+          38.43,
+          82.96
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 220
+        }
+      },
+      {
+        "uid": "buzzer",
+        "item": "generic/buzzer-passive",
+        "at": [
+          39.23,
+          89.04
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "hipL",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "hipL",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "hipL",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "hipR",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "hipR",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-11"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "hipR",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "footL",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "footL",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "footL",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "footR",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "footR",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "footR",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "esp",
+          "D27"
+        ],
+        "to": [
+          "bb",
+          "j10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "j11"
+        ],
+        "to": [
+          "bb",
+          "R-9"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "walk",
+      "build": "biped"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Yürüyen robotla başla",
+        "en": "Start with the walking robot"
+      },
+      "text": {
+        "tr": "\"İki bacaklı robot\" dersindeki devreyi kur. Servolar soldan sağa sol kalça, sağ kalça, sol ayak ve sağ ayaktır; turuncu sinyal kabloları D32, D33, D25 ve D26'ya gider. Bu derste robota bir de ses ekleyeceksin.",
+        "en": "Build the circuit of \"A robot on two legs\". From left to right the servos are the left hip, the right hip, the left foot and the right foot; their orange signal wires go to D32, D33, D25 and D26. In this lesson you also give the robot a voice."
+      },
+      "pins": [
+        [
+          "hipL",
+          "Signal"
+        ],
+        [
+          "hipR",
+          "Signal"
+        ],
+        [
+          "footL",
+          "Signal"
+        ],
+        [
+          "footR",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güç kabloları",
+        "en": "The power wires"
+      },
+      "text": {
+        "tr": "Servoların ve dört AA pilin kırmızı kabloları alttaki artı rayda, siyah kabloları alttaki eksi rayda. Kartın GND'si üstteki eksi raya gider, soldaki siyah kablo iki eksi rayı birleştirir. ESP32 USB'den çalışır.",
+        "en": "The red wires of the servos and of the four AA cells are on the lower plus rail, their black wires on the lower minus rail. GND of the board goes to the upper minus rail, and the black wire on the left joins the two minus rails. The ESP32 runs on USB."
+      },
+      "pins": [
+        [
+          "hipL",
+          "VCC"
+        ],
+        [
+          "hipL",
+          "GND"
+        ],
+        [
+          "hipR",
+          "VCC"
+        ],
+        [
+          "hipR",
+          "GND"
+        ],
+        [
+          "footL",
+          "VCC"
+        ],
+        [
+          "footL",
+          "GND"
+        ],
+        [
+          "footR",
+          "VCC"
+        ],
+        [
+          "footR",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Robotun sesi",
+        "en": "The voice of the robot"
+      },
+      "text": {
+        "tr": "Pasif buzzer'ın artı bacağını 14, eksi bacağını 11. sütuna tak, ikisi de f sırasında. 220 Ω direnç h sırasında 10. sütundan 14. sütuna uzanır. D27'den 10. sütuna mor, 11. sütundan üstteki eksi raya siyah kablo çek. Buzzer'ın bobini 42 Ω'dur; dirençle birlikte akım 3,3 / 262 = 12,6 mA'i geçmez.",
+        "en": "Put the plus leg of the passive buzzer into column 14 and the minus leg into column 11, both in row f. The 220 Ω resistor reaches from column 10 to column 14 in row h. Run a purple wire from D27 to column 10 and a black one from column 11 to the upper minus rail. The coil of the buzzer has 42 Ω; with the resistor the current stays below 3.3 / 262 = 12.6 mA."
+      },
+      "pins": [
+        [
+          "buzzer",
+          "+"
+        ],
+        [
+          "buzzer",
+          "-"
+        ],
+        [
+          "r1",
+          "1"
+        ],
+        [
+          "r1",
+          "2"
+        ],
+        [
+          "esp",
+          "D27"
+        ],
+        [
+          "bb",
+          "R-9"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki liste",
+        "en": "Two lists"
+      },
+      "text": {
+        "tr": "SONG notaları tutar: her satırda sesin kaç hertz olduğu ve kaç tik sürdüğü yazar. DANCE duruşları tutar: dört eklemin 90 dereceden ne kadar ayrılacağı ve oraya kaç tikte varılacağı. Bir tik 200 milisaniyedir. Şarkı 64, dans 32 tik sürer, yani şarkı bir kez çalarken robot iki kez dans eder. Ezgi, Beethoven'ın \"Neşeye Övgü\"südür.",
+        "en": "SONG holds the notes: how many hertz each one has and how many ticks it lasts. DANCE holds the poses: how far the four joints move away from 90 degrees and in how many ticks they get there. One tick is 200 milliseconds. The song takes 64 ticks and the dance 32, so the robot dances twice while the song plays once. The tune is the \"Ode to Joy\" by Beethoven."
+      }
+    },
+    {
+      "title": {
+        "tr": "Tek bir saat",
+        "en": "Just one clock"
+      },
+      "text": {
+        "tr": "Program bir notanın bitmesini delay() ile beklemez, çünkü o sırada bir hareket yarıda olabilir. Her turda millis() ile kaç tik geçtiğine bakar. Notanın süresi dolduysa sıradaki notayı, hareketin süresi dolduysa sıradaki hareketi başlatır. part, hareketin ne kadarının geçtiğini 0 ile 1 arasında söyler; eklemler de iki duruşun arasında tam o yerde olur.",
+        "en": "The program does not use delay() to wait for the end of a note, because a move can be half done at that moment. In every round it looks at millis() to see how many ticks have passed. When the time of a note is over it starts the next note, when the time of a move is over it starts the next move. part says from 0 to 1 how much of the move has passed, and the joints are at just that point between two poses."
+      }
+    },
+    {
+      "title": {
+        "tr": "Müzik başlasın",
+        "en": "Let the music play"
+      },
+      "text": {
+        "tr": "Elektrik ver. Robot iki adım atar, sağa sola sallanır, sola döner, sonra sol ayağının üstünde durup sağ ayağını sallar. Şarkı bir kez bittiğinde yaklaşık 90 derece dönmüştür. Burada ayakların birbirine takılması hesaba katılmaz. Gerçek robotta dönerken ayaklar birbirine çarparsa SPIN'i küçült, robot fazla sallanırsa TICK'i büyüt.",
+        "en": "Turn the power on. The robot takes two steps, sways to both sides, turns to the left, then stands on its left foot and waves the right one. By the end of the song it has turned by about 90 degrees. The simulation here does not notice when the feet touch each other. If they do so on a real robot while it turns, make SPIN smaller; if the robot wobbles too much, make TICK larger."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // sol kalça, sağ kalça, sol ayak, sağ ayak\nconst int BUZZER = 27;\nconst int TICK = 200;  // bir vuruşun yarısı, milisaniye\n\n// Notalar: hertz ve kaç tik sürdüğü\nstruct Note {\n  int hz, ticks;\n};\nconst int DO = 1047, RE = 1175, MI = 1319, FA = 1397, SOL = 1568;\nconst Note SONG[] = {\n  {MI, 2}, {MI, 2}, {FA, 2}, {SOL, 2}, {SOL, 2}, {FA, 2}, {MI, 2}, {RE, 2},\n  {DO, 2}, {DO, 2}, {RE, 2}, {MI, 2}, {MI, 3}, {RE, 1}, {RE, 4},\n  {MI, 2}, {MI, 2}, {FA, 2}, {SOL, 2}, {SOL, 2}, {FA, 2}, {MI, 2}, {RE, 2},\n  {DO, 2}, {DO, 2}, {RE, 2}, {MI, 2}, {RE, 3}, {DO, 1}, {DO, 4},\n};\nconst int NOTES = sizeof(SONG) / sizeof(SONG[0]);  // listede kaç nota var?\n\n// Hareketler: dört eklemin açısı ve kaç tikte varacağı\nstruct Move {\n  int joints[4];\n  int ticks;\n};\nconst int TURN = 25, LEAN = 20, LIFT = 38;  // adım için\nconst int SWAY = 12, SPIN = 22;             // sallanmak ve dönmek için\nconst Move DANCE[] = {\n  // iki adım\n  { {TURN, TURN, LEAN, LIFT}, 1},\n  { {-TURN, -TURN, LEAN, LIFT}, 2},\n  { {-TURN, -TURN, 0, 0}, 1},\n  { {-TURN, -TURN, -LIFT, -LEAN}, 1},\n  { {TURN, TURN, -LIFT, -LEAN}, 2},\n  { {0, 0, 0, 0}, 1},\n  // sağa sola sallan\n  { {0, 0, SWAY, SWAY}, 2},\n  { {0, 0, -SWAY, -SWAY}, 2},\n  { {0, 0, SWAY, SWAY}, 2},\n  { {0, 0, 0, 0}, 2},\n  // sola dön\n  { {0, 0, -LIFT, -LEAN}, 1},\n  { {SPIN, -SPIN, -LIFT, -LEAN}, 2},\n  { {SPIN, -SPIN, 0, 0}, 1},\n  { {SPIN, -SPIN, LEAN, LIFT}, 1},\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, 0, 0}, 1},\n  // sol ayakta dur, sağ ayağı salla\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, LEAN, 70}, 2},\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, 0, 0}, 2},\n};\nconst int MOVES = sizeof(DANCE) / sizeof(DANCE[0]);  // kaç hareket var?\n\nServo joints[4];\nunsigned long start;\nint note = -1, noteEnd = 0;  // çalan nota ve biteceği tik\nbool playing = false;\nint step = -1, stepEnd = 0;  // yapılan hareket ve biteceği tik\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(90);\n  }\n  pinMode(BUZZER, OUTPUT);\n  delay(1000);\n  start = millis();\n}\n\nvoid loop() {\n  float now = (millis() - start) / float(TICK);  // tek saat: kaç tik geçti?\n\n  if (now >= noteEnd) {\n    note = (note + 1) % NOTES;\n    noteEnd += SONG[note].ticks;\n    tone(BUZZER, SONG[note].hz);\n    playing = true;\n  }\n  if (playing && now > noteEnd - 0.2) {  // kısa bir sessizlik, aynı notalar birbirine karışmasın\n    noTone(BUZZER);\n    playing = false;\n  }\n\n  if (now >= stepEnd) {\n    step = (step + 1) % MOVES;\n    stepEnd += DANCE[step].ticks;\n  }\n  Move from = DANCE[(step + MOVES - 1) % MOVES];  // bir önceki duruş\n  Move to = DANCE[step];\n  float part = 1 - (stepEnd - now) / to.ticks;  // 0: başında, 1: sonunda\n  for (int i = 0; i < 4; i++) {\n    joints[i].write(90 + round(from.joints[i] + (to.joints[i] - from.joints[i]) * part));\n  }\n  delay(10);  // kısa bir mola, saati etkilemez\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // left hip, right hip, left foot, right foot\nconst int BUZZER = 27;\nconst int TICK = 200;  // half a beat in milliseconds\n\n// The notes: hertz and how many ticks they last\nstruct Note {\n  int hz, ticks;\n};\nconst int DO = 1047, RE = 1175, MI = 1319, FA = 1397, SOL = 1568;\nconst Note SONG[] = {\n  {MI, 2}, {MI, 2}, {FA, 2}, {SOL, 2}, {SOL, 2}, {FA, 2}, {MI, 2}, {RE, 2},\n  {DO, 2}, {DO, 2}, {RE, 2}, {MI, 2}, {MI, 3}, {RE, 1}, {RE, 4},\n  {MI, 2}, {MI, 2}, {FA, 2}, {SOL, 2}, {SOL, 2}, {FA, 2}, {MI, 2}, {RE, 2},\n  {DO, 2}, {DO, 2}, {RE, 2}, {MI, 2}, {RE, 3}, {DO, 1}, {DO, 4},\n};\nconst int NOTES = sizeof(SONG) / sizeof(SONG[0]);  // how many notes are in the list?\n\n// The moves: angles of the four joints and in how many ticks they get there\nstruct Move {\n  int joints[4];\n  int ticks;\n};\nconst int TURN = 25, LEAN = 20, LIFT = 38;  // for steps\nconst int SWAY = 12, SPIN = 22;             // for swaying and turning\nconst Move DANCE[] = {\n  // two steps\n  { {TURN, TURN, LEAN, LIFT}, 1},\n  { {-TURN, -TURN, LEAN, LIFT}, 2},\n  { {-TURN, -TURN, 0, 0}, 1},\n  { {-TURN, -TURN, -LIFT, -LEAN}, 1},\n  { {TURN, TURN, -LIFT, -LEAN}, 2},\n  { {0, 0, 0, 0}, 1},\n  // sway to both sides\n  { {0, 0, SWAY, SWAY}, 2},\n  { {0, 0, -SWAY, -SWAY}, 2},\n  { {0, 0, SWAY, SWAY}, 2},\n  { {0, 0, 0, 0}, 2},\n  // turn to the left\n  { {0, 0, -LIFT, -LEAN}, 1},\n  { {SPIN, -SPIN, -LIFT, -LEAN}, 2},\n  { {SPIN, -SPIN, 0, 0}, 1},\n  { {SPIN, -SPIN, LEAN, LIFT}, 1},\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, 0, 0}, 1},\n  // stand on the left foot and wave the right one\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, LEAN, 70}, 2},\n  { {0, 0, LEAN, LIFT}, 2},\n  { {0, 0, 0, 0}, 2},\n};\nconst int MOVES = sizeof(DANCE) / sizeof(DANCE[0]);  // how many moves?\n\nServo joints[4];\nunsigned long start;\nint note = -1, noteEnd = 0;  // the note that plays and the tick at which it ends\nbool playing = false;\nint step = -1, stepEnd = 0;  // the move that is made and the tick at which it ends\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(90);\n  }\n  pinMode(BUZZER, OUTPUT);\n  delay(1000);\n  start = millis();\n}\n\nvoid loop() {\n  float now = (millis() - start) / float(TICK);  // the only clock: how many ticks have passed?\n\n  if (now >= noteEnd) {\n    note = (note + 1) % NOTES;\n    noteEnd += SONG[note].ticks;\n    tone(BUZZER, SONG[note].hz);\n    playing = true;\n  }\n  if (playing && now > noteEnd - 0.2) {  // a short silence keeps equal notes apart\n    noTone(BUZZER);\n    playing = false;\n  }\n\n  if (now >= stepEnd) {\n    step = (step + 1) % MOVES;\n    stepEnd += DANCE[step].ticks;\n  }\n  Move from = DANCE[(step + MOVES - 1) % MOVES];  // the pose before\n  Move to = DANCE[step];\n  float part = 1 - (stepEnd - now) / to.ticks;  // 0 at its beginning, 1 at its end\n  for (int i = 0; i < 4; i++) {\n    joints[i].write(90 + round(from.joints[i] + (to.joints[i] - from.joints[i]) * part));\n  }\n  delay(10);  // a short rest, the clock goes on\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Şarkı kaç saniye sürer?",
+        "en": "How many seconds does the song take?"
+      },
+      "answer": {
+        "tr": "64 tik x 200 ms = 12.800 ms, yani 12,8 saniye. TICK'i 300 yaparsan 19,2 saniye olur. Hareketler de aynı saate baktığı için kendiliğinden yavaşlar, listelere dokunman gerekmez.",
+        "en": "64 ticks x 200 ms = 12,800 ms, which is 12.8 seconds. With 300 for TICK it takes 19.2 seconds. The moves look at the same clock, so they slow down by themselves and you do not have to touch the lists."
+      }
+    },
+    {
+      "ask": {
+        "tr": "TICK'i 60 yaparsan ne olur?",
+        "en": "What happens if you set TICK to 60?"
+      },
+      "answer": {
+        "tr": "Şarkı hızla çalar ama bacaklar yetişemez. Bir ayak 38 dereceyi 60 ms'de, yani saniyede 633 derece hızla dönmelidir. sg90 ise 60 dereceyi 0,12 saniyede, yani saniyede en çok 500 derece döner. Burada robot adımlarını tamamlayamaz ve neredeyse hiç dönmez.",
+        "en": "The song plays quickly, but the legs cannot keep up. A foot would have to turn 38 degrees in 60 ms, which is 633 degrees a second. An sg90 needs 0.12 seconds for 60 degrees, so 500 degrees a second at most. Here the robot does not finish its steps and hardly turns at all."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robot sola değil sağa nasıl döner?",
+        "en": "How does the robot turn to the right and not to the left?"
+      },
+      "answer": {
+        "tr": "\"sola dön\" bölümündeki altı satırda yalnız ayakların sırasını değiştir: -LIFT, -LEAN yazan yere LEAN, LIFT, LEAN, LIFT yazan yere -LIFT, -LEAN yaz. Kalçalar aynı döner ama bu kez öbür ayak yerdedir, gövde de öbür yana döner.",
+        "en": "In the six lines under \"turn to the left\" swap only the feet: write LEAN, LIFT where it says -LIFT, -LEAN, and -LIFT, -LEAN where it says LEAN, LIFT. The hips turn as before, but now the other foot is on the floor, and the body turns the other way."
+      }
+    }
+  ]
+}

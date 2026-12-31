@@ -1,0 +1,584 @@
+{
+  "id": "robot-ir",
+  "order": 61,
+  "minutes": 45,
+  "title": {
+    "tr": "Kumandayla sürülen robot",
+    "en": "A robot with a remote control"
+  },
+  "summary": {
+    "tr": "Robot arabayı küçük bir kızılötesi kumandayla sür. Tuşu basılı tutunca gider, bırakınca durur.",
+    "en": "Drive the robot car with a small infrared remote control. It goes while you hold a button and stops when you let go."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ir",
+        "item": "vishay/tsop38238",
+        "at": [
+          72.21,
+          117.96
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "a28"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "a27"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "b26"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      }
+    ],
+    "drive": {
+      "place": "room"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Arabadan başla",
+        "en": "Start with the car"
+      },
+      "text": {
+        "tr": "\"Robot arabanın ilk sürüşü\" dersindeki araba olduğu gibi kalır. Kablolarını bir kez denetle: ENA D10'da, IN1 D9'da, IN2 D8'de, IN3 D7'de, IN4 D6'da, ENB D5'te olmalı. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider. Sürücünün GND vidasından kartın GND pinine de bir kablo vardır.",
+        "en": "The car from the lesson \"First drive of a robot car\" stays as it is. Check its wires once: ENA goes to D10, IN1 to D9, IN2 to D8, IN3 to D7, IN4 to D6 and ENB to D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. One more wire joins the GND screw of the driver to a GND pin of the board."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "uno",
+          "GND3"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Alıcıyı tak",
+        "en": "Plug in the receiver"
+      },
+      "text": {
+        "tr": "Breadboard'un alt artı rayını kartın 5V pinine, alt eksi rayını GND pinine bağla. TSOP38238 alıcısının kubbeli yüzünü kendine çevir: bacakları soldan sağa OUT, GND ve VS'dir. Bunları e sırasının 26, 27 ve 28 numaralı deliklerine tak. OUT A0'a, GND eksi raya, VS artı raya gider. Başka bir alıcıda bacakların sırası farklı olabilir, kendi alıcınınkine bak.",
+        "en": "Connect the lower plus rail of the breadboard to the 5V pin of the board and the lower minus rail to GND. Turn the side of the TSOP38238 receiver with the dome towards you: its legs are OUT, GND and VS from left to right. Plug them into holes 26, 27 and 28 of row e. OUT goes to A0, GND to the minus rail and VS to the plus rail. Other receivers can have their legs in another order, so check yours."
+      },
+      "pins": [
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "ir",
+          "OUT"
+        ],
+        [
+          "ir",
+          "GND"
+        ],
+        [
+          "ir",
+          "VS"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-24"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kumanda ne söyler?",
+        "en": "What does the remote say?"
+      },
+      "text": {
+        "tr": "Kumandanın ucundaki LED'in ışığı gözle görülmez. Bu ışık saniyede 38 bin kez yanıp söner; alıcı yalnız bu hızda yanıp sönen ışığı dinler, odadaki lambaya aldırmaz. Her tuşun kendi numarası vardır: 2 tuşu 0x18, 8 tuşu 0x52 gönderir. Işıktan numarayı çıkarma işini IRremote kütüphanesi yapar. Arduino IDE'de kütüphane yöneticisini aç, Armin Joachimsmeyer'in IRremote kütüphanesini kur; sürümü 4 ya da daha yeni olsun.",
+        "en": "Your eyes cannot see the light of the LED at the tip of the remote. It blinks 38 thousand times a second, and the receiver only listens to light that blinks this fast; the lamp in your room does not bother it. Every button has its own number: button 2 sends 0x18, button 8 sends 0x52. The IRremote library turns the light into that number. Open the library manager of the Arduino IDE and install IRremote by Armin Joachimsmeyer, version 4 or newer."
+      }
+    },
+    {
+      "title": {
+        "tr": "Tuş bırakılınca dur",
+        "en": "Stop when the button is let go"
+      },
+      "text": {
+        "tr": "Bir tuşu basılı tutunca kumanda numarayı bir kez söyler, sonra her 110 milisaniyede bir \"yine aynısı\" der. Tuşu bırakınca susar. \"Dur\" diye bir ileti hiç gelmez. Bu yüzden program son iletinin zamanını lastHeard içinde saklar. 250 milisaniye boyunca yeni ileti gelmezse tuş bırakılmış demektir ve robot durur. Kumandanın pili bitince ya da robot çok uzaklaşınca da aynı kural onu durdurur.",
+        "en": "While you hold a button, the remote says its number once and then \"the same again\" every 110 milliseconds. When you let go it falls silent. A message that says \"stop\" never comes. So the program keeps the time of the last message in lastHeard. If no new message comes for 250 milliseconds, the button was let go and the robot stops. The same rule stops it when the battery of the remote is empty or the robot is too far away."
+      }
+    },
+    {
+      "title": {
+        "tr": "Sür",
+        "en": "Drive"
+      },
+      "text": {
+        "tr": "Programı yükle ve elektriği ver. Burada çizimin altında 21 tuşlu kumanda çıkar. 2 ileri, 8 geri götürür, 4 sola, 6 sağa döndürür. Tuşu basılı tut, sonra bırak: robot çeyrek saniye sonra durur. Öteki tuşlar da robotu durdurur. Gerçek robotta kumandayı alıcının kubbesine doğrult. Kumandan başka numaralar gönderiyorsa seri ekranda yazan numaraları programın başındaki dört satıra koy.",
+        "en": "Upload the program and turn the power on. Here a remote control with 21 buttons appears below the drawing. 2 drives ahead, 8 back, 4 turns left and 6 right. Hold a button, then let go: the robot stops a quarter of a second later. All other buttons stop it too. With a real robot, point the remote at the dome of the receiver. If your remote sends other numbers, copy the ones you see in the serial monitor into the four lines at the top of the program."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <IRremote.hpp>\n\nconst int IR_PIN = A0;\nconst int SPEED = 200;     // düz giderken\nconst int TURN = 140;      // dönerken\nconst int PATIENCE = 250;  // bu kadar milisaniye ses çıkmazsa dur\n\n// Kumandanın tuş numaraları. Seninki başkaysa seri ekranda yazanı buraya koy.\nconst int KEY_AHEAD = 0x18;  // 2\nconst int KEY_LEFT = 0x08;   // 4\nconst int KEY_RIGHT = 0x5A;  // 6\nconst int KEY_BACK = 0x52;   // 8\n\nunsigned long lastHeard = 0;  // son iletinin zamanı\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid obey(int key) {\n  if (key == KEY_AHEAD) drive(SPEED, SPEED);\n  else if (key == KEY_BACK) drive(-SPEED, -SPEED);\n  else if (key == KEY_LEFT) drive(-TURN, TURN);\n  else if (key == KEY_RIGHT) drive(TURN, -TURN);\n  else drive(0, 0);\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  Serial.begin(9600);\n  IrReceiver.begin(IR_PIN);\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {  // yeni ileti var mı?\n    int key = IrReceiver.decodedIRData.command;\n    bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;\n    if (!again) {\n      Serial.print(\"Tuş: 0x\");\n      Serial.println(key, HEX);\n    }\n    lastHeard = millis();\n    obey(key);\n    IrReceiver.resume();  // sonrakini dinle\n  }\n  if (millis() - lastHeard > PATIENCE) drive(0, 0);  // tuş bırakıldı\n}\n",
+    "en": "#include <IRremote.hpp>\n\nconst int IR_PIN = A0;\nconst int SPEED = 200;     // going straight\nconst int TURN = 140;      // turning\nconst int PATIENCE = 250;  // stop after so many quiet milliseconds\n\n// Button codes of the remote. If yours differ, copy them from the serial monitor.\nconst int KEY_AHEAD = 0x18;  // 2\nconst int KEY_LEFT = 0x08;   // 4\nconst int KEY_RIGHT = 0x5A;  // 6\nconst int KEY_BACK = 0x52;   // 8\n\nunsigned long lastHeard = 0;  // time of the last message\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid obey(int key) {\n  if (key == KEY_AHEAD) drive(SPEED, SPEED);\n  else if (key == KEY_BACK) drive(-SPEED, -SPEED);\n  else if (key == KEY_LEFT) drive(-TURN, TURN);\n  else if (key == KEY_RIGHT) drive(TURN, -TURN);\n  else drive(0, 0);\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  Serial.begin(9600);\n  IrReceiver.begin(IR_PIN);\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {  // is there a new message?\n    int key = IrReceiver.decodedIRData.command;\n    bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;\n    if (!again) {\n      Serial.print(\"Button: 0x\");\n      Serial.println(key, HEX);\n    }\n    lastHeard = millis();\n    obey(key);\n    IrReceiver.resume();  // listen for the next one\n  }\n  if (millis() - lastHeard > PATIENCE) drive(0, 0);  // the button was let go\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "PATIENCE için 250 yerine 50 yazarsan ne olur?",
+        "en": "What happens if you write 50 instead of 250 for PATIENCE?"
+      },
+      "answer": {
+        "tr": "Robot kesik kesik gider ve hızı yarının altına iner. Kumanda 110 milisaniyede bir konuşur. Program ise 50 milisaniye sonra tuşu bırakılmış sanır ve durur, sonraki iletiyle yeniden kalkar.",
+        "en": "The robot moves in little jerks, at less than half its speed. The remote speaks every 110 milliseconds. The program thinks after 50 milliseconds that the button was let go and stops, then starts again with the next message."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Peki 2000 yazarsan?",
+        "en": "And with 2000?"
+      },
+      "answer": {
+        "tr": "Tuşu bıraktıktan sonra robot 2 saniye daha gider. Burada saniyede yaklaşık 35 cm yol alır, yani 2 × 35 = 70 cm sonra durur. Önünde duvar varsa çarpar.",
+        "en": "After you let go, the robot goes on for 2 more seconds. Here it covers about 35 cm in a second, so it stops after 2 × 35 = 70 cm. A wall in front of it would be hit."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Evdeki televizyon kumandasıyla da sürebilir misin?",
+        "en": "Can you also drive it with the remote of your TV?"
+      },
+      "answer": {
+        "tr": "Çoğu zaman evet. Kumandanın dört tuşuna sırayla bas, seri ekranda çıkan numaraları programın başına yaz. Yalnız Bluetooth ile çalışan kumandaları bu alıcı duymaz, çünkü onlar kızılötesi ışık göndermez.",
+        "en": "Most of the time, yes. Press four buttons one after the other and copy the numbers from the serial monitor to the top of the program. This receiver does not hear remotes that only use Bluetooth, because they send no infrared light."
+      }
+    }
+  ]
+}

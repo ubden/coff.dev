@@ -1,0 +1,820 @@
+{
+  "id": "robot-star",
+  "order": 64,
+  "minutes": 75,
+  "title": {
+    "tr": "Yıldız çizen araba",
+    "en": "A car that draws a star"
+  },
+  "summary": {
+    "tr": "İki adım motoru tekerlekleri tam istediğin kadar döndürür. Araba kalemi yere indirir ve beş köşeli bir yıldızı başladığı noktada bitirir.",
+    "en": "Two stepper motors turn the wheels exactly as far as you want. The car puts its pen on the floor and ends a star with five points where it began."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          6,
+          34
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          0,
+          -42
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "drvl",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          -2,
+          -84
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          -13.6,
+          -159
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "drvr",
+        "item": "generic/uln2003-stepper-driver",
+        "at": [
+          44,
+          -84
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "generic/stepper-28byj-48",
+        "at": [
+          32.4,
+          -159
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pen",
+        "item": "towerpro/sg90",
+        "at": [
+          82,
+          -124
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -106,
+          -26
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -74,
+          71
+        ],
+        "rot": 270
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "uno",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "drvl",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "left",
+          "A"
+        ],
+        "to": [
+          "drvl",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "drvl",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "left",
+          "B"
+        ],
+        "to": [
+          "drvl",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "drvl",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "left",
+          "C"
+        ],
+        "to": [
+          "drvl",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "drvl",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "left",
+          "D"
+        ],
+        "to": [
+          "drvl",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "left",
+          "+"
+        ],
+        "to": [
+          "drvl",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "drvl",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "drvl",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-10"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "drvr",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "right",
+          "A"
+        ],
+        "to": [
+          "drvr",
+          "A"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "drvr",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "right",
+          "B"
+        ],
+        "to": [
+          "drvr",
+          "B"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "drvr",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "right",
+          "C"
+        ],
+        "to": [
+          "drvr",
+          "C"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "drvr",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D4"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "right",
+          "D"
+        ],
+        "to": [
+          "drvr",
+          "D"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "right",
+          "+"
+        ],
+        "to": [
+          "drvr",
+          "+"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "drvr",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "drvr",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-23"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "pen",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "pen",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "pen",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "room",
+      "build": "wheels"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Pillerin rayı",
+        "en": "The rail of the batteries"
+      },
+      "text": {
+        "tr": "Bu robotun devresi yeni, ama parçalarını tanıyorsun: adım motorunu \"Döner tabla\", servoyu \"Robot kolu küpü taşır\" dersinde kullandın. Dört AA pilin artısını breadboard'un üst artı rayına, eksisini üst eksi raya bağla. Kartın GND pininden aynı eksi raya bir kablo çek, yoksa sürücüler ve servo kartın sinyalini anlayamaz. 9 V pil yalnız kartı besler: artısı VIN'e, eksisi GND'ye gider.",
+        "en": "The circuit of this robot is new, but you know its parts: you used the stepper motor in the lesson \"Turntable\" and the servo in \"A robot arm carries a cube\". Connect the plus of the four AA cells to the upper plus rail of the breadboard and the minus to the upper minus rail. Run a wire from a GND pin of the board to the same minus rail, or the drivers and the servo cannot understand the signals of the board. The 9 V battery only feeds the board: plus to VIN, minus to GND."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-13"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki adım motoru, iki sürücü",
+        "en": "Two stepper motors, two drivers"
+      },
+      "text": {
+        "tr": "Her motorun beyaz fişini kendi ULN2003 sürücüsünün yuvasına tak. Fiş tek yönde girer, mavi kablo A'ya gelir. İki sürücünün artı ucunu üst artı raya, eksi ucunu üst eksi raya bağla. Piller 6 V verir, sürücü bunun yaklaşık 1 V'unu kendinde tutar ve motora 5 V kalır. Her motordan 200 mA geçer; bu akım kartın pinlerinden değil, pillerden gelir.",
+        "en": "Push the white plug of each motor into the socket of its own ULN2003 driver. The plug fits in one direction only and the blue wire arrives at A. Connect the plus contact of both drivers to the upper plus rail and the minus contact to the upper minus rail. The cells give 6 V, the driver keeps about 1 V of it and 5 V are left for the motor. Each motor takes 200 mA; this current comes from the cells, not from the pins of the board."
+      },
+      "pins": [
+        [
+          "left",
+          "A"
+        ],
+        [
+          "left",
+          "B"
+        ],
+        [
+          "left",
+          "C"
+        ],
+        [
+          "left",
+          "D"
+        ],
+        [
+          "left",
+          "+"
+        ],
+        [
+          "right",
+          "A"
+        ],
+        [
+          "right",
+          "B"
+        ],
+        [
+          "right",
+          "C"
+        ],
+        [
+          "right",
+          "D"
+        ],
+        [
+          "right",
+          "+"
+        ],
+        [
+          "drvl",
+          "A"
+        ],
+        [
+          "drvl",
+          "B"
+        ],
+        [
+          "drvl",
+          "C"
+        ],
+        [
+          "drvl",
+          "D"
+        ],
+        [
+          "drvl",
+          "+"
+        ],
+        [
+          "drvl",
+          "VIN"
+        ],
+        [
+          "drvl",
+          "GND"
+        ],
+        [
+          "drvr",
+          "A"
+        ],
+        [
+          "drvr",
+          "B"
+        ],
+        [
+          "drvr",
+          "C"
+        ],
+        [
+          "drvr",
+          "D"
+        ],
+        [
+          "drvr",
+          "+"
+        ],
+        [
+          "drvr",
+          "VIN"
+        ],
+        [
+          "drvr",
+          "GND"
+        ],
+        [
+          "bb",
+          "R+10"
+        ],
+        [
+          "bb",
+          "R-10"
+        ],
+        [
+          "bb",
+          "R+23"
+        ],
+        [
+          "bb",
+          "R-23"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dokuz sinyal kablosu",
+        "en": "Nine signal wires"
+      },
+      "text": {
+        "tr": "Bir ucu dişi kablolar kullan. Soldaki sürücünün IN1, IN2, IN3 ve IN4 pinleri sırayla D11, D10, D9 ve D8'e gider. Sağdaki sürücününkiler D7, D6, D5 ve D4'e gider. Servonun turuncu ya da sarı sinyal kablosunu D3'e, kırmızı kablosunu üst artı raya, kahverengi kablosunu üst eksi raya bağla.",
+        "en": "Use wires with one female end. IN1, IN2, IN3 and IN4 of the driver on the left go to D11, D10, D9 and D8 in this order. Those of the driver on the right go to D7, D6, D5 and D4. Connect the orange or yellow signal wire of the servo to D3, its red wire to the upper plus rail and its brown wire to the upper minus rail."
+      },
+      "pins": [
+        [
+          "drvl",
+          "IN1"
+        ],
+        [
+          "drvl",
+          "IN2"
+        ],
+        [
+          "drvl",
+          "IN3"
+        ],
+        [
+          "drvl",
+          "IN4"
+        ],
+        [
+          "drvr",
+          "IN1"
+        ],
+        [
+          "drvr",
+          "IN2"
+        ],
+        [
+          "drvr",
+          "IN3"
+        ],
+        [
+          "drvr",
+          "IN4"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "uno",
+          "D4"
+        ],
+        [
+          "uno",
+          "D3"
+        ],
+        [
+          "pen",
+          "Signal"
+        ],
+        [
+          "pen",
+          "VCC"
+        ],
+        [
+          "pen",
+          "GND"
+        ],
+        [
+          "bb",
+          "R+25"
+        ],
+        [
+          "bb",
+          "R-25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kalem tam ortada",
+        "en": "The pen in the very middle"
+      },
+      "text": {
+        "tr": "Motorları plakanın altına, milleri dışa bakacak şekilde vidala. Millere 65 mm çapında tekerlekler tak; tekerleklerin arası 135 mm olsun, arkaya her yöne dönen küçük bir teker gelsin. Kalem iki tekerleğin tam ortasından yere iner. Araba dönerken yalnız bu nokta yerinde kalır, bu yüzden köşeler sivri çıkar. Servo 60 derecede kalemi havada tutar, 120 derecede yere değdirir.",
+        "en": "Screw the motors below the plate with their shafts to the outside. Put wheels of 65 mm on the shafts, 135 mm apart from each other, and a small wheel that rolls to all sides at the back. The pen comes down exactly halfway between the two wheels. Only this point stays in its place while the car turns, and that makes the corners sharp. At 60 degrees the servo holds the pen in the air, at 120 degrees the pen touches the floor."
+      }
+    },
+    {
+      "title": {
+        "tr": "Adımdan milimetreye",
+        "en": "From steps to millimetres"
+      },
+      "text": {
+        "tr": "DC motorlu araba süreyle gider; pil zayıflayınca aynı sürede daha az yol alır. Adım motorunda ise adımları sayarsın. Tekerlek bir turda çevresi kadar yol alır: 65 × 3,14 = 204 mm. Bir tur 2048 adımdır, demek ki 1 mm yaklaşık 10 adım eder. steps fonksiyonu bu hesabı yapar: 250 mm'lik çizgi 2507 adımdır.",
+        "en": "A car with DC motors drives by time, and with a weak battery it gets less far in the same time. With a stepper motor you count the steps. In one turn a wheel rolls as far as its edge is long: 65 × 3.14 = 204 mm. One turn has 2048 steps, so 1 mm is about 10 steps. The function steps does this sum: a line of 250 mm has 2507 steps."
+      }
+    },
+    {
+      "title": {
+        "tr": "144 derece dönmek",
+        "en": "A turn of 144 degrees"
+      },
+      "text": {
+        "tr": "Araba olduğu yerde dönerken tekerlekler 135 mm çapında bir çember çizer. Tam çember 135 × 3,14 = 424 mm'dir. 144 derece için bunun 144 / 360'ı, yani 170 mm gerekir: sağ tekerlek ileri, sol tekerlek geri. Neden 144? Beş köşeli yıldızda araba beş köşede toplam iki tam tur döner: 720 / 5 = 144. İki motor roll fonksiyonunda birlikte döner, çünkü run komutları hiç beklemeden sırayla çağrılır.",
+        "en": "While the car turns on the spot, its wheels roll along a circle 135 mm across. The full circle is 135 × 3.14 = 424 mm long. 144 degrees need 144 / 360 of it, that is 170 mm: the right wheel ahead, the left wheel back. Why 144? In a star with five points the car makes two full turns at the five corners together: 720 / 5 = 144. Both motors turn at once in the function roll, because the run commands are called in turn without any waiting."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yıldızı çiz",
+        "en": "Draw the star"
+      },
+      "text": {
+        "tr": "Kütüphane yöneticisinden Mike McCauley'in AccelStepper kütüphanesini kur. Elektriği ver ve \"Robotu izle\" düğmesine bas: yıldız yaklaşık 50 saniyede biter ve son çizgi ilk noktaya değer. Gerçek robotta yere büyük bir kâğıt ser. Bir tekerlek geri dönüyorsa programda o motorun dört pin numarasını tersten yaz, örneğin 4, 6, 5, 7. Yıldız kapanmıyorsa tekerleğin çapını ve iki tekerleğin arasını cetvelle ölç, WHEEL ve TRACK sayılarını düzelt.",
+        "en": "Install AccelStepper by Mike McCauley with the library manager. Turn the power on and press \"Follow\": the star is done after about 50 seconds and its last line meets the first point. For a real robot, spread a large sheet of paper on the floor. If a wheel turns backwards, write the four pin numbers of its motor in reverse order in the program, like 4, 6, 5, 7. If the star does not close, measure the wheel and the distance between the wheels with a ruler and correct WHEEL and TRACK."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <AccelStepper.h>\n#include <Servo.h>\n\nconst float WHEEL = 65;    // tekerleğin çapı, mm\nconst float TRACK = 135;   // iki tekerleğin arası, mm\nconst float SIDE = 250;    // yıldızın bir çizgisi, mm\nconst int UP = 60;         // kalem havada\nconst int DOWN = 120;      // kalem yerde\n\n// Pinler IN1, IN3, IN2, IN4 sırasıyla yazılır.\nAccelStepper left(AccelStepper::FULL4WIRE, 11, 9, 10, 8);\nAccelStepper right(AccelStepper::FULL4WIRE, 7, 5, 6, 4);\nServo pen;\n\n// Tekerleğin bu kadar mm gitmesi için kaç adım gerekir? Bir tur 2048 adımdır.\nlong steps(float mm) {\n  return lround(mm / (PI * WHEEL) * 2048);\n}\n\n// İki tekerleği aynı anda döndürür ve ikisi de varana kadar bekler.\nvoid roll(float leftWay, float rightWay) {\n  left.move(steps(leftWay));\n  right.move(steps(rightWay));\n  while (left.isRunning() || right.isRunning()) {\n    left.run();\n    right.run();\n  }\n}\n\n// Olduğu yerde sola döner: sağ tekerlek ileri, sol tekerlek geri.\nvoid turn(float angle) {\n  float way = PI * TRACK * angle / 360;\n  roll(-way, way);\n}\n\nvoid setup() {\n  left.setMaxSpeed(480);       // saniyede en çok 480 adım\n  right.setMaxSpeed(480);\n  left.setAcceleration(800);   // yavaş kalk, yavaş dur\n  right.setAcceleration(800);\n  pen.attach(3);\n  pen.write(DOWN);\n  delay(500);\n  for (int i = 0; i < 5; i++) {\n    roll(SIDE, SIDE);\n    turn(144);\n  }\n  pen.write(UP);\n  left.disableOutputs();       // akımı kes, motorlar ısınmasın\n  right.disableOutputs();\n}\n\nvoid loop() {}\n",
+    "en": "#include <AccelStepper.h>\n#include <Servo.h>\n\nconst float WHEEL = 65;    // the diameter of a wheel, mm\nconst float TRACK = 135;   // from wheel to wheel, mm\nconst float SIDE = 250;    // one line of the star, mm\nconst int UP = 60;         // the pen is in the air\nconst int DOWN = 120;      // the pen touches the floor\n\n// The pins are written in the order IN1, IN3, IN2, IN4.\nAccelStepper left(AccelStepper::FULL4WIRE, 11, 9, 10, 8);\nAccelStepper right(AccelStepper::FULL4WIRE, 7, 5, 6, 4);\nServo pen;\n\n// How many steps move the wheel by this many mm? One turn is 2048 steps.\nlong steps(float mm) {\n  return lround(mm / (PI * WHEEL) * 2048);\n}\n\n// Turns both wheels at the same time and waits until both have arrived.\nvoid roll(float leftWay, float rightWay) {\n  left.move(steps(leftWay));\n  right.move(steps(rightWay));\n  while (left.isRunning() || right.isRunning()) {\n    left.run();\n    right.run();\n  }\n}\n\n// Turns left on the spot: the right wheel goes ahead, the left one back.\nvoid turn(float angle) {\n  float way = PI * TRACK * angle / 360;\n  roll(-way, way);\n}\n\nvoid setup() {\n  left.setMaxSpeed(480);       // 480 steps a second at most\n  right.setMaxSpeed(480);\n  left.setAcceleration(800);   // start and stop gently\n  right.setAcceleration(800);\n  pen.attach(3);\n  pen.write(DOWN);\n  delay(500);\n  for (int i = 0; i < 5; i++) {\n    roll(SIDE, SIDE);\n    turn(144);\n  }\n  pen.write(UP);\n  left.disableOutputs();       // no more current, so the motors stay cool\n  right.disableOutputs();\n}\n\nvoid loop() {}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "turn(144) yerine turn(72) yazarsan ne çizilir?",
+        "en": "What does the car draw with turn(72) in place of turn(144)?"
+      },
+      "answer": {
+        "tr": "Düzgün bir beşgen. Beş köşede toplam 5 × 72 = 360 derece döner, bu bir tam turdur. Çizgiler artık birbirini kesmez.",
+        "en": "A regular pentagon. At the five corners it turns 5 × 72 = 360 degrees together, which is one full turn. The lines no longer cross each other."
+      }
+    },
+    {
+      "ask": {
+        "tr": "setMaxSpeed için 480 yerine 700 yazarsan yıldız daha mı çabuk biter?",
+        "en": "Is the star done sooner when setMaxSpeed gets 700 in place of 480?"
+      },
+      "answer": {
+        "tr": "Hayır, yıldız bozulur. Bu motor 5 V ile saniyede en çok 500 adıma yetişir. Daha hızlı adımları kaçırır, ama program onları atılmış sayar. Burada çizgiler kısalır ve son çizgi ilk noktayı bulmaz.",
+        "en": "No, the star is spoilt. With 5 V this motor can follow 500 steps a second at most. It misses steps that come faster, but the program counts them all the same. Here the lines get shorter and the last one does not meet the first point."
+      }
+    },
+    {
+      "ask": {
+        "tr": "300 mm uzunluğunda bir çizgi kaç adımdır?",
+        "en": "How many steps are in a line of 300 mm?"
+      },
+      "answer": {
+        "tr": "Tekerlek 204,2 mm'de bir tur döner. 300 / 204,2 = 1,469 tur eder, bu da 1,469 × 2048 = yaklaşık 3009 adımdır.",
+        "en": "The wheel makes one turn in 204.2 mm. 300 / 204.2 = 1.469 turns, and 1.469 × 2048 is about 3009 steps."
+      }
+    }
+  ]
+}

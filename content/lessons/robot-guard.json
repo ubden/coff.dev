@@ -1,0 +1,611 @@
+{
+  "id": "robot-guard",
+  "order": 81,
+  "minutes": 60,
+  "title": {
+    "tr": "Bekçi taret",
+    "en": "A turret that stands guard"
+  },
+  "summary": {
+    "tr": "Taret açılışta çevresini tarar ve her yöndeki uzaklığı ezberler. Sonra nöbete başlar: bir yönde yeni bir şey görürse ona döner, kırmızı LED yanıp söner ve buzzer öter.",
+    "en": "At power-on the turret scans its surroundings and remembers the distance in every direction. Then it stands guard: when something new appears, it turns there, blinks its red LED and beeps."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          16,
+          20
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye",
+        "item": "pololu/vl53l0x-carrier",
+        "at": [
+          -24,
+          62
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "pan",
+        "item": "towerpro/sg90",
+        "at": [
+          18,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "q",
+        "item": "diotec/2n2222a",
+        "at": [
+          56.5,
+          67.48
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "rb",
+        "item": "generic/resistor",
+        "at": [
+          48.59,
+          85.5
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 1000
+        }
+      },
+      {
+        "uid": "buzz",
+        "item": "generic/buzzer-active",
+        "at": [
+          59.55,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "rl",
+        "item": "generic/resistor",
+        "at": [
+          33.35,
+          85.5
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 220
+        }
+      },
+      {
+        "uid": "led",
+        "item": "generic/led-5mm",
+        "at": [
+          42.48,
+          67.48
+        ],
+        "rot": 0,
+        "props": {
+          "color": "red"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "R-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "eye",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "eye",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "eye",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "eye",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "pan",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "RX2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "pan",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "pan",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "esp",
+          "D18"
+        ],
+        "to": [
+          "bb",
+          "j8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "bb",
+          "i13"
+        ],
+        "to": [
+          "bb",
+          "R-12"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "esp",
+          "D19"
+        ],
+        "to": [
+          "bb",
+          "j14"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "bb",
+          "i17"
+        ],
+        "to": [
+          "bb",
+          "R-14"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "bb",
+          "h22"
+        ],
+        "to": [
+          "bb",
+          "L+24"
+        ],
+        "color": "red"
+      }
+    ],
+    "drive": {
+      "place": "around"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Radarın gözü ve boynu",
+        "en": "Eye and neck of the radar"
+      },
+      "text": {
+        "tr": "\"Döner radar\" devresinden yalnız ekranı çıkar. Üstteki çizgilerde ESP32'nin 3,3 V'u ve GND'si, alttakilerde dört AA pilin 6 V'u var; soldaki uzun siyah kablo iki mavi çizgiyi birleştirir. Servonun sinyali RX2 pininde (16) kalır, gücünü alttaki çizgilerden alır. VL53L0X üstteki çizgilerden beslenir, SDA D21'e, SCL D22'ye gider. Sensör yine servonun kolunda, milin 34 mm önündedir ve 90 derecede tam öne bakar.",
+        "en": "Take only the display out of the circuit of \"A radar that turns\". The upper lines carry 3.3 V and GND of the ESP32, the lower ones the 6 V of the four AA cells; the long black wire on the left joins the two blue lines. The signal of the servo stays on the pin RX2 (16), its power comes from the lower lines. The VL53L0X is fed from the upper lines, its SDA goes to D21 and its SCL to D22. The sensor still sits on the arm of the servo, 34 mm in front of the shaft, and looks straight ahead at 90 degrees."
+      },
+      "pins": [
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "bb",
+          "R+4"
+        ],
+        [
+          "bb",
+          "R-5"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ],
+        [
+          "pan",
+          "Signal"
+        ],
+        [
+          "pan",
+          "VCC"
+        ],
+        [
+          "pan",
+          "GND"
+        ],
+        [
+          "bb",
+          "L+7"
+        ],
+        [
+          "bb",
+          "L-8"
+        ],
+        [
+          "esp",
+          "RX2"
+        ],
+        [
+          "eye",
+          "VIN"
+        ],
+        [
+          "eye",
+          "GND"
+        ],
+        [
+          "eye",
+          "SDA"
+        ],
+        [
+          "eye",
+          "SCL"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R-2"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kırmızı ışık",
+        "en": "The red light"
+      },
+      "text": {
+        "tr": "Yeşil kablo D18'den 220 Ω dirence gelir. Direncin öbür ucu LED'in uzun bacağıyla aynı sütundadır. Kısa bacaktan siyah bir kablo üstteki mavi çizgiye gider. LED'den (3,3 − 1,9) ÷ 220 = yaklaşık 6 mA geçer, bir pin bunu rahatça verir.",
+        "en": "The green wire goes from D18 to the 220 Ω resistor. The other end of the resistor is in the same column as the long leg of the LED. From the short leg a black wire goes to the upper blue line. (3.3 − 1.9) ÷ 220 = about 6 mA flow through the LED, which a pin can easily give."
+      },
+      "pins": [
+        [
+          "esp",
+          "D18"
+        ],
+        [
+          "bb",
+          "j8"
+        ],
+        [
+          "rl",
+          "1"
+        ],
+        [
+          "rl",
+          "2"
+        ],
+        [
+          "led",
+          "A"
+        ],
+        [
+          "led",
+          "K"
+        ],
+        [
+          "bb",
+          "i13"
+        ],
+        [
+          "bb",
+          "R-12"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Sesi transistör açar",
+        "en": "A transistor switches the sound"
+      },
+      "text": {
+        "tr": "Bu buzzer 4 ile 7 V arasında çalışır ve 30 mA çeker, bir ESP32 pini bunu veremez. Bu yüzden artısı alttaki kırmızı çizgiye, yani 6 V'a gelir. Eksisi transistörün C bacağıyla aynı sütundadır. Transistörün E bacağından siyah bir kablo üstteki mavi çizgiye gider. Mor kablo D19'u 1 kΩ dirence, direnç de transistörün ortadaki B bacağına bağlar. D19 açılınca transistör buzzer'ın eksisini GND'ye bağlar ve ses çıkar. 2N2222A'nın bacak sırası üreticiye göre değişir, kendi parçanınkine bak; burada soldan sağa E, B, C.",
+        "en": "This buzzer works from 4 to 7 V and takes 30 mA, more than a pin of the ESP32 should give. So its plus goes to the lower red line, which is 6 V. Its minus is in the same column as leg C of the transistor. From leg E a black wire goes to the upper blue line. The purple wire connects D19 to the 1 kΩ resistor, and the resistor leads to B, the middle leg. When D19 is on, the transistor connects minus of the buzzer to GND and it beeps. The order of the legs of a 2N2222A depends on the maker, so check yours; here it is E, B, C from left to right."
+      },
+      "pins": [
+        [
+          "esp",
+          "D19"
+        ],
+        [
+          "bb",
+          "j14"
+        ],
+        [
+          "rb",
+          "1"
+        ],
+        [
+          "rb",
+          "2"
+        ],
+        [
+          "q",
+          "E"
+        ],
+        [
+          "q",
+          "B"
+        ],
+        [
+          "q",
+          "C"
+        ],
+        [
+          "bb",
+          "i17"
+        ],
+        [
+          "bb",
+          "R-14"
+        ],
+        [
+          "buzz",
+          "-"
+        ],
+        [
+          "buzz",
+          "+"
+        ],
+        [
+          "bb",
+          "h22"
+        ],
+        [
+          "bb",
+          "L+24"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Çevreyi ezberle",
+        "en": "Remember the surroundings"
+      },
+      "text": {
+        "tr": "Taret 20 dereceden 160 dereceye kadar 10'ar derece arayla 15 yöne bakar. memory adlı dizide her yön için bir göz vardır: memory[0] en sağdaki, memory[7] tam öndeki, memory[14] en soldaki uzaklığı tutar. Program açılışta bir kez gidip gelir ve her yönde en yakın ölçümü saklar. Hiçbir şey görünmüyorsa 100 yazar. Bu sırada önünden geçme, yoksa seni de ezberler.",
+        "en": "The turret looks in 15 directions from 20 to 160 degrees, 10 degrees apart. The array called memory has one place for each of them: memory[0] keeps the distance on the far right, memory[7] the one straight ahead and memory[14] the one on the far left. At power-on the program goes there and back once and keeps the nearest reading of each direction. Where nothing is in sight it writes 100. Do not walk past it meanwhile, or it will remember you too."
+      }
+    },
+    {
+      "title": {
+        "tr": "Karşılaştır",
+        "en": "Compare"
+      },
+      "text": {
+        "tr": "Nöbette her ölçüm, o yön için ezberlenen sayıyla karşılaştırılır. Yeni sayı ezberdekinden 8 cm'den çok küçükse orada yabancı bir şey vardır. Tek bir ölçüm yanılabilir. Bu yüzden alarm için yan yana en az iki yönün değişmesi gerekir. Sensör 25 derece geniş gördüğü için gerçek bir şey zaten birkaç yönde birden görünür. Baş bu yönlerin ortasına döner.",
+        "en": "On guard every reading is compared with the number remembered for that direction. If the new number is smaller by more than 8 cm, there is something strange. A single reading can be wrong, so the alarm needs at least two directions side by side that have changed. The sensor sees 25 degrees wide, so a real thing always shows up in several directions. The head turns to the middle of them."
+      }
+    },
+    {
+      "title": {
+        "tr": "Nöbet başlasın",
+        "en": "On guard"
+      },
+      "text": {
+        "tr": "VL53L0X (Pololu) ve ESP32Servo kütüphanelerini kur, programı yükle ve elektriği ver. Üç saniye kadar sonra seri ekranda \"Cevreyi ezberledim\" yazar. Şimdi bir levhayı tut ve tarete yaklaştır. Baş birkaç saniye içinde ona döner, LED yanıp söner, buzzer öter. Levhayı uzaklaştırınca alarm susar ve nöbet sürer. Gerçekte tareti sabit bir yere koy: yeri değişirse ezberi tutmaz, yeniden başlatman gerekir.",
+        "en": "Install the libraries VL53L0X (Pololu) and ESP32Servo, upload the program and turn the power on. After about three seconds the serial monitor says \"I know this place now\". Now take a board and move it closer to the turret. The head turns to it within a few seconds, the LED blinks and the buzzer beeps. Move the board away and the alarm stops, and the turret goes on watching. In real life put it in a fixed place: if it is moved, its memory no longer fits and you have to start it again."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <VL53L0X.h>\n#include <ESP32Servo.h>\n\nconst int LED = 18, BUZZER = 19;\nconst int SPOTS = 15;    // bakılacak yön sayısı\nconst int FROM = 20;     // ilk yönün açısı\nconst int STEP = 10;     // iki yön arası, derece\nconst int FAR = 100;     // bundan uzağı \"boş\" say, cm\nconst int NEARER = 8;    // kaç cm yakınlaşınca değişmiş sayılır\n\nVL53L0X eye;\nServo head;\nint memory[SPOTS];  // her yönde ezberlenen uzaklık, cm\n\nint spot = 0, way = 1;    // şimdi bakılan yön ve gidiş yönü\nint count = 0, sum = 0;   // yan yana kaç yön değişti ve numaralarının toplamı\n\nint lookAt(int where, int wait) {\n  head.write(FROM + where * STEP);\n  delay(wait);  // baş yerine varsın\n  return min(eye.readRangeSingleMillimeters() / 10, FAR);\n}\n\nvoid learn() {\n  // Gidip gel ve her yönde en yakın ölçümü tut.\n  for (int i = 0; i < SPOTS; i++) memory[i] = lookAt(i, 60);\n  for (int i = SPOTS - 1; i >= 0; i--) memory[i] = min(memory[i], lookAt(i, 60));\n  Serial.println(\"Cevreyi ezberledim\");\n}\n\nbool strange(int cm) {\n  return cm < memory[spot] - NEARER;\n}\n\nvoid alarm(bool on) {\n  digitalWrite(LED, on);\n  digitalWrite(BUZZER, on);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n  Wire.begin();\n  eye.setTimeout(500);\n  if (!eye.init()) Serial.println(\"Sensor bulunamadi\");\n  head.attach(16, 500, 2400);\n  lookAt(0, 500);\n  learn();\n}\n\nvoid loop() {\n  if (strange(lookAt(spot, 60))) {\n    count++;\n    sum += spot;\n  } else {\n    if (count >= 2) {\n      spot = sum / count;  // değişen yönlerin ortası\n      int cm = lookAt(spot, 200);\n      if (strange(cm)) Serial.printf(\"Alarm! Yon %d derece, uzaklik %d cm\\n\", FROM + spot * STEP, cm);\n      while (strange(lookAt(spot, 150))) {  // yabancı orada durdukça öt\n        alarm(true);\n        delay(150);\n        alarm(false);\n      }\n    }\n    count = sum = 0;\n  }\n  if (spot + way < 0 || spot + way >= SPOTS) way = -way;\n  spot += way;\n}\n",
+    "en": "#include <Wire.h>\n#include <VL53L0X.h>\n#include <ESP32Servo.h>\n\nconst int LED = 18, BUZZER = 19;\nconst int SPOTS = 15;    // number of directions to look at\nconst int FROM = 20;     // angle of the first direction\nconst int STEP = 10;     // degrees from one direction to the next\nconst int FAR = 100;     // farther than this counts as \"empty\", cm\nconst int NEARER = 8;    // how many cm nearer count as a change\n\nVL53L0X eye;\nServo head;\nint memory[SPOTS];  // the distance remembered for each direction, cm\n\nint spot = 0, way = 1;    // the direction it looks at now, and which way it goes\nint count = 0, sum = 0;   // how many in a row have changed, and the sum of their numbers\n\nint lookAt(int where, int wait) {\n  head.write(FROM + where * STEP);\n  delay(wait);  // let the head get there\n  return min(eye.readRangeSingleMillimeters() / 10, FAR);\n}\n\nvoid learn() {\n  // Go there and back and keep the nearest reading of each direction.\n  for (int i = 0; i < SPOTS; i++) memory[i] = lookAt(i, 60);\n  for (int i = SPOTS - 1; i >= 0; i--) memory[i] = min(memory[i], lookAt(i, 60));\n  Serial.println(\"I know this place now\");\n}\n\nbool strange(int cm) {\n  return cm < memory[spot] - NEARER;\n}\n\nvoid alarm(bool on) {\n  digitalWrite(LED, on);\n  digitalWrite(BUZZER, on);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n  Wire.begin();\n  eye.setTimeout(500);\n  if (!eye.init()) Serial.println(\"Sensor not found\");\n  head.attach(16, 500, 2400);\n  lookAt(0, 500);\n  learn();\n}\n\nvoid loop() {\n  if (strange(lookAt(spot, 60))) {\n    count++;\n    sum += spot;\n  } else {\n    if (count >= 2) {\n      spot = sum / count;  // the middle of the directions that changed\n      int cm = lookAt(spot, 200);\n      if (strange(cm)) Serial.printf(\"Alarm! At %d degrees, %d cm away\\n\", FROM + spot * STEP, cm);\n      while (strange(lookAt(spot, 150))) {  // beep as long as the stranger is there\n        alarm(true);\n        delay(150);\n        alarm(false);\n      }\n    }\n    count = sum = 0;\n  }\n  if (spot + way < 0 || spot + way >= SPOTS) way = -way;\n  spot += way;\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Bir levhayı alıp götürürsen alarm çalmaz. Çalması için neyi değiştirirsin?",
+        "en": "If you take a board away, there is no alarm. What would you change to get one?"
+      },
+      "answer": {
+        "tr": "strange içindeki karşılaştırmayı: abs(cm - memory[spot]) > NEARER. abs eksi işaretini atar, böylece yakınlaşan da uzaklaşan da alarm verir. Böyle bir taret müzedeki bir eşyayı bekleyebilir.",
+        "en": "The comparison in strange: abs(cm - memory[spot]) > NEARER. abs drops the minus sign, so both nearer and farther give an alarm. A turret like this could guard a thing in a museum."
+      }
+    },
+    {
+      "ask": {
+        "tr": "NEARER sayısını 8 yerine 1 yaparsan ne olur?",
+        "en": "What happens when NEARER is 1 and not 8?"
+      },
+      "answer": {
+        "tr": "Ezberdeki bir şeyin 2 cm önüne konan bir kutuyu bile fark eder. Ama gerçek sensörün ölçümü her seferinde biraz oynar, 50 cm'de 1 ya da 2 cm. O zaman taret hiçbir şey yokken de öter.",
+        "en": "It notices even a box that stands 2 cm in front of something it knows. But the readings of a real sensor always vary a little, by 1 or 2 cm at 50 cm. Then the turret beeps when there is nothing at all."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Bir yabancı en çok ne kadar süre görülmeden durabilir?",
+        "en": "How long can a stranger stay unseen at most?"
+      },
+      "answer": {
+        "tr": "Baş bir yöne yaklaşık 0,093 saniye bakar: 60 ms bekler, 33 ms ölçer. Yabancı en uçta, baş oradan ayrılır ayrılmaz belirirse baş 14 adım gider, 14 adım döner: 28 × 0,093 = yaklaşık 2,6 saniye.",
+        "en": "The head spends about 0.093 seconds on each direction: 60 ms of waiting and 33 ms of measuring. If the stranger appears at the very end just after the head has left, it goes 14 steps away and 14 steps back: 28 × 0.093 = about 2.6 seconds."
+      }
+    }
+  ]
+}

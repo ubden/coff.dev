@@ -1,0 +1,986 @@
+{
+  "id": "robot-pid",
+  "order": 88,
+  "minutes": 90,
+  "title": {
+    "tr": "Pico ile PID çizgi izleyici",
+    "en": "PID line follower with Pico"
+  },
+  "summary": {
+    "tr": "Beş göz çizginin tam nerede olduğunu söyler, Pico da o kadar döner. Robot ilk çizgi izleyenden daha hızlı gider ve çizginin daha yakınında kalır.",
+    "en": "Five eyes tell exactly where the line is, and the Pico turns just as much as needed. The robot is faster than your first line follower and stays closer to the line."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          6
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pico",
+        "item": "raspberry-pi/pico",
+        "at": [
+          22.15,
+          7
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "pololu/tb6612fng-carrier",
+        "at": [
+          63.78,
+          22.99
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          2,
+          -90
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          56,
+          -90
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -104,
+          -36
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          -10,
+          78
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye2",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          8,
+          78
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          26,
+          78
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye4",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          44,
+          78
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye5",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          62,
+          78
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "bb",
+          "j5"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "bb",
+          "R+17"
+        ],
+        "to": [
+          "bb",
+          "L+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "a3"
+        ],
+        "to": [
+          "bb",
+          "L-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "j22"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "j23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "bb",
+          "j24"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "bb",
+          "j25"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "bb",
+          "j26"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "bb",
+          "j27"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "bb",
+          "j28"
+        ],
+        "to": [
+          "bb",
+          "R+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "bb",
+          "a22"
+        ],
+        "to": [
+          "bb",
+          "L-18"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "bb",
+          "a26"
+        ],
+        "to": [
+          "bb",
+          "L+21"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "bb",
+          "a20"
+        ],
+        "to": [
+          "bb",
+          "a23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "bb",
+          "a19"
+        ],
+        "to": [
+          "bb",
+          "a24"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "a17"
+        ],
+        "to": [
+          "bb",
+          "a25"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "bb",
+          "a16"
+        ],
+        "to": [
+          "bb",
+          "a27"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "bb",
+          "a15"
+        ],
+        "to": [
+          "bb",
+          "a28"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "a14"
+        ],
+        "to": [
+          "bb",
+          "a29"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "bb",
+          "a6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye2",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye2",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "eye2",
+          "DO"
+        ],
+        "to": [
+          "bb",
+          "a7"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+9"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "bb",
+          "a9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "eye4",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+14"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "eye4",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "eye4",
+          "DO"
+        ],
+        "to": [
+          "bb",
+          "a10"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "eye5",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "eye5",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "eye5",
+          "DO"
+        ],
+        "to": [
+          "bb",
+          "a11"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "line"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Yeni kart, yeni sürücü",
+        "en": "A new board, a new driver"
+      },
+      "text": {
+        "tr": "Şasi, iki motor ve dört AA pil \"Çizgi izleyen robot\" dersinden kalır. Uno'yu, L298N'yi ve 9 V pili çıkar. Pico'yu breadboard'un sol ucuna tak: USB girişi sola bakar, GP0 1. sütundadır. \"Dengede duran robot\" dersindeki TB6612FNG sürücüyü 22 ile 29. sütunlar arasına tak: PWMA ve PWMB pinleri aşağıda d satırında, motor pinleri yukarıda g satırında olsun. Bu sürücü pilin geriliminden L298N'den daha az harcar, motorlar da daha hızlı döner.",
+        "en": "The chassis, the two motors and the four AA cells stay from the lesson \"A robot that follows a line\". Take out the Uno, the L298N and the 9 V battery. Put the Pico at the left end of the breadboard, with its USB socket to the left and GP0 in column 1. Put the TB6612FNG driver from the lesson \"A robot that keeps its balance\" into columns 22 to 29: PWMA and PWMB below in row d, the pins for the motors above in row g. This driver uses up less of the battery voltage than the L298N, so the motors turn faster."
+      },
+      "pins": [
+        [
+          "pico",
+          "GP0"
+        ],
+        [
+          "driver",
+          "PWMA"
+        ],
+        [
+          "driver",
+          "PWMB"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "3,3 V ve GND",
+        "en": "3.3 V and GND"
+      },
+      "text": {
+        "tr": "Pico'nun 3V3 pini 5. sütundadır. j5'ten üst artı raya, üst artı raydan alt artı raya birer kırmızı kablo çek. Pico'nun GND pini 3. sütundadır, a3'ü alt eksi raya bağla. Sürücünün VCC pini 3,3 V ister: j28'i üst artı raya bağla. STBY pini 1 iken sürücü uyanık kalır: a26'yı alt artı raya bağla. Sürücünün GND pini için a22'den alt eksi raya bir kablo çek.",
+        "en": "The 3V3 pin of the Pico is in column 5. Run a red wire from j5 to the upper plus rail and another from the upper plus rail to the lower one. A GND pin of the Pico is in column 3; join a3 to the lower minus rail. VCC of the driver wants 3.3 V: join j28 to the upper plus rail. The driver stays awake while STBY is 1: join a26 to the lower plus rail. For GND of the driver, run a wire from a22 to the lower minus rail."
+      },
+      "pins": [
+        [
+          "pico",
+          "3V3"
+        ],
+        [
+          "pico",
+          "GND1"
+        ],
+        [
+          "driver",
+          "VCC"
+        ],
+        [
+          "driver",
+          "STBY"
+        ],
+        [
+          "driver",
+          "GND3"
+        ],
+        [
+          "bb",
+          "j5"
+        ],
+        [
+          "bb",
+          "R+4"
+        ],
+        [
+          "bb",
+          "R+17"
+        ],
+        [
+          "bb",
+          "L+17"
+        ],
+        [
+          "bb",
+          "a3"
+        ],
+        [
+          "bb",
+          "L-2"
+        ],
+        [
+          "bb",
+          "j28"
+        ],
+        [
+          "bb",
+          "R+23"
+        ],
+        [
+          "bb",
+          "a26"
+        ],
+        [
+          "bb",
+          "L+21"
+        ],
+        [
+          "bb",
+          "a22"
+        ],
+        [
+          "bb",
+          "L-18"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Pil ve motorlar",
+        "en": "The battery and the motors"
+      },
+      "text": {
+        "tr": "Pilin siyah kablosu j22'ye, kırmızı kablosu j23'e gider; orası sürücünün VMOT pinidir. Sürücünün GND pinleri kartın içinde birleşiktir, böylece pilin eksisi Pico ile ortak olur. Bu 6 V'u artı raylara bağlama, Pico ve gözler 3,3 V ile çalışır. Sol motorun kablolarını j24 ve j25'e, yani BO1 ve BO2'ye tak. Sağ motorun kabloları j27 ve j26'ya, yani AO1 ve AO2'ye gider.",
+        "en": "The black wire of the battery goes to j22 and the red one to j23, which is the VMOT pin of the driver. The GND pins of the driver are joined on its board, so the battery and the Pico share their minus. Do not join these 6 V to the plus rails, the Pico and the eyes work with 3.3 V. Plug the wires of the left motor into j24 and j25, that is BO1 and BO2. Those of the right motor go to j27 and j26, that is AO1 and AO2."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "GND2"
+        ],
+        [
+          "driver",
+          "VMOT"
+        ],
+        [
+          "driver",
+          "BO1"
+        ],
+        [
+          "driver",
+          "BO2"
+        ],
+        [
+          "driver",
+          "AO1"
+        ],
+        [
+          "driver",
+          "AO2"
+        ],
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "bb",
+          "j22"
+        ],
+        [
+          "bb",
+          "j23"
+        ],
+        [
+          "bb",
+          "j24"
+        ],
+        [
+          "bb",
+          "j25"
+        ],
+        [
+          "bb",
+          "j26"
+        ],
+        [
+          "bb",
+          "j27"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Altı komut kablosu",
+        "en": "Six wires for the orders"
+      },
+      "text": {
+        "tr": "Sol motor için a20'yi (GP15) a23'e (PWMB), a17'yi (GP13) a25'e (BIN1), a19'u (GP14) a24'e (BIN2) bağla. Sağ motor için a14'ü (GP10) a29'a (PWMA), a16'yı (GP12) a27'ye (AIN1), a15'i (GP11) a28'e (AIN2) bağla. PWM pinleri hızı, öbür ikisi yönü seçer. 18. sütun Pico'nun GND pinidir, onu boş bırak.",
+        "en": "For the left motor join a20 (GP15) to a23 (PWMB), a17 (GP13) to a25 (BIN1) and a19 (GP14) to a24 (BIN2). For the right motor join a14 (GP10) to a29 (PWMA), a16 (GP12) to a27 (AIN1) and a15 (GP11) to a28 (AIN2). The PWM pins choose the speed, the other two the direction. Column 18 is a GND pin of the Pico, leave it empty."
+      },
+      "pins": [
+        [
+          "pico",
+          "GP10"
+        ],
+        [
+          "pico",
+          "GP11"
+        ],
+        [
+          "pico",
+          "GP12"
+        ],
+        [
+          "pico",
+          "GP13"
+        ],
+        [
+          "pico",
+          "GP14"
+        ],
+        [
+          "pico",
+          "GP15"
+        ],
+        [
+          "driver",
+          "PWMA"
+        ],
+        [
+          "driver",
+          "AIN1"
+        ],
+        [
+          "driver",
+          "AIN2"
+        ],
+        [
+          "driver",
+          "PWMB"
+        ],
+        [
+          "driver",
+          "BIN1"
+        ],
+        [
+          "driver",
+          "BIN2"
+        ],
+        [
+          "bb",
+          "a14"
+        ],
+        [
+          "bb",
+          "a15"
+        ],
+        [
+          "bb",
+          "a16"
+        ],
+        [
+          "bb",
+          "a17"
+        ],
+        [
+          "bb",
+          "a19"
+        ],
+        [
+          "bb",
+          "a20"
+        ],
+        [
+          "bb",
+          "a23"
+        ],
+        [
+          "bb",
+          "a24"
+        ],
+        [
+          "bb",
+          "a25"
+        ],
+        [
+          "bb",
+          "a27"
+        ],
+        [
+          "bb",
+          "a28"
+        ],
+        [
+          "bb",
+          "a29"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Beş göz",
+        "en": "Five eyes"
+      },
+      "text": {
+        "tr": "Beş TCRT5000 modülünün VCC pinini alt artı raya, GND pinini alt eksi raya bağla. D0 pinleri soldan sağa a6, a7, a9, a10 ve a11'e gider; bunlar GP4, GP5, GP6, GP7 ve GP8'dir. 8. sütun GND'dir, onu atla. Modülleri tekerleklerin 10,5 cm önüne yan yana vidala, yerden 3 ile 8 mm yukarıda dursunlar. Ortaları 14 mm aralıklı olur.",
+        "en": "Join VCC of the five TCRT5000 modules to the lower plus rail and GND to the lower minus rail. The D0 pins go from left to right to a6, a7, a9, a10 and a11; these are GP4, GP5, GP6, GP7 and GP8. Column 8 is GND, skip it. Screw the modules side by side 10.5 cm ahead of the wheels, 3 to 8 mm above the floor. Their middles are then 14 mm apart."
+      },
+      "pins": [
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ],
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye2",
+          "VCC"
+        ],
+        [
+          "eye2",
+          "GND"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "eye3",
+          "VCC"
+        ],
+        [
+          "eye3",
+          "GND"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "eye4",
+          "VCC"
+        ],
+        [
+          "eye4",
+          "GND"
+        ],
+        [
+          "eye4",
+          "DO"
+        ],
+        [
+          "eye5",
+          "VCC"
+        ],
+        [
+          "eye5",
+          "GND"
+        ],
+        [
+          "eye5",
+          "DO"
+        ],
+        [
+          "pico",
+          "GP4"
+        ],
+        [
+          "pico",
+          "GP5"
+        ],
+        [
+          "pico",
+          "GP6"
+        ],
+        [
+          "pico",
+          "GP7"
+        ],
+        [
+          "pico",
+          "GP8"
+        ],
+        [
+          "bb",
+          "a6"
+        ],
+        [
+          "bb",
+          "a7"
+        ],
+        [
+          "bb",
+          "a9"
+        ],
+        [
+          "bb",
+          "a10"
+        ],
+        [
+          "bb",
+          "a11"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Hata, P ve D",
+        "en": "The error, P and D"
+      },
+      "text": {
+        "tr": "Gözlere soldan sağa -2, -1, 0, 1, 2 numaralarını ver. Siyah gören gözlerin ortalaması hatadır: yalnız orta göz görüyorsa 0, sağdaki ikisi görüyorsa 1,5. P terimi hata kadar döndürür: az kaydıysan az, çok kaydıysan çok. D terimi hatanın ne kadar hızlı değiştiğine bakar. Hata büyürken dönüşü artırır, küçülürken azaltır; robot çizgiyi aşmadan yavaşça ortalanır. PID'nin I harfi eski hataları toplar. Burada gerekmez: virajda kalan küçük hata viraj bitince silinir, toplanmış hata ise robotu viraj çıkışında çizginin öbür yanına iterdi.",
+        "en": "Give the eyes the numbers -2, -1, 0, 1, 2 from left to right. The mean of the eyes that see black is the error: 0 when only the middle eye sees it, 1.5 when the two on the right do. The P term turns as much as the error: a little when you are a little off, a lot when you are far off. The D term looks at how fast the error changes. It adds to the turn while the error grows and takes away from it while the error shrinks, so the robot comes back to the middle without shooting past the line. The I in PID adds up old errors. It is not needed here: the small error left in a curve is gone when the curve ends, but an added-up error would push the robot to the other side of the line there."
+      }
+    },
+    {
+      "title": {
+        "tr": "Turu koştur",
+        "en": "Run the lap"
+      },
+      "text": {
+        "tr": "Programı main.py adıyla Pico'ya kaydet, elektriği ver ve \"Robotu izle\" düğmesine bas. Buradaki pistte bir tur yaklaşık 10,5 saniye sürer; üç gözlü robot aynı turu 14,7 saniyede bitirir. Göz sırasının ortası çizgiden en çok 26 mm uzaklaşır; üç gözlü robotta bu 58 mm'dir. Gerçek robotun üstüne küçük bir power bank koy ve Pico'yu USB kablosuyla ona tak. Önce SPEED'i 50, D'yi 0 yap ve P'yi robot çizgide kalana kadar büyüt. Sallanıyorsa D'yi artır, en son hızı yükselt.",
+        "en": "Save the program on the Pico as main.py, turn the power on and press \"Follow\". On this track one lap takes about 10.5 seconds; the robot with three eyes needs 14.7 seconds for it. The middle of the row of eyes gets 26 mm away from the line at most, with three eyes it was 58 mm. Put a small power bank on the real robot and plug the Pico into it with a USB cable. First set SPEED to 50 and D to 0, and make P larger until the robot stays on the line. If it swings, raise D; raise the speed last."
+      }
+    }
+  ],
+  "language": "python",
+  "code": {
+    "tr": "from machine import Pin, PWM\nfrom time import sleep_ms\n\nSPEED = 90  # düz giderken, yüzde\nP = 50      # hata kadar dön\nD = 100     # hata değişirken düzelt\n\neyes = [Pin(n, Pin.IN) for n in range(4, 9)]  # GP4 - GP8, soldan sağa\n\n\ndef motor(speed_pin, ahead_pin, back_pin):\n    power = PWM(Pin(speed_pin))\n    power.freq(1000)\n    return power, Pin(ahead_pin, Pin.OUT), Pin(back_pin, Pin.OUT)\n\n\nleft = motor(15, 13, 14)\nright = motor(10, 12, 11)\n\n\ndef run(wheel, speed):  # -100 tam geri, 100 tam ileri\n    power, ahead, back = wheel\n    speed = max(-100, min(100, speed))\n    ahead.value(speed > 0)\n    back.value(speed < 0)\n    power.duty_u16(int(abs(speed) * 655))\n\n\ndef find_line(before):  # -2 sol uç, 0 orta, 2 sağ uç\n    black = [i - 2 for i in range(5) if eyes[i].value()]\n    if black:\n        return sum(black) / len(black)\n    return before       # çizgi kayboldu: en son gördüğün yana dön\n\n\nlast = 0\nwhile True:\n    error = find_line(last)\n    turn = P * error + D * (error - last)\n    run(left, SPEED + turn)\n    run(right, SPEED - turn)\n    last = error\n    sleep_ms(10)\n",
+    "en": "from machine import Pin, PWM\nfrom time import sleep_ms\n\nSPEED = 90  # going straight, percent\nP = 50      # turn as much as the error\nD = 100     # correct while the error changes\n\neyes = [Pin(n, Pin.IN) for n in range(4, 9)]  # GP4 to GP8, from left to right\n\n\ndef motor(speed_pin, ahead_pin, back_pin):\n    power = PWM(Pin(speed_pin))\n    power.freq(1000)\n    return power, Pin(ahead_pin, Pin.OUT), Pin(back_pin, Pin.OUT)\n\n\nleft = motor(15, 13, 14)\nright = motor(10, 12, 11)\n\n\ndef run(wheel, speed):  # -100 is full back, 100 full ahead\n    power, ahead, back = wheel\n    speed = max(-100, min(100, speed))\n    ahead.value(speed > 0)\n    back.value(speed < 0)\n    power.duty_u16(int(abs(speed) * 655))\n\n\ndef find_line(before):  # -2 far left, 0 middle, 2 far right\n    black = [i - 2 for i in range(5) if eyes[i].value()]\n    if black:\n        return sum(black) / len(black)\n    return before       # line lost: turn to where you last saw it\n\n\nlast = 0\nwhile True:\n    error = find_line(last)\n    turn = P * error + D * (error - last)\n    run(left, SPEED + turn)\n    run(right, SPEED - turn)\n    last = error\n    sleep_ms(10)\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "4. ve 5. göz siyah görüyor, hata değişmiyor. Tekerlekler hangi hızı alır?",
+        "en": "Eyes 4 and 5 see black and the error does not change. Which speeds do the wheels get?"
+      },
+      "answer": {
+        "tr": "Hata (1 + 2) / 2 = 1,5, dönüş 50 × 1,5 = 75 olur. Sol tekerlek 90 + 75 = 165 ister ama en çok 100 alır, sağ tekerlek 90 - 75 = 15 alır. Robot sağa, çizgiye doğru döner.",
+        "en": "The error is (1 + 2) / 2 = 1.5 and the turn 50 × 1.5 = 75. The left wheel asks for 90 + 75 = 165 but gets 100 at most, the right one gets 90 - 75 = 15. The robot turns right, towards the line."
+      }
+    },
+    {
+      "ask": {
+        "tr": "P'yi 20 yaparsan ne olur?",
+        "en": "What happens if you set P to 20?"
+      },
+      "answer": {
+        "tr": "En büyük hatada dönüş yalnız 20 × 2 = 40 olur: tekerlekler 100 ve 50 ile döner. Bu, sıkı virajlara yetmez. Burada robot virajda çizgiden çıkar ve uzaklaşır.",
+        "en": "Even with the largest error the turn is only 20 × 2 = 40: the wheels get 100 and 50. That is not enough for tight curves. Here the robot leaves the line in a curve and drifts away."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Beş göz de beyaz görürse robot ne yapar?",
+        "en": "What does the robot do when all five eyes see white?"
+      },
+      "answer": {
+        "tr": "find_line son hatayı geri verir. Çizgi en son sağ uçta görüldüyse hata 2 kalır ve robot sağa dönmeyi sürdürür, çizgiyi yeniden bulana kadar.",
+        "en": "find_line gives back the last error. If the line was last seen at the far right, the error stays 2 and the robot keeps turning right until it finds the line again."
+      }
+    }
+  ]
+}

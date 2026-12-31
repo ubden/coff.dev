@@ -28,8 +28,8 @@ describe('the lessons on an ESP32', () => {
     it(`${id} keeps its circuit and its program`, () => {
       const plan = planSwap(project, items, uid, ESP32, 'en', RESISTOR);
       expect([plan.problem, plan.silent, plan.left]).toEqual([undefined, undefined, []]);
-      // Only the 9 V battery of the robots does not suit the board.
-      expect(plan.lost.filter((l) => l.volts !== 9)).toEqual([]);
+      // Only the batteries that feed the board do not suit this one: 9 V of the robots and the lithium cell of the drones.
+      expect(plan.lost.filter((l) => l.volts !== 9 && l.volts !== 3.7)).toEqual([]);
       expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.text.en)).toEqual([]);
     });
 

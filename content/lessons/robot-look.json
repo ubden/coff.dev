@@ -1,0 +1,765 @@
+{
+  "id": "robot-look",
+  "order": 60,
+  "minutes": 50,
+  "title": {
+    "tr": "Başını çevirip bakan robot",
+    "en": "A robot that turns its head"
+  },
+  "summary": {
+    "tr": "Robot bir engele gelince durur, başını sola ve sağa çevirip bakar ve daha boş olan yana gider.",
+    "en": "When the robot comes to something in its way it stops, turns its head to look left and right, and goes to the side with more space."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.18,
+          78.6
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "neck",
+        "item": "towerpro/sg90",
+        "at": [
+          96,
+          -28
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "ear1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "j6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "ear1",
+          "Trig"
+        ],
+        "to": [
+          "bb",
+          "j7"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "ear1",
+          "Echo"
+        ],
+        "to": [
+          "bb",
+          "j8"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "ear1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "j9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "driver",
+          "12V"
+        ],
+        "to": [
+          "neck",
+          "VCC"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "neck",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "neck",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D4"
+        ],
+        "color": "orange"
+      }
+    ],
+    "drive": {
+      "place": "boxes"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Önceki robotla başla",
+        "en": "Start from the last robot"
+      },
+      "text": {
+        "tr": "Beni izle robotuyla başla ve önce pilleri çıkar. Araba aynı kalır: sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. IN1, IN2, IN3, IN4 ve ENB sırayla D9'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir. Yalnız ENA'nın kablosu yer değiştirecek.",
+        "en": "Start from the robot that follows you and take the batteries out first. The car stays the same: the left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. IN1, IN2, IN3, IN4 and ENB go to D9 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board. Only the wire of ENA will move."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Mor kabloyu D3'e taşı",
+        "en": "Move the purple wire to D3"
+      },
+      "text": {
+        "tr": "ENA'nın mor kablosunu D10'dan çıkarıp D3'e tak. Servo kütüphanesi vuruşlarını kartın bir sayacıyla üretir. D9 ve D10'un PWM'i de aynı sayacı kullanır, servo çalışırken bu iki pinde hız ayarı yapılamaz. D9 yerinde kalabilir, çünkü IN1 yalnız 0 ya da 1 ister. D3'ün sayacı başkadır, sol motorun hızı oradan ayarlanır.",
+        "en": "Take the purple wire of ENA out of D10 and put it into D3. The servo library makes its pulses with a timer of the board. The PWM of D9 and D10 uses the same timer, so these two pins cannot set a speed while a servo is working. D9 can stay where it is, because IN1 only needs 0 or 1. D3 has a different timer, and the speed of the left motor is set from there."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "uno",
+          "D3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Servoyu bağla",
+        "en": "Connect the servo"
+      },
+      "text": {
+        "tr": "Servonun üç kablosuna erkek uçlu üç kablo ekle. Kırmızı kablo sürücünün 12V vidasına, kahverengi ya da siyah kablo sürücünün GND vidasına gider. Bu vidalarda zaten pilin kabloları var, iki kabloyu aynı vidaya birlikte sıkıştır. Turuncu sinyal kablosunu D4'e tak. Servoyu kartın 5V pininden besleme: zorlanınca 500 mA'den çok çekebilir ve kart yeniden başlar. Dört AA pil 6 V verir, bu servo için en üst sınırdır.",
+        "en": "Add three wires with pins at their ends to the three wires of the servo. The red one goes to the 12V screw of the driver, the brown or black one to its GND screw. The wires of the battery are already in these screws; clamp both wires together. Put the orange signal wire into D4. Do not feed the servo from the 5V pin of the board: under load it can draw more than 500 mA, and the board restarts. The four AA cells give 6 V, which is the most this servo stands."
+      },
+      "pins": [
+        [
+          "neck",
+          "VCC"
+        ],
+        [
+          "neck",
+          "GND"
+        ],
+        [
+          "neck",
+          "Signal"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "D4"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Boynu ve başı tak",
+        "en": "Mount the neck and the head"
+      },
+      "text": {
+        "tr": "HC-SR04'ü breadboard'dan çıkar. Yerine, bir ucu dişi dört kablo tak: VCC j6'ya (kırmızı), Trig j7'ye (sarı), Echo j8'e (turuncu), GND j9'a (siyah). Bu sütunlardan çıkan öbür kablolar durur: D12, D11 ve iki ray. Servoyu önün ortasına, mili yukarı bakacak biçimde sabitle. Programı yükle, servo 90 dereceye gelsin. Sonra kolu tam öne bakacak biçimde tak ve sensörü kola yapıştır. Sensör tekerleklerin 13,1 cm önünde durur. Kabloları bol bırak, baş dönerken gerilmesin.",
+        "en": "Take the HC-SR04 out of the breadboard. Put four wires with a socket at one end in its place: VCC to j6 (red), Trig to j7 (yellow), Echo to j8 (orange), GND to j9 (black). The other wires from these columns stay: D12, D11 and the two rails. Fix the servo in the middle of the front with its shaft pointing up. Load the program so that the servo goes to 90 degrees. Then push the arm on so that it points straight ahead, and stick the sensor to it. The sensor is 13.1 cm ahead of the wheels. Leave the wires loose so that they do not pull when the head turns."
+      },
+      "pins": [
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "bb",
+          "j6"
+        ],
+        [
+          "bb",
+          "j7"
+        ],
+        [
+          "bb",
+          "j8"
+        ],
+        [
+          "bb",
+          "j9"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "bb",
+          "L+4"
+        ],
+        [
+          "bb",
+          "L-7"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bir sensör, üç yön",
+        "en": "One sensor, three directions"
+      },
+      "text": {
+        "tr": "look(150) başı 60 derece sola, look(30) 60 derece sağa çevirir, 90 tam karşısıdır. Baş bir anda dönmez: servo 60 derece için 0,12 saniye ister, sağdan sola geçmek 0,24 saniye sürer. Bu yüzden look başı çevirince 400 milisaniye bekler, ancak sonra ölçer. Robot yalnız dururken bakar. Giderken baksaydı sayılar geride kalan bir yerin sayıları olurdu.",
+        "en": "look(150) turns the head 60 degrees to the left, look(30) 60 degrees to the right, and 90 is straight ahead. The head does not turn at once: the servo needs 0.12 seconds for 60 degrees, and going from one side to the other takes 0.24 seconds. That is why look waits 400 milliseconds after turning the head and only then measures. The robot only looks while it stands still. If it looked while driving, the numbers would belong to a place it has already left."
+      },
+      "pins": [
+        [
+          "neck",
+          "Signal"
+        ],
+        [
+          "uno",
+          "D4"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Boş yana dön",
+        "en": "Turn to the free side"
+      },
+      "text": {
+        "tr": "Solda 77 cm, sağda 31 cm boşluk varsa robot sola döner. Ne kadar döneceğine süre değil sensör karar verir: baş yeniden karşıya bakar ve robot, gördüğü boşluk burnunun önüne gelene kadar döner. 50 cm'den çoğunu beklemez. Robot 5 saniye hiç durmadan gittiyse de durup bakar. Sensör yalnız önünü görür; robot yandan bir köşeye takılmış ve boşuna itiyor olabilir.",
+        "en": "With 77 cm of space on the left and 31 cm on the right the robot turns left. How far it turns is up to the sensor, not to a time: the head looks ahead again, and the robot turns until the space it saw is in front of its nose. It does not wait for more than 50 cm. The robot also stops to look after driving for 5 seconds without a break. The sensor only sees what is ahead; the robot may be stuck at a corner with its side and pushing for nothing."
+      }
+    },
+    {
+      "title": {
+        "tr": "Odada dolaştır",
+        "en": "Let it roam"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Robot ilk engelin 20 cm önünde durur, biraz geri çekilir, sola ve sağa bakar. Seri ekranda iki yandaki boşluğu santimetre olarak yazar. Bazen bir kutunun köşesine yandan sürtünür, tek sensörle bu olur. Gerçek robotta baş titriyorsa ya da kart yeniden başlıyorsa pillerin zayıflamıştır.",
+        "en": "Turn the power on and press \"Follow\". The robot stops 20 cm in front of the first thing in its way, backs off a little and looks left and right. The serial monitor shows the space on both sides in centimetres. Sometimes it scrapes along the corner of a box; with a single sensor this happens. If the head of a real robot trembles or the board restarts, the batteries are weak."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Servo.h>\n\nconst int TRIG = 12, ECHO = 11;\nconst int SPEED = 150;\nconst int NEAR = 20;     // engele bu kadar kalınca dur, cm\nconst unsigned long LONG = 5000;  // bu kadar gidince de durup bakar, ms\nconst int AHEAD = 90;    // servo açıları: tam karşı\nconst int LEFT = 150;    // sola\nconst int RIGHT = 30;    // sağa\n\nServo neck;\nunsigned long since = 0;  // en son ne zaman baktı\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(3, abs(left));  // D10 değil: Servo.h onun PWM'ini kapatır\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint distance() {  // boşluk, santimetre\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);                  // önceki sesin yankısı sönsün\n  if (time == 0) return 400;  // yankı yok, yol boş\n  return time / 58;\n}\n\nint look(int angle) {  // başını çevirir, bekler, ölçer\n  neck.write(angle);\n  delay(400);\n  return distance();\n}\n\nvoid setup() {\n  pinMode(3, OUTPUT);\n  for (int pin = 5; pin <= 9; pin++) pinMode(pin, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  neck.attach(4);\n  look(AHEAD);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (distance() > NEAR && millis() - since < LONG) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  drive(-SPEED, -SPEED);  // dönecek yer aç\n  delay(300);\n  drive(0, 0);\n  int left = look(LEFT);\n  int right = look(RIGHT);\n  look(AHEAD);\n  Serial.print(\"sol \");\n  Serial.print(left);\n  Serial.print(\" sağ \");\n  Serial.println(right);\n\n  // Başın gördüğü boşluk burnunun önüne gelene kadar döner.\n  int wish = constrain(max(left, right) - 10, 30, 50);\n  if (left > right) drive(-SPEED, SPEED);\n  else drive(SPEED, -SPEED);\n  delay(100);\n  while (distance() < wish) {}\n  since = millis();\n}\n",
+    "en": "#include <Servo.h>\n\nconst int TRIG = 12, ECHO = 11;\nconst int SPEED = 150;\nconst int NEAR = 20;     // stop this near to something, cm\nconst unsigned long LONG = 5000;  // after driving this long it looks around too, ms\nconst int AHEAD = 90;    // angles of the servo: straight ahead\nconst int LEFT = 150;    // to the left\nconst int RIGHT = 30;    // to the right\n\nServo neck;\nunsigned long since = 0;  // when it last looked around\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(3, abs(left));  // not D10: Servo.h turns its PWM off\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint distance() {  // free space in centimetres\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  delay(10);                  // let the last echo fade\n  if (time == 0) return 400;  // no echo, nothing there\n  return time / 58;\n}\n\nint look(int angle) {  // turns the head, waits, measures\n  neck.write(angle);\n  delay(400);\n  return distance();\n}\n\nvoid setup() {\n  pinMode(3, OUTPUT);\n  for (int pin = 5; pin <= 9; pin++) pinMode(pin, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  neck.attach(4);\n  look(AHEAD);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (distance() > NEAR && millis() - since < LONG) {\n    drive(SPEED, SPEED);\n    return;\n  }\n\n  drive(-SPEED, -SPEED);  // make room for turning\n  delay(300);\n  drive(0, 0);\n  int left = look(LEFT);\n  int right = look(RIGHT);\n  look(AHEAD);\n  Serial.print(\"left \");\n  Serial.print(left);\n  Serial.print(\" right \");\n  Serial.println(right);\n\n  // Turns until the gap that the head saw is in front of its nose.\n  int wish = constrain(max(left, right) - 10, 30, 50);\n  if (left > right) drive(-SPEED, SPEED);\n  else drive(SPEED, -SPEED);\n  delay(100);\n  while (distance() < wish) {}\n  since = millis();\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Mor kablo D10'da kalsaydı ne olurdu?",
+        "en": "What would happen if the purple wire had stayed in D10?"
+      },
+      "answer": {
+        "tr": "Servo kütüphanesi çalışırken analogWrite D10'da ara değer üretemez, pini yalnız açar ya da kapatır. 150 yarıdan büyük olduğu için pin hep açık kalır: sol motor tam hızla, sağ motor 150 ile döner. Burada robot düz gitmek yerine ilk saniyede 34 derece sağa saptı.",
+        "en": "While the servo library is working, analogWrite cannot make values in between on D10, it only turns the pin on or off. 150 is more than half, so the pin stays on: the left motor runs at full speed, the right one at 150. Here the robot did not go straight but veered 34 degrees to the right in the first second."
+      }
+    },
+    {
+      "ask": {
+        "tr": "look içindeki delay(400) yerine delay(50) yazarsan ne olur?",
+        "en": "What happens if you write delay(50) in place of delay(400) in look?"
+      },
+      "answer": {
+        "tr": "Servo 0,12 saniyede 60 derece döner, 0,05 saniyede ancak 60 x 0,05 / 0,12 = 25 derece. Baş yana varmadan ölçüm biter. Burada robot ilk engelde iki yan için de 23 cm yazdı: ikisinde de hâlâ önündeki kutuya bakıyordu.",
+        "en": "The servo turns 60 degrees in 0.12 seconds, so in 0.05 seconds only 60 x 0.05 / 0.12 = 25 degrees. The measurement is over before the head gets to the side. Here the robot printed 23 cm for both sides at the first box: both times it was still looking at the box in front of it."
+      }
+    }
+  ]
+}

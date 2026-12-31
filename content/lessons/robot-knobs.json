@@ -1,0 +1,754 @@
+{
+  "id": "robot-knobs",
+  "order": 71,
+  "minutes": 60,
+  "title": {
+    "tr": "Düğmelerle yönetilen kol",
+    "en": "An arm you steer with knobs"
+  },
+  "summary": {
+    "tr": "Dört düğme, dört eklem: sen çevirirsin, robot kol yumuşakça izler. Kırmızı küpü yeşil kareye bu kez sen taşırsın.",
+    "en": "Four knobs, four joints: you turn them and the robot arm follows gently. This time it is you who carries the red cube to the green square."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "base",
+        "item": "towerpro/sg90",
+        "at": [
+          -8,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "shoulder",
+        "item": "towerpro/sg90",
+        "at": [
+          26,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "elbow",
+        "item": "towerpro/sg90",
+        "at": [
+          60,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "claw",
+        "item": "towerpro/sg90",
+        "at": [
+          94,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          128,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob1",
+        "item": "generic/potentiometer",
+        "at": [
+          15.55,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob2",
+        "item": "generic/potentiometer",
+        "at": [
+          30.79,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob3",
+        "item": "generic/potentiometer",
+        "at": [
+          46.03,
+          89.04
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "knob4",
+        "item": "generic/potentiometer",
+        "at": [
+          61.27,
+          89.04
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "bb",
+          "j2"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "bb",
+          "j4"
+        ],
+        "to": [
+          "bb",
+          "R-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "i3"
+        ],
+        "to": [
+          "esp",
+          "VP"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "bb",
+          "j8"
+        ],
+        "to": [
+          "bb",
+          "R+6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "bb",
+          "j10"
+        ],
+        "to": [
+          "bb",
+          "R-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "bb",
+          "i9"
+        ],
+        "to": [
+          "esp",
+          "VN"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "bb",
+          "j14"
+        ],
+        "to": [
+          "bb",
+          "R+11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "bb",
+          "j16"
+        ],
+        "to": [
+          "bb",
+          "R-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "bb",
+          "i15"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "bb",
+          "j20"
+        ],
+        "to": [
+          "bb",
+          "R+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "bb",
+          "j22"
+        ],
+        "to": [
+          "bb",
+          "R-18"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "bb",
+          "i21"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "base",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "base",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "base",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "shoulder",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "shoulder",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-11"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "shoulder",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "elbow",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "elbow",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "elbow",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "claw",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "claw",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "claw",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "table",
+      "build": "arm"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Kol ve beyni",
+        "en": "The arm and its brain"
+      },
+      "text": {
+        "tr": "\"Robot kolu küpü taşır\" dersindeki kolu bu kez bir ESP32 yönetir. Servoları soldan sağa bu sırayla koy: taban, omuz, dirsek, kıskaç. Turuncu sinyal kabloları aynı sırayla D32, D33, D25 ve D26'ya gider. \"İki bacaklı robot\" dersini kurduysan kart, servolar ve pil zaten yerindedir.",
+        "en": "This time an ESP32 is in charge of the arm from \"A robot arm carries a cube\". Put the servos in this order from left to right: base, shoulder, elbow, claw. Their orange signal wires go to D32, D33, D25 and D26 in the same order. If you have built \"A robot on two legs\", the board, the servos and the battery are already in place."
+      },
+      "pins": [
+        [
+          "base",
+          "Signal"
+        ],
+        [
+          "shoulder",
+          "Signal"
+        ],
+        [
+          "elbow",
+          "Signal"
+        ],
+        [
+          "claw",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Servoların gücü",
+        "en": "Power for the servos"
+      },
+      "text": {
+        "tr": "Servoların ve pilin kırmızı kabloları breadboard'un alttaki artı rayına, siyah kabloları alttaki eksi raya gider. ESP32 USB'den çalışır. GND pinini üstteki eksi raya bağla, sonra soldaki siyah kabloyla iki eksi rayı birleştir. Eksiler ortak olmazsa servolar sinyali anlayamaz.",
+        "en": "The red wires of the servos and of the battery go to the lower plus rail of the breadboard, their black wires to the lower minus rail. The ESP32 runs on USB. Connect its GND pin to the upper minus rail, then join the two minus rails with the black wire on the left. Without a common minus the servos cannot read the signal."
+      },
+      "pins": [
+        [
+          "base",
+          "VCC"
+        ],
+        [
+          "base",
+          "GND"
+        ],
+        [
+          "shoulder",
+          "VCC"
+        ],
+        [
+          "shoulder",
+          "GND"
+        ],
+        [
+          "elbow",
+          "VCC"
+        ],
+        [
+          "elbow",
+          "GND"
+        ],
+        [
+          "claw",
+          "VCC"
+        ],
+        [
+          "claw",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Dört düğme",
+        "en": "Four knobs"
+      },
+      "text": {
+        "tr": "Dört potansiyometreyi, bacakları karta bakacak biçimde f sırasına tak. Orta bacaklar 3, 9, 15 ve 21. sütuna gelir. Soldaki bacaklar kırmızı kabloyla üstteki artı raya, sağdakiler siyah kabloyla üstteki eksi raya gider. Ortadakiler sarı kabloyla VP, VN, D34 ve D35'e bağlanır. Üstteki artı rayı 3V3 pini besler. O rayda 3,3 V, alttakinde 6 V var: ikisini sakın birleştirme.",
+        "en": "Push the four potentiometers into row f with their legs towards the board. The middle legs land in columns 3, 9, 15 and 21. The left legs go to the upper plus rail with red wires, the right ones to the upper minus rail with black wires. Yellow wires join the middle ones to VP, VN, D34 and D35. Pin 3V3 feeds the upper plus rail. That rail has 3.3 V, the lower one 6 V: never join them."
+      },
+      "pins": [
+        [
+          "knob1",
+          "1"
+        ],
+        [
+          "knob1",
+          "2"
+        ],
+        [
+          "knob1",
+          "3"
+        ],
+        [
+          "knob2",
+          "1"
+        ],
+        [
+          "knob2",
+          "2"
+        ],
+        [
+          "knob2",
+          "3"
+        ],
+        [
+          "knob3",
+          "1"
+        ],
+        [
+          "knob3",
+          "2"
+        ],
+        [
+          "knob3",
+          "3"
+        ],
+        [
+          "knob4",
+          "1"
+        ],
+        [
+          "knob4",
+          "2"
+        ],
+        [
+          "knob4",
+          "3"
+        ],
+        [
+          "esp",
+          "VP"
+        ],
+        [
+          "esp",
+          "VN"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "bb",
+          "R+25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Hedefe yumuşak yaklaş",
+        "en": "Come close gently"
+      },
+      "text": {
+        "tr": "Düğmeyi birden çevirirsen istenen açı da birden değişir. Program o açıyı servoya hemen yazsaydı kol savrulurdu. Onun yerine her turda aradaki farkın onda biri kadar ilerler, ama en çok 1 derece. Kol uzaktayken hep aynı hızla gider, son 10 derecede yavaşlar ve yumuşakça durur.",
+        "en": "When you turn a knob quickly, the wanted angle jumps as well. If the program wrote that angle to the servo at once, the arm would swing wildly. Instead it covers a tenth of the gap in each round, but 1 degree at most. Far away the arm moves at a steady speed, over the last 10 degrees it slows down and stops softly."
+      }
+    },
+    {
+      "title": {
+        "tr": "Her düğmenin sınırı",
+        "en": "Every knob has its limits"
+      },
+      "text": {
+        "tr": "Okunan sayı 0 ile 4095 arasındadır; map() onu LEAST ile MOST arasında bir açıya çevirir. Omuz 60 ile 150, kıskaç 50 ile 90 derece arasında kalır. Aralık dar olunca düğmenin küçük bir hareketi eklemi az oynatır ve nişan almak kolaylaşır. Kıskaç 50 derecede küpü tutar, 90 derecede iyice açılır.",
+        "en": "The reading is a number from 0 to 4095; map() turns it into an angle between LEAST and MOST. The shoulder stays between 60 and 150 degrees, the claw between 50 and 90. With a narrow range a small turn of the knob moves the joint only a little, and aiming gets easier. At 50 degrees the claw holds the cube, at 90 it is wide open."
+      }
+    },
+    {
+      "title": {
+        "tr": "Küpü sen taşı",
+        "en": "Carry the cube yourself"
+      },
+      "text": {
+        "tr": "Düğmeleri ortaya getir ve elektrik ver. Kıskacı aç, küpün üstüne gel, omuzu öne yatırıp dirseği indir, tut, kaldır, tabanı sola çevir, indir ve bırak. Seri ekranda dört açı yazar; işe yarayan duruşları not et, sonraki derslerde kullanacaksın. Gerçek kol masaya dayanıp vızıldarsa dirsek düğmesini hemen sağa çevirip kolu kaldır: zorlanan servo ısınır.",
+        "en": "Set the knobs to the middle and turn the power on. Open the claw, go above the cube, lean the shoulder forward and lower the elbow, take hold, lift, turn the base to the left, lower and let go. The serial monitor shows the four angles; note the poses that work, you will use them in the next lessons. If a real arm presses on the table and buzzes, turn the elbow knob to the right at once to lift it: a servo that strains gets hot."
+      },
+      "pins": [
+        [
+          "knob1",
+          "2"
+        ],
+        [
+          "knob2",
+          "2"
+        ],
+        [
+          "knob3",
+          "2"
+        ],
+        [
+          "knob4",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\n// Sıra hep aynı: taban, omuz, dirsek, kıskaç\nconst int KNOBS[4] = {36, 39, 34, 35};    // VP, VN, D34, D35\nconst int PINS[4] = {32, 33, 25, 26};\nconst int LEAST[4] = {0, 60, 10, 50};     // düğme en soldayken açı\nconst int MOST[4] = {180, 150, 100, 90};  // düğme en sağdayken açı\n\nconst float SOFT = 0.1;  // her turda farkın onda biri kapanır\nconst float FAST = 1.0;  // ama en çok bu kadar derece\n\nServo joints[4];\nfloat now[4] = {90, 90, 90, 80};  // servolara yazılan açılar\nunsigned long told = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  delay(500);\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    int target = map(analogRead(KNOBS[i]), 0, 4095, LEAST[i], MOST[i]);\n    float step = (target - now[i]) * SOFT;\n    now[i] += constrain(step, -FAST, FAST);\n    joints[i].write(round(now[i]));\n  }\n\n  if (millis() - told > 1000) {  // saniyede bir açıları yaz\n    told = millis();\n    for (int i = 0; i < 4; i++) {\n      Serial.print((int)round(now[i]));\n      Serial.print(i < 3 ? \", \" : \"\\n\");\n    }\n  }\n  delay(15);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\n// Always in this order: base, shoulder, elbow, claw\nconst int KNOBS[4] = {36, 39, 34, 35};    // VP, VN, D34, D35\nconst int PINS[4] = {32, 33, 25, 26};\nconst int LEAST[4] = {0, 60, 10, 50};     // angle with the knob all the way left\nconst int MOST[4] = {180, 150, 100, 90};  // angle with the knob all the way right\n\nconst float SOFT = 0.1;  // each round closes a tenth of the gap\nconst float FAST = 1.0;  // but by this many degrees at most\n\nServo joints[4];\nfloat now[4] = {90, 90, 90, 80};  // the angles written to the servos\nunsigned long told = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(now[i]);\n  }\n  delay(500);\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    int target = map(analogRead(KNOBS[i]), 0, 4095, LEAST[i], MOST[i]);\n    float step = (target - now[i]) * SOFT;\n    now[i] += constrain(step, -FAST, FAST);\n    joints[i].write(round(now[i]));\n  }\n\n  if (millis() - told > 1000) {  // write the angles once a second\n    told = millis();\n    for (int i = 0; i < 4; i++) {\n      Serial.print((int)round(now[i]));\n      Serial.print(i < 3 ? \", \" : \"\\n\");\n    }\n  }\n  delay(15);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "FAST sayısını 1 yerine 5 yaparsan ne olur?",
+        "en": "What happens if you change FAST from 1 to 5?"
+      },
+      "answer": {
+        "tr": "Kol hızlanır. Taban düğmesini ortadan sona birden çevirince kol burada 1 ile yaklaşık 1,7 saniyede, 5 ile 0,8 saniyede varır. Beş kat hızlanmaz, çünkü 50 dereceden yakında hızı artık SOFT belirler. Gerçek kolda bu hız küpü savurabilir.",
+        "en": "The arm gets quicker. Turn the base knob from the middle to its end at once: here the arm takes about 1.7 seconds with 1 and 0.8 seconds with 5. It is not five times as quick, because closer than 50 degrees SOFT decides about the speed. On a real arm the cube may fly off at that speed."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Tabanın sınırları 0 ve 180 yerine 60 ve 120 olsa ne kazanır, ne kaybedersin?",
+        "en": "What do you win and lose if the limits of the base are 60 and 120 in place of 0 and 180?"
+      },
+      "answer": {
+        "tr": "Potansiyometre baştan sona yaklaşık 280 derece döner. 180 derecelik aralıkta düğmenin bir derecesi tabanı 180 / 280 = 0,64 derece çevirir, 60 derecelik aralıkta yalnız 0,21 derece. Üç kat ince nişan alırsın, ama 180 derecede duran yeşil kareye artık yetişemezsin.",
+        "en": "A potentiometer turns about 280 degrees from end to end. With a range of 180 degrees one degree of the knob turns the base by 180 / 280 = 0.64 degrees, with a range of 60 only by 0.21. You aim three times as finely, but you no longer reach the green square, which lies at 180 degrees."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Düğmeler neden VP, VN, D34 ve D35'e bağlı?",
+        "en": "Why are the knobs on VP, VN, D34 and D35?"
+      },
+      "answer": {
+        "tr": "Bu dört pin yalnız okur, servoya sinyal gönderemez. Ama ölçmek için çok uygundurlar, WiFi açıkken de çalışırlar. D25 ve D26 ise WiFi açıkken gerilim ölçemez. Böylece her pin iyi yaptığı işi yapar.",
+        "en": "These four pins can only read, they cannot send a signal to a servo. But they are just right for measuring and also work while WiFi is on. D25 and D26 cannot measure a voltage while WiFi is on. So every pin does what it is good at."
+      }
+    }
+  ]
+}
