@@ -369,11 +369,19 @@ export function write(m: Machine, n: number, v: number): void {
   if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
 }
 
+/** Says so when the colour light on this pin of the board has no power yet. */
+export function darkLight(m: Machine, n: number): boolean {
+  const { light } = m.world.chip;
+  if (light?.data !== n) return false;
+  m.world.note(`light ${n}`, `Kartın üstündeki renkli ışığın elektriği ${light.feeds} numaralı pinden gelir. Önce o pini çıkış yap ve HIGH yaz.`, `The colour light on the board gets its power from pin ${light.feeds}. Make that pin an output and set it HIGH first.`);
+  return true;
+}
+
 /** `rgbLedWrite` of the ESP32. */
 export function colorWrite(m: Machine, n: number, r: number, g: number, b: number): void {
   const { rgb } = m.world.chip;
   const at = n === rgb?.alias ? rgb.pin : n;
-  if (!pin(m, at) || sendColor(m, at, r, g, b)) return;
+  if (!pin(m, at) || sendColor(m, at, r, g, b) || darkLight(m, at)) return;
   const own = [...m.world.chip.pins.keys()].find((k) => m.world.bus.at(k).some((c) => c.device instanceof Ws2812 && c.device.data === c.pin));
   if (own === undefined) m.world.note(`rgb ${at}`, `${at} numaralı pinde renkli ışık yok.`, `There is no colour light on pin ${at}.`);
   else if (n === rgb?.alias) m.world.note(`rgb ${at}`, `RGB_BUILTIN ${at} numaralı pini kullanır, bu kartın ışığı ise ${own} numaralı pinde. rgbLedWrite(${own}, …) yaz.`, `RGB_BUILTIN uses pin ${at}, but the light of this board is on pin ${own}. Write rgbLedWrite(${own}, …).`);

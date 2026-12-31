@@ -82,11 +82,13 @@ export class Shelf {
       if (names.some((n) => wanted.every((w) => n.includes(w)))) return 3;
       return wanted.every((w) => names.some((n) => n.includes(w))) ? 2 : 1;
     };
+    // "Arduino Uno" means the Uno R3 before the Uno Mini Limited Edition: the name with the least behind the words.
+    const length = (item: Item) => Math.min(...this.words(item, lang).own.map((n) => n.length));
     return this.all
       .filter((item) => !kind || item.kind === kind)
       .map((item) => ({ item, points: score(item) }))
       .filter((x) => x.points > 0)
-      .sort((a, b) => b.points - a.points || Number(b.item.brand === 'Generic') - Number(a.item.brand === 'Generic') || a.item.id.localeCompare(b.item.id))
+      .sort((a, b) => b.points - a.points || Number(b.item.brand === 'Generic') - Number(a.item.brand === 'Generic') || length(a.item) - length(b.item) || a.item.id.localeCompare(b.item.id))
       .map((x) => x.item);
   }
 

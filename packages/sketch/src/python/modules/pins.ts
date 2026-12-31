@@ -131,7 +131,7 @@ export function pinOf(m: Runner, v: Value): Pin {
       'invalid pin',
     );
   if (family === 'rp2040' && n === 25 && m.world.chip.pins.has(WIFI_PIN)) m.world.note('pin 25', 'Bu kartın ışığı 25 numaralı pinde değil, WiFi çipinde. Şöyle yaz: Pin("LED", Pin.OUT)', 'The light of this board is not on pin 25 but on the WiFi chip. Write Pin("LED", Pin.OUT).');
-  if (family === 'esp32' && m.world.chip.model === 'esp32' && n >= 6 && n <= 11) m.world.note(`flash ${n}`, `${n} numaralı pin kartın kendi belleğine bağlı. Gerçek kart bu pin kullanılınca durur.`, `Pin ${n} is wired to the memory of the board. A real board stops when it is used.`);
+  if (m.world.chip.flash?.includes(n)) m.world.note(`flash ${n}`, `${n} numaralı pin kartın kendi belleğine bağlı. Gerçek kart bu pin kullanılınca durur.`, `Pin ${n} is wired to the memory of the board. A real board stops when it is used.`);
   return pinAt(m, n);
 }
 

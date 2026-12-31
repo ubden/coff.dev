@@ -2,7 +2,7 @@
   "format": 1,
   "id": "generic/yd-rp2040",
   "kind": "board",
-  "brand": "VCC-GND",
+  "brand": "VCC-GND Studio",
   "name": "YD-RP2040",
   "category": "board",
   "summary": {"tr": "Raspberry Pi Pico'ya benzeyen ucuz bir kart; ek olarak USB-C girişi, renkli ışığı, RST düğmesi ve programın için bir USR düğmesi var. Sağ üst köşenin pinleri Pico'dan farklıdır: orada Vin, Vout, 23 ve 29 bulunur. Bir Pico kartının üstüne yapılmış ek kartı takmadan önce bunu kontrol et.", "en": "A cheap board that resembles the Raspberry Pi Pico, with USB-C, a colour light, an RST button and a USR button for your program added. The pins in the upper right corner differ from the Pico: there you find Vin, Vout, 23 and 29. Check this before you plug in an add-on made for the Pico."},

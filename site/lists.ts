@@ -134,7 +134,13 @@ function brandPages(lib: Library, lang: Lang): Page[] {
       brandPath(b.item),
       own,
       {
-        title: (page) => (none ? `${name}: ${t('pinler, bağlantı', 'pinout, wiring')}${page}` : `${heading}: ${t('pinout ve değerler', 'pinout and values')}${page}`),
+        title: (page) => {
+          const what = t('pinout ve değerler', 'pinout and values');
+          if (none) return `${name}: ${t('pinler, bağlantı', 'pinout, wiring')}${page}`;
+          // A search shows about 65 letters.
+          const whole = `${heading}: ${what}${page}`;
+          return whole.length > 65 ? `${name}: ${what}${page}` : whole;
+        },
         heading,
         intro: none
           ? t(`Birçok üreticinin aynı biçimde yaptığı ${own.length} kart ve parça. Pinleri, bağlantıları ve sınırları kaynağıyla.`, `${own.length} boards and parts that many makers build the same way. Pins, wiring and limits with their source.`)

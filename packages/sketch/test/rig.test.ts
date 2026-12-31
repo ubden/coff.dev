@@ -296,9 +296,11 @@ describe('a program and its pins', () => {
         expect(board).toBeUndefined();
         continue;
       }
-      expect(board!.ids.size, item.id).toBeGreaterThan(5);
+      // The smallest one, the Gemma M0, has three pads and a light.
+      expect(board!.ids.size, item.id).toBeGreaterThan(3);
       expect(board!.ground, item.id).toBeDefined();
-      expect([...board!.chip.pins.values()].some((p) => p.analog), item.id).toBe(true);
+      // The MacroPad only brings out the two pins of its socket, and those do not measure.
+      if (item.id !== 'adafruit/macropad-rp2040') expect([...board!.chip.pins.values()].some((p) => p.analog), item.id).toBe(true);
       expect(build(empty, item).problem, item.id).toBeUndefined();
     }
   });

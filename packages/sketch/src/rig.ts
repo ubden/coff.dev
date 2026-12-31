@@ -3,7 +3,7 @@ import { isFlat, isPulse, resetsOf, type Bench, type PinHand } from '@coff/proje
 import { wakeUp } from './avr.ts';
 import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
-import { CORE, watch } from './core.ts';
+import { CORE, mode, watch, write } from './core.ts';
 import type { Engine, Language, Program } from './engine.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
@@ -124,6 +124,11 @@ export class Controller implements World {
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
     this.start = this.rig.bench.time;
+    if (this.machine instanceof Machine)
+      for (const n of this.chip.wakes ?? []) {
+        mode(this.machine, n, 'out');
+        write(this.machine, n, 1);
+      }
   }
 
   /** Seconds since the start of the program. */

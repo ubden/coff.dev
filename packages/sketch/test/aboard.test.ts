@@ -35,8 +35,24 @@ describe('the colour light on a board', () => {
     const head = '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel pixels(1, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);';
     const show = 'pixels.begin(); pixels.setPixelColor(0, pixels.Color(0, 0, 255)); pixels.show();';
     expect(light('seeed/xiao-rp2040', `pinMode(NEOPIXEL_POWER, OUTPUT); digitalWrite(NEOPIXEL_POWER, HIGH); delay(10); ${show}`, 0.2, head).color).toBe(0x0000ff);
-    expect(light('seeed/xiao-rp2040', show, 0.2, head).color).toBeUndefined();
+    const dark = light('seeed/xiao-rp2040', show, 0.2, head);
+    expect([dark.color, dark.t.notes]).toEqual([undefined, ['The colour light on the board gets its power from pin 11. Make that pin an output and set it HIGH first.']]);
     expect(light('adafruit/feather-esp32-s3', show, 0.2, head).color).toBe(0x0000ff);
+  });
+
+  it('has power from the start where the core of the board sees to it', () => {
+    for (const board of ['adafruit/itsybitsy-esp32', 'adafruit/feather-esp32-s3-tft', 'adafruit/qt-py-esp32-pico']) {
+      const { t, color } = light(board, 'rgbLedWrite(RGB_BUILTIN, 40, 0, 0);');
+      expect([board, color, t.notes]).toEqual([board, 0xff0000, []]);
+    }
+    const { t, color } = light('unexpected-maker/tinys3', 'rgbLedWrite(RGB_BUILTIN, 40, 0, 0);');
+    expect([color, t.notes]).toEqual([undefined, ['The colour light on the board gets its power from pin 17. Make that pin an output and set it HIGH first.']]);
+    expect(light('unexpected-maker/tinys3', 'pinMode(17, OUTPUT); digitalWrite(17, HIGH); delay(10); rgbLedWrite(RGB_BUILTIN, 40, 0, 0);').color).toBe(0xff0000);
+  });
+
+  it('lets a program use the two pins that a PICO-V3 has and other chips need for their memory', () => {
+    const notes = (board: string) => new Trial({ u: board }, [], 'from machine import Pin\nPin(8, Pin.OUT, value=1)', 'python').run(0.1).notes.length;
+    expect([notes('adafruit/feather-esp32-v2'), notes('espressif/esp32-devkitc-v4')]).toEqual([0, 1]);
   });
 
   it('mixes up red and green when the library is told the wrong order', () => {

@@ -1,7 +1,7 @@
 import type { Item } from '@coff/catalog';
 import { Bench, type Hands, type Picture } from '@coff/project';
 import { build as desk } from '../../project/test/desk.ts';
-import { build, Rig } from '../src/index.ts';
+import { build, Rig, type Language } from '../src/index.ts';
 
 type Parts = Parameters<typeof desk>[0];
 
@@ -9,9 +9,9 @@ type Parts = Parameters<typeof desk>[0];
 export class Trial {
   readonly rig: Rig;
   private hands = new Map<string, Hands>();
-  constructor(parts: Parts, wires: string[], source: string) {
+  constructor(parts: Parts, wires: string[], source: string, language?: Language) {
     const { project, items } = desk(parts, wires);
-    const built = build(source, items.get(project.items.find((p) => p.uid === 'u')!.item) as Item);
+    const built = build(source, items.get(project.items.find((p) => p.uid === 'u')!.item) as Item, language);
     if (built.problem) throw new Error(`${built.problem.line}: ${built.problem.text.en}`);
     this.rig = new Rig(new Bench(project, items), new Map([['u', built.program]]));
   }

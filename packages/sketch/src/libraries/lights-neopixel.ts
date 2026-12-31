@@ -1,4 +1,4 @@
-import { mode, takes } from '../core.ts';
+import { darkLight, mode, takes } from '../core.ts';
 import { Ws2812 } from '../devices/lights.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
@@ -9,7 +9,7 @@ export function shine(m: Machine, pin: number, bytes: readonly number[]): boolea
   const asked: Asked<Ws2812> = [pin, (d) => d.data];
   const parts = partsAt(m, Ws2812, asked);
   for (const d of parts) d.receive(bytes);
-  if (!parts.length) explain(m, Ws2812, 'NeoPixel', ['DIN'], asked);
+  if (!parts.length && !darkLight(m, pin)) explain(m, Ws2812, 'NeoPixel', ['DIN'], asked);
   return parts.length > 0;
 }
 

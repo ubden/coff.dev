@@ -158,12 +158,13 @@ describe('building in words', () => {
     expect(handsOf({ light: 10 }, ldr, 'en')).toMatch(/number from 0 \(Dark\) to 1 \(.*\) or \{"lux": …\}/);
   });
 
+  // This is the first search here, which reads the whole catalogue from the disk.
   it('changes nothing when a part of the wish cannot be done', () => {
     const before = lamp();
     const text = JSON.stringify(before);
     expect(() => change(before, { parts: { x: 'generic/no-such-thing', r: { props: { ohms: -1, size: 2 } }, led: 'arduino/uno-r3', uno: { language: 'python' } }, wires: [['uno.8', 'nobody.1'], ['uno.8', 'r.1', 'pink']], cut: [['uno.8', 'led.A']], remove: ['ghost'] }, shelf, 'en')).toThrow(/no-such-thing[\s\S]*"ohms"[\s\S]*"size"[\s\S]*Remove it first[\s\S]*MicroPython[\s\S]*nobody\.1[\s\S]*pink/);
     expect(JSON.stringify(before)).toBe(text);
-  });
+  }, 60_000);
 });
 
 describe('pictures as PNG', () => {

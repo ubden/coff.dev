@@ -132,6 +132,12 @@ export interface Chip {
   uarts: readonly (SerialPins | undefined)[];
   /** The ESP32 has a second number for the pin of its colour light: digitalWrite with it makes the light white. */
   rgb?: { alias: number; pin: number; order?: 'RGB' | undefined } | undefined;
+  /** A colour light on the board that gets its power from a pin: the pin with its data, and the one that has to be high. */
+  light?: { data: number; feeds: number } | undefined;
+  /** Pins between the chip and the memory of the board. A program that uses them stops the board. */
+  flash?: readonly number[] | undefined;
+  /** Pins that the core for this board makes high before setup, so that what hangs on them has power. */
+  wakes?: readonly number[] | undefined;
 }
 
 /** The pin that `analogRead` measures with this number: analogRead(0) means A0 on many boards. */

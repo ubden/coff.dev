@@ -51,6 +51,17 @@ const INSIDE: Record<string, Record<string, number>> = {
   'seeed/xiao-samd21': { PA17: 13, PA18: 12, PA19: 11 },
   'generic/maple-mini': { PB1: 33 },
   'stmicroelectronics/nucleo-f767zi': { PB7: 73, PB14: 74, PC13: 75 },
+  'sparkfun/redboard-turbo': { D44: 44 },
+  'nice-keyboards/nice-nano-v2': { 'P0.13': 21, 'P0.15': 22 },
+  'adafruit/circuit-playground-express': { D4: 4, D5: 5, D8: 8, D13: 13 },
+  'adafruit/circuit-playground-bluefruit': { D4: 4, D5: 5, D8: 8, D13: 13 },
+  'adafruit/trinket-m0': { D13: 13 },
+  'adafruit/qt-py-m0': { D11: 11, D12: 12 },
+  'adafruit/gemma-m0': { D13: 13 },
+  'adafruit/metro-m0-express': { D40: 40 },
+  'adafruit/itsybitsy-m0-express': { D40: 40, D41: 41 },
+  'arduino/mkr-zero': { D32: 32 },
+  'stmicroelectronics/nucleo-f429zi': { PB7: 73, PB14: 74, PC13: 75 },
 };
 
 /** The light of LED_BUILTIN where the catalogue does not say it. */
@@ -103,11 +114,44 @@ const LIGHT: Record<string, number> = {
   'unexpected-maker/feathers3': 13,
   'waveshare/rp2040-plus': 25,
   'waveshare/rp2350-plus': 25,
+  'sparkfun/redboard': 13,
+  'sparkfun/redboard-plus': 13,
+  'sparkfun/redboard-turbo': 13,
+  'sparkfun/esp32-thing': 5,
+  'sparkfun/thing-plus-rp2040': 25,
+  'sparkfun/pro-micro-rp2350': 25,
+  'sparkfun/pro-mini-5v': 13,
+  'sparkfun/pro-mini-3v3': 13,
+  'wiznet/w5500-evb-pico': 25,
+  'nice-keyboards/nice-nano-v2': 22,
+  'cytron/maker-pi-rp2040': 3,
+  'cytron/motion-2350-pro': 2,
+  'pimoroni/tiny-2350': 19,
+  'pimoroni/plasma-2350': 16,
+  'adafruit/fruit-jam': 29,
+  'adafruit/metro-rp2350': 23,
+  'adafruit/macropad-rp2040': 13,
+  'adafruit/feather-rp2350': 7,
+  'adafruit/feather-rp2040-adalogger': 13,
+  'adafruit/circuit-playground-express': 13,
+  'adafruit/circuit-playground-bluefruit': 13,
+  'adafruit/trinket-m0': 13,
+  'adafruit/gemma-m0': 13,
+  'adafruit/metro-m0-express': 13,
+  'adafruit/itsybitsy-m0-express': 13,
+  'adafruit/itsybitsy-esp32': 13,
+  'adafruit/feather-esp32-s3-tft': 13,
+  'adafruit/feather-esp32-s3-reverse-tft': 13,
+  'adafruit/metro-mini-328-v2': 13,
+  'adafruit/itsybitsy-32u4-5v': 13,
+  'adafruit/feather-32u4-basic-proto': 13,
+  'arduino/mkr-zero': 32,
+  'wemos/s2-pico': 10,
 };
 
 /** Boards whose `Serial` is a line on two pins of the board, mostly with a USB chip behind it. On the others it is the USB port of the chip itself. */
 const SHARED =
-  /^(arduino\/(uno-r3|nano|mega-2560-rev3)|adafruit\/feather-esp32-c6|espressif\/(?!esp32-p4).*|doit\/.*|ai-thinker\/.*|deneyap\/deneyap-kart-1a|dfrobot\/(?!beetle-rp).*|nodemcu\/.*|sparkfun\/thing-plus-esp32-s3|stmicroelectronics\/stm32f4-discovery|wemos\/(d1-mini|d1-r32)|weact\/.*|m5stack\/(atom-lite|core-basic)|freenove\/esp32-s3-wroom-cam|generic\/(black-f407ve|blue-pill.*|maple-mini|nodemcu-32s|yd-esp32-s3|esp32-2432s028r))$/;
+  /^(arduino\/(uno-r3|uno-mini-le|nano|mega-2560-rev3)|adafruit\/(feather-esp32-c6|metro-mini-328-v2)|espressif\/(?!esp32-p4).*|doit\/.*|ai-thinker\/.*|deneyap\/deneyap-kart-1a|dfrobot\/(?!beetle-rp).*|nodemcu\/.*|sparkfun\/(thing-plus-esp32-s3|redboard|redboard-plus|esp32-thing|pro-mini-.*)|olimex\/.*|heltec\/.*|stmicroelectronics\/stm32f(3discovery|4-discovery)|wemos\/(d1-mini|d1-r32|d32|d32-pro|s3)|weact\/.*|m5stack\/(atom-lite|core-basic|stickc-plus2)|freenove\/esp32-s3-wroom-cam|generic\/(black-f407ve|devebox-f407vg|blue-pill.*|maple-mini|nodemcu-32s|yd-esp32-s3|esp32-2432s028r))$/;
 /** Pins of more serial lines, as receive and send. */
 type Lines = readonly (readonly [rx: number, tx: number])[];
 /** Where the Arduino core puts Serial1 and Serial2 when the program names no pins (HardwareSerial.h, version 3). */
@@ -144,6 +188,19 @@ const MORE: Record<string, Lines> = {
   'seeed/xiao-rp2040': NOWHERE,
   'seeed/xiao-rp2350': [[21, 20]],
   'pjrc/teensy-4-1': [[7, 8], [15, 14], [16, 17], [21, 20], [25, 24], [28, 29], [34, 35]],
+  'sparkfun/thing-plus-rp2040': NOWHERE,
+  'olimex/esp32-evb': [[36, 4], [16, 17]],
+  'olimex/esp32-poe': [[36, 4], [35, 33]],
+  'cytron/maker-pi-rp2040': [[5, 4]],
+  'cytron/motion-2350-pro': NOWHERE,
+  'pimoroni/tiny-2350': [[5, 4]],
+  'pimoroni/plasma-2350': NOWHERE,
+  'adafruit/macropad-rp2040': NOWHERE,
+  'adafruit/feather-rp2350': NOWHERE,
+  'adafruit/feather-rp2040-adalogger': NOWHERE,
+  // These two have a pin 31. Their core puts lines without pins on 99.
+  'adafruit/metro-rp2350': [[99, 99]],
+  'adafruit/fruit-jam': [[99, 99]],
 };
 
 /** Serial1 and so on of boards whose contacts RX and TX do not belong to the line that they usually do. An empty place is a line without contacts. */
@@ -154,6 +211,10 @@ const LINES: Record<string, readonly (Lines[number] | undefined)[]> = {
   'adafruit/huzzah32-feather': [[16, 17], [4, 25]],
   'adafruit/qt-py-esp32-s3': [[16, 5], [19, 20], undefined],
   'adafruit/qt-py-rp2040': [[29, 28], [5, 20]],
+  'adafruit/itsybitsy-esp32': [[8, 20], [4, 25]],
+  'adafruit/qt-py-esp32-pico': [[7, 32], [4, 25]],
+  'adafruit/feather-esp32-s3-tft': [[2, 1], [19, 20], undefined],
+  'adafruit/feather-esp32-s3-reverse-tft': [[38, 39], [19, 20], undefined],
 };
 /** Pins of Wire1, as data and clock. The boards with a chip of Raspberry Pi have it on 26 and 27 when nothing else stands here. */
 const SECOND: Record<string, readonly [sda: number, scl: number]> = {
@@ -171,9 +232,16 @@ const SECOND: Record<string, readonly [sda: number, scl: number]> = {
   'seeed/xiao-rp2350': [6, 7],
   'waveshare/rp2040-plus': [6, 7],
   'waveshare/rp2350-plus': [6, 7],
+  'sparkfun/thing-plus-rp2040': [6, 7],
+  'nice-keyboards/nice-nano-v2': [13, 14],
+  'cytron/maker-pi-rp2040': [2, 3],
+  'cytron/motion-2350-pro': [26, 27],
+  'pimoroni/tiny-2350': [6, 7],
+  'adafruit/qt-py-esp32-pico': [22, 19],
+  'waveshare/rp2040-lcd-0-96': [6, 7],
 };
 /** Boards whose core gives Wire1 no pins. */
-const ONE_WIRE = /^(arduino\/nano-rp2040-connect|seeed\/xiao-rp2040|sparkfun\/pro-micro-rp2040)$/;
+const ONE_WIRE = /^(arduino\/nano-rp2040-connect|seeed\/xiao-rp2040|sparkfun\/pro-micro-rp2(040|350)|pimoroni\/plasma-2350|adafruit\/(metro-rp2350|fruit-jam|macropad-rp2040|feather-rp2350|feather-rp2040-adalogger))$/;
 
 /** The legs of a chip of ST in the order in which the core counts them. On boards that only show the names of the chip, a plain 13 is the fourteenth of these. */
 const PILLS = 'A0-15 B0-10 B12-15 C13-15';
@@ -184,6 +252,10 @@ const ORDER: Record<string, string> = {
   'generic/black-f407ve': 'E1-0 B9-5 B3 D7-0 C12-10 A15 A12-8 C9-6 D15-8 B15 E2-6 C13 C0-3 A0-7 C4-5 B0-1 A6-7 E7-15 B10-14 B4',
   'stmicroelectronics/stm32f4-discovery':
     'C0 C2 A0 A2 A4 A6 C4 B0 B2 E8 E10 E12 E14 B10 B12 B14 D8 D10 D12 D14 H0 C14 E6 E4 E2 E0 B8 B6 B4 D7 D5 D3 D1 C12 C10 A10 A8 C8 C6 C1 C3 A1 A3 A5 A7 C5 B1 E7 E9 E11 E13 E15 B11 B13 B15 D9 D11 D13 D15 H1 C15 C13 E5 E3 E1 B9 B7 B5 B3 D6 D4 D2 D0 C11 A15 A13 A9 C9 C7',
+  'stmicroelectronics/stm32f3discovery':
+    'C0 C2 F2 A0 A2 A4 A6 C4 B0 B2 E8 E10 E12 E14 B10 B12 B14 D8 D10 D12 D14 C7 F9 F0 C14 E6 E4 E2 E0 B8 B6 B4 D7 D5 D3 D1 C12 C10 A14 F6 A12 A10 A8 C8 C1 C3 A1 A3 F4 A5 A7 C5 B1 E7 E9 E11 E13 E15 B11 B13 B15 D9 D11 D13 D15 C6 F10 F1 C15 C13 E5 E3 E1 B9 B7 B5 B3 D6 D4 D2 D0 C11 A15 A13 A11 A9 C9',
+  'weact/stm32g431cb-long': 'A0-15 B0-15 C4 C6 C10-11 C13-15 F0-1 G10',
+  'generic/devebox-f407vg': 'A0-15 B0-15 C0-15 D0-15 E0-15 H0-1',
 };
 const inOrder = (list: string): string[] =>
   list.split(' ').flatMap((run) => {
@@ -201,6 +273,11 @@ const ROLES: Record<string, Record<string, number>> = {
 /** Contacts whose voltage is measured by a pin with another number. The big chip has its analog inputs on 40 to 47, and they reach these contacts through resistors. */
 const APART: Record<string, Record<string, number>> = {
   'pimoroni/pico-plus-2': { GP26: 40, GP27: 41, GP28: 42 },
+};
+
+/** Contacts that two pins of the chip share. Programs measure with the second one. */
+const TWICE: Record<string, Record<string, number>> = {
+  'm5stack/stickc-plus2': { GPIO25: 36 },
 };
 
 /** Pin of the colour light as the Arduino core has it, and the number of pins of the chip. RGB_BUILTIN is the sum. */
@@ -232,6 +309,25 @@ const RGB: Record<string, readonly [pin: number, count: number]> = {
   'waveshare/esp32-s3-zero': [21, 49],
   'wemos/c3-mini': [7, 22],
   'wemos/s3-mini': [47, 49],
+  'sparkfun/thing-plus-esp32-c6': [23, 31],
+  'unexpected-maker/tinys3': [18, 49],
+  'unexpected-maker/pros3': [18, 49],
+  'adafruit/itsybitsy-esp32': [0, 40],
+  'adafruit/qt-py-esp32-pico': [5, 40],
+  'adafruit/feather-esp32-s3-tft': [33, 49],
+  'adafruit/feather-esp32-s3-reverse-tft': [33, 49],
+  'espressif/esp32-c3-devkitc-02': [8, 22],
+  'espressif/esp32-s2-devkitm-1': [18, 47],
+  'espressif/esp32-s3-devkitm-1': [48, 49],
+  'espressif/esp32-h2-devkitm-1': [8, 28],
+  'wemos/c3-pico': [7, 22],
+  'wemos/s3': [38, 49],
+  'wemos/s3-pro': [38, 49],
+  'waveshare/esp32-c3-zero': [10, 22],
+  'waveshare/esp32-c6-zero': [8, 31],
+  'waveshare/esp32-c6-lcd-147': [8, 31],
+  'waveshare/esp32-s3-lcd-147': [38, 49],
+  'm5stack/atoms3-lite': [35, 49],
 };
 
 /** The names G0, G1 and so on, or D0, D1 and so on for a row of pins. */
@@ -241,6 +337,8 @@ const row = (letter: string, pins: readonly number[], from?: number): Record<str
 const analog = (...pins: string[]): Record<string, string> => Object.fromEntries(pins.map((p, i) => [`A${i}`, p]));
 const PILL = analog('PA0', 'PA1', 'PA2', 'PA3', 'PA4', 'PA5', 'PA6', 'PA7', 'PB0', 'PB1');
 const NUCLEO = { LED_GREEN: 'LED_BUILTIN', USER_BTN: 'PC13' };
+const HELTEC = { Vext: '36', LED: '35', RST_OLED: '21', SCL_OLED: '18', SDA_OLED: '17', RST_LoRa: '12', BUSY_LoRa: '13', DIO0: '14' };
+const ATOMS3 = { ...row('G', [0, 1, 2, 3, 4, 5, 6, 7, 8, 36, 37, 38, 39, 40, 42]), TXD2: '1', RXD2: '2', ADC1: '7', ADC2: '8', TX: '43', RX: '44', SS: '15', MOSI: '21', SCK: '17' };
 const SEEED_NRF = { LED_RED: '11', LED_GREEN: '13', LED_BLUE: '12' };
 
 /** More names of pins and lights that the Arduino cores of these boards give to a program. */
@@ -303,12 +401,75 @@ const NAMES: Record<string, Record<string, string>> = {
   'waveshare/rp2350-zero': { PIN_NEOPIXEL: '16' },
   'weact/black-pill-f401cc': { ...PILL, LED_GREEN: 'PC13', USER_BTN: 'PA0' },
   'weact/black-pill-f411ce': { ...PILL, LED_GREEN: 'PC13', USER_BTN: 'PA0' },
+  'sparkfun/redboard-turbo': { PIN_LED_13: '13', PIN_LED_RXL: '25', PIN_LED_TXL: '26', RGB_LED: '44', DAC0: 'A0', SS: '16' },
+  'sparkfun/esp32-thing': { KEY_BUILTIN: '0', DAC1: '25', DAC2: '26', SS: '2', ...row('A', [4, 0, 2, 15, 13, 12, 14, 27, 25, 26], 10) },
+  'sparkfun/thing-plus-rp2040': { PIN_NEOPIXEL: '8', NUM_NEOPIXEL: '1' },
+  'sparkfun/thing-plus-esp32-c6': { PIN_RGB_LED: '23' },
+  'sparkfun/pro-micro-rp2350': { PIN_NEOPIXEL: '25', NUM_NEOPIXEL: '1', SDA: '16', SCL: '17' },
+  'unexpected-maker/tinys3': { RGB_DATA: '18', RGB_PWR: '17', VBAT_SENSE: '10', BAT_VOLT_PIN: '10', VBUS_SENSE: '33', SDO: '35', SDI: '37' },
+  'unexpected-maker/pros3': { RGB_DATA: '18', RGB_PWR: '17', LDO2: '17', VBAT_SENSE: '10', BAT_VOLT_PIN: '10', VBUS_SENSE: '33', SDO: '35', SDI: '37' },
+  'olimex/esp32-evb': { KEY_BUILTIN: '34', TX1: '4', RX1: '36', TX2: '17', RX2: '16' },
+  'olimex/esp32-poe': { KEY_BUILTIN: '34', TX1: '4', RX1: '36', TX2: '33', RX2: '35' },
+  'nice-keyboards/nice-nano-v2': { EXT_VCC: '21', PIN_EXT_VCC: '21', LED_BLUE: '22', PIN_NFC1: '10', PIN_NFC2: '11', SS: '5' },
+  'cytron/maker-pi-rp2040': { PIN_NEOPIXEL: '18', NUM_NEOPIXEL: '2', PIN_RGB: '18', PIN_BUZZER: '22', PIN_M1A: '8', PIN_M1B: '9', PIN_M2A: '10', PIN_M2B: '11', PIN_VBATT: '29', PIN_VOLTAGE_MONITOR: '29' },
+  'cytron/motion-2350-pro': { PIN_NEOPIXEL: '23', NUM_NEOPIXEL: '2', PIN_RGB: '23', PIN_USB_HOST_DP: '24', PIN_USB_HOST_DM: '25', PIN_BUZZER: '22', PIN_M1A: '8', PIN_M1B: '9', PIN_M2A: '10', PIN_M2B: '11', PIN_M3A: '12', PIN_M3B: '13', PIN_M4A: '14', PIN_M4B: '15', PIN_VOLTAGE_MONITOR: '29' },
+  'pimoroni/plasma-2350': { PIN_LED_R: '16', PIN_LED_G: '17', PIN_LED_B: '18', PIN_NEOPIXEL: '15', I2C_SDA: '20', I2C_SCL: '21' },
+  'adafruit/fruit-jam': { PIN_NEOPIXEL: '32', NUM_NEOPIXEL: '5', PIN_BUTTON1: '0', PIN_BUTTON2: '4', PIN_BUTTON3: '5', PIN_5V_EN: '11', PIN_SD_DETECT: '33', PIN_SD_DAT3_CS: '39', MISO: '36', MOSI: '35', SCK: '34', SS: '39' },
+  'adafruit/metro-rp2350': { PIN_NEOPIXEL: '25', NUM_NEOPIXEL: '1', PIN_BUTTON: '24', PIN_USB_HOST_DP: '32', PIN_USB_HOST_DM: '33', PIN_5V_EN: '29', PIN_SD_CLK: '34', PIN_SD_CMD_MOSI: '35', PIN_SD_DAT0_MISO: '36', PIN_SD_DAT3_CS: '39', PIN_SD_DETECT: '40' },
+  'adafruit/macropad-rp2040': { PIN_SWITCH: '0', PIN_SPEAKER_ENABLE: '14', PIN_SPEAKER: '16', PIN_ROTB: '17', PIN_ROTA: '18', PIN_NEOPIXEL: '19', NUM_NEOPIXEL: '12' },
+  'adafruit/feather-rp2350': { PIN_NEOPIXEL: '21', NUM_NEOPIXEL: '1', SS: '21' },
+  'adafruit/feather-rp2040-adalogger': { PIN_NEOPIXEL: '17', PIN_BUTTON: '7', PIN_SD_CLK: '18', PIN_SD_CMD_MOSI: '19', PIN_SD_DAT0_MISO: '20', PIN_SD_DAT3_CS: '23', PIN_CARD_DETECT: '16', SS: '13' },
+  'adafruit/circuit-playground-express': { PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', PIN_BUTTON1: '4', PIN_BUTTON2: '5', D4: '4', D5: '5', D7: '7', D8: '8', D11: '25', D12: '26', D13: '13' },
+  'adafruit/circuit-playground-bluefruit': { PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', LED_RED: '13', LED_BLUE: '13', PIN_BUTTON1: '4', PIN_BUTTON2: '5' },
+  'adafruit/trinket-m0': { PIN_DOTSTAR_DATA: '7', PIN_DOTSTAR_CLK: '8', SS: '5' },
+  'adafruit/qt-py-m0': { PIN_NEOPIXEL: '11', SS: '0', ...row('A', [6, 7, 8, 9, 10]) },
+  'adafruit/gemma-m0': { PIN_DOTSTAR_DATA: '3', PIN_DOTSTAR_CLK: '4' },
+  'adafruit/metro-m0-express': { PIN_NEOPIXEL: '40', NEOPIXEL_BUILTIN: '40', SS: '16' },
+  'adafruit/itsybitsy-m0-express': { PIN_DOTSTAR_DATA: '41', PIN_DOTSTAR_CLK: '40', SS: '16' },
+  'arduino/mkr-zero': { ADC_BATTERY: '33', SDCARD_SS_PIN: '28', SS: '4' },
+  'arduino/zero': { ATN: '38', PIN_LED_RXL: '25', PIN_LED_TXL: '26', SS: '16' },
+  'adafruit/itsybitsy-esp32': { PIN_NEOPIXEL: '0', NEOPIXEL_POWER: '2', BUTTON: '35', SS: '32' },
+  'adafruit/qt-py-esp32-pico': { PIN_NEOPIXEL: '5', NEOPIXEL_POWER: '8', BUTTON: '0', SDA1: '22', SCL1: '19', SS: '27', ...row('A', [4, 33, 32, 7, 14, 12, 13], 4) },
+  'adafruit/feather-esp32-s3-tft': { PIN_NEOPIXEL: '33', NEOPIXEL_NUM: '1', NEOPIXEL_POWER: '34', NEOPIXEL_POWER_ON: 'HIGH', TFT_I2C_POWER: '21', TFT_CS: '7', TFT_RST: '40', TFT_DC: '39', TFT_BACKLITE: '45', SS: '7' },
+  'adafruit/feather-esp32-s3-reverse-tft': { PIN_NEOPIXEL: '33', NEOPIXEL_NUM: '1', NEOPIXEL_POWER: '21', NEOPIXEL_POWER_ON: 'HIGH', TFT_I2C_POWER: '7', TFT_CS: '42', TFT_RST: '41', TFT_DC: '40', TFT_BACKLITE: '45', SS: '42' },
+  'wemos/d32': { _VBAT: '35', BAT_VOLT_PIN: '35' },
+  'wemos/d32-pro': { _VBAT: '35', BAT_VOLT_PIN: '35', TF_CS: '4', TS_CS: '12', TFT_CS: '14', TFT_LED: '32', TFT_RST: '33', TFT_DC: '27' },
+  'wemos/c3-pico': { VBAT: '3', BAT_VOLT_PIN: '3' },
+  'wemos/s2-pico': { SDA: '8', SCL: '9', S2_PICO_OLED_RESET: '18', ...row('A', [8, 9, 10], 7), ...row('A', [18, 19, 20], 17) },
+  'wemos/s3-pro': { SS: '0', TF_CS: '46', TS_CS: '45', TFT_CS: '48', TFT_DC: '47', TFT_RST: '21', TFT_LED: '14', A13: '14' },
+  'waveshare/esp32-c3-zero': { ...row('D', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 21], 0) },
+  'waveshare/esp32-c6-zero': { A6: '6', SDA1: '6', SCL1: '7', ...row('D', [0, 1, 2, 3, 4, 5, 22, 21, 20, 19, 18, 15, 14, 8, 6, 7, 16, 17, 9, 23, 12, 13], 0) },
+  'waveshare/esp32-c6-lcd-147': { SCL: '22', SCK: '21', SDA1: '6', SCL1: '7', A6: '6' },
+  'waveshare/esp32-s3-lcd-147': row('A', [14, 15, 16, 17, 18], 13),
+  'heltec/wifi-lora-32-v3': { ...HELTEC, SS: '8', MOSI: '10', MISO: '11', SCK: '9', A16: '17', A17: '18', DISPLAY_WIDTH: '128', DISPLAY_HEIGHT: '64', ...row('A', [8, 9, 10, 11, 12, 13, 14], 7) },
+  'heltec/wireless-stick-lite-v3': { ...HELTEC, ...row('T', [1, 2, 3, 4, 5, 6, 7], 0) },
+  'm5stack/atoms3': { ...ATOMS3, PIN_RGB_LED: '35' },
+  'm5stack/atoms3-lite': ATOMS3,
+  'm5stack/stickc-plus2': { ...row('G', [0, 9, 10, 26, 32, 33, 36, 37, 39]), DAC1: '25', DAC2: '26', ADC1: '35', ADC2: '36', TX: '1', RX: '3', SS: '5', MOSI: '15', MISO: '36', SCK: '13' },
+  'stmicroelectronics/nucleo-f030r8': NUCLEO,
+  'stmicroelectronics/nucleo-f072rb': NUCLEO,
+  'stmicroelectronics/nucleo-f091rc': NUCLEO,
+  'stmicroelectronics/nucleo-f303re': NUCLEO,
+  'stmicroelectronics/nucleo-f334r8': NUCLEO,
+  'stmicroelectronics/nucleo-l073rz': NUCLEO,
+  'stmicroelectronics/nucleo-l152re': NUCLEO,
+  'stmicroelectronics/nucleo-g071rb': NUCLEO,
+  'stmicroelectronics/nucleo-g0b1re': NUCLEO,
+  'stmicroelectronics/nucleo-f303k8': { LED_GREEN: 'LED_BUILTIN' },
+  'stmicroelectronics/nucleo-l031k6': { LED_GREEN: 'LED_BUILTIN' },
+  'stmicroelectronics/nucleo-f429zi': { ...NUCLEO, LED_BLUE: 'PB7', LED_RED: 'PB14', A15: '61', A16: '62', A17: '63' },
+  'stmicroelectronics/stm32f3discovery': { ...analog('PC0', 'PC2', 'PF2', 'PC4', 'PB0', 'PB2', 'PB12', 'PB14', 'PD8', 'PD10', 'PD12', 'PD14', 'PC1', 'PC3', 'PF4', 'PC5', 'PB1', 'PE7', 'PB13', 'PB15', 'PD9', 'PD11', 'PD13', 'PA0', 'PA1', 'PA2', 'PA3', 'PA4', 'PA5', 'PA6', 'PA7', 'PE8', 'PE9', 'PE10', 'PE11', 'PE12', 'PE13', 'PE14', 'PE15'), LED_BLUE: 'PE8', LED_RED: 'PE9', LED_ORANGE: 'PE10', LED_GREEN: 'PE11', LED_BLUE2: 'PE12', LED_RED2: 'PE13', LED_ORANGE2: 'PE14', LED_GREEN2: 'PE15', USER_BTN: 'PA0' },
+  'weact/stm32g431cb-long': analog('PA0', 'PA1', 'PA2', 'PA3', 'PA4', 'PA5', 'PA6', 'PA7', 'PB0', 'PB1', 'PB2', 'PB11', 'PB12', 'PB14', 'PB15', 'PC4'),
+  'generic/devebox-f407vg': analog('PA0', 'PA1', 'PA2', 'PA3', 'PA4', 'PA5', 'PA6', 'PA7', 'PB0', 'PB1', 'PC0', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5'),
+  'waveshare/rp2040-one': { PIN_NEOPIXEL: '16' },
+  'waveshare/rp2350-one': { PIN_NEOPIXEL: '16' },
+  'waveshare/rp2040-lcd-0-96': { PIN_LCD_DC: '8', PIN_LCD_CS: '9', PIN_LCD_SCLK: '10', PIN_LCD_MOSI: '11', PIN_LCD_RST: '12', PIN_LCD_BL: '25' },
 };
 
 /** Boards whose Arduino core knows the names D0, D1 and so on. */
-const NAMED = /^(seeed|generic\/maple-mini|wemos\/d1-(mini|r32)|generic\/esp32-2432s028r|nodemcu|deneyap|dfrobot\/(?!dfrduino|romeo-ble|bluno|beetle-rp)|stmicroelectronics|arduino\/nano-esp32)/;
+const NAMED = /^(seeed|generic\/maple-mini|wemos\/d1-(mini|r32)|generic\/esp32-2432s028r|nodemcu|deneyap|dfrobot\/(?!dfrduino|romeo-ble|bluno|beetle-rp)|stmicroelectronics|arduino\/nano-esp32|nice-keyboards)/;
 
-/** The boards of Arduino by the names that programs ask for: `#if defined(ARDUINO_AVR_UNO)`. */
+/** The boards by the names that programs ask for, one or more: `#if defined(ARDUINO_AVR_UNO)`. */
 const BOARDS: Record<string, string> = {
   'arduino/uno-r3': 'ARDUINO_AVR_UNO',
   'arduino/nano': 'ARDUINO_AVR_NANO',
@@ -352,6 +513,65 @@ const BOARDS: Record<string, string> = {
   'adafruit/feather-nrf52840-express': 'ARDUINO_NRF52840_FEATHER',
   'sparkfun/thing-plus-esp32-s3': 'ARDUINO_SPARKFUN_ESP32S3_THING_PLUS',
   'sparkfun/pro-micro-rp2040': 'ARDUINO_SPARKFUN_PROMICRO_RP2040',
+  'sparkfun/redboard': 'ARDUINO_AVR_UNO',
+  'sparkfun/redboard-plus': 'ARDUINO_AVR_UNO',
+  'sparkfun/redboard-turbo': 'ARDUINO_SAMD_ZERO',
+  'sparkfun/esp32-thing': 'ARDUINO_ESP32_THING',
+  'sparkfun/thing-plus-rp2040': 'ARDUINO_SPARKFUN_THINGPLUS_RP2040',
+  'sparkfun/thing-plus-esp32-c6': 'ARDUINO_ESP32C6_THING_PLUS',
+  'sparkfun/pro-micro-rp2350': 'ARDUINO_SPARKFUN_PROMICRO_RP2350',
+  'sparkfun/pro-mini-5v': 'ARDUINO_AVR_PRO',
+  'sparkfun/pro-mini-3v3': 'ARDUINO_AVR_PRO',
+  'unexpected-maker/tinys3': 'ARDUINO_TINYS3',
+  'unexpected-maker/pros3': 'ARDUINO_PROS3',
+  'olimex/esp32-evb': 'ARDUINO_ESP32_EVB',
+  'olimex/esp32-poe': 'ARDUINO_ESP32_POE',
+  'wiznet/w5500-evb-pico': 'ARDUINO_WIZNET_5500_EVB_PICO',
+  'nice-keyboards/nice-nano-v2': 'ARDUINO_nice_nano_v2',
+  'cytron/maker-pi-rp2040': 'ARDUINO_CYTRON_MAKER_PI_RP2040',
+  'cytron/motion-2350-pro': 'ARDUINO_CYTRON_MOTION_2350_PRO',
+  'pimoroni/tiny-2350': 'ARDUINO_PIMORONI_TINY2350',
+  'pimoroni/plasma-2350': 'ARDUINO_PIMORONI_PLASMA2350',
+  'adafruit/fruit-jam': 'ARDUINO_ADAFRUIT_FRUITJAM_RP2350',
+  'adafruit/metro-rp2350': 'ARDUINO_ADAFRUIT_METRO_RP2350',
+  'adafruit/macropad-rp2040': 'ARDUINO_ADAFRUIT_MACROPAD_RP2040',
+  'adafruit/feather-rp2350': 'ARDUINO_ADAFRUIT_FEATHER_RP2350_HSTX',
+  'adafruit/feather-rp2040-adalogger': 'ARDUINO_ADAFRUIT_FEATHER_RP2040_ADALOGGER',
+  'adafruit/circuit-playground-bluefruit': 'ARDUINO_NRF52840_CIRCUITPLAY',
+  'adafruit/qt-py-m0': 'ARDUINO_QTPY_M0',
+  'adafruit/gemma-m0': 'ARDUINO_GEMMA_M0',
+  'adafruit/itsybitsy-m0-express': 'ARDUINO_ITSYBITSY_M0',
+  'arduino/mkr-zero': 'ARDUINO_SAMD_MKRZERO',
+  'arduino/zero': 'ARDUINO_SAMD_ZERO',
+  'arduino/uno-mini-le': 'ARDUINO_AVR_UNO',
+  'adafruit/metro-mini-328-v2': 'ARDUINO_AVR_UNO',
+  'adafruit/itsybitsy-32u4-5v': 'ARDUINO_AVR_ITSYBITSY32U4_5V',
+  'adafruit/feather-32u4-basic-proto': 'ARDUINO_AVR_FEATHER32U4',
+  'adafruit/itsybitsy-esp32': 'ARDUINO_ADAFRUIT_ITSYBITSY_ESP32',
+  'adafruit/qt-py-esp32-pico': 'ARDUINO_ADAFRUIT_QTPY_ESP32_PICO',
+  'adafruit/feather-esp32-s3-tft': 'ARDUINO_ADAFRUIT_FEATHER_ESP32S3_TFT',
+  'adafruit/feather-esp32-s3-reverse-tft': 'ARDUINO_ADAFRUIT_FEATHER_ESP32S3_REVTFT',
+  'wemos/d32': 'ARDUINO_LOLIN_D32',
+  'wemos/d32-pro': 'ARDUINO_LOLIN_D32_PRO',
+  'wemos/c3-pico': 'ARDUINO_LOLIN_C3_PICO',
+  'wemos/s2-pico': 'ARDUINO_LOLIN_S2_PICO',
+  'wemos/s3': 'ARDUINO_LOLIN_S3',
+  'wemos/s3-pro': 'ARDUINO_LOLIN_S3_PRO',
+  'waveshare/esp32-c3-zero': 'ARDUINO_WAVESHARE_ESP32_C3_ZERO',
+  'waveshare/esp32-c6-zero': 'ARDUINO_WAVESHARE_ESP32_C6_ZERO',
+  'waveshare/esp32-s3-lcd-147': 'ARDUINO_WAVESHARE_ESP32_S3_LCD_147',
+  'waveshare/esp32-c6-lcd-147': 'ARDUINO_ESP32C6_DEV',
+  'm5stack/atoms3': 'ARDUINO_M5STACK_ATOMS3',
+  'm5stack/atoms3-lite': 'ARDUINO_M5STACK_ATOMS3',
+  'm5stack/stickc-plus2': 'ARDUINO_M5STACK_STICKC_PLUS2',
+  'waveshare/rp2040-one': 'ARDUINO_WAVESHARE_RP2040_ONE',
+  'waveshare/rp2350-one': 'ARDUINO_WAVESHARE_RP2350_ZERO',
+  'waveshare/rp2040-lcd-0-96': 'ARDUINO_WAVESHARE_RP2040_LCD_0_96',
+  'adafruit/circuit-playground-express': 'ARDUINO_SAMD_CIRCUITPLAYGROUND_EXPRESS ADAFRUIT_CIRCUITPLAYGROUND_M0 ARDUINO_SAMD_ZERO',
+  'adafruit/trinket-m0': 'ARDUINO_TRINKET_M0 ADAFRUIT_TRINKET_M0',
+  'adafruit/metro-m0-express': 'ARDUINO_SAMD_ZERO ADAFRUIT_METRO_M0_EXPRESS',
+  'heltec/wifi-lora-32-v3': 'ARDUINO_HELTEC_WIFI_LORA_32_V3 WIFI_LORA_32_V3',
+  'heltec/wireless-stick-lite-v3': 'ARDUINO_HELTEC_WIRELESS_STICK_LITE_V3 WIRELESS_STICK_LITE_V3',
 };
 
 const familyOf = (chip: string): Chip['family'] | undefined => {
@@ -387,9 +607,25 @@ export const runsSketches = (item: Item): boolean => item.kind === 'board' && !!
 const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });
 
 /** The number of A0 where it is not the usual one. The boards of ST start again at 192. */
-const TOP: Record<string, number> = { 'arduino/mega-2560-rev3': 54, 'dfrobot/dfrduino-mega2560': 54, 'arduino/mkr-wifi-1010': 15, 'arduino/nano-esp32': 17 };
+const TOP: Record<string, number> = { 'arduino/mega-2560-rev3': 54, 'dfrobot/dfrduino-mega2560': 54, 'arduino/mkr-wifi-1010': 15, 'arduino/mkr-zero': 15, 'arduino/nano-esp32': 17 };
 
 const boards = new WeakMap<Item, { board: Board | undefined }>();
+
+/** The names that the ESP32 has for the pins that feel a finger and for those with a real voltage. */
+const TOUCH: Record<string, readonly (readonly [string, number])[]> = {
+  esp32: [...[4, 0, 2, 15, 13, 12, 14, 27, 33, 32].map((n, i) => [`T${i}`, n] as const), ['DAC1', 25], ['DAC2', 26]],
+  'esp32-s2': [...Array.from({ length: 14 }, (_, i) => [`T${i + 1}`, i + 1] as const), ['DAC1', 17], ['DAC2', 18]],
+  'esp32-s3': Array.from({ length: 14 }, (_, i) => [`T${i + 1}`, i + 1] as const),
+};
+
+/** Boards whose core switches the power of the colour light, and of the display, on before setup. In MicroPython the program does it. */
+const WAKES: Record<string, readonly number[]> = {
+  'adafruit/feather-esp32-s3-reverse-tft': [21, 7],
+  'adafruit/feather-esp32-s3-tft': [34, 21],
+  'adafruit/itsybitsy-esp32': [2],
+  'adafruit/qt-py-esp32-pico': [8],
+  'adafruit/qt-py-m0': [12],
+};
 
 /** The board as its programs see it. Undefined when it does not run sketches. */
 export function boardOf(item: Item): Board | undefined {
@@ -465,6 +701,10 @@ function read(item: Item): Board | undefined {
     pins.set(n, { ...pin });
     pin.analog = false;
   }
+  for (const [id, n] of Object.entries(TWICE[item.id] ?? {})) {
+    ids.set(n, [id]);
+    pins.set(n, { ...pins.get(numbers.get(id)!)!, analog: true, dac: false, touch: false });
+  }
   const list = ORDER[item.id];
   if (list)
     for (const [i, leg] of inOrder(list).entries()) {
@@ -488,21 +728,26 @@ function read(item: Item): Board | undefined {
       // The second line of an ESP32 has pins of its own, but the names RX and TX belong to the first one.
       if (role[w] && !(w.startsWith('UART') && words(p).some((x) => /^U[1-9][RT]XD$/.test(x)))) name(role[w]!, n);
       const channel = /^ADC(\d+)$/.exec(w);
+      // The core of this board writes the pin P0.06 of the chip as P0_06.
+      if (/^P[01]\.\d\d$/.test(w)) name(w.replace('.', '_'), n);
       if (family === 'avr' && channel) name(`A${channel[1]}`, n);
     }
     // On the small boards of Seeed A0 and D0 are the same pin.
     if (/^seeed\//.test(item.id) && pins.get(n)!.analog && /^D\d+$/.test(p.id)) name(p.id.replace('D', 'A'), n);
   }
-  for (const id of Object.keys(INSIDE[item.id] ?? {})) if (/^(LED|P[A-H]\d)/.test(id)) name(id, numbers.get(id));
+  for (const id of Object.keys(INSIDE[item.id] ?? {})) if (/^(LED|P[A-H]\d|P[01]\.\d)/.test(id)) name(id.replace('.', '_'), numbers.get(id));
   if (list) for (const [i, leg] of inOrder(list).entries()) name(`D${i}`, numbers.get(leg));
+  for (const [word, n] of TOUCH[modelOf(item.chip!)] ?? []) if (pins.has(n)) name(word, n);
   Object.assign(names, ROLES[item.id]);
   for (const word of Object.values(role)) if (NAMES[item.id]?.[word]) names[word] = Number(NAMES[item.id]![word]);
   // The core for the chips of Raspberry Pi has D0, D1 and so on for every board, by the number of the chip.
   if (family === 'rp2040' && byGpio && !NAMED.test(item.id)) for (const n of pins.keys()) if (n < 30 && !NAMES[item.id]?.[`D${n}`]) name(`D${n}`, n);
+  const lamp = colorLight(item);
   const [rgbPin, count] = RGB[item.id] ?? [];
-  const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin, order: colorLight(item)?.order };
+  const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin, order: lamp?.order };
   if (rgb) names['RGB_BUILTIN'] = rgb.alias;
   if (rgb && /^deneyap\//.test(item.id)) names['LED_BUILTIN'] = names['RGBLED'] = rgb.alias;
+  const [data, feeds] = [lamp?.data, lamp?.feeds].map((id) => (id === undefined ? undefined : numbers.get(id)));
   const light = LIGHT[item.id] ?? names['LED_BUILTIN'] ?? (/^arduino\//.test(item.id) ? numbers.get('D13') : undefined);
   if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
   else if (rgb) names['LED_BUILTIN'] = rgb.alias;
@@ -540,11 +785,11 @@ function read(item: Item): Board | undefined {
   };
   // The macro of the small boards gives a whole number, the function of the others does not.
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
-  if (BOARDS[item.id]) macros[BOARDS[item.id]!] = '1';
+  for (const word of BOARDS[item.id]?.split(' ') ?? []) macros[word] = '1';
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
   // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
   if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1', CONFIG_IDF_TARGET_ESP32: '1' });
-  if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64' });
+  if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64', ...(/^(espressif|generic|waveshare|wemos)\//.test(item.id) && { PIN_RGB_LED: String(rgb.pin) }) });
   // Programs for many boards ask `#ifndef LED_BUILTIN` before they take a pin of their own. The name stands for itself, so messages keep it.
   if (names['LED_BUILTIN'] !== undefined) macros['LED_BUILTIN'] = 'LED_BUILTIN';
   // The older name on boards with an ESP8266 or ESP32. Many programs still use it.
@@ -555,8 +800,11 @@ function read(item: Item): Board | undefined {
   const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
+  // The chips of the row PICO-V3 leave two of them free.
+  const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
+
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

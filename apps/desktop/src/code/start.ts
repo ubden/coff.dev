@@ -10,13 +10,19 @@ export function blinkFor(item: Item, language: Language): { tr: string; en: stri
   // the one with the light, so the light itself is asked.
   const color = light === board.chip.rgb?.alias ? colorLight(item) : undefined;
   const at = color && [...board.ids].find(([, ids]) => ids.includes(color.data))?.[0];
+  // On some boards the light gets its power from a pin. A few cores switch it on by themselves, MicroPython never does.
+  const { light: lamp, wakes } = board.chip;
+  const power = at !== undefined && lamp?.data === at && (language === 'python' || !wakes?.includes(lamp.feeds)) ? lamp.feeds : undefined;
   const both = (write: (say: (tr: string, en: string) => string) => string) => ({ tr: write((tr) => tr), en: write((_, en) => en) });
   if (language === 'arduino')
     return both((say) =>
       at !== undefined
-        ? `const int LIGHT_PIN = ${at};  // ${say('kartın üstündeki ışık', 'the light on the board')}
+        ? `const int LIGHT_PIN = ${at};  // ${say('kartın üstündeki ışık', 'the light on the board')}${power === undefined ? '' : `
+const int POWER_PIN = ${power};  // ${say('ışığa elektrik veren pin', 'the pin that powers the light')}`}
 
-void setup() {
+void setup() {${power === undefined ? '' : `
+  pinMode(POWER_PIN, OUTPUT);
+  digitalWrite(POWER_PIN, HIGH);`}
 }
 
 void loop() {
@@ -44,7 +50,8 @@ void loop() {
 from neopixel import NeoPixel
 from time import sleep
 
-light = NeoPixel(Pin(${at}), 1)  # ${say('kartın üstündeki ışık', 'the light on the board')}
+${power === undefined ? '' : `power = Pin(${power}, Pin.OUT, value=1)  # ${say('ışığa elektrik veren pin', 'the pin that powers the light')}
+`}light = NeoPixel(Pin(${at}), 1)  # ${say('kartın üstündeki ışık', 'the light on the board')}
 
 while True:
     light[0] = (0, 40, 0)  # ${say('kırmızı, yeşil, mavi', 'red, green, blue')}

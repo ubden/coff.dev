@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "id": "waveshare/esp32-s3-lcd-147",
+  "kind": "board",
+  "brand": "Waveshare",
+  "name": "ESP32-S3-LCD-1.47",
+  "category": "board",
+  "summary": {"tr": "Bilgisayara USB bellek gibi doğrudan takılan, ön yüzü boydan boya ekran olan ESP32-S3 kartı. Bilgisayarın yanında küçük bir gösterge ya da saat olur. Pinler ekranın arkasındadır; kart kabloyla değil, fişiyle takılır.", "en": "An ESP32-S3 board that plugs straight into a computer like a USB stick, with a display over its whole front. It makes a small gauge or clock beside your computer. The pins are behind the display, and the board uses its own plug instead of a cable."},
+  "chip": "ESP32-S3R8",
+  "aliases": ["ESP32-S3-LCD-1.47", "ESP32-S3 LCD 1.47", "ESP32-S3", "ESP32-S3R8", "1.47 inç ekran", "1.47 inch display", "ST7789", "172x320", "ekranlı ESP32", "ESP32 with display", "USB bellek", "USB stick", "USB-A", "micro SD", "TF card", "N16R8", "WS2812", "LVGL", "WiFi kartı", "WiFi board", "geliştirme kartı", "development board", "18 pin"],
+  "size": [22.72, 51.57],
+  "pcb": {"outline": {"shape": "path", "d": "M4.1 15.2H18.62a2.9 2.9 0 0 1 2.9 2.9V48.67a2.9 2.9 0 0 1 -2.9 2.9H4.1a2.9 2.9 0 0 1 -2.9 -2.9V18.1a2.9 2.9 0 0 1 2.9 -2.9z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GPIO43", "label": "TXD", "at": [2.47, 26.51], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "UART TX", "U0TXD"], "notes": [{"level": "info", "text": {"tr": "Arduino'nun ilk ayarında Serial yazıları USB'ye değil bu uçlara (TXD ve RXD) gider. Seri ekran için USB CDC On Boot ayarını Enabled yap.", "en": "With the first setting of Arduino, Serial goes to these pins (TXD and RXD) and not to USB. For the serial monitor set USB CDC On Boot to Enabled."}, "source": "boards"}]},
+    {"id": "GPIO44", "label": "RXD", "at": [2.47, 29.05], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "UART RX", "U0RXD"], "notes": [{"level": "info", "text": {"tr": "Arduino'nun ilk ayarında Serial yazıları USB'ye değil bu uçlara (TXD ve RXD) gider. Seri ekran için USB CDC On Boot ayarını Enabled yap.", "en": "With the first setting of Arduino, Serial goes to these pins (TXD and RXD) and not to USB. For the serial monitor set USB CDC On Boot to Enabled."}, "source": "boards"}]},
+    {"id": "GPIO13", "label": "13", "at": [2.47, 31.59], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "SPI MISO", "ADC2_CH2", "A12", "TOUCH13"], "notes": [{"level": "caution", "text": {"tr": "WiFi açıkken bu pinle analog ölçüm yapılamaz.", "en": "Analog reading does not work on this pin while WiFi is on."}, "source": "datasheet"}]},
+    {"id": "GPIO12", "label": "12", "at": [2.47, 34.13], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "SPI SCK", "ADC2_CH1", "A11", "TOUCH12"], "notes": [{"level": "caution", "text": {"tr": "WiFi açıkken bu pinle analog ölçüm yapılamaz.", "en": "Analog reading does not work on this pin while WiFi is on."}, "source": "datasheet"}]},
+    {"id": "GPIO11", "label": "11", "at": [2.47, 36.67], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "SPI MOSI", "ADC2_CH0", "A10", "TOUCH11"], "notes": [{"level": "caution", "text": {"tr": "WiFi açıkken bu pinle analog ölçüm yapılamaz.", "en": "Analog reading does not work on this pin while WiFi is on."}, "source": "datasheet"}]},
+    {"id": "GPIO10", "label": "10", "at": [2.47, 39.21], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "SPI CS", "ADC1_CH9", "A9", "TOUCH10"]},
+    {"id": "GPIO9", "label": "9", "at": [2.47, 41.75], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "I2C SCL", "ADC1_CH8", "A8", "TOUCH9"]},
+    {"id": "GPIO8", "label": "8", "at": [2.47, 44.29], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "I2C SDA", "ADC1_CH7", "A7", "TOUCH8"]},
+    {"id": "GPIO7", "label": "7", "at": [2.47, 46.83], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "ADC1_CH6", "A6", "TOUCH7"]},
+    {"id": "5V", "at": [20.25, 26.51], "kind": "rail", "style": "hole", "side": "right", "volts": 5, "functions": ["VBUS"], "limits": {"railMilliampsMax": {"value": 500, "source": "usb", "where": "Section 7.2.1: up to five unit loads of 100 mA", "when": {"tr": "Bilgisayarın USB'sinden beslenirken; kartın kendi harcadığı da bunun içinde.", "en": "While running from the USB port of a computer; what the board itself uses is included."}}}, "notes": [{"level": "danger", "text": {"tr": "Bu pin USB'nin 5 V hattına doğrudan bağlı, arada diyot yok. Buraya pil ya da adaptör bağlayacaksan önce USB kablosunu çıkar.", "en": "This pin is tied straight to the 5 V line of USB, with no diode in between. Unplug the USB cable before you connect a battery or an adapter here."}, "source": "schematic"}]},
+    {"id": "GND", "at": [20.25, 29.05], "kind": "ground", "style": "hole", "side": "right"},
+    {"id": "3V3", "at": [20.25, 31.59], "kind": "rail", "style": "hole", "side": "right", "volts": 3.3, "functions": ["3.3 V"], "limits": {"railMilliampsMax": {"value": 500, "source": "usb", "where": "Section 7.2.1: up to five unit loads of 100 mA; the regulator could give 800 mA (source docs)", "when": {"tr": "Bilgisayarın USB'sinden beslenirken; kartın kendi harcadığı da bunun içinde.", "en": "While running from the USB port of a computer; what the board itself uses is included."}}}, "notes": [{"level": "danger", "text": {"tr": "Sensörleri buradan besle, ama buraya 5 V bağlama. Pin doğrudan ESP32-S3'e gider, çip en çok 3,6 V ile çalışır.", "en": "Feed sensors from here, but do not connect 5 V to it. The pin goes straight to the ESP32-S3, and the chip runs on 3.6 V at most."}, "source": "datasheet"}]},
+    {"id": "GPIO1", "label": "1", "at": [20.25, 34.13], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH0", "A0", "TOUCH1"]},
+    {"id": "GPIO2", "label": "2", "at": [20.25, 36.67], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH1", "A1", "TOUCH2"]},
+    {"id": "GPIO3", "label": "3", "at": [20.25, 39.21], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH2", "A2", "TOUCH3"], "notes": [{"level": "info", "text": {"tr": "Açılışta okunur. Hata ayıklama (JTAG) yolunu seçebilir; normal ayarlı kartta etkisi yoktur.", "en": "Read at start-up. It can choose the debugging (JTAG) path; on a board with normal settings it has no effect."}, "source": "datasheet"}]},
+    {"id": "GPIO4", "label": "4", "at": [20.25, 41.75], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH3", "A3", "TOUCH4"]},
+    {"id": "GPIO5", "label": "5", "at": [20.25, 44.29], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH4", "A4", "TOUCH5"]},
+    {"id": "GPIO6", "label": "6", "at": [20.25, 46.83], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "ADC1_CH5", "A5", "TOUCH6"]}
+  ],
+  "internal": ["GPIO0", "GPIO14", "GPIO15", "GPIO16", "GPIO17", "GPIO18", "GPIO21", "GPIO38", "GPIO39", "GPIO40", "GPIO41", "GPIO42", "GPIO45", "GPIO48"],
+  "drawing": [
+    {"use": "block", "id": "reset", "hand": "reset", "at": [1.15, 22], "w": 2.4, "h": 1.9, "tone": "#2b2f33", "r": 0.15, "height": 1.6, "title": {"tr": "RST düğmesi (yanda)", "en": "RST button (at the side)"}, "info": {"tr": "Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "Press it and the board restarts; the program begins again. It does not delete the program."}},
+    {"use": "block", "id": "boot", "hand": "press:GPIO0", "pulled": true, "at": [21.57, 22], "w": 2.4, "h": 1.9, "tone": "#2b2f33", "r": 0.15, "height": 1.6, "title": {"tr": "BOOT düğmesi (yanda)", "en": "BOOT button (at the side)"}, "info": {"tr": "Basılı tutup RST düğmesine basarsan kart yeni program bekler. Program çalışırken GPIO0'a bağlı sıradan bir düğmedir.", "en": "Hold it and press RST, and the board waits for a new program. While a program runs it is an ordinary button on GPIO0."}},
+    {"use": "block", "id": "usb", "at": [11.36, 8], "w": 12, "h": 16, "tone": "#cfccc6", "r": 0.35, "height": 4.5, "material": "metal", "title": {"tr": "USB fişi (USB-A)", "en": "USB plug (USB-A)"}, "info": {"tr": "Karta güç verir, program yükler ve seri ekranı taşır. Bilgisayarın USB-A girişine doğrudan takılır. Girişe zor ulaşıyorsan bir USB uzatma kablosu kullan.", "en": "Powers the board, uploads programs and carries the serial monitor. It goes straight into a USB-A port of a computer. Use a USB extension cable if the port is hard to reach."}},
+    {"use": "block", "at": [8.29, 6.1], "w": 2.5, "h": 2.1, "tone": "#4a3a22", "height": 4.52, "r": 0.2},
+    {"use": "block", "at": [14.43, 6.1], "w": 2.5, "h": 2.1, "tone": "#4a3a22", "height": 4.52, "r": 0.2},
+    {"use": "disc", "at": [11.36, 9.5], "d": 1.1, "tone": "#dedbd5", "height": 4.55},
+    {"use": "disc", "at": [11.36, 12.9], "d": 1.3, "tone": "#6b4a35", "height": 4.55},
+    {"use": "block", "at": [11.36, 15.3], "w": 7.6, "h": 1.4, "tone": "#c07f2a", "height": 1, "r": 0.2},
+    {"use": "rgb-led", "id": "rgb", "at": [11.36, 50.8], "size": 0.8, "data": "GPIO38", "title": {"tr": "Renkli ışık (altta)", "en": "Colour light (below)"}, "info": {"tr": "Ekranın altındadır; ışığı aradaki saydam katmandan geçip kenarlardan görünür. GPIO38'den gelen veriyle istediğin renkte yanar: rgbLedWrite(38, 0, 0, 40) mavi yapar. Kırmızı ile yeşil yer değiştirmiş çıkarsa ilk iki sayıyı değiş tokuş et.", "en": "It sits below the display; its light passes through a clear layer and shows at the edges. It takes any colour you send through GPIO38: rgbLedWrite(38, 0, 0, 40) makes it blue. If red and green come out swapped, swap the first two numbers."}},
+    {"use": "block", "at": [11.36, 33.38], "w": 19.39, "h": 36.28, "tone": "#0d0f11", "height": 3.55, "r": 2.3},
+    {"use": "screen", "id": "screen", "at": [11.36, 34.35], "kind": "tft", "w": 17.39, "h": 32.35, "frame": [0.1, 0.1, 0.1, 0.1], "pixels": [172, 320], "height": 3.6, "title": {"tr": "Renkli ekran (172 x 320)", "en": "Colour display (172 x 320)"}, "info": {"tr": "1,47 inç renkli ekran. Çipi ST7789, SPI ile konuşur: SCK GPIO40, MOSI GPIO45, CS GPIO42, DC GPIO41, sıfırlama GPIO39. Arka ışığı GPIO48 HIGH olunca yanar.", "en": "A colour display of 1.47 inch. Its chip is an ST7789 and it talks over SPI: SCK GPIO40, MOSI GPIO45, CS GPIO42, DC GPIO41, reset GPIO39. The backlight is on while GPIO48 is HIGH."}}
+  ],
+  "limits": {
+    "logicVolts": {"value": 3.3, "source": "datasheet", "where": "Table 5-2, typical supply voltage"},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 5-4, VIH max = VDD + 0.3 V, with VDD = 3.3 V", "when": {"tr": "En üst uç, 3,3 V besleme için. Normal sinyal 3,3 V'tur, 5 V bağlanmaz.", "en": "Upper edge, for the 3.3 V supply. A normal signal is 3.3 V; 5 V must not be connected."}},
+    "inputHighVoltsMin": {"value": 2.48, "source": "datasheet", "where": "Table 5-4, VIH min = 0.75 x VDD, with VDD = 3.3 V"},
+    "ioMilliampsMax": {"value": 40, "source": "datasheet", "where": "Table 5-4, IOH typical 40 mA, IOL typical 28 mA", "when": {"tr": "Çipin tipik değeri: pin en güçlü ayardayken ve akım verirken. Pin akım alırken 28 mA.", "en": "Typical value of the chip, with the pin at its strongest setting and giving current. 28 mA when current flows into the pin."}},
+    "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "Table 2-1, note 5: default drive strength", "when": {"tr": "Pinlerin açılıştaki ayarı.", "en": "Setting of the pins after start-up."}},
+    "ioMilliampsTotal": {"value": 1500, "source": "datasheet", "where": "Table 5-1, absolute maximum ratings", "when": {"tr": "Çipin kesin sınırı, çalışma değeri değil. Kartın güç devresi bu kadar akım veremez.", "en": "Absolute limit of the chip, not a working value. The power supply of the board cannot give this much."}},
+    "adcVoltsMax": {"value": 2.9, "source": "datasheet", "where": "Table 5-6, ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
+    "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1.1: up to 240 MHz"},
+    "flashKilobytes": {"value": 16384, "source": "docs", "where": "Features: 16MB Flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.3 MB of it is for your program; the setting can be changed."}},
+    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
+  },
+  "features": [
+    {"what": "wifi", "source": "docs", "where": "Features: 2.4 GHz Wi-Fi (802.11 b/g/n)"},
+    {"what": "bluetooth-le", "source": "docs", "where": "Features: Bluetooth 5 (LE)"},
+    {"what": "display", "source": "docs", "where": "Features: 1.47-inch LCD screen, 172 x 320"},
+    {"what": "sd-card", "source": "docs", "where": "Features: on-board TF card slot"}
+  ],
+  "guide": [
+    {"text": {"tr": "Arduino IDE'de \"Waveshare ESP32-S3-LCD-1.47\" kartını seç. Serial.print yazıları görünsün diye Araçlar menüsünden \"USB CDC On Boot\" ayarını Enabled yap.", "en": "Choose the board \"Waveshare ESP32-S3-LCD-1.47\" in the Arduino IDE. To see what Serial.print writes, set \"USB CDC On Boot\" to Enabled in the Tools menu."}},
+    {"text": {"tr": "Ekran için \"Adafruit ST7735 and ST7789\" kütüphanesini kur. SPI.begin(40, -1, 45, 42) ile başlat, tft.init(172, 320) yaz. Arka ışık için önce pinMode(48, OUTPUT), sonra digitalWrite(48, HIGH) yaz.", "en": "For the display install the library \"Adafruit ST7735 and ST7789\". Begin with SPI.begin(40, -1, 45, 42), write tft.init(172, 320). For the backlight write pinMode(48, OUTPUT) and then digitalWrite(48, HIGH)."}},
+    {"text": {"tr": "Pinler ekranın arkasındadır ve adları orada yazar. Arkayı çevirince sağ ile sol yer değişir. Başlıkları lehimlerken ekranı sökme, havyayı yandan tut.", "en": "The pins are behind the display, with their names printed there. Left and right swap when you turn the board over. Do not take the display off to solder headers; hold the iron at an angle."}},
+    {"text": {"tr": "LED bağlamak için 1 numaralı pinden 330 Ω dirence, dirençten LED'in uzun bacağına, kısa bacağından GND'ye git.", "en": "For an LED go from pin 1 to a 330 Ω resistor, from the resistor to the long leg of the LED and from its short leg to GND."}, "pins": ["GPIO1", "GND"]},
+    {"text": {"tr": "I2C sensörünün + ucunu 3V3'e, eksi ucunu GND'ye, SDA'sını 8'e, SCL'sini 9'a bağla.", "en": "Connect the plus of an I2C sensor to 3V3, its minus to GND, SDA to 8 and SCL to 9."}, "pins": ["3V3", "GND", "GPIO8", "GPIO9"]},
+    {"text": {"tr": "Micro SD kart yuvası da arkadadır. SPI ile kullanırken SCK 14, MOSI 15, MISO 16 ve CS 21 numaralı iç pinlerdir.", "en": "The micro SD slot is on the back too. Over SPI it uses the inner pins 14 (SCK), 15 (MOSI), 16 (MISO) and 21 (CS)."}}
+  ],
+  "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-31"},
+    {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-31"},
+    {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (names, speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-31"},
+    {"id": "core", "title": "Arduino core for the ESP32: pins of the board \"Waveshare ESP32-S3-LCD-1.47\", Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/waveshare_esp32_s3_lcd_147/pins_arduino.h", "accessed": "2026-12-31"},
+    {"id": "docs", "title": "ESP32-S3-LCD-1.47: features, pinout picture, dimensions and onboard resources, Waveshare", "url": "https://docs.waveshare.com/ESP32-S3-LCD-1.47", "accessed": "2026-12-31"},
+    {"id": "schematic", "title": "ESP32-S3-LCD-1.47 schematic, Waveshare", "url": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47/ESP32-S3-LCD-1.47_schematic_diagram.pdf", "accessed": "2026-12-31"},
+    {"id": "panel", "title": "LBS147TC-IF15 specification (1.47 inch display module with 172 x 320 dots), published by Waveshare for this board", "url": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47/1.47inch_LCD_Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes and pitch: dimension picture of the Waveshare documentation (36.37 x 20.32 mm). Lit area and border: drawing of the display module. Pin order: pinout picture. Plug and side buttons: measured in the pictures. Front view; the pins are behind the display and are shown through it. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The exact place of the colour light under the display is not shown in the pictures. Whether the light takes red or green first is not stated; the same light on the ESP32-C6-Zero takes red first."
+  }
+}

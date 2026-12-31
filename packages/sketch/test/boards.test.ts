@@ -43,6 +43,18 @@ describe('the numbers and names of a board', () => {
     ['sparkfun/pro-micro-rp2040', { LED_BUILTIN: 25, SDA: 16, SCL: 17, SCK: 22 }],
     // The display on it is on 5 and 6, but the core does not know that.
     ['generic/esp32-c3-oled-042', { SDA: 8, SCL: 9 }],
+    ['arduino/mkr-zero', { LED_BUILTIN: 32, A0: 15, SDA: 11, SCL: 12, SS: 4 }],
+    ['arduino/zero', { LED_BUILTIN: 13, A0: 14, SDA: 20, SCL: 21, SS: 16 }],
+    ['adafruit/trinket-m0', { LED_BUILTIN: 13, A0: 1, SDA: 0, SCL: 2 }],
+    ['adafruit/fruit-jam', { LED_BUILTIN: 29, A0: 40, SDA: 20, RX: 9 }],
+    ['nice-keyboards/nice-nano-v2', { LED_BUILTIN: 22, P0_06: 0, P1_07: 20, P0_13: 21, P0_15: 22, SDA: 6 }],
+    ['sparkfun/esp32-thing', { LED_BUILTIN: 5, SS: 2, T0: 4, T9: 32, DAC1: 25 }],
+    ['espressif/esp32-s2-devkitm-1', { LED_BUILTIN: 65, T1: 1, T14: 14, DAC2: 18 }],
+    ['heltec/wifi-lora-32-v3', { LED_BUILTIN: 35, SDA: 41, SCL: 42, T7: 7 }],
+    ['wemos/s3', { RGB_BUILTIN: 87, SDA: 42, SCL: 41 }],
+    ['stmicroelectronics/nucleo-l031k6', { LED_BUILTIN: 13, A0: 192, SDA: 4, SCL: 5 }],
+    ['cytron/motion-2350-pro', { LED_BUILTIN: 2, A0: 26, SDA: 16, MOSI: 7 }],
+    ['wiznet/w5500-evb-pico', { LED_BUILTIN: 25, SDA: 4, SS: 17 }],
     ['pimoroni/pico-plus-2', { LED_BUILTIN: 25, A0: 40, A2: 42, SDA: 4, MOSI: 35 }],
   ])('%s', (id, wanted) => expect(names(id)).toMatchObject(wanted));
 
@@ -70,6 +82,13 @@ describe('numbers and lines beside the usual ones', () => {
     expect(second('adafruit/qt-py-rp2040')).toBe('22/23');
     expect(second('seeed/xiao-rp2040')).toBe('');
     expect(second('espressif/esp32-devkitc-v4')).toBe('');
+    expect(second('cytron/maker-pi-rp2040')).toBe('2/3');
+  });
+
+  it('knows the second number of a pin that hangs on two legs of the chip', () => {
+    // On this board GPIO25 and GPIO36 end at the same hole.
+    const { ids, chip } = boardOf(itemOf('m5stack/stickc-plus2'))!;
+    expect([ids.get(36), chip.pins.get(36)!.analog, chip.pins.get(36)!.dac]).toEqual([ids.get(25), true, false]);
   });
 
   it('measures on the Pico Plus 2 only with the names of the analog pins', () => {

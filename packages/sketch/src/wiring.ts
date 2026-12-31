@@ -299,6 +299,8 @@ export class Wiring {
       const now = hand === 'high' ? 1 : hand === 'low' ? 0 : isPulse(hand) ? hand.duty : isFlat(hand) ? Number(hand.volts > 1.5) : undefined;
       if (now === undefined) told.delete(c.pin);
       else told.set(c.pin, now);
+      // A light on the board works as soon as the program has switched its power on.
+      if (now !== before && entry.place instanceof Aboard) entry.place.looked = -1;
       if (!quiet && now !== before) this.tap?.cut();
       if (!quiet && now !== before && this.awake(entry)) c.device.edge(c.pin, (now ?? entry.place.level(c.pin) ?? 1) > 0.5);
     }
