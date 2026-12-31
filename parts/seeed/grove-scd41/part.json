@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "seeed/grove-scd41",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - CO2 & Temperature & Humidity Sensor (SCD41)",
+  "title": {"tr": "Karbondioksit sensörü (Grove SCD41)", "en": "Carbon dioxide sensor (Grove SCD41)"},
+  "category": "sensor",
+  "summary": {"tr": "Havadaki karbondioksiti ışıkla ölçer, yanında sıcaklık ve nem de verir. Sınıfta pencere açma zamanını gösteren bir lamba yapabilirsin: 1000 ppm dolayında hava bayatlamış demektir. İlk sayı 5 saniye sonra gelir; sensöre üfleme, değer dakikalarca yüksek kalır.", "en": "It measures the carbon dioxide in the air with light and gives temperature and humidity too. Make a lamp that tells a classroom when to open the window: around 1000 ppm the air is stale. The first number comes after 5 seconds; do not breathe on it, or the value stays high for minutes."},
+  "chip": "SCD41",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove SCD41", "SCD41", "SCD4x", "CO2", "carbon dioxide", "karbondioksit", "hava kalitesi", "air quality", "sıcaklık", "nem", "havalandırma", "101020952"],
+  "size": [20, 24.2],
+  "pcb": {"outline": {"shape": "path", "d": "M0 21.3A0.8 0.8 0 0 0 0.8 22.1L7.8 22.1A0.1 0.1 0 0 1 7.9 22.2A2 2 0 0 0 9.9 24.2L10.1 24.2A2 2 0 0 0 12.1 22.2A0.1 0.1 0 0 1 12.2 22.1L19.2 22.1A0.8 0.8 0 0 0 20 21.3L20 14.3A0.1 0.1 0 0 0 19.9 14.2A2 2 0 0 1 17.9 12.2L17.9 12A2 2 0 0 1 19.9 10A0.1 0.1 0 0 0 20 9.9L20 2.9A0.8 0.8 0 0 0 19.2 2.1L12.2 2.1A0.1 0.1 0 0 1 12.1 2A2 2 0 0 0 10.1 0L9.9 0A2 2 0 0 0 7.9 2A0.1 0.1 0 0 1 7.8 2.1L0.8 2.1A0.8 0.8 0 0 0 0 2.9L0 9.9A0.1 0.1 0 0 0 0.1 10A2 2 0 0 1 2.1 12L2.1 12.2A2 2 0 0 1 0.1 14.2A0.1 0.1 0 0 0 0 14.3L0 21.3Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [16.85, 15.1], "kind": "input", "style": "contact", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [16.85, 13.1], "kind": "io", "style": "contact", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [16.85, 11.1], "kind": "supply", "style": "contact", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA go up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [16.85, 9.1], "kind": "ground", "style": "contact", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SCL2", "label": "SCL", "at": [6.19, 19.97], "kind": "input", "style": "hole", "side": "bottom", "optional": true, "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Yandaki SCL ile aynı hat. Pin lehimleyip breadboarda takmak içindir.", "en": "The same line as SCL at the side. It is for soldering pins and using a breadboard."}, "source": "sch"}]},
+    {"id": "SDA2", "label": "SDA", "at": [8.73, 19.97], "kind": "io", "style": "hole", "side": "bottom", "optional": true, "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Yandaki SDA ile aynı hat.", "en": "The same line as SDA at the side."}, "source": "sch"}]},
+    {"id": "VCC2", "label": "VCC", "at": [11.27, 19.97], "kind": "supply", "style": "hole", "side": "bottom", "optional": true, "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Yandaki VCC ile aynı hat.", "en": "The same line as VCC at the side."}, "source": "sch"}]},
+    {"id": "GND2", "label": "GND", "at": [13.81, 19.97], "kind": "ground", "style": "hole", "side": "bottom", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Yandaki GND ile aynı hat.", "en": "The same line as GND at the side."}, "source": "sch"}]}
+  ],
+  "joined": [["SCL", "SCL2"], ["SDA", "SDA2"], ["VCC", "VCC2"], ["GND", "GND2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 2.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 22.1], "d": 2.2},
+    {"use": "silk-text", "at": [6.14, 18.04], "text": "SCL", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [8.61, 18.04], "text": "SDA", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [11.18, 18.04], "text": "VCC", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [13.84, 18.04], "text": "GND", "size": 0.76, "align": "left"},
+    {"use": "led-chip", "id": "power", "at": [17.82, 18.93], "rot": 90, "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Modüle gerilim gelince yanar.", "en": "Lit while the module has power."}},
+    {"use": "block", "at": [10, 12.1], "w": 10.2, "h": 10.2, "tone": "#2c7a5a", "r": 0.2, "height": 0.8},
+    {"use": "block", "at": [10, 12.1], "w": 8.6, "h": 8.6, "tone": "#c3c7ca", "r": 1.4, "height": 6.4, "material": "metal"},
+    {"use": "block", "id": "sensor", "hand": "feel:co2", "at": [10, 12.1], "w": 6.4, "h": 6.4, "tone": "#1d1f21", "r": 0.6, "height": 6.5, "title": {"tr": "SCD41 algılayıcı", "en": "SCD41 sensor"}, "info": {"tr": "Hava beyaz zardan içeri girer. İçeride bir ışık havayı aydınlatır, küçük bir mikrofon karbondioksitin çıkardığı sesi dinler.", "en": "Air goes in through the white membrane. Inside, light shines on it and a tiny microphone listens to the sound that carbon dioxide makes."}},
+    {"use": "block", "at": [10, 12.1], "w": 5, "h": 5, "tone": "#f4f4f0", "r": 0.4, "height": 6.6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.4, "source": "wiki", "where": "Specification, working voltage 2.4V~5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 2.4V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 15, "source": "datasheet", "where": "Table 4, average supply current, one measurement every 5 seconds, typical 15 mA at 3.3 V, 11 mA at 5 V", "when": {"tr": "Yalnız sensör, 3,3 V ile ölçerken ortalama. 5 V ile 11 mA.", "en": "The sensor alone, on average while measuring at 3.3 V. It is 11 mA at 5 V."}},
+    "supplyMilliampsPeak": {"value": 205, "source": "datasheet", "where": "Table 4, peak supply current, max 205 mA at 3.3 V", "when": {"tr": "Işık yandığı kısa anda en çok, 3,3 V ile. Uno’nun 3V3 pini buna yetmez, 5V pinini kullan.", "en": "At most, for the short moment when the light is on, at 3.3 V. The 3V3 pin of an Uno is too weak for that; use its 5V pin."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Table 4, input high level voltage, at most 1 x VDD", "when": {"tr": "SCL ve SDA için, VCC 5 V iken. Sinyal, VCC’ye verdiğin gerilimi geçmemeli.", "en": "For SCL and SDA with VCC at 5 V. The signals should not go above the voltage you give to VCC."}}
+  },
+  "i2c": {"addresses": ["0x62"], "source": "wiki"},
+  "senses": [
+    {"id": "co2", "min": 400, "max": 5000, "source": "datasheet"},
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "scd4x",
+    "source": "datasheet",
+    "where": "Section 3: Table 9 overview of commands, sections 3.5 to 3.10, checksum in section 3.11"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider. Uno kartında bunlar A5 ve A4 pinleridir, ESP32 kartında çoğunlukla 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA. On an Uno these are A5 and A4, on an ESP32 mostly 22 and 21."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda ölçümü başlat ve ilk değer için 5 saniye bekle. Sonra 5 saniyede bir yeni değer gelir.", "en": "Start the measurement in the program and wait 5 seconds for the first value. After that a new one comes every 5 seconds."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Haftada en az bir kez pencereyi açık bırak ya da sensörü dışarı çıkar. Sensör temiz havayı görünce kendini ayarlar.", "en": "Leave the window open or take the sensor outside at least once a week. It adjusts itself when it meets fresh air."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - CO2 & Temperature & Humidity Sensor (SCD41), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-CO2_&_Temperature_&_Humidity_Sensor-SCD41/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Grove - CO2 & Temperature & Humidity Sensor (SCD41), schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-CO2&Temperature&HumiditySensor-SCD4/res/SCH&PCB.zip", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SCD4x, Breaking the size barrier in CO2 sensing, data sheet, Sensirion (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-CO2&Temperature&HumiditySensor-SCD4/res/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "air", "title": "ENS160 data sheet, ScioSense (copy at DFRobot), Table 5: what values of CO2 mean for a room", "url": "https://dfimg.dfrobot.com/wiki/20208/SEN0514_ens160_datasheet_1.0.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board files. The Grove socket sits on the back; its four pins are drawn beside the sensor, where the cable goes in, in the order seen from the front. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page says that the sensor also measures pressure; the data sheet does not, so it is left out. The 1000 ppm come from a table in the data sheet of another sensor (ENS160). The power light adds a little current."
+  }
+}

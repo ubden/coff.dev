@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "seeed/grove-dry-reed-relay",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Dry-Reed Relay",
+  "title": {"tr": "Reed röle (Grove Dry-Reed Relay)", "en": "Reed relay (Grove Dry-Reed Relay)"},
+  "category": "module",
+  "summary": {"tr": "Kontağı cam bir tüpün içinde kapalı durur; çok hızlıdır ve milyonlarca kez açılıp kapanabilir. Küçük bir lamba ya da başka bir devrenin sinyali için uygundur. Üretici motor bağlamamanı ister: motorun kıvılcımı bu ince kontağı yapıştırabilir.", "en": "Its contact is sealed in a glass tube; it is very fast and can open and close millions of times. It suits a small lamp or the signal of another circuit. The maker asks you not to connect a motor: its sparks can weld this thin contact."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Dry-Reed Relay", "reed relay", "reed röle", "dil röle", "relay", "röle", "kuru kontak", "103020014"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [4.32, 8.92], "kind": "input", "style": "socket", "side": "left", "functions": ["Relay on when 1"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "1 olunca kontak kapanır, 0 olunca açılır. Bobini karttaki transistör sürer, pin bobinin akımını taşımaz.", "en": "The contact closes at 1 and opens at 0. A transistor on the board drives the coil, so your pin does not carry its current."}, "source": "sch"}]},
+    {"id": "NC", "at": [4.32, 10.92], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything on this module. Leave it open."}, "source": "sch"}]},
+    {"id": "VCC", "at": [4.32, 12.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "GND", "at": [4.32, 14.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SW1", "at": [20.2, 6.2], "kind": "passive", "style": "socket", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Kontağın iki ucundan biri. İki ucun yeri değişebilir, artısı eksisi yoktur.", "en": "One of the two ends of the contact. The ends can be swapped, there is no plus or minus."}, "source": "sch"}]},
+    {"id": "SW2", "at": [25.28, 6.2], "kind": "passive", "style": "socket", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Kontağın iki ucundan biri. İki ucun yeri değişebilir, artısı eksisi yoktur.", "en": "One of the two ends of the contact. The ends can be swapped, there is no plus or minus."}, "source": "sch"}, {"level": "danger", "text": {"tr": "Bu uçlara yalnız pil ya da küçük bir adaptör gibi düşük gerilim bağla. Bu program şebeke elektriğini anlatmaz; prizle ilgili işi elektrikçi yapar.", "en": "Connect only low voltage here, from a battery or a small adapter. This program is not about mains electricity; work on a wall socket is for an electrician."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.92], "d": 2.2},
+    {"use": "block", "id": "socket", "at": [4.02, 11.92], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "height": 1.6, "material": "plastic-white", "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [6.07, 11.92], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [4.02, 7.37], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [4.02, 16.47], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [1.87, 8.67], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [1.87, 15.17], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [4.32, 8.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [4.32, 10.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [4.32, 12.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [4.32, 14.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "passive", "at": [11.95, 8.11], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13.85, 8.11], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.33, 18.27], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.68, 14.46], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.41, 11.29], "kind": "c", "size": "0603"},
+    {"use": "diode-smd", "at": [8.64, 15.1], "rot": 90, "w": 3.4, "h": 1.4},
+    {"use": "sot23", "at": [9.4, 8.11], "rot": 90, "pins": 3},
+    {"use": "led-chip", "id": "light", "at": [4.32, 20.17], "rot": 180, "color": "green", "size": "0603", "light": "pin:SIG", "title": {"tr": "Röle ışığı", "en": "Relay light"}, "info": {"tr": "Bobine akım verilince yanar.", "en": "Lit while the coil has current."}},
+    {"use": "block", "at": [25.28, 16.36], "w": 25.2, "h": 7.8, "tone": "#1f2124", "r": 0.6, "height": 8},
+    {"use": "block", "id": "relay", "at": [25.88, 16.36], "w": 16.6, "h": 7.4, "tone": "#5cb878", "r": 0.6, "height": 9, "title": {"tr": "Reed röle (BR)", "en": "Reed relay (BR)"}, "info": {"tr": "İçinde bobin sarılı bir cam tüp vardır. Bobin mıknatıs olunca tüpün içindeki iki ince metal birbirine değer.", "en": "Inside there is a glass tube with a coil around it. When the coil becomes a magnet, two thin metal strips in the tube touch."}},
+    {"use": "terminal", "id": "screws", "at": [22.74, 6.2], "rot": 180, "ways": 2, "pitch": 5.08, "tone": "#3f9c4d", "title": {"tr": "Vidalı uç", "en": "Screw terminal"}, "info": {"tr": "Açıp kapatmak istediğin telin iki ucu buraya girer.", "en": "The two ends of the wire you want to switch go in here."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "wiki", "where": "Specifications, voltage, min"},
+    "supplyVoltsMax": {"value": 5.2, "source": "wiki", "where": "Specifications, voltage, max", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliampsPeak": {"value": 14, "source": "relay", "where": "Coil 250 Ω at 5 V, together with the 100 Ω in series on the board", "when": {"tr": "Kontak kapalıyken bobinin akımı, hesaplandı. Işık birkaç mA daha ekler.", "en": "Current of the coil while the contact is closed, worked out. The light adds a few mA."}},
+    "switchVoltsMax": {"value": 60, "source": "relay", "where": "Contact rating, max. switching voltage 60 V DC", "when": {"tr": "Kontak için üst sınır, doğru akımda.", "en": "Upper limit of the contact, for direct current."}},
+    "switchMilliampsMax": {"value": 500, "source": "relay", "where": "Contact rating, max. switching current 0.5 A", "when": {"tr": "Kontak için üst sınır. Gerilim çarpı akım 10 W’ı da geçmemeli.", "en": "Upper limit of the contact. Volts times amps must also stay below 10 W."}}
+  },
+  "works": {
+    "as": "switches",
+    "pins": {"on": ["SIG"], "one": ["SW1"], "other": ["SW2"]},
+    "levels": {"up": 2, "down": 0.6, "of": "volts"},
+    "drive": [{"supply": 5, "high": [[0.00015, 1]]}],
+    "source": "relay",
+    "where": "Contact arrangement 1 Form A; contact resistance 150 mΩ at most. The two levels are assumed for the transistor S9013 behind 2 kΩ"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 5V’a, siyah teli GND’ye bağla. Bobin en az 3,75 V ister, 3V3 pini yetmeyebilir.", "en": "Connect the red wire to 5V and the black one to GND. The coil needs at least 3.75 V; the 3V3 pin may not be enough."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir çıkış pinine bağla. ESP32 ve Pico’nun 3,3 V’luk sinyali de yeter.", "en": "Connect the yellow wire to an output pin. The 3.3 V signal of an ESP32 or a Pico is enough too."}, "pins": ["SIG"]},
+    {"text": {"tr": "Lambanın artı telini kes; kesilen iki ucu iki vidaya sıkıştır. Kontak bir anahtar gibi araya girmiş olur.", "en": "Cut the plus wire of the lamp and clamp the two ends under the two screws. The contact now sits in the wire like a switch."}, "pins": ["SW1", "SW2"]},
+    {"text": {"tr": "Motor, röle bobini ya da mıknatıs bağlama. Onlar için bir MOSFET ya da büyük bir röle kullan.", "en": "Do not connect a motor, a relay coil or a magnet. Use a MOSFET or a bigger relay for them."}, "pins": ["SW1", "SW2"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Dry-Reed Relay, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Dry-Reed_Relay/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Grove - Dry-Reed Relay, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Dry-Reed_Relay/res/Grove-Dry-Reed_Relay_Eagle_File.zip", "accessed": "2026-12-31"},
+    {"id": "relay", "title": "BR reed relay data sheet (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Dry-Reed_Relay/res/Dry-Reed_Relay_Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board files. Body of the relay: its data sheet and the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "With the 100 Ω in front the coil gets only about 3.6 V from a 5 V supply: enough for the 3.5 V of the sheet, less than the 3.75 V of the page. The page also names a carrying current of 1 A; the smaller switching current is used. The program does not count the coil."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "seeed/grove-force-fsr402",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Round Force Sensor(FSR402)",
+  "title": {"tr": "Kuvvet sensörü (Grove FSR402)", "en": "Force sensor (Grove FSR402)"},
+  "category": "sensor",
+  "summary": {"tr": "Yuvarlak, incecik bir yaprak: üstüne bastıkça direnci düşer, çıkan gerilim yükselir. Koltuğa oturulduğunu, bir şeyin alındığını ya da ne kadar sert basıldığını anlamaya yarar. Tartı değildir: aynı ağırlıkta her seferinde biraz başka bir sayı verir.", "en": "A round, very thin leaf: the harder you press, the lower its resistance and the higher the voltage. It can tell that someone sits down, that a thing was taken away or how hard a finger presses. It is not a scale: with the same weight it gives a slightly different number each time."},
+  "chip": "FSR402",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove FSR402", "FSR402", "FSR", "force sensor", "kuvvet sensörü", "basınç sensörü", "baskı", "pressure", "ağırlık", "101020553"],
+  "size": [75, 23.84],
+  "pcb": {"outline": {"shape": "path", "d": "M0.81 1.92A0.8 0.8 0 0 0 0.01 2.72L0.01 9.22A0.3 0.3 0 0 0 0.31 9.52A2.42 2.42 0 0 1 0.31 14.32A0.3 0.3 0 0 0 0.01 14.62L0.01 21.12A0.8 0.8 0 0 0 0.81 21.92L7.91 21.92A0.2 0.2 0 0 1 8.11 22.12A1.91 1.91 0 0 0 11.91 22.12A0.2 0.2 0 0 1 12.11 21.92L19.21 21.92A0.8 0.8 0 0 0 20.01 21.12L20.01 14.62A0.3 0.3 0 0 0 19.71 14.32A2.42 2.42 0 0 1 19.71 9.52A0.3 0.3 0 0 0 20.01 9.22L20.01 2.72A0.8 0.8 0 0 0 19.21 1.92L12.21 1.92A0.3 0.3 0 0 1 11.91 1.62A1.92 1.92 0 0 0 8.11 1.62A0.3 0.3 0 0 1 7.81 1.92L0.81 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "OUT", "at": [3.64, 14.93], "kind": "output", "style": "socket", "side": "left", "functions": ["Analog out"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Basıldıkça gerilimi yükselir ama 3,3 V'u geçmez. ESP32 ve Pico'ya doğrudan bağlanır.", "en": "Its voltage rises when you press, but it does not go above 3.3 V. It can go straight to an ESP32 or a Pico."}, "source": "wiki"}]},
+    {"id": "NC", "at": [3.64, 12.93], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything on this module. Leave it open."}, "source": "sch"}]},
+    {"id": "VCC", "at": [3.64, 10.93], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "GND", "at": [3.64, 8.93], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10.01, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10.01, 21.92], "d": 2.2},
+    {"use": "block", "id": "socket", "at": [3.94, 11.93], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "height": 1.6, "material": "plastic-white", "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [1.89, 11.93], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [3.94, 7.38], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [3.94, 16.48], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [6.09, 8.68], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [6.09, 15.18], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "height": 7.7, "material": "plastic-white"},
+    {"use": "block", "at": [3.64, 14.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [3.64, 12.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [3.64, 10.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [3.64, 8.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "silk-text", "at": [6.94, 9.01], "text": "GND", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [6.94, 11.04], "text": "VCC", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [6.94, 13.08], "text": "NC", "size": 0.76, "align": "left"},
+    {"use": "silk-text", "at": [6.94, 14.98], "text": "OUT", "size": 0.76, "align": "left"},
+    {"use": "passive", "at": [16.71, 17.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.2, 17.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [10.25, 5.83], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.71, 5.83], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.32, 5.83], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.84, 5.83], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [18.24, 17.9], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [8.46, 18.03], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "sot23", "at": [12.78, 5.83], "rot": 270, "pins": 3, "id": "reg", "title": {"tr": "3,3 V düzenleyici", "en": "3.3 V regulator"}, "info": {"tr": "Gelen gerilimi 3,3 V yapar. Bu yüzden OUT pini 5 V ile beslesen de 3,3 V’u geçmez.", "en": "Makes 3.3 V from the supply. That is why OUT stays below 3.3 V even with 5 V."}},
+    {"use": "sot23", "at": [12.52, 18.03], "pins": 5, "id": "amp", "title": {"tr": "Yükselteç (TLV521)", "en": "Amplifier (TLV521)"}, "info": {"tr": "Gerilimi olduğu gibi geçirir ama arkasındaki kart ölçümü bozamaz.", "en": "Passes the voltage on unchanged, but keeps your board from disturbing the reading."}},
+    {"use": "block", "at": [37.5, 11.93], "w": 41, "h": 7.6, "tone": "#c4e8de", "r": 0.3, "height": 0.4, "material": "plastic-white"},
+    {"use": "block", "at": [37.5, 10.66], "w": 41, "h": 1.2, "tone": "#c9c5b2", "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [37.5, 13.2], "w": 41, "h": 1.2, "tone": "#c9c5b2", "height": 0.45, "material": "metal"},
+    {"use": "disc", "at": [65.8, 11.93], "d": 18.3, "tone": "#232427", "height": 0.5},
+    {"use": "disc", "id": "pad", "hand": "feel:grams", "at": [65.8, 11.93], "d": 14.68, "tone": "#8b8574", "height": 0.6, "title": {"tr": "Basılan yer", "en": "Place to press"}, "info": {"tr": "Duyarlı alanın çapı 14,68 mm’dir. Bütün alana eşit basan yumuşak bir ped, ölçümü daha düzenli yapar.", "en": "The sensitive area is 14.68 mm wide. A soft pad that presses evenly on all of it gives steadier readings."}},
+    {"use": "block", "at": [59.8, 11.93], "w": 0.7, "h": 5.5, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [61.3, 11.93], "w": 0.7, "h": 9.66, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [62.8, 11.93], "w": 0.7, "h": 11.76, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [64.3, 11.93], "w": 0.7, "h": 12.85, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [65.8, 11.93], "w": 0.7, "h": 13.2, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [67.3, 11.93], "w": 0.7, "h": 12.85, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [68.8, 11.93], "w": 0.7, "h": 11.76, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [70.3, 11.93], "w": 0.7, "h": 9.66, "tone": "#b9b19b", "height": 0.62},
+    {"use": "block", "at": [71.8, 11.93], "w": 0.7, "h": 5.5, "tone": "#b9b19b", "height": 0.62},
+    {"use": "terminal", "id": "screws", "at": [13.92, 11.93], "rot": 270, "ways": 2, "pitch": 2.54, "tone": "#3f9c4d", "title": {"tr": "Vidalı uç", "en": "Screw terminal"}, "info": {"tr": "Sensörün iki ucu buraya sıkıştırılır. Hangisinin nereye geldiği önemli değildir.", "en": "The two ends of the sensor are clamped here. Either way round is fine."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, working voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 3.3V/5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "grams", "max": 1000, "source": "fsr"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "grams", "at": [[0, 0.01], [20, 1.48], [50, 1.76], [100, 2.09], [200, 2.34], [320, 2.49], [450, 2.61], [710, 2.8], [1000, 2.87]], "ohms": 100}},
+    "source": "fsr",
+    "where": "Page 3, graph of force and VOUT, line for 30 kΩ, read from the picture and turned from 5 V to the 3.3 V of this board. Above 1000 g the graph ends. The 100 Ω of the output are assumed"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 5V ya da 3V3 pinine, siyah teli GND’ye bağla.", "en": "Connect the red wire to 5V or 3V3 and the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir analog pine bağla. Boşta neredeyse 0, sert basınca Uno kartında 600’ün biraz üstünü okursun.", "en": "Connect the yellow wire to an analog pin. You read almost 0 when nothing presses and a little over 600 on an Uno when you press hard."}, "pins": ["OUT"]},
+    {"text": {"tr": "Programda tek sayıya güvenme: \"hafif\", \"orta\", \"sert\" gibi üç aralık seç.", "en": "Do not trust a single number in the program: choose three ranges such as \"light\", \"medium\" and \"hard\"."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sensörün kuyruğunu bükme ve üstünde ağır bir şeyi günlerce bırakma; değer yavaş yavaş kayar.", "en": "Do not fold the tail of the sensor and do not leave something heavy on it for days; the reading drifts slowly."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Round Force Sensor FSR402, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Round_Force_Sensor_FSR402/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Grove - Round Force Sensor FSR402, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Round_Force_Sensor_FSR402/res/Grove-Round_Force_Sensor_FSR402.zip", "accessed": "2026-12-31"},
+    {"id": "fsr", "title": "FSR 400 Series data sheet, PDS-10004-C, Interlink Electronics (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Round_Force_Sensor_FSR402/res/FSR402.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board files. Length with the sensor (75 mm): the wiki; diameter of the sensor: the FSR sheet; its tail and paper: product photo. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sense of the program is called weight and counts in grams, as the graph of the maker does. A weight lying on the leaf presses differently from a finger. Under a lasting load the value drifts by less than 5 % for each tenfold of the time, says the FSR sheet."
+  }
+}

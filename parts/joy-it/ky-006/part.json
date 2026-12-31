@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-006",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-006 Passive piezo-buzzer module",
+  "title": {"tr": "Pasif buzzer modülü (KY-006)", "en": "Passive buzzer module (KY-006)"},
+  "category": "sound",
+  "summary": {"tr": "Kartının gönderdiği notayı çalan buzzer; melodi, geri sayım ve farklı uyarı sesleri için uygundur. Sürekli gerilimde ses çıkarmaz, yalnız ısınır. Bobininin direnci çok düşüktür, bu yüzden doğrudan bir pine değil dirençle ya da transistörle bağlanır.", "en": "A buzzer that plays the note your board sends: good for tunes, countdowns and different warning sounds. With a steady voltage it makes no sound and only gets warm. Its coil has very little resistance, so it goes to a pin through a resistor or a transistor and not directly."},
+  "aliases": ["KY-006", "KY006", "passive buzzer", "pasif buzzer", "piezo buzzer", "buzzer modülü", "zil", "melodi", "melody", "tone", "HW-508", "Joy-IT"],
+  "size": [15, 18.5],
+  "pcb": {"outline": {"shape": "rect", "r": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [4.96, 17.1], "kind": "supply", "side": "bottom", "functions": ["Tone in"], "notes": [{"level": "info", "text": {"tr": "Ses sinyali buraya gelir. Saniyede kaç kez açılıp kapandığı notayı belirler.", "en": "The sound signal goes in here. How often per second it switches on and off sets the note."}, "source": "joyit"}, {"level": "caution", "text": {"tr": "Bobin yalnız yaklaşık 42 Ω'dur. Kartın pinini korumak için araya 220 Ω direnç koy; daha yüksek ses istersen transistör kullan.", "en": "The coil has only about 42 Ω. Put 220 Ω in this wire to protect the pin of the board; for a louder sound use a transistor."}, "source": "am"}]},
+    {"id": "-", "label": "−", "at": [10.04, 17.1], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "GND'ye gider. Ortadaki bacak bu modülde hiçbir yere bağlı değildir, boş bırakılır.", "en": "It goes to GND. The middle leg is not connected on this module and stays empty."}, "source": "am"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.96, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [7.5, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [10.04, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "block", "at": [7.5, 17.1], "w": 7.62, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "leg", "at": [7.5, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "silk-frame", "at": [7.5, 17.1], "w": 8, "h": 2.6, "width": 0.17},
+    {"use": "silk-frame", "at": [2, 1.7], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [2, 1.7], "d": 2.3},
+    {"use": "silk-frame", "at": [13, 1.7], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [13, 1.7], "d": 2.3},
+    {"use": "disc", "id": "middle", "at": [7.5, 17.1], "d": 1.75, "tone": "#aeb4b9", "height": 0.3, "material": "metal", "title": {"tr": "Boş bacak", "en": "Empty leg"}, "info": {"tr": "Ortadaki bacak yalnız modülü sağlam tutar. Kartta hiçbir yere bağlı değildir.", "en": "The middle leg only helps to hold the module. It is not connected to anything on the board."}},
+    {"use": "silk-text", "at": [2.2, 17.1], "text": "S", "size": 1.7},
+    {"use": "silk-text", "at": [12.9, 17.1], "text": "−", "size": 1.7},
+    {"use": "silk-text", "at": [0.85, 11.4], "rot": 90, "text": "KY-006", "size": 1.1},
+    {"use": "buzzer", "id": "body", "at": [7.5, 8.3], "d": 12, "title": {"tr": "Buzzer", "en": "Buzzer"}, "info": {"tr": "İçindeki ince metal zar, akım açılıp kapandıkça titrer. Ses ortadaki delikten çıkar.", "en": "The thin metal disc inside moves each time the current switches on and off. The sound leaves through the hole in the middle."}}
+  ],
+  "limits": {
+    "coilOhms": {"value": 42, "source": "am", "where": "Text, resistance between the outer pins, about 42 Ω"},
+    "supplyVoltsMin": {"value": 3.3, "source": "joyit", "where": "Technical data, operating voltage 3.3 V - 5 V", "when": {"tr": "Açılıp kapanan sinyalin tepe değeri.", "en": "The top value of the signal that switches on and off."}},
+    "supplyVoltsMax": {"value": 5, "source": "joyit", "where": "Technical data, operating voltage 3.3 V - 5 V", "when": {"tr": "Açılıp kapanan sinyalin tepe değeri. Sürekli 5 V verme.", "en": "The top value of the signal that switches on and off. Do not give it a steady 5 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "− pinini GND'ye bağla. S pini ile bir dijital pinin arasına 220 Ω direnç koy. Ortadaki bacak boş kalır.", "en": "Connect − to GND. Connect S to a digital pin through 220 Ω. The middle leg stays empty."}, "pins": ["S", "-"]},
+    {"text": {"tr": "Arduino'da tone(8, 440) la notasını başlatır, noTone(8) susturur. 8 yerine kullandığın pini yaz.", "en": "On an Arduino tone(8, 440) starts the note A and noTone(8) stops it. Write the pin you use instead of 8."}, "pins": ["S"]},
+    {"text": {"tr": "En yüksek ses 2000 Hz dolayındadır. Dirençle sesi biraz kısılır; bu bir hata değildir.", "en": "It is loudest around 2000 Hz. The resistor makes it a little quieter; that is not a fault."}, "pins": ["S"]},
+    {"text": {"tr": "Sesin bitince pini 0'da bırak. 1'de kalırsa bobinden boşuna akım geçer ve buzzer ısınır.", "en": "Leave the pin at 0 when the sound is over. If it stays at 1, current flows through the coil for nothing and the buzzer gets warm."}, "pins": ["S"]}
+  ],
+  "sources": [
+    {"id": "joyit", "title": "KY-006 Passive piezo-buzzer module, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-006", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "KY-006 product photo, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/files/files/sensors/KY-006/KY-006.png", "accessed": "2026-12-31"},
+    {"id": "am", "title": "KY-006 passive buzzer: wiring and values of the parts, ArduinoModulesInfo", "url": "https://arduinomodules.info/ky-006-passive-buzzer-module/", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board 18.5 x 15 mm: technical data. Places of the holes, parts and printed letters: measured in the photo of the maker, straightened to a view from above. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker's drawing names the middle leg +V, arduinomodules calls it not connected. The maker joins S straight to a pin; with 42 Ω that would be far more than a pin should give, so the guide adds a resistor. The maker calls it a piezo buzzer, but 42 Ω belong to one with a coil."
+  }
+}

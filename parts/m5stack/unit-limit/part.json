@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-limit",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Limit",
+  "title": {"tr": "Sınır anahtarı (M5Stack Unit Limit)", "en": "Limit switch (M5Stack Unit Limit)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir şey çarpınca haber veren kollu bir anahtar. Rayda giden bir arabanın sona geldiğini anlar ya da robotun duvara değdiğini söyler. Basılınca 3,3 V’tan 0 V’a iner. Kol incedir; arabayı durduran parça bu kol değil, ayrı bir engel olmalıdır.", "en": "A switch with a lever that reports a bump. It tells when a sled reaches the end of its rail or a robot touches a wall. Pressed, it falls from 3.3 V to 0 V. The lever is thin: let a separate stop hold the sled, not this lever."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Limit", "U145", "limit switch", "end stop", "micro switch", "sınır anahtarı", "mikro switch", "çarpma sensörü", "bumper"],
+  "size": [24, 35],
+  "pins": [
+    {"id": "GND", "at": [9, 33.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 33.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "NC", "at": [13, 33.4], "kind": "nc", "style": "socket", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything in this unit. Leave it open."}, "source": "sch"}]},
+    {"id": "OUT", "at": [15, 33.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["0 when pressed"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Kol serbestken 3,3 V, basılınca 0 V.", "en": "3.3 V while the lever is free, 0 V when it is pressed."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 19], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 3, "height": 9.5, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde küçük anahtarı korur. İki deliğe LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the small switch. The two holes take a LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 23], "d": 4.9, "tone": "#1b1e22", "height": 9.52},
+    {"use": "mounting-hole", "at": [4, 23], "d": 5},
+    {"use": "disc", "at": [20, 23], "d": 4.9, "tone": "#1b1e22", "height": 9.52},
+    {"use": "mounting-hole", "at": [20, 23], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 31.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 9.53, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 32.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 9.55},
+    {"use": "block", "at": [12, 31], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 9.57},
+    {"use": "block", "at": [11, 32.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 9.56, "material": "metal"},
+    {"use": "block", "at": [13, 32.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 9.56, "material": "metal"},
+    {"use": "block", "id": "lever", "hand": "feel:touch", "at": [10.4, 1.5], "rot": 5, "w": 16, "h": 1.1, "tone": "#c9ced2", "r": 0.4, "height": 6, "material": "metal", "title": {"tr": "Kol", "en": "Lever"}, "info": {"tr": "Bir şey bu ince metal kola dayanınca altındaki küçük anahtar kapanır.", "en": "When something leans on this thin metal lever, the small switch below it closes."}},
+    {"use": "block", "at": [16.6, 2.75], "w": 1.7, "h": 1.1, "tone": "#2a2d31", "r": 0.2, "height": 5.6}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 3, "source": "page", "where": "Specifications, operating current DC 5V@3mA", "when": {"tr": "Kol basılıyken. Serbestken 2 mA yazar.", "en": "While the lever is pressed. The page says 2 mA when it is free."}}
+  },
+  "senses": [
+    {"id": "touch"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "touch", "at": [[0, 3.3], [1, 0]], "ohms": 10000, "sinks": 1}},
+    "source": "sch",
+    "where": "The switch joins the output with GND; 10 kΩ to 3.3 V hold it up. The page names 3.3 V and 0 V as well"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir dijital giriş pinine bağla. Sarı tel boş kalır.", "en": "Connect the white wire to a digital input pin. The yellow wire stays free."}, "pins": ["OUT", "NC"]},
+    {"text": {"tr": "Programda motoru sürerken her turda bu pine bak ve 0 okuyunca motoru durdur.", "en": "While the program drives the motor, look at this pin in every round and stop the motor when it reads 0."}, "pins": ["OUT"]},
+    {"text": {"tr": "Modülü iki deliğinden sıkıca tuttur. Gevşek duran bir anahtar her seferinde başka yerde haber verir.", "en": "Fix the unit firmly by its two holes. A loose switch reports at a different place every time."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Limit, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Limit", "accessed": "2026-12-31"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20Limit/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/600/SCH_unitLimit_V1.0.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. The lever sticks out 3 mm at the upper edge. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The schematic calls the switch KW4A(S), but no sheet for it is given. How far the lever has to move before it switches is not known."
+  }
+}

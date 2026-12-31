@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0315",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0315 Gravity: PAJ7620U2 Gesture Sensor",
+  "title": {"tr": "El hareketi sensörü (DFRobot PAJ7620U2)", "en": "Hand gesture sensor (DFRobot PAJ7620U2)"},
+  "category": "sensor",
+  "summary": {"tr": "Önünden geçen elin yönünü, yaklaşmasını, daire çizmesini ve el sallamayı tanır. Çöp kutusunu ya da ışığı dokunmadan açmak için uygundur. Kartın yüzünde her kenarın yön adı yazar, böylece nasıl takacağını şaşırmazsın. Elin 3 ile 20 cm arasında olmalı; önüne koyu renkli cam koyma.", "en": "It recognises which way a hand passes in front of it, a hand that comes nearer, circles and a wave. Good for opening a bin or switching a lamp without touching. The name of each direction is printed on its face, so you know which way round to mount it. Your hand has to be 3 to 20 cm away; put no dark glass in front."},
+  "chip": "PAJ7620U2",
+  "aliases": ["SEN0315", "Gravity", "PAJ7620", "PAJ7620U2", "el hareketi", "jest", "dokunmadan", "gesture", "hand", "swipe", "touchless", "I2C", "0x73"],
+  "size": [30, 22],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "D", "at": [28.9, 8.1], "kind": "io", "style": "flat", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda yeşil tel. Kartının SDA pinine gider.", "en": "The green wire of a Gravity cable. It goes to the SDA pin of your board."}, "source": "cable"}]},
+    {"id": "C", "at": [28.9, 10.05], "kind": "input", "style": "flat", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda mavi tel. Kartının SCL pinine gider.", "en": "The blue wire of a Gravity cable. It goes to the SCL pin of your board."}, "source": "cable"}]},
+    {"id": "GND", "label": "−", "at": [28.9, 12], "kind": "ground", "style": "flat", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]},
+    {"id": "VCC", "label": "+", "at": [28.9, 14], "kind": "supply", "style": "flat", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel.", "en": "The red wire of a Gravity cable."}, "source": "cable"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 2,2 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 2.2 kΩ resistors."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [3.5, 18.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 18.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "disc", "at": [15.1, 11.2], "d": 16.2, "tone": "#f3f5f6", "height": 0.04},
+    {"use": "block", "at": [15.1, 11.2], "rot": 45, "w": 16.6, "h": 0.7, "tone": "#15181a", "height": 0.05},
+    {"use": "block", "at": [15.1, 11.2], "rot": -45, "w": 16.6, "h": 0.7, "tone": "#15181a", "height": 0.05},
+    {"use": "disc", "at": [15.1, 11.2], "d": 8.3, "tone": "#15181a", "height": 0.06},
+    {"use": "silk-text", "at": [15.1, 4.9], "text": "Right", "size": 2.1, "color": "#14171a", "weight": 700},
+    {"use": "silk-text", "at": [21.4, 11.2], "rot": 90, "text": "Down", "size": 2.1, "color": "#14171a", "weight": 700},
+    {"use": "silk-text", "at": [15.1, 17.5], "rot": 180, "text": "Left", "size": 2.1, "color": "#14171a", "weight": 700},
+    {"use": "silk-text", "at": [8.8, 11.2], "rot": -90, "text": "Up", "size": 2.1, "color": "#14171a", "weight": 700},
+    {"use": "silk-path", "at": [1.4, 11.2], "w": 2, "h": 6, "d": "M0.6 -2.7A5.4 5.4 0 0 0 0.6 2.7M-0.4 -2.2L0.6 -2.7L0.8 -1.6M-0.4 2.2L0.6 2.7L0.8 1.6", "width": 0.2},
+    {"use": "block", "id": "sensor", "hand": "feel:gesture", "at": [15.1, 11.2], "w": 3, "h": 5.2, "tone": "#3a3d40", "r": 0.1, "height": 2, "title": {"tr": "PAJ7620U2 çipi", "en": "PAJ7620U2 chip"}, "info": {"tr": "Bir pencereden gözünün görmediği ışık çıkar, ötekinin arkasındaki küçük kamera elinden dönen ışığa bakar.", "en": "Light that your eye cannot see leaves through one window. Behind the other a tiny camera watches what comes back from your hand."}},
+    {"use": "block", "at": [15.1, 9.4], "w": 1.9, "h": 1.4, "tone": "#8d6a63", "r": 0.15, "height": 2.02},
+    {"use": "disc", "at": [15.1, 12.6], "d": 0.8, "tone": "#8a4f4a", "height": 2.03},
+    {"use": "silk-text", "at": [24.9, 11], "rot": -90, "text": "PAJ7620U2 Gesture", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [26.6, 13.3], "rot": -90, "text": "Sensor(V1.0)", "size": 1.35, "weight": 700},
+    {"use": "block", "id": "socket", "at": [28.9, 11.05], "w": 1.7, "h": 7.7, "tone": "#1b1f22", "r": 0.2, "height": 0.05, "title": {"tr": "Kablo yuvası arkada", "en": "Cable socket at the back"}, "info": {"tr": "Bu dört altın nokta, arkadaki kablo yuvasının uçlarıdır. Kablo sağ kenardan girer.", "en": "These four gold dots are the contacts of the cable socket at the back. The cable goes in from the right edge."}},
+    {"use": "disc", "at": [28.9, 8.1], "d": 1.35, "tone": "#e0b040", "height": 0.07, "material": "metal"},
+    {"use": "disc", "at": [28.9, 10.05], "d": 1.35, "tone": "#e0b040", "height": 0.07, "material": "metal"},
+    {"use": "disc", "at": [28.9, 12], "d": 1.35, "tone": "#e0b040", "height": 0.07, "material": "metal"},
+    {"use": "disc", "at": [28.9, 14], "d": 1.35, "tone": "#e0b040", "height": 0.07, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V-5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V-5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 3.5, "source": "wiki", "where": "Specification, operating current 3.5mA", "when": {"tr": "Çalışırken.", "en": "While it works."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "2.2 kΩ resistors from SDA and SCL to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x73"], "source": "wiki"},
+  "senses": [
+    {"id": "gesture"}
+  ],
+  "works": {
+    "as": "paj7620",
+    "source": "datasheet",
+    "where": "Sections 5.1 register bank select (0xEF), 5.6 interrupt flags 0x43 and 0x44, 5.17 suspend and reset"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Yeşil tel SDA, mavi tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir, ESP32 kartında çoğunlukla 21 ve 22.", "en": "The green wire goes to SDA and the blue one to SCL. On an Uno these are A4 and A5, on an ESP32 mostly 21 and 22."}, "pins": ["D", "C"]},
+    {"text": {"tr": "DFRobot_PAJ7620U2 kütüphanesini kur. DFRobot_PAJ7620U2 paj; yaz, setup içinde paj.begin(); ve paj.setGestureHighRate(true); ile başlat.", "en": "Install the library DFRobot_PAJ7620U2. Write DFRobot_PAJ7620U2 paj; and start it in setup with paj.begin(); and paj.setGestureHighRate(true);"}},
+    {"text": {"tr": "loop içinde paj.getGesture() son hareketi verir, paj.gestureDescription(...) onu yazıya çevirir.", "en": "In loop, paj.getGesture() gives the last movement and paj.gestureDescription(...) turns it into words."}},
+    {"text": {"tr": "Kablo aşağı bakacak biçimde tutarsan karttaki “Up” yukarıya gelir.", "en": "Hold it with the cable pointing down and the “Up” on the board is at the top."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: PAJ7620U2 Gesture Sensor (SEN0315), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0315/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Gravity: PAJ7620U2 Gesture Sensor, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/20496/SEN0315_paj7620u2_schematics_1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "dim", "title": "Gravity: PAJ7620U2 Gesture Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/20496/SEN0315_paj7620u2_dimension_1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "PAJ7620U2 data sheet, PixArt Imaging (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/20496/SEN0315_paj7620u2_datasheet_1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "library", "title": "DFRobot_PAJ7620U2, Arduino library (names of the commands)", "url": "https://github.com/DFRobot/DFRobot_PAJ7620U2", "accessed": "2026-12-31"},
+    {"id": "cable", "title": "Colours of the Gravity cable with four wires: Gravity: VL53L0X (SEN0245), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0245/", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker. The face with the chip is drawn after the picture on the wiki page, the socket sits on the other side. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page speaks of 13 movements: four slow ones are worked out by the library. The app plays the nine of the chip. The dots at the edge are the test points of the schematic; their places are taken from the picture, their order from the socket behind them."
+  }
+}

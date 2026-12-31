@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "seeed/grove-switch-p",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Switch(P)",
+  "title": {"tr": "Sürgülü anahtar (Grove Switch)", "en": "Slide switch (Grove Switch)"},
+  "category": "switch",
+  "summary": {"tr": "Buton gibi basılı tutman gerekmez: sürgüyü ittiğin yerde kalır ve pin hep 1 ya da hep 0 olur. Bir projede çalışma biçimini seçmek için uygundur. İçinden motor ya da ışık akımı geçirilmez; yalnız karta haber veren bir sinyal anahtarıdır.", "en": "You need not hold it like a button: the slider stays where you push it and the pin is always 1 or always 0. It suits choosing the way a project works. It is not made to carry the current of a motor or a lamp; it is a signal switch that tells the board something."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Switch", "Switch(P)", "slide switch", "sürgülü anahtar", "kaydırmalı anahtar", "toggle", "anahtar", "101020004"],
+  "size": [20, 24.2],
+  "pcb": {"outline": {"shape": "path", "d": "M0 21.3A0.8 0.8 0 0 0 0.8 22.1L7.8 22.1A0.1 0.1 0 0 1 7.9 22.2A2 2 0 0 0 9.9 24.2L10.1 24.2A2 2 0 0 0 12.1 22.2A0.1 0.1 0 0 1 12.2 22.1L19.2 22.1A0.8 0.8 0 0 0 20 21.3L20 14.3A0.1 0.1 0 0 0 19.9 14.2A2 2 0 0 1 17.9 12.2L17.9 12A2 2 0 0 1 19.9 10A0.1 0.1 0 0 0 20 9.9L20 2.9A0.8 0.8 0 0 0 19.2 2.1L12.2 2.1A0.1 0.1 0 0 1 12.1 2A2 2 0 0 0 10.1 0L9.9 0A2 2 0 0 0 7.9 2A0.1 0.1 0 0 1 7.8 2.1L0.8 2.1A0.8 0.8 0 0 0 0 2.9L0 9.9A0.1 0.1 0 0 0 0.1 10A2 2 0 0 1 2.1 12L2.1 12.2A2 2 0 0 1 0.1 14.2A0.1 0.1 0 0 0 0 14.3L0 21.3Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [7, 6.38], "kind": "output", "style": "flat", "side": "top", "functions": ["Switch"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Sürgü HIGH yazısındayken 1, LOW yazısındayken 0 olur. Karttaki iki direnç bu yüzden vardır; boşta kalmaz.", "en": "It is 1 with the slider at HIGH and 0 at LOW. The two resistors on the board see to that; it never floats."}, "source": "sch"}]},
+    {"id": "NC", "at": [9, 6.38], "kind": "nc", "style": "flat", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything on this module. Leave it open."}, "source": "sch"}]},
+    {"id": "VCC", "at": [11, 6.38], "kind": "supply", "style": "flat", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "GND", "at": [13, 6.38], "kind": "ground", "style": "flat", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "contacts": [["SIG", ".high"], ["SIG", ".low"]],
+  "resistors": [[".high", "VCC", 1000], [".low", "GND", 4700]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 2.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 22.1], "d": 2.2},
+    {"use": "block", "at": [7, 6.38], "w": 1.5, "h": 1.5, "tone": "#c9ced2", "r": 0.2, "height": 0.8, "material": "metal", "id": "joints", "title": {"tr": "Kablo yuvasının lehimleri", "en": "Solder joints of the cable socket"}, "info": {"tr": "Grove yuvası kartın arkasındadır. Dört pini burada, ön yüzde lehimlidir.", "en": "The Grove socket sits on the back of the board. Its four pins are soldered here, on the front."}},
+    {"use": "disc", "at": [9, 6.38], "d": 1.5, "tone": "#c9ced2", "height": 0.8, "material": "metal"},
+    {"use": "disc", "at": [11, 6.38], "d": 1.5, "tone": "#c9ced2", "height": 0.8, "material": "metal"},
+    {"use": "disc", "at": [13, 6.38], "d": 1.5, "tone": "#c9ced2", "height": 0.8, "material": "metal"},
+    {"use": "slide-switch", "id": "switch", "hand": "flip", "at": [10, 15.27], "rot": 90, "w": 8.6, "h": 4.4, "title": {"tr": "Sürgü", "en": "Slider"}, "info": {"tr": "İttiğin yerde kalır. HIGH ucunda SIG pini 1, LOW ucunda 0 olur.", "en": "Stays where you push it. At the HIGH end SIG is 1, at the LOW end it is 0."}},
+    {"use": "silk-text", "at": [14.4, 12.6], "text": "HIGH", "size": 1.3, "align": "left"},
+    {"use": "silk-text", "at": [14.4, 15.4], "text": "SIG", "size": 1.3, "align": "left"},
+    {"use": "silk-text", "at": [14.4, 18.2], "text": "LOW", "size": 1.3, "align": "left"},
+    {"use": "silk-text", "at": [10, 9.0], "text": "Switch(P)", "size": 1.27}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, operating voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, operating voltage 3.3V/5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir giriş pinine bağla. Kartın iç direncini açma, modülde iki direnç zaten var.", "en": "Connect the yellow wire to an input pin. Do not switch on the pull-up of your board; the module already has two resistors."}, "pins": ["SIG"]},
+    {"text": {"tr": "Program açılışta pini bir kez okusun. Anahtar güç gelmeden önce de bir yerde duruyor olabilir.", "en": "Let the program read the pin once at the start. The slider may already stand at either end before the power comes."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Switch(P), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Switch-P/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Grove - Switch(P), schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Switch-P/res/Grove-Switch-P-Eagle_File_v1.0.zip", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board files. Drawn is the side with the slider. The Grove socket and the two resistors sit on the back; the four solder joints at the top are the pins of the socket, in the order seen from the slider. Body of the slider: estimated from its pads and the photo. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The board file does not name the type of the switch, so its largest current is unknown and no number is given. The page promises 10,000 movements."
+  }
+}

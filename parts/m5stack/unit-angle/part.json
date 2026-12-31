@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-angle",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Angle",
+  "title": {"tr": "Ayar düğmesi (M5Stack Unit Angle)", "en": "Knob (M5Stack Unit Angle)"},
+  "category": "sensor",
+  "summary": {"tr": "Çevirdikçe 0 volttan yukarı doğru değişen bir gerilim verir. Sesi, parlaklığı ya da motor hızını elle ayarlamak için uygundur. 5 V verince bile en çok 3,4 V çıkar; analogRead sayısı bu yüzden Uno kartında 1023’e hiç ulaşmaz.", "en": "Turn it and its voltage climbs from 0. Good for setting the volume, the brightness or the speed of a motor by hand. Even from 5 V it gives 3.4 V at most, so on an Uno the number of analogRead never reaches 1023."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Angle", "U005", "potentiometer", "knob", "potansiyometre", "pot", "ayar düğmesi", "açı"],
+  "size": [24, 32],
+  "props": {"ohms": {"type": "number", "label": {"tr": "Toplam direnç", "en": "Total resistance"}, "unit": "Ω", "default": 10000, "min": 10000, "max": 10000}},
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. Potansiyometrenin önündeki 4,7 kΩ direnç gerilimi düşürür.", "en": "Give it 5 V. A 4.7 kΩ resistor in front of the potentiometer lowers the voltage."}, "source": "sch"}]},
+    {"id": "NC", "at": [13, 30.4], "kind": "nc", "style": "socket", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything in this unit. Leave it open."}, "source": "sch"}]},
+    {"id": "OUT", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Düğmenin yerine göre 0 V ile yaklaşık 3,4 V arasında bir gerilim verir; M5Stack’in tablosu 2,5 V’a kadar der. Analog girişe bağla.", "en": "It gives 0 V to about 3.4 V, depending on where the knob stands; the table of M5Stack says up to 2.5 V. Connect it to an analog input."}, "source": "sch"}]}
+  ],
+  "contacts": [["OUT", "GND"], ["OUT", ".top"]],
+  "resistors": [["5V", ".top", 4700]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [12, 8], "w": 10, "h": 12.4, "tone": "#b9bec2", "r": 0.2, "height": 8.3, "material": "metal"},
+    {"use": "disc", "at": [12, 8], "d": 10.6, "tone": "#24262a", "height": 8.4, "material": "plastic-black"},
+    {"use": "knob", "id": "knob", "hand": "turn", "at": [12, 8], "d": 8.2, "tone": "#2f86c6", "turn": 0, "title": {"tr": "Düğme", "en": "Knob"}, "info": {"tr": "Altında 10 kΩ potansiyometre vardır. Sonuna gelince zorlama.", "en": "Below it is a 10 kΩ potentiometer. Do not force it at the ends."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir analog pine bağla: Uno kartında A0 olur. Sarı tel boş kalır.", "en": "Connect the white wire to an analog pin, A0 on an Uno. The yellow wire stays free."}, "pins": ["OUT", "NC"]},
+    {"text": {"tr": "Düğmeyi iki ucuna kadar çevir ve en küçük, en büyük sayıyı yaz. map() ile bu aralığı istediğin aralığa çevirirsin.", "en": "Turn the knob to both ends and write down the smallest and the largest number. Then map() turns this range into the one you need."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Angle, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Angle", "accessed": "2026-12-31"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Model_Size_page_01.png", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The larger and newer schematic shows 4.7 kΩ before the 10 kΩ potentiometer: up to 3.4 V from 5 V, and the calculation follows it. An older drawing on the same page shows 10 kΩ there, which gives the 2500 mV of the table. Which way the voltage climbs was not found; here it is clockwise."
+  }
+}

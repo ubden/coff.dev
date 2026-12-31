@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0427",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0427 Fermion: VL6180X ToF Distance Ranging Sensor",
+  "title": {"tr": "Yakın mesafe sensörü (DFRobot VL6180X)", "en": "Short distance sensor (DFRobot VL6180X)"},
+  "category": "sensor",
+  "summary": {"tr": "Işığın gidip gelme süresinden 0,5 ile 10 cm arasını milimetre milimetre ölçer; nesnenin rengi sonucu çok az değiştirir. Elin yaklaşınca yanan bir lamba ya da kapağının açıldığını anlayan bir kutu yapabilirsin. Ortamın ışığını da ölçer. Delikleri boş gelir; breadboard’a takmak için pin sırasını kendin lehimlersin.", "en": "From the time light needs to come back it measures 0.5 to 10 cm millimetre by millimetre; the colour of the thing hardly matters. Make a lamp that lights up when your hand comes near or a box that notices its lid opening. It also measures the light around it. Its holes come empty: for a breadboard you solder the row of pins yourself."},
+  "chip": "VL6180X",
+  "aliases": ["SEN0427", "Gravity", "Fermion", "VL6180X", "VL6180", "ToF", "lazer mesafe", "yakın mesafe", "ışık sensörü", "distance", "proximity", "lidar", "I2C", "0x29"],
+  "size": [19, 18],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [3.15, 16.7], "kind": "supply", "style": "hole", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 4,7 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 4.7 kΩ resistors."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.69, 16.7], "kind": "ground", "style": "hole", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [8.23, 16.7], "kind": "input", "style": "hole", "side": "bottom", "functions": ["I2C SCL"]},
+    {"id": "SDA", "at": [10.77, 16.7], "kind": "io", "style": "hole", "side": "bottom", "functions": ["I2C SDA"]},
+    {"id": "INT", "at": [13.31, 16.7], "kind": "output", "style": "hole", "side": "bottom", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini. Boş kalabilir; programla ayarlarsan yeni ölçümde 0 olur.", "en": "Alarm pin. It can stay open; if your program sets it up, it goes to 0 when a measurement is ready."}, "source": "wiki"}]},
+    {"id": "CE", "at": [15.85, 16.7], "kind": "control", "style": "hole", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boş bırakınca sensör çalışır. GND’ye bağlayınca uyur; iki sensöre ayrı adres verirken işe yarar.", "en": "Left open the sensor works. Joined with GND it sleeps, which helps to give two sensors different addresses."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2.2, "ring": 0.8},
+    {"use": "mounting-hole", "at": [16.5, 2.5], "d": 2.2, "ring": 0.8},
+    {"use": "disc", "at": [8.2, 1], "d": 0.5, "tone": "#eef1f3", "height": 0.04},
+    {"use": "passive", "at": [6.5, 2.2], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [12.5, 2.2], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [5.95, 5], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.95, 6.5], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [12.5, 5.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [2.55, 6.5], "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "hand": "feel:centimetres", "at": [9.5, 4], "w": 3, "h": 4.9, "tone": "#2b2d30", "r": 0.1, "height": 1, "title": {"tr": "VL6180X çipi", "en": "VL6180X chip"}, "info": {"tr": "Küçük pencerelerinden birinden görünmez lazer ışığı çıkar, öteki dönen ışığı bekler. Ortamın ışığını da aynı çip ölçer.", "en": "Invisible laser light leaves through one tiny window, the other waits for it to come back. The same chip measures the light around it."}},
+    {"use": "disc", "at": [9.5, 2.2], "d": 0.6, "tone": "#b8860b", "height": 1.02},
+    {"use": "disc", "at": [9.5, 5.9], "d": 0.35, "tone": "#b8860b", "height": 1.02},
+    {"use": "sot23", "id": "regulator", "at": [2.55, 9.3], "rot": 90, "pins": 5, "title": {"tr": "2,8 V regülatörü", "en": "2.8 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin istediği 2,8 V’a düşürür.", "en": "It lowers the voltage at VCC to the 2.8 V that the chip wants."}},
+    {"use": "sot23", "id": "shifter", "at": [6.7, 9.3], "rot": 90, "pins": 3, "title": {"tr": "Seviye çeviriciler", "en": "Level shifters"}, "info": {"tr": "Üç küçük transistör SCL, SDA ve INT sinyallerini kartının gerilimine uydurur.", "en": "Three tiny transistors fit the signals SCL, SDA and INT to the voltage of your board."}},
+    {"use": "sot23", "at": [10.3, 9.3], "rot": 90, "pins": 3},
+    {"use": "sot23", "at": [13.9, 9.3], "rot": 90, "pins": 3},
+    {"use": "passive", "at": [17.2, 8.2], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.55, 12], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [6.7, 12], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.3, 12], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13.9, 12], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [17.2, 11.4], "rot": 90, "kind": "d", "size": "0805"},
+    {"use": "silk-text", "at": [9.5, 13.35], "text": "VL6180X ToF Distance", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [9.5, 14.7], "text": "Ranging Sensor(V1.0)", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [1.88, 16.6], "rot": -90, "text": "VCC", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [4.42, 16.6], "rot": -90, "text": "GND", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [6.96, 16.6], "rot": -90, "text": "SCL", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [9.5, 16.6], "rot": -90, "text": "SDA", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [12.04, 16.6], "rot": -90, "text": "INT", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [14.58, 16.6], "rot": -90, "text": "CE", "size": 0.85, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, power supply voltage 3.3V~5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, power supply voltage 3.3V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 5, "source": "wiki", "where": "Specification, operating current <5mA", "when": {"tr": "En çok.", "en": "At most."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "4.7 kΩ resistors from SCL, SDA and INT to VCC", "when": {"tr": "SCL ve SDA için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "wiki"},
+  "senses": [
+    {"id": "centimetres", "min": 0.5, "max": 20, "start": 5, "source": "wiki"},
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "vl6180x",
+    "pins": {"off": "CE", "out": "INT"},
+    "source": "datasheet",
+    "where": "Chapter 2, how it measures, and the description of the registers"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. GND pini GND’ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı isimli pinlerine bağla: Uno kartında A5 ve A4, ESP32 kartında çoğunlukla 22 ve 21.", "en": "Connect SCL and SDA to the pins of the same name on your board: A5 and A4 on an Uno, mostly 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_VL6180X kütüphanesinde vl.begin(); yaz. vl.readRange() uzaklığı milimetre olarak verir.", "en": "With the library Adafruit_VL6180X write vl.begin(); Then vl.readRange() gives the distance in millimetres."}},
+    {"text": {"tr": "VL53L0X kütüphanesi bu sensörle çalışmaz; adresleri aynıdır ama çipler farklıdır.", "en": "A library for the VL53L0X does not work with this sensor: the address is the same, but the chips differ."}},
+    {"text": {"tr": "10 cm’den uzakta sonuç nesnenin rengine ve ortamın ışığına bağlıdır, hiç gelmeyebilir.", "en": "Beyond 10 cm the result depends on the colour of the thing and the light around it and may not come at all."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Fermion: VL6180X ToF Distance Ranging Sensor (SEN0427), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0427/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Fermion: VL6180X ToF Distance Ranging Sensor, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21146/SEN0427_vl6180x_schematics_1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "dim", "title": "Fermion: VL6180X ToF Distance Ranging Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21146/SEN0427_vl6180x_dimension_1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "VL6180X data sheet, STMicroelectronics (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/21146/SEN0427_vl6180x_datasheet_1.0.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page speaks of a library of its own; the guide uses the one of Adafruit, which the app knows. The page gives 5 to 100 mm as rated range and up to 200 mm in a good environment."
+  }
+}

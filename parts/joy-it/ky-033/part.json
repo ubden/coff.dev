@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-033",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-033 Tracking sensor module",
+  "title": {"tr": "Çizgi sensörü (KY-033)", "en": "Line sensor (KY-033)"},
+  "category": "sensor",
+  "summary": {"tr": "Yere kızılötesi ışık yollayıp geri dönen ışığa bakar: beyazda 0, siyah çizgide 1 verir. Çizgi izleyen robot için iki ya da üç tane yan yana takılır. Yere çok yakın durmalıdır; en çok 25 mm uzaktan görür.", "en": "It shines infrared light on the ground and looks at what comes back: 0 on white and 1 on a black line. For a robot that follows a line you put two or three side by side. It has to be very close to the ground; it sees 25 mm at most."},
+  "chip": "TCRT5000",
+  "aliases": ["KY-033", "KY033", "line sensor", "çizgi sensörü", "çizgi izleyen", "line follower", "tracking sensor", "TCRT5000", "LM393", "robot", "HW-511", "Joy-IT"],
+  "size": [11, 42],
+  "pcb": {"outline": {"shape": "rect", "r": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "G", "at": [2.96, 40.7], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "label": "V", "at": [5.5, 40.7], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico'nun yanında 5 V verirsen S de 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico, S rises to 5 V too and can damage the pin of the board."}, "source": "am"}]},
+    {"id": "S", "at": [8.04, 40.7], "kind": "output", "side": "bottom", "functions": ["Black (1)"], "notes": [{"level": "info", "text": {"tr": "Beyaz yüzeyde 0, siyah çizgide ya da altında yer yokken 1 olur.", "en": "It is 0 over white and 1 over a black line or when there is no ground below."}, "source": "am"}, {"level": "caution", "text": {"tr": "Bazı benzer modüller tersine çalışır. Beyaz ve siyah kâğıtla önce dene.", "en": "Some look-alike modules work the other way round. Try yours first with white and black paper."}, "source": "am"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.96, 42], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [5.5, 42], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [8.04, 42], "to": [0, 3.8], "width": 0.64},
+    {"use": "block", "at": [5.5, 40.7], "w": 7.62, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "silk-frame", "at": [5.9, 3.5], "w": 3.7, "h": 3.7, "r": 1.85, "width": 0.3, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [5.9, 3.5], "d": 3.4},
+    {"use": "silk-frame", "at": [5.6, 15.4], "w": 3.7, "h": 3.7, "r": 1.85, "width": 0.3, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [5.6, 15.4], "d": 3.4},
+    {"use": "silk-frame", "at": [2.6, 20], "w": 1.7, "h": 3.4, "width": 0.17},
+    {"use": "passive", "at": [2.6, 20], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-frame", "at": [8.4, 20], "w": 1.7, "h": 3.4, "width": 0.17},
+    {"use": "passive", "at": [8.4, 20], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-frame", "at": [5.5, 25.6], "w": 7.3, "h": 7.3, "width": 0.17},
+    {"use": "block", "id": "adjuster", "at": [5.5, 25.6], "w": 6.8, "h": 6.8, "tone": "#2b7fc4", "r": 0.2, "height": 4.8, "title": {"tr": "Hassasiyet ayarı", "en": "Sensitivity knob"}, "info": {"tr": "Hangi parlaklığın siyah sayılacağını seçer.", "en": "Chooses which brightness counts as black."}},
+    {"use": "disc", "at": [5.5, 25.6], "d": 4.08, "tone": "#eef0ee", "height": 5.6, "material": "plastic-white"},
+    {"use": "silk-path", "at": [5.5, 25.6], "w": 3.4, "h": 3.4, "d": "M-1.36 0H1.36M0 -1.36V1.36", "width": 0.6, "color": "#8b9094"},
+    {"use": "chip", "id": "comparator", "at": [4, 33.2], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "title": {"tr": "LM393 karşılaştırıcı", "en": "LM393 comparator"}, "info": {"tr": "Gözün gördüğü ışığı ayar düğmesinin gerilimiyle karşılaştırır ve S pinini 0 ya da 1 yapar.", "en": "Compares the light the eye sees with the voltage of the knob and makes S 0 or 1."}},
+    {"use": "silk-text", "at": [4, 33.2], "rot": 90, "text": "LM393", "size": 0.95, "color": "#9ea4ab"},
+    {"use": "silk-frame", "at": [8.9, 31], "w": 1.5, "h": 2.8, "width": 0.17},
+    {"use": "passive", "at": [8.9, 31], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-frame", "at": [8.9, 34.6], "w": 1.5, "h": 2.8, "width": 0.17},
+    {"use": "led-chip", "id": "signal-light", "at": [8.9, 34.6], "rot": 90, "color": "red", "size": "0603", "light": "pin-low:S", "title": {"tr": "Yansıma ışığı", "en": "Reflection light"}, "info": {"tr": "Sensör geri dönen ışık görünce, yani beyaz yüzeyde yanar.", "en": "Lights up when the sensor sees light coming back, so over white."}},
+    {"use": "silk-text", "at": [2.96, 37.9], "text": "G", "size": 1.3},
+    {"use": "silk-text", "at": [5.5, 37.9], "text": "V", "size": 1.3},
+    {"use": "silk-text", "at": [8.04, 37.9], "text": "S", "size": 1.3},
+    {"use": "silk-text", "at": [10.1, 24.5], "rot": 90, "text": "KY-033", "size": 1},
+    {"use": "block", "id": "eye", "hand": "feel:white", "at": [5.5, 9.9], "w": 5.8, "h": 7, "tone": "#1b1e21", "r": 0.3, "height": 7, "material": "plastic-black", "title": {"tr": "Göz (TCRT5000)", "en": "Eye (TCRT5000)"}, "info": {"tr": "Mavi olan ışığı yollar, siyah olan geri döneni görür. Robotta bu yüz yere bakar.", "en": "The blue one sends the light, the black one sees what comes back. On the robot this side faces the ground."}},
+    {"use": "disc", "at": [5.5, 8.3], "d": 2.7, "tone": "#4f83c9", "height": 7.6},
+    {"use": "disc", "at": [5.5, 11.5], "d": 2.7, "tone": "#0c0d0f", "height": 7.6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "am", "where": "Specifications, working voltage 3.3 - 5 V DC"},
+    "supplyVoltsMax": {"value": 5, "source": "am", "where": "Specifications, working voltage 3.3 - 5 V DC", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 20, "source": "am", "where": "Specifications, working current about 20 mA"}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"S": {"of": "white", "at": [[49, 1], [50, 0]], "share": true, "ohms": 10000, "sinks": 38}},
+    "source": "am",
+    "where": "S is HIGH over a black line and LOW over a bright ground. The point in the middle is set with the knob; the pull-up of 10 kΩ and the 38 Ω of the LM393 are taken as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "V pinini kartının sinyal gerilimine (5 V ya da 3,3 V), G pinini GND'ye, S pinini bir dijital pine bağla.", "en": "Connect V to the signal voltage of your board (5 V or 3.3 V), G to GND and S to a digital pin."}, "pins": ["VCC", "GND", "S"]},
+    {"text": {"tr": "Gözü yere bakacak şekilde, yerden birkaç milimetre yukarıda sabitle.", "en": "Fix it with the eye facing the ground, a few millimetres above it."}},
+    {"text": {"tr": "Önce beyaz zeminde, sonra çizginin üstünde tut. Işık beyazda yanıp siyahta sönene kadar düğmeyi çevir.", "en": "Hold it over the white ground and then over the line. Turn the knob until the light is on over white and off over black."}, "pins": ["S"]},
+    {"text": {"tr": "Robotta iki sensör çizginin iki yanına gelsin. Hangisi siyahı görürse robot o yana dönmeli.", "en": "On a robot put one sensor on each side of the line. The robot has to turn to the side whose sensor sees black."}, "pins": ["S"]}
+  ],
+  "sources": [
+    {"id": "joyit", "title": "KY-033 Tracking sensor module, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-033", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "KY-033 product photo, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/files/files/sensors/KY-033/KY-033.png", "accessed": "2026-12-31"},
+    {"id": "am", "title": "KY-033 line tracking sensor: wiring and values of the parts, ArduinoModulesInfo", "url": "https://arduinomodules.info/ky-033-line-tracking-sensor-module/", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board 42 x 11 mm: arduinomodules. Places of the holes, parts and printed letters: measured in the photo of the maker, straightened to a view from above. In the photo the eye is on the side of the parts. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker's page has no table, so the numbers come from arduinomodules. That page says that the signal is the other way round on some boards. The height above the ground in the guide is general advice. The colour of the light is assumed."
+  }
+}

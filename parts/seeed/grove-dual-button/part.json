@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "seeed/grove-dual-button",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Dual Button",
+  "title": {"tr": "İkili buton (Grove Dual Button)", "en": "Two buttons (Grove Dual Button)"},
+  "category": "switch",
+  "summary": {"tr": "Tek kabloyla iki buton: biri sarı, biri beyaz telden okunur. Oyunda sağ ve sol, bir saatte artı ve eksi için uygundur. Butonlar basılınca 0 verir; programı \"1 ise basıldı\" diye yazarsan her şey ters çalışır.", "en": "Two buttons on one cable: one is read on the yellow wire, the other on the white one. It suits left and right in a game or plus and minus on a clock. The buttons give 0 when pressed; if your program expects 1, everything works the wrong way round."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Dual Button", "dual button", "ikili buton", "çift buton", "button", "buton", "düğme", "push button", "111020103"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG1", "at": [19.95, 14.92], "kind": "output", "style": "contact", "side": "right", "functions": ["Button 1"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "1 yazan butonun ucu. Basılı değilken 1, basılıyken 0'dır; karttaki 4,7 kΩ direnç onu VCC'ye bağlar.", "en": "The button marked 1. It is 1 while nobody presses and 0 while it is held down; a resistor of 4.7 kΩ on the board ties it to VCC."}, "source": "sch"}]},
+    {"id": "SIG2", "at": [19.95, 12.92], "kind": "output", "style": "contact", "side": "right", "functions": ["Button 2"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "2 yazan butonun ucu. Beyaz tel çoğu Grove modülünde boştur, burada ise ikinci butondur.", "en": "The button marked 2. On most Grove modules the white wire is not used; here it is the second button."}, "source": "sch"}]},
+    {"id": "VCC", "at": [19.95, 10.92], "kind": "supply", "style": "contact", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "GND", "at": [19.95, 8.92], "kind": "ground", "style": "contact", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "contacts": [["SIG1", "GND"], ["SIG2", "GND"]],
+  "resistors": [["SIG1", "VCC", 4700], ["SIG2", "VCC", 4700]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.92], "d": 2.2},
+    {"use": "silk-frame", "at": [29.65, 11.92], "w": 12.8, "h": 12.8, "width": 0.17},
+    {"use": "leg", "at": [23.45, 9.42], "to": [-1.24, 0], "width": 1},
+    {"use": "leg", "at": [23.45, 14.42], "to": [-1.24, 0], "width": 1},
+    {"use": "leg", "at": [35.85, 9.42], "to": [1.24, 0], "width": 1},
+    {"use": "leg", "at": [35.85, 14.42], "to": [1.24, 0], "width": 1},
+    {"use": "block", "at": [29.65, 11.92], "w": 12, "h": 12, "tone": "#1f2225", "r": 0.6, "height": 3.5},
+    {"use": "disc", "id": "button1", "hand": "press:0", "at": [29.65, 11.92], "d": 9.6, "tone": "#c8342f", "height": 11, "material": "plastic-white", "title": {"tr": "1 numaralı buton", "en": "Button 1"}, "info": {"tr": "SIG1 pinini GND’ye bağlar. Renkli kapağı çıkar, kutudaki başka bir renkle değiştirebilirsin.", "en": "Joins SIG1 to GND. The coloured cap comes off; you can change it for another colour from the box."}},
+    {"use": "silk-frame", "at": [10.6, 11.92], "w": 12.8, "h": 12.8, "width": 0.17},
+    {"use": "leg", "at": [4.4, 9.42], "to": [-1.24, 0], "width": 1},
+    {"use": "leg", "at": [4.4, 14.42], "to": [-1.24, 0], "width": 1},
+    {"use": "leg", "at": [16.8, 9.42], "to": [1.24, 0], "width": 1},
+    {"use": "leg", "at": [16.8, 14.42], "to": [1.24, 0], "width": 1},
+    {"use": "block", "at": [10.6, 11.92], "w": 12, "h": 12, "tone": "#1f2225", "r": 0.6, "height": 3.5},
+    {"use": "disc", "id": "button2", "hand": "press:1", "at": [10.6, 11.92], "d": 9.6, "tone": "#3f9e53", "height": 11, "material": "plastic-white", "title": {"tr": "2 numaralı buton", "en": "Button 2"}, "info": {"tr": "SIG2 pinini GND’ye bağlar. Renkli kapağı çıkar, kutudaki başka bir renkle değiştirebilirsin.", "en": "Joins SIG2 to GND. The coloured cap comes off; you can change it for another colour from the box."}},
+    {"use": "silk-text", "at": [18.05, 11.86], "text": "2", "size": 1.2},
+    {"use": "silk-text", "at": [21.9, 11.86], "text": "1", "size": 1.2}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "wiki", "where": "Specification, voltage range 3V-5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, voltage range 3V-5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı ve beyaz teli iki ayrı giriş pinine bağla.", "en": "Connect the yellow and the white wire to two different input pins."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "Programda 0 okununca \"basıldı\" de. Kartın iç direncini açman gerekmez.", "en": "In the program say \"pressed\" when you read 0. You do not need the pull-up inside your board."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "Bir basış birkaç kez sayılıyorsa, ilk değişiklikten sonra 20 milisaniye bekle. Butonun metali kapanırken birkaç kez zıplar.", "en": "If one press is counted several times, wait 20 milliseconds after the first change. The metal inside a button bounces when it closes."}, "pins": ["SIG1", "SIG2"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove Dual Button, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Dual-Button/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Grove - Dual Button, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/products/111020103/document/Grove-Dual-Button_eagle_file.zip", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board files. The socket and the resistors sit on the back; the four pins are drawn between the buttons, where the cable goes in, in the order seen from the front. Colours of the caps: product photo. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Four colours of caps come in the bag; which two sit on the board at first is taken from the photo. The time for the bouncing is a usual value, not from a sheet of this button."
+  }
+}

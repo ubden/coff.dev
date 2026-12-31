@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-light",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Light",
+  "title": {"tr": "LDR ışık sensörü (M5Stack Unit Light)", "en": "LDR light sensor (M5Stack Unit Light)"},
+  "category": "sensor",
+  "summary": {"tr": "İki bilgi birden verir: beyaz tel ne kadar aydınlık olduğunu, sarı tel \"karanlık mı, aydınlık mı\" cevabını. Hava kararınca yanan bir gece lambası için programda tek satır yeter. Dikkat: ışık artınca beyaz teldeki gerilim yükselmez, düşer.", "en": "It tells two things at once: the white wire how bright it is and the yellow wire simply dark or bright. One line of program makes a night light that comes on at dusk. Mind that the voltage on the white wire falls, not rises, when there is more light."},
+  "chip": "LM393",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Light", "U021", "LDR", "photoresistor", "light sensor", "ışık sensörü", "fotodirenç", "karanlık", "LM393"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "DOUT", "at": [13, 30.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["1 in the dark"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Karanlıkta 1 (3,3 V), aydınlıkta 0. Sınırı mavi vida belirler.", "en": "1 (3.3 V) in the dark and 0 in the light. The blue screw sets the limit."}, "source": "sch"}]},
+    {"id": "AOUT", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Karanlıkta 3,3 V’a yaklaşır, ışık arttıkça 0 V’a iner.", "en": "Close to 3.3 V in the dark, falling towards 0 V with more light."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "ldr", "id": "ldr", "hand": "feel:lux", "at": [12, 6], "d": 5.2, "title": {"tr": "Işık direnci (LDR)", "en": "Light sensitive resistor (LDR)"}, "info": {"tr": "Üstüne ışık düştükçe direnci azalır.", "en": "The more light falls on it, the lower its resistance."}},
+    {"use": "trimmer", "id": "trimmer", "at": [12, 13.75], "w": 6.9, "h": 7.1, "tone": "#2f74c4", "title": {"tr": "Eşik vidası", "en": "Threshold screw"}, "info": {"tr": "Sarı telin hangi aydınlıkta 0 olacağını bu vidayla ayarlarsın.", "en": "This screw sets at which brightness the yellow wire turns to 0."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}}
+  },
+  "senses": [
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DOUT": {"of": "lux", "at": [[16, 3.3], [17, 0]], "ohms": 10000, "sinks": 38}, "AOUT": {"of": "lux", "at": [[1, 2.89], [2, 2.68], [5, 2.29], [10, 1.92], [20, 1.53], [50, 1.03], [100, 0.72], [200, 0.49], [500, 0.27], [1000, 0.17], [2000, 0.11], [5000, 0.06], [10000, 0.04], [50000, 0.01]], "ohms": 10000, "sinks": 5000}},
+    "source": "sch",
+    "where": "LDR between the white wire and GND with 10 kΩ to 3.3 V; LM393 compares it with the trimmer, 10 kΩ to 3.3 V at its output. The type of the LDR is not named; the numbers are those of the common GL5528, and the screw stands in the middle. The 38 Ω of the output when it is 0 are an example too"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir analog pine, sarı teli bir dijital giriş pinine bağla. Birini kullanmayacaksan boş bırakabilirsin.", "en": "Connect the white wire to an analog pin and the yellow one to a digital input. Leave one open if you do not need it."}, "pins": ["AOUT", "DOUT"]},
+    {"text": {"tr": "Elinle sensörü ört ve sayının nasıl büyüdüğüne bak. Sonra lambaya tut, küçülür.", "en": "Cover the sensor with your hand and watch the number grow. Then hold it to a lamp and it shrinks."}, "pins": ["AOUT"]},
+    {"text": {"tr": "Sarı telin doğru anda değişmesi için odayı istediğin kadar karart, sonra mavi vidayı değiştiği yere kadar yavaşça çevir.", "en": "To set the yellow wire, make the room as dark as you want and turn the blue screw slowly until the signal changes."}, "pins": ["DOUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Light, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Light", "accessed": "2026-12-31"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/LIGHT/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/709/U201-UNIT_LIGHT_SCHE.pdf", "accessed": "2026-12-31"},
+    {"id": "lida", "title": "GL5528 CdS photoconductive cell datasheet, Nanyang Lida", "url": "https://pi.gate.ac.uk/pages/airpi-files/PD0001.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The type of the LDR is not named, so the lux values are an example. The blue screw does not turn in the program; it stands in the middle, which is about 16 lux with this LDR."
+  }
+}

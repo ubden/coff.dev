@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0289",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0289 Gravity: Digital Shake Sensor",
+  "title": {"tr": "Sallama sensörü (DFRobot SEN0289)", "en": "Shake sensor (DFRobot SEN0289)"},
+  "category": "sensor",
+  "summary": {"tr": "Elinle salladığını anlar: saydam kutusundaki yay bir an değer ve D pini 0 olur. Sallayınca zar atan bir oyun ya da yanan bir lamba için ivme sensöründen çok daha kolaydır. Yalnız ok yönündeki sallamayı fark eder, masadaki titreşimi ölçmek için uygun değildir.", "en": "It notices that you shake it: the spring in its clear box touches for a moment and D goes to 0. For a game that throws dice or a lamp that you shake on it is much easier than an acceleration sensor. It only notices shaking in the direction of the arrow and is no good for measuring the trembling of a table."},
+  "aliases": ["SEN0289", "Gravity", "sallama sensörü", "sallanma", "yaylı anahtar", "el feneri", "zar", "shake", "spring switch", "SW-540", "vibration", "dice"],
+  "size": [30, 22],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "−", "at": [28.4, 9], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]},
+    {"id": "VCC", "label": "+", "at": [28.4, 11], "kind": "supply", "style": "socket", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel.", "en": "The red wire of a Gravity cable."}, "source": "cable"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. D pini dururken bu gerilime yaklaşır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. At rest D gets close to this voltage."}, "source": "sch"}]},
+    {"id": "D", "at": [28.4, 13], "kind": "output", "style": "socket", "side": "right", "functions": ["0 = shaken"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda yeşil tel.", "en": "The green wire of a Gravity cable."}, "source": "cable"}, {"level": "info", "text": {"tr": "Dururken 1, sallayınca kısa süre 0 olur.", "en": "It is 1 at rest and 0 for a short moment when shaken."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Dururken onu yalnız mavi ışığın içinden gelen küçük bir akım 1’de tutar. pinMode ile INPUT_PULLUP kullan, yoksa kart yanlış okuyabilir.", "en": "At rest only a tiny current through the blue light holds it at 1. Use INPUT_PULLUP with pinMode, or your board may read it wrongly."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [3.5, 18.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 18.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "silk-path", "at": [10.7, 11.4], "w": 4, "h": 11, "d": "M1.1 -5.2C-1.4 -2.6 -1.6 1.8 0 5.4M-1.5 4.6L0.1 5.7L0.3 3.7", "width": 0.25},
+    {"use": "block", "id": "spring", "hand": "feel:shaking", "at": [9.1, 11], "w": 18, "h": 5.5, "tone": "#dfe6e9", "r": 0.3, "height": 5.2, "title": {"tr": "Yaylı anahtar", "en": "Spring switch"}, "info": {"tr": "Saydam kutunun içinde ince bir yay vardır. Sallayınca yay karşısındaki metale değer ve devreyi bir an kapatır.", "en": "Inside the clear box is a thin spring. When you shake it, the spring touches the metal beside it and closes the circuit for a moment."}},
+    {"use": "block", "at": [9.6, 11], "w": 14.4, "h": 2.4, "tone": "#8f979c", "r": 0.2, "height": 5.22},
+    {"use": "block", "at": [3.4, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [4.02, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [4.64, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [5.26, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [5.88, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [6.5, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [7.12, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [7.74, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [8.36, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [8.98, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [9.6, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [10.22, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [10.84, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [11.46, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [12.08, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [12.7, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [13.32, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [13.94, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [14.56, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [15.18, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "block", "at": [15.8, 11], "w": 0.28, "h": 2.6, "tone": "#c9ced1", "r": 0.1, "height": 5.24, "material": "metal"},
+    {"use": "passive", "at": [18.7, 4.2], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "power-light", "at": [18.7, 5.5], "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Modüle güç geldiğinde yanar.", "en": "Lit while the module has power."}},
+    {"use": "passive", "at": [18.7, 14.9], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [18.7, 16.2], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "shake-light", "at": [18.7, 17.5], "color": "blue", "size": "0603", "light": "pin-low:D", "title": {"tr": "Sallama ışığı", "en": "Shake light"}, "info": {"tr": "Yay değdiği sürece yanar.", "en": "Lit while the spring touches."}},
+    {"use": "passive", "at": [18.7, 18.8], "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [15.8, 5.5], "text": "PWR", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [16.2, 17.5], "text": "ON", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [19.8, 9], "text": "−", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [19.8, 11], "text": "+", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [19.8, 13], "rot": -90, "text": "D", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [17.4, 20.5], "text": "Digital Shake Sensor V1.0", "size": 1.35, "color": "#d2a548", "weight": 700},
+    {"use": "block", "at": [28.2, 17.8], "rot": -90, "w": 2.7, "h": 2.6, "tone": "#eef1f3", "r": 0.05, "text": ["D"], "textColor": "#14171a", "textSize": 2.2, "height": 0.04},
+    {"use": "block", "at": [22.3, 9], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 11], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 13], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [26, 6.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [26, 15.6], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [26.85, 11], "w": 6.3, "h": 10.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Üç telli Gravity kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Gravity cable with three wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [26.8, 7.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [26.8, 14.1], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, input voltage (VCC) 3.3V~5.0V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, input voltage (VCC) 3.3V~5.0V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "shaking"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"D": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 4800, "sinks": 4700}},
+    "source": "sch",
+    "where": "R1 100 Ω and the blue light from VCC, the switch S1 to GND, R3 4.7 kΩ in front of D; the voltage that the light keeps is left out"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Yeşil teli 2. pine bağla ve pinMode(2, INPUT_PULLUP); yaz.", "en": "Connect the green wire to pin 2 and write pinMode(2, INPUT_PULLUP);"}, "pins": ["D"]},
+    {"text": {"tr": "digitalRead(2) LOW verince modül sallanmıştır. Darbe çok kısadır: programında uzun delay varsa kaçırırsın, onun yerine attachInterrupt kullan.", "en": "When digitalRead(2) gives LOW, the module was shaken. The pulse is very short: with a long delay in your program you miss it, so use attachInterrupt instead."}, "pins": ["D"]},
+    {"text": {"tr": "Bir sallamada yay birkaç kez değebilir. İlk darbeden sonra yarım saniye öteki darbeleri sayma.", "en": "The spring may touch several times in one shake. After the first pulse ignore the others for half a second."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Digital Shake Sensor (SEN0289), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0289/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Gravity: Digital Shake Sensor, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17661/SEN0289_gravity-digital-shake-sensor_schematics_V1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "dim", "title": "Gravity: Digital Shake Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17661/SEN0289_gravity-digital-shake-sensor_dimension_V1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "code", "title": "Digital Shake Sensor, basic usage with an Arduino (INPUT_PULLUP and an interrupt), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0289/docs/17966", "accessed": "2026-12-31"},
+    {"id": "cable", "title": "Colours of the Gravity cable with three wires: photo of the DFR0030 with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0030_ShipList_04.jpg", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page draws no line between a weak and a strong shake. The app shows the shaking as steady, not as a short pulse. At rest the real D stays a little below VCC because of the blue light; the calculation gives the full voltage. The current of the two lights is not calculated."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "seeed/grove-sht4x",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Temperature & Humidity Sensor (SHT4x)",
+  "title": {"tr": "Sıcaklık ve nem sensörü (Grove SHT40)", "en": "Temperature and humidity sensor (Grove SHT40)"},
+  "category": "sensor",
+  "summary": {"tr": "DHT11'den çok daha doğru sıcaklık ve nem ölçer: sıcaklıkta genellikle 0,2 derece, nemde yüzde 1,8 kadar yanılır. Kuluçka makinesi, sera ya da müzik aleti kutusu için uygundur. Çevresindeki yarık sensörü kartın ısısından korur; elini üstünde tutarsan yine de senin sıcaklığını okur.", "en": "It measures temperature and humidity much better than a DHT11: it is typically off by about 0.2 degrees and 1.8 percent humidity. It suits an incubator, a greenhouse or the case of an instrument. The slot around it keeps the warmth of the board away; with your hand on it, it still reads your own warmth."},
+  "chip": "SHT40",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove SHT40", "Grove SHT4x", "SHT40", "SHT4x", "temperature", "humidity", "sıcaklık", "nem", "sera", "greenhouse", "101021032"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [4.8, 14.92], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [4.8, 12.92], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [4.8, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico."}, "source": "wiki"}]},
+    {"id": "GND", "at": [4.8, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.92], "d": 2.2},
+    {"use": "block", "at": [9.9, 8.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [9.9, 10.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [9.9, 12.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [9.9, 14.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "height": 0.4, "material": "metal"},
+    {"use": "block", "id": "socket", "at": [4.8, 11.92], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "height": 5.2, "material": "plastic-white", "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.5, 11.92], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "height": 5.25, "material": "plastic-white"},
+    {"use": "block", "at": [3.2, 11.92], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "height": 5.3, "material": "plastic-white"},
+    {"use": "silk-text", "at": [11.6, 8.92], "text": "GND", "size": 1.05, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 10.92], "text": "VCC", "size": 1.05, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 12.92], "text": "SDA", "size": 1.05, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 14.92], "text": "SCL", "size": 1.05, "align": "left"},
+    {"use": "silk-text", "at": [19.5, 19.6], "text": "I2C Address: 0x44", "size": 1.05},
+    {"use": "passive", "at": [15.1, 8.15], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.8, 8.15], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [23.2, 8.15], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [24.8, 8.15], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.8, 12.05], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [23.2, 12.05], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [16.8, 15.95], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [23.2, 15.95], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "sot23", "id": "sot0", "at": [20, 8.15], "pins": 3, "title": {"tr": "tr", "en": "en"}, "info": {"tr": "tr", "en": "en"}},
+    {"use": "sot23", "id": "sot1", "at": [20, 12.05], "pins": 3, "title": {"tr": "tr", "en": "en"}, "info": {"tr": "tr", "en": "en"}},
+    {"use": "sot23", "id": "sot2", "at": [20, 15.95], "pins": 3, "title": {"tr": "tr", "en": "en"}, "info": {"tr": "tr", "en": "en"}},
+    {"use": "block", "at": [32.7, 12.2], "w": 1.2, "h": 9.4, "tone": "#22272c", "r": 0.3, "height": 0.1},
+    {"use": "block", "at": [30.1, 8.1], "w": 6.2, "h": 1.2, "tone": "#22272c", "r": 0.3, "height": 0.1},
+    {"use": "block", "at": [30.1, 16.3], "w": 6.2, "h": 1.2, "tone": "#22272c", "r": 0.3, "height": 0.1},
+    {"use": "block", "id": "sensor", "hand": "feel:celsius", "at": [29.7, 12.05], "w": 1.5, "h": 1.5, "tone": "#1b1c1e", "r": 0.1, "height": 0.54, "title": {"tr": "SHT40 algılayıcı", "en": "SHT40 sensor"}, "info": {"tr": "Ortasındaki küçük delikten hava girer. Parmağınla dokunma, üstünü boya ya da sprey ile kapatma.", "en": "Air enters through the small hole in the middle. Do not touch it and do not cover it with paint or spray."}},
+    {"use": "disc", "at": [29.7, 12.05], "d": 0.6, "tone": "#5b6067", "height": 0.56}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, Grove power supply 5/3.3 V", "when": {"tr": "Sayfanın verdiği düşük değer.", "en": "The lower value the page gives."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, Grove power supply 5/3.3 V", "when": {"tr": "Sayfanın verdiği yüksek değer. Çipin kendisi daha düşük gerilimle çalışır.", "en": "The higher value the page gives. The chip itself runs on a lower voltage."}},
+    "supplyMilliamps": {"value": 0.35, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 350 µA", "when": {"tr": "Yalnız çip, ölçtüğü anda.", "en": "The chip alone, at the moment it measures."}},
+    "supplyMilliampsPeak": {"value": 75, "source": "datasheet", "where": "Section 4.8, important notes, up to about 75 mA in the highest power setting", "when": {"tr": "Program en güçlü ısıtmayı açarsa, bir seferde en çok 1 saniye.", "en": "If the program switches on the strongest heating, for 1 second at most each time."}}
+  },
+  "i2c": {"addresses": ["0x44"], "source": "wiki"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "sht4x",
+    "source": "datasheet",
+    "where": "Section 4.4, Table 7 overview of commands; section 4.3 checksum; section 4.5 conversion of the signal output"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider. Uno kartında bunlar A5 ve A4 pinleridir, ESP32 kartında çoğunlukla 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA. On an Uno these are A5 and A4, on an ESP32 mostly 22 and 21."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adresi 0x44’tür ve değişmez. Aynı karta iki tane bağlamak için bir I2C çoğaltıcı gerekir.", "en": "Its address is 0x44 and cannot be changed. To connect two of them you need an I2C multiplexer."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Sensörü güneşten ve kartının ısınan parçalarından uzağa koy. Kutuya koyarsan hava girecek delikler aç.", "en": "Keep the sensor away from the sun and from warm parts of your board. If you put it in a box, make holes for the air."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Temperature & Humidity Sensor (SHT4x), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-SHT4x/", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SHT4x 4th generation humidity and temperature sensor, data sheet, Sensirion (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/SHT4x/SHT4x_Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Size 20 x 40 mm: wiki. Places of the parts, the slot and the printed words: measured in the straight product photo. Holes and tabs: as on the other Grove boards of this size. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "There is no board file on the page, so what the three small parts with three legs do is taken from the usual build of these boards. The page writes SHT4x; the chip on it is an SHT40."
+  }
+}

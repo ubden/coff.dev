@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-ncir",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit NCIR",
+  "title": {"tr": "Temassız termometre (M5Stack Unit NCIR)", "en": "Contactless thermometer (M5Stack Unit NCIR)"},
+  "category": "sensor",
+  "summary": {"tr": "Dokunmadan sıcaklık ölçer: çay bardağının, lehim ucunun ya da duvarın soğuk köşesinin. −70 ile 380 °C arasını okur ve kendi sıcaklığını da verir. 90 derece genişliğinde bakar; küçük bir cismi ölçmek için 1-2 santimetreye kadar yaklaş, yoksa arkadaki duvarı da ölçersin.", "en": "It measures temperature without touching: a cup of tea, a soldering tip or the cold corner of a wall. It reads from −70 to 380 °C and gives its own temperature too. It looks 90 degrees wide, so go as close as 1 or 2 centimetres to a small object, or you measure the wall behind it as well."},
+  "chip": "MLX90614",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit NCIR", "U028", "MLX90614", "infrared", "IR", "thermometer", "kızılötesi", "temassız", "termometre", "sıcaklık"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13, 30.4], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "caution", "text": {"tr": "SDA ve SCL 4,7 kΩ dirençlerle kırmızı tele bağlıdır, yani boştayken 5 V’tadır. Uno için uygundur; ESP32 ya da Pico ile arada bir seviye çevirici kullan.", "en": "SDA and SCL are tied to the red wire with 4.7 kΩ resistors, so they rest at 5 V. That suits an Uno; with an ESP32 or Pico put a level shifter in between."}, "source": "sch"}]},
+    {"id": "SCL", "at": [15, 30.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#b3284a", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Kırmızı yuva I2C içindir.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A red socket is for I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#5f1428", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#b3284a", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "disc", "id": "sensor", "hand": "feel:target", "at": [12, 8], "d": 9, "tone": "#a9aeb2", "height": 8.6, "material": "metal", "title": {"tr": "Kızılötesi sensör (MLX90614)", "en": "Infrared sensor (MLX90614)"}, "info": {"tr": "Cisimlerin yaydığı ısı ışınını bu küçük pencereden toplar. Pencereye parmağınla dokunma, iz ölçümü bozar.", "en": "It collects the heat rays of objects through this small window. Do not touch it, a fingerprint spoils the measurement."}},
+    {"use": "disc", "at": [12, 8], "d": 6.2, "tone": "#4b5056", "height": 8.62, "material": "metal"},
+    {"use": "disc", "at": [12, 8], "d": 3.4, "tone": "#1c1f23", "height": 8.64}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 1.3, "source": "datasheet", "where": "Section 7.2, supply current IDD, no load, typical 1.3 mA, max 2 mA", "when": {"tr": "Yalnız sensör, en çok 2 mA.", "en": "The sensor alone, 2 mA at most."}}
+  },
+  "i2c": {"addresses": ["0x5a"], "source": "page"},
+  "senses": [
+    {"id": "target", "min": -70, "max": 380, "source": "page"},
+    {"id": "celsius"}
+  ],
+  "works": {
+    "as": "mlx90614",
+    "source": "datasheet",
+    "where": "Memory addresses and commands of the SMBus protocol, words with the check byte"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "MLX90614 kütüphanesini kullan, adres 0x5A. Hat hızı 100 kHz kalsın. Sensör ilk ölçümünü yaklaşık 0,25 saniyede bitirir, setup sonuna delay(300) koy.", "en": "Use an MLX90614 library, address 0x5A. Leave the bus at 100 kHz. The first measurement takes about 0.25 seconds, so put delay(300) at the end of setup."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Parlak metali ölçmek için üstüne mat siyah bant yapıştır. Parlak yüzey kendi sıcaklığını değil, karşısındakini yansıtır.", "en": "Stick matt black tape on shiny metal before you measure it. A shiny surface reflects the warmth of other things instead of its own."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit NCIR, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_NCIR", "accessed": "2026-12-31"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/ncir/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/715/U028-unit-ncir.jpg", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "MLX90614 data sheet, Melexis (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90614-Datasheet-Melexis_en.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "It is no medical device: the page names ±0.5 °C only for 0 to 50 °C. Unit NCIR2 looks alike but talks through another chip at another address."
+  }
+}

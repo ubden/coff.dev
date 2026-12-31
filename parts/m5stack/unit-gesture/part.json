@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-gesture",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Gesture",
+  "title": {"tr": "El hareketi sensörü (M5Stack Unit Gesture)", "en": "Hand gesture sensor (M5Stack Unit Gesture)"},
+  "category": "sensor",
+  "summary": {"tr": "Elini önünden geçirince yönünü tanır: sağ, sol, yukarı, aşağı, yaklaşma, uzaklaşma, daire ve sallama. Eli ıslakken musluğu ya da müziği dokunmadan yönetmek için iyidir. Elin 5 ile 15 santimetre arasında olmalı; daha uzaktaki hareketi görmez.", "en": "Wave your hand in front of it and it knows the direction: right, left, up, down, closer, away, circles and waving. Good for controlling a tap or music with wet hands. Your hand must be 5 to 15 centimetres away; it does not see movements further off."},
+  "chip": "PAJ7620U2",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Gesture", "U127", "PAJ7620", "PAJ7620U2", "gesture", "hand", "el hareketi", "jest"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13, 30.4], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "SDA ve SCL, modülün içindeki 3,3 V’a 4,7 kΩ dirençlerle bağlıdır. 5 V’luk besleme bu tellere çıkmaz; ESP32 ve Pico doğrudan bağlanabilir.", "en": "SDA and SCL are tied to the 3.3 V inside the unit with 4.7 kΩ resistors. The 5 V of the supply does not reach these wires, so an ESP32 or Pico can be connected directly."}, "source": "sch"}]},
+    {"id": "SCL", "at": [15, 30.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#b3284a", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Kırmızı yuva I2C içindir.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A red socket is for I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#5f1428", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#b3284a", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [12, 8], "w": 12, "h": 6, "tone": "#101316", "r": 3, "height": 8.02},
+    {"use": "block", "id": "sensor", "hand": "feel:gesture", "at": [12, 8], "w": 5.4, "h": 2.6, "tone": "#17302c", "r": 0.1, "height": 8.05, "title": {"tr": "Hareket sensörü (PAJ7620U2)", "en": "Gesture sensor (PAJ7620U2)"}, "info": {"tr": "Bir yanından görünmez ışık yollar, öteki yanındaki küçük kamera elinden dönen ışığın nereye kaydığına bakar.", "en": "One side sends light you cannot see; the tiny camera on the other side watches where the light from your hand moves."}},
+    {"use": "disc", "at": [10.6, 8], "d": 1.4, "tone": "#0a0c0e", "height": 8.07},
+    {"use": "disc", "at": [13.6, 8], "d": 1, "tone": "#0a0c0e", "height": 8.07}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 2.82, "source": "datasheet", "where": "Page 1, current consumption, operation state 2.82 mA", "when": {"tr": "Yalnız çip, el hareketi ararken.", "en": "The chip alone while it looks for a hand."}}
+  },
+  "i2c": {"addresses": ["0x73"], "source": "page"},
+  "senses": [
+    {"id": "gesture"}
+  ],
+  "works": {
+    "as": "paj7620",
+    "source": "datasheet",
+    "where": "Section 7: bank select 0xEF, ID 0x00 and 0x01, interrupt masks 0x41 and 0x42, flags 0x43 and 0x44, idle time and enable in bank 1"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "PAJ7620 kütüphanesini kullan, adres 0x73. Yuvası altta duracak biçimde tuttuğunda yönleri dene ve programdaki adlarla karşılaştır.", "en": "Use a PAJ7620 library, address 0x73. Hold it with the socket at the bottom, try each direction and compare it with the names in the program."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Elini tek ve düz bir hareketle geçir, sonra geri çek. Elin sensörün önünde kalırsa dönüşün de bir hareket sayılır.", "en": "Move your hand past in one straight movement and take it away. If it stays in front, the way back counts as a gesture too."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Gesture, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Gesture", "accessed": "2026-12-31"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/gesture/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Gesture/img-023620e1-ce53-412b-a928-eb79681e0af6.webp", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "PAJ7620U2 data sheet, PixArt (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/gesture/paj7620u2_datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page names 2.2 mA for the whole unit, less than the sheet names for the chip alone, so the sheet is used. The interrupt pin is not on the plug; a program has to ask again and again. Which direction is called up depends on the library."
+  }
+}

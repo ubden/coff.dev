@@ -3,7 +3,7 @@
 ## Türkçe
 
 - İlk önizleme: Windows, macOS ve Linux’a kurulan program. Kurulduktan sonra internetsiz çalışır.
-- 134 gerçek kart ve 1134 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
+- 134 gerçek kart ve 1211 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
 - 97 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
@@ -13,7 +13,7 @@
 ## English
 
 - The first preview: a program for Windows, macOS and Linux. Once installed, it works without the internet.
-- 134 real boards and 1134 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
+- 134 real boards and 1211 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
 - 97 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.

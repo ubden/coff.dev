@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "waveshare/sgp40-voc-sensor",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "SGP40 VOC Sensor",
+  "title": {"tr": "Hava kirliliği sensörü (Waveshare SGP40)", "en": "Stale air sensor (Waveshare SGP40)"},
+  "category": "sensor",
+  "summary": {"tr": "Havadaki buharların arttığını fark eder: boya, tiner, sigara, yemek. Kütüphanesi bunu 0 ile 500 arası bir puana çevirir; 100 odanın her zamanki havası, daha yukarısı kötüleşen havadır. Pencereyi açma zamanı gelince yanan bir lamba yapabilirsin. ppm vermez ve gaz kaçağı alarmı değildir.", "en": "It notices that vapours in the air increase: paint, thinner, smoke, cooking. Its library turns this into a score from 0 to 500; 100 is the usual air of the room and more means that it gets worse. Make a lamp that lights up when it is time to open the window. It gives no ppm and is no alarm for leaking gas."},
+  "chip": "SGP40",
+  "aliases": ["SGP40", "Waveshare", "VOC", "hava kalitesi", "koku", "buhar", "duman", "air quality", "smell", "smoke", "gas", "I2C", "0x59"],
+  "size": [27, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [25.4, 7], "kind": "input", "style": "socket", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "I2C saat teli. Kartının SCL pinine gider.", "en": "The clock wire of I2C. It goes to the SCL pin of your board."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [25.4, 9], "kind": "io", "style": "socket", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "I2C veri teli. Kartının SDA pinine gider.", "en": "The data wire of I2C. It goes to the SDA pin of your board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [25.4, 11], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "at": [25.4, 13], "kind": "supply", "style": "socket", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 1 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 1 kΩ resistors."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 2], "d": 2, "ring": 0.45},
+    {"use": "mounting-hole", "at": [2, 18], "d": 2, "ring": 0.45},
+    {"use": "silk-path", "at": [6.5, 5.8], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [6.5, 5.8], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [6.5, 7.85], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [6.5, 7.85], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [6.5, 9.95], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [6.5, 9.95], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [6.5, 12], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [6.5, 12], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [6.5, 14.05], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [6.5, 14.05], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [15.05, 5.8], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [15.05, 5.8], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [15.05, 7.85], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [15.05, 7.85], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [15.05, 9.95], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [15.05, 9.95], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [15.05, 12], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [15.05, 12], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [15.05, 14.05], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [15.05, 14.05], "kind": "c", "size": "0603"},
+    {"use": "sot23", "id": "shifter", "at": [10.7, 7.65], "pins": 6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Bu küçük transistörler, kartının sinyalini sensörün 3,3 V sinyaliyle birleştirir.", "en": "These tiny transistors join the signal of your board with the 3.3 V signal of the sensor."}},
+    {"use": "disc", "at": [9.4, 5.9], "d": 0.45, "tone": "#eef1f3", "height": 0.04},
+    {"use": "sot23", "id": "regulator", "at": [10.7, 12.25], "rot": 180, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "Kırmızı telden gelen gerilimi 3,3 V yapar.", "en": "It turns the voltage of the red wire into 3.3 V."}},
+    {"use": "disc", "at": [12.05, 14.2], "d": 0.45, "tone": "#eef1f3", "height": 0.04},
+    {"use": "silk-frame", "at": [2.45, 10.15], "w": 3, "h": 3.8, "width": 0.15},
+    {"use": "block", "at": [1.65, 8.8], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "at": [2.45, 8.8], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "at": [3.25, 8.8], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "at": [1.65, 11.5], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "at": [2.45, 11.5], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "at": [3.25, 11.5], "w": 0.4, "h": 0.4, "tone": "#c9cdd0", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "id": "sensor", "hand": "feel:gas", "at": [2.45, 10.15], "w": 2.44, "h": 2.44, "tone": "#2d2f2b", "r": 0.1, "height": 0.85, "title": {"tr": "SGP40 çipi", "en": "SGP40 chip"}, "info": {"tr": "Beyaz zarın altında küçücük sıcak bir plaka vardır. Havadaki buhar ona değince direnci değişir. Zara dokunma ve üstüne sprey sıkma.", "en": "Below the white membrane sits a tiny hot plate. Vapour in the air changes its resistance. Do not touch the membrane and do not spray at it."}},
+    {"use": "disc", "at": [2.2, 10.4], "d": 1, "tone": "#f3f5f6", "height": 0.87},
+    {"use": "disc", "at": [3.3, 9.3], "d": 0.3, "tone": "#d9dde0", "height": 0.87},
+    {"use": "block", "at": [19.3, 7], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 9], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 11], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 13], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [23, 4.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [23, 15.6], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [23.85, 10], "w": 6.3, "h": 12.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-4P)", "en": "Cable socket (PH2.0-4P)"}, "info": {"tr": "Kutudan çıkan 4 telli kablo buraya takılır ve yalnız bir yönde girer. Tellerin rengi pakete göre değişebilir, pin adları kartın arkasında yazar.", "en": "The cable with 4 wires from the bag goes here. It fits in one direction only. The colours of the wires can differ from bag to bag; the names of the pins are printed on the back."}},
+    {"use": "block", "at": [23.8, 5.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [23.8, 14.1], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 2.6, "source": "datasheet", "where": "Table 2, supply current under operation, 3.3 V, typical 2.6 mA", "when": {"tr": "Yalnız çip, sürekli ölçerken ortalama.", "en": "The chip alone, on average while it measures all the time."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "R2 and R4 from SDA and SCL to VCC; the photo shows 1 kΩ (102)", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x59"], "source": "wiki"},
+  "senses": [
+    {"id": "gas", "start": 10}
+  ],
+  "works": {
+    "as": "sgp40",
+    "source": "datasheet",
+    "where": "Section 4: address in 4.2, checksum in Table 7, commands in Table 8 to Table 15"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. GND pini GND’ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı isimli pinlerine bağla: Uno kartında A4 ve A5, ESP32 kartında çoğunlukla 21 ve 22.", "en": "Connect SDA and SCL to the pins of the same name on your board: A4 and A5 on an Uno, mostly 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SGP40 kütüphanesini kur, sgp.begin() ile başlat ve sgp.measureVocIndex() komutunu saniyede bir kez çağır.", "en": "Install the library Adafruit_SGP40, start it with sgp.begin() and call sgp.measureVocIndex() once a second."}},
+    {"text": {"tr": "Komutu saniyede bir çağırırsan puan ilk 45 saniye 0 kalır. Bekle, sonra yanına kapağı açık bir keçeli kalem tut ve puanın yükseldiğini gör.", "en": "If you call it once a second, the score stays at 0 for the first 45 seconds. Wait, then hold an open felt pen next to it and watch the score rise."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. İnsanları gazdan ve dumandan korumak için onaylı alarm kullan.", "en": "This sensor is for learning. To protect people from gas and smoke use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "SGP40 VOC Sensor, Waveshare wiki", "url": "https://www.waveshare.com/wiki/SGP40_VOC_Sensor", "accessed": "2026-12-31"},
+    {"id": "product", "title": "SGP40 VOC Sensor, product page with drawing and photos, Waveshare", "url": "https://www.waveshare.com/sgp40-voc-sensor.htm", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "SGP40 VOC Sensor, schematic, Waveshare", "url": "https://files.waveshare.com/upload/5/53/SGP40_Voc_Sensor_SCH.pdf", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SGP40 data sheet, Sensirion (copy at Waveshare)", "url": "https://files.waveshare.com/upload/8/89/SGP40_Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "library", "title": "Adafruit_SGP40 library with the score of Sensirion (src/sensirion_voc_algorithm.h: 0 to 500, 100 is usual, 45 s at the start)", "url": "https://github.com/adafruit/Adafruit_SGP40", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures and the photo from above of the maker. The names of the pins are read from the photo of the back. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The schematic gives no value for the four resistors at SDA and SCL; 1 kΩ is read from the photo (102). That a felt pen raises the score is common experience, not from the page."
+  }
+}

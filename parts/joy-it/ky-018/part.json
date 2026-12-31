@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-018",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-018 Photoresistor module",
+  "title": {"tr": "Işık sensörü, LDR (KY-018)", "en": "Light sensor with LDR (KY-018)"},
+  "category": "sensor",
+  "summary": {"tr": "LDR'si ve 10 kΩ direnci hazır gelen ışık sensörü. Karanlıkta yanan gece lambası için tek analog pin yeter. Tuzağı: bu modülde ışık arttıkça okunan değer küçülür, çoğu örnek program ise tersini bekler.", "en": "A light sensor that comes with its LDR and the 10 kΩ resistor. One analog pin is enough for a night light that comes on in the dark. The trap: with this module the reading gets smaller when there is more light, while many example programs expect the opposite."},
+  "aliases": ["KY-018", "KY018", "light sensor", "ışık sensörü", "LDR", "photoresistor", "fotodirenç", "ışığa duyarlı direnç", "gece lambası", "HW-486", "Joy-IT"],
+  "size": [15, 24.5],
+  "pcb": {"outline": {"shape": "path", "d": "M0 6H15V24.5H0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [4.96, 23.1], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Karanlıkta besleme gerilimine yaklaşır, parlak ışıkta 0'a iner.", "en": "It comes close to the supply in the dark and falls towards 0 in bright light."}, "source": "joyit"}, {"level": "caution", "text": {"tr": "Bazı benzer modüllerde S ve − yer değiştirmiştir; onlarda ışık arttıkça değer büyür. Elini üstüne kapatıp dene.", "en": "On some look-alike modules S and − are swapped, and there the value grows with the light. Cover it with your hand to find out."}, "source": "am"}]},
+    {"id": "+", "at": [7.5, 23.1], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Ortadaki pindir. Kartta yazısı yoktur.", "en": "It is the middle pin. Nothing is printed next to it."}, "source": "am"}, {"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico'nun yanında 5 V verirsen S de 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico, S rises to 5 V too and can damage the pin of the board."}, "source": "am"}]},
+    {"id": "-", "label": "−", "at": [10.04, 23.1], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "joyit"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.96, 24.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [7.5, 24.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [10.04, 24.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "block", "at": [7.5, 23.1], "w": 7.62, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "silk-frame", "at": [7.9, 23.1], "w": 8, "h": 2.6, "width": 0.17},
+    {"use": "silk-frame", "at": [3.8, 7.15], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [3.8, 7.15], "d": 0.9},
+    {"use": "silk-frame", "at": [11.8, 7.25], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [11.8, 7.25], "d": 0.9},
+    {"use": "silk-frame", "at": [5.05, 17.95], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [5.05, 17.95], "d": 0.9},
+    {"use": "silk-frame", "at": [9.75, 17.95], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [9.75, 17.95], "d": 0.9},
+    {"use": "silk-frame", "at": [4.35, 20.1], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [4.35, 20.1], "d": 0.9},
+    {"use": "silk-frame", "at": [11.6, 20.1], "w": 1.25, "h": 1.25, "r": 0.62, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [11.6, 20.1], "d": 0.9},
+    {"use": "silk-frame", "at": [1.6, 11.2], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [1.6, 11.2], "d": 2.3},
+    {"use": "silk-frame", "at": [13.4, 11.2], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [13.4, 11.2], "d": 2.3},
+    {"use": "silk-frame", "at": [3.9, 14.55], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [3.9, 14.55], "d": 2.3},
+    {"use": "silk-frame", "at": [11, 14.55], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [11, 14.55], "d": 2.3},
+    {"use": "silk-frame", "at": [7.95, 20.15], "w": 3.7, "h": 1.6, "width": 0.17},
+    {"use": "passive", "at": [7.95, 20.15], "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [2.2, 23.15], "text": "S", "size": 1.7},
+    {"use": "silk-text", "at": [13.6, 23.05], "text": "−", "size": 1.7},
+    {"use": "silk-text", "at": [13.9, 18], "rot": 90, "text": "KY-018", "size": 1.1},
+    {"use": "silk-frame", "at": [6.1, 14.4], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.4, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [6.1, 14.4], "d": 0.9},
+    {"use": "silk-frame", "at": [9.05, 14.4], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.4, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [9.05, 14.4], "d": 0.9},
+    {"use": "leg", "at": [6.1, 14.4], "to": [0, -10], "width": 0.5},
+    {"use": "leg", "at": [9.05, 14.4], "to": [0, -10], "width": 0.5},
+    {"use": "ldr", "id": "eye", "at": [7.55, 2.6], "d": 5.1, "title": {"tr": "LDR", "en": "LDR"}, "info": {"tr": "Kıvrımlı çizgi ışığa duyarlı kısımdır. Gerçek modülde bu yüz ileri bakar; burada görebilmen için yukarı çevrilmiş çizildi.", "en": "The winding line reacts to light. On the real module this face looks forward; here it is drawn facing up so that you can see it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "joyit", "where": "Technical data, operating voltage 3.3 V - 5 V"},
+    "supplyVoltsMax": {"value": 5, "source": "joyit", "where": "Technical data, operating voltage 3.3 V - 5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"S": {"of": "lux", "at": [[1, 0.875], [2, 0.812], [5, 0.695], [10, 0.583], [20, 0.463], [50, 0.312], [100, 0.218], [200, 0.147], [500, 0.083], [1000, 0.053], [2000, 0.033], [5000, 0.018], [10000, 0.011], [50000, 0.004]], "share": true, "ohms": 10000, "sinks": 5000}},
+    "source": "joyit",
+    "where": "Code example: the LDR sits between S and minus, 10 kΩ to plus. Its type is not named; the numbers are those of the common GL5528, 8 to 20 kΩ at 10 lux with a gamma of 0.7 (Nanyang Lida)"
+  },
+  "guide": [
+    {"text": {"tr": "Ortadaki pini kartının sinyal gerilimine (5 V ya da 3,3 V), − pinini GND'ye, S pinini bir analog pine bağla.", "en": "Connect the middle pin to the signal voltage of your board (5 V or 3.3 V), − to GND and S to an analog pin."}, "pins": ["+", "-", "S"]},
+    {"text": {"tr": "Değeri ekrana yazdır, sonra elini LDR'nin üstüne kapat. Değer büyümelidir.", "en": "Print the value and then cover the LDR with your hand. The value should grow."}, "pins": ["S"]},
+    {"text": {"tr": "Gece lambası için açma ve kapama sınırlarını farklı seç. Tek sınır kullanırsan akşam vakti lamba yanıp söner.", "en": "For a night light choose different limits for on and off. With a single limit the lamp flickers at dusk."}, "pins": ["S"]},
+    {"text": {"tr": "Lambanın kendi ışığı LDR'ye gelmesin, yoksa lamba kendini söndürür.", "en": "Keep the light of the lamp away from the LDR, otherwise the lamp switches itself off."}}
+  ],
+  "sources": [
+    {"id": "joyit", "title": "KY-018 Photoresistor module, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-018", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "KY-018 product photo, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/files/files/sensors/KY-018/KY-018.png", "accessed": "2026-12-31"},
+    {"id": "am", "title": "KY-018 photoresistor module: wiring and values of the parts, ArduinoModulesInfo", "url": "https://arduinomodules.info/ky-018-photoresistor-module/", "accessed": "2026-12-31"},
+    {"id": "lida", "title": "GL5528 CdS photoconductive cell datasheet, Nanyang Lida", "url": "https://pi.gate.ac.uk/pages/airpi-files/PD0001.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board drawn 18.5 x 15 mm like its relatives in the kit; both pages name 21 x 15 mm. Places of the holes, pads, parts and printed letters: measured in the photo of the maker, straightened to a view from above, and compared with the module drawing on the same page. The LDR stands on two legs over the edge with its face forward; it is drawn face up. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The type of the LDR is not named anywhere, so the lux values are an example. arduinomodules says that the reading rises with the light; the maker's own formula and code say the opposite and are used."
+  }
+}

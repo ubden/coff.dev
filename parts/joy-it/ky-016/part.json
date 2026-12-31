@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-016",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-016 RGB 5mm LED module",
+  "title": {"tr": "RGB LED modülü, dirençli (KY-016)", "en": "RGB LED module with resistors (KY-016)"},
+  "category": "led",
+  "summary": {"tr": "Üç rengin dirençleri kartın üstünde hazır olan RGB LED. Doğrudan üç pine takılır, bu yüzden renk karıştırmaya başlamak için en kolay modüldür. Sıcaklığa göre renk değiştiren bir lamba yapabilirsin. 3,3 V kartta mavi ve yeşil soluk yanar.", "en": "An RGB LED with the resistors of all three colours on the board. It plugs straight into three pins, which makes it the easiest module to start mixing colours. Build a lamp that changes its colour with the temperature. On a 3.3 V board blue and green are dim."},
+  "aliases": ["KY-016", "KY016", "RGB LED", "RGB modül", "renkli LED", "üç renkli LED", "5 mm", "common cathode", "ortak katot", "HW-479", "Joy-IT"],
+  "size": [15, 18.5],
+  "pcb": {"outline": {"shape": "rect", "r": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "B", "at": [3.7, 17], "kind": "input", "side": "bottom", "functions": ["PWM", "Blue"], "notes": [{"level": "info", "text": {"tr": "Mavi. 150 Ω direnci kartın üstündedir.", "en": "Blue. Its resistor of 150 Ω is on the board."}, "source": "am"}], "limits": {"forwardVolts": {"value": 2.8, "source": "joyit", "where": "Technical data, forward voltage, blue"}}},
+    {"id": "G", "at": [6.24, 17], "kind": "input", "side": "bottom", "functions": ["PWM", "Green"], "notes": [{"level": "info", "text": {"tr": "Yeşil. 150 Ω direnci kartın üstündedir.", "en": "Green. Its resistor of 150 Ω is on the board."}, "source": "am"}], "limits": {"forwardVolts": {"value": 2.8, "source": "joyit", "where": "Technical data, forward voltage, green"}}},
+    {"id": "R", "at": [8.78, 17], "kind": "input", "side": "bottom", "functions": ["PWM", "Red"], "notes": [{"level": "info", "text": {"tr": "Kırmızı. 150 Ω direnci kartın üstündedir; 5 V'ta yaklaşık 21 mA geçer.", "en": "Red. Its resistor of 150 Ω is on the board; at 5 V about 21 mA flow."}, "source": "am"}, {"level": "caution", "text": {"tr": "Uzun süre tam parlaklıkta yakacaksan PWM ile biraz kıs, çünkü bu renk sınırdadır.", "en": "Dim it a little with PWM if it stays at full brightness for long, because this colour runs at its limit."}, "source": "joyit"}], "limits": {"forwardVolts": {"value": 1.8, "source": "joyit", "where": "Technical data, forward voltage, red"}}},
+    {"id": "-", "label": "−", "at": [11.32, 17], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Üç rengin ortak eksisidir, GND'ye bağlanır.", "en": "The common minus of the three colours; it goes to GND."}, "source": "joyit"}]}
+  ],
+  "leds": [[".b", "-"], [".g", "-"], [".r", "-"]],
+  "resistors": [["B", ".b", 150], ["G", ".g", 150], ["R", ".r", 150]],
+  "drawing": [
+    {"use": "leg", "at": [3.7, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [6.24, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [8.78, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "leg", "at": [11.32, 18.5], "to": [0, 3.8], "width": 0.64},
+    {"use": "block", "at": [7.51, 17], "w": 10.16, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "silk-frame", "at": [7.5, 16.6], "w": 10.6, "h": 3, "width": 0.17},
+    {"use": "silk-frame", "at": [2.1, 1.6], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [2.1, 1.6], "d": 2.3},
+    {"use": "silk-frame", "at": [12.5, 1.6], "w": 2.55, "h": 2.55, "r": 1.27, "width": 0.25, "color": "#c3c8cc"},
+    {"use": "mounting-hole", "at": [12.5, 1.6], "d": 2.3},
+    {"use": "silk-frame", "at": [7.5, 6.9], "w": 6.6, "h": 6.6, "r": 3.3, "width": 0.17},
+    {"use": "silk-frame", "at": [3.8, 10.3], "w": 1.6, "h": 3.5, "width": 0.17},
+    {"use": "passive", "at": [3.8, 10.3], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-frame", "at": [7.5, 11.7], "w": 3.5, "h": 1.6, "width": 0.17},
+    {"use": "passive", "at": [7.5, 11.7], "kind": "r", "size": "0805"},
+    {"use": "silk-frame", "at": [11.3, 10.3], "w": 1.6, "h": 3.5, "width": 0.17},
+    {"use": "passive", "at": [11.3, 10.3], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [3.7, 13.9], "text": "B", "size": 1.4},
+    {"use": "silk-text", "at": [6.24, 13.9], "text": "G", "size": 1.4},
+    {"use": "silk-text", "at": [8.78, 13.9], "text": "R", "size": 1.4},
+    {"use": "silk-text", "at": [11.32, 13.9], "text": "−", "size": 1.4},
+    {"use": "silk-text", "at": [1.35, 9.6], "rot": 90, "text": "KY-016", "size": 1.1},
+    {"use": "led", "id": "lamp", "at": [7.5, 6.9], "rot": 90, "color": "white", "title": {"tr": "Üç renkli ışık", "en": "Lamp with three colours"}, "info": {"tr": "Saydam gövdenin içinde kırmızı, yeşil ve mavi üç küçük ışık vardır. Üstüne bir parça kâğıt koyarsan renkler daha iyi karışır.", "en": "Three small lights in red, green and blue sit in the clear body. Put a piece of paper over it and the colours mix better."}},
+    {"use": "block", "at": [6.5, 6.9], "w": 0.7, "h": 0.7, "tone": "#2b66d9", "r": 0.1, "height": 8.7, "light": "light:.b", "shines": "blue"},
+    {"use": "block", "at": [7.5, 6.9], "w": 0.7, "h": 0.7, "tone": "#2f9e4b", "r": 0.1, "height": 8.7, "light": "light:.g", "shines": "green"},
+    {"use": "block", "at": [8.5, 6.9], "w": 0.7, "h": 0.7, "tone": "#d8392f", "r": 0.1, "height": 8.7, "light": "light:.r", "shines": "red"}
+  ],
+  "limits": {
+    "ioVoltsMax": {"value": 5, "source": "am", "where": "Specifications, operating voltage 3.3-5 V", "when": {"tr": "B, G ve R pinleri için.", "en": "For the pins B, G and R."}},
+    "forwardVolts": {"value": 2.8, "source": "joyit", "where": "Technical data, forward voltage, green and blue; red has its own"},
+    "forwardMilliamps": {"value": 20, "source": "joyit", "where": "Technical data, forward current"}
+  },
+  "guide": [
+    {"text": {"tr": "− pinini GND'ye, B, G ve R pinlerini PWM yapabilen üç pine bağla. Ayrı direnç gerekmez.", "en": "Connect − to GND and B, G and R to three pins that can do PWM. No extra resistors are needed."}, "pins": ["-", "B", "G", "R"]},
+    {"text": {"tr": "Her renge 0 ile 255 arasında bir değer ver. Üçü de 255 iken beyaza yakın bir renk görürsün.", "en": "Give each colour a value from 0 to 255. With all three at 255 you see something close to white."}, "pins": ["B", "G", "R"]},
+    {"text": {"tr": "3,3 V'luk kartta mavi ve yeşilin payına çok az gerilim kalır. Kırmızıyı kısarak renkleri yeniden dengele.", "en": "On a 3.3 V board only little voltage is left for blue and green. Dim red to balance the colours again."}, "pins": ["B", "G"]},
+    {"text": {"tr": "Üstünde 102 yazan dirençli kopyaları da vardır; onlar 1 kΩ'dur ve LED çok daha soluk yanar.", "en": "There are copies whose resistors read 102; those are 1 kΩ and the LED is much dimmer."}}
+  ],
+  "sources": [
+    {"id": "joyit", "title": "KY-016 RGB 5mm LED module, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-016", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "KY-016 product photo, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/files/files/sensors/KY-016/KY-016.png", "accessed": "2026-12-31"},
+    {"id": "am", "title": "KY-016 RGB full colour LED module: wiring and values of the parts, ArduinoModulesInfo", "url": "https://arduinomodules.info/ky-016-rgb-full-color-led-module/", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board drawn 18.5 x 15 mm like its relatives in the kit; arduinomodules names 19 x 15 mm. Places of the holes, parts and printed letters: measured in the photo of the maker, straightened to a view from above. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 150 Ω are read from arduinomodules and from the photo; the maker's page only has a table of resistors for the bare LED. The 21 mA are worked out from 5 V, 1.8 V and 150 Ω. The maker's drawing shows the pins in the order R G B, its photo B G R; the photo is followed."
+  }
+}

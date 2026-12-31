@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0021",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0021 Gravity: Digital LED Light Module",
+  "title": {"tr": "Kablolu LED modülü (DFRobot Gravity)", "en": "LED module with a cable (DFRobot Gravity)"},
+  "category": "module",
+  "summary": {"tr": "Direnci ve transistörü üstünde olan 5 mm’lik ışık. İlk programın için uygundur: üç teli tak, D pinini HIGH yap, yansın. LED akımı kartının pininden değil VCC’den gelir, bu yüzden aynı anda çok sayıda modül takabilirsin. 3,3 V ile beyaz LED sönük kalır.", "en": "A 5 mm light with its resistor and transistor on board. It suits your first program: plug in three wires, make D HIGH and it shines. The LED current comes from VCC and not from the pin of your board, so you can use many of them at once. On 3.3 V the white LED stays dim."},
+  "aliases": ["DFR0021", "DFR0021-W", "DFR0021-R", "DFR0021-Y", "Gravity", "LED modülü", "lamba", "ışık", "beyaz LED", "kırmızı LED", "sarı LED", "LED module", "light", "blink"],
+  "size": [22, 30],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "props": {"color": {"type": "choice", "label": {"tr": "Renk", "en": "Colour"}, "default": "white", "options": [{"value": "white", "label": {"tr": "Beyaz (DFR0021-W)", "en": "White (DFR0021-W)"}}, {"value": "red", "label": {"tr": "Kırmızı (DFR0021-R)", "en": "Red (DFR0021-R)"}}, {"value": "yellow", "label": {"tr": "Sarı (DFR0021-Y)", "en": "Yellow (DFR0021-Y)"}}]}},
+  "pins": [
+    {"id": "D", "at": [9, 28.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda yeşil tel.", "en": "The green wire of a Gravity cable."}, "source": "cable"}, {"level": "info", "text": {"tr": "1 olunca LED yanar. Tel LED’e değil, 4,7 kΩ dirençle bir transistöre gider; kartının pininden en çok 1 mA akar.", "en": "At 1 the LED shines. The wire does not go to the LED but through 4.7 kΩ to a transistor; at most 1 mA flows out of the pin of your board."}, "source": "sch"}]},
+    {"id": "VCC", "at": [11, 28.4], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel.", "en": "The red wire of a Gravity cable."}, "source": "cable"}, {"level": "info", "text": {"tr": "LED akımı buradan gelir. 5 V ile daha parlaktır, çünkü LED’in önündeki 470 Ω dirence daha çok gerilim kalır.", "en": "The LED current comes from here. It is brighter on 5 V, because more voltage is left for the 470 Ω resistor in front of the LED."}, "source": "sch"}]},
+    {"id": "GND", "at": [13, 28.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [18.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [18.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "led", "id": "led", "at": [11.2, 12.5], "d": 5, "color": "$color", "light": "pin:D", "title": {"tr": "LED", "en": "LED"}, "info": {"tr": "D pini 1 iken yanar. Direnci kartın üstünde hazırdır.", "en": "It shines while D is 1. Its resistor is already on the board."}},
+    {"use": "silk-text", "at": [7.7, 11.4], "text": "+", "size": 1.8, "weight": 700},
+    {"use": "passive", "at": [8.8, 18.3], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13.2, 18.3], "kind": "c", "size": "0603"},
+    {"use": "sot23", "id": "transistor", "at": [18.8, 15.7], "rot": -90, "pins": 3, "title": {"tr": "Transistör", "en": "Transistor"}, "info": {"tr": "D pini 1 olunca LED’in eksi ucunu GND ile birleştirir.", "en": "When D is 1 it joins the minus side of the LED with GND."}},
+    {"use": "passive", "at": [18.8, 18.3], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [18.8, 20.2], "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [4.1, 17], "rot": 90, "text": "Digital LED", "size": 1.45, "weight": 700},
+    {"use": "silk-text", "at": [2, 16.7], "rot": 90, "text": "Module V2", "size": 1.45, "weight": 700},
+    {"use": "silk-path", "at": [18.8, 23.2], "w": 2.6, "h": 3, "d": "M-1.2 1.2H1.2M-0.75 1.1V-0.2A0.75 0.75 0 0 1 0.75 -0.2V1.1ZM0 -1.4V-1.9M-1.1 -0.9L-1.5 -1.3M1.1 -0.9L1.5 -1.3", "width": 0.2},
+    {"use": "block", "at": [18.9, 26.8], "w": 2.9, "h": 2.9, "tone": "#eef1f3", "r": 0.05, "text": ["D"], "textColor": "#14171a", "textSize": 2.6, "height": 0.04},
+    {"use": "block", "at": [9, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [11, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [13, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [6.4, 26], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [15.6, 26], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [11, 26.85], "w": 10.2, "h": 6.3, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Üç telli Gravity kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Gravity cable with three wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [7.9, 26.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [14.1, 26.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, input voltage (VCC) 3.3V ~ 5.0V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, input voltage (VCC) 3.3V ~ 5.0V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 3.6, "by": {"prop": "color", "values": {"white": 3.6, "red": 6.6, "yellow": 6.4}}, "source": "sch", "where": "R1 470 Ω in the LED line; worked out as (5 V − LED) / 470 Ω with 3.3 V for a white, 1.9 V for a red and 2 V for a yellow LED of Kingbright", "when": {"tr": "5 V ile, LED yanarken. LED’in gerilimi başka bir üreticinin LED’lerinden alındı.", "en": "On 5 V while the LED shines. The voltage of the LED is that of LEDs of another maker."}}
+  },
+  "works": {
+    "as": "switched",
+    "pins": {"in": "D"},
+    "source": "sch",
+    "where": "Q1 between the LED and GND, its base at D through R2 4.7 kΩ"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının 5V ya da 3V3 pinine, siyah teli GND pinine bağla.", "en": "Connect the red wire to 5V or 3V3 of your board and the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Yeşil teli bir dijital pine bağla, örneğin 9. pine. Ayrı direnç gerekmez.", "en": "Connect the green wire to a digital pin, for example pin 9. You need no extra resistor."}, "pins": ["D"]},
+    {"text": {"tr": "pinMode(9, OUTPUT); yaz. digitalWrite(9, HIGH); yakar, digitalWrite(9, LOW); söndürür.", "en": "Write pinMode(9, OUTPUT); Then digitalWrite(9, HIGH); switches it on and digitalWrite(9, LOW); off."}, "pins": ["D"]},
+    {"text": {"tr": "Yavaşça parlayıp sönmesi için PWM destekleyen bir pinde analogWrite(9, 0…255) kullan.", "en": "To let it fade in and out use analogWrite(9, 0…255) on a pin with PWM."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Digital LED Light Module (DFR0021-W), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0021-w/", "accessed": "2026-12-31"},
+    {"id": "sch", "title": "Gravity Digital Yellow LED Module V1.0, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17037/DFR0021_digital-led-light-module_schematics_V1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "dim", "title": "Gravity Digital Yellow LED Module V1.0, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17037/DFR0021_digital-led-light-module_dimension_V1.0.pdf", "accessed": "2026-12-31"},
+    {"id": "cable", "title": "Colours of the Gravity cable with three wires: photo of the DFR0030 with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0030_ShipList_04.jpg", "accessed": "2026-12-31"},
+    {"id": "kb-white", "title": "WP7113QWC-D white 5 mm LED data sheet, Kingbright", "url": "https://kingbrightusa.com/images/catalog/spec/WP7113QWC-D.pdf", "accessed": "2026-12-31"},
+    {"id": "kb-red", "title": "wp7113id red 5 mm LED data sheet, Kingbright", "url": "https://kingbrightusa.com/images/catalog/spec/wp7113id.pdf", "accessed": "2026-12-31"},
+    {"id": "kb-yellow", "title": "WP7113SYD yellow 5 mm LED data sheet, Kingbright", "url": "https://kingbrightusa.com/images/catalog/spec/WP7113SYD.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker (yellow version). Colours of the board and the print: photo of the white one on the wiki page. The word for the colour is left out of the print. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The table of the page names VCC first, the schematic has it in the middle, as on all Gravity plugs with three wires; the schematic is followed. The drawings are those of the yellow version; the same 470 Ω is assumed for all colours. The app shows no weaker light on 3.3 V."
+  }
+}
