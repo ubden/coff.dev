@@ -111,13 +111,26 @@ export class Controller {
     return this.on && this.blink && !this.shaping;
   }
 
-  /** The eight rows of dots of the character that stands here on the glass, or undefined where the chip lights nothing. */
-  cell(column: number, row: number, columns: number, covered: boolean): Uint8Array | undefined {
+  /** The place in the memory that is seen here on the glass, or undefined where the chip lights nothing. */
+  private placeAt(column: number, row: number, columns: number): number | undefined {
     // On glass with four rows the third one goes on where the first one ends, and the fourth behind the second.
     const line = row & 1;
     if (line && !this.two) return undefined;
     const size = this.two ? 40 : 80;
-    const place = line * 40 + ((((row >> 1) * columns + column + this.shift) % size) + size) % size;
+    return line * 40 + ((((row >> 1) * columns + column + this.shift) % size) + size) % size;
+  }
+
+  /** The letter that stands here: a space for nothing, `#` for one that the program has drawn, `?` for one that no keyboard has. */
+  letter(column: number, row: number, columns: number): string {
+    const place = this.placeAt(column, row, columns);
+    const code = place === undefined || !this.on ? 32 : this.memory[place]!;
+    return code < 16 ? '#' : code === 0xdf ? '°' : code >= 32 && code < 127 ? String.fromCharCode(code) : '?';
+  }
+
+  /** The eight rows of dots of the character that stands here on the glass, or undefined where the chip lights nothing. */
+  cell(column: number, row: number, columns: number, covered: boolean): Uint8Array | undefined {
+    const place = this.placeAt(column, row, columns);
+    if (place === undefined) return undefined;
     if (!this.on) return EMPTY;
     const code = this.memory[place]!;
     const rows = code < 16 ? this.shapes.subarray((code & 7) * 8, (code & 7) * 8 + 8) : LETTERS.subarray(code * 8, code * 8 + 8);

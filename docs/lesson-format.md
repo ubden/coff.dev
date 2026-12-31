@@ -15,6 +15,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
 | `language` | Left out for an Arduino sketch, `python` for MicroPython |
 | `questions` | `ask` and `answer`: something to think about, not a test |
+| `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
@@ -34,6 +35,33 @@ A circuit whose motors can move something can also have a `drive`, the floor its
 Where the same parts are enough for several robots, `"build"` says which one: `wheels`, `tracks`, `balance` or, with step motors, `plotter` for two motors, `mecanum` for four, `belt` or `car` for one motor and a servo, `arm` or `biped` for four servos, `arm` or `hand` for five, `four`, `six` or `eight` legs for more. Without it the first of these is taken, and six legs from 18 servos on. On a robot with wheels a servo turns the first distance sensor; without one it holds a pen, which draws from 100 degrees on. A quick motor on it is a fan that blows ahead. `things` in the `drive` puts walls, lines, lamps, cubes, squares, hills and boards on the floor in place of those that belong to it.
 
 The motors of four wheels are read from left to right: front and back left, then front and back right. The two motors that lie further up on the desk are the front of a drone. The servos are read in the order they lie on the desk, row by row from left to right: base, shoulder, elbow and claw of an arm; hip, thigh and knee of each leg, front left, front right, back left, back right; both hips and then both feet of a robot on two legs; the fingers of a hand from the thumb on. The first two servos beside a belt turn an arm across it: 90 degrees is out of the way, 45 sends a cube aside. Its sensors hang above the belt, the one that lies furthest to the left on the desk comes first. The servos of a turret turn its head, lift it, and draw the pusher that throws a ball: back below 60 degrees, gone at 120. The lesson page then shows the robot next to the drawing.
+
+### `check`: what the lesson promises
+
+A list of moments, one after the other, without switching off in between. Each one says what a person does, how many seconds go by, and what there is to see then:
+
+```json
+"check": [
+  { "run": 0.3, "lit": { "led": false } },
+  { "hold": { "button": { "closed": [0] } }, "run": 0.2, "lit": { "led": true }, "said": "pressed" }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board. `{}` lets go |
+| `send` | Text for the serial window, with `\n` where Enter is pressed |
+| `run` | Seconds until the look, 60 at most |
+| `said`, `unsaid` | The program printed these texts since the last look, in this order; it printed none of those. Texts are the English ones |
+| `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0` |
+| `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
+| `hertz` | How often the voltage at a pin goes up and down |
+| `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |
+| `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
+| `shows` | Texts on a display for letters |
+| `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
+
+A check also fails when anything else goes wrong on the way: a short circuit, a part that carries too much, a program that stops, a hint from the simulator.
 
 ### What the tests check
 

@@ -1,5 +1,6 @@
 import type { Text } from '@coff/catalog';
 import { buildNets } from './nets.ts';
+import type { Hands } from './bench.ts';
 import { WIRE_COLORS, type End, type Items, type Project } from './project.ts';
 import { checkProject } from './rules.ts';
 
@@ -8,6 +9,45 @@ export interface LessonStep {
   text: Text;
   /** Pins the step talks about; the drawing points at them. */
   pins?: End[];
+}
+
+/** From and up to this much, both included. */
+export type Range = readonly [least: number, most: number];
+
+/**
+ * A moment at which the circuit of a lesson has to do what it promises: what a person did before it, how long it ran,
+ * and what can be seen, heard and measured then. Pins and lights are written with the part they belong to: `uno.D9`, `strip.0`.
+ */
+export interface Check {
+  /** What hands do to these parts from now on. An empty one lets go. */
+  hold?: Record<string, Hands>;
+  /** Typed into the serial window. */
+  send?: string;
+  /** Seconds that go by before anybody looks. */
+  run: number;
+  /** The program printed these texts since the last check, in this order. */
+  said?: string | string[];
+  /** It printed none of these. */
+  unsaid?: string | string[];
+  /** A light is on, off, or has this color, `#ff0000`. For an LED the part alone is enough. */
+  lit?: Record<string, boolean | string>;
+  /** Against ground. The mean of the last moments, as with all these numbers. */
+  volts?: Record<string, Range>;
+  milliamps?: Record<string, Range>;
+  /** How often in a second the voltage goes up and down, over the whole time since the last check. */
+  hertz?: Record<string, Range>;
+  /** How a servo or step motor stands. */
+  degrees?: Record<string, Range>;
+  /** Turns of a motor in a minute. Less than nothing is the other way round. */
+  rpm?: Record<string, Range>;
+  /** The tone of a buzzer or speaker in Hz, or silence. */
+  sounds?: Record<string, false | Range>;
+  /** Stands on a display for text, or in the lines of one. */
+  shows?: Record<string, string | string[]>;
+  /** Percent of the dots of a display that are not the ground. */
+  drawn?: Record<string, Range>;
+  /** Displays with another picture than at the last check. */
+  changed?: string[];
 }
 
 /** A lesson: a finished circuit, steps that explain it and, if it has a board, a program to try. */
@@ -26,6 +66,8 @@ export interface Lesson {
   code?: Record<'tr' | 'en', string>;
   /** Questions to think about, with the answer. */
   questions: { ask: Text; answer: Text }[];
+  /** What the finished circuit does, for the tests. One after the other, without switching off in between. */
+  check?: Check[];
 }
 
 /** Checks a lesson. The circuit has to be free of any warning. */
@@ -55,13 +97,19 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     text(`question ${i + 1}`, q.ask);
     text(`answer ${i + 1}`, q.answer);
   });
+  const uids = new Set(lesson.project.items.map((i) => i.uid));
+  lesson.check?.forEach((c, i) => {
+    if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
+    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    for (const name of named) if (!uids.has(name.split('.')[0]!)) bad(`check ${i + 1} looks at "${name}", which is not on the desk`);
+  });
   if (lesson.code) checkCode(lesson.code, lesson.language, bad);
   else if (lesson.language || lesson.project.items.some((i) => items.get(i.item)?.kind === 'board')) bad('has a board and needs a program for it');
   if (problems.length) return problems;
 
-  // Every loose part has to be connected, and nothing may be wrong with the wiring.
+  // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone.
   const nets = buildNets(lesson.project, items);
-  for (const i of lesson.project.items) if (!items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
+  if (lesson.project.items.length > 1) for (const i of lesson.project.items) if (!items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
   for (const f of checkProject(lesson.project, items)) if (f.level !== 'info') bad(`the circuit has the warning "${f.rule}": ${f.text.en}`);
   return problems;
 }

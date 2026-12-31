@@ -1,0 +1,173 @@
+{
+ "id": "lcd-uptime",
+ "order": 94,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ne kadar süredir açık?",
+  "en": "How long has it been on?"
+ },
+ "summary": {
+  "tr": "LCD ekran selam verir ve geçen süreyi sayar.",
+  "en": "An LCD says hello and counts the time since it was switched on."
+ },
+ "project": {
+  "format": 1,
+  "name": "How long has it been on?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     114.93,
+     8.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört kablo",
+    "en": "Four wires"
+   },
+   "text": {
+    "tr": "Ekranın arkasındaki küçük kart I2C ile konuşur, bu yüzden iki besleme ve iki veri kablosu yeter. Uno'da SDA A4'te, SCL A5'tedir.",
+    "en": "The small board behind the display talks I2C, so two wires for power and two for data are enough. On an Uno SDA is A4 and SCL is A5."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adresi bil",
+    "en": "Know the address"
+   },
+   "text": {
+    "tr": "I2C'de her parçanın bir adresi vardır. Bu ekranınki çoğu zaman 0x27, bazılarında 0x3F olur.",
+    "en": "Every part on I2C has an address. This display usually has 0x27, some have 0x3F."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Merhaba!\");\n}\n\nvoid loop() {\n  unsigned long seconds = millis() / 1000;\n  char text[17];\n  snprintf(text, sizeof(text), \"%02lu:%02lu:%02lu\", seconds / 3600, seconds / 60 % 60, seconds % 60);\n  lcd.setCursor(0, 1);\n  lcd.print(text);\n  delay(100);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Hello!\");\n}\n\nvoid loop() {\n  unsigned long seconds = millis() / 1000;\n  char text[17];\n  snprintf(text, sizeof(text), \"%02lu:%02lu:%02lu\", seconds / 3600, seconds / 60 % 60, seconds % 60);\n  lcd.setCursor(0, 1);\n  lcd.print(text);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat neden kartı kapatınca sıfırlanıyor?",
+    "en": "Why does the clock start again after the board was off?"
+   },
+   "answer": {
+    "tr": "millis() yalnız kart açıkken sayar. Gerçek saati bilmek için pilli bir saat modülü gerekir.",
+    "en": "millis() counts only while the board is on. A clock module with a battery is needed to know the real time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "shows": {
+    "lcd": [
+     "Hello!",
+     "00:00:01"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "shows": {
+    "lcd": [
+     "Hello!",
+     "00:00:04"
+    ]
+   },
+   "changed": [
+    "lcd"
+   ]
+  }
+ ]
+}

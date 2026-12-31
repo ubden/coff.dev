@@ -1,0 +1,413 @@
+{
+ "id": "binary-counter",
+ "order": 90,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İkili sayaç",
+  "en": "Binary counter"
+ },
+ "summary": {
+  "tr": "Dört LED, 0'dan 15'e kadar ikili sayıyla sayar.",
+  "en": "Four LEDs count from 0 to 15 in binary."
+ },
+ "project": {
+  "format": 1,
+  "name": "Binary counter",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     119.48,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     134.72,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'leri diz",
+    "en": "Line up the LEDs"
+   },
+   "text": {
+    "tr": "Dört LED'in uzun bacakları 6, 12, 18 ve 24. sütunlara, kısa bacakları hemen sağlarındaki sütuna gelir.",
+    "en": "The long legs of the four LEDs go to columns 6, 12, 18 and 24, the short legs to the columns right next to them."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ],
+    [
+     "led4",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her LED'e bir direnç",
+    "en": "A resistor for each LED"
+   },
+   "text": {
+    "tr": "Her 220 Ω direnç kendi LED'inin akımını yaklaşık 14 mA'de tutar. Tek bir ortak direnç olsaydı, LED'ler çoğaldıkça sönükleşirdi.",
+    "en": "Each 220 Ω resistor keeps its LED at about 14 mA. With a single one for all of them they would get dimmer the more of them are on."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r4",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört pini bağla",
+    "en": "Connect four pins"
+   },
+   "text": {
+    "tr": "D2 en küçük basamaktır (1), D3 iki, D4 dört, D5 sekiz eder. Yanan LED'lerin değerlerini toplayınca sayıyı bulursun.",
+    "en": "D2 is the smallest digit (1), D3 stands for two, D4 for four and D5 for eight. Add up the values of the lit LEDs and you have the number."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kısa bacakları GND'ye bağla",
+    "en": "Connect the short legs to GND"
+   },
+   "text": {
+    "tr": "Bütün kısa bacaklar eksi raya, ray da kartın GND pinine gider.",
+    "en": "All the short legs go to the minus rail, and the rail to GND on the board."
+   },
+   "pins": [
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int FIRST_PIN = 2;  // en küçük basamak\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int bit = 0; bit < 4; bit++) pinMode(FIRST_PIN + bit, OUTPUT);\n}\n\nvoid loop() {\n  for (int number = 0; number < 16; number++) {\n    for (int bit = 0; bit < 4; bit++) {\n      digitalWrite(FIRST_PIN + bit, bitRead(number, bit));  // sayının bir basamağı\n    }\n    Serial.println(number);\n    delay(500);\n  }\n}\n",
+  "en": "const int FIRST_PIN = 2;  // the smallest digit\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int bit = 0; bit < 4; bit++) pinMode(FIRST_PIN + bit, OUTPUT);\n}\n\nvoid loop() {\n  for (int number = 0; number < 16; number++) {\n    for (int bit = 0; bit < 4; bit++) {\n      digitalWrite(FIRST_PIN + bit, bitRead(number, bit));  // one digit of the number\n    }\n    Serial.println(number);\n    delay(500);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Beşinci bir LED eklersen kaça kadar sayabilirsin?",
+    "en": "How far can you count with a fifth LED?"
+   },
+   "answer": {
+    "tr": "31'e kadar: 1 + 2 + 4 + 8 + 16.",
+    "en": "Up to 31: 1 + 2 + 4 + 8 + 16."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.25,
+   "said": "0",
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 2.5,
+   "said": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": true,
+    "led4": false
+   }
+  },
+  {
+   "run": 5,
+   "said": [
+    "14",
+    "15"
+   ],
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": true
+   }
+  },
+  {
+   "run": 0.5,
+   "said": "0",
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false
+   }
+  }
+ ]
+}

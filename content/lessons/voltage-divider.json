@@ -1,0 +1,203 @@
+{
+ "id": "voltage-divider",
+ "order": 96,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gerilimi ikiye böl",
+  "en": "Split a voltage in two"
+ },
+ "summary": {
+  "tr": "İki eşit direnç 9 voltu tam ortadan böler; kart gerekmez.",
+  "en": "Two equal resistors split 9 volts in the middle. No board needed."
+ },
+ "project": {
+  "format": 1,
+  "name": "Split a voltage in two",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     22,
+     -5.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dirençleri uç uca bağla",
+    "en": "Join the resistors end to end"
+   },
+   "text": {
+    "tr": "İkisi de 1 kΩ. 10. sütun ikisinin ortak noktasıdır. Akımın gidebileceği tek yol önce birinden, sonra öbüründen geçer.",
+    "en": "Both are 1 kΩ. Column 10 is where they meet. The only way for the current goes through one and then through the other."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pili bağla",
+    "en": "Connect the battery"
+   },
+   "text": {
+    "tr": "Pilin artısı ilk dirence, eksisi ikincisine gider. Akım 9 V / 2000 Ω = 4,5 mA olur.",
+    "en": "The plus of the battery goes to the first resistor, the minus to the second one. The current is 9 V / 2000 Ω = 4.5 mA."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortayı ölç",
+    "en": "Measure the middle"
+   },
+   "text": {
+    "tr": "Multimetrenin siyah ucunu eksi raya, kırmızı ucunu 10. sütuna koy: 4,5 V görürsün. Dirençler eşit olduğu için gerilim de eşit bölünür.",
+    "en": "Put the black probe on the minus rail and the red one on column 10: you read 4.5 V. The resistors are equal, so they share the voltage equally."
+   },
+   "pins": [
+    [
+     "bb",
+     "a10"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "İkinci direnci 2 kΩ yaparsan ortada kaç volt görürsün?",
+    "en": "What do you read in the middle when the second resistor has 2 kΩ?"
+   },
+   "answer": {
+    "tr": "6 V. Gerilim dirençlerle orantılı bölünür: 9 × 2000 / 3000.",
+    "en": "6 V. The voltage is shared in proportion: 9 × 2000 / 3000."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "volts": {
+    "r1.1": [
+     8.5,
+     9.3
+    ],
+    "r1.2": [
+     4.3,
+     4.6
+    ]
+   },
+   "milliamps": {
+    "r1.1": [
+     4.2,
+     4.7
+    ]
+   }
+  }
+ ]
+}

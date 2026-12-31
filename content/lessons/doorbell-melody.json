@@ -1,0 +1,238 @@
+{
+ "id": "doorbell-melody",
+ "order": 92,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ding dong zili",
+  "en": "Ding-dong doorbell"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca iki notalı kapı zili çalar.",
+  "en": "Press the button and a doorbell with two notes rings."
+ },
+ "project": {
+  "format": 1,
+  "name": "Ding-dong doorbell",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     103.53,
+     16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğmeyi tak",
+    "en": "Put in the button"
+   },
+   "text": {
+    "tr": "Düğme ortadaki yarığın üstüne oturur. Bir yanı D2'ye, öbür yanı GND'ye gider. Programdaki INPUT_PULLUP, düğmeye basılmadığında pini 1'de tutar; basınca pin 0 olur.",
+    "en": "The button sits across the gap in the middle. One side goes to D2, the other to GND. INPUT_PULLUP in the program keeps the pin at 1 while nobody presses; pressing makes it 0."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer'ı dirençle bağla",
+    "en": "Connect the buzzer through a resistor"
+   },
+   "text": {
+    "tr": "Pasif buzzer'ın bobini yalnız 42 Ω'dur; doğrudan bağlarsan pinden çok fazla akım geçer. 220 Ω direnç akımı 20 mA'in altında tutar.",
+    "en": "The coil of a passive buzzer has only 42 Ω; connected directly it would draw far too much from the pin. The 220 Ω resistor keeps it below 20 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    tone(BUZZER_PIN, 659);  // ding: mi\n    delay(400);\n    tone(BUZZER_PIN, 523);  // dong: do\n    delay(600);\n    noTone(BUZZER_PIN);\n  }\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    tone(BUZZER_PIN, 659);  // ding: E5\n    delay(400);\n    tone(BUZZER_PIN, 523);  // dong: C5\n    delay(600);\n    noTone(BUZZER_PIN);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeyi basılı tutarsan ne olur?",
+    "en": "What happens when you hold the button down?"
+   },
+   "answer": {
+    "tr": "Zil çalmaya devam eder, çünkü döngü her seferinde düğmeye yeniden bakar.",
+    "en": "It goes on ringing, because the loop looks at the button again every time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "buzzer": [
+     650,
+     670
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "sounds": {
+    "buzzer": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

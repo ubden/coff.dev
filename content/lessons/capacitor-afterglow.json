@@ -1,0 +1,283 @@
+{
+ "id": "capacitor-afterglow",
+ "order": 97,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hemen sönmeyen LED",
+  "en": "The LED that takes its time"
+ },
+ "summary": {
+  "tr": "Düğmeyi bırakınca kondansatör LED'i bir süre daha yakar.",
+  "en": "Let go of the button and a capacitor keeps the LED going for a while."
+ },
+ "project": {
+  "format": 1,
+  "name": "The LED that takes its time",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     22,
+     -5.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.73,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     119.68,
+     21.3
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     129.64,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğmeyi pile bağla",
+    "en": "Connect the button to the battery"
+   },
+   "text": {
+    "tr": "Düğmeye basınca 9 V kondansatöre ve LED'e ulaşır.",
+    "en": "Press the button and 9 V reach the capacitor and the LED."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kondansatörün yönüne bak",
+    "en": "Mind which way the capacitor goes"
+   },
+   "text": {
+    "tr": "Uzun bacak artıdır, gövdedeki açık şerit eksiyi gösterir. Ters takılan elektrolitik kondansatör ısınır ve patlayabilir.",
+    "en": "The long leg is plus, the bright stripe on the can marks minus. An electrolytic capacitor put in the wrong way round gets hot and can burst."
+   },
+   "pins": [
+    [
+     "cap",
+     "+"
+    ],
+    [
+     "cap",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bas ve bırak",
+    "en": "Press and let go"
+   },
+   "text": {
+    "tr": "Kondansatör dolunca küçük bir pil gibi davranır. 1000 µF ile 1 kΩ, LED'i birkaç saniye daha yakar.",
+    "en": "Once it is full, the capacitor acts like a small battery. 1000 µF with 1 kΩ keep the LED going for some seconds."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i daha uzun yakmak için ne yapabilirsin?",
+    "en": "What can you do to keep the LED on for longer?"
+   },
+   "answer": {
+    "tr": "Daha büyük bir kondansatör ya da daha büyük bir direnç kullanırsın; dirençle LED baştan daha sönük yanar.",
+    "en": "Use a bigger capacitor or a bigger resistor; with the resistor the LED is dimmer from the start."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "r1.1": [
+     5,
+     8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "r1.1": [
+     3,
+     5.5
+    ]
+   }
+  },
+  {
+   "run": 8,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

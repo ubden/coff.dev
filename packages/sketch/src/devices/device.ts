@@ -140,6 +140,10 @@ export abstract class Device {
   picture(): Picture | undefined {
     return undefined;
   }
+  /** The letters on it, a line for each row, for displays that know letters. */
+  written(): string[] | undefined {
+    return undefined;
+  }
   /** A light on it, by the name in the drawing. */
   light(_name: string): Glow | undefined {
     return undefined;

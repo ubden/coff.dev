@@ -1,0 +1,320 @@
+{
+ "id": "stuffy-room",
+ "order": 95,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Oda bunaltıcı mı?",
+  "en": "Is the room stuffy?"
+ },
+ "summary": {
+  "tr": "Nem ve sıcaklık ikisi birden yükselince kırmızı LED yanar.",
+  "en": "A red LED lights up when heat and humidity are both high."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the room stuffy?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dht",
+    "item": "aosong/dht22",
+    "at": [
+     99.59,
+     -20.52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.67,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     139.8,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "f5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "f8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f10"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "f6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Put in the sensor"
+   },
+   "text": {
+    "tr": "DHT22'nin delikli yüzü sana baksın. Soldan sağa bacaklar: besleme, veri, boş, GND.",
+    "en": "Turn the side with the holes towards you. From left to right the legs are: supply, data, not used, GND."
+   },
+   "pins": [
+    [
+     "dht",
+     "VDD"
+    ],
+    [
+     "dht",
+     "DATA"
+    ],
+    [
+     "dht",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri hattına direnç",
+    "en": "A resistor on the data line"
+   },
+   "text": {
+    "tr": "10 kΩ direnç veri hattını boştayken 5V'ta tutar. Sensör konuşurken hattı kendisi GND'ye çeker.",
+    "en": "The 10 kΩ resistor keeps the data line at 5V while nobody talks. To talk, the sensor pulls it to GND."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyarı ışığı",
+    "en": "The warning light"
+   },
+   "text": {
+    "tr": "LED, 220 Ω dirençle D12'ye bağlanır.",
+    "en": "The LED is connected to D12 through 220 Ω."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "uno",
+     "D12"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <DHT.h>\n\nconst int LED_PIN = 12;\nDHT dht(4, DHT22);\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  dht.begin();\n}\n\nvoid loop() {\n  delay(2000);  // DHT22 iki saniyede bir ölçer\n  float humidity = dht.readHumidity();\n  float celsius = dht.readTemperature();\n  if (isnan(humidity) || isnan(celsius)) {\n    Serial.println(\"Sensörden yanıt yok\");\n    return;\n  }\n  bool stuffy = celsius > 26 && humidity > 60;\n  digitalWrite(LED_PIN, stuffy);\n  Serial.print(celsius, 1);\n  Serial.print(\" C, %\");\n  Serial.print(humidity, 0);\n  Serial.println(stuffy ? \" pencereyi aç\" : \" iyi\");\n}\n",
+  "en": "#include <DHT.h>\n\nconst int LED_PIN = 12;\nDHT dht(4, DHT22);\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  dht.begin();\n}\n\nvoid loop() {\n  delay(2000);  // a DHT22 measures every two seconds\n  float humidity = dht.readHumidity();\n  float celsius = dht.readTemperature();\n  if (isnan(humidity) || isnan(celsius)) {\n    Serial.println(\"No answer from the sensor\");\n    return;\n  }\n  bool stuffy = celsius > 26 && humidity > 60;\n  digitalWrite(LED_PIN, stuffy);\n  Serial.print(celsius, 1);\n  Serial.print(\" C, %\");\n  Serial.print(humidity, 0);\n  Serial.println(stuffy ? \" open a window\" : \" fine\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden sıcaklığa ve neme birlikte bakıyoruz?",
+    "en": "Why do we look at heat and humidity together?"
+   },
+   "answer": {
+    "tr": "Vücut terleyerek serinler. Hava nemliyse ter kurumaz ve aynı sıcaklık daha bunaltıcı gelir.",
+    "en": "The body cools itself by sweating. In humid air sweat does not dry, and the same temperature feels worse."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": 22,
+      "humidity": 45
+     }
+    }
+   },
+   "run": 2.4,
+   "said": [
+    "22.0 C",
+    "fine"
+   ],
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": 30,
+      "humidity": 45
+     }
+    }
+   },
+   "run": 4.5,
+   "said": [
+    "30.0 C",
+    "fine"
+   ],
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "dht": {
+     "sense": {
+      "celsius": 30,
+      "humidity": 75
+     }
+    }
+   },
+   "run": 4.5,
+   "said": [
+    "%75",
+    "window"
+   ],
+   "unsaid": "No answer",
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

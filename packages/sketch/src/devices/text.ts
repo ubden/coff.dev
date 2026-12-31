@@ -61,6 +61,10 @@ export abstract class TextDisplay extends Device {
     this.site.load(CHIP_AMPS + this.glow * Math.max(0, full - CHIP_AMPS));
   }
 
+  override written(): string[] {
+    return Array.from({ length: this.rows }, (_, row) => Array.from({ length: this.columns }, (_, column) => this.chip.letter(column, row, this.columns)).join('').trimEnd());
+  }
+
   override picture(): Picture | undefined {
     const { chip, canvas } = this;
     // The eye sees half of the light still as rather bright.

@@ -1,0 +1,189 @@
+{
+ "id": "breathing-light",
+ "order": 89,
+ "minutes": 15,
+ "title": {
+  "tr": "Nefes alan ışık",
+  "en": "Breathing light"
+ },
+ "summary": {
+  "tr": "Bir LED yavaşça parlasın, yavaşça sönsün.",
+  "en": "Let an LED grow bright and fade away, again and again."
+ },
+ "project": {
+  "format": 1,
+  "name": "Breathing light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ile direnci tak",
+    "en": "Put in the LED and the resistor"
+   },
+   "text": {
+    "tr": "LED'in uzun bacağı 9., kısa bacağı 10. sütuna gelir. 220 Ω direnç 5. sütundan 9. sütuna uzanır; akımı sınırlar.",
+    "en": "The long leg of the LED goes to column 9, the short one to column 10. The 220 Ω resistor reaches from column 5 to column 9 and limits the current."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "D9'u kullan",
+    "en": "Use D9"
+   },
+   "text": {
+    "tr": "D9, pinini saniyede yaklaşık 490 kez açıp kapatabilir. Açık kaldığı süre uzadıkça LED daha parlak görünür. Buna PWM denir; Uno'da yanında ~ işareti olan pinler yapar.",
+    "en": "D9 can switch about 490 times a second. The longer it stays on each time, the brighter the LED looks. This is called PWM; on an Uno the pins with a ~ can do it."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LED_PIN = 9;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int level = 0; level <= 255; level += 5) {  // yavaşça parla\n    analogWrite(LED_PIN, level);\n    delay(20);\n  }\n  for (int level = 255; level >= 0; level -= 5) {  // yavaşça sön\n    analogWrite(LED_PIN, level);\n    delay(20);\n  }\n}\n",
+  "en": "const int LED_PIN = 9;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int level = 0; level <= 255; level += 5) {  // grow brighter\n    analogWrite(LED_PIN, level);\n    delay(20);\n  }\n  for (int level = 255; level >= 0; level -= 5) {  // fade away\n    analogWrite(LED_PIN, level);\n    delay(20);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nefes iki kat yavaş olsun istersen neyi değiştirirsin?",
+    "en": "What do you change to make the breath twice as slow?"
+   },
+   "answer": {
+    "tr": "delay(20) yerine delay(40) yazarsın ya da adımı 5 yerine 2 yaparsın.",
+    "en": "Write delay(40) in place of delay(20), or use steps of 2 in place of 5."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "milliamps": {
+    "uno.D9": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.92,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "uno.D9": [
+     4.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 1.04,
+   "volts": {
+    "uno.D9": [
+     0,
+     0.4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "morse-sender",
+ "order": 98,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Mors telgrafı",
+  "en": "Morse sender"
+ },
+ "summary": {
+  "tr": "Yazdığın harfleri kartın kendi ışığı mors alfabesiyle söyler.",
+  "en": "The light on the board spells what you type in Morse code."
+ },
+ "project": {
+  "format": 1,
+  "name": "Morse sender",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız kart yeter",
+    "en": "The board is enough"
+   },
+   "text": {
+    "tr": "Uno'nun üstünde D13'e bağlı küçük bir ışık var. Kablo gerekmez.",
+    "en": "There is a small light on the Uno that is connected to D13. No wires are needed."
+   },
+   "pins": [
+    [
+     "uno",
+     "D13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir söz gönder",
+    "en": "Send a word"
+   },
+   "text": {
+    "tr": "Seri ekrana SOS yaz. Kısa yanış nokta, üç kat uzun yanış çizgidir; harflerin arası üç nokta kadar sürer.",
+    "en": "Type SOS into the serial window. A short light is a dot, one three times as long is a dash, and three dots of darkness part the letters."
+   },
+   "pins": [
+    [
+     "uno",
+     "D13"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int DOT = 100;  // bir noktanın süresi, milisaniye\nconst char* LETTERS[] = {\n  \".-\", \"-...\", \"-.-.\", \"-..\", \".\", \"..-.\", \"--.\", \"....\", \"..\", \".---\", \"-.-\", \".-..\", \"--\",\n  \"-.\", \"---\", \".--.\", \"--.-\", \".-.\", \"...\", \"-\", \"..-\", \"...-\", \".--\", \"-..-\", \"-.--\", \"--..\"\n};\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid flash(int length) {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(length);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(DOT);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  char letter = toupper(Serial.read());\n  if (letter == ' ') delay(4 * DOT);\n  if (letter < 'A' || letter > 'Z') return;\n  const char* signs = LETTERS[letter - 'A'];\n  Serial.println(signs);\n  for (int i = 0; signs[i] != '\\0'; i++) flash(signs[i] == '.' ? DOT : 3 * DOT);\n  delay(2 * DOT);  // harfler arası, son noktanın ardından\n}\n",
+  "en": "const int DOT = 100;  // length of a dot in milliseconds\nconst char* LETTERS[] = {\n  \".-\", \"-...\", \"-.-.\", \"-..\", \".\", \"..-.\", \"--.\", \"....\", \"..\", \".---\", \"-.-\", \".-..\", \"--\",\n  \"-.\", \"---\", \".--.\", \"--.-\", \".-.\", \"...\", \"-\", \"..-\", \"...-\", \".--\", \"-..-\", \"-.--\", \"--..\"\n};\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid flash(int length) {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(length);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(DOT);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  char letter = toupper(Serial.read());\n  if (letter == ' ') delay(4 * DOT);\n  if (letter < 'A' || letter > 'Z') return;\n  const char* signs = LETTERS[letter - 'A'];\n  Serial.println(signs);\n  for (int i = 0; signs[i] != '\\0'; i++) flash(signs[i] == '.' ? DOT : 3 * DOT);\n  delay(2 * DOT);  // between letters, after the last pause\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mors alfabesinde E neden tek noktadır?",
+    "en": "Why is E a single dot in Morse code?"
+   },
+   "answer": {
+    "tr": "İngilizcede en çok geçen harf E'dir. Sık kullanılan harfler kısa olunca ileti çabuk biter.",
+    "en": "E is the most common letter in English. When common letters are short, messages are quick."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "volts": {
+    "uno.D13": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "send": "SOS",
+   "run": 0.05,
+   "said": "...",
+   "volts": {
+    "uno.D13": [
+     4,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 0.1,
+   "volts": {
+    "uno.D13": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "run": 0.85,
+   "said": "---",
+   "volts": {
+    "uno.D13": [
+     4,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "said": "...",
+   "volts": {
+    "uno.D13": [
+     0,
+     0.3
+    ]
+   }
+  }
+ ]
+}

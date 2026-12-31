@@ -1,0 +1,253 @@
+{
+ "id": "serial-servo",
+ "order": 91,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Açıyı sen yaz",
+  "en": "Type an angle"
+ },
+ "summary": {
+  "tr": "Seri ekrana bir sayı yaz, servo o açıya dönsün.",
+  "en": "Type a number into the serial window and the servo turns to that angle."
+ },
+ "project": {
+  "format": 1,
+  "name": "Type an angle",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     61.25,
+     -80.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     160,
+     -78.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "servo",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "servo",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servoyu bağla",
+    "en": "Connect the servo"
+   },
+   "text": {
+    "tr": "Kırmızı kablo artı raya, kahverengi eksi raya, turuncu D9'a gider. Servo dönmeye başlarken bir an 2 A'e yakın akım çeker; USB buna yetmez, bu yüzden gücünü dört pilden alır.",
+    "en": "Red goes to the plus rail, brown to the minus rail and orange to D9. When it starts to turn, a servo can draw almost 2 A for a moment. That is too much for USB, so four batteries feed it."
+   },
+   "pins": [
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "servo",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND'leri birleştir",
+    "en": "Join the grounds"
+   },
+   "text": {
+    "tr": "Kartın GND pini de eksi raya gider. Ortak bir sıfır noktası olmazsa servo D9'dan gelen işareti anlayamaz.",
+    "en": "GND of the board goes to the minus rail too. Without a common zero the servo cannot understand the signal from D9."
+   },
+   "pins": [
+    [
+     "uno",
+     "GND1"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Seri ekranı aç",
+    "en": "Open the serial window"
+   },
+   "text": {
+    "tr": "Programı çalıştır, seri ekrana 0 ile 180 arasında bir sayı yazıp gönder.",
+    "en": "Run the program, type a number from 0 to 180 into the serial window and send it."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nServo arm;\n\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9);\n  arm.write(90);\n  Serial.println(\"Açı yaz (0-180)\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int angle = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();  // satırın kalanını at\n    if (angle < 0 || angle > 180) {\n      Serial.println(\"Olmaz: 0-180 arası yaz\");\n    } else {\n      arm.write(angle);\n      Serial.print(\"Gidiyor: \");\n      Serial.println(angle);\n    }\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nServo arm;\n\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9);\n  arm.write(90);\n  Serial.println(\"Type an angle (0-180)\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int angle = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();  // drop the rest of the line\n    if (angle < 0 || angle > 180) {\n      Serial.println(\"No: from 0 to 180 please\");\n    } else {\n      arm.write(angle);\n      Serial.print(\"Going to \");\n      Serial.println(angle);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "200 yazarsan ne olur?",
+    "en": "What happens when you type 200?"
+   },
+   "answer": {
+    "tr": "Program sayıyı denetler, servoyu oynatmaz ve uyarır. Kullanıcıdan gelen her sayıyı denetlemek iyi bir alışkanlıktır.",
+    "en": "The program checks the number, leaves the servo alone and complains. It is a good habit to check every number that comes from a person."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "(0-180)",
+   "degrees": {
+    "servo": [
+     86,
+     94
+    ]
+   }
+  },
+  {
+   "send": "30\n",
+   "run": 2,
+   "said": "30",
+   "degrees": {
+    "servo": [
+     26,
+     34
+    ]
+   }
+  },
+  {
+   "send": "200\n",
+   "run": 2,
+   "said": "No",
+   "degrees": {
+    "servo": [
+     26,
+     34
+    ]
+   }
+  },
+  {
+   "send": "150\n",
+   "run": 2,
+   "said": "150",
+   "degrees": {
+    "servo": [
+     146,
+     154
+    ]
+   }
+  }
+ ]
+}
