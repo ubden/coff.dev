@@ -1,6 +1,7 @@
 import { BLEED, hitBoxes, itemLights, itemScreens, itemTurning, type Item, type Lang, type Light, type Point, type Turning } from '@coff/catalog';
 import {
   buildNets,
+  cablesOf,
   deskBox,
   freshId,
   GRID,
@@ -12,6 +13,7 @@ import {
   toDesk,
   toItem,
   WIRE_COLORS,
+  type Cable,
   type End,
   type Grip,
   type Items,
@@ -61,10 +63,12 @@ export type Target =
   | { type: 'item'; uid: string }
   /** Two or more; a single one is an 'item'. */
   | { type: 'items'; uids: string[] }
-  | { type: 'wire'; id: string };
+  | { type: 'wire'; id: string }
+  /** What the socket of this board is plugged into. */
+  | { type: 'feed'; uid: string };
 
 /** Items a target stands for. */
-export const uidsOf = (t: Target | null): string[] => (!t || t.type === 'wire' ? [] : t.type === 'items' ? t.uids : [t.uid]);
+export const uidsOf = (t: Target | null): string[] => (!t || t.type === 'wire' || t.type === 'feed' ? [] : t.type === 'items' ? t.uids : [t.uid]);
 
 export const itemsTarget = (uids: string[]): Target | null => (uids.length > 1 ? { type: 'items', uids } : uids[0] ? { type: 'item', uid: uids[0] } : null);
 
@@ -128,6 +132,11 @@ interface View {
   step: number;
 }
 
+/** The cable of a board, drawn like an item under all others. */
+interface Cord extends View {
+  cable: Cable;
+}
+
 interface WireView {
   wire: Wire;
   points: Point[];
@@ -160,6 +169,8 @@ export class Desk {
   private readonly pictures = new Pictures();
   private readonly views = new Map<string, View>();
   private readonly wires = new Map<string, WireView>();
+  private readonly cords = new Map<string, Cord>();
+  private withCables = false;
   private readonly pointers = new Map<number, Point>();
   /** What a hand could do under the pointer. */
   private gripped: string | undefined;
@@ -266,10 +277,12 @@ export class Desk {
     return buildNets(this.project, this.items);
   }
 
-  show(project: Project, items: Items): void {
-    if (project === this.project && items === this.items) return;
+  /** `cables`: also what the boards have their power from. */
+  show(project: Project, items: Items, cables = false): void {
+    if (project === this.project && items === this.items && cables === this.withCables) return;
     this.project = project;
     this.items = items;
+    this.withCables = cables;
     this.sync();
   }
 
@@ -328,6 +341,7 @@ export class Desk {
       return at ? [[at[0] - 1.3, at[1] - 1.3, 2.6, 2.6]] : [];
     }
     if (t.type === 'wire') return [];
+    if (t.type === 'feed') return this.cords.has(t.uid) ? [this.cords.get(t.uid)!.cable.source] : [];
     return uidsOf(t).flatMap((uid) => {
       const view = this.views.get(uid);
       if (!view) return [];
@@ -433,6 +447,7 @@ export class Desk {
       const item = this.items.get(p.item);
       return item && (!uid || p.uid === uid) ? [deskBox(p, item)] : [];
     });
+    if (!uid) for (const { cable } of this.cords.values()) boxes.push([...cable.source]);
     if (!boxes.length) return this.fly([0, 0], 6, calm);
     const x0 = Math.min(...boxes.map((b) => b[0]));
     const y0 = Math.min(...boxes.map((b) => b[1]));
@@ -525,12 +540,7 @@ export class Desk {
       present.add(placed.uid);
       let view = this.views.get(placed.uid);
       if (!view) {
-        view = { placed, item, sprite: new Sprite(), over: new Container(), pieces: [], grips: [], screens: [], marks: new Graphics(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
-        this.views.set(placed.uid, view);
-        this.itemLayer.addChild(view.sprite, view.over);
-        view.over.addChild(view.marks);
-        this.glowLayer.addChild(view.glow);
-        this.dotLayer.addChild(view.dots);
+        this.views.set(placed.uid, (view = this.newView(placed, item)));
       } else if ((view.placed === placed || held?.has(placed.uid)) && view.item === item) return;
       moved.add(placed.uid);
       const redraw = view.item !== item || view.placed.props !== placed.props;
@@ -552,14 +562,10 @@ export class Desk {
     });
     for (const [uid, view] of this.views) {
       if (present.has(uid)) continue;
-      for (const s of view.screens) s.destroy();
-      view.sprite.destroy();
-      view.over.destroy({ children: true });
-      view.glow.destroy({ children: true });
-      view.dots.destroy();
-      view.labels?.destroy({ children: true });
+      dropView(view);
       this.views.delete(uid);
     }
+    this.syncCords();
     if (this.gesture?.kind === 'wire' && !this.views.has(this.gesture.from[0])) this.stopWire();
     if (this.gesture?.kind === 'hand' && !this.views.has(this.gesture.uid)) this.letGo();
     this.syncWires(moved);
@@ -569,6 +575,37 @@ export class Desk {
     if (this.live) for (const [uid, view] of this.views) if (view.item.category === 'breadboard') moved.add(uid);
     this.drawLive(moved);
     this.changedView();
+  }
+
+  private newView(placed: Placed, item: Item): View {
+    const view: View = { placed, item, sprite: new Sprite(), over: new Container(), pieces: [], grips: [], screens: [], marks: new Graphics(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
+    this.itemLayer.addChild(view.sprite, view.over);
+    view.over.addChild(view.marks);
+    this.glowLayer.addChild(view.glow);
+    this.dotLayer.addChild(view.dots);
+    return view;
+  }
+
+  /** Lays the cables of the boards. While a board is dragged its cable comes along; it finds a new place afterwards. */
+  private syncCords(): void {
+    if (this.gesture?.kind === 'item' && this.gesture.moved) return;
+    const cables = this.withCables ? cablesOf(this.project, this.items) : [];
+    for (const [board, cord] of this.cords) {
+      if (cables.some((c) => c.board === board)) continue;
+      dropView(cord);
+      this.cords.delete(board);
+    }
+    for (const cable of cables) {
+      let cord = this.cords.get(cable.board);
+      if (cord?.cable === cable && cord.placed === cable.placed) continue;
+      if (!cord) this.cords.set(cable.board, (cord = Object.assign(this.newView(cable.placed, cable.item), { cable })));
+      const redraw = !cord.step || cord.item.id !== cable.item.id;
+      Object.assign(cord, { cable, placed: cable.placed, item: cable.item });
+      cord.sprite.zIndex = -5000;
+      cord.over.zIndex = -4999.5;
+      if (redraw) this.setPicture(cord, cord.step || this.pictures.step(cable.item, 8));
+      this.seat(cord);
+    }
   }
 
   /** Makes room for the pieces that turn and for the displays of an item. */
@@ -623,7 +660,7 @@ export class Desk {
     const need = this.zoom * (window.devicePixelRatio || 1);
     const started = performance.now();
     let left = false;
-    for (const view of this.views.values()) {
+    for (const view of [...this.views.values(), ...this.cords.values()]) {
       if (!this.onScreen(view)) continue;
       const step = this.pictures.step(view.item, need);
       if (step === view.step) continue;
@@ -633,7 +670,7 @@ export class Desk {
       }
       this.setPicture(view, step);
     }
-    this.pictures.trim(new Set([...this.views.values()].flatMap((v) => [v.sprite.texture, ...v.pieces.map((p) => p.sprite.texture)])));
+    this.pictures.trim(new Set([...this.views.values(), ...this.cords.values()].flatMap((v) => [v.sprite.texture, ...v.pieces.map((p) => p.sprite.texture)])));
     this.syncLabels();
     if (left) this.sharpen = window.setTimeout(() => this.refine(), 16);
   }
@@ -816,9 +853,9 @@ export class Desk {
   private drawLive(only?: ReadonlySet<string>): void {
     if (!this.ready || only?.size === 0) return;
     const number = new Intl.NumberFormat(this.lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 0, useGrouping: false });
-    for (const view of this.views.values()) {
+    for (const view of [...this.views.values(), ...this.cords.values()]) {
       const { placed, item, glow, dots, marks } = view;
-      if (only && !only.has(placed.uid)) continue;
+      if (only && !only.has(placed.uid) && this.views.has(placed.uid)) continue;
       const middle: Point = [item.size[0] / 2, item.size[1] / 2];
       const at = (p: Point): Point => [(p[0] - middle[0]) * U, (p[1] - middle[1]) * U];
       dots.clear();
@@ -906,6 +943,11 @@ export class Desk {
       const amps = this.live?.wire?.(wire.id) ?? 0;
       return Math.abs(amps) < FLOWS ? [] : [{ points: amps > 0 ? points : [...points].reverse(), speed: 5 + 7 * Math.log10(1 + Math.abs(amps) * 1000) }];
     });
+    for (const { cable, placed } of this.cords.values()) {
+      const amps = this.live?.wire?.(placed.uid) ?? 0;
+      const [dx, dy] = [placed.at[0] - cable.placed.at[0], placed.at[1] - cable.placed.at[1]];
+      if (amps > FLOWS) this.flowing.push({ points: cable.points.map(([x, y]) => [x + dx, y + dy]), speed: 5 + 7 * Math.log10(1 + amps * 1000) });
+    }
     this.drawFlow();
     this.invalidate();
   }
@@ -1001,6 +1043,12 @@ export class Desk {
         const view = this.views.get(t.uid);
         const hit = view && hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id);
         if (hit) frame(t.uid, [hit.box[0] - 0.35, hit.box[1] - 0.35, hit.box[2] + 0.7, hit.box[3] + 0.7], color, strong ? 0.95 : 0.6, 0.2);
+      } else if (t.type === 'feed') {
+        const cord = this.cords.get(t.uid);
+        if (!cord) return;
+        const [x, y, w, h] = cord.cable.source;
+        line(g, cord.cable.points, 5, color, strong ? 0.45 : 0.2);
+        stroke(() => g.roundRect((x - 1.2) * U, (y - 1.2) * U, (w + 2.4) * U, (h + 2.4) * U, 2.4 * U), 0.24, color, strong ? 0.85 : 0.5);
       } else if (t.type !== 'wire') {
         for (const uid of strong ? uidsOf(t) : []) {
           const view = this.views.get(uid);
@@ -1082,6 +1130,7 @@ export class Desk {
       const hit = hitBoxes(view.item, view.placed.props).find(({ box: [x, y, bw, bh] }) => u >= x && v >= y && u <= x + bw && v <= y + bh);
       return hit ? { type: 'symbol', uid: view.placed.uid, id: hit.id } : { type: 'item', uid: view.placed.uid };
     }
+    for (const [uid, { cable }] of this.cords) if (cableAt(cable, at, reach)) return { type: 'feed', uid };
     return null;
   }
 
@@ -1215,6 +1264,11 @@ export class Desk {
         const v = this.views.get(uid)!;
         v.placed = { ...v.placed, at: [from[0] + spot[0] - start[0], from[1] + spot[1] - start[1]] };
         this.seat(v);
+        const cord = this.cords.get(uid);
+        if (!cord) continue;
+        const [x, y] = cord.cable.placed.at;
+        cord.placed = { ...cord.placed, at: [x + spot[0] - start[0], y + spot[1] - start[1]] };
+        this.seat(cord);
       }
       this.arrangeLabels();
       this.syncWires(new Set(g.origin.keys()));
@@ -1354,6 +1408,19 @@ export class Desk {
     this.center = [this.center[0] + before[0] - after[0], this.center[1] + before[1] - after[1]];
     this.changedView();
   }
+}
+
+/** Whether a cable, its plug or its other end lies under this place. */
+export const cableAt = ({ source: [x, y, w, h], plug, points }: Cable, at: Point, reach = 1): boolean =>
+  (at[0] >= x && at[1] >= y && at[0] <= x + w && at[1] <= y + h) || distanceTo(plug, at) <= 4.6 || distanceTo(points, at) <= 1.4 + reach;
+
+function dropView(view: View): void {
+  for (const s of view.screens) s.destroy();
+  view.sprite.destroy();
+  view.over.destroy({ children: true });
+  view.glow.destroy({ children: true });
+  view.dots.destroy();
+  view.labels?.destroy({ children: true });
 }
 
 const boxOf = (a: Point, b: Point): [number, number, number, number] => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])];

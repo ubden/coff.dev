@@ -4,9 +4,11 @@ import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
 import { useMemo, type ReactNode } from 'react';
 import { MOD } from '../files.ts';
 import { edit, go, useText } from '../store.ts';
+import { FEED } from '../texts-feed.ts';
 import { SWAP } from '../texts-swap.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
+import { FeedChoice, FeedName, FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
 import { Keys } from './Keys.tsx';
 import { Linked } from './Linked.tsx';
@@ -22,6 +24,8 @@ interface Props {
   onWire: (from: End) => void;
   /** Asks for another board in the place of this one. */
   onSwap: (uid: string) => void;
+  /** Something new lies on the desk, maybe out of sight. */
+  onNew?: () => void;
   /** Only while the power is on. */
   power?: PowerState | null;
   /** A real board gives the values, so there is no power to switch on. */
@@ -44,6 +48,8 @@ export function Inspector(props: Props) {
         <GroupCard {...props} uids={picked.uids} />
       ) : wire ? (
         <WireCard {...props} wire={wire} />
+      ) : placed && item && picked?.type === 'feed' ? (
+        <FeedCard {...props} placed={placed} item={item} />
       ) : placed && item && picked?.type === 'pin' ? (
         <PinCard {...props} placed={placed} item={item} pin={picked.pin} />
       ) : placed && item && picked?.type === 'symbol' ? (
@@ -67,6 +73,18 @@ function Head({ over, title, onClose }: { over?: string | undefined; title: stri
       </div>
       {onClose && <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />}
     </header>
+  );
+}
+
+/** What the socket of a board is plugged into. */
+function FeedCard({ project, items, placed, item, onPick, power, onNew }: Props & { placed: Placed; item: Item }) {
+  const text = useText();
+  return (
+    <>
+      <Head over={text(nameOf(placed, item))} title={text(FEED.title)} onClose={() => onPick(null)} />
+      {power && <FeedNow run={power.run} uid={placed.uid} />}
+      <FeedChoice project={project} items={items} placed={placed} item={item} onNew={onNew} />
+    </>
   );
 }
 
@@ -258,7 +276,7 @@ function PlacedList({ project, items, uids, onPick }: Pick<Props, 'project' | 'i
 }
 
 function ItemCard(props: Props & { placed: Placed; item: Item }) {
-  const { project, items, placed, item, onPick, onPoint, onSwap, power } = props;
+  const { project, items, placed, item, onPick, onPoint, onSwap, power, linked, onNew } = props;
   const text = useText();
   const change = (next: Partial<Placed>, group = '') => edit({ ...project, items: project.items.map((i) => (i.uid === placed.uid ? { ...i, ...next } : i)) }, group);
   const rename = (name: string) => {
@@ -269,6 +287,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
     <>
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       {power && item.category !== 'breadboard' && <ItemNow {...power} placed={placed} item={item} />}
+      {power && <Unpowered project={project} items={items} run={power.run} uid={placed.uid} onPick={onPick} />}
       <p className="lead">
         <Linked words={item.summary} uid={placed.uid} />
       </p>
@@ -282,6 +301,14 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
           <h3>{text(T.settings)}</h3>
           <PropFields props={item.props} values={placed.props ?? {}} onChange={(name, value) => change({ props: { ...placed.props, [name]: value } }, `${placed.uid}.${name}`)} />
         </>
+      )}
+      {item.kind === 'board' && !linked && (
+        <details>
+          <summary>
+            {text(FEED.title)} <FeedName project={project} items={items} placed={placed} />
+          </summary>
+          <FeedChoice project={project} items={items} placed={placed} item={item} onNew={onNew} />
+        </details>
       )}
       <Keys
         placed={placed}

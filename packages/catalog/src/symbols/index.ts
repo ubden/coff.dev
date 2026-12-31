@@ -2,6 +2,7 @@ import type { SenseName } from '../senses.ts';
 import type { Point, Text } from '../types.ts';
 import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
+import * as feeds from './feeds.ts';
 import * as loose from './loose.ts';
 import * as sockets from './sockets.ts';
 import * as through from './through.ts';
@@ -75,6 +76,10 @@ export const SYMBOLS = {
   'antenna-track': sockets.antennaTrack,
   'lid-chip': sockets.lidChip,
   'light-field': sockets.lightField,
+  'usb-plug': feeds.usbPlug,
+  laptop: feeds.laptop,
+  'wall-charger': feeds.wallCharger,
+  'power-bank': feeds.powerBank,
 } as const;
 
 export type SymbolName = keyof typeof SYMBOLS;
@@ -117,3 +122,5 @@ export type Shape = { [K in SymbolName]: Placed & { use: K } & Bound<ParamsOf<K>
 export type { Light, Screen, SymbolDef, Turning } from './define.ts';
 export { LED_COLORS, type LedColor, type LightSignal } from './board.ts';
 export { KNOB_DEGREES, resistorBands } from './loose.ts';
+export { BANK_SIZE, CHARGER_SIZE, LAPTOP_PORT, LAPTOP_SIZE, PLUG_LENGTH } from './feeds.ts';
+export { USB } from './board.ts';

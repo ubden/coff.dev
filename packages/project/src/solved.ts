@@ -7,8 +7,9 @@ import type { End, Items, Placed, Project } from './project.ts';
 /**
  * `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should.
  * `under` and `over`: an input of an amplifier is too near to ground or to the supply to be understood. `value` and `max` are its volts and where that begins.
+ * `cable`: a board takes more over its USB cable than the other end gives.
  */
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over';
+export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over' | 'cable';
 
 export interface Overload {
   kind: Trouble;

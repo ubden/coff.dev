@@ -1,6 +1,6 @@
 import { hitBoxes, PCB_THICKNESS, type Point } from '@coff/catalog';
-import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type DeskEvents, type Look, type Target } from '@coff/canvas';
-import { deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Project } from '@coff/project';
+import { cableAt, sameTarget, uidsOf, WIRE_TONES, wirePoints, type DeskEvents, type Look, type Target } from '@coff/canvas';
+import { cableId, cablesOf, deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, type Cable, type End, type Items, type PinSource, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { itemHeight, pinTop, standing } from './body.ts';
@@ -20,6 +20,8 @@ const FREE_PIN_HEIGHT = 6;
 export class World extends Stage {
   private readonly cast = new Cast(this.materials);
   private readonly views = new Map<string, View>();
+  /** The cables of the boards, each with the computer or the charger at its other end. */
+  private cables: Cable[] = [];
   private readonly wires = new THREE.Group();
   private readonly marks = new THREE.Group();
   private readonly table = new THREE.Group();
@@ -102,7 +104,8 @@ export class World extends Stage {
     super.destroy();
   }
 
-  show(project: Project, items: Items): void {
+  /** `cables`: also what the boards have their power from. */
+  show(project: Project, items: Items, cables = false): void {
     if (project === this.project && items === this.items) return;
     const first = !this.views.size;
     this.project = project;
@@ -113,7 +116,9 @@ export class World extends Stage {
       if (item) this.views.set(placed.uid, { placed, item, base: 0, matrix: new THREE.Matrix4() });
     }
     for (const view of this.views.values()) this.seat(view);
-    this.cast.show(this.views.values());
+    this.cables = cables ? cablesOf(project, items, (placed, item) => this.views.get(placed.uid)!.base + (item.pcb ? standing(item) + PCB_THICKNESS : 0)) : [];
+    const cords = this.cables.map(({ placed, item }): Role => ({ placed, item, matrix: new THREE.Matrix4().makeTranslation(placed.at[0], 0, placed.at[1]) }));
+    this.cast.show([...this.views.values(), ...cords]);
     this.drawWires();
     this.drawLive();
     this.drawMarks();
@@ -145,7 +150,7 @@ export class World extends Stage {
 
   /** Middle and size of everything on the table. */
   private extent(): { middle: THREE.Vector3; radius: number } | undefined {
-    const boxes = [...this.views.values()].map((v) => deskBox(v.placed, v.item));
+    const boxes = [...[...this.views.values()].map((v) => deskBox(v.placed, v.item)), ...this.cables.map((c) => c.source)];
     if (!boxes.length) return undefined;
     const x0 = Math.min(...boxes.map((b) => b[0]));
     const y0 = Math.min(...boxes.map((b) => b[1]));
@@ -263,6 +268,13 @@ export class World extends Stage {
       }
       return;
     }
+    const cable = t.type === 'feed' && this.cables.find((c) => c.board === t.uid);
+    if (cable) {
+      const [x, y, w, h] = cable.source;
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 3.4, 0.5, h + 3.4), color);
+      frame.position.set(x + w / 2, 0.3, y + h / 2);
+      this.marks.add(frame);
+    }
     for (const uid of uidsOf(t)) {
       const view = this.views.get(uid);
       if (!view) continue;
@@ -293,10 +305,11 @@ export class World extends Stage {
   }
 
   /** The first thing on the way from the eye. */
-  private hitAt(ray: THREE.Raycaster): { hit: THREE.Intersection; view: View | undefined } | undefined {
+  private hitAt(ray: THREE.Raycaster): { hit: THREE.Intersection; view: View | undefined; cable?: Cable | undefined } | undefined {
     const [hit] = ray.intersectObjects([this.cast.group, this.wires], true);
     if (!hit) return undefined;
-    return { hit, view: this.views.get(this.cast.roleAt(hit)?.placed.uid ?? '') };
+    const uid = this.cast.roleAt(hit)?.placed.uid ?? '';
+    return { hit, view: this.views.get(uid), cable: this.cables.find((c) => cableId(c.board) === uid) };
   }
 
   /** Starts to hold what a hand can hold at this place. */
@@ -334,6 +347,7 @@ export class World extends Stage {
     const { hit, view } = found;
     const ids = hit.object.userData.ids as string[] | undefined;
     if (ids) return { type: 'wire', id: ids[hit.instanceId ?? Math.floor(hit.faceIndex! / (TUBE[0] * TUBE[1] * 2))]! };
+    if (found.cable && cableAt(found.cable, [hit.point.x, hit.point.z], 3)) return { type: 'feed', uid: found.cable.board };
     if (!view) return null;
     const [u, v] = toItem(view.placed, view.item, [hit.point.x, hit.point.z]);
     const pin = view.item.pins.map((p) => ({ p, d: Math.hypot(p.at[0] - u, p.at[1] - v) })).sort((a, b) => a.d - b.d)[0];

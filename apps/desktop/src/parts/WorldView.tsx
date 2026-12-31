@@ -44,7 +44,7 @@ export function WorldView(props: Props) {
   }, []);
 
   useEffect(() => world?.setLook(look), [world, look]);
-  useEffect(() => world?.show(project, items), [world, project, items]);
+  useEffect(() => world?.show(project, items, true), [world, project, items]);
   useEffect(() => world?.setLive(live), [world, live]);
   useEffect(() => world?.pick(picked), [world, picked]);
   useEffect(() => world?.flash(flashed), [world, flashed]);

@@ -1,5 +1,6 @@
 import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
 import { readDrive, type Drive } from './drive.ts';
+import { FEEDS, type Feed } from './feed.ts';
 
 export type Turn = 0 | 90 | 180 | 270;
 
@@ -18,6 +19,8 @@ export interface Placed {
   code?: string;
   /** Language of the program. Without it, it is an Arduino sketch. */
   language?: 'python';
+  /** What the USB socket of a board is plugged into. Without it the circuit decides: a board with a battery on its input has no cable. */
+  feed?: Feed;
   /** Keys of the keyboard that press its buttons while the power is on, by the place a hand holds: { 'press:0': 'a' }. */
   keys?: Record<string, string>;
 }
@@ -198,6 +201,7 @@ export function readProject(text: string): Project {
     if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
     for (const words of [i.name, i.code]) if (words !== undefined && typeof words !== 'string') throw new Error('structure');
     if (i.language !== undefined && i.language !== 'python') throw new Error('structure');
+    if (i.feed !== undefined && !FEEDS.includes(i.feed)) throw new Error('structure');
     if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
     if (i.keys !== undefined && (typeof i.keys !== 'object' || i.keys === null || Object.values(i.keys).some((k) => typeof k !== 'string'))) throw new Error('structure');
     uids.add(i.uid);

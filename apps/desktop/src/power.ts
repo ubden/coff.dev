@@ -1,6 +1,6 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
 import { supplyLight } from './faces.ts';
-import { hasContacts, isFlat, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
+import { boardOfCable, hasContacts, isFlat, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
 
 /** Volts from which a pin counts as 1 where the maker names no level. */
 const HIGH_VOLTS = 2;
@@ -11,18 +11,19 @@ const FLICKERS = 25;
 
 /**
  * What the circuit does with power on, for the drawing. Everything is worked out, nothing is made up.
- * Lights follow `solved`, the numbers `mean`, which stays calm while a pin switches.
+ * Lights follow `solved`, the numbers `mean`, which stays calm while a pin switches. `runs`: whether a board has power.
  */
-export function powerSource(project: Project, items: Items, hands: AllHands, solved: Solved, mean = solved): PinSource {
+export function powerSource(project: Project, items: Items, hands: AllHands, solved: Solved, mean = solved, runs: (board: string) => boolean = () => true): PinSource {
   const placed = new Map(project.items.map((p) => [p.uid, p]));
   const works = solved.settled && !solved.short;
-  const read = (uid: string, pin: string): PinState | undefined => {
+  const read = (from: string, pin: string): PinState | undefined => {
+    const uid = boardOfCable(from);
     const item = items.get(placed.get(uid)?.item ?? '');
     if (!item) return undefined;
     if (pin === 'closed') return { on: hasContacts(item) && solved.closed(uid).length > 0 };
     if (pin.startsWith('closed:')) return { on: isClosed(hands.get(uid), item, pin.slice(7)) };
     if (!works) return undefined;
-    if (pin === 'power') return { on: item.kind === 'board' || isFed(item, uid, solved) };
+    if (pin === 'power') return { on: item.kind === 'board' ? runs(uid) : isFed(item, uid, solved) };
     if (item.category === 'power') {
       const light = supplyLight(item, placed.get(uid)!, pin, mean);
       if (light) return light;
@@ -31,10 +32,10 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     if (amps !== undefined) return { on: amps > 1e-4, level: Math.min(1, Math.sqrt(Math.max(0, amps) / 0.01)), ...voltsOf(mean.volts(uid, pin)) };
     const p = item.pins.find((x) => x.id === pin);
     const volts = solved.volts(uid, pin);
-    const asked = hands.get(uid)?.pins?.[pin];
+    const asked = item.kind === 'board' && !runs(uid) ? undefined : hands.get(uid)?.pins?.[pin];
     if (volts === undefined) {
       // Pins without a wire do what was asked of them, there is nothing to work out.
-      if (item.kind !== 'board') return undefined;
+      if (item.kind !== 'board' || !runs(uid)) return undefined;
       const logic = limitOf(item, 'logicVolts', p ? { pin: p } : {})?.value;
       if (isPulse(asked)) return { on: asked.duty > 0, level: Math.sqrt(asked.duty), ...voltsOf(logic && logic * asked.duty) };
       if (isFlat(asked)) return { on: asked.volts > 1, level: Math.sqrt(asked.volts / (logic || 3.3)), volts: asked.volts };

@@ -2,6 +2,7 @@ import { isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Ite
 import { buildChip, type Chip, type Turn } from './chips.ts';
 import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
+import type { Fed } from './feed.ts';
 import { buttonsOf } from './grips.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
@@ -175,6 +176,7 @@ interface Extras {
   tester?: Tester;
   touched?: ReadonlySet<string>;
   broken?: ReadonlySet<string>;
+  fed?: ReadonlyMap<string, Fed>;
 }
 const NOTHING: ReadonlySet<string> = new Set();
 /** It looks with so few volts that no diode opens, and a second time with enough for every light. */
@@ -245,6 +247,7 @@ export class Bench {
   private readonly loose = new Map<string, number>();
   private readonly touched: ReadonlySet<string>;
   private readonly broken: ReadonlySet<string>;
+  private readonly fed: ReadonlyMap<string, Fed>;
   private count: number;
   private readonly parts: Part[] = [];
   /** Capacitors and coils. */
@@ -333,11 +336,13 @@ export class Bench {
    * `off`: how many times its value a part really has. `tester`: all the power is off, and an ohmmeter looks into the circuit.
    * `touched`: pins that somebody measures although no wire is on them. The others of a board take no part, that is much quicker.
    * `broken`: parts that nothing flows through any more.
+   * `fed`: boards without a cable, with what they get over their pins. All others run on their cable.
    */
-  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, { off, tester, touched = NOTHING, broken = NOTHING }: Extras = {}) {
+  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, { off, tester, touched = NOTHING, broken = NOTHING, fed = new Map() }: Extras = {}) {
     this.project = project;
     this.touched = touched;
     this.broken = broken;
+    this.fed = fed;
     this.items = items;
     this.dead = !!tester;
     this.nets = buildNets(project, items);
@@ -677,19 +682,20 @@ export class Bench {
     const wired = (id: string) => !!this.nets.of(uid, id) || this.touched.has(pinKey(uid, id));
     const ground = item.pins.find((p) => p.kind === 'ground' && wired(p.id)) ?? item.pins.find((p) => p.kind === 'ground');
 
-    // Boards take their power from the USB cable.
     if (item.kind === 'board') {
       if (!ground) return;
       this.zeros.push(this.nodeOf(uid, ground.id));
+      const over = this.fed.get(uid);
+      const dead = this.dead || (!!over && over.pin === undefined);
       // Two pins of the same line are one supply; the one with the wire speaks for it.
       const fed = new Set<number>();
       const last = (id: string) => Number(!wireEnds.has(pinKey(uid, id)));
       for (const p of [...item.pins].sort((a, b) => last(a.id) - last(b.id))) {
-        if (!wired(p.id) || this.dead) continue;
+        if (!wired(p.id) || (dead && p.kind !== 'ground')) continue;
         // All the grounds of a board are one, also those without a wire.
         if (p.kind === 'ground' && !this.nets.of(uid, p.id)) this.loose.set(pinKey(uid, p.id), this.nodeOf(uid, ground.id));
         const node = this.nodeOf(uid, p.id);
-        if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) {
+        if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node) && (!over || over.rails.has(p.id))) {
           this.source(uid, p.id, ground.id, p.volts);
           fed.add(node);
         }
@@ -699,11 +705,21 @@ export class Bench {
         if (!wired(pin)) continue;
         const logic = limit('logicVolts') ?? 3.3;
         // Without power the way to the supply leads nowhere.
-        if (pulled && (high || !this.dead)) line(uid, pin, ground.id, BUTTON_OHMS).volts = high ? 0 : logic;
-        if (high && this.dead) continue;
+        if (pulled && (high || !dead)) line(uid, pin, ground.id, BUTTON_OHMS).volts = high ? 0 : logic;
+        if (high && dead) continue;
         const button = line(uid, pin, ground.id, CONTACT_OHMS);
         if (high) button.volts = logic;
         this.follow.push(() => (button.passes = this.pressed(uid, pin) ? 1 / CONTACT_OHMS : 0));
+      }
+      if (over?.pin !== undefined && !dead) {
+        // What the board and everything on its pins need comes in here.
+        const load = { amps: over.amps };
+        this.loads.set(uid, load);
+        const least = (item.pins.find((p) => p.id === over.pin)?.volts ?? 5) / 2;
+        this.block(uid, [over.pin, ground.id], ([p, m]) => {
+          const amps = load.amps * clamp((p! - m!) / least);
+          return [amps, -amps];
+        });
       }
       return;
     }
@@ -1445,7 +1461,7 @@ export class Bench {
 
   /** The same circuit after everything has settled. `off`: how many times its value a part really has. */
   private calm(off?: ReadonlyMap<string, number>): Bench | undefined {
-    const calm = new Bench(this.project, this.items, this.hands, this, { touched: this.touched, broken: this.broken, ...(off && { off }) });
+    const calm = new Bench(this.project, this.items, this.hands, this, { touched: this.touched, broken: this.broken, fed: this.fed, ...(off && { off }) });
     // A pin that switches holds its mean, as behind a filter.
     for (const [part, p] of calm.pulses) part.volts = p.volts * p.duty;
     calm.pulses.clear();
@@ -1472,7 +1488,7 @@ export class Bench {
    */
   ohms(from: End, to: End | null): Ohms | undefined {
     const look = (how: Omit<Tester, 'ends'>): { volts: number; amps: number; ohms: number } | undefined => {
-      const bench = new Bench(this.project, this.items, this.hands, undefined, { broken: this.broken, tester: { ends: [from, to], ...how } });
+      const bench = new Bench(this.project, this.items, this.hands, undefined, { broken: this.broken, fed: this.fed, tester: { ends: [from, to], ...how } });
       if (!bench.tester) return undefined;
       bench.rest();
       if (bench.lost) return undefined;

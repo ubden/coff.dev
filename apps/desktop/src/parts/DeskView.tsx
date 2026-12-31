@@ -16,6 +16,8 @@ interface Props {
   /** Leads of the meter. */
   probes?: Probe[];
   locked?: boolean;
+  /** Also shows what the boards have their power from. */
+  cables?: boolean;
   /** Shows where on the desk one is, while not everything is on the screen. */
   map?: boolean;
   /** Changes when the view should show everything again. */
@@ -42,7 +44,7 @@ const NO_PROBES: Probe[] = [];
 
 /** React shell around the drawing. */
 export function DeskView(props: Props) {
-  const { project, items, picked, pointed = NONE, flashed = NO_TARGETS, live = null, probes = NO_PROBES, locked = false, fitKey = '', wireFrom = null } = props;
+  const { project, items, picked, pointed = NONE, flashed = NO_TARGETS, live = null, probes = NO_PROBES, locked = false, cables = false, fitKey = '', wireFrom = null } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -91,7 +93,7 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.setLang(lang), [desk, lang]);
   useEffect(() => desk?.setLook(look), [desk, look]);
   useEffect(() => desk?.setLocked(locked), [desk, locked]);
-  useEffect(() => desk?.show(project, items), [desk, project, items]);
+  useEffect(() => desk?.show(project, items, cables), [desk, project, items, cables]);
   useEffect(() => desk?.setLive(live), [desk, live, lang]);
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);

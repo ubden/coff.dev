@@ -572,8 +572,8 @@ meter::-webkit-meter-suboptimum-value { background: var(--caution); }
 .need-line strong { color: var(--text); font-weight: 600; }
 .steps { counter-reset: n; margin: 24px 0 34px; border-bottom: 1px solid var(--edge); }
 .steps li { border-top: 1px solid var(--edge); }
-.steps button { width: 100%; padding: 11px 0; font-weight: 500; color: var(--soft); }
-.steps button::before { content: counter(n); display: inline-block; width: 28px; color: var(--gold); font-weight: 600; }
+.steps li > button { width: 100%; padding: 11px 0; font-weight: 500; color: var(--soft); }
+.steps li > button::before { content: counter(n); display: inline-block; width: 28px; color: var(--gold); font-weight: 600; }
 .steps button[aria-expanded='true'] { color: var(--text); font-weight: 600; }
 .steps p { padding: 0 0 16px 28px; }
 .code { margin: 12px 0; padding: 16px; border-radius: 12px; background: var(--deep); border: 1px solid var(--edge); overflow-x: auto; font: 400 13.5px/1.65 var(--mono); tab-size: 2; }

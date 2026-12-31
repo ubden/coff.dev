@@ -8,6 +8,7 @@ import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
 import { BURNT, OVERLOAD, T } from '../texts.ts';
 import { Files } from './Files.tsx';
+import { FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
 import { Phone } from './Phone.tsx';
@@ -369,6 +370,7 @@ export function ItemNow(props: Place) {
   return (
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
+      {item.kind === 'board' && <FeedNow run={run} uid={placed.uid} />}
       <ItemHands {...props} />
       <Phone run={props.run} uid={placed.uid} />
       <Files run={props.run} uid={placed.uid} />
@@ -464,7 +466,7 @@ export function Overloads({ solved, uid, project, items, onPick }: PowerState & 
 }
 
 /** Everything a person can switch in this circuit, in one place. */
-export function PowerPanel(props: PowerState & { project: Project; items: Items; onPick: (t: Target) => void }) {
+export function PowerPanel(props: PowerState & { project: Project; items: Items; /** Nothing on this desk can be changed. */ locked?: boolean; onPick: (t: Target) => void }) {
   const { project, items, solved, hands, onPick } = props;
   const text = useText();
   const round = useRound();
@@ -486,6 +488,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
           <span>{text(T.powerShort).replace('{}', solved.short.pin)}</span>
         </button>
       )}
+      <Unpowered project={project} items={items} run={props.run} locked={!!props.locked} onPick={onPick} />
       <Overloads {...props} />
       {present.map(({ placed }) => <Lost key={placed.uid} run={props.run} uid={placed.uid} onPick={() => onPick({ type: 'item', uid: placed.uid })} />)}
       {present.map(({ placed, item }) => <Burnt key={placed.uid} run={props.run} uid={placed.uid} name={text(nameOf(placed, item))} />)}

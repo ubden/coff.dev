@@ -70,7 +70,7 @@ export function LessonStage({ lesson, items, ready, project, fit, setDrive, poin
           <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
         </div>
       )}
-      {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
+      {ready && !(fit && riding) && <DeskView cables project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
       {ready && (
         <div className="corner">
           {fit && (
@@ -91,7 +91,7 @@ export function LessonStage({ lesson, items, ready, project, fit, setDrive, poin
       )}
       {run && (
         <div className="lesson-power">
-          <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
+          <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} locked project={project} items={items} onPick={setPicked} />
           {controller && board && run && (/Serial\.|print\(/.test(run.programs.get(board)!.source) || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} language={run.programs.get(board)!.language} />}
           {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
         </div>

@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, pinKey, type AllHands, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
+import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
@@ -34,6 +34,7 @@ export class Run {
   readonly programs = new Map<string, Loaded>();
   readonly source: PinSource;
   private bench: Bench;
+  private supply: Supply;
   private readonly rig: Rig;
   private hands: AllHands;
   private now!: PinSource;
@@ -68,7 +69,8 @@ export class Run {
     this.numbers = numbers;
     this.hands = hands;
     this.settle(project, items);
-    this.bench = new Bench(project, items, this.held);
+    this.supply = new Supply(project, items);
+    this.bench = new Bench(project, items, this.held, undefined, { fed: this.supply.fed });
     this.rig = new Rig(this.bench);
     if (before) keepStored(before.rig, this.rig);
     this.source = {
@@ -81,7 +83,8 @@ export class Run {
       screen: (uid) => this.rig.wiring.picture(uid) ?? signalFace(this.itemOf(uid), this.project.items.find((i) => i.uid === uid)),
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
-      wire: (id) => this.now.wire!(id),
+      // A cable shows that something flows also when nobody knows how much the board itself takes.
+      wire: (id) => (id === boardOfCable(id) ? this.now.wire!(id) : this.solved.short || !this.solved.settled ? 0 : Math.max(0.02, this.takes(boardOfCable(id))?.amps ?? 0)),
       burnt: (uid) => this.burnt.has(uid),
       subscribe: (changed) => {
         this.drawings.add(changed);
@@ -345,7 +348,23 @@ export class Run {
     language ??= placed?.language ?? 'arduino';
     const built = build(source, item, language);
     this.programs.set(uid, { ...built, source, language });
-    this.rig.load(uid, built.program);
+    this.awake.delete(uid);
+    this.rig.load(uid, undefined);
+    this.wake();
+  }
+
+  /** Boards whose program has power. */
+  private readonly awake = new Set<string>();
+
+  /** Starts the programs of boards that got power, and stops those of boards that lost it. */
+  private wake(): void {
+    for (const [uid, { program }] of this.programs) {
+      const on = this.hasPower(uid);
+      if (on === this.awake.has(uid)) continue;
+      this.rig.load(uid, on ? program : undefined);
+      if (on) this.awake.add(uid);
+      else this.awake.delete(uid);
+    }
   }
 
   private itemOf(uid: string): Item | undefined {
@@ -367,13 +386,43 @@ export class Run {
     }
     this.rebuild(this.bench.project, this.bench.items);
     this.rig.run(1e-6, WORK);
-    this.looks = [this.bench.look()];
+    this.looks = [this.look()];
+  }
+
+  /** Whether anything arrives at this board. Without a cable that depends on the circuit. */
+  hasPower(uid: string): boolean {
+    return this.supply.has(uid);
+  }
+
+  /** What a board takes for itself and for everything on its pins, and where from. Undefined for one that is off. */
+  takes(uid: string): { amps: number; known: boolean; feed: Feed; pin: string | undefined } | undefined {
+    const [item, feed] = [this.itemOf(uid), this.supply.feedOf(uid)];
+    if (!item || !feed || !this.hasPower(uid)) return undefined;
+    const pin = this.supply.fed.get(uid)?.pin;
+    return { ...takenBy(item, uid, this.solved, pin), feed, pin };
+  }
+
+  /** Boards on a battery start, stop and start again with what it gives. True when that changed the circuit. */
+  private feed(look: Solved): boolean {
+    if (!this.supply.look(look, (uid, amps) => this.bench.load(uid, amps))) return false;
+    this.rebuild(this.bench.project, this.bench.items);
+    this.rig.run(1e-6, WORK);
+    return true;
+  }
+
+  /** What happened since the last look, with the cables of the boards. */
+  private look(): Solved {
+    const solved = this.bench.look();
+    const cables = this.supply.cables(solved);
+    return cables.length ? { ...solved, overloads: [...solved.overloads, ...cables] } : solved;
   }
 
   private rebuild(project: Project, items: Items): void {
-    this.bench = new Bench(project, items, this.held, this.bench, { touched: new Set(this.probes.map((p) => pinKey(...p))), broken: new Set(this.burnt.keys()) });
+    if (project !== this.project || items !== this.items) this.supply = new Supply(project, items, this.supply);
+    this.bench = new Bench(project, items, this.held, this.bench, { touched: new Set(this.probes.map((p) => pinKey(...p))), broken: new Set(this.burnt.keys()), fed: this.supply.fed });
     this.benches++;
     this.rig.move(this.bench);
+    this.wake();
     this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
   }
 
@@ -432,8 +481,9 @@ export class Run {
   /** Something changed: the new values are there at once, the time goes on afterwards. */
   private jolt(): void {
     this.rig.run(1e-6, WORK);
-    this.bench.look();
-    this.looks = [this.bench.look()];
+    // A battery feeds a board, and that board may feed another one.
+    for (let i = 0; i < 4 && this.feed(this.bench.look()); i++);
+    this.looks = [this.look()];
     this.publish();
     // The drawing of this very change comes from the caller, after the present rendering.
     queueMicrotask(() => this.redraw());
@@ -464,15 +514,16 @@ export class Run {
     this.worked += wanted;
     if ((rests && !this.fading) || this.paused || at - this.drawn >= DRAW) {
       this.drawn = at;
-      this.looks.push(this.bench.look());
+      const look = this.look();
+      if (this.feed(look)) this.looks = [this.look()];
+      else this.looks.push(look);
       if (this.looks.length > NUMBERS) this.looks.shift();
-      const look = this.looks.at(-1)!;
       // Short pulses warm a light no more than their mean does.
       const heating = look.overloads.map((o) => (o.kind === 'light' && o.pin ? { ...o, value: Math.abs(look.light(o.uid, o.pin) ?? 0) * 1000 } : o));
       const broken = this.wear.step(heating, this.worked, (uid) => canBurn(this.itemOf(uid)!));
       this.worked = 0;
       if (broken.length) this.burn(broken);
-      if (rests) this.looks = [this.bench.look()];
+      if (rests) this.looks = [this.look()];
       const due = rests || this.paused || ++this.count % NUMBERS === 0;
       this.publish(due);
       this.redraw();
@@ -502,7 +553,7 @@ export class Run {
       this.fading = this.overloads.size > mean.overloads.length;
       this.solved = { ...mean, overloads: [...this.overloads.values()].map((o) => o.overload) };
     }
-    this.now = powerSource(this.bench.project, this.bench.items, this.allHands, quick, this.solved);
+    this.now = powerSource(this.bench.project, this.bench.items, this.allHands, quick, this.solved, (uid) => this.hasPower(uid));
   }
 }
 
@@ -512,6 +563,6 @@ function sameCircuit(a: Project, b: Project): boolean {
   if (a.wires !== b.wires || a.items.length !== b.items.length) return false;
   return a.items.every((p, i) => {
     const o = b.items[i]!;
-    return p === o || (p.uid === o.uid && p.item === o.item && p.at === o.at && p.rot === o.rot && p.props === o.props);
+    return p === o || (p.uid === o.uid && p.item === o.item && p.at === o.at && p.rot === o.rot && p.props === o.props && p.feed === o.feed);
   });
 }

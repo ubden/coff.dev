@@ -241,7 +241,8 @@ export const resistorArray = define<{ w?: number; h?: number; ways?: number }>({
 });
 
 /** Insulated wire through any number of points, relative to `at`. */
-export const cable = define<{ points: [number, number][]; color: string; width?: number; z?: number }>({
+/** `from`: height of its first end, when that is another one than that of the rest. */
+export const cable = define<{ points: [number, number][]; color: string; width?: number; z?: number; from?: number }>({
   size: (p) => [2 * Math.max(0.6, ...p.points.map(([x]) => Math.abs(x))), 2 * Math.max(0.6, ...p.points.map(([, y]) => Math.abs(y)))],
   draw: (pen, p) => {
     const w = p.width ?? 1.4;
@@ -249,7 +250,12 @@ export const cable = define<{ points: [number, number][]; color: string; width?:
     pen.line(p.points, p.color, w * 0.76);
     pen.line(p.points.map(([x, y]): [number, number] => [x - w * 0.12, y - w * 0.12]), lighter(p.color, 0.4), w * 0.2, 0.7);
   },
-  solids: (p) => rods(p.points.map(([x, y]): [number, number, number] => [x, y, p.z ?? 1.4]), (p.width ?? 1.4) / 2, paint(p.color)),
+  solids: (p) => {
+    const z = p.z ?? 1.4;
+    // It comes down over the first half, first slowly and then in a bow.
+    const down = (i: number) => z + ((p.from ?? z) - z) * (0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, (2 * i) / (p.points.length - 1))));
+    return rods(p.points.map(([x, y], i): [number, number, number] => [x, y, down(i)]), (p.width ?? 1.4) / 2, paint(p.color));
+  },
 });
 
 /**

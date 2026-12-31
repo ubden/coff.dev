@@ -18,6 +18,8 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
+Every circuit needs something that gives power. A battery or supply on the desk does, and a board gets it over its USB cable. `"feed"` on a board in `items` says what is at the other end of that cable: `computer` (500 mA), `charger` or `bank` (2 A), or `none` for no cable. Leave it out where the app is right by itself: no cable when a battery is wired to an input of the board, a power bank for a robot, a charger for a board that takes 500 mA or more, such as a Raspberry Pi 4, and a computer for all others.
+
 A circuit whose motors can move something can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. The places are in [places.ts](../packages/robot/src/places.ts). The motors and sensors say which robot it is:
 
 | Parts | Robot |

@@ -168,9 +168,9 @@ export const T = {
   values: t('Değişkenler', 'Variables'),
   powerHands: t('Senin elinde', 'In your hands'),
   powerSkipped: t('Bu parçaların çıkışı hesaplanmaz, yalnız çektikleri akım sayılır:', 'The outputs of these parts are not worked out, only the current they need counts:'),
-  powerNoBoard: t('Masada kart ya da pil yok, elektrik gelecek yer bulunamadı.', 'There is no board or battery on the desk, so nothing gives power.'),
+  powerNoBoard: t('Masada kart ya da pil yok, elektriğin geleceği bir yer yok.', 'There is no board or battery on the desk, so nothing gives power.'),
   programAssumed: t('Programı buradaki yorumlayıcı çalıştırır: sonuçlar karttakiyle aynıdır, komutların süresi yaklaşıktır.', 'The program is run by an interpreter: the results are those of a real board, the time commands take is about right.'),
-  powerAssumed: t('Kart USB ile besleniyor sayılır. Transistörün 100 kat yükselttiği ve kart pinlerinin gerilimi düşürmediği varsayılır; gerçek devrede sayılar biraz farklı çıkar.', 'The board is taken to run on USB. A transistor is taken to amplify 100 times and pins of the board to hold their voltage; in a real circuit the numbers differ a little.'),
+  powerAssumed: t('Transistörün 100 kat yükselttiği ve kart pinlerinin gerilimi düşürmediği varsayılır; gerçek devrede sayılar biraz farklı çıkar.', 'A transistor is taken to amplify 100 times and pins of the board to hold their voltage; in a real circuit the numbers differ a little.'),
   pinShare: t('Açık kaldığı süre', 'Time it is on'),
   pinSpeed: t('Hız', 'Speed'),
   pinWrite: t('programda {}', 'in a program {}'),
@@ -416,6 +416,7 @@ export const OVERLOAD: Record<Trouble, Text> = {
   volts: t('Gerilim fazla: {1} V geliyor, en çok {2} V ister.', 'Too many volts: it gets {1} V and takes {2} V at most.'),
   under: t('{0} bacağında {1} V var. Bu çip orada en az {2} V ister, daha azında sonucuna güvenilmez: gerçek devrede çıkışı ters davranabilir.', 'There are {1} V at {0}. This chip needs {2} V or more there; below that you cannot trust it: in a real circuit its output may do the opposite.'),
   over: t('{0} bacağında {1} V var. Bu çip orada en çok {2} V anlar, daha fazlasında sonucuna güvenilmez. Besleme gerilimini yükselt ya da girişi böl.', 'There are {1} V at {0}. This chip understands {2} V there at most; above that you cannot trust it. Raise the supply or divide the input.'),
+  cable: t('Kart USB kablosundan {1} mA çekiyor, kaynağı en çok {2} mA verir. Çok akım isteyen parçayı ayrı bir pilden ya da adaptörden besle.', 'The board takes {1} mA over its USB cable, the other end gives {2} mA at most. Feed what needs that much from a battery or a supply of its own.'),
   limited: t('Akım sınırında: devre daha çok istiyor, bu yüzden {2} V yerine {1} V veriyor. Kısa devre yoksa sınırı büyüt.', 'At its current limit: the circuit wants more, so it gives {1} V instead of {2} V. If nothing is shorted, raise the limit.'),
 };
 

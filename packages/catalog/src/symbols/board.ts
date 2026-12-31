@@ -325,7 +325,8 @@ export const button = define<{ w: number; h: number; cap?: 'round' | 'square' | 
   },
 });
 
-const USB = { micro: [7.5, 5.6, 2.7], c: [8.95, 7.3, 3.2], mini: [7.7, 9.2, 3.9], b: [12, 16.2, 10.8] } as const;
+/** Width, depth and height of the sockets. */
+export const USB = { micro: [7.5, 5.6, 2.7], c: [8.95, 7.3, 3.2], mini: [7.7, 9.2, 3.9], b: [12, 16.2, 10.8] } as const;
 
 /** USB socket with its opening towards the bottom (+y). Turn it with "rot". */
 export const usb = define<{ type: keyof typeof USB }>({
