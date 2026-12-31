@@ -22,7 +22,7 @@
   fix.addEventListener('click', () => ((right = !right), show()));
   show();
 
-  // The lesson that runs. It is loaded only when somebody starts it.
+  // The example that runs. It is loaded only when somebody starts it.
   const stage = document.getElementById('stage');
   const poster = document.getElementById('poster');
   const start = document.getElementById('start');

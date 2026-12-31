@@ -39,7 +39,8 @@ jobs:
         run: npm run build
         env:
           VITE_SITE: ../
-      - name: The page
+      # Reads all pages again at the end and fails if a link, a title, a description or the sitemap is wrong.
+      - name: The pages
         run: node site/build.ts "$ADDRESS"
         env:
           ADDRESS: ${{ steps.pages.outputs.base_url }}
