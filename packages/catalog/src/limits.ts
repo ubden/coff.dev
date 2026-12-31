@@ -200,6 +200,31 @@ export const LIMITS = {
     label: { tr: 'Açılmaya başladığı gerilim', en: 'Voltage at which it starts to open' },
     plain: { tr: 'G pinine bundan azı gelirse kapalı kalır. Tam açılması için daha fazlası gerekir.', en: 'With less than this at G it stays closed. To open fully it needs more.' },
   },
+  closeVolts: {
+    unit: 'V',
+    label: { tr: 'Tam kapanması için gereken gerilim', en: 'Voltage that closes it fully' },
+    plain: { tr: 'Bu transistör kendiliğinden açıktır. G pini S pininden ters yönde bu kadar uzaklaşınca kapanır.', en: 'This transistor is open by itself. It closes when G is this far from S in the reverse direction.' },
+  },
+  openMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Kendiliğinden geçirdiği akım', en: 'Current it passes by itself' },
+    plain: { tr: 'G ile S aynı gerilimdeyken D ile S arasından en çok bu kadar akım geçer.', en: 'With G and S at the same voltage this much current passes between D and S at most.' },
+  },
+  gateVolts: {
+    unit: 'V',
+    label: { tr: 'Tetiklenirken G bacağındaki gerilim', en: 'Voltage at G while it is triggered' },
+    plain: { tr: 'G bacağındaki direnci hesaplarken pinin geriliminden bunu çıkar.', en: 'Subtract this from the volts of the pin when you work out the resistor at G.' },
+  },
+  gateMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Tetiklemek için gereken akım', en: 'Current that triggers it' },
+    plain: { tr: 'Bundan azı onu açmaya yetmeyebilir.', en: 'Less than this may not open it.' },
+  },
+  holdMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Açık kalması için gereken akım', en: 'Current that keeps it open' },
+    plain: { tr: 'İçinden geçen akım bunun altına inince kendiliğinden kapanır.', en: 'It closes by itself when the current through it falls below this.' },
+  },
   onOhms: {
     unit: 'Ω',
     label: { tr: 'Tam açıkken direnci', en: 'Resistance when fully open' },

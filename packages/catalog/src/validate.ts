@@ -12,11 +12,11 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'diodes', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor']);
 
 /** Limits that only mean something next to others: each one needs all of the names behind it. */
 const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
@@ -25,6 +25,8 @@ const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
   zenerOhms: ['zenerVolts', 'zenerMilliamps'],
   thresholdVolts: ['turnOnVolts'],
   onOhms: ['turnOnVolts'],
+  closeVolts: ['openMilliamps'],
+  openMilliamps: ['closeVolts'],
   noisePicoamps: ['noiseNanovolts'],
 };
 
@@ -175,6 +177,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (pair.length !== 2 || pair[0] === pair[1]) bad('contacts', 'each entry needs two different pins');
     for (const id of pair) if (!pins.has(id)) bad('contacts', `pin "${id}" does not exist`);
   }
+  for (const pair of item.diodes ?? []) {
+    if (pair.length !== 2 || pair[0] === pair[1]) bad('diodes', 'each entry needs two different pins');
+    for (const id of pair) if (!pins.has(id)) bad('diodes', `pin "${id}" does not exist`);
+    if (item.limits?.forwardVolts === undefined) bad('diodes', 'needs the limit "forwardVolts"');
+  }
   if (item.varies) {
     const { what, steps, source } = item.varies;
     text('varies.what', what);
@@ -233,6 +240,10 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   checkSenses(item, (what) => bad('senses', what));
   if (item.works) {
     checkWorks(item.works, pins, new Set(item.senses?.map((s) => s.id)), (what) => bad('works', what));
+    if (item.works.as === 'thyristor') {
+      if (!jobOf(item.works, 'gate').length && !item.leds) bad('works', '"thyristor" needs a gate or a light in "leds"');
+      for (const name of ['forwardVolts', 'gateMilliamps', 'holdMilliamps', ...(jobOf(item.works, 'gate').length ? (['gateVolts'] as const) : [])] as const) if (item.limits?.[name] === undefined) bad('works', `"thyristor" needs the limit "${name}"`);
+    }
     if (item.works.as === 'signal')
       jobOf(item.works, 'out').forEach((_, i) => {
         for (const [word, type] of [['shape', 'choice'], ['hertz', 'number'], ['volts', 'number'], ['middle', 'number']] as const) {

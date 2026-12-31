@@ -1,6 +1,6 @@
 import { isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
-import { currentLimit, isDiode, ledLimit, ledsOf } from './circuit.ts';
+import { currentLimit, diodesOf, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
@@ -111,8 +111,10 @@ export const isTwoWay = (item: Item): boolean => item.contacts?.length === 2 && 
 export const isKnob = (item: Item): boolean => !!item.contacts && typeof propOf(item, undefined, 'ohms') === 'number';
 /** The two ends of the coil of a bare relay. */
 const coilOf = (item: Item) => (item.contacts && item.limits.coilOhms ? item.pins.filter((p) => !item.contacts!.flat().includes(p.id)) : []);
+/** The contacts have nothing to do with the rest of the item. A button on a module joins one of its pins with plus or ground. */
+const apart = (item: Item): boolean => item.contacts!.flat().every((id) => item.pins.find((p) => p.id === id)?.kind === 'passive');
 /** A contact that the item closes itself when its input gets a signal or its coil a voltage. */
-const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && (item.pins.some((p) => p.kind === 'input') || coilOf(item).length === 2);
+const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && ((item.pins.some((p) => p.kind === 'input') && apart(item)) || coilOf(item).length === 2);
 /** Contacts a person closes: buttons, switches, a magnet switch. */
 export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(item) && !isRelay(item) && !item.leds;
 
@@ -819,6 +821,7 @@ export class Bench {
         node: (pin) => this.nodeOf(uid, pin),
         wired,
         add: this.add,
+        ...(light && { lit: (v: Float64Array) => light.pass(v[light.nodes[0]!]! - v[light.nodes[1]!]!) }),
         inner: () => (this.pulls.push(this.count), this.count++),
         now: () => this.time,
         sense: (id) => this.sense(uid, id),
@@ -840,12 +843,14 @@ export class Bench {
       const part = line(uid, first!.id, second!.id, steps[0]!.ohms);
       return void this.follow.push(() => (part.passes = 1 / variedOhms(steps, hand().turned ?? 0.5)));
     }
-    if (isDiode(item)) {
+    const diodes = diodesOf(item);
+    if (diodes.length) {
       const forward = junction(limit('forwardVolts') ?? 0.8, (limit('forwardMilliamps') ?? limit('forwardMilliampsMax') ?? 200) / 1000, 0.052, 2);
       const zener = limit('zenerVolts');
       const amps = (limit('zenerMilliamps') ?? ZENER_MILLIAMPS) / 1000;
       const back = zener === undefined ? undefined : junction(off * zener, amps, amps * (limit('zenerOhms') ?? ZENER_OHMS));
-      return void this.diode(uid, 'A', 'K', back ? (v) => forward(v) - back(-v) : forward);
+      for (const pair of diodes) this.diode(uid, ...pair, back ? (v) => forward(v) - back(-v) : forward);
+      return;
     }
     if (item.category === 'semiconductor') {
       const [base, gate] = [has('BASE'), has('GATE')];
@@ -877,6 +882,19 @@ export class Bench {
         const steep = 1 / ((limit('onOhms') ?? FET_OHMS) * (on - least));
         const half = (volts: number) => (steep * Math.max(0, volts - least) ** 2) / 2;
         const [control, foot] = [this.nodeOf(uid, gate), this.nodeOf(uid, 'S')];
+        // One with a gate that is a diode is open by itself and closes when that gate goes the other way.
+        const [most, closes] = [limit('openMilliamps'), limit('closeVolts')];
+        if (most !== undefined && closes !== undefined) {
+          const share = (volts: number) => (most / 1000) * (Math.max(0, volts + closes) / closes) ** 2;
+          const edge = junction(0.7, 0.001, 0.026, 0.05);
+          this.opens.push((v) => sign * (v[control]! - v[foot]!) > -closes);
+          this.block(uid, [gate, 'D', 'S'], ([g, d, s]) => {
+            const [near, far] = [sign * (g! - s!), sign * (g! - d!)];
+            const [amps, down, up] = [sign * (share(Math.min(near, 0.7)) - share(Math.min(far, 0.7))), sign * edge(near), sign * edge(far)];
+            return [down + up, amps - up, -amps - down];
+          });
+          return;
+        }
         this.opens.push((v) => sign * (v[control]! - v[foot]!) > least);
         const block = this.block(uid, [gate, 'D', 'S'], ([g, d, s]) => {
           const amps = sign * (half(sign * (g! - s!)) - half(sign * (g! - d!)) - body(sign * (s! - d!)));

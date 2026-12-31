@@ -1,5 +1,5 @@
 import { limitOf, propOf, type Item } from '@coff/catalog';
-import { currentLimit, ledLimit, ledsOf } from './circuit.ts';
+import { currentLimit, diodesOf, ledLimit, ledsOf } from './circuit.ts';
 import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -82,6 +82,10 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
       const pin = pair.find((p) => solved.light(uid, p) !== undefined);
       if (pin !== undefined) check('light', uid, milliamps(pin), ledLimit(item, 'forwardMilliampsMax', placed, pair), pin);
     }
+    const pairs = diodesOf(item);
+    // A leg with several diodes carries the current of all of them. In a bridge every leg does, and its number holds for the whole.
+    const alone = [...new Set(pairs.flat())].filter((id, _, all) => pairs.flat().filter((o) => o === id).length === 1 || all.every((o) => pairs.flat().filter((x) => x === o).length > 1));
+    for (const id of alone) check('switch', uid, Math.abs(solved.amps(uid, id)) * 1000, limitOf(item, 'forwardMilliampsMax', placed)?.value, id);
     let together = 0;
     for (const p of item.pins) {
       const most = currentLimit({ placed, item, pin: p });
@@ -97,7 +101,7 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
         check('pin', uid, value, limitOf(item, 'ioMilliampsMax', { pin: p })?.value ?? limitOf(item, 'ioMilliampsSafe', { pin: p })?.value, p.id);
       } else if (item.works && CARRIES.has(p.kind) && !p.functions?.includes('SINK')) check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value, p.id);
       if (item.works?.as === 'stepper' && item.works.pins?.coils?.includes(p.id)) check('coil', uid, milliamps(p.id), limitOf(item, 'supplyMilliamps', placed)?.value, p.id);
-      if (p.functions?.includes('SINK') || (p.functions?.includes('BASE') && p.id === 'C')) check('switch', uid, milliamps(p.id), limitOf(item, 'switchMilliampsMax', placed)?.value, p.id);
+      if (p.functions?.includes('SINK') || (item.works?.as === 'thyristor' && p.id === item.works.pins?.anode) || (p.functions?.includes('BASE') && p.id === 'C')) check('switch', uid, milliamps(p.id), limitOf(item, 'switchMilliampsMax', placed)?.value, p.id);
     }
     const total = limitOf(item, 'ioMilliampsTotal', placed)?.value;
     if (total !== undefined && item.kind === 'part') for (const { pin, value } of throughSupply(item, uid, solved)) check('pin', uid, value, total, pin);

@@ -29,6 +29,8 @@ export interface Works {
   until?: number;
   /** For "amplifiers" with a fixed amplification. The output rests at half the supply or at `reference`. */
   gain?: number;
+  /** For a `thyristor`: it passes current in either direction, as a triac does. */
+  both?: true;
   /** For "shunt": the volts it holds between `reference` and `anode`. For "signal": the most volts above or below zero that it can give. */
   volts?: number;
   /** For "current-sensor": the share of the supply that its output moves for each ampere. */
@@ -174,6 +176,12 @@ export const WORKS = {
    * go, twice 1 brakes. `speed`: one pin for each bridge that brakes at 0; `on`: lets go of everything at 0.
    */
   'h-bridges': { in: 'many', out: 'many', speed: 'some', on: 'maybe', power: 'one' },
+  /**
+   * Opens when enough current goes into its gate and stays open until the current from `anode` to `cathode` ends. With
+   * `both` it passes current in either direction, and those two are MT2 and MT1. Without `gate` the light in `leds`
+   * opens it, and `gateMilliamps` is the current through that light.
+   */
+  thyristor: { gate: 'maybe', anode: 'one', cathode: 'one' },
   /** Connects one of `ways` with `common`, chosen by the number at `select` (lowest bit first). `drive` gives the resistance. Several `common` share the ways. */
   selector: { select: 'many', off: 'maybe', common: 'many', ways: 'many' },
   /** Each `select` has a contact of its own: `common` is joined with `rest` while it is 0 and with `way` while it is 1. CD4053. `drive` gives the resistance. */
@@ -429,6 +437,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
   for (const id of [...(works.inverts ?? []), ...(works.waits ?? []), ...Object.entries(works.frees ?? {}).flat(2)]) if (!pins.has(id) && !inside.has(id)) bad(`pin "${id}" does not exist`);
   if ((works.until !== undefined) !== (works.as === 'one-shots') || (works.until !== undefined && !(works.until > 0.1 && works.until < 1))) bad('"until" belongs to "one-shots" and is a share between 0.1 and 1');
+  if (works.both && works.as !== 'thyristor') bad('"both" belongs to "thyristor"');
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');

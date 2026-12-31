@@ -215,6 +215,8 @@ export interface Item {
   senses?: Sense[];
   /** Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K". */
   leds?: [string, string][];
+  /** Diodes inside the item, anode first, for example the four of a bridge. All have the same limits. A plain diode needs no entry, its legs are "A" and "K". */
+  diodes?: [string, string][];
   drawing: Shape[];
   limits: Record<string, Limit>;
   /** What the item brings along: radio, USB socket, things on the board. */

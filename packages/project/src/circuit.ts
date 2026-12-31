@@ -34,6 +34,8 @@ interface Way {
   drop: number;
   /** For a diode: current flows from here to there. */
   forward: boolean;
+  /** One of several in one part, through which the current can come back another way. */
+  again?: true;
 }
 
 /** How a net is reached: by wire, only while a switch is closed, or only at the end of a knob. */
@@ -52,6 +54,8 @@ export interface Stop {
 export const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
 export const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
 export const isDiode = (item: Item): boolean => item.category === 'semiconductor' && item.pins.length === 2 && item.pins.some((p) => p.id === 'A') && item.pins.some((p) => p.id === 'K');
+/** Both legs of every diode in the item, anode first. */
+export const diodesOf = (item: Item): [string, string][] => item.diodes ?? (isDiode(item) ? [['A', 'K']] : []);
 /** Plus and minus leg of every light in the item. */
 export const ledsOf = (item: Item): [string, string][] => item.leds ?? (item.category === 'led' ? [['A', 'K']] : []);
 
@@ -181,7 +185,7 @@ export class Circuit {
 
   /** Enters what a part connects: resistors, switches, knobs, diodes and lights. */
   private link(placed: Placed, item: Item): void {
-    const join = (a: string, b: string, kind: Way['kind'], ohms = 0, drop = 0) => {
+    const join = (a: string, b: string, kind: Way['kind'], ohms = 0, drop = 0, again = false) => {
       const [x, y] = [this.at(placed, a), this.at(placed, b)];
       if (!x || !y || x === y) return;
       const id = this.count++;
@@ -190,10 +194,11 @@ export class Circuit {
         if (twin) {
           twin.ohms = 1 / (1 / twin.ohms + 1 / ohms);
           twin.uids.push(placed.uid);
-        } else from.ways.push({ id, uids: [placed.uid], to, kind, ohms, drop, forward });
+        } else from.ways.push({ id, uids: [placed.uid], to, kind, ohms, drop, forward, ...(again && { again }) });
       }
     };
     for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
+    for (const pair of diodesOf(item)) join(...pair, 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0, !!item.diodes);
     const ohms = propOf(item, placed.props, 'ohms');
     const [first, second] = item.pins as [Pin, Pin];
     // The current it measures goes through 0.1 Ω or less, as good as a wire.
@@ -211,7 +216,6 @@ export class Circuit {
       const ends = item.contacts.map(([, b]) => b);
       if (knob && ends.length === 2) join(ends[0]!, ends[1]!, this.at(placed, item.contacts[0]![0]) ? 'track' : 'resistor', ohms);
     } else if (item.pins.length !== 2) return;
-    else if (isDiode(item)) join('A', 'K', 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0);
     else if (item.category !== 'passive') return;
     else if (typeof ohms === 'number') join(first.id, second.id, 'resistor', ohms);
     // Light and heat change it, so it can be anything.
@@ -233,7 +237,7 @@ export class Circuit {
       done.push(step);
       if (step.k.rails.length || step.k.grounds.length) continue;
       for (const w of step.k.ways) {
-        if (w.kind === 'unknown' || w.uids.some((u) => step.used.includes(u))) continue;
+        if (w.kind === 'unknown' || (!w.again && w.uids.some((u) => step.used.includes(u)))) continue;
         if (w.kind === 'diode' && w.forward !== (way === 'down')) continue;
         open.push({
           k: w.to,

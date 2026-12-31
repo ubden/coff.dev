@@ -1,5 +1,5 @@
 import { counterWidths, isDevice, jobOf, limitOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
-import { Block, Contact, Line, type Part } from './flow.ts';
+import { Block, Contact, junction, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
 import { buildMover } from './movers.ts';
 
@@ -10,6 +10,8 @@ export interface Socket {
   node(pin: string): number;
   wired(pin: string): boolean;
   add<P extends Part>(part: P): P;
+  /** Amperes through its light, for a part that has one. */
+  lit?(v: Float64Array): number;
   /** One more node, inside the chip. */
   inner(): number;
   /** Seconds since the power was switched on. */
@@ -614,6 +616,24 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           rest(i, bit(0) && !bit(off) && !bit(s));
           way(i, bit(0) && !bit(off) && bit(s));
         });
+      break;
+    }
+    case 'thyristor': {
+      const limit = (name: 'gateVolts' | 'gateMilliamps' | 'holdMilliamps' | 'forwardVolts' | 'forwardMilliamps', missing: number) => limitOf(item, name)?.value ?? missing;
+      const [a, k] = [node(list('anode')[0]!), node(list('cathode')[0]!)];
+      const [needs, holds] = [limit('gateMilliamps', 5) / 1000, limit('holdMilliamps', 5) / 1000];
+      const both = (pass: (v: number) => number) => (works.both ? (v: number) => pass(v) - pass(-v) : pass);
+      const through = both(junction(limit('forwardVolts', 1.2), limit('forwardMilliamps', 1000) / 1000, 0.1, 10));
+      const gate = list('gate')[0];
+      const into = both(junction(limit('gateVolts', 0.8), needs, 0.05, 0.1));
+      if (gate) add(new Block(uid, [gate, list('cathode')[0]], [node(gate), k], ([g, c]) => ((amps) => [amps, -amps])(into(g! - c!))));
+      const asks = (v: Float64Array) => (gate ? Math.abs(into(v[node(gate)]! - v[k]!)) : (socket.lit?.(v) ?? 0)) - 0.98 * needs;
+      const size = (v: Float64Array) => (works.both ? Math.abs(v[a]! - v[k]!) : v[a]! - v[k]!);
+      // Once it is open the current itself keeps it open, whatever the gate does.
+      const open = watch((v, now) => (now ? Math.max(asks(v), Math.abs(through(v[a]! - v[k]!)) - holds) : Math.min(asks(v), (size(v) - 1) / 1000)));
+      let on = false;
+      add(new Block(uid, [list('anode')[0], list('cathode')[0]], [a, k], ([x, y]) => ((amps) => [amps, -amps])(on ? through(x! - y!) : 0)));
+      chip.react = () => (on = bit(open));
       break;
     }
     case 'relays': {

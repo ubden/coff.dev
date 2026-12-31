@@ -1,5 +1,5 @@
 import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
-import { Circuit, currentLimit, givesPower, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
+import { Circuit, currentLimit, givesPower, diodesOf, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import { shopOhms } from './calc.ts';
 import type { Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -492,10 +492,10 @@ export function checkProject(project: Project, items: Items): Finding[] {
 
     for (const light of ledsOf(item)) checkLed(placed, item, me, light);
     if (item.category === 'passive') checkCapacitor(placed, item, me);
-    if (isDiode(item)) {
-      const [a, k] = [netOf(placed, 'A'), netOf(placed, 'K')];
+    for (const [from, to] of diodesOf(item)) {
+      const [a, k] = [netOf(placed, from), netOf(placed, to)];
       if (a?.rails.length && k?.grounds.length)
-        add('diode-short', 'danger', t('Diyot kısa devre yapıyor', 'The diode makes a short circuit'), t(`${me.tr} artı ile GND arasında ve akımı geçiren yönde duruyor. Diyodu çevir: çizgili ucu (K) artı tarafa gelmeli.`, `${me.en} sits between plus and GND in the direction that lets current through. Turn it round: the end with the ring (K) belongs to the plus side.`), [[placed.uid, 'A'], [placed.uid, 'K']]);
+        add('diode-short', 'danger', t('Diyot kısa devre yapıyor', 'The diode makes a short circuit'), t(`${me.tr} artı ile GND arasında ve akımı geçiren yönde duruyor. Diyodu çevir: çizgili ucu (${to}) artı tarafa gelmeli.`, `${me.en} sits between plus and GND in the direction that lets current through. Turn it round: the end with the ring (${to}) belongs to the plus side.`), [[placed.uid, from], [placed.uid, to]]);
     }
     if ((item.category === 'motor' && !supplies.length && item.pins.length === 2) || (both && item.limits.coilOhms)) checkCoil(placed, item, me);
     if (both && item.limits.coilOhms) checkWinding(placed, item, me, both, item.limits.coilOhms.value);
@@ -589,7 +589,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (!a || !b || a === b) return;
     const sink = [...a.real, ...b.real].find((c) => has(c, 'SINK') && c.item.category === 'semiconductor');
     if (!sink) return;
-    const across = all.some(({ placed: p, item: i }) => isDiode(i) && [netOf(p, 'A'), netOf(p, 'K')].every((n) => n === a || n === b));
+    const across = all.some(({ placed: p, item: i }) => diodesOf(i).some((pair) => pair.every((id) => [a, b].includes(netOf(p, id)!))));
     if (!across)
       add('no-flyback', 'caution', t('Koruma diyodu yok', 'No protection diode'), t(`${me.tr} kapanırken ters yönde yüksek gerilim üretir ve ${name(sink).tr} bozulabilir. İki ucunun arasına bir diyot koy; çizgili ucu artı tarafa gelsin.`, `When ${me.en} switches off it pushes back a high voltage that can damage ${name(sink).en}. Put a diode across its two ends, with the ring on the plus side.`), [[placed.uid, item.pins[0]!.id], end(sink)]);
   }
