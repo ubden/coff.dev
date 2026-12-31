@@ -516,9 +516,15 @@ export class Bench {
     if (`${zeros}` === this.splitAt) return;
     this.splitAt = `${zeros}`;
     const links = new Links(count);
+    const own = () => Array.from({ length: count }, (_, n) => new Set([n]));
+    const [meets, places] = [own(), own()];
     for (const { nodes } of this.parts) {
       const free = nodes.filter((n) => !fixed[n]);
-      for (const n of free) links.join(free[0]!, n);
+      for (const n of nodes) for (const o of nodes) places[n]!.add(o);
+      for (const n of free) {
+        links.join(free[0]!, n);
+        for (const o of free) meets[n]!.add(o);
+      }
     }
     const groups = new Map<number, number[]>();
     for (let n = 0; n < count; n++) {
@@ -528,7 +534,9 @@ export class Bench {
       if (group) group.push(n);
       else groups.set(root, [n]);
     }
-    this.sum.split(zeros, [...groups.values()]);
+    this.base.only(places);
+    this.sum.only(places);
+    this.sum.split(zeros, [...groups.values()], meets);
   }
 
   // The parts of the circuit

@@ -330,7 +330,8 @@ export class Machine {
   /**
    * For loops that only wait: how often a library looked at something that stays as it is, and until when it does.
    * `spun`: the end of the loop that came last. Since then the program changed something (`busy`), or only something in its own
-   * function (`own`), which is gone when loop() starts anew (`fresh`).
+   * function (`own`), which is gone when loop() starts anew (`fresh`). `stirred` and `soon` are the same for the whole round of
+   * loop(), over all the loops inside of it.
    */
   private looks = 0;
   private due = Infinity;
@@ -338,6 +339,8 @@ export class Machine {
   private busy = true;
   private own = true;
   private fresh = false;
+  private stirred = true;
+  private soon = Infinity;
 
   constructor(code: Code, world: World, kind: 'avr' | 'fast' = 'avr') {
     this.code = code;
@@ -786,7 +789,13 @@ export class Machine {
             const to = ops[pc]!;
             if (to < pc) {
               // A whole round changed nothing, so the next ones do the same until something else does.
-              if (this.spun === pc && !busy && (!own || this.fresh)) time = Math.max(time, Math.min(until, this.due));
+              this.stirred ||= busy;
+              this.soon = Math.min(this.soon, this.due);
+              if (this.fresh) {
+                if (!this.stirred) time = Math.max(time, Math.min(until, this.soon));
+                this.stirred = false;
+                this.soon = Infinity;
+              } else if (this.spun === pc && !busy && !own) time = Math.max(time, Math.min(until, this.due));
               this.spun = pc;
               this.due = Infinity;
               busy = own = this.fresh = false;

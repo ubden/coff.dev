@@ -1,3 +1,47 @@
+/**
+ * How a group is solved when it is known which unknowns meet: in an order in which few new numbers come up, and without a
+ * look at places that are always zero. A long chain of parts takes as many steps as it has parts, not the cube of that.
+ */
+interface Plan {
+  /** The rows in the order in which they are worked off. */
+  order: Int32Array;
+  /** For each of them those after it that it meets then, as places in that order. */
+  later: Int32Array[];
+  /** For each of them all that may hold a number, before and after it. */
+  held: Int32Array[];
+}
+
+/** Below this many unknowns, looking at all places is quicker. */
+const FEW = 6;
+/** A row whose own number is this much smaller than one below it would make the answers inexact. */
+const WEAK = 1e-3;
+
+function plan(group: readonly number[], meets: readonly ReadonlySet<number>[]): Plan {
+  const near = new Map(group.map((n) => [n, new Set([...meets[n]!].filter((o) => o !== n))]));
+  const order: number[] = [];
+  const after: number[][] = [];
+  while (near.size) {
+    let next = -1;
+    let few = Infinity;
+    for (const [n, others] of near) if (others.size < few) [next, few] = [n, others.size];
+    const others = [...near.get(next)!];
+    near.delete(next);
+    order.push(next);
+    after.push(others);
+    // When it is worked off, all that it meets meet each other.
+    for (const a of others) {
+      const set = near.get(a)!;
+      set.delete(next);
+      for (const b of others) if (b !== a) set.add(b);
+    }
+  }
+  const place = new Map(order.map((n, i) => [n, i]));
+  const later = after.map((list) => list.map((n) => place.get(n)!).sort((a, b) => a - b));
+  const held: number[][] = order.map((_, i) => [i]);
+  later.forEach((list, i) => list.forEach((j) => (held[i]!.push(j), held[j]!.push(i))));
+  return { order: Int32Array.from(order), later: later.map((l) => Int32Array.from(l)), held: held.map((l) => Int32Array.from(l)) };
+}
+
 /** Linear equations of a fixed size that are filled and solved again and again. The last column is the right side. */
 export class Equations {
   readonly size: number;
@@ -5,9 +49,11 @@ export class Equations {
   hill = false;
   private readonly all: Float64Array;
   private readonly rows: Float64Array[];
+  private used: Int32Array | undefined;
   /** Rows that only say what one unknown is, and groups of the others that have nothing to do with each other. */
   private known: readonly number[] = [];
   private groups: readonly (readonly number[])[];
+  private plans: readonly (Plan | undefined)[] = [];
   /** While solving: the rows of a group, where each begins in their new order, and the places in a column and in a row that are not zero. */
   private readonly work: Float64Array;
   private readonly from: Int32Array;
@@ -23,21 +69,36 @@ export class Equations {
     [this.from, this.down, this.along] = [new Int32Array(size), new Int32Array(size), new Int32Array(size + 1)];
   }
 
-  /** Many small groups are solved much quicker than all of the rows together. */
-  split(known: readonly number[], groups: readonly (readonly number[])[]): void {
+  /**
+   * Many small groups are solved much quicker than all of the rows together. `meets` tells for each row of a group which
+   * others of the group it may have a number for. They then may have one for it.
+   */
+  split(known: readonly number[], groups: readonly (readonly number[])[], meets?: readonly ReadonlySet<number>[]): void {
     [this.known, this.groups] = [known, groups];
+    this.plans = meets ? groups.map((g) => (g.length < FEW ? undefined : plan(g, meets))) : [];
   }
 
   row(n: number): Float64Array {
     return this.rows[n]!;
   }
 
-  clear(): void {
+  /** From now on only the right side and these places of each row are written: the others stay zero and need no visit. */
+  only(places: readonly ReadonlySet<number>[]): void {
     this.all.fill(0);
+    this.used = Int32Array.from(places.flatMap((list, n) => [...list, this.size].map((k) => n * (this.size + 1) + k)));
   }
 
+  clear(): void {
+    const { all, used } = this;
+    if (!used) return void all.fill(0);
+    for (let i = 0; i < used.length; i++) all[used[i]!] = 0;
+  }
+
+  /** `other` has the same size and the same places. */
   copy(other: Equations): void {
-    this.all.set(other.all);
+    const { all, used } = this;
+    if (!used) return all.set(other.all);
+    for (let i = 0; i < used.length; i++) all[used[i]!] = other.all[used[i]!]!;
   }
 
   /** Writes the unknowns into `out`. False when there is no single answer. */
@@ -45,7 +106,51 @@ export class Equations {
     const { rows, size } = this;
     this.hill = false;
     for (const k of this.known) out[k] = rows[k]![size]! / rows[k]![k]!;
-    for (const g of this.groups) if (!this.group(g, out)) return false;
+    for (let i = 0; i < this.groups.length; i++) {
+      const plan = this.plans[i];
+      if (!(plan && this.planned(plan, out)) && !this.group(this.groups[i]!, out)) return false;
+    }
+    return true;
+  }
+
+  /** False when a row is too weak to be worked off in its turn. Nothing is lost then: the group can still be solved the long way. */
+  private planned({ order, later, held }: Plan, out: Float64Array): boolean {
+    const { rows, known, work, size } = this;
+    const n = order.length;
+    const wide = n + 1;
+    for (let i = 0, at = 0; i < n; i++, at += wide) {
+      const row = rows[order[i]!]!;
+      const places = held[i]!;
+      for (let j = 0; j < places.length; j++) work[at + places[j]!] = row[order[places[j]!]!]!;
+      let right = row[size]!;
+      for (const k of known) if (row[k] !== 0) right -= row[k]! * out[k]!;
+      work[at + n] = right;
+    }
+    let hill = this.hill;
+    for (let c = 0, at = 0; c < n; c++, at += wide) {
+      const top = work[at + c]!;
+      const least = Math.abs(top);
+      if (!(least >= 1e-18)) return false;
+      if (top < 0) hill = !hill;
+      const list = later[c]!;
+      const right = work[at + n]!;
+      for (let i = 0; i < list.length; i++) {
+        const other = list[i]! * wide;
+        const v = work[other + c]!;
+        if (v === 0) continue;
+        if (least < WEAK * Math.abs(v)) return false;
+        const f = v / top;
+        for (let j = 0; j < list.length; j++) work[other + list[j]!]! -= f * work[at + list[j]!]!;
+        work[other + n]! -= f * right;
+      }
+    }
+    for (let c = n - 1, at = c * wide; c >= 0; c--, at -= wide) {
+      const list = later[c]!;
+      let sum = work[at + n]!;
+      for (let i = 0; i < list.length; i++) sum -= work[at + list[i]!]! * out[order[list[i]!]!]!;
+      out[order[c]!] = sum / work[at + c]!;
+    }
+    this.hill = hill;
     return true;
   }
 
