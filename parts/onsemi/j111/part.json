@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/j111",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "J111",
+  "title": {"tr": "JFET transistör (J111)", "en": "JFET transistor (J111)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Kendiliğinden açık olan transistör: kapıya bir şey bağlı değilken bile akım geçirir. Açıkken 30 Ω'dan az direnç gösterir, bu yüzden ses ve ölçü sinyallerini açıp kapatan bir anahtar olarak kullanılır.", "en": "A transistor that is open by itself: it passes current even with nothing at its gate. Open it shows less than 30 Ω, that is why it is used as a switch for sound and measuring signals."},
+  "aliases": ["JFET", "alan etkili transistör", "field effect transistor", "FET", "N kanal", "N channel", "MMBFJ111", "PN4391", "analog anahtar", "analog switch", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "D", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. G ile S aynı gerilimdeyken bile buradan S'ye akım geçer.", "en": "The minus end of the load goes here. Even with G and S at the same voltage current flows from here to S."}, "source": "datasheet"}]},
+    {"id": "S", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "G'nin gerilimi bu bacağa göre sayılır. D ile S'nin yerleri değişse de parça çalışır.", "en": "The voltage at G is counted from this leg. The part also works with D and S swapped."}, "source": "datasheet"}]},
+    {"id": "G", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "notes": [{"level": "info", "text": {"tr": "Kapı. Gerilimi S'den yaklaşık 5,3 V düşük olunca yol kapanır. Boşta bırakma: S'ye 1 MΩ ile bağla.", "en": "The gate. When it is about 5.3 V lower than S the way is shut. Do not leave it floating: tie it to S with 1 MΩ."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "G'nin gerilimini S'ninkinin 0,5 V'tan fazla üstüne çıkarma: içindeki diyot iletir. Bu yönde en çok 50 mA geçebilir.", "en": "Do not let G rise more than 0.5 V above S: the diode inside conducts. At most 50 mA may flow that way."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["J111"], "reach": 4, "title": {"tr": "JFET gövdesi (yazılı düz yüz)", "en": "JFET body (flat printed side)"}, "info": {"tr": "Kardeşleri J112 ve J113'ten daha çok akım geçirir ama kapatmak için kapıya daha çok eksi gerilim gerekir.", "en": "It passes more current than its brothers J112 and J113 but needs a bigger minus voltage at its gate to shut."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "closeVolts": {"value": 5.3, "source": "datasheet", "where": "page 3, Figure 2, Parameter Interactions (typical): 100 mA at a cut-off voltage of 5.3 V; page 2, Electrical Characteristics, gate-source cut-off voltage of the J111: 3.0 V min, 10 V max", "when": {"tr": "Üreticinin tipik eğrisinden okundu. Tabloya göre 3 V ile 10 V arasında olabilir.", "en": "Read from the typical curve of the maker. According to the table it may lie between 3 V and 10 V."}},
+    "openMilliamps": {"value": 100, "source": "datasheet", "where": "page 3, Figure 2, Parameter Interactions (typical): the line of the zero-gate-voltage drain current reaches 100 mA, the upper edge of the chart, at a cut-off voltage of 5.3 V; page 2: at least 20 mA", "when": {"tr": "Üreticinin tipik eğrisinden okundu. Tablo yalnız en az 20 mA diyor.", "en": "Read from the typical curve of the maker. The table only says at least 20 mA."}},
+    "switchVoltsMax": {"value": 35, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-gate voltage", "when": {"tr": "D ile G arasında. Kesin üst sınırdır.", "en": "Between D and G. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Thermal Characteristics, total device dissipation, 625 mW, J111 to J113", "when": {"tr": "Ortam 25 °C iken kesin üst sınırdır. Isı, D ile S arasındaki gerilim ile akımın çarpımıdır.", "en": "The absolute upper edge in air of 25 °C. The heat is the voltage between D and S times the current."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: D, S, G.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: D, S, G."}, "pins": ["D", "S", "G"]},
+    {"text": {"tr": "Sinyal anahtarı: sinyal → D, çıkış → S, çıkıştan GND'ye 10 kΩ. G ile S arasına 1 MΩ koy: anahtar açık durur.", "en": "Signal switch: signal → D, output → S, 10 kΩ from the output to GND. Put 1 MΩ between G and S: the switch stays open."}, "pins": ["D", "S", "G"]},
+    {"text": {"tr": "Kapatmak için ikinci bir pil kullan: onun artısını S'ye, eksisini 10 kΩ ile G'ye bağla. 9 V çoğu parçayı kapatır, en inatçısı 10 V ister.", "en": "To shut it use a second battery: its plus to S, its minus through 10 kΩ to G. 9 V shut most parts, the most stubborn one asks for 10 V."}, "pins": ["G", "S"]},
+    {"text": {"tr": "LED'i dirençsiz bağlama: bu parçadan 100 mA kadar geçebilir, bu LED'i yakar.", "en": "Do not connect an LED without a resistor: up to about 100 mA can pass through this part, which destroys the LED."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MMBFJ111, MMBFJ112, MMBFJ113, J111, J112, J113 N-channel switch datasheet, onsemi (MMBFJ113/D, Rev. 5, March 2023)", "url": "https://www.onsemi.com/pdf/datasheet/mmbfj113-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MMBFJ113/D: page 1 (TO-92 with the legs 1 drain, 2 source, 3 gate, and the marking) and the case drawing of the TO-92. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The table gives only a smallest current (20 mA) and a range for the gate voltage (3 to 10 V); the pair of values used was read by eye where the typical line of Figure 2 leaves the chart and is rough. The signal switch is common practice."
+  }
+}

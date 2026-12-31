@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "lite-on/ltv-847",
+  "kind": "part",
+  "brand": "Lite-On",
+  "name": "LTV-847",
+  "title": {"tr": "Dörtlü optokuplör (LTV-847)", "en": "Quad optocoupler (LTV-847)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Dört optokuplör tek parçada. CNC'nin X, Y, Z sınır anahtarlarının ve acil durdurma butonunun sinyallerini tek bir DIP-16 ile karttan ayırırsın. Bacakları yan yana duran dört PC817 gibi dizilidir, onların soketine oturur.", "en": "Four optocouplers in one part. A single DIP-16 keeps the signals of the X, Y and Z limit switches and of the emergency stop button of a CNC machine apart from the board. Its legs are laid out like four PC817 side by side, so it fits their socket."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "LTV847", "PC847", "EL847", "PS2501-4", "847", "dört kanal", "quad channel", "CNC", "acil durdurma", "emergency stop", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "A1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V için 330 Ω, 12 V için 1 kΩ, 24 V için 2,2 kΩ. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 330 Ω for 5 V, 1 kΩ for 12 V, 2.2 kΩ for 24 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K1", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 2. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "K2", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 2."}, "source": "datasheet"}]},
+    {"id": "A3", "at": [0.4, 11.43], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 3. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "K3", "at": [0.4, 13.97], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 3."}, "source": "datasheet"}]},
+    {"id": "A4", "at": [0.4, 16.51], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 4. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "K4", "at": [0.4, 19.05], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 4."}, "source": "datasheet"}]},
+    {"id": "E4", "at": [8.02, 19.05], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 4. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C4", "at": [8.02, 16.51], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 4. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "E3", "at": [8.02, 13.97], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 3. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C3", "at": [8.02, 11.43], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 3. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "E2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 2. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C2", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 2. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "E1", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C1", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 10.16], "pins": 16},
+    {"use": "block", "id": "chip", "at": [4.21, 10.16], "w": 6.5, "h": 19.9, "tone": "#24272b", "r": 0.25, "text": ["LTV847"], "textColor": "#c3c8cd", "textSize": 1.35, "height": 4, "material": "chip", "title": {"tr": "4 kanallı optokuplör", "en": "Optocoupler with 4 channels"}, "info": {"tr": "Dört kanal yan yana dizilidir; nokta 1. kanalın A bacağını gösterir.", "en": "The four channels stand side by side; the dot marks leg A of channel 1."}, "textRot": 90},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C1", "E1"], ["C2", "E2"], ["C3", "E3"], ["C4", "E4"]],
+  "leds": [["A1", "K1"], ["A2", "K2"], ["A3", "K3"], ["A4", "K4"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "section 4.2, page 10 of the file, Electrical Optical Characteristics, forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "section 4.2, page 10 of the file, Electrical Optical Characteristics, forward voltage at IF = 20 mA, typ"},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "section 4.1, page 9 of the file, Absolute Maximum Ratings, input, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici değerleri 5 mA ve 20 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives its figures for 5 mA and 20 mA."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "section 4.1, page 9 of the file, Absolute Maximum Ratings, input, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "transferPercent": {"value": 50, "source": "datasheet", "where": "section 4.2, page 10 of the file, Current Transfer Ratio at IF = 5 mA, VCE = 5 V, min", "when": {"tr": "LED'den 5 mA geçerken en az. Kimi parçada 600'e kadar çıkar.", "en": "At least this much with 5 mA through the LED. Some parts reach 600."}},
+    "switchVoltsMax": {"value": 35, "source": "datasheet", "where": "section 4.1, page 9 of the file, Absolute Maximum Ratings, output, collector-emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "section 4.1, page 9 of the file, Absolute Maximum Ratings, output, collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "section 4.1, page 9 of the file, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A1, K1, A2, K2, A3, K3, A4, K4; sağda C1, E1 ile başlayan aynı sıra durur.", "en": "Turn the dot to the top left. On the left are A1, K1, A2, K2, A3, K3, A4, K4 from top to bottom, on the right the same order starting with C1, E1."}, "pins": ["A1", "K1", "C1", "E1"]},
+    {"text": {"tr": "12 V tarafı: 12 V → anahtar → 1 kΩ → A1, K1 → 12 V'un eksisi. Her kanala ayrı direnç koy.", "en": "12 V side: 12 V → switch → 1 kΩ → A1, K1 → minus of the 12 V. Give every channel its own resistor."}, "pins": ["A1", "K1"]},
+    {"text": {"tr": "Kart tarafı: dört E bacağı → GND, her C → kendi pini. INPUT_PULLUP kullanırsan dışarıdan direnç gerekmez.", "en": "Board side: all four E legs → GND, each C → its own pin. With INPUT_PULLUP no outside resistor is needed."}, "pins": ["E1", "C1"]},
+    {"text": {"tr": "Kullanmadığın kanalın dört bacağını da boş bırak.", "en": "Leave all four legs of a channel that you do not use open."}, "pins": ["A4", "K4", "C4", "E4"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LTV-817, LTV-827, LTV-847 series photocoupler datasheet, Lite-On (DS-70-96-0016, Rev. O, 08/09/2017)", "url": "https://optoelectronics.liteon.com/upload/download/DS-70-96-0016/LTV-8X7%20series%20201610%20.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Lite-On datasheet LTV-8X7: section 2.7, page 5 of the file (LTV-847: odd legs 1 to 7 anode, even legs 2 to 8 cathode, 9, 11, 13, 15 emitter, 10, 12, 14, 16 collector; body 6.5 × 19.84 mm, legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "PC847 and EL847 are parts of other makers with the same legs. The sheet also names 150 mW for the power of the transistors; the calculation checks only the total of 200 mW. The resistors were worked out. The isolation voltage has no limit name."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "littelfuse/2n6504",
+  "kind": "part",
+  "brand": "Littelfuse",
+  "name": "2N6504",
+  "title": {"tr": "Tristör (2N6504)", "en": "Thyristor (2N6504)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Düşük gerilim için büyük tristör: 50 V'a dayanır, soğutucuyla ortalama 16 A geçirir. En ünlü işi bekçiliktir: adaptör bozulup gerilim yükselirse hatları kısa devre eder, sigorta atar, devre kurtulur.", "en": "A big thyristor for low voltage: it stands 50 V and passes 16 A on average with a heat sink. Its most famous job is guard duty: if a supply fails and its voltage climbs, it shorts the lines, the fuse blows and the circuit is saved."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "2N6505", "2N6507", "2N6508", "2N6509", "2N6504G", "2N6509G", "crowbar", "aşırı gerilim koruması", "overvoltage protection", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da A'ya bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to A too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: en az 100 Ω.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: at least 100 Ω."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["2N6504"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Metal sırt A'ya bağlıdır ve soğutucuya vidalanır. Kısa süreli çok büyük akımlara dayanabildiği için koruma devrelerinde kullanılır.", "en": "The metal back is joined with A and is screwed to a heat sink. It survives very big currents for a short time, which is why protection circuits use it."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.8, "source": "datasheet", "where": "page 2, On Characteristics, forward on-state voltage at ITM = 50 A, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 50 A'de en çok.", "en": "The voltage left between A and K while it is open, at most, at 50 A."}},
+    "forwardMilliamps": {"value": 50000, "source": "datasheet", "where": "page 2, On Characteristics, forward on-state voltage at ITM = 50 A"},
+    "gateVolts": {"value": 1, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger voltage, typ", "when": {"tr": "Tipik. En çok 1,5 V.", "en": "Typical. At most 1.5 V."}},
+    "gateMilliamps": {"value": 9, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger current at 25 °C, typ", "when": {"tr": "Tipik. En isteksiz parça 30 mA ister.", "en": "Typical. The most reluctant part asks for 30 mA."}},
+    "holdMilliamps": {"value": 18, "source": "datasheet", "where": "page 2, On Characteristics, holding current at 25 °C, typ", "when": {"tr": "Tipik. Kimi parça 40 mA'de kapanır.", "en": "Typical. Some parts shut at 40 mA already."}},
+    "switchMilliampsMax": {"value": 16000, "source": "datasheet", "where": "page 2, Maximum Ratings, average on-state current, TC = 85 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, gövde en çok 85 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the average current, with the case at 85 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 50, "source": "datasheet", "where": "page 2, Maximum Ratings, peak repetitive off-state voltage, 2N6504", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 2, On Characteristics; page 6, pin assignment (1 cathode, 2 anode, 3 gate)"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "Bekçi devresi: 5 V adaptörün artısı → sigorta → devren. A'yı sigortadan sonraki artıya, K'yi eksiye bağla.", "en": "Guard circuit: plus of the 5 V supply → fuse → your circuit. Connect A to the plus after the fuse and K to minus."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Artı → 100 Ω → 5,1 V'luk zener (1N4733A, çizgili ucu artı tarafta) → G. G ile K arasına 1 kΩ koy. Gerilim yaklaşık 7 V'a çıkınca zener iletir ve tristör açılır.", "en": "Plus → 100 Ω → 5.1 V zener (1N4733A, its line towards plus) → G. Put 1 kΩ between G and K. When the voltage reaches about 7 V the zener conducts and the thyristor opens."}, "pins": ["G"]},
+    {"text": {"tr": "Sigorta şarttır: o olmazsa açılan tristör adaptörü kısa devre eder ve kendisi de yanar.", "en": "The fuse is a must: without it the open thyristor shorts the supply and burns out itself."}, "pins": ["A"]},
+    {"text": {"tr": "Anahtar olarak da kullanılır: kart pini → 220 Ω → G. Yük en az 40 mA çekmeli.", "en": "It also works as a switch: board pin → 220 Ω → G. The load must draw at least 40 mA."}, "pins": ["G"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2N6504 series silicon controlled rectifiers datasheet, Littelfuse", "url": "https://www.littelfuse.com/assetdocs/thyristor-2n6504-d-datasheet?assetguid=0a665f44-1917-4c18-846a-79af991c083a", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Littelfuse datasheet 2N6504 series: page 6 (case TO-220AB, pin 1 cathode, 2 anode, 3 gate, 4 = tab = anode). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The guard circuit is general practice and was worked out here: 5.1 V zener, 1 V at the gate and 9 mA through 100 Ω; a reluctant part opens only at about 9 V. The row of the gate voltage prints −40 °C as its condition. Fuses are not calculated in the lab."
+  }
+}

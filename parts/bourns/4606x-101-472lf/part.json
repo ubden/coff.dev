@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "bourns/4606x-101-472lf",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "4606X-101-472LF",
+  "title": {"tr": "Ortak uçlu direnç ağı 5 × 4,7 kΩ (4606X-101-472LF)", "en": "Resistor network with a common leg 5 × 4.7 kΩ (4606X-101-472LF)"},
+  "category": "passive",
+  "summary": {"tr": "Beş adet 4,7 kΩ direnç, ortak uçlu. I2C hattının SDA ve SCL telleri ile birkaç DS18B20 veri hattı için gereken pull-up dirençlerini tek parçada toplar.", "en": "Five 4.7 kΩ resistors with a common leg. In one part it holds the pull-up resistors for SDA and SCL of an I2C bus and for a few data lines of DS18B20 sensors."},
+  "aliases": ["direnç ağı", "direnç dizisi", "resistor network", "resistor array", "direnç", "SIP", "A472J", "6X-1-472", "4k7", "4.7k", "pull-up", "I2C", "DS18B20", "1-Wire", "4606X"],
+  "size": [15.18, 9.2],
+  "pins": [
+    {"id": "COM", "at": [1.24, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Beş direncin ortak ucu. Kartın sinyal gerilimine bağlanır: 3,3 V ya da 5 V.", "en": "The shared end of all five resistors. It connects to the signal voltage of the board: 3.3 V or 5 V."}, "source": "datasheet"}]},
+    {"id": "R1", "at": [3.78, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "1. direncin serbest ucu. Örneğin SDA hattına bağlanır.", "en": "The free end of resistor 1. It connects to the SDA line for example."}, "source": "datasheet"}]},
+    {"id": "R2", "at": [6.32, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 2. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R3", "at": [8.86, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 3. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R4", "at": [11.4, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 4. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R5", "at": [13.94, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "5. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 5. Leave it open if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.24, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [3.78, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [6.32, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [8.86, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [11.4, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [13.94, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "block", "id": "body", "at": [7.59, 2.5], "w": 15.18, "h": 4.8, "tone": "#e09a22", "r": 1.1, "height": 2.4, "title": {"tr": "Direnç ağı", "en": "Resistor network"}, "info": {"tr": "472 kodu 47 ve iki sıfır, yani 4.700 Ω demektir. Nokta ortak ucu gösterir.", "en": "The code 472 is 47 followed by two zeros, so 4,700 Ω. The dot marks the common leg."}},
+    {"use": "silk-text", "at": [8.19, 2.45], "text": "6X-1-472", "size": 1.75, "weight": 700, "color": "#2b2320"},
+    {"use": "disc", "at": [1.55, 2.5], "d": 0.9, "tone": "#2b2320", "height": 2.45}
+  ],
+  "resistors": [["COM", "R1", 4700], ["COM", "R2", 4700], ["COM", "R3", 4700], ["COM", "R4", 4700], ["COM", "R5", 4700]],
+  "limits": {
+    "tolerancePercent": {"value": 2, "source": "datasheet", "where": "page 2, Bussed Resistors (101 Circuit), resistance tolerance, 50 ohms to 5 megohms"},
+    "powerWattsMax": {"value": 0.75, "source": "datasheet", "where": "page 1, Package Power Ratings, 4606X at 70 °C", "when": {"tr": "Bütün parça için kesin üst sınırdır, ortam en çok 70 °C iken. Tek bir dirençte 0,2 W'ı geçme.", "en": "The absolute upper edge for the whole part in air of 70 °C at most. Do not pass 0.2 W in a single resistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Nokta 1. bacağı, yani ortak ucu (COM) gösterir. Yazıyı kendine çevir: COM soldadır.", "en": "The dot marks leg 1, the common one (COM). Turn the print towards you: COM is on the left."}, "pins": ["COM", "R1"]},
+    {"text": {"tr": "COM → kartın sinyal gerilimi, R1 → SDA, R2 → SCL. Kalan üçü DS18B20 gibi algılayıcıların veri hatlarına gidebilir.", "en": "COM → signal voltage of the board, R1 → SDA, R2 → SCL. The other three may go to data lines of sensors such as the DS18B20."}, "pins": ["COM", "R1", "R2", "R3"]},
+    {"text": {"tr": "3,3 V'luk kartta COM'u 5 V'a bağlama: hatlar 5 V'a çıkar ve kartın pinlerine zarar verebilir.", "en": "On a 3.3 V board do not connect COM to 5 V: the lines would rise to 5 V and may damage the pins of the board."}, "pins": ["COM"]},
+    {"text": {"tr": "I2C modüllerinin çoğunda bu dirençler zaten vardır. Birkaç modül bağladıysan bunu eklemene gerek kalmaz.", "en": "Most I2C modules already have these resistors. With several modules connected you need not add this part."}, "pins": ["R1", "R2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "4600X series thick film conformal SIPs datasheet, Bourns (REV. 10/1/20)", "url": "https://www.bourns.com/docs/product-datasheets/4600x.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet 4600X: page 1 (at most 15.19 mm long, 5.08 mm tall and 2.49 mm thick, legs 2.54 mm apart, photo with the colour and the mark at leg 1, marking) and page 2 (101 circuit: leg 1 common). The legs are drawn longer than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives 100 V as the highest working voltage (page 1) and 0.2 W for each resistor (page 2); neither can be checked for a single resistor here. The names COM and R1 to R5 are not in the sheet, which only counts the legs. That most I2C modules have pull-ups is common knowledge."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "onsemi/mur1620ct",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MUR1620CT",
+  "title": {"tr": "Çift hızlı diyot (MUR1620CT)", "en": "Dual fast diode (MUR1620CT)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Hızlı çift diyot: akım yön değiştirince en çok 35 nanosaniyede kapanır. Schottky'den daha çok gerilim harcar ama 200 V'a dayanır. Yüksek frekansla çalışan çevirici devrelerinde ve motor bobinlerinin arkasında kullanılır.", "en": "A fast dual diode: when the current changes direction it shuts within 35 nanoseconds at most. It loses more voltage than a Schottky but stands 200 V. It is used in converters that work at high frequency and behind the coils of motors."},
+  "aliases": ["çift diyot", "dual diode", "ortak katot", "common cathode", "hızlı diyot", "fast recovery diode", "ultrafast", "MUR1620", "U1620G", "MUR1620CTG", "serbest geçiş diyodu", "freewheel diode", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "A1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Birinci diyodun artı ucu. Akım buradan girip K'den çıkar.", "en": "The plus end of the first diode. Current enters here and leaves at K."}, "source": "datasheet"}]},
+    {"id": "K", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki diyodun ortak eksi ucu. Çıkış buradan alınır.", "en": "The shared minus end of both diodes. The output is taken here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da K'ye bağlıdır, yani çıkış gerilimindedir. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to K too, so it carries the output voltage. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "İkinci diyodun artı ucu. Kullanmıyorsan boş bırak ya da A1 ile birleştir.", "en": "The plus end of the second diode. If you do not use it leave it open or join it with A1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["U1620"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Sıradan 1N5408 gibi diyotlar yavaştır; hızlı devrelerde ısınır. Bu tür o iş için yapılmıştır.", "en": "Ordinary diodes such as the 1N5408 are slow and get hot in fast circuits. This kind is made for that job."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "diodes": [["A1", "K"], ["A2", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 0.76, "source": "datasheet", "where": "page 3, Figure 1, typical forward voltage at 1 A, 25 °C", "when": {"tr": "Tipik eğriden okundu, 1 A ve 25 °C için.", "en": "Read from the typical curve for 1 A and 25 °C."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 3, Figure 1, typical forward voltage at 1 A, 25 °C"},
+    "forwardMilliampsMax": {"value": 8000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current per leg at TC = 150 °C, 16 A per device", "when": {"tr": "Diyot başına ortalama akım için kesin üst sınırdır, gövde en çok 150 °C iken. Soğutucusuz toplam 1 A'i geçme.", "en": "The absolute upper edge for the average current per diode with the case at 150 °C at most. Without a heat sink stay below 1 A in all."}},
+    "reverseVoltsMax": {"value": 200, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, MUR1620CT", "when": {"tr": "Her diyotta ters yönde kesin üst sınırdır.", "en": "The absolute upper edge against the direction of the current, in each diode."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: A1, K, A2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: A1, K, A2."}, "pins": ["A1", "K", "A2"]},
+    {"text": {"tr": "Motor hızını PWM ile ayarlayan devrede: K → 12 V artı, A1 → motorun MOSFET'e giden ucu. Motorun akımı MOSFET kapanınca buradan döner.", "en": "In a circuit that sets the speed of a motor by PWM: K → 12 V plus, A1 → the end of the motor that goes to the MOSFET. When the MOSFET shuts the current of the motor returns through here."}, "pins": ["K", "A1"]},
+    {"text": {"tr": "A2'yi ikinci bir motor için kullanabilirsin: iki motorun artısı zaten ortaktır.", "en": "You can use A2 for a second motor: the plus side of both motors is shared anyway."}, "pins": ["A2"]},
+    {"text": {"tr": "Diyodu ve kablolarını motora değil, MOSFET'e yakın koy. Uzun kablo sıçramaları geri getirir.", "en": "Put the diode close to the MOSFET, not to the motor. Long wires bring the voltage jumps back."}, "pins": ["A1", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MUR1620CTG, MUR1640CTG, MUR1660CTG switch-mode power rectifiers datasheet, onsemi (MUR1620CT/D, Rev. 9, January 2025)", "url": "https://www.onsemi.com/pdf/datasheet/mur1620ct-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MUR1620CT/D: page 1 (marking U1620G, TO-220AB with the legs 1 anode, 2 cathode, 3 anode, 4 = tab = cathode). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 35 ns are the largest reverse recovery time (page 2); the calculation has no time for the shutting of a diode, so slow and fast diodes behave the same there. The 1 A without a heat sink are a careful estimate. The motor circuit is common practice."
+  }
+}

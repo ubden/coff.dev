@@ -44,7 +44,7 @@ describe('names in sentences', () => {
 
   it('has something to show for every kind it knows and links no item to itself', () => {
     const empty = (Object.keys(KINDS) as Kind[]).filter((kind) => !partsFor(items, { kind }).length);
-    expect(empty).toEqual(['bridge']);
+    expect(empty).toEqual([]);
     const diode = one('vishay/1n4007');
     expect(names({ tr: 'Bu diyot 1N4007 gibi bir diyottur.', en: 'This diode is a diode like the 1N4007.' }, 'tr', diode)).toEqual([]);
   });

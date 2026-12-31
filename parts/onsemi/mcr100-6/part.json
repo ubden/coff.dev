@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "onsemi/mcr100-6",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MCR100-6",
+  "title": {"tr": "Tristör (MCR100-6)", "en": "Thyristor (MCR100-6)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük ve çok duyarlı tristör: tipik olarak 0,04 mA ile açılır. Bir ışık sensörünün zayıf işareti bile yeter; ışık demeti bir an kesilince alarmı açık bırakan bir \"lazer kapısı\" bununla kurulur.", "en": "A small and very sensitive thyristor: it typically opens with 0.04 mA. Even the weak signal of a light sensor is enough; it makes a \"laser gate\" that leaves the alarm on after the beam was broken for a moment."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "MCR100", "MCR100-8", "MCR100-4", "MCR100-3", "MCR100-6RLG", "MCR100-6G", "lazer alarmı", "laser alarm", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "K", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 1 kΩ.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 1 kΩ."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 5 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 5 V negative against K."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MCR", "100-6"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Düz yüzünde MCR100-6 yazar. İçinde hafızası olan bir anahtar vardır: açılır ve akım kesilene kadar öyle kalır.", "en": "The flat side says MCR100-6. Inside is a switch with a memory: it opens and stays so until the current stops."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.7, "source": "datasheet", "where": "page 2, On Characteristics, peak forward on-state voltage at ITM = 1 A, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 1 A'de en çok. Tipik değer verilmemiş, gerçek parçada daha azdır.", "en": "The voltage left between A and K while it is open, at most, at 1 A. No typical value is given; a real part keeps less."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 2, On Characteristics, peak forward on-state voltage at ITM = 1 A"},
+    "gateVolts": {"value": 0.62, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger voltage at 25 °C, typ", "when": {"tr": "Tipik. En çok 0,8 V.", "en": "Typical. At most 0.8 V."}},
+    "gateMilliamps": {"value": 0.04, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger current at 25 °C: 40 µA, typ", "when": {"tr": "Tipik. En çok 0,2 mA.", "en": "Typical. At most 0.2 mA."}},
+    "holdMilliamps": {"value": 0.5, "source": "datasheet", "where": "page 2, On Characteristics, holding current at 25 °C with 1 kΩ between gate and cathode, typ", "when": {"tr": "G ile K arasında 1 kΩ varken tipik. En çok 5 mA.", "en": "Typical with 1 kΩ between G and K. At most 5 mA."}},
+    "switchMilliampsMax": {"value": 800, "source": "datasheet", "where": "page 2, Maximum Ratings, on-state RMS current at TC = 80 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, gövde en çok 80 °C iken. Uzun süre için 0,3 A'in altında kal.", "en": "The absolute upper edge for the RMS current with the case at 80 °C at most. For a long time stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 400, "source": "datasheet", "where": "page 2, Maximum Ratings, peak repetitive off-state voltage, MCR100-6", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 1, pin assignment (1 cathode, 2 gate, 3 anode); page 2, On Characteristics; page 3, voltage current characteristic of an SCR"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, G, A.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, G, A."}, "pins": ["K", "G", "A"]},
+    {"text": {"tr": "Artı → buzzer ya da LED ve direnci → A, K → GND.", "en": "Plus → buzzer, or an LED with its resistor → A, K → GND."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini ya da sensör → 1 kΩ → G. G ile K arasına da 1 kΩ koy; üretici de değerlerini böyle ölçmüş.", "en": "Board pin or sensor → 1 kΩ → G. Also put 1 kΩ between G and K; the maker measured its values like that."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Karanlıkta açılsın istersen: 5 V → 10 kΩ → G, LDR → G ile GND arası. Lazer LDR'ye vururken G 0,6 V'un altında kalır; ışın kesilince yükselir ve tristör açılır. Bu devrede 1 kΩ'u koyma.", "en": "To make it open in the dark: 5 V → 10 kΩ → G and the LDR between G and GND. While the laser hits the LDR G stays below 0.6 V; when the beam is broken it rises and the thyristor opens. Leave out the 1 kΩ in this circuit."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Çok duyarlı olduğu için uzun bir kapı kablosundaki parazit bile onu açabilir. Kabloyu kısa tut.", "en": "It is so sensitive that even noise on a long gate wire can open it. Keep the wire short."}, "pins": ["G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCR100 series sensitive gate silicon controlled rectifiers datasheet, ON Semiconductor (MCR100/D, Rev. 9, 2008)", "url": "https://datasheet.octopart.com/MCR100-6G-ON-Semiconductor-datasheet-9729370.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ON Semiconductor datasheet MCR100/D: page 1 (print, pin assignment 1 cathode, 2 gate, 3 anode, numbered from left to right on the flat side) and the case drawing 29-11 (TO-92). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet is from 2008. Only the largest on-state voltage is given. The calculation opens the gate at the typical 40 µA. The 0.3 A come from the heat a TO-92 gives off. The light circuit was worked out with an LDR of a few hundred ohms."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "bourns/4609x-101-331lf",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "4609X-101-331LF",
+  "title": {"tr": "Ortak uçlu direnç ağı 8 × 330 Ω (4609X-101-331LF)", "en": "Resistor network with a common leg 8 × 330 Ω (4609X-101-331LF)"},
+  "category": "passive",
+  "summary": {"tr": "Sekiz LED'in direncini tek parçada toplar: sekiz adet 330 Ω, birer uçları ortak. 74HC595 ile yürüyen ışık kurarken LED'lerin eksi uçları buraya, ortak uç GND'ye gelir.", "en": "It puts the resistors for eight LEDs into one part: eight times 330 Ω with a common leg. For a running light with a 74HC595 the minus ends of the LEDs go here and the common leg to GND."},
+  "aliases": ["direnç ağı", "direnç dizisi", "resistor network", "resistor array", "direnç", "SIP", "A331J", "9X-1-331", "330R", "330 ohm", "LED direnci", "LED resistor", "yürüyen ışık", "running light", "74HC595", "4609X"],
+  "size": [22.8, 9.2],
+  "pins": [
+    {"id": "COM", "at": [1.24, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Sekiz direncin ortak ucu. LED'lerin eksi ucu bu parçadaysa GND'ye, artı ucu bu parçadaysa 5 V'a bağlanır.", "en": "The shared end of all eight resistors. It goes to GND if the minus ends of the LEDs are at this part and to 5 V if the plus ends are."}, "source": "datasheet"}]},
+    {"id": "R1", "at": [3.78, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "1. direncin serbest ucu. 1. LED'in eksi ucuna bağlanır.", "en": "The free end of resistor 1. It connects to the minus end of LED 1."}, "source": "datasheet"}]},
+    {"id": "R2", "at": [6.32, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 2. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R3", "at": [8.86, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 3. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R4", "at": [11.4, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 4. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R5", "at": [13.94, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "5. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 5. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R6", "at": [16.48, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "6. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 6. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R7", "at": [19.02, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "7. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 7. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R8", "at": [21.56, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "8. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 8. Leave it open if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.24, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [3.78, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [6.32, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [8.86, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [11.4, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [13.94, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [16.48, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [19.02, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [21.56, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "block", "id": "body", "at": [11.4, 2.5], "w": 22.8, "h": 4.8, "tone": "#e09a22", "r": 1.1, "height": 2.4, "title": {"tr": "Direnç ağı", "en": "Resistor network"}, "info": {"tr": "331 kodu 33 ve bir sıfır, yani 330 Ω demektir; 331 Ω sanma.", "en": "The code 331 is 33 followed by one zero, so 330 Ω; do not read it as 331 Ω."}},
+    {"use": "silk-text", "at": [12.0, 2.45], "text": "9X-1-331", "size": 1.75, "weight": 700, "color": "#2b2320"},
+    {"use": "disc", "at": [1.55, 2.5], "d": 0.9, "tone": "#2b2320", "height": 2.45}
+  ],
+  "resistors": [["COM", "R1", 330], ["COM", "R2", 330], ["COM", "R3", 330], ["COM", "R4", 330], ["COM", "R5", 330], ["COM", "R6", 330], ["COM", "R7", 330], ["COM", "R8", 330]],
+  "limits": {
+    "tolerancePercent": {"value": 2, "source": "datasheet", "where": "page 2, Bussed Resistors (101 Circuit), resistance tolerance, 50 ohms to 5 megohms"},
+    "powerWattsMax": {"value": 1.13, "source": "datasheet", "where": "page 1, Package Power Ratings, 4609X at 70 °C", "when": {"tr": "Bütün parça için kesin üst sınırdır, ortam en çok 70 °C iken. Tek bir dirençte 0,2 W'ı geçme.", "en": "The absolute upper edge for the whole part in air of 70 °C at most. Do not pass 0.2 W in a single resistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Nokta 1. bacağı, yani ortak ucu (COM) gösterir. Yazıyı kendine çevir: COM soldadır.", "en": "The dot marks leg 1, the common one (COM). Turn the print towards you: COM is on the left."}, "pins": ["COM", "R1"]},
+    {"text": {"tr": "Çıkış pini → LED'in artı ucu, LED'in eksi ucu → R1, COM → GND. Öbür yedi LED için aynısını R2–R8 ile yap.", "en": "Output pin → plus end of the LED, minus end of the LED → R1, COM → GND. Do the same with R2 to R8 for the other seven LEDs."}, "pins": ["R1", "R2", "R8", "COM"]},
+    {"text": {"tr": "5 V'ta kırmızı bir LED'den yaklaşık 9 mA geçer. Sekizi birden yanınca COM'dan 73 mA dolayında akım geçer; 74HC595 için bu fazladır, sekizini uzun süre birden yakma.", "en": "At 5 V about 9 mA flow through a red LED. With all eight on about 73 mA pass COM; that is too much for a 74HC595, so do not keep all eight on for long."}, "pins": ["COM"]},
+    {"text": {"tr": "Ortak uçlu bir 7 parçalı göstergede iki ortak uç çakışır; orada ayrı dirençli 4116R-1-331LF'yi kullan.", "en": "With a 7 segment display that has a common leg itself this does not fit; use the 4116R-1-331LF with separate resistors there."}, "pins": ["COM"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "4600X series thick film conformal SIPs datasheet, Bourns (REV. 10/1/20)", "url": "https://www.bourns.com/docs/product-datasheets/4600x.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet 4600X: page 1 (at most 22.81 mm long, 5.08 mm tall and 2.49 mm thick, legs 2.54 mm apart, photo with the colour and the mark at leg 1, marking) and page 2 (101 circuit: leg 1 common). The legs are drawn longer than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives 100 V as the highest working voltage (page 1) and 0.2 W for each resistor (page 2); neither can be checked for a single resistor here. The currents were worked out for a red LED with 2 V. The names COM and R1 to R8 are not in the sheet, which only counts the legs."
+  }
+}

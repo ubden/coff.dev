@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "onsemi/moc3052m",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MOC3052M",
+  "title": {"tr": "Optotriyak (MOC3052M)", "en": "Opto-triac (MOC3052M)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Bobinli yükler için güçlendirilmiş optotriyak. Vana, röle ya da motor kapanırken oluşan ani gerilim yükselmesi sıradan bir optotriyakı kendiliğinden açabilir; bu parça buna daha çok dayanır.", "en": "An opto-triac made tougher for loads with a coil. The sudden rise in voltage when a valve, relay or motor switches off can open an ordinary opto-triac by itself; this part stands more of that."},
+  "aliases": ["optotriyak", "opto-triac", "triac driver", "triyak sürücü", "optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "MOC3052", "dv/dt", "solenoid valf", "solenoid valve", "random phase", "DIP-6"],
+  "size": [8.42, 7.62],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V'luk kart için 220 Ω, 3,3 V için 120 Ω. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 220 Ω for a 5 V board, 120 Ω for 3.3 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "NC1", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "MT1", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Büyük triyakın G bacağına gider. Küçük yükte doğrudan kaynağın öbür ucuna bağlanır.", "en": "It goes to leg G of the big triac. For a small load it connects straight to the other end of the supply."}, "source": "datasheet"}]},
+    {"id": "NC2", "at": [8.02, 3.81], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Hiçbir şey bağlama. İçeride triyakın tabanına bağlıdır, üretici buraya bir şey bağlanmasını istemez.", "en": "Connect nothing here. Inside it is joined with the base material of the triac, and the maker says not to connect it."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Triyakın öbür ucu. Akıma sınır koyan bir yükün ya da direncin ardına bağla; 100 mA'i geçme.", "en": "The other end of the triac. Connect it behind a load or a resistor that limits the current; do not pass 100 mA."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 3.81], "pins": 6},
+    {"use": "block", "id": "chip", "at": [4.21, 3.81], "w": 6.5, "h": 7.2, "tone": "#e6e4dc", "r": 0.25, "text": ["MOC3052"], "textColor": "#33373b", "textSize": 1.25, "height": 4, "title": {"tr": "Optotriyak", "en": "Opto-triac"}, "info": {"tr": "Rastgele anda açılan türdendir. LED'i için 10 mA yeter, üretici 15 mA ile çalışmanı önerir.", "en": "It is the kind that opens at any moment. 10 mA are enough for its LED, the maker advises to run it at 15 mA."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#8d9296", "height": 4.05}
+  ],
+  "leds": [["A", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 1.18, "source": "datasheet", "where": "page 3, Emitter characteristics, input forward voltage at IF = 10 mA, typ", "when": {"tr": "İçerideki LED için, 10 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 10 mA. At most it is 1.5 V."}},
+    "forwardMilliamps": {"value": 10, "source": "datasheet", "where": "page 3, Emitter characteristics, input forward voltage at IF = 10 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 3, Maximum Ratings, emitter, continuous forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici çalışma için 15 mA önerir.", "en": "The absolute upper edge for the LED inside, not a working value. The maker advises 15 mA for working."}},
+    "reverseVoltsMax": {"value": 3, "source": "datasheet", "where": "page 3, Maximum Ratings, emitter, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "gateMilliamps": {"value": 10, "source": "datasheet", "where": "page 3, Transfer characteristics, LED trigger current, MOC3052M, max", "when": {"tr": "Triyakın açılması için LED'den geçmesi gereken akım. Üretici en çok bu kadar yeteceğine söz verir.", "en": "The current the LED needs so that the triac opens. The maker promises that no more than this is needed."}},
+    "holdMilliamps": {"value": 0.54, "source": "datasheet", "where": "page 3, Transfer characteristics, holding current, either direction, typ: 540 µA", "when": {"tr": "Triyaktan bundan az akım geçerse, LED de sönükse kapanır. Tipik değerdir.", "en": "With less current than this through the triac, and the LED dark, it shuts. This is a typical value."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Maximum Ratings, detector, off-state output terminal voltage", "when": {"tr": "MT1 ile MT2 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT1 and MT2 while the triac is off. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 3, Detector characteristics, peak on-state voltage at ITM = 100 mA peak", "when": {"tr": "Üretici açık triyakın gerilimini bu tepe akımında ölçer. Küçük triyak bunun altında kullanılır; büyük yük için arkasına güçlü bir triyak gelir.", "en": "The maker measures the open triac at this peak current. Use the small triac below it; for a big load a strong triac follows."}},
+    "powerWattsMax": {"value": 0.33, "source": "datasheet", "where": "page 3, Maximum Ratings, total device power dissipation at 25 °C: 330 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır, 25 °C iken.", "en": "The absolute upper edge for the whole part at 25 °C."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 1, Description; page 3, Transfer characteristics"
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A, K ve boş bacak, sağda MT2, dokunulmayacak bacak ve MT1 durur.", "en": "Turn the dot to the top left. On the left are A, K and an unused leg from top to bottom, on the right MT2, the leg you leave alone, and MT1."}, "pins": ["A", "K", "MT2", "MT1"]},
+    {"text": {"tr": "Kart tarafı: pin → 220 Ω → A, K → GND. LED'den yaklaşık 17 mA geçer.", "en": "Board side: pin → 220 Ω → A, K → GND. About 17 mA flow through the LED."}, "pins": ["A", "K"]},
+    {"text": {"tr": "24 V AC solenoid valf için: AC ucu → valf → triyakın MT2'si, triyakın MT1'i → öbür AC ucu. Triyakın MT2'si → 180 Ω → bu parçanın MT2'si, MT1 → triyakın G'si.", "en": "For a 24 V AC solenoid valve: AC end → valve → MT2 of the triac, MT1 of the triac → other AC end. MT2 of the triac → 180 Ω → MT2 of this part, MT1 → G of the triac."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Valf yine de kendiliğinden açılıyorsa triyakın MT1'i ile MT2'si arasına 100 Ω ve 100 nF'yi seri bağla.", "en": "If the valve still opens by itself put 100 Ω and 100 nF in series between MT1 and MT2 of the triac."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "LED söndükten sonra valf en geç bir sonraki sıfır anında, yani 10 ms içinde bırakır.", "en": "After the LED goes dark the valve lets go at the next zero moment at the latest, that is within 10 ms."}, "pins": ["A"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MOC3051M, MOC3052M, MOC3053M 6-pin DIP random-phase triac driver optocoupler datasheet, onsemi (MOC3052M/D, Rev. 4, September 2022)", "url": "https://www.onsemi.com/pdf/datasheet/moc3052m-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet: page 1 (legs 1 anode, 2 cathode, 3 N/C, 4 main terminal, 5 do not connect, 6 main terminal; the case is drawn white there) and the case drawing PDIP6 8.51 × 6.35 mm, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives the drop of the open triac as 2.2 V typical at 100 mA; the calculation uses the forward voltage of the LED for both. It does not know the opening by a fast rise of the voltage. The resistors and the 100 nF are common practice; 10 ms is half a wave at 50 Hz."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "onsemi/mct6",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MCT6",
+  "title": {"tr": "Çift optokuplör (MCT6)", "en": "Dual optocoupler (MCT6)"},
+  "category": "semiconductor",
+  "summary": {"tr": "İki kanallı, ama bacakları LTV-827'den farklı dizilmiş optokuplör: iki K bacağı ortada yan yanadır. Aynı 8 bacaklı yuvaya bakıp birinin yerine öbürünü takma. 24 V'a kadar işlerde iki sinyali ayırır.", "en": "A two channel optocoupler with its legs in another order than the LTV-827: the two K legs are side by side in the middle. Do not swap one for the other just because the 8 leg socket is the same. It keeps two signals apart in work up to 24 V."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "çift kanal", "dual channel", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "A1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V için 330 Ω, 12 V için 1 kΩ, 24 V için 2,2 kΩ. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 330 Ω for 5 V, 1 kΩ for 12 V, 2.2 kΩ for 24 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K1", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "K2", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 2."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 2. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "E2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 2. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C2", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 2. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "C1", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "E1", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 5.08], "pins": 8},
+    {"use": "block", "id": "chip", "at": [4.21, 5.08], "w": 6.5, "h": 9.74, "tone": "#24272b", "r": 0.25, "text": ["MCT6"], "textColor": "#c3c8cd", "textSize": 1.35, "height": 4, "material": "chip", "title": {"tr": "2 kanallı optokuplör", "en": "Optocoupler with 2 channels"}, "info": {"tr": "Kanallar ayna gibi dizilidir: A1, K1, K2, A2. Karşıda E1, C1, C2, E2 vardır.", "en": "The channels are laid out like in a mirror: A1, K1, K2, A2. Across from them are E1, C1, C2, E2."}, "textRot": 90},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C1", "E1"], ["C2", "E2"]],
+  "leds": [["A1", "K1"], ["A2", "K2"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Emitter, input forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.5 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Emitter, input forward voltage at IF = 20 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, emitter, DC forward input current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 10 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 10 mA."}},
+    "reverseVoltsMax": {"value": 3, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, emitter, reverse input voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "transferPercent": {"value": 20, "source": "datasheet", "where": "page 3, Transfer characteristics, current transfer ratio, MCT6, at IF = 10 mA, VCE = 10 V, min", "when": {"tr": "LED'den 10 mA geçerken en az. 10 mA LED akımı C'de en az 2 mA demektir.", "en": "At least this much with 10 mA through the LED. 10 mA in the LED mean at least 2 mA at C."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 3, Detector, collector-emitter breakdown voltage, min", "when": {"tr": "C ile E arasında, LED sönükken. Üretici en az bu kadarına dayanacağına söz verir; üstüne çıkma.", "en": "Between C and E while the LED is dark. The maker promises that it stands at least this much; do not go above it."}},
+    "switchMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, detector, continuous collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.4, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, total device power dissipation at 25 °C: 400 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A1, K1, K2, A2; sağda E1, C1, C2, E2 durur. İki K ortadadır.", "en": "Turn the dot to the top left. On the left are A1, K1, K2, A2 from top to bottom, on the right E1, C1, C2, E2. The two K are in the middle."}, "pins": ["A1", "K1", "K2", "A2"]},
+    {"text": {"tr": "İki LED'in de eksisi ortak olan devrede işin kolaylaşır: yan yana duran K1 ile K2'yi tek telle GND'ye bağla.", "en": "It makes your work easier when both LEDs share minus: join K1 and K2, which are side by side, to GND with a single wire."}, "pins": ["K1", "K2"]},
+    {"text": {"tr": "LED tarafı: 5 V'luk pin → 330 Ω → A1. Çıkış tarafı: E1 → GND, C1 → 10 kΩ → 5 V.", "en": "LED side: 5 V pin → 330 Ω → A1. Output side: E1 → GND, C1 → 10 kΩ → 5 V."}, "pins": ["A1", "E1", "C1"]},
+    {"text": {"tr": "Kazancı düşüktür: C1'e 1 kΩ koyarsan 5 mA gerekir ve zayıf bir MCT6 çıkışı 0'a indiremeyebilir. 10 kΩ'da kal.", "en": "Its gain is low: 1 kΩ at C1 needs 5 mA, and a weak MCT6 may not bring the output down to 0. Stay with 10 kΩ."}, "pins": ["C1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCT6, MCT61, MCT62 8-pin dual-channel phototransistor optocouplers datasheet, onsemi (MCT62/D, Rev. 2, April 2024)", "url": "https://www.onsemi.com/download/data-sheet/pdf/mct62-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MCT62/D: page 1 (Figure 1, legs 1 anode, 2 cathode, 3 cathode, 4 anode, 5 emitter, 6 collector, 7 collector, 8 emitter; the case is drawn black) and the case drawing PDIP8 9.68 × 6.5 mm, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives only the smallest transfer ratio for the MCT6; real parts are often better. The breakdown voltage is 30 V at least and 85 V typical. The resistors were worked out."
+  }
+}

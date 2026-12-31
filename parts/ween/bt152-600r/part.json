@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "ween/bt152-600r",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BT152-600R",
+  "title": {"tr": "Tristör (BT152-600R)", "en": "Thyristor (BT152-600R)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BT151'in güçlü kardeşi: soğutucuyla ortalama 13 A geçirir. 12 V'luk bir aküye bağlı büyük lambaları tek dokunuşla açık bırakmak için uygundur. Kapanması için akımın kesilmesi gerekir.", "en": "The strong brother of the BT151: with a heat sink it passes 13 A on average. It suits big lamps on a 12 V battery that one touch shall leave on. To shut it the current must be stopped."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "BT152", "BT152-400R", "BT152-800R", "akü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da A'ya bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to A too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 220 Ω.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 220 Ω."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 5 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 5 V negative against K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BT152", "600R"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Metal sırta bir soğutucu vidalanır. Açıkken kendine yaklaşık 1 V ayırır; 5 A geçerken bu 5 W ısı demektir.", "en": "A heat sink is screwed to the metal back. While it is open it keeps about 1 V for itself; with 5 A that makes 5 W of heat."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.4, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 40 A, typ", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 40 A'de tipik.", "en": "The voltage left between A and K while it is open, typical at 40 A."}},
+    "forwardMilliamps": {"value": 40000, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 40 A"},
+    "gateVolts": {"value": 0.6, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En çok 1 V.", "en": "Typical. At most 1 V."}},
+    "gateMilliamps": {"value": 3, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En isteksiz parça 32 mA ister; bir kartın pini bunu veremez.", "en": "Typical. The most reluctant part asks for 32 mA; a board pin cannot give that."}},
+    "holdMilliamps": {"value": 15, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, typ", "when": {"tr": "Tipik. Yükün akımı bunun altına inince kapanır. Kimi parça 60 mA'de kapanır.", "en": "Typical. When the load draws less than this it shuts. Some parts shut at 60 mA already."}},
+    "switchMilliampsMax": {"value": 13000, "source": "datasheet", "where": "page 3, Limiting values, average on-state current, half sine wave, Tmb ≤ 103 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, metal sırt en çok 103 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the average current, with the metal back at 103 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 2, pinning (1 cathode, 2 anode, 3 gate); page 7, Characteristics, gate trigger current and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "Akünün artısı → sigorta → lamba → A, K → akünün eksisi. Sigorta kabloyu korur: akü kısa devrede çok büyük akım verir.", "en": "Plus of the battery → fuse → lamp → A, K → minus of the battery. The fuse protects the wires: a car battery gives a huge current into a short."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 220 Ω → G. Pin kısa bir an 1 olsun. Açılmayan bir parça çıkarsa kapıyı 12 V'tan bir düğme ve 330 Ω ile besle.", "en": "Board pin → 220 Ω → G. Let the pin be 1 for a moment. If you get a part that does not open feed the gate from the 12 V through a button and 330 Ω."}, "pins": ["G"]},
+    {"text": {"tr": "Açık kalması için yük en az 80 mA çekmeli. Küçük bir LED'le denersen düğmeyi bırakınca sönebilir.", "en": "The load must draw at least 80 mA to keep it open. If you try it with a small LED it may go dark when you let go of the button."}, "pins": ["A"]},
+    {"text": {"tr": "Kapatmak için sigortadan sonraki bir anahtarla akımı kes. G ile kapatılamaz.", "en": "To shut it stop the current with a switch after the fuse. It cannot be shut through G."}, "pins": ["A", "G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BT152-600R SCR product data sheet, WeEn Semiconductors (5 September 2018)", "url": "https://ween-semi.com/datasheet/BT152-600R.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BT152-600R: page 2 (pinning 1 cathode, 2 anode, 3 gate, mounting base = anode, front view) and the package outline of the TO-220AB. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 80 mA are the largest latching current (page 7; 25 mA typical); the calculation only knows the holding current. Without a heat sink the sheet gives 60 K/W (page 6), the 1 A come from that. Fuse and battery are general practice."
+  }
+}

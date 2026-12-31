@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "bourns/4609x-101-103lf",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "4609X-101-103LF",
+  "title": {"tr": "Ortak uçlu direnç ağı 8 × 10 kΩ (4609X-101-103LF)", "en": "Resistor network with a common leg 8 × 10 kΩ (4609X-101-103LF)"},
+  "category": "passive",
+  "summary": {"tr": "Sekiz adet 10 kΩ direnç tek sırada, birer uçları içeride birleşik. Sekiz butonun ya da sekizli DIP anahtarın her birine ayrı direnç takmak yerine bunu takarsın; breadboard'da büyük yer kazandırır.", "en": "Eight 10 kΩ resistors in one row, joined at one end inside. Instead of a separate resistor for each of eight buttons or each lever of a DIP switch you plug in this one; it saves a lot of space on a breadboard."},
+  "aliases": ["direnç ağı", "direnç dizisi", "resistor network", "resistor array", "direnç", "SIP", "A09-103", "A103J", "9X-1-103", "10k", "pull-up", "DIP anahtar", "DIP switch", "4609X"],
+  "size": [22.8, 9.2],
+  "pins": [
+    {"id": "COM", "at": [1.24, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Sekiz direncin ortak ucu. Pull-up için kartın gerilimine, pull-down için GND'ye bağla.", "en": "The shared end of all eight resistors. Connect it to the voltage of the board for pull-ups or to GND for pull-downs."}, "source": "datasheet"}]},
+    {"id": "R1", "at": [3.78, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "1. direncin serbest ucu. Butonun pinle birleştiği yere bağlanır.", "en": "The free end of resistor 1. It connects where the button meets the pin."}, "source": "datasheet"}]},
+    {"id": "R2", "at": [6.32, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 2. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R3", "at": [8.86, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 3. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R4", "at": [11.4, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 4. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R5", "at": [13.94, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "5. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 5. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R6", "at": [16.48, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "6. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 6. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R7", "at": [19.02, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "7. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 7. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "R8", "at": [21.56, 8.9], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "8. direncin serbest ucu. Kullanmıyorsan boş bırak.", "en": "The free end of resistor 8. Leave it open if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.24, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [3.78, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [6.32, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [8.86, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [11.4, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [13.94, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [16.48, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [19.02, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "leg", "at": [21.56, 4.5], "to": [0, 4.7], "width": 0.55},
+    {"use": "block", "id": "body", "at": [11.4, 2.5], "w": 22.8, "h": 4.8, "tone": "#e09a22", "r": 1.1, "height": 2.4, "title": {"tr": "Direnç ağı", "en": "Resistor network"}, "info": {"tr": "9X dokuz bacak, 1 ortak uçlu bağlantı, 103 ise 10 ve üç sıfır, yani 10.000 Ω demektir.", "en": "9X means nine legs, 1 a common leg, and 103 is 10 followed by three zeros, so 10,000 Ω."}},
+    {"use": "silk-text", "at": [12.0, 2.45], "text": "9X-1-103", "size": 1.75, "weight": 700, "color": "#2b2320"},
+    {"use": "disc", "at": [1.55, 2.5], "d": 0.9, "tone": "#2b2320", "height": 2.45}
+  ],
+  "resistors": [["COM", "R1", 10000], ["COM", "R2", 10000], ["COM", "R3", 10000], ["COM", "R4", 10000], ["COM", "R5", 10000], ["COM", "R6", 10000], ["COM", "R7", 10000], ["COM", "R8", 10000]],
+  "limits": {
+    "tolerancePercent": {"value": 2, "source": "datasheet", "where": "page 2, Bussed Resistors (101 Circuit), resistance tolerance, 50 ohms to 5 megohms"},
+    "powerWattsMax": {"value": 1.13, "source": "datasheet", "where": "page 1, Package Power Ratings, 4609X at 70 °C", "when": {"tr": "Bütün parça için kesin üst sınırdır, ortam en çok 70 °C iken. Tek bir dirençte 0,2 W'ı geçme.", "en": "The absolute upper edge for the whole part in air of 70 °C at most. Do not pass 0.2 W in a single resistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Nokta 1. bacağı, yani ortak ucu (COM) gösterir. Yazıyı kendine çevir: COM soldadır.", "en": "The dot marks leg 1, the common one (COM). Turn the print towards you: COM is on the left."}, "pins": ["COM", "R1"]},
+    {"text": {"tr": "Pull-up olarak: COM → kartın 5 V'u ya da 3,3 V'u, R1–R8 → kartın sekiz pini. Her pin ile GND arasına bir buton koy.", "en": "As pull-ups: COM → 5 V or 3.3 V of the board, R1 to R8 → eight pins of the board. Put a button between each pin and GND."}, "pins": ["COM", "R1", "R2", "R8"]},
+    {"text": {"tr": "Pin boştayken 1, butona basınca 0 okur. Basılı butondan yalnız 0,5 mA geçer.", "en": "A pin reads 1 when nothing is pressed and 0 while its button is pressed. Only 0.5 mA flow through a pressed button."}, "pins": ["R1"]},
+    {"text": {"tr": "Ters takarsan COM ile R8 yer değiştirir. O zaman pinler birbirini dirençler üzerinden etkiler ve garip değerler okursun.", "en": "If you plug it in backwards COM and R8 change places. The pins then act on each other through the resistors and you read strange values."}, "pins": ["COM", "R8"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "4600X series thick film conformal SIPs datasheet, Bourns (REV. 10/1/20)", "url": "https://www.bourns.com/docs/product-datasheets/4600x.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet 4600X: page 1 (at most 22.81 mm long, 5.08 mm tall and 2.49 mm thick, legs 2.54 mm apart, photo with the colour and the mark at leg 1, marking) and page 2 (101 circuit: leg 1 common). The legs are drawn longer than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives 100 V as the highest working voltage (page 1) and 0.2 W for each resistor (page 2); neither can be checked for a single resistor here. The current was worked out for 5 V. The names COM and R1 to R8 are not in the sheet, which only counts the legs."
+  }
+}

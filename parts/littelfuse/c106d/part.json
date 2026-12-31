@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "littelfuse/c106d",
+  "kind": "part",
+  "brand": "Littelfuse",
+  "name": "C106D",
+  "title": {"tr": "Tristör (C106D)", "en": "Thyristor (C106D)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Düz gövdeli, duyarlı tristör: 0,2 mA yeter, ama 4 A'e kadar akım geçirir. Oyuncak tren rayını ya da 12 V'luk bir motoru zayıf bir sensörle açık bırakmak için sevilir.", "en": "A flat, sensitive thyristor: 0.2 mA is enough, yet it passes up to 4 A. People like it for leaving a toy train track or a 12 V motor on from a weak sensor."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "C106", "C106B", "C106M", "C106D1", "C106DG", "C106D1G", "TO-126", "TO-225"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "K", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "A", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da A'ya bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to A too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 1 kΩ.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 1 kΩ."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 6 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 6 V negative against K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Arkasındaki metal yüzeyden ısısını atar. Ortadaki delikten bir soğutucuya vidalanır.", "en": "It gets rid of its heat through the metal surface at the back. It is screwed to a heat sink through the hole in the middle."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "C106D", "size": 1.45, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 2.2, "source": "datasheet", "where": "page 2, On Characteristics, peak forward on-state voltage at ITM = 4 A, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 4 A'de en çok. Öteki tristörlerden fazladır, bu yüzden daha çok ısınır.", "en": "The voltage left between A and K while it is open, at most, at 4 A. It is more than in other thyristors, so this one gets hotter."}},
+    "forwardMilliamps": {"value": 4000, "source": "datasheet", "where": "page 2, On Characteristics, peak forward on-state voltage, Note 3"},
+    "gateVolts": {"value": 0.6, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger voltage at 25 °C, typ", "when": {"tr": "Tipik. 0,4 V ile 0,8 V arasında değişir.", "en": "Typical. It lies between 0.4 V and 0.8 V."}},
+    "gateMilliamps": {"value": 0.015, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger current at 25 °C: 15 µA, typ", "when": {"tr": "Tipik. En çok 0,2 mA.", "en": "Typical. At most 0.2 mA."}},
+    "holdMilliamps": {"value": 0.19, "source": "datasheet", "where": "page 2, On Characteristics, holding current at 25 °C with 1 kΩ between gate and cathode, typ", "when": {"tr": "G ile K arasında 1 kΩ varken tipik. En çok 3 mA.", "en": "Typical with 1 kΩ between G and K. At most 3 mA."}},
+    "switchMilliampsMax": {"value": 2550, "source": "datasheet", "where": "page 2, Maximum Ratings, average on-state current, TC = 80 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, gövde en çok 80 °C iken. Soğutucusuz 0,5 A'in altında kal.", "en": "The absolute upper edge for the average current, with the case at 80 °C at most. Without a heat sink stay below 0.5 A."}},
+    "switchVoltsMax": {"value": 400, "source": "datasheet", "where": "page 2, Maximum Ratings, peak repetitive off-state voltage, C106D", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 2, On Characteristics; page 3, voltage current characteristic of an SCR; page 5, pin assignment (1 cathode, 2 anode, 3 gate)"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "12 V artı → motor → A, K → eksi. Motorun iki ucuna bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "12 V plus → motor → A, K → minus. Put a 1N4007 across the motor, with the line towards plus."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → G. G ile K arasına da 1 kΩ koy.", "en": "Board pin → 1 kΩ → G. Also put 1 kΩ between G and K."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Kendine 1 V'tan fazla ayırır: 6 V'luk bir motora 5 V'tan az kalır. Bunun yerini tutan bir MOSFET daha az ısınır ama akım kesilmeden de kapanır, yani hatırlamaz.", "en": "It keeps more than 1 V for itself: a 6 V motor gets less than 5 V. A MOSFET in its place stays cooler, but it shuts with its signal, so it does not remember."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Bacakların ortasındaki A arkadaki metalle birdir. BD139 gibi aynı gövdeli transistörlerle karıştırma.", "en": "A in the middle is the same as the metal at the back. Do not mix it up with transistors in the same case, such as the BD139."}, "pins": ["A"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "C106 series sensitive gate silicon controlled rectifiers datasheet, Littelfuse", "url": "https://www.littelfuse.com/assetdocs/littelfuse_thyristor_c106_d_datasheet.pdf?assetguid=04b0ee36-633f-4fd9-b07e-05060d2e62fb", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Littelfuse datasheet C106: page 5 (case TO-225AA with its measures, pin 1 cathode, 2 anode, 3 gate, pin 4 = back = anode). The legs are 2.29 mm apart, here 2.54 mm for a breadboard. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The table prints the on-state current as \"4 µA\"; page 1 and the curves show that 4 A are meant. Only the largest on-state voltage is given. The 0.5 A without a heat sink are an own careful estimate; the sheet prints no sentence about it."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "lite-on/ltv-814",
+  "kind": "part",
+  "brand": "Lite-On",
+  "name": "LTV-814",
+  "title": {"tr": "AC girişli optokuplör (LTV-814)", "en": "Optocoupler with AC input (LTV-814)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Akım hangi yönden gelirse gelsin yanan bir optokuplör. İçinde birbirine ters iki LED vardır. 12 V AC'lik bir zil trafosunun çalışıp çalışmadığını karta bildirmek için köprü diyoda gerek bırakmaz.", "en": "An optocoupler that lights whichever way the current flows. Inside are two LEDs back to back. To tell a board whether a 12 V AC bell transformer is on you need no bridge rectifier."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "AC girişli", "AC input", "iki yönlü", "bidirectional", "LTV814", "PC814", "EL814", "PS2505", "814", "kapı zili", "doorbell", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "AC1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçeride birbirine ters bağlı iki LED vardır; hangi ucun artı olduğu fark etmez. Yine de direnç koy: 12 V için 1 kΩ, 5 V için 330 Ω. Direnç olmazsa LED'ler bozulur.", "en": "Inside are two LEDs back to back, so it does not matter which end is plus. Put a resistor in front all the same: 1 kΩ for 12 V, 330 Ω for 5 V. Without one the LEDs burn out."}, "source": "datasheet"}]},
+    {"id": "AC2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "LED'lerin öbür ucu. AC1 ile yer değiştirebilir.", "en": "The other end of the LEDs. It may be swapped with AC1."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.66, "tone": "#24272b", "r": 0.25, "text": ["LTV814"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 4, "material": "chip", "title": {"tr": "İki yönlü optokuplör", "en": "Optocoupler for both directions"}, "info": {"tr": "PC817 ile aynı boydadır, farkı ikinci LED'dir. Üstündeki sayının sonu 4 ise iki yönlüdür.", "en": "It is as big as a PC817, the difference is the second LED. If the number on top ends in 4 it works both ways."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["AC1", "AC2"], ["AC2", "AC1"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "section 4.2, page 8 of the file, input, forward voltage at IF = ±20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "section 4.2, page 8 of the file, input, forward voltage at IF = ±20 mA, typ"},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "section 4.1, page 7 of the file, Absolute Maximum Ratings, input, forward current: ±50 mA", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 1 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 1 mA."}},
+    "transferPercent": {"value": 20, "source": "datasheet", "where": "section 4.2, page 8 of the file, Current Transfer Ratio at IF = ±1 mA, VCE = 5 V, min", "when": {"tr": "LED'den 1 mA geçerken en az. Kimi parçada 300'e kadar çıkar.", "en": "At least this much with 1 mA through the LED. Some parts reach 300."}},
+    "switchVoltsMax": {"value": 35, "source": "datasheet", "where": "section 4.1, page 7 of the file, Absolute Maximum Ratings, output, collector-emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "section 4.1, page 7 of the file, Absolute Maximum Ratings, output, collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "section 4.1, page 7 of the file, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda AC1 ve AC2, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. On the left are AC1 and AC2, on the right C and E from top to bottom."}, "pins": ["AC1", "AC2", "C", "E"]},
+    {"text": {"tr": "Zil trafosunun iki ucu: biri → 1 kΩ → AC1, öbürü → AC2. Zil çalarken LED'ler sırayla yanar.", "en": "The two ends of the bell transformer: one → 1 kΩ → AC1, the other → AC2. While the bell rings the LEDs shine in turn."}, "pins": ["AC1", "AC2"]},
+    {"text": {"tr": "Kart tarafı: E → GND, C → dijital pin ve 10 kΩ → kartın sinyal gerilimi. Zil çalarken pin 0 okur.", "en": "Board side: E → GND, C → digital pin and 10 kΩ → signal voltage of the board. While the bell rings the pin reads 0."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Dalga her sıfırdan geçişte LED'ler çok kısa söner ve pin 1'e sıçrar. C ile E arasına 10 µF koyarsan bu sıçramalar kaybolur.", "en": "At each zero of the wave the LEDs go dark for a very short time and the pin jumps to 1. With 10 µF between C and E these jumps disappear."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LTV-814 series photocoupler datasheet, Lite-On (DS70-2015-0025, Rev. E, 21 July 2026)", "url": "https://optoelectronics.liteon.com/upload/download/DS70-2015-0025/LTV-814%20series%20Aug25%20revE.PDF", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Lite-On datasheet LTV-814: section 2.1, page 3 of the file, outline drawing (legs 1 anode/cathode, 2 cathode/anode, 3 emitter, 4 collector, body 6.5 × 4.58 mm, legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "PC814 and EL814 are parts of other makers with the same legs. The LEDs protect each other, so there is no reverse voltage. The resistors and the 10 µF were worked out. The colour of the case is judged."
+  }
+}

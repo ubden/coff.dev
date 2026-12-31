@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "vishay/ild74",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "ILD74",
+  "title": {"tr": "Çift optokuplör (ILD74)", "en": "Dual optocoupler (ILD74)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Mantık çiplerini birbirinden ayırmak için yapılmış eski bir çift optokuplör. Transistörü yalnız 20 V'a dayanır; 24 V'luk bir devrenin çıkış tarafına koyarsan bozulabilir. 5 V'luk iki devre arasında rahat çalışır.", "en": "An old dual optocoupler made to keep logic chips apart. Its transistor stands only 20 V; on the output side of a 24 V circuit it may break. Between two 5 V circuits it is at home."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "ILD-74", "çift kanal", "dual channel", "TTL", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "A1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V için 220 Ω. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 220 Ω for 5 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K1", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "K2", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 2."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 2. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "E2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 2. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C2", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 2. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "C1", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "E1", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 5.08], "pins": 8},
+    {"use": "block", "id": "chip", "at": [4.21, 5.08], "w": 6.5, "h": 9.74, "tone": "#24272b", "r": 0.25, "text": ["ILD74"], "textColor": "#c3c8cd", "textSize": 1.35, "height": 4, "material": "chip", "title": {"tr": "2 kanallı optokuplör", "en": "Optocoupler with 2 channels"}, "info": {"tr": "Bacak dizilişi MCT6 ile aynı, LTV-827'den farklıdır.", "en": "The order of the legs is the same as on the MCT6 and differs from the LTV-827."}, "textRot": 90},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C1", "E1"], ["C2", "E2"]],
+  "leds": [["A1", "K1"], ["A2", "K2"]],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.5 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, forward continuous current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 16 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 16 mA."}},
+    "reverseVoltsMax": {"value": 3, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, peak reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "transferPercent": {"value": 35, "source": "datasheet", "where": "page 3, Coupler, DC current transfer ratio at IF = 16 mA, VCE = 5 V, typ", "when": {"tr": "LED'den 16 mA geçerken tipik. En az 12,5.", "en": "Typical with 16 mA through the LED. At least 12.5."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector-emitter breakdown voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.4, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, coupler, total package dissipation, ILD74: 400 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda A1, K1, K2, A2; sağda yukarıdan aşağı E1, C1, C2, E2 durur.", "en": "Turn the dot to the top left. On the left are A1, K1, K2, A2, on the right E1, C1, C2, E2 from top to bottom."}, "pins": ["A1", "K1", "K2", "A2"]},
+    {"text": {"tr": "LED tarafı: 5 V'luk pin → 220 Ω → A1, K1 → GND. Yaklaşık 17 mA geçer; bu parça PC817'den daha çok ışık ister.", "en": "LED side: 5 V pin → 220 Ω → A1, K1 → GND. About 17 mA flow; this part needs more light than a PC817."}, "pins": ["A1", "K1"]},
+    {"text": {"tr": "Çıkış tarafı: E1 → öbür devrenin GND'si, C1 → 10 kΩ → öbür devrenin 5 V'u. Sinyal tersine döner.", "en": "Output side: E1 → GND of the other circuit, C1 → 10 kΩ → 5 V of the other circuit. The signal is flipped."}, "pins": ["E1", "C1"]},
+    {"text": {"tr": "Çıkış tarafının gerilimi 15 V'u geçmesin. Daha yüksek gerilim için LTV-827 ya da TLP521-2 seç.", "en": "Keep the voltage on the output side below 15 V. For more choose the LTV-827 or the TLP521-2."}, "pins": ["C1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IL74, ILD74, ILQ74 optocoupler, phototransistor output datasheet, Vishay (document 83640, Rev. 1.2, 4 December 2003)", "url": "https://farnell.com/datasheets/310424.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet 83640: page 1 (dual channel: legs 1 anode, 2 cathode, 3 cathode, 4 anode, 5 emitter, 6 collector, 7 collector, 8 emitter) and the package drawing DIP-8 (legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "An old sheet hosted by a distributor. It gives no largest collector current, so there is none here. The breakdown voltage is 20 V at least and 50 V typical. The 15 V are a careful own edge. The colour of the case is judged."
+  }
+}

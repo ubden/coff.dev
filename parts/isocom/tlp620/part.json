@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "isocom/tlp620",
+  "kind": "part",
+  "brand": "Isocom",
+  "name": "TLP620",
+  "title": {"tr": "AC girişli optokuplör (TLP620)", "en": "Optocoupler with AC input (TLP620)"},
+  "category": "semiconductor",
+  "summary": {"tr": "LTV-814'ün daha yüksek kazançlı ve 55 V'luk benzeri. Model trende güzel bir işi vardır: rayda gerilim olup olmadığını, tren ileri de gitse geri de gitse karta bildirir.", "en": "Like the LTV-814 but with more gain and for 55 V. It has a nice job on a model railway: it tells the board whether there is voltage on the rails, no matter if the train runs forwards or backwards."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "AC girişli", "AC input", "iki yönlü", "bidirectional", "TLP620-1", "TLP620GB", "PC814", "model tren", "model railway", "kutup değişimi", "polarity", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "AC1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçeride birbirine ters bağlı iki LED vardır; hangi ucun artı olduğu fark etmez. Yine de direnç koy: 12 V için 1 kΩ, 5 V için 330 Ω. Direnç olmazsa LED'ler bozulur.", "en": "Inside are two LEDs back to back, so it does not matter which end is plus. Put a resistor in front all the same: 1 kΩ for 12 V, 330 Ω for 5 V. Without one the LEDs burn out."}, "source": "datasheet"}]},
+    {"id": "AC2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "LED'lerin öbür ucu. AC1 ile yer değiştirebilir.", "en": "The other end of the LEDs. It may be swapped with AC1."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.66, "tone": "#24272b", "r": 0.25, "text": ["TLP620"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 4, "material": "chip", "title": {"tr": "İki yönlü optokuplör", "en": "Optocoupler for both directions"}, "info": {"tr": "İki LED birbirine terstir, bu yüzden kutup ters dönünce de çalışır.", "en": "The two LEDs are back to back, so it still works when plus and minus change places."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["AC1", "AC2"], ["AC2", "AC1"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = ±20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = ±20 mA, typ"},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 5 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 5 mA."}},
+    "transferPercent": {"value": 50, "source": "datasheet", "where": "page 3, Coupled, current transfer ratio at IF = ±5 mA, VCE = 5 V, min", "when": {"tr": "LED'den 5 mA geçerken en az. Kimi parçada 600'e kadar çıkar.", "en": "At least this much with 5 mA through the LED. Some parts reach 600."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector to emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda AC1 ve AC2, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. On the left are AC1 and AC2, on the right C and E from top to bottom."}, "pins": ["AC1", "AC2", "C", "E"]},
+    {"text": {"tr": "Raylar: bir ray → 1 kΩ → AC1, öbür ray → AC2. 12 V'ta LED'den yaklaşık 11 mA geçer, yön fark etmez.", "en": "Rails: one rail → 1 kΩ → AC1, the other rail → AC2. At 12 V about 11 mA flow through the LED in either direction."}, "pins": ["AC1", "AC2"]},
+    {"text": {"tr": "Kart tarafı: E → GND, C → dijital pin ve 10 kΩ → kartın sinyal gerilimi. Pin 0 ise rayda gerilim vardır.", "en": "Board side: E → GND, C → digital pin and 10 kΩ → signal voltage of the board. If the pin is 0 there is voltage on the rails."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Trenin yönünü öğrenmek istersen bu parça yetmez; birbirine ters bağlanmış iki sıradan optokuplör kullan.", "en": "To learn the direction of the train this part is not enough; use two ordinary optocouplers wired in opposite directions."}, "pins": ["AC1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLP620, TLP620-2, TLP620-4 datasheet, Isocom Components (DE93316, 26 November 2020)", "url": "https://isocom.com/wp-content/uploads/2026/04/DE93316-TLP620_1_4-26_11_20_JT_16_02_24.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Isocom datasheet DE93316: page 1 (TLP620: legs 1 and 2 anode/cathode, 3 emitter, 4 collector) and the package drawing DIP4 (legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet does not name a power for one transistor alone; the total of 200 mW is used. A track that is fed with PWM gives short pulses, the calculation shows them too. The resistors were worked out. The colour of the case is judged."
+  }
+}

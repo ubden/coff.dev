@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "ween/bt134-600e",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BT134-600E",
+  "title": {"tr": "Triyak (BT134-600E)", "en": "Triac (BT134-600E)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük, düz gövdeli triyak: alternatif akım için elektronik anahtar. Model trenlerin 12–16 V'luk alternatif gerilimiyle çalışan lambaları ve makasları için boyu tam yeter.", "en": "A small, flat triac: an electronic switch for alternating current. It is just the right size for the lamps and points of model railways that run on 12 to 16 V AC."},
+  "aliases": ["triyak", "triac", "AC anahtar", "AC switch", "BT134", "BT134-600", "BT134-600D", "BT134-800E", "model tren", "model railway", "SOT82", "TO-126"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "MT1", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın öbür ucu buraya gelir. G'nin gerilimi bu bacağa göre sayılır. Veri sayfasında adı T1.", "en": "The other end of the supply goes here. The voltage at G is counted from this leg. The datasheet calls it T1."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yük bu bacağa bağlanır. Triyak açıkken akım iki yönde de geçer, bu yüzden alternatif gerilimle çalışır. Veri sayfasında adı T2.", "en": "The load connects here. While the triac is open current flows in both directions, that is why it works with alternating voltage. The datasheet calls it T2."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da MT2'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to MT2 too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya akım girdikçe triyak açıktır. Önüne her zaman direnç koy: 220 Ω.", "en": "The gate. The triac is open while current flows here. Always put a resistor in front of it: 220 Ω."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Triyak gövdesi (yazılı yüz)", "en": "Triac body (printed side)"}, "info": {"tr": "Arkasındaki metal yüzey MT2'dir. Deliği yoktur; bir soğutucuya yandaki çentiklerden bir klipsle tutturulur.", "en": "The metal surface at the back is MT2. It has no hole; a clip holds it to a heat sink by the notches at its sides."}},
+    {"use": "silk-path", "at": [0.8, 4.0], "w": 1.4, "h": 2.8, "d": "M-0.7 -1.4A1.4 1.4 0 0 1 -0.7 1.4z", "fill": true, "color": "#0a0c0e"},
+    {"use": "silk-path", "at": [7.0, 4.0], "w": 1.4, "h": 2.8, "d": "M0.7 -1.4A1.4 1.4 0 0 0 0.7 1.4z", "fill": true, "color": "#0a0c0e"},
+    {"use": "silk-text", "at": [3.9, 7.6], "text": "BT134", "size": 1.45, "weight": 600, "color": "#e3e6e8"},
+    {"use": "silk-text", "at": [3.9, 9.299999999999999], "text": "600E", "size": 1.45, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.4, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 5 A, typ", "when": {"tr": "Açıkken MT2 ile MT1 arasında kalan gerilim, 5 A'de tipik. En çok 1,7 V.", "en": "The voltage left between MT2 and MT1 while it is open, typical at 5 A. At most 1.7 V."}},
+    "forwardMilliamps": {"value": 5000, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 5 A, typ"},
+    "gateVolts": {"value": 0.7, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En çok 1 V.", "en": "Typical. At most 1 V."}},
+    "gateMilliamps": {"value": 11, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current, T2− G+, typ", "when": {"tr": "Tipik, en zor yön için: MT2 eksi, G artıyken. Öteki yönlerde 2,5 ile 5 mA yeter. En isteksiz parça 25 mA ister.", "en": "Typical, for the hardest direction: MT2 minus with G plus. 2.5 to 5 mA are enough in the others. The most reluctant part asks for 25 mA."}},
+    "holdMilliamps": {"value": 2.2, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, typ", "when": {"tr": "Tipik. Yükün akımı bunun altına inince triyak kapanır. Kimi parça 15 mA'de kapanır.", "en": "Typical. When the load draws less than this the triac shuts. Some parts shut at 15 mA already."}},
+    "switchMilliampsMax": {"value": 4000, "source": "datasheet", "where": "page 3, Limiting values, RMS on-state current, Tmb ≤ 107 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, metal sırt en çok 107 °C iken. Soğutucusuz 0,5 A'in altında kal.", "en": "The absolute upper edge for the RMS current, with the metal back at 107 °C at most. Without a heat sink stay below 0.5 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "MT2 ile MT1 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT2 and MT1 while the triac is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 2, pinning; page 7, Characteristics, gate trigger current in all four directions and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: MT1, MT2, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: MT1, MT2, G."}, "pins": ["MT1", "MT2", "G"]},
+    {"text": {"tr": "Yükü, alternatif (AC) çıkışlı düşük gerilimli bir adaptörün bir ucu ile MT2 arasına koy. Adaptörün öbür ucunu MT1'e bağla.", "en": "Put the load between one end of a low voltage adapter with an AC output and MT2. Connect the other end of the adapter to MT1."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Kartın GND'sini MT1'e bağla. Kartın pini → 220 Ω → G. 5 V'luk kartta yaklaşık 18 mA akar.", "en": "Connect GND of the board to MT1. Board pin → 220 Ω → G. About 18 mA flow from a 5 V board."}, "pins": ["G", "MT1"]},
+    {"text": {"tr": "Alternatif akım saniyede 100 kez sıfırdan geçer ve triyak her seferinde kapanır. Bu yüzden lamba yanacaksa pini 1'de tut.", "en": "Alternating current passes zero 100 times a second and the triac shuts each time. So keep the pin at 1 for as long as the lamp shall shine."}, "pins": ["G"]},
+    {"text": {"tr": "Alırken sondaki E'ye bak: E'siz BT134-600'ün kapısı 70 mA'e kadar isteyebilir, bir pin bunu veremez.", "en": "Look for the E at the end when you buy one: the gate of a BT134-600 without the E may ask for up to 70 mA, which no pin can give."}, "pins": ["G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BT134-600E four quadrant triac product data sheet, WeEn Semiconductors (Rev. 01, 27 April 2018)", "url": "https://ween-semi.com/datasheet/BT134-600E.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BT134-600E: page 2 (pinning 1 main terminal 1, 2 main terminal 2, 3 gate, front view with the notches) and the package outline SOT82: 7.2 to 7.8 mm wide, 10.5 to 11.1 mm tall. The legs are 2.29 mm apart, here 2.54 mm for a breadboard. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation knows one gate current for all four directions; the hardest one is used, so that both half waves open. The 70 mA of the plain BT134-600 come from its own sheet at the same maker. The 0.5 A without a heat sink follow from 100 K/W (page 6). Which AC voltage a model railway has differs."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "vishay/ilq74",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "ILQ74",
+  "title": {"tr": "Dörtlü optokuplör (ILQ74)", "en": "Quad optocoupler (ILQ74)"},
+  "category": "semiconductor",
+  "summary": {"tr": "ILD74'ün dört kanallısı. Eski bilgisayar ve ölçü aletlerinin paralel veri yolunda, 5 V'luk dört hattı birden ayırırken görülür. Tuzağı bacak sırasıdır: LTV-847'nin yerine takılmaz.", "en": "The ILD74 with four channels. You meet it on the parallel buses of old computers and instruments, where it keeps four 5 V lines apart at once. Its trap is the order of the legs: it does not replace an LTV-847."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "ILQ-74", "dört kanal", "quad channel", "paralel veri", "parallel bus", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "A1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V için 220 Ω. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 220 Ω for 5 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K1", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "K2", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 2."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 2. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "A3", "at": [0.4, 11.43], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 3. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "K3", "at": [0.4, 13.97], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 3."}, "source": "datasheet"}]},
+    {"id": "K4", "at": [0.4, 16.51], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 4."}, "source": "datasheet"}]},
+    {"id": "A4", "at": [0.4, 19.05], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 4. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "E4", "at": [8.02, 19.05], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 4. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C4", "at": [8.02, 16.51], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "4. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 4. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "C3", "at": [8.02, 13.97], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 3. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "E3", "at": [8.02, 11.43], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 3. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "E2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 2. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C2", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 2. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "C1", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "E1", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 10.16], "pins": 16},
+    {"use": "block", "id": "chip", "at": [4.21, 10.16], "w": 6.5, "h": 19.9, "tone": "#24272b", "r": 0.25, "text": ["ILQ74"], "textColor": "#c3c8cd", "textSize": 1.35, "height": 4, "material": "chip", "title": {"tr": "4 kanallı optokuplör", "en": "Optocoupler with 4 channels"}, "info": {"tr": "Kanallar ikişer ikişer ayna gibi dizilidir: A1, K1, K2, A2, sonra A3, K3, K4, A4.", "en": "The channels are mirrored in pairs: A1, K1, K2, A2, then A3, K3, K4, A4."}, "textRot": 90},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C1", "E1"], ["C2", "E2"], ["C3", "E3"], ["C4", "E4"]],
+  "leds": [["A1", "K1"], ["A2", "K2"], ["A3", "K3"], ["A4", "K4"]],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.5 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, forward continuous current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 16 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 16 mA."}},
+    "reverseVoltsMax": {"value": 3, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, peak reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "transferPercent": {"value": 35, "source": "datasheet", "where": "page 3, Coupler, DC current transfer ratio at IF = 16 mA, VCE = 5 V, typ", "when": {"tr": "LED'den 16 mA geçerken tipik. En az 12,5.", "en": "Typical with 16 mA through the LED. At least 12.5."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector-emitter breakdown voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, coupler, total package dissipation, ILQ74: 500 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda A1, K1, K2, A2, A3, K3, K4, A4; sağda yukarıdan aşağı E1, C1, C2, E2, E3, C3, C4, E4 durur.", "en": "Turn the dot to the top left. On the left are A1, K1, K2, A2, A3, K3, K4, A4, on the right E1, C1, C2, E2, E3, C3, C4, E4 from top to bottom."}, "pins": ["A1", "K1", "C1", "E1"]},
+    {"text": {"tr": "Her LED için ayrı 220 Ω: 5 V'luk pin → 220 Ω → A1, K1 → GND. Dördü birden yaklaşık 67 mA çeker, kartın toplam pin akımını hesaba kat.", "en": "A separate 220 Ω for each LED: 5 V pin → 220 Ω → A1, K1 → GND. All four together draw about 67 mA, keep an eye on the total pin current of the board."}, "pins": ["A1", "K1"]},
+    {"text": {"tr": "Çıkışta her C'ye 10 kΩ, öbür ucu 5 V'a. E'ler öbür devrenin GND'sinde birleşir.", "en": "At the output 10 kΩ for each C with the other end at 5 V. The E legs meet at GND of the other circuit."}, "pins": ["C1", "E1"]},
+    {"text": {"tr": "Transistörler 20 V'a dayanır, 12 V'un üstünde kullanma.", "en": "The transistors stand 20 V, do not use them above 12 V."}, "pins": ["C1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IL74, ILD74, ILQ74 optocoupler, phototransistor output datasheet, Vishay (document 83640, Rev. 1.2, 4 December 2003)", "url": "https://farnell.com/datasheets/310424.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet 83640: page 1 (quad channel: legs 1 anode, 2 cathode, 3 cathode, 4 anode, 5 anode, 6 cathode, 7 cathode, 8 anode, 9 emitter, 10 collector, 11 collector, 12 emitter, 13 emitter, 14 collector, 15 collector, 16 emitter) and the package drawing DIP-16. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "An old sheet hosted by a distributor. It gives no largest collector current, so there is none here. The breakdown voltage is 20 V at least and 50 V typical. The 12 V are a careful own edge. The colour of the case is judged."
+  }
+}

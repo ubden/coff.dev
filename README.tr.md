@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve dersler</b><br>İlk ışıktan yürüyen robota, 10 kitte 53 ders.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve dersler</b><br>İlk ışıktan yürüyen robota, 17 kitte 97 ders.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -77,7 +77,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **134 kart ve 653 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **134 kart ve 848 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -112,7 +112,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) kablolanır ve denetlenir ama henüz program çalıştırmaz.
-- 653 parçanın 470'inde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 848 parçanın 617 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy ve kamera görüntüsü henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.

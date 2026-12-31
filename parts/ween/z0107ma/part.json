@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "ween/z0107ma",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "Z0107MA",
+  "title": {"tr": "Triyak (Z0107MA)", "en": "Triac (Z0107MA)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük, duyarlı triyak. Bahçe sulamasındaki 24 V AC'lik bir vanayı kartla açmak için sevilir: vananın çektiği 0,2–0,4 A ona uygundur ve kapısı doğrudan bir pinle açılır.", "en": "A small, sensitive triac. People like it for opening a 24 V AC garden watering valve from a board: the 0.2 to 0.4 A of the valve suit it and a pin opens its gate directly."},
+  "aliases": ["triyak", "triac", "AC anahtar", "AC switch", "Z0107", "Z0107MN", "Z0107NA", "sulama vanası", "irrigation valve", "solenoid", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "MT1", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın öbür ucu buraya gelir. G'nin gerilimi bu bacağa göre sayılır. Veri sayfasında adı T1.", "en": "The other end of the supply goes here. The voltage at G is counted from this leg. The datasheet calls it T1."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya akım girdikçe triyak açıktır. Önüne her zaman direnç koy: 220 Ω.", "en": "The gate. The triac is open while current flows here. Always put a resistor in front of it: 220 Ω."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yük bu bacağa bağlanır. Triyak açıkken akım iki yönde de geçer, bu yüzden alternatif gerilimle çalışır. Veri sayfasında adı T2.", "en": "The load connects here. While the triac is open current flows in both directions, that is why it works with alternating voltage. The datasheet calls it T2."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["Z01", "07MA"], "reach": 4, "title": {"tr": "Triyak gövdesi (yazılı yüz)", "en": "Triac body (printed side)"}, "info": {"tr": "Z0103MA ile aynı gövde ve aynı bacaklar; kapısı biraz daha az duyarlıdır.", "en": "The same body and legs as the Z0103MA; its gate is a little less sensitive."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1 A, typ", "when": {"tr": "Açıkken MT2 ile MT1 arasında kalan gerilim, 1 A'de tipik. En çok 1,6 V.", "en": "The voltage left between MT2 and MT1 while it is open, typical at 1 A. At most 1.6 V."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1 A, typ"},
+    "gateVolts": {"value": 1, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, max", "when": {"tr": "En çok. Tipik değer verilmemiş.", "en": "At most. No typical value is given."}},
+    "gateMilliamps": {"value": 7, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current, T2− G+, max", "when": {"tr": "En isteksiz parçanın, en zor yönde (MT2 eksi, G artı) istediği. Öteki yönlerde en çok 5 mA. Tipik değer verilmemiş.", "en": "What the most reluctant part asks for in the hardest direction (MT2 minus, G plus). In the others it is 5 mA at most. No typical value is given."}},
+    "holdMilliamps": {"value": 10, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş. Yük bundan az çekerse triyak kapanabilir.", "en": "The value of the worst part; no typical one is given. If the load draws less the triac may shut."}},
+    "switchMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 3, Limiting values, RMS on-state current, Tlead ≤ 45 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, bacaklar en çok 45 °C iken. Uzun süre için 0,3 A'in altında kal.", "en": "The absolute upper edge for the RMS current, with the legs at 45 °C at most. For a long time stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "MT2 ile MT1 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT2 and MT1 while the triac is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 2, pinning; page 7, Characteristics, gate trigger current in all four directions and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: MT1, G, MT2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: MT1, G, MT2."}, "pins": ["MT1", "G", "MT2"]},
+    {"text": {"tr": "Yükü, alternatif (AC) çıkışlı düşük gerilimli bir adaptörün bir ucu ile MT2 arasına koy. Adaptörün öbür ucunu MT1'e bağla.", "en": "Put the load between one end of a low voltage adapter with an AC output and MT2. Connect the other end of the adapter to MT1."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Kartın GND'sini MT1'e bağla. Kartın pini → 220 Ω → G. 3,3 V'luk kartta yaklaşık 10 mA, 5 V'lukta 17 mA akar.", "en": "Connect GND of the board to MT1. Board pin → 220 Ω → G. About 10 mA flow from a 3.3 V board, 17 mA from a 5 V board."}, "pins": ["G", "MT1"]},
+    {"text": {"tr": "Vananın içinde bobin vardır. Kapanınca oluşan gerilim sıçramasına karşı MT1 ile MT2 arasına seri 100 Ω ve 100 nF koy.", "en": "There is a coil in the valve. Against the voltage jump when it shuts put 100 Ω and 100 nF in series between MT1 and MT2."}, "pins": ["MT1", "MT2"]},
+    {"text": {"tr": "Pini 0 yapınca vana hemen değil, akım sıfırdan geçince kapanır. Bu en çok 10 milisaniye sürer.", "en": "When you set the pin to 0 the valve shuts not at once but when the current passes zero. That takes 10 milliseconds at most."}, "pins": ["G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Z0107MA four quadrant triac product data sheet, WeEn Semiconductors (Rev. 02, 18 November 2021)", "url": "https://ween-semi.com/datasheet/Z0107MA.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet Z0107MA: page 2 (pinning 1 main terminal 2, 2 gate, 3 main terminal 1; the front view shows the legs as 3, 2, 1 from left to right) and the package outline SOT54 (TO-92). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Gate and holding current are the largest ones, the sheet gives no typical ones. The current of a valve is a usual value, read it from its label. The 100 Ω and 100 nF are common practice. The 10 milliseconds are half a period of 50 Hz."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "ween/bt139-600",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BT139-600",
+  "title": {"tr": "Triyak (BT139-600)", "en": "Triac (BT139-600)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Aynı boyda en güçlü üyelerden biri: soğutucuyla 16 A. 24 V AC'lik büyük bir trafoya bağlı ısıtıcı ya da motor için seçilir. Küçük yüklerde de çalışır ama yük çok az çekerse açık kalamaz.", "en": "One of the strongest in this size: 16 A with a heat sink. It is chosen for a heater or a motor on a big 24 V AC transformer. It works with small loads too, but if the load draws very little it cannot stay open."},
+  "aliases": ["triyak", "triac", "AC anahtar", "AC switch", "BT139", "BT139-600E", "BT139-800", "BT139-600F", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "MT1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın öbür ucu buraya gelir. G'nin gerilimi bu bacağa göre sayılır. Veri sayfasında adı T1.", "en": "The other end of the supply goes here. The voltage at G is counted from this leg. The datasheet calls it T1."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yük bu bacağa bağlanır. Triyak açıkken akım iki yönde de geçer, bu yüzden alternatif gerilimle çalışır. Veri sayfasında adı T2.", "en": "The load connects here. While the triac is open current flows in both directions, that is why it works with alternating voltage. The datasheet calls it T2."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da MT2'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to MT2 too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya akım girdikçe triyak açıktır. Önüne her zaman direnç koy: 150 Ω.", "en": "The gate. The triac is open while current flows here. Always put a resistor in front of it: 150 Ω."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BT139", "600"], "reach": 4, "title": {"tr": "Triyak gövdesi (yazılı yüz)", "en": "Triac body (printed side)"}, "info": {"tr": "10 A geçerken yaklaşık 10 W ısınır; soğutucu şarttır.", "en": "With 10 A it makes about 10 W of heat; it cannot do without a heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 20 A, typ", "when": {"tr": "Açıkken MT2 ile MT1 arasında kalan gerilim, 20 A'de tipik. En çok 1,6 V.", "en": "The voltage left between MT2 and MT1 while it is open, typical at 20 A. At most 1.6 V."}},
+    "forwardMilliamps": {"value": 20000, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 20 A, typ"},
+    "gateVolts": {"value": 0.7, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En çok 1 V.", "en": "Typical. At most 1 V."}},
+    "gateMilliamps": {"value": 22, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current, T2− G+, typ", "when": {"tr": "Tipik, en zor yön için: MT2 eksi, G artıyken. Öteki yönlerde 5 ile 10 mA yeter. En isteksiz parça 70 mA ister.", "en": "Typical, for the hardest direction: MT2 minus with G plus. 5 to 10 mA are enough in the others. The most reluctant part asks for 70 mA."}},
+    "holdMilliamps": {"value": 6, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, typ", "when": {"tr": "Tipik. Yükün akımı bunun altına inince triyak kapanır. Kimi parça 45 mA'de kapanır.", "en": "Typical. When the load draws less than this the triac shuts. Some parts shut at 45 mA already."}},
+    "switchMilliampsMax": {"value": 16000, "source": "datasheet", "where": "page 3, Limiting values, RMS on-state current, Tmb ≤ 99 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, metal sırt en çok 99 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the RMS current, with the metal back at 99 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "MT2 ile MT1 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT2 and MT1 while the triac is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 2, pinning; page 7, Characteristics, gate trigger current in all four directions and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: MT1, MT2, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: MT1, MT2, G."}, "pins": ["MT1", "MT2", "G"]},
+    {"text": {"tr": "Yükü, alternatif (AC) çıkışlı düşük gerilimli bir adaptörün bir ucu ile MT2 arasına koy. Adaptörün öbür ucunu MT1'e bağla.", "en": "Put the load between one end of a low voltage adapter with an AC output and MT2. Connect the other end of the adapter to MT1."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Optotriyakla aç: MOC3021M'nin 6. bacağı → 150 Ω → MT2, 4. bacağı → G. Kart yalnız onun içindeki LED'i yakar.", "en": "Open it with an opto-triac: leg 6 of a MOC3021M → 150 Ω → MT2, leg 4 → G. The board only lights the LED inside."}, "pins": ["G", "MT1"]},
+    {"text": {"tr": "Yük en az 60 mA çeksin. Tek bir LED ya da küçük bir röle bu triyakla titreyebilir ya da hiç yanmayabilir.", "en": "Let the load draw at least 60 mA. A single LED or a small relay may flicker or stay dark on this triac."}, "pins": ["MT2"]},
+    {"text": {"tr": "Motor ve bobinler kapanırken gerilim sıçratır. MT1 ile MT2 arasına seri 100 Ω ve 100 nF koyarsan triyak kendiliğinden yeniden açılmaz.", "en": "Motors and coils make the voltage jump when they turn off. With 100 Ω and 100 nF in series between MT1 and MT2 the triac does not open again by itself."}, "pins": ["MT1", "MT2"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BT139-600 four quadrant triac product data sheet, WeEn Semiconductors (26 September 2018)", "url": "https://ween-semi.com/datasheet/BT139-600.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BT139-600: page 2 (pinning 1 main terminal 1, 2 main terminal 2, 3 gate, mounting base = main terminal 2, front view) and the package outline of the TO-220AB. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation knows one gate current for all four directions; the hardest one (22 mA) is used. The 60 mA are the largest latching current (page 7). The 100 Ω and 100 nF (a snubber) are common practice, their best values depend on the load. The 10 W come from about 1 V on-state voltage."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "ween/byq28e-200",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BYQ28E-200",
+  "title": {"tr": "Çift hızlı diyot (BYQ28E-200)", "en": "Dual fast diode (BYQ28E-200)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BYV32E'nin 10 A'lik küçüğü: gövde ve bacaklar aynıdır. Akü ile adaptörü tek yükte birleştiren kesintisiz beslemede rahat iş görür. 5 V'luk devrede harcadığı 1 V'a yakın gerilim fazla gelir, orada Schottky seç.", "en": "The smaller one of the BYV32E for 10 A: body and legs are the same. It does well in a backup supply that joins a battery and an adapter for one load. In a 5 V circuit the nearly 1 V it takes is too much; choose a Schottky there."},
+  "aliases": ["çift diyot", "dual diode", "ortak katot", "common cathode", "hızlı diyot", "fast recovery diode", "ultrafast", "BYQ28", "BYQ28-200", "BYQ28EB-200", "BYQ28ED-200", "kesintisiz besleme", "backup supply", "UPS", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "A1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Birinci diyodun artı ucu. Akım buradan girip K'den çıkar.", "en": "The plus end of the first diode. Current enters here and leaves at K."}, "source": "datasheet"}]},
+    {"id": "K", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki diyodun ortak eksi ucu. Çıkış buradan alınır.", "en": "The shared minus end of both diodes. The output is taken here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da K'ye bağlıdır, yani çıkış gerilimindedir. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to K too, so it carries the output voltage. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "İkinci diyodun artı ucu. Kullanmıyorsan boş bırak ya da A1 ile birleştir.", "en": "The plus end of the second diode. If you do not use it leave it open or join it with A1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BYQ28E", "200"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Hızlı silisyum diyot: sıcakken Schottky'den çok daha az sızdırır.", "en": "A fast silicon diode: when hot it leaks much less than a Schottky."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "diodes": [["A1", "K"], ["A2", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 0.95, "source": "datasheet", "where": "page 5, Characteristics, forward voltage at IF = 5 A, Tj = 25 °C, typ", "when": {"tr": "5 A geçerken tipik. En çok 1,1 V.", "en": "Typical at 5 A. At most 1.1 V."}},
+    "forwardMilliamps": {"value": 5000, "source": "datasheet", "where": "page 5, Characteristics, forward voltage at IF = 5 A, Tj = 25 °C, typ"},
+    "forwardMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 3, Limiting values, average output current 10 A for both diodes together, Tmb ≤ 119 °C; half of it per diode", "when": {"tr": "Diyot başına: üretici ikisi birlikte 10 A diyor, metal sırt en çok 119 °C iken. Kesin üst sınırdır. Soğutucusuz toplam 1 A'i geçme.", "en": "Per diode: the maker gives 10 A for both together with the metal back at 119 °C at most. This is the absolute upper edge. Without a heat sink stay below 1 A in all."}},
+    "reverseVoltsMax": {"value": 200, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak reverse voltage", "when": {"tr": "Her diyotta ters yönde kesin üst sınırdır.", "en": "The absolute upper edge against the direction of the current, in each diode."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: A1, K, A2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: A1, K, A2."}, "pins": ["A1", "K", "A2"]},
+    {"text": {"tr": "Adaptörün artısı (13,8 V) → A1, 12 V akünün artısı → A2, K → yükün artısı. Bütün eksiler birleşir.", "en": "Plus of the adapter (13.8 V) → A1, plus of the 12 V battery → A2, K → plus of the load. All minus sides are joined."}, "pins": ["A1", "A2", "K"]},
+    {"text": {"tr": "Elektrik kesilince akü arada boşluk olmadan devreye girer. Akü bu devreyle dolmaz, ayrı bir şarj cihazı ister.", "en": "When the adapter goes off the battery takes over without a gap. This circuit does not charge the battery, it needs its own charger."}, "pins": ["A2"]},
+    {"text": {"tr": "Akü ile A2 arasına bir sigorta koy.", "en": "Put a fuse between the battery and A2."}, "pins": ["A2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BYQ28E-200 dual ultrafast power diode product data sheet, WeEn Semiconductors (Rev. 05, 7 March 2018)", "url": "https://ween-semi.com/datasheet/BYQ28E-200.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BYQ28E-200: page 2 (pinning 1 anode 1, 2 cathode, 3 anode 2, mounting base = cathode, front view) and the package outline of the TO-220AB. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The adapter voltage of 13.8 V is a usual value for 12 V batteries. The 1 A without a heat sink are a careful estimate with 60 K/W. That silicon leaks less than Schottky when hot is general knowledge. The calculation has no time for the shutting of a diode."
+  }
+}

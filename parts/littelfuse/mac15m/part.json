@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "littelfuse/mac15m",
+  "kind": "part",
+  "brand": "Littelfuse",
+  "name": "MAC15M",
+  "title": {"tr": "Triyak (MAC15M)", "en": "Triac (MAC15M)"},
+  "category": "semiconductor",
+  "summary": {"tr": "15 A'lik, parazite dayanıklı triyak. 24 V AC motor ya da vantilatör gibi bobinli yüklerde yanlışlıkla açılmaz. Karşılığında kapısı daha seçicidir: her yönde açılmaz.", "en": "A 15 A triac that noise does not fool. With coils such as a 24 V AC motor or fan it does not open by mistake. In return its gate is choosy: it does not open in every direction."},
+  "aliases": ["triyak", "triac", "AC anahtar", "AC switch", "MAC15", "MAC15N", "MAC15D", "MAC15MG", "MAC15A6", "MAC15A8", "motor", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "MT1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın öbür ucu buraya gelir. G'nin gerilimi bu bacağa göre sayılır.", "en": "The other end of the supply goes here. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yük bu bacağa bağlanır. Triyak açıkken akım iki yönde de geçer, bu yüzden alternatif gerilimle çalışır.", "en": "The load connects here. While the triac is open current flows in both directions, that is why it works with alternating voltage."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da MT2'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to MT2 too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya akım girdikçe triyak açıktır. Önüne her zaman direnç koy: 150 Ω.", "en": "The gate. The triac is open while current flows here. Always put a resistor in front of it: 150 Ω."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["MAC15M"], "reach": 4, "title": {"tr": "Triyak gövdesi (yazılı yüz)", "en": "Triac body (printed side)"}, "info": {"tr": "Yalnız üç yönde açılacak şekilde yapılmıştır; bu, bobinli yüklerde yanlış açılmaları azaltır.", "en": "It is built to open in three directions only; that makes wrong openings with coils rarer."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 2, On Characteristics, peak on-state voltage at ITM = ±21 A, typ", "when": {"tr": "Açıkken MT2 ile MT1 arasında kalan gerilim, 21 A'de tipik. En çok 1,6 V.", "en": "The voltage left between MT2 and MT1 while it is open, typical at 21 A. At most 1.6 V."}},
+    "forwardMilliamps": {"value": 21000, "source": "datasheet", "where": "page 2, On Characteristics, peak on-state voltage at ITM = ±21 A, typ"},
+    "gateVolts": {"value": 0.82, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger voltage, MT2(−) G(−), typ", "when": {"tr": "Tipik. En çok 1,5 V.", "en": "Typical. At most 1.5 V."}},
+    "gateMilliamps": {"value": 18, "source": "datasheet", "where": "page 2, On Characteristics, gate trigger current, MT2(−) G(−), typ", "when": {"tr": "Tipik: MT2 ve G eksiyken 18, MT2 artıyken 13 ile 16 mA. En çok 35 mA. MT2 eksi, G artıyken gerçek parça açılmaz.", "en": "Typical: 18 with MT2 and G minus, 13 to 16 mA with MT2 plus. At most 35 mA. With MT2 minus and G plus the real part does not open."}},
+    "holdMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, On Characteristics, holding current, typ", "when": {"tr": "Tipik. Yükün akımı bunun altına inince triyak kapanır. Kimi parça 40 mA'de kapanır.", "en": "Typical. When the load draws less than this the triac shuts. Some parts shut at 40 mA already."}},
+    "switchMilliampsMax": {"value": 15000, "source": "datasheet", "where": "page 2, Maximum Ratings, on-state RMS current, TC = 80 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, metal sırt en çok 80 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the RMS current, with the metal back at 80 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 2, Maximum Ratings, peak repetitive off-state voltage, MAC15M", "when": {"tr": "MT2 ile MT1 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT2 and MT1 while the triac is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 2, On Characteristics, gate trigger current and holding current; page 6, pin assignment"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: MT1, MT2, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: MT1, MT2, G."}, "pins": ["MT1", "MT2", "G"]},
+    {"text": {"tr": "Yükü, alternatif (AC) çıkışlı düşük gerilimli bir adaptörün bir ucu ile MT2 arasına koy. Adaptörün öbür ucunu MT1'e bağla.", "en": "Put the load between one end of a low voltage adapter with an AC output and MT2. Connect the other end of the adapter to MT1."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Optotriyakla aç: MOC3021M'nin 6. bacağı → 150 Ω → MT2, 4. bacağı → G. G böylece hep MT2 ile aynı işarette olur, bu iki yön uygundur.", "en": "Open it with an opto-triac: leg 6 of a MOC3021M → 150 Ω → MT2, leg 4 → G. G then has the same sign as MT2 at all times; those two directions are fine."}, "pins": ["G", "MT1"]},
+    {"text": {"tr": "Kartın pininden gelen artı akımla gerçek parça yalnız bir yarım dalgada açılır. Bu program ise iki yarıda da açar; pini doğrudan bağlama.", "en": "With a plus current from a board pin the real part opens in one half wave only. This program opens it in both; do not connect a pin directly."}, "pins": ["G"]},
+    {"text": {"tr": "Yük en az 50 mA çeksin, yoksa açık kalamaz.", "en": "Let the load draw at least 50 mA, otherwise it cannot stay open."}, "pins": ["MT2"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MAC15 series triacs datasheet, Littelfuse", "url": "https://www.littelfuse.com/assetdocs/littelfuse_thyristor_mac15m_d_datasheet.pdf?assetguid=36c17d18-c49c-4c81-9d85-76b7b3910870", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Littelfuse datasheet MAC15 series: page 6 (case TO-220AB, pin 1 main terminal 1, 2 main terminal 2, 3 gate, 4 = tab = main terminal 2). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet lists gate currents only for three directions; the calculation has no triac with three and opens in all four, a step of the guide says so. The 50 mA are the largest latching current of the sheet. Its name is sold with other letters that need other gate currents."
+  }
+}

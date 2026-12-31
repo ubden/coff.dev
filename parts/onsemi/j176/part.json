@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/j176",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "J176",
+  "title": {"tr": "JFET transistör (J176)", "en": "JFET transistor (J176)"},
+  "category": "semiconductor",
+  "summary": {"tr": "P kanallı JFET. Güzel yanı şu: sıfıra yakın sinyallerde onu 5 V'luk bir kartın pini doğrudan kapatır, eksi gerilim gerekmez. Pin 0 iken ses geçer, pin 1 iken kesilir.", "en": "A P channel JFET. The nice thing about it: for signals near zero the pin of a 5 V board shuts it directly, no minus voltage is needed. With the pin at 0 the sound passes, with 1 it stops."},
+  "aliases": ["JFET", "alan etkili transistör", "field effect transistor", "FET", "P kanal", "P channel", "J175", "J174", "J177", "MMBFJ176", "MMBFJ175", "analog anahtar", "analog switch", "mute", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "D", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Akım buradan çıkar. P kanallı olduğu için D, S'den daha eksi olur.", "en": "The current leaves here. As this is a P channel type D is more negative than S."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "notes": [{"level": "info", "text": {"tr": "Kapı. Gerilimi S'den yaklaşık 2,5 V yüksek olunca yol kapanır. Boşta bırakma: S'ye 1 MΩ ile bağla.", "en": "The gate. When it is about 2.5 V higher than S the way is shut. Do not leave it floating: tie it to S with 1 MΩ."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "G'nin gerilimini S'ninkinin 0,5 V'tan fazla altına indirme: içindeki diyot iletir. Bu yönde en çok 50 mA geçebilir.", "en": "Do not let G fall more than 0.5 V below S: the diode inside conducts. At most 50 mA may flow that way."}, "source": "datasheet"}]},
+    {"id": "S", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "G'nin gerilimi bu bacağa göre sayılır. D ile S'nin yerleri değişse de parça çalışır.", "en": "The voltage at G is counted from this leg. The part also works with D and S swapped."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["J176"], "reach": 4, "title": {"tr": "JFET gövdesi (yazılı düz yüz)", "en": "JFET body (flat printed side)"}, "info": {"tr": "N kanallı kardeşi J113'ün aynadaki hâli gibidir: bütün gerilimler ters işaretlidir.", "en": "It is like the mirror image of its N channel brother J113: all voltages have the other sign."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "closeVolts": {"value": 2.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate-source cut-off voltage of the J176: 1 V min, 4 V max; the middle of the two", "when": {"tr": "En az 1, en çok 4 V; burada ikisinin ortası. Gerçek parçalar birbirinden çok farklı çıkar.", "en": "At least 1, at most 4 V; this is the middle of the two. Real parts differ a lot."}},
+    "openMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Figure 2, Parameter Interactions (typical): the line of the zero-gate-voltage drain current gives about 10 mA at a cut-off voltage of 2.5 V; table: 2 mA min, 25 mA max", "when": {"tr": "Üreticinin tipik eğrisinden okundu. Tabloya göre 2 mA ile 25 mA arasında olabilir.", "en": "Read from the typical curve of the maker. According to the table it may lie between 2 mA and 25 mA."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-gate voltage", "when": {"tr": "D ile G arasında. Kesin üst sınırdır.", "en": "Between D and G. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.35, "source": "datasheet", "where": "page 1, Thermal Characteristics, total device dissipation, 350 mW", "when": {"tr": "Ortam 25 °C iken kesin üst sınırdır. Isı, D ile S arasındaki gerilim ile akımın çarpımıdır.", "en": "The absolute upper edge in air of 25 °C. The heat is the voltage between D and S times the current."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: D, G, S.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: D, G, S."}, "pins": ["D", "G", "S"]},
+    {"text": {"tr": "Ses anahtarı: ses kaynağı → S, D → çıkış, çıkıştan GND'ye 10 kΩ. Kartın GND'si ile ses kaynağının GND'si aynı olsun.", "en": "Sound switch: sound source → S, D → output, 10 kΩ from the output to GND. The board and the sound source share GND."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Kartın pini → 10 kΩ → G. Pin 0 iken yol açıktır, 5 V'ta kapanır. 3,3 V'luk bir kart bazı parçaları kapatamaz.", "en": "Board pin → 10 kΩ → G. With the pin at 0 the way is open, at 5 V it is shut. A 3.3 V board cannot shut some of them."}, "pins": ["G"]},
+    {"text": {"tr": "Sinyal 0,5 V'un altında kalsın. Daha büyük sinyalde tepeler kapalıyken de sızar ya da ses bozulur.", "en": "Keep the signal below 0.5 V. With a bigger one the peaks leak through while it is shut or the sound is distorted."}, "pins": ["S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "J176, MMBFJ176 P-channel switch datasheet, onsemi (J175/D, Rev. 3, January 2026)", "url": "https://www.onsemi.com/download/data-sheet/pdf/j175-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet J175/D: page 1 (TO-92 with the legs 1 drain, 2 gate, 3 source, and the marking) and the case drawing of the TO-92. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The gate voltage is the middle of 1 and 4 V, the current was read by eye from Figure 2 and is rough. The limit of 0.5 V for the signal is a careful own estimate: 5 V at the gate minus the 4 V of the most stubborn part leave 1 V."
+  }
+}

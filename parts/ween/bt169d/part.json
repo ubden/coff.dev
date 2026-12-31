@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "ween/bt169d",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BT169D",
+  "title": {"tr": "Tristör (BT169D)", "en": "Thyristor (BT169D)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Transistör boyunda, çok duyarlı küçük tristör. En çok 0,2 mA'lik bir işaretle açılır ve ne olduğunu unutmaz: \"önce kim bastı\" yarışmasında ilk basanın LED'ini yanık tutar.", "en": "A small and very sensitive thyristor the size of a transistor. A signal of 0.2 mA at most opens it, and it does not forget: in a \"who pressed first\" quiz it keeps the LED of the first one alight."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "BT169", "BT169B", "BT169G", "BT169D-L", "yarışma düğmesi", "quiz buzzer", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "K", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 1 kΩ.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 1 kΩ."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 5 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 5 V negative against K."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["BT", "169D"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Küçük bir transistöre benzer ama davranışı farklıdır: bir kez açılınca G'deki işaret bitse de açık kalır.", "en": "It looks like a small transistor but behaves differently: once open it stays open even when the signal at G has ended."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.25, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1.2 A, typ", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 1,2 A'de tipik. En çok 1,7 V.", "en": "The voltage left between A and K while it is open, typical at 1.2 A. At most 1.7 V."}},
+    "forwardMilliamps": {"value": 1200, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1.2 A"},
+    "gateVolts": {"value": 0.5, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 10 mA, typ", "when": {"tr": "Tipik. En çok 0,8 V.", "en": "Typical. At most 0.8 V."}},
+    "gateMilliamps": {"value": 0.2, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current at VD = 12 V, IT = 10 mA, max", "when": {"tr": "En isteksiz parçanın istediği. Üretici tipik değer vermiyor; çoğu parça daha azıyla açılır.", "en": "What the most reluctant part asks for. The maker gives no typical value; most parts open with less."}},
+    "holdMilliamps": {"value": 5, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş. Yük bundan az çekerse tristör kapanabilir.", "en": "The value of the worst part; no typical one is given. If the load draws less the thyristor may shut."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 3, Limiting values, average on-state current, half sine wave, Tlead ≤ 83 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, bacaklar en çok 83 °C iken. Uzun süre için 0,3 A'in altında kal.", "en": "The absolute upper edge for the average current, with the legs at 83 °C at most. For a long time stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 400, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 2, pinning (1 anode, 2 gate, 3 cathode); page 7, Characteristics, gate trigger current and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, G, A.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, G, A."}, "pins": ["K", "G", "A"]},
+    {"text": {"tr": "5 V → 220 Ω → LED'in uzun bacağı, kısa bacak → A, K → GND. LED'den yaklaşık 10 mA geçer; bu, onu açık tutmaya yeter.", "en": "5 V → 220 Ω → long leg of the LED, short leg → A, K → GND. About 10 mA flow through the LED; that is enough to keep it open."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Düğme → 1 kΩ → G. Düğmenin öbür ucu artıya gider. G ile K arasına da 1 kΩ koy: boştaki kapı parazitle açılmasın.", "en": "Button → 1 kΩ → G. The other end of the button goes to plus. Also put 1 kΩ between G and K, so that noise does not open a loose gate."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Yeni tur için ortak artı kabloyu bir düğmeyle kes: bütün LED'ler söner.", "en": "For a new round break the shared plus wire with a button: all LEDs go dark."}, "pins": ["A"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BT169D SCR product data sheet, WeEn Semiconductors (Rev. 04, 16 September 2025)", "url": "https://ween-semi.com/datasheet/BT169D.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BT169D: page 2 (pinning 1 anode, 2 gate, 3 cathode; the front view shows the legs as 3, 2, 1 from left to right) and the package outline SOT54 (TO-92). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives only the largest gate and holding current (page 7), so a real part is easier to open. The 0.3 A are worked out from 150 K/W (page 6). 1 kΩ between G and K are common practice for sensitive thyristors."
+  }
+}

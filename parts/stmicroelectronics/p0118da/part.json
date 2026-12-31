@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/p0118da",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "P0118DA",
+  "title": {"tr": "Tristör (P0118DA)", "en": "Thyristor (P0118DA)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Aşırı duyarlı küçük tristör: kapısı en çok 5 mikroamper ister, bu bir LED'in istediğinin iki binde biri kadardır. Islanan iki tel arasından sızan akım bile onu açar; su kaçağı alarmı için birebirdir.", "en": "An extremely sensitive small thyristor: its gate asks for 5 microamperes at most, about one two-thousandth of what an LED takes. Even the current that leaks between two wet wires opens it, which makes it right for a water leak alarm."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "P0118", "P0118MA", "P0111DA", "P0109DA", "P0115DA", "su alarmı", "water alarm", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "K", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: en az 10 kΩ.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: at least 10 kΩ."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 8 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 8 V negative against K."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["P01", "18DA"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Transistör boyunda, yarım ay biçimli bir gövde. Yazısı küçüktür; bacak sırasını yazılı yüzden say.", "en": "A half-moon shaped body the size of a transistor. The print is small; count the legs from the printed side."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.95, "source": "datasheet", "where": "page 2, Electrical characteristics, VTM at ITM = 1.6 A, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 1,6 A'de en çok.", "en": "The voltage left between A and K while it is open, at most, at 1.6 A."}},
+    "forwardMilliamps": {"value": 1600, "source": "datasheet", "where": "page 2, Electrical characteristics, VTM at ITM = 1.6 A"},
+    "gateVolts": {"value": 0.8, "source": "datasheet", "where": "page 2, Electrical characteristics, VGT, max", "when": {"tr": "En çok. Tipik değer verilmemiş.", "en": "At most. No typical value is given."}},
+    "gateMilliamps": {"value": 0.00275, "source": "datasheet", "where": "page 2, Electrical characteristics, IGT of the P0118: 0.5 µA min, 5 µA max; the middle of the two", "when": {"tr": "En az 0,5, en çok 5 mikroamper; burada ikisinin ortası.", "en": "At least 0.5, at most 5 microamperes; this is the middle of the two."}},
+    "holdMilliamps": {"value": 5, "source": "datasheet", "where": "page 2, Electrical characteristics, IH with RGK = 1 kΩ, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş. Yük bundan az çekerse kapanabilir.", "en": "The value of the worst part; no typical one is given. If the load draws less it may shut."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 2, Table 2, Absolute ratings, average on-state current, TO-92, Tl = 55 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, bacaklar en çok 55 °C iken. Uzun süre için 0,3 A'in altında kal.", "en": "The absolute upper edge for the average current, with the legs at 55 °C at most. For a long time stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 400, "source": "datasheet", "where": "page 2, Absolute ratings, VDRM and VRRM, P0118DA", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 1, drawing of the legs; page 2, electrical characteristics, gate trigger current and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, G, A.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, G, A."}, "pins": ["K", "G", "A"]},
+    {"text": {"tr": "9 V pilin artısı → buzzer → A, K → pilin eksisi. Buzzer en az 6 mA çekmeli.", "en": "Plus of a 9 V battery → buzzer → A, K → minus of the battery. The buzzer must draw at least 6 mA."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Su için: artı → 10 kΩ → birinci tel, ikinci tel → G. G ile K arasına 100 kΩ koy. Teller suya değince birkaç mikroamper akar ve tristör açılır.", "en": "For water: plus → 10 kΩ → first wire, second wire → G. Put 100 kΩ between G and K. When the wires touch water a few microamperes flow and the thyristor opens."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Duyarlılığın bir bedeli var: parmağınla G'ye dokunman ya da yandaki bir motorun paraziti de onu açabilir. Kart pini sürüyorsa G ile K arasındaki direnci 1 kΩ yap ve pinle G arasına da 1 kΩ koy.", "en": "Being this sensitive has a price: your finger on G or the noise of a motor nearby can open it too. If a board pin drives it make the resistor between G and K 1 kΩ and put 1 kΩ between pin and G as well."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Susturmak için teli kurulamak yetmez: pili bir an ayır.", "en": "Drying the wires does not silence it: disconnect the battery for a moment."}, "pins": ["A"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "P011xx 0.8 A sensitive gate SCRs datasheet, STMicroelectronics (Rev. 1, January 2009)", "url": "https://www.st.com/resource/en/datasheet/p0118da.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "STMicroelectronics datasheet P011xx: page 1 (drawing of the TO-92 with the legs K, G, A) and the package information. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Only smallest and largest values are given; the gate current is the middle of 0.5 and 5 µA. The sheet measures the holding current with 1 kΩ between G and K; with 100 kΩ it is smaller. The water circuit is worked out; how well water conducts differs. A finger as a trigger is general knowledge."
+  }
+}

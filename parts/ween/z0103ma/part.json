@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "ween/z0103ma",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "Z0103MA",
+  "title": {"tr": "Triyak (Z0103MA)", "en": "Triac (Z0103MA)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Transistör boyunda, çok duyarlı küçük triyak: 5 mA her yönde yeter, yani 3,3 V'luk bir kart bile onu doğrudan açar. 8–12 V AC'lik eski tip bir kapı zilini kartla çalmak için idealdir.", "en": "A small and very sensitive triac the size of a transistor: 5 mA are enough in every direction, so even a 3.3 V board opens it directly. It is ideal for ringing an old 8 to 12 V AC door bell from a board."},
+  "aliases": ["triyak", "triac", "AC anahtar", "AC switch", "Z0103", "Z0103MN", "Z0103NA", "Z0109MA", "kapı zili", "door bell", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "MT1", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın öbür ucu buraya gelir. G'nin gerilimi bu bacağa göre sayılır. Veri sayfasında adı T1.", "en": "The other end of the supply goes here. The voltage at G is counted from this leg. The datasheet calls it T1."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya akım girdikçe triyak açıktır. Önüne her zaman direnç koy: 330 Ω.", "en": "The gate. The triac is open while current flows here. Always put a resistor in front of it: 330 Ω."}, "source": "datasheet"}]},
+    {"id": "MT2", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yük bu bacağa bağlanır. Triyak açıkken akım iki yönde de geçer, bu yüzden alternatif gerilimle çalışır. Veri sayfasında adı T2.", "en": "The load connects here. While the triac is open current flows in both directions, that is why it works with alternating voltage. The datasheet calls it T2."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["Z01", "03MA"], "reach": 4, "title": {"tr": "Triyak gövdesi (yazılı yüz)", "en": "Triac body (printed side)"}, "info": {"tr": "Küçük gövdesi ısısını zor atar. Bacak sırasını yazılı düz yüzden say.", "en": "Its small body can hardly get rid of its heat. Count the legs from the flat printed side."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1.4 A, typ", "when": {"tr": "Açıkken MT2 ile MT1 arasında kalan gerilim, 1,4 A'de tipik. En çok 1,6 V.", "en": "The voltage left between MT2 and MT1 while it is open, typical at 1.4 A. At most 1.6 V."}},
+    "forwardMilliamps": {"value": 1400, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 1.4 A, typ"},
+    "gateVolts": {"value": 1, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, max", "when": {"tr": "En çok. Tipik değer verilmemiş.", "en": "At most. No typical value is given."}},
+    "gateMilliamps": {"value": 5, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current, T2− G+, max", "when": {"tr": "En isteksiz parçanın, en zor yönde (MT2 eksi, G artı) istediği. Öteki yönlerde en çok 3 mA. Tipik değer verilmemiş.", "en": "What the most reluctant part asks for in the hardest direction (MT2 minus, G plus). In the others it is 3 mA at most. No typical value is given."}},
+    "holdMilliamps": {"value": 7, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş. Yük bundan az çekerse triyak kapanabilir.", "en": "The value of the worst part; no typical one is given. If the load draws less the triac may shut."}},
+    "switchMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 3, Limiting values, RMS on-state current, Tlead ≤ 45 °C", "when": {"tr": "Etkin (RMS) akım için kesin üst sınırdır, bacaklar en çok 45 °C iken. Uzun süre için 0,3 A'in altında kal.", "en": "The absolute upper edge for the RMS current, with the legs at 45 °C at most. For a long time stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 600, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "MT2 ile MT1 arasında, triyak kapalıyken. Kesin üst sınırdır.", "en": "Between MT2 and MT1 while the triac is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "MT2", "cathode": "MT1"},
+    "both": true,
+    "source": "datasheet",
+    "where": "page 2, pinning; page 7, Characteristics, gate trigger current in all four directions and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: MT1, G, MT2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: MT1, G, MT2."}, "pins": ["MT1", "G", "MT2"]},
+    {"text": {"tr": "Yükü, alternatif (AC) çıkışlı düşük gerilimli bir adaptörün bir ucu ile MT2 arasına koy. Adaptörün öbür ucunu MT1'e bağla.", "en": "Put the load between one end of a low voltage adapter with an AC output and MT2. Connect the other end of the adapter to MT1."}, "pins": ["MT2", "MT1"]},
+    {"text": {"tr": "Kartın GND'sini MT1'e bağla. Kartın pini → 330 Ω → G. 3,3 V'luk kartta yaklaşık 7 mA eder, bu yeter.", "en": "Connect GND of the board to MT1. Board pin → 330 Ω → G. That makes about 7 mA on a 3.3 V board, which is enough."}, "pins": ["G", "MT1"]},
+    {"text": {"tr": "Kısa çalmalarda bile 0,5 A'i geçme. Zil daha çok çekiyorsa BT136-600E gibi daha büyük bir triyak seç.", "en": "Even for short rings do not pass 0.5 A. If the bell draws more choose a bigger triac such as the BT136-600E."}, "pins": ["MT2"]},
+    {"text": {"tr": "Z0107MA'dan farkı: onun kapısı 7 mA ister ama parazite daha dayanıklıdır.", "en": "The difference from the Z0107MA: that one asks for 7 mA at its gate but is less easily fooled by noise."}, "pins": ["G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Z0103MA four quadrant triac product data sheet, WeEn Semiconductors (Rev. 02, 24 November 2021)", "url": "https://ween-semi.com/datasheet/Z0103MA.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet Z0103MA: page 2 (pinning 1 main terminal 2, 2 gate, 3 main terminal 1; the front view shows the legs as 3, 2, 1 from left to right) and the package outline SOT54 (TO-92). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Gate and holding current are the largest ones, the sheet gives no typical ones; a real part opens more easily. The calculation knows one gate current for all directions. The 0.3 A for a long time follow from 150 K/W (page 6). What a door bell draws differs, measure it."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "isocom/tlp521-2",
+  "kind": "part",
+  "brand": "Isocom",
+  "name": "TLP521-2",
+  "title": {"tr": "Çift optokuplör (TLP521-2)", "en": "Dual optocoupler (TLP521-2)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Eski cihazlarda ve sanayi kartlarında sık görülen TLP521'in iki kanallısı. Bir onarımda ya da iki kartın seri hattını ayırırken işine yarar. Çıkışı 55 V'a dayanır; LTV-827'de bu 35 V'tur.", "en": "The two channel version of the TLP521, often seen in old devices and on industrial boards. It helps in a repair or to keep the serial link of two boards apart. Its output stands 55 V; on the LTV-827 it is 35 V."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "TLP521", "TLP521-2GB", "TLP521-2GR", "ISP521-2", "PC827", "çift kanal", "dual channel", "onarım", "repair", "MIDI", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "A1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 5 V için 330 Ω, 12 V için 1 kΩ, 24 V için 2,2 kΩ. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 330 Ω for 5 V, 1 kΩ for 12 V, 2.2 kΩ for 24 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K1", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Onu yakan devrenin GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the circuit that lights it."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin artı ucu. Kendi direnci olmalı; iki LED'e tek direnç koyma. Kullanmıyorsan boş bırak.", "en": "The plus end of the LED of channel 2. It needs its own resistor; do not share one between two LEDs. Leave it open if you do not use it."}, "source": "datasheet"}]},
+    {"id": "K2", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın LED'inin eksi ucu.", "en": "The minus end of the LED of channel 2."}, "source": "datasheet"}]},
+    {"id": "E2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın E bacağı. Okuyan devrenin GND'sine bağlanır.", "en": "Leg E of channel 2. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C2", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın çıkışı. O kanalı kullanıyorsan kendi 10 kΩ'unu ister, kullanmıyorsan boş kalabilir.", "en": "The output of channel 2. If you use the channel it needs its own 10 kΩ, otherwise it may stay open."}, "source": "datasheet"}]},
+    {"id": "E1", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C1", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 5.08], "pins": 8},
+    {"use": "block", "id": "chip", "at": [4.21, 5.08], "w": 6.5, "h": 9.74, "tone": "#24272b", "r": 0.25, "text": ["TLP521", "-2"], "textColor": "#c3c8cd", "textSize": 1.35, "height": 4, "material": "chip", "title": {"tr": "2 kanallı optokuplör", "en": "Optocoupler with 2 channels"}, "info": {"tr": "Bacakları LTV-827 ve PC827 ile aynıdır; onarımda birbirinin yerine takılabilirler.", "en": "Its legs are the same as on the LTV-827 and PC827; in a repair they can replace each other."}, "textRot": 90},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C1", "E1"], ["C2", "E2"]],
+  "leds": [["A1", "K1"], ["A2", "K2"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Input, forward voltage at IF = 20 mA, typ"},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input diode, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 5 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 5 mA."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input diode, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "transferPercent": {"value": 50, "source": "datasheet", "where": "page 4, Coupled, current transfer ratio at IF = 5 mA, VCE = 5 V, min", "when": {"tr": "LED'den 5 mA geçerken en az. Kimi parçada 600'e kadar çıkar.", "en": "At least this much with 5 mA through the LED. Some parts reach 600."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output transistor, collector to emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output transistor, collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, total package, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda A1, K1, A2, K2; sağda yukarıdan aşağı C1, E1, C2, E2 durur.", "en": "Turn the dot to the top left. On the left are A1, K1, A2, K2, on the right C1, E1, C2, E2 from top to bottom."}, "pins": ["A1", "K1", "C1", "E1"]},
+    {"text": {"tr": "İki kart arasında ayrılmış seri hat kur: 1. kartın TX pini → 330 Ω → A1, K1 → 1. kartın GND'si. C1 → 2. kartın RX pini ve 1 kΩ → onun 5 V'u, E1 → onun GND'si.", "en": "Build a serial link that keeps two boards apart: TX of board 1 → 330 Ω → A1, K1 → GND of board 1. C1 → RX of board 2 and 1 kΩ → its 5 V, E1 → its GND."}, "pins": ["A1", "K1", "C1", "E1"]},
+    {"text": {"tr": "Bu bağlantıda sinyal tersine döner. Doğru sinyal için LED'i 5 V → 330 Ω → A1, K1 → TX olarak bağla.", "en": "This way round the signal is flipped. For the right signal wire the LED as 5 V → 330 Ω → A1, K1 → TX."}, "pins": ["A1", "K1"]},
+    {"text": {"tr": "Transistör ışıktan sonra yavaş kapanır. 9600 baud rahat gider, 115200 baud için bu parça uygun değildir.", "en": "The transistor shuts slowly after the light goes out. 9600 baud work well, for 115200 baud this part is not suitable."}, "pins": ["C1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLP521, TLP521-2, TLP521-4 datasheet, Isocom Components (DE93330, 7 October 2024)", "url": "https://isocom.com/wp-content/uploads/2026/04/DE93330_TLP521_-2_-4_071024.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Isocom datasheet DE93330: page 1 (TLP521-2: legs 1 and 3 anode, 2 and 4 cathode, 5 and 7 emitter, 6 and 8 collector) and the package drawing DIP8 (legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet does not say whether the 200 mW are meant per channel; they are taken for the whole part. The advice about baud rates is common practice and the calculation has no switching time. The colour of the case is judged."
+  }
+}

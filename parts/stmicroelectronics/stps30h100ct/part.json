@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/stps30h100ct",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "STPS30H100CT",
+  "title": {"tr": "Çift Schottky diyot (STPS30H100CT)", "en": "Dual Schottky diode (STPS30H100CT)"},
+  "category": "semiconductor",
+  "summary": {"tr": "İki kez 15 A'lik Schottky diyot, 100 V'a kadar. Sıcakken de az sızdıran bir türdür. 24 V'luk bir 3D yazıcı ya da CNC güç kaynağının çıkışında, ters akıma karşı koruma olarak kullanılır.", "en": "A Schottky diode with 15 A twice, up to 100 V. It is a kind that leaks little even when hot. At the output of a 24 V supply for a 3D printer or CNC machine it guards against current flowing back."},
+  "aliases": ["çift diyot", "dual diode", "ortak katot", "common cathode", "Schottky", "güç diyodu", "power diode", "STPS30H100", "STPS30H100C", "STPS30H100CW", "3D yazıcı", "3D printer", "CNC", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "A1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Birinci diyodun artı ucu. Akım buradan girip K'den çıkar.", "en": "The plus end of the first diode. Current enters here and leaves at K."}, "source": "datasheet"}]},
+    {"id": "K", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki diyodun ortak eksi ucu. Çıkış buradan alınır.", "en": "The shared minus end of both diodes. The output is taken here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da K'ye bağlıdır, yani çıkış gerilimindedir. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to K too, so it carries the output voltage. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "İkinci diyodun artı ucu. Kullanmıyorsan boş bırak ya da A1 ile birleştir.", "en": "The plus end of the second diode. If you do not use it leave it open or join it with A1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["STPS30", "H100CT"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "10 A geçerken bile 7 W dolayında ısınır, soğutucuya vidalanır.", "en": "With 10 A it makes about 7 W of heat, so it is screwed to a heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "diodes": [["A1", "K"], ["A2", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 0.64, "source": "datasheet", "where": "page 3, Table 3, forward voltage drop at IF = 15 A, Tj = 125 °C, typ", "when": {"tr": "15 A geçerken ve çip 125 °C iken tipik. Soğukken 0,8 V'a kadar çıkabilir.", "en": "Typical at 15 A with the chip at 125 °C. When cold it may be up to 0.8 V."}},
+    "forwardMilliamps": {"value": 15000, "source": "datasheet", "where": "page 3, Table 3, forward voltage drop at IF = 15 A, Tj = 125 °C, typ"},
+    "forwardMilliampsMax": {"value": 15000, "source": "datasheet", "where": "page 2, Table 1, average forward current per diode at TC = 155 °C, 30 A per device", "when": {"tr": "Diyot başına ortalama akım için kesin üst sınırdır, gövde en çok 155 °C iken. Soğutucusuz toplam 1,5 A'i geçme.", "en": "The absolute upper edge for the average current per diode with the case at 155 °C at most. Without a heat sink stay below 1.5 A in all."}},
+    "reverseVoltsMax": {"value": 100, "source": "datasheet", "where": "page 2, Table 1, repetitive peak reverse voltage", "when": {"tr": "Her diyotta ters yönde kesin üst sınırdır.", "en": "The absolute upper edge against the direction of the current, in each diode."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: A1, K, A2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: A1, K, A2."}, "pins": ["A1", "K", "A2"]},
+    {"text": {"tr": "24 V kaynağın artısı → A1 ve A2 birlikte, K → makinenin artısı. Motorlar yavaşlarken ürettikleri akım kaynağa geri dönemez.", "en": "Plus of the 24 V supply → A1 and A2 together, K → plus of the machine. The current that motors make while they slow down cannot flow back into the supply."}, "pins": ["A1", "A2", "K"]},
+    {"text": {"tr": "Geri dönemeyen bu enerji gerilimi yükseltir. K ile eksi arasına büyük bir kondansatör koy ki sürücüler zarar görmesin.", "en": "This energy then lifts the voltage. Put a big capacitor between K and minus so that the drivers are not harmed."}, "pins": ["K"]},
+    {"text": {"tr": "Metal sırt 24 V taşır. Soğutucu makinenin gövdesine değecekse araya yalıtkan pul ve plastik burç koy.", "en": "The metal back carries the 24 V. If the heat sink touches the frame of the machine use an insulating pad and a plastic bush."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "STPS30H100C 100 V power Schottky rectifier datasheet, STMicroelectronics (DS1560, Rev. 9, June 2018)", "url": "https://www.st.com/resource/en/datasheet/stps30h100c.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "STMicroelectronics datasheet DS1560: page 1 (TO-220AB with the legs A1, K, A2 and the tab K) and the package information. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The forward voltage is that of a hot chip at 15 A; at small currents the calculation follows a curve through this point. The 1.5 A without a heat sink are worked out. The use at machines is common practice."
+  }
+}

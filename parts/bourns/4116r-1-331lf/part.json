@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "bourns/4116r-1-331lf",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "4116R-1-331LF",
+  "title": {"tr": "Ayrık direnç ağı 8 × 330 Ω (4116R-1-331LF)", "en": "Resistor network with separate resistors 8 × 330 Ω (4116R-1-331LF)"},
+  "category": "passive",
+  "summary": {"tr": "Entegre kılıfında sekiz ayrı 330 Ω direnç. Breadboard'un ortasındaki kanala oturur; 74HC595 ile 7 parçalı göstergenin arasına koyunca her segment kendi direncini alır ve kablolar dümdüz gider.", "en": "Eight separate 330 Ω resistors in the case of a chip. It sits across the middle channel of a breadboard; between a 74HC595 and a 7 segment display each segment gets its own resistor and the wires run straight."},
+  "aliases": ["direnç ağı", "direnç dizisi", "resistor network", "resistor array", "direnç", "4116R", "4116R-1-331", "330R", "330 ohm", "DIP-16", "7 segment", "LED direnci", "LED resistor", "74HC595"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. direncin bir ucu. Öbür ucu tam karşısındaki 16 numaralı bacaktır.", "en": "One end of resistor 1. The other end is leg 16 right across from it."}, "source": "datasheet"}]},
+    {"id": "2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. direncin bir ucu. Öbür ucu tam karşısındaki 15 numaralı bacaktır.", "en": "One end of resistor 2. The other end is leg 15 right across from it."}, "source": "datasheet"}]},
+    {"id": "3", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. direncin bir ucu. Öbür ucu tam karşısındaki 14 numaralı bacaktır.", "en": "One end of resistor 3. The other end is leg 14 right across from it."}, "source": "datasheet"}]},
+    {"id": "4", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. direncin bir ucu. Öbür ucu tam karşısındaki 13 numaralı bacaktır.", "en": "One end of resistor 4. The other end is leg 13 right across from it."}, "source": "datasheet"}]},
+    {"id": "5", "at": [0.4, 11.43], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "5. direncin bir ucu. Öbür ucu tam karşısındaki 12 numaralı bacaktır.", "en": "One end of resistor 5. The other end is leg 12 right across from it."}, "source": "datasheet"}]},
+    {"id": "6", "at": [0.4, 13.97], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "6. direncin bir ucu. Öbür ucu tam karşısındaki 11 numaralı bacaktır.", "en": "One end of resistor 6. The other end is leg 11 right across from it."}, "source": "datasheet"}]},
+    {"id": "7", "at": [0.4, 16.51], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "7. direncin bir ucu. Öbür ucu tam karşısındaki 10 numaralı bacaktır.", "en": "One end of resistor 7. The other end is leg 10 right across from it."}, "source": "datasheet"}]},
+    {"id": "8", "at": [0.4, 19.05], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "8. direncin bir ucu. Öbür ucu tam karşısındaki 9 numaralı bacaktır.", "en": "One end of resistor 8. The other end is leg 9 right across from it."}, "source": "datasheet"}]},
+    {"id": "9", "at": [8.02, 19.05], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "8. direncin bir ucu. Öbür ucu tam karşısındaki 8 numaralı bacaktır.", "en": "One end of resistor 8. The other end is leg 8 right across from it."}, "source": "datasheet"}]},
+    {"id": "10", "at": [8.02, 16.51], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "7. direncin bir ucu. Öbür ucu tam karşısındaki 7 numaralı bacaktır.", "en": "One end of resistor 7. The other end is leg 7 right across from it."}, "source": "datasheet"}]},
+    {"id": "11", "at": [8.02, 13.97], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "6. direncin bir ucu. Öbür ucu tam karşısındaki 6 numaralı bacaktır.", "en": "One end of resistor 6. The other end is leg 6 right across from it."}, "source": "datasheet"}]},
+    {"id": "12", "at": [8.02, 11.43], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "5. direncin bir ucu. Öbür ucu tam karşısındaki 5 numaralı bacaktır.", "en": "One end of resistor 5. The other end is leg 5 right across from it."}, "source": "datasheet"}]},
+    {"id": "13", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. direncin bir ucu. Öbür ucu tam karşısındaki 4 numaralı bacaktır.", "en": "One end of resistor 4. The other end is leg 4 right across from it."}, "source": "datasheet"}]},
+    {"id": "14", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. direncin bir ucu. Öbür ucu tam karşısındaki 3 numaralı bacaktır.", "en": "One end of resistor 3. The other end is leg 3 right across from it."}, "source": "datasheet"}]},
+    {"id": "15", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. direncin bir ucu. Öbür ucu tam karşısındaki 2 numaralı bacaktır.", "en": "One end of resistor 2. The other end is leg 2 right across from it."}, "source": "datasheet"}]},
+    {"id": "16", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "1. direncin bir ucu. Öbür ucu tam karşısındaki 1 numaralı bacaktır.", "en": "One end of resistor 1. The other end is leg 1 right across from it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 10.16], "pins": 16},
+    {"use": "block", "id": "chip", "at": [4.21, 10.16], "w": 6.5, "h": 19.9, "tone": "#24272b", "r": 0.25, "text": ["4116R-1-", "331"], "textColor": "#c3c8cd", "textSize": 1.2, "height": 4, "material": "chip", "title": {"tr": "Direnç ağı", "en": "Resistor network"}, "info": {"tr": "Entegre gibi görünür ama içinde yalnız sekiz ayrı direnç vardır. Her direnç karşılıklı duran iki bacak arasındadır.", "en": "It looks like a chip but holds only eight separate resistors. Each sits between two legs that face each other."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "resistors": [["1", "16", 330], ["2", "15", 330], ["3", "14", 330], ["4", "13", 330], ["5", "12", 330], ["6", "11", 330], ["7", "10", 330], ["8", "9", 330]],
+  "limits": {
+    "tolerancePercent": {"value": 2, "source": "datasheet", "where": "page 2, Isolated Resistors (1 Circuit), resistance tolerance, 50 ohms to 5 megohms"},
+    "powerWattsMax": {"value": 2.25, "source": "datasheet", "where": "page 1, Package Power Rating at 70 °C, 4116R", "when": {"tr": "Bütün parça için kesin üst sınırdır, ortam en çok 70 °C iken. Tek bir dirençte 0,25 W'ı geçme.", "en": "The absolute upper edge for the whole part in air of 70 °C at most. Do not pass 0.25 W in a single resistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Her direnç karşılıklı iki bacaktadır: 1 ile 16, 2 ile 15, 3 ile 14 ve böyle 8 ile 9'a kadar. Yönü yoktur, ters takman bir şey değiştirmez.", "en": "Each resistor sits at two legs that face each other: 1 and 16, 2 and 15, 3 and 14, and so on to 8 and 9. It has no direction, turning it round changes nothing."}, "pins": ["1", "16", "2", "15", "8", "9"]},
+    {"text": {"tr": "74HC595'in QA–QH çıkışlarını 1–8'e, göstergenin a–g ve nokta bacaklarını 16–9'a bağla. Göstergenin ortak ucu GND'ye gider.", "en": "Connect the outputs QA to QH of a 74HC595 to 1 to 8 and the legs a to g and the dot of the display to 16 to 9. The common leg of the display goes to GND."}, "pins": ["1", "8", "16", "9"]},
+    {"text": {"tr": "5 V'ta kırmızı bir segmentten yaklaşık 9 mA geçer. Sekiz segmentin toplamı yaklaşık 73 mA eder ve 74HC595'in 70 mA'lik üst sınırını aşar. Nokta da dahil hepsini sürekli yakacaksan 470 Ω'luk türü seç.", "en": "At 5 V about 9 mA flow through a red segment. Eight of them make about 73 mA, above the edge of 70 mA of a 74HC595. If all of them, the dot included, shall stay on choose the kind with 470 Ω."}, "pins": ["1", "16"]},
+    {"text": {"tr": "İki direnci yan yana bağlarsan 165 Ω, arka arkaya bağlarsan 660 Ω elde edersin.", "en": "Two resistors side by side make 165 Ω, one after the other 660 Ω."}, "pins": ["1", "2", "15", "16"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "4100R series thick film molded DIPs datasheet, Bourns (REV. 09/19)", "url": "https://www.bourns.com/docs/product-datasheets/4100r.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet 4100R: page 1 (4116R: at most 21.97 mm long, 6.71 mm wide, legs 2.54 mm apart, photo, typical marking with the dot at pin 1) and page 2 (1 circuit: isolated resistors). It is drawn 19.9 mm long. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives 100 V as the highest working voltage (page 1) and 0.25 W for each resistor at 70 °C (page 2); neither can be checked for a single resistor here. The currents were worked out for a red LED with 2 V."
+  }
+}

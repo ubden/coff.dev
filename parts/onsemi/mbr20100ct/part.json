@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/mbr20100ct",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MBR20100CT",
+  "title": {"tr": "Çift Schottky diyot (MBR20100CT)", "en": "Dual Schottky diode (MBR20100CT)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Tek gövdede iki Schottky diyot, bilgisayar güç kaynaklarının klasiği. 12 V'luk iki kaynağı tek çıkışta birleştirmek için uygundur: gerilimi yüksek olan devreyi besler, öbürüne geri akım gitmez.", "en": "Two Schottky diodes in one body, a classic of computer power supplies. It suits joining two 12 V supplies into one output: the one with the higher voltage feeds the circuit and no current flows back into the other."},
+  "aliases": ["çift diyot", "dual diode", "ortak katot", "common cathode", "Schottky", "güç diyodu", "power diode", "MBR20100", "B20100G", "MBR20100CTG", "SBR20100CT", "iki kaynak birleştirme", "power OR-ing", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "A1", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Birinci diyodun artı ucu. Akım buradan girip K'den çıkar.", "en": "The plus end of the first diode. Current enters here and leaves at K."}, "source": "datasheet"}]},
+    {"id": "K", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki diyodun ortak eksi ucu. Çıkış buradan alınır.", "en": "The shared minus end of both diodes. The output is taken here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da K'ye bağlıdır, yani çıkış gerilimindedir. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to K too, so it carries the output voltage. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "İkinci diyodun artı ucu. Kullanmıyorsan boş bırak ya da A1 ile birleştir.", "en": "The plus end of the second diode. If you do not use it leave it open or join it with A1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["B20100"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "İçindeki iki diyodun eksi uçları metal sırtta birleşir.", "en": "The minus ends of the two diodes inside meet at the metal back."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "diodes": [["A1", "K"], ["A2", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 0.48, "source": "datasheet", "where": "page 3, Figure 1, typical forward voltage at 1 A, 25 °C", "when": {"tr": "Tipik eğriden okundu, 1 A ve 25 °C için.", "en": "Read from the typical curve for 1 A and 25 °C."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 3, Figure 1, typical forward voltage at 1 A, 25 °C"},
+    "forwardMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current per diode leg at TC = 133 °C", "when": {"tr": "Diyot başına ortalama akım için kesin üst sınırdır, gövde en çok 133 °C iken. Soğutucusuz toplam 1,5 A'i geçme.", "en": "The absolute upper edge for the average current per diode with the case at 133 °C at most. Without a heat sink stay below 1.5 A in all."}},
+    "reverseVoltsMax": {"value": 100, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, MBR20100CT", "when": {"tr": "Her diyotta ters yönde kesin üst sınırdır.", "en": "The absolute upper edge against the direction of the current, in each diode."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: A1, K, A2.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: A1, K, A2."}, "pins": ["A1", "K", "A2"]},
+    {"text": {"tr": "Birinci kaynağın artısı → A1, ikincinin artısı → A2, K → yükün artısı. Bütün eksiler birleşir.", "en": "Plus of the first supply → A1, plus of the second → A2, K → plus of the load. All minus sides are joined."}, "pins": ["A1", "A2", "K"]},
+    {"text": {"tr": "12 V'tan yaklaşık 11,5 V kalır. Kaybolan 0,5 V, sıradan bir silisyum diyotta 0,9 V dolayında olurdu.", "en": "About 11.5 V are left of 12 V. The 0.5 V that are lost would be about 0.9 V in an ordinary silicon diode."}, "pins": ["K"]},
+    {"text": {"tr": "İki kaynak eşit gerilimdeyse yükü paylaşırlar ama eşit paylaşmazlar; her birini yükün tamamını verecek güçte seç.", "en": "If both supplies have the same voltage they share the load, but not equally; choose each strong enough for all of it."}, "pins": ["A1", "A2"]},
+    {"text": {"tr": "Isınan Schottky diyot geriye biraz akım sızdırır. Uzun süre duracak bir pili onun arkasına koyup unutma.", "en": "A hot Schottky diode leaks a little current backwards. Do not leave a battery behind it for weeks and forget it."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MBR2080CT, MBR2090CT, MBR20100CT switch-mode power rectifiers datasheet, ON Semiconductor (MBR20100CT/D, Rev. 1, January 2015)", "url": "https://www.onsemi.com/pdf/datasheet/mbr20100ct-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ON Semiconductor datasheet MBR20100CT/D: page 1 (marking B20100, TO-220AB with the legs 1 anode, 2 cathode, 3 anode, 4 = tab = cathode). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 1.5 A without a heat sink are a careful estimate with about 60 K/W. The leakage of a hot diode has no limit name and is not calculated. The loss of an ordinary diode is a usual value."
+  }
+}

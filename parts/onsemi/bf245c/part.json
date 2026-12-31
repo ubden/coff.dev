@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/bf245c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BF245C",
+  "title": {"tr": "JFET transistör (BF245C)", "en": "JFET transistor (BF245C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BF245 ailesinin en çok akım geçiren grubu. Büyük sinyali bozmadan taşır, bu yüzden güçlü istasyonların yakınındaki alıcılarda ilk kata konur. Karşılığında pili daha çabuk bitirir.", "en": "The group of the BF245 family that passes the most current. It carries big signals without distortion, so it goes into the first stage of receivers near strong stations. In return it empties a battery sooner."},
+  "aliases": ["JFET", "alan etkili transistör", "field effect transistor", "FET", "N kanal", "N channel", "BF245", "BF256C", "BF244C", "anten yükselteci", "antenna amplifier", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "G", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "notes": [{"level": "info", "text": {"tr": "Kapı. Gerilimi S'den yaklaşık 5,35 V düşük olunca yol kapanır. Boşta bırakma: S'ye 1 MΩ ile bağla.", "en": "The gate. When it is about 5.35 V lower than S the way is shut. Do not leave it floating: tie it to S with 1 MΩ."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "G'nin gerilimini S'ninkinin 0,5 V'tan fazla üstüne çıkarma: içindeki diyot iletir. Bu yönde en çok 10 mA geçebilir.", "en": "Do not let G rise more than 0.5 V above S: the diode inside conducts. At most 10 mA may flow that way."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacak sırası üreticiye göre değişebilir. Paketteki veri sayfasına bak.", "en": "The order of the legs may depend on the maker. Look at the datasheet of the one you have."}, "source": "datasheet"}]},
+    {"id": "S", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "G'nin gerilimi bu bacağa göre sayılır.", "en": "The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. G ile S aynı gerilimdeyken bile buradan S'ye akım geçer.", "en": "The minus end of the load goes here. Even with G and S at the same voltage current flows from here to S."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["BF", "245C"], "reach": 4, "title": {"tr": "JFET gövdesi (yazılı düz yüz)", "en": "JFET body (flat printed side)"}, "info": {"tr": "Kapatmak için A'nın dört katı gerilim ister. 9 V'luk ikinci bir pil buna yeter.", "en": "To shut it asks for four times the voltage of the A. A second 9 V battery is enough."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "closeVolts": {"value": 5.35, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate-source voltage of the BF245C at 200 µA: 3.2 V min, 7.5 V max; the middle of the two", "when": {"tr": "En az 3,2, en çok 7,5 V; burada ikisinin ortası. Üretici bunu 0,2 mA daha akarken ölçer; yol ancak biraz sonra tam kapanır.", "en": "At least 3.2, at most 7.5 V; this is the middle of the two. The maker measures it while 0.2 mA still flow; the way is fully shut only a little later."}},
+    "openMilliamps": {"value": 18.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, zero-gate-voltage drain current of the BF245C: 12 mA min, 25 mA max; the middle of the two", "when": {"tr": "En az 12, en çok 25 mA; burada ikisinin ortası. Gerçek parçalar birbirinden çok farklı çıkar.", "en": "At least 12, at most 25 mA; this is the middle of the two. Real parts differ a lot."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Maximum Ratings, drain-gate voltage", "when": {"tr": "D ile G arasında. Kesin üst sınırdır.", "en": "Between D and G. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.35, "source": "datasheet", "where": "page 2, Maximum Ratings, total device dissipation at 25 °C: 350 mW", "when": {"tr": "Ortam 25 °C iken kesin üst sınırdır. Isı, D ile S arasındaki gerilim ile akımın çarpımıdır.", "en": "The absolute upper edge in air of 25 °C. The heat is the voltage between D and S times the current."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, S, D.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: G, S, D."}, "pins": ["G", "S", "D"]},
+    {"text": {"tr": "Akımını S direnciyle ayarla: D → 9 V, S → 330 Ω → GND, G → 1 MΩ → GND. Yaklaşık 6,5 mA akar.", "en": "Set its current with the resistor at S: D → 9 V, S → 330 Ω → GND, G → 1 MΩ → GND. About 6.5 mA flow."}, "pins": ["D", "S", "G"]},
+    {"text": {"tr": "G ile S'yi birleştirip LED bağlama: 25 mA'e kadar akabilir, bu birçok LED için fazladır.", "en": "Do not connect an LED with G and S joined: up to 25 mA may flow, which is too much for many LEDs."}, "pins": ["D"]},
+    {"text": {"tr": "12 V'a dirençsiz bağlarsan 0,22 W ısı çıkar. Sınır 0,35 W'tır, gövde küçük olduğu için elle dokunulmayacak kadar ısınır.", "en": "Straight on 12 V without a resistor it makes 0.22 W of heat. The limit is 0.35 W, and the small body gets too hot to touch."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BF245A, BF245B JFET VHF/UHF amplifiers datasheet, ON Semiconductor (BF245A/D, Rev. 0, June 2001)", "url": "https://www.onsemi.com/pdf/datasheet/bf245a-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ON Semiconductor datasheet BF245A/D: page 2 (case 29-11, style 23: 1 gate, 2 source, 3 drain) and the case drawing of the TO-92. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet is from 2001 and the maker no longer makes the part, but it is still sold. Current and gate voltage are the middle of a range; the currents and the heat of the guide were worked out with these. The advice about strong stations is common practice for JFETs with more current."
+  }
+}

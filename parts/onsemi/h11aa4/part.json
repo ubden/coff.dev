@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/h11aa4",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "H11AA4M",
+  "title": {"tr": "AC girişli optokuplör (H11AA4M)", "en": "Optocoupler with AC input (H11AA4M)"},
+  "category": "semiconductor",
+  "summary": {"tr": "H11AA1M'nin beş kat hassas olanı: LED'den geçen akım kadarı en az çıkışta da akar. Uzun ve ince kabloyla gelen zayıf bir AC sinyali, örneğin bahçe kapısındaki zil butonunu, az akımla güvenle okur.", "en": "Five times as sensitive as the H11AA1M: at least as much current flows at the output as through the LED. It safely reads a weak AC signal that comes along a long thin cable, such as the bell button at a garden gate."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "AC girişli", "AC input", "iki yönlü", "bidirectional", "H11AA4", "uzun kablo", "long cable", "kapı zili", "doorbell", "telefon hattı", "telephone line", "DIP-6"],
+  "size": [8.42, 7.62],
+  "pins": [
+    {"id": "AC1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçeride birbirine ters bağlı iki LED vardır; hangi ucun artı olduğu fark etmez. Yine de direnç koy: 12 V için 1 kΩ, 5 V için 330 Ω. Direnç olmazsa LED'ler bozulur.", "en": "Inside are two LEDs back to back, so it does not matter which end is plus. Put a resistor in front all the same: 1 kΩ for 12 V, 330 Ω for 5 V. Without one the LEDs burn out."}, "source": "datasheet"}]},
+    {"id": "AC2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "LED'lerin öbür ucu. AC1 ile yer değiştirebilir.", "en": "The other end of the LEDs. It may be swapped with AC1."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "B", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "İçerideki transistörün base bacağı. Boş bırak: transistörü zaten ışık açar. Buraya bağlanan uzun bir kablo parazit toplar.", "en": "The base of the transistor inside. Leave it free: the light already opens the transistor. A long wire here picks up noise."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 3.81], "pins": 6},
+    {"use": "block", "id": "chip", "at": [4.21, 3.81], "w": 6.5, "h": 7.2, "tone": "#e6e4dc", "r": 0.25, "text": ["H11AA4"], "textColor": "#33373b", "textSize": 1.25, "height": 4, "title": {"tr": "İki yönlü optokuplör", "en": "Optocoupler for both directions"}, "info": {"tr": "Dışarıdan H11AA1M ile aynıdır. Kazancı en az yüzde 100'dür.", "en": "It looks the same as an H11AA1M. Its gain is at least 100 percent."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#8d9296", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["AC1", "AC2"], ["AC2", "AC1"]],
+  "limits": {
+    "forwardVolts": {"value": 1.17, "source": "datasheet", "where": "page 3, Emitter, input forward voltage at IF = ±10 mA, typ", "when": {"tr": "İçerideki LED için, 10 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 10 mA. At most it is 1.5 V."}},
+    "forwardMilliamps": {"value": 10, "source": "datasheet", "where": "page 3, Emitter, input forward voltage at IF = ±10 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, emitter, continuous forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 10 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 10 mA."}},
+    "transferPercent": {"value": 100, "source": "datasheet", "where": "page 3, Transfer characteristics, current transfer ratio, H11AA4M, at IF = ±10 mA, VCE = 10 V, min", "when": {"tr": "LED'den 10 mA geçerken en az. H11AA1M'de bu 20'dir.", "en": "At least this much with 10 mA through the LED. On an H11AA1M it is 20."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 3, Detector, collector-emitter breakdown voltage, min", "when": {"tr": "C ile E arasında, LED sönükken. Üretici en az bu kadarına dayanacağına söz verir; üstüne çıkma.", "en": "Between C and E while the LED is dark. The maker promises that it stands at least this much; do not go above it."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, detector, continuous collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.27, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, total device power dissipation at 25 °C: 270 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda AC1, AC2 ve boş bacak, sağda yukarıdan aşağı B, C ve E durur.", "en": "Turn the dot to the top left. On the left are AC1, AC2 and an unused leg, on the right B, C and E from top to bottom."}, "pins": ["AC1", "AC2", "B", "C", "E"]},
+    {"text": {"tr": "Kapıdaki buton: 12 V AC ucu → buton → uzun kablo → 4,7 kΩ → AC1, öbür AC ucu → AC2. Kablodan 2–3 mA geçer.", "en": "Button at the gate: 12 V AC end → button → long cable → 4.7 kΩ → AC1, other AC end → AC2. Only 2 to 3 mA flow in the cable."}, "pins": ["AC1", "AC2"]},
+    {"text": {"tr": "Kart tarafı: E → GND, C → dijital pin ve 10 kΩ → kartın sinyal gerilimi, C ile E arasına 10 µF. B boş kalır.", "en": "Board side: E → GND, C → digital pin and 10 kΩ → signal voltage of the board, 10 µF between C and E. B stays free."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Butona basılınca pin 0'a iner ve orada kalır. 10 µF olmasaydı saniyede 100 kısa darbe görürdün.", "en": "When the button is pressed the pin goes down to 0 and stays there. Without the 10 µF you would see 100 short pulses a second."}, "pins": ["C"]},
+    {"text": {"tr": "Zayıf akımla çalışırken 4,7 kΩ'u daha da büyütme: uzun kablo komşu hatlardan parazit toplar ve boşuna haber verir.", "en": "Do not make the 4.7 kΩ even bigger: with too little current a long cable picks up noise from its neighbours and gives false alarms."}, "pins": ["AC1"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "H11AA1M, H11AA4M 6-pin DIP AC input phototransistor optocouplers datasheet, onsemi (H11AA4M/D, Rev. 2, September 2026)", "url": "https://www.onsemi.com/pdf/datasheet/h11aa4m-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet H11AA4M/D: page 1 (schematic: two LEDs back to back at legs 1 and 2, 3 not used, 4 emitter, 5 collector, 6 base; the case is drawn white there) and the case drawing PDIP6 8.51 × 6.35 mm, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet calls the part H11AA4M and gives the gain for 10 mA; at 2 to 3 mA it is a little lower. The breakdown voltage is 30 V at least and 100 V typical. The resistors and the 10 µF were worked out. The bell circuit is common practice."
+  }
+}

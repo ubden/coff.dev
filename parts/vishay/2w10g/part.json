@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "vishay/2w10g",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "2W10G",
+  "title": {"tr": "Köprü diyot (2W10G)", "en": "Bridge rectifier (2W10G)"},
+  "category": "semiconductor",
+  "summary": {"tr": "W06G'nin 2 A'lik kardeşi. Boyu ve bacakları aynıdır; bir vantilatörü ya da LED şeridi 12 V AC'lik bir halojen trafosundan beslemek için biraz daha rahat pay bırakır.", "en": "The 2 A brother of the W06G. Size and legs are the same; it leaves a little more room when a fan or an LED strip shall run from a 12 V AC halogen transformer."},
+  "aliases": ["köprü diyot", "köprü doğrultucu", "diyot köprüsü", "bridge rectifier", "diode bridge", "AC DC", "2W10", "2W06G", "2W04G", "2W005G", "2W10M", "WOG", "LED şerit", "LED strip"],
+  "size": [10.96, 9.9],
+  "pins": [
+    {"id": "+", "at": [10.56, 2.41], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Artı çıkış. Girişin yönü ne olursa olsun burası hep artıdır.", "en": "The plus output. Whatever the direction of the input, this stays plus."}, "source": "datasheet"}]},
+    {"id": "AC1", "label": "~", "at": [0.4, 2.41], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Alternatif gerilim girişi. AC1 ile AC2'nin hangisine hangi ucu bağladığın fark etmez.", "en": "Input for alternating voltage. It does not matter which end you connect to AC1 and which to AC2."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [0.4, 7.49], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi çıkış, devrenin GND'si olur.", "en": "The minus output, it becomes GND of the circuit."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Bu ucu AC girişlerinden biriyle birleştirme: içindeki bir diyot kaynağı kısa devre eder.", "en": "Do not join this with one of the AC inputs: a diode inside would short the supply."}, "source": "datasheet"}]},
+    {"id": "AC2", "label": "~", "at": [10.56, 7.49], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Alternatif gerilimin öbür ucu.", "en": "The other end of the alternating voltage."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.8800000000000003, 2.41], "to": [-1.48, 0], "width": 0.8},
+    {"use": "leg", "at": [1.8800000000000003, 7.49], "to": [-1.48, 0], "width": 0.8},
+    {"use": "leg", "at": [9.08, 2.41], "to": [1.48, 0], "width": 0.8},
+    {"use": "leg", "at": [9.08, 7.49], "to": [1.48, 0], "width": 0.8},
+    {"use": "disc", "id": "body", "at": [5.48, 4.95], "d": 9.35, "tone": "#24272b", "height": 4.8, "title": {"tr": "Köprü gövdesi", "en": "Body of the bridge"}, "info": {"tr": "İçinde dört diyot halka biçiminde bağlıdır. İşaretler üstünde yazar: + ile − çıkış, iki ~ giriştir. Bacaklar altından çıkar.", "en": "Inside four diodes are joined in a ring. The signs are printed on top: + and − are the output, the two ~ the input. The legs leave at the bottom."}},
+    {"use": "silk-text", "at": [5.48, 4.95], "text": "2W10G", "size": 1.6, "weight": 600, "color": "#e3e6e8"},
+    {"use": "silk-text", "at": [8.030000000000001, 2.75], "text": "+", "size": 2.1, "weight": 600, "color": "#e3e6e8"},
+    {"use": "silk-text", "at": [2.9300000000000006, 2.75], "text": "~", "size": 2.1, "weight": 600, "color": "#e3e6e8"},
+    {"use": "silk-text", "at": [2.9300000000000006, 7.25], "text": "−", "size": 2.1, "weight": 600, "color": "#e3e6e8"},
+    {"use": "silk-text", "at": [8.030000000000001, 7.25], "text": "~", "size": 2.1, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "diodes": [["AC1", "+"], ["AC2", "+"], ["-", "AC1"], ["-", "AC2"]],
+  "limits": {
+    "forwardVolts": {"value": 1.0, "source": "datasheet", "where": "page 2, Figure 3, typical forward voltage characteristics per diode at 1 A, 25 °C", "when": {"tr": "Tek bir diyotta, 1 A geçerken, üreticinin tipik eğrisinden okundu. Akım hep iki diyottan geçer, kayıp bunun iki katıdır.", "en": "In one diode at 1 A, read from the typical curve of the maker. The current always passes two diodes, so twice as much is lost."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 2, Figure 3, typical forward voltage characteristics per diode at 1 A, 25 °C"},
+    "forwardMilliampsMax": {"value": 2000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum average forward rectified output current, 9.5 mm lead length", "when": {"tr": "Ortalama akım için kesin üst sınırdır. Bacakları kısa kesip geniş bir bakır yüzeye lehimlersen daha serin kalır.", "en": "The absolute upper edge for the average current. It stays cooler with short legs soldered to a wide copper area."}},
+    "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum repetitive peak reverse voltage, 2W10G", "when": {"tr": "AC girişinin tepe gerilimi için kesin üst sınırdır.", "en": "The absolute upper edge for the peak of the AC input."}}
+  },
+  "guide": [
+    {"text": {"tr": "Üstten bak: artının tam çaprazında eksi, öteki iki köşede ~ vardır.", "en": "Look from above: minus is right across from plus, the other two corners are ~."}, "pins": ["+", "-", "AC1", "AC2"]},
+    {"text": {"tr": "Trafonun iki ucunu ~ bacaklarına bağla. + ile − arasına 2200 µF, 25 V'luk bir kondansatör koy.", "en": "Connect the two ends of the transformer to the ~ legs. Put a 2200 µF, 25 V capacitor between + and −."}, "pins": ["AC1", "AC2", "+", "-"]},
+    {"text": {"tr": "12 V AC'den az yük varken 15 V'u geçen bir gerilim çıkar. 12 V'luk LED şerit için arkasına 12 V'a düşüren bir regülatör koy.", "en": "With a small load 12 V AC make more than 15 V. For a 12 V LED strip put a regulator behind it that brings it down to 12 V."}, "pins": ["+"]},
+    {"text": {"tr": "2 A sınırı kondansatörsüz devre içindir. Kondansatör varken akım kısa ve yüksek darbelerle gelir, bu yüzden 1,5 A'de kal.", "en": "The edge of 2 A is meant for a circuit without a capacitor. With one the current comes in short, high pulses, so stay at 1.5 A."}, "pins": ["+"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2W005G to 2W10G glass passivated single-phase bridge rectifiers datasheet, Vishay (document 88528, 9 July 2020)", "url": "https://www.vishay.com/docs/88528/2w005g.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet 88528: page 3 (case style WOG: 8.84 to 9.86 mm wide, 4.1 to 5.6 mm tall, legs in a square of 5.08 mm; the maker shows them from below, here they are seen from above). The legs are drawn bent outwards to 10.16 mm for a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The voltages were worked out with two diodes in the way. The 1.5 A with a capacitor are a careful own value; Figure 1 draws about 1.4 to 1.8 A for a capacitive load at 25 °C. The body is drawn as a full circle; the real one has a flat side. The case colour is judged."
+  }
+}

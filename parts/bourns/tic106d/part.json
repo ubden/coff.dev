@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "bourns/tic106d",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "TIC106D",
+  "title": {"tr": "Tristör (TIC106D)", "en": "Thyristor (TIC106D)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Eski elektronik kitaplarında ve kitlerinde sık geçen duyarlı tristör. 5 mikroamper kadar az bir kapı akımıyla açılabilir. Artık üretilmiyor; elindeki eski bir devreyi anlamak ya da onarmak için burada.", "en": "A sensitive thyristor that often appears in old electronics books and kits. It can open with a gate current as small as 5 microamperes. It is no longer made; it is here so that you can understand or repair an old circuit."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "TIC106", "TIC106M", "TIC106S", "TIC106N", "eski kit", "old kit", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da A'ya bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to A too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 1 kΩ.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 1 kΩ."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIC106D"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Büyük gövdesine rağmen kapısı çok duyarlıdır. Metal sırt A'ya bağlıdır.", "en": "In spite of its big case its gate is very sensitive. The metal back is joined with A."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.7, "source": "datasheet", "where": "page 2, Electrical Characteristics, peak on-state voltage at IT = 5 A, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 5 A'de en çok.", "en": "The voltage left between A and K while it is open, at most, at 5 A."}},
+    "forwardMilliamps": {"value": 5000, "source": "datasheet", "where": "page 2, Electrical Characteristics, peak on-state voltage at IT = 5 A"},
+    "gateVolts": {"value": 0.6, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate trigger voltage, typ", "when": {"tr": "Tipik. 0,4 V ile 1 V arasında değişir.", "en": "Typical. It lies between 0.4 V and 1 V."}},
+    "gateMilliamps": {"value": 0.005, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate trigger current: 5 µA, typ", "when": {"tr": "Tipik: 5 mikroamper. En çok 0,2 mA.", "en": "Typical: 5 microamperes. At most 0.2 mA."}},
+    "holdMilliamps": {"value": 5, "source": "datasheet", "where": "page 2, Electrical Characteristics, holding current with RGK = 1 kΩ, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş.", "en": "The value of the worst part; no typical one is given."}},
+    "switchMilliampsMax": {"value": 3200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, average on-state current at 80 °C case temperature", "when": {"tr": "Ortalama akım için kesin üst sınırdır, gövde en çok 80 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the average current, with the case at 80 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 400, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, repetitive peak off-state voltage, TIC106D", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 1, case drawing (1 cathode, 2 anode, 3 gate); page 2, Electrical Characteristics"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "Artı → lamba ya da motor → A, K → eksi.", "en": "Plus → lamp or motor → A, K → minus."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → G. G ile K arasına da 1 kΩ koy; bu direnç olmazsa parazitle kendiliğinden açılabilir.", "en": "Board pin → 1 kΩ → G. Also put 1 kΩ between G and K; without this resistor noise can open it by itself."}, "pins": ["G", "K"]},
+    {"text": {"tr": "Kapıyı 0,2 A'den fazla akımla zorlama; dirençsiz bir düğme bunu kolayca aşar.", "en": "Do not force more than 0.2 A into the gate; a button without a resistor easily passes that."}, "pins": ["G"]},
+    {"text": {"tr": "Yerine yeni bir parça gerekiyorsa C106D'ye bak: benzer duyarlılıktadır ve bacak sırası aynıdır, ama gövdesi daha küçüktür.", "en": "If you need a new part in its place look at the C106D: it is about as sensitive and has the same order of legs, but a smaller case."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIC106 series silicon controlled rectifiers datasheet, Bourns (obsolete part)", "url": "https://bourns.com/docs/technical-documents/obsolete-parts/TIC106_obsolete.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet TIC106: page 1 (TO-220 package, top view, pin 1 cathode, 2 anode, 3 gate; pin 2 is in contact with the mounting base). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet is marked obsolete by the maker. Only the largest holding current and on-state voltage are given. The 1 A without a heat sink are a careful estimate. The tip about the C106D compares the two sheets only, not every circuit."
+  }
+}

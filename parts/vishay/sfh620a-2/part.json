@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "vishay/sfh620a-2",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "SFH620A-2",
+  "title": {"tr": "AC girişli optokuplör (SFH620A-2)", "en": "Optocoupler with AC input (SFH620A-2)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Kazancı seçilmiş iki yönlü optokuplör: LED akımının yüzde 63 ile 200'ü arası çıkışa geçer. İki yana dönen bir DC motora gerilim gidip gitmediğini, sürücüsü hangi yöne sürerse sürsün, tek parçayla anlarsın.", "en": "A two way optocoupler with a sorted gain: between 63 and 200 percent of the LED current appear at the output. With this one part you see whether a DC motor that runs both ways gets voltage, whichever way its driver turns it."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "AC girişli", "AC input", "iki yönlü", "bidirectional", "SFH620A", "SFH620", "motor yönü", "H köprüsü", "H bridge", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "AC1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçeride birbirine ters bağlı iki LED vardır; hangi ucun artı olduğu fark etmez. Yine de direnç koy: 12 V için 1 kΩ, 5 V için 330 Ω. Direnç olmazsa LED'ler bozulur.", "en": "Inside are two LEDs back to back, so it does not matter which end is plus. Put a resistor in front all the same: 1 kΩ for 12 V, 330 Ω for 5 V. Without one the LEDs burn out."}, "source": "datasheet"}]},
+    {"id": "AC2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "LED'lerin öbür ucu. AC1 ile yer değiştirebilir.", "en": "The other end of the LEDs. It may be swapped with AC1."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile okuyan devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the plus of the circuit that reads."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.66, "tone": "#24272b", "r": 0.25, "text": ["SFH620A"], "textColor": "#c3c8cd", "textSize": 1.15, "height": 4, "material": "chip", "title": {"tr": "İki yönlü optokuplör", "en": "Optocoupler for both directions"}, "info": {"tr": "Tire işaretinden sonraki rakam kazanç grubudur: -1 en düşük, -3 en yüksek.", "en": "The digit after the dash is the gain group: -1 is the lowest, -3 the highest."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["AC1", "AC2"], ["AC2", "AC1"]],
+  "limits": {
+    "forwardVolts": {"value": 1.25, "source": "datasheet", "where": "page 3, Electrical Characteristics, input, forward voltage at IF = ±60 mA, typ", "when": {"tr": "İçerideki LED için, 60 mA'de tipik. En çok 1,65 V.", "en": "For the LED inside, typical at 60 mA. At most it is 1.65 V."}},
+    "forwardMilliamps": {"value": 60, "source": "datasheet", "where": "page 3, Electrical Characteristics, input, forward voltage at IF = ±60 mA, typ"},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, forward current: ±60 mA", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici akım oranını 10 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives the current ratio for 10 mA."}},
+    "transferPercent": {"value": 63, "source": "datasheet", "where": "page 3, Current Transfer Ratio, SFH620A-2, at IF = ±10 mA, VCE = 5 V, min", "when": {"tr": "LED'den 10 mA geçerken en az. Bu grupta en çok 200.", "en": "At least this much with 10 mA through the LED. In this group at most 200."}},
+    "switchVoltsMax": {"value": 70, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector current", "when": {"tr": "Her kanal için kesin üst sınırdır. Ne kadar akım geçeceğini LED'in akımı belirler.", "en": "The absolute upper edge for each channel. How much current really flows depends on the current in the LED."}},
+    "powerWattsMax": {"value": 0.25, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, coupler, total power dissipation: 250 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda AC1 ve AC2, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. On the left are AC1 and AC2, on the right C and E from top to bottom."}, "pins": ["AC1", "AC2", "C", "E"]},
+    {"text": {"tr": "Motorun iki ucu: biri → 1 kΩ → AC1, öbürü → AC2. Motor 12 V'la döndüğü sürece, yön ne olursa olsun LED'lerden biri yanar.", "en": "The two ends of the motor: one → 1 kΩ → AC1, the other → AC2. While the motor gets 12 V one of the LEDs shines, whatever the direction."}, "pins": ["AC1", "AC2"]},
+    {"text": {"tr": "Kart tarafı: E → GND, C → dijital pin ve 10 kΩ → kartın sinyal gerilimi. Pin 1 ise motora gerilim gitmiyordur.", "en": "Board side: E → GND, C → digital pin and 10 kΩ → signal voltage of the board. If the pin is 1 the motor gets no voltage."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Hızı PWM ile ayarlıyorsan pin de hızlı hızlı değişir. Tek okuma yerine birkaç okumanın çoğunluğuna bak.", "en": "If you set the speed by PWM the pin changes fast as well. Do not trust one reading, take what most of several readings say."}, "pins": ["C"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SFH620A, SFH6206 optocoupler, phototransistor output, AC input datasheet, Vishay (document 83675, Rev. 2.4, 7 March 2023)", "url": "https://www.vishay.com/docs/83675/sfh620a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet 83675: page 1 (legs 1 anode/cathode, 2 cathode/anode, 3 emitter, 4 collector) and the package drawing DIP-4 (legs 2.54 mm apart, rows 7.62 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The forward voltage is named at 60 mA, where the sheet also ends; at 10 mA it is a little less. The resistors were worked out. The colour of the case is judged."
+  }
+}

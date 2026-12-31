@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "littelfuse/s8025l",
+  "kind": "part",
+  "brand": "Littelfuse",
+  "name": "S8025L",
+  "title": {"tr": "Tristör (S8025L)", "en": "Thyristor (S8025L)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Metal sırtı yalıtılmış 25 A'lik tristör. Birkaç tanesini ya da başka parçaları aynı soğutucuya vidalayabilirsin, sırtlar birbirine kısa devre yapmaz. Kapısı güçlü bir işaret ister.", "en": "A 25 A thyristor with an insulated metal back. You can screw several of them, or other parts, to the same heat sink without shorting their backs. Its gate asks for a strong signal."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "S6025L", "S4025L", "S8025LTP", "S6025LTP", "Sxx25L", "yalıtılmış sırt", "isolated tab", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt içeride hiçbir bacağa bağlı değildir. Metal bir kutuya araya bir şey koymadan vidalanabilir.", "en": "The metal back is not joined with any leg inside. It can be screwed to a metal box with nothing in between."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 270 Ω.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 270 Ω."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["S8025L"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Dışarıdan öteki TO-220 parçalara benzer ama sırtla içerideki silisyum arasında yalıtkan bir katman vardır.", "en": "From outside it looks like other TO-220 parts, but an insulating layer sits between the back and the silicon inside."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.6, "source": "datasheet", "where": "page 3, electrical characteristics, VTM at 50 A for the 25 A device, max", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 50 A'de en çok.", "en": "The voltage left between A and K while it is open, at most, at 50 A."}},
+    "forwardMilliamps": {"value": 50000, "source": "datasheet", "where": "page 3, electrical characteristics, VTM at 50 A for the 25 A device"},
+    "gateVolts": {"value": 1.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, VGT, max", "when": {"tr": "En çok. Tipik değer verilmemiş.", "en": "At most. No typical value is given."}},
+    "gateMilliamps": {"value": 18, "source": "datasheet", "where": "page 2, Electrical Characteristics, IGT of the 25 A device: 1 mA min, 35 mA max; the middle of the two", "when": {"tr": "En az 1, en çok 35 mA; burada ikisinin ortası. Bir kartın pini için çoktur.", "en": "At least 1, at most 35 mA; this is the middle of the two. That is a lot for a board pin."}},
+    "holdMilliamps": {"value": 50, "source": "datasheet", "where": "page 2, Electrical Characteristics, IH, max", "when": {"tr": "En kötü parçanın değeri; tipik değer verilmemiş.", "en": "The value of the worst part; no typical one is given."}},
+    "switchMilliampsMax": {"value": 16000, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, average on-state current, Sxx25L, TC = 75 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, metal sırt en çok 75 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the average current, with the metal back at 75 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 800, "source": "datasheet", "where": "page 8, Product Selector, S8025L, voltage 800 V; page 9, Part Numbering System, 80 = 800 V", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "pages 2 and 3, electrical characteristics; page 7, case drawing (cathode, anode, gate)"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "12 V artı → büyük lamba ya da ısıtıcı → A, K → eksi. Yük en az 50 mA çekmeli.", "en": "12 V plus → big lamp or heater → A, K → minus. The load must draw at least 50 mA."}, "pins": ["A", "K"]},
+    {"text": {"tr": "12 V'tan bir düğmeyle aç: 12 V → 270 Ω → düğme → G. Bu yaklaşık 39 mA verir, en isteksiz parçaya bile yeter.", "en": "Open it with a button from the 12 V: 12 V → 270 Ω → button → G. That gives about 39 mA, enough even for the most reluctant part."}, "pins": ["G"]},
+    {"text": {"tr": "Kartla açacaksan pini doğrudan bağlama: 40 mA pini bozabilir. Araya 2N2222 gibi bir transistör koy; akım kapıya 12 V'tan gelsin.", "en": "To open it from a board do not connect the pin directly: 40 mA can harm the pin. Put a transistor such as a 2N2222 in between and let the gate current come from the 12 V."}, "pins": ["G"]},
+    {"text": {"tr": "Kapatmak için 12 V'u bir an kes.", "en": "To shut it break the 12 V for a moment."}, "pins": ["A"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Sxx20x and Sxx25x series 20 A and 25 A standard SCRs datasheet, Littelfuse", "url": "https://www.littelfuse.com/assetdocs/switching-thyristor-sxx20x-sxx25x-datasheet?assetguid=7CCAA6CD-4318-4C16-B5CE-306D14D88055", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Littelfuse datasheet Sxx20x and Sxx25x: page 7 (case TO-220AB isolated tab, legs cathode, anode, gate). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives no typical values: gate current is the middle of 1 and 35 mA, the others are the largest. The gate resistor is worked out. The sheet names 50 K/W to the air for this case; the 1 A without a heat sink follow from that."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "ween/bt151-500r",
+  "kind": "part",
+  "brand": "WeEn",
+  "name": "BT151-500R",
+  "title": {"tr": "Tristör (BT151-500R)", "en": "Thyristor (BT151-500R)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Bir kez açılınca kendini açık tutan elektronik anahtar. Kapısına kısa bir işaret yeter: içinden akım geçtikçe açık kalır. Kapı bir an açılıp kapansa bile susmayan 12 V'luk bir alarm için çok uygundur.", "en": "An electronic switch that keeps itself on once it is opened. A short signal at its gate is enough: it stays open for as long as current flows through it. It suits a 12 V alarm that goes on sounding even when the door is open for only a moment."},
+  "aliases": ["tristör", "thyristor", "SCR", "silicon controlled rectifier", "BT151", "BT151-500", "BT151-650R", "BT151-800R", "alarm", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]},
+    {"id": "A", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Tristör açılınca akım buradan girip K'den çıkar.", "en": "The minus end of the load goes here. When the thyristor is open the current enters here and leaves at K."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da A'ya bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal back is connected to A too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Kapı bacağı. Buraya kısa bir an akım girince tristör açılır. Önüne her zaman direnç koy: 220 Ω.", "en": "The gate. A short current into this leg opens the thyristor. Always put a resistor in front of it: 220 Ω."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "G'ye K'den 5 V'tan daha eksi bir gerilim verme.", "en": "Do not make G more than 5 V negative against K."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BT151", "500R"], "reach": 4, "title": {"tr": "Tristör gövdesi (yazılı yüz)", "en": "Thyristor body (printed side)"}, "info": {"tr": "Yazılı yüzün arkası metaldir ve ısı oradan çıkar. İçinde bir kapılı diyot vardır: akım yalnız A'dan K'ye geçer, o da G'ye işaret geldikten sonra.", "en": "The back of the printed side is metal and the heat leaves there. Inside is a diode with a gate: current flows only from A to K, and only after a signal at G."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.4, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 23 A, typ", "when": {"tr": "Açıkken A ile K arasında kalan gerilim, 23 A'de tipik. 1 A'de 1 V kadardır.", "en": "The voltage left between A and K while it is open, typical at 23 A. At 1 A it is about 1 V."}},
+    "forwardMilliamps": {"value": 23000, "source": "datasheet", "where": "page 7, Characteristics, on-state voltage at IT = 23 A"},
+    "gateVolts": {"value": 0.6, "source": "datasheet", "where": "page 7, Characteristics, gate trigger voltage at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En çok 1,5 V.", "en": "Typical. At most 1.5 V."}},
+    "gateMilliamps": {"value": 2, "source": "datasheet", "where": "page 7, Characteristics, gate trigger current at VD = 12 V, IT = 0.1 A, typ", "when": {"tr": "Tipik. En isteksiz parça 15 mA isteyebilir.", "en": "Typical. The most reluctant part may ask for 15 mA."}},
+    "holdMilliamps": {"value": 7, "source": "datasheet", "where": "page 7, Characteristics, holding current at VD = 12 V, typ", "when": {"tr": "Tipik. Yükün akımı bunun altına inince tristör kapanır. Kimi parça 20 mA'de kapanır.", "en": "Typical. When the load draws less than this the thyristor shuts. Some parts shut at 20 mA already."}},
+    "switchMilliampsMax": {"value": 7500, "source": "datasheet", "where": "page 3, Limiting values, average on-state current, half sine wave, Tmb ≤ 109 °C", "when": {"tr": "Ortalama akım için kesin üst sınırdır, metal sırt en çok 109 °C iken. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge for the average current, with the metal back at 109 °C at most. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 500, "source": "datasheet", "where": "page 3, Limiting values, repetitive peak off-state voltage", "when": {"tr": "A ile K arasında, tristör kapalıyken. Kesin üst sınırdır.", "en": "Between A and K while the thyristor is off. This is the absolute upper edge."}}
+  },
+  "works": {
+    "as": "thyristor",
+    "pins": {"gate": "G", "anode": "A", "cathode": "K"},
+    "source": "datasheet",
+    "where": "page 2, pinning (1 cathode, 2 anode, 3 gate); page 7, Characteristics, gate trigger current and holding current"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: K, A, G.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: K, A, G."}, "pins": ["K", "A", "G"]},
+    {"text": {"tr": "12 V artı → siren ya da lamba → A, K → 12 V eksi. Kartın GND'si de aynı eksiye bağlanır.", "en": "12 V plus → siren or lamp → A, K → 12 V minus. GND of the board goes to the same minus."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 220 Ω → G. Pini kısa bir an 1 yap, sonra 0'a indir: tristör açık kalır.", "en": "Board pin → 220 Ω → G. Set the pin to 1 for a moment and back to 0: the thyristor stays open."}, "pins": ["G"]},
+    {"text": {"tr": "Pini 0 yapmak onu kapatmaz. Susturmak için yükün akımını bir an kes: artı kabloya normalde kapalı bir düğme koy.", "en": "Setting the pin to 0 does not switch it off. To silence it stop the current of the load for a moment: put a normally closed button into the plus wire."}, "pins": ["A"]},
+    {"text": {"tr": "Tek bir LED gibi az akım çeken bir yük onu açık tutamayabilir. En az 40 mA çeken bir yük seç.", "en": "A load that draws little, such as a single LED, may not keep it open. Choose a load that draws at least 40 mA."}, "pins": ["A"]},
+    {"text": {"tr": "Bu parça prizdeki elektrikle çalışan aletlerde de kullanılır, ama bu program onunla ilgili değildir. Burada yalnız pil ve adaptör gerilimiyle çalış.", "en": "This part is also used in devices that run from the wall socket, but this program is not about that. Work only with batteries and adapters here."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BT151-500R SCR product data sheet, WeEn Semiconductors (22 February 2018)", "url": "https://ween-semi.com/datasheet/BT151-500R.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "WeEn datasheet BT151-500R: page 2 (pinning 1 cathode, 2 anode, 3 gate, mounting base = anode, front view) and the package outline of the TO-220AB. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 40 mA are the largest latching current (page 7; 10 mA typical); the calculation only knows the holding current. The 1 A without a heat sink are worked out from 60 K/W (page 6). Siren and button are general practice."
+  }
+}
