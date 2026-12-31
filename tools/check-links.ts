@@ -37,10 +37,18 @@ export function sources(): Map<string, string[]> {
   return all;
 }
 
+const byHost = <T,>(list: Iterable<T>, urlOf: (t: T) => string): Map<string, T[]> => {
+  const hosts = new Map<string, T[]>();
+  for (const one of list) {
+    const { host } = new URL(urlOf(one));
+    (hosts.get(host) ?? hosts.set(host, []).get(host)!).push(one);
+  }
+  return hosts;
+};
+
 /** One question after the other for each server, many servers at once. */
 export async function lookAll(urls: Iterable<string>, ask?: Fetch, pause = 250): Promise<Map<string, State>> {
-  const hosts = Map.groupBy(urls, (u) => new URL(u).host);
-  const waiting = [...hosts.values()].sort((a, b) => b.length - a.length);
+  const waiting = [...byHost(urls, (u) => u).values()].sort((a, b) => b.length - a.length);
   const found = new Map<string, State>();
   await Promise.all(Array.from({ length: 24 }, async () => {
     for (let list = waiting.shift(); list; list = waiting.shift())
@@ -61,8 +69,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`${all.size} addresses: ${of('there').length} there, ${dead.length} gone, ${unknown.length} that do not answer a program.\n`);
   if (dead.length) console.log(`Gone:\n${dead.map(([url, files]) => `- ${url}\n  ${files.join(', ')}`).join('\n')}\n`);
   if (unknown.length) {
-    const hosts = Map.groupBy(unknown, ([url]) => new URL(url).host);
-    console.log(`No answer: ${[...hosts].map(([host, list]) => `${host} (${list.length})`).join(', ')}`);
+    console.log(`No answer: ${[...byHost(unknown, ([url]) => url)].map(([host, list]) => `${host} (${list.length})`).join(', ')}`);
   }
   process.exitCode = dead.length ? 1 : 0;
 }
