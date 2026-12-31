@@ -17,6 +17,8 @@ export function between(points: readonly (readonly [number, number])[], x: numbe
   return from + ((to - from) * (x - a)) / (b - a);
 }
 
+/** Volts from which on the light of a light barrier is bright enough for its other half. */
+const LIGHTS = 2;
 /** Sound: microseconds for the way to a thing one centimetre away and back, at 20 °C. */
 const ECHO = 58.3;
 
@@ -59,19 +61,21 @@ export function buildMover(kit: Kit): boolean {
     case 'sensor': {
       // Two numbers for each output: what it does, and when that ends. 0: it shows what it measures, 1: it holds
       // its largest value or, as the signal of a microphone, is on its way back, 2: it notices nothing.
+      const [shines, dark] = (works.lamp ?? []).map(node);
+      const lamp = shines === undefined ? undefined : watch((v) => v[shines]! - v[dark!]! - LIGHTS);
       const outputs = Object.entries(works.gives!).map(([pin, g], i) => {
         const [does, ends] = [2 * i, 2 * i + 1];
         [memory[does], memory[ends]] = [0, Infinity];
         const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
-        const measured = () => between(g.at, socket.sense(g.of));
+        const feels = () => (lamp === undefined || bit(lamp) ? socket.sense(g.of) : g.at.at(-1)![0]);
+        const measured = () => between(g.at, feels());
         const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : g.swings ? Math.max(0, 2 * quiet - measured()) : quiet);
         holds(pin, g.ohms, (supply) => (bit(0) ? Math.min(g.share ? volts() * supply : volts(), Math.max(0, supply - (g.below ?? 0))) : undefined), g.sinks);
         /** What it measures has changed. */
         const look = () => {
           if (g.snaps) {
-            const feels = socket.sense(g.of);
-            if (feels >= g.at[1]![0]) memory[does] = 3;
-            else if (feels <= g.at[0]![0]) memory[does] = 0;
+            if (feels() >= g.at[1]![0]) memory[does] = 3;
+            else if (feels() <= g.at[0]![0]) memory[does] = 0;
           } else if (g.swings) {
             // In silence it does not swing, and there is nothing to work out.
             if (Math.abs(measured() - quiet) < 1e-3) [memory[does], memory[ends]] = [0, Infinity];
@@ -102,6 +106,16 @@ export function buildMover(kit: Kit): boolean {
         for (const o of outputs) if (memory[o.ends]! <= socket.now() + 1e-9) o.end();
         wait();
       };
+      return true;
+    }
+    case 'load-cell': {
+      const [plus, minus, up, down] = (['plus', 'minus', 'up', 'down'] as const).map((job) => list(job)[0]!) as [string, string, string, string];
+      const gives = works.gives![up]!;
+      // Under a weight two of the four get longer and two shorter. `more`: its share of the change.
+      for (const [a, b, more] of [[plus, up, -1], [up, minus, 1], [plus, down, 1], [down, minus, -1]] as const) {
+        const one = add(new Line(uid, [a, b], [node(a), node(b)], 1 / works.ohms!));
+        socket.follow(() => (one.passes = 1 / (works.ohms! * (1 + more * between(gives.at, socket.sense(gives.of))))));
+      }
       return true;
     }
     case 'current-sensor': {

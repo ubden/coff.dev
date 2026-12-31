@@ -45,8 +45,10 @@ export interface Works {
   open?: string[];
   /** Strength of the outputs at one supply voltage or at several. */
   drive?: Drive[];
-  /** For "sensor": what its output pins show. */
+  /** For "sensor": what its output pins show. For "load-cell": how far `up` comes above `down`, as a share of its supply. */
   gives?: Record<string, Gives>;
+  /** For "sensor": plus and minus of the light that it looks at, where the item has one. Without it the sensor is dark, as if it felt its largest value. */
+  lamp?: [plus: string, minus: string];
   /** For motors that go to a place. */
   turns?: Turns;
   /**
@@ -201,6 +203,8 @@ export const WORKS = {
   switches: { on: 'many', one: 'many', other: 'many' },
   /** Shows what it measures as a voltage, see `gives`. */
   sensor: {},
+  /** Four resistors that bend under a weight, `ohms` from `plus` to `minus`. A weight lifts `up` a tiny bit and lowers `down`, see `gives`. */
+  'load-cell': { plus: 'one', minus: 'one', up: 'one', down: 'one' },
   /**
    * A signal generator with the resistance `ohms` at each output. Its settings are `shape`, `hertz`, `volts` from the
    * lowest to the highest point, and `middle`. Those of a second output have a 2 at the end.
@@ -269,7 +273,8 @@ export const DEVICES = {
   max30102: {},
   ads1115: { in: 'many' },
   ina219: { plus: 'one', minus: 'one' },
-  hx711: { data: 'one', clock: 'one' },
+  /** `excite`: the voltage that it gives a load cell; `cell`: plus and minus of the first input, then of the second. Without them a load cell belongs to the item. */
+  hx711: { data: 'one', clock: 'one', excite: 'maybe', cell: 'some' },
   // Clocks, storage, more pins and the rest
   ds3231: { out: 'maybe' },
   pca9685: { out: 'many', off: 'maybe' },
@@ -411,7 +416,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -447,7 +452,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');
-  const resists = ['current-sensor', 'signal'].includes(works.as) || SLIDERS.has(works.as) || MEASURED.has(works.as);
+  const resists = ['current-sensor', 'signal', 'load-cell'].includes(works.as) || SLIDERS.has(works.as) || MEASURED.has(works.as);
   if (resists ? !(works.ohms! > 0) && works.as !== 'ina219' : works.ohms !== undefined) bad('"ohms" belongs to parts that measure a current, to signal generators and to resistors with a sliding contact');
   if (['shunt', 'signal', 'solar'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt", "signal" and "solar"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
@@ -457,7 +462,10 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
   for (const id of works.open ?? []) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
   if (NEEDS_DRIVE.has(works.as) && !works.drive?.length) bad('"drive" is missing');
-  if ((works.as === 'sensor') !== !!works.gives) bad('"gives" belongs to the behaviour "sensor"');
+  if (['sensor', 'load-cell'].includes(works.as) !== !!works.gives) bad('"gives" belongs to the behaviours "sensor" and "load-cell"');
+  if (works.lamp && (works.as !== 'sensor' || works.lamp.length !== 2 || works.lamp.some((id) => !pins.has(id)))) bad('"lamp" belongs to a "sensor" and names two pins');
+  if (works.as === 'load-cell' && (Object.keys(works.gives ?? {}).join() !== jobOf(works, 'up')[0] || !Object.values(works.gives ?? {}).every((g) => g.share))) bad('"gives" of a "load-cell" tells the share of the supply at the pin "up"');
+  if (works.as === 'hx711' && (jobOf(works, 'cell').length % 2 || !!jobOf(works, 'cell').length !== !!jobOf(works, 'excite').length)) bad('"cell" has plus and minus of each input, and goes together with "excite"');
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);

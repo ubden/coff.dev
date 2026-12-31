@@ -43,6 +43,7 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
   'times-table-trainer': { fresh: ['bus-volts'] },
   'water-tank-bar': { fresh: ['bus-volts'] },
   'drum-machine': { fresh: ['too-many-volts'] },
+  'emergency-stop': { fresh: ['too-many-volts'] },
   'secret-knock': { fresh: ['too-many-volts'] },
   'floor-finder': { fresh: ['bus-volts', 'bus-volts'] },
   'wind-vane': { fresh: ['bus-volts', 'bus-volts'] },

@@ -1,10 +1,21 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { boardOf, build } from '../src/index.ts';
 import { load as itemOf } from '../../project/test/desk.ts';
 
 const names = (id: string) => boardOf(itemOf(id))!.names;
 const lines = (id: string) => boardOf(itemOf(id))!.chip.uarts.map((u) => (u ? `${u.rx}/${u.tx}` : '-')).join(' ');
 const problem = (id: string, code: string) => build(code, itemOf(id)).problem?.text.en;
+
+it('tells each program when it was built, not when the first one was', () => {
+  vi.useFakeTimers();
+  const at = (time: Date) => {
+    vi.setSystemTime(time);
+    const { __DATE__, __TIME__ } = { ...boardOf(itemOf('arduino/uno-r3'))!.macros };
+    return `${__DATE__} ${__TIME__}`;
+  };
+  expect([at(new Date(2027, 0, 5, 8, 0, 1)), at(new Date(2027, 11, 24, 18, 30))]).toEqual(['"Jan  5 2027" "08:00:01"', '"Dec 24 2027" "18:30:00"']);
+  vi.useRealTimers();
+});
 
 describe('the numbers and names of a board', () => {
   // As the pins_arduino.h of each Arduino core has them.

@@ -302,6 +302,8 @@ export class Bench {
   private readonly zeros: number[] = [];
   private zeroOf = new Map<number, number>();
   private island: Links;
+  /** The island of each node, for the many times that it is asked. */
+  private roots: number[] = [];
   private readonly fixed: Uint8Array;
   private readonly follow: (() => void)[] = [];
   private hands: AllHands = new Map();
@@ -498,6 +500,7 @@ export class Bench {
       if (p instanceof Line && !(p instanceof Capacitor) && !p.passes) continue;
       for (const side of (p instanceof Block && p.apart?.map((places) => places.map((i) => p.nodes[i]!))) || [p.nodes]) for (const n of side) this.island.join(side[0]!, n);
     }
+    this.roots = Array.from({ length: this.count }, (_, n) => this.island.root(n));
     this.zeroOf = new Map();
     this.fixed.fill(0);
     for (const z of this.zeros) {
@@ -922,6 +925,7 @@ export class Bench {
         item,
         node: (pin) => this.nodeOf(uid, pin),
         wired,
+        meets: (a, b) => this.roots[a] === this.roots[b],
         add: this.add,
         ...(lamps.length && { lit: (v: Float64Array) => shines(lamps)(lamps.flatMap((l) => l.nodes.map((n) => v[n]!))) }),
         inner: () => (this.pulls.push(this.count), this.count++),

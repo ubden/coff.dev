@@ -3414,6 +3414,7 @@ class Compiler {
   private each(s: Extract<Stmt, { k: 'each' }>): void {
     const wanted = s.item.type.k === 'ref' ? s.item.type.to : s.item.type;
     // `for (int pin : {2, 3, 4})`
+    if (s.list.k === 'list' && this.setting.family === 'avr') fail(s.list.at, 'Bu kartın derleyicisi döngüde süslü parantezli liste tanımaz. Listeyi önce bir diziye koy: int list[] = {1, 2, 3};', 'The compiler of this board knows no list in braces in a loop. Put it into an array first: int list[] = {1, 2, 3};');
     const t: Type = s.list.k !== 'list' ? this.typeOf(s.list) : !s.list.items.length ? fail(s.list.at, 'Bu liste boş.', 'This list is empty.') : { k: 'array', n: s.list.items.length, of: wanted.k === 'auto' ? this.decayed(this.typeOf(s.list.items[0]!)) : wanted };
     if (t.k === 'struct' && methodsOf(t, 'begin').length + this.drawnOf(t, 'begin').length) return this.walk(s);
     // `for (JsonObject one : list)`: the class says how many there are and gives each one.

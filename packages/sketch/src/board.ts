@@ -526,10 +526,18 @@ function read(item: Item): Board | undefined {
   const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
   // The Digispark counts its analog pins in another order.
   const a0 = (family === 'avr' && !/^ATtiny/.test(item.chip!)) || family === 'esp8266' || /SAMD21/.test(item.chip!) ? names['A0'] : undefined;
-  const now = new Date();
-  const [date, year, time] = [now.toLocaleDateString('en-US', { month: 'short' }), now.getFullYear(), now.toTimeString().slice(0, 8)];
-  // As every compiler writes them: a day below 10 has a space in front.
-  const macros: Record<string, string> = { ...MACROS, __DATE__: `"${date} ${String(now.getDate()).padStart(2)} ${year}"`, __TIME__: `"${time}"`, __FILE__: '"sketch.ino"' };
+  const macros: Record<string, string> = {
+    ...MACROS,
+    // As every compiler writes them, each time it runs: a day below 10 has a space in front.
+    get __DATE__() {
+      const now = new Date();
+      return `"${now.toLocaleDateString('en-US', { month: 'short' })} ${String(now.getDate()).padStart(2)} ${now.getFullYear()}"`;
+    },
+    get __TIME__() {
+      return `"${new Date().toTimeString().slice(0, 8)}"`;
+    },
+    __FILE__: '"sketch.ino"',
+  };
   // The macro of the small boards gives a whole number, the function of the others does not.
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
   if (BOARDS[item.id]) macros[BOARDS[item.id]!] = '1';

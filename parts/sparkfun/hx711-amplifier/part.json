@@ -12,17 +12,18 @@
   "size": [30.48, 22.86],
   "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
   "pins": [
-    {"id": "RED", "at": [1.27, 6.35], "kind": "passive", "side": "left", "optional": true, "functions": ["E+"], "notes": [{"level": "info", "text": {"tr": "Yük hücresinin kırmızı teli, besleme.", "en": "The red wire of the load cell, its supply."}, "source": "guide"}]},
+    {"id": "RED", "at": [1.27, 6.35], "kind": "rail", "volts": 4.3, "side": "left", "optional": true, "functions": ["E+"], "notes": [{"level": "info", "text": {"tr": "Yük hücresinin kırmızı teli, besleme.", "en": "The red wire of the load cell, its supply."}, "source": "guide"}]},
     {"id": "BLK", "at": [1.27, 8.89], "kind": "passive", "side": "left", "optional": true, "functions": ["E-"], "notes": [{"level": "info", "text": {"tr": "Yük hücresinin siyah teli, eksi.", "en": "The black wire of the load cell, minus."}, "source": "guide"}]},
     {"id": "WHT", "at": [1.27, 11.43], "kind": "passive", "side": "left", "optional": true, "functions": ["A-"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel. Ağırlık arttıkça sayı küçülüyorsa yeşil telle yer değiştir.", "en": "The white wire. If the number falls when the weight grows, swap it with the green one."}, "source": "guide"}]},
     {"id": "GRN", "at": [1.27, 13.97], "kind": "passive", "side": "left", "optional": true, "functions": ["A+"], "notes": [{"level": "info", "text": {"tr": "Yeşil tel, bazı yük hücrelerinde mavidir.", "en": "The green wire, on some load cells it is blue."}, "source": "guide"}]},
     {"id": "YLW", "at": [1.27, 16.51], "kind": "passive", "side": "left", "optional": true, "functions": ["Shield"], "notes": [{"level": "info", "text": {"tr": "Kablonun parazit kalkanı içindir. Yük hücrende böyle bir tel yoksa boş kalır.", "en": "For the shield of the cable against noise. Stays open if your load cell has no such wire."}, "source": "guide"}]},
-    {"id": "VDD", "at": [29.21, 6.35], "kind": "supply", "side": "right", "functions": ["Logic supply"], "notes": [{"level": "caution", "text": {"tr": "Sinyallerin gerilimini belirler. ESP32 ve Pico için 3,3 V, Uno için 5 V ver.", "en": "Sets the voltage of the signals. Give it 3.3 V for an ESP32 or a Pico, 5 V for an Uno."}, "source": "guide"}]},
     {"id": "VCC", "at": [29.21, 8.89], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Ölçüm bölümünü ve yük hücresini besler. 5 V olması sayıyı daha sakin yapar.", "en": "Feeds the measuring part and the load cell. 5 V gives a steadier number."}, "source": "guide"}]},
+    {"id": "VDD", "at": [29.21, 6.35], "kind": "supply", "side": "right", "functions": ["Logic supply"], "notes": [{"level": "caution", "text": {"tr": "Sinyallerin gerilimini belirler. ESP32 ve Pico için 3,3 V, Uno için 5 V ver.", "en": "Sets the voltage of the signals. Give it 3.3 V for an ESP32 or a Pico, 5 V for an Uno."}, "source": "guide"}]},
     {"id": "DAT", "at": [29.21, 11.43], "kind": "output", "side": "right", "functions": ["Data"], "notes": [{"level": "info", "text": {"tr": "Herhangi bir dijital pine bağlanır. SparkFun örneğinde 3.", "en": "Goes to any digital pin, 3 in the SparkFun example."}, "source": "guide"}]},
     {"id": "CLK", "at": [29.21, 13.97], "kind": "input", "side": "right", "functions": ["Clock"], "notes": [{"level": "info", "text": {"tr": "Herhangi bir dijital pine bağlanır. SparkFun örneğinde 2. I2C değildir, SCL pinini aramana gerek yok.", "en": "Goes to any digital pin, 2 in the SparkFun example. This is not I2C, no need to look for the SCL pin."}, "source": "guide"}]},
     {"id": "GND", "at": [29.21, 16.51], "kind": "ground", "side": "right", "functions": ["GND"]}
   ],
+  "joined": [["GND", "BLK"]],
   "drawing": [
     {"use": "mounting-hole", "at": [2.54, 20.32], "d": 3.3},
     {"use": "mounting-hole", "at": [27.94, 20.32], "d": 3.3},
@@ -63,8 +64,7 @@
     "supplyVoltsMax": {"value": 5, "source": "product", "where": "Features & Specs, operation voltage 2.7V--5V", "when": {"tr": "VCC ve VDD için çalışma aralığının üst ucu.", "en": "For VCC and VDD, upper end of the working range."}},
     "supplyMilliamps": {"value": 1.5, "source": "product", "where": "Features & Specs, operation current: < 1.5mA", "when": {"tr": "En çok. Yük hücresinin çektiği akım bunun içinde değildir.", "en": "At most. The current of the load cell is not included."}}
   },
-  "senses": [{"id": "grams"}],
-  "works": {"as": "hx711", "pins": {"data": "DAT", "clock": "CLK"}, "source": "datasheet", "where": "Serial interface, reset and power-down sequence"},
+  "works": {"as": "hx711", "pins": {"data": "DAT", "clock": "CLK", "excite": "RED", "cell": ["GRN", "WHT"]}, "source": "datasheet", "where": "Serial interface, reset and power-down sequence"},
   "guide": [
     {"text": {"tr": "Yük hücresinin tellerini rengine göre bağla: kırmızı RED, siyah BLK, beyaz WHT, yeşil GRN.", "en": "Connect the wires of the load cell by colour: red to RED, black to BLK, white to WHT, green to GRN."}, "pins": ["RED", "BLK", "WHT", "GRN"]},
     {"text": {"tr": "Uno'da VCC ile VDD'yi birlikte 5 V'a bağla. ESP32'de VCC'yi 5 V'a, VDD'yi 3,3 V'a bağla.", "en": "On an Uno connect VCC and VDD both to 5 V. On an ESP32 connect VCC to 5 V and VDD to 3.3 V."}, "pins": ["VCC", "VDD"]},

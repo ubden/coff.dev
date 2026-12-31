@@ -19,6 +19,20 @@ function watch(b: Bench, uid: string, pin: string, seconds: number, step = 1): n
   return seen;
 }
 
+it('a light barrier takes the beam for cut while its sending half has no power', () => {
+  const seen = (more: string[]) => {
+    const b = wire({ u: uno, x: 'adafruit/2168-break-beam' }, ['u:5V x:VCC', 'u:GND1 x:GND', 'u:D2 x:OUT', ...more]);
+    const at = (touch: number) => {
+      b.setHands(hands({ u: { pins: { D2: 'up' } }, x: { sense: { touch } } }));
+      b.run(0.01);
+      return b.probe('u', 'D2', 'GND1')! > 2.5;
+    };
+    return [at(0), at(1), at(0)];
+  };
+  expect(seen(['u:5V x:LED+', 'u:GND1 x:LED-'])).toEqual([true, false, true]);
+  expect(seen([])).toEqual([false, false, false]);
+});
+
 describe('servo SG90', () => {
   const desk = () => wire({ u: uno, s: 'towerpro/sg90', p: 'generic/battery-aa-4' }, ['p:+ s:VCC', 'p:- s:GND', 'u:GND1 p:-', 'u:D9 s:Signal']);
   const go = (b: Bench, us: number, seconds: number) => {
@@ -45,6 +59,11 @@ describe('servo SG90', () => {
     expect(Math.abs(b.look().amps('s', 'VCC')!)).toBeCloseTo(0.006, 3);
     go(b, 2400, 0.2);
     expect(Math.abs(b.look().amps('s', 'VCC')!)).toBeGreaterThan(0.2);
+  });
+
+  it('hears no signal without a common ground', () => {
+    const b = wire({ u: uno, s: 'towerpro/sg90', p: 'generic/battery-aa-4' }, ['p:+ s:VCC', 'p:- s:GND', 'u:D9 s:Signal']);
+    expect(go(b, 500, 0.5).shows).toBe(90);
   });
 
   it('stops where it is when the pulses end', () => {

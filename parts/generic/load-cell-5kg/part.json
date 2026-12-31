@@ -47,6 +47,8 @@
   "limits": {
     "voltsMax": {"value": 10, "source": "tal220", "where": "Specifications, excitation voltage 5 ~ 10 Vdc", "when": {"tr": "E+ ile E- arasında. Üreticinin önerdiği çalışma aralığının üst ucu.", "en": "Between E+ and E-. Upper end of the working range the maker recommends."}}
   },
+  "senses": [{"id": "grams"}],
+  "works": {"as": "load-cell", "pins": {"plus": "E+", "minus": "E-", "up": "A+", "down": "A-"}, "ohms": 1000, "gives": {"A+": {"of": "grams", "at": [[0, 0.00004], [5000, 0.00104]], "share": true, "ohms": 1000}}, "source": "tal220", "where": "Specifications: input and output resistance 1000 Ω, rated output 1.0 mV/V at 5 kg. The sheet has 0.1 % at zero; here a plate of 200 g already lies on the bar, as on a scale"},
   "guide": [
     {"text": {"tr": "Bu parçayı karta doğrudan bağlama. Önce HX711 modülüne bağla: kırmızı E+, siyah E-, beyaz A-, yeşil A+.", "en": "Do not connect this part directly to the board. Connect it to an HX711 module first: red to E+, black to E-, white to A-, green to A+."}, "pins": ["E+", "E-", "A-", "A+"]},
     {"text": {"tr": "Kabloların çıktığı ucu iki M5 vidayla sağlam bir tahtaya tuttur. Altına ince bir parça koy ki çubuğun öteki ucu aşağı eğilebilsin.", "en": "Fix the end with the wires to a solid board with two M5 screws. Put a thin spacer under it so that the other end of the bar can bend down."}},

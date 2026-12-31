@@ -58,7 +58,7 @@
     "switchMilliampsMax": {"value": 100, "source": "product", "where": "Technical details, output current capability of receiver 100mA sink", "when": {"tr": "OUT'a giren akım için üst sınır.", "en": "The upper edge for the current into OUT."}}
   },
   "senses": [{"id": "touch"}],
-  "works": {"as": "sensor", "gives": {"OUT": {"of": "touch", "at": [[0, 1], [1, 0]], "share": true, "ohms": 1000000000000, "sinks": 1, "snaps": true}}, "source": "learn", "where": "Low while the beam is broken, open collector with an extra pull-up. A finger in the beam breaks it. The resistance while on is not given and set to 1 Ω"},
+  "works": {"as": "sensor", "gives": {"OUT": {"of": "touch", "at": [[0, 1], [1, 0]], "share": true, "ohms": 1000000000000, "sinks": 1, "snaps": true}}, "lamp": ["LED+", "LED-"], "source": "learn", "where": "Low while the beam is broken, open collector with an extra pull-up. A finger in the beam breaks it. The resistance while on is not given and set to 1 Ω"},
   "guide": [
     {"text": {"tr": "İki yarının kırmızı kablolarını 5 V'a, siyah kablolarını GND'ye bağla.", "en": "Connect the red wires of both halves to 5 V and the black wires to GND."}, "pins": ["VCC", "GND", "LED+", "LED-"]},
     {"text": {"tr": "Beyaz ya da sarı kabloyu bir dijital pine bağla ve pini INPUT_PULLUP yap. Böylece ek direnç gerekmez ve çıkış yalnız kartın kendi gerilimine çıkar.", "en": "Connect the white or yellow wire to a digital pin and set the pin to INPUT_PULLUP. Then you need no extra resistor and the output only rises to the voltage of the board itself."}, "pins": ["OUT"]},

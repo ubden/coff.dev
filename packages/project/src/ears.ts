@@ -14,6 +14,8 @@ const LOWEST = 20;
 const LEAST = 0.05;
 /** Seconds after which an old high or low voltage no longer counts. */
 const FORGETS = 0.03;
+/** Seconds of its voltage that an active buzzer sums up: long enough for the pulses of a dimmed pin. */
+const LISTENS = 0.02;
 /** Turns that are looked at: enough for a steady number, few enough to follow a melody. */
 const COUNT = 5;
 
@@ -29,6 +31,8 @@ export interface Ear {
 class Beeper implements Ear {
   private sum = 0;
   private time = 0;
+  /** The same of the piece of time before this one. */
+  private past = [0, 0];
   private last = 0;
   private readonly hertz: number;
   private readonly full: number;
@@ -38,11 +42,15 @@ class Beeper implements Ear {
     this.full = full;
   }
   hear(from: number, to: number, volts: number): void {
+    if (this.time > LISTENS) this.past = [this.sum, this.time], (this.sum = this.time = 0);
     this.sum += volts * (to - from);
     this.time += to - from;
   }
   sound(): Sound | undefined {
-    if (this.time > 0) this.last = this.sum / this.time;
+    // What was long ago counts no more. Only a very short piece also needs the one before it.
+    const [sum, time] = this.time < LISTENS / 4 ? [this.sum + this.past[0]!, this.time + this.past[1]!] : [this.sum, this.time];
+    if (time > 0) this.last = sum / time;
+    this.past = [0, 0];
     this.sum = this.time = 0;
     // With less voltage it gets weaker, and below a good third it stays silent.
     const volume = Math.min(1, (this.last / this.full - 0.4) / 0.6);

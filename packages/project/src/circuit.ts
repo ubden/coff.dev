@@ -1,4 +1,4 @@
-import { limitOf, propOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
+import { jobOf, limitOf, propOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
 
@@ -74,9 +74,14 @@ export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax
 
 /** Pins of a relay or an optocoupler that touch nothing else in the part, so the two sides are two circuits. */
 export function sideOf(c: Contact): string {
-  const own = (c.item.contacts ?? []).flat();
-  const apart = own.includes(c.pin.id) && own.length < c.item.pins.length && !c.item.pins.some((p) => own.includes(p.id) && (p.kind === 'supply' || p.kind === 'ground'));
-  return apart ? `${c.placed.uid} contacts` : c.placed.uid;
+  const { works, pins } = c.item;
+  const [common, rest, way] = works?.as === 'relays' ? (['common', 'rest', 'way'] as const).map((job) => jobOf(works, job)) : [];
+  const own = c.item.contacts ?? common?.flatMap((pin, i) => [rest?.[i], way?.[i]].flatMap((end) => (end ? [[pin, end]] : []))) ?? [];
+  const all = own.flat();
+  // Each relay of a module is a circuit of its own. All its ways start at the same pin.
+  const from = own.find((pair) => pair.includes(c.pin.id))?.[0];
+  const apart = from !== undefined && new Set(all).size < pins.length && !pins.some((p) => all.includes(p.id) && (p.kind === 'supply' || p.kind === 'ground'));
+  return apart ? `${c.placed.uid} ${from}` : c.placed.uid;
 }
 
 const isPower = (item: Item): boolean => item.category === 'power';

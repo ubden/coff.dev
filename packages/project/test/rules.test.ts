@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkProject, fitPart, powerBudget } from '../src/index.ts';
-import { build as desk } from './desk.ts';
+import { build as desk, load } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const rules = (...args: Parameters<typeof build>) => checkProject(build(...args), catalogue).map((f) => f.rule);
@@ -172,6 +172,14 @@ describe('checkProject', () => {
   ];
   for (const [rule, parts, wires] of cases) it(`finds "${rule}" in ${wires}`, () => expect(rules(parts, wires)).toContain(rule));
 
+  it('lets the contacts of a relay module switch a circuit with a ground of its own', () => {
+    const items = new Map([...catalogue, ['relays', load('generic/relay-module-5v-2')]]);
+    const told = (more: string) => checkProject(build({ u: 'uno', b: 'battery', x: 'relays', m: 'motor', n: 'motor' }, `u.5V-x.VCC u.GND1-x.GND1 u.D2-x.IN1 b.PLUS-x.COM1 x.NO1-m.1 m.2-b.MINUS ${more}`), items).map((f) => f.rule);
+    expect(told('')).not.toContain('no-common-ground');
+    // The second relay of the module switches something of the board. That still joins nothing.
+    expect(told('u.3V3-x.COM2 x.NO2-n.1 n.2-u.GND2')).not.toContain('no-common-ground');
+    expect(told('b.PLUS-x.IN2')).toContain('no-common-ground');
+  });
   it('accepts a speaker and a buzzer on a transistor with resistor and diode', () => {
     expect(rules({ u: 'uno', q: 'npn', b: 'resistor', r: { item: 'resistor', props: { ohms: 100 } }, s: 'speaker', d: 'diode' }, 'u.5V-r.1 r.2-s.+ s.--q.C q.E-u.GND1 u.D2-b.1 b.2-q.B d.K-s.+ d.A-s.-')).toEqual([]);
     expect(rules({ u: 'uno', q: 'npn', b: 'resistor', s: 'buzzer', d: 'diode' }, 'u.5V-s.+ s.--q.C q.E-u.GND1 u.D2-b.1 b.2-q.B d.K-s.+ d.A-s.-')).toEqual([]);

@@ -667,18 +667,19 @@ void loop() { for (int i = 0; i < 3; i++) { Serial.print(adc.readADC(i)); Serial
 });
 
 describe('HX711', () => {
+  const CELL = ['c:E+ d:E+', 'c:E- d:E-', 'c:A+ d:A+', 'c:A- d:A-'];
   it('can be read by hand', () => {
     const source = (loop: string) => `
 void setup() { Serial.begin(9600); pinMode(3, OUTPUT); pinMode(2, INPUT); }
 void loop() { ${loop} Serial.println(count); }`;
-    const read = (loop: string) => Number(lines(new Trial({ u: UNO, d: 'generic/hx711-module' }, WIRES, source(loop)).sense('d', { grams: 1000 }).run(0.7))[1]);
+    const read = (loop: string) => Number(lines(new Trial({ u: UNO, d: 'generic/hx711-module', c: 'generic/load-cell-5kg' }, WIRES, source(loop)).sense('c', { grams: 1000 }).run(0.7))[1]);
     const bits = read('long count = 0; while (digitalRead(2)); for (int i = 0; i < 24; i++) { digitalWrite(3, HIGH); count = count << 1 | digitalRead(2); digitalWrite(3, LOW); } digitalWrite(3, HIGH); digitalWrite(3, LOW);');
     const bytes = read('while (digitalRead(2)); long count = 0; for (int i = 0; i < 3; i++) count = count << 8 | shiftIn(2, 3, MSBFIRST); digitalWrite(3, HIGH); digitalWrite(3, LOW);');
     expect(bits).toBeGreaterThan(400_000);
     expect(bytes).toBe(bits);
   });
 
-  const WIRES = ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D2 d:DT', 'u:D3 d:SCK'];
+  const WIRES = ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D2 d:DT', 'u:D3 d:SCK', ...CELL];
   const START = `
 #include "HX711.h"
 const int LOADCELL_DOUT_PIN = 2;
@@ -686,7 +687,7 @@ const int LOADCELL_SCK_PIN = 3;
 HX711 scale;`;
 
   it('takes the weight away with tare() and gives grams', () => {
-    const t = new Trial({ u: UNO, d: 'generic/hx711-module' }, WIRES, `${START}
+    const t = new Trial({ u: UNO, d: 'generic/hx711-module', c: 'generic/load-cell-5kg' }, WIRES, `${START}
 void setup() {
   Serial.begin(57600);
   scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN);
@@ -695,14 +696,14 @@ void setup() {
   scale.tare();
   Serial.println(millis());
 }
-void loop() { Serial.println(scale.get_units(), 1); }`).sense('d', { grams: 0 }).run(1.6);
+void loop() { Serial.println(scale.get_units(), 1); }`).sense('c', { grams: 0 }).run(1.6);
     const [empty, ready, ...units] = lines(t).map(Number) as [number, number, number];
     expect(Math.abs(empty)).toBeGreaterThan(1000);
     // The first result after 400 ms, then ten more, 100 ms each.
     expect(ready).toBeGreaterThanOrEqual(1390);
     expect(ready).toBeLessThan(1430);
     expect(units[0]).toBe(0);
-    t.sense('d', { grams: 500 }).run(1);
+    t.sense('c', { grams: 500 }).run(1);
     expect(Number(last(t))).toBeCloseTo(500, 0);
     expect(lines(t).length).toBeLessThan(16);
     expect(t.notes).toEqual([]);
@@ -711,16 +712,36 @@ void loop() { Serial.println(scale.get_units(), 1); }`).sense('d', { grams: 0 })
   it('is not ready between two results and when the pins are swapped', () => {
     const loop = `void setup() { Serial.begin(57600); scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN); }
 void loop() { if (scale.is_ready()) { Serial.println(scale.read()); Serial.println(scale.is_ready()); } else { Serial.println("HX711 not found."); } delay(1000); }`;
-    const t = new Trial({ u: UNO, d: 'generic/hx711-module' }, WIRES, `${START}\n${loop}`).run(1.5);
+    const t = new Trial({ u: UNO, d: 'generic/hx711-module', c: 'generic/load-cell-5kg' }, WIRES, `${START}\n${loop}`).run(1.5);
     expect(lines(t)[0]).toBe('HX711 not found.');
     expect(lines(t)[2]).toBe('0');
-    const swapped = new Trial({ u: UNO, d: 'generic/hx711-module' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D3 d:DT', 'u:D2 d:SCK'], `${START}\n${loop}`).run(1.5);
+    const swapped = new Trial({ u: UNO, d: 'generic/hx711-module', c: 'generic/load-cell-5kg' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D3 d:DT', 'u:D2 d:SCK'], `${START}\n${loop}`).run(1.5);
     expect(new Set(lines(swapped))).toEqual(new Set(['HX711 not found.']));
     expect(swapped.notes.join()).toContain('the wrong way round');
   });
 
+  it('reads the load cell as it is wired', () => {
+    const source = `${START}
+void setup() { Serial.begin(9600); scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN); }
+void loop() { Serial.println(scale.read()); }`;
+    const weigh = (cell: string[], grams: number) => {
+      const t = new Trial({ u: UNO, d: 'generic/hx711-module', c: 'generic/load-cell-5kg' }, [...WIRES.slice(0, 4), ...cell], source).sense('c', { grams }).run(1);
+      return { value: Number(lines(t)[1]), told: t.rig.wiring.device('d')?.advice?.en ?? '' };
+    };
+    // 1 mV for each volt at 5 kg, and the whole range is 0.5 V divided by 128.
+    const [empty, full] = [weigh(CELL, 0), weigh(CELL, 5000)];
+    expect((full.value - empty.value) / ((1e-3 / (0.5 / 128)) * 2 ** 23)).toBeCloseTo(1, 3);
+    expect(full.told).toBe('');
+    // With the signal wires swapped the number falls instead.
+    expect(weigh([...CELL.slice(0, 2), 'c:A+ d:A-', 'c:A- d:A+'], 5000).value).toBeCloseTo(-full.value, -1);
+    // Without its supply the cell gives nothing, and without a signal wire anything.
+    const without = CELL.map((wire) => weigh(CELL.filter((w) => w !== wire), 5000));
+    expect(without.map((w) => w.told.includes('Connect all four wires'))).toEqual([true, true, true, true]);
+    expect(without.map((w) => Math.abs(w.value) < 10)).toEqual([true, true, false, false]);
+  });
+
   it('gives its bits out one after the other', () => {
-    const { state, site, senses, wire } = alone('generic/hx711-module', { data: 'DT', clock: 'SCK' }, { grams: 100 });
+    const { state, site, senses, wire } = alone('adafruit/hx711-breakout', { data: 'DATA', clock: 'SCK' }, { grams: 100 });
     const chip = new Hx711(site);
     chip.start();
     expect(wire()).toBe(1);

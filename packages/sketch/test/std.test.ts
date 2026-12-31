@@ -23,6 +23,13 @@ const said = (source: string, family = 'esp32') => {
 };
 const sketch = (head: string, code: string) => `${head}\nvoid setup() {\n${code} }\nvoid loop() {}`;
 
+it('knows that the compiler of an AVR takes no list in braces in a loop', () => {
+  const loop = sketch('', 'for (int x : {1, 2, 3}) delay(x);');
+  expect(said(loop)).toEqual([]);
+  expect(said(loop, 'avr')).toContain('Put it into an array first');
+  expect(said(sketch('int list[] = {1, 2, 3};', 'for (int x : list) delay(x);'), 'avr')).toEqual([]);
+});
+
 describe('mistakes with containers are shown in the line of the program', () => {
   const problem = (head: string, code: string) => {
     const p = run(head, code).problem;

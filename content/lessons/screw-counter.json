@@ -471,8 +471,7 @@
  "check": [
   {
    "hold": {
-    "cell": {},
-    "amp": {
+    "cell": {
      "sense": {
       "grams": 120
      }
@@ -484,7 +483,7 @@
   },
   {
    "hold": {
-    "amp": {
+    "cell": {
      "sense": {
       "grams": 155
      }
@@ -542,7 +541,7 @@
   },
   {
    "hold": {
-    "amp": {
+    "cell": {
      "sense": {
       "grams": 207.5
      }
@@ -583,7 +582,7 @@
   },
   {
    "hold": {
-    "amp": {
+    "cell": {
      "sense": {
       "grams": 270.5
      }
@@ -624,7 +623,7 @@
   },
   {
    "hold": {
-    "amp": {
+    "cell": {
      "sense": {
       "grams": 120
      }

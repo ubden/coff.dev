@@ -222,6 +222,14 @@ describe('chips that connect and choose', () => {
     expect(own.bench.sound('c')).toBeUndefined();
     expect(own.set({ D9: 'high' }, 0.1).amps('c', 'VCC')).toBeCloseTo(0.03, 3);
     expect(own.bench.sound('c')).toEqual({ hertz: 2300, volume: 1 });
+    // Only the end of a long time counts, and the pulses of a dimmed pin are one weaker tone.
+    own.set({ D9: 'high' }, 0);
+    own.bench.run(1);
+    own.bench.setHands(new Map([['u', { pins: { D9: 'low' } }]]));
+    own.bench.run(0.03);
+    expect(own.bench.sound('c')).toBeUndefined();
+    own.set({ D9: { hertz: 490, duty: 0.6 } }, 0.1);
+    expect(own.bench.sound('c')!.volume).toBeLessThan(0.9);
     const plain = like({});
     plain.set({ D9: 'high' }, 0.1);
     plain.bench.sound('c');

@@ -1,8 +1,11 @@
+import type { Text } from '@coff/catalog';
 import { Device } from './device.ts';
 
 /** Seconds between two results, and until the first one after the power came on or the input was changed. */
 const ROUND = 0.1;
 const SETTLE = 0.4;
+/** What the pins of an HX711 without a load cell show: nothing holds them, so the number jumps. */
+const jumps = (n: number): number => ((n * 2_654_435_761) % 2 ** 24) - 2 ** 23;
 /** The clock line at 1 for this long switches the chip off, in seconds. */
 const OFF = 60e-6;
 /** A load cell for 5 kg gives 1 mV for each volt of its supply at full weight. At gain 128 the range ends at 3.9 mV. */
@@ -20,6 +23,8 @@ export class Hx711 extends Device {
   /** Pulses since the result was ready: 24 bring the bits, one to three more choose the next input. */
   private pulses = 0;
   private value = 0;
+  /** Results without a load cell. */
+  private lost = 0;
   /** When the next result is ready. */
   private due = 0;
   private gain = 128;
@@ -33,11 +38,31 @@ export class Hx711 extends Device {
     this.show();
   }
 
-  /** The number as it is now. The second input, with gain 32, has no load cell. */
+  /** The number as it is now. The second input, with gain 32, has no load cell where the item brings its own. */
   private weigh(): number {
-    if (this.gain === 32) return 0;
-    const counts = Math.round(((this.site.sense('grams') * PER_GRAM + EMPTY) * this.gain) / 128);
+    const [excite] = this.jobs('excite');
+    const cell = this.jobs('cell');
+    if (this.gain === 32 && cell.length < 4) return 0;
+    const counts = excite ? this.measure(this.gain === 32 ? cell.slice(2) : cell, excite) : Math.round(((this.site.sense('grams') * PER_GRAM + EMPTY) * this.gain) / 128);
     return Math.max(-MOST - 1, Math.min(MOST, counts));
+  }
+
+  /** The number that comes from the load cell on its pins. */
+  private measure([plus, minus]: string[], excite: string): number {
+    const [high, low] = [plus, minus].map((pin) => (pin ? this.site.volts(pin) : undefined));
+    // Without a wire at that pin nobody works out its voltage, but the chip measures with it all the same.
+    const supply = this.site.volts(excite) || this.site.item.pins.find((p) => p.id === excite)!.volts!;
+    const loose = high === undefined || low === undefined;
+    // No load cell is quite even. Where both signals are the same, it has no supply.
+    if (this.gain !== 32) this.advice = loose || Math.abs(high - low) < 1e-6 * supply ? this.wires([excite, plus!, minus!]) : undefined;
+    return loose ? jumps(++this.lost) : Math.round(((high - low) / (supply / 2 / this.gain)) * 2 ** 23);
+  }
+  private wires(pins: string[]): Text {
+    const names = pins.map((id) => this.site.item.pins.find((p) => p.id === id)?.label ?? id);
+    return {
+      tr: `HX711 yük hücresinden sinyal almıyor, bu yüzden sayı ağırlığı göstermiyor. Hücrenin dört telini de bağla: iki besleme teli (${names[0]} ve eksisi) ile iki sinyal teli (${names[1]}, ${names[2]}).`,
+      en: `The HX711 gets no signal from a load cell, so its number does not show the weight. Connect all four wires of the cell: the two for its supply (${names[0]} and its minus) and the two for the signal (${names[1]}, ${names[2]}).`,
+    };
   }
 
   private get asleep(): boolean {

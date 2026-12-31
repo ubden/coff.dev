@@ -9,6 +9,8 @@ export interface Socket {
   item: Item;
   node(pin: string): number;
   wired(pin: string): boolean;
+  /** Whether anything leads from one node to the other. Without a common ground a signal has no way back. */
+  meets(a: number, b: number): boolean;
   add<P extends Part>(part: P): P;
   /** Amperes through its light, for a part that has one. */
   lit?(v: Float64Array): number;
@@ -269,7 +271,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     }
     const at = node(pin);
     const line = (v: Float64Array, now: boolean) => (now ? levels.down : levels.up) * (levels.of === 'volts' ? 1 : v[vcc]! - v[gnd]!);
-    return watch((v, now) => sign * (v[at]! - v[gnd]! - line(v, sign > 0 ? now : !now)));
+    return watch((v, now) => sign * ((socket.meets(at, gnd) ? v[at]! - v[gnd]! : 0) - line(v, sign > 0 ? now : !now)));
   };
   const inputs = (job: string) => list(job).map(input);
   const bit = (i: number | undefined, missing = false): boolean => (i === undefined ? missing : chip.bits[i]!);
