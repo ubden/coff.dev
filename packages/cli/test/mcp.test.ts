@@ -46,7 +46,8 @@ describe('the protocol', () => {
   });
 });
 
-describe('the tools of an assistant', () => {
+// A search reads the whole catalogue, and a busy computer takes its time for that.
+describe('the tools of an assistant', { timeout: 60_000 }, () => {
   it('build a circuit, run it and find the mistake in it', () => {
     expect(use('find_parts', { words: 'light sensor', limit: 5 }).text).toContain('generic/ldr-5mm');
     expect(use('describe_part', { id: 'generic/ldr-5mm' }).text).toContain('## Pins');

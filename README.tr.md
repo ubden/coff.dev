@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve dersler</b><br>İlk ışıktan yürüyen robota, 17 kitte 97 ders.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 97 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -97,7 +97,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Canlı pinler.** Arduino programına iki satır ekle, kartının pinleri çizimde yansın. Kütüphanesi [firmware/coff-link](firmware/coff-link) klasöründe.
 
 **Öğren ve paylaş**
-- **Dersler ve kitler** Türkçe ve İngilizce. Yedi ders kart da program da istemez.
+- **Örnekler ve kitler** Türkçe ve İngilizce, her biri adım adım anlatılmış. Konusuna, kartına ve zorluğuna göre süz. Yedi örnek kart da program da istemez.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu, ekran için resim.
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; malzeme listesi ve bağlantı tablosuyla. Wokwi devreleri de açılır.
@@ -138,15 +138,15 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 |---|---|
 | `apps/desktop/` | Arayüz; `src-tauri/` içinde onu taşıyan pencere |
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
-| `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, dersler, kitler |
+| `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, örnekler, kitler |
 | `packages/sketch/` | Arduino ve MicroPython programları: okur, devrede çalıştırır |
 | `packages/robot/` | Robotlar: nasıl hareket ettikleri, sensörlerinin ne gördüğü |
 | `packages/cli/` | [Komut satırı](docs/command-line.md) ve yapay zekâ yardımcıları için sunucu |
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
 | `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
-| `content/` | Dersler, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md) ve [ders](docs/lesson-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
+| `content/` | Örnekler, kitler, arıza sözlüğü |
+| `docs/` | [Parça](docs/item-format.md) ve [örnek](docs/lesson-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |
@@ -162,7 +162,7 @@ Yeni bir kart ya da parça tek dosyadır, programlama istemez: [docs/item-format
 | Ne | Lisans |
 |---|---|
 | Kod | [MIT](LICENSE-MIT) ya da [Apache-2.0](LICENSE-APACHE), seçim senin |
-| Çizimler ve dersler | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| Çizimler ve örnekler | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Pin ve parça verisi | [CC0 1.0](LICENSES/CC0-1.0.txt) |
 
 Kart ve parça adları sahiplerine aittir. Yalnız bir çizimin ya da değerin hangi ürünü anlattığını belirtmek için kullanılır. Coff.dev'in bu şirketlerle bağı yoktur ve onların onayını taşımaz.

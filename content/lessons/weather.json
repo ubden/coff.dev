@@ -181,8 +181,8 @@
     "en": "Leave the board where it is"
    },
    "text": {
-    "tr": "Önceki dersin LED'ini, direncini ve sensörünü çıkar. Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
-    "en": "Take out the LED, the resistor and the sensor of the last lesson. The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+    "tr": "Önceki örneğin LED'ini, direncini ve sensörünü çıkar. Kart ilk örnekte taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "Take out the LED, the resistor and the sensor of the last example. The board stays where you put it in the first example: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
    },
    "pins": [
     [

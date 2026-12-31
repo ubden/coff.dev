@@ -136,8 +136,8 @@
     "en": "Build the light"
    },
    "text": {
-    "tr": "Önceki dersin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı.",
-    "en": "Take out the other parts of the last lesson. The resistor, the LED and the D8 wire are the same as in \"First light\"."
+    "tr": "Önceki örneğin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" örneğindekiyle aynı.",
+    "en": "Take out the other parts of the last example. The resistor, the LED and the D8 wire are the same as in \"First light\"."
    },
    "pins": [
     [

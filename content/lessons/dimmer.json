@@ -160,8 +160,8 @@
     "en": "Connect the light to D9"
    },
    "text": {
-    "tr": "Işık \"İlk ışık\" dersindekiyle aynı, yalnız kablo D8 yerine D9'a gider. Önceki dersten kalan düğmeyi ve iki kablosunu çıkar. D9 PWM yapabilir: ışığı saniyede yüzlerce kez açıp kapatır, gözün bunu daha az ışık olarak görür.",
-    "en": "The light is the same as in \"First light\", only the wire goes to D9 instead of D8. Take out the button of the last lesson and its two wires. D9 can do PWM: it switches the light on and off hundreds of times a second, and your eye sees that as less light."
+    "tr": "Işık \"İlk ışık\" örneğindekiyle aynı, yalnız kablo D8 yerine D9'a gider. Önceki örnekten kalan düğmeyi ve iki kablosunu çıkar. D9 PWM yapabilir: ışığı saniyede yüzlerce kez açıp kapatır, gözün bunu daha az ışık olarak görür.",
+    "en": "The light is the same as in \"First light\", only the wire goes to D9 instead of D8. Take out the button of the last example and its two wires. D9 can do PWM: it switches the light on and off hundreds of times a second, and your eye sees that as less light."
    },
    "pins": [
     [

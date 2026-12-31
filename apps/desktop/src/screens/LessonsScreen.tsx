@@ -1,71 +1,155 @@
 import type { Target } from '@coff/canvas';
 import { needsOf, type Lesson } from '@coff/project';
-import { useDeferredValue, useMemo, useState } from 'react';
-import { entries } from 'virtual:catalogue';
-import { useKits, useLessons } from '../content.ts';
-import { BRAINS, brainOf, findLessons, isRobot, ORDER, type Brain } from '../find-lessons.ts';
+import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { useLesson } from '../content.ts';
+import { known, useExamples } from '../examples.ts';
+import { FACETS, findLessons, SORTS, sortLessons, type Facet, type Listed, type Sort } from '../find-lessons.ts';
 import { highlight } from '../highlight.ts';
+import { EMPTY, isFiltered, pagesOf, PER, readView, withPer, withPick, writeView, type View } from '../lesson-pages.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { Ink } from '../parts/Editor.tsx';
+import { ExampleFilters, PickedFilters } from '../parts/ExampleFilters.tsx';
 import { Linked, LinkScope } from '../parts/Linked.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { LessonStage, useLessonProject } from '../parts/LessonStage.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
+import { Pager } from '../parts/Pager.tsx';
 import { SearchField } from '../parts/Shelf.tsx';
 import { openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
+import { EX, FACET, LEVEL, SORT, TOPIC } from '../texts-examples.ts';
 import { SWAP } from '../texts-swap.ts';
 import { T } from '../texts.ts';
+import '../style-examples.css';
 
-const known = new Map(entries.map((e) => [e.id, e]));
+/** The list as it was left, so that the way back from an example leads to the same place in it. */
+const left = { search: '', top: 0, id: '', back: false };
+const listHash = (search: string) => routeHash({ screen: 'lessons', ...(search && { search }) });
+const scroller = () => document.querySelector<HTMLElement>('main.screen');
 
-export function LessonsScreen({ id }: { id?: string }) {
+export function LessonsScreen({ id, search }: { id?: string; search: string }) {
+  const examples = useExamples();
+  const lesson = useLesson(id);
+  if (id && lesson) return <LessonPage key={id} lesson={lesson} listed={examples?.find((e) => e.id === id)} />;
+  // An address that names no example leads to the list. Until that is known there is nothing to show.
+  if (!examples || (id && examples.some((e) => e.id === id))) return null;
+  return <ExampleList examples={examples} search={id ? '' : search} />;
+}
+
+function ExampleList({ examples, search }: { examples: Listed[]; search: string }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
-  const lessons = useLessons();
-  const kits = useKits();
-  // They stay while a lesson is open, so that the way back leads to the same list.
-  const [query, setQuery] = useState('');
-  const [brain, setBrain] = useState<Brain | null>(null);
-  const [robots, setRobots] = useState(false);
-  const later = useDeferredValue(query);
-  const found = useMemo(() => findLessons(lessons, { query: later, brain, robots }, known, lang), [lessons, later, brain, robots, lang]);
-  const used = useMemo(() => ORDER.filter((b) => lessons.some((l) => brainOf(l, known) === b)), [lessons]);
-  const lesson = lessons.find((l) => l.id === id);
-  if (id && lesson) return <LessonPage key={id} lesson={lesson} />;
-  const groups = kits.map((k) => ({ id: k.id, title: k.title, lessons: k.lessons.flatMap((x) => found.find((l) => l.id === x) ?? []) })).filter((g) => g.lessons.length);
-  const rest = found.filter((l) => !groups.some((g) => g.lessons.includes(l)));
-  if (kits.length && rest.length) groups.push({ id: 'rest', title: T.otherLessons, lessons: rest });
+  const view = useMemo(() => readView(search), [search]);
+
+  // What is typed filters at once and goes into the address a moment later.
+  const [typed, setTyped] = useState(view.query);
+  const sent = useRef(view.query);
+  const show = (next: View, instead = false) => {
+    sent.current = next.query.trim();
+    const hash = listHash(writeView(next));
+    if (instead) location.replace(hash);
+    else location.hash = hash;
+  };
+  useEffect(() => {
+    if (view.query === sent.current) return;
+    sent.current = view.query;
+    setTyped(view.query);
+  }, [view.query]);
+  useEffect(() => {
+    if (typed.trim() === sent.current) return;
+    const timer = setTimeout(() => show({ ...view, query: typed, page: 1 }, true), 250);
+    return () => clearTimeout(timer);
+  }, [typed, view]);
+
+  const query = useDeferredValue(typed);
+  const { hits, counts } = useMemo(() => findLessons(examples, { ...view, query }, known, lang), [examples, view, query, lang]);
+  const sorted = useMemo(() => sortLessons(hits, view.sort, lang, query), [hits, view.sort, lang, query]);
+  const pages = pagesOf(sorted.length, view.per);
+  const page = query.trim() === view.query ? Math.min(view.page, pages) : 1;
+  const from = (page - 1) * view.per;
+  const now = { ...view, query: typed, page };
+  const pick = (facet: Facet, value: string | undefined) => show(withPick(now, facet, value));
+
+  const [open, setOpen] = useState(false);
+  const list = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const box = scroller();
+    if (!box) return;
+    const back = left.back && left.search === search;
+    box.scrollTop = back ? left.top : 0;
+    if (back) box.querySelector<HTMLElement>(`a[href="${CSS.escape(routeHash({ screen: 'lessons', id: left.id }))}"]`)?.focus({ preventScroll: true });
+  }, []);
+  useLayoutEffect(() => {
+    left.search = search;
+    return () => void (left.top = scroller()?.scrollTop ?? 0);
+  }, [search]);
+  // Another page or filter starts at the top of the list. With a new page the keyboard goes there, too.
+  const shown = useRef({ search, page });
+  useEffect(() => {
+    const [was, head] = [shown.current, list.current!];
+    shown.current = { search, page };
+    if (was.search === search && was.page === page) return;
+    if (head.getBoundingClientRect().top < scroller()!.getBoundingClientRect().top) head.scrollIntoView();
+    if (was.page !== page && document.activeElement?.closest('.pager')) (head.scrollIntoView(), head.focus({ preventScroll: true }));
+  }, [search, page]);
+
+  const number = new Intl.NumberFormat(lang);
+  const filters = FACETS.filter((f) => view[f] !== undefined).length;
+  // A button that takes a filter away is gone afterwards, so the keyboard moves on to the list.
+  const toList = () => list.current?.focus({ preventScroll: true });
   return (
-    <div className="page wide">
+    <div className="page wide examples">
       <header className="page-head">
         <h1>{text(T.lessons)}</h1>
-        <SearchField value={query} onChange={setQuery} label={text(T.searchLessons)} />
+        <SearchField value={typed} onChange={setTyped} label={text(T.searchLessons)} />
       </header>
-      <div className="chips">
-        {[null, ...used].map((b) => (
-          <button key={b ?? 'all'} type="button" className="chip" aria-pressed={brain === b} onClick={() => setBrain(b)}>
-            {text(b ? BRAINS[b] : T.all)}
-          </button>
-        ))}
-        {lessons.some(isRobot) && (
-          <button type="button" className="chip apart" aria-pressed={robots} onClick={() => setRobots(!robots)}>
-            {text(T.robotsOnly)}
-          </button>
-        )}
-      </div>
-      {lessons.length > 0 && <p className="quiet list-head">{`${found.length} / ${lessons.length}`}</p>}
-      {lessons.length > 0 && !found.length && <p className="quiet">{text(T.nothingFound)}</p>}
-      {groups.map((g) => (
-        <section key={g.id} className="lesson-group">
-          <h2>{text(g.title)}</h2>
-          <LessonCards lessons={g.lessons} />
+      <div className="examples-body">
+        <Button className="examples-open" icon="panel" label={filters ? `${text(EX.filter)} (${filters})` : text(EX.filter)} aria-expanded={open} aria-controls="example-filters" onClick={() => setOpen(!open)} />
+        <aside id="example-filters" className={open ? 'open' : undefined} aria-label={text(EX.filters)}>
+          <ExampleFilters examples={examples} counts={counts} view={now} onPick={pick} />
+          {sorted.length > 0 && <Button className="examples-show" label={text(sorted.length === 1 ? EX.showOne : EX.show).replace('{0}', number.format(sorted.length))} onClick={() => (flushSync(() => setOpen(false)), list.current!.scrollIntoView(), toList())} />}
+        </aside>
+        <section>
+          <div className="examples-head">
+            <h2 ref={list} tabIndex={-1} aria-live="polite">
+              {text(sorted.length === 1 ? EX.one : EX.count).replace('{0}', number.format(sorted.length))}
+              {pages > 1 && <span>{`${number.format(from + 1)}-${number.format(Math.min(from + view.per, sorted.length))}`}</span>}
+            </h2>
+            <label>
+              <span>{text(EX.sort)}</span>
+              <select value={view.sort} onChange={(e) => show({ ...now, sort: e.target.value as Sort, page: 1 })}>
+                {SORTS.map((s) => (
+                  <option key={s} value={s}>
+                    {text(SORT[s])}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>{text(EX.per)}</span>
+              <select value={view.per} onChange={(e) => show(withPer(now, Number(e.target.value)))}>
+                {PER.map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {isFiltered(now) && <PickedFilters view={now} onPick={(f) => (toList(), pick(f, undefined))} onClear={() => (toList(), setTyped(''), show({ ...EMPTY, sort: view.sort, per: view.per }))} />}
+          {sorted.length ? (
+            <LessonCards lessons={sorted.slice(from, from + view.per)} also={(l) => text(LEVEL[l.level])} numbered={false} />
+          ) : (
+            <p className="examples-none">
+              <strong>{text(query.trim() ? EX.notFound : EX.nothing)}</strong> {text(query.trim() ? EX.notFoundTip : EX.nothingTip)}
+            </p>
+          )}
+          <Pager page={page} pages={pages} to={(p) => listHash(writeView({ ...now, page: p }))} />
         </section>
-      ))}
+      </div>
     </div>
   );
 }
 
-function LessonPage({ lesson }: { lesson: Lesson }) {
+function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undefined }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const [step, setStep] = useState(0);
@@ -73,16 +157,42 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const { items, ready, project, fit, setDrive } = useLessonProject(lesson);
   const nameOfNeed = useNeedName();
   const { code } = lesson;
+  useLayoutEffect(() => {
+    const box = scroller();
+    if (box) box.scrollTop = 0;
+    return () => {
+      // Only when the list comes right after this page.
+      [left.id, left.back] = [lesson.id, true];
+      queueMicrotask(() => (left.back = false));
+    };
+  }, []);
   return (
     <LinkScope project={project} items={items} onShow={setFlashed}>
       <div className="item lesson">
         <LessonStage {...{ lesson, items, ready, project, fit, setDrive }} pointed={lesson.steps[step]?.pins ?? []} flashed={flashed} />
         <section className="item-text">
-          <Button look="plain" icon="back" label={text(T.lessons)} onClick={() => (location.hash = routeHash({ screen: 'lessons' }))} />
+          <Button look="plain" icon="back" label={text(T.lessons)} onClick={() => (location.hash = listHash(left.search))} />
           <h1>{text(lesson.title)}</h1>
           <p className="lead">
             <Linked words={lesson.summary} />
           </p>
+          {listed && (
+            <p className="lesson-about">
+              {text(FACET.topic)}:{' '}
+              {listed.topics.map((topic, i) => (
+                <Fragment key={topic}>
+                  {i > 0 && ', '}
+                  <a href={listHash(`topic=${topic}`)}>{text(TOPIC[topic])}</a>
+                </Fragment>
+              ))}
+              <i aria-hidden="true">·</i>
+              <span>
+                {text(FACET.level)}: <a href={listHash(`level=${listed.level}`)}>{text(LEVEL[listed.level])}</a>
+              </span>
+              <i aria-hidden="true">·</i>
+              {`${lesson.minutes} ${text(T.minutes)}`}
+            </p>
+          )}
           <div className="actions">
             <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
             {code && <Button icon="swap" label={text(SWAP.lesson)} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}

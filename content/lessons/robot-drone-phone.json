@@ -496,8 +496,8 @@
         "en": "The same drone"
       },
       "text": {
-        "tr": "Devre \"Havada duran dron\" dersindekiyle aynıdır, hiçbir kablo yer değiştirmez. O ders sende düzgün uçmadan buna geçme. ESP32-C3 kartının WiFi'si içindedir, bu yüzden kumanda için ek parça gerekmez.",
-        "en": "The circuit is the one from \"A drone that hovers\", and no wire moves. Do not go on before that lesson flies well for you. The ESP32-C3 has its WiFi inside, so the remote control needs no extra part."
+        "tr": "Devre \"Havada duran dron\" örneğindekiyle aynıdır, hiçbir kablo yer değiştirmez. O örnek sende düzgün uçmadan buna geçme. ESP32-C3 kartının WiFi'si içindedir, bu yüzden kumanda için ek parça gerekmez.",
+        "en": "The circuit is the one from \"A drone that hovers\", and no wire moves. Do not go on before that example flies well for you. The ESP32-C3 has its WiFi inside, so the remote control needs no extra part."
       }
     },
     {

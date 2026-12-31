@@ -523,8 +523,8 @@
         "en": "A new board, a new driver"
       },
       "text": {
-        "tr": "Şasi, iki motor ve dört AA pil \"Çizgi izleyen robot\" dersinden kalır. Uno'yu, L298N'yi ve 9 V pili çıkar. Pico'yu breadboard'un sol ucuna tak: USB girişi sola bakar, GP0 1. sütundadır. \"Dengede duran robot\" dersindeki TB6612FNG sürücüyü 22 ile 29. sütunlar arasına tak: PWMA ve PWMB pinleri aşağıda d satırında, motor pinleri yukarıda g satırında olsun. Bu sürücü pilin geriliminden L298N'den daha az harcar, motorlar da daha hızlı döner.",
-        "en": "The chassis, the two motors and the four AA cells stay from the lesson \"A robot that follows a line\". Take out the Uno, the L298N and the 9 V battery. Put the Pico at the left end of the breadboard, with its USB socket to the left and GP0 in column 1. Put the TB6612FNG driver from the lesson \"A robot that keeps its balance\" into columns 22 to 29: PWMA and PWMB below in row d, the pins for the motors above in row g. This driver uses up less of the battery voltage than the L298N, so the motors turn faster."
+        "tr": "Şasi, iki motor ve dört AA pil \"Çizgi izleyen robot\" örneğinden kalır. Uno'yu, L298N'yi ve 9 V pili çıkar. Pico'yu breadboard'un sol ucuna tak: USB girişi sola bakar, GP0 1. sütundadır. \"Dengede duran robot\" örneğindeki TB6612FNG sürücüyü 22 ile 29. sütunlar arasına tak: PWMA ve PWMB pinleri aşağıda d satırında, motor pinleri yukarıda g satırında olsun. Bu sürücü pilin geriliminden L298N'den daha az harcar, motorlar da daha hızlı döner.",
+        "en": "The chassis, the two motors and the four AA cells stay from the example \"A robot that follows a line\". Take out the Uno, the L298N and the 9 V battery. Put the Pico at the left end of the breadboard, with its USB socket to the left and GP0 in column 1. Put the TB6612FNG driver from the example \"A robot that keeps its balance\" into columns 22 to 29: PWMA and PWMB below in row d, the pins for the motors above in row g. This driver uses up less of the battery voltage than the L298N, so the motors turn faster."
       },
       "pins": [
         [

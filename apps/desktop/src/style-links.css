@@ -1,4 +1,6 @@
 .ref { display: inline; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: underline dotted var(--pick) 1.5px; text-underline-offset: 3px; cursor: pointer; }
+.ref-line { white-space: nowrap; }
+.ref-line .ref { white-space: normal; }
 .ref:hover, .ref:focus-visible { background: color-mix(in srgb, var(--pick) 18%, transparent); text-decoration-style: solid; }
 .ref.off { text-decoration-color: var(--gold); }
 .ref.off:hover, .ref.off:focus-visible { background: color-mix(in srgb, var(--gold) 20%, transparent); }

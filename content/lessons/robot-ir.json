@@ -340,8 +340,8 @@
         "en": "Start with the car"
       },
       "text": {
-        "tr": "\"Robot arabanın ilk sürüşü\" dersindeki araba olduğu gibi kalır. Kablolarını bir kez denetle: ENA D10'da, IN1 D9'da, IN2 D8'de, IN3 D7'de, IN4 D6'da, ENB D5'te olmalı. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider. Sürücünün GND vidasından kartın GND pinine de bir kablo vardır.",
-        "en": "The car from the lesson \"First drive of a robot car\" stays as it is. Check its wires once: ENA goes to D10, IN1 to D9, IN2 to D8, IN3 to D7, IN4 to D6 and ENB to D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. One more wire joins the GND screw of the driver to a GND pin of the board."
+        "tr": "\"Robot arabanın ilk sürüşü\" örneğindeki araba olduğu gibi kalır. Kablolarını bir kez denetle: ENA D10'da, IN1 D9'da, IN2 D8'de, IN3 D7'de, IN4 D6'da, ENB D5'te olmalı. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider. Sürücünün GND vidasından kartın GND pinine de bir kablo vardır.",
+        "en": "The car from the example \"First drive of a robot car\" stays as it is. Check its wires once: ENA goes to D10, IN1 to D9, IN2 to D8, IN3 to D7, IN4 to D6 and ENB to D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. One more wire joins the GND screw of the driver to a GND pin of the board."
       },
       "pins": [
         [

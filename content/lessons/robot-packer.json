@@ -453,7 +453,7 @@
         "en": "Start from the conveyor"
       },
       "text": {
-        "tr": "\"Renkleri ayıran konveyör\" dersinin devresinden renk sensörünü ve iki servoyu sök. Önce pilleri çıkar ve USB'yi çek. Bandı yürüten motor yerinde kalır: OUT3 ile OUT4 motora, ENB D25'e, IN4 D26'ya, IN3 D27'ye gider. Üstteki raylar pilden 6 V taşır, alttakiler ESP32'nin 3V3 ve GND pininden 3,3 V. İki eksi ray siyah bir kabloyla birleşiktir.",
+        "tr": "\"Renkleri ayıran konveyör\" örneğinin devresinden renk sensörünü ve iki servoyu sök. Önce pilleri çıkar ve USB'yi çek. Bandı yürüten motor yerinde kalır: OUT3 ile OUT4 motora, ENB D25'e, IN4 D26'ya, IN3 D27'ye gider. Üstteki raylar pilden 6 V taşır, alttakiler ESP32'nin 3V3 ve GND pininden 3,3 V. İki eksi ray siyah bir kabloyla birleşiktir.",
         "en": "Take the colour sensor and the two servos out of the circuit of \"A conveyor that sorts by colour\". Before that, take the batteries out and unplug USB. The motor that moves the belt stays: OUT3 and OUT4 go to the motor, ENB to D25, IN4 to D26, IN3 to D27. The upper rails carry 6 V from the batteries, the lower ones 3.3 V from the pins 3V3 and GND of the ESP32. A black wire joins the two minus rails."
       },
       "pins": [
@@ -613,8 +613,8 @@
         "en": "The display"
       },
       "text": {
-        "tr": "Ekranın VCC'si alttaki artı raya, GND'si alttaki eksi raya, SCL'si D22'ye, SDA'sı D21'e gider. Kütüphane Yöneticisi'nden \"Adafruit SSD1306\" kütüphanesini kur ve istediği öbür kütüphaneleri de kabul et. ESP32Servo konveyör dersinden kuruludur. Ekranın yazı tipinde ü harfi yoktur, o yüzden programda KUP yazar.",
-        "en": "VCC of the display goes to the lower plus rail, GND to the lower minus rail, SCL to D22 and SDA to D21. Install the library \"Adafruit SSD1306\" from the Library Manager and accept the other libraries it asks for. You already have ESP32Servo from the lesson with the conveyor."
+        "tr": "Ekranın VCC'si alttaki artı raya, GND'si alttaki eksi raya, SCL'si D22'ye, SDA'sı D21'e gider. Kütüphane Yöneticisi'nden \"Adafruit SSD1306\" kütüphanesini kur ve istediği öbür kütüphaneleri de kabul et. ESP32Servo konveyör örneğinden kuruludur. Ekranın yazı tipinde ü harfi yoktur, o yüzden programda KUP yazar.",
+        "en": "VCC of the display goes to the lower plus rail, GND to the lower minus rail, SCL to D22 and SDA to D21. Install the library \"Adafruit SSD1306\" from the Library Manager and accept the other libraries it asks for. You already have ESP32Servo from the example with the conveyor."
       },
       "pins": [
         [

@@ -172,8 +172,8 @@
     "en": "Build the light"
    },
    "text": {
-    "tr": "Önceki dersin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı. Kartın 5V pininden artı raya kırmızı, GND pininden eksi raya siyah bir kablo çek.",
-    "en": "Take out the other parts of the last lesson. The resistor, the LED and the D8 wire are the same as in \"First light\". Run a red wire from the 5V pin of the board to the plus rail and a black one from GND to the minus rail."
+    "tr": "Önceki örneğin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" örneğindekiyle aynı. Kartın 5V pininden artı raya kırmızı, GND pininden eksi raya siyah bir kablo çek.",
+    "en": "Take out the other parts of the last example. The resistor, the LED and the D8 wire are the same as in \"First light\". Run a red wire from the 5V pin of the board to the plus rail and a black one from GND to the minus rail."
    },
    "pins": [
     [

@@ -10,12 +10,17 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `order` | Position in the list, a number no other lesson has |
 | `title`, `summary` | Turkish and English, like every text here: `{ "tr": "...", "en": "..." }` |
 | `minutes` | Time a beginner needs, building included |
+| `topic` | Left out, unless the app would sort it in wrongly: `light`, `sound`, `displays`, `sensors`, `motors`, `robots`, `wireless` or `power` |
+| `level` | The same for `first`, `middle` and `advanced` |
+| `added` | The day it was added, `2027-01-15`. "Newest first" goes by it. Lessons without it count as from the first day |
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
 | `language` | Left out for an Arduino sketch, `python` for MicroPython |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 | `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |
+
+The list of the app is called "Examples". It works out by itself what a lesson is about and how hard it is: the subjects come from the parts and the libraries, the level from the minutes, the wires, the lines of the program and the number of different parts. The rules are in [find-lessons.ts](../apps/desktop/src/find-lessons.ts). A `topic` in the file comes first and the subjects that were worked out come after it; a `level` in the file takes the place of the other one.
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
@@ -72,6 +77,7 @@ A check also fails when anything else goes wrong on the way: a short circuit, a 
 - a part is not connected;
 - the wiring check has a warning about the circuit;
 - the two programs differ in more than comments and texts on a screen;
+- `topic`, `level` or `added` has a value the app does not know;
 - there is a board but no program;
 - an Arduino program has no `setup()` or no `loop()`, a MicroPython program no `while True:`.
 

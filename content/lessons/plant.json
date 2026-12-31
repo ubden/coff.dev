@@ -160,8 +160,8 @@
     "en": "Leave the board where it is"
    },
    "text": {
-    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
-    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+    "tr": "Kart ilk örnekte taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "The board stays where you put it in the first example: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
    },
    "pins": [
     [
@@ -196,7 +196,7 @@
     "en": "Keep the light"
    },
    "text": {
-    "tr": "Işık önceki derslerdekiyle aynı: D18, direnç, LED, eksi ray.",
+    "tr": "Işık önceki örneklerdekiyle aynı: D18, direnç, LED, eksi ray.",
     "en": "The light is the same as before: D18, resistor, LED, minus rail."
    },
    "pins": [

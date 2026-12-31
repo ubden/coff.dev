@@ -438,8 +438,8 @@
         "en": "The same circuit"
       },
       "text": {
-        "tr": "Çizim makinesi dersindeki devreyi hiç değiştirme. Soldaki sürücünün dört sinyali GP6, GP7, GP8 ve GP9'da, sağdakininkiler GP10, GP11, GP12 ve GP13'te, servonunki GP15'tedir. Yeni bir kâğıt koy: sol alt köşesi kalemin ucuna gelsin.",
-        "en": "Leave the circuit of the lesson \"Drawing machine\" as it is. The four signals of the driver on the left are on GP6, GP7, GP8 and GP9, those of the driver on the right on GP10, GP11, GP12 and GP13, that of the servo on GP15. Lay a new sheet of paper so that its lower left corner is below the tip of the pen."
+        "tr": "Çizim makinesi örneğindeki devreyi hiç değiştirme. Soldaki sürücünün dört sinyali GP6, GP7, GP8 ve GP9'da, sağdakininkiler GP10, GP11, GP12 ve GP13'te, servonunki GP15'tedir. Yeni bir kâğıt koy: sol alt köşesi kalemin ucuna gelsin.",
+        "en": "Leave the circuit of the example \"Drawing machine\" as it is. The four signals of the driver on the left are on GP6, GP7, GP8 and GP9, those of the driver on the right on GP10, GP11, GP12 and GP13, that of the servo on GP15. Lay a new sheet of paper so that its lower left corner is below the tip of the pen."
       },
       "pins": [
         [

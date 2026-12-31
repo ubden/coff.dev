@@ -486,8 +486,8 @@
         "en": "The car comes from the maze"
       },
       "text": {
-        "tr": "Labirentten çıkan robotun arabası, ESP32'si ve breadboard'u yerinde kalır. Üç mesafe sensörünü ve yere bakan sensörü sök. VIN pininden artı raya giden kırmızı kabloyu çıkar, yerine 3V3 pininden artı raya bir kablo tak. Üst ve alt raylar birbirine bağlı kalır. Bu dersin sensörleri 3,3 V ile çalışır; ESP32'nin pinleri de daha fazlasına dayanmaz.",
-        "en": "The car, the ESP32 and the breadboard stay as they are in the robot that finds its way out of a maze. Take off the three distance sensors and the one that looks at the floor. Pull out the red wire from the VIN pin to the plus rail and put one from the 3V3 pin to the plus rail in its place. The upper and lower rails stay joined. The sensors of this lesson run on 3.3 V, and the pins of the ESP32 do not survive more either."
+        "tr": "Labirentten çıkan robotun arabası, ESP32'si ve breadboard'u yerinde kalır. Üç mesafe sensörünü ve yere bakan sensörü sök. VIN pininden artı raya giden kırmızı kabloyu çıkar, yerine 3V3 pininden artı raya bir kablo tak. Üst ve alt raylar birbirine bağlı kalır. Bu örneğin sensörleri 3,3 V ile çalışır; ESP32'nin pinleri de daha fazlasına dayanmaz.",
+        "en": "The car, the ESP32 and the breadboard stay as they are in the robot that finds its way out of a maze. Take off the three distance sensors and the one that looks at the floor. Pull out the red wire from the VIN pin to the plus rail and put one from the 3V3 pin to the plus rail in its place. The upper and lower rails stay joined. The sensors of this example run on 3.3 V, and the pins of the ESP32 do not survive more either."
       },
       "pins": [
         [

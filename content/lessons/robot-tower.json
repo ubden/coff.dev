@@ -327,8 +327,8 @@
         "en": "Take the colour sensor out"
       },
       "text": {
-        "tr": "\"Renk ayıran kol\" dersindeki TCS34725'i dört kablosuyla birlikte çıkar, bu derste renge bakmayacağız. Servolar yerinde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; turuncu sinyal kabloları D32, D33, D25 ve D26'da.",
-        "en": "Take out the TCS34725 of \"An arm that sorts by colour\" with its four wires; colours do not matter in this lesson. The servos stay where they are: base, shoulder, elbow and claw from left to right, with their orange signal wires on D32, D33, D25 and D26."
+        "tr": "\"Renk ayıran kol\" örneğindeki TCS34725'i dört kablosuyla birlikte çıkar, bu örnekte renge bakmayacağız. Servolar yerinde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; turuncu sinyal kabloları D32, D33, D25 ve D26'da.",
+        "en": "Take out the TCS34725 of \"An arm that sorts by colour\" with its four wires; colours do not matter in this example. The servos stay where they are: base, shoulder, elbow and claw from left to right, with their orange signal wires on D32, D33, D25 and D26."
       },
       "pins": [
         [

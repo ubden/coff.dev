@@ -2,6 +2,7 @@ import { needKey, needsOf, needsOfAll, sameUse, type Kit, type Lesson, type Need
 import { useEffect, useMemo } from 'react';
 import { entries } from 'virtual:catalogue';
 import { useKits, useLessons } from '../content.ts';
+import { useExamples } from '../examples.ts';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
@@ -13,22 +14,23 @@ import { T } from '../texts.ts';
 export function KitsScreen({ id }: { id?: string }) {
   const text = useText();
   const kits = useKits();
-  const lessons = useLessons();
+  const examples = useExamples();
   const kit = kits.length === 1 ? kits[0] : kits.find((k) => k.id === id);
-  if (kit && lessons.length) return <KitPage kit={kit} lessons={kit.lessons.flatMap((l) => lessons.find((x) => x.id === l) ?? [])} alone={kits.length === 1} />;
+  const lessons = useLessons(kit?.lessons ?? []);
+  if (kit) return lessons.length ? <KitPage kit={kit} lessons={lessons} alone={kits.length === 1} /> : null;
   return (
     <div className="page">
       <header className="page-head">
         <h1>{text(T.kits)}</h1>
       </header>
-      <ul className="kits">{lessons.length > 0 && kits.map((k) => <KitCard key={k.id} kit={k} lessons={lessons.filter((l) => k.lessons.includes(l.id))} />)}</ul>
+      <ul className="kits">{examples && kits.map((k) => <KitCard key={k.id} kit={k} ids={[...new Set(examples.flatMap((e) => (k.lessons.includes(e.id) ? e.parts : [])))]} />)}</ul>
     </div>
   );
 }
 
-function KitCard({ kit, lessons }: { kit: Kit; lessons: Lesson[] }) {
+/** `ids`: its board and parts, each once. */
+function KitCard({ kit, ids }: { kit: Kit; ids: string[] }) {
   const text = useText();
-  const ids = [...new Set(lessons.flatMap((l) => l.project.items.map((i) => i.item)))];
   const board = ids.find((id) => entries.find((e) => e.id === id)?.kind === 'board');
   /** What the picture shows: the board, or what feeds a kit without one. */
   const face = board ?? ids[0];

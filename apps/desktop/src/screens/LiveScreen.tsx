@@ -1,5 +1,5 @@
 import type { Lesson } from '@coff/project';
-import { useLessons } from '../content.ts';
+import { useLesson } from '../content.ts';
 import { Icon } from '../parts/Icon.tsx';
 import { LessonStage, useLessonProject } from '../parts/LessonStage.tsx';
 import { routeHash, useText } from '../store.ts';
@@ -8,7 +8,7 @@ import { LIVE } from '../texts-live.ts';
 
 /** A lesson that runs by itself without the frame of the program, for a window inside of another page. */
 export function LiveScreen({ id }: { id: string }) {
-  const lesson = useLessons().find((l) => l.id === id);
+  const lesson = useLesson(id);
   return lesson ? <Live lesson={lesson} /> : null;
 }
 

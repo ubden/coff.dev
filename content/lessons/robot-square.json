@@ -286,8 +286,8 @@
         "en": "The wires stay the same"
       },
       "text": {
-        "tr": "Yokuşu hisseden robotla başla, bu derste hiçbir kablo değişmez. Yalnız sensörün dört kablosuna bir daha bak: VCC VIN'e, GND yanındaki GND'ye, SCL D25'e, SDA D26'ya gider. Sensör robotun ortasında düz dursun.",
-        "en": "Start with the robot that feels the slope; no wire changes in this lesson. Only check the four wires of the sensor once more: VCC goes to VIN, GND to the GND next to it, SCL to D25 and SDA to D26. The sensor should lie level in the middle of the robot."
+        "tr": "Yokuşu hisseden robotla başla, bu örnekte hiçbir kablo değişmez. Yalnız sensörün dört kablosuna bir daha bak: VCC VIN'e, GND yanındaki GND'ye, SCL D25'e, SDA D26'ya gider. Sensör robotun ortasında düz dursun.",
+        "en": "Start with the robot that feels the slope; no wire changes in this example. Only check the four wires of the sensor once more: VCC goes to VIN, GND to the GND next to it, SCL to D25 and SDA to D26. The sensor should lie level in the middle of the robot."
       },
       "pins": [
         [
@@ -340,8 +340,8 @@
         "en": "Add up the speed to get the angle"
       },
       "text": {
-        "tr": "Geçen derste sensörün eğim ölçen yanını kullandın. Aynı çipte bir de jiroskop vardır: robotun saniyede kaç derece döndüğünü söyler. Robot yarım saniye boyunca saniyede 20 derece döndüyse 20 × 0,5 = 10 derece dönmüştür. feel() bunu çok kısa aralıklarla yapar ve hepsini angle içinde toplar. Sola dönüş artı, sağa dönüş eksidir.",
-        "en": "In the last lesson you used the side of the sensor that measures a slope. The same chip also holds a gyroscope: it tells how many degrees a second the robot turns. If the robot has turned at 20 degrees a second for half a second, it has turned 20 × 0.5 = 10 degrees. feel() does this at very short intervals and adds everything up in angle. A turn to the left is plus, a turn to the right is minus."
+        "tr": "Geçen örnekte sensörün eğim ölçen yanını kullandın. Aynı çipte bir de jiroskop vardır: robotun saniyede kaç derece döndüğünü söyler. Robot yarım saniye boyunca saniyede 20 derece döndüyse 20 × 0,5 = 10 derece dönmüştür. feel() bunu çok kısa aralıklarla yapar ve hepsini angle içinde toplar. Sola dönüş artı, sağa dönüş eksidir.",
+        "en": "In the last example you used the side of the sensor that measures a slope. The same chip also holds a gyroscope: it tells how many degrees a second the robot turns. If the robot has turned at 20 degrees a second for half a second, it has turned 20 × 0.5 = 10 degrees. feel() does this at very short intervals and adds everything up in angle. A turn to the left is plus, a turn to the right is minus."
       }
     },
     {

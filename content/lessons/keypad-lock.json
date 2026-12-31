@@ -250,8 +250,8 @@
     "en": "Connect the keypad"
    },
    "text": {
-    "tr": "Önce önceki dersin pillerini yuvadan çıkar, sonra breadboard'u ve kartın pinlerini boşalt. Tuşlar sana bakarken en soldaki uç D10'a gider, sonrakiler sırayla D9, D8, D7, D6, D5, D4 ve D3'e. On altı tuş için on altı kablo gerekmez: tuşlar dört satır ve dört sütun hâlinde bağlıdır. Kart sütunları tek tek yoklar ve hangi satırın cevap verdiğine bakar.",
-    "en": "First take the batteries of the last lesson out of the holder, then clear the breadboard and the pins of the board. With the keys facing you, the contact on the far left goes to D10, the next ones to D9, D8, D7, D6, D5, D4 and D3 in turn. Sixteen keys do not need sixteen wires: they are connected in four rows and four columns. The board asks one column after the other and looks which row answers."
+    "tr": "Önce önceki örneğin pillerini yuvadan çıkar, sonra breadboard'u ve kartın pinlerini boşalt. Tuşlar sana bakarken en soldaki uç D10'a gider, sonrakiler sırayla D9, D8, D7, D6, D5, D4 ve D3'e. On altı tuş için on altı kablo gerekmez: tuşlar dört satır ve dört sütun hâlinde bağlıdır. Kart sütunları tek tek yoklar ve hangi satırın cevap verdiğine bakar.",
+    "en": "First take the batteries of the last example out of the holder, then clear the breadboard and the pins of the board. With the keys facing you, the contact on the far left goes to D10, the next ones to D9, D8, D7, D6, D5, D4 and D3 in turn. Sixteen keys do not need sixteen wires: they are connected in four rows and four columns. The board asks one column after the other and looks which row answers."
    },
    "pins": [
     [

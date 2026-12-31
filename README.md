@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and lessons</b><br>97 lessons in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>97 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -97,7 +97,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing. The library is in [firmware/coff-link](firmware/coff-link).
 
 **Learn and share**
-- **Lessons and kits** in English and Turkish. Seven lessons need no board and no program.
+- **Examples and kits** in English and Turkish, each explained step by step. Filter them by what they are about, by board and by how hard they are. Seven need no board and no program.
 - **Fault dictionary.** Paste the message you got and read what to do.
 - **Bench tools:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, pictures for displays.
 - **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table. Circuits from Wokwi open as well.
@@ -138,15 +138,15 @@ Then open the address it shows. For the program in its own window see [docs/rele
 |---|---|
 | `apps/desktop/` | The interface, and in `src-tauri/` the window around it |
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
-| `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
+| `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino and MicroPython programs: reads them, runs them in the circuit |
 | `packages/robot/` | Robots: how they move and what their sensors notice |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
-| `content/` | Lessons, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md) and [lessons](docs/lesson-format.md) are written, how a [version](docs/releasing.md) is released |
+| `content/` | Examples, kits, fault dictionary |
+| `docs/` | How [items](docs/item-format.md) and [examples](docs/lesson-format.md) are written, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |
@@ -162,7 +162,7 @@ A new board or part is one file and needs no programming: see [docs/item-format.
 | What | License |
 |---|---|
 | Code | [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), your choice |
-| Drawings and lessons | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| Drawings and examples | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Pin and part data | [CC0 1.0](LICENSES/CC0-1.0.txt) |
 
 Board and part names belong to their owners. They are used only to say which product a drawing or a value describes. Coff.dev is not affiliated with or endorsed by those companies.

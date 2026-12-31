@@ -115,8 +115,8 @@
     "en": "Leave the board where it is"
    },
    "text": {
-    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar. Işık \"Dokunmatik lamba\" dersindekiyle aynıdır, sarı dokunma kablosunu çıkarabilirsin.",
-    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires. The light is the same as in \"Touch lamp\"; you can take out the yellow touch wire."
+    "tr": "Kart ilk örnekte taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar. Işık \"Dokunmatik lamba\" örneğindekiyle aynıdır, sarı dokunma kablosunu çıkarabilirsin.",
+    "en": "The board stays where you put it in the first example: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires. The light is the same as in \"Touch lamp\"; you can take out the yellow touch wire."
    },
    "pins": [
     [
@@ -227,8 +227,8 @@
     "en": "Why did we change the password?"
    },
    "answer": {
-    "tr": "Buradaki parolayı bu dersi okuyan herkes bilir. Komşun da ağa girip ışığını yakabilirdi. Gerçek cihazlarda da en sık yapılan hata fabrika parolasını bırakmaktır.",
-    "en": "Everybody who reads this lesson knows the password in it. A neighbour could join and switch your light. Leaving the factory password is also the most common mistake with real devices."
+    "tr": "Buradaki parolayı bu örneği okuyan herkes bilir. Komşun da ağa girip ışığını yakabilirdi. Gerçek cihazlarda da en sık yapılan hata fabrika parolasını bırakmaktır.",
+    "en": "Everybody who reads this example knows the password in it. A neighbour could join and switch your light. Leaving the factory password is also the most common mistake with real devices."
    }
   }
  ]

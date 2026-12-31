@@ -18,7 +18,7 @@ describe.each([['README.md', 1, 'en'], ['README.tr.md', 0, 'tr']] as const)('%s'
   it('tells the numbers of today', () => {
     expect(text).toContain(lang ? `${count.boards} boards and ${count.parts} parts` : `${count.boards} kart ve ${count.parts} parça`);
     expect(text).toContain(lang ? `${count.works} of the ${count.parts} parts` : `${count.parts} parçanın ${count.works}`);
-    expect(text).toContain(lang ? `${count.lessons} lessons in ${count.kits} kits` : `${count.kits} kitte ${count.lessons} ders`);
+    expect(text).toContain(lang ? `${count.lessons} examples in ${count.kits} kits` : `${count.kits} kitte ${count.lessons} örnek`);
   });
   it('shows the comparison that tools/compare.ts draws', () => {
     expect(text).toContain(table(lang));

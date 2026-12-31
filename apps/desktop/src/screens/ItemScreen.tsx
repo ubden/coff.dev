@@ -9,6 +9,7 @@ import { Icon } from '../parts/Icon.tsx';
 import { Guide, Reasons, Rest } from '../parts/Inspector.tsx';
 import { Linked, LinkScope } from '../parts/Linked.tsx';
 import { LimitTable, PinFacts, PropFields } from '../parts/Pins.tsx';
+import { UsedIn } from '../parts/UsedIn.tsx';
 import { app, edit, go, loadItem, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
 import { COMPARE, FIT, PIN_KIND, T } from '../texts.ts';
 import { FIRST_BOARDS } from './CompareScreen.tsx';
@@ -58,6 +59,7 @@ function Page({ item }: { item: Item }) {
             <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item, props)} />
             {item.kind === 'board' && <Button label={text(COMPARE.withOthers)} onClick={() => go({ screen: 'compare', ids: [item.id, ...FIRST_BOARDS.filter((id) => id !== item.id)].slice(0, 3) })} />}
           </div>
+          <UsedIn id={item.id} />
           {pin && (
             <div className="card">
               <h2>{pin.id}</h2>

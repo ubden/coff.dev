@@ -205,8 +205,8 @@
     "en": "Power the rails"
    },
    "text": {
-    "tr": "Önce eski derslerden kalan pilleri yuvadan çıkar, breadboard'u ve kartın pinlerini boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. İki kısa kabloyla üstteki rayları da alttakilere bağla. Kartta tek bir 5V pini var; raylar onu çoğaltır.",
-    "en": "First take any batteries of earlier lessons out of the holder and clear the breadboard and the pins of the board. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Join the upper rails to the lower ones with two short wires. The board has only one 5V pin; the rails multiply it."
+    "tr": "Önce eski örneklerden kalan pilleri yuvadan çıkar, breadboard'u ve kartın pinlerini boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. İki kısa kabloyla üstteki rayları da alttakilere bağla. Kartta tek bir 5V pini var; raylar onu çoğaltır.",
+    "en": "First take any batteries of earlier examples out of the holder and clear the breadboard and the pins of the board. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Join the upper rails to the lower ones with two short wires. The board has only one 5V pin; the rails multiply it."
    },
    "pins": [
     [

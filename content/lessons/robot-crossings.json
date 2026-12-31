@@ -520,8 +520,8 @@
         "en": "Start with the car that follows a line"
       },
       "text": {
-        "tr": "\"Çizgi izleyen robot\" dersindeki araba ve breadboard kalır: alt artı ray kartın 5V pininde, alt eksi ray GND pinindedir. Sürücünün kabloları da aynıdır: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider; sürücünün GND vidası kartın GND pinine de bağlıdır.",
-        "en": "The car and the breadboard from the lesson \"A robot that follows a line\" stay: the lower plus rail is on the 5V pin of the board, the lower minus rail on GND. The wires of the driver are the same too: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board; the GND screw of the driver is also joined to a GND pin of the board."
+        "tr": "\"Çizgi izleyen robot\" örneğindeki araba ve breadboard kalır: alt artı ray kartın 5V pininde, alt eksi ray GND pinindedir. Sürücünün kabloları da aynıdır: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. Sol motor OUT1 ve OUT2'ye, sağ motor OUT3 ve OUT4'e bağlıdır. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine gider; sürücünün GND vidası kartın GND pinine de bağlıdır.",
+        "en": "The car and the breadboard from the example \"A robot that follows a line\" stay: the lower plus rail is on the 5V pin of the board, the lower minus rail on GND. The wires of the driver are the same too: ENA D10, IN1 D9, IN2 D8, IN3 D7, IN4 D6, ENB D5. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board; the GND screw of the driver is also joined to a GND pin of the board."
       },
       "pins": [
         [

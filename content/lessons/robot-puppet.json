@@ -567,7 +567,7 @@
         "en": "Build the robot hand"
       },
       "text": {
-        "tr": "\"Taş, kâğıt, makas oynayan el\" dersindeki devreyle başla. Servolar soldan sağa başparmak, işaret, orta, yüzük ve serçe parmağınındır. Tek değişiklik: başparmağın turuncu kablosunu D32'den D13'e taşı, çünkü D32 bir düğmeye lazım olacak. Öbürleri D33, D25, D26 ve D27'de kalır.",
+        "tr": "\"Taş, kâğıt, makas oynayan el\" örneğindeki devreyle başla. Servolar soldan sağa başparmak, işaret, orta, yüzük ve serçe parmağınındır. Tek değişiklik: başparmağın turuncu kablosunu D32'den D13'e taşı, çünkü D32 bir düğmeye lazım olacak. Öbürleri D33, D25, D26 ve D27'de kalır.",
         "en": "Start from the circuit of \"A hand that plays rock, paper, scissors\". From left to right the servos belong to the thumb, the index, the middle, the ring and the little finger. Only one thing changes: move the orange wire of the thumb from D32 to D13, because a knob will need D32. The others stay on D33, D25, D26 and D27."
       },
       "pins": [

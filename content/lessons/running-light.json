@@ -556,8 +556,8 @@
     "en": "Plug in the chip"
    },
    "text": {
-    "tr": "Önce eski derslerden kalan pilleri yuvadan çıkar, kartın pinlerini boşalt. 74HC595 çipi ortadaki boşluğun üstüne, 5. ile 12. sütunların arasına gelir. Ucundaki yarım ay çentik sola baksın. Ters takarsan artı ile eksi yer değiştirir, çip çok ısınır ve bozulur; USB'yi takmadan önce çentiğe bir daha bak. Bacakları genişse masaya bastırıp biraz içeri eğ, zorlama.",
-    "en": "First take any batteries of earlier lessons out of the holder and clear the pins of the board. The 74HC595 chip goes across the gap in the middle, from column 5 to column 12. The half-moon notch at its end points to the left. The wrong way round, plus and minus are swapped and the chip gets very hot and breaks; look at the notch again before you plug in USB. If the legs stand too wide, press them against the table to bend them in a little; do not use force."
+    "tr": "Önce eski örneklerden kalan pilleri yuvadan çıkar, kartın pinlerini boşalt. 74HC595 çipi ortadaki boşluğun üstüne, 5. ile 12. sütunların arasına gelir. Ucundaki yarım ay çentik sola baksın. Ters takarsan artı ile eksi yer değiştirir, çip çok ısınır ve bozulur; USB'yi takmadan önce çentiğe bir daha bak. Bacakları genişse masaya bastırıp biraz içeri eğ, zorlama.",
+    "en": "First take any batteries of earlier examples out of the holder and clear the pins of the board. The 74HC595 chip goes across the gap in the middle, from column 5 to column 12. The half-moon notch at its end points to the left. The wrong way round, plus and minus are swapped and the chip gets very hot and breaks; look at the notch again before you plug in USB. If the legs stand too wide, press them against the table to bend them in a little; do not use force."
    },
    "pins": [
     [

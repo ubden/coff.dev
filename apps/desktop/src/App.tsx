@@ -28,13 +28,24 @@ export function App() {
   const look = useApp((s) => s.look);
   const text = useText();
 
+  const message = notice && (
+    <div className="notice" role="alert">
+      <span>{text(notice.text)}</span>
+      {notice.act && <Button label={text(notice.act.label)} onClick={notice.act.run} />}
+      <Button look="plain" icon="close" label={text(T.close)} onClick={() => say(null)} />
+    </div>
+  );
+
   if (route.screen === 'live')
     return (
-      <main className="screen live-screen">
-        <Guard>
-          <LiveScreen key={route.id} id={route.id} />
-        </Guard>
-      </main>
+      <>
+        {message}
+        <main className="screen live-screen">
+          <Guard>
+            <LiveScreen key={route.id} id={route.id} />
+          </Guard>
+        </main>
+      </>
     );
 
   let screen: ReactNode;
@@ -43,7 +54,7 @@ export function App() {
   else if (route.screen === 'item') screen = <ItemScreen key={route.id} id={route.id} />;
   else if (route.screen === 'compare') screen = <CompareScreen ids={route.ids.length ? route.ids : FIRST_BOARDS} />;
   else if (route.screen === 'faults') screen = <FaultsScreen query={route.query} />;
-  else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} />;
+  else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} search={route.search ?? ''} />;
   else if (route.screen === 'kits') screen = <KitsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'tools') screen = <ToolsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'about') screen = <AboutScreen />;
@@ -82,15 +93,9 @@ export function App() {
           {text(T.language)}
         </button>
       </nav>
-      {notice && (
-        <div className="notice" role="alert">
-          <span>{text(notice.text)}</span>
-          {notice.act && <Button label={text(notice.act.label)} onClick={notice.act.run} />}
-          <Button look="plain" icon="close" label={text(T.close)} onClick={() => say(null)} />
-        </div>
-      )}
+      {message}
       <main key={route.screen} className={route.screen === 'desk' ? 'screen still' : 'screen'}>
-        <Guard key={route.screen === 'compare' ? 'compare' : routeHash(route)}>{screen}</Guard>
+        <Guard key={route.screen === 'compare' || (route.screen === 'lessons' && !route.id) ? route.screen : routeHash(route)}>{screen}</Guard>
       </main>
     </>
   );

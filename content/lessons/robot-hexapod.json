@@ -794,8 +794,8 @@
         "en": "Let it walk"
       },
       "text": {
-        "tr": "Elektrik ver. Yerdeki üç ayak gövdeyi öne iter, havadaki üçü bu sırada öne geçer. STEP sayısını 600 yaparsan daha hızlı yürür. Aynı on iki servoyla dört ayaklı robot da kurabilirsin: sağdan \"Dört bacaklı\" seç, programı \"Dört ayaklı robot yürür\" dersinden al.",
-        "en": "Turn the power on. The three feet on the floor push the body ahead while the three in the air go to the front. With STEP at 600 it walks faster. The same twelve servos also make a robot on four legs: choose \"Four legs\" on the right and take the program from the lesson \"A robot walks on four legs\"."
+        "tr": "Elektrik ver. Yerdeki üç ayak gövdeyi öne iter, havadaki üçü bu sırada öne geçer. STEP sayısını 600 yaparsan daha hızlı yürür. Aynı on iki servoyla dört ayaklı robot da kurabilirsin: sağdan \"Dört bacaklı\" seç, programı \"Dört ayaklı robot yürür\" örneğinden al.",
+        "en": "Turn the power on. The three feet on the floor push the body ahead while the three in the air go to the front. With STEP at 600 it walks faster. The same twelve servos also make a robot on four legs: choose \"Four legs\" on the right and take the program from the example \"A robot walks on four legs\"."
       }
     }
   ],

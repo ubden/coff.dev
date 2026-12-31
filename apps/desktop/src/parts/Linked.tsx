@@ -60,12 +60,20 @@ export function Linked({ words, uid, ends = [], skip }: { words: Text; uid?: str
     });
     return find(words, lang, owners.sort((a, b) => Number(!!a.aside) - Number(!!b.aside)), skip);
   }, [words, lang, project?.items, items, names, skip]);
-  const parts = pieces.map((p, i) => {
-    if (typeof p === 'string') return p;
+  const parts: ReactNode[] = [];
+  // A line can break on both sides of a button, so the signs that touch it stay in one piece with it: "(D8)", "D8'e".
+  let [plain, taken] = ['', 0];
+  pieces.forEach((p, i) => {
+    if (typeof p === 'string') {
+      plain += p.slice(taken);
+      taken = 0;
+      return;
+    }
+    const next = pieces[i + 1];
+    const [before, after] = [/\S*$/.exec(plain)![0], typeof next === 'string' ? /^\S*/.exec(next)![0] : ''];
     const here = 'of' in p.to;
-    return (
+    const name = (
       <button
-        key={i}
         type="button"
         className={`ref ${here ? '' : 'off'}`}
         title={text(here ? LINKS.show : LINKS.open)}
@@ -77,7 +85,17 @@ export function Linked({ words, uid, ends = [], skip }: { words: Text; uid?: str
         {p.words}
       </button>
     );
+    parts.push(
+      plain.slice(0, plain.length - before.length),
+      <span key={i} className="ref-line">
+        {before}
+        {name}
+        {after}
+      </span>,
+    );
+    [plain, taken] = ['', after.length];
   });
+  parts.push(plain);
   // In one piece, also where the sentence stands in a grid.
   return <span>{parts}</span>;
 }

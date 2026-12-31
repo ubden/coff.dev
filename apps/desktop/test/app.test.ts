@@ -42,12 +42,19 @@ describe('addresses', () => {
     { screen: 'item', id: 'arduino/uno-r3' },
     { screen: 'live', id: 'ball-game' },
     { screen: 'faults', query: 'rst:0x10 & "ğ" #1?' },
+    { screen: 'lessons' },
     { screen: 'lessons', id: 'first-light' },
+    { screen: 'lessons', search: 'topic=light&part=generic/led-5mm&page=2' },
     { screen: 'kits' },
     { screen: 'kits', id: 'starter' },
     { screen: 'about' },
   ];
   it.each(routes)('come back the same: $screen', (r) => expect(parseRoute(routeHash(r))).toEqual(r));
+  it('know the list of examples by its first name', () => {
+    expect(parseRoute('#/lessons')).toEqual({ screen: 'lessons' });
+    expect(parseRoute('#/lessons/first-light')).toEqual({ screen: 'lessons', id: 'first-light' });
+    expect(routeHash(parseRoute('#/lessons?topic=light'))).toBe('#/examples?topic=light');
+  });
   it('fall back to the start page', () => {
     expect(parseRoute('#/nowhere')).toEqual({ screen: 'home' });
     expect(parseRoute('')).toEqual({ screen: 'home' });

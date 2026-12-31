@@ -18,6 +18,11 @@ declare module 'virtual:catalogue' {
   export const load: Record<string, () => Promise<{ default: Item }>>;
 }
 
+declare module 'virtual:examples' {
+  /** In the suggested order. */
+  export const examples: import('./example.ts').Example[];
+}
+
 declare module 'virtual:licences' {
   /** Every text once. The packages name theirs by its place in here. */
   export const texts: string[];

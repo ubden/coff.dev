@@ -470,8 +470,8 @@
         "en": "The rail of the batteries"
       },
       "text": {
-        "tr": "Bu robotun devresi yeni, ama parçalarını tanıyorsun: adım motorunu \"Döner tabla\", servoyu \"Robot kolu küpü taşır\" dersinde kullandın. Dört AA pilin artısını breadboard'un üst artı rayına, eksisini üst eksi raya bağla. Kartın GND pininden aynı eksi raya bir kablo çek, yoksa sürücüler ve servo kartın sinyalini anlayamaz. 9 V pil yalnız kartı besler: artısı VIN'e, eksisi GND'ye gider.",
-        "en": "The circuit of this robot is new, but you know its parts: you used the stepper motor in the lesson \"Turntable\" and the servo in \"A robot arm carries a cube\". Connect the plus of the four AA cells to the upper plus rail of the breadboard and the minus to the upper minus rail. Run a wire from a GND pin of the board to the same minus rail, or the drivers and the servo cannot understand the signals of the board. The 9 V battery only feeds the board: plus to VIN, minus to GND."
+        "tr": "Bu robotun devresi yeni, ama parçalarını tanıyorsun: adım motorunu \"Döner tabla\", servoyu \"Robot kolu küpü taşır\" örneğinde kullandın. Dört AA pilin artısını breadboard'un üst artı rayına, eksisini üst eksi raya bağla. Kartın GND pininden aynı eksi raya bir kablo çek, yoksa sürücüler ve servo kartın sinyalini anlayamaz. 9 V pil yalnız kartı besler: artısı VIN'e, eksisi GND'ye gider.",
+        "en": "The circuit of this robot is new, but you know its parts: you used the stepper motor in the example \"Turntable\" and the servo in \"A robot arm carries a cube\". Connect the plus of the four AA cells to the upper plus rail of the breadboard and the minus to the upper minus rail. Run a wire from a GND pin of the board to the same minus rail, or the drivers and the servo cannot understand the signals of the board. The 9 V battery only feeds the board: plus to VIN, minus to GND."
       },
       "pins": [
         [

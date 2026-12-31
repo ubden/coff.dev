@@ -292,8 +292,8 @@
     "en": "Build the knob"
    },
    "text": {
-    "tr": "Önce önceki dersin pillerini yuvadan çıkar, sonra breadboard'u boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. Potansiyometreyi en sağa tak: sol bacak eksi raya, sağ bacak artı raya, orta bacak A0'a.",
-    "en": "First take the batteries of the last lesson out of the holder, then clear the breadboard. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Plug the potentiometer in on the far right: left leg to the minus rail, right leg to the plus rail, middle leg to A0."
+    "tr": "Önce önceki örneğin pillerini yuvadan çıkar, sonra breadboard'u boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. Potansiyometreyi en sağa tak: sol bacak eksi raya, sağ bacak artı raya, orta bacak A0'a.",
+    "en": "First take the batteries of the last example out of the holder, then clear the breadboard. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Plug the potentiometer in on the far right: left leg to the minus rail, right leg to the plus rail, middle leg to A0."
    },
    "pins": [
     [

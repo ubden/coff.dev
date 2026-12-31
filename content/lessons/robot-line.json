@@ -430,8 +430,8 @@
         "en": "Add a breadboard"
       },
       "text": {
-        "tr": "Önceki derste kurduğun araba duruyor. Üç sensörün hepsi 5 V ister, kartta ise tek 5V pini var. Breadboard'un alt artı rayı 5V'yi, eksi rayı GND'yi çoğaltır.",
-        "en": "Keep the car from the lesson before. All three sensors need 5 V, but the board has a single 5V pin. The lower plus rail of the breadboard makes many of it, the minus rail does the same for GND."
+        "tr": "Önceki örnekte kurduğun araba duruyor. Üç sensörün hepsi 5 V ister, kartta ise tek 5V pini var. Breadboard'un alt artı rayı 5V'yi, eksi rayı GND'yi çoğaltır.",
+        "en": "Keep the car from the example before. All three sensors need 5 V, but the board has a single 5V pin. The lower plus rail of the breadboard makes many of it, the minus rail does the same for GND."
       },
       "pins": [
         [

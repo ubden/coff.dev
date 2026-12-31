@@ -124,8 +124,8 @@
     "en": "Leave the board where it is"
    },
    "text": {
-    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
-    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+    "tr": "Kart ilk örnekte taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "The board stays where you put it in the first example: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
    },
    "pins": [
     [
@@ -160,7 +160,7 @@
     "en": "Keep the sensor"
    },
    "text": {
-    "tr": "BME280 \"Hava istasyonu\" dersindeki gibi bağlı kalır. Ekran artık telefonun; küçük ekranı çıkarabilirsin.",
+    "tr": "BME280 \"Hava istasyonu\" örneğindeki gibi bağlı kalır. Ekran artık telefonun; küçük ekranı çıkarabilirsin.",
     "en": "The BME280 stays connected as in \"Weather station\". Your phone is the display now; you can take out the small one."
    },
    "pins": [

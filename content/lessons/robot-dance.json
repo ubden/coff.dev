@@ -329,8 +329,8 @@
         "en": "Start with the walking robot"
       },
       "text": {
-        "tr": "\"İki bacaklı robot\" dersindeki devreyi kur. Servolar soldan sağa sol kalça, sağ kalça, sol ayak ve sağ ayaktır; turuncu sinyal kabloları D32, D33, D25 ve D26'ya gider. Bu derste robota bir de ses ekleyeceksin.",
-        "en": "Build the circuit of \"A robot on two legs\". From left to right the servos are the left hip, the right hip, the left foot and the right foot; their orange signal wires go to D32, D33, D25 and D26. In this lesson you also give the robot a voice."
+        "tr": "\"İki bacaklı robot\" örneğindeki devreyi kur. Servolar soldan sağa sol kalça, sağ kalça, sol ayak ve sağ ayaktır; turuncu sinyal kabloları D32, D33, D25 ve D26'ya gider. Bu örnekte robota bir de ses ekleyeceksin.",
+        "en": "Build the circuit of \"A robot on two legs\". From left to right the servos are the left hip, the right hip, the left foot and the right foot; their orange signal wires go to D32, D33, D25 and D26. In this example you also give the robot a voice."
       },
       "pins": [
         [

@@ -676,8 +676,8 @@
         "en": "Low and in the middle"
       },
       "text": {
-        "tr": "Gerçek robotta sensörü önün tam ortasına koy: tekerleklerin 11,5 cm önünde, yerden 5 ile 6 cm yukarıda, dümdüz öne baksın. Buradaki kutular 7 cm yüksek. Sensör daha yukarıda olsaydı üstlerinden bakardı. Gözler önceki dersteki gibi ön köşelerde kalır.",
-        "en": "On a real robot put the sensor right in the middle of the front: 11.5 cm ahead of the wheels, 5 to 6 cm above the floor, looking straight ahead. The boxes here are 7 cm high. Any higher and the sensor would look over them. The eyes stay in the front corners as in the lesson before."
+        "tr": "Gerçek robotta sensörü önün tam ortasına koy: tekerleklerin 11,5 cm önünde, yerden 5 ile 6 cm yukarıda, dümdüz öne baksın. Buradaki kutular 7 cm yüksek. Sensör daha yukarıda olsaydı üstlerinden bakardı. Gözler önceki örnekteki gibi ön köşelerde kalır.",
+        "en": "On a real robot put the sensor right in the middle of the front: 11.5 cm ahead of the wheels, 5 to 6 cm above the floor, looking straight ahead. The boxes here are 7 cm high. Any higher and the sensor would look over them. The eyes stay in the front corners as in the example before."
       },
       "pins": [
         [

@@ -229,8 +229,8 @@
         "en": "An ESP32 in place of the Uno"
       },
       "text": {
-        "tr": "Motorlar, sürücü ve dört AA pil ilk robot dersindeki gibi kalır. Uno'yu ve 9 V pili çıkar, yerlerine ESP32 kartını koy. ESP32'nin WiFi'si içindedir, bu yüzden kumanda için ek parça gerekmez.",
-        "en": "The motors, the driver and the four AA cells stay as in the first robot lesson. Take out the Uno and the 9 V battery and put the ESP32 board in their place. The ESP32 has WiFi inside, so the remote control needs no extra part."
+        "tr": "Motorlar, sürücü ve dört AA pil ilk robot örneğindeki gibi kalır. Uno'yu ve 9 V pili çıkar, yerlerine ESP32 kartını koy. ESP32'nin WiFi'si içindedir, bu yüzden kumanda için ek parça gerekmez.",
+        "en": "The motors, the driver and the four AA cells stay as in the first robot example. Take out the Uno and the 9 V battery and put the ESP32 board in their place. The ESP32 has WiFi inside, so the remote control needs no extra part."
       },
       "pins": [
         [

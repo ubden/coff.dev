@@ -848,8 +848,8 @@
         "en": "Start from six legs"
       },
       "text": {
-        "tr": "\"Altı bacaklı böcek robot\" dersindeki devre olduğu gibi kalsın. ESP32 ile PCA9685 arasında dört kablo var: 3V3 pini VCC'ye, GND GND'ye, D21 SDA'ya, D22 SCL'ye gider. VCC yalnız karttaki çipi besler, servoları değil. İlk üç çift bacağın servoları 0 ile 11 arasındaki kanallarda takılı.",
-        "en": "Keep the circuit of the lesson \"An insect robot with six legs\" as it is. Four wires join the ESP32 and the PCA9685: 3V3 goes to VCC, GND to GND, D21 to SDA and D22 to SCL. VCC feeds only the chip on the board, not the servos. The servos of the first three pairs of legs sit on channels 0 to 11."
+        "tr": "\"Altı bacaklı böcek robot\" örneğindeki devre olduğu gibi kalsın. ESP32 ile PCA9685 arasında dört kablo var: 3V3 pini VCC'ye, GND GND'ye, D21 SDA'ya, D22 SCL'ye gider. VCC yalnız karttaki çipi besler, servoları değil. İlk üç çift bacağın servoları 0 ile 11 arasındaki kanallarda takılı.",
+        "en": "Keep the circuit of the example \"An insect robot with six legs\" as it is. Four wires join the ESP32 and the PCA9685: 3V3 goes to VCC, GND to GND, D21 to SDA and D22 to SCL. VCC feeds only the chip on the board, not the servos. The servos of the first three pairs of legs sit on channels 0 to 11."
       },
       "pins": [
         [

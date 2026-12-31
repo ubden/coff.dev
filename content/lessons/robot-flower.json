@@ -507,8 +507,8 @@
         "en": "Take out the old motors"
       },
       "text": {
-        "tr": "Pilleri yuvadan çıkar, USB'yi çek. Bir önceki dersten iki sürücüyü ve iki motoru kablolarıyla birlikte sök. Şunlar yerinde kalır: servonun sinyali 20. sütunda (GP15), kırmızı ve kahverengi kablosu alttaki raylarda; pil yuvası alttaki raylarda; Pico'nun GND'si 3. sütundan alttaki eksi rayda.",
-        "en": "Take the batteries out of their holder and unplug USB. Remove the two drivers and the two motors of the last lesson with their wires. These stay: the signal of the servo in column 20 (GP15), its red and brown wires in the lower rails; the battery holder in the lower rails; GND of the Pico from column 3 to the lower minus rail."
+        "tr": "Pilleri yuvadan çıkar, USB'yi çek. Bir önceki örnekten iki sürücüyü ve iki motoru kablolarıyla birlikte sök. Şunlar yerinde kalır: servonun sinyali 20. sütunda (GP15), kırmızı ve kahverengi kablosu alttaki raylarda; pil yuvası alttaki raylarda; Pico'nun GND'si 3. sütundan alttaki eksi rayda.",
+        "en": "Take the batteries out of their holder and unplug USB. Remove the two drivers and the two motors of the last example with their wires. These stay: the signal of the servo in column 20 (GP15), its red and brown wires in the lower rails; the battery holder in the lower rails; GND of the Pico from column 3 to the lower minus rail."
       },
       "pins": [
         [

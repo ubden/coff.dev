@@ -307,8 +307,8 @@
     "en": "Two separate plus rails"
    },
    "text": {
-    "tr": "Önceki dersin kablolarını karttan sök, breadboard'u boşalt. Pilleri yuvaya henüz takma, onları en son takacaksın. Kırmızı ve siyah kablonun uçları birbirine değmesin. Alttaki artı ray kartın 5V pinine, üstteki artı ray pil yatağına bağlanır. İki artıyı birbirine bağlama. Eksi rayları ise birleştir: kart ile pilin eksisi ortak olmazsa sürücü sinyali anlamaz.",
-    "en": "Take the wires of the last lesson off the board and clear the breadboard. Leave the batteries out of the holder for now, they go in last. Do not let the ends of the red and black wire touch. The lower plus rail is connected to the 5V pin of the board, the upper one to the battery holder. Never join the two plus rails. The minus rails do belong together: without a common minus the driver cannot understand the signals of the board."
+    "tr": "Önceki örneğin kablolarını karttan sök, breadboard'u boşalt. Pilleri yuvaya henüz takma, onları en son takacaksın. Kırmızı ve siyah kablonun uçları birbirine değmesin. Alttaki artı ray kartın 5V pinine, üstteki artı ray pil yatağına bağlanır. İki artıyı birbirine bağlama. Eksi rayları ise birleştir: kart ile pilin eksisi ortak olmazsa sürücü sinyali anlamaz.",
+    "en": "Take the wires of the last example off the board and clear the breadboard. Leave the batteries out of the holder for now, they go in last. Do not let the ends of the red and black wire touch. The lower plus rail is connected to the 5V pin of the board, the upper one to the battery holder. Never join the two plus rails. The minus rails do belong together: without a common minus the driver cannot understand the signals of the board."
    },
    "pins": [
     [

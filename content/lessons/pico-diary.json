@@ -205,8 +205,8 @@
     "en": "The same circuit"
    },
    "text": {
-    "tr": "Önceki dersin devresini hiç değiştirme. Yeni olan yalnız program: Pico'nun içinde bir dosya açar ve her dakika sonuna bir satır ekler.",
-    "en": "Leave the circuit of the last lesson as it is. Only the program is new: it opens a file on the Pico and adds a line to its end every minute."
+    "tr": "Önceki örneğin devresini hiç değiştirme. Yeni olan yalnız program: Pico'nun içinde bir dosya açar ve her dakika sonuna bir satır ekler.",
+    "en": "Leave the circuit of the last example as it is. Only the program is new: it opens a file on the Pico and adds a line to its end every minute."
    },
    "pins": [
     [

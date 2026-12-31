@@ -11,3 +11,4 @@
   .live .corner > .toggle, .live-open { font-size: 0; gap: 0; padding: 0 8px; }
   .live .ride > .gauges { display: none; }
 }
+.notice:has(+ .live-screen) { grid-row: 1; align-self: start; z-index: 4; }

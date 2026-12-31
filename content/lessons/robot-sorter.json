@@ -342,7 +342,7 @@
         "en": "The arm stays"
       },
       "text": {
-        "tr": "\"Hareketi öğrenen kol\" dersindeki potansiyometreleri, düğmeyi, LED'i ve direnci kablolarıyla birlikte çıkar. Servolar aynı yerde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; sinyalleri D32, D33, D25 ve D26'da. Kırmızı kabloları alttaki artı rayda, siyahları alttaki eksi rayda, dört AA pil de aynı iki rayda. Kartın GND'si üstteki eksi raya bağlı, soldaki siyah kablo iki eksi rayı birleştirir.",
+        "tr": "\"Hareketi öğrenen kol\" örneğindeki potansiyometreleri, düğmeyi, LED'i ve direnci kablolarıyla birlikte çıkar. Servolar aynı yerde kalır: soldan sağa taban, omuz, dirsek ve kıskaç; sinyalleri D32, D33, D25 ve D26'da. Kırmızı kabloları alttaki artı rayda, siyahları alttaki eksi rayda, dört AA pil de aynı iki rayda. Kartın GND'si üstteki eksi raya bağlı, soldaki siyah kablo iki eksi rayı birleştirir.",
         "en": "Take out the potentiometers, the button, the LED and the resistor of \"An arm that learns a move\" with their wires. The servos stay where they are: base, shoulder, elbow and claw from left to right, with their signals on D32, D33, D25 and D26. Their red wires are on the lower plus rail, the black ones on the lower minus rail, and the four AA cells feed the same two rails. GND of the board goes to the upper minus rail, and the black wire on the left joins the two minus rails."
       },
       "pins": [

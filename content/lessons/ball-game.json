@@ -371,8 +371,8 @@
         "en": "Why is the best score gone when the board is switched off?"
       },
       "answer": {
-        "tr": "best değişkeni RAM bellektedir, elektrik gidince boşalır. Kapı levhası dersindeki Preferences ile kalıcı belleğe yazabilirsin.",
-        "en": "The variable best lives in RAM, which is emptied without power. With Preferences, as in the lesson about the door sign, you can write it into lasting memory."
+        "tr": "best değişkeni RAM bellektedir, elektrik gidince boşalır. Kapı levhası örneğindeki Preferences ile kalıcı belleğe yazabilirsin.",
+        "en": "The variable best lives in RAM, which is emptied without power. With Preferences, as in the example about the door sign, you can write it into lasting memory."
       }
     }
   ]

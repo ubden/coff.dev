@@ -1,0 +1,49 @@
+import type { Text } from '@coff/catalog';
+import type { Lesson, Level, Topic } from '@coff/project';
+
+/** What the list has to know of a lesson. A thousand of these are there at once, a thousand whole lessons are not. */
+export interface Example {
+  id: string;
+  order: number;
+  title: Text;
+  summary: Text;
+  minutes: number;
+  /** As the file states them. Most files leave it to `listed` in find-lessons.ts. */
+  topic?: Topic;
+  level?: Level;
+  added?: string;
+  /** Left out where there is no program. */
+  language?: 'arduino' | 'python';
+  /** The floor its robot moves on. */
+  place?: string;
+  /** Every board and part once. */
+  parts: string[];
+  wires: number;
+  /** Lines of the program without comments and empty ones. */
+  lines: number;
+  libraries: string[];
+}
+
+/** Runs while the program is built, so that nobody has to load all lessons to see their names. */
+export function exampleOf({ id, order, title, summary, minutes, topic, level, added, language, code, project }: Lesson): Example {
+  const program = code?.en ?? '';
+  const python = language === 'python';
+  const lines = program.split('\n').filter((l) => /\w/.test(l) && !(python ? /^\s*#/ : /^\s*\/\//).test(l)).length;
+  const libraries = [...program.matchAll(/^\s*(?:#include\s*[<"]([^>"]+)|(?:import|from)\s+(\w+))/gm)].map((m) => (m[1] ?? m[2])!);
+  return {
+    id,
+    order,
+    title,
+    summary,
+    minutes,
+    ...(topic && { topic }),
+    ...(level && { level }),
+    ...(added && { added }),
+    ...(code && { language: python ? 'python' : 'arduino' }),
+    ...(project.drive && { place: project.drive.place }),
+    parts: [...new Set(project.items.map((i) => i.item))],
+    wires: project.wires.length,
+    lines,
+    libraries: [...new Set(libraries)],
+  };
+}

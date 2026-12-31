@@ -172,6 +172,8 @@ export function loadItem(id: string): Promise<Item | undefined> {
       return m.default;
     }) ?? Promise.resolve(undefined);
     loading.set(id, p);
+    // What did not arrive can be asked for again.
+    p.catch(() => loading.delete(id));
   }
   return p;
 }

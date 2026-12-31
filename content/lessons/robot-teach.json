@@ -558,7 +558,7 @@
         "en": "The arm and four knobs"
       },
       "text": {
-        "tr": "\"Düğmelerle yönetilen kol\" dersindeki devre olduğu gibi kalır. Taban, omuz, dirsek ve kıskaç servoları D32, D33, D25 ve D26'da, dört potansiyometrenin orta bacakları VP, VN, D34 ve D35'te. Servolar alttaki raylardan pilin 6 voltunu, potansiyometreler üstteki raylardan kartın 3,3 voltunu alır. Soldaki siyah kablo iki eksi rayı birleştirir.",
+        "tr": "\"Düğmelerle yönetilen kol\" örneğindeki devre olduğu gibi kalır. Taban, omuz, dirsek ve kıskaç servoları D32, D33, D25 ve D26'da, dört potansiyometrenin orta bacakları VP, VN, D34 ve D35'te. Servolar alttaki raylardan pilin 6 voltunu, potansiyometreler üstteki raylardan kartın 3,3 voltunu alır. Soldaki siyah kablo iki eksi rayı birleştirir.",
         "en": "The circuit of \"An arm you steer with knobs\" stays as it is. The servos of the base, the shoulder, the elbow and the claw are on D32, D33, D25 and D26, the middle legs of the four potentiometers on VP, VN, D34 and D35. The servos get the 6 V of the battery from the lower rails, the potentiometers the 3.3 V of the board from the upper ones. The black wire on the left joins the two minus rails."
       },
       "pins": [

@@ -229,8 +229,8 @@
     "en": "Build the light and the button"
    },
    "text": {
-    "tr": "Önceki dersin öbür parçalarını çıkar. Işık \"İlk ışık\", düğme \"Düğmeyle yak\" dersindekiyle aynı: LED D8'de, düğme D2'de.",
-    "en": "Take out the other parts of the last lesson. The light is the same as in \"First light\" and the button the same as in \"Light with a button\": the LED on D8, the button on D2."
+    "tr": "Önceki örneğin öbür parçalarını çıkar. Işık \"İlk ışık\", düğme \"Düğmeyle yak\" örneğindekiyle aynı: LED D8'de, düğme D2'de.",
+    "en": "Take out the other parts of the last example. The light is the same as in \"First light\" and the button the same as in \"Light with a button\": the LED on D8, the button on D2."
    },
    "pins": [
     [

@@ -50,6 +50,12 @@ export interface Check {
   changed?: string[];
 }
 
+/** What a lesson can be about, and how much somebody has to know before it. The list of the app can be filtered by both. */
+export const TOPICS = ['light', 'sound', 'displays', 'sensors', 'motors', 'robots', 'wireless', 'power'] as const;
+export type Topic = (typeof TOPICS)[number];
+export const LEVELS = ['first', 'middle', 'advanced'] as const;
+export type Level = (typeof LEVELS)[number];
+
 /** A lesson: a finished circuit, steps that explain it and, if it has a board, a program to try. */
 export interface Lesson {
   id: string;
@@ -58,6 +64,11 @@ export interface Lesson {
   title: Text;
   summary: Text;
   minutes: number;
+  /** Only where the app would work out something else from the parts, the wires and the program. */
+  topic?: Topic;
+  level?: Level;
+  /** The day it was added, `2027-01-15`. Lessons without one count as from the first day. */
+  added?: string;
   project: Project;
   steps: LessonStep[];
   /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython). */
@@ -70,6 +81,8 @@ export interface Lesson {
   check?: Check[];
 }
 
+const isDay = (day: string): boolean => /^\d{4}-\d\d-\d\d$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day;
+
 /** Checks a lesson. The circuit has to be free of any warning. */
 export function validateLesson(lesson: Lesson, items: Items): string[] {
   const problems: string[] = [];
@@ -80,6 +93,9 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   text('title', lesson.title);
   text('summary', lesson.summary);
   if (!(lesson.minutes > 0)) bad('minutes are missing');
+  if (lesson.topic !== undefined && !TOPICS.includes(lesson.topic)) bad(`has the unknown topic "${lesson.topic}"`);
+  if (lesson.level !== undefined && !LEVELS.includes(lesson.level)) bad(`has the unknown level "${lesson.level}"`);
+  if (lesson.added !== undefined && !isDay(lesson.added)) bad(`was added on "${lesson.added}", which is no day like 2027-01-15`);
   const pin = ([uid, id]: End) => {
     const placed = lesson.project.items.find((i) => i.uid === uid);
     return placed && items.get(placed.item)?.pins.some((p) => p.id === id);

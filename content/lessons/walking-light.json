@@ -541,8 +541,8 @@
     "en": "Build the beat"
    },
    "text": {
-    "tr": "Soldaki NE555, \"Sırayla yanan iki ışık\" dersindeki devrenin aynısıdır, yalnız kondansatör 2,2 µF: beş kat hızlı sayar. Çıkışı OUT 12. sütundadır.",
-    "en": "The NE555 on the left is the circuit of the lesson \"Two lights take turns\", only with a 2.2 µF capacitor: it counts about five times as fast. Its output OUT is in column 12."
+    "tr": "Soldaki NE555, \"Sırayla yanan iki ışık\" örneğindeki devrenin aynısıdır, yalnız kondansatör 2,2 µF: beş kat hızlı sayar. Çıkışı OUT 12. sütundadır.",
+    "en": "The NE555 on the left is the circuit of the example \"Two lights take turns\", only with a 2.2 µF capacitor: it counts about five times as fast. Its output OUT is in column 12."
    },
    "pins": [
     [

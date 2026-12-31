@@ -668,8 +668,8 @@
         "en": "Six legs again"
       },
       "text": {
-        "tr": "Devre \"Altı bacaklı böcek robot\" dersindekinin aynısı. Örümcekten geliyorsan en alttaki dört servoyu çıkarman yeter. ESP32 ile PCA9685 arasında dört kablo var: 3V3 pini VCC'ye, GND GND'ye, D21 SDA'ya, D22 SCL'ye gider. WiFi ESP32'nin içinde olduğu için telefonla sürmek ek parça istemez.",
-        "en": "The circuit is the same as in the lesson \"An insect robot with six legs\". If you come from the spider, just take out the four lowest servos. Four wires join the ESP32 and the PCA9685: 3V3 goes to VCC, GND to GND, D21 to SDA and D22 to SCL. WiFi is inside the ESP32, so driving by phone needs no extra part."
+        "tr": "Devre \"Altı bacaklı böcek robot\" örneğindekinin aynısı. Örümcekten geliyorsan en alttaki dört servoyu çıkarman yeter. ESP32 ile PCA9685 arasında dört kablo var: 3V3 pini VCC'ye, GND GND'ye, D21 SDA'ya, D22 SCL'ye gider. WiFi ESP32'nin içinde olduğu için telefonla sürmek ek parça istemez.",
+        "en": "The circuit is the same as in the example \"An insect robot with six legs\". If you come from the spider, just take out the four lowest servos. Four wires join the ESP32 and the PCA9685: 3V3 goes to VCC, GND to GND, D21 to SDA and D22 to SCL. WiFi is inside the ESP32, so driving by phone needs no extra part."
       },
       "pins": [
         [

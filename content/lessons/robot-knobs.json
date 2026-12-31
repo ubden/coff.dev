@@ -477,7 +477,7 @@
         "en": "The arm and its brain"
       },
       "text": {
-        "tr": "\"Robot kolu küpü taşır\" dersindeki kolu bu kez bir ESP32 yönetir. Servoları soldan sağa bu sırayla koy: taban, omuz, dirsek, kıskaç. Turuncu sinyal kabloları aynı sırayla D32, D33, D25 ve D26'ya gider. \"İki bacaklı robot\" dersini kurduysan kart, servolar ve pil zaten yerindedir.",
+        "tr": "\"Robot kolu küpü taşır\" örneğindeki kolu bu kez bir ESP32 yönetir. Servoları soldan sağa bu sırayla koy: taban, omuz, dirsek, kıskaç. Turuncu sinyal kabloları aynı sırayla D32, D33, D25 ve D26'ya gider. \"İki bacaklı robot\" örneğini kurduysan kart, servolar ve pil zaten yerindedir.",
         "en": "This time an ESP32 is in charge of the arm from \"A robot arm carries a cube\". Put the servos in this order from left to right: base, shoulder, elbow, claw. Their orange signal wires go to D32, D33, D25 and D26 in the same order. If you have built \"A robot on two legs\", the board, the servos and the battery are already in place."
       },
       "pins": [
@@ -693,8 +693,8 @@
         "en": "Carry the cube yourself"
       },
       "text": {
-        "tr": "Düğmeleri ortaya getir ve elektrik ver. Kıskacı aç, küpün üstüne gel, omuzu öne yatırıp dirseği indir, tut, kaldır, tabanı sola çevir, indir ve bırak. Seri ekranda dört açı yazar; işe yarayan duruşları not et, sonraki derslerde kullanacaksın. Gerçek kol masaya dayanıp vızıldarsa dirsek düğmesini hemen sağa çevirip kolu kaldır: zorlanan servo ısınır.",
-        "en": "Set the knobs to the middle and turn the power on. Open the claw, go above the cube, lean the shoulder forward and lower the elbow, take hold, lift, turn the base to the left, lower and let go. The serial monitor shows the four angles; note the poses that work, you will use them in the next lessons. If a real arm presses on the table and buzzes, turn the elbow knob to the right at once to lift it: a servo that strains gets hot."
+        "tr": "Düğmeleri ortaya getir ve elektrik ver. Kıskacı aç, küpün üstüne gel, omuzu öne yatırıp dirseği indir, tut, kaldır, tabanı sola çevir, indir ve bırak. Seri ekranda dört açı yazar; işe yarayan duruşları not et, sonraki örneklerde kullanacaksın. Gerçek kol masaya dayanıp vızıldarsa dirsek düğmesini hemen sağa çevirip kolu kaldır: zorlanan servo ısınır.",
+        "en": "Set the knobs to the middle and turn the power on. Open the claw, go above the cube, lean the shoulder forward and lower the elbow, take hold, lift, turn the base to the left, lower and let go. The serial monitor shows the four angles; note the poses that work, you will use them in the next examples. If a real arm presses on the table and buzzes, turn the elbow knob to the right at once to lift it: a servo that strains gets hot."
       },
       "pins": [
         [

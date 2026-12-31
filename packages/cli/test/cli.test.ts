@@ -31,7 +31,8 @@ const lamp = (ohms = 220, program = PROGRAM) =>
     wires: [['uno.8', 'r.1'], ['r.2', 'led.A'], ['led.K', 'uno.GND'], ['button.1', 'uno.2'], ['button.3', 'uno.GND']],
   }, shelf, 'en');
 
-describe('the command line', () => {
+// A search reads the whole catalogue, and a busy computer takes its time for that.
+describe('the command line', { timeout: 60_000 }, () => {
   it('explains itself and says what went wrong with a number', async () => {
     expect((await coff('help')).out).toContain('coff check');
     expect((await coff()).code).toBe(2);

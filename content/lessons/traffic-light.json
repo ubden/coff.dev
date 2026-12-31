@@ -199,7 +199,7 @@
     "en": "The red light is ready"
    },
    "text": {
-    "tr": "\"İlk ışık\" dersindeki devre olduğu gibi kalır. D8 kırmızı ışığı yakar.",
+    "tr": "\"İlk ışık\" örneğindeki devre olduğu gibi kalır. D8 kırmızı ışığı yakar.",
     "en": "The circuit from \"First light\" stays as it is. D8 switches the red light."
    },
    "pins": [
@@ -321,8 +321,8 @@
     "en": "How would you add a button for people who want to cross?"
    },
    "answer": {
-    "tr": "Düğmeyi bir pinle GND arasına koy ve INPUT_PULLUP kullan, bir sonraki derste yapacağız. Program beklerken de düğmeye bakmalı; tek uzun delay yerine kısa beklemeleri tekrarla ve her birinde düğmeyi oku.",
-    "en": "Put the button between a pin and GND and use INPUT_PULLUP, as in the next lesson. The program must look at the button while it waits; repeat short waits instead of one long delay and read the button in each of them."
+    "tr": "Düğmeyi bir pinle GND arasına koy ve INPUT_PULLUP kullan, bir sonraki örnekte yapacağız. Program beklerken de düğmeye bakmalı; tek uzun delay yerine kısa beklemeleri tekrarla ve her birinde düğmeyi oku.",
+    "en": "Put the button between a pin and GND and use INPUT_PULLUP, as in the next example. The program must look at the button while it waits; repeat short waits instead of one long delay and read the button in each of them."
    }
   }
  ]

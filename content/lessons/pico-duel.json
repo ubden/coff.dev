@@ -169,8 +169,8 @@
     "en": "Keep the light"
    },
    "text": {
-    "tr": "Kart, direnç ve LED önceki dersteki gibi durur. Kablo değiştirirken USB'yi çıkar.",
-    "en": "The board, the resistor and the LED stay as in the last lesson. Unplug USB while you change wires."
+    "tr": "Kart, direnç ve LED önceki örnekteki gibi durur. Kablo değiştirirken USB'yi çıkar.",
+    "en": "The board, the resistor and the LED stay as in the last example. Unplug USB while you change wires."
    },
    "pins": [
     [

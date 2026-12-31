@@ -73,6 +73,16 @@ describe('every lesson', () => {
     expect(validateLesson(without, items)).toEqual(['first-light: has a board and needs a program for it']);
     expect(lessons.find((l) => l.lesson.id === 'battery-light')!.lesson.code).toBeUndefined();
   });
+  it('knows the topics and levels a lesson may name, and what a day is', () => {
+    const lesson = lessons.find((l) => l.lesson.id === 'first-light')!.lesson;
+    expect(validateLesson({ ...lesson, topic: 'light', level: 'first', added: '2027-02-28' }, items)).toEqual([]);
+    expect(validateLesson({ ...lesson, topic: 'cooking' as 'light', level: 'hard' as 'first', added: '2027-02-30' }, items)).toEqual([
+      'first-light: has the unknown topic "cooking"',
+      'first-light: has the unknown level "hard"',
+      'first-light: was added on "2027-02-30", which is no day like 2027-01-15',
+    ]);
+    expect(validateLesson({ ...lesson, added: 'yesterday' }, items)).toHaveLength(1);
+  });
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
 });
 

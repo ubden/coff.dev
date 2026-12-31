@@ -438,8 +438,8 @@
         "en": "The Pico and the rails of the battery"
       },
       "text": {
-        "tr": "Breadboard'da yalnız Pico kalsın: sol uçta durur, USB girişi sola bakar, GP0 1. sütundadır. Önceki derslerin kablolarını sök. Alttaki artı raya bir 3,3 V kablosu kalmasın, çünkü bu raya şimdi 6 V gelecek. Pil yuvasının kırmızı kablosu alttaki artı raya, siyah kablosu alttaki eksi raya gider. Pico'nun GND'si 3. sütundadır; onu da siyah bir kabloyla aynı eksi raya bağla. Pilleri yuvaya en son takacaksın.",
-        "en": "Leave only the Pico on the breadboard: at the left end, with its USB socket to the left and GP0 in column 1. Take out the wires of earlier lessons. No wire with 3.3 V may stay in the lower plus rail, because 6 V go there now. The red wire of the battery holder goes to the lower plus rail, the black one to the lower minus rail. GND of the Pico is in column 3; join it to the same minus rail with a black wire. The batteries go in last."
+        "tr": "Breadboard'da yalnız Pico kalsın: sol uçta durur, USB girişi sola bakar, GP0 1. sütundadır. Önceki örneklerin kablolarını sök. Alttaki artı raya bir 3,3 V kablosu kalmasın, çünkü bu raya şimdi 6 V gelecek. Pil yuvasının kırmızı kablosu alttaki artı raya, siyah kablosu alttaki eksi raya gider. Pico'nun GND'si 3. sütundadır; onu da siyah bir kabloyla aynı eksi raya bağla. Pilleri yuvaya en son takacaksın.",
+        "en": "Leave only the Pico on the breadboard: at the left end, with its USB socket to the left and GP0 in column 1. Take out the wires of earlier examples. No wire with 3.3 V may stay in the lower plus rail, because 6 V go there now. The red wire of the battery holder goes to the lower plus rail, the black one to the lower minus rail. GND of the Pico is in column 3; join it to the same minus rail with a black wire. The batteries go in last."
       },
       "pins": [
         [

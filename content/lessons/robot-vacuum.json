@@ -425,8 +425,8 @@
         "en": "Get the car ready"
       },
       "text": {
-        "tr": "Bu derste çarpmayan robotun devresi yeniden kurulur. Sumo robotun duruyorsa yere bakan iki gözü çıkar, gerisini bırak. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir.",
-        "en": "This lesson uses the circuit of the robot that hits nothing. If you still have the sumo robot, take off the two eyes that look at the floor and leave the rest. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board."
+        "tr": "Bu örnekte çarpmayan robotun devresi yeniden kurulur. Sumo robotun duruyorsa yere bakan iki gözü çıkar, gerisini bırak. Sol motor OUT1 ve OUT2'de, sağ motor OUT3 ve OUT4'tedir. ENA, IN1, IN2, IN3, IN4 ve ENB sırayla D10'dan D5'e gider. Dört AA pil sürücünün 12V ve GND vidalarına, 9 V pil kartın VIN ve GND pinlerine bağlanır. Sürücünün GND'si kartın GND'siyle birleşir.",
+        "en": "This example uses the circuit of the robot that hits nothing. If you still have the sumo robot, take off the two eyes that look at the floor and leave the rest. The left motor is on OUT1 and OUT2, the right one on OUT3 and OUT4. ENA, IN1, IN2, IN3, IN4 and ENB go to D10 down to D5, in this order. The four AA cells go to the 12V and GND screws of the driver, the 9 V battery to VIN and GND of the board. GND of the driver is joined with GND of the board."
       },
       "pins": [
         [
