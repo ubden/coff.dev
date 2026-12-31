@@ -424,6 +424,25 @@ describe('switches and relays', () => {
     without.set({ D8: 'high' }, 1);
     expect(without.bench.turn('m')!.perMinute).toBe(0);
   });
+
+  it('a relay takes the current of its coil only while it pulls', () => {
+    const one = new Desk(wire({ u: uno, y: 'seeed/grove-relay' }, ['u:5V y:VCC', 'u:GND1 y:GND', 'u:D8 y:SIG']));
+    expect(one.set({ D8: 'low' }, 0.1).amps('y', 'VCC')).toBeCloseTo(0, 4);
+    expect(one.set({ D8: 'high' }, 0.1).amps('y', 'VCC')).toBeCloseTo(0.1, 2);
+    const two = new Desk(wire({ u: uno, y: 'seeed/grove-relay-2-channel' }, ['u:5V y:VCC', 'u:GND1 y:GND', 'u:D7 y:SIG1', 'u:D8 y:SIG2']));
+    expect(two.set({ D7: 'low', D8: 'low' }, 0.1).amps('y', 'VCC')).toBeCloseTo(0, 4);
+    expect(two.set({ D8: 'high' }, 0.1).amps('y', 'VCC')).toBeCloseTo(0.0895, 3);
+    expect(two.set({ D7: 'high' }, 0.1).amps('y', 'VCC')).toBeCloseTo(0.179, 2);
+  });
+
+  it('the contact at rest stays closed without power', () => {
+    const lamp: [string, { ohms: number }] = ['generic/resistor', { ohms: 1000 }];
+    const wires = ['b:+ y:COM1', 'y:NC1 r:1', 'y:NO1 q:1', 'r:2 b:-', 'q:2 b:-', 'u:GND1 b:-'];
+    const parts = { u: uno, y: 'seeed/grove-relay-2-channel', b: 'generic/battery-aa-4', r: lamp, q: lamp };
+    const s = new Desk(wire(parts, wires)).set({}, 0.01);
+    expect(s.volts('r', '1')! - s.volts('b', '-')!).toBeGreaterThan(5);
+    expect(s.volts('q', '1')! - s.volts('b', '-')!).toBeLessThan(0.1);
+  });
 });
 
 describe('bars that light by their legs', () => {

@@ -69,5 +69,5 @@
     {"id": "sch", "title": "Grove - Relay v1.2, Eagle files, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Relay/res/Grove-Relay_Eagle_Files.zip", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, places of the parts and of the two screws: read from the board file of version 1.2. Look of relay and terminal: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "From which voltage at SIG the relay switches on is not named; the bench uses 60 % of the supply. The 100 mA are counted all the time, although they flow only while the relay is on. The third contact of the relay (NC) leads only to a test point on the back."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "From which voltage at SIG the relay switches on is not named; the bench uses 60 % of the supply. The third contact of the relay (NC) leads only to a test point on the back."}
 }

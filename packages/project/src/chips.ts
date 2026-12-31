@@ -39,6 +39,8 @@ export interface Chip {
   ring?(): void;
   /** Everything in its memory that decides how it acts on the circuit. Without it that is all of it. */
   mark?(): string;
+  /** How much of its supply current it takes now, from 0 to 1. Without it that is always all of it. */
+  share?(): number;
   /** How far the piece that turns has come, in degrees clockwise, and the number a person wants to read. */
   turn?(): Turn;
 }
@@ -612,6 +614,25 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           rest(i, bit(0) && !bit(off) && !bit(s));
           way(i, bit(0) && !bit(off) && bit(s));
         });
+      break;
+    }
+    case 'relays': {
+      const select = inputs('select');
+      const [rest, way] = [contacts(list('common'), list('rest')), contacts(list('common'), list('way'))];
+      const pulls = (i: number) => bit(0) && bit(i);
+      chip.react = () =>
+        select.forEach((s, i) => {
+          rest(i, !pulls(s));
+          way(i, pulls(s));
+        });
+      chip.share = () => select.filter(pulls).length / select.length;
+      // A spring holds them there before any power comes.
+      chip.react(chip.bits, false);
+      break;
+    }
+    case 'switched': {
+      const on = inputs('in')[0]!;
+      chip.share = () => Number(bit(0) && bit(on));
       break;
     }
     case 'switches': {

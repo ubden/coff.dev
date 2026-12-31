@@ -178,6 +178,13 @@ export const WORKS = {
   selector: { select: 'many', off: 'maybe', common: 'many', ways: 'many' },
   /** Each `select` has a contact of its own: `common` is joined with `rest` while it is 0 and with `way` while it is 1. CD4053. `drive` gives the resistance. */
   changeovers: { select: 'many', off: 'maybe', common: 'many', rest: 'many', way: 'many' },
+  /**
+   * Relays on a board, one for each `select`: `common` rests at `rest`, also without power, and goes to `way` while the
+   * signal is 1. Each coil that pulls takes its share of `supplyMilliamps`. `drive` gives the resistance of the contacts.
+   */
+  relays: { select: 'many', common: 'many', rest: 'many', way: 'many' },
+  /** Something on the board that a transistor gives the supply to while `in` is 1, for example a buzzer with a signal pin. Only then it takes its current. */
+  switched: { in: 'one' },
   /** Joins `one` with `other` while `on` is 1, for example CD4066. `drive` gives the resistance. */
   switches: { on: 'many', one: 'many', other: 'many' },
   /** Shows what it measures as a voltage, see `gives`. */
@@ -497,10 +504,10 @@ export function counterWidths(works: Works): number[] {
 }
 
 /** Behaviours of chips that switch between 0 and 1, which can have some gates more. */
-const SWITCHES: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'digit-counter', 'flip-flops', 'jk-flip-flops', 'latches', 'counter', 'data-selector', 'one-shots', 'comparators', 'pull-downs', 'pull-ups', 'half-bridges', 'h-bridges', 'selector', 'changeovers', 'switches']);
+const SWITCHES: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'digit-counter', 'flip-flops', 'jk-flip-flops', 'latches', 'counter', 'data-selector', 'one-shots', 'comparators', 'pull-downs', 'pull-ups', 'half-bridges', 'h-bridges', 'selector', 'changeovers', 'relays', 'switches']);
 
 /** Behaviours that connect pins with each other. `drive` says how well. */
-const CONTACTS: ReadonlySet<string> = new Set(['selector', 'changeovers', 'switches']);
+const CONTACTS: ReadonlySet<string> = new Set(['selector', 'changeovers', 'relays', 'switches']);
 
 /** Jobs of pins that give 0 or 1. */
 const OUTPUTS = ['out', 'inverse', 'carry', 'next', 'discharge', 'timing'];
@@ -524,6 +531,7 @@ const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   ina3221: ['plus', 'minus'],
   tca9548a: ['data', 'clock'],
   changeovers: ['select', 'common', 'rest', 'way'],
+  relays: ['select', 'common', 'rest', 'way'],
   switches: ['on', 'one', 'other'],
   'pull-downs': ['in', 'out'],
   'pull-ups': ['in', 'out'],

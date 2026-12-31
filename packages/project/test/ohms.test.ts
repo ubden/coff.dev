@@ -32,6 +32,12 @@ describe('an ohmmeter', () => {
     expect(b.look().volts('a', '1')).toBeCloseTo(5, 1);
   });
 
+  it('finds the contact of a relay board that is closed at rest', () => {
+    const b = wire({ y: 'seeed/grove-relay-2-channel', a: r(220) }, ['y:NC1 a:1']);
+    expect(b.ohms(['y', 'COM1'], ['a', '2'])!.ohms).toBeCloseTo(220.1, 1);
+    expect(b.ohms(['y', 'COM1'], ['y', 'NO1'])).toEqual({ ohms: Infinity });
+  });
+
   it('needs a second end in a circuit without ground', () => {
     expect(wire({ a: r(220) }, []).ohms(['a', '1'], null)).toBeUndefined();
   });

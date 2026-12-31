@@ -81,7 +81,7 @@
     "switchVoltsMax": {"value": 28, "source": "songle", "where": "page 1, section 4, rating: 28 V DC", "when": {"tr": "Doğru akım. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "Direct current. This laboratory never uses mains voltage."}},
     "switchMilliampsMax": {"value": 3000, "source": "songle", "where": "page 2, section 7, contact rating, form C, inductive load, 28 V DC", "when": {"tr": "Motor gibi yüklerde. Lamba gibi yüklerde aynı bölüm 10 A yazar.", "en": "For loads such as motors. For loads such as lamps the same section says 10 A."}}
   },
-  "works": {"as": "changeovers", "pins": {"select": ["SIG1", "SIG2"], "common": ["COM1", "COM2"], "rest": ["NC1", "NC2"], "way": ["NO1", "NO2"]}, "levels": {"up": 2.5, "down": 1, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}], "source": "wiki", "where": "Pin map: SIG high joins COM with NO, low with NC; contact resistance 100 mΩ at most. The two levels are assumed: each SIG leads through 2 kΩ to the transistor of its coil"},
+  "works": {"as": "relays", "pins": {"select": ["SIG1", "SIG2"], "common": ["COM1", "COM2"], "rest": ["NC1", "NC2"], "way": ["NO1", "NO2"]}, "levels": {"up": 2.5, "down": 1, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}], "source": "wiki", "where": "Pin map: SIG high joins COM with NO, low with NC; contact resistance 100 mΩ at most. The two levels are assumed: each SIG leads through 2 kΩ to the transistor of its coil"},
   "guide": [
     {"text": {"tr": "Kırmızı teli 5V, siyah teli GND pinine bağla. Kartını USB’den besliyorsan iki röleden fazlasını ondan çalıştırma.", "en": "Connect the red wire to 5V and the black wire to GND. If your board runs from USB, do not feed more than these two relays from it."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Sarı teli (SIG1) ve beyaz teli (SIG2) iki dijital pine bağla.", "en": "Connect the yellow wire (SIG1) and the white wire (SIG2) to two digital pins."}, "pins": ["SIG1", "SIG2"]},
@@ -94,5 +94,5 @@
     {"id": "songle", "title": "SRD-05VDC-SL-C relay datasheet, Songle (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-2-Channel_SPDT_Relay/res/SRD_05VDC-SL-C.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, places of the parts, relays, screws and printed names: read from the board file. Colours: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "From which voltage at SIG a relay switches on is not named, the bench uses 2.5 V. The current of both coils is counted all the time, although it flows only while a relay is on. Other tables of the same sheet name 30 V; the smaller 28 V is used."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "From which voltage at SIG a relay switches on is not named, the bench uses 2.5 V. Other tables of the same sheet name 30 V; the smaller 28 V is used."}
 }

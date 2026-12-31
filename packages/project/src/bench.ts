@@ -262,6 +262,8 @@ export class Bench {
   private readonly naps = new Map<Chip, number>();
   private readonly lights = new Map<string, Curve>();
   private readonly loads = new Map<string, { amps: number }>();
+  /** How much of it a part takes that switches something on its own board: a relay, a buzzer. */
+  private readonly shares = new Map<string, () => number>();
   /** `end`: place of its current in the list of all of them. */
   private readonly supplies: { part: Line; uid: string; pin: string; heavy: number; end: number }[] = [];
   private readonly skipped: string[] = [];
@@ -810,7 +812,7 @@ export class Bench {
       }
       return;
     }
-    if (item.works && !(this.dead && item.works.as !== 'stepper')) {
+    if (item.works && !(this.dead && item.works.as !== 'stepper' && item.works.as !== 'relays')) {
       const chip = buildChip(item.works, {
         uid,
         item,
@@ -823,6 +825,7 @@ export class Bench {
         follow: (moved) => void this.follow.push(moved),
       });
       if (chip) this.chips.push(chip);
+      if (chip?.share) this.shares.set(uid, () => chip.share!());
       if (item.works.as === 'stepper') return;
     }
 
@@ -913,8 +916,9 @@ export class Bench {
       const least = limit('supplyVoltsMin') ?? 3;
       const load = { amps: (needs ?? 0) / 1000 };
       this.loads.set(uid, load);
+      const share = this.shares.get(uid);
       this.block(uid, [supply.id, ground.id], ([p, m]) => {
-        const amps = load.amps * clamp((p! - m!) / least);
+        const amps = load.amps * (share?.() ?? 1) * clamp((p! - m!) / least);
         return [amps, -amps];
       });
     }
@@ -954,6 +958,7 @@ export class Bench {
     };
     this.follow.push(() => chip.react(chip.bits, true));
     this.chips.push(chip);
+    if (coil === undefined) this.shares.set(uid, () => (chip.bits[0] ? 1 : 0));
     this.relays.set(uid, () => (chip.bits[0] ? [two ? 1 : 0] : []));
   }
 
@@ -1342,7 +1347,7 @@ export class Bench {
   }
 
   private hear(h: number): void {
-    for (const { ear, plus, minus } of this.ears.values()) ear.hear(this.time, this.time + h, this.v[plus]! - this.v[minus]!);
+    for (const [uid, { ear, plus, minus }] of this.ears) ear.hear(this.time, this.time + h, (this.v[plus]! - this.v[minus]!) * (this.shares.get(uid)?.() ?? 1));
   }
 
   /** What a buzzer or a speaker sounds like now. Undefined while it is silent. */

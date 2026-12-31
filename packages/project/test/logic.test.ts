@@ -197,6 +197,28 @@ describe('chips that connect and choose', () => {
     expect(y.set({ D2: 'high' }).volts('c', 'Y')).toBeCloseTo(4.94, 1);
   });
 
+  it('gives a buzzer on its board the supply while the signal is 1', () => {
+    const like = (limits: object) => {
+      const id = chip({ as: 'switched', pins: { in: 'SIG' }, drive: undefined }, []);
+      const limit = Object.fromEntries(Object.entries({ supplyVoltsMin: 4, supplyVoltsMax: 5, supplyMilliamps: 30, ...limits }).map(([k, value]) => [k, { value, source: 'x' }]));
+      made.set(id, { ...made.get(id)!, category: 'sound', limits: limit } as Item);
+      return on(id, 'D9 SIG');
+    };
+    const own = like({ toneHertz: 2300 });
+    expect(own.set({ D9: 'low' }, 0.1).amps('c', 'VCC')).toBeCloseTo(0, 4);
+    expect(own.bench.sound('c')).toBeUndefined();
+    expect(own.set({ D9: 'high' }, 0.1).amps('c', 'VCC')).toBeCloseTo(0.03, 3);
+    expect(own.bench.sound('c')).toEqual({ hertz: 2300, volume: 1 });
+    const plain = like({});
+    plain.set({ D9: 'high' }, 0.1);
+    plain.bench.sound('c');
+    plain.set({}, 0.1);
+    expect(plain.bench.sound('c')).toBeUndefined();
+    plain.set({ D9: { hertz: 440, duty: 0.5 } }, 0.1);
+    expect(plain.bench.sound('c')?.hertz).toBeCloseTo(440, -1);
+    expect(plain.bench.sound('c')?.volume).toBeGreaterThan(0.8);
+  });
+
   it('shows a current that has nothing to do with its own circuit', () => {
     const c = chip({ as: 'current-sensor', pins: { plus: 'IP', minus: 'IM', out: 'O' }, perAmp: 0.037, ohms: 0.01, drive: undefined }, ['O']);
     const d = on(c, '', ['b:+ r:1', 'r:2 c:IP', 'c:IM b:-'], { b: ['generic/battery-9v', {}], r: ['generic/resistor', { ohms: 10 }] });

@@ -114,12 +114,15 @@ function steady(rises: readonly number[]): number {
 
 /** The pins of a part that makes a sound, and the ear that listens to it. Undefined for all others. */
 export function earOf(item: Item): { plus: string; minus: string; ear: Ear } | undefined {
-  if (item.category !== 'sound' || item.pins.length !== 2) return undefined;
-  const [plus, minus] = [item.pins.find((p) => p.id === '+') ?? item.pins[0]!, item.pins.find((p) => p.id === '-') ?? item.pins[1]!];
+  const switched = item.works?.as === 'switched';
+  if (item.category !== 'sound' || !(item.pins.length === 2 || switched)) return undefined;
+  const find = (id: string, kind: string) => (switched ? item.pins.find((p) => p.kind === kind) : item.pins.find((p) => p.id === id));
+  const [plus, minus] = [find('+', 'supply') ?? item.pins[0]!, find('-', 'ground') ?? item.pins[1]!];
   const limit = (name: Parameters<typeof limitOf>[1]) => limitOf(item, name)?.value;
   const own = limit('toneHertz');
   if (own) return { plus: plus.id, minus: minus.id, ear: new Beeper(own, limit('supplyVoltsMin') ?? 4) };
   const [ohms, watts, volts] = [limit('coilOhms'), limit('powerWattsMax'), limit('supplyVoltsMax')];
+  if (switched) return { plus: plus.id, minus: minus.id, ear: new Cone((limit('supplyVoltsMin') ?? 3) / 2) };
   if (!ohms) return undefined;
   return { plus: plus.id, minus: minus.id, ear: new Cone(volts ? volts / 2 : Math.sqrt(2 * ohms * (watts ?? 0.5))) };
 }
