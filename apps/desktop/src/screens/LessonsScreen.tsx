@@ -1,3 +1,4 @@
+import type { Target } from '@coff/canvas';
 import { needsOf, type Lesson } from '@coff/project';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { entries } from 'virtual:catalogue';
@@ -6,6 +7,7 @@ import { BRAINS, brainOf, findLessons, isRobot, ORDER, type Brain } from '../fin
 import { highlight } from '../highlight.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { Ink } from '../parts/Editor.tsx';
+import { Linked, LinkScope } from '../parts/Linked.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { LessonStage, useLessonProject } from '../parts/LessonStage.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
@@ -67,55 +69,66 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const [step, setStep] = useState(0);
+  const [flashed, setFlashed] = useState<Target[]>([]);
   const { items, ready, project, fit, setDrive } = useLessonProject(lesson);
   const nameOfNeed = useNeedName();
   const { code } = lesson;
   return (
-    <div className="item lesson">
-      <LessonStage {...{ lesson, items, ready, project, fit, setDrive }} pointed={lesson.steps[step]?.pins ?? []} />
-      <section className="item-text">
-        <Button look="plain" icon="back" label={text(T.lessons)} onClick={() => (location.hash = routeHash({ screen: 'lessons' }))} />
-        <h1>{text(lesson.title)}</h1>
-        <p className="lead">{text(lesson.summary)}</p>
-        <div className="actions">
-          <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
-          {code && <Button icon="swap" label={text(SWAP.lesson)} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
-        </div>
-        {ready && (
-          <p className="need-line">
-            <strong>{text(T.needs)}: </strong>
-            {[...needsOf(lesson.project, items).map((n) => (n.count > 1 ? `${n.count} × ` : '') + nameOfNeed(n)), `${lesson.project.wires.length} ${text(T.wires)}`].join('; ')}
+    <LinkScope project={project} items={items} onShow={setFlashed}>
+      <div className="item lesson">
+        <LessonStage {...{ lesson, items, ready, project, fit, setDrive }} pointed={lesson.steps[step]?.pins ?? []} flashed={flashed} />
+        <section className="item-text">
+          <Button look="plain" icon="back" label={text(T.lessons)} onClick={() => (location.hash = routeHash({ screen: 'lessons' }))} />
+          <h1>{text(lesson.title)}</h1>
+          <p className="lead">
+            <Linked words={lesson.summary} />
           </p>
-        )}
-        <ol className="steps">
-          {lesson.steps.map((s, i) => (
-            <li key={s.title.en}>
-              <button type="button" aria-expanded={i === step} onClick={() => setStep(i)}>
-                {text(s.title)}
-              </button>
-              {i === step && <p>{text(s.text)}</p>}
-            </li>
+          <div className="actions">
+            <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
+            {code && <Button icon="swap" label={text(SWAP.lesson)} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
+          </div>
+          {ready && (
+            <p className="need-line">
+              <strong>{text(T.needs)}: </strong>
+              {[...needsOf(lesson.project, items).map((n) => (n.count > 1 ? `${n.count} × ` : '') + nameOfNeed(n)), `${lesson.project.wires.length} ${text(T.wires)}`].join('; ')}
+            </p>
+          )}
+          <ol className="steps">
+            {lesson.steps.map((s, i) => (
+              <li key={s.title.en}>
+                <button type="button" aria-expanded={i === step} onClick={() => (setStep(i), setFlashed([]))}>
+                  {text(s.title)}
+                </button>
+                {i === step && (
+                  <p>
+                    <Linked words={s.text} ends={s.pins ?? []} />
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+          {code && (
+            <>
+              <h2>{text(T.code)}</h2>
+              <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
+              <pre className="code">
+                <code>
+                  <Ink pieces={highlight(code[lang], lesson.language === 'python')} />
+                </code>
+              </pre>
+              <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
+            </>
+          )}
+          {lesson.questions.map((q) => (
+            <details key={q.ask.en} className="question">
+              <summary>{text(q.ask)}</summary>
+              <p>
+                <Linked words={q.answer} />
+              </p>
+            </details>
           ))}
-        </ol>
-        {code && (
-          <>
-            <h2>{text(T.code)}</h2>
-            <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
-            <pre className="code">
-              <code>
-                <Ink pieces={highlight(code[lang], lesson.language === 'python')} />
-              </code>
-            </pre>
-            <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
-          </>
-        )}
-        {lesson.questions.map((q) => (
-          <details key={q.ask.en} className="question">
-            <summary>{text(q.ask)}</summary>
-            <p>{text(q.answer)}</p>
-          </details>
-        ))}
-      </section>
-    </div>
+        </section>
+      </div>
+    </LinkScope>
   );
 }

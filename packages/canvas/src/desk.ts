@@ -172,6 +172,8 @@ export class Desk {
   private picked: Target | null = null;
   private hovered: Target | null = null;
   private pointed: End[] = [];
+  private flashed: readonly Target[] = [];
+  private flashedAt = 0;
   private probes: readonly Probe[] = [];
   private live: PinSource | null = null;
   private stopLive: (() => void) | null = null;
@@ -298,6 +300,43 @@ export class Desk {
   point(pins: End[]): void {
     this.pointed = pins;
     this.drawMarks();
+  }
+
+  /** Circles around things for a moment, so that the eye finds them. A quiet mark stays until it gets an empty list. */
+  flash(targets: readonly Target[]): void {
+    if (targets === this.flashed) return;
+    this.flashed = targets;
+    this.flashedAt = performance.now();
+    const boxes = targets.flatMap((t) => this.boxesOf(t));
+    if (boxes.length) {
+      const [x0, y0] = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
+      const [x1, y1] = [Math.max(...boxes.map((b) => b[0] + b[2])), Math.max(...boxes.map((b) => b[1] + b[3]))];
+      const [w, h] = [this.host.clientWidth / this.zoom / 2, this.host.clientHeight / this.zoom / 2];
+      const [cx, cy] = this.center;
+      if (x0 < cx - w || y0 < cy - h || x1 > cx + w || y1 > cy + h) {
+        this.fitted = undefined;
+        this.fly([(x0 + x1) / 2, (y0 + y1) / 2], Math.min(this.zoom, (w * 2 * this.zoom) / (x1 - x0 + 30), (h * 2 * this.zoom) / (y1 - y0 + 30)));
+      }
+    }
+    this.drawMarks();
+  }
+
+  /** Where something is on the desk. */
+  private boxesOf(t: Target): Box[] {
+    if (t.type === 'pin') {
+      const at = this.spot([t.uid, t.pin]);
+      return at ? [[at[0] - 1.3, at[1] - 1.3, 2.6, 2.6]] : [];
+    }
+    if (t.type === 'wire') return [];
+    return uidsOf(t).flatMap((uid) => {
+      const view = this.views.get(uid);
+      if (!view) return [];
+      const hit = t.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
+      if (!hit) return [deskBox(view.placed, view.item)];
+      const corners = ([[hit[0], hit[1]], [hit[0] + hit[2], hit[1] + hit[3]]] as Point[]).map((c) => toDesk(view.placed, view.item, c));
+      const [xs, ys] = [corners.map((c) => c[0]), corners.map((c) => c[1])];
+      return [[Math.min(...xs), Math.min(...ys), Math.abs(xs[1]! - xs[0]!), Math.abs(ys[1]! - ys[0]!)]];
+    });
   }
 
   /** Shows the leads of a meter on their pins. */
@@ -977,6 +1016,17 @@ export class Desk {
     for (const e of this.pointed) {
       ring(e, 0xffc531, 1.5);
       ring(e, 0xffc531, 2.2, 0.35);
+    }
+    if (this.flashed.length) {
+      const beat = (performance.now() - this.flashedAt) / 520;
+      const waves = matchMedia('(prefers-reduced-motion: reduce)').matches || beat > 3 ? 1 : beat % 1;
+      for (const [x, y, w, h] of this.flashed.flatMap((t) => this.boxesOf(t))) {
+        const round = (grow: number, width: number, alpha: number) =>
+          stroke(() => g.roundRect((x - grow) * U, (y - grow) * U, (w + 2 * grow) * U, (h + 2 * grow) * U, Math.min(1.3 + grow, Math.min(w, h) / 2 + grow) * U), width, 0xffc531, alpha);
+        round(0.7, 0.42, 1);
+        if (waves < 1) round(0.7 + waves * 7, 0.6 * (1 - waves) + 0.1, 0.9 * (1 - waves));
+      }
+      if (waves < 1) requestAnimationFrame(() => this.drawMarks());
     }
     for (const { end, color } of this.probes) {
       const at = this.spot(end);

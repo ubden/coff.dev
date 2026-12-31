@@ -12,6 +12,7 @@ import { CodePane } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
+import { LinkScope } from '../parts/Linked.tsx';
 import { LinkDialog, LinkPane, LinkRibbon, LinkToggle, useLink } from '../parts/Link.tsx';
 import { LEADS, Meter } from '../parts/Meter.tsx';
 import { RobotPanel } from '../parts/RobotPanel.tsx';
@@ -45,6 +46,8 @@ export function DeskScreen() {
   const floor = useRef<Floor>(null);
   const [picked, setPicked] = useState<Target | null>(null);
   const [pointed, setPointed] = useState<End[]>([]);
+  /** What a sentence on the right speaks about. */
+  const [flashed, setFlashed] = useState<Target[]>([]);
   const [wiring, setWiring] = useState(false);
   /** Pin a wire should start at once the drawing is there. */
   const [wireFrom, setWireFrom] = useState<End | null>(null);
@@ -76,6 +79,7 @@ export function DeskScreen() {
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
+  useEffect(() => setFlashed([]), [current]);
   useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setClamps([]), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
   useEffect(() => {
     const board = takeSwap() && project.items.find((i) => items.get(i.item)?.kind === 'board');
@@ -306,105 +310,107 @@ export function DeskScreen() {
   };
 
   return (
-    <div className={`desk ${coding ? 'coding' : shelf ? '' : 'no-shelf'}`}>
-      <div className="toolbar" role="toolbar">
-        <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
-        <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
-        <Button look="plain" icon="undo" label={`${text(T.undo)} (${MOD}Z)`} disabled={!canUndo} onClick={undoStep} />
-        <Button look="plain" icon="redo" label={`${text(T.redo)} (${MOD}Y)`} disabled={!canRedo} onClick={redoStep} />
-        <Button look="plain" icon="save" label={`${text(T.save)} (${MOD}S)`} disabled={!project.items.length} onClick={save} />
-        <Button look="plain" icon="picture" label={text(T.takeOut)} disabled={!project.items.length} onClick={() => setSheet(true)} />
-        <div className="switch" role="group">
-          <button type="button" aria-pressed={!solid && !driving} onClick={() => setView('flat')}>
-            {text(T.flat)}
-          </button>
-          <button type="button" aria-pressed={solid} onClick={() => goTo('solid')}>
-            {text(T.solid)}
-          </button>
-          {fit && (
-            <button type="button" aria-pressed={driving} title={text(R.hint)} onClick={() => goTo('robot')}>
-              {text(R.robot)}
+    <LinkScope project={project} items={items} onShow={(t) => (driving && setView('flat'), setFlashed(t))} onTake={(e) => void take(e, null)}>
+      <div className={`desk ${coding ? 'coding' : shelf ? '' : 'no-shelf'}`}>
+        <div className="toolbar" role="toolbar">
+          <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
+          <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
+          <Button look="plain" icon="undo" label={`${text(T.undo)} (${MOD}Z)`} disabled={!canUndo} onClick={undoStep} />
+          <Button look="plain" icon="redo" label={`${text(T.redo)} (${MOD}Y)`} disabled={!canRedo} onClick={redoStep} />
+          <Button look="plain" icon="save" label={`${text(T.save)} (${MOD}S)`} disabled={!project.items.length} onClick={save} />
+          <Button look="plain" icon="picture" label={text(T.takeOut)} disabled={!project.items.length} onClick={() => setSheet(true)} />
+          <div className="switch" role="group">
+            <button type="button" aria-pressed={!solid && !driving} onClick={() => setView('flat')}>
+              {text(T.flat)}
             </button>
+            <button type="button" aria-pressed={solid} onClick={() => goTo('solid')}>
+              {text(T.solid)}
+            </button>
+            {fit && (
+              <button type="button" aria-pressed={driving} title={text(R.hint)} onClick={() => goTo('robot')}>
+                {text(R.robot)}
+              </button>
+            )}
+          </div>
+          <button type="button" className="toggle program-toggle" aria-pressed={coding} title={text(T.programHintKey)} onClick={() => setCoding(!coding)}>
+            <Icon name="code" />
+            {text(T.program)}
+          </button>
+          <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHint)} onClick={() => switchOn(!on)}>
+            <Icon name="bolt" />
+            {text(T.powerOn)}
+          </button>
+          <SoundSwitch run={run} />
+          <button type="button" className="toggle meter-toggle" aria-pressed={metering} title={text(T.meterHint)} onClick={() => switchMeter(!metering)}>
+            <Icon name="probe" />
+            {text(T.meter)}
+          </button>
+          <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
+        </div>
+        {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
+        {coding && (
+          <CodePane
+            project={project}
+            items={items}
+            run={run}
+            picked={current && 'uid' in current ? current.uid : undefined}
+            onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
+            onLanguage={(uid, language, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) })}
+            onSwap={setSwapping}
+            onPower={switchOn}
+            onClose={() => setCoding(false)}
+          />
+        )}
+        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
+          {driving && robot ? (
+            <RobotView {...robot} floor={floor} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
+          ) : solid ? (
+            <WorldView world={world} project={project} items={items} picked={current} flashed={flashed} live={live} onPick={click} onHold={hold} />
+          ) : (
+            <DeskView map desk={desk} project={project} items={items} picked={current} pointed={pointed} flashed={flashed} live={live} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onJoin={(...what) => void join(...what)} onEdit={(p) => edit(p)} onHover={(t, x, y, grip) => show(t, x, y, linked.open ? undefined : grip)} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
+          )}
+          {!project.items.length && (
+            <div className="empty">
+              <strong>{text(T.emptyDesk)}</strong>
+              {text(T.emptyDeskText)}
+            </div>
+          )}
+          {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : ribbon && <p className="ribbon">{text(ribbon).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
+          {linked.open && <LinkRibbon match={linked.match} />}
+          {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
+          <div className="zoom">
+            <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => stage()?.zoomBy(1.4)} />
+            <Button look="plain" icon="minus" label={text(T.zoomOut)} onClick={() => stage()?.zoomBy(1 / 1.4)} />
+            <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
+          </div>
+          {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
+          {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
+          {tip && view === 'flat' && !wiring && (
+            <div className="tip" style={{ left: tip.x, top: tip.y }}>
+              <strong>{tip.title}</strong>
+              {tip.note && <span>{tip.note}</span>}
+            </div>
           )}
         </div>
-        <button type="button" className="toggle program-toggle" aria-pressed={coding} title={text(T.programHintKey)} onClick={() => setCoding(!coding)}>
-          <Icon name="code" />
-          {text(T.program)}
-        </button>
-        <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHint)} onClick={() => switchOn(!on)}>
-          <Icon name="bolt" />
-          {text(T.powerOn)}
-        </button>
-        <SoundSwitch run={run} />
-        <button type="button" className="toggle meter-toggle" aria-pressed={metering} title={text(T.meterHint)} onClick={() => switchMeter(!metering)}>
-          <Icon name="probe" />
-          {text(T.meter)}
-        </button>
-        <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
+        {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
+        {swapping && project.items.some((i) => i.uid === swapping) && (
+          <SwapDialog
+            project={project}
+            items={items}
+            uid={swapping}
+            onClose={() => setSwapping(null)}
+            onSwap={(next) => {
+              edit(next);
+              setPicked({ type: 'item', uid: swapping });
+              requestAnimationFrame(() => stage()?.fit());
+            }}
+          />
+        )}
+        {linking && <LinkDialog usual={speedIn(project)} onClose={() => setLinking(false)} />}
+        <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power} linked={linked.open}>
+          {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
+        </Inspector>
       </div>
-      {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
-      {coding && (
-        <CodePane
-          project={project}
-          items={items}
-          run={run}
-          picked={current && 'uid' in current ? current.uid : undefined}
-          onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
-          onLanguage={(uid, language, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) })}
-          onSwap={setSwapping}
-          onPower={switchOn}
-          onClose={() => setCoding(false)}
-        />
-      )}
-      <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
-        {driving && robot ? (
-          <RobotView {...robot} floor={floor} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
-        ) : solid ? (
-          <WorldView world={world} project={project} items={items} picked={current} live={live} onPick={click} onHold={hold} />
-        ) : (
-          <DeskView map desk={desk} project={project} items={items} picked={current} pointed={pointed} live={live} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onJoin={(...what) => void join(...what)} onEdit={(p) => edit(p)} onHover={(t, x, y, grip) => show(t, x, y, linked.open ? undefined : grip)} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
-        )}
-        {!project.items.length && (
-          <div className="empty">
-            <strong>{text(T.emptyDesk)}</strong>
-            {text(T.emptyDeskText)}
-          </div>
-        )}
-        {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : ribbon && <p className="ribbon">{text(ribbon).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
-        {linked.open && <LinkRibbon match={linked.match} />}
-        {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
-        <div className="zoom">
-          <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => stage()?.zoomBy(1.4)} />
-          <Button look="plain" icon="minus" label={text(T.zoomOut)} onClick={() => stage()?.zoomBy(1 / 1.4)} />
-          <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
-        </div>
-        {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
-        {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
-        {tip && view === 'flat' && !wiring && (
-          <div className="tip" style={{ left: tip.x, top: tip.y }}>
-            <strong>{tip.title}</strong>
-            {tip.note && <span>{tip.note}</span>}
-          </div>
-        )}
-      </div>
-      {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
-      {swapping && project.items.some((i) => i.uid === swapping) && (
-        <SwapDialog
-          project={project}
-          items={items}
-          uid={swapping}
-          onClose={() => setSwapping(null)}
-          onSwap={(next) => {
-            edit(next);
-            setPicked({ type: 'item', uid: swapping });
-            requestAnimationFrame(() => stage()?.fit());
-          }}
-        />
-      )}
-      {linking && <LinkDialog usual={speedIn(project)} onClose={() => setLinking(false)} />}
-      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power} linked={linked.open}>
-        {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
-      </Inspector>
-    </div>
+    </LinkScope>
   );
 }

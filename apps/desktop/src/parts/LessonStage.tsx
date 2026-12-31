@@ -23,6 +23,8 @@ function withProgram(lesson: Lesson, lang: 'tr' | 'en', items: Items): Project {
   return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(language && { language }) } : i)) };
 }
 
+const NONE: readonly Target[] = [];
+
 interface LessonProject {
   items: Items;
   ready: boolean;
@@ -46,10 +48,12 @@ export function useLessonProject(lesson: Lesson): LessonProject {
 }
 
 /** The drawing of a lesson with its switch. `live` starts at once, robots on their floor. */
-export function LessonStage({ lesson, items, ready, project, fit, setDrive, pointed, live = false }: LessonProject & { lesson: Lesson; pointed: End[]; live?: boolean }) {
+export function LessonStage({ lesson, items, ready, project, fit, setDrive, pointed, flashed = NONE, live = false }: LessonProject & { lesson: Lesson; pointed: End[]; /** What a sentence speaks about. */ flashed?: readonly Target[]; live?: boolean }) {
   const text = useText();
   const { code } = lesson;
   const [riding, setRiding] = useState(live);
+  // The drawing is where the marks are.
+  useEffect(() => void (flashed.length && setRiding(false)), [flashed]);
   const [taken, setTaken] = useState<Taken | null>(null);
   const floor = useRef<Floor>(null);
   const [on, setOn] = useState(live);
@@ -66,7 +70,7 @@ export function LessonStage({ lesson, items, ready, project, fit, setDrive, poin
           <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
         </div>
       )}
-      {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={pointed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
+      {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
       {ready && (
         <div className="corner">
           {fit && (

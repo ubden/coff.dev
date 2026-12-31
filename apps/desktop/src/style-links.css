@@ -1,0 +1,18 @@
+.ref { display: inline; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: underline dotted var(--pick) 1.5px; text-underline-offset: 3px; cursor: pointer; }
+.ref:hover, .ref:focus-visible { background: color-mix(in srgb, var(--pick) 18%, transparent); text-decoration-style: solid; }
+.ref.off { text-decoration-color: var(--gold); }
+.ref.off:hover, .ref.off:focus-visible { background: color-mix(in srgb, var(--gold) 20%, transparent); }
+
+.sheet.finds { width: min(860px, 100% - 32px); overflow: hidden; }
+.sheet.finds[open] { display: flex; }
+.finds-body { flex: 1; min-width: 0; max-height: min(720px, 100vh - 32px); display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 0; }
+.finds-body header h2 { margin: 0; }
+.finds-body header p { margin: 0; color: var(--soft); font-size: 14px; }
+.finds-body ul { flex: 1; min-height: 0; margin: 0 -20px; padding: 0 20px 20px; overflow: auto; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 10px; align-content: start; }
+.finds-body li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--card); }
+.finds-body li .thumb { grid-row: span 3; align-self: center; }
+.finds-body li p { margin: 0; color: var(--soft); font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.finds-body li .actions { margin: 4px 0 0; }
+
+.finding .finding-title { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: inherit; cursor: pointer; }
+div.finding.goes { cursor: pointer; }

@@ -7,6 +7,7 @@ import { Button } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { Guide, Reasons, Rest } from '../parts/Inspector.tsx';
+import { Linked, LinkScope } from '../parts/Linked.tsx';
 import { LimitTable, PinFacts, PropFields } from '../parts/Pins.tsx';
 import { app, edit, go, loadItem, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
 import { COMPARE, FIT, PIN_KIND, T } from '../texts.ts';
@@ -29,6 +30,7 @@ function Page({ item }: { item: Item }) {
   const [tab, setTab] = useState<Tab>('overview');
   const [picked, setPicked] = useState<Target | null>(null);
   const [pointed, setPointed] = useState<End[]>([]);
+  const [flashed, setFlashed] = useState<Target[]>([]);
   const [props, setProps] = useState<PropValues>({});
   const project = useMemo((): Project => ({ format: 1, name: '', items: [{ uid: 'x', item: item.id, at: [0, 0], rot: 0, ...(item.props ? { props } : {}) }], wires: [] }), [item, props]);
 
@@ -38,52 +40,58 @@ function Page({ item }: { item: Item }) {
   const tabs = TABS.filter((t) => (t === 'wiring' ? !!item.guide?.length : t === 'compat' ? compares : true));
 
   return (
-    <div className="item">
-      <section className="item-drawing">
-        <DeskView project={project} items={items} picked={picked} pointed={pointed} locked fitKey={item.id} onPick={(t) => setPicked(t?.type === 'item' ? null : t)} />
-        {!picked && <p className="hint">{text(T.tapDrawing)}</p>}
-      </section>
-      <section className="item-text">
-        <Button look="plain" icon="back" label={text(T.back)} onClick={() => history.back()} />
-        {brandOf(item) && <p className="over">{brandOf(item)}</p>}
-        <h1>{text(titleOf(item))}</h1>
-        <p className="lead">{text(item.summary)}</p>
-        {!!item.features?.length && <p className="features">{item.features.flatMap((f) => (isFeatureName(f.what) ? <span key={f.what}>{text(FEATURES[f.what])}</span> : []))}</p>}
-        <div className="actions">
-          <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item, props)} />
-          {item.kind === 'board' && <Button label={text(COMPARE.withOthers)} onClick={() => go({ screen: 'compare', ids: [item.id, ...FIRST_BOARDS.filter((id) => id !== item.id)].slice(0, 3) })} />}
-        </div>
-        {pin && (
-          <div className="card">
-            <h2>{pin.id}</h2>
-            <PinFacts item={item} pin={pin} />
+    <LinkScope project={project} items={items} onShow={setFlashed} onTake={(e) => void loadItem(e.id).then((i) => i && place(i, {}))}>
+      <div className="item">
+        <section className="item-drawing">
+          <DeskView project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} locked fitKey={item.id} onPick={(t) => (setPicked(t?.type === 'item' ? null : t), setFlashed([]))} />
+          {!picked && <p className="hint">{text(T.tapDrawing)}</p>}
+        </section>
+        <section className="item-text">
+          <Button look="plain" icon="back" label={text(T.back)} onClick={() => history.back()} />
+          {brandOf(item) && <p className="over">{brandOf(item)}</p>}
+          <h1>{text(titleOf(item))}</h1>
+          <p className="lead">
+            <Linked words={item.summary} uid="x" />
+          </p>
+          {!!item.features?.length && <p className="features">{item.features.flatMap((f) => (isFeatureName(f.what) ? <span key={f.what}>{text(FEATURES[f.what])}</span> : []))}</p>}
+          <div className="actions">
+            <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item, props)} />
+            {item.kind === 'board' && <Button label={text(COMPARE.withOthers)} onClick={() => go({ screen: 'compare', ids: [item.id, ...FIRST_BOARDS.filter((id) => id !== item.id)].slice(0, 3) })} />}
           </div>
-        )}
-        {shape?.title && shape.info && (
-          <div className="card">
-            <h2>{text(shape.title)}</h2>
-            <p>{text(shape.info)}</p>
+          {pin && (
+            <div className="card">
+              <h2>{pin.id}</h2>
+              <PinFacts item={item} pin={pin} uid="x" />
+            </div>
+          )}
+          {shape?.title && shape.info && (
+            <div className="card">
+              <h2>{text(shape.title)}</h2>
+              <p>
+                <Linked words={shape.info} uid="x" skip={shape.id} />
+              </p>
+            </div>
+          )}
+          <div className="tabs" role="tablist">
+            {tabs.map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
+                {text({ overview: T.limits, pins: T.pins, wiring: T.wiring, compat: T.compat, sources: T.sources }[t])}
+              </button>
+            ))}
           </div>
-        )}
-        <div className="tabs" role="tablist">
-          {tabs.map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
-              {text({ overview: T.limits, pins: T.pins, wiring: T.wiring, compat: T.compat, sources: T.sources }[t])}
-            </button>
-          ))}
-        </div>
-        {tab === 'overview' && (
-          <>
-            {item.props && <PropFields props={item.props} values={props} onChange={(n, v) => setProps({ ...props, [n]: v })} />}
-            <LimitTable item={item} props={props} />
-          </>
-        )}
-        {tab === 'pins' && <PinTable item={item} onPick={(p) => setPicked({ type: 'pin', uid: 'x', pin: p })} />}
-        {tab === 'wiring' && <Guide item={item} onPoint={(pins) => setPointed(pins.map((p) => ['x', p]))} />}
-        {tab === 'compat' && <Compat item={item} />}
-        {tab === 'sources' && <Sources item={item} />}
-      </section>
-    </div>
+          {tab === 'overview' && (
+            <>
+              {item.props && <PropFields props={item.props} values={props} onChange={(n, v) => setProps({ ...props, [n]: v })} />}
+              <LimitTable item={item} props={props} />
+            </>
+          )}
+          {tab === 'pins' && <PinTable item={item} onPick={(p) => setPicked({ type: 'pin', uid: 'x', pin: p })} />}
+          {tab === 'wiring' && <Guide item={item} uid="x" onPoint={(pins) => setPointed(pins.map((p) => ['x', p]))} />}
+          {tab === 'compat' && <Compat item={item} />}
+          {tab === 'sources' && <Sources item={item} />}
+        </section>
+      </div>
+    </LinkScope>
   );
 }
 

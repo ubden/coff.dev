@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { useApp, useText } from '../store.ts';
 import { FUNCTION_HELP, PIN_KIND, T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
+import { Linked } from './Linked.tsx';
 
 export function useNumber(): (n: number) => string {
   const lang = useApp((s) => s.lang);
@@ -25,7 +26,7 @@ export function useAmount(): (value: number, unit: string) => string {
 }
 
 /** Everything about one pin: first what it is for, then the technical part. */
-export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
+export function PinFacts({ item, pin, uid }: { item: Item; pin: Pin; uid: string }) {
   const text = useText();
   const number = useNumber();
   const known = (pin.functions ?? []).flatMap((f) => {
@@ -45,7 +46,9 @@ export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
       {pin.notes?.map((n) => (
         <p key={n.text.en} className={`note ${n.level}`}>
           <Icon name={n.level === 'danger' ? 'danger' : n.level === 'caution' ? 'warn' : 'info'} />
-          <span>{text(n.text)}</span>
+          <span>
+            <Linked words={n.text} uid={uid} />
+          </span>
         </p>
       ))}
       {plain.length > 0 && (

@@ -10,6 +10,8 @@ interface Props {
   items: Items;
   picked: Target | null;
   pointed?: End[];
+  /** What a sentence speaks about. */
+  flashed?: readonly Target[];
   live?: PinSource | null;
   /** Leads of the meter. */
   probes?: Probe[];
@@ -35,11 +37,12 @@ interface Props {
 }
 
 const NONE: End[] = [];
+const NO_TARGETS: Target[] = [];
 const NO_PROBES: Probe[] = [];
 
 /** React shell around the drawing. */
 export function DeskView(props: Props) {
-  const { project, items, picked, pointed = NONE, live = null, probes = NO_PROBES, locked = false, fitKey = '', wireFrom = null } = props;
+  const { project, items, picked, pointed = NONE, flashed = NO_TARGETS, live = null, probes = NO_PROBES, locked = false, fitKey = '', wireFrom = null } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -92,6 +95,7 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.setLive(live), [desk, live, lang]);
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);
+  useEffect(() => desk?.flash(flashed), [desk, flashed]);
   useEffect(() => desk?.probe(probes), [desk, probes]);
   useEffect(() => desk?.fit(undefined, true, props.top), [desk, fitKey]);
   useEffect(() => {

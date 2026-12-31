@@ -9,6 +9,7 @@ import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 import { Keys } from './Keys.tsx';
+import { Linked } from './Linked.tsx';
 import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
 import { ItemNow, PinNow, PowerPanel, type PowerState } from './Power.tsx';
 
@@ -86,9 +87,8 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
           <ul className="findings">
             {findings.map((f) => (
               <li key={f.rule + f.text.en}>
-                <button
-                  type="button"
-                  className={`finding ${f.level}`}
+                <div
+                  className={`finding goes ${f.level}`}
                   onPointerEnter={() => onPoint(f.pins)}
                   onPointerLeave={() => onPoint([])}
                   onFocus={() => onPoint(f.pins)}
@@ -100,10 +100,12 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
                 >
                   <Icon name={f.level === 'danger' ? 'danger' : f.level === 'caution' ? 'warn' : 'info'} />
                   <span>
-                    <strong>{text(f.title)}</strong>
-                    {text(f.text)}
+                    <button type="button" className="finding-title">
+                      {text(f.title)}
+                    </button>
+                    <Linked words={f.text} ends={f.pins} />
                   </span>
-                </button>
+                </div>
               </li>
             ))}
           </ul>
@@ -169,7 +171,7 @@ function PinCard({ project, items, placed, item, pin: id, onPick, onWire, power 
     <>
       <Head over={text(nameOf(placed, item))} title={pin.id} onClose={() => onPick(null)} />
       {power && item.category !== 'breadboard' && <PinNow {...power} placed={placed} item={item} pin={id} />}
-      <PinFacts item={item} pin={pin} />
+      <PinFacts item={item} pin={pin} uid={placed.uid} />
       <h3>{text(T.connectedTo)}</h3>
       {others.length ? (
         <ul className="links">
@@ -198,7 +200,9 @@ function SymbolCard({ placed, item, id, onPick }: Props & { placed: Placed; item
   return (
     <>
       <Head over={text(nameOf(placed, item))} title={text(shape.title)} onClose={() => onPick(null)} />
-      <p>{text(shape.info)}</p>
+      <p>
+        <Linked words={shape.info} uid={placed.uid} skip={id} />
+      </p>
       <div className="actions">
         <Button icon="chip" label={text(nameOf(placed, item))} onClick={() => onPick({ type: 'item', uid: placed.uid })} />
       </div>
@@ -265,7 +269,9 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
     <>
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       {power && item.category !== 'breadboard' && <ItemNow {...power} placed={placed} item={item} />}
-      <p className="lead">{text(item.summary)}</p>
+      <p className="lead">
+        <Linked words={item.summary} uid={placed.uid} />
+      </p>
       <div className="actions">
         {item.kind === 'board' && <Button look="main" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(placed.uid)} />}
         <ItemButtons {...props} uids={[placed.uid]} />
@@ -288,7 +294,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       {!!item.guide?.length && (
         <>
           <h3>{text(T.wiring)}</h3>
-          <Guide item={item} onPoint={(pins) => onPoint(pins.map((p) => [placed.uid, p]))} />
+          <Guide item={item} uid={placed.uid} onPoint={(pins) => onPoint(pins.map((p) => [placed.uid, p]))} />
         </>
       )}
       {item.category !== 'breadboard' && (
@@ -318,13 +324,12 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
   );
 }
 
-export function Guide({ item, onPoint }: { item: Item; onPoint: (pins: string[]) => void }) {
-  const text = useText();
+export function Guide({ item, uid, onPoint }: { item: Item; uid: string; onPoint: (pins: string[]) => void }) {
   return (
     <ol className="guide" onPointerLeave={() => onPoint([])}>
       {item.guide!.map((s) => (
         <li key={s.text.en} onPointerEnter={() => onPoint(s.pins ?? [])}>
-          {text(s.text)}
+          <Linked words={s.text} uid={uid} />
         </li>
       ))}
     </ol>
@@ -371,13 +376,14 @@ function AutoWire({ project, items, placed, item }: { project: Project; items: I
 }
 
 export function Reasons({ reasons }: { reasons: { level: keyof typeof FIT; text: { tr: string; en: string } }[] }) {
-  const text = useText();
   return (
     <ul className="reasons">
       {reasons.map((r) => (
         <li key={r.text.en} className={r.level}>
           <Icon name={r.level === 'ok' ? 'good' : r.level === 'unknown' ? 'unknown' : r.level === 'no' ? 'danger' : 'warn'} size={16} />
-          <span>{text(r.text)}</span>
+          <span>
+            <Linked words={r.text} />
+          </span>
         </li>
       ))}
     </ul>

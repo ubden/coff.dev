@@ -135,6 +135,14 @@ export class World extends Stage {
     this.drawMarks();
   }
 
+  /** A mark in another colour on what a sentence speaks about. */
+  flash(targets: readonly Target[]): void {
+    if (targets === this.flashed) return;
+    this.flashed = targets;
+    this.drawMarks();
+  }
+  private flashed: readonly Target[] = [];
+
   /** Middle and size of everything on the table. */
   private extent(): { middle: THREE.Vector3; radius: number } | undefined {
     const boxes = [...this.views.values()].map((v) => deskBox(v.placed, v.item));
@@ -238,9 +246,14 @@ export class World extends Stage {
 
   private drawMarks(): void {
     this.clear(this.marks);
-    const t = this.picked;
-    const color = new THREE.MeshBasicMaterial({ color: '#35b8ee' });
-    if (t?.type === 'pin') {
+    if (this.picked) this.mark(this.picked, '#35b8ee');
+    for (const t of this.flashed) this.mark(t, '#ffc531');
+    this.invalidate();
+  }
+
+  private mark(t: Target, paint: string): void {
+    const color = new THREE.MeshBasicMaterial({ color: paint });
+    if (t.type === 'pin') {
       const spot = this.spot([t.uid, t.pin]);
       if (spot) {
         const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.18, 10, 40), color);
@@ -248,14 +261,14 @@ export class World extends Stage {
         ring.position.copy(spot.at).y += 0.3;
         this.marks.add(ring);
       }
-      return this.invalidate();
+      return;
     }
     for (const uid of uidsOf(t)) {
       const view = this.views.get(uid);
       if (!view) continue;
-      const hit = t?.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
+      const hit = t.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
       const [x, y, w, h] = hit ?? [0, 0, ...view.item.size];
-      const top = view.base + (hit && t?.type === 'symbol' ? itemHeight(view.item, view.placed.props, t.id) + 0.4 : 0.3);
+      const top = view.base + (hit && t.type === 'symbol' ? itemHeight(view.item, view.placed.props, t.id) + 0.4 : 0.3);
       const foot = view.base + (view.item.pcb ? standing(view.item) + PCB_THICKNESS : 0) + 0.2;
       // Something tall gets a cage around it, everything else a flat frame.
       const heights = hit && top - foot > 3 ? [foot, top] : [top];
@@ -277,7 +290,6 @@ export class World extends Stage {
         this.marks.add(post);
       });
     }
-    this.invalidate();
   }
 
   /** The first thing on the way from the eye. */

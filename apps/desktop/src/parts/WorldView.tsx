@@ -9,6 +9,7 @@ interface Props {
   project: Project;
   items: Items;
   picked: Target | null;
+  flashed: readonly Target[];
   live: PinSource | null;
   world?: RefObject<World | null>;
   onPick: (t: Target | null) => void;
@@ -17,7 +18,7 @@ interface Props {
 
 /** React shell around the 3D scene. three.js is only loaded when somebody opens it. */
 export function WorldView(props: Props) {
-  const { project, items, picked, live } = props;
+  const { project, items, picked, flashed, live } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -46,6 +47,7 @@ export function WorldView(props: Props) {
   useEffect(() => world?.show(project, items), [world, project, items]);
   useEffect(() => world?.setLive(live), [world, live]);
   useEffect(() => world?.pick(picked), [world, picked]);
+  useEffect(() => world?.flash(flashed), [world, flashed]);
 
   return (
     <div className="drawing" ref={host}>
