@@ -54,7 +54,7 @@ A test is a file that ends in `.check.json`:
 }
 ```
 
-`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. Paths start at the folder of the test.
+`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Paths start at the folder of the test.
 
 The steps follow each other, and the circuit goes on running between them:
 
@@ -71,6 +71,8 @@ The steps follow each other, and the circuit goes on running between them:
 | `shows` | Text on a display for letters |
 | `drawn`, `changed` | `{ "oled": [5, 40] }`: percent of the dots that are not the ground; displays with another picture than before |
 | `visit`, `page` | `{ "address": "http://192.168.1.100/" }`: a phone opens this address, and `page` stands in the answer. It is in the WiFi at home unless `network` and `password` name one that a board opened; `method` and `body` send a form |
+| `bluetooth` | `{ "connect": "Lamp", "hear": "2a19", "write": { "2a56": 1 } }`: a phone connects over Bluetooth LE to the device that calls out under this name, listens to changes of values and writes values. It stays connected in the next steps until one says `"leave": true`. `"away": 3` puts the phone three metres away (beyond about 60 the two lose each other), `"beacon": true` lets it call out itself as `Phone` |
+| `values` | `{ "2a19": [80, 90] }`: what stands in a Bluetooth value of that device, by its UUID: a text, or a number as `[least, most]` |
 | `noted` | Words of a warning or a note that belongs to this step, for example `gets no power` after a switch was opened. All others make the test fail |
 | `looks` | `{ "oled": "oled.png" }`: the picture on a display is the one in the file. `coff test --update` writes the files anew |
 

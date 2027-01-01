@@ -1,20 +1,10 @@
 import { LIMITS, limitOf, type Item, type LimitName, type Pin, type Prop, type PropValues } from '@coff/catalog';
 import { Fragment } from 'react';
-import { useApp, useText } from '../store.ts';
+import { useText } from '../store.ts';
 import { FUNCTION_HELP, PIN_KIND, T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
 import { Linked } from './Linked.tsx';
-
-export function useNumber(): (n: number) => string {
-  const lang = useApp((s) => s.lang);
-  return (n) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 3 });
-}
-
-/** A share as the language writes it: %25 or 25%. */
-export function usePercent(): (share: number) => string {
-  const lang = useApp((s) => s.lang);
-  return (share) => share.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { style: 'percent' });
-}
+import { useNumber } from './numbers.ts';
 
 /** A number with its unit. Memory is written the way it stands on the box. */
 export function useAmount(): (value: number, unit: string) => string {

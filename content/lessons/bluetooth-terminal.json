@@ -1,0 +1,148 @@
+{
+ "id": "bluetooth-terminal",
+ "order": 482,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kartla yazış",
+  "en": "Write to your board"
+ },
+ "summary": {
+  "tr": "Telefonda bir terminal açılır: renk adını yaz, kartın üstündeki ışık o renge dönsün.",
+  "en": "The phone opens a terminal: write the name of a colour and the light on the board takes it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Write to your board",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c3-devkitm-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "Bu kartın üstünde kendi renkli ışığı var, programdaki adı RGB_BUILTIN. Yalnız USB kablosu gerekir.",
+    "en": "This board has a colour light of its own, called RGB_BUILTIN in the program. It only needs its USB cable."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki yön, iki değer",
+    "en": "Two ways, two values"
+   },
+   "text": {
+    "tr": "Nordic UART servisi, Bluetooth LE üstünde bir seri hat gibidir. Kart RX değerinden okur, TX değeriyle cevap verir. Birçok telefon uygulaması bu servisi tanır.",
+    "en": "The Nordic UART service is like a serial line over Bluetooth LE. The board reads from the value RX and answers with TX. Many phone apps know this service."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renk yaz",
+    "en": "Write a colour"
+   },
+   "text": {
+    "tr": "Telefonda \"Terminal\" cihazına bağlan. kırmızı, yeşil ya da mavi yaz, ışık değişsin. Başka bir söz yazarsan kart bildiklerini söyler.",
+    "en": "Connect to the device \"Terminal\" on the phone. Write red, green or blue and the light changes. For any other word the board says what it knows."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO8"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <BLEDevice.h>\n#include <BLE2902.h>\n\nBLECharacteristic *tx;\n\nvoid answer(String words) {\n  tx->setValue(words);\n  tx->notify();\n}\n\nclass Orders : public BLECharacteristicCallbacks {\n  void onWrite(BLECharacteristic *rx) override {\n    String word = rx->getValue();\n    word.trim();\n    if (word == \"kırmızı\") rgbLedWrite(RGB_BUILTIN, 60, 0, 0);\n    else if (word == \"yeşil\") rgbLedWrite(RGB_BUILTIN, 0, 60, 0);\n    else if (word == \"mavi\") rgbLedWrite(RGB_BUILTIN, 0, 0, 60);\n    else {\n      answer(\"Bildiklerim: kırmızı, yeşil, mavi\");\n      return;\n    }\n    answer(\"Işık şimdi \" + word);\n  }\n};\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nvoid setup() {\n  BLEDevice::init(\"Terminal\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n\n  BLEService *line = server->createService(\"6E400001-B5A3-F393-E0A9-E50E24DCCA9E\");  // Nordic UART servisi\n  tx = line->createCharacteristic(\"6E400003-B5A3-F393-E0A9-E50E24DCCA9E\", BLECharacteristic::PROPERTY_NOTIFY);\n  tx->addDescriptor(new BLE2902());\n  BLECharacteristic *rx = line->createCharacteristic(\"6E400002-B5A3-F393-E0A9-E50E24DCCA9E\", BLECharacteristic::PROPERTY_WRITE);\n  rx->setCallbacks(new Orders());\n  line->start();\n\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  delay(1000);\n}\n",
+  "en": "#include <BLEDevice.h>\n#include <BLE2902.h>\n\nBLECharacteristic *tx;\n\nvoid answer(String words) {\n  tx->setValue(words);\n  tx->notify();\n}\n\nclass Orders : public BLECharacteristicCallbacks {\n  void onWrite(BLECharacteristic *rx) override {\n    String word = rx->getValue();\n    word.trim();\n    if (word == \"red\") rgbLedWrite(RGB_BUILTIN, 60, 0, 0);\n    else if (word == \"green\") rgbLedWrite(RGB_BUILTIN, 0, 60, 0);\n    else if (word == \"blue\") rgbLedWrite(RGB_BUILTIN, 0, 0, 60);\n    else {\n      answer(\"I know: red, green, blue\");\n      return;\n    }\n    answer(\"The light is now \" + word);\n  }\n};\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nvoid setup() {\n  BLEDevice::init(\"Terminal\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n\n  BLEService *line = server->createService(\"6E400001-B5A3-F393-E0A9-E50E24DCCA9E\");  // the Nordic UART service\n  tx = line->createCharacteristic(\"6E400003-B5A3-F393-E0A9-E50E24DCCA9E\", BLECharacteristic::PROPERTY_NOTIFY);\n  tx->addDescriptor(new BLE2902());\n  BLECharacteristic *rx = line->createCharacteristic(\"6E400002-B5A3-F393-E0A9-E50E24DCCA9E\", BLECharacteristic::PROPERTY_WRITE);\n  rx->setCallbacks(new Orders());\n  line->start();\n\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "RX ve TX kimin tarafından adlandırılır?",
+    "en": "From whose side do RX and TX get their names?"
+   },
+   "answer": {
+    "tr": "Kartın tarafından. RX kartın aldığı, TX kartın yolladığıdır. Telefon bu yüzden RX'e yazar, TX'i dinler.",
+    "en": "From the side of the board. RX is what the board receives, TX is what it sends. So the phone writes to RX and listens to TX."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "bluetooth": {
+    "connect": "Terminal",
+    "hear": "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+   }
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "write": {
+     "6e400002-b5a3-f393-e0a9-e50e24dcca9e": "red"
+    }
+   },
+   "lit": {
+    "esp.0": "#ff0000"
+   },
+   "values": {
+    "6e400003-b5a3-f393-e0a9-e50e24dcca9e": "The light is now red"
+   }
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "write": {
+     "6e400002-b5a3-f393-e0a9-e50e24dcca9e": "blue\n"
+    }
+   },
+   "lit": {
+    "esp.0": "#0000ff"
+   },
+   "values": {
+    "6e400003-b5a3-f393-e0a9-e50e24dcca9e": "now blue"
+   }
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "write": {
+     "6e400002-b5a3-f393-e0a9-e50e24dcca9e": "pink"
+    }
+   },
+   "lit": {
+    "esp.0": "#0000ff"
+   },
+   "values": {
+    "6e400003-b5a3-f393-e0a9-e50e24dcca9e": "I know: red"
+   }
+  }
+ ]
+}

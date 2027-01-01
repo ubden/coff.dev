@@ -1,0 +1,280 @@
+{
+ "id": "bluetooth-pico-gate",
+ "order": 485,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Telefondan açılan bariyer",
+  "en": "A gate you open by phone"
+ },
+ "summary": {
+  "tr": "Pico W ve MicroPython: telefondan bir açı yaz, servo kolu oraya dönsün.",
+  "en": "A Pico W and MicroPython: write an angle on the phone and the arm of the servo turns there."
+ },
+ "project": {
+  "format": 1,
+  "name": "A gate you open by phone",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -26.75,
+     -77.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     72,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-23"
+    ],
+    "to": [
+     "servo",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servoya kendi pilini ver",
+    "en": "Give the servo its own battery"
+   },
+   "text": {
+    "tr": "Servo dönmeye başlarken Pico'nun veremeyeceği kadar akım çeker, bu yüzden dört AA pilden beslenir. Pilin eksisi, servonun GND'si ve Pico'nun GND'si aynı raydadır.",
+    "en": "A servo that starts to turn takes more current than a Pico can give, so it lives on four AA batteries. The minus of the batteries, GND of the servo and GND of the Pico share a rail."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İşaret GP16'dan gelir",
+    "en": "The signal comes from GP16"
+   },
+   "text": {
+    "tr": "Turuncu kablo GP16'ya gider. Servo saniyede 50 darbe bekler: 0,5 ms uzunluk 0 derece, 2,4 ms uzunluk 180 derece demektir.",
+    "en": "The orange wire goes to GP16. A servo waits for 50 pulses a second: a length of 0.5 ms means 0 degrees, 2.4 ms means 180."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "aioble bekler, program durmaz",
+    "en": "aioble waits, the program does not stop"
+   },
+   "text": {
+    "tr": "aioble, Bluetooth LE'yi asyncio ile kullanır. Bir görev bağlanacak telefonu bekler, öteki yazılan açıyı. Pico W'nin MicroPython'unda hazır gelir.",
+    "en": "aioble uses Bluetooth LE with asyncio. One task waits for a phone, the other one for an angle. It comes with the MicroPython of the Pico W."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıyı yaz",
+    "en": "Write the angle"
+   },
+   "text": {
+    "tr": "Telefonda \"Gate\" cihazına bağlan. Yazma biçimini \"sayı\" yap, 90 yaz ve gönder: kol kalkar. 0 yazınca iner.",
+    "en": "Connect to \"Gate\" on the phone. Set the way of writing to \"number\", write 90 and send it: the arm goes up. With 0 it comes down."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport aioble\nimport bluetooth\nfrom machine import PWM, Pin\n\nGATE = bluetooth.UUID(\"5d1c0010-7a3e-4f52-8b60-2f9e4c71a001\")\nANGLE = bluetooth.UUID(\"5d1c0011-7a3e-4f52-8b60-2f9e4c71a001\")\n\nservo = PWM(Pin(16), freq=50)\ngate = aioble.Service(GATE)\nangle = aioble.Characteristic(gate, ANGLE, read=True, write=True, initial=bytes([0]))\naioble.Descriptor(angle, bluetooth.UUID(0x2901), read=True, initial=\"Açı\")  # telefonda görünen ad\naioble.register_services(gate)\n\n\ndef turn(degrees):\n    # 0 derece 500 mikrosaniye, 180 derece 2400 mikrosaniye\n    servo.duty_ns((500 + degrees * 1900 // 180) * 1000)\n\n\nasync def move():\n    while True:\n        await angle.written()\n        degrees = min(angle.read()[0], 180)\n        print(\"açı\", degrees)\n        turn(degrees)\n\n\nasync def meet():\n    while True:\n        phone = await aioble.advertise(100_000, name=\"Gate\", services=[GATE])\n        print(\"telefon bağlandı\")\n        await phone.disconnected()\n\n\nasync def main():\n    turn(0)\n    asyncio.create_task(meet())\n    await move()\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport aioble\nimport bluetooth\nfrom machine import PWM, Pin\n\nGATE = bluetooth.UUID(\"5d1c0010-7a3e-4f52-8b60-2f9e4c71a001\")\nANGLE = bluetooth.UUID(\"5d1c0011-7a3e-4f52-8b60-2f9e4c71a001\")\n\nservo = PWM(Pin(16), freq=50)\ngate = aioble.Service(GATE)\nangle = aioble.Characteristic(gate, ANGLE, read=True, write=True, initial=bytes([0]))\naioble.Descriptor(angle, bluetooth.UUID(0x2901), read=True, initial=\"Angle\")  # the name that the phone shows\naioble.register_services(gate)\n\n\ndef turn(degrees):\n    # 0 degrees are 500 microseconds, 180 degrees are 2400\n    servo.duty_ns((500 + degrees * 1900 // 180) * 1000)\n\n\nasync def move():\n    while True:\n        await angle.written()\n        degrees = min(angle.read()[0], 180)\n        print(\"angle\", degrees)\n        turn(degrees)\n\n\nasync def meet():\n    while True:\n        phone = await aioble.advertise(100_000, name=\"Gate\", services=[GATE])\n        print(\"a phone is here\")\n        await phone.disconnected()\n\n\nasync def main():\n    turn(0)\n    asyncio.create_task(meet())\n    await move()\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefondan 300 yazarsan ne olur?",
+    "en": "What happens when you write 300?"
+   },
+   "answer": {
+    "tr": "300 bir bayta sığmaz, iki bayt gider: 44 ve 1. Program ilk baytı okur, kol 44 dereceye döner. Büyük sayılar için iki baytı birden okumak gerekir.",
+    "en": "300 does not fit into one byte, so two bytes go: 44 and 1. The program reads the first one and the arm turns to 44 degrees. For larger numbers it would have to read both."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "bluetooth": {
+    "connect": "Gate"
+   },
+   "degrees": {
+    "servo": [
+     -2,
+     2
+    ]
+   },
+   "said": "a phone is here"
+  },
+  {
+   "run": 0.8,
+   "bluetooth": {
+    "write": {
+     "5d1c0011-7a3e-4f52-8b60-2f9e4c71a001": 90
+    }
+   },
+   "degrees": {
+    "servo": [
+     87,
+     93
+    ]
+   },
+   "said": "angle 90"
+  },
+  {
+   "run": 0.8,
+   "bluetooth": {
+    "write": {
+     "5d1c0011-7a3e-4f52-8b60-2f9e4c71a001": 10
+    }
+   },
+   "degrees": {
+    "servo": [
+     7,
+     13
+    ]
+   },
+   "values": {
+    "5d1c0011-7a3e-4f52-8b60-2f9e4c71a001": [
+     10,
+     10
+    ]
+   }
+  }
+ ]
+}

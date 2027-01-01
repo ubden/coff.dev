@@ -1,7 +1,7 @@
 import '../style-code.css';
 import type { Item, Text } from '@coff/catalog';
 import { nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
-import { build, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
+import { build, languageOf, runsLinux, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { aboutProgram } from '../assistant/asks.ts';
 import { COMMANDS } from '../commands.ts';
@@ -17,10 +17,13 @@ import { MOD } from '../files.ts';
 import { piecesOf } from '../highlight.ts';
 import { readPlot } from '../plot.ts';
 import type { Loaded, Run } from '../run.ts';
+import { namesOf } from '../names.ts';
 import { useApp, useText } from '../store.ts';
 import { CODE } from '../texts-code.ts';
+import { FEED } from '../texts-feed.ts';
+import { S } from '../texts-serial.ts';
 import { SWAP } from '../texts-swap.ts';
-import { STARTER, STARTER_PYTHON, T } from '../texts.ts';
+import { STARTER, STARTER_LINUX, STARTER_PYTHON, T } from '../texts.ts';
 import type { Help } from '../writing.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { ChatAsk } from './ChatAsk.tsx';
@@ -28,6 +31,8 @@ import { Divider } from './Divider.tsx';
 import type { EditorHandle } from './Editor.tsx';
 import { Icon } from './Icon.tsx';
 import { Plotter } from './Plotter.tsx';
+import { asText, LineChoice, linesOf, LineWords, SerialSend } from './SerialSend.tsx';
+import { plugIn, useWhyOff } from './why-off.ts';
 
 // Both are loaded when somebody opens the code, so that the program opens as fast as before.
 const Editor = lazy(() => import('./Editor.tsx'));
@@ -71,6 +76,7 @@ export function CodePane(props: Props) {
   const text = useText();
   const room = useRoom();
   const [chosen, setChosen] = useState<string | undefined>(picked);
+  const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const boards = project.items.flatMap((placed) => {
     const item = items.get(placed.item);
     return item?.kind === 'board' ? [{ placed, item }] : [];
@@ -87,7 +93,7 @@ export function CodePane(props: Props) {
             <strong>{text(T.program)}</strong>
             <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
           </header>
-          <p className="quiet code-none">{text(board ? T.programLinux : T.programNoBoard)}</p>
+          <p className="quiet code-none">{text(board ? T.programSilent : T.programNoBoard)}</p>
         </>
       ) : (
         <BoardCode key={board.placed.uid} {...props} {...board}>
@@ -95,7 +101,7 @@ export function CodePane(props: Props) {
             <select aria-label={text(T.programOf)} value={board.placed.uid} onChange={(e) => setChosen(e.target.value)}>
               {boards.map((b) => (
                 <option key={b.placed.uid} value={b.placed.uid}>
-                  {text(nameOf(b.placed, b.item))}
+                  {names.get(b.placed.uid)}
                 </option>
               ))}
             </select>
@@ -115,13 +121,16 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const lang = useApp((s) => s.lang);
   const room = useRoom();
   const { uid } = placed;
-  const language = placed.language ?? 'arduino';
+  const linux = runsLinux(item);
+  const language = languageOf(item, placed.language);
   const python = language === 'python';
-  const starter = (l: Language) => (l === 'python' ? STARTER_PYTHON : STARTER)[lang];
+  const starter = (l: Language) => (linux ? STARTER_LINUX : l === 'python' ? STARTER_PYTHON : STARTER)[lang];
+  // The language goes into the project too, so that everybody who reads it knows.
+  const write = (code: string) => (linux && !placed.language ? onLanguage(uid, language, code) : onCode(uid, code));
   // The editor knows only one kind of line end, and whoever changes the text counts in it.
   const value = (placed.code ?? starter(language)).replace(/\r\n?/g, '\n');
   /** Offered as long as nothing was written. */
-  const blink = value === starter(language) ? blinkFor(item, language)?.[lang] : undefined;
+  const blink = !linux && value === starter(language) ? blinkFor(item, language)?.[lang] : undefined;
   /** What was written in the other language, for the way back. */
   const other = useRef<string>(undefined);
   const editor = useRef<EditorHandle>(null);
@@ -146,7 +155,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const go = (f: Finding) => editor.current?.go(lineAt(checked.source, f.from), f.from - startOfLine(checked.source, f.from) + 1);
   const start = () => {
     const code = editor.current?.flush() ?? value;
-    if (placed.code === undefined) onCode(uid, code);
+    if (placed.code === undefined) write(code);
     const { problem } = build(code, item, language);
     if (problem) editor.current?.go(problem.line, problem.col);
     setSide((now) => (problem ? 'problems' : now === 'problems' ? 'serial' : now));
@@ -160,12 +169,16 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const running = !!controller && !controller.problem;
   const same = running && fresh;
   const halted = same && run!.paused;
+  const over = same && controller.machine.over;
+  /** The program waits, because its board is off. */
+  const dark = useWhyOff(project, items, run, placed);
   return (
     <>
       <header>
         {children}
         <Button look="plain" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(uid)} />
-        {speaksPython(item) && (
+        {linux && <span className="quiet">Python 3</span>}
+        {speaksPython(item) && !linux && (
           <select
             className="code-language"
             aria-label={text(T.programLanguage)}
@@ -182,10 +195,12 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             <option value="python">MicroPython</option>
           </select>
         )}
-        <button type="button" className="code-blocks-toggle" aria-pressed={blocks} title={text(CODE.blocksHint)} onClick={() => onBlocks(!blocks)}>
-          <Icon name="blocks" />
-          <span>{text(CODE.blocks)}</span>
-        </button>
+        {!linux && (
+          <button type="button" className="code-blocks-toggle" aria-pressed={blocks} title={text(CODE.blocksHint)} onClick={() => onBlocks(!blocks)}>
+            <Icon name="blocks" />
+            <span>{text(CODE.blocks)}</span>
+          </button>
+        )}
         <Button look="plain" icon="undo" label={`${text(T.undo)} (${MOD}Z)`} disabled={!steps.undo} onClick={() => editor.current?.undo()} />
         <Button look="plain" icon="redo" label={`${text(T.redo)} (${MOD}Y)`} disabled={!steps.redo} onClick={() => editor.current?.redo()} />
         <Button look="plain" icon="search" label={`${text(CODE.search)} (${MOD}F)`} onClick={() => editor.current?.search()} />
@@ -222,7 +237,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             value={value}
             place={place}
             letters={room.letters}
-            onChange={(code) => onCode(uid, code)}
+            onChange={write}
             checked={checked}
             here={same && run && (run.paused || run.pace < 0.2) ? controller.machine.line : undefined}
             settle={(line) => {
@@ -239,21 +254,28 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             onBusy={setBusy}
           />
         </Suspense>
-        {blocks && (
+        {blocks && !linux && (
           <Suspense fallback={null}>
             <Blocks place={place} source={value} onEdit={(edit) => editor.current?.put(edit, value)} onShow={onShow} onClose={() => (onBlocks(false), onShow([]))} />
           </Suspense>
         )}
       </div>
       <div className="code-help">
-        {help ? (
+        {dark ? (
+          <>
+            <button type="button" className="cm-fix" onClick={() => plugIn(project, uid)}>
+              {text(FEED.plugIn)}
+            </button>
+            <p>{dark}</p>
+          </>
+        ) : help ? (
           <p title={COMMANDS[help.name] && text(COMMANDS[help.name]!)}>
             <code>{help.way ?? help.name}</code> {COMMANDS[help.name] && text(COMMANDS[help.name]!)}
           </p>
         ) : (
           <>
             {blink && (
-              <button type="button" className="cm-fix" title={text(CODE.blinkHint)} onClick={() => (editor.current ? editor.current.put({ changes: [{ from: 0, to: value.length, insert: blink }] }, value) : onCode(uid, blink))}>
+              <button type="button" className="cm-fix" title={text(CODE.blinkHint)} onClick={() => (editor.current ? editor.current.put({ changes: [{ from: 0, to: value.length, insert: blink }] }, value) : write(blink))}>
                 {text(CODE.blink)}
               </button>
             )}
@@ -270,14 +292,17 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             {same && <Button look="plain" icon="step" label={text(T.programStep)} onClick={() => run.step(uid)} />}
           </>
         )}
-        <span className={`code-state ${wrong ? 'wrong' : same ? 'on' : ''}`} role="status">
-          {text(crashed ? T.programStopped : wrong ? T.programWrong : halted ? T.timeStopped : same ? T.programOn : running ? T.programChanged : T.programReady).replace('{}', String(wrong ? lineAt(checked.source, wrong.from) : (controller?.machine.line ?? '')))}
+        <span className={`code-state ${wrong || dark ? 'wrong' : same && !over ? 'on' : ''}`} role="status">
+          {text(crashed ? T.programStopped : wrong ? T.programWrong : dark ? CODE.noPower : over ? T.programOver : halted ? T.timeStopped : same ? T.programOn : running && !controller.machine.over ? T.programChanged : T.programReady).replace('{}', String(wrong ? lineAt(checked.source, wrong.from) : (controller?.machine.line ?? '')))}
         </span>
       </div>
       <Monitor
         controller={controller}
+        project={project}
+        items={items}
         variables={fresh ? loaded : undefined}
         language={language}
+        terminal={linux}
         dock={{
           side,
           onSide: setSide,
@@ -332,7 +357,7 @@ interface Dock {
 }
 
 /** What the program writes, what it is told, and the values of its variables. */
-export function Monitor({ controller, variables, language = 'arduino', dock }: { controller: Controller | undefined; variables?: Loaded | undefined; language?: Language; dock?: Dock }) {
+export function Monitor({ controller, project, items, variables, language = 'arduino', terminal = runsLinux(controller?.item), dock }: { controller: Controller | undefined; project: Project; items: Items; variables?: Loaded | undefined; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
   const text = useText();
   const room = useRoom();
   const folded = !!dock && room.folded;
@@ -344,16 +369,20 @@ export function Monitor({ controller, variables, language = 'arduino', dock }: {
     if (dock) setRoom({ folded: !folded && to === showing });
   };
   const box = useRef<HTMLDivElement>(null);
-  const [line, setLine] = useState('');
+  /** Pin of the serial line that is looked at. Empty: the one to the computer. */
+  const [pin, setPin] = useState('');
   const paper = useRef<HTMLPreElement>(null);
   const low = useRef(true);
-  const words = controller?.text ?? '';
+  const lines = linesOf(controller);
+  const line = lines.find((l) => l.pin === pin);
+  const words = line ? asText(line.bytes) : (controller?.text ?? '');
+  const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const list = variables?.program?.values(controller?.machine) ?? [];
   useEffect(() => {
     const p = paper.current;
     if (p && low.current) p.scrollTop = p.scrollHeight;
   }, [words, side, folded]);
-  const plots = controller && (side === 'plot' || readPlot(words, 1).rows.length > 0);
+  const plots = controller && !line && (side === 'plot' || readPlot(words, 1).rows.length > 0);
   const showing: Side = side === 'problems' && dock ? 'problems' : side === 'values' && list.length ? 'values' : side === 'plot' && plots ? 'plot' : 'serial';
   const tab = (to: Side, name: Text, hint?: Text, more?: ReactNode) => (
     <button type="button" aria-pressed={showing === to && !folded} title={hint && text(hint)} onClick={() => setSide(to)}>
@@ -370,11 +399,12 @@ export function Monitor({ controller, variables, language = 'arduino', dock }: {
       {dock && <Divider way="y" label={text(CODE.dock)} value={room.dock * 100} onDrag={moveTo} onStep={(way) => moveTo(box.current!.getBoundingClientRect().top + way * 24)} onReset={() => setRoom({ dock: USUAL.dock, folded: false })} />}
       <header>
         {dock && tab('problems', CODE.problems, undefined, dock.count > 0 && <b className={`count ${dock.bad ? 'wrong' : 'odd'}`}>{dock.count}</b>)}
-        {tab('serial', T.monitor)}
+        {tab('serial', terminal ? S.terminal : T.monitor)}
         {plots && tab('plot', T.plotter, T.plotterHint)}
         {list.length > 0 && tab('values', T.values)}
         <span className="gap" />
-        {!folded && (showing === 'serial' || showing === 'plot') && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
+        {!folded && showing === 'serial' && lines.length > 0 && <LineChoice lines={lines} value={line ? pin : ''} onChoose={setPin} names={names} />}
+        {!folded && (showing === 'serial' || showing === 'plot') && !line && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
         {dock && <Button look="plain" icon={folded ? 'up' : 'down'} label={text(folded ? CODE.unfold : CODE.fold)} aria-expanded={!folded} onClick={() => setRoom({ folded: !folded })} />}
       </header>
       {folded ? null : showing === 'problems' ? (
@@ -400,19 +430,9 @@ export function Monitor({ controller, variables, language = 'arduino', dock }: {
               low.current = p.scrollTop + p.clientHeight > p.scrollHeight - 24;
             }}
           >
-            {words || <em>{text(language === 'python' ? T.monitorEmptyPython : T.monitorEmpty)}</em>}
+            {words || <em>{text(line ? S.silent : language === 'python' ? T.monitorEmptyPython : T.monitorEmpty)}</em>}
           </pre>
-          {controller && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                controller.send(line);
-                setLine('');
-              }}
-            >
-              <input value={line} aria-label={text(T.monitorSend)} placeholder={text(T.monitorSend)} onChange={(e) => setLine(e.target.value)} />
-            </form>
-          )}
+          {line ? <LineWords line={line} names={names} /> : controller && <SerialSend controller={controller} terminal={terminal} />}
         </>
       )}
     </div>

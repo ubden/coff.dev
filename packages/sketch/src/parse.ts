@@ -53,7 +53,7 @@ interface There {
 }
 
 /** Words that change nothing here. */
-const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'ISR_ATTR', 'EEMEM', 'explicit', 'noexcept', 'override', 'final', 'typename']);
+const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'WORD_ALIGNED_ATTR', 'DMA_ATTR', 'ISR_ATTR', 'EEMEM', 'explicit', 'noexcept', 'override', 'final', 'typename']);
 const NOT_YET = new Set(['try', 'throw', 'goto', 'decltype', 'concept', 'co_await']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
@@ -656,8 +656,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       if (t.kind !== 'name') break;
       if (NOT_YET.has(t.text)) notYet(t);
       if (t.text === '__attribute__') {
-        take();
-        skipBrackets();
+        if (tight() && type?.k === 'struct') type.packed = true;
       } else if (IGNORED.has(t.text) && !(type && named())) take();
       else if (t.text === 'const' || t.text === 'constexpr') isConst = !!take();
       else if (t.text === 'static') isStatic = !!take();
@@ -711,6 +710,13 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
   };
 
+  /** `__attribute__((packed))`: the fields of a struct lie without gaps. */
+  const tight = (): boolean => {
+    const from = i;
+    take();
+    skipBrackets();
+    return tokens.slice(from, i).some((t) => /^(__)?packed(__)?$/.test(t.text));
+  };
   const skipBrackets = (): void => {
     for (let depth = 0; ; ) {
       const t = take();
@@ -864,14 +870,11 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
 
   /** `made`: the class of a template, which has its full name already. */
   const struct = (made?: Struct): Type => {
-    const word = take().text;
+    const { text: word, tight: under } = take();
     const union = word === 'union';
     const kept_ = veil;
-    // `struct __attribute__((packed)) Data`: every field takes the place it needs here anyway.
-    while (cur().text === '__attribute__') {
-      take();
-      skipBrackets();
-    }
+    let packed = !!under;
+    while (cur().text === '__attribute__') packed = tight() || packed;
     const at = cur();
     // `class Outer::Inner { … }`: announced inside of the other class, described outside of it.
     const far = !made && is('::', 1) ? typeAt() : undefined;
@@ -895,6 +898,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const early = outer ?? types.get(name);
     const me: Struct = made ?? (early?.k === 'struct' && !program.structs.includes(early) ? early : { k: 'struct', name, fields: [], methods: [], makers: [], ...around });
     if (union) me.union = true;
+    if (packed) me.packed = true;
     if (!made) types.set(name, me);
     if (eat(':')) below(me);
     program.structs.push(me);
@@ -1480,6 +1484,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const type = base().type;
         const braces = is('{');
         const args = braces ? (list() as Extract<Expr, { k: 'list' }>).items : callArgs();
+        // word(high, low) puts two bytes together. Arduino.h makes `word(…)` a call of this function.
+        if (t.text === 'word' && args.length === 2) return { k: 'call', of: { k: 'name', name: 'makeWord', at: t }, args, at: t };
         return { k: 'cast', to: type, args, at: t, ...(braces && { braces }) };
       }
       // B00001111 is a number with its bits written out.

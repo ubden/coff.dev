@@ -1,4 +1,5 @@
 import type { PinHand } from '@coff/project';
+import type { Beside } from './beside.ts';
 import type { Net } from './net.ts';
 import type { Talk } from './talk.ts';
 import type { Bus } from './wiring.ts';
@@ -78,8 +79,18 @@ export interface World {
   watching?: boolean;
   /** Looks whether something happened that the program wants to know at once. */
   check?(): void;
-  /** What a pin does from now on. Undefined: it only listens. */
-  drive(pin: number, hand: PinHand | undefined): void;
+  /** What a pin does from now on, or from another microsecond on. Undefined: it only listens. */
+  drive(pin: number, hand: PinHand | undefined, time?: number): void;
+  /** What works in the chip next to the program. */
+  beside?: Beside | undefined;
+  /** Lets only the circuit come up to this microsecond. Gives the one up to which nothing changes in it by itself, or one that is over when something always moves. */
+  quiet?(time: number): number;
+  /** Another number after every change in the circuit. */
+  readonly changed?: number;
+  /** Lets what works next to the programs of all boards come up to this microsecond, one change at a time. False: there is only one such board. */
+  together?(time: number): boolean;
+  /** The microsecond up to which the circuit has come. */
+  readonly circuit?: number;
   /** 1 or 0 as the chip reads it. */
   level(pin: number): 0 | 1;
   /** What it read last stays as it is until somebody else changes something. */
@@ -98,8 +109,8 @@ export interface World {
   readonly net: Net;
   /** What a phone can say to it over Bluetooth. A program that offers such a line puts it here. */
   readonly talks: Talk[];
-  /** Bytes for the computer. */
-  print(bytes: string): void;
+  /** Bytes for the computer. `baud`: how fast they go, where that matters. */
+  print(bytes: string, baud?: number): void;
   /** Bytes from the computer that the program has not read yet. */
   readonly inbox: number[];
   /** Between 0 and 1. */
@@ -110,13 +121,15 @@ export interface World {
   restart(...why: [] | Parameters<World['note']>): void;
   /** Something the person should know, once for each key. */
   note(key: string, tr: string, en: string): void;
+  /** What a note with this key said has turned out all right. */
+  unsay?(key: string): void;
 }
 
 /** What the program has to know about the chip of its board. */
 export interface Chip {
   kind: 'avr' | 'fast';
-  family: 'avr' | 'esp32' | 'esp8266' | 'rp2040' | 'other';
-  /** In small letters: esp32, esp32-s3, atmega328p. */
+  family: 'avr' | 'esp32' | 'esp8266' | 'rp2040' | 'linux' | 'other';
+  /** In small letters: esp32, esp32-s3, atmega328p. For a Raspberry Pi which one it is: 4-model-b, zero-w. */
   model: string;
   /** Numbers of the pins and what they can do. */
   pins: ReadonlyMap<number, ChipPin>;
@@ -256,8 +269,8 @@ interface Frame {
   /** Set for a function that was called from outside, in the middle of something else. */
   wait?: Wait | undefined;
   aside?: boolean;
-  /** What happens after the last word of the function that a task began with. */
-  end?: () => void;
+  /** What happens after the last word of the function that a task began with. It gets what the function gives. */
+  end?: (value?: unknown) => void;
 }
 
 /** One of several functions that run side by side: its own variables, and where it is. */
@@ -308,7 +321,7 @@ export class Machine {
   private cost: Float64Array;
   private stack: unknown[] = [];
   private frames: Frame[] = [];
-  private readonly asked: { fn: number; values: unknown[] }[] = [];
+  private readonly asked: { fn: number; values: unknown[]; end?: (value?: unknown) => void }[] = [];
   private pc = 0;
   private sp = 0;
   private fp = 0;
@@ -333,6 +346,8 @@ export class Machine {
   stepping = false;
   /** It stands in front of `line` until `goOn`. */
   halted = false;
+  /** The program has a main function of its own, so nothing of the core has started. */
+  bare = false;
   /**
    * For loops that only wait: how often a library looked at something that stays as it is, and until when it does.
    * `spun`: the end of the loop that came last. Since then the program changed something (`busy`), or only something in its own
@@ -373,6 +388,11 @@ export class Machine {
   /** Has the program call one of its functions as soon as it can. */
   call(fn: FnRef, ...values: unknown[]): void {
     this.asked.push({ fn: fn.fn, values });
+    this.waits = true;
+  }
+  /** The same for somebody who has to know when the function is over, such as a board that waits for an answer. */
+  serve(fn: FnRef, values: unknown[], end: (value?: unknown) => void): void {
+    this.asked.push({ fn: fn.fn, values, end });
     this.waits = true;
   }
 
@@ -431,6 +451,7 @@ export class Machine {
         const next = this.turn?.();
         const end = next ? Math.min(until, next.until) : until;
         if (next?.idle) {
+          if (this.waits && !this.masked && this.enter()) continue;
           this.pass(end);
           if (this.waits && !this.masked) this.enter();
           if (performance.now() > stop) return;
@@ -471,6 +492,8 @@ export class Machine {
   /** Lets the time pass while the program waits. False when nothing more is to do before `until`. */
   private waiting(until: number): boolean {
     const w = this.wait!;
+    // What came up in the last moment does not have to wait for the next one.
+    if (this.waits && !this.masked && this.enter()) return true;
     this.pass(Math.min(until, w.until, this.time + (w.each ?? Infinity)));
     if (this.waits && !this.masked && this.enter()) return true;
     const found = w.test?.();
@@ -484,13 +507,13 @@ export class Machine {
   /** Starts a function that was asked for from outside. False when nobody wants anything. */
   private enter(): boolean {
     const own = this.asked.length ? undefined : this.source?.();
-    const next = own ? { fn: own.fn, values: [] } : this.asked.shift();
+    const next: (typeof this.asked)[number] | undefined = own ? { fn: own.fn, values: [] } : this.asked.shift();
     this.waits = !!next;
     if (!next) return false;
-    const { fn, values } = next;
+    const { fn, values, end } = next;
     const info = this.code.functions[fn]!;
     if (this.frames.length >= this.depth) return this.stop(`Bellek bitti: "${info.name}" kendi kendini durmadan kesiyor.`, `Out of memory: "${info.name}" keeps interrupting itself.`);
-    this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, wait: this.wait, aside: true });
+    this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, wait: this.wait, aside: true, ...(end && { end }) });
     this.wait = undefined;
     this.masked++;
     this.open(fn, values);
@@ -521,7 +544,7 @@ export class Machine {
       this.wait = frame.wait;
       this.busy = true;
     }
-    frame.end?.();
+    frame.end?.(value);
   }
 
   private range(list: unknown, i: number): never {

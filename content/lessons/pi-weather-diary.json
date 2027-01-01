@@ -1,0 +1,213 @@
+{
+ "id": "pi-weather-diary",
+ "order": 684,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hava günlüğü",
+  "en": "A weather diary"
+ },
+ "summary": {
+  "tr": "BME280 sıcaklığı, nemi ve basıncı ölçer; program ölçümleri tarihle birlikte bir dosyaya yazar.",
+  "en": "A BME280 measures temperature, humidity and pressure; the program writes them into a file with the date."
+ },
+ "project": {
+  "format": 1,
+  "name": "A weather diary",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "generic/bme280-module",
+    "at": [
+     8.515,
+     -42.065
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "air",
+     "VIN"
+    ],
+    "to": [
+     "pi",
+     "3V3_1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "air",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "air",
+     "SCL"
+    ],
+    "to": [
+     "pi",
+     "GPIO3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "air",
+     "SDA"
+    ],
+    "to": [
+     "pi",
+     "GPIO2"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört kablo",
+    "en": "Four wires"
+   },
+   "text": {
+    "tr": "VIN 3,3 V'a, GND GND'ye, SDA GPIO2'ye, SCL GPIO3'e gider. Bu iki pin Pi'nin I2C hattıdır ve dirençleri kartın üstündedir.",
+    "en": "VIN goes to 3.3 V, GND to GND, SDA to GPIO2 and SCL to GPIO3. These two pins are the I2C line of the Pi, and its resistors are on the board already."
+   },
+   "pins": [
+    [
+     "air",
+     "VIN"
+    ],
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "pi",
+     "GPIO2"
+    ],
+    [
+     "pi",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "I2C'yi aç",
+    "en": "Switch I2C on"
+   },
+   "text": {
+    "tr": "Gerçek kartta terminale sudo raspi-config yaz, Interface Options altında I2C'yi aç. Sonra kartı yeniden başlat.",
+    "en": "On a real board type sudo raspi-config in a terminal and switch on I2C under Interface Options. Then restart the board."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO2"
+    ],
+    [
+     "pi",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneyi kur",
+    "en": "Install the library"
+   },
+   "text": {
+    "tr": "Kütüphane Adafruit'indir. Önce ona bir klasör aç: python3 -m venv --system-site-packages env. Sonra source env/bin/activate ve pip install adafruit-circuitpython-bme280 yaz.",
+    "en": "The library is from Adafruit. First make a folder for it: python3 -m venv --system-site-packages env. Then type source env/bin/activate and pip install adafruit-circuitpython-bme280."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dosyaya yaz",
+    "en": "Write into a file"
+   },
+   "text": {
+    "tr": "open(..., \"a\") dosyanın sonuna ekler, eskileri silmez. Fişi çekip yeniden takınca günlük kaldığı yerden sürer. weather.csv bir hesap tablosunda da açılır.",
+    "en": "open(..., \"a\") adds to the end of the file and deletes nothing. After you unplug the Pi and plug it in again, the diary goes on. weather.csv also opens in a spreadsheet."
+   },
+   "pins": [
+    [
+     "air",
+     "VIN"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nfrom datetime import datetime\nfrom time import sleep\n\nimport board\nfrom adafruit_bme280 import basic as adafruit_bme280\n\nsensor = adafruit_bme280.Adafruit_BME280_I2C(board.I2C(), address=0x76)\n\nwhile True:\n    now = datetime.now()\n    values = [f\"{sensor.temperature:.1f}\", f\"{sensor.relative_humidity:.0f}\", f\"{sensor.pressure:.0f}\"]\n    with open(\"weather.csv\", \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([now.strftime(\"%Y-%m-%d %H:%M:%S\"), *values])\n\n    with open(\"weather.csv\") as file:\n        count = len(file.readlines())\n    print(f\"{values[0]} °C, %{values[1]}, {values[2]} hPa. Günlükteki satır: {count}\")\n    sleep(2)  # gerçekte 600 yaz: on dakikada bir ölçüm yeter\n",
+  "en": "import csv\nfrom datetime import datetime\nfrom time import sleep\n\nimport board\nfrom adafruit_bme280 import basic as adafruit_bme280\n\nsensor = adafruit_bme280.Adafruit_BME280_I2C(board.I2C(), address=0x76)\n\nwhile True:\n    now = datetime.now()\n    values = [f\"{sensor.temperature:.1f}\", f\"{sensor.relative_humidity:.0f}\", f\"{sensor.pressure:.0f}\"]\n    with open(\"weather.csv\", \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([now.strftime(\"%Y-%m-%d %H:%M:%S\"), *values])\n\n    with open(\"weather.csv\") as file:\n        count = len(file.readlines())\n    print(f\"{values[0]} °C, {values[1]}%, {values[2]} hPa. Lines in the diary: {count}\")\n    sleep(2)  # use 600 for real: a reading every ten minutes is enough\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Adres neden 0x76?",
+    "en": "Why is the address 0x76?"
+   },
+   "answer": {
+    "tr": "Bu modülde SDO bacağı GND'dedir. SDO 3,3 V'a bağlı olan modüllerde adres 0x77'dir ve address yazmak gerekmez.",
+    "en": "On this module the leg SDO is at GND. Modules with SDO at 3.3 V have the address 0x77, and then you need not write address."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 21.5,
+      "humidity": 40,
+      "hectopascal": 1013
+     }
+    }
+   },
+   "run": 1,
+   "said": "21.5 °C, 40%, 1013 hPa. Lines in the diary: 1"
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 4,
+      "humidity": 80,
+      "hectopascal": 990
+     }
+    }
+   },
+   "run": 2,
+   "said": "4.0 °C, 80%, 990 hPa. Lines in the diary: 2"
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { mode } from '../../core.ts';
 import { pinWith, type Contact, type Device } from '../../devices/device.ts';
 import { addressOf } from '../../wiring.ts';
 import { int, kind, room, data, type Table } from '../native.ts';
+import { wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
 import { bare, Bytes, Class, hinted, Instance, raise, TYPE_ERROR, VALUE_ERROR, type Value } from '../value.ts';
 import { choices, CLOCK, core, each, either, fail, familyOf, given, nameOf } from './board.ts';
@@ -36,7 +37,18 @@ export class I2c extends Instance {
   }
   private takes(m: Runner, bytes: number): void {
     m.took(20);
-    m.time += ((bytes * 9 + 2) * 1e6) / this.hertz;
+    m.time += ((bytes * 9 + 2) * 1e6) / this.hertz + (m.world.bus.held ?? 0);
+  }
+  /** Another board may hold the clock line because its program is busy. The bus waits for it, but not longer than `timeout`. */
+  private *late(m: Runner): Steps<number[] | undefined> {
+    const { bus } = m.world;
+    if (!bus.late) return undefined;
+    let back: number[] | undefined;
+    yield* wait(m.time - (bus.held ?? 0) + this.timeout, () => ((back = bus.late?.()) ? true : undefined), 100);
+    if (back) return back;
+    bus.late = undefined;
+    m.world.note(`i2c late ${this.id}`, `Karşı kart saat hattını (SCL) ${this.timeout / 1000} ms tuttu ve cevap vermedi, bu yüzden I2C vazgeçti. Karşı kartın programı hemen cevap vermeli.`, `The other board held the clock line (SCL) for ${this.timeout / 1000} ms and did not answer, so I2C gave up. The program of the other board has to answer at once.`);
+    return fail(m, 'ETIMEDOUT');
   }
   private missing(m: Runner): never {
     return fail(m, this.id >= 0 && familyOf(m) === 'rp2040' ? 'EIO' : 'ENODEV');
@@ -64,9 +76,24 @@ export class I2c extends Instance {
   }
   ask(m: Runner, address: number, count: number): number[] {
     const back = m.world.bus.ask(this.sda.n, this.scl.n, address, count, this.hertz);
-    this.takes(m, back ? count + 1 : 1);
+    this.takes(m, back || m.world.bus.late ? count + 1 : 1);
     if (back) this.twins(m, address);
-    return back ?? this.missing(m);
+    // Who can wait sees that the answer still comes.
+    return back ?? (m.world.bus.late ? [] : this.missing(m));
+  }
+  /** The same for lines of the program, which can wait for a board that is busy. */
+  *put(m: Runner, address: number, bytes: ArrayLike<number>): Steps<number> {
+    const count = this.send(m, address, bytes);
+    const late = yield* this.late(m);
+    return late?.[0] ? this.missing(m) : count;
+  }
+  *get(m: Runner, address: number, count: number): Steps<number[]> {
+    const back = this.ask(m, address, count);
+    return (yield* this.late(m)) ?? back;
+  }
+  *register(m: Runner, address: number, register: number, count: number, bits: number): Steps<number[]> {
+    yield* this.put(m, address, this.place(register, bits));
+    return yield* this.get(m, address, count);
   }
   /** Reads registers: first the number of the register, then the bytes. */
   from(m: Runner, address: number, register: number, count: number, bits = 8): number[] {
@@ -76,7 +103,7 @@ export class I2c extends Instance {
   into(m: Runner, address: number, register: number, bytes: ArrayLike<number>, bits = 8): void {
     this.send(m, address, [...this.place(register, bits), ...Array.from(bytes)]);
   }
-  private place(register: number, bits: number): number[] {
+  place(register: number, bits: number): number[] {
     if (bits % 8 || bits < 8 || bits > 32) raise(VALUE_ERROR, 'invalid addrsize');
     return Array.from({ length: bits / 8 }, (_, i) => Math.floor(register / 2 ** (bits - 8 * (i + 1))) & 255);
   }
@@ -116,7 +143,7 @@ export class I2c extends Instance {
 const isScl = (n: number) => n % 2 === 1;
 const busOf = (n: number) => (n >> 1) & 1;
 
-function check(m: Runner, id: number, pin: Pin, scl: boolean): void {
+export function check(m: Runner, id: number, pin: Pin, scl: boolean): void {
   const { n } = pin;
   if (!pin.outside && isScl(n) === scl && busOf(n) === id) return;
   const role = scl ? 'SCL' : 'SDA';
@@ -131,7 +158,7 @@ function check(m: Runner, id: number, pin: Pin, scl: boolean): void {
 const NO_BUS = (n: number, ids: string) => [`Bu çipte I2C(${n}) yok, yalnız ${ids} var.`, `This chip has no I2C(${n}), only ${ids}.`] as const;
 
 /** The pins of a bus when the program names none. */
-const usual = (m: Runner, id: number): readonly [scl: number, sda: number] => {
+export const usual = (m: Runner, id: number): readonly [scl: number, sda: number] => {
   if (familyOf(m) === 'rp2040') return id ? [7, 6] : [5, 4];
   return m.world.chip.model === 'esp32' ? (id ? [25, 26] : [18, 19]) : [9, 8];
 };
@@ -167,19 +194,32 @@ function soft(m: Runner, cls: Class, scl: Value, sda: Value, freq: Value, timeou
 const bytes = (list: readonly number[]) => new Bytes(Uint8Array.from(list));
 const methods: Table = {
   'scan()': (m: Runner, self: I2c) => self.scan(m),
-  'readfrom(addr, nbytes, stop=True, /)': (m: Runner, self: I2c, a: Value, n: Value) => bytes(self.ask(m, int(a), int(n))),
-  'readfrom_into(addr, buf, stop=True, /)': (m: Runner, self: I2c, a: Value, buf: Value) => {
-    const to = room(buf);
-    to.set(self.ask(m, int(a), to.length));
+  *'readfrom(addr, nbytes, stop=True, /)'(m: Runner, self: I2c, a: Value, n: Value): Steps {
+    return bytes(yield* self.get(m, int(a), int(n)));
   },
-  'writeto(addr, buf, stop=True, /)': (m: Runner, self: I2c, a: Value, buf: Value) => self.send(m, int(a), data(buf)),
-  'writevto(addr, vector, stop=True, /)': (m: Runner, self: I2c, a: Value, v: Value) => self.send(m, int(a), (m.items(v) ?? raise(TYPE_ERROR, 'object is not a tuple or list')).flatMap((b) => [...data(b)])),
-  'readfrom_mem(addr, memaddr, nbytes, *, addrsize=8)': (m: Runner, self: I2c, a: Value, r: Value, n: Value, bits: Value) => bytes(self.from(m, int(a), int(r), int(n), int(bits))),
-  'readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)': (m: Runner, self: I2c, a: Value, r: Value, buf: Value, bits: Value) => {
+  *'readfrom_into(addr, buf, stop=True, /)'(m: Runner, self: I2c, a: Value, buf: Value): Steps {
     const to = room(buf);
-    to.set(self.from(m, int(a), int(r), to.length, int(bits)));
+    to.set(yield* self.get(m, int(a), to.length));
+    return null;
   },
-  'writeto_mem(addr, memaddr, buf, *, addrsize=8)': (m: Runner, self: I2c, a: Value, r: Value, buf: Value, bits: Value) => self.into(m, int(a), int(r), data(buf), int(bits)),
+  *'writeto(addr, buf, stop=True, /)'(m: Runner, self: I2c, a: Value, buf: Value): Steps {
+    return yield* self.put(m, int(a), data(buf));
+  },
+  *'writevto(addr, vector, stop=True, /)'(m: Runner, self: I2c, a: Value, v: Value): Steps {
+    return yield* self.put(m, int(a), (m.items(v) ?? raise(TYPE_ERROR, 'object is not a tuple or list')).flatMap((b) => [...data(b)]));
+  },
+  *'readfrom_mem(addr, memaddr, nbytes, *, addrsize=8)'(m: Runner, self: I2c, a: Value, r: Value, n: Value, bits: Value): Steps {
+    return bytes(yield* self.register(m, int(a), int(r), int(n), int(bits)));
+  },
+  *'readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)'(m: Runner, self: I2c, a: Value, r: Value, buf: Value, bits: Value): Steps {
+    const to = room(buf);
+    to.set(yield* self.register(m, int(a), int(r), to.length, int(bits)));
+    return null;
+  },
+  *'writeto_mem(addr, memaddr, buf, *, addrsize=8)'(m: Runner, self: I2c, a: Value, r: Value, buf: Value, bits: Value): Steps {
+    yield* self.put(m, int(a), [...self.place(int(r), int(bits)), ...data(buf)]);
+    return null;
+  },
   '__str__()': (m: Runner, self: I2c) => self.show(m),
   '__repr__()': (m: Runner, self: I2c) => self.show(m),
 };

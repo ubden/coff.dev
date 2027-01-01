@@ -9,6 +9,7 @@ import { highlight, plainWay } from '../src/highlight.ts';
 const load = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8')) as Item;
 const uno = load('boards/arduino/uno-r3/board.json');
 const esp32 = load('boards/doit/esp32-devkit-v1/board.json');
+const pico = load('boards/raspberry-pi/pico/board.json');
 
 describe('colours of a program', () => {
   it('lose no character, also of an unfinished one', () => {
@@ -44,12 +45,13 @@ describe('words for the editor', () => {
     expect(plainWay('unsigned long millis()')).toBe('millis()');
   });
   it('are explained in both languages, and only where they exist', () => {
-    const words = new Set([...wordsFor(uno, '#include <Wire.h>\n').all.keys(), ...wordsFor(esp32, '').all.keys()]);
-    const members = wordsFor(uno, '').members.get('Serial')!;
+    const words = new Set([...wordsFor(uno, '#include <Wire.h>\n').all.keys(), ...wordsFor(esp32, '').all.keys(), ...wordsFor(pico, '#include <hardware/pio.h>\n#include <hardware/pwm.h>\n#include <pico/multicore.h>').all.keys()]);
+    const { members } = wordsFor(uno, '#include <Wire.h>\n#include <SPI.h>\n');
     const language = ['setup', 'loop', 'sizeof', 'if', 'else', 'for', 'while', 'int', 'long', 'float', 'bool', 'byte', 'String', 'const', 'void'];
     for (const [name, text] of Object.entries(COMMANDS)) {
       expect(text.tr && text.en, name).toBeTruthy();
-      expect(name.startsWith('Serial.') ? members.has(name.slice(7)) : words.has(name) || language.includes(name), name).toBe(true);
+      const [owner, member] = name.split('.');
+      expect(member ? members.get(owner!)?.has(member) : words.has(name) || language.includes(name), name).toBe(true);
     }
   });
 });

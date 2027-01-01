@@ -189,8 +189,8 @@ void loop() {}`);
     expect(run('ISR(TIMER1_COMP_vect) { }\nvoid setup() { }\nvoid loop() {}').notes.join()).toContain('TIMER1_COMP_vect');
     const esp = build('void setup() { PORTB = 1; }\nvoid loop() {}', load('espressif/esp32-devkitc-v4'));
     expect(esp.problem!.text.en).toContain('another chip');
-    const wire = build('void setup() { TWBR = 12; }\nvoid loop() {}', load(UNO));
-    expect(wire.problem!.text.en).toContain('Wire.h');
+    const mask = build('void setup() { TWAMR = 12; }\nvoid loop() {}', load(UNO));
+    expect(mask.problem!.text.en).toContain('TWAR');
   });
 });
 

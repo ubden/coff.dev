@@ -4,6 +4,7 @@ import { type Class, hinted, Instance, OS_ERROR, raise, VALUE_ERROR, type Value 
 import { familyOf, nameOf } from './board.ts';
 import { nothing } from './machine.ts';
 import { pinOf } from './pins.ts';
+import { RMT, RMTRX } from './rmt.ts';
 import { lastingOf, wakeOf } from './timer.ts';
 
 /** The modules esp and esp32: what only these chips have. */
@@ -115,7 +116,8 @@ register(
       'gpio_deep_sleep_hold(enable, /)': () => null,
       'wake_on_ulp(wake, /)': nothing('ULP', 'ULP'),
       'Partition(*args, **named)': nothing('esp32.Partition', 'esp32.Partition'),
-      'RMT(*args, **named)': nothing('esp32.RMT', 'esp32.RMT'),
+      RMT,
+      RMTRX,
       'ULP(*args, **named)': nothing('ULP', 'ULP'),
       'idf_heap_info(capabilities, /)': nothing('idf_heap_info', 'idf_heap_info'),
       ...(first ? { 'raw_temperature()': (r: Runner) => warm(r, 'raw_temperature()', 127, ' °F') } : { 'mcu_temperature()': (r: Runner) => warm(r, 'mcu_temperature()', 40, ' °C') }),

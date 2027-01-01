@@ -1,0 +1,347 @@
+{
+ "id": "esp32-bicycle-flasher",
+ "order": 691,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bisiklet çakarı",
+  "en": "A flasher for a bicycle"
+ },
+ "summary": {
+  "tr": "Düğme yanıp sönme biçimini seçer; ışığı ESP32'nin RMT birimi yakıp söndürür, program hiç uğraşmaz.",
+  "en": "A button chooses how the light flashes. The RMT unit of the ESP32 does the flashing, and the program has nothing to do with it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A flasher for a bicycle",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.17,
+     13.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     85.49,
+     27.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     94.62,
+     9.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'i ve düğmeyi tak",
+    "en": "Put in the LED and the button"
+   },
+   "text": {
+    "tr": "Kırmızı LED 220 Ω dirençle GPIO19'a bağlanır, akımı 7 mA kadardır. Düğme GPIO18 ile GND arasındadır.",
+    "en": "The red LED goes to GPIO19 through 220 Ω, which makes about 7 mA. The button sits between GPIO18 and GND."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "esp",
+     "GPIO18"
+    ],
+    [
+     "esp",
+     "GPIO19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanıp sönmeyi yazıyla çiz",
+    "en": "Draw the flashing in letters"
+   },
+   "text": {
+    "tr": "Programda her biçim bir yazıdır. Her harf 0,1 saniyedir: 1 yanık, 0 sönük. \"1010000000\" iki kez çakar, sonra dinlenir.",
+    "en": "In the program every pattern is a text. Each letter is 0.1 seconds: 1 is on, 0 is off. \"1010000000\" flashes twice and then rests."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "RMT listeyi tekrarlar",
+    "en": "The RMT repeats the list"
+   },
+   "text": {
+    "tr": "RMT, darbelerin sürelerini bir listeden okuyan ayrı bir birimdir. rmtWriteLooping listeyi bir kez verir; sonrasını RMT kendi başına, hiç şaşmadan yapar.",
+    "en": "The RMT is a unit of its own that reads the lengths of pulses from a list. rmtWriteLooping hands the list over once; after that the RMT does the rest alone and never slips."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Biçim seç",
+    "en": "Choose a pattern"
+   },
+   "text": {
+    "tr": "Düğmeye bas: yavaş, çift çakan, hızlı, kapalı. Program bu arada yalnız düğmeye bakar.",
+    "en": "Press the button: slow, double flash, fast, off. Meanwhile the program only watches the button."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LAMP_PIN = 19;\nconst int BUTTON_PIN = 18;\nconst uint32_t STEPS = 312500;    // RMT saniyede bu kadar sayar, en yavaşı budur\nconst int TENTH = STEPS / 10;     // 0,1 saniye\n\nconst int COUNT = 4;\nconst char* NAMES[COUNT] = {\"yavaş\", \"çift çakan\", \"hızlı\", \"kapalı\"};\nconst char* PATTERNS[COUNT] = {\"1111100000\", \"1010000000\", \"10\", \"\"};\nint chosen = 0;\nrmt_data_t pulses[5];\n\nvoid flash(const char* pattern) {\n  int pairs = strlen(pattern) / 2;    // listenin her satırı iki süre tutar\n  for (int i = 0; i < pairs; i++) {\n    pulses[i].level0 = pattern[2 * i] == '1';\n    pulses[i].duration0 = TENTH;\n    pulses[i].level1 = pattern[2 * i + 1] == '1';\n    pulses[i].duration1 = TENTH;\n  }\n  rmtWriteLooping(LAMP_PIN, pulses, pairs);  // boş liste ışığı durdurur\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  rmtInit(LAMP_PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, STEPS);\n  flash(PATTERNS[chosen]);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % COUNT;\n    flash(PATTERNS[chosen]);\n    Serial.println(NAMES[chosen]);\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(30);\n  }\n  delay(5);\n}\n",
+  "en": "const int LAMP_PIN = 19;\nconst int BUTTON_PIN = 18;\nconst uint32_t STEPS = 312500;    // the RMT counts this many a second, its slowest\nconst int TENTH = STEPS / 10;     // 0.1 seconds\n\nconst int COUNT = 4;\nconst char* NAMES[COUNT] = {\"slow\", \"double flash\", \"fast\", \"off\"};\nconst char* PATTERNS[COUNT] = {\"1111100000\", \"1010000000\", \"10\", \"\"};\nint chosen = 0;\nrmt_data_t pulses[5];\n\nvoid flash(const char* pattern) {\n  int pairs = strlen(pattern) / 2;    // each entry of the list holds two times\n  for (int i = 0; i < pairs; i++) {\n    pulses[i].level0 = pattern[2 * i] == '1';\n    pulses[i].duration0 = TENTH;\n    pulses[i].level1 = pattern[2 * i + 1] == '1';\n    pulses[i].duration1 = TENTH;\n  }\n  rmtWriteLooping(LAMP_PIN, pulses, pairs);  // an empty list stops the light\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  rmtInit(LAMP_PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, STEPS);\n  flash(PATTERNS[chosen]);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % COUNT;\n    flash(PATTERNS[chosen]);\n    Serial.println(NAMES[chosen]);\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(30);\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç kez çakıp dinlenen bir biçim nasıl yazılır?",
+    "en": "How do you write a pattern that flashes three times and then rests?"
+   },
+   "answer": {
+    "tr": "\"1010100000\" yazarsın. Harf sayısı çift olmalı, çünkü listenin her satırı iki süre tutar.",
+    "en": "Write \"1010100000\". The number of letters has to be even, because each entry of the list holds two times."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp": true
+   },
+   "unsaid": "slow"
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "double flash",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "fast"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "hertz": {
+    "esp.GPIO19": [
+     4.98,
+     5.02
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "off",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.05,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

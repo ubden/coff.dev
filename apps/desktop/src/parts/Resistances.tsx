@@ -8,7 +8,7 @@ import { O } from '../texts-meter.ts';
 import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
 import { endName, type Channel } from './Meter.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 /** Less than this counts as a wire. Real meters beep there. */
 const JOINED = 30;

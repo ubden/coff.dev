@@ -80,7 +80,7 @@ function asked(count: Count, to: Links, lang: Lang): [question: string, answer: 
   return [
     [t('Evde Arduino’m yok, yine de kullanabilir miyim?', 'Can I use it without an Arduino at home?'), t(`Evet. Kart, parçalar ve ölçü aletleri programın içindedir. ${link('examples/', `${count.lessons} hazır örnekten`)} biriyle başla ya da boş masada kendi devreni kur.`, `Yes. The boards, the parts and the meters are in the program. Start with one of ${link('examples/', `${count.lessons} finished examples`)} or build your own circuit on an empty desk.`)],
     [t('Ücretli mi, hesap ister mi?', 'Does it cost anything, or need an account?'), t('Hayır. Program açık kaynaktır, hesap istemez ve kullanım verisi toplamaz. Tarayıcıda dener ya da bilgisayarına kurarsın; kurulan program internetsiz çalışır.', 'No. The program is open source, asks for no account and collects no usage data. Try it in the browser or install it; the installed program works without the internet.')],
-    [t('Hangi dille program yazılır?', 'Which languages can I program in?'), t('Arduino (C++) ve MicroPython. Program simülasyonda satır satır da izlenir, hatalar sade dille açıklanır.', 'Arduino (C++) and MicroPython. You can follow the program line by line in the simulation, and mistakes are explained in plain words.')],
+    [t('Hangi dille program yazılır?', 'Which languages can I program in?'), t("Arduino (C++) ve MicroPython, Raspberry Pi'de Python 3. Program simülasyonda satır satır da izlenir, hatalar sade dille açıklanır.", 'Arduino (C++) and MicroPython, and Python 3 on a Raspberry Pi. You can follow the program line by line in the simulation, and mistakes are explained in plain words.')],
     [t('Bir parçanın pinlerini ya da sınırını nasıl bulurum?', 'How do I find the pins or the limits of a part?'), t(`Adını ${link('parts/', 'parça kataloğunda')} ara. Sayfasında pin çizimi, bağlantısı ve değerleri durur; programı kurman gerekmez.`, `Look up its name in the ${link('parts/', 'parts library')}. The page has a drawing of the pins, the wiring and the values, and you do not have to install anything.`)],
     [t('Değerler nereden geliyor?', 'Where do the values come from?'), t('Üreticinin belgesinden; markasız modüllerde şemasından ya da ölçü alan bir rehberden. Belgenin adı, yeri ve okunduğu gün yanında yazar. Belgede bulamadığımız değeri yazmıyoruz.', 'From the documents of the maker, and for modules without a brand from their circuit plan or a guide that measured them. The name of the document, the place in it and the day we read it stand beside the value. If we could not find a value, we leave it out.')],
     [t('Bir hata mesajı aldım, ne yapmalıyım?', 'I got an error message. What now?'), t(`${link('faults/', 'Hata listesinde')} ${count.faults} mesaj var: yükleme, derleme ve çalışma hataları, her biri için ne yapacağın adım adım yazılı.`, `The ${link('faults/', 'list of errors')} has ${count.faults} of them, from uploading, building and running, each with the steps to fix it.`)],
@@ -174,7 +174,7 @@ ${searchField(lang, to, 'BME280, IRLZ44N, ESP32')}
 <h2>${t('Nerede kaldık', 'Where we are')}</h2>
 <div class="two">
 <div><h3>${t('Bugün çalışıyor', 'Works today')}</h3><ul>
-${line(t('Programın.', 'Your program.'), t('Arduino ve MicroPython, satır satır da izlenir. Hata metinleri sade dille.', 'Arduino and MicroPython, line by line if you like. Mistakes are explained in plain words.'))}
+${line(t('Programın.', 'Your program.'), t("Arduino, MicroPython ve Raspberry Pi'de Python 3, satır satır da izlenir. Hata metinleri sade dille.", 'Arduino, MicroPython and Python 3 on a Raspberry Pi, line by line if you like. Mistakes are explained in plain words.'))}
 ${line(t('Gerçek değerler.', 'Real numbers.'), t('Bütün devrenin gerilimi ve akımı hesaplanır; ölçü aleti, osiloskop, bin kat yavaşlayan zaman.', 'Voltage and current of the whole circuit, with a meter, an oscilloscope and time that slows down a thousand times.'))}
 ${line(t('Frekans ve gürültü.', 'Frequency and noise.'), t('Bir ucu girişe, bir ucu çıkışa tak: hangi frekansın ne kadarı geçiyor, en çok hangi parça hışırdıyor, çizgi olarak gör.', 'Put one lead on the input and one on the output: see how much of every frequency arrives and which part hisses the most.'))}
 ${line(t('Ekran, sensör, motor.', 'Displays, sensors, motors.'), t('Alışılmış kütüphanelerine karşılık verirler. Kartın web sayfasını ekrandaki telefonda aç.', 'They answer to their usual libraries. Open the page of your board on a phone on the screen.'))}
@@ -183,7 +183,7 @@ ${line(t('Arıza sözlüğü.', 'Fault dictionary.'), `${t('Gördüğün hata me
 </ul></div>
 <div><h3>${t('Henüz yok', 'Not yet')}</h3><ul>
 ${line(t('Gerçek kart.', 'Your real board.'), t('Pinlerini çizimde göstermek yazıldı ama masadaki bir kartla denenmedi. Karta program yükleme sırada.', 'Showing its pins in the drawing is written, but nobody has tried it with a board on a desk. Uploading a program comes next.'))}
-${line(t('Bluetooth ve kamera görüntüsü.', 'Bluetooth and camera pictures.'), t('Simülasyonda daha yok.', 'Not in the simulation so far.'))}
+${line(t('Kamera görüntüsü.', 'Camera pictures.'), t('Simülasyonda daha yok.', 'Not in the simulation so far.'))}
 ${line(t('Baskı devre çizimi.', 'Printed circuit boards.'), t('Bunun için başka bir program gerekir.', 'You need another program for these.'))}
 </ul></div>
 </div>
@@ -238,7 +238,7 @@ export function frontPages(lib: Library, files: Download[], version: string | un
           license: 'https://opensource.org/license/mit',
           inLanguage: ['tr', 'en'],
           image: to.full('images/share.jpg', 'en'),
-          featureList: t(`Devre simülasyonu, Arduino ve MicroPython, ${boards} kart, 3D görünüm, ölçü aleti ve osiloskop`, `Circuit simulation, Arduino and MicroPython, ${boards} boards, 3D view, meter and oscilloscope`),
+          featureList: t(`Devre simülasyonu, Arduino, MicroPython ve Python 3, ${boards} kart, 3D görünüm, ölçü aleti ve osiloskop`, `Circuit simulation, Arduino, MicroPython and Python 3, ${boards} boards, 3D view, meter and oscilloscope`),
           author: publisher,
         },
       ],

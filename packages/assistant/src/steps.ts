@@ -1,5 +1,5 @@
 import type { Lang } from '@coff/catalog';
-import type { Called, Check, Hands } from '@coff/project';
+import { isUuid, type Called, type Check, type Hands } from '@coff/project';
 import { handsOf } from './hands.ts';
 
 /** A step of a test: what hands do, how long it runs, and what can be seen then. */
@@ -16,6 +16,19 @@ const range = (v: unknown): boolean => Array.isArray(v) && v.length === 2 && v.e
 
 const VISIT = ['address', 'network', 'password', 'method', 'body'];
 const isVisit = (v: unknown): boolean => typeof v === 'object' && v !== null && Object.entries(v).every(([key, x]) => VISIT.includes(key) && typeof x === 'string') && /^https?:\/\/\S+$/.test((v as { address?: string }).address ?? '');
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+/** What the phone can do with a device that has Bluetooth LE. */
+const BLUETOOTH: Record<string, (v: unknown) => boolean> = {
+  away: (v) => number(v) && v > 0,
+  beacon: (v) => typeof v === 'boolean',
+  leave: (v) => typeof v === 'boolean',
+  connect: (v) => typeof v === 'string',
+  hear: (v) => texts(v) && [v].flat().every((x) => isUuid(x as string)),
+  write: (v) => isObject(v) && Object.entries(v).every(([uuid, x]) => isUuid(uuid) && (typeof x === 'string' || (number(x) && Number.isInteger(x)) || (Array.isArray(x) && x.every((b) => Number.isInteger(b) && b >= 0 && b < 256)))),
+};
+const isBluetooth = (v: unknown): boolean => isObject(v) && Object.entries(v).every(([key, x]) => Object.hasOwn(BLUETOOTH, key) && BLUETOOTH[key]!(x));
+const isValues = (v: unknown): boolean => isObject(v) && Object.entries(v).every(([uuid, x]) => isUuid(uuid) && (typeof x === 'string' || range(x)));
 
 type Names = 'none' | 'part' | 'pin' | 'light';
 /** What each word of a step may hold, and whether it names parts or pins. */
@@ -37,6 +50,8 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   noted: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   visit: { fits: isVisit, names: 'none', as: ['{"address": "http://192.168.1.100/"} gibi bir nesne. Kartın kendi ağı için "network" ve "password", form için "method" ve "body" eklenir', 'an object such as {"address": "http://192.168.1.100/"}. Add "network" and "password" for a network of the board, "method" and "body" for a form'] },
   page: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  bluetooth: { fits: isBluetooth, names: 'none', as: ['{"connect": "Lamba", "write": {"2a56": 1}} gibi bir nesne. "hear" değişiklikleri dinler, "leave" bağlantıyı keser, "away" telefonun kaç metre uzakta olduğunu söyler, "beacon" telefonu vericiye çevirir. Değerler UUID ile adlandırılır', 'an object such as {"connect": "Lamp", "write": {"2a56": 1}}. "hear" listens to changes, "leave" ends the connection, "away" says how many metres away the phone is, "beacon" lets the phone call out itself. Values go by their UUID'] },
+  values: { fits: isValues, names: 'none', as: ['{"2a19": [80, 90]} gibi bir nesne: bir değerin UUID\'si ve [en az, en çok] ya da bir yazı', 'an object such as {"2a19": [80, 90]}: the UUID of a value with [least, most] or a text'] },
   looks: { fits: (v) => typeof v === 'string' && /\.png$/i.test(v), names: 'part', as: ['bir PNG dosyasının adı', 'the name of a PNG file'] },
 };
 
@@ -59,7 +74,8 @@ export function readSteps(data: unknown, called: Called, lang: Lang): { steps: S
         bad(t(`"${word}" bilinmiyor. Bilinenler: hold, changed, ${Object.keys(WORDS).join(', ')}`, `"${word}" is not known. Known are: hold, changed, ${Object.keys(WORDS).join(', ')}`));
         continue;
       }
-      const cannot = (what: string) => bad(t(`"${what}" ${known.as[0]} olmalı`, `"${what}" has to be ${known.as[1]}`));
+      // What follows the first sentence explains it.
+      const cannot = (what: string) => bad(t(`"${what}" ${known.as[0].replace(/(?=\. )|$/, ' olmalı')}`, `"${what}" has to be ${known.as[1]}`));
       if (known.names === 'none') {
         if (!known.fits(value)) cannot(word);
       } else if (typeof value !== 'object' || value === null || Array.isArray(value)) bad(t(`"${word}" parça adlarıyla bir nesne olmalı`, `"${word}" has to be an object with the names of parts`));

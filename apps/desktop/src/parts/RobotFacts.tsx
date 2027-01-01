@@ -1,7 +1,7 @@
 import { Arm, Balancer, Belt, Biped, degrees, Drone, Hand, Plotter, Rover, Turret, Walker, type Robot, type Tally } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
-import { useNumber, usePercent } from './Pins.tsx';
+import { useNumber, usePercent } from './numbers.ts';
 
 /** What a running robot does right now, in the numbers that matter for its kind. */
 export function RobotFacts({ robot }: { robot: Robot }) {

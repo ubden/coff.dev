@@ -1,6 +1,7 @@
 import type { Text } from '@coff/catalog';
 import type { Spot } from '../problem.ts';
 import type { Code } from './code.ts';
+import type { Steps } from './later.ts';
 import type { Runner } from './runner.ts';
 
 /**
@@ -15,14 +16,49 @@ import type { Runner } from './runner.ts';
  */
 export type Value = unknown;
 
+/**
+ * Two kinds of Python run here: the MicroPython of the small boards, and the Python 3 of a Raspberry Pi. The second one keeps
+ * 64 bits of a number with a point, shows values in another way and has other words for mistakes. `three` is on while a program
+ * for a Raspberry Pi is read or runs. The functions come from linux/dialect.ts.
+ */
+export const era: {
+  three: boolean;
+  /** Gives an exception of the language the class and the words of Python 3. */
+  say: (exc: Exc) => Exc;
+  /** What `repr(v)` shows, where that is another text than in MicroPython. */
+  repr: (v: Value) => string | undefined;
+  /** What `str(e)` shows of an exception. */
+  words: (e: Exc) => string;
+  format: (v: Value, spec: string) => string;
+  /** `{0.name}` and `{0[2]}` in `str.format`. */
+  part: (v: Value, path: string) => Value;
+  /** Attributes that only Python 3 has: `f.__doc__`, `e.strerror`. */
+  look: (m: Runner, o: Value, name: string) => Value | undefined;
+  /** Finishes a class that has just been made. */
+  grow: (m: Runner, cls: Class, named: Named) => Value;
+  /** `int | None` between classes. */
+  either: (a: Value, b: Value) => Value | undefined;
+  /** The text for an exception that nobody caught. */
+  trace: (m: Runner, exc: Exc) => string;
+  /** What happens behind the last line of the program. `exc`: what ended it. */
+  end: (m: Runner, exc?: Exc) => Steps;
+  /** A call gave something that nobody took. */
+  lost: (m: Runner, v: Value) => void;
+} = {
+  three: false, say: (exc) => exc, repr: () => undefined, words: () => '', format: () => '', part: (v) => v, look: () => undefined, grow: (_, cls) => cls, either: () => undefined, trace: () => '', lost: () => {},
+  *end() {
+    return null;
+  },
+};
+
 /** Values given by name. */
 export type Named = Map<string, Value>;
 
-/** A number with a point. The boards keep 32 bits of it, about seven digits. */
+/** A number with a point. The small boards keep 32 bits of it, about seven digits. */
 export class Float {
   readonly v: number;
   constructor(v: number) {
-    this.v = Math.fround(v);
+    this.v = era.three ? v : Math.fround(v);
   }
 }
 
@@ -218,6 +254,11 @@ export class Cell {
 
 /** Names that every program knows. */
 export const BUILTINS = new Map<string, Value>();
+/** What Python 3 has besides, or in another way. `undefined`: it does not know this name. */
+export const BUILTINS_3 = new Map<string, Value | undefined>();
+export const builtin = (name: string): Value | undefined => (era.three && BUILTINS_3.has(name) ? BUILTINS_3.get(name) : BUILTINS.get(name));
+/** All of these names. */
+export const builtins = (): string[] => [...new Set([...BUILTINS.keys(), ...(era.three ? BUILTINS_3.keys() : [])])].filter((name) => builtin(name) !== undefined);
 
 export class Module {
   readonly name: string;
@@ -230,7 +271,7 @@ export class Module {
   }
   cell(name: string): Cell {
     let c = this.cells.get(name);
-    if (!c) this.cells.set(name, (c = new Cell(undefined, BUILTINS.get(name))));
+    if (!c) this.cells.set(name, (c = new Cell(undefined, builtin(name))));
     return c;
   }
   get(name: string): Value | undefined {
@@ -254,8 +295,14 @@ export class Class {
   readonly name: string;
   readonly bases: readonly Class[];
   readonly attrs: Map<string, Value>;
+  /** What the class has besides in Python 3, or in another way. */
+  more: Map<string, Value> | undefined;
   /** This class and those above it, in the order in which names are looked up: down one side first, as MicroPython does it. */
   readonly order: readonly Class[];
+  /** What the class itself can do, for example `for color in Color` with an Enum. */
+  meta: Class | undefined;
+  /** Methods marked with `abstractmethod` that nobody has written yet. */
+  abstract: readonly string[] | undefined;
   /** Only for classes written in TypeScript: makes an object, and what stands in the brackets for that. */
   make: Maker | undefined;
   way: Way | undefined;
@@ -266,11 +313,20 @@ export class Class {
     this.bases = bases;
     this.attrs = attrs;
     this.make = make;
-    this.order = [...new Set<Class>([this, ...bases.flatMap((b) => b.order)])];
+    this.order = (era.three && bases.length > 1 && merged([...bases.map((b) => b.order), bases], [this])) || [...new Set<Class>([this, ...bases.flatMap((b) => b.order)])];
+    this.meta = bases.find((b) => b.meta)?.meta;
   }
   find(name: string): Value | undefined {
     for (const c of this.order) {
-      const v = c.attrs.get(name);
+      const v = (era.three ? c.more?.get(name) : undefined) ?? c.attrs.get(name);
+      if (v !== undefined) return v;
+    }
+    return era.three && this === BOOL ? INT.find(name) : undefined;
+  }
+  /** What the classes behind `cls` have, which is what `super()` looks for in Python 3. */
+  after(cls: Class, name: string): Value | undefined {
+    for (const c of this.order.slice(this.order.indexOf(cls) + 1)) {
+      const v = c.more?.get(name) ?? c.attrs.get(name);
       if (v !== undefined) return v;
     }
     return undefined;
@@ -280,8 +336,17 @@ export class Class {
     return this.order.find((c) => c.make);
   }
   is(other: Class): boolean {
-    return this.order.includes(other);
+    // Only in Python 3 True is a number.
+    return this.order.includes(other) || (era.three && this === BOOL && other === INT);
   }
+}
+
+/** The order of Python 3: a class comes before those it is made from, and these stay in the order in which they were written. Undefined: that is not possible. */
+function merged(lists: (readonly Class[])[], out: Class[]): Class[] | undefined {
+  lists = lists.filter((l) => l.length);
+  if (!lists.length) return out;
+  const next = lists.find(([first]) => lists.every((l) => !l.includes(first!, 1)))?.[0];
+  return next && merged(lists.map((l) => (l[0] === next ? l.slice(1) : l)), [...out, next]);
 }
 
 /** An object of a class. Classes written in TypeScript may use their own class that extends this one. */
@@ -313,6 +378,11 @@ export class Exc extends Instance {
   about: string | undefined;
   /** What has no such attribute. */
   of: Value;
+  /** The words of MicroPython for the same mistake: `explain` goes by them. */
+  words: string | undefined;
+  /** What was going on when it came: another exception, and whether it was named with `from`. */
+  cause: Exc | null | undefined;
+  context: Exc | undefined;
   constructor(cls: Class, args: Value[] = []) {
     super(cls);
     this.args = args;
@@ -327,9 +397,20 @@ export class Raised {
   }
 }
 
+/** An exception that comes from the language and not from the program. It may still get `about`, `of` or a hint. */
+export function made(cls: Class, args: Value[], more: Partial<Pick<Exc, 'about' | 'of' | 'hint'>> = {}): Exc {
+  const exc = Object.assign(new Exc(cls, args), more);
+  return era.three ? era.say(exc) : exc;
+}
+
 /** Raises an exception of the program: `raise(VALUE_ERROR, 'out of range')`. */
 export function raise(cls: Class, ...args: Value[]): never {
-  throw new Raised(new Exc(cls, args));
+  throw new Raised(made(cls, args));
+}
+
+/** The same with a word that the message of Python 3 has in it, such as the name of the function. */
+export function told(cls: Class, words: string, about: string): never {
+  throw new Raised(made(cls, [words], { about }));
 }
 
 /** Pieces of 16 bits that a number takes. The time of a calculation depends on them. */
@@ -340,9 +421,7 @@ export function digits(x: bigint): number {
 
 /** The same with a sentence for the person: `hinted(OS_ERROR, tr, en, 19)`. */
 export function hinted(cls: Class, tr: string, en: string, ...args: Value[]): never {
-  const exc = new Exc(cls, args);
-  exc.hint = { tr, en };
-  throw new Raised(exc);
+  throw new Raised(made(cls, args, { hint: { tr, en } }));
 }
 
 /** A function of the program. */
@@ -356,6 +435,8 @@ export class Fn {
   readonly closure: readonly Cell[];
   /** The class in whose body it was written, as soon as that is made. `super()` needs it. */
   home: { cls?: Class } | undefined;
+  /** What the program has written onto the function: `f.count = 0`. Only in Python 3. */
+  attrs: Map<string, Value> | undefined;
   constructor(code: Code, module: Module, defaults: readonly Value[] = [], named?: Named, closure: readonly Cell[] = []) {
     this.code = code;
     this.module = module;
@@ -471,7 +552,7 @@ export abstract class Iter {
 }
 
 export class ListIter extends Iter {
-  private readonly list: readonly Value[];
+  readonly list: readonly Value[];
   private i = 0;
   constructor(list: readonly Value[]) {
     super();
@@ -518,9 +599,12 @@ export class AnyIter extends Iter {
 /** One that works its values out with a function. */
 export class MadeIter extends Iter {
   private readonly made: (m: Runner) => Value;
-  constructor(made: (m: Runner) => Value) {
+  /** What it goes through. */
+  readonly of: readonly Value[];
+  constructor(made: (m: Runner) => Value, of: readonly Value[]) {
     super();
     this.made = made;
+    this.of = of;
   }
   next(m: Runner): Value {
     return this.made(m);
@@ -613,7 +697,7 @@ export function typeOf(v: Value): Class {
   if (v instanceof Tuple) return v.cls ?? TUPLE;
   if (v instanceof Dict) return v.ordered ? ORDERED_DICT : DICT;
   if (v instanceof Bytes) return v.fixed ? BYTES : BYTEARRAY;
-  if (v instanceof Class) return TYPE;
+  if (v instanceof Class) return v.meta ?? TYPE;
   if (v instanceof Fn || v instanceof Native) return FUNCTION;
   if (v instanceof Bound) return METHOD;
   if (v instanceof Module) return MODULE;

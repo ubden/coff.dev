@@ -1,4 +1,4 @@
-import type { Message } from '@coff/sketch';
+import { Format, type Message } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { signalOf, wordsOf, type Signal } from '../src/signal.ts';
 
@@ -40,6 +40,12 @@ describe('messages as they look on the wires', () => {
   it('serial: a start bit, the smallest bit first, a stop bit', () => {
     const s = signalOf(message({ bus: 'uart', sent: [0x41] }));
     expect(Array.from({ length: 10 }, (_, i) => at(s, 'TX', 1.5 + i)).join('')).toBe('0' + '10000010' + '1');
+  });
+
+  it('serial: a check bit and two stop bits where the program asks for them', () => {
+    const s = signalOf(message({ bus: 'uart', sent: [0x43], format: new Format(8, 'E', 2) }));
+    expect(Array.from({ length: 12 }, (_, i) => at(s, 'TX', 1.5 + i)).join('')).toBe('0' + '11000010' + '1' + '11');
+    expect(s.marks.map((m) => m.label)).toEqual(['0', "'C'", 'P', '1']);
   });
 
   it('finds words in the bytes', () => {

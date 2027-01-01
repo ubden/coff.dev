@@ -2,9 +2,9 @@ import type { Problem, Spot } from '../problem.ts';
 import { Op, type Code } from './code.ts';
 import { meant, unknown } from './explain.ts';
 import { missing } from './known.ts';
-import { LIBRARY } from './native.ts';
+import { libraries } from './native.ts';
 import type { Expr, Stat } from './tree.ts';
-import { BUILTINS } from './value.ts';
+import { builtins } from './value.ts';
 
 /**
  * Looks for things that are surely wrong but that Python only notices when it gets there, perhaps after an hour.
@@ -48,8 +48,8 @@ export function check(body: readonly Stat[], code: Code, family: string): Proble
       const [name] = path.split('.') as [string];
       const why = missing(name, family);
       if (why) warn(at, why.tr, why.en);
-      else if (!LIBRARY.has(name)) {
-        const near = meant(name, LIBRARY.keys());
+      else if (!libraries(family).has(name)) {
+        const near = meant(name, libraries(family).keys());
         warn(at, `${name} adında bir modül bilinmiyor.${near.tr} Kartta ${name}.py adında bir dosya varsa sorun yok.`, `No module called ${name} is known.${near.en} That is fine if there is a file ${name}.py on the board.`);
       }
     }
@@ -57,7 +57,7 @@ export function check(body: readonly Stat[], code: Code, family: string): Proble
 
   if (!hidden) {
     const all = [...codes(code)];
-    const known = new Set([...BUILTINS.keys(), '__name__', '__file__']);
+    const known = new Set([...builtins(), '__name__', '__file__', '__doc__', '__annotations__']);
     for (const c of all) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
     const told = new Set<string>();
     for (const c of all) {

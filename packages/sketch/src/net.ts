@@ -1,3 +1,4 @@
+import { Air } from './ble.ts';
 import type { World } from './machine.ts';
 import { Exchange, type Question } from './net-ask.ts';
 import { readAddress } from './net-http.ts';
@@ -83,6 +84,8 @@ export class Net {
   readonly home = new AccessPoint(HOME_NAME, HOME_PASSWORD, { channel: 6, gateway: '192.168.1.1', most: 32, first: 100 });
   readonly phone = new Host('', '5A:1C:0F:00:00:01', 'telefon');
   readonly broker = new Broker();
+  /** Bluetooth LE of the same boards and the same phone. */
+  readonly air = new Air();
   /** Seconds since 1970, as the clock of the computer has it. */
   clock: () => number = () => Date.now() / 1000;
   /** Whether another board on the desk is about to open a network with this name. */
@@ -363,9 +366,10 @@ export class Net {
 
   /** The program of a board starts again or is gone: nothing of what it opened is there any more. */
   forget(world: World): void {
+    const now = clockOf(world);
+    this.air.forget(world, now);
     const host = this.hosts.get(world);
     if (!host) return;
-    const now = clockOf(world);
     for (const s of host.sockets) s.close(now);
     for (const line of this.lines.get(host) ?? []) line.end(now);
     for (const m of this.broker.members) if (m.uid === host.uid) this.broker.lose(m, now);

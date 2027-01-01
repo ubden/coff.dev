@@ -8,6 +8,10 @@ export const LINK = {
   leave: t('Bağlantıyı kes', 'Disconnect'),
   intro: t('Kartını USB ile bilgisayara tak. Yazdıklarını terminalde oku; ışıklarını, düğmelerini ve gerilimlerini bu çizimde canlı gör.', 'Plug your board into the computer with USB. Read what it writes in the terminal, and see its lights, buttons and voltages live in this drawing.'),
   onlyWords: t('Yalnız yazdıklarını okumak için ilk iki adımı atla: 3. adımda Bağlan’a bas.', 'To read only what it writes, skip the first two steps and press Connect in step 3.'),
+  notPi: t(
+    'Masandaki Raspberry Pi böyle bağlanmaz, çünkü o kendi başına bir bilgisayardır. Programını kopyala ve Pi’nin kendisinde Thonny ile çalıştır.',
+    'The Raspberry Pi on your desk does not connect like this, because it is a computer of its own. Copy its program and run it with Thonny on the Pi itself.',
+  ),
   untried: t('Burası yeni: henüz gerçek kartta denenmedi. İlk deneyenlerden biri sensin!', 'This is new: it has not been tried with a real board yet. You are one of the first!'),
 
   fileTitle: t('Kütüphaneyi ekle', 'Add the library'),

@@ -158,16 +158,20 @@ function isStatement(word: Word, source: string, from: number, to: number, pytho
 /** Headers that somebody would write into a program. The others only come along with them. */
 const HEADERS = Object.keys(LIBRARIES).filter((n) => /^[\w.]+\.h$/.test(n) && !/^(?:Arduino|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype)\.h$/.test(n) && Object.keys(LIBRARIES[n]!).length > 0);
 
+/** What most programs begin with stands in front of its neighbours in the alphabet. */
+const EVERYDAY = new Set('Servo Wire SPI SoftwareSerial LiquidCrystal LiquidCrystal_I2C Adafruit_SSD1306 Adafruit_NeoPixel DHT SD Stepper WiFi EEPROM'.split(' ').map((n) => `${n}.h`));
+const byUse = (a: string, b: string): number => Number(EVERYDAY.has(b)) - Number(EVERYDAY.has(a)) || a.localeCompare(b);
+
 /** Names of libraries behind `#include`, and where they go. Behind a `#` alone each brings its `lead` along. */
 export function headersAt(source: string, at: number): { from: number; to: number; names: string[]; lead: string } | undefined {
   const line = source.slice(startOfLine(source, at), at);
   const m = /^\s*#\s*include\s*([<"]?)([\w./]*)$/.exec(line);
   if (!m) {
     const sign = /^\s*(#(\w*))$/.exec(line);
-    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: HEADERS.toSorted((a, b) => a.localeCompare(b)), lead: '#include ' } : undefined;
+    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: HEADERS.toSorted(byUse), lead: '#include ' } : undefined;
   }
   const typed = m[2]!.toLowerCase();
   const rest = /^[\w./]*[>"]?/.exec(source.slice(at))![0];
-  const names = HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || a.localeCompare(b));
+  const names = HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || byUse(a, b));
   return { from: at - m[2]!.length - m[1]!.length, to: at + rest.length, names, lead: '' };
 }

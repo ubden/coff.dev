@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { Bench, type Lesson, type Project } from '@coff/project';
-import { build, Rig } from '@coff/sketch';
+import { build, Rig, runsLinux } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { planSwap } from '../src/swap.ts';
 
@@ -23,8 +23,8 @@ const lessons = readdirSync(resolve(root, 'content/lessons')).flatMap((file) => 
   return [{ id: lesson.id, uid: board.uid, project, board: board.item }];
 });
 
-/** What a person is told for these lessons, and rightly so: pins that are worked out from other numbers or stand in a list, a blue LED at 3.3 V, a display that pulls a line up to 5 V, a joystick that gives 5 V. */
-const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
+/** What a person is told for these lessons, and rightly so: pins that are worked out from other numbers or stand in a list, a blue LED at 3.3 V, a display that pulls a line up to 5 V, a joystick that gives 5 V, a second board that talks with 5 V, registers of another chip. */
+const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string }> = {
   'binary-counter': { left: [5, 11], fresh: ['led-dim'] },
   'breathing-light': { fresh: ['led-dim'] },
   'lcd-uptime': { fresh: ['bus-volts'] },
@@ -51,13 +51,22 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
   'little-runner': { fresh: ['too-many-volts', 'too-many-volts', 'too-many-volts', 'too-many-volts'] },
   'score-board': { fresh: ['too-many-volts'] },
   'simon-says': { fresh: ['led-dim'] },
+  'find-the-speed': { fresh: ['too-many-volts'] },
+  // This ESP32 has no light that takes any colour.
+  'bluetooth-terminal': { problem: 'RGB_BUILTIN' },
+  'inside-the-wire-library': { problem: 'TWCR', left: [1, 36] },
+  'one-uno-asks-another': { fresh: ['bus-volts'] },
+  // The PIO is a part of the chip of the Pico.
+  'pico-guitar-tuner': { problem: 'hardware/clocks.h', left: [1, 2] },
+  'swap-a-byte': { fresh: ['too-many-volts', 'too-many-volts', 'too-many-volts', 'too-many-volts'] },
+  'three-boards-one-line': { fresh: ['bus-volts'] },
 };
 
 describe('the lessons on an ESP32', () => {
-  for (const { id, uid, project } of lessons.filter((l) => l.board !== ESP32.id))
+  for (const { id, uid, project } of lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board))))
     it(`${id} keeps its circuit and its program`, () => {
       const plan = planSwap(project, items, uid, ESP32, 'en', RESISTOR);
-      expect([plan.problem, plan.silent, plan.left.map((l) => l.line)]).toEqual([undefined, undefined, TOLD[id]?.left ?? []]);
+      expect([plan.problem?.text.en.split('"')[1], plan.silent, plan.left.map((l) => l.line)]).toEqual([TOLD[id]?.problem, undefined, TOLD[id]?.left ?? []]);
       // Only the batteries that feed the board do not suit this one: 9 V of the robots and the lithium cell of the drones.
       expect(plan.lost.filter((l) => l.volts !== 9 && l.volts !== 3.7)).toEqual([]);
       expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule)).toEqual(TOLD[id]?.fresh ?? []);
@@ -81,11 +90,20 @@ describe('the lessons on an ESP32', () => {
 
 describe('the plan', () => {
   it('says when a board cannot run the program at all', () => {
-    const python = lessons.find((l) => l.project.items.some((i) => i.language === 'python'))!;
+    const python = lessons.find((l) => l.project.items.some((i) => i.language === 'python') && !runsLinux(load(l.board)))!;
     expect(planSwap(python.project, items, python.uid, load('arduino/uno-r3'), 'en', RESISTOR).silent).toBe('python');
     const sketch = lessons.find((l) => l.id === 'first-light')!;
     const plan = planSwap(sketch.project, items, sketch.uid, load('raspberry-pi/5'), 'en', RESISTOR);
-    expect([plan.silent, plan.project.items.find((i) => i.uid === sketch.uid)!.code]).toEqual(['sketch', sketch.project.items.find((i) => i.uid === sketch.uid)!.code]);
+    // It cannot run there, and the undo button brings it back.
+    expect([plan.silent, plan.project.items.find((i) => i.uid === sketch.uid)!.code]).toEqual(['linux', undefined]);
+  });
+  it('keeps the program from one Raspberry Pi to another', () => {
+    const code = 'from gpiozero import LED\nLED(17).on()';
+    const project: Project = { format: 1, name: '', items: [{ uid: 'u', item: 'raspberry-pi/4-model-b', at: [0, 0], rot: 0, code, language: 'python' }], wires: [] };
+    load('raspberry-pi/4-model-b');
+    const plan = planSwap(project, items, 'u', load('raspberry-pi/zero-2-w'), 'en', RESISTOR);
+    expect([plan.silent, plan.problem, plan.project.items[0]!.code]).toEqual([undefined, undefined, code]);
+    expect(planSwap(project, items, 'u', load('raspberry-pi/pico'), 'en', RESISTOR)).toMatchObject({ silent: 'linux', project: { items: [{ item: 'raspberry-pi/pico' }] } });
   });
   it('names the part at the other end of a wire', () => {
     const { uid, project } = lessons.find((l) => l.id === 'servo')!;

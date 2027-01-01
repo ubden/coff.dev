@@ -1,65 +1,11 @@
-import { analogRead, colorWrite, format, memory, pulse, radioHas, takes } from './core.ts';
+import { analogRead, byName, colorWrite, format, memory, radioHas, SerialLine, takes, waves } from './core.ts';
+import { LEDC, LEDC_NAMES } from './esp-ledc.ts';
+import { RMT } from './esp-rmt.ts';
 import { chars } from './libraries/net-base.ts';
 import type { Functions, Library } from './library.ts';
-import { FnRef, type Machine } from './machine.ts';
+import type { Machine } from './machine.ts';
 import { wake, wokenBy } from './sleep.ts';
 import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
-
-/** Channels of the old way to make PWM, and the pins of the new one. */
-interface Ledc {
-  pins: Map<number, { hertz: number; bits: number; channel: number; duty: number }>;
-  channels: Map<number, { hertz: number; bits: number }>;
-  /** Pins on their way to another brightness, which the chip does alone. */
-  fades: Map<number, { from: number; to: number; start: number; end: number; done?: FnRef }>;
-}
-/** Microseconds between two steps of a fade. */
-const FADE_STEP = 2000;
-const ledcs = new WeakMap<Machine, Ledc>();
-const ledc = (m: Machine): Ledc => {
-  let k = ledcs.get(m);
-  if (!k) ledcs.set(m, (k = { pins: new Map(), channels: new Map(), fades: new Map() }));
-  return k;
-};
-const show = (m: Machine, pin: number): void => {
-  const p = ledc(m).pins.get(pin)!;
-  pulse(m, pin, p.duty / 2 ** p.bits, p.hertz);
-};
-const write = (m: Machine, pin: number, duty: number): number => {
-  m.time += 1;
-  const p = ledc(m).pins.get(pin);
-  if (!p) {
-    m.world.note(`ledc ${pin}`, `ledcAttach(${pin}, …) yazılmadığı için ${pin} numaralı pinde PWM çalışmıyor.`, `There is no PWM on pin ${pin} because ledcAttach(${pin}, …) is missing.`);
-    return 0;
-  }
-  ledc(m).fades.delete(pin);
-  p.duty = Math.min(duty, 2 ** p.bits);
-  show(m, pin);
-  return 1;
-};
-/** The brightness goes from one value to another while the program does something else. */
-const fade = (m: Machine, pin: number, from: number, to: number, ms: number, done?: FnRef): number => {
-  if (!write(m, pin, from)) return 0;
-  const { fades, pins } = ledc(m);
-  fades.set(pin, { from, to, start: m.time, end: m.time + ms * 1000, ...(done && { done }) });
-  m.alarm = Math.min(m.alarm, m.time + FADE_STEP);
-  m.bell = () => {
-    for (const [n, f] of fades) {
-      const p = pins.get(n);
-      if (!p) {
-        fades.delete(n);
-        continue;
-      }
-      const share = Math.min(1, (m.time - f.start) / Math.max(1, f.end - f.start));
-      p.duty = Math.min(Math.round(f.from + (f.to - f.from) * share), 2 ** p.bits);
-      show(m, n);
-      if (share < 1) continue;
-      fades.delete(n);
-      if (f.done) m.call(f.done);
-    }
-    if (fades.size) m.alarm = m.time + FADE_STEP;
-  };
-  return 1;
-};
 
 /** What may wake a chip that sleeps. */
 interface Alarm {
@@ -183,44 +129,19 @@ export const ESP32: Library = {
       m.time += 40;
       return Math.round(Math.max(0, Math.min(chip.adcVolts, m.world.volts(pin) ?? 0.14)) * 1000);
     },
+    // It goes to the first serial line, which the chip itself has opened with 115200 at the start.
+    'int printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => {
+      const text = format(m, pattern, values);
+      const line = byName(m, SerialLine, (one) => one.baud > 0);
+      if (line) return line.write(m, text);
+      takes(m, 2 + text.length * 1.5);
+      m.world.print(text, 115_200);
+      return text.length;
+    },
     'void analogSetAttenuation(int range)': () => 0,
     'void analogSetPinAttenuation(uint8_t pin, int range)': () => 0,
-    'bool ledcAttach(uint8_t pin, uint32_t hertz, uint8_t bits)': (m: Machine, pin: number, hertz: number, bits: number) => {
-      ledc(m).pins.set(pin, { hertz, bits, channel: -1, duty: 0 });
-      show(m, pin);
-      return 1;
-    },
-    'bool ledcWrite(uint8_t pin, uint32_t duty)': (m: Machine, pin: number, duty: number) => {
-      // Up to version 2 of the core the first value was a channel.
-      const old = [...ledc(m).pins].filter(([, p]) => p.channel === pin);
-      if (old.length) {
-        for (const [n] of old) write(m, n, duty);
-        return 1;
-      }
-      return write(m, pin, duty);
-    },
-    'bool ledcFade(uint8_t pin, uint32_t from, uint32_t to, int ms)': (m: Machine, pin: number, from: number, to: number, ms: number) => fade(m, pin, from, to, ms),
-    'bool ledcFadeWithInterrupt(uint8_t pin, uint32_t from, uint32_t to, int ms, function done)': (m: Machine, pin: number, from: number, to: number, ms: number, done: unknown) => fade(m, pin, from, to, ms, done instanceof FnRef ? done : undefined),
-    'uint32_t ledcSetup(uint8_t channel, uint32_t hertz, uint8_t bits)': (m: Machine, channel: number, hertz: number, bits: number) => {
-      ledc(m).channels.set(channel, { hertz, bits });
-      for (const p of ledc(m).pins.values()) if (p.channel === channel) Object.assign(p, { hertz, bits });
-      return hertz;
-    },
-    'void ledcAttachPin(uint8_t pin, uint8_t channel)': (m: Machine, pin: number, channel: number) => {
-      ledc(m).pins.set(pin, { hertz: 5000, bits: 8, ...ledc(m).channels.get(channel), channel, duty: 0 });
-      show(m, pin);
-    },
-    'void ledcDetach(uint8_t pin)': (m: Machine, pin: number) => {
-      ledc(m).pins.delete(pin);
-      m.world.drive(pin, undefined);
-    },
-    'uint32_t ledcWriteTone(uint8_t pin, uint32_t hertz)': (m: Machine, pin: number, hertz: number) => {
-      const p = ledc(m).pins.get(pin);
-      if (!p) return write(m, pin, 0);
-      Object.assign(p, { hertz: hertz || p.hertz, duty: hertz ? 2 ** p.bits / 2 : 0 });
-      show(m, pin);
-      return hertz;
-    },
+    ...LEDC,
+    ...RMT.functions,
     'void dacWrite(uint8_t pin, uint8_t value)': (m: Machine, pin: number, value: number) => {
       memory(m).mode.set(pin, 'out');
       m.world.drive(pin, { volts: (value / 255) * m.world.chip.volts });
@@ -285,8 +206,10 @@ export const ESP32: Library = {
     ESP_EXT1_WAKEUP_ANY_LOW: 0,
     ESP_EXT1_WAKEUP_ANY_HIGH: 1,
     portMUX_INITIALIZER_UNLOCKED: 0,
+    ...LEDC_NAMES,
+    ...RMT.constants,
   },
-  code: 'typedef int esp_sleep_wakeup_cause_t; typedef int esp_sleep_source_t; typedef int gpio_num_t; typedef unsigned long TickType_t; typedef int portMUX_TYPE;',
+  code: RMT.code + 'typedef int esp_sleep_wakeup_cause_t; typedef int esp_sleep_source_t; typedef int gpio_num_t; typedef unsigned long TickType_t; typedef int portMUX_TYPE;',
 };
 
 /** Seconds of sleep on the ESP8266. Its timer wakes it over a wire from D0 to RST. */
@@ -299,7 +222,8 @@ function nap(m: Machine, us: number): void {
 }
 /** The ESP8266 has fewer of them. */
 export const ESP8266: Library = {
-  functions: { 'void optimistic_yield(uint32_t microseconds)': (m: Machine) => takes(m, 1, 1), 'uint32_t os_random()': (m: Machine) => Math.floor(m.world.chance() * 4294967296) },
+  // 100 to 40000 waves in a second and 15 to 65535: what its documentation says.
+  functions: { ...waves(40_000, 15), 'void optimistic_yield(uint32_t microseconds)': (m: Machine) => takes(m, 1, 1), 'uint32_t os_random()': (m: Machine) => Math.floor(m.world.chance() * 4294967296) },
   classes: {
     EspClass: {
       make: { '()': () => ({}) },

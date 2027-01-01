@@ -1,0 +1,349 @@
+{
+ "id": "pi-robot-rounds",
+ "order": 687,
+ "minutes": 60,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Raspberry Pi robotu",
+  "en": "A Raspberry Pi robot"
+ },
+ "summary": {
+  "tr": "İki tekerlekli robot ileri gider, döner ve durur. Robot() iki motoru tek komutla sürer.",
+  "en": "A robot with two wheels goes ahead, turns and stops. Robot() drives both motors with one command."
+ },
+ "project": {
+  "format": 1,
+  "name": "A Raspberry Pi robot",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-a-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "driver",
+    "item": "generic/l298n-module",
+    "at": [
+     8,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "dfrobot/fit0016-gearmotor",
+    "at": [
+     -70.3,
+     -113.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "dfrobot/fit0016-gearmotor",
+    "at": [
+     81,
+     -113.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "aa",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -112.5,
+     -6.61
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "left",
+     "M1"
+    ],
+    "to": [
+     "driver",
+     "OUT1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "left",
+     "M2"
+    ],
+    "to": [
+     "driver",
+     "OUT2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "right",
+     "M1"
+    ],
+    "to": [
+     "driver",
+     "OUT3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "right",
+     "M2"
+    ],
+    "to": [
+     "driver",
+     "OUT4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "aa",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "12V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "aa",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "driver",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "driver",
+     "IN1"
+    ],
+    "to": [
+     "pi",
+     "GPIO17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "driver",
+     "IN2"
+    ],
+    "to": [
+     "pi",
+     "GPIO27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "driver",
+     "IN3"
+    ],
+    "to": [
+     "pi",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "driver",
+     "IN4"
+    ],
+    "to": [
+     "pi",
+     "GPIO24"
+    ],
+    "color": "green"
+   }
+  ],
+  "drive": {
+   "place": "room"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motorlar sürücüye",
+    "en": "Motors to the driver"
+   },
+   "text": {
+    "tr": "Bir motor yüzlerce mA ister, Pi'nin pini ise birkaç mA verir. L298N akımı pillerden alıp motorlara iletir; Pi yalnız emir verir.",
+    "en": "A motor wants hundreds of mA, but a pin of the Pi gives only a few. The L298N takes the current from the batteries and hands it to the motors; the Pi only gives orders."
+   },
+   "pins": [
+    [
+     "driver",
+     "OUT1"
+    ],
+    [
+     "driver",
+     "OUT2"
+    ],
+    [
+     "driver",
+     "OUT3"
+    ],
+    [
+     "driver",
+     "OUT4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört emir kablosu",
+    "en": "Four wires for the orders"
+   },
+   "text": {
+    "tr": "IN1 ve IN2 sol motorun, IN3 ve IN4 sağ motorun yönünü seçer. ENA ve ENB'nin üstündeki kısa devre parçaları takılı kalsın.",
+    "en": "IN1 and IN2 choose the direction of the left motor, IN3 and IN4 that of the right one. Leave the jumpers on ENA and ENB where they are."
+   },
+   "pins": [
+    [
+     "driver",
+     "IN1"
+    ],
+    [
+     "driver",
+     "IN2"
+    ],
+    [
+     "driver",
+     "IN3"
+    ],
+    [
+     "driver",
+     "IN4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortak GND",
+    "en": "One common GND"
+   },
+   "text": {
+    "tr": "Pillerin eksisi, sürücünün GND'si ve Pi'nin GND'si birleşir. Pi'yi ayrı bir powerbank besler; motor pillerini Pi'nin 5 V pinine bağlama.",
+    "en": "The minus of the batteries, GND of the driver and GND of the Pi are joined. A power bank feeds the Pi; do not connect the motor batteries to its 5 V pin."
+   },
+   "pins": [
+    [
+     "aa",
+     "-"
+    ],
+    [
+     "driver",
+     "GND"
+    ],
+    [
+     "pi",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sür",
+    "en": "Drive"
+   },
+   "text": {
+    "tr": "forward(0.8) iki motoru da sürenin yüzde 80'inde çalıştırır. right() bir motoru ileri, öbürünü geri döndürür; robot olduğu yerde döner.",
+    "en": "forward(0.8) runs both motors for 80 percent of the time. right() turns one motor ahead and the other one back, so the robot turns on the spot."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GPIO23"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import Robot\n\nrobot = Robot(left=(17, 27), right=(23, 24))\n\nwhile True:\n    robot.forward(0.8)\n    sleep(1.5)\n    robot.right(0.8)  # olduğu yerde döner\n    sleep(0.5)\n    robot.stop()\n    sleep(0.3)\n",
+  "en": "from time import sleep\nfrom gpiozero import Robot\n\nrobot = Robot(left=(17, 27), right=(23, 24))\n\nwhile True:\n    robot.forward(0.8)\n    sleep(1.5)\n    robot.right(0.8)  # turns on the spot\n    sleep(0.5)\n    robot.stop()\n    sleep(0.3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Robot ileri yerine geri giderse ne yaparsın?",
+    "en": "What do you do when the robot goes back instead of ahead?"
+   },
+   "answer": {
+    "tr": "O motorun iki kablosunu değiştir ya da programda iki pinin yerini değiştir: left=(27, 17).",
+    "en": "Swap the two wires of that motor, or its two pins in the program: left=(27, 17)."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.3,
+   "rpm": {
+    "left": [
+     60,
+     260
+    ],
+    "right": [
+     60,
+     260
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "rpm": {
+    "left": [
+     30,
+     260
+    ],
+    "right": [
+     -260,
+     -30
+    ]
+   }
+  }
+ ]
+}

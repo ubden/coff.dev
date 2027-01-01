@@ -12,8 +12,9 @@ export type Feed = (typeof FEEDS)[number];
 /** Milliamperes that the other end of the cable gives. A USB 2.0 port of a computer has to give 500, chargers and power banks for 5 V and 2 A are common. */
 export const FEED_MOST = { computer: 500, charger: 2000, bank: 2000 } as const;
 
-/** A computer on a board of its own needs more than another computer gives. */
+/** A board that takes this much, and a computer on a board of its own, needs more than another computer gives: Raspberry Pi asks for a supply of 1.2 A for a Zero and 2.5 A for a Pi 3. */
 const HUNGRY = 500;
+const isHungry = (item: Item): boolean => /^(?:BCM|RP3A0)/.test(item.chip ?? '') || (limitOf(item, 'supplyMilliamps')?.value ?? 0) >= HUNGRY;
 
 export const hasSocket = (item: Item): boolean => item.drawing.some((s) => s.use === 'usb');
 
@@ -64,9 +65,8 @@ export function feedOf(project: Project, items: Items, placed: Placed): Feed {
   if (placed.feed) return placed.feed;
   const item = items.get(placed.item);
   if (!item || feedersOf(project, items, placed.uid).length) return 'none';
-  if ((limitOf(item, 'supplyMilliamps')?.value ?? 0) >= HUNGRY) return 'charger';
-  // What drives around cannot hang on a computer.
-  return project.drive ? 'bank' : 'computer';
+  // What drives around cannot hang on a wall or on a computer.
+  return project.drive ? 'bank' : isHungry(item) ? 'charger' : 'computer';
 }
 
 /** Is there anything on the desk that power comes from? */

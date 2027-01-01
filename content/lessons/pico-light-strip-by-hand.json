@@ -1,0 +1,370 @@
+{
+ "id": "pico-light-strip-by-hand",
+ "order": 497,
+ "minutes": 35,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Renkli çubuğun dili",
+  "en": "The language of a light stick"
+ },
+ "summary": {
+  "tr": "Renkli ışıkların anladığı hızlı darbeleri kendi PIO programın üretir; düğmeyi çevirdikçe daha çok ışık yanar.",
+  "en": "A PIO program of your own makes the quick pulses that colour lights understand. The further you turn the knob, the more of them light up."
+ },
+ "project": {
+  "format": 1,
+  "name": "The language of a light stick",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4007",
+    "at": [
+     64.17,
+     16.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     87.03,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     127.65,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "stick",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     87.95,
+     -32.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "stick",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "stick",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j51"
+    ],
+    "to": [
+     "bb",
+     "R+41"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j53"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkların gücü",
+    "en": "Power for the lights"
+   },
+   "text": {
+    "tr": "Işıklar VBUS'tan, yani USB'nin 5 voltundan beslenir. Aradaki diyot gerilimi 4,2 volta indirir; yoksa Pico'nun 3,3 voltluk işareti onlara az gelir.",
+    "en": "The lights take their power from VBUS, the 5 volts of USB. The diode on the way brings it down to 4.2 volts; without it the 3.3-volt signal of the Pico would be too low for them."
+   },
+   "pins": [
+    [
+     "pico",
+     "VBUS"
+    ],
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri kablosu ve düğme",
+    "en": "The data wire and the knob"
+   },
+   "text": {
+    "tr": "GP16, 330 Ω dirençten geçip DIN'e gider. Potansiyometrenin kenarları 3,3V ile GND'ye, ortası GP26'ya bağlanır.",
+    "en": "GP16 goes to DIN through 330 Ω. The outer legs of the potentiometer go to 3.3V and GND, the middle one to GP26."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "stick",
+     "DIN"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir ile sıfırı süre ayırır",
+    "en": "Time tells a one from a zero"
+   },
+   "text": {
+    "tr": "Hat her bit için bir kez açılır. 0,3 mikrosaniye açık kalırsa 0, 0,7 mikrosaniye açık kalırsa 1 demektir. PIO saniyede 10 milyon adım atar; bir adım 0,1 mikrosaniyedir.",
+    "en": "For each bit the line goes on once. On for 0.3 microseconds means 0, on for 0.7 microseconds means 1. The PIO makes 10 million steps a second, so one step is 0.1 microseconds."
+   },
+   "pins": [
+    [
+     "stick",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her ışığa 24 bit",
+    "en": "24 bits for each light"
+   },
+   "text": {
+    "tr": "İlk ışık ilk 24 biti kendine alır, gerisini yanındakine geçirir. Sıra yeşil, kırmızı, mavidir ve her renk 8 bittir.",
+    "en": "The first light keeps the first 24 bits and passes the rest on to the next. The order is green, red, blue, with 8 bits for each colour."
+   },
+   "pins": [
+    [
+     "stick",
+     "DIN"
+    ],
+    [
+     "stick",
+     "DOUT"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from array import array\nfrom time import sleep_ms\nfrom machine import ADC, Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nLIGHTS = 8\n\n# .side(1) hattı açar, .side(0) kapatır. Bir adım 0,1 µs sürer.\n@asm_pio(sideset_init=PIO.OUT_LOW, out_shiftdir=PIO.SHIFT_LEFT, autopull=True, pull_thresh=24)\ndef send():\n    label(\"bit\")\n    out(x, 1)           .side(0) [2]   # sıradaki biti al\n    jmp(not_x, \"zero\")  .side(1) [2]   # 0,3 µs açık\n    jmp(\"bit\")          .side(1) [3]   # bit 1 ise 0,4 µs daha açık\n    label(\"zero\")\n    nop()               .side(0) [3]   # bit 0 ise hemen kapalı\n\nmachine = StateMachine(0, send, freq=10_000_000, sideset_base=Pin(16))\nmachine.active(1)\nknob = ADC(26)\ncolours = array(\"I\", [0] * LIGHTS)\n\nwhile True:\n    count = (knob.read_u16() * LIGHTS + 32768) // 65535   # 0 ile 8 arası\n    for place in range(LIGHTS):\n        green = 56 - 8 * place if place < count else 0\n        red = 8 * place if place < count else 0\n        colours[place] = green << 16 | red << 8\n    machine.put(colours, 8)   # 24 bit, 32 bitin sol ucuna kayar\n    sleep_ms(20)\n",
+  "en": "from array import array\nfrom time import sleep_ms\nfrom machine import ADC, Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nLIGHTS = 8\n\n# .side(1) switches the line on, .side(0) off. One step is 0.1 µs.\n@asm_pio(sideset_init=PIO.OUT_LOW, out_shiftdir=PIO.SHIFT_LEFT, autopull=True, pull_thresh=24)\ndef send():\n    label(\"bit\")\n    out(x, 1)           .side(0) [2]   # take the next bit\n    jmp(not_x, \"zero\")  .side(1) [2]   # on for 0.3 µs\n    jmp(\"bit\")          .side(1) [3]   # for a 1 it stays on for 0.4 µs more\n    label(\"zero\")\n    nop()               .side(0) [3]   # for a 0 it goes off at once\n\nmachine = StateMachine(0, send, freq=10_000_000, sideset_base=Pin(16))\nmachine.active(1)\nknob = ADC(26)\ncolours = array(\"I\", [0] * LIGHTS)\n\nwhile True:\n    count = (knob.read_u16() * LIGHTS + 32768) // 65535   # from 0 to 8\n    for place in range(LIGHTS):\n        green = 56 - 8 * place if place < count else 0\n        red = 8 * place if place < count else 0\n        colours[place] = green << 16 | red << 8\n    machine.put(colours, 8)   # the 24 bits move to the left end of the 32\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "24 bit kaç mikrosaniyede gider?",
+    "en": "How many microseconds do 24 bits take?"
+   },
+   "answer": {
+    "tr": "Bir bit 10 adım, yani 1 mikrosaniye sürer; 24 bit 24 mikrosaniye eder. Sekiz ışığın hepsi saniyenin beş binde birinden kısa sürede renk alır.",
+    "en": "A bit takes 10 steps, which is 1 microsecond, so 24 bits take 24. All eight lights get their colours in less than a five-thousandth of a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "stick.0": false,
+    "stick.7": false
+   },
+   "volts": {
+    "stick.5V": [
+     4,
+     4.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "stick.0": "#00ff00",
+    "stick.3": "#bfff00",
+    "stick.4": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "stick.0": "#00ff00",
+    "stick.4": "#ffbf00",
+    "stick.7": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.12
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "stick.0": "#00ff00",
+    "stick.1": false,
+    "stick.7": false
+   }
+  }
+ ]
+}

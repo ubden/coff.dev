@@ -5,14 +5,15 @@ import { FEED_MOST, feedersOf, feedOf, FEEDS, hasSource, nameOf, type Feed, type
 import { useEffect, useMemo, useRef } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import type { Run } from '../run.ts';
-import { batteryFor, SOURCES, sourcesOn, whyOff, withBattery, withFeed } from '../sources.ts';
+import { batteryFor, SOURCES, sourcesOn, withBattery, withFeed } from '../sources.ts';
 import { edit, loadItem, say, useText } from '../store.ts';
 import { FEED } from '../texts-feed.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 import { Thumb } from './Thumb.tsx';
+import { plugIn, useWhyOff } from './why-off.ts';
 
 const LOOKS = { computer: ['laptop', 44, 44], charger: ['wall-charger', 34, 38], bank: ['power-bank', 24, 42] } as const;
 
@@ -100,29 +101,30 @@ export function FeedNow({ run, uid }: { run: Run; uid: string }) {
 
 /** Boards that are off although the power is on, with what is missing. */
 export function Unpowered({ project, items, run, uid, locked, onPick }: { project: Project; items: Items; run: Run; /** Only this one. */ uid?: string; /** Nothing on this desk can be changed. */ locked?: boolean; onPick: (t: Target) => void }) {
-  const text = useText();
-  const number = useNumber();
-  return project.items.map((placed) => {
+  return project.items.flatMap((placed) => {
     const item = items.get(placed.item);
-    if (item?.kind !== 'board' || (uid !== undefined && uid !== placed.uid) || run.hasPower(placed.uid) || run.solved.short) return null;
-    const off = whyOff(project, items, placed, (pin) => run.solved.volts(placed.uid, pin));
-    const words = off.why === 'weak' ? text(FEED.offWeak).replace('{0}', off.pin).replace('{1}', number(Math.round(off.volts * 10) / 10)).replace('{2}', number(off.least)) : text(off.why === 'nothing' ? FEED.offNothing : FEED.offNoCable);
-    return (
-      <div key={placed.uid} className="finding caution">
-        <Icon name="warn" />
-        <span>
-          <strong>{`${text(nameOf(placed, item))} ${text(FEED.off)}`}</strong>
-          {words}
-          {!locked && (
-            <span className="actions">
-              <Button icon="plug" label={text(FEED.plugIn)} onClick={() => edit(withFeed(project, placed.uid, project.drive ? 'bank' : 'computer'))} />
-              <Button look="plain" icon="to" label={text(FEED.change)} onClick={() => onPick({ type: 'feed', uid: placed.uid })} />
-            </span>
-          )}
-        </span>
-      </div>
-    );
+    return item?.kind === 'board' && (uid === undefined || uid === placed.uid) ? [<Off key={placed.uid} {...{ project, items, run, placed, item, locked, onPick }} />] : [];
   });
+}
+
+function Off({ project, items, run, placed, item, locked, onPick }: { project: Project; items: Items; run: Run; placed: Placed; item: Item; locked: boolean | undefined; onPick: (t: Target) => void }) {
+  const text = useText();
+  const why = useWhyOff(project, items, run, placed);
+  return why === undefined ? null : (
+    <div className="finding caution">
+      <Icon name="warn" />
+      <span>
+        <strong>{`${text(nameOf(placed, item))} ${text(FEED.off)}`}</strong>
+        {why}
+        {!locked && (
+          <span className="actions">
+            <Button icon="plug" label={text(FEED.plugIn)} onClick={() => plugIn(project, placed.uid)} />
+            <Button look="plain" icon="to" label={text(FEED.change)} onClick={() => onPick({ type: 'feed', uid: placed.uid })} />
+          </span>
+        )}
+      </span>
+    </div>
+  );
 }
 
 /** Says next to the switch where the power comes from. A click shows it in the drawing. */

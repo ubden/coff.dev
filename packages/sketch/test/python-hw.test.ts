@@ -648,9 +648,7 @@ while True:
     expect(k.lines).toEqual(['1', '2', '3', '4', '5', '0', '1']);
   });
 
-  it('says that programs for the state machines do not run', () => {
-    expect(fails(PICO, 'import rp2\nfrom machine import Pin\n@rp2.asm_pio(set_init=rp2.PIO.OUT_LOW)\ndef blink():\n    pass')).toMatchObject({ line: 3 });
-    expect(fails(PICO, 'import rp2\nrp2.StateMachine(0)').en).toMatch(/PIO/);
+  it('has the state machines only on a Pico', () => {
     expect(fails(ESP32, 'import rp2').en).toContain('Raspberry Pi Pico');
   });
 });

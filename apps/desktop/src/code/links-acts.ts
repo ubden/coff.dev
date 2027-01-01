@@ -4,6 +4,7 @@ import { canvas, chip, radio, shifts, stranger } from './links-chips.ts';
 import type { Does, Hang, Spot } from './links-desk.ts';
 import { busPython, snake } from './links-python.ts';
 import { doing, fill, header, hex, jobOn, Names, upper, wire, type Act, type Kit, type Maker, type Part } from './links-kit.ts';
+import { makersPi } from './links-pi.ts';
 import type { Read } from './links-read.ts';
 
 /** What a program can do with each kind of part: the lines that make it ready, and those that use it. */
@@ -391,7 +392,7 @@ const MAKERS: Maker[] = [servo, ranger, dht, onewire, ir, pixels, digits, matrix
 
 /** What the program can do with a part, or undefined for those that only the ready blocks know. */
 export function kitFor(part: Part, read: Read, lang: 'tr' | 'en'): Kit | undefined {
-  for (const make of MAKERS) {
+  for (const make of read.desk.board.chip.family === 'linux' ? makersPi(read.source) : MAKERS) {
     const names = new Names(read, lang);
     const kit = make(part, names);
     if (!kit?.acts.length) continue;

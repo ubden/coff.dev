@@ -1,7 +1,7 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
+import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
@@ -30,6 +30,8 @@ export class Run {
   paused = false;
   /** Share of the wanted speed that this computer reaches. */
   speed = 1;
+  /** Seconds that the circuit is ahead: a library that waits within one call (a DS18B20 measures for 750 ms) goes on in one piece. */
+  private ahead = 0;
   /** Programs by board. Boards without one have their pins set by the person. */
   readonly programs = new Map<string, Loaded>();
   readonly source: PinSource;
@@ -345,7 +347,7 @@ export class Run {
     const item = this.itemOf(uid);
     if (!item || !runsSketches(item)) return;
     source ??= placed?.code ?? '';
-    language ??= placed?.language ?? 'arduino';
+    language ??= languageOf(item, placed?.language);
     const built = build(source, item, language);
     this.programs.set(uid, { ...built, source, language });
     this.awake.delete(uid);
@@ -443,6 +445,7 @@ export class Run {
   setPace(pace: number): void {
     this.pace = pace;
     this.speed = 1;
+    this.ahead = 0;
     this.go();
     this.numbers();
   }
@@ -502,8 +505,14 @@ export class Run {
     const real = Math.min(0.1, Math.max(0, at - this.last) / 1000);
     this.last = at;
     const wanted = real * this.pace;
+    const due = wanted - this.ahead;
     if (this.rush) this.advance(2);
-    else if (wanted > 0) this.speed += (this.advance(wanted) / wanted - this.speed) * 0.08;
+    else if (due <= 0) this.ahead = -due;
+    else {
+      const went = this.advance(due);
+      this.ahead = Math.max(0, went - due);
+      this.speed += (Math.min(1, went / due) - this.speed) * 0.08;
+    }
     if (this.rig.halted) {
       this.paused = true;
       this.rush = false;

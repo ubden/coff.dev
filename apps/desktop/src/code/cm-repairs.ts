@@ -462,7 +462,7 @@ export function strangers(source: string, item: Item): (Guess & Required<Pick<Gu
     });
   };
   // What the program puts there itself is known to it: `led.count = 5`.
-  for (const m of bare.matchAll(/(?<![\p{L}\p{N}_.)\]])([\p{L}_][\p{L}\p{N}_]*)\.([\p{L}_][\p{L}\p{N}_]*)(?![ \t]*=(?!=))/gu)) look(m[1]!, m[2]!, m.index + m[1]!.length + 1, members.get(m[1]!), own.has(m[1]!));
+  for (const m of bare.matchAll(/(?<![\p{L}\p{N}_.)\]])([\p{L}_][\p{L}\p{N}_]*)\.([\p{L}_][\p{L}\p{N}_]*)(?![\p{L}\p{N}_]|[ \t]*=(?!=))/gu)) look(m[1]!, m[2]!, m.index + m[1]!.length + 1, members.get(m[1]!), own.has(m[1]!));
   for (const m of bare.matchAll(/^[ \t]*from[ \t]+(\w+)[ \t]+import[ \t]+/gm)) {
     const known = wordsForPython(`import ${m[1]}\n`, item).members.get(m[1]!);
     const line = bare.slice(m.index + m[0].length, endOfLine(bare, m.index));

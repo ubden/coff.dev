@@ -1,12 +1,20 @@
 import { fail, type Spot } from '../problem.ts';
 import { Op, type Code, type Try } from './code.ts';
-import type { Arg, Expr, ExprOf, FPart, Loop, Params, Stat, StatOf } from './tree.ts';
-import { Float, type Value } from './value.ts';
+import type { Arg, Expr, ExprOf, FPart, FunctionNode, Loop, Params, Stat, StatOf } from './tree.ts';
+import { era, Float, type Value } from './value.ts';
 
 type Instruction = keyof typeof Op;
 
 const BINARY: Record<string, Instruction> = { '+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV', '//': 'FLOOR', '%': 'MOD', '**': 'POW', '@': 'MATMUL', '&': 'AND', '|': 'OR', '^': 'XOR', '<<': 'SHL', '>>': 'SHR' };
 const COMPARE: Record<string, [Instruction, number]> = { '<': ['LT', 0], '>': ['GT', 0], '<=': ['LE', 0], '>=': ['GE', 0], '==': ['EQ', 0], '!=': ['NE', 0], in: ['IN', 0], 'not in': ['IN', 1], is: ['IS', 0], 'is not': ['IS', 1] };
+
+/** The text at the beginning of a function, a class or a file. */
+const docOf = (body: readonly Stat[]): string | undefined => {
+  const [first] = body;
+  return era.three && first?.k === 'expr' && first.value.k === 'const' && typeof first.value.value === 'string' ? first.value.value : undefined;
+};
+/** What stands behind the colons of a function, with the names it belongs to. */
+const hintsOf = (f: FunctionNode): { name: string; value: Expr }[] => (era.three ? [...(f.params.hints ?? []), ...(f.gives ? [{ name: 'return', value: f.gives }] : [])] : []);
 
 /** The names of a function, a class, a file or a comprehension. */
 class Scope {
@@ -34,11 +42,14 @@ class Scope {
 
 /** Finds out which name belongs to which function, before any code is made. */
 class Names {
+  /** `from __future__ import annotations`: nobody works out what stands behind the colons. */
+  readonly loose: boolean;
   readonly scopes = new Map<object, Scope>();
   private readonly uses: { name: string; scope: Scope }[] = [];
 
   constructor(body: readonly Stat[] | Expr) {
     const scope = new Scope('module');
+    this.loose = Array.isArray(body) && (body as Stat[]).some((s) => s.k === 'from' && s.path === '__future__' && s.names !== '*' && s.names.some((n) => n.name === 'annotations'));
     this.scopes.set(this, scope);
     if (Array.isArray(body)) this.stats(body as Stat[], scope);
     else this.expr(body as Expr, scope);
@@ -79,9 +90,9 @@ class Names {
     const expr = (e: Expr | undefined) => e && this.expr(e, scope);
     switch (s.k) {
       case 'expr': return expr(s.value);
-      case 'assign': return (expr(s.value), s.targets.forEach((t) => this.target(t, scope)));
+      case 'assign': return (expr(s.value), s.targets.forEach((t) => this.target(t, scope)), s.hint && this.hint(s.hint, scope));
       case 'change': return (expr(s.value), expr(s.target), this.target(s.target, scope));
-      case 'hint': return s.target.k === 'name' ? scope.bind(s.target.name) : undefined;
+      case 'hint': return (s.target.k === 'name' && scope.bind(s.target.name), this.hint(s.hint, scope));
       case 'if': return (expr(s.test), this.stats(s.yes, scope), this.stats(s.no, scope));
       case 'while': return (expr(s.test), this.stats(s.body, scope), this.stats(s.otherwise, scope));
       case 'for': return (expr(s.from), this.target(s.target, scope), this.stats(s.body, scope), this.stats(s.otherwise, scope));
@@ -99,6 +110,7 @@ class Names {
         return this.stats(s.body, scope);
       case 'def': {
         s.marks.forEach(expr);
+        if (!this.loose) hintsOf(s).forEach((h) => expr(h.value));
         scope.bind(s.name);
         this.use(s.name, scope);
         const inner = this.function(s, s.params, scope);
@@ -133,6 +145,13 @@ class Names {
       case 'import': return s.names.forEach((n) => this.name(n.as ?? n.path.split('.')[0]!, scope));
       case 'from': return s.names === '*' ? undefined : s.names.forEach((n) => this.name(n.as ?? n.name, scope));
     }
+  }
+
+  /** What is said about a variable is only worked out outside of functions. */
+  private hint(e: Expr, scope: Scope): void {
+    if (!era.three || scope.kind === 'function') return;
+    if (!this.loose) this.expr(e, scope);
+    this.name('__annotations__', scope);
   }
 
   private name(name: string, scope: Scope): void {
@@ -235,6 +254,7 @@ class Unit {
   private readonly places = new Map<Scope, Map<string, number>>();
   private readonly frees = new Map<string, number>();
   private readonly tries: Try[] = [];
+  private readonly handlers: Code['handlers'] = [];
   private blocks: Block[] = [];
   /** Values that lie on the stack between two statements: iterators of loops and `__exit__` of with. */
   private level = 0;
@@ -242,6 +262,8 @@ class Unit {
   private handling: number | undefined;
   private at: Spot = { line: 1, col: 1, length: 1 };
   private readonly show: boolean;
+  /** What a yield gives goes to an `async for`. Only Python 3 has that. */
+  private hands = false;
 
   constructor(names: Names, scope: Scope, file: string, lines: Set<number>, show = false) {
     this.names = names;
@@ -314,7 +336,7 @@ class Unit {
   }
 
   /** Puts everything together. */
-  private done(name: string, kind: Code['kind'], params: Params = { names: [], positional: 0 }): Code {
+  private done(name: string, kind: Code['kind'], params: Params = { names: [], positional: 0 }, doc?: string): Code {
     const { scope } = this;
     const own = this.places.get(scope) ?? new Map<string, number>();
     const place = (n: string | undefined) => (n === undefined ? -1 : own.get(n)!);
@@ -339,6 +361,8 @@ class Unit {
       free: Math.min(...this.frees.values(), this.locals.length),
       closure: [],
       tries: this.tries,
+      handlers: this.handlers,
+      ...(doc !== undefined && { doc }),
       lines: this.lines,
     };
   }
@@ -355,10 +379,25 @@ class Unit {
 
   main(body: readonly Stat[], name: string): Code {
     this.begin();
+    this.hints();
     this.stats(body);
     this.emit('CONST', this.constant(null));
     this.emit('RET');
-    return this.done(name, 'module');
+    return this.done(name, 'module', undefined, docOf(body));
+  }
+  /** A place for what is said about variables. */
+  private hints(): void {
+    if (!this.scope.bound.has('__annotations__')) return;
+    this.emit('DICT');
+    this.put('__annotations__', 'STORE');
+  }
+  private hint(e: Expr, target: Expr): void {
+    if (!era.three || this.scope.kind === 'function' || target.k !== 'name') return;
+    if (this.names.loose) this.emit('CONST', this.constant(e.k === 'name' ? e.name : 'object'));
+    else this.expr(e);
+    this.load('__annotations__');
+    this.emit('CONST', this.constant(target.name));
+    this.emit('SETINDEX');
   }
   value(e: Expr, name: string): Code {
     this.begin();
@@ -368,13 +407,14 @@ class Unit {
   }
 
   /** Code of a function inside, and the instructions that make the function. */
-  private function(node: object, name: string, params: Params, async: boolean, body: (u: Unit) => void): void {
+  private function(node: object, name: string, params: Params, async: boolean, body: (u: Unit) => void, doc?: string): void {
     const scope = this.names.scopes.get(node)!;
     const unit = new Unit(this.names, scope, this.file, this.lines);
     unit.at = this.at;
     unit.begin(params);
+    unit.hands = async && era.three;
     body(unit);
-    const code = unit.done(name, async ? 'coroutine' : scope.yields ? 'generator' : 'function', params);
+    const code = unit.done(name, async ? 'coroutine' : scope.yields ? 'generator' : 'function', params, doc);
     for (const p of params.names) if (p.init) this.expr(p.init);
     this.emit('MAKE', this.consts.push(this.closed(code, scope)) - 1);
   }
@@ -395,12 +435,12 @@ class Unit {
   private stat(s: Stat): void {
     this.at = s.at;
     // A text on its own is a note, and a number on its own does nothing.
-    if ((s.k === 'expr' && s.value.k === 'const' && !this.show) || s.k === 'global' || s.k === 'nonlocal' || s.k === 'hint') return;
+    if ((s.k === 'expr' && s.value.k === 'const' && !this.show) || s.k === 'global' || s.k === 'nonlocal' || (s.k === 'hint' && (!era.three || this.scope.kind === 'function'))) return;
     if (s.k !== 'while') this.line(s.at.line);
     switch (s.k) {
       case 'expr':
         this.expr(s.value);
-        this.emit(this.show ? 'SHOW' : 'POP');
+        this.emit(this.show ? 'SHOW' : 'POP', era.three && s.value.k === 'call' ? 1 : 0);
         return;
       case 'assign':
         this.expr(s.value);
@@ -408,7 +448,9 @@ class Unit {
           if (i < s.targets.length - 1) this.emit('DUP');
           this.store(t);
         });
+        if (s.hint) this.hint(s.hint, s.targets[0]!);
         return;
+      case 'hint': return this.hint(s.hint, s.target);
       case 'change': return this.change(s);
       case 'if': {
         const no = this.unless(s.test);
@@ -423,15 +465,24 @@ class Unit {
       case 'for': return this.for(s);
       case 'try': return this.try(s);
       case 'with': return this.with(s, 0);
-      case 'def':
+      case 'def': {
         s.marks.forEach((m) => this.expr(m));
+        const hints = this.names.loose ? [] : hintsOf(s);
+        for (const h of hints) (this.emit('CONST', this.constant(h.name)), this.expr(h.value));
+        if (hints.length) this.emit('DICT', hints.length);
         this.function(s, s.name, s.params, s.async, (u) => {
           u.stats(s.body);
           u.emit('CONST', u.constant(null));
           u.emit('RET');
-        });
+        }, docOf(s.body));
+        if (hints.length) {
+          this.emit('DUP');
+          this.emit('ROT3');
+          this.emit('SETATTR', this.word('__annotations__'));
+        }
         s.marks.forEach(() => this.emit('CALL', 1));
         return this.put(s.name, 'STORE');
+      }
       case 'class': return this.class(s);
       case 'return': return this.return(s.value);
       case 'raise':
@@ -688,7 +739,9 @@ class Unit {
     this.catch(last);
     const exc = this.slot('');
     this.emit('STORE', exc);
+    const from = this.here;
     this.stats(s.last);
+    this.handlers.push({ from, to: this.here, slot: exc });
     this.at = s.at;
     this.emit('LOAD', exc);
     this.emit('RERAISE');
@@ -708,6 +761,7 @@ class Unit {
     const { handling } = this;
     this.emit('STORE', exc);
     let open = true;
+    const from = this.here;
     for (const c of s.catches) {
       this.at = c.at;
       let no: number | undefined;
@@ -733,6 +787,7 @@ class Unit {
       ends.push(this.emit('JMP'));
       if (no !== undefined) this.land(no);
     }
+    this.handlers.push({ from, to: this.here, slot: exc });
     if (open) {
       this.emit('LOAD', exc);
       this.emit('RERAISE');
@@ -799,16 +854,22 @@ class Unit {
     const unit = new Unit(this.names, scope, this.file, this.lines);
     unit.at = s.at;
     unit.begin();
+    unit.hints();
     unit.stats(s.body);
     unit.emit('CONST', unit.constant(null));
     unit.emit('RET');
-    this.emit('MAKE', this.consts.push(this.closed(unit.done(s.name, 'class'), scope)) - 1);
+    this.emit('MAKE', this.consts.push(this.closed(unit.done(s.name, 'class', undefined, docOf(s.body)), scope)) - 1);
+    const named = s.bases.filter((b) => b.name && era.three);
     for (const b of s.bases) {
-      if (b.name || b.star) fail(b.value.at, 'MicroPython burada yalnızca sınıf adları kabul eder.', 'MicroPython takes only names of classes here.');
+      if (named.includes(b)) continue;
+      if (b.name || b.star) fail(b.value.at, era.three ? 'Coff burada yıldız (*) bilmez, sınıfların adlarını yaz.' : 'MicroPython burada yalnızca sınıf adları kabul eder.', era.three ? 'Coff knows no star (*) here. Write the names of the classes.' : 'MicroPython takes only names of classes here.');
       this.expr(b.value);
     }
+    for (const b of named) (this.emit('CONST', this.constant(b.name!)), this.expr(b.value));
+    if (named.length) this.emit('DICT', named.length);
     this.at = s.at;
-    this.emit('CLASS', s.bases.length);
+    // More than that number: a dict with `metaclass=...` and others lies on top.
+    this.emit('CLASS', s.bases.length - named.length + (named.length ? 65536 : 0));
     s.marks.forEach(() => this.emit('CALL', 1));
     this.put(s.name, 'STORE');
   }
@@ -936,7 +997,7 @@ class Unit {
       case 'yield':
         if (e.value) this.expr(e.value);
         else this.emit('CONST', this.constant(null));
-        return void this.emit('YIELD');
+        return void this.emit('YIELD', this.hands ? 1 : 0);
       case 'yieldfrom':
         this.expr(e.value);
         this.emit('ITER');
@@ -1029,7 +1090,7 @@ class Unit {
 
   private comp(e: ExprOf<'comp'>): void {
     const inner = this.names.scopes.get(e)!;
-    if (e.loops.some((l) => l.async)) fail(e.at, 'MicroPython parantez içinde "async for" bilmez.', 'MicroPython does not know "async for" inside of brackets.');
+    if (e.loops.some((l) => l.async)) fail(e.at, `${era.three ? 'Coff' : 'MicroPython'} parantez içinde "async for" bilmez.`, `${era.three ? 'Coff' : 'MicroPython'} does not know "async for" inside of brackets.`);
     if (e.kind === 'generator') {
       const params: Params = { names: [{ name: '.0', at: e.at }], positional: 1 };
       this.function(e, '<genexpr>', params, false, (u) => {

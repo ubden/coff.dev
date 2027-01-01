@@ -1,4 +1,4 @@
-import { Bound, Bytes, Class, Dict, DictView, digits, ELLIPSIS, Exc, Float, Fn, idOf, INDEX_ERROR, Instance, isInt, Iter, KEY_ERROR, MemoryView, Module, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OS_ERROR, PySet, raise, Range, RUNTIME_ERROR, Slice, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
+import { Bound, Bytes, Class, Dict, DictView, digits, ELLIPSIS, era, Exc, Float, Fn, idOf, INDEX_ERROR, Instance, isInt, Iter, KEY_ERROR, MemoryView, Module, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OS_ERROR, PySet, raise, Range, RUNTIME_ERROR, Slice, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
 
 /** Calls a function of the program from inside of another job. Not there while nothing runs: then `machine` is the one whose values are looked at. */
 export const caller: { call?: ((fn: Value, args: Value[]) => Value) | undefined; family?: string | undefined; machine?: unknown } = {};
@@ -40,7 +40,9 @@ export function floatText(v: number): string {
 /** A text in quotes, the way a program would write it. */
 export function quoted(s: string): string {
   const q = s.includes("'") && !s.includes('"') ? '"' : "'";
-  return q + s.replace(/[\\'"\x00-\x1f\x7f-\x9f]/g, (c) => (c === '\\' ? '\\\\' : c === "'" || c === '"' ? (c === q ? `\\${c}` : c) : c === '\n' ? '\\n' : c === '\r' ? '\\r' : c === '\t' ? '\\t' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`)) + q;
+  const out = q + s.replace(/[\\'"\x00-\x1f\x7f-\x9f]/g, (c) => (c === '\\' ? '\\\\' : c === "'" || c === '"' ? (c === q ? `\\${c}` : c) : c === '\n' ? '\\n' : c === '\r' ? '\\r' : c === '\t' ? '\\t' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`)) + q;
+  // Python 3 also writes out what nobody can see, such as a space without width.
+  return era.three ? out.replace(/[\p{C}\p{Z}]/gu, (c) => (c === ' ' ? c : ((n) => (n < 256 ? `\\x${n.toString(16)}` : n < 65536 ? `\\u${n.toString(16).padStart(4, '0')}` : `\\U${n.toString(16).padStart(8, '0')}`))(c.codePointAt(0)!))) : out;
 }
 
 function bytesText(data: Uint8Array): string {
@@ -69,6 +71,7 @@ const list = (items: Iterable<Value>): string => inside(() => Array.from(items, 
 
 /** The words of an exception, without its name. */
 export function excText(e: Exc): string {
+  if (era.three) return era.words(e);
   if (e.args.length === 0) return '';
   if (e.cls.is(OS_ERROR) && e.args.length < 3) {
     const name = errorName(e.args[0]);
@@ -97,7 +100,7 @@ export function str(v: Value): string {
     const own = shown(v, ['__str__', '__repr__']);
     if (own !== undefined) return own;
     if (v instanceof Exc) return excText(v);
-    if (v.native !== undefined) return str(v.native);
+    if (v.native !== undefined && !(era.three && v.native instanceof PySet)) return str(v.native);
   }
   return repr(v);
 }
@@ -111,6 +114,11 @@ export function repr(v: Value): string {
     case 'undefined': return '';
   }
   if (v === null) return 'None';
+  if (era.three) {
+    const own = v instanceof Instance ? shown(v, ['__repr__']) : undefined;
+    const text = own ?? era.repr(v);
+    if (text !== undefined) return text;
+  }
   if (v instanceof Float) return floatText(v.v);
   if (Array.isArray(v)) return `[${list(v)}]`;
   if (v instanceof Tuple) {
@@ -186,6 +194,7 @@ function floatForm(v: number, type: string, digits: number, sharp: boolean): str
 
 /** Puts a value into a text in the wished form: `:>8`, `.2f`, `04d`. */
 export function format(v: Value, spec: string): string {
+  if (era.three) return era.format(v, spec);
   if (!spec) return str(v);
   const m = SPEC.exec(spec) ?? raise(VALUE_ERROR, 'invalid format specifier');
   const zero = m[5] !== undefined;
@@ -236,11 +245,12 @@ export function formatAll(pattern: string, values: readonly Value[], named: Name
     counted = how;
   };
   const field = (name: string): Value => {
-    if (/[.[]/.test(name)) raise(NOT_IMPLEMENTED_ERROR, 'attributes not supported');
+    const dot = name.search(/[.[]/);
+    if (dot >= 0) return era.three ? era.part(field(name.slice(0, dot)), name.slice(dot)) : raise(NOT_IMPLEMENTED_ERROR, 'attributes not supported');
     if (name && !/^\d+$/.test(name)) return named?.has(name) ? named.get(name) : raise(KEY_ERROR, name);
     count(name ? 'by number' : 'by itself');
     const i = name ? Number(name) : next++;
-    return i < values.length ? values[i] : raise(INDEX_ERROR, 'tuple index out of range');
+    return i < values.length ? values[i] : raise(INDEX_ERROR, era.three ? `Replacement index ${i} out of range for positional args tuple` : 'tuple index out of range');
   };
   const work = (s: string): string => {
     let out = '';
@@ -261,9 +271,9 @@ export function formatAll(pattern: string, values: readonly Value[], named: Name
         if (depth) raise(VALUE_ERROR, "unmatched '{' in format");
         const m = /^([^!:]*)(?:!(.))?(?::([\s\S]*))?$/.exec(s.slice(from, --i)) ?? raise(VALUE_ERROR, 'bad conversion specifier');
         const v = field(m[1]!);
-        if (m[2] && m[2] !== 'r' && m[2] !== 's') raise(VALUE_ERROR, 'unknown conversion specifier');
+        if (m[2] && m[2] !== 'r' && m[2] !== 's' && !(m[2] === 'a' && era.three)) raise(VALUE_ERROR, 'unknown conversion specifier');
         const spec = m[3]?.includes('{') ? work(m[3]) : (m[3] ?? '');
-        out += format(m[2] === 'r' ? repr(v) : m[2] === 's' ? str(v) : v, spec);
+        out += format(m[2] === 'r' || m[2] === 'a' ? repr(v) : m[2] === 's' ? str(v) : v, spec);
       }
     }
     return out;
@@ -298,7 +308,8 @@ export function percent(pattern: string, right: Value, bytes = false): string {
       return pad(s, 0, wide, flags.includes('-') ? '<' : '>', ' ');
     }
     if (type === 'c') return pad(typeof v === 'string' ? v : String.fromCodePoint(Number(v)), 0, wide, flags.includes('-') ? '<' : '>', ' ');
-    if (!isInt(v) && !(v instanceof Float)) raise(TYPE_ERROR, `can't convert ${typeOf(v).name} to ${/[diouxX]/.test(type) ? 'int' : 'float'}`);
+    if (era.three && v instanceof Instance && v.native !== undefined) v = v.native;
+    if (!isInt(v) && !(v instanceof Float)) raise(TYPE_ERROR, era.three ? (/[xXo]/.test(type) ? `%${type} format: an integer is required, not ${typeOf(v).name}` : /[diu]/.test(type) ? `%${type} format: a real number is required, not ${typeOf(v).name}` : `must be real number, not ${typeOf(v).name}`) : `can't convert ${typeOf(v).name} to ${/[diouxX]/.test(type) ? 'int' : 'float'}`);
     if (/[diouxX]/.test(type)) {
       const n = v instanceof Float ? BigInt(Math.trunc(v.v)) : BigInt(v as number);
       const base = type === 'o' ? 8 : /x/i.test(type) ? 16 : 10;
@@ -311,7 +322,8 @@ export function percent(pattern: string, right: Value, bytes = false): string {
     if (!/[eEfFgG]/.test(type)) raise(VALUE_ERROR, `unsupported format character '${type}' (0x${type.charCodeAt(0).toString(16)}) at index ${pattern.indexOf(`%${type}`) + 1}`);
     const n = v instanceof Float ? v.v : Number(v);
     const front = n < 0 || Object.is(n, -0) ? '-' : sign;
-    return pad(front + floatForm(Math.abs(n), type, after ?? 6, flags.includes('#')), front.length, wide, align, fill);
+    const body = era.three && /f/i.test(type) ? era.format(new Float(Math.abs(n)), `.${after ?? 6}${type}`) : floatForm(Math.abs(n), type, after ?? 6, flags.includes('#'));
+    return pad(front + body, front.length, wide, align, fill);
   });
   if (!byName && next < values.length && !dict) raise(TYPE_ERROR, 'format string didn\'t convert all arguments');
   return out;

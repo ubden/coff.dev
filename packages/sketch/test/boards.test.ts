@@ -81,6 +81,9 @@ describe('numbers and lines beside the usual ones', () => {
     expect(second('raspberry-pi/pico')).toBe('26/27');
     expect(second('adafruit/qt-py-rp2040')).toBe('22/23');
     expect(second('seeed/xiao-rp2040')).toBe('');
+    // The Qwiic ports.
+    expect([second('arduino/uno-r4-wifi'), second('arduino/nano-r4')]).toEqual(['27/26', '27/26']);
+    expect([26, 27].map((n) => boardOf(itemOf('arduino/uno-r4-wifi'))!.ids.get(n)?.[0])).toEqual(['QWIIC_SCL', 'QWIIC_SDA']);
     expect(second('espressif/esp32-devkitc-v4')).toBe('');
     expect(second('cytron/maker-pi-rp2040')).toBe('2/3');
   });

@@ -1,0 +1,344 @@
+{
+ "id": "bluetooth-hot-and-cold",
+ "order": 484,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıcak soğuk oyunu",
+  "en": "Hot and cold"
+ },
+ "summary": {
+  "tr": "Telefon Bluetooth ile yayın yapar, kart sinyalin gücünden onun ne kadar yakın olduğunu anlar.",
+  "en": "The phone calls out over Bluetooth, and the board tells from the strength of the signal how near it is."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hot and cold",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     4.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.09,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "cold",
+    "item": "generic/led-5mm",
+    "at": [
+     69.22,
+     23.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     80.41,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "warm",
+    "item": "generic/led-5mm",
+    "at": [
+     89.54,
+     23.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     100.73,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "hot",
+    "item": "generic/led-5mm",
+    "at": [
+     109.86,
+     23.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç ışık tak",
+    "en": "Put in three lights"
+   },
+   "text": {
+    "tr": "Yeşil uzak, sarı orta, kırmızı çok yakın demek. Her LED'in önünde 220 Ω direnç var.",
+    "en": "Green means far, yellow means in between, red means very near. Each LED has its own 220 Ω resistor."
+   },
+   "pins": [
+    [
+     "cold",
+     "A"
+    ],
+    [
+     "warm",
+     "A"
+    ],
+    [
+     "hot",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefona yayın yaptır",
+    "en": "Let the phone call out"
+   },
+   "text": {
+    "tr": "Telefonda \"Telefon da yayın yapsın\" kutusunu işaretle, sonra uzaklık çubuğunu kaydır. Işıklar değişir.",
+    "en": "Tick \"The phone calls out too\" on the phone, then move the slider for the distance. The lights change."
+   },
+   "pins": [
+    [
+     "cold",
+     "A"
+    ],
+    [
+     "hot",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "dBm okumak",
+    "en": "What dBm means"
+   },
+   "text": {
+    "tr": "Sinyal gücü eksi bir sayıdır, sıfıra yaklaştıkça güçlüdür. Telefon 1 metredeyken yaklaşık -59 dBm gelir, uzaklık iki katına çıkınca 6 dB azalır.",
+    "en": "The strength is a number below zero, and the closer to zero the stronger. A phone one metre away gives about -59 dBm, and twice as far takes away 6 dB."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO16"
+    ],
+    [
+     "esp",
+     "GPIO17"
+    ],
+    [
+     "esp",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçekte biraz oynar",
+    "en": "In real life it jumps"
+   },
+   "text": {
+    "tr": "Duvar, el ve cep sinyali azaltır, bu yüzden sayı hep biraz oynar. Uzaklığı santimetre santimetre ölçmek için değil, \"yakın mı, uzak mı\" demek için kullan.",
+    "en": "Walls, hands and pockets take some of it away, so the number always jumps a little. Use it to say near or far, not to measure centimetres."
+   },
+   "pins": [
+    [
+     "warm",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <BLEDevice.h>\n\nconst int COLD_PIN = 16, WARM_PIN = 17, HOT_PIN = 18;\nBLEScan *scan;\n\nvoid show(int strength) {\n  digitalWrite(HOT_PIN, strength >= -54);                      // yarım metreden yakın\n  digitalWrite(WARM_PIN, strength < -54 && strength >= -68);\n  digitalWrite(COLD_PIN, strength < -68);                      // 3 metreden uzak ya da hiç yok\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COLD_PIN, OUTPUT);\n  pinMode(WARM_PIN, OUTPUT);\n  pinMode(HOT_PIN, OUTPUT);\n  BLEDevice::init(\"\");\n  scan = BLEDevice::getScan();\n  scan->setInterval(100);\n  scan->setWindow(100);  // ara vermeden dinle\n}\n\nvoid loop() {\n  int strength = -100;\n  BLEScanResults *found = scan->start(1);\n  for (int i = 0; i < found->getCount(); i++) {\n    BLEAdvertisedDevice device = found->getDevice(i);\n    if (device.getName() == \"Phone\") strength = device.getRSSI();\n  }\n  scan->clearResults();\n  Serial.printf(\"%d dBm\\n\", strength);\n  show(strength);\n}\n",
+  "en": "#include <BLEDevice.h>\n\nconst int COLD_PIN = 16, WARM_PIN = 17, HOT_PIN = 18;\nBLEScan *scan;\n\nvoid show(int strength) {\n  digitalWrite(HOT_PIN, strength >= -54);                      // nearer than half a metre\n  digitalWrite(WARM_PIN, strength < -54 && strength >= -68);\n  digitalWrite(COLD_PIN, strength < -68);                      // further than 3 metres, or not there at all\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COLD_PIN, OUTPUT);\n  pinMode(WARM_PIN, OUTPUT);\n  pinMode(HOT_PIN, OUTPUT);\n  BLEDevice::init(\"\");\n  scan = BLEDevice::getScan();\n  scan->setInterval(100);\n  scan->setWindow(100);  // listen without a pause\n}\n\nvoid loop() {\n  int strength = -100;\n  BLEScanResults *found = scan->start(1);\n  for (int i = 0; i < found->getCount(); i++) {\n    BLEAdvertisedDevice device = found->getDevice(i);\n    if (device.getName() == \"Phone\") strength = device.getRSSI();\n  }\n  scan->clearResults();\n  Serial.printf(\"%d dBm\\n\", strength);\n  show(strength);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefon 2 metredeyken kaç dBm beklersin?",
+    "en": "How many dBm do you expect from 2 metres away?"
+   },
+   "answer": {
+    "tr": "Yaklaşık -65. 1 metrede -59, iki katı uzakta 6 dB daha az.",
+    "en": "About -65. It is -59 at one metre, and 6 dB less at twice the distance."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.4,
+   "lit": {
+    "cold": true,
+    "warm": false,
+    "hot": false
+   },
+   "said": "-100 dBm"
+  },
+  {
+   "run": 2.2,
+   "bluetooth": {
+    "beacon": true,
+    "away": 0.25
+   },
+   "lit": {
+    "cold": false,
+    "warm": false,
+    "hot": true
+   }
+  },
+  {
+   "run": 2.2,
+   "bluetooth": {
+    "away": 1.5
+   },
+   "lit": {
+    "cold": false,
+    "warm": true,
+    "hot": false
+   }
+  },
+  {
+   "run": 2.2,
+   "bluetooth": {
+    "away": 8
+   },
+   "lit": {
+    "cold": true,
+    "warm": false,
+    "hot": false
+   }
+  }
+ ]
+}

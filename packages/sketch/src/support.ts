@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import { runsSketches } from './board.ts';
+import { runsLinux, runsSketches } from './board.ts';
 import { speaksPython } from './python/index.ts';
 
 /** Parts that are drawn, wired and checked but do not do their work yet. The solver leaves the same ones out. */
@@ -11,6 +11,7 @@ export const isIdle = (item: Item): boolean =>
 /** What a board or a part does in here while the power is on. */
 export function doesHere(item: Item): Text {
   if (item.kind === 'board') {
+    if (runsLinux(item)) return { tr: 'Python 3 programı çalıştırır.', en: 'Runs programs in Python 3.' };
     const [sketch, python] = [runsSketches(item), speaksPython(item)];
     if (sketch && python) return { tr: 'Arduino C++ ve MicroPython programı çalıştırır.', en: 'Runs programs in Arduino C++ and MicroPython.' };
     if (sketch) return { tr: 'Arduino C++ programı çalıştırır.', en: 'Runs programs in Arduino C++.' };

@@ -14,6 +14,7 @@ export const CODE = {
   divider: t('Program ile çizimin arasındaki sınır', 'Border between the program and the drawing'),
   dividerHint: t('Sürükle ya da ok tuşlarıyla kaydır. Çift tıklarsan eski yerine döner.', 'Drag it or move it with the arrow keys. A double click puts it back.'),
   problems: t('Sorunlar', 'Problems'),
+  noPower: t('Elektrik almıyor', 'No power'),
   noProblems: t('Programda sorun görünmüyor.', 'No problem to be seen in the program.'),
   fold: t('Alt bölümü kapat', 'Fold the lower part away'),
   unfold: t('Alt bölümü aç', 'Open the lower part'),

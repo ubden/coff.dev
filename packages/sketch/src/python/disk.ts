@@ -3,7 +3,7 @@ import type { World } from '../machine.ts';
 import type { Net } from '../net.ts';
 
 /** Bytes that the file system of a board holds. The rest of the flash belongs to MicroPython. */
-const ROOM: Record<string, number> = { rp2040: 1_441_792, esp32: 2_097_152, esp8266: 3_145_728 };
+const ROOM: Record<string, number> = { rp2040: 1_441_792, esp32: 2_097_152, esp8266: 3_145_728, linux: 33_554_432 };
 
 interface File {
   data: Uint8Array;
@@ -17,11 +17,15 @@ export class Disk {
   private readonly files = new Map<string, File>();
   private readonly folders = new Set<string>();
   readonly room: number;
+  /** The folder of the program: empty, or `home/pi/` on a Raspberry Pi. */
+  readonly home: string;
   /** Goes up with every change, for those who show the files. */
   version = 0;
 
-  constructor(room: number) {
+  constructor(room: number, home = '') {
     this.room = room;
+    this.home = home;
+    if (home) for (const folder of ['home', 'home/pi', 'tmp']) this.folders.add(folder);
   }
 
   /** `/data/../log.csv` becomes `log.csv`. */
@@ -96,13 +100,13 @@ export class Disk {
   /** Puts the program on it, as `main.py`. */
   program(source: string): void {
     const data = new TextEncoder().encode(source);
-    const there = this.files.get('main.py');
-    if (!there || there.data.length !== data.length || there.data.some((b, i) => b !== data[i])) this.write('main.py', data);
+    const there = this.files.get(`${this.home}main.py`);
+    if (!there || there.data.length !== data.length || there.data.some((b, i) => b !== data[i])) this.write(`${this.home}main.py`, data);
   }
 
   /** A file that `import name` finds: `name.py`, or the folder of a library. */
   module(name: string): { path: string; source: string } | undefined {
-    const file = name.replaceAll('.', '/');
+    const file = this.home + name.replaceAll('.', '/');
     for (const path of [`${file}.py`, `${file}/__init__.py`, `lib/${file}.py`, `lib/${file}/__init__.py`]) {
       const data = this.read(path);
       if (data) return { path, source: new TextDecoder().decode(data) };
@@ -118,4 +122,4 @@ const disks = new Lasting<Disk>();
 export const diskAt = (net: Net, uid: string): Disk | undefined => disks.find(net, uid);
 
 /** The files of the board that a program runs on. */
-export const diskOf = (board: World): Disk => disks.of(board, () => new Disk(ROOM[board.chip.family] ?? ROOM['rp2040']!));
+export const diskOf = (board: World): Disk => disks.of(board, () => new Disk(ROOM[board.chip.family] ?? ROOM['rp2040']!, board.chip.family === 'linux' ? 'home/pi/' : ''));

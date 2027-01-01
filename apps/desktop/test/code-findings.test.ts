@@ -288,6 +288,9 @@ describe('mistakes in a MicroPython program', () => {
     // Without a name that is near there is no button, and what a program puts there itself is known to it.
     expect(findingsIn(`${top}time.delay(1)`, pico, 'python')).toMatchObject([{ level: 'odd', fixes: [], text: { en: '"time" has no "delay" here.' } }]);
     expect(findingsIn('class Lamp:\n    pass\nlamp = Lamp()\nlamp.count = 5\nprint(lamp.count)', pico, 'python')).toEqual([]);
+    // The whole name counts, also in front of an equals sign.
+    const pi = 'from gpiozero import LED, Button\nled = LED(17)\nbutton = Button(2)\nbutton.when_pressed = led.on\nbutton.when_released = led.off\n';
+    expect(findingsIn(pi, board('raspberry-pi/5'), 'python')).toEqual([]);
   });
 
   it('comes to an end here too, whatever letter is lost', () => {

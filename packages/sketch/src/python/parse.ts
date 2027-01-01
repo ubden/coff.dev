@@ -1,7 +1,8 @@
 import { fail, type Spot } from '../problem.ts';
 import { KEYWORDS, tokens, type FToken, type Token } from './lex.ts';
+import { FITS, HAS_KEYS, IS_A, OTHERS, PLACE, REST } from './linux/match.ts';
 import type { Arg, BinaryOp, CompareOp, Expr, FPart, Loop, Params, Stat } from './tree.ts';
-import { Bytes, ELLIPSIS } from './value.ts';
+import { Bytes, ELLIPSIS, era, Tuple, type Native, type Value } from './value.ts';
 
 /** How strongly the operators bind, from weak to strong. */
 const BINDS: Record<string, number> = { '|': 1, '^': 2, '&': 3, '<<': 4, '>>': 4, '+': 5, '-': 5, '*': 6, '/': 6, '//': 6, '%': 6, '@': 6 };
@@ -32,6 +33,8 @@ class Parser {
   /** What the lines we read stand in, for words that are only allowed there. */
   private inFunction = 0;
   private inLoop = 0;
+  /** How many `match` there were. Each keeps its value under a name of its own. */
+  private matches = 0;
 
   constructor(list: Token[]) {
     this.list = list;
@@ -87,7 +90,7 @@ class Parser {
     if (t.kind === 'name' && ['AND', 'OR', 'NOT', 'IN', 'IS', 'And', 'Or', 'Not', 'In', 'Is'].includes(t.text)) this.small(t);
     const value = (k: Token) => ['name', 'number', 'text', 'fstring'].includes(k.kind) || [')', ']', '}', 'True', 'False', 'None'].includes(k.text);
     if (value(last) && (value(t) || t.text === '(' || t.text === '[')) {
-      if (FOREIGN[last.text]) fail(last, ...FOREIGN[last.text]!);
+      if (FOREIGN[last.text] && !(last.text === 'match' && era.three)) fail(last, ...FOREIGN[last.text]!);
       if (last.text === 'print' || last.text === 'input') fail(t, `${last.text} parantez ister: ${last.text}(...)`, `${last.text} needs brackets: ${last.text}(...)`);
       fail(t, `"${last.text}" ile "${short(t)}" arasında bir şey eksik: virgül ya da bir işlem işareti.`, `Something is missing between "${last.text}" and "${short(t)}": a comma or an operator.`);
     }
@@ -138,9 +141,148 @@ class Parser {
         }
       }
     }
+    if (era.three && t.kind === 'name' && t.text === 'type' && this.list[this.at + 1]!.kind === 'name') fail(t, `Coff "type" ile başlayan satırı bilmez. Yalnız şöyle yaz: ${this.list[this.at + 1]!.text} = int`, `Coff does not know lines that begin with "type". Write only: ${this.list[this.at + 1]!.text} = int`);
+    if (era.three && t.kind === 'name' && t.text === 'match' && this.isMatch()) return this.match(out);
     this.simple(out);
     while (this.take(';')) if (!this.on('line')) this.simple(out);
     this.lineEnd();
+  }
+
+  // ---- match and case, which only Python 3 has
+
+  /** `match` is a name like any other, unless the line ends with a colon and `case` follows. */
+  private isMatch(): boolean {
+    let i = this.at + 1;
+    if (this.list[i]!.kind === 'sign' && ['=', '.', ',', ')', ':'].includes(this.list[i]!.text)) return false;
+    while (!['line', 'end'].includes(this.list[i]!.kind)) i++;
+    return this.list[i - 1]!.text === ':' && this.list[i + 1]?.kind === 'in' && this.list[i + 2]?.text === 'case';
+  }
+  /** Becomes a variable with the value, and an if for every `case`. */
+  private match(out: Stat[]): void {
+    const at = this.list[this.at++]!;
+    const name = `__match${++this.matches}__`;
+    out.push({ k: 'assign', at, targets: [{ k: 'name', at, name }], value: this.values() });
+    // The colon, the end of the line and the step in.
+    this.at += 3;
+    const cases: { at: Spot; test: Expr; body: Stat[] }[] = [];
+    while (!this.on('out') && !this.on('end')) {
+      const here = this.now;
+      if (here.text !== 'case') fail(here, 'match altında yalnızca case satırları durur.', 'Below match there can only be lines with case.');
+      this.at++;
+      const v: Expr = { k: 'name', at, name };
+      let test = this.pattern(v, true);
+      if (this.take('if')) test = { k: 'and', at: here, items: [test, this.named()] };
+      cases.push({ at: here, test, body: this.block() });
+    }
+    if (this.on('out')) this.at++;
+    out.push(...cases.reduceRight<Stat[]>((no, { at: here, test, body }) => [{ k: 'if', at: here, test, yes: body, no }], []));
+  }
+  /** Turns a pattern into a condition about `v`. */
+  private pattern(v: Expr, open = false): Expr {
+    const at = this.now;
+    if (open && this.commaBefore(':')) return this.sequence(v, at, ':');
+    const items = [this.onePattern(v)];
+    while (this.take('|')) items.push(this.onePattern(v));
+    const test: Expr = items.length > 1 ? { k: 'or', at, items } : items[0]!;
+    return this.take('as') ? { k: 'and', at, items: [test, this.keep(this.name('"as" sözcüğünden sonra bir ad gelir.', 'After "as" comes a name.').text, v, at)] } : test;
+  }
+  /** Whether a comma comes before this sign, not counting those in brackets. */
+  private commaBefore(end: string): boolean {
+    for (let i = this.at, deep = 0; ; i++) {
+      const t = this.list[i]!;
+      if (t.kind === 'line' || t.kind === 'end') return false;
+      if (t.kind !== 'sign') {
+        if (t.text === 'if' && t.kind === 'word' && !deep) return false;
+      } else if ('([{'.includes(t.text)) deep++;
+      else if (deep === 0 && t.text === end) return false;
+      else if (')]}'.includes(t.text)) deep--;
+      else if (deep === 0 && t.text === ',') return true;
+    }
+  }
+  private ask(fn: Native, at: Spot, ...values: (Expr | Value)[]): Expr {
+    return { k: 'call', at, fn: { k: 'const', at, value: fn }, args: values.map((v) => ({ value: typeof v === 'object' && v !== null && 'k' in v ? (v as Expr) : { k: 'const', at, value: v } })) };
+  }
+  /** Gives the value a name. That always works. */
+  private keep(name: string, v: Expr, at: Spot): Expr {
+    return name === '_' ? { k: 'const', at, value: true } : { k: 'or', at, items: [{ k: 'named', at, name, value: v }, { k: 'const', at, value: true }] };
+  }
+  private onePattern(v: Expr): Expr {
+    const at = this.now;
+    if (at.kind === 'name' && !['.', '('].includes(this.list[this.at + 1]!.text)) return (this.at++, this.keep(at.text, v, at));
+    if (this.is('(')) {
+      this.at++;
+      if (this.commaBefore(')') || this.is(')')) return this.sequence(v, at, ')');
+      const inner = this.pattern(v);
+      if (!this.take(')')) this.odd();
+      return inner;
+    }
+    if (this.take('[')) return this.sequence(v, at, ']');
+    if (this.take('{')) return this.mapping(v, at);
+    if (at.kind !== 'name') {
+      const value = this.unary();
+      return { k: 'compare', at, first: v, rest: [{ op: value.k === 'const' && (value.value === null || typeof value.value === 'boolean') ? 'is' : '==', value, at }] };
+    }
+    this.at++;
+    let e: Expr = { k: 'name', at, name: at.text };
+    while (this.take('.')) e = { k: 'attr', at: this.now, of: e, name: this.name('Noktadan sonra bir ad gelir.', 'After the dot comes a name.').text };
+    if (!this.take('(')) return { k: 'compare', at, first: v, rest: [{ op: '==', value: e, at }] };
+    const items: Expr[] = [];
+    const names: string[] = [];
+    let i = 0;
+    while (!this.is(')')) {
+      const t = this.now;
+      if (t.kind === 'name' && this.list[this.at + 1]!.text === '=') {
+        this.at += 2;
+        names.push(t.text);
+        items.push(this.pattern({ k: 'attr', at: t, of: v, name: t.text }));
+      } else items.push(this.pattern(this.ask(PLACE, t, v, e, i++)));
+      if (!this.take(',')) break;
+    }
+    if (!this.take(')')) this.odd();
+    return { k: 'and', at, items: [this.ask(IS_A, at, v, e, new Tuple(names)), ...items] };
+  }
+  private sequence(v: Expr, at: Spot, end: string): Expr {
+    // How far a value is from the end is only known when all have been read, so each one is read again then.
+    const from = this.at;
+    let [count, star] = [0, -1];
+    const read = (place: (i: number) => Expr): Expr[] => {
+      const tests: Expr[] = [];
+      this.at = from;
+      count = 0;
+      while (!this.is(end) && !this.is('if')) {
+        const t = this.now;
+        if (this.take('*')) {
+          if (star >= 0 && star !== count) fail(t, 'Burada yalnızca bir yıldız (*) olabilir.', 'There can only be one star (*) here.');
+          star = count;
+          tests.push(this.keep(this.name('* işaretinden sonra bir ad gelir.', 'After * comes a name.').text, place(count), t));
+        } else tests.push(this.pattern(place(count)));
+        count++;
+        if (!this.take(',')) break;
+      }
+      return tests;
+    };
+    read(() => v);
+    const all = count;
+    const tests = read((i) => i === star ? this.ask(REST, at, v, star, all - star - 1) : { k: 'index', at, of: v, key: { k: 'const', at, value: star >= 0 && i > star ? i - all : i } });
+    if (end !== ':' && !this.take(end)) this.odd();
+    return { k: 'and', at, items: [this.ask(FITS, at, v, star < 0 ? all : all - 1, star >= 0), ...tests] };
+  }
+  private mapping(v: Expr, at: Spot): Expr {
+    const keys: Expr[] = [];
+    const tests: Expr[] = [];
+    const list = (): Expr => ({ k: 'tuple', at, items: keys });
+    while (!this.is('}')) {
+      if (this.take('**')) tests.push(this.keep(this.name('** işaretinden sonra bir ad gelir.', 'After ** comes a name.').text, this.ask(OTHERS, at, v, list()), at));
+      else {
+        const key = this.unary();
+        keys.push(key);
+        this.need(':', 'Burada iki nokta (:) eksik: {"ad": değer}', 'A colon (:) is missing here: {"name": value}');
+        tests.push(this.pattern({ k: 'index', at, of: v, key }));
+      }
+      if (!this.take(',')) break;
+    }
+    if (!this.take('}')) this.odd();
+    return { k: 'and', at, items: [this.ask(HAS_KEYS, at, v, list()), ...tests] };
   }
 
   private lineEnd(): void {
@@ -239,6 +381,7 @@ class Parser {
     const catches: { type?: Expr; name?: string; body: Stat[]; at: Spot }[] = [];
     while (this.is('except')) {
       const here = this.list[this.at++]!;
+      if (era.three && this.is('*')) fail(this.now, 'Coff "except*" bilmez. Hataları ayrı ayrı "except" ile yakala.', 'Coff does not know "except*". Catch the errors one by one with "except".');
       const type = this.is(':') || this.on('line') ? undefined : this.value();
       if (this.is(',')) fail(this.now, 'Birden çok hata türü parantez içinde yazılır: except (OSError, ValueError):', 'Several kinds of errors stand in brackets: except (OSError, ValueError):');
       const name = this.take('as') ? this.name('"as" sözcüğünden sonra bir ad gelir.', 'After "as" comes a name.').text : undefined;
@@ -253,11 +396,27 @@ class Parser {
   private with(async = false): Stat {
     const at = this.list[this.at++]!;
     const items: { value: Expr; target?: Expr }[] = [];
+    // `with (open(a) as f, open(b) as g):`
+    const around = era.three && this.is('(') && this.asInside() && this.take('(');
     do {
+      if (around && this.is(')')) break;
       const value = this.value();
       items.push({ value, ...(this.take('as') && { target: this.target(this.unary()) }) });
     } while (this.take(','));
+    if (around && !this.take(')')) this.odd();
     return { k: 'with', at, items, body: this.block(), async };
+  }
+
+  /** Whether `as` stands directly in the bracket that opens here. */
+  private asInside(): boolean {
+    for (let i = this.at, deep = 0; ; i++) {
+      const t = this.list[i]!;
+      if (t.kind === 'line' || t.kind === 'end') return false;
+      if (t.kind === 'sign' && '([{'.includes(t.text)) deep++;
+      else if (t.kind === 'sign' && ')]}'.includes(t.text)) {
+        if (--deep === 0) return false;
+      } else if (deep === 1 && t.text === 'as') return true;
+    }
   }
 
   private async(marks: Expr[]): Stat {
@@ -286,14 +445,14 @@ class Parser {
     if (!this.take('(')) fail(this.gap, `Fonksiyonun adından sonra parantez gelir: def ${at.text}():`, `After the name of a function come brackets: def ${at.text}():`);
     const params = this.params(')');
     this.need(')', 'Kapanan parantez ) eksik.', 'The closing bracket ) is missing.');
-    if (this.take('->')) this.value();
+    const gives = this.take('->') && this.value();
     const loops = this.inLoop;
     this.inLoop = 0;
     this.inFunction++;
     const body = this.block();
     this.inFunction--;
     this.inLoop = loops;
-    return { k: 'def', at, name: at.text, params, body, marks, async };
+    return { k: 'def', at, name: at.text, params, body, marks, async, ...(gives && { gives }) };
   }
 
   private params(end: string): Params {
@@ -305,17 +464,25 @@ class Parser {
       return t.text;
     };
     let late = false;
+    const hint = (name: string): void => {
+      if (end === ')' && this.take(':')) (out.hints ??= []).push({ name, value: this.value() });
+    };
     while (!this.is(end)) {
+      if (era.three && out.names.length && !late && this.take('/')) {
+        if (!this.take(',')) break;
+        continue;
+      }
       if (this.is('/')) fail(this.now, 'MicroPython parametreler arasında / kullanmaz.', 'MicroPython does not use / between parameters.');
       if (this.take('**')) {
         out.stars = add(this.name('** işaretinden sonra bir ad gelir.', 'After ** comes a name.'));
+        hint(out.stars);
       } else if (this.take('*')) {
         late = true;
-        if (!this.is(',')) out.star = add(this.name('* işaretinden sonra bir ad gelir.', 'After * comes a name.'));
+        if (!this.is(',')) hint((out.star = add(this.name('* işaretinden sonra bir ad gelir.', 'After * comes a name.'))));
       } else {
         const t = this.name('Burada bir parametre adı olmalı.', 'There has to be the name of a parameter here.');
         add(t);
-        if (end === ')' && this.take(':')) this.value();
+        hint(t.text);
         const init = this.take('=') ? this.value() : undefined;
         if (!late) {
           if (!init && out.names.at(-1)?.init) fail(t, `"${t.text}" için de bir başlangıç değeri gerekir ya da onu öne al: değeri olanlar sonda durur.`, `"${t.text}" needs a value too, or has to move forward: parameters with a value stand at the end.`);
@@ -399,7 +566,7 @@ class Parser {
         value = this.is('yield') ? this.yield() : this.values(true);
       }
       // MicroPython knows `SPEED = const(9600)` by itself, also when nobody has imported const.
-      if (targets.length === 1 && first.k === 'name' && value.k === 'call' && value.fn.k === 'name' && value.fn.name === 'const' && value.args.length === 1) value = value.args[0]!.value;
+      if (!era.three && targets.length === 1 && first.k === 'name' && value.k === 'call' && value.fn.k === 'name' && value.fn.name === 'const' && value.args.length === 1) value = value.args[0]!.value;
       return void out.push({ k: 'assign', at: first.at, targets, value });
     }
     const sign = this.now;
@@ -415,9 +582,9 @@ class Parser {
       if (this.ends() && first.k === 'name' && KEYWORDS.has(first.name.toLowerCase())) this.small(this.list[this.at - 2]!);
       if (this.ends()) fail(colon, 'Buradaki iki nokta (:) fazla.', 'This colon (:) is too much.');
       if (first.k === 'name' && first.name === 'else') fail(first.at, '"else" yanlış yerde.', '"else" is in the wrong place.');
-      this.value();
-      if (this.take('=')) return void out.push({ k: 'assign', at: first.at, targets: [this.target(first)], value: this.values() });
-      return void out.push({ k: 'hint', at: first.at, target: first });
+      const hint = this.value();
+      if (this.take('=')) return void out.push({ k: 'assign', at: first.at, targets: [this.target(first)], value: this.is('yield') ? this.yield() : this.values(), hint });
+      return void out.push({ k: 'hint', at: first.at, target: first, hint });
     }
     out.push({ k: 'expr', at: first.at, value: first });
   }

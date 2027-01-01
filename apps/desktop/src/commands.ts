@@ -1,4 +1,5 @@
 import type { Text } from '@coff/catalog';
+import { PI } from './commands-pi.ts';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -17,7 +18,7 @@ const PYTHON = {
   return: t('Fonksiyonu bitirir ve bu değeri geri verir.', 'Ends the function and gives this value back.'),
   class: t('Kendi nesne türünü yazarsın: değerleri ve işleri bir arada tutar.', 'Makes a kind of object of your own: it keeps values and what can be done with them together.'),
   import: t('Bir modülü programa alır, örneğin import time.', 'Brings a module into the program, for example import time.'),
-  from: t('Modülden yalnız istediğin adları alır: from machine import Pin', 'Takes only the names you want out of a module: from machine import Pin'),
+  from: t('Modülden yalnız istediğin adları alır: from time import sleep', 'Takes only the names you want out of a module: from time import sleep'),
   with: t('Dosyayı iş bitince kendiliğinden kapatır: with open("a.txt") as f:', 'Closes a file by itself when the work is done: with open("a.txt") as f:'),
   try: t('Altındaki satırlarda hata olursa program durmaz, except bölümüne geçer.', 'When a line below fails, the program does not stop but goes on at except.'),
   except: t('try bölümünde hata olunca çalışır.', 'Runs when something in the try part fails.'),
@@ -143,6 +144,7 @@ const PYTHON = {
   'DHT.measure': t('Ölçüm yapar. Sonra temperature() ve humidity() okunur.', 'Measures. Read temperature() and humidity() after it.'),
   'DHT.temperature': t('Son ölçülen sıcaklık, santigrat derece.', 'The temperature of the last measurement in degrees Celsius.'),
   'DHT.humidity': t('Son ölçülen nem, yüzde.', 'The humidity of the last measurement in percent.'),
+  I2CTarget: t('Kartı bir I2C sensörü gibi cevap veren yapar: I2CTarget(0, addr=0x41, mem=bytearray(8)). Soran kart mem içindeki baytları okur ve yazar.', 'Makes the board answer like an I2C sensor: I2CTarget(0, addr=0x41, mem=bytearray(8)). The board that asks reads and writes the bytes in mem.'),
   OneWire: t('Tek veri kablosuyla konuşan parçaların hattı. Kablo ile 3V3 arasına 4,7 kΩ direnç gerekir: OneWire(Pin(15))', 'The line of parts that talk over one data wire. It needs a 4.7 kΩ resistor between the wire and 3V3: OneWire(Pin(15))'),
   DS18X20: t('DS18B20 sıcaklık sensörleri. Önce scan() ile hattakileri bulur, sonra ölçtürüp okursun.', 'DS18B20 temperature sensors. First find them with scan(), then make them measure and read them.'),
   'DS18X20.scan': t('Kablodaki sensörleri bulur ve liste verir.', 'Finds the sensors on the wire and gives a list.'),
@@ -195,6 +197,33 @@ const PYTHON = {
   'Pot.value': t('Kolun yeri: 0 ile 1 arasında bir sayı.', 'Where the knob stands: a number from 0 to 1.'),
   'DistanceSensor.distance': t('Önündeki şeye uzaklığı metre olarak verir. Bir şey yoksa None olur.', 'Gives the distance to what is in front of it in metres. It is None when there is nothing.'),
 
+  asm_pio: t('Altındaki fonksiyonu PIO programına çevirir. PIO, Pico’da işlemciden ayrı çalışan küçük bir birimdir. Pinlerin nasıl başlayacağı parantezin içine yazılır: set_init=PIO.OUT_LOW', 'Turns the function below into a program for the PIO, a small unit of the Pico that works apart from the processor. How the pins start goes into the brackets: set_init=PIO.OUT_LOW'),
+  StateMachine: t('Bir PIO programını çalıştıran küçük makine: numarası, program, saniyede kaç adım (freq) ve pinler. Pico’da 8 tane vardır.', 'The small machine that runs a program of the PIO: its number, the program, how many steps a second (freq) and the pins. A Pico has 8 of them.'),
+  'StateMachine.active': t('active(1) makineyi çalıştırır, active(0) durdurur.', 'active(1) starts the machine, active(0) stops it.'),
+  'StateMachine.put': t('Makineye bir sayı ya da bir liste gönderir. PIO programı onu pull() ile alır.', 'Sends a number or a list to the machine. The PIO program takes it with pull().'),
+  'StateMachine.get': t('Makineden bir sayı alır. PIO programı onu push() ile gönderir. Sayı gelene kadar bekler.', 'Takes a number from the machine, which the PIO program sends with push(). It waits until there is one.'),
+  'StateMachine.exec': t('Makineye tek bir komut yaptırır: sm.exec("set(pins, 1)")', 'Lets the machine do a single instruction: sm.exec("set(pins, 1)")'),
+  'StateMachine.irq': t('PIO programı irq ile haber verince çalışacak fonksiyon.', 'The function that runs when the PIO program calls with irq.'),
+  'StateMachine.rx_fifo': t('Kaç sayının okunmayı beklediğini verir.', 'Gives how many numbers wait to be read.'),
+  'asm_pio.set': t('Pinleri ya da x, y sayılarını ayarlar. Bir komut bir adım sürer: set(pins, 1) [9] dokuz adım daha bekler.', 'Sets pins, or the numbers x and y. An instruction takes one step: set(pins, 1) [9] waits nine more.'),
+  'asm_pio.jmp': t('Bir etikete atlar. Koşul da yazılabilir: jmp(x_dec, "tekrar") x sıfır değilse atlar, x’i de bir azaltır.', 'Jumps to a label. It can have a condition: jmp(x_dec, "again") takes one off x and jumps unless it was zero.'),
+  'asm_pio.label': t('Atlanacak yere bir ad verir.', 'Gives a name to a place to jump to.'),
+  'asm_pio.nop': t('Bir adım boyunca hiçbir şey yapmaz. nop() [31] otuz bir adım daha bekler.', 'Does nothing for one step. nop() [31] waits thirty-one more.'),
+  'asm_pio.wait': t('Pin istenen durumda olana kadar bekler: wait(1, pin, 0) ilk giriş pininin açılmasını bekler.', 'Waits until a pin is as wanted: wait(1, pin, 0) waits for the first input pin to go on.'),
+  'asm_pio.in_': t('Pinleri okuyup isr içinde biriktirir: in_(pins, 1)', 'Reads pins and collects them in isr: in_(pins, 1)'),
+  'asm_pio.out': t('osr içindeki bitleri pinlere ya da x, y içine çıkarır: out(pins, 1)', 'Moves bits from osr to pins, or into x and y: out(pins, 1)'),
+  'asm_pio.push': t('isr içinde biriken sayıyı programa gönderir. Program onu sm.get() ile alır.', 'Sends the number in isr to the program, which takes it with sm.get().'),
+  'asm_pio.pull': t('Programın sm.put() ile gönderdiği sayıyı osr içine alır. Sayı gelene kadar bekler.', 'Takes the number that the program sent with sm.put() into osr. It waits until there is one.'),
+  'asm_pio.mov': t('Bir sayıyı kopyalar: mov(x, osr)', 'Copies a number: mov(x, osr)'),
+  'asm_pio.irq': t('Programa haber verir: irq(rel(0)) sm.irq ile verilen fonksiyonu çalıştırır.', 'Calls the program: irq(rel(0)) runs the function given with sm.irq.'),
+  'asm_pio.wrap': t('Buraya gelince wrap_target() satırına geri dönülür. Dönüş süre almaz.', 'From here it goes back to wrap_target(). Going back takes no time.'),
+  'asm_pio.wrap_target': t('Sonsuz tekrarın başladığı yer.', 'Where the endless round begins.'),
+  RMT: t('ESP32’de pinden kesin uzunlukta darbeler gönderir. resolution_hz saniyede kaç adım sayılacağıdır; 1000000 yazarsan bir adım 1 mikrosaniyedir.', 'Sends pulses with exact lengths out of a pin of an ESP32. resolution_hz is how many steps it counts a second; with 1000000 one step is 1 microsecond.'),
+  'RMT.write_pulses': t('Darbeleri sırayla gönderir: write_pulses((10, 20, 30), 1) 10 adım açık, 20 kapalı, 30 açık.', 'Sends pulses one after the other: write_pulses((10, 20, 30), 1) is 10 steps on, 20 off, 30 on.'),
+  'RMT.wait_done': t('Gönderme bittiyse True verir. timeout ile o kadar milisaniye bekler.', 'Gives True when everything is sent. With timeout it waits for so many milliseconds.'),
+  RMTRX: t('ESP32’de bir pine gelen darbelerin uzunluklarını yazar.', 'Writes down the lengths of the pulses that arrive at a pin of an ESP32.'),
+  'RMTRX.get_data': t('Gelen darbeleri liste olarak verir: artı sayılar açık, eksi sayılar kapalı süredir. Yeni bir şey yoksa None verir.', 'Gives the pulses that came as a list: numbers above zero are times on, below zero times off. None when there is nothing new.'),
+
   WLAN: t('Kartın WiFi’si. network.STA_IF bir ağa girer, network.AP_IF kendi ağını açar.', 'The WiFi of the board. network.STA_IF joins a network, network.AP_IF opens one of its own.'),
   'WLAN.active': t('WiFi’yi açar ya da kapatır. Bağlanmadan önce active(True) gerekir.', 'Switches the WiFi on or off. active(True) is needed before you connect.'),
   'WLAN.connect': t('Ağa bağlanmaya başlar: ağın adı ve şifresi. isconnected() True olana kadar bekle.', 'Starts to join a network: its name and password. Wait until isconnected() is True.'),
@@ -208,10 +237,10 @@ const PYTHON = {
 } satisfies Record<string, Text>;
 
 /** Its words in the order in which they stand above: the useful ones of each kind come first. */
-export const PYTHON_ORDER: readonly string[] = Object.keys(PYTHON).map((name) => `py ${name}`);
+export const PYTHON_ORDER: readonly string[] = Object.keys({ ...PYTHON, ...PI }).map((name) => `py ${name}`);
 
 /** What the commands of a program do, in one sentence. The words of Python are found too, but are not in the list of those of Arduino. */
-export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object.fromEntries(Object.entries(PYTHON).map(([name, words]) => [`py ${name}`, words]))) as Record<string, Text>, {
+export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object.fromEntries(Object.entries({ ...PYTHON, ...PI }).map(([name, words]) => [`py ${name}`, words]))) as Record<string, Text>, {
   setup: t('Kart açılınca bir kez çalışır.', 'Runs once when the board starts.'),
   loop: t('setup bitince durmadan yeniden çalışır.', 'Runs again and again after setup.'),
   pinMode: t('Pinin çıkış mı giriş mi olacağını söyler: OUTPUT, INPUT ya da INPUT_PULLUP.', 'Says whether a pin is an output or an input: OUTPUT, INPUT or INPUT_PULLUP.'),
@@ -246,17 +275,43 @@ export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object
   ledcAttach: t('ESP32’de pini PWM için hazırlar: saniyede kaç kez ve kaç basamaklı.', 'Gets a pin of an ESP32 ready for PWM: how often a second and with how many bits.'),
   ledcWrite: t('ledcAttach ile hazırlanan pinin ne kadar açık kalacağını ayarlar.', 'Sets how long the pin prepared with ledcAttach stays on.'),
   ledcWriteTone: t('ESP32’de pinden ses sinyali verir.', 'Sends a sound signal out of a pin of an ESP32.'),
+  ledcAttachChannel: t('ledcAttach gibi, ama kanalı sen seçersin. Aynı kanaldaki pinler birlikte değişir.', 'Like ledcAttach, but you choose the channel. Pins with the same channel change together.'),
+  rmtInit: t('ESP32’de bir pini kesin uzunlukta darbeler için hazırlar: pin, yön, bellek ve saniyede kaç adım.', 'Gets a pin of an ESP32 ready for pulses with exact lengths: the pin, the direction, the memory and how many steps a second.'),
+  rmtWrite: t('Listedeki darbeleri gönderir ve bitmesini bekler.', 'Sends the pulses of a list and waits until they are out.'),
+  rmtWriteLooping: t('Listedeki darbeleri durmadan tekrarlar, program bu sırada devam eder. Boş liste durdurur.', 'Repeats the pulses of a list for ever while the program goes on. An empty list stops it.'),
+  rmtRead: t('Pine gelen darbeleri bir listeye yazar.', 'Writes the pulses that arrive at a pin into a list.'),
+  pio_add_program: t('Pico’da pioasm’ın ürettiği programı PIO’nun belleğine koyar ve yerini verir.', 'Puts a program made by pioasm into the memory of the PIO of a Pico and gives its place.'),
+  pio_claim_unused_sm: t('PIO’da boş duran bir durum makinesinin numarasını verir.', 'Gives the number of a state machine of the PIO that nobody uses.'),
+  pio_sm_set_enabled: t('Durum makinesini çalıştırır (true) ya da durdurur (false).', 'Starts a state machine (true) or stops it (false).'),
+  pio_sm_set_clkdiv: t('Durum makinesinin hızını ayarlar: çipin saati bu sayıya bölünür.', 'Sets the speed of a state machine: the clock of the chip is divided by this number.'),
+  pio_sm_put_blocking: t('Durum makinesine bir sayı gönderir. Yer yoksa bekler.', 'Sends a number to a state machine. It waits when there is no room.'),
+  pio_sm_get_blocking: t('Durum makinesinden bir sayı alır. Yoksa gelene kadar bekler.', 'Takes a number from a state machine. It waits until there is one.'),
+  pwm_set_gpio_level: t('Pico’da pinin her turda kaç adım açık kalacağını ayarlar.', 'Sets for how many steps of each round a pin of the Pico stays on.'),
+  multicore_launch_core1: t('Pico’nun ikinci çekirdeğinde bu fonksiyonu çalıştırır.', 'Runs this function on the second core of the Pico.'),
   bitRead: t('Sayının tek bir basamağını (0 ya da 1) verir.', 'Gives a single bit (0 or 1) of a number.'),
   bitWrite: t('Sayının tek bir basamağını değiştirir.', 'Changes a single bit of a number.'),
   Wire: t('Kartın I2C hattı. Ekranlar ve birçok sensör iki kabloyla onun üzerinden konuşur: SDA ve SCL.', 'The I2C bus of the board. Displays and many sensors talk over its two wires, SDA and SCL.'),
   Serial: t('USB kablosundan bilgisayarla yazışır. Yazdıkları seri ekranda görünür.', 'Talks to the computer over the USB cable. What it writes shows in the serial monitor.'),
-  'Serial.begin': t('Yazışmayı başlatır. Seri ekranla aynı hız yazılır, burada hız kendiliğinden uyar.', 'Starts the connection. The serial monitor needs the same speed; here it follows by itself.'),
+  'Serial.begin': t('Yazışmayı başlatır. Seri ekran da aynı hızda olmalı; burada sen değiştirmedikçe kendiliğinden uyar.', 'Starts the connection. The serial monitor needs the same speed; here it follows by itself unless you choose another one.'),
   'Serial.print': t('Seri ekrana yazar, satırı bitirmez.', 'Writes to the serial monitor without ending the line.'),
   'Serial.println': t('Seri ekrana yazar ve alt satıra geçer.', 'Writes to the serial monitor and ends the line.'),
   'Serial.available': t('Bilgisayardan kaç harf geldiğini verir.', 'Gives how many characters came from the computer.'),
   'Serial.read': t('Bilgisayardan gelen bir harfi okur. Gelen yoksa -1 verir.', 'Reads one character from the computer. Gives -1 when there is none.'),
   'Serial.readStringUntil': t('Verdiğin harfe kadar gelen metni okur.', 'Reads the text up to the character you name.'),
   'Serial.parseInt': t('Gelen metindeki ilk sayıyı okur.', 'Reads the first number in the text that came.'),
+  'Serial.write': t('Baytı olduğu gibi gönderir: write(65) bir A harfi yollar.', 'Sends a byte as it is: write(65) sends the letter A.'),
+  'Serial.setTimeout': t('readString, parseInt ve benzerleri en çok bu kadar milisaniye bekler. Yazmazsan 1000 olur.', 'For how many milliseconds readString, parseInt and the like wait at most. It is 1000 unless you set it.'),
+  'Wire.begin': t('I2C hattını başlatır. Parantez boşsa bu kart sorar; içine adres yazarsan, örneğin 8, kart o adreste cevap verir.', 'Starts the I2C line. With empty brackets this board asks; with an address in them, such as 8, it answers at that address.'),
+  'Wire.beginTransmission': t('Bu adrese gidecek baytları toplamaya başlar. Baytlar endTransmission ile yola çıkar.', 'Begins to collect bytes for this address. They leave with endTransmission.'),
+  'Wire.endTransmission': t('Toplanan baytları gönderir. 0 verirse yerine ulaştı, 2 verirse o adreste kimse yok.', 'Sends the collected bytes. 0 means that they arrived, 2 that nobody is at that address.'),
+  'Wire.requestFrom': t('Bir adresten bu kadar bayt ister ve kaç bayt geldiğini verir. Baytları Wire.read ile okursun.', 'Asks an address for so many bytes and gives how many came. Read them with Wire.read.'),
+  'Wire.write': t('Bir baytı gönderilecekler arasına koyar. onRequest fonksiyonunda soran karta gidecek cevaptır.', 'Adds a byte to those that will be sent. In the onRequest function it is the answer for the board that asks.'),
+  'Wire.read': t('Gelen baytlardan sıradakini verir.', 'Gives the next one of the bytes that came.'),
+  'Wire.available': t('Okunmayı bekleyen kaç bayt olduğunu verir.', 'Gives how many bytes wait to be read.'),
+  'Wire.onReceive': t('Başka bir kart bu karta bayt yazınca çalışacak fonksiyon. Kaç bayt geldiği içine verilir.', 'The function that runs when another board has written bytes to this one. It is told how many came.'),
+  'Wire.onRequest': t('Başka bir kart bu karttan bayt isteyince çalışacak fonksiyon. Cevabı Wire.write ile yazar.', 'The function that runs when another board asks this one for bytes. It writes the answer with Wire.write.'),
+  'SPI.begin': t('SPI hattını başlatır. Bu kart saati verir; dinleyen parçayı seçme pinini LOW yaparak seçersin.', 'Starts the SPI line. This board gives the clock; you select a part by pulling its select pin LOW.'),
+  'SPI.transfer': t('Bir bayt gönderir ve aynı anda gelen baytı verir.', 'Sends a byte and gives the one that came in at the same time.'),
   HIGH: t('Pin açık: 5 V’luk kartta 5 V, 3,3 V’luk kartta 3,3 V.', 'Pin on: 5 V on a 5 V board, 3.3 V on a 3.3 V board.'),
   LOW: t('Pin kapalı: 0 V.', 'Pin off: 0 V.'),
   INPUT_PULLUP: t('Giriş, içeride artıya bağlı bir dirençle. Düğmeye basılmazken HIGH, basılınca LOW okunur.', 'An input with a resistor to plus inside. Reads HIGH while the button is open and LOW when it is pressed.'),
@@ -296,7 +351,11 @@ export function pythonCommand(source: string, name: string, owner?: string): str
   } else {
     const from = new RegExp(`^[ \\t]*from\\s+u?(\\w+)\\s+import\\b[^\\n#]*\\b${name}\\b`, 'mu').exec(source)?.[1];
     if (from) tries.push(`${from}.${name}`);
+    // Inside a program for the PIO `set` and `irq` mean something else.
+    if (/@(?:rp2\.)?asm_pio\b/.test(source)) tries.push(`asm_pio.${name}`);
     tries.push(name);
   }
-  return tries.map((n) => `py ${n}`).find((n) => COMMANDS[n]);
+  // On a Raspberry Pi the same names belong to another library.
+  const all = /^[ \t]*(?:from|import)\s+gpiozero\b/m.test(source) ? tries.flatMap((n) => [`gpiozero.${n}`, n]) : tries;
+  return all.map((n) => `py ${n}`).find((n) => COMMANDS[n]);
 }

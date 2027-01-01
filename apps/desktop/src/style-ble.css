@@ -1,0 +1,51 @@
+/* The phone that uses Bluetooth LE */
+.ble-top { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 2px 0 8px; }
+.ble-top .icon { flex: none; color: var(--live); }
+.ble-top strong { flex: 1; min-width: 0; overflow: hidden; font-size: 14.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ble-top span[role='status'] { flex: none; color: var(--soft); font-size: 13px; }
+.phone .phone-screen.ble { height: 380px; }
+.ble-list { display: grid; align-content: start; gap: 8px; height: 100%; padding: 8px; overflow: auto; overscroll-behavior: contain; }
+.ble-list ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+.ble-one { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; width: 100%; min-height: 54px; padding: 8px 12px; border-radius: 10px; background: var(--raised); text-align: left; }
+button.ble-one:hover { background: var(--edge); }
+.ble-one strong { overflow-wrap: anywhere; font-weight: 600; }
+.ble-one em { grid-column: 1; color: var(--soft); font-size: 13px; font-style: normal; overflow-wrap: anywhere; }
+.ble-one > span { grid-area: 1 / 2 / span 2; display: grid; justify-items: end; gap: 2px; color: var(--soft); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ble-bars { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
+.ble-bars i { width: 4px; border-radius: 1px; background: var(--edge-strong); }
+.ble-bars i.on { background: var(--live); }
+
+.ble-service { display: grid; gap: 6px; }
+.ble-service > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 10px; padding: 4px 4px 0; }
+.ble-service > header strong { font-size: 14px; font-weight: 600; }
+.ble-service code { min-width: 0; color: var(--hint); font: 400 11.5px var(--mono); overflow-wrap: anywhere; }
+.ble-value { display: grid; gap: 7px; padding: 10px 12px; border-radius: 10px; background: var(--raised); }
+.ble-value > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 10px; }
+.ble-value > header strong { font-size: 14px; font-weight: 500; }
+.ble-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.ble-now output { min-width: 0; font: 600 18px/1.3 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ble-now span { color: var(--soft); font-size: 12.5px; overflow-wrap: anywhere; }
+.ble-does { display: flex; gap: 6px; }
+.ble-does .press { flex: 1; min-height: 36px; padding: 5px 8px; text-align: center; font-size: 14px; }
+.ble-does .press[aria-pressed='true'] { background: var(--warm); border-color: var(--warm); color: var(--on-warm); font-weight: 600; }
+.ble-write { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.phone .ble-write input { font-family: var(--mono); }
+.ble-write > div { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.ble-write select { flex: none; width: auto; height: 32px; padding: 0 6px; font-size: 13.5px; }
+.ble-write p { min-width: 0; color: var(--soft); font-size: 12.5px; overflow-wrap: anywhere; }
+.ble-list details > summary { padding: 6px 4px; color: var(--soft); font-size: 14px; cursor: pointer; }
+.ble-list details[open] { display: grid; gap: 8px; }
+.ble-fault { display: flex; gap: 8px; padding: 9px 11px; border: 1px solid var(--caution); border-radius: 10px; font-size: 14px; line-height: 1.4; }
+.ble-fault .icon { flex: none; margin-top: 1px; color: var(--caution); }
+.ble-fault span { min-width: 0; overflow-wrap: anywhere; }
+
+.ble-terminal { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 8px; height: 100%; padding: 8px; }
+.ble-terminal .talk-paper { height: auto; border: 0; padding: 4px; }
+.ble-terminal form { display: flex; gap: 6px; }
+.ble-terminal .check, .ble-foot .check { margin: 0; font-size: 13.5px; }
+
+.ble-foot { display: grid; gap: 6px; padding: 2px 4px; }
+.ble-foot label:not(.check) { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; color: var(--soft); font-size: 14px; }
+.ble-foot input[type='range'] { grid-column: 1 / -1; width: 100%; height: 24px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--live); }
+.ble-foot output { color: var(--text); font-variant-numeric: tabular-nums; }

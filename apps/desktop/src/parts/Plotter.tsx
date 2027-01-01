@@ -5,7 +5,7 @@ import { sheetOf, spanOf, stepOf, type Span } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { LEADS } from './Meter.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 /** The colours of the meter and three more, in an order in which neighbours can be told apart by everybody. */
 const COLORS = [...LEADS, { dark: '#d28e05', light: '#f2a600' }, { dark: '#e24d8b', light: '#ee7fac' }, { dark: '#0aac23', light: '#008a17' }].slice(0, CURVES);

@@ -151,7 +151,10 @@ class Crew {
 const blank = (): Strand => ({ stack: [], frames: [], pc: 0, sp: 0, fp: 0, fn: -1, wait: undefined });
 
 const crews = new WeakMap<Machine, Crew>();
-const crew = (m: Machine): Crew => {
+/** The core that the program is on right now. */
+export const coreNow = (m: Machine): number => crews.get(m)?.core ?? 0;
+/** The tasks of a program, or its two cores. */
+export const crew = (m: Machine): Crew => {
   let c = crews.get(m);
   if (!c) crews.set(m, (c = new Crew(m)));
   return c;

@@ -226,6 +226,15 @@ describe('a wrong pin', () => {
   });
 });
 
+describe('pins that a library makes outputs', () => {
+  it('need no pinMode', () => {
+    const place = desk('arduino/uno-r3', { b: 'arduino/uno-r3' }, [['board.D10', 'b.D10'], ['board.GND1', 'b.GND1']]);
+    const program = (begin: string) => `#include <SPI.h>\nvoid setup() {\n  ${begin}\n}\nvoid loop() {\n  digitalWrite(SS, LOW);\n  SPI.transfer(1);\n  digitalWrite(SS, HIGH);\n}\n`;
+    expect(mismatches(program('SPI.begin();'), place)).toEqual([]);
+    expect(only(program('delay(10);'), place).text.en).toMatch(/never makes it an output/);
+  });
+});
+
 describe('one pin for two things', () => {
   it('is found when something is left out', () => {
     const arms = desk('arduino/uno-r3', { a: 'towerpro/sg90', b: 'towerpro/sg90' }, [['board.D9', 'a.Signal'], ['board.D10', 'b.Signal']]);

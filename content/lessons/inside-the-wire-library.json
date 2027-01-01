@@ -1,0 +1,223 @@
+{
+ "id": "inside-the-wire-library",
+ "order": 493,
+ "minutes": 40,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Wire kütüphanesinin içi",
+  "en": "Inside the Wire library"
+ },
+ "summary": {
+  "tr": "Kütüphane kullanmadan, çipin yazmaçlarıyla bir sensörden sıcaklık okur.",
+  "en": "Reads the temperature from a sensor without a library, with the registers of the chip."
+ },
+ "project": {
+  "format": 1,
+  "name": "Inside the Wire library",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "generic/cjmcu-75",
+    "at": [
+     98,
+     18
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "sensor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört kablo",
+    "en": "Four wires"
+   },
+   "text": {
+    "tr": "Sensörü 5V, GND, A4 (SDA) ve A5 (SCL) pinlerine bağla. Bu iki pinin arkasında ATmega328P çipinin TWI adlı donanımı durur.",
+    "en": "Connect the sensor to 5V, GND, A4 (SDA) and A5 (SCL). Behind these two pins sits a piece of the ATmega328P chip called TWI."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the clock"
+   },
+   "text": {
+    "tr": "Yazmaç, çipin içinde donanımı yöneten bir bayttır. TWBR hattın hızını seçer: 16 MHz / (16 + 2 x 72) = 100 kHz.",
+    "en": "A register is a byte inside the chip that controls its hardware. TWBR sets the speed of the line: 16 MHz / (16 + 2 x 72) = 100 kHz."
+   },
+   "pins": [
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ver işi, bekle, sor",
+    "en": "Order, wait, ask"
+   },
+   "text": {
+    "tr": "TWCR'ye ne yapılacağını yazarsın, iş bitince TWINT biti 1 olur. TWSR ne olduğunu söyler: başladı mı, sensör cevap verdi mi? job fonksiyonu bu üç adımı yapar.",
+    "en": "You write into TWCR what has to be done; when it is done, the bit TWINT is 1. TWSR tells how it went: has it begun, has the sensor answered? The function job does these three things."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki baytı birleştir",
+    "en": "Join two bytes"
+   },
+   "text": {
+    "tr": "Sensör önce büyük, sonra küçük baytı gönderir. İlkinden sonra TWEA ile \"devam et\", ikincisinden sonra onsuz \"yeter\" dersin. 11 bitlik sayının her basamağı 0,125 derecedir.",
+    "en": "The sensor sends the large byte first, then the small one. After the first you say \"go on\" with TWEA, after the second \"enough\" without it. Each step of the 11 bit number is 0.125 degrees."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <util/twi.h>  // durumların adları: TW_START ve ötekiler\n\nconst byte SENSOR = 0x48;\n\n// Donanıma bir iş verir, bitmesini bekler, ne olduğunu söyler\nbyte job(byte bits) {\n  TWCR = bits | _BV(TWINT) | _BV(TWEN);\n  while (!(TWCR & _BV(TWINT))) {\n  }\n  return TW_STATUS;\n}\n\nvoid stop() {\n  TWCR = _BV(TWSTO) | _BV(TWINT) | _BV(TWEN);\n  while (TWCR & _BV(TWSTO)) {\n  }\n}\n\nbool readSensor(int &value) {\n  if (job(_BV(TWSTA)) != TW_START) return false;\n  TWDR = SENSOR << 1 | TW_READ;\n  if (job(0) != TW_MR_SLA_ACK) {\n    stop();\n    return false;\n  }\n  job(_BV(TWEA));  // büyük bayt, devam et\n  value = TWDR << 8;\n  job(0);  // küçük bayt, yeter\n  value |= TWDR;\n  stop();\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  TWBR = 72;\n  delay(150);  // sensör ilk ölçümünü bitirsin\n}\n\nvoid loop() {\n  int value;\n  if (readSensor(value)) {\n    Serial.print((value >> 5) * 0.125);\n    Serial.println(\" C\");\n  } else {\n    Serial.println(\"Sensör cevap vermiyor\");\n  }\n  delay(500);\n}\n",
+  "en": "#include <util/twi.h>  // the names of the states: TW_START and the others\n\nconst byte SENSOR = 0x48;\n\n// Gives the hardware a job, waits for it and tells how it went\nbyte job(byte bits) {\n  TWCR = bits | _BV(TWINT) | _BV(TWEN);\n  while (!(TWCR & _BV(TWINT))) {\n  }\n  return TW_STATUS;\n}\n\nvoid stop() {\n  TWCR = _BV(TWSTO) | _BV(TWINT) | _BV(TWEN);\n  while (TWCR & _BV(TWSTO)) {\n  }\n}\n\nbool readSensor(int &value) {\n  if (job(_BV(TWSTA)) != TW_START) return false;\n  TWDR = SENSOR << 1 | TW_READ;\n  if (job(0) != TW_MR_SLA_ACK) {\n    stop();\n    return false;\n  }\n  job(_BV(TWEA));  // the large byte, go on\n  value = TWDR << 8;\n  job(0);  // the small byte, enough\n  value |= TWDR;\n  stop();\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  TWBR = 72;\n  delay(150);  // the sensor finishes its first measurement\n}\n\nvoid loop() {\n  int value;\n  if (readSensor(value)) {\n    Serial.print((value >> 5) * 0.125);\n    Serial.println(\" C\");\n  } else {\n    Serial.println(\"The sensor does not answer\");\n  }\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Adres neden bir bit kaydırılır?",
+    "en": "Why is the address shifted by one bit?"
+   },
+   "answer": {
+    "tr": "Hatta ilk giden bayt 7 bit adres ve en sonda tek bir bittir: 0 \"yazacağım\", 1 \"okuyacağım\" der. Wire bunu senin yerine yapar.",
+    "en": "The first byte on the line is 7 bits of address and one last bit: 0 says \"I will write\", 1 says \"I will read\". Wire does that for you."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 25.25
+     }
+    }
+   },
+   "run": 1.2,
+   "said": [
+    "25.25 C",
+    "25.25 C"
+   ],
+   "unsaid": ["does not answer", "0.00 C"]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -10.5
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "-10.50 C"
+  }
+ ]
+}

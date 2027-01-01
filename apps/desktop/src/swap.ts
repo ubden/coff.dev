@@ -1,6 +1,6 @@
 import type { Item, Text } from '@coff/catalog';
-import { buildNets, checkProject, nameOf, swapBoard, type Finding, type Items, type Project, type Swap } from '@coff/project';
-import { build, moveProgram, pinsUsed, runsSketches, speaksPython, type Left, type Problem } from '@coff/sketch';
+import { buildNets, checkProject, nameOf, swapBoard, type Finding, type Items, type Placed, type Project, type Swap } from '@coff/project';
+import { build, languageOf, moveProgram, pinsUsed, runsLinux, runsSketches, speaksPython, type Left, type Problem } from '@coff/sketch';
 
 export interface SwapPlan extends Omit<Swap, 'pins'> {
   /** Pins that changed, with the part at the other end. */
@@ -9,8 +9,8 @@ export interface SwapPlan extends Omit<Swap, 'pins'> {
   same: number;
   /** Lines of the program that a person has to look at. */
   left: Left[];
-  /** Why the program cannot run on the new board at all. */
-  silent?: 'python' | 'sketch';
+  /** Why the program cannot run on the new board at all. `linux`: one of the two is a Raspberry Pi, and its programs are written in another way. */
+  silent?: 'python' | 'sketch' | 'linux';
   /** The program ran on the old board and stops here on the new one. */
   problem?: Problem;
   /** What is wrong with the circuit now and was not before. */
@@ -21,9 +21,9 @@ export interface SwapPlan extends Omit<Swap, 'pins'> {
 export function planSwap(project: Project, items: Items, uid: string, to: Item, lang: 'tr' | 'en', resistor?: Item): SwapPlan {
   const old = project.items.find((i) => i.uid === uid)!;
   const from = items.get(old.item)!;
-  const python = old.language === 'python' ? 'python' : undefined;
+  const python = languageOf(from, old.language) === 'python' ? 'python' : undefined;
   const code = runsSketches(from) ? old.code : undefined;
-  const silent = code === undefined ? undefined : !runsSketches(to) ? 'sketch' : python && !speaksPython(to) ? 'python' : undefined;
+  const silent = code === undefined ? undefined : runsLinux(from) !== runsLinux(to) ? 'linux' : !runsSketches(to) ? 'sketch' : python && !speaksPython(to) ? 'python' : undefined;
   const swap = swapBoard(project, items, uid, to, code === undefined ? undefined : pinsUsed(code, from, python), resistor);
   const all = new Map([...items, [to.id, to], ...(resistor ? [[resistor.id, resistor] as const] : [])]);
 
@@ -36,6 +36,9 @@ export function planSwap(project: Project, items: Items, uid: string, to: Item, 
     next = { ...next, items: next.items.map((i) => (i.uid === uid ? { ...i, code: moved.code } : i)) };
     if (!build(code, from, python).problem) problem = build(moved.code, to, python).problem;
   }
+
+  // It would be read in the wrong language there.
+  if (silent === 'linux') next = { ...next, items: next.items.map((i) => (i.uid === uid ? without(i) : i)) };
 
   const before = new Set(checkProject(project, items).map((f) => key(f, uid)));
   const fresh = checkProject(next, all).filter((f) => f.level !== 'info' && !before.has(key(f, uid)));
@@ -60,6 +63,8 @@ export function planSwap(project: Project, items: Items, uid: string, to: Item, 
     fresh,
   };
 }
+
+const without = ({ code: _, language: __, ...rest }: Placed): Placed => rest;
 
 /** The same trouble at the same part counts as one, whatever the pin of the board is called. */
 const key = (f: Finding, board: string): string => [f.rule, ...(f.pins.some(([uid]) => uid !== board) ? f.pins.filter(([uid]) => uid !== board).flat() : [f.text.en])].join('|');

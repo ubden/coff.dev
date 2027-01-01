@@ -16,6 +16,8 @@ export interface Engine {
   readonly line: number;
   /** Lines in front of which it stops. */
   stops: ReadonlySet<number>;
+  /** The program came to its end and nothing of it goes on, as it is on a computer. */
+  readonly over?: boolean;
   /** Goes on until this moment, at most for `work` milliseconds of computing. */
   run(until: number, work?: number): void;
   /** Goes on after a stop. `step`: only up to the next line. */

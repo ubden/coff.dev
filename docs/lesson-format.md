@@ -16,7 +16,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
-| `language` | Left out for an Arduino sketch, `python` for MicroPython |
+| `language` | Left out for an Arduino sketch, `python` for MicroPython and for the Python 3 of a Raspberry Pi |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 | `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |
 
@@ -24,7 +24,7 @@ The list of the app is called "Examples". It works out by itself what a lesson i
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
-Every circuit needs something that gives power. A battery or supply on the desk does, and a board gets it over its USB cable. `"feed"` on a board in `items` says what is at the other end of that cable: `computer` (500 mA), `charger` or `bank` (2 A), or `none` for no cable. Leave it out where the app is right by itself: no cable when a battery is wired to an input of the board, a power bank for a robot, a charger for a board that takes 500 mA or more, such as a Raspberry Pi 4, and a computer for all others.
+Every circuit needs something that gives power. A battery or supply on the desk does, and a board gets it over its USB cable. `"feed"` on a board in `items` says what is at the other end of that cable: `computer` (500 mA), `charger` or `bank` (2 A), or `none` for no cable. Leave it out where the app is right by itself: no cable when a battery is wired to an input of the board, a power bank for a robot, a charger for a Raspberry Pi with Linux and for a board that takes 500 mA or more, and a computer for all others.
 
 A circuit whose motors can move something can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. The places are in [places.ts](../packages/robot/src/places.ts). The motors and sensors say which robot it is:
 
@@ -66,6 +66,8 @@ A list of moments, one after the other, without switching off in between. Each o
 | `shows` | Texts on a display for letters |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
 | `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home. `method` and `body` send a form |
+| `bluetooth` | The phone uses Bluetooth LE: `{ "connect": "Lamp", "hear": "2a19", "write": { "2a56": 1 } }`. It connects to the device that calls out under this name, listens to changes and writes values, all by their UUID. It stays connected in the next checks until one says `"leave": true`. `"away": 3` puts it three metres away (beyond about 60 the two lose each other), `"beacon": true` lets it call out itself as `Phone` |
+| `values` | What stands in Bluetooth values of that device, `{ "2a19": [80, 90] }`: a text, or a number as `[from, to]`. With `hear` it is the last one that came, without it the phone reads it |
 | `noted` | Words of a hint or a warning that belongs to this moment: a wire that was pulled off on purpose, a part that has to burn out. All others are mistakes |
 
 A check also fails when anything else goes wrong on the way: a short circuit, a part that carries too much, a program that stops, a hint from the simulator.
@@ -81,7 +83,7 @@ A check also fails when anything else goes wrong on the way: a short circuit, a 
 - the two programs differ in more than comments and texts on a screen;
 - `topic`, `level` or `added` has a value the app does not know;
 - there is a board but no program;
-- an Arduino program has no `setup()` or no `loop()`, a MicroPython program no `while True:`.
+- an Arduino program has no `setup()` or no `loop()`, a Python program no `while True:`. On a Raspberry Pi `pause()`, `app.run()` or `serve_forever()` will do as well.
 
 ### How to write one
 

@@ -1,6 +1,6 @@
 import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName, type Text } from '@coff/catalog';
 import { checkProject, isKnob, tellCircuit, type Finding, type Items, type Project } from '@coff/project';
-import { boardOf, doesHere, isIdle, runsSketches, speaksPython } from '@coff/sketch';
+import { boardOf, doesHere, isIdle, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { tellInstead, type Found, type Listed } from './find.ts';
 import type { Report, Sight } from './work.ts';
 
@@ -23,7 +23,7 @@ export function tellItem(item: Item, lang: Lang): string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const lines = [`# ${item.brand === 'Generic' || item.name.startsWith(item.brand) ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
   const board = item.kind === 'board' ? boardOf(item) : undefined;
-  if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: Arduino C++${speaksPython(item) ? ', MicroPython' : ''}.`);
+  if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: ${runsLinux(item) ? 'Python 3' : `Arduino C++${speaksPython(item) ? ', MicroPython' : ''}`}.`);
   if (isIdle(item)) lines.push(`${t('Simülatörde', 'In the simulator')}: ${doesHere(item)[lang]}`);
 
   const limits = (Object.keys(item.limits) as LimitName[]).flatMap((name) => {

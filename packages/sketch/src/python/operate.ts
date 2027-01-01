@@ -2,7 +2,7 @@ import { Op } from './code.ts';
 import { got, Later, call, type Steps } from './later.ts';
 import type { Runner } from './runner.ts';
 import { percent, writing } from './show.ts';
-import { bare, Bound, Bytes, Dict, DictView, digits, Float, Fn, INDEX_ERROR, Instance, isInt, KEY_ERROR, MemoryView, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OVERFLOW_ERROR, PySet, raise, Range, Slice, small, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, whole, ZERO_DIVISION_ERROR, type Value } from './value.ts';
+import { bare, Bound, Bytes, Class, Dict, DictView, digits, era, Float, Fn, hinted, INDEX_ERROR, Instance, isInt, KEY_ERROR, MemoryView, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OVERFLOW_ERROR, PySet, raise, Range, Slice, small, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, whole, ZERO_DIVISION_ERROR, type Value } from './value.ts';
 
 /** What the operators are called in messages and as methods of classes. */
 export const WORD: Record<number, string> = {
@@ -12,7 +12,9 @@ export const WORD: Record<number, string> = {
 
 const nameOf = (v: Value): string => typeOf(v).name;
 const big = (v: Value): bigint => (typeof v === 'bigint' ? v : BigInt(v as number));
-const num = (v: Value): number => (v instanceof Float ? v.v : Math.fround(Number(v)));
+/** A whole number as a float. The small boards round it to 32 bits first. */
+const near = (n: number): number => (era.three ? n : Math.fround(n));
+const num = (v: Value): number => (v instanceof Float ? v.v : near(Number(v)));
 
 /** Functions of the libraries whose result people want to look at. */
 const ANSWERS = new Set('value read read_u16 read_uv any isconnected active status temperature humidity ticks_ms ticks_us time'.split(' '));
@@ -24,7 +26,8 @@ export function forgot(m: Runner, v: Value): void {
   m.world.note(`brackets ${name}`, `${name} bir fonksiyon. Çağrılmadığı için sonucu burada yok. Sonuna parantez yaz: ${name}()`, `${name} is a function. It was not called, so its result is not here. Write brackets behind it: ${name}()`);
 }
 
-export const zero = (): never => raise(ZERO_DIVISION_ERROR, 'divide by zero');
+/** `three`: Python 3 says which kind of division it was. */
+export const zero = (three = 'division by zero'): never => raise(ZERO_DIVISION_ERROR, era.three ? three : 'divide by zero');
 const unsupported = (op: number, change: boolean, a: Value, b: Value): never => raise(TYPE_ERROR, `unsupported types for __${change && op <= Op.SHR ? 'i' : ''}${WORD[op]}__: '${nameOf(a)}', '${nameOf(b)}'`);
 const notText = (v: Value): never => raise(TYPE_ERROR, `can't convert '${nameOf(v)}' object to str implicitly`);
 
@@ -57,14 +60,14 @@ function ints(m: Runner, op: number, a: number | bigint, b: number | bigint): Va
       case Op.ADD: r = a + b; break;
       case Op.SUB: r = a - b; break;
       case Op.MUL: r = a * b + 0; break;
-      case Op.DIV: return b === 0 ? zero() : m.float(Math.fround(a) / Math.fround(b));
+      case Op.DIV: return b === 0 ? zero() : m.float(near(a) / near(b));
       case Op.FLOOR: {
-        if (b === 0) zero();
+        if (b === 0) zero('integer division or modulo by zero');
         // The quotient of two large numbers may not be exact.
         r = Math.abs(a) < 4503599627370496 ? (a - floorMod(a, b)) / b + 0 : NaN;
         break;
       }
-      case Op.MOD: r = b === 0 ? zero() : floorMod(a, b); break;
+      case Op.MOD: r = b === 0 ? zero('integer modulo by zero') : floorMod(a, b); break;
       case Op.AND: case Op.OR: case Op.XOR:
         r = (a | 0) === a && (b | 0) === b ? (op === Op.AND ? a & b : op === Op.OR ? a | b : a ^ b) : NaN;
         break;
@@ -83,9 +86,9 @@ function ints(m: Runner, op: number, a: number | bigint, b: number | bigint): Va
     case Op.ADD: return small(x + y);
     case Op.SUB: return small(x - y);
     case Op.MUL: return small(x * y);
-    case Op.DIV: return y === 0n ? zero() : m.float(Math.fround(Number(x)) / Math.fround(Number(y)));
-    case Op.FLOOR: return y === 0n ? zero() : small(bigDiv(x, y)[0]);
-    case Op.MOD: return y === 0n ? zero() : small(bigDiv(x, y)[1]);
+    case Op.DIV: return y === 0n ? zero() : m.float(near(Number(x)) / near(Number(y)));
+    case Op.FLOOR: return y === 0n ? zero('integer division or modulo by zero') : small(bigDiv(x, y)[0]);
+    case Op.MOD: return y === 0n ? zero('integer modulo by zero') : small(bigDiv(x, y)[1]);
     case Op.AND: return small(x & y);
     case Op.OR: return small(x | y);
     case Op.XOR: return small(x ^ y);
@@ -94,7 +97,7 @@ function ints(m: Runner, op: number, a: number | bigint, b: number | bigint): Va
       if (op === Op.SHL) m.take(Math.ceil(Number(y) / 8));
       return small(op === Op.SHL ? x << y : x >> y);
     case Op.POW:
-      if (y < 0n) return x === 0n ? zero() : m.float(num(a) ** num(b));
+      if (y < 0n) return x === 0n ? zero('0.0 cannot be raised to a negative power') : m.float(num(a) ** num(b));
       m.take(2 * p * Number(y));
       m.took((p * Number(y)) ** 2 * 0.05);
       return small(x ** y);
@@ -107,13 +110,13 @@ function floats(m: Runner, op: number, a: number, b: number): Value {
     case Op.ADD: return m.float(a + b);
     case Op.SUB: return m.float(a - b);
     case Op.MUL: return m.float(a * b);
-    case Op.DIV: return b === 0 ? zero() : m.float(a / b);
-    case Op.FLOOR: return b === 0 ? zero() : m.float(Math.floor(a / b));
-    case Op.MOD: return b === 0 ? zero() : m.float(floorMod(a, b));
+    case Op.DIV: return b === 0 ? zero('float division by zero') : m.float(a / b);
+    case Op.FLOOR: return b === 0 ? zero('float floor division by zero') : m.float(Math.floor(a / b));
+    case Op.MOD: return b === 0 ? zero('float modulo') : m.float(floorMod(a, b));
     case Op.POW:
-      if (a === 0 && b < 0) zero();
+      if (a === 0 && b < 0) zero('0.0 cannot be raised to a negative power');
       // A real one would need complex numbers here, which these boards do not have.
-      if (a < 0 && !Number.isInteger(b)) raise(VALUE_ERROR, 'complex values not supported');
+      if (a < 0 && !Number.isInteger(b)) hinted(VALUE_ERROR, 'Eksi bir sayının böyle bir kuvveti karmaşık bir sayıdır. Coff karmaşık sayılarla hesap yapmaz.', 'Such a power of a negative number is a complex number. Coff does not work with complex numbers.', 'complex values not supported');
       return m.float(a ** b);
   }
   return undefined;
@@ -165,7 +168,7 @@ function work(m: Runner, op: number, change: boolean, a: Value, b: Value): Value
       m.take(a.length * times(b));
       return a.repeat(times(b));
     }
-    if (typeof b !== 'string') return notText(b);
+    if (typeof b !== 'string') return era.three ? undefined : notText(b);
     return op === Op.ADD ? m.text(a + b) : undefined;
   }
   if (Array.isArray(a)) {
@@ -207,7 +210,8 @@ function work(m: Runner, op: number, change: boolean, a: Value, b: Value): Value
       for (let i = 0; i < times(b); i++) out.set(a.data, i * a.data.length);
       return new Bytes(out, a.fixed);
     }
-    const more = rawBytes(b);
+    // On the small boards a text counts as its bytes here, and programs for Bluetooth and sockets use that: b"\x04\x09" + "Box"
+    const more = typeof b === 'string' && !era.three ? new TextEncoder().encode(b) : rawBytes(b);
     if (op !== Op.ADD || !more) return undefined;
     m.take(more.length);
     if (change && !a.fixed) {
@@ -247,6 +251,12 @@ function work(m: Runner, op: number, change: boolean, a: Value, b: Value): Value
 
 /** `a + b`, `a += b` and so on. May need the program's own methods, then the result comes later. */
 export function binary(m: Runner, op: number, change: boolean, a: Value, b: Value): Value {
+  if (era.three && op >= Op.AND && op <= Op.XOR) {
+    // True & False stays True or False there, and int | None is a hint for both of them.
+    if (typeof a === 'boolean' && typeof b === 'boolean') return op === Op.AND ? a && b : op === Op.OR ? a || b : a !== b;
+    const either = op === Op.OR ? era.either(a, b) : undefined;
+    if (either !== undefined) return either;
+  }
   if (a instanceof Instance || b instanceof Instance) return new Later(ownBinary(m, op, change, a, b));
   const v = work(m, op, change, a, b);
   return v === undefined ? unsupported(op, change, a, b) : v;
@@ -365,7 +375,7 @@ export function equal(m: Runner, a: Value, b: Value): boolean {
 function order(m: Runner, op: number, a: Value, b: Value): boolean {
   const by = (x: number | string | bigint, y: number | string | bigint) => (op === Op.LT ? x < y : op === Op.GT ? x > y : op === Op.LE ? x <= y : x >= y);
   if ((isInt(a) || a instanceof Float) && (isInt(b) || b instanceof Float)) return by(a instanceof Float ? a.v : typeof a === 'boolean' ? Number(a) : a, b instanceof Float ? b.v : typeof b === 'boolean' ? Number(b) : b);
-  if (typeof a === 'string') return typeof b === 'string' ? by(a, b) : notText(b);
+  if (typeof a === 'string') return typeof b === 'string' ? by(a, b) : era.three ? unsupported(op, false, a, b) : notText(b);
   const items = (v: Value) => (Array.isArray(v) ? (v as Value[]) : v instanceof Tuple ? v.items : undefined);
   const [x, y] = [items(a), items(b)];
   if (x && y && Array.isArray(a) === Array.isArray(b)) {
@@ -413,6 +423,8 @@ export function contains(m: Runner, box: Value, item: Value): Value {
     if (f !== undefined) return truth(m, m.now(f, item));
     if (box.native !== undefined) return contains(m, box.native, item);
   }
+  const f = box instanceof Class ? box.meta?.find('__contains__') : undefined;
+  if (f !== undefined) return truth(m, m.now(f, box, item));
   if (typeof box === 'string') return typeof item === 'string' ? box.includes(item) : notText(item);
   if (box instanceof Dict) return box.has(item);
   if (box instanceof PySet) return box.has(item);
@@ -424,7 +436,7 @@ export function contains(m: Runner, box: Value, item: Value): Value {
   }
   if (box instanceof Bytes) {
     if (isInt(item)) return box.data.includes(Number(item));
-    const part = rawBytes(item) ?? raise(TYPE_ERROR, 'object with buffer protocol required');
+    const part = typeof item === 'string' && !era.three ? new TextEncoder().encode(item) : (rawBytes(item) ?? raise(TYPE_ERROR, 'object with buffer protocol required'));
     return find(box.data, part, 0) >= 0;
   }
   if (box instanceof DictView) return box.kind === 'keys' ? box.dict.has(item) : box.list().some((v) => equal(m, v, item));
@@ -455,6 +467,9 @@ export function length(m: Runner, v: Value): number {
     if (f !== undefined) return Number(m.now(f));
     if (v.native !== undefined) return length(m, v.native);
   }
+  // How many members an Enum has.
+  const f = v instanceof Class ? v.meta?.find('__len__') : undefined;
+  if (f !== undefined) return Number(m.now(f, v));
   return raise(TYPE_ERROR, `object of type '${nameOf(v)}' has no len()`);
 }
 
@@ -486,12 +501,37 @@ export function cut(s: Slice, n: number): [from: number, to: number, step: numbe
 /** The same for everything that MicroPython can only cut without a step. */
 function plain(s: Slice, n: number): [number, number] {
   const [from, to, step] = cut(s, n);
-  if (step !== 1) raise(NOT_IMPLEMENTED_ERROR, 'only slices with step=1 (aka None) are supported');
+  if (step !== 1) hinted(NOT_IMPLEMENTED_ERROR, 'Burada yalnız adımsız bir dilim olur: x[1:4].', 'Only a slice without a step works here: x[1:4].', 'only slices with step=1 (aka None) are supported');
   return [from, Math.max(from, to)];
 }
 
+/** Every place of a slice with a step. */
+export const steps = ([from, to, step]: [number, number, number]): number[] => {
+  const out: number[] = [];
+  for (let i = from; step > 0 ? i < to : i > to; i += step) out.push(i);
+  return out;
+};
+/** The small boards cut texts, tuples and bytes only without a step. */
+const stepped = (key: Value): key is Slice => era.three && key instanceof Slice && key.step !== null && key.step !== 1;
+
 export function getItem(m: Runner, o: Value, key: Value): Value {
-  if (Array.isArray(o)) {
+  if (stepped(key)) {
+    if (typeof o === 'string') {
+      const letters = wide(o) ?? o;
+      return m.text(steps(cut(key, letters.length)).map((i) => letters[i]).join(''));
+    }
+    if (o instanceof Tuple) return m.tuple(steps(cut(key, o.items.length)).map((i) => o.items[i]));
+    if (o instanceof Bytes) return new Bytes(Uint8Array.from(steps(cut(key, o.data.length)), (i) => o.data[i]!), o.fixed);
+    if (o instanceof NumberList) {
+      const from = o.data as Float64Array;
+      return new NumberList(o.code, (from.constructor as Float64ArrayConstructor).from(steps(cut(key, from.length)), (i) => from[i]!));
+    }
+  }
+  // `list[int]` and `dict[str, int]` only tell people what is in it.
+  if (era.three && o instanceof Class) {
+    const f = o.meta?.find('__getitem__');
+    return f === undefined ? o : new Later(call(f, o, key));
+  }  if (Array.isArray(o)) {
     if (!(key instanceof Slice)) return o[place('list', o.length, key)];
     const [from, to, step] = cut(key, o.length);
     if (step === 1) {
@@ -540,6 +580,10 @@ export function getItem(m: Runner, o: Value, key: Value): Value {
   if (o instanceof Instance) {
     const f = m.method(o, '__getitem__');
     if (f !== undefined) return new Later(call(f, key));
+    if (era.three && o.native instanceof Dict && !o.native.has(key)) {
+      const missing = o.cls.find('__missing__');
+      if (missing !== undefined) return new Later(call(missing, o, key));
+    }
     if (o.native !== undefined) return getItem(m, o.native, key);
   }
   return raise(TYPE_ERROR, `'${nameOf(o)}' object isn't subscriptable`);
@@ -559,6 +603,19 @@ export function setItem(m: Runner, o: Value, key: Value, v: Value): Value {
       o[place('list', o.length, key)] = v;
       return null;
     }
+    if (era.three)
+      return m.all(v, (items) => {
+        if (!stepped(key)) {
+          const [from, to] = plain(key, o.length);
+          o.splice(from, to - from, ...items);
+          return null;
+        }
+        const places = steps(cut(key, o.length));
+        if (places.length !== items.length) raise(VALUE_ERROR, `attempt to assign sequence of size ${items.length} to extended slice of size ${places.length}`);
+        const fresh = [...items];
+        places.forEach((at, i) => (o[at] = fresh[i]));
+        return null;
+      });
     const items = Array.isArray(v) ? [...(v as Value[])] : v instanceof Tuple ? v.items : raise(TYPE_ERROR, `object '${nameOf(v)}' isn't a tuple or list`);
     const [from, to] = plain(key, o.length);
     o.splice(from, to - from, ...items);
@@ -603,7 +660,8 @@ export function setItem(m: Runner, o: Value, key: Value, v: Value): Value {
 
 export function delItem(m: Runner, o: Value, key: Value): Value {
   if (Array.isArray(o)) {
-    if (key instanceof Slice) {
+    if (stepped(key)) for (const i of steps(cut(key, o.length)).sort((a, b) => b - a)) o.splice(i, 1);
+    else if (key instanceof Slice) {
       const [from, to] = plain(key, o.length);
       o.splice(from, to - from);
     } else o.splice(place('list', o.length, key), 1);

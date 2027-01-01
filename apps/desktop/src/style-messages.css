@@ -6,6 +6,8 @@
 .messages-bar .button { margin-left: auto; padding: 4px; }
 .messages ol { grid-column: 1; min-height: 0; margin: 0; padding: 0; overflow: hidden auto; list-style: none; border-radius: 8px; background: var(--deep); }
 .messages li button { display: grid; grid-template-columns: 58px 30px minmax(0, 1.1fr) minmax(0, 1fr); align-items: baseline; gap: 9px; width: 100%; padding: 3px 10px 3px 6px; text-align: left; font-size: 13.5px; }
+.messages .pairs button { grid-template-columns: 58px 30px minmax(0, 2fr) minmax(0, 1fr); }
+.messages li .who { display: flex; gap: 4px; }
 .messages li button:hover { background: var(--raised); }
 .messages li button[aria-pressed='true'] { background: var(--edge); }
 .messages time { color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }

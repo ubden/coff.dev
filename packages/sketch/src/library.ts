@@ -31,6 +31,10 @@ export interface Library {
   needs?: string[];
   /** Boards that have no such library, and the one they use in its place. */
   instead?: Partial<Record<Chip['family'], string>>;
+  /** Why a board cannot use it, by the macros of the board. */
+  lacks?: (macros: Record<string, string>) => { tr: string; en: string } | undefined;
+  /** For the core of a board: names that bring a header along, because `Arduino.h` includes it there. */
+  homes?: Record<string, string>;
 }
 
 export interface Signature {

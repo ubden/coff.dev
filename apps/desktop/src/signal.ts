@@ -1,4 +1,4 @@
-import type { Message } from '@coff/sketch';
+import { PLAIN, type Message } from '@coff/sketch';
 
 /** How a message looks on its wires, one bit after the other. One unit to the right is one bit. */
 export interface Signal {
@@ -93,18 +93,19 @@ function spi({ pins, sent, back, count }: Message): Signal {
   return { lines, marks, wide: x + 1, more: count - bytes.length };
 }
 
-function uart({ sent, count }: Message): Signal {
+function uart({ sent, count, format = PLAIN }: Message): Signal {
   const line = new Wire(1);
   const marks: Signal['marks'] = [];
   let x = 1;
   const bytes = sent.slice(0, DRAWN);
   for (const byte of bytes) {
-    marks.push({ from: x, to: x + 1, kind: 'edge', label: '0' }, { from: x + 1, to: x + 9, kind: 'data', label: letterOf(byte) ?? hex(byte) }, { from: x + 9, to: x + 10, kind: 'edge', label: '1' });
-    line.to(x, 0);
-    // The smallest bit goes first.
-    for (const [i, b] of bitsOf(byte).reverse().entries()) line.to(x + 1 + i, b);
-    line.to(x + 9, 1);
-    x += 10;
+    const over = x + 1 + format.data;
+    const rest = x + format.bits - format.stop;
+    marks.push({ from: x, to: x + 1, kind: 'edge', label: '0' }, { from: x + 1, to: over, kind: 'data', label: letterOf(byte) ?? hex(byte) });
+    if (rest > over) marks.push({ from: over, to: rest, kind: 'edge', label: 'P' });
+    marks.push({ from: rest, to: rest + format.stop, kind: 'edge', label: '1' });
+    for (const [i, level] of format.levels(byte).entries()) line.to(x + i, level as 0 | 1);
+    x += format.bits;
   }
   return { lines: [{ name: 'TX', steps: line.steps }], marks, wide: x + 1, more: count - bytes.length };
 }

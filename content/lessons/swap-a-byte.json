@@ -1,0 +1,483 @@
+{
+ "id": "swap-a-byte",
+ "order": 491,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Aynı anda konuş, dinle",
+  "en": "Talk and listen at once"
+ },
+ "summary": {
+  "tr": "İki Uno SPI ile bağlanır: birindeki düğme ötekinin LED'ini yakar, iki haber aynı anda gidip gelir.",
+  "en": "Two Unos joined over SPI: the button on each lights the LED on the other, and both messages travel at the same moment."
+ },
+ "project": {
+  "format": 1,
+  "name": "Talk and listen at once",
+  "items": [
+   {
+    "uid": "a",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     72
+    ],
+    "rot": 0,
+    "name": "Uno A"
+   },
+   {
+    "uid": "b",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     -8
+    ],
+    "rot": 180,
+    "name": "Uno B",
+    "code": "const int BUTTON_PIN = 2;\nconst int LED_PIN = 7;\nvolatile byte heard = 0;\nvolatile byte mine = 0;\n\nISR(SPI_STC_vect) {\n  heard = SPDR;\n  SPDR = mine;\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  pinMode(MISO, OUTPUT);\n  SPCR = _BV(SPE) | _BV(SPIE);\n}\n\nvoid loop() {\n  mine = digitalRead(BUTTON_PIN) == LOW;\n  digitalWrite(LED_PIN, heard);\n}\n"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     96,
+     32
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buttonB",
+    "item": "generic/push-button-6mm",
+    "at": [
+     148.83,
+     54.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     158.99,
+     54.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ledB",
+    "item": "generic/led-5mm",
+    "at": [
+     168.12,
+     41.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "buttonA",
+    "item": "generic/push-button-6mm",
+    "at": [
+     105.65,
+     54.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.89,
+     69.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ledA",
+    "item": "generic/led-5mm",
+    "at": [
+     130.02,
+     51.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "a",
+     "D13"
+    ],
+    "to": [
+     "b",
+     "D13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "a",
+     "D12"
+    ],
+    "to": [
+     "b",
+     "D12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "a",
+     "D11"
+    ],
+    "to": [
+     "b",
+     "D11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "a",
+     "D10"
+    ],
+    "to": [
+     "b",
+     "D10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "a",
+     "GND1"
+    ],
+    "to": [
+     "b",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "b",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "b",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "b",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "a",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "a",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynı pinleri birleştir",
+    "en": "Join the same pins"
+   },
+   "text": {
+    "tr": "SPI hattı dört kablodur ve çaprazlanmaz: D13 ile D13, D12 ile D12, D11 ile D11, D10 ile D10. GND'leri de birleştir.",
+    "en": "An SPI line is four wires, and none of them crosses over: D13 to D13, D12 to D12, D11 to D11 and D10 to D10. Join the GNDs too."
+   },
+   "pins": [
+    [
+     "a",
+     "D13"
+    ],
+    [
+     "b",
+     "D13"
+    ],
+    [
+     "a",
+     "D12"
+    ],
+    [
+     "b",
+     "D12"
+    ],
+    [
+     "a",
+     "D11"
+    ],
+    [
+     "b",
+     "D11"
+    ],
+    [
+     "a",
+     "D10"
+    ],
+    [
+     "b",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki düğme, iki LED",
+    "en": "Two buttons, two LEDs"
+   },
+   "text": {
+    "tr": "Her Uno'nun D2 pininde bir düğme, D7 pininde 220 Ω dirençli bir LED vardır.",
+    "en": "Each Uno has a button at D2 and an LED with 220 Ω at D7."
+   },
+   "pins": [
+    [
+     "buttonA",
+     "1"
+    ],
+    [
+     "ledA",
+     "A"
+    ],
+    [
+     "buttonB",
+     "2"
+    ],
+    [
+     "ledB",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati A verir",
+    "en": "A gives the clock"
+   },
+   "text": {
+    "tr": "Uno A, D10'u LOW yapıp Uno B'yi seçer ve D13'ten 8 vuruş gönderir. Her vuruşta D11'den bir bit gider, D12'den bir bit gelir. SPI.transfer bu yüzden hem gönderir hem okur.",
+    "en": "Uno A pulls D10 LOW to select Uno B and sends 8 beats over D13. With each beat one bit leaves over D11 and one comes in over D12. That is why SPI.transfer sends and reads in one go."
+   },
+   "pins": [
+    [
+     "a",
+     "D10"
+    ],
+    [
+     "a",
+     "D13"
+    ],
+    [
+     "a",
+     "D11"
+    ],
+    [
+     "a",
+     "D12"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "B cevabını önceden hazırlar",
+    "en": "B gets its answer ready"
+   },
+   "text": {
+    "tr": "Arduino'nun SPI kütüphanesi yalnız saati veren kart içindir. Bu yüzden Uno B çipin kendi yazmaçlarını kullanır: SPCR hattı açar, 8 bit dolunca ISR(SPI_STC_vect) çalışır, SPDR'den gelen bayt okunur ve bir sonraki cevap oraya yazılır.",
+    "en": "The SPI library of Arduino is only for the board that gives the clock. So Uno B uses the registers of the chip: SPCR opens the line, after 8 bits ISR(SPI_STC_vect) runs, the byte that came is read from SPDR and the next answer is written there."
+   },
+   "pins": [
+    [
+     "b",
+     "D12"
+    ],
+    [
+     "b",
+     "D10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n\nconst int BUTTON_PIN = 2;\nconst int LED_PIN = 7;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  SPI.begin();  // SS (D10) çıkış ve HIGH olur: Uno B seçili değil\n}\n\nvoid loop() {\n  byte mine = digitalRead(BUTTON_PIN) == LOW;\n  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));\n  digitalWrite(SS, LOW);\n  byte yours = SPI.transfer(mine);  // giden ve gelen bayt yer değiştirir\n  digitalWrite(SS, HIGH);\n  SPI.endTransaction();\n  digitalWrite(LED_PIN, yours);\n  delay(10);\n}\n",
+  "en": "#include <SPI.h>\n\nconst int BUTTON_PIN = 2;\nconst int LED_PIN = 7;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  SPI.begin();  // SS (D10) becomes an output and HIGH: Uno B is not selected\n}\n\nvoid loop() {\n  byte mine = digitalRead(BUTTON_PIN) == LOW;\n  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));\n  digitalWrite(SS, LOW);\n  byte yours = SPI.transfer(mine);  // the two bytes change places\n  digitalWrite(SS, HIGH);\n  SPI.endTransaction();\n  digitalWrite(LED_PIN, yours);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno B'nin cevabı neden bir tur geriden gelir?",
+    "en": "Why is the answer of Uno B one round late?"
+   },
+   "answer": {
+    "tr": "Baytlar aynı anda yer değiştirir; Uno B soruyu okuyunca cevabı çoktan gitmiştir. Yeni cevap ancak bir sonraki turda, 10 milisaniye sonra gider.",
+    "en": "The bytes change places at the same moment; when Uno B has read the question its answer has already gone. The new answer leaves in the next round, 10 milliseconds later."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "ledA": false,
+    "ledB": false
+   }
+  },
+  {
+   "hold": {
+    "buttonA": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "ledA": false,
+    "ledB": true
+   }
+  },
+  {
+   "hold": {
+    "buttonB": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "ledA": true,
+    "ledB": true
+   }
+  },
+  {
+   "hold": {
+    "buttonA": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "ledA": true,
+    "ledB": false
+   }
+  }
+ ]
+}

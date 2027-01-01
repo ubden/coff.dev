@@ -75,12 +75,12 @@ export const Op = {
   ITER: 69,
   NEXT: 70, // where to go on when there is none left
   ENDFOR: 71, // the same, after the next value had to be worked for
-  POP: 72,
+  POP: 72, // 1: what a call gave, and nobody takes it
   DUP: 73,
   DUP2: 74,
   SWAP: 75,
   ROT3: 76, // the top one goes below the two others
-  YIELD: 77,
+  YIELD: 77, // 1: for an `async for`, in Python 3
   SEND: 78, // iterator, value → iterator, next value
   ENDSEND: 79, // where to go back to: passes the value on, or ends with the result
   AWAIT: 80, // 1: __aiter__, 2: __anext__: object → what can be waited for
@@ -140,6 +140,10 @@ export interface Code {
   /** First place for the variables of outer functions, and where these stand there. */
   free: number;
   closure: readonly number[];
+  /** Where an exception is being handled, and the place it is kept at. Innermost first. Python 3 shows it when another one follows. */
+  handlers: { from: number; to: number; slot: number }[];
+  /** The text at the very beginning, which says what this is for. */
+  doc?: string;
   tries: readonly Try[];
   kind: 'function' | 'generator' | 'coroutine' | 'class' | 'module';
   /** Lines on which it can stop, those of inner functions included. */

@@ -1,6 +1,6 @@
 import type { Item, Lang, PropValues } from '@coff/catalog';
 import { Called, deskBox, GRID, round, toDesk, WIRE_COLORS, withoutItems, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
-import { runsSketches, speaksPython } from '@coff/sketch';
+import { languageOf, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { Wrong } from './wrong.ts';
 
 /** What a change needs from the catalogue. The items it names have to be there already. */
@@ -130,11 +130,12 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     }
     if (program !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
     if (language === 'python' && !speaksPython(item)) bad(t(`${item.name} MicroPython çalıştırmaz`, `${item.name} does not run MicroPython`));
+    if (language === 'arduino' && runsLinux(item)) bad(t(`${item.name} Arduino programı çalıştırmaz, Python 3 ile programlanır`, `${item.name} runs no Arduino programs, it is programmed in Python 3`));
     if (rot !== undefined && ![0, 90, 180, 270].includes(rot)) bad(t('"rot" 0, 90, 180 ya da 270 olmalı', '"rot" has to be 0, 90, 180 or 270'));
     if (at !== undefined && !(Array.isArray(at) && at.length === 2 && at.every((n) => Number.isFinite(n) && Math.abs(n) <= FAR))) bad(t(`"at" en çok ${FAR} olan iki sayı olmalı`, `"at" has to be two numbers of ${FAR} at most`));
 
     const { language: _, ...rest } = old ?? { uid: word, item: item.id, at: [0, 0] as [number, number], rot: 0 as Turn };
-    const speaks = language ?? old?.language;
+    const speaks = (program ?? old?.code) === undefined ? (language ?? old?.language) : languageOf(item, language ?? old?.language);
     let placed: Placed = { ...rest, ...(name !== undefined && { name }), ...(props && { props: { ...old?.props, ...props } }), ...(program !== undefined && { code: program }), ...(speaks === 'python' && { language: 'python' as const }), ...(rot !== undefined && { rot }) };
     if (at) placed = { ...placed, at };
     else if (seat !== undefined) {

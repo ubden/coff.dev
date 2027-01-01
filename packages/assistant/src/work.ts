@@ -94,7 +94,11 @@ export function work({ project, items, check }: Opened, { lang, seconds, steps: 
   const began = performance.now();
   const trial = new Trial({ project }, items, lang, { patience });
   const { rig } = trial;
-  if (send !== undefined) for (const c of rig.controllers) c.send(send);
+  if (send !== undefined) {
+    // The boards have no program before the power is on, and nobody would read it.
+    trial.hold({});
+    for (const c of rig.controllers) c.send(send);
+  }
   // Everything a step complains about belongs to the step, the rest to nobody.
   const told: Report['steps'] = [];
   let known = trial.problems.length;

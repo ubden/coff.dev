@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
 import { PYTHON_KEYWORDS, wordsForPython } from '../../../packages/sketch/src/python/index.ts';
+import { PI } from '../src/commands-pi.ts';
 import { COMMANDS, pythonCommand } from '../src/commands.ts';
 import { highlight } from '../src/highlight.ts';
 import { helpAt, indentAfter, indentOfPartner, suggest } from '../src/writing.ts';
@@ -84,6 +85,10 @@ describe('words of Python', () => {
     expect(help('fo|r i in range(5):')?.tr).toContain('range(5)');
     expect(help('def beep(ms, times=1): pass\nbeep(|5)')).toMatchObject({ way: 'beep(ms, times=1)' });
     expect(help('for i in range(5):\n    x = 1|')).toBeNull();
+    // Inside a program for the PIO of a Pico set and irq are instructions.
+    const pio = 'from rp2 import asm_pio, PIO, StateMachine\n@asm_|pio(set_init=PIO.OUT_LOW)\ndef p():\n    set(pins, 1) [31]\n';
+    expect(help(pio)).toMatchObject({ name: 'py asm_pio' });
+    expect(help(pio.replace('|', '').replace('set(pins', 's|et(pins'))).toMatchObject({ name: 'py asm_pio.set', way: 'set(dest, data)' });
     // The same words mean something else in an Arduino program.
     expect(COMMANDS['for']!.en).toContain('start; how long');
   });
@@ -91,18 +96,22 @@ describe('words of Python', () => {
     const programs: Record<string, string> = {
       str: 'x = ""', list: 'x = []', file: 'x = open("a")', DHT: 'import dht\nx = dht.DHT22(1)', Screen: 'import ssd1306\nx = ssd1306.SSD1306_I2C(1)', Lcd: 'from pico_i2c_lcd import I2cLcd\nx = I2cLcd(1)', NeoPixel: 'import neopixel\nx = neopixel.NeoPixel(1)',
       DS18X20: 'import ds18x20\nx = ds18x20.DS18X20(1)', HCSR04: 'import hcsr04\nx = hcsr04.HCSR04(1)', Servo: 'import servo\nx = servo.Servo(1)', LED: 'from picozero import LED\nx = LED(1)', WLAN: 'import network\nx = network.WLAN(1)', MQTTClient: 'from umqtt.simple import MQTTClient\nx = MQTTClient(1)',
+      StateMachine: 'from rp2 import StateMachine\nx = StateMachine(1)', RMT: 'import esp32\nx = esp32.RMT(1)', RMTRX: 'import esp32\nx = esp32.RMTRX(1)',
     };
-    const every = 'from machine import *\nfrom neopixel import *\nfrom dht import *\nfrom ssd1306 import *\nfrom sh1106 import *\nfrom pico_i2c_lcd import *\nfrom hcsr04 import *\nfrom servo import *\nfrom network import *\nfrom umqtt.simple import *\nfrom onewire import *\nfrom ds18x20 import *\nfrom picozero import *\n';
+    const every = 'from machine import *\nfrom neopixel import *\nfrom dht import *\nfrom ssd1306 import *\nfrom sh1106 import *\nfrom pico_i2c_lcd import *\nfrom hcsr04 import *\nfrom servo import *\nfrom network import *\nfrom umqtt.simple import *\nfrom onewire import *\nfrom ds18x20 import *\nfrom picozero import *\nfrom rp2 import *\nfrom esp32 import *\n';
     const all = [picoW, esp32].map((item) => wordsForPython(every, item).all);
     let count = 0;
     for (const name in COMMANDS) {
-      if (!name.startsWith('py ')) continue;
+      // Those of a Raspberry Pi are looked at in pi.test.tsx.
+      if (!name.startsWith('py ') || name.slice(3) in PI) continue;
       count++;
       const { tr, en } = COMMANDS[name]!;
       expect(tr && en, name).toBeTruthy();
       if (['Button', 'RGBLED', 'Speaker', 'Robot', 'Pot', 'DistanceSensor'].some((k) => name.startsWith(`py ${k}`))) programs[name.slice(3).split('.')[0]!] = `import picozero\nx = picozero.${name.slice(3).split('.')[0]}(1)`;
       const [owner, member] = name.slice(3).split('.') as [string, string?];
       const there = [picoW, esp32].some((item, i) => {
+        // What a program for the PIO is written with.
+        if (owner === 'asm_pio' && member) return wordsForPython('@asm_pio()', item).all.get(member)?.kind === 'function';
         if (!member) return all[i]!.has(owner) || PYTHON_KEYWORDS.has(owner);
         const w = wordsForPython(programs[owner] ?? (/^[a-z_]/.test(owner) ? `import ${owner}` : `from machine import ${owner}\nx = ${owner}(1)`), item);
         return !!(w.members.get('x') ?? w.members.get(owner))?.has(member);

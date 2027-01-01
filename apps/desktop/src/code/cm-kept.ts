@@ -41,4 +41,4 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
-export const useRoom = (): Room => useSyncExternalStore(subscribe, () => room);
+export const useRoom = (): Room => useSyncExternalStore(subscribe, () => room, () => room);

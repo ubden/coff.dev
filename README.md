@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>277 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>309 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -83,10 +83,14 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 
 **Run**
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words.
+- **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **Real numbers.** Voltages and currents of the whole circuit are worked out. Slow the time down a thousand times and watch a capacitor fill.
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
 - **Robots** on wheels, tracks, two, four, six and eight legs, a car that is steered, one that goes sideways, an arm, a hand, a conveyor belt, turrets, a drawing machine and a drone, in rooms with walls, lines, lamps, dust and hills.
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
+- **Boards talk to each other** over I2C, SPI and serial lines, with Arduino, MicroPython or registers. The list of messages shows who said what to whom, and different speeds give broken letters and a hint that names both.
+- **Bluetooth Low Energy.** The same phone finds your board, reads and writes its values, and is a terminal for the Nordic UART service. Two boards find each other too.
+- **PIO and RMT.** The small machines inside a Pico run programs of their own next to yours, written with `@asm_pio` or made by pioasm. The RMT of an ESP32 sends and measures pulses in the same way. Light strips, servos and dials work with them, exact to the step.
 - **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit. The meter reads volts, RMS, ohms and the current in a wire and says which way a diode sits; the oscilloscope waits for a trigger, shows the spectrum and the distortion of a wave and saves recordings as CSV or VCD.
 - **As on a real desk.** Press buttons with the mouse or with a key of your keyboard. Drop a wire on another wire and they are joined. An LED without a resistor burns out, and you put in a new one.
 - **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
@@ -110,13 +114,16 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <summary><b>What does not work yet</b></summary>
 
 - Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` and their relatives work on all boards but the small ones with an AVR chip, whose own compiler has none of them either. Exceptions (`try`), `std::thread`, `std::bind` and streams (`std::cout`) do not work yet; the program tells you the line.
-- Registers such as `PORTB`, `TCCR1A` and `ISR(...)` work on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. Those for I2C and the EEPROM, and the registers of all other chips, do not yet.
+- Registers such as `PORTB`, `TCCR1A` and `ISR(...)` work on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. Those for I2C, SPI and the serial line work on the ATmega328P, ATmega2560 and ATmega32U4. Those for the EEPROM, and the registers of all other chips, do not yet. A program with a `main()` of its own instead of `setup()` and `loop()` works on these boards too.
 - Tasks, queues, semaphores and timers of FreeRTOS run on the ESP32 (on both cores) and on the Uno. Nobody counts the bytes on the stack of a task, so a stack that is a little too small goes unnoticed.
-- MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
-- The large boards of Raspberry Pi (1 to 5 and the Zero family) can be wired and checked, but run no program yet.
+- A board can be the one that answers on I2C on every chip, on SPI only on boards with an AVR, an ESP32 or a chip of the Pico. CAN and RS-485 are not there yet.
+- MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
+- On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, the drivers of ESP-IDF such as `driver/rmt_tx.h` and `driver/mcpwm.h` do not.
+- The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
 - 840 of the 1285 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
-- Bluetooth Low Energy and camera pictures are not there yet.
+- Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
+- Camera pictures are not there yet.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - The assistant was tried with a server of our own that answers in the way of Claude, OpenAI and Ollama, not with the services themselves yet.
 - A program cannot be uploaded to a real board from Coff.dev yet.
@@ -141,7 +148,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `apps/desktop/` | The interface, and in `src-tauri/` the window around it |
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
-| `packages/sketch/` | Arduino and MicroPython programs: reads them, runs them in the circuit |
+| `packages/sketch/` | Arduino, MicroPython and Python 3 programs: reads them, runs them in the circuit |
 | `packages/robot/` | Robots: how they move and what their sensors notice |
 | `packages/assistant/` | The [assistant](docs/assistant.md): talks to a model and gives it tools for the circuit |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |

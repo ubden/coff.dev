@@ -1,7 +1,7 @@
 import { libraries, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
 import { checkProject, tellCircuit, type Finding } from '@coff/project';
-import { boardOf, runsSketches, speaksPython } from '@coff/sketch';
+import { boardOf, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -113,6 +113,7 @@ function withPrograms(opened: Opened, files: readonly [board: string | undefined
   const all = new Map(files.map(([word, path]) => {
     const board = word === undefined ? (boards.length === 1 ? boards[0] : undefined) : boards.find((p) => p.uid === word || p.name === word || p.item === word);
     if (!board) throw new Wrong(t(`program hangi karta? Kartlar: ${boards.map((b) => b.uid).join(', ') || 'yok'}`, `which board is the program for? Boards: ${boards.map((b) => b.uid).join(', ') || 'none'}`));
+    if (runsLinux(opened.items.get(board.item)) && !/\.py$/i.test(path)) throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3`));
     const { language: _, ...rest } = board;
     return [board, { ...rest, code: read(path, lang), ...(/\.py$/i.test(path) && { language: 'python' as const }) }];
   }));
@@ -266,7 +267,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
       case 'boards': {
         const boards = shelf.all.filter(runsSketches);
         if (v.json) say(JSON.stringify(boards.map((i) => ({ id: i.id, chip: i.chip, family: boardOf(i)!.chip.family, python: speaksPython(i) })), null, 1));
-        else for (const i of boards) say(`${i.id}  ${i.chip}${speaksPython(i) ? ', MicroPython' : ''}`);
+        else for (const i of boards) say(`${i.id}  ${i.chip}${runsLinux(i) ? ', Python 3' : speaksPython(i) ? ', MicroPython' : ''}`);
         return EXIT.good;
       }
       case 'libraries':

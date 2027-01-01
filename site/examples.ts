@@ -20,7 +20,7 @@ const boardOf = (l: Lesson, lib: Library) => l.project.items.map((p) => lib.byId
 /** "Arduino Uno R3" is what the board is called, "Arduino" is what people type. */
 const family = (l: Lesson, lib: Library): string | undefined => {
   const id = boardOf(l, lib)?.item.id;
-  return !id ? undefined : id.startsWith('arduino/') ? 'Arduino' : id.includes('esp32') ? 'ESP32' : id.startsWith('raspberry-pi/pico') ? 'Raspberry Pi Pico' : boardOf(l, lib)!.label.en;
+  return !id ? undefined : id.startsWith('arduino/') ? 'Arduino' : id.includes('esp32') ? 'ESP32' : id.startsWith('raspberry-pi/pico') ? 'Raspberry Pi Pico' : id.startsWith('raspberry-pi/') ? 'Raspberry Pi' : boardOf(l, lib)!.label.en;
 };
 
 function body(l: Lesson, lang: Lang, lib: Library, size: [number, number], to: Links): string {
@@ -44,7 +44,7 @@ ${seats.length ? table([t('Parça', 'Part'), t('Breadboard deliği', 'Hole in th
 ${wires.length ? table([t('Buradan', 'From'), t('Buraya', 'To'), t('Kablo', 'Wire')], wires.map((w) => [esc(w.from), esc(w.to), `<span class="wire ${w.color}"></span>${esc(WIRE_COLOR[w.color][lang])}`]), t('Kablolar', 'Wires')) : ''}</section>` : ''}
 <section><h2>${t('Adım adım', 'Step by step')}</h2>
 <ol class="steps">${l.steps.map((s) => `<li><strong>${esc(s.title[lang])}</strong> ${esc(s.text[lang])}</li>`).join('\n')}</ol></section>
-${l.code ? `<section><h2>${l.language === 'python' ? t('MicroPython programı', 'The MicroPython program') : t('Arduino programı', 'The Arduino program')}</h2>
+${l.code ? `<section><h2>${l.language === 'python' ? (family(l, lib) === 'Raspberry Pi' ? t('Python programı', 'The Python program') : t('MicroPython programı', 'The MicroPython program')) : t('Arduino programı', 'The Arduino program')}</h2>
 <pre tabindex="0"><code>${esc(l.code[lang].trimEnd())}</code></pre></section>` : ''}
 ${l.questions.length ? `<section><h2>${t('Düşün', 'Think about it')}</h2>${l.questions.map((q) => `<h3>${esc(q.ask[lang])}</h3><p>${esc(q.answer[lang])}</p>`).join('')}</section>` : ''}
 ${others.length ? `<section><h2>${t('Benzer örnekler', 'More examples')}</h2><ul class="rows">${others.map((o) => `<li><a href="${to.page(`examples/${o.id}/`)}">${esc(o.title[lang])}</a> <span class="soft">${esc(o.summary[lang])}</span></li>`).join('')}</ul></section>` : ''}

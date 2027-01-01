@@ -60,7 +60,8 @@ export function isPlain(value: string, at: number, python: boolean): boolean {
 export function suggest(words: Words, value: string, start: number, at: number, python: boolean, item: Item, most = 8): Word[] {
   if (!isPlain(value, at, python)) return [];
   const typed = value.slice(start, at);
-  const owner = value[start - 1] === '.' ? /([\p{L}\p{N}_]+)\.$/u.exec(value.slice(0, start))?.[1] : undefined;
+  // In C++ also `server->` and `BLEDevice::`.
+  const owner = (python ? /([\p{L}\p{N}_]+)\.$/u : /([\p{L}\p{N}_]+)(?:\.|->|::)$/u).exec(value.slice(Math.max(0, start - 60), start))?.[1];
   if (value[start - 1] === '.' && !owner) return [];
   // Behind `from machine import` only the names of that module make sense.
   const module = python && !owner ? IMPORTS.exec(value.slice(0, start))?.[1] : undefined;
@@ -92,7 +93,7 @@ const rank = (w: Word, typed: string, known: boolean): number => (w.name.startsW
 /** The command at the cursor, or the one whose brackets it stands in. */
 export function helpAt(words: Words, value: string, caret: number, python: boolean): Help | null {
   const named = (name: string, end: number): Help | null => {
-    const owner = /([\p{L}\p{N}_]+)\.[\p{L}\p{N}_]*$/u.exec(value.slice(0, end))?.[1];
+    const owner = /([\p{L}\p{N}_]+)(?:\.|->|::)[\p{L}\p{N}_]*$/u.exec(value.slice(0, end))?.[1];
     if (python) {
       const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
       // The program's own names mean what it has made of them.
@@ -107,7 +108,8 @@ export function helpAt(words: Words, value: string, caret: number, python: boole
     // A bare name explains nothing.
     return word.ways[0] || Object.hasOwn(COMMANDS, known) ? { name: known, way: word.ways[0] && plainWay(word.ways[0]) } : null;
   };
-  if (!isPlain(value, caret, python)) return null;
+  // What stands behind an @ is a command too: `@asm_pio`.
+  if (!isPlain(value, caret, python) && !(python && /(?:^|\n)[ \t]*@[\w.]*$/.test(value.slice(0, caret)))) return null;
   const end = caret + BEHIND.exec(value.slice(caret))![0].length;
   const here = /[\p{L}_][\p{L}\p{N}_]*$/u.exec(value.slice(0, end));
   const found = here && named(here[0], end);

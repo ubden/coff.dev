@@ -1,0 +1,287 @@
+{
+ "id": "find-the-speed",
+ "order": 494,
+ "minutes": 25,
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hızı bul",
+  "en": "Find the speed"
+ },
+ "summary": {
+  "tr": "Bir Uno bilinmeyen hızda yazar; düğmeyle hızları denersin, doğru hızda anlamsız harfler söze döner.",
+  "en": "An Uno writes at an unknown speed; try the speeds with the button, and at the right one the rubbish turns into words."
+ },
+ "project": {
+  "format": 1,
+  "name": "Find the speed",
+  "items": [
+   {
+    "uid": "a",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     72
+    ],
+    "rot": 0,
+    "name": "Uno A"
+   },
+   {
+    "uid": "b",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     -8
+    ],
+    "rot": 180,
+    "name": "Uno B",
+    "code": "#include <SoftwareSerial.h>\n\nSoftwareSerial line(2, 3);\nint number = 0;\n\nvoid setup() {\n  line.begin(4800);\n}\n\nvoid loop() {\n  number++;\n  line.print(\"COFF \");\n  line.println(number);\n  delay(300);\n}\n"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     96,
+     60
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     128.51,
+     82.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "b",
+     "D3"
+    ],
+    "to": [
+     "a",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "a",
+     "GND1"
+    ],
+    "to": [
+     "b",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "a",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "a",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek yönlü bir hat",
+    "en": "A line in one direction"
+   },
+   "text": {
+    "tr": "Uno B'nin D3 pini konuşur, Uno A'nın D2 pini dinler. Yalnız dinlemek için bir kablo ve ortak GND yeter.",
+    "en": "D3 of Uno B talks, D2 of Uno A listens. One wire and a common GND are enough for listening."
+   },
+   "pins": [
+    [
+     "b",
+     "D3"
+    ],
+    [
+     "a",
+     "D2"
+    ],
+    [
+     "a",
+     "GND1"
+    ],
+    [
+     "b",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Deneme düğmesi",
+    "en": "The button to try"
+   },
+   "text": {
+    "tr": "Düğmeyi Uno A'nın D4 pini ile GND arasına bağla. Her basışta Uno A bir sonraki hızla dinler.",
+    "en": "Put the button between D4 of Uno A and GND. With each press Uno A listens at the next speed."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "a",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden bozuk harf gelir?",
+    "en": "Why do wrong letters come?"
+   },
+   "text": {
+    "tr": "Seri hatta saat kablosu yoktur. Dinleyen, her bitin ne kadar süreceğini hızdan bilir: 9600'de 104 mikrosaniye, 4800'de 208. Yanlış hızda bitleri yanlış yerde sayar ve başka harfler görür.",
+    "en": "A serial line has no wire for a clock. The listener knows from the speed how long each bit lasts: 104 microseconds at 9600, 208 at 4800. At the wrong speed it counts the bits in the wrong places and sees other letters."
+   },
+   "pins": [
+    [
+     "a",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Söze dönene kadar bas",
+    "en": "Press until it makes sense"
+   },
+   "text": {
+    "tr": "Seri ekrana bak, düğmeye bas. COFF ve artan bir sayı görünce doğru hızı buldun. Uno B'nin programında yazan hızla karşılaştır.",
+    "en": "Watch the serial monitor and press the button. When you see COFF and a number that grows, you have found the speed. Compare it with the one in the program of Uno B."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SoftwareSerial.h>\n\nconst int BUTTON_PIN = 4;\nconst long SPEEDS[] = {9600, 19200, 2400, 4800};\nSoftwareSerial line(2, 3);  // 2 dinler, 3 konuşur\nint choice = 0;\n\nvoid listenAt(long speed) {\n  line.begin(speed);\n  Serial.print(\"\\nDinleme hızı: \");\n  Serial.println(speed);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Serial.begin(115200);\n  listenAt(SPEEDS[choice]);\n}\n\nvoid loop() {\n  while (line.available()) Serial.write(line.read());\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    choice = (choice + 1) % 4;\n    listenAt(SPEEDS[choice]);\n    delay(20);\n    while (digitalRead(BUTTON_PIN) == LOW) {\n    }\n    delay(20);\n  }\n}\n",
+  "en": "#include <SoftwareSerial.h>\n\nconst int BUTTON_PIN = 4;\nconst long SPEEDS[] = {9600, 19200, 2400, 4800};\nSoftwareSerial line(2, 3);  // 2 listens, 3 talks\nint choice = 0;\n\nvoid listenAt(long speed) {\n  line.begin(speed);\n  Serial.print(\"\\nListening at \");\n  Serial.println(speed);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Serial.begin(115200);\n  listenAt(SPEEDS[choice]);\n}\n\nvoid loop() {\n  while (line.available()) Serial.write(line.read());\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    choice = (choice + 1) % 4;\n    listenAt(SPEEDS[choice]);\n    delay(20);\n    while (digitalRead(BUTTON_PIN) == LOW) {\n    }\n    delay(20);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hız doğru ama harfler yine bozuksa neye bakarsın?",
+    "en": "The speed is right but the letters are still wrong. What do you check?"
+   },
+   "answer": {
+    "tr": "GND'lere. Ortak GND yoksa dinleyen, gerilimin 0 mı 1 mi olduğunu ayırt edemez.",
+    "en": "The GNDs. Without a common GND the listener cannot tell whether the voltage is a 0 or a 1."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "said": "Listening at 9600",
+   "unsaid": "COFF",
+   "noted": [
+    "4800"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Listening at 19200"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "unsaid": "COFF"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Listening at 2400"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "unsaid": "COFF"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Listening at 4800"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "said": [
+    "COFF 1",
+    "COFF 1"
+   ]
+  }
+ ]
+}

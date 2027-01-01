@@ -211,6 +211,26 @@ const PICOZERO: typeof SNAKES = Object.fromEntries((
     ['DistanceSensor', ['echo', 'trigger'], OUTPUT],
   ] as [string, string[], PinUse][]
 ).flatMap(([words, names, how]) => words.split(' ').map((w) => [w, [names, how]])));
+/** Those of gpiozero on a Raspberry Pi. A star: each value is a pin. */
+const GPIOZERO: typeof SNAKES = Object.fromEntries((
+  [
+    ['LED PWMLED Buzzer TonalBuzzer Servo AngularServo OutputDevice DigitalOutputDevice PWMOutputDevice', ['pin'], OUTPUT],
+    ['Button InputDevice DigitalInputDevice SmoothedInputDevice LineSensor MotionSensor LightSensor', ['pin'], INPUT],
+    ['RGBLED', ['red', 'green', 'blue'], OUTPUT],
+    ['TrafficLights', ['red', 'amber', 'green', 'yellow'], OUTPUT],
+    ['Motor', ['forward', 'backward', 'enable'], OUTPUT],
+    ['PhaseEnableMotor', ['phase', 'enable'], OUTPUT],
+    ['Robot PhaseEnableRobot', ['left', 'right'], OUTPUT],
+    ['DistanceSensor', ['echo', 'trigger'], OUTPUT],
+    ['RotaryEncoder', ['a', 'b'], INPUT],
+    ['LEDBoard LEDBarGraph LEDCharDisplay', ['*'], OUTPUT],
+    ['ButtonBoard', ['*'], INPUT],
+  ] as [string, string[], PinUse][]
+).flatMap(([words, names, how]) => words.split(' ').map((w) => [w, [names, how]])));
+/** Values of those classes that are no pins. */
+const OPTIONS = /^(?:pwm|font|pull_up|pin_factory|_order)$|^(?:active|initial|hold|bounce)_/;
+/** Functions of RPi.GPIO whose first value is a pin, or a list of them. */
+const RPI: Record<string, PinUse> = { setup: INPUT, output: OUTPUT, input: INPUT, PWM: { drives: true, pulses: true }, add_event_detect: INPUT, wait_for_edge: INPUT };
 const REGISTER = /^(?:(?:PORT|DDR|PIN)[A-L]|TCCR\d\w|TCNT\d|OCR\d\w|ICR\d|TIMSK\d?|TIFR\d?|ADCSRA|ADCSRB|ADMUX|ADCH|ADCL|EICRA|EIMSK|PCICR|PCMSK\d|SPCR|SPSR|SPDR|TWBR|UBRR0?|UCSR0\w|ISR)$/;
 const KEYWORDS = /^(?:if|else|while|for|switch|return|case|do|sizeof|new|delete|catch|and|or|not|in|print)$/;
 
@@ -539,9 +559,9 @@ function find(code: string, from: Item, python: boolean): Found {
           const before = ask?.pins.length;
           if (follow(first.t, functionAt(a), how) && ask && ask.pins.length === before) lost(ask, first);
         }
-      } else if (python && board.chip.family === 'rp2040') {
-        // Pin("GP15") is the same as Pin(15).
-        const v = /^["']GP(?:IO)?(\d+)["']$/.exec(first.t)?.[1] ?? (BY_NAME.test(first.t) ? board.names['LED_BUILTIN'] : undefined);
+      } else if (python && /^(?:rp2040|linux)$/.test(board.chip.family)) {
+        // Pin("GP15") is the same as Pin(15), and LED("GPIO17") the same as LED(17).
+        const v = /^["'](?:GP(?:IO)?|BCM)(\d+)["']$/.exec(first.t)?.[1] ?? (BY_NAME.test(first.t) ? board.names['LED_BUILTIN'] : undefined);
         if (v !== undefined) place(a, Number(v), how);
       }
       return;
@@ -789,22 +809,44 @@ function find(code: string, from: Item, python: boolean): Found {
   };
 
   if (python) {
+    const pi = board.chip.family === 'linux';
     const zero = named('picozero').length > 0;
+    const pins = zero && !pi ? PICOZERO : pi && named('gpiozero').length ? GPIOZERO : {};
+    // RPi.GPIO can count the pins of the header instead of those of the chip.
+    const header = /\bsetmode\s*\([^)]*\bBOARD\b/.test(code);
     for (let i = 0; i < n; i++) {
+      // `digitalio.DigitalInOut(board.D17)`
+      const own17 = pi && is(i - 1, '.') && is(i - 2, 'board') ? /^D(\d+)$/.exec(tokens[i]!.t)?.[1] : undefined;
+      if (own17) {
+        const open = bracket(i);
+        const [by, value, object] = [open === undefined ? undefined : tokens[open - 1]?.t, is(i - 3, '=') ? tokens[i - 4]?.t : undefined, kept(i - 2)];
+        const from: Ask = { by: by ?? 'board', how: /^(?:PWMOut|NeoPixel)$/.test(by ?? '') ? OUTPUT : INPUT, at: tokens[i]!.at, pins: [], ...(open !== undefined && value !== undefined && { value }), ...(object !== undefined && { object }) };
+        ask = from;
+        place(i, Number(own17), from.how);
+        ask = undefined;
+        asks.push(from);
+        continue;
+      }
       if (tokens[i]!.k !== 'name' || !is(i + 1, '(') || is(i - 1, 'def')) continue;
       const word = tokens[i]!.t;
       const args = split(i + 2, closes(i + 1));
       const [first, ...rest] = args;
       if (is(i - 1, '.') && /^(?:readfrom|writeto|writevto)/.test(word)) call(i, word, tokens[i - 2]?.t, first);
       for (const [a, b] of args) if (/^addr(?:ess)?$/.test(tokens[a]?.t ?? '') && is(a + 1, '=')) call(i, word, undefined, [a + 2, b]);
-      const own = (zero && PICOZERO[word]) || SNAKES[word];
+      if (pi && is(i - 1, '.') && is(i - 2, 'GPIO') && Object.hasOwn(RPI, word)) {
+        const way = rest[0] && tokens[rest[0][1] - 1];
+        if (first && !header) request(i, `GPIO.${word}`, first, word === 'setup' && way?.t === 'OUT' ? OUTPUT : RPI[word]!, { ...(word === 'setup' && way && { mode: { at: way.at, length: way.t.length, text: way.t } }), ...(word === 'PWM' && { object: kept(i - 2) ?? '' }) });
+        continue;
+      }
+      const own = (Object.hasOwn(pins, word) ? pins[word] : undefined) ?? (Object.hasOwn(SNAKES, word) ? SNAKES[word] : undefined);
       if (own) {
         const [names, how] = own;
         const object = kept(is(i - 1, '.') ? i - 2 : i);
         for (const [k, [a, b]] of args.entries()) {
           const named = is(a + 1, '=');
-          const value = named ? tokens[a]!.t : names[k];
-          if (value === undefined || !names.includes(value) || is(b - 1, 'None')) continue;
+          const every = names[0] === '*';
+          const value = named ? tokens[a]!.t : every ? 'pin' : names[k];
+          if (value === undefined || (every ? OPTIONS.test(value) : !names.includes(value)) || is(b - 1, 'None')) continue;
           request(i, word, [named ? a + 2 : a, b], value.startsWith('echo') ? INPUT : how, { value, ...(object !== undefined && { object }) });
         }
         continue;
@@ -1019,6 +1061,8 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
   for (const { at, length, pin, interrupt, channel } of spots.values()) {
     const is = code.slice(at, at + length);
     const light = next.names['LED_BUILTIN'];
+    // All headers with 40 pins are alike, and this program may write a pin in some other way.
+    if (old.chip.family === 'linux' && map.get(pin) === pin) continue;
     // Only a Pico knows "LED".
     const named = is === 'LED_BUILTIN' || (next.chip.family === 'rp2040' && BY_NAME.test(is));
     const now = map.get(pin);
@@ -1029,7 +1073,7 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
       continue;
     }
     // The light on the board keeps its name as long as the pin next to it has no wire.
-    const name = named && now === light ? is : nameOf(next, to, now, python);
+    const name = named && now === light ? is : /^D\d+$/.test(is) && old.chip.family === 'linux' ? `D${now}` : nameOf(next, to, now, python);
     const text = interrupt ? `digitalPinToInterrupt(${name})` : name;
     if (text !== is && !((interrupt || (channel && now === pin)) && same)) edits.push({ at, length, text });
   }

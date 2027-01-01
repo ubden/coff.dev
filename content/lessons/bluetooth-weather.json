@@ -1,0 +1,311 @@
+{
+ "id": "bluetooth-weather",
+ "order": 481,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Odanın havası telefonda",
+  "en": "The air of your room on the phone"
+ },
+ "summary": {
+  "tr": "DHT22 ölçer, kart her yeni sıcaklığı ve nemi telefona kendisi haber verir.",
+  "en": "A DHT22 measures, and the board tells the phone of every new temperature and humidity by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "The air of your room on the phone",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     4.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "aosong/dht22",
+    "at": [
+     72.19,
+     1.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     77.87,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "DHT22'yi tak",
+    "en": "Put in the DHT22"
+   },
+   "text": {
+    "tr": "Soldan sağa bacaklar: güç 10., veri 11., boş 12., GND 13. sütun. Kart gibi o da 3,3 V ile çalışır.",
+    "en": "Its legs from the left: power in column 10, data in 11, nothing in 12, GND in 13. Like the board it works with 3.3 V."
+   },
+   "pins": [
+    [
+     "room",
+     "VDD"
+    ],
+    [
+     "room",
+     "DATA"
+    ],
+    [
+     "room",
+     "GND"
+    ],
+    [
+     "esp",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri hattını yukarı çek",
+    "en": "Pull the data line up"
+   },
+   "text": {
+    "tr": "10 kΩ direnç veri bacağını 3,3 V'a bağlar. Sensör hattı yalnız aşağı çekebilir, yukarı bu direnç çeker.",
+    "en": "A 10 kΩ resistor ties the data leg to 3.3 V. The sensor can only pull the line down, this resistor pulls it up."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "room",
+     "DATA"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayılar herkesin bildiği biçimde",
+    "en": "Numbers in a form that everybody knows"
+   },
+   "text": {
+    "tr": "2A6E sıcaklık, 2A6F nem demektir. Kural bellidir: yüzde bir derece ve yüzde birin yüzde biri. 23,5 °C için 2350 gider, telefon onu 23,50 °C diye gösterir.",
+    "en": "2A6E stands for temperature, 2A6F for humidity. The rule is fixed: hundredths of a degree and hundredths of a percent. For 23.5 °C the number 2350 goes out, and the phone shows 23.50 °C."
+   },
+   "pins": [
+    [
+     "room",
+     "DATA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sorma, dinle",
+    "en": "Listen instead of asking"
+   },
+   "text": {
+    "tr": "Telefonda \"Dinle\" düğmesine bas. Artık kart notify() ile yeni değeri kendisi yollar, telefon sormaz. Sensöre tıkla, sıcaklığı değiştir ve telefona bak.",
+    "en": "Press \"Listen\" on the phone. From now on the board sends each new value by itself with notify(), the phone does not have to ask. Click the sensor, change the temperature and look at the phone."
+   },
+   "pins": [
+    [
+     "room",
+     "DATA"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <BLEDevice.h>\n#include <BLE2902.h>\n#include <DHT.h>\n\nDHT dht(4, DHT22);\nBLECharacteristic *temperature;\nBLECharacteristic *humidity;\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nBLECharacteristic *addValue(BLEService *service, const char *uuid) {\n  BLECharacteristic *value = service->createCharacteristic(uuid, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);\n  value->addDescriptor(new BLE2902());  // telefon bununla \"dinliyorum\" der\n  return value;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n  BLEDevice::init(\"Weather\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n  BLEService *air = server->createService(\"181A\");\n  temperature = addValue(air, \"2A6E\");\n  humidity = addValue(air, \"2A6F\");\n  air->start();\n  BLEDevice::getAdvertising()->addServiceUUID(\"181A\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  float celsius = dht.readTemperature();\n  float percent = dht.readHumidity();\n  if (!isnan(celsius) && !isnan(percent)) {\n    int16_t t = lround(celsius * 100);  // yüzde bir derece\n    uint16_t h = lround(percent * 100);\n    temperature->setValue((uint8_t *)&t, 2);\n    temperature->notify();\n    humidity->setValue((uint8_t *)&h, 2);\n    humidity->notify();\n    Serial.printf(\"%.1f C  %.1f %%\\n\", celsius, percent);\n  }\n  delay(2000);  // DHT22 iki saniyede bir ölçer\n}\n",
+  "en": "#include <BLEDevice.h>\n#include <BLE2902.h>\n#include <DHT.h>\n\nDHT dht(4, DHT22);\nBLECharacteristic *temperature;\nBLECharacteristic *humidity;\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nBLECharacteristic *addValue(BLEService *service, const char *uuid) {\n  BLECharacteristic *value = service->createCharacteristic(uuid, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);\n  value->addDescriptor(new BLE2902());  // with this the phone says \"I am listening\"\n  return value;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n  BLEDevice::init(\"Weather\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n  BLEService *air = server->createService(\"181A\");\n  temperature = addValue(air, \"2A6E\");\n  humidity = addValue(air, \"2A6F\");\n  air->start();\n  BLEDevice::getAdvertising()->addServiceUUID(\"181A\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  float celsius = dht.readTemperature();\n  float percent = dht.readHumidity();\n  if (!isnan(celsius) && !isnan(percent)) {\n    int16_t t = lround(celsius * 100);  // hundredths of a degree\n    uint16_t h = lround(percent * 100);\n    temperature->setValue((uint8_t *)&t, 2);\n    temperature->notify();\n    humidity->setValue((uint8_t *)&h, 2);\n    humidity->notify();\n    Serial.printf(\"%.1f C  %.1f %%\\n\", celsius, percent);\n  }\n  delay(2000);  // a DHT22 measures every two seconds\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sıcaklık -5 °C olursa hangi sayı gider?",
+    "en": "Which number goes out at -5 °C?"
+   },
+   "answer": {
+    "tr": "-500. Bu yüzden sıcaklık için eksi sayı da tutan int16_t, nem için uint16_t kullanılır.",
+    "en": "-500. That is why the temperature is an int16_t, which can be less than zero, and the humidity a uint16_t."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 23.5,
+      "humidity": 40
+     }
+    }
+   },
+   "said": "23.5 C  40.0 %"
+  },
+  {
+   "run": 2.2,
+   "bluetooth": {
+    "connect": "Weather",
+    "hear": [
+     "2a6e",
+     "2a6f"
+    ]
+   },
+   "values": {
+    "2a6e": [
+     2340,
+     2360
+    ],
+    "2a6f": [
+     3950,
+     4050
+    ]
+   }
+  },
+  {
+   "run": 4.2,
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": -5,
+      "humidity": 65
+     }
+    }
+   },
+   "values": {
+    "2a6e": [
+     -510,
+     -490
+    ],
+    "2a6f": [
+     6450,
+     6550
+    ]
+   }
+  }
+ ]
+}

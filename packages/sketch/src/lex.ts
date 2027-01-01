@@ -15,6 +15,8 @@ export interface Token extends Spot {
   bytes?: string;
   /** Where the token before this one ends, on its own line. A missing semicolon belongs there. */
   after?: Spot;
+  /** A struct below `#pragma pack(1)`. */
+  tight?: boolean;
 }
 
 interface Macro {
@@ -239,6 +241,7 @@ export function lex(code: string, known: Record<string, string> = {}): Lexed {
   };
 
   let held: Token[] = [];
+  let tight = false;
   for (let n = 0; n < lines.length; n++) {
     const m = /^\s*#\s*(\w*)\s*(.*)$/.exec(lines[n]!);
     if (!m) {
@@ -246,7 +249,9 @@ export function lex(code: string, known: Record<string, string> = {}): Lexed {
       // A run of plain lines is scanned as one, so that comments may span lines.
       const from = n;
       while (n + 1 < lines.length && !(/^\s*#/.test(lines[n + 1]!) && !openComment(lines.slice(from, n + 1).join('\n')))) n++;
+      const first = held.length;
       scan(lines.slice(from, n + 1).join('\n'), from + 1, held);
+      if (tight) for (const t of held.slice(first)) if (t.text === 'struct') t.tight = true;
       continue;
     }
     const at: Spot = { line: n + 1, col: lines[n]!.indexOf('#') + 1, length: lines[n]!.trim().length };
@@ -261,6 +266,9 @@ export function lex(code: string, known: Record<string, string> = {}): Lexed {
       includes.push({ name, at });
       continue;
     }
+    // #pragma pack(push, 1) … #pragma pack(pop): structs without gaps.
+    const pack = word === 'pragma' && on() ? /^pack\s*\(([^)]*)\)/.exec(rest)?.[1]!.replace(/\s/g, '') : undefined;
+    if (pack !== undefined && pack !== 'push') tight = /^(push,)?1$/.test(pack);
     if (word === 'pragma' || word === 'error' || word === 'warning' || word === 'line' || word === '') continue;
     scan(rest, at.line, words, lines[at.line - 1]!.indexOf(rest) + 1);
     if (word === 'ifdef' || word === 'ifndef') {

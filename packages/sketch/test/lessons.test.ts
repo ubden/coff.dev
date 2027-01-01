@@ -25,8 +25,10 @@ class Desk {
     const board = project.items.find((p) => load(p.item).kind === 'board')!;
     const { program, problem } = build(lesson.code![lang], load(board.item), lesson.language);
     expect(problem).toBeUndefined();
-    this.rig = new Rig(new Bench(project, items, this.hands), new Map([[board.uid, program!]]));
-    this.board = this.rig.controllers[0]!;
+    // Boards that this one talks to have a program of their own.
+    const others = project.items.flatMap((p) => (p.code ? [[p.uid, build(p.code, load(p.item), p.language).program!] as const] : []));
+    this.rig = new Rig(new Bench(project, items, this.hands), new Map([[board.uid, program!], ...others]));
+    this.board = this.rig.controllers.find((c) => c.uid === board.uid)!;
   }
   hold(uid: string, hands: Hands): this {
     this.hands.set(uid, hands);

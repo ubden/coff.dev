@@ -3,9 +3,9 @@ import { andThen as then, call, Later, Resume, type Steps } from './later.ts';
 import { apply, data, decode, extend, field, float, func, int, MISSING, text, type Table } from './native.ts';
 import { compare, equal, fit, textLength, truncate, wide } from './operate.ts';
 import type { Runner } from './runner.ts';
-import { formatAll, writing } from './show.ts';
+import { formatAll, repr, writing } from './show.ts';
 import * as V from './value.ts';
-import { Bytes, Class, Dict, DONE, Float, isInt, KEY_ERROR, NumberList, PySet, raise, Raised, small, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
+import { Bytes, Class, Dict, DONE, era, Float, isInt, KEY_ERROR, NumberList, PySet, raise, Raised, small, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
 
 /** The methods of texts, lists and all the other kinds of values that belong to the language. */
 
@@ -259,9 +259,9 @@ export const merge = (m: Runner, into: Dict, from: Value): Value => {
     return null;
   }
   return m.all(from, (items) => {
-    for (const p of items) {
+    for (const [i, p] of items.entries()) {
       const pair = m.items(p);
-      if (pair?.length !== 2) raise(VALUE_ERROR, `dict update sequence has wrong length`);
+      if (pair?.length !== 2) V.told(VALUE_ERROR, 'dict update sequence has wrong length', pair ? `#${i} has length ${pair.length}; 2 is required` : `#${i}`);
       into.set(pair![0], pair![1]);
     }
     m.take(8 * items.length);
@@ -423,7 +423,8 @@ extend(V.BASE_EXCEPTION, {
 
 const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
 export function parseInteger(s: string, base: number): number | bigint {
-  const wrong = (): never => raise(VALUE_ERROR, `invalid syntax for integer with base ${base}`);
+  const wrong = (): never => V.told(VALUE_ERROR, `invalid syntax for integer with base ${base}`, repr(s));
+  if (era.three && (base < 0 || base === 1 || base > 36)) raise(VALUE_ERROR, 'int() base must be >= 2 and <= 36, or 0');
   const m = /^\s*([+-]?)(0[xXoObB])?([\da-zA-Z_]+)\s*$/.exec(s);
   if (!m || base === 1 || base > 36 || base < 0) return wrong();
   let digits = m[3]!.toLowerCase();
@@ -450,7 +451,7 @@ export function parseFloat32(s: string): Float {
   const t = s.trim().toLowerCase().replaceAll('_', '');
   const m = /^([+-]?)(inf(?:inity)?|nan)$/.exec(t);
   if (m) return new Float(m[2] === 'nan' ? NaN : m[1] === '-' ? -Infinity : Infinity);
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(t)) raise(VALUE_ERROR, 'invalid syntax for number');
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(t)) V.told(VALUE_ERROR, 'invalid syntax for number', repr(s));
   return new Float(Number(t));
 }
 
@@ -474,7 +475,7 @@ makes(V.INT, 'int(x=0, base=10, /)', (m: Runner, x: Value, base: Value) => {
     const f = m.method(x, '__int__');
     if (f !== undefined) return new Later(call(f));
   }
-  return typeof x === 'bigint' ? x : int(x);
+  return typeof x === 'bigint' ? x : isInt(x) ? int(x) : V.told(TYPE_ERROR, `can't convert ${typeOf(x).name} to int`, 'int()');
 });
 makes(V.FLOAT, 'float(x=0, /)', (m: Runner, x: Value) => {
   x = V.bare(x);
@@ -482,7 +483,7 @@ makes(V.FLOAT, 'float(x=0, /)', (m: Runner, x: Value) => {
     const f = m.method(x, '__float__');
     if (f !== undefined) return new Later(call(f));
   }
-  return typeof x === 'string' ? parseFloat32(x) : x instanceof Bytes ? parseFloat32(latin(x.data)) : x instanceof Float ? x : m.float(float(x));
+  return typeof x === 'string' ? parseFloat32(x) : x instanceof Bytes ? parseFloat32(latin(x.data)) : x instanceof Float ? x : isInt(x) ? m.float(float(x)) : V.told(TYPE_ERROR, `can't convert ${typeOf(x).name} to float`, 'float()');
 });
 makes(V.BOOL, 'bool(x=False, /)', (m: Runner, x: Value) => m.truth(x));
 

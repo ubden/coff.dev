@@ -109,7 +109,7 @@ const LIBRARY: [by: RegExp, value: RegExp, Want][] = [
   [/^(?:NewPing|Ultrasonic|UltraSonicDistanceSensor|HCSR04|DistanceSensor)$/, /^echo/, want('digital', ['echo'])],
   // Which of the two comes first only turns the direction round.
   [/^RotaryIRQ$/, /^/, want('digital', [], /^encoder\.[ab]$/)],
-  [/^Servo\b/, /^/, want('out', ['servo'])],
+  [/^(?:Angular)?Servo\b/, /^/, want('out', ['servo'])],
   [/^DHT/, /^/, want('digital', ['dht'])],
   [/^OneWire/, /^/, want('digital', ['onewire'])],
   [/^(?:IRrecv|IrReceiver)/, /^pin$/, want('digital', ['ir'])],
@@ -140,11 +140,16 @@ const LIBRARY: [by: RegExp, value: RegExp, Want][] = [
   [/^Keypad/, /^/, want('digital', ['scan'])],
   [/^(?:Bounce|Button|ezButton|OneButton)\b/, /^/, want('digital', ['button'], undefined, false)],
   [/^(?:Stepper|AccelStepper)/, /^/, want('out', ['drive', 'motor'], undefined, false)],
-  // Classes of picozero.
+  // Classes of picozero and gpiozero.
   [/^(?:(?:Digital|PWM)?LED|RGBLED)$/, /^/, want('out', ['light', 'gate', 'drive'], undefined, false)],
-  [/^(?:(?:PWM)?Buzzer|Speaker)$/, /^/, want('out', ['sound', 'gate', 'drive'], undefined, false)],
-  [/^Motor$/, /^/, want('out', ['motor', 'gate', 'drive'], undefined, false)],
-  [/^(?:Switch|TouchSensor|MotionSensor)$/, /^/, want('digital', IN, undefined, false)],
+  [/^(?:(?:PWM|Tonal)?Buzzer|Speaker)$/, /^/, want('out', ['sound', 'gate', 'drive'], undefined, false)],
+  [/^(?:PhaseEnable)?(?:Motor|Robot)$/, /^/, want('out', ['motor', 'gate', 'drive'], undefined, false)],
+  [/^(?:Switch|TouchSensor|MotionSensor|LineSensor|DigitalInputDevice)$/, /^/, want('digital', IN, undefined, false)],
+  [/^RotaryEncoder$/, /^/, want('digital', [], /^encoder\.[ab]$/)],
+  [/^(?:LEDBoard|LEDBarGraph|TrafficLights)$/, /^/, want('out', ['light', 'gate', 'drive'], undefined, false)],
+  // A program for the small state machines of a Pico drives any part.
+  [/^StateMachine$/, /^(?:out|set|sideset)_base$/, want('out', [...OUT, 'servo', 'pixels'], undefined, false)],
+  [/^StateMachine$/, /^(?:in_base|jmp_pin)$/, want('digital', [...IN, 'dht', 'ir', 'tx'], undefined, false)],
   [/^(?:Pot|Potentiometer|TemperatureSensor|TempSensor|Thermistor)$/, /^/, want('analog', ['analog'], undefined, false)],
 ];
 
@@ -182,10 +187,13 @@ const CORE: Record<string, Want> = {
   PWM: want('pwm', [...OUT, 'servo'], undefined, false),
   TouchPad: want('touch', [], undefined, false),
   DAC: want('dac', [], undefined, false),
+  'GPIO.output': want('out', [...OUT, 'servo'], undefined, false),
+  'GPIO.input': want('digital', IN, undefined, false),
+  'GPIO.PWM': want('out', [...OUT, 'servo'], undefined, false),
 };
 
 export function wantOf(ask: Pick<Ask, 'by' | 'value' | 'mode'>): Want | undefined {
-  if (ask.by === 'pinMode' || ask.by === 'Pin') {
+  if (/^(?:pinMode|Pin|GPIO\.setup)$/.test(ask.by)) {
     const mode = ask.mode?.text;
     return mode === undefined ? undefined : /OUT/.test(mode) ? want('out', [...DRIVEN], undefined, false) : /^IN|PULL/.test(mode) ? want('digital', [...IN, 'analog', 'dht', 'ir', 'tx', 'scan'], undefined, false) : undefined;
   }

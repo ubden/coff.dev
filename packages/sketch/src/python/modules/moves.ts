@@ -231,24 +231,3 @@ const rotary: Table = {
 register('rotary', { Rotary: ROTARY });
 register('rotary_irq_rp2', rotary, ['rp2040']);
 register('rotary_irq_esp', rotary, ['esp32', 'esp8266']);
-
-// ---- rp2
-
-const noPio = (): never => hinted(NOT_IMPLEMENTED_ERROR, "PIO, Pico'nun içindeki küçük yardımcı işlemcilerdir. Coff onları çalıştırmaz. Aynı işi bir modülle ya da Pin, PWM ve Timer ile yap. Örneğin renkli ışıklar için neopixel modülü var.", 'PIO are the small helpers inside the chip of the Pico. Coff does not run them. Use a module for the same job, or Pin, PWM and Timer. For colour lights there is the module neopixel.', 'PIO is not in Coff');
-register(
-  'rp2',
-  {
-    'asm_pio(*args, **named)': noPio,
-    'StateMachine(*args, **named)': noPio,
-    'DMA(*args, **named)': noPio,
-    PIO: kind('PIO(*args, **named)', noPio, { IN_LOW: 0, IN_HIGH: 1, OUT_LOW: 2, OUT_HIGH: 3, SHIFT_LEFT: 0, SHIFT_RIGHT: 1, JOIN_NONE: 0, JOIN_TX: 1, JOIN_RX: 2 }),
-    'bootsel_button()': () => 0,
-    // The two letters of the country only change the channels of the radio.
-    'country(country=None)': (m: Runner, c: Value) => {
-      const kept = m.keep('country', () => ({ c: 'XX' }));
-      if (typeof c === 'string') return void (kept.c = c);
-      return kept.c;
-    },
-  },
-  ['rp2040'],
-);

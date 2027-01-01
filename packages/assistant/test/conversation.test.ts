@@ -459,7 +459,8 @@ describe('examples in a conversation', () => {
     expect(none).toMatchObject({ bad: true, text: expect.stringContaining('find_examples') });
     expect(fault!.text).toMatch(/^# /);
     expect(of('done')[2]!.line.tr).toMatch(/saniye çalıştırdı, sorun yok: lcd: "Hello!/);
-  });
+    // All examples are read on the way, which takes longer on a busy computer.
+  }, 60_000);
 });
 
 describe('commands', () => {

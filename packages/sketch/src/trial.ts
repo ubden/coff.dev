@@ -1,5 +1,7 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, overloadText, Supply, waveOf, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, overloadText, Supply, waveOf, type Bluetooth, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import type { Char } from './ble.ts';
+import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
 import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
 import type { Exchange } from './net-ask.ts';
@@ -12,6 +14,8 @@ const LIT_AMPS = 2e-4;
 /** Seconds a phone needs to join a network, and those between two looks at a page that comes in. */
 const JOINING = 0.5;
 const COMES_IN = 0.01;
+/** Seconds in which a device has to show up on the phone, and an answer has to come. */
+const SHOWS_UP = 5;
 
 const list = <T>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
@@ -164,6 +168,80 @@ export class Trial {
     return x;
   }
 
+  private get handset(): Handset {
+    return (this.phone ??= new Handset(this.rig.net.air, () => this.rig.bench.time));
+  }
+  private phone: Handset | undefined;
+  /** Lets the time go on until this is true. */
+  private wait(seconds: number, done: () => boolean): boolean {
+    const end = this.rig.bench.time + seconds;
+    while (!done() && this.rig.bench.time < end && !this.late) this.pass(COMES_IN);
+    return done();
+  }
+  /** What a person does on the phone with a device that has Bluetooth LE. */
+  private bluetooth({ away, beacon, leave, connect, hear, write }: Bluetooth, bad: (what: string) => void): void {
+    const { handset, say: t } = this;
+    if (away !== undefined) handset.air.away = away;
+    if (beacon !== undefined) handset.call(beacon);
+    if (leave) {
+      handset.leave();
+      this.wait(0.1, () => false);
+    }
+    if (connect !== undefined && !(handset.state === 'joined' && handset.to?.name === connect)) {
+      handset.search(true);
+      const one = () => handset.list.find((n) => n.name === connect && n.open);
+      if (!this.wait(SHOWS_UP, () => !!one())) {
+        const names = handset.list.map((n) => n.name ?? n.mac).join(', ');
+        return bad(t(`telefon "${connect}" adında bir Bluetooth cihazı bulamadı. Buldukları: ${names || 'hiçbiri'}`, `the phone found no Bluetooth device named "${connect}". It found: ${names || 'none'}`));
+      }
+      handset.connect(one()!.mac);
+      if (!this.wait(SHOWS_UP, () => handset.state === 'joined')) return bad(t(`telefon "${connect}" cihazına bağlanamadı`, `the phone could not connect to "${connect}"`));
+    }
+    for (const uuid of list(hear)) this.ask(uuid, bad, (c, done) => handset.hear(c, true, done), ['değişiklikleri bildirmiyor', 'does not tell of changes']);
+    for (const [uuid, value] of Object.entries(write ?? {}))
+      this.ask(uuid, bad, (c, done) => handset.write(c, Array.isArray(value) ? value : bytesOf(`${value}`, typeof value === 'number' ? 'number' : 'text') ?? [], done), ['yazılamıyor', 'cannot be written']);
+  }
+  /** Does something with a value of the device, waits, and tells whether it has worked. */
+  private ask(uuid: string, bad: (what: string) => void, does: (c: Char, done: (worked: boolean) => void) => void, [tr, en]: [tr: string, en: string]): boolean {
+    const c = this.valueOf(uuid, bad);
+    if (!c) return false;
+    let worked: boolean | undefined;
+    does(c, (w) => (worked = w));
+    this.wait(SHOWS_UP, () => worked !== undefined);
+    if (!worked) bad(this.say(`Bluetooth değeri ${uuid} ${tr}`, `the Bluetooth value ${uuid} ${en}`));
+    return !!worked;
+  }
+  private valueOf(uuid: string, bad: (what: string) => void): Char | undefined {
+    const { handset, say: t } = this;
+    if (handset.state !== 'joined') return void bad(t('telefon Bluetooth ile hiçbir cihaza bağlı değil', 'the phone is not connected to any device over Bluetooth'));
+    const c = handset.find(uuid);
+    if (!c) bad(t(`"${handset.to?.name}" cihazında ${uuid} değeri yok`, `"${handset.to?.name}" has no value ${uuid}`));
+    return c;
+  }
+  /** What stands in a value: the last one that came if the phone hears of its changes, or else what the device answers now. */
+  private value(uuid: string, want: string | Range, bad: (what: string) => void): void {
+    const { handset, say: t } = this;
+    const c = this.valueOf(uuid, bad);
+    if (!c) return;
+    if (!handset.hearing.has(c) && !this.ask(uuid, bad, (what, done) => handset.read(what, (bytes) => done(!!bytes)), ['okunamıyor', 'cannot be read'])) return;
+    const known = handset.known.get(c);
+    if (!known) return bad(t(`Bluetooth değeri ${uuid} için telefona hiç haber gelmedi`, `the phone was never told of a change of the Bluetooth value ${uuid}`));
+    const { bytes } = known;
+    const words = textOf(bytes);
+    const is = words !== undefined && words !== '' ? JSON.stringify(words) : bytes.length ? `[${bytes.join(', ')}]` : t('boş', 'empty');
+    if (typeof want === 'string') {
+      if (!words?.includes(want)) bad(t(`Bluetooth değeri ${uuid} "${want}" olmalı, ama ${is}`, `the Bluetooth value ${uuid} is ${is}, not "${want}"`));
+      return;
+    }
+    // A number can stand there in letters or in bytes.
+    const n = numberOf(bytes, want[0] < 0);
+    const numbers = [words?.trim() ? Number(words) : NaN, n ?? NaN];
+    if (numbers.some((n) => n >= want[0] && n <= want[1])) return;
+    // A single byte that happens to be a letter is meant as a number, a word is not.
+    const what = n === undefined || !Number.isNaN(numbers[0]) || (words && bytes.length > 1) ? is : words ? `${n} (${is})` : `${n}`;
+    bad(t(`Bluetooth değeri ${uuid}: ${what}, ${want[0]} ile ${want[1]} arasında olmalı`, `the Bluetooth value ${uuid} is ${what}, not from ${want[0]} to ${want[1]}`));
+  }
+
   /** Does what a check says and tells what is not as it promises. */
   check(check: Check, name = 'the check'): void {
     const t = this.say;
@@ -180,6 +258,7 @@ export class Trial {
     this.expected = list(check.noted);
     this.came.clear();
     const page = check.visit && this.visit(check.visit);
+    if (check.bluetooth) this.bluetooth(check.bluetooth, bad);
     const seen = this.run(check.run);
     bench.stopRecording();
     for (const words of this.expected) if (!this.came.has(words)) bad(t(`"${words}" uyarısı gelmedi`, `there was no note with "${words}"`));
@@ -189,6 +268,8 @@ export class Trial {
       if (page.trouble) bad(t(`telefon ${check.visit!.address} adresinden sayfa alamadı (${page.trouble})`, `the phone got no page from ${check.visit!.address} (${page.trouble})`));
       else for (const words of list(check.page)) if (!body.includes(words)) bad(t(`"${words}" sayfada yok: ${JSON.stringify(body.slice(0, 300))}`, `"${words}" is not on the page: ${JSON.stringify(body.slice(0, 300))}`));
     }
+
+    for (const [uuid, want] of Object.entries(check.values ?? {})) this.value(uuid, want, bad);
 
     const said = this.rig.controllers.map((c) => c.news()).join('');
     let at = 0;

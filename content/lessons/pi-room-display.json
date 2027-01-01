@@ -1,0 +1,346 @@
+{
+ "id": "pi-room-display",
+ "order": 686,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Oda göstergesi",
+  "en": "A room display"
+ },
+ "summary": {
+  "tr": "DHT22 odanın sıcaklığını ve nemini ölçer, küçük OLED ekran ikisini yazıyla ve bir çubukla gösterir.",
+  "en": "A DHT22 measures the temperature and humidity of the room, and a small OLED shows both with words and a bar."
+ },
+ "project": {
+  "format": 1,
+  "name": "A room display",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     -55.3,
+     19.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "aosong/dht22",
+    "at": [
+     31.37,
+     -84.54
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     37.05,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "pi",
+     "3V3_1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "pi",
+     "GPIO3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "pi",
+     "GPIO2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GND4"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "VCC 3,3 V'a, GND GND'ye, SCL GPIO3'e, SDA GPIO2'ye gider. Ekranı 5 V ile besleme: Pi'nin pinleri 3,3 V ister.",
+    "en": "VCC goes to 3.3 V, GND to GND, SCL to GPIO3 and SDA to GPIO2. Do not feed the display with 5 V: the pins of the Pi want 3.3 V."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensör",
+    "en": "The sensor"
+   },
+   "text": {
+    "tr": "DHT22'nin DATA bacağı GPIO4'e gider. 10 kΩ direnç hattı 3,3 V'a çeker; üç bacaklı modüllerde bu direnç zaten vardır.",
+    "en": "The leg DATA of the DHT22 goes to GPIO4. 10 kΩ pull the line up to 3.3 V; modules with three legs have this resistor already."
+   },
+   "pins": [
+    [
+     "air",
+     "VDD"
+    ],
+    [
+     "air",
+     "DATA"
+    ],
+    [
+     "air",
+     "GND"
+    ],
+    [
+     "pi",
+     "GPIO4"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneler",
+    "en": "The libraries"
+   },
+   "text": {
+    "tr": "sudo raspi-config ile I2C'yi aç. Adafruit'in iki kütüphanesini bir sanal ortama kur: pip install adafruit-circuitpython-ssd1306 adafruit-circuitpython-dht. Resmi çizen Pillow, Raspberry Pi OS'te hazırdır.",
+    "en": "Switch on I2C with sudo raspi-config. Install two libraries from Adafruit in a virtual environment: pip install adafruit-circuitpython-ssd1306 adafruit-circuitpython-dht. Pillow, which draws the picture, is part of Raspberry Pi OS."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO2"
+    ],
+    [
+     "pi",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölçüm kaçarsa",
+    "en": "When a reading fails"
+   },
+   "text": {
+    "tr": "Linux başka işlere de baktığı için sensörün hızlı işaretlerini ara sıra kaçırır ve kütüphane RuntimeError verir. Program o ölçümü atlar, 2 saniye sonra yeniden dener.",
+    "en": "Linux has other work too, so now and then it misses the quick signs of the sensor, and the library raises a RuntimeError. The program skips that reading and tries again after 2 seconds."
+   },
+   "pins": [
+    [
+     "air",
+     "DATA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\n\nimport adafruit_dht\nimport adafruit_ssd1306\nimport board\nfrom PIL import Image, ImageDraw, ImageFont\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nsensor = adafruit_dht.DHT22(board.D4)\nfont = ImageFont.load_default(20)\n\nwhile True:\n    try:\n        celsius = sensor.temperature\n        humidity = sensor.humidity\n    except RuntimeError as error:  # ara sıra olur, sonraki tutar\n        print(error)\n        sleep(2)\n        continue\n\n    picture = Image.new(\"1\", (oled.width, oled.height))\n    draw = ImageDraw.Draw(picture)\n    draw.text((4, 2), f\"{celsius:.1f} C\", font=font, fill=255)\n    draw.text((4, 26), f\"%{humidity:.0f}\", font=font, fill=255)\n    draw.rectangle((4, 54, 123, 62), outline=255)\n    draw.rectangle((4, 54, 4 + 119 * humidity // 100, 62), fill=255)  # nem çubuğu\n    oled.image(picture)\n    oled.show()\n\n    print(f\"{celsius:.1f} °C, %{humidity:.0f}\")\n    sleep(2)\n",
+  "en": "from time import sleep\n\nimport adafruit_dht\nimport adafruit_ssd1306\nimport board\nfrom PIL import Image, ImageDraw, ImageFont\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nsensor = adafruit_dht.DHT22(board.D4)\nfont = ImageFont.load_default(20)\n\nwhile True:\n    try:\n        celsius = sensor.temperature\n        humidity = sensor.humidity\n    except RuntimeError as error:  # it happens now and then, the next one works\n        print(error)\n        sleep(2)\n        continue\n\n    picture = Image.new(\"1\", (oled.width, oled.height))\n    draw = ImageDraw.Draw(picture)\n    draw.text((4, 2), f\"{celsius:.1f} C\", font=font, fill=255)\n    draw.text((4, 26), f\"{humidity:.0f}%\", font=font, fill=255)\n    draw.rectangle((4, 54, 123, 62), outline=255)\n    draw.rectangle((4, 54, 4 + 119 * humidity // 100, 62), fill=255)  # the bar for the humidity\n    oled.image(picture)\n    oled.show()\n\n    print(f\"{celsius:.1f} °C, {humidity:.0f}%\")\n    sleep(2)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden önce picture üstüne çiziliyor?",
+    "en": "Why does it draw on picture first?"
+   },
+   "answer": {
+    "tr": "Resim bilgisayarın belleğinde hazırlanır ve ekrana bir kerede gönderilir. Böylece yarım çizilmiş bir ekran görünmez.",
+    "en": "The picture is made in the memory of the computer and sent to the display in one go. So nobody sees half a drawing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 22.5,
+      "humidity": 25
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "22.5 °C, 25%",
+   "drawn": {
+    "oled": [
+     8,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 31.2,
+      "humidity": 100
+     }
+    }
+   },
+   "run": 4,
+   "said": "31.2 °C, 100%",
+   "drawn": {
+    "oled": [
+     16,
+     32
+    ]
+   },
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

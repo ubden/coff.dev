@@ -176,6 +176,8 @@ interface State extends Flow {
   /** No chip wants to change anything here. */
   quiet: boolean;
 }
+/** Pulses in a second from which on a wave is worked out once and then counted. */
+const RUSH = 50_000;
 /** Number of states that are kept. */
 const STATES = 1024;
 
@@ -236,6 +238,28 @@ export class Trace {
     for (let i = 0; i < this.nodes.length; i++) this.values[i]![this.next] = this.nodes[i] === undefined ? Number.NaN : v[this.nodes[i]!]!;
     this.next = (this.next + 1) % this.room;
     this.length = Math.min(this.length + 1, this.room);
+    this.count++;
+  }
+  /** Every moment that was ever added. */
+  count = 0;
+  /** The last `points` moments come again so many times, each time `span` seconds later. */
+  repeat(points: number, span: number, times: number): void {
+    const { room, next } = this;
+    if (!points || points > room / 2) return;
+    // What would be pushed out again right away is left out.
+    const from = Math.max(1, times - Math.ceil(room / points) + 2);
+    const first = next - points + room;
+    const old = [this.times, ...this.values].map((list) => Array.from({ length: points }, (_, i) => list[(first + i) % room]!));
+    for (let k = from; k <= times; k++) {
+      for (let i = 0; i < points; i++) {
+        const at = this.next;
+        this.times[at] = old[0]![i]! + k * span;
+        for (let n = 0; n < this.values.length; n++) this.values[n]![at] = old[n + 1]![i]!;
+        this.next = at + 1 === room ? 0 : at + 1;
+      }
+    }
+    this.count += points * times;
+    this.length = Math.min(this.length + points * (times - from + 1), room);
   }
   private place = (i: number): number => (this.next - this.length + i + this.room) % this.room;
   time = (i: number): number => this.times[this.place(i)]!;
@@ -462,6 +486,16 @@ export class Bench {
   private readonly links: Chip[] = [];
   private linked = '';
 
+  /** The second up to which nothing changes by itself. Now: something has just changed. One that is over: something always moves. */
+  get quiet(): number {
+    if (this.slope < Infinity || !this.stores.every((s) => s.settled)) return -Infinity;
+    return this.sudden ? this.time : this.nextEdge();
+  }
+  /** Another number after every change of the voltages, for those who look at them all the time. */
+  get changed(): number {
+    return this.sudden ? NaN : this.moves;
+  }
+
   /** What the person does now. */
   setHands(hands: AllHands): void {
     this.hands = hands;
@@ -612,6 +646,18 @@ export class Bench {
     this.sudden = true;
     this.still = false;
   }
+
+  /** An output of a part goes through these steps by itself, each so many seconds from now. Undefined: it stops where it is. `more`: those before it still come first. */
+  play(uid: string, pin: string, steps: readonly (readonly [after: number, hand: PinHand | undefined])[] | undefined, more = false): void {
+    const key = pinKey(uid, pin);
+    const before = more ? this.plays.get(key) : undefined;
+    if (steps?.length) this.plays.set(key, { uid, pin, steps: [...(before?.steps.slice(before.at) ?? []), ...steps.map(([after, hand]) => [this.time + after, hand] as const)], at: 0 });
+    else this.plays.delete(key);
+    // Whoever thought that nothing will change has to think again.
+    this.sudden = true;
+    this.still = false;
+  }
+  private readonly plays = new Map<string, { uid: string; pin: string; steps: readonly (readonly [time: number, hand: PinHand | undefined])[]; at: number }>();
 
   /** A part moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
   slide(uid: string, share: number): void {
@@ -1387,6 +1433,7 @@ export class Bench {
     for (const s of this.signals) next = Math.min(next, s.next);
     for (const c of this.chips) next = Math.min(next, c.alarm);
     for (const until of this.naps.values()) if (until) next = Math.min(next, until);
+    for (const p of this.plays.values()) next = Math.min(next, p.steps[p.at]![0]);
     return next;
   }
 
@@ -1407,6 +1454,11 @@ export class Bench {
       c.ring?.();
     }
     for (const [c, until] of this.naps) if (until <= this.time + 1e-12) this.naps.set(c, 0);
+    for (const [key, p] of this.plays) {
+      if (p.steps[p.at]![0] > this.time + 1e-12) continue;
+      this.drive(p.uid, p.pin, p.steps[p.at]![1]);
+      if (++p.at === p.steps.length) this.plays.delete(key);
+    }
     this.sudden = true;
   }
 
@@ -1540,17 +1592,76 @@ export class Bench {
     }
   }
 
+  /**
+   * Pins that switch millions of times in a second: one wave is worked out, and when the circuit stands as before after
+   * it, all the others up to the next thing that happens are the same. False: there is nothing like that here.
+   */
+  private leap(end: number): boolean {
+    if (!this.pulses.size || this.stores.length || this.signals.length || this.ears.size) return false;
+    let stop = end;
+    const quick: { hertz: number; on: boolean; begin: number; next: number }[] = [];
+    for (const p of this.pulses.values()) {
+      if (p.hertz < RUSH) stop = Math.min(stop, p.next);
+      else quick.push(p);
+    }
+    const [first] = quick;
+    if (!first || quick.some((p) => p.hertz !== first.hertz)) return false;
+    for (const c of this.chips) stop = Math.min(stop, c.alarm);
+    for (const until of this.naps.values()) if (until) stop = Math.min(stop, until);
+    for (const p of this.plays.values()) stop = Math.min(stop, p.steps[p.at]![0]);
+    const span = 1 / first.hertz;
+    if (stop - this.time < 8 * span) return false;
+    const go = (to: number): void => {
+      while (this.time < to - 1e-13 && !this.short && !this.lost) this.advance(to);
+    };
+    go(first.on ? first.begin + span : first.next);
+    const { meter, flows } = this;
+    const drawn = this.trace?.count ?? 0;
+    const before = [this.key(), meter.time, meter.volts.slice(), meter.amps.slice(), meter.heat.slice()] as const;
+    go(first.begin + span);
+    const waves = Math.floor((stop - this.time) / span) - 1;
+    // A chip that counts them stands elsewhere now.
+    if (waves < 1 || this.short || this.lost || this.key() !== before[0]) return true;
+    if (this.trace) this.trace.repeat(this.trace.count - drawn, span, waves);
+    const time = meter.time - before[1];
+    const amps = meter.amps.map((v, k) => v - before[3][k]!);
+    [meter.volts, meter.amps, meter.heat].forEach((sum, i) => {
+      const old = [before[2], before[3], before[4]][i]!;
+      for (let k = 0; k < sum.length; k++) sum[k]! += (sum[k]! - old[k]!) * waves;
+    });
+    meter.time += time * waves;
+    // What only follows slowly is where the mean of the waves brings it.
+    const near = (from: number, k: number, slowness: number): number => {
+      const fades = Math.exp((-time * waves) / slowness);
+      return from * fades + (Math.abs(amps[k]!) / time) * (1 - fades);
+    };
+    for (let k = 0; k < flows.amps.length; k++) {
+      this.slow[k] = near(this.slow[k]!, k, 1e-4);
+      this.heavy[k] = Math.max(this.heavy[k]!, this.slow[k]!);
+    }
+    for (const s of this.supplies) {
+      s.heavy = near(s.heavy, s.end, 0.01);
+      if (s.heavy > s.most) this.short = { uid: s.uid, pin: s.pin };
+    }
+    for (const p of quick) {
+      p.begin += waves * span;
+      p.next += waves * span;
+    }
+    this.time += waves * span;
+    return true;
+  }
+
   /** Lets time go on. Stops early after `work` milliseconds of computing. Returns the seconds that passed. */
   run(seconds: number, work = Infinity): number {
     const start = this.time;
     const end = start + seconds;
     const stop = work === Infinity ? Infinity : performance.now() + work;
     for (let i = 1; this.time < end - 1e-13 && !this.short && !this.lost; i++) {
-      this.advance(end);
+      if (!this.leap(end)) this.advance(end);
       if (i % 16 === 0 && performance.now() > stop) break;
     }
     // Without anything that moves a short does not need time to show.
-    const waits = this.pulses.size > 0 || this.naps.size > 0 || this.signals.some((s) => s.shape !== 'flat') || this.chips.some((c) => c.alarm < Infinity);
+    const waits = this.pulses.size > 0 || this.plays.size > 0 || this.naps.size > 0 || this.signals.some((s) => s.shape !== 'flat') || this.chips.some((c) => c.alarm < Infinity);
     if (!this.stores.length && !waits && !this.short && !this.lost) this.checkShort();
     this.still = !!this.short || this.lost || (!this.sudden && !waits && this.stores.every((s) => s.settled));
     return this.time - start;
@@ -1689,6 +1800,10 @@ export class Bench {
     this.trace = new Trace(ends.map(([uid, pin]) => this.nets.of(uid, pin)?.id ?? this.loose.get(pinKey(uid, pin))));
     this.trace.add(this.time, this.v);
     return this.trace;
+  }
+
+  get recording(): boolean {
+    return !!this.trace;
   }
 
   stopRecording(): void {

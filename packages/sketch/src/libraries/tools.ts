@@ -1,3 +1,4 @@
+import { TWI_STATES } from '../avr-twi.ts';
 import type { Library } from '../library.ts';
 import { AVR_POWER, AVR_SLEEP, AVR_WDT, LOW_POWER, UTIL_ATOMIC, UTIL_DELAY } from './avr.ts';
 import { BOUNCE2, EZ_BUTTON, ONE_BUTTON } from './tools-buttons.ts';
@@ -43,5 +44,7 @@ export const TOOLS: Record<string, Library> = {
   'avr/power.h': AVR_POWER,
   'util/delay.h': UTIL_DELAY,
   'util/atomic.h': UTIL_ATOMIC,
+  'util/twi.h': TWI_STATES,
+  'compat/twi.h': TWI_STATES,
   'LowPower.h': LOW_POWER,
 };

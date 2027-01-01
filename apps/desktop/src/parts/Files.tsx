@@ -10,7 +10,7 @@ import { useText } from '../store.ts';
 import { STORE } from '../texts-store.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 /** What a file from the computer may weigh. */
 const MOST_BYTES = 1024 * 1024;

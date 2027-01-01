@@ -22,7 +22,7 @@ const DESK_FILE: Schema = { type: 'string', description: 'Leave it out for the c
 const STEP: Schema = {
   type: 'object',
   description:
-    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before. "visit": {"address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678"}: a phone joins the network (without one the WiFi at home) and opens the page, and "page" is text on it. "noted": words of a warning that belongs there.',
+    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before. "visit": {"address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678"}: a phone joins the network (without one the WiFi at home) and opens the page, and "page" is text on it. "bluetooth": {"connect": "Lamp", "hear": "2a19", "write": {"2a56": 1}}: a phone connects to the Bluetooth LE device of this name and stays connected, "leave": true ends that, "away": metres to the phone, "beacon": true lets the phone call out as "Phone"; "values": {"2a19": [least, most]} or a text is what stands in a value then. "noted": words of a warning that belongs there.',
 };
 
 /** Longer than any name. A search for one of a million letters would hold up the page. */
@@ -54,7 +54,7 @@ export const WISH: Record<string, Schema> = {
 };
 
 const HOW_TO_WRITE =
-  'What is not named stays as it is. "parts": {"uno": "arduino/uno-r3", "r1": {"part": "generic/resistor", "props": {"ohms": 220}}, "led": "generic/led-5mm"}; a part that is there already can get other props, another name or program. "wires": [["uno.13", "r1.1"], ["r1.2", "led.A"], ["led.K", "uno.GND"]]. "program": Arduino C++ or, with "language": "python", MicroPython. A place on the desk is found by itself.';
+  'What is not named stays as it is. "parts": {"uno": "arduino/uno-r3", "r1": {"part": "generic/resistor", "props": {"ohms": 220}}, "led": "generic/led-5mm"}; a part that is there already can get other props, another name or program. "wires": [["uno.13", "r1.1"], ["r1.2", "led.A"], ["led.K", "uno.GND"]]. "program": Arduino C++ or, with "language": "python", MicroPython; on a Raspberry Pi (not the Pico) always Python 3. A place on the desk is found by itself.';
 
 /** The shared tools. Only what is said about files differs between the two places. */
 export function specsFor(place: 'files' | 'desk'): { [Name in SharedName]: Spec<Name> } {
@@ -110,6 +110,6 @@ export function specsFor(place: 'files' | 'desk'): { [Name in SharedName]: Spec<
     ),
     find_examples: tool('find_examples', 'Search the examples', 'Finds finished circuits with programs. `example:<id>` as a file opens one in the other tools. Without words it lists all of them.', { words: WORD }),
     explain_error: tool('explain_error', 'Explain an error message', 'Looks up a message of the compiler, the upload or the running board in the fault dictionary: what it means and what to do.', { message: { type: 'string' } }, ['message']),
-    list_libraries: tool('list_libraries', 'Libraries for programs', 'The headers an Arduino program can include in the simulation, and the boards that run programs.', {}),
+    list_libraries: tool('list_libraries', 'Libraries for programs', 'The headers an Arduino program can include in the simulation, and the boards that run programs. A Raspberry Pi has the libraries of Python instead: RPi.GPIO, gpiozero, smbus2, spidev, serial and those of Adafruit Blinka.', {}),
   };
 }

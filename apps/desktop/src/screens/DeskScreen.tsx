@@ -2,6 +2,7 @@ import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/c
 import type { Point } from '@coff/catalog';
 import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
+import { runsLinux } from '@coff/sketch';
 import type { Floor, Taken, World } from '@coff/world3d';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Entry } from 'virtual:catalogue';
@@ -547,7 +548,7 @@ export function DeskScreen() {
             }}
           />
         )}
-        {linking && <LinkDialog usual={speedIn(project)} onClose={() => setLinking(false)} />}
+        {linking && <LinkDialog usual={speedIn(project)} pi={project.items.some((i) => runsLinux(items.get(i.item)))} onClose={() => setLinking(false)} />}
         <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} onNew={fitSoon} power={power} linked={linked.open}>
           {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
         </Inspector>

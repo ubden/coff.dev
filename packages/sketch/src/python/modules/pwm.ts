@@ -2,7 +2,7 @@ import { pulse } from '../../core.ts';
 import { int, kind, MISSING, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
 import { Class, hinted, Instance, raise, RUNTIME_ERROR, VALUE_ERROR, type Value } from '../value.ts';
-import { CLOCK, core, each, familyOf, given, nameOf } from './board.ts';
+import { CLOCK, clockOf, core, each, familyOf, given, nameOf } from './board.ts';
 import { onlyListens } from '../../core.ts';
 import { pinAt, pinOf, type Pin } from './pins.ts';
 
@@ -46,6 +46,15 @@ interface Slice {
   pins: Set<Pin>;
 }
 
+/** Tells the circuit what the pins of a counter do now. */
+function renew(m: Runner, s: Slice): void {
+  for (const p of s.pins) {
+    if (p.alt !== 'PWM') continue;
+    const high = s.high[(p.n & 1) as 0 | 1];
+    pulse(core(m), p.n, s.hertz === undefined || high === undefined ? 0 : high / s.steps, (CLOCK(m) * 16) / s.div / s.steps);
+  }
+}
+
 /** Microseconds until a program that writes only small numbers hears about it. */
 const PATIENCE = 500_000;
 
@@ -54,7 +63,11 @@ class PicoPwm extends Pwm {
   private most = 0;
   private asked = false;
   private slice(m: Runner): Slice {
-    const all = m.keep('slices', () => new Map<number, Slice>());
+    const all = m.keep('slices', () => {
+      const slices = new Map<number, Slice>();
+      clockOf(m).told.push(() => slices.forEach((s) => renew(m, s)));
+      return slices;
+    });
     const n = (this.pin.n >> 1) & 7;
     let s = all.get(n);
     if (!s) all.set(n, (s = { hertz: undefined, div: 16, steps: 65535, high: [undefined, undefined], asked: [undefined, undefined], pins: new Set() }));
@@ -129,12 +142,7 @@ class PicoPwm extends Pwm {
     this.ask(m, (s) => Math.max(0, Math.min(s.steps, Math.round((ns * clock) / s.div / 1e9))));
   }
   private update(m: Runner): void {
-    const s = this.slice(m);
-    for (const p of s.pins) {
-      if (p.alt !== 'PWM') continue;
-      const high = s.high[(p.n & 1) as 0 | 1];
-      pulse(core(m), p.n, s.hertz === undefined || high === undefined ? 0 : high / s.steps, (CLOCK(m) * 16) / s.div / s.steps);
-    }
+    renew(m, this.slice(m));
   }
   end(m: Runner): void {
     const s = this.slice(m);

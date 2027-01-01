@@ -1,15 +1,16 @@
 import { andThen, call, Resume, wait, type Steps } from '../later.ts';
 import { float, int, kind, register } from '../native.ts';
 import type { Runner } from '../runner.ts';
+import { repr } from '../show.ts';
 import { BASE_EXCEPTION, Class, Dict, DONE, Exc, EXCEPTION, GENERATOR, hinted, Instance, Iter, raise, Raised, RUNTIME_ERROR, typeOf, TYPE_ERROR, type Value } from '../value.ts';
 
 /** Several functions that take turns: the small asyncio of MicroPython. */
 
-const CANCELLED = new Class('CancelledError', [BASE_EXCEPTION]);
+export const CANCELLED = new Class('CancelledError', [BASE_EXCEPTION]);
 const TIMEOUT = new Class('TimeoutError', [EXCEPTION]);
 
 /** A function written with `async` that takes part. */
-class Task extends Instance {
+export class Task extends Instance {
   readonly coro: Value;
   /** Moment from which it may go on. Undefined: it waits for something else. */
   due: number | undefined;
@@ -26,8 +27,10 @@ class Task extends Instance {
   on: Task | undefined;
   /** Somebody has asked how it ended. */
   asked = false;
-  constructor(coro: Value) {
-    super(TASK);
+  /** Functions of the program that want to hear of its end. Only Python 3 has them. */
+  readonly calls: Value[] = [];
+  constructor(coro: Value, cls: Class) {
+    super(cls);
     this.coro = coro;
   }
 }
@@ -36,12 +39,16 @@ class Task extends Instance {
 class Turns {
   now: Task | undefined;
   readonly tasks = new Set<Task>();
+  /** Those that ended with an exception that the program may still ask for. Only Python 3 waits for that. */
+  readonly late = new Set<Task>();
   stopped = false;
   handler: Value = null;
+  /** Python 3 has a class of its own for tasks. */
+  kind: Class = TASK;
   add(coro: Value, m: Runner): Task {
     if (coro instanceof Nap) hinted(TYPE_ERROR, 'asyncio.sleep(...) tek başına bir iş olamaz. Onu async def ile yazılmış bir fonksiyonun içinde await ile çağır ve o fonksiyonu ver.', 'asyncio.sleep(...) is no task of its own. Call it with await inside of a function written with async def, and pass that function.', 'coroutine expected');
     if (typeOf(coro) !== GENERATOR && !(coro instanceof Asking) && !(coro instanceof Pause)) raise(TYPE_ERROR, 'coroutine expected');
-    const t = new Task(coro);
+    const t = new Task(coro, this.kind);
     m.take(48);
     this.ready(t, m.time);
     return t;
@@ -123,7 +130,7 @@ export class Asking extends Iter {
     });
   }
 }
-const pause = (us: number): Pause => new Nap((m) => turns(m).ready(current(m), m.time + Math.max(0, us)));
+export const pause = (us: number): Pause => new Nap((m) => turns(m).ready(current(m), m.time + Math.max(0, us)));
 /** Sits down in a waiting room. */
 const stay = (m: Runner, room: Set<Task>): void => {
   const t = current(m);
@@ -133,7 +140,7 @@ const stay = (m: Runner, room: Set<Task>): void => {
 };
 
 /** How a task has ended: its result, or its exception once more. */
-const ended = (t: Task): Value => {
+export const ended = (t: Task): Value => {
   if (t.error) throw new Raised(t.error);
   return t.value;
 };
@@ -156,7 +163,7 @@ const join = (t: Task): Pause =>
   );
 
 /** Lets everyone take turns until `main` has ended, or for ever. */
-function* run(m: Runner, main: Task | undefined): Steps {
+export function* run(m: Runner, main: Task | undefined): Steps {
   const all = turns(m);
   all.stopped = false;
   for (;;) {
@@ -169,7 +176,8 @@ function* run(m: Runner, main: Task | undefined): Steps {
     t.due = undefined;
     if (t.over) {
       all.tasks.delete(t);
-      if (!t.asked) yield* complain(m, all, t);
+      // Python 3 only complains when nobody holds the task any more.
+      if (!t.asked && !(m.three && m.holds(t))) yield* complain(m, all, t);
       continue;
     }
     all.now = t;
@@ -181,6 +189,7 @@ function* run(m: Runner, main: Task | undefined): Steps {
       if (v !== DONE) {
         // Some give their turn away without saying until when, and some were cancelled in the meantime.
         if (t.throws || (t.due === undefined && !t.waits)) all.ready(t, m.time);
+        if (all.stopped && !main) return null;
         continue;
       }
       t.value = m.result;
@@ -193,19 +202,27 @@ function* run(m: Runner, main: Task | undefined): Steps {
     t.over = true;
     all.tasks.delete(t);
     for (const go of t.ends) go(m);
-    if (t === main) return ended(t);
+    for (const fn of t.calls) yield* call(fn, t);
+    if (t === main) {
+      for (const l of all.late) if (!l.asked) yield* complain(m, all, l);
+      return ended(t);
+    }
     if (all.stopped) return null;
     // Somebody may still ask for the exception before it is shown.
-    if (t.error && !t.asked && !t.error.cls.is(CANCELLED)) all.ready(t, m.time);
+    if (!t.error || t.asked || t.error.cls.is(CANCELLED)) continue;
+    all.ready(t, m.time);
+    if (m.three) m.weak.add(all.late.add(t));
   }
 }
 
 /** An exception that nobody asked for. The others go on. */
 function* complain(m: Runner, all: Turns, t: Task): Steps {
-  const message = "Task exception wasn't retrieved";
+  all.late.delete(t);
+  const message = m.three ? 'Task exception was never retrieved' : "Task exception wasn't retrieved";
   if (all.handler !== null) {
     return yield* call(all.handler, LOOP, new Dict([['message', message], ['exception', t.error], ['future', t]]));
   }
+  if (m.three) return m.print(`${message}\nfuture: ${repr(t)}\n${m.traceback(t.error!)}`), null;
   m.print(`${message}\nfuture: <Task> coro= ${typeOf(t.coro) === GENERATOR ? (t.coro as { show(): string }).show() : `<generator object at 0x${(0x2000_9000 + 32 * (t.ends.size + 1)).toString(16)}>`}\n${m.traceback(t.error!)}`);
   return null;
 }
@@ -269,7 +286,7 @@ const gather = (what: readonly Value[], keep: boolean): Pause => {
   );
 };
 
-const TASK: Class = kind('Task', undefined, {
+export const TASK: Class = kind('Task', undefined, {
   'cancel()': (m: Runner, t: Task) => {
     if (t.over) return false;
     if (turns(m).now === t) raise(RUNTIME_ERROR, "can't cancel self");

@@ -6,7 +6,7 @@ import { Button } from '../parts/Button.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { NumberField } from '../parts/NumberField.tsx';
 import { PictureTool } from '../parts/PictureTool.tsx';
-import { useNumber } from '../parts/Pins.tsx';
+import { useNumber } from '../parts/numbers.ts';
 import { Thumb } from '../parts/Thumb.tsx';
 import { routeHash, useApp, useItem, useText } from '../store.ts';
 import { F } from '../texts-follow.ts';

@@ -1,5 +1,5 @@
 import { mode } from '../../core.ts';
-import type { Ear } from '../../uart.ts';
+import { Format, type Ear } from '../../uart.ts';
 import { data, int, kind, room, type Table } from '../native.ts';
 import { wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
@@ -41,7 +41,7 @@ export class Uart extends Instance {
     if (this.rx) {
       this.rx.lend('UART');
       mode(core(m), this.rx.n, 'up');
-      this.ear = bus.listen(this.rx.n, this.baud, this.rxbuf);
+      this.ear = bus.listen(this.rx.n, this.baud, this.rxbuf, this.format);
     }
     if (this.tx) {
       if (this.rx) bus.crossed?.(this.rx.n, this.tx.n);
@@ -49,6 +49,10 @@ export class Uart extends Instance {
       // The line rests at 1.
       if (bus.wired(this.tx.n)) m.world.drive(this.tx.n, 'high');
     }
+  }
+  /** As `parity` says it: None, 0 for even and 1 for odd. */
+  private get format(): Format {
+    return new Format(this.bits, this.parity === null ? 'N' : int(this.parity) & 1 ? 'O' : 'E', this.stop);
   }
   end(m: Runner): void {
     if (this.rx && this.ear) m.world.bus.leave(this.rx.n);
@@ -60,8 +64,12 @@ export class Uart extends Instance {
     if (this.repl) return m.world.inbox;
     if (!this.ear) return [];
     const bytes = this.ear.bytes();
-    const { odd } = this.ear;
+    const { odd, strange } = this.ear;
     if (odd !== undefined) m.world.note(`speed uart ${this.id}`, `Karşı taraf ${odd} hızında konuşuyor, UART(${this.id}) ise ${this.baud} hızında dinliyor: baytlar bozuk gelir. İki hız aynı olmalı: baudrate=${odd}`, `The other side talks at ${odd} baud, but UART(${this.id}) listens at ${this.baud}: the bytes come out wrong. Both need the same speed: baudrate=${odd}`);
+    else if (strange) {
+      const [mine, other] = [this.format, strange].map(({ data: bits, check, stop }) => `bits=${bits}, parity=${{ N: 'None', E: '0', O: '1' }[check]}, stop=${stop}`);
+      m.world.note(`format uart ${this.id}`, `Karşı taraf baytları ${other} ile yolluyor, UART(${this.id}) ise ${mine} bekliyor: baytlar bozuk gelir ya da kaybolur. İki tarafta aynı olmalı.`, `The other side sends its bytes with ${other}, but UART(${this.id}) expects ${mine}: bytes come out wrong or get lost. Both need the same.`);
+    }
     return bytes;
   }
 
@@ -74,9 +82,9 @@ export class Uart extends Instance {
       return bytes.length;
     }
     if (!this.tx || !this.baud) return bytes.length;
-    const each = 1e7 / this.baud;
+    const each = (this.format.bits * 1e6) / this.baud;
     const from = Math.max(this.done, m.time);
-    m.world.bus.say(this.tx.n, chars, this.baud, (from - m.time) / 1e6);
+    m.world.bus.say(this.tx.n, chars, this.baud, (from - m.time) / 1e6, this.format);
     this.done = from + bytes.length * each;
     m.time = Math.max(m.time, this.done - (this.txbuf + 32) * each);
     return bytes.length;

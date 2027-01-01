@@ -1,5 +1,7 @@
 import type { Text } from '@coff/catalog';
-import { LIBRARY } from './native.ts';
+import { ARDUINO as ARDUINO_3, missingHere, placeOf } from './linux/known.ts';
+import { libraries, LIBRARY } from './native.ts';
+import { era } from './value.ts';
 
 /** What people expect from Python or from Arduino, and what they find on a board instead. */
 
@@ -19,6 +21,7 @@ const COMPUTER = new Set('RPi gpiozero numpy pandas matplotlib tkinter turtle py
 
 /** Why there is no module of this name. */
 export function missing(name: string, family: string): Text | undefined {
+  if (family === 'linux') return libraries(family).has(name) ? undefined : missingHere(name);
   const lib = LIBRARY.get(name);
   if (lib) {
     // It is known, but the board is of another kind.
@@ -47,7 +50,7 @@ const LEFT_OUT: Record<string, [tr: string, en: string] | null> = {
   title: null, swapcase: null, casefold: null, expandtabs: null, removeprefix: null, removesuffix: null, isalnum: null, isidentifier: null, isnumeric: null, isdecimal: null, istitle: null, isprintable: null, format_map: null, translate: null, maketrans: null, bit_length: null, is_integer: null, gauss: null, normalvariate: null, asctime: null, ctime: null, cbrt: null, dist: null, hypot: null, prod: null, gcd: null, rotate: null, total_ordering: null,
 };
 export function leftOut(name: string): Text | undefined {
-  if (!(name in LEFT_OUT)) return undefined;
+  if (era.three || !(name in LEFT_OUT)) return undefined;
   const more = LEFT_OUT[name];
   return {
     tr: `${name} bilgisayardaki Python'da vardır, kartlarda çalışan MicroPython'da yoktur.${more ? ` ${more[0]}` : ''}`,
@@ -59,8 +62,10 @@ export function leftOut(name: string): Text | undefined {
 const ARDUINO: Record<string, string> = {
   true: 'True', TRUE: 'True', false: 'False', FALSE: 'False', null: 'None', none: 'None', NULL: 'None', nullptr: 'None', digitalWrite: 'pin.value(1)', digitalRead: 'pin.value()', pinMode: 'Pin(15, Pin.OUT)', analogRead: 'ADC(26).read_u16()', analogWrite: 'PWM(pin).duty_u16(32768)', delay: 'time.sleep_ms(500)', delayMicroseconds: 'time.sleep_us(10)', millis: 'time.ticks_ms()', micros: 'time.ticks_us()', Serial: 'print("...")', HIGH: '1', LOW: '0', OUT: 'Pin.OUT', IN: 'Pin.IN', PULL_UP: 'Pin.PULL_UP', PULL_DOWN: 'Pin.PULL_DOWN', IRQ_FALLING: 'Pin.IRQ_FALLING', IRQ_RISING: 'Pin.IRQ_RISING', OUTPUT: 'Pin.OUT', INPUT: 'Pin.IN', INPUT_PULLUP: 'Pin.PULL_UP', LED_BUILTIN: 'Pin("LED")', printf: 'print("...")', println: 'print("...")',
 };
-export const arduino = (name: string): Text | undefined =>
-  Object.hasOwn(ARDUINO, name) ? { tr: `${name} adı bilinmiyor. Python'da şöyle yazılır: ${ARDUINO[name]}`, en: `The name ${name} is not known. Python writes it like this: ${ARDUINO[name]}` } : undefined;
+export const arduino = (name: string): Text | undefined => {
+  const list = era.three ? ARDUINO_3 : ARDUINO;
+  return Object.hasOwn(list, name) ? { tr: `${name} adı bilinmiyor. Python'da şöyle yazılır: ${list[name]}`, en: `The name ${name} is not known. Python writes it like this: ${list[name]}` } : undefined;
+};
 
 /** Names that people use without importing them, and where they are. */
 const PLACES: Record<string, string> = {
@@ -68,6 +73,7 @@ const PLACES: Record<string, string> = {
 };
 /** The line that is missing at the top of the program: `import time`. */
 export function forgotten(name: string): string | undefined {
+  if (era.three) return libraries('linux').has(name) && !/^[A-Z]/.test(name) ? `import ${name}` : placeOf(name);
   if (LIBRARY.has(name) || HARDWARE.has(name)) return `import ${name}`;
   return Object.hasOwn(PLACES, name) ? `from ${PLACES[name]} import ${name}` : undefined;
 }

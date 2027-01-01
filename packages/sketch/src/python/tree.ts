@@ -23,6 +23,8 @@ export interface Loop {
 
 export interface Params {
   names: { name: string; init?: Expr; at: Spot }[];
+  /** What the author says about the kinds of values: `speed: int`. Python 3 works it out, MicroPython never looks at it. */
+  hints?: { name: string; value: Expr }[];
   /** So many of them go by position. */
   positional: number;
   star?: string;
@@ -62,14 +64,16 @@ export interface FunctionNode {
   body: Stat[];
   marks: Expr[];
   async: boolean;
+  /** `-> int` */
+  gives?: Expr;
 }
 
 export type Stat = { at: Spot } & (
   | { k: 'expr'; value: Expr }
-  | { k: 'assign'; targets: Expr[]; value: Expr }
+  | { k: 'assign'; targets: Expr[]; value: Expr; hint?: Expr }
   | { k: 'change'; op: BinaryOp; target: Expr; value: Expr }
   /** `x: int` without a value. */
-  | { k: 'hint'; target: Expr }
+  | { k: 'hint'; target: Expr; hint: Expr }
   | { k: 'if'; test: Expr; yes: Stat[]; no: Stat[] }
   | { k: 'while'; test: Expr; body: Stat[]; otherwise: Stat[] }
   | { k: 'for'; target: Expr; from: Expr; body: Stat[]; otherwise: Stat[]; async: boolean }

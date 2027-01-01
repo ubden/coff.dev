@@ -32,6 +32,8 @@ export interface Site {
   slide(share: number): void;
   /** One of its outputs makes waves from now on, with this many ohms behind it. Undefined: it stops. */
   swing(pin: string, wave: (Swing & { ohms: number }) | undefined): void;
+  /** One of its outputs goes through these steps by itself, each so many seconds from now. Undefined: it stops. */
+  play(pin: string, steps: readonly (readonly [after: number, hand: PinHand | undefined])[] | undefined): void;
   /** Pins of other parts on the same wire. */
   others(pin: string): readonly Contact[];
   /** Sends bytes over a serial line. They leave one after the other, starting now or at the second `at`. */

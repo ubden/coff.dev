@@ -1,0 +1,419 @@
+{
+ "id": "one-uno-asks-another",
+ "order": 488,
+ "minutes": 25,
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bir Uno ötekine sorar",
+  "en": "One Uno asks another"
+ },
+ "summary": {
+  "tr": "Düğme bir kartta, LED öteki kartta: Uno A her an sorar, Uno B düğmenin yerini söyler.",
+  "en": "The knob is on one board, the LED on the other: Uno A keeps asking and Uno B tells how far the knob is turned."
+ },
+ "project": {
+  "format": 1,
+  "name": "One Uno asks another",
+  "items": [
+   {
+    "uid": "a",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "name": "Uno A"
+   },
+   {
+    "uid": "b",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     78
+    ],
+    "rot": 0,
+    "name": "Uno B",
+    "code": "#include <Wire.h>\n\nvolatile byte knob = 0;\n\nvoid answer() {\n  Wire.write(knob);\n}\n\nvoid setup() {\n  Wire.begin(8);\n  Wire.onRequest(answer);\n}\n\nvoid loop() {\n  knob = analogRead(A0) / 4;\n}\n"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     38
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     60.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     115.86,
+     47.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     137.19,
+     55.66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "a",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "f10"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "a",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "a",
+     "A4"
+    ],
+    "to": [
+     "b",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "a",
+     "A5"
+    ],
+    "to": [
+     "b",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "b",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "b",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "b",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kabloluk hat",
+    "en": "A line of two wires"
+   },
+   "text": {
+    "tr": "I2C hattı iki kablodur: SDA baytları, SCL saati taşır. Uno A'nın A4 pinini Uno B'nin SDA pinine, A5 pinini SCL pinine bağla. Uno'da A4 ile SDA aynı pindir, A5 ile SCL de.",
+    "en": "An I2C line is two wires: SDA carries the bytes, SCL the clock. Join A4 of Uno A with SDA of Uno B, and A5 with SCL. On an Uno, A4 and SDA are the same pin, and so are A5 and SCL."
+   },
+   "pins": [
+    [
+     "a",
+     "A4"
+    ],
+    [
+     "b",
+     "SDA"
+    ],
+    [
+     "a",
+     "A5"
+    ],
+    [
+     "b",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND ortak, 5V ayrı",
+    "en": "Join GND, not 5V"
+   },
+   "text": {
+    "tr": "Her kart kendi USB kablosundan beslenir, 5V pinlerini birbirine bağlama. GND'leri ise mutlaka birleştir, yoksa kartlar birbirinin sinyalini ölçemez.",
+    "en": "Each board gets its power from its own USB cable, so do not join their 5V pins. Do join their GNDs, or the boards cannot measure each other's signals."
+   },
+   "pins": [
+    [
+     "a",
+     "GND1"
+    ],
+    [
+     "b",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED A'da, düğme B'de",
+    "en": "LED here, knob there"
+   },
+   "text": {
+    "tr": "LED 220 Ω dirençle Uno A'nın D9 pinine bağlanır. Ayar düğmesinin ortası Uno B'nin A0 pinine gider; Uno A onu göremez, ancak sorabilir.",
+    "en": "The LED goes to D9 of Uno A through 220 Ω. The middle leg of the knob goes to A0 of Uno B; Uno A cannot see it, it can only ask."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "a",
+     "D9"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "b",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Soran ve cevaplayan",
+    "en": "The one who asks, the one who answers"
+   },
+   "text": {
+    "tr": "Uno A Wire.begin() der: adresi yoktur, soran odur. Uno B Wire.begin(8) der: 8 onun adresidir. Uno A 8 numaradan bir bayt isteyince Uno B'deki answer fonksiyonu kendiliğinden çalışır ve cevabı hatta yazar.",
+    "en": "Uno A says Wire.begin(): it has no address, it is the one who asks. Uno B says Wire.begin(8): 8 is its address. When Uno A asks number 8 for a byte, the function answer on Uno B runs by itself and writes the answer onto the line."
+   },
+   "pins": [
+    [
+     "a",
+     "A4"
+    ],
+    [
+     "b",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kimse cevap vermezse",
+    "en": "When nobody answers"
+   },
+   "text": {
+    "tr": "Uno B'nin RESET düğmesini basılı tut. O adreste artık kimse yoktur; requestFrom 0 bayt getirir, ekrana \"Cevap yok\" yazılır ve LED söner.",
+    "en": "Hold down the RESET button of Uno B. Now nobody is at that address; requestFrom brings 0 bytes, the monitor says \"No answer\" and the LED goes out."
+   },
+   "pins": [
+    [
+     "b",
+     "RESET"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n\nconst int LED_PIN = 9;\nconst int UNO_B = 8;  // Uno B'nin adresi\n\nvoid setup() {\n  Wire.begin();  // adres yok: bu kart sorar\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Wire.requestFrom(UNO_B, 1) == 1) {\n    byte knob = Wire.read();\n    analogWrite(LED_PIN, knob);\n    Serial.println(knob);\n  } else {\n    digitalWrite(LED_PIN, LOW);\n    Serial.println(\"Cevap yok\");\n  }\n  delay(50);\n}\n",
+  "en": "#include <Wire.h>\n\nconst int LED_PIN = 9;\nconst int UNO_B = 8;  // the address of Uno B\n\nvoid setup() {\n  Wire.begin();  // no address: this board asks\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Wire.requestFrom(UNO_B, 1) == 1) {\n    byte knob = Wire.read();\n    analogWrite(LED_PIN, knob);\n    Serial.println(knob);\n  } else {\n    digitalWrite(LED_PIN, LOW);\n    Serial.println(\"No answer\");\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno B düğmenin 1023 basamağını neden 4'e böler?",
+    "en": "Why does Uno B divide the 1023 steps of the knob by 4?"
+   },
+   "answer": {
+    "tr": "Hattan bir seferde bir bayt geçer ve bir bayt en çok 255 olur. 1023 / 4 = 255. analogWrite da 0 ile 255 arasını ister.",
+    "en": "One byte goes over the line at a time, and a byte is 255 at most. 1023 / 4 = 255. And analogWrite wants a number from 0 to 255."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": "\n0\n",
+   "unsaid": "No answer",
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "a.D9": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.5,
+   "said": "127",
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "a.D9": [
+     2.35,
+     2.65
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "said": "255",
+   "volts": {
+    "a.D9": [
+     4.6,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "b": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "No answer",
+   "lit": {
+    "led": false
+   },
+   "noted": "RESET"
+  },
+  {
+   "hold": {
+    "b": {}
+   },
+   "run": 0.5,
+   "said": "255",
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

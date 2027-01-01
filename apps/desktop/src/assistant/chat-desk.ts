@@ -1,7 +1,7 @@
 import type { Reach, Role } from '@coff/assistant';
 import type { Item, Text } from '@coff/catalog';
 import { nameOf, withLanguage, type Placed } from '@coff/project';
-import { runsSketches, speaksPython } from '@coff/sketch';
+import { runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { useSyncExternalStore } from 'react';
 import { app, edit, say } from '../store.ts';
 import { C } from '../texts-chat.ts';
@@ -80,7 +80,7 @@ export function boardFor(language: 'arduino' | 'python', picked: string | undefi
   const { history, items } = app();
   const all = history.now.items.flatMap((placed) => {
     const item = items.get(placed.item);
-    return item && runsSketches(item) && (language === 'arduino' || speaksPython(item)) ? [{ placed, item }] : [];
+    return item && runsSketches(item) && (language === 'arduino' ? !runsLinux(item) : speaksPython(item)) ? [{ placed, item }] : [];
   });
   return all.find((b) => b.placed.uid === picked) ?? all[0];
 }

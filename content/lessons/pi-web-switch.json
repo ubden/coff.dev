@@ -1,0 +1,200 @@
+{
+ "id": "pi-web-switch",
+ "order": 688,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Telefondan lamba",
+  "en": "A lamp on your phone"
+ },
+ "summary": {
+  "tr": "Raspberry Pi küçük bir web sayfası açar; telefondaki düğmeye basınca LED yanar ya da söner.",
+  "en": "The Raspberry Pi opens a small web page; the button on your phone switches the LED."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp on your phone",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/5",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2.05,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     19.32,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     28.45,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir LED yeter",
+    "en": "One LED is enough"
+   },
+   "text": {
+    "tr": "GPIO17, 470 Ω dirençle yeşil LED'e gider. LED'den yaklaşık 2,5 mA geçer; Raspberry Pi 5'in pini için bu azdır.",
+    "en": "GPIO17 goes to the green LED through 470 Ω. About 2.5 mA flow through the LED, which is little for a pin of the Raspberry Pi 5."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayfa nereden gelir",
+    "en": "Where the page comes from"
+   },
+   "text": {
+    "tr": "Flask küçük web siteleri için bir kütüphanedir ve Raspberry Pi OS'te hazırdır. Bir telefon adresi açınca home() çalışır ve sayfayı metin olarak verir.",
+    "en": "Flask is a library for small websites, and Raspberry Pi OS has it already. When a phone opens the address, home() runs and gives the page as a text."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefonla aç",
+    "en": "Open it with your phone"
+   },
+   "text": {
+    "tr": "Telefon Pi ile aynı WiFi'de olsun. Tarayıcıya http://raspberrypi.local:5000 yaz; açılmazsa raspberrypi.local yerine hostname -I komutunun gösterdiği adresi kullan. host=\"0.0.0.0\" olmasa sayfayı yalnız Pi görürdü.",
+    "en": "The phone has to be in the same WiFi as the Pi. Type http://raspberrypi.local:5000 in the browser; if it does not open, use the address that the command hostname -I shows in place of raspberrypi.local. Without host=\"0.0.0.0\" only the Pi could see the page."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from flask import Flask, request\nfrom gpiozero import LED\n\nlamp = LED(17)\napp = Flask(__name__)\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef home():\n    if request.method == \"POST\":  # düğmeye basıldı\n        lamp.toggle()\n    state = \"yanıyor\" if lamp.is_lit else \"sönük\"\n    return f\"\"\"<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Lamba {state}</h1>\n<form method=\"post\"><button>Değiştir</button></form>\"\"\"\n\napp.run(host=\"0.0.0.0\", port=5000)\n",
+  "en": "from flask import Flask, request\nfrom gpiozero import LED\n\nlamp = LED(17)\napp = Flask(__name__)\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef home():\n    if request.method == \"POST\":  # the button was pressed\n        lamp.toggle()\n    state = \"on\" if lamp.is_lit else \"off\"\n    return f\"\"\"<meta name=\"viewport\" content=\"width=device-width\">\n<h1>The lamp is {state}</h1>\n<form method=\"post\"><button>Switch</button></form>\"\"\"\n\napp.run(host=\"0.0.0.0\", port=5000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu sayfayı evin dışından açabilir misin?",
+    "en": "Can you open this page from outside your home?"
+   },
+   "answer": {
+    "tr": "Hayır. Adres yalnız evdeki ağda geçerlidir. Bu iyi bir şeydir: sayfada şifre yok, dışarıdan herkes lambayı değiştirebilirdi.",
+    "en": "No. The address only works in the network at home. That is good: the page has no password, so everybody outside could switch your lamp."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/"
+   },
+   "run": 0.5,
+   "page": "The lamp is off",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST"
+   },
+   "run": 0.5,
+   "page": "The lamp is on",
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

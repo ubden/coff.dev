@@ -2,7 +2,8 @@ import { FEATURES, isFeatureName, LIMITS, pinCounts, RADIOS, titleOf, USB_SOCKET
 import { useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { Button } from '../parts/Button.tsx';
-import { useAmount, useNumber } from '../parts/Pins.tsx';
+import { useAmount } from '../parts/Pins.tsx';
+import { useNumber } from '../parts/numbers.ts';
 import { Thumb } from '../parts/Thumb.tsx';
 import { go, routeHash, useApp, useBoards, useText } from '../store.ts';
 import { COMPARE, FIT, T } from '../texts.ts';

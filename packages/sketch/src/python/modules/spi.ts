@@ -32,7 +32,7 @@ export class Spi extends Instance {
   /** Sends bytes to whoever is selected and gives back what came in. */
   swap(m: Runner, bytes: ArrayLike<number>): number[] {
     m.took(10);
-    return bytes.length ? shift(core(m), { clock: this.sck.n, out: this.mosi?.n, in: this.miso?.n }, bytes, this.hertz) : [];
+    return bytes.length ? shift(core(m), { clock: this.sck.n, out: this.mosi?.n, in: this.miso?.n, mode: this.polarity * 2 + this.phase }, bytes, this.hertz) : [];
   }
   show(m: Runner): string {
     const { sck, mosi, miso, polarity, phase } = this;

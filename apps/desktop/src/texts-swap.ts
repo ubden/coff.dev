@@ -12,6 +12,7 @@ export const SWAP = {
   stops: t('Program yeni kartta henüz çalışmıyor.', 'The program does not run on the new board yet.'),
   python: t('Bu program MicroPython ile yazılmış, bu kart ise MicroPython çalıştırmıyor. Başka bir kart seç.', 'This program is written in MicroPython, and this board does not run MicroPython. Pick another board.'),
   sketch: t('Bu kart Arduino programı çalıştırmaz. Kablolar taşınır, program olduğu gibi kalır.', 'This board does not run Arduino programs. The wires move, the program stays as it is.'),
+  linux: t('Raspberry Pi bir bilgisayardır ve Python 3 çalıştırır, programı öbür kartlarınkinden farklı yazılır. Kablolar taşınır, program taşınmaz: yeni karta kendin bir program yazarsın.', 'A Raspberry Pi is a computer that runs Python 3, and its programs are written in another way than those of the other boards. The wires move, the program does not: you write a new one for the new board.'),
   moves: t('Taşınan pinler', 'Pins that move'),
   noMoves: t('Bütün pinler aynı adla kalıyor.', 'Every pin keeps its name.'),
   same: t('{} pin aynı adla kalıyor.', '{} pins keep their names.'),

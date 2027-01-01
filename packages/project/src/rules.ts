@@ -324,12 +324,14 @@ export function checkProject(project: Project, items: Items): Finding[] {
           );
       }
       const digital = has(part, 'ANALOG OUT') && boards.length > 0 && !boards.some(canMeasure) && boards[0]!;
+      // A Raspberry Pi has no analog input at all, so there is no better pin to choose.
+      const none = digital && !digital.item.pins.some((p) => p.functions?.some((f) => f.startsWith('ADC')));
       if (digital)
         add(
           'not-analog',
           'caution',
           t('Bu pin gerilim ölçemez', 'This pin cannot measure a voltage'),
-          t(`${name(part).tr} bir gerilim veriyor, ama ${digital.pin.id} yalnız 0 ve 1 okur. Analog bir pin seç.`, `${name(part).en} gives a voltage, but ${digital.pin.id} only reads 0 and 1. Choose an analog pin.`),
+          t(`${name(part).tr} bir gerilim veriyor, ama ${digital.pin.id} yalnız 0 ve 1 okur. ${none ? 'Bu kartın analog pini yok. Araya MCP3008 gibi bir ADC çipi koy: gerilimi o ölçer, sayıyı karta gönderir.' : 'Analog bir pin seç.'}`, `${name(part).en} gives a voltage, but ${digital.pin.id} only reads 0 and 1. ${none ? 'This board has no analog pin. Put an ADC chip such as the MCP3008 in between: it measures the voltage and sends the number to the board.' : 'Choose an analog pin.'}`),
           [end(part), end(digital)],
         );
     }
@@ -811,6 +813,25 @@ export function checkProject(project: Project, items: Items): Finding[] {
           : t(`${one!.me.tr} ${v(sum, 'tr')} mA çeker, ${pin.pin.id} pini için önerilen en çok ${v(safe, 'tr')} mA. Araya transistör koy ya da daha az çeken bir parça kullan.`, `${one!.me.en} draws ${v(sum, 'en')} mA, the recommended maximum for ${pin.pin.id} is ${v(safe, 'en')} mA. Put a transistor in between or use a part that draws less.`),
       [...list.map((p) => p.at), end(pin)],
     );
+  }
+
+  // What all pins of a board give together, when each of them alone is fine
+  for (const { placed, item } of all) {
+    const most = item.kind === 'board' ? limitOf(item, 'ioMilliampsTotal', placed)?.value : undefined;
+    if (most === undefined) continue;
+    for (const up of [true, false]) {
+      const mine = [...loads.values()].filter((l) => l.up === up && l.pin.placed.uid === placed.uid);
+      const sum = Math.round(mine.flatMap((l) => [...l.parts.values()]).reduce((s, p) => s + p.milliamps, 0));
+      const me = nameOf(placed, item);
+      if (sum > most)
+        add(
+          'board-current',
+          'caution',
+          t('Pinler birlikte fazla akım taşıyor', 'The pins carry too much current together'),
+          t(`${mine.length} pin aynı anda açılırsa toplam yaklaşık ${v(sum, 'tr')} mA geçer. ${me.tr} kartının bütün pinleri birlikte en çok ${v(most, 'tr')} mA taşıyabilir. Daha büyük dirençler kullan ya da akımı bir transistörle doğrudan beslemeden al.`, `If ${mine.length} pins are on at the same time, about ${v(sum, 'en')} mA flow in total. All pins of ${me.en} together may carry ${v(most, 'en')} mA at most. Use larger resistors, or take the current straight from the supply with a transistor.`),
+          mine.map((l) => end(l.pin)),
+        );
+    }
   }
 
   // Two supplies without a common ground

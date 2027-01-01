@@ -47,7 +47,7 @@
  * function as an interrupt does, `m.watchers.add(look)` calls `look` every 20 microseconds, and
  * `m.keep(key, make)` holds what belongs to this run of the program: it is new after every reset.
  */
-import { Bytes, Class, Exc, Field, Float, Instance, isInt, Native, OBJECT, raise, Raised, StaticMethod, TYPE_ERROR, typeOf, UNICODE_ERROR, VALUE_ERROR, whole, type Named, type Param, type Run, type Value, type Way } from './value.ts';
+import { Bytes, Class, Field, Float, Instance, isInt, made, Native, OBJECT, raise, Raised, StaticMethod, TYPE_ERROR, typeOf, UNICODE_ERROR, VALUE_ERROR, whole, type Named, type Param, type Run, type Value, type Way } from './value.ts';
 import { Later, type Steps } from './later.ts';
 import { rawBytes } from './operate.ts';
 import type { Runner } from './runner.ts';
@@ -151,7 +151,11 @@ export const field = <T>(get: (m: Runner, self: T) => unknown, set?: (m: Runner,
 
 /** Everything that `import` finds. */
 export const LIBRARY = new Map<string, Library>();
-interface Library {
+/** What it finds on a Raspberry Pi. Only what `computer` puts there: the modules of the small boards do not exist in Python 3. */
+export const COMPUTER = new Map<string, Library>();
+/** The libraries that boards of a family have, by their names. */
+export const libraries = (family: string | undefined): ReadonlyMap<string, Library> => (family === 'linux' ? COMPUTER : LIBRARY);
+export interface Library {
   /** Its names, for a fresh start of a program. */
   open(m?: Runner): Map<string, Value>;
   /** Only chips of these families have it. */
@@ -168,6 +172,16 @@ export function register(names: string, table: Table | ((m: Runner | undefined) 
   let ready: Map<string, Value> | undefined;
   const open = (m?: Runner) => (typeof table === 'function' ? attrs(table(m), false) : (ready ??= attrs(table, false)));
   for (const name of names.split(' ')) LIBRARY.set(name, { open, families });
+}
+
+/**
+ * The same for a Raspberry Pi. `source`: a program in Python that runs when the module is imported; the names of `table` are there
+ * already. The table is read when it is needed for the first time, because numbers with a point are longer there.
+ */
+export function computer(names: string, table: Table | ((m: Runner | undefined) => Table), source?: string): void {
+  let ready: Map<string, Value> | undefined;
+  const open = (m?: Runner) => (typeof table === 'function' ? attrs(table(m), false) : (ready ??= attrs(table, false)));
+  for (const name of names.split(' ')) COMPUTER.set(name, { open, families: undefined, ...(source !== undefined && { source }) });
 }
 
 /**
@@ -189,9 +203,7 @@ function shape(w: Way): string {
   return `${method ? '.' : ''}${w.name}(${[...all, ...(w.more ? ['...'] : [])].join(', ')})`;
 }
 function wrong(w: Way, words: string): never {
-  const exc = new Exc(TYPE_ERROR, [words]);
-  exc.about = shape(w);
-  throw new Raised(exc);
+  throw new Raised(made(TYPE_ERROR, [words], { about: shape(w) }));
 }
 
 /** Puts the values of a call into the order in which a function written in TypeScript takes them. */

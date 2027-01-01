@@ -1,3 +1,5 @@
+import type { Format } from './uart.ts';
+
 /** Messages that are kept, and bytes of each. */
 const KEEP = 400;
 const ROOM = 64;
@@ -17,6 +19,8 @@ export interface Message {
   to: readonly string[];
   /** Bits in a second, where it is known. */
   hertz: number | undefined;
+  /** Serial: how the bytes are packed, unless it is as usual. */
+  format?: Format;
   address?: number;
   /** I2C: the board asked for bytes. */
   asks?: boolean;

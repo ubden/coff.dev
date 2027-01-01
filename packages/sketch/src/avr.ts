@@ -1,10 +1,14 @@
 import type { PinHand } from '@coff/project';
 import { byName, measure, memory, SerialLine, setPace } from './core.ts';
 import { namesOf, PLANS, type Plan, type TimerPlan } from './avr-plans.ts';
-import { shift } from './libraries/spi.ts';
+import { SpiFollower, turned } from './avr-spi.ts';
+import { Twi } from './avr-twi.ts';
+import { shift, SPI_OBJECT } from './libraries/spi.ts';
 import { background, forget } from './libraries/tools-help.ts';
+import { theWire } from './libraries/wire.ts';
 import type { Functions, Library } from './library.ts';
 import { FnRef, Ref, type Machine, type World } from './machine.ts';
+import { formatOf } from './uart.ts';
 
 /** What happens inside of the small chips while the program runs, as programs reach it through the registers. */
 
@@ -241,7 +245,9 @@ class Inside {
   private readonly spots = new Map<string, Ref>();
   private looks: number | undefined;
   private converter = { due: Infinity, channel: 0, value: 0, warm: false, ready: false };
-  private spi = { got: 0, ready: false };
+  private spi = { got: 0, ready: false, from: 0 };
+  private follower: SpiFollower | undefined;
+  private readonly twi: Twi;
   /** The watchdog: when it bites, and until when its speed may be set. */
   private dog = { due: Infinity, open: 0, ready: false };
 
@@ -254,6 +260,7 @@ class Inside {
       const name = /^(\w+)_vect$/.exec(f.name)?.[1]?.replace(/^TIM(\d)/, 'TIMER$1');
       if (name) this.own.set(name, i);
     });
+    this.twi = new Twi(m, plan.megahertz, (name) => (name === 'TWBR' ? this.read(name) : this.raw(name)), () => this.arrange());
     this.ports();
     this.clocks();
     this.outside();
@@ -331,13 +338,14 @@ class Inside {
 
   /** Sees to everything that is due, and sets the next alarm. */
   arrange(): void {
-    const { m, converter, dog } = this;
+    const { m, converter, dog, twi } = this;
     for (const t of this.timers) t.update();
     if (converter.due <= m.time) this.measured();
     if (dog.due <= m.time) this.bite();
+    if (twi.due <= m.time) twi.finish();
     if (this.calls.some((c) => c.ready())) m.waits = true;
     const wires = [...this.wires].map(([n, w]) => (this.raw(`UCSR${n}B`) & 96 && w.done > m.time ? Math.max(m.time, this.raw(`UCSR${n}B`) & 64 ? w.done : this.room(w)) : Infinity));
-    const due = Math.min(converter.due, dog.due, ...wires, ...this.timers.map((t) => t.due((this.mask(t) | this.trigger(t)) & ~t.flags)));
+    const due = Math.min(converter.due, dog.due, twi.due, this.spi.from > m.time ? this.spi.from : Infinity, ...wires, ...this.timers.map((t) => t.due((this.mask(t) | this.trigger(t)) & ~t.flags)));
     m.alarm = Math.max(due, m.time + 1e-6);
   }
 
@@ -577,7 +585,7 @@ class Inside {
     for (const name of ['ADC', 'ADCW']) this.cell(name, { get: () => (this.raw('ADMUX') & 32 ? value() << 6 : value()), set: () => {} });
     this.cell('ADCL', { get: () => this.read('ADC') & 255, set: () => {} });
     this.cell('ADCH', { get: () => this.read('ADC') >> 8, set: () => {} });
-    this.call('SPI_STC', () => this.spi.ready && !!(this.raw('SPCR') & 128), () => (this.spi.ready = false));
+    this.call('SPI_STC', () => this.spi.ready && m.time >= this.spi.from && !!(this.raw('SPCR') & 128), () => (this.spi.ready = false));
   }
   /** Begins a measurement, unless one goes on. */
   private start(): void {
@@ -630,10 +638,15 @@ class Inside {
       const [a, b] = [`UCSR${n}A`, `UCSR${n}B`];
       const open = () => {
         const baud = (plan.megahertz * 1e6) / ((this.raw(a) & 2 ? 8 : 16) * (this.raw(`UBRR${n}`) + 1));
-        if (this.raw(b) & 24 && w.line.baud !== baud) w.line.begin(m, baud);
+        // UCSRnC has the same bits in the same places as SERIAL_8N1 and its sisters.
+        const format = formatOf(this.raw(`UCSR${n}C`));
+        if (this.raw(b) & 24 && (w.line.baud !== baud || w.line.format.name !== format.name)) {
+          w.line.format = format;
+          w.line.begin(m, baud);
+        }
         this.watch();
       };
-      const each = () => 1e7 / (w.line.baud || 9600);
+      const each = () => (w.line.format.bits * 1e6) / (w.line.baud || 9600);
       const came = () => {
         if (!(this.raw(b) & 16)) return false;
         const some = w.line.inbox(m).length > 0;
@@ -643,10 +656,20 @@ class Inside {
       };
       // The program may have started the line with Serial.begin().
       const line = () => (this.raw(b) & 24 ? w.line : (byName(m, SerialLine, (s) => s.baud > 0 && s['number'] === n) ?? w.line));
+      // What Serial.begin() writes into UBRRnH, UBRRnL and U2Xn (HardwareSerial.cpp).
+      const pair = () => {
+        const { baud } = line();
+        if (this.raw(b) & 24 || !baud) return undefined;
+        const step = Math.floor((Math.floor((plan.megahertz * 1e6) / 4 / baud) - 1) / 2);
+        const fast = step <= 4095 && !(baud === 57600 && plan.megahertz === 16);
+        return { fast, step: fast ? step : Math.floor((Math.floor((plan.megahertz * 1e6) / 8 / baud) - 1) / 2) };
+      };
       const room = () => m.time >= this.room(w);
       this.values.set(`UCSR${n}C`, 6);
+      this.then(`UCSR${n}C`, open);
       this.cell(a, {
-        get: () => (this.raw(a) & 2) | (came() ? 128 : 0) | (w.sent && m.time >= w.done ? 64 : 0) | (room() ? 32 : 0),
+        // The core takes the double speed whenever it can.
+        get: () => (this.raw(a) & 2 || pair()?.fast ? 2 : 0) | (came() ? 128 : 0) | (w.sent && m.time >= w.done ? 64 : 0) | (room() ? 32 : 0),
         set: (v) => {
           if (v & 64) w.sent = false;
           this.values.set(a, v & 2);
@@ -654,18 +677,18 @@ class Inside {
         },
       });
       this.then(b, open);
-      this.wide(`UBRR${n}`, { get: () => this.raw(`UBRR${n}`), set: (v) => (this.values.set(`UBRR${n}`, v & 4095), open()) });
+      this.wide(`UBRR${n}`, { get: () => this.raw(`UBRR${n}`) || (pair()?.step ?? 0), set: (v) => (this.values.set(`UBRR${n}`, v & 4095), open()) });
       this.cell(`UDR${n}`, {
         get: () => {
           if (w.next) w.next += each();
           return (w.got = line().inbox(m).shift() ?? w.got);
         },
         set: (v) => {
-          const { baud } = line();
+          const { baud, format } = line();
           if (!baud || (this.raw(b) & 24) === 16) return m.world.note(`tx off ${n}`, `Bayt gönderilmiyor: önce UCSR${n}B içinde TXEN${n} biti 1 yapılmalı.`, `The byte is not sent: the bit TXEN${n} in UCSR${n}B has to be 1 first.`);
           // A byte that comes while the last one still waits is lost.
           if (!room()) return m.world.note(`udr full ${n}`, `Bayt kayboldu: öncekiler gitmeden UDR${n} yazıldı. Önce while (!(UCSR${n}A & _BV(UDRE${n}))); ile bekle.`, `A byte is lost: UDR${n} was written before the last ones had left. Wait first with while (!(UCSR${n}A & _BV(UDRE${n})));`);
-          w.done = Math.max(w.done, m.time) + 1e7 / baud;
+          w.done = Math.max(w.done, m.time) + (format.bits * 1e6) / baud;
           w.sent = true;
           line().write(m, String.fromCharCode(v & 255));
           this.arrange();
@@ -679,17 +702,48 @@ class Inside {
     if (!plan.lines[0]) this.late();
 
     if (!plan.registers.includes('SPCR')) return;
+    const { twi } = this;
+    // The library Wire works with the same registers, so the program can read there what it did, and make it faster with TWBR.
+    const wire = () => theWire(m).of(m);
+    const hertz = plan.megahertz * 1e6;
+    const slow = () => 4 ** (this.raw('TWSR') & 3);
+    const paced = () => void (wire().begun && (wire().hertz = hertz / (16 + 2 * this.raw('TWBR') * slow())));
+    this.cell('TWBR', { get: () => (wire().begun ? Math.floor((hertz / wire().hertz - 16) / 2 / slow() + 1e-6) : this.raw('TWBR')), set: (v) => (this.values.set('TWBR', v), paced()) });
+    this.cell('TWCR', { get: () => (this.arrange(), twi.TWCR || (wire().begun ? 0x45 : 0)), set: (v) => (this.arrange(), (twi.TWCR = v), this.arrange()) });
+    this.cell('TWDR', { get: () => twi.data, set: (v) => (twi.data = v) });
+    // The state is read together with the two bits for the speed, which are the only ones that a program can write.
+    this.cell('TWSR', { get: () => (this.arrange(), twi.status | (this.raw('TWSR') & 3)), set: (v) => (this.values.set('TWSR', v & 3), paced()) });
+    this.then('TWAR', () => twi.sit());
+    this.then('SPCR', () => {
+      const { lines } = m.world.chip;
+      const how = this.raw('SPCR');
+      if ((how & 0x50) === 0x40) this.follower ??= new SpiFollower(m, lines, spi, () => this.arrange());
+      else {
+        this.follower?.leave();
+        this.follower = undefined;
+      }
+      if (this.follower) Object.assign(this.follower, { low: !!(how & 32), mode: (how >> 2) & 3 });
+      this.arrange();
+    });
+    // The library may have begun before the program looked at a register.
+    for (const [name, v] of Object.entries(SPI_OBJECT.registers(m))) this.values.set(name, v);
     this.cell('SPSR', { get: () => (this.raw('SPSR') & 1) | (spi.ready ? 128 : 0), set: (v) => this.values.set('SPSR', v & 1) });
     this.cell('SPDR', {
       get: () => ((spi.ready = false), spi.got),
       set: (v) => {
         const [how, { lines }] = [this.raw('SPCR'), m.world.chip];
         if (!(how & 64)) return;
-        if (!(how & 16)) return m.world.note('spi slave', 'SPI burada yalnız ana kart (MSTR) olarak çalışır.', 'SPI only works as the master (MSTR) here.');
+        // The other board gives the clock, so this byte waits for its next one.
+        if (!(how & 16)) return this.follower?.put(v);
         const k = memory(m);
         if ([lines.sck!, lines.mosi!].some((n) => k.mode.get(n) !== 'out')) return m.world.note('spi pins', 'SPI için SCK ve MOSI pinleri çıkış yapılmalı (DDRB).', 'For SPI the pins SCK and MOSI have to be outputs (DDRB).');
+        // As an input that is 0 the pin SS makes this chip a listener again: the bit MSTR goes away.
+        if (lines.ss !== undefined && k.mode.get(lines.ss) !== 'out' && m.world.bus.wired(lines.ss) && m.world.level(lines.ss) === 0) {
+          this.write('SPCR', how & ~16);
+          return m.world.note('spi master', `SPI durdu: SS pini (${lines.ss}) giriş ve 0, bu yüzden çip artık ana kart değil. Onu çıkış yap: pinMode(${lines.ss}, OUTPUT);`, `SPI stopped: the pin SS (${lines.ss}) is an input and 0, so the chip is no longer the master. Make it an output: pinMode(${lines.ss}, OUTPUT);`);
+        }
         const steps = [4, 16, 64, 128][how & 3]! / (this.raw('SPSR') & 1 ? 2 : 1);
-        spi.got = shift(m, { clock: lines.sck!, out: lines.mosi, in: lines.miso }, [how & 32 ? turned(v) : v], (plan.megahertz * 1e6) / steps)[0]!;
+        spi.got = shift(m, { clock: lines.sck!, out: lines.mosi, in: lines.miso, mode: (how >> 2) & 3 }, [how & 32 ? turned(v) : v], (plan.megahertz * 1e6) / steps)[0]!;
         if (how & 32) spi.got = turned(spi.got);
         spi.ready = true;
         this.arrange();
@@ -700,11 +754,13 @@ class Inside {
   private late(): void {
     this.call('ADC', () => this.converter.ready && !!(this.raw('ADCSRA') & 8), () => (this.converter.ready = false));
     if (this.plan.compare) this.call('ANALOG_COMP', () => this.news.has('ANALOG_COMP') && !!(this.raw('ACSR') & 8), () => this.news.delete('ANALOG_COMP'));
+    // The program itself takes this flag away, in the function for the interrupt.
+    if (this.plan.registers.includes('TWCR')) this.call('TWI', () => this.twi.wants);
     for (const n of [3, 4, 5]) this.timerCalls(n);
   }
   /** When the next byte may be written: one leaves while another one waits. */
   private room(w: Wire): number {
-    return w.done - (w.line.baud ? 1e7 / w.line.baud : 0);
+    return w.done - (w.line.baud ? (w.line.format.bits * 1e6) / w.line.baud : 0);
   }
 
   // Everything else
@@ -818,8 +874,6 @@ class Inside {
   }
 }
 
-const turned = (v: number): number => Array.from({ length: 8 }, (_, i) => ((v >> i) & 1) << (7 - i)).reduce((a, b) => a | b, 0);
-
 const insides = new WeakMap<Machine, Inside>();
 /** The inside of the chip of a board. Undefined on boards with another kind of chip. */
 export function inside(m: Machine): Inside | undefined {
@@ -828,6 +882,9 @@ export function inside(m: Machine): Inside | undefined {
   if (!one && plan) insides.set(m, (one = new Inside(m, plan)));
   return one;
 }
+
+/** The same, but only if the program has already come near it. */
+export const started = (m: Machine): Inside | undefined => insides.get(m);
 
 /** A program with functions for interrupts needs the chip from the first moment on, even if it never touches a register. */
 export function wakeUp(m: Machine): void {
@@ -865,6 +922,7 @@ export function macrosOf(model: string): Record<string, string> {
     'EMPTY_INTERRUPT(v)': 'void v() { }',
     // What stands behind it runs once, with the interrupts off, and they come back as they were.
     'ATOMIC_BLOCK(how)': 'for (uint8_t sreg_ = SREG, once_ = (cli(), 1); once_; once_ = 0, SREG = (how) ? sreg_ : 128)',
+    ...('TWSR' in namesOf(plan).types && { TW_STATUS: '(TWSR & 0xF8)' }),
     ATOMIC_RESTORESTATE: '1',
     ATOMIC_FORCEON: '0',
   };
@@ -872,7 +930,7 @@ export function macrosOf(model: string): Record<string, string> {
 
 /** Registers of the small chips that are not here yet, and what does the same. */
 export const ELSEWHERE: Record<string, { tr: string; en: string }> = Object.fromEntries([
-  ...['TWBR', 'TWSR', 'TWCR', 'TWDR', 'TWAR'].map((name) => [name, { tr: `"${name}" yazmacı burada henüz yok. I2C için #include <Wire.h> kullan.`, en: `The register "${name}" is not here yet. Use #include <Wire.h> for I2C.` }]),
+  ['TWAMR', { tr: '"TWAMR" yazmacı burada henüz yok: kart yalnız TWAR içindeki adreste cevap verir.', en: 'The register "TWAMR" is not here yet: the board only answers at the address in TWAR.' }],
   ...['EEAR', 'EEARL', 'EEARH', 'EECR', 'EEDR'].map((name) => [name, { tr: `"${name}" yazmacı burada henüz yok. Kalıcı bellek için #include <EEPROM.h> kullan.`, en: `The register "${name}" is not here yet. Use #include <EEPROM.h> for the lasting memory.` }]),
   ...['USIDR', 'USISR', 'USICR', 'USIBR', 'TCCR4A', 'TCCR4B', 'TCCR4C', 'TCCR4D', 'TCCR4E', 'TC4H', 'OCR4A', 'OCR4B', 'OCR4C', 'OCR4D', 'TIMSK4', 'TCNT4'].map((name) => [name, { tr: `"${name}" yazmacı burada henüz yok. Program gerçek kartta çalışır.`, en: `The register "${name}" is not here yet. The program works on a real board.` }]),
 ]);
@@ -901,6 +959,23 @@ export function coreOf(model: string): Library[] {
     'unsigned long clockCyclesPerMicrosecond()': () => Math.floor(mhz),
     'unsigned long clockCyclesToMicroseconds(unsigned long cycles)': (_m: Machine, n: number) => Math.floor(n / mhz),
     'unsigned long microsecondsToClockCycles(unsigned long us)': (_m: Machine, n: number) => Math.floor(n * mhz),
+    // The first thing that the main function of the core does (wiring.c). A program with its own main has to do it.
+    'void init()': (m: Machine) => {
+      const chip = started(m);
+      if (chip) for (const [name, v] of Object.entries(plan.start)) chip.write(name, v);
+      m.masked = 0;
+    },
+    'void coff_bare_()': (m: Machine) => {
+      const chip = inside(m)!;
+      for (const name of Object.keys(plan.start)) chip.write(name, 0);
+      m.masked = 1;
+      m.bare = true;
+    },
+    // What comes after main (exit in avr-libc): no interrupts, and nothing more for ever.
+    'void coff_over_()': (m: Machine) => {
+      m.masked = 1;
+      m.wait = { until: Infinity };
+    },
   };
   return [
     {

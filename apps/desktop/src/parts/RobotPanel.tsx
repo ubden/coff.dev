@@ -5,7 +5,7 @@ import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { Button } from './Button.tsx';
 import { Phone } from './Phone.tsx';
-import { useNumber, usePercent } from './Pins.tsx';
+import { useNumber, usePercent } from './numbers.ts';
 import { RobotFacts } from './RobotFacts.tsx';
 import { carry, type RobotState } from './RobotView.tsx';
 

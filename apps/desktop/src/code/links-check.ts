@@ -314,7 +314,8 @@ const named = (desk: Desk, h: Hang): Text => {
 
 /** A part of the right kind whose pin has no wire at all. */
 function loose(desk: Desk, wants: readonly Want[]): { name: Text; pin: Text; end: End } | undefined {
-  for (const { placed, item } of desk.parts)
+  // On another board the program says which pins it speaks with, and that is not known here.
+  for (const { placed, item } of desk.parts.filter((p) => p.item.kind !== 'board'))
     for (const pin of item.pins) {
       const hang: Hang = { placed, item, pin, job: item.works ? `${item.works.as}.${Object.entries(item.works.pins ?? {}).find(([, ids]) => [ids].flat().includes(pin.id))?.[0] ?? ''}` : '', does: plainly(item, pin), low: false };
       if (!works(wants, hang) || (desk.circuit.at(placed, pin.id)?.real.length ?? 0) > 1) continue;
@@ -370,9 +371,11 @@ function modes(read: Read, at: At, say: Say): void {
   const open = set.some((a) => a.open || a.mode === undefined || !/^(?:INPUT|OUTPUT|INPUT_PULLUP|INPUT_PULLDOWN|OUTPUT_OPEN_DRAIN|0|1|2)$/.test(a.mode.text));
   const modesOf = (n: number) => set.filter((a) => a.pins.some((p) => p.pin === n));
   const told = new Set<number>();
+  // On these boards SPI.begin() makes the select pin an output, whatever the program says.
+  const chosen = desk.board.chip.family === 'avr' && /\bSPI\s*\.\s*begin\s*\(/.test(source) ? [...desk.spots.values()].find((s) => s.pin.functions?.includes('SPI CS'))?.n : undefined;
   for (const use of read.uses) {
     const { spot } = use;
-    if (!spot || told.has(spot.n)) continue;
+    if (!spot || told.has(spot.n) || spot.n === chosen) continue;
     const all = pins.asks.filter((a) => a.pins.some((p) => p.pin === spot.n));
     const mine = modesOf(spot.n);
     const others = all.filter((a) => a.by !== 'pinMode' && !SIGNALS.test(a.by) && !/^(?:digitalRead|digitalPinToInterrupt|attachInterrupt|pulseIn)/.test(a.by));

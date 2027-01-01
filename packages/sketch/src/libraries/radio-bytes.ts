@@ -111,6 +111,9 @@ export function bytesInto(m: Machine, v: unknown, t: Type, bytes: readonly numbe
   }
 }
 
+/** A list of registers that take a single byte or a half word in every place of the 32 bits, as those of the RP2040 do: 2.1.4 of its data sheet. */
+export const REPEATS = Symbol('repeats');
+
 /** Lists made by `seenAs`, with the memory behind them. */
 const views = new WeakMap<object, { ref: Ref; of: Type; size: number }>();
 
@@ -139,6 +142,11 @@ export function seenAs(m: Machine, ref: Ref, of: Type, as: Type): Ref {
     set(own, key, value) {
       const n = place(key);
       if (n < 0 || n >= own.length) return Reflect.set(own, key, value);
+      if (REPEATS in ref.at && each < size(of)) {
+        const narrow = bytesOf(m, new Ref([value], 0), to, each);
+        bytesInto(m, new Ref(ref.at, ref.i + Math.floor((n * each) / size(of))), from, Array.from({ length: size(of) }, (_, i) => narrow[i % each]!));
+        return true;
+      }
       bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref([value], 0), to, each)]);
       return true;
     },

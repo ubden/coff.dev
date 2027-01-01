@@ -1,0 +1,379 @@
+{
+ "id": "pico-servo-needle",
+ "order": 499,
+ "minutes": 30,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Servodan ibre",
+  "en": "A needle made from a servo"
+ },
+ "summary": {
+  "tr": "Düğmenin yerini bir servo ibre gibi gösterir; darbelerini bir PIO programı mikrosaniyesi mikrosaniyesine üretir.",
+  "en": "A servo shows like a needle how far a knob is turned. A PIO program makes its pulses, exact to the microsecond."
+ },
+ "project": {
+  "format": 1,
+  "name": "A needle made from a servo",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     87.01,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     3.8,
+     -77.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     117.55,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "R+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j36"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "i57"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j57"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servoyu ve pilini bağla",
+    "en": "Connect the servo and its battery"
+   },
+   "text": {
+    "tr": "Servo gücünü dört AA pilden alır, çünkü dönerken Pico'nun veremeyeceği kadar akım çeker. Pilin eksisi ile Pico'nun GND'si aynı rayda birleşir.",
+    "en": "Four AA batteries feed the servo, because it draws more current than a Pico can give while it turns. The minus of the batteries and GND of the Pico meet on the same rail."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "servo",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin kenarları 3,3V ile GND'ye, ortası GP26'ya gider. Pillerin 6 voltu buraya gelmemeli.",
+    "en": "The outer legs of the potentiometer go to 3.3V and GND, the middle one to GP26. The 6 volts of the batteries must not get here."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Darbeyi say",
+    "en": "Count the pulse"
+   },
+   "text": {
+    "tr": "PIO saniyede bir milyon adım atar, bir adım 1 mikrosaniyedir. y sayısını sıfıra kadar geri sayarken pin açık kalır: 500 adım 0 derece, 2400 adım 180 derece demektir.",
+    "en": "The PIO makes a million steps a second, so one step is 1 microsecond. While it counts y down to zero, the pin stays on: 500 steps mean 0 degrees, 2400 steps mean 180."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "servo",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Program yalnız sayı yollar",
+    "en": "The program only sends a number"
+   },
+   "text": {
+    "tr": "Yeni sayı gelmezse pull(noblock) x'te duran eski sayıyı verir. Böylece program ne yaparsa yapsın servo darbesiz kalmaz.",
+    "en": "When no new number has come, pull(noblock) gives the old one that is kept in x. So the servo always gets its pulses, whatever the program is doing."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import ADC, Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nSHORTEST = 500    # µs, 0 derece\nLONGEST = 2400    # µs, 180 derece\nGAP = 18000       # µs, iki darbenin arası\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef pulses():\n    pull(noblock)        # yeni sayı varsa al, yoksa x'teki kalır\n    mov(x, osr)\n    mov(y, x)\n    set(pins, 1)\n    label(\"on\")\n    jmp(y_dec, \"on\")     # darbe boyunca geri say\n    set(pins, 0)\n    mov(y, isr)\n    label(\"off\")\n    jmp(y_dec, \"off\")    # ara boyunca geri say\n\nmachine = StateMachine(0, pulses, freq=1_000_000, set_base=Pin(16))\nmachine.put(GAP)\nmachine.exec(\"pull()\")\nmachine.exec(\"mov(isr, osr)\")   # aranın uzunluğu isr'de durur\nmachine.put(SHORTEST)\nmachine.active(1)\nknob = ADC(26)\n\nwhile True:\n    machine.put(SHORTEST + knob.read_u16() * (LONGEST - SHORTEST) // 65535)\n    sleep_ms(50)\n",
+  "en": "from time import sleep_ms\nfrom machine import ADC, Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nSHORTEST = 500    # µs, 0 degrees\nLONGEST = 2400    # µs, 180 degrees\nGAP = 18000       # µs, between two pulses\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef pulses():\n    pull(noblock)        # take the new number, or keep the one in x\n    mov(x, osr)\n    mov(y, x)\n    set(pins, 1)\n    label(\"on\")\n    jmp(y_dec, \"on\")     # count down for the pulse\n    set(pins, 0)\n    mov(y, isr)\n    label(\"off\")\n    jmp(y_dec, \"off\")    # count down for the gap\n\nmachine = StateMachine(0, pulses, freq=1_000_000, set_base=Pin(16))\nmachine.put(GAP)\nmachine.exec(\"pull()\")\nmachine.exec(\"mov(isr, osr)\")   # isr keeps the length of the gap\nmachine.put(SHORTEST)\nmachine.active(1)\nknob = ADC(26)\n\nwhile True:\n    machine.put(SHORTEST + knob.read_u16() * (LONGEST - SHORTEST) // 65535)\n    sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir saniyede kaç darbe gider?",
+    "en": "How many pulses go out in a second?"
+   },
+   "answer": {
+    "tr": "Ortada darbe 1450 mikrosaniyedir, ara 18000. Toplam 19450 eder; saniyede 51 darbe demektir.",
+    "en": "In the middle the pulse takes 1450 microseconds and the gap 18000. Together that is 19450, which makes 51 pulses a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     -2,
+     2
+    ]
+   },
+   "hertz": {
+    "pico.GP16": [
+     53,
+     55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   },
+   "hertz": {
+    "pico.GP16": [
+     51,
+     52
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     177,
+     182
+    ]
+   },
+   "hertz": {
+    "pico.GP16": [
+     48.5,
+     49.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.25
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     43,
+     47
+    ]
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 import type { Code } from './code.ts';
-import { Bound, Bytes, Cell, Class, Dict, Float, Fn, Instance, MemoryView, Module, NumberList, PySet, Tuple, type Value } from './value.ts';
+import { Bound, Bytes, Cell, Class, Dict, Float, Fn, Instance, MemoryView, Module, Native, NumberList, PySet, Tuple, type Value } from './value.ts';
 
 /** Memory comes in pieces of 16 bytes. */
 const pieces = (bytes: number): number => Math.ceil(bytes / 16) * 16;
@@ -15,8 +15,7 @@ export function textsOf(code: Code, texts = new Set<string>()): Set<string> {
 }
 
 /** About how many bytes all that can be reached from here takes on a chip with 32 bits. */
-export function measure(from: Iterable<Value>, texts: ReadonlySet<string>): number {
-  const seen = new Set<Value>();
+export function measure(from: Iterable<Value>, texts: ReadonlySet<string>, seen = new Set<Value>()): number {
   const open: Value[] = [...from];
   let bytes = 0;
   const add = (more: Iterable<Value>) => {
@@ -78,3 +77,30 @@ export function measure(from: Iterable<Value>, texts: ReadonlySet<string>): numb
   }
   return bytes;
 }
+
+/**
+ * Everything that can be reached from here, whatever it lies in. Python 3 throws an object away as soon as nobody holds it, and some
+ * do something then: a light of gpiozero goes out. `weak`: what does not count.
+ */
+export function reach(from: Iterable<unknown>, weak: ReadonlySet<unknown>): Set<unknown> {
+  const seen = new Set<unknown>();
+  const open = [...from];
+  while (open.length) {
+    const v = open.pop();
+    if (typeof v !== 'object' || v === null || seen.has(v) || weak.has(v) || ArrayBuffer.isView(v) || 'ops' in v || v instanceof Native || (v instanceof Class && v.make)) continue;
+    seen.add(v);
+    if (Array.isArray(v) || v instanceof Set) for (const x of v) open.push(x);
+    else if (v instanceof Map) for (const pair of v) open.push(...pair);
+    else if ('regs' in v) open.push(...liveIn(v as unknown as Live), (v as unknown as Live).names, (v as unknown as Live).fn);
+    else for (const x of Object.values(v)) open.push(x);
+  }
+  return seen;
+}
+interface Live {
+  regs: Value[];
+  sp: number;
+  names: unknown;
+  fn: unknown;
+}
+/** The values of a function that is at work. What lies above `sp` was taken off already. */
+const liveIn = (f: Live): Value[] => f.regs.slice(0, f.sp);

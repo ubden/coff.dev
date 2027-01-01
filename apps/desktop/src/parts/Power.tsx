@@ -12,7 +12,7 @@ import { FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
 import { Phone } from './Phone.tsx';
-import { useNumber, usePercent } from './Pins.tsx';
+import { useNumber, usePercent } from './numbers.ts';
 
 export interface PowerState {
   hands: AllHands;

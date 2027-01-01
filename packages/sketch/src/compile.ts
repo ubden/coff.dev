@@ -1,5 +1,5 @@
 import type { Text } from '@coff/catalog';
-import { fromBytes, lex, toBytes } from './lex.ts';
+import { fromBytes, lex, toBytes, type Lexed } from './lex.ts';
 import { seenAs, united } from './libraries/radio-bytes.ts';
 import { HOMES, STD } from './libraries/std.ts';
 import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
@@ -137,7 +137,7 @@ const brought = (slot: object, kind: number, name: string): Native => (m: Machin
   return own.table.get(slot) ?? m.stop(`"${name}" bu sınıfta yazılmamış (= 0).`, `"${name}" is not written in this class (= 0).`);
 };
 const toFlag: Native = (_m, v: { truth?: () => boolean }) => (v?.truth ? Number(v.truth()) : 1);
-const stringAt: Native = (_m, s: string, i: number) => (i >= 0 && i < s.length ? signedChar(s.charCodeAt(i)) : 0);
+const stringAt: Native = (m, s: string, i: number) => (i < 0 || i >= s.length ? 0 : m.world.chip.kind === 'avr' ? signedChar(s.charCodeAt(i)) : s.charCodeAt(i));
 /** The machine works with 32 bits here. Numbers of 64 bits take the long way: as whole numbers without a limit. */
 const big = (v: number): bigint => BigInt(Number.isFinite(v) ? Math.trunc(v) : 0);
 const wide = (fit: typeof BigInt.asIntN): Record<string, Native> => {
@@ -221,6 +221,19 @@ export function decimals(v: number, digits: number): string {
 /** Real libraries that are not here yet and are called almost like one that is. Nobody who writes them has made a mistake. */
 const OTHERS = new Set(['Adafruit_GPS.h', 'ESPUI.h', 'MQTT.h', 'WebSocketServer.h']);
 
+/** The words of the libraries, which are the same each time. Of the board they see only what its chip can do. */
+const WORDS = new Map<string, Lexed>();
+function library(code: string, macros: Record<string, string> = {}): Lexed {
+  const can = Object.entries(macros).filter(([name]) => name.startsWith('CONFIG_'));
+  const key = `${can.join(' ')}\n${code}`;
+  const known = WORDS.get(key);
+  if (known) return known;
+  if (WORDS.size > 15) WORDS.clear();
+  const words = lex(code, Object.fromEntries(can));
+  WORDS.set(key, words);
+  return words;
+}
+
 export function compile(source: string, setting: Setting): Compiled {
   const { sizes, libraries } = setting;
   const lexed = lex(source, setting.macros);
@@ -235,10 +248,13 @@ export function compile(source: string, setting: Setting): Compiled {
     const lib = libraries[name];
     if (!lib) {
       if (!at) throw new Error(`a library needs the unknown "${name}"`);
+      if (/\.pio\.h$/.test(name)) return fail(at, `"${name}" dosyasını pioasm üretir. İçindekileri kopyala ve bu satırın yerine yapıştır.`, `pioasm makes the file "${name}". Copy what is in it and put it in place of this line.`);
       const near = OTHERS.has(name) ? undefined : closest(name, Object.keys(libraries));
       if (near) fail(at, `"${name}" bulunamadı. "${near}" mi demek istedin?`, `"${name}" was not found. Did you mean "${near}"?`);
       return fail(at, `"${name}" kütüphanesi burada henüz yok. Program gerçek kartta çalışır.`, `The library "${name}" is not here yet. The program works on a real board.`);
     }
+    const why = at && lib.lacks?.(setting.macros ?? {});
+    if (why) fail(at, why.tr, why.en);
     const other = setting.family && lib.instead?.[setting.family];
     // An empty name: this board has no radio, and no other library helps.
     if (other === '' && at && name in STD) fail(at, `Bu kartın derleyicisinde C++ kitaplığının "${name}" bölümü yok. Dizi (int liste[10];) kullan ya da ESP32 gibi büyük bir kart seç.`, `The compiler for this board comes without "${name}" of the C++ library. Use a plain list (int list[10];) or choose a larger board such as an ESP32.`);
@@ -254,6 +270,7 @@ export function compile(source: string, setting: Setting): Compiled {
     used.push(lib);
   };
   for (const { name, at } of lexed.includes) include(name, at);
+  for (const { homes } of setting.always ?? []) if (homes) for (const t of lexed.tokens) if (t.kind === 'name' && Object.hasOwn(homes, t.text)) include(homes[t.text]!, undefined);
   if (libraries['vector']) {
     // Other headers often bring them along, so the program may work without this line.
     const { tokens } = lexed;
@@ -275,8 +292,10 @@ export function compile(source: string, setting: Setting): Compiled {
   for (const lib of used) for (const [name, c] of Object.entries(lib.classes ?? {})) classes.set(name, c);
 
   const code = used.map((lib) => lib.code ?? '').join('\n').trim();
+  // A type from an older version of a library. Without it nothing that follows can be read.
+  for (const t of lexed.tokens) if (t.kind === 'name' && t.text.endsWith('_t') && Object.hasOwn(setting.hints ?? {}, t.text)) fail(t, setting.hints![t.text]!.tr, setting.hints![t.text]!.en);
   // A String is a type of the language here; the library only brings its methods.
-  const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? lex(code) : undefined);
+  const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? library(code, setting.macros) : undefined);
   program.warnings.push(...hints);
   return new Compiler(program, setting, used, classes).all();
 }
@@ -400,7 +419,11 @@ class Compiler {
   /** The main part: starting values, setup once, loop for ever. */
   all(): Compiled {
     const { program } = this;
-    for (const need of ['setup', 'loop']) {
+    // Books about the registers of the small chips write the main function themselves. It takes the place of the one that calls setup() and loop().
+    const main = program.functions.find((f) => f.name === 'main' && f.body);
+    const [bare, over] = main ? ['coff_bare_', 'coff_over_'].map((name) => this.libFunctions.get(name)?.[0]?.native) : [];
+    if (main && !bare && !program.functions.some((f) => f.name === 'setup')) fail(main.at, 'Bu kartta main() fonksiyonunu kart paketi yazar. Başta bir kez çalışacakları "void setup()", hep tekrarlanacakları "void loop()" içine koy.', 'On this board the board package brings the main() function. Put what runs once at the start into "void setup()" and what repeats into "void loop()".');
+    for (const need of bare ? [] : ['setup', 'loop']) {
       if (program.functions.some((f) => f.name === need && !f.params.length)) continue;
       const near = program.functions.find((f) => f.name.toLowerCase() === need || closest(f.name, [need]));
       const at: Spot = near?.at ?? { line: 1, col: 1, length: 1 };
@@ -430,17 +453,26 @@ class Compiler {
       }
     };
     start();
-    for (const name of ['setup', 'loop']) {
+    if (main && bare && over) {
+      this.native(bare, 0, true);
+      this.emit(Op.CALL, this.number(main));
+      if (this.functions[this.number(main)]!.gives) this.emit(Op.POP);
+      const end = this.ops.length;
+      this.native(over, 0, true);
+      this.emit(Op.JMP, end);
+    } else for (const name of ['setup', 'loop']) {
       const again = this.ops.length;
       const id = this.number(program.functions.find((f) => f.name === name && !f.params.length)!);
       this.emit(Op.CALL, id);
       if (this.functions[id]!.gives) this.emit(Op.POP);
       if (name !== 'loop') continue;
       this.native(between, 0, true);
-      // A function with this name runs after each loop when something came over the serial line.
-      const heard = program.functions.find((f) => f.name === 'serialEvent' && !f.params.length);
-      const [line, there] = [this.libNames.get('Serial'), this.methods.get('HardwareSerial')?.get('available')?.[0]];
-      if (heard && line && there) {
+      // A function with this name runs after each loop when something came over the serial line. The other lines have one each.
+      const there = this.methods.get('HardwareSerial')?.get('available')?.[0];
+      for (const n of ['', 1, 2, 3]) {
+        const heard = program.functions.find((f) => f.name === `serialEvent${n}` && !f.params.length);
+        const line = this.libNames.get(`Serial${n}`);
+        if (!heard || !line || !there) continue;
         this.push(line.value);
         this.native(there.native, 1);
         const nothing = this.jump(Op.JZ);
@@ -2291,6 +2323,7 @@ class Compiler {
       return this.toText(this.value(a), a.at);
     }
     if (!a) return this.push(0);
+    if (rest.length && isNum(to)) fail(rest[0]!.at, 'Burada tek değer olur.', 'Only one value fits here.');
     const t = this.typeOf(a);
     if (isNum(to) && isNum(t)) return this.into(a, to);
     if (to.k === 'void') return this.drop(a);

@@ -2,12 +2,13 @@ import type { Text } from '@coff/catalog';
 import { closest } from '../problem.ts';
 import { names } from './builtins.ts';
 import { arduino, forgotten, leftOut, missing } from './known.ts';
-import { LIBRARY } from './native.ts';
+import { explain3 } from './linux/explain.ts';
+import { libraries } from './native.ts';
 import type { Runner } from './runner.ts';
 import { errorName, excText, repr } from './show.ts';
 import { elsewhere } from './ports.ts';
 import * as V from './value.ts';
-import { BUILTINS, Class, Module, type Exc } from './value.ts';
+import { builtins, Class, era, Module, type Exc } from './value.ts';
 
 /** What a kind of value is called: `a list`. */
 const KINDS: Record<string, [tr: string, en: string]> = {
@@ -49,7 +50,8 @@ export function explain(exc: Exc, m: Runner): Text {
   if (exc.hint) return exc.hint;
   const words = excText(exc);
   const { cls } = exc;
-  const own = findFor(cls, words, exc, m);
+  // Python 3 has more exceptions and other words. Behind most of them stand the same mistakes.
+  const own = era.three ? (explain3(exc) ?? cls.order.map((c) => findFor(c, exc.words ?? words, exc, m)).find((t) => t)) : findFor(cls, words, exc, m);
   if (own) return own;
   const end = words ? `: ${words}` : '.';
   return { tr: `Program bir hata yüzünden durdu. ${cls.name}${end}`, en: `An error stopped the program. ${cls.name}${end}` };
@@ -92,7 +94,7 @@ function nameError(words: string, exc: Exc, m: Runner): Text | undefined {
       : { tr: `${about} değişkeninin burada henüz bir değeri yok.`, en: `The variable ${about} has no value here yet.` };
   }
   const name = /^name '(.*)' isn't defined$/.exec(words)?.[1];
-  return name === undefined ? undefined : unknown(name, [...m.here.cells].filter(([, c]) => c.v !== undefined).map(([k]) => k).concat(...BUILTINS.keys()));
+  return name === undefined ? undefined : unknown(name, [...m.here.cells].filter(([, c]) => c.v !== undefined).map(([k]) => k).concat(...builtins()));
 }
 
 /** What other languages call it. */
@@ -112,11 +114,11 @@ function attributeError(name: string, exc: Exc, m: Runner): Text {
 }
 
 function importError(words: string, exc: Exc, m: Runner): Text | undefined {
-  const name = /^no module named '(.*)'$/.exec(words)?.[1];
+  const name = /^no module named '([^']*)'/.exec(words)?.[1];
   if (name === undefined) return exc.about && exc.of instanceof Module ? attributeError(exc.about, exc, m) : undefined;
   const why = missing(name.split('.')[0]!, m.world.chip.family);
   if (why) return why;
-  const near = meant(name, LIBRARY.keys());
+  const near = meant(name, libraries(m.world.chip.family).keys());
   return { tr: `${name} adında bir modül yok.${near.tr}`, en: `There is no module called ${name}.${near.en}` };
 }
 

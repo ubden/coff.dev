@@ -288,17 +288,19 @@ describe('a program and its pins', () => {
     });
   });
 
-  it('fits every board that runs sketches', () => {
+  it('fits every board that runs programs', () => {
     for (const [folder, ...rest] of readdirSync(join(root, 'boards'), { recursive: true }).map((f) => String(f).replaceAll('\\', '/').split('/')).filter((p) => p.at(-1) === 'board.json')) {
       const item = itemOf([folder, ...rest.slice(0, -1)].join('/'));
       const board = boardOf(item);
-      if (/^(BCM|RP3A0)/.test(item.chip!)) {
-        expect(board).toBeUndefined();
-        continue;
-      }
       // The smallest one, the Gemma M0, has three pads and a light.
       expect(board!.ids.size, item.id).toBeGreaterThan(3);
       expect(board!.ground, item.id).toBeDefined();
+      // A Raspberry Pi with Linux has no analog input and reads Python only.
+      if (/^(BCM|RP3A0)/.test(item.chip!)) {
+        expect([...board!.chip.pins.values()].some((p) => p.analog), item.id).toBe(false);
+        expect(build('print(1)\n', item), item.id).toMatchObject({ program: { language: 'python' } });
+        continue;
+      }
       // The MacroPad only brings out the two pins of its socket, and those do not measure.
       if (item.id !== 'adafruit/macropad-rp2040') expect([...board!.chip.pins.values()].some((p) => p.analog), item.id).toBe(true);
       expect(build(empty, item).problem, item.id).toBeUndefined();

@@ -5,7 +5,7 @@ import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
 import { analogPin, FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
-import type { Ear } from './uart.ts';
+import { formatOf, FORMATS, PLAIN, type Ear } from './uart.ts';
 
 /** Lets the circuit go on for a while. The program goes on with what `then` gives. */
 export function after(m: Machine, us: number, then: () => unknown): number {
@@ -117,6 +117,8 @@ const real = (text: string): number => {
 export class SerialLine {
   baud = 0;
   timeout = 1000;
+  /** Bits, check bit and stop bits of each byte. */
+  format = PLAIN;
   /** Moment at which the last byte has left. */
   private done = 0;
   /** Number of the line on its chip. The first one goes to the computer. */
@@ -143,10 +145,30 @@ export class SerialLine {
     if (this.number && !this.pins) m.world.note(`serial pins ${this.number}`, `${this.name} için pinleri de yaz: ${this.name}.begin(${baud}, SERIAL_8N1, RX, TX);`, `${this.name} needs its pins as well: ${this.name}.begin(${baud}, SERIAL_8N1, RX, TX);`);
     if (!this.pins) return;
     const { rx, tx } = this.pins;
-    this.ear = bus.listen(rx, baud, this.room(m));
+    this.ear = bus.listen(rx, baud, this.room(m), this.format);
     bus.crossed?.(rx, tx);
     // The line rests at 1.
     if (bus.wired(tx)) m.world.drive(tx, 'high');
+  }
+
+  /** Byte times of silence after which the ESP32 says that a message is over (HardwareSerial.cpp). */
+  quiet = 1;
+  private place: number | undefined;
+  /** Calls a function when something came, as the ESP32 can. `end`: only when the message is over. */
+  tell(m: Machine, fn: FnRef | undefined, end = false): void {
+    if (m.world.chip.family !== 'esp32') return m.stop(`${this.name}.onReceive() yalnız ESP32 kartlarında var. Burada loop() içinde if (${this.name}.available()) ile bak ya da ${this.number ? `serialEvent${this.number}` : 'serialEvent'}() fonksiyonu yaz.`, `Only boards with an ESP32 have ${this.name}.onReceive(). Here, look with if (${this.name}.available()) in loop(), or write a function ${this.number ? `serialEvent${this.number}` : 'serialEvent'}().`);
+    forget(m, this.place);
+    if (!fn) return void (this.place = undefined);
+    let [had, fresh, since] = [0, 0, 0];
+    this.place = background(m, () => {
+      const n = this.inbox(m).length;
+      if (n > had) [fresh, since] = [fresh + n - had, m.time];
+      had = n;
+      // The core lets the chip speak up after 1 byte at slow speeds and after 120 at fast ones.
+      if (!fresh || (m.time - since < (this.quiet * this.format.bits * 1e6) / (this.baud || 1) && (end || fresh < (this.baud > 57600 ? 120 : 1)))) return;
+      fresh = 0;
+      m.call(fn);
+    });
   }
 
   end(m: Machine): void {
@@ -155,6 +177,10 @@ export class SerialLine {
     this.ear = undefined;
   }
 
+  /** Its pins, or those that it usually has. */
+  at(m: Machine): SerialPins {
+    return this.pins ?? m.world.chip.uarts[this.number] ?? { rx: -1, tx: -1 };
+  }
   /** The next `begin` uses these pins. */
   choose(pins: SerialPins): void {
     this.pins = pins;
@@ -174,12 +200,12 @@ export class SerialLine {
     }
     takes(m, 2 + bytes.length * 1.5);
     // 64 bytes wait on their own. More than that, and the program has to wait too.
-    const each = 1e7 / this.baud;
+    const each = (this.format.bits * 1e6) / this.baud;
     const from = Math.max(this.done, m.time);
-    if (this.pins) m.world.bus.say(this.pins.tx, bytes, this.baud, (from - m.time) / 1e6);
+    if (this.pins) m.world.bus.say(this.pins.tx, bytes, this.baud, (from - m.time) / 1e6, this.format);
     this.done = from + bytes.length * each;
     m.time = Math.max(m.time, this.done - this.ahead(m) * each);
-    if (!this.number) m.world.print(bytes);
+    if (!this.number) m.world.print(bytes, this.pins && this.baud);
     return bytes.length;
   }
 
@@ -197,6 +223,9 @@ export class SerialLine {
     if (ear.odd !== undefined) {
       const [mine, other] = [this.baud, ear.odd];
       world.note(`speed ${this.name}`, `Karşı taraf ${other} hızında konuşuyor, ${this.name} ise ${mine} hızında dinliyor: harfler bozuk gelir. İki hız aynı olmalı.`, `The other side talks at ${other} baud, but ${this.name} listens at ${mine}: the letters come out wrong. Both need the same speed.`);
+    } else if (ear.strange) {
+      const [mine, other] = [this.format.name, ear.strange.name];
+      world.note(`format ${this.name}`, `Karşı taraf baytları ${other} biçiminde yolluyor, ${this.name} ise ${mine} bekliyor: harfler bozuk gelir ya da kaybolur. ${this.name}.begin(…) içindeki biçim iki tarafta aynı olmalı.`, `The other side sends its bytes as ${other}, but ${this.name} expects ${mine}: letters come out wrong or get lost. Both need the same format in ${this.name}.begin(…).`);
     }
     if (this.number) return bytes;
     world.inbox.push(...bytes.splice(0));
@@ -259,6 +288,7 @@ export const WAYS: Record<Chip['family'], Record<string, number>> = {
   esp32: { INPUT_PULLDOWN: 9, OUTPUT_OPEN_DRAIN: 19 },
   esp8266: { INPUT_PULLDOWN_16: 9, OUTPUT_OPEN_DRAIN: 19 },
   rp2040: { INPUT_PULLDOWN: 9, OUTPUT_OPENDRAIN: 19 },
+  linux: {},
   other: { INPUT_PULLDOWN: 9 },
 };
 
@@ -284,6 +314,9 @@ interface PinMemory {
   high: Map<number, number>;
   readBits?: number;
   writeBits: number;
+  /** The value for always on, and the waves in a second, where a program can choose them. */
+  writeTop?: number;
+  writeHertz?: number;
   interrupts: Map<number, { fn: FnRef; mode: number; last: 0 | 1 }>;
   tones: Map<number, number>;
   seed: number | undefined;
@@ -291,7 +324,7 @@ interface PinMemory {
   taken: Map<number, string>;
   /** The software serial line that listens. */
   listening?: SerialLine | undefined;
-  /** On the small chips: what analogWrite gave to each pin, until the program works with their timers itself. */
+  /** On the small chips: what analogWrite gave to each pin, until the program works with their timers itself. On the others its share of a 1. */
   waves: Map<number, number>;
   timers?: PinTimers;
   /** Volts that analogRead takes for the largest number. `pin`: those on AREF. */
@@ -344,6 +377,8 @@ export function mode(m: Machine, n: number, to: PinWay): void {
   k.mode.set(n, to);
   if (to === 'out') {
     m.world.drive(n, k.high.get(n) ? 'high' : 'low');
+    // Some set the pin to 1 first, so that it does not begin with a 0.
+    m.world.unsay?.(`mode ${n}`);
     k.timers?.renew(n);
   }
   else if (to === 'drain') m.world.drive(n, k.high.get(n) ? undefined : 'low');
@@ -475,7 +510,7 @@ function analogWrite(m: Machine, n: number, v: number): void {
   const p = pin(m, n);
   if (!p) return;
   const k = memory(m);
-  const top = 2 ** k.writeBits - 1;
+  const top = k.writeTop ?? 2 ** k.writeBits - 1;
   if (p.dac) {
     k.mode.set(n, 'out');
     return m.world.drive(n, { volts: (Math.max(0, Math.min(v, top)) / top) * m.world.chip.volts });
@@ -498,9 +533,20 @@ function analogWrite(m: Machine, n: number, v: number): void {
       k.high.set(n, v > 0 ? 1 : 0);
       k.timers?.free(n);
     } else if (k.timers?.give(n, v)) return;
-  }
-  pulse(m, n, v / top);
+  } else k.waves.set(n, v / top);
+  pulse(m, n, v / top, k.writeHertz);
 }
+/** What the cores for the Pico and the ESP8266 let a program change about analogWrite. `most`: waves in a second, `least`: value for always on. */
+export const waves = (most: number, least: number): Functions => {
+  const between = (m: Machine, name: string, v: number, low: number, high: number): number => {
+    if (v < low || v > high) m.world.note(name, `${name} ${low} ile ${high} arasında bir sayı ister, ${v} olmaz.`, `${name} takes a number from ${low} to ${high}, not ${v}.`);
+    return Math.max(low, Math.min(high, v));
+  };
+  return {
+    'void analogWriteFreq(uint32_t hertz)': (m: Machine, hertz: number) => void (memory(m).writeHertz = between(m, 'analogWriteFreq', hertz, 100, most)),
+    'void analogWriteRange(uint32_t top)': (m: Machine, top: number) => void (memory(m).writeTop = between(m, 'analogWriteRange', top, least, 65_535)),
+  };
+};
 
 function tone(m: Machine, n: number, hertz: number, ms: number): void {
   takes(m, 12, 1);
@@ -531,6 +577,33 @@ export function watch(m: Machine): void {
   }
   m.world.watching = k.interrupts.size > 0 || [...k.tones.values()].some((t) => t < Infinity);
 }
+
+/**
+ * Looks at something again and again while the program does something else. It takes a place among the pins
+ * that can interrupt the program, with a number that no pin has. Gives this number, which `forget` takes.
+ * Only for functions that give no value to the program.
+ */
+export function background(m: Machine, look: () => void): number {
+  const { interrupts } = memory(m);
+  let place = -1;
+  while (interrupts.has(place)) place--;
+  interrupts.set(place, {
+    fn: new FnRef(-1),
+    mode: 0,
+    get last() {
+      look();
+      return 0 as const;
+    },
+    set last(_) {},
+  });
+  m.world.watching = true;
+  // The program is in the middle of a longer step. A wait without length ends it, so that the looking begins at once.
+  m.wait ??= { until: m.time };
+  return place;
+}
+export const forget = (m: Machine, place: number | undefined): void => {
+  if (place !== undefined && place < 0) memory(m).interrupts.delete(place);
+};
 
 function pulseIn(m: Machine, n: number, level: number, timeout: number): number {
   takes(m, 5, 0.5);
@@ -571,7 +644,8 @@ const wait = (m: Machine, us: number): number => {
 const pause = (m: Machine, us: number): number => {
   const pace = memory(m).clock?.pace ?? 1;
   if (pace > 0) return wait(m, us / pace);
-  m.world.note('delay stands', 'delay() ve millis() çalışmıyor: program Timer0 sayacını durdurdu, ikisi de onunla sayar. Bekleme burada hiç bitmez.', 'delay() and millis() stand still: the program stopped Timer0, and both count with it. This waiting never ends.');
+  if (m.bare) m.world.note('delay bare', 'delay() ve millis() burada çalışmıyor: main() fonksiyonunu kendin yazınca kartın saati başlamaz. main() içine ilk satır olarak init(); yaz ya da <util/delay.h> içindeki _delay_ms() ile bekle.', 'delay() and millis() do not work here: when you write main() yourself, nobody starts the clock of the board. Write init(); as the first line of main(), or wait with _delay_ms() from <util/delay.h>.');
+  else m.world.note('delay stands', 'delay() ve millis() çalışmıyor: program Timer0 sayacını durdurdu, ikisi de onunla sayar. Bekleme burada hiç bitmez.', 'delay() and millis() stand still: the program stopped Timer0, and both count with it. This waiting never ends.');
   return wait(m, Infinity);
 };
 
@@ -646,7 +720,7 @@ export const CORE: Library = {
       if (family === 'avr') memory(m).against = mode === 0 ? 'pin' : mode === 1 ? undefined : mode === 2 || model !== 'atmega2560' ? (model === 'atmega32u4' ? 2.56 : 1.1) : 2.56;
     },
     'void analogReadResolution(int bits)': (m: Machine, n: number) => (memory(m).readBits = Math.max(1, Math.min(16, n))),
-    'void analogWriteResolution(int bits)': (m: Machine, n: number) => (memory(m).writeBits = Math.max(1, Math.min(16, n))),
+    'void analogWriteResolution(int bits)': (m: Machine, n: number) => void Object.assign(memory(m), { writeBits: Math.max(1, Math.min(16, n)), writeTop: undefined }),
     // Even `delay(0)` looks at the clock once.
     'void delay(unsigned long ms)': (m: Machine, ms: number) => (ms || takes(m, 4, 2), pause(m, ms * 1000)),
     'void delayMicroseconds(unsigned int us)': (m: Machine, us: number) => wait(m, us),
@@ -719,7 +793,7 @@ export const CORE: Library = {
     'char* strcpy(char* to, const char* from)': (m: Machine, to: unknown, from: unknown) => (putChars(m, to, charsText(m, from)), to),
     'char* strncpy(char* to, const char* from, size_t count)': (m: Machine, to: Ref, from: unknown, n: number) => {
       const text = charsText(m, from);
-      for (let i = 0; i < n; i++) put(m, to, i, i < text.length ? (text.charCodeAt(i) << 24) >> 24 : 0);
+      for (let i = 0; i < n; i++) put(m, to, i, i >= text.length ? 0 : m.world.chip.kind === 'avr' ? (text.charCodeAt(i) << 24) >> 24 : text.charCodeAt(i));
       return to;
     },
     'char* strcat(char* to, const char* from)': (m: Machine, to: unknown, from: unknown) => (putChars(m, to, charsText(m, to) + charsText(m, from)), to),
@@ -772,10 +846,27 @@ export const CORE: Library = {
           m.same(m.time + s.soon * 1e6);
           return s.inbox(m).length;
         },
-        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (m: Machine, s: SerialLine, baud: number, _config: number, rx: number, tx: number) => s.begin(m, baud, rx >= 0 || tx >= 0 ? { rx, tx } : undefined),
+        // What stands behind the pins only the ESP32 has: lines the other way round, and how it hands on what came.
+        'void begin(unsigned long baud, unsigned long config = 6, int rx = -1, int tx = -1, bool invert = false, unsigned long timeout = 20000, uint8_t full = 120)': (m: Machine, s: SerialLine, baud: number, config: number, rx: number, tx: number, invert: number) => {
+          if (invert) m.world.note(`invert ${s.at(m).rx}`, 'Ters çevrilmiş seri hat (invert = true) burada henüz yok: baytlar düz gider ve gelir.', 'A serial line that is turned round (invert = true) is not here yet: the bytes go and come as usual.');
+          s.format = formatOf(config);
+          // With only one of them the line works in one direction.
+          s.begin(m, baud, rx >= 0 || tx >= 0 ? { rx, tx } : undefined);
+        },
+        'uint32_t baudRate()': (_m: Machine, s: SerialLine) => s.baud,
+        'void updateBaudRate(unsigned long baud)': (m: Machine, s: SerialLine, baud: number) => s.begin(m, baud),
+        'void onReceive(function take, bool onlyOnTimeout = false)': (m: Machine, s: SerialLine, fn: FnRef | 0, end: number) => s.tell(m, fn || undefined, !!end),
+        'bool setRxTimeout(uint8_t symbols)': (_m: Machine, s: SerialLine, symbols: number) => ((s.quiet = symbols), 1),
+        'bool setRxFIFOFull(uint8_t bytes)': () => 1,
+        // The core for the Pico has a function for each pin.
+        'bool setRX(int pin)': (m: Machine, s: SerialLine, rx: number) => (s.choose({ ...s.at(m), rx }), 1),
+        'bool setTX(int pin)': (m: Machine, s: SerialLine, tx: number) => (s.choose({ ...s.at(m), tx }), 1),
+        'bool setPinout(int tx, int rx)': (_m: Machine, s: SerialLine, tx: number, rx: number) => (s.choose({ rx, tx }), 1),
         'void end()': (m: Machine, s: SerialLine) => s.end(m),
         // The large boards let a program choose the pins and the room first.
-        'bool setPins(int rx, int tx)': (_m: Machine, s: SerialLine, rx: number, tx: number) => (s.choose({ rx, tx }), 1),
+        'bool setPins(int rx, int tx, int cts = -1, int rts = -1)': (_m: Machine, s: SerialLine, rx: number, tx: number) => (s.choose({ rx, tx }), 1),
+        // Takes what is there and waits for nothing more.
+        'size_t read(uint8_t* to, size_t count)': (m: Machine, s: SerialLine, to: Ref, count: number) => fill(m, to, s.inbox(m).splice(0, count)),
         'size_t setRxBufferSize(size_t bytes)': (_m: Machine, s: SerialLine, bytes: number) => (s.most = Math.max(128, bytes)),
         'size_t setTxBufferSize(size_t bytes)': (_m: Machine, _s: SerialLine, bytes: number) => bytes,
         'void setDebugOutput(bool on)': () => 0,
@@ -787,7 +878,11 @@ export const CORE: Library = {
       methods: {
         'unsigned int length()': (_m: Machine, r: Ref) => (r.at[r.i] as string).length,
         'bool isEmpty()': (_m: Machine, r: Ref) => Number(!r.at[r.i]),
-        'char charAt(unsigned int index)': (_m: Machine, r: Ref, i: number) => ((r.at[r.i] as string).charCodeAt(i) << 24) >> 24,
+        'char charAt(unsigned int index)': (m: Machine, r: Ref, i: number) => {
+          const c = (r.at[r.i] as string).charCodeAt(i) || 0;
+          // Only the compiler of the small boards counts a char from -128.
+          return m.world.chip.kind === 'avr' ? (c << 24) >> 24 : c;
+        },
         'void setCharAt(unsigned int index, char value)': (_m: Machine, r: Ref, i: number, c: number) => {
           const s = r.at[r.i] as string;
           if (i < s.length) r.at[r.i] = s.slice(0, i) + String.fromCharCode(c & 255) + s.slice(i + 1);
@@ -861,7 +956,7 @@ export const CORE: Library = {
     M_PI: ['double', Math.PI],
     NAN: ['float', Number.NaN],
     INFINITY: ['float', Infinity],
-    SERIAL_8N1: 6,
+    ...FORMATS,
     NOT_A_PIN: 0,
     INT8_MIN: -128,
     INT8_MAX: 127,

@@ -21,7 +21,8 @@ export interface Words {
 const functions = (list: Functions | undefined, into: Map<string, Word>): Map<string, Word> => {
   for (const text of Object.keys(list ?? {})) {
     const name = /(\w+)\s*\(/.exec(text)?.[1];
-    if (!name) continue;
+    // What ends in this way is only for the library itself.
+    if (!name || name.endsWith('_')) continue;
     const known = into.get(name);
     // Texts and functions have names of their own in the libraries here.
     const way = text.replace(/\btext\b/g, 'String').replace(/\bfunction\b/g, 'void (*)()').replace(/\bany\b/g, 'value').replace('value value', 'value');
@@ -30,6 +31,31 @@ const functions = (list: Functions | undefined, into: Map<string, Word>): Map<st
   }
   return into;
 };
+
+/** What stands in a library that is written in C++: its classes with what they can do, its objects with their class, and its constants. */
+interface Written {
+  objects: [name: string, cls: string][];
+  classes: Map<string, Map<string, Word>>;
+  constants: string[];
+}
+const WRITTEN = new Map<string, Written>();
+function written(code: string): Written {
+  let all = WRITTEN.get(code);
+  if (all) return all;
+  WRITTEN.set(code, (all = { classes: new Map(), objects: [...code.matchAll(/^(\w+) (\w*[A-Za-z\d]);$/gm)].map((m) => [m[2]!, m[1]!]), constants: [...code.matchAll(/^(?:#define|(?:static )?const \w+) (\w*[A-Za-z\d])\b(?!\()/gm)].map((m) => m[1]!) }));
+  for (const [, name, base, body] of code.matchAll(/^(?:template <[^>]*> )?class (\w+)(?: : public (\w+))?[^\n;]*\{\n([\s\S]*?)^\}/gm)) {
+    const can = new Map(all.classes.get(base ?? ''));
+    for (const [, type, method, takes] of body!.matchAll(/^  (?:static |virtual )*(?!operator\b)([\w:<>][\w:<>,* &]*?[ *&])(\w*[A-Za-z\d])\(([^)]*)\)/gm)) {
+      const way = `${type}${method}(${takes})`;
+      const known = can.get(method!);
+      if (known?.kind === 'function' && !known.ways.includes(way)) can.set(method!, { ...known, ways: [...known.ways, way] });
+      else can.set(method!, { name: method!, kind: 'function', ways: [way] });
+    }
+    all.classes.set(name!, can);
+  }
+  for (const [, from, to] of code.matchAll(/\btypedef (\w+) (\w+);/g)) if (all.classes.has(from!)) all.classes.set(to!, all.classes.get(from!)!);
+  return all;
+}
 
 /** Names for a program that is being written. It does not have to be complete. */
 export function wordsFor(item: Item, source: string): Words {
@@ -44,6 +70,7 @@ export function wordsFor(item: Item, source: string): Words {
     used.push(lib);
   };
   for (const m of source.matchAll(/^\s*#\s*include\s*[<"]([^>"\n]+)[>"]/gm)) include(m[1]!);
+  for (const { homes } of board?.always ?? []) if (homes) for (const [word] of source.matchAll(/[A-Za-z_]\w*/g)) if (Object.hasOwn(homes, word)) include(homes[word]!);
 
   const all = new Map<string, Word>();
   const members: Words['members'] = new Map();
@@ -56,6 +83,20 @@ export function wordsFor(item: Item, source: string): Words {
     for (const [name, c] of Object.entries(lib.classes ?? {})) {
       all.set(name, { name, kind: 'class', ways: Object.keys(c.make).map((m) => `${name}${m}`) });
       methods.set(name, functions(c.methods, new Map()));
+    }
+    const { classes, constants, objects } = written(lib.code ?? '');
+    for (const name of constants) all.set(name, { name, kind: 'constant', ways: [] });
+    for (const [name, can] of classes) {
+      if (name.endsWith('_')) continue;
+      all.set(name, { name, kind: 'class', ways: [] });
+      methods.set(name, can);
+      // For what belongs to the class itself: BLEDevice::init
+      members.set(name, can);
+    }
+    for (const [name, cls] of objects) {
+      if (!classes.has(cls)) continue;
+      all.set(name, { name, kind: 'object', ways: [] });
+      members.set(name, classes.get(cls)!);
     }
     for (const [name, [cls]] of Object.entries(lib.objects ?? {})) {
       all.set(name, { name, kind: 'object', ways: [] });
@@ -70,7 +111,7 @@ export function wordsFor(item: Item, source: string): Words {
   // The names of the program itself, without its comments and texts.
   const bare = source.replace(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, ' ').replace(/^\s*#\s*include[^\n]*/gm, '');
   for (const [name] of bare.matchAll(/[A-Za-z_]\w*/g)) if (!all.has(name)) all.set(name, { name, kind: 'own', ways: [] });
-  for (const m of bare.matchAll(/\b([A-Za-z_]\w*)\s*[&*]?\s+([A-Za-z_]\w*)\s*[;({=,[)]/g)) {
+  for (const m of bare.matchAll(/\b([A-Za-z_]\w*)(?:\s*[&*]\s*|\s+)([A-Za-z_]\w*)\s*[;({=,[)]/g)) {
     const list = methods.get(m[1]!);
     if (list) members.set(m[2]!, list);
   }

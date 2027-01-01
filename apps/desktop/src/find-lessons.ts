@@ -6,7 +6,7 @@ import type { Example } from './example.ts';
 type Lang = 'tr' | 'en';
 
 /** What a lesson runs on. Boards that run the same programs belong together. */
-export const BRAINS = ['none', 'avr', 'esp', 'pico', 'other'] as const;
+export const BRAINS = ['none', 'avr', 'esp', 'pico', 'pi', 'other'] as const;
 export type Brain = (typeof BRAINS)[number];
 /** Up to half an hour, up to an hour, longer. */
 export const SPANS = ['short', 'hour', 'long'] as const;
@@ -34,12 +34,12 @@ export function brainOf(parts: readonly string[], entries: ReadonlyMap<string, E
   const board = parts.map((id) => entries.get(id)).find((e) => e?.kind === 'board');
   if (!board) return 'none';
   const chip = board.chip ?? '';
-  return /^ESP/.test(chip) ? 'esp' : /^RP2/.test(chip) ? 'pico' : /^ATmega/i.test(chip) ? 'avr' : 'other';
+  return /^ESP/.test(chip) ? 'esp' : /^RP2/.test(chip) ? 'pico' : /^ATmega/i.test(chip) ? 'avr' : /^(BCM|RP3)/.test(chip) ? 'pi' : 'other';
 }
 
 /** On these floors something stands and turns. That is a machine, and a robot is what walks, drives, flies or has an arm. */
 export const MACHINES: ReadonlySet<string> = new Set(['belt', 'aim', 'range', 'around', 'sun', 'paper']);
-const RADIO = /wifi|web_?server|httpclient|websocket|mqtt|pubsubclient|^(arduino|nim|aio)?ble|bluetooth|esp_?now|^(network|u?socket|u?requests)\b|rf24|^rh_|radiohead|rcswitch|^lora/i;
+const RADIO = /wifi|web_?server|httpclient|websocket|mqtt|pubsubclient|^(arduino|nim|aio)?ble|bluetooth|esp_?now|^(network|u?socket|u?requests|urllib|http|flask)\b|rf24|^rh_|radiohead|rcswitch|^lora/i;
 const RADIO_CHIPS = /\b(esp-?01s?|hc-0[56]|hc-12|nrf24l01|lora|bluetooth|zigbee|gsm|xbee)\b/i;
 /** The catalogue calls everything on a board of its own a module. These shine, and these switch the current of something else. */
 const LIGHTS = /neopixel|neomatrix|ws28\d\d|apa102|traffic light|led (ring|stick|module)/i;
@@ -108,7 +108,7 @@ const spoken = (l: Listed, entries: ReadonlyMap<string, Entry>, lang: Lang): str
       return e ? `${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}` : id;
     }),
     ...l.libraries,
-    l.language === 'python' ? 'MicroPython' : '',
+    l.language !== 'python' ? '' : l.brain === 'pi' ? 'Python 3' : 'MicroPython',
   ].join(' ');
 
 export interface Found {

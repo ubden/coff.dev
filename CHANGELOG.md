@@ -5,9 +5,12 @@
 - İlk önizleme: Windows, macOS ve Linux’a kurulan program. Kurulduktan sonra internetsiz çalışır.
 - 213 gerçek kart ve 1285 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
+- Raspberry Pi 1–5 ve Zero, Python 3 programı çalıştırır: `gpiozero`, `RPi.GPIO`, Flask ile küçük web sayfası. Gerçek Raspberry Pi’de henüz denenmedi.
+- Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
+- Pico’nun PIO’su ve ESP32’nin RMT’si çalışır.
 - Motorlar gerçeğe yakın davranır: kalkarken çok akım çeker, yük altında yavaşlar, iki ucu birbirine değince frenler. Robotların tekerlekleri yokuşta ve duvarda zorlanır.
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
-- 277 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 309 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
 - Kendi kartını USB ile bağla, yazdıklarını terminalde oku. Henüz gerçek kartta denenmedi.
@@ -18,9 +21,12 @@
 - The first preview: a program for Windows, macOS and Linux. Once installed, it works without the internet.
 - 213 real boards and 1285 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
+- Raspberry Pi 1 to 5 and Zero run Python 3 programs: `gpiozero`, `RPi.GPIO`, a small web page with Flask. This has not been compared with a real Raspberry Pi yet.
+- Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.
+- The PIO of a Pico and the RMT of an ESP32 work.
 - Motors behave close to real ones: they take much current when they start, slow down under a load and brake when their two wires touch. The wheels of a robot struggle uphill and at a wall.
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
-- 277 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 309 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
 - Connect your own board with USB and read what it writes. This has not been tried with a real board yet.

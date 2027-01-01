@@ -1,0 +1,302 @@
+{
+ "id": "bluetooth-doorbell",
+ "order": 483,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kablosuz kapı zili",
+  "en": "A wireless doorbell"
+ },
+ "summary": {
+  "tr": "Kapıdaki kartın düğmesine bas, odadaki kart çalsın. İki kart Bluetooth LE ile konuşur.",
+  "en": "Press the button of the board at the door and the board in the room rings. The two talk over Bluetooth LE."
+ },
+ "project": {
+  "format": 1,
+  "name": "A wireless doorbell",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.9,
+     -18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     74.33,
+     4.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     -0.5,
+     84.3
+    ],
+    "rot": 0,
+    "code": "#include <BLEDevice.h>\n\nconst int BUZZER_PIN = 4;\nBLEUUID BELL(\"5d1c0001-7a3e-4f52-8b60-2f9e4c71a001\");\nBLEUUID BUTTON(\"5d1c0002-7a3e-4f52-8b60-2f9e4c71a001\");\n\nBLEClient *client;\n\nvoid changed(BLERemoteCharacteristic *button, uint8_t *data, size_t length, bool notify) {\n  if (data[0]) tone(BUZZER_PIN, 880);\n  else noTone(BUZZER_PIN);\n}\n\nbool findDoor() {\n  BLEScanResults *found = BLEDevice::getScan()->start(1);\n  for (int i = 0; i < found->getCount(); i++) {\n    BLEAdvertisedDevice device = found->getDevice(i);\n    if (!device.isAdvertisingService(BELL)) continue;\n    if (!client->connect(&device)) return false;\n    client->getService(BELL)->getCharacteristic(BUTTON)->registerForNotify(changed);\n    return true;\n  }\n  return false;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  BLEDevice::init(\"Room\");\n  client = BLEDevice::createClient();\n}\n\nvoid loop() {\n  if (!client->isConnected()) {\n    noTone(BUZZER_PIN);\n    Serial.println(findDoor() ? \"Door found\" : \"No door\");\n  }\n  delay(100);\n}\n"
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.4,
+     84.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     73.09,
+     98.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     64.67,
+     121.63
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "room",
+     "GPIO4"
+    ],
+    "to": [
+     "bb2",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "room",
+     "GND2"
+    ],
+    "to": [
+     "bb2",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb2",
+     "a13"
+    ],
+    "to": [
+     "bb2",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı: kart ve düğme",
+    "en": "The door: a board and a button"
+   },
+   "text": {
+    "tr": "Düğmenin bir yanı GPIO10'a, öbür yanı GND'ye gider. INPUT_PULLUP sayesinde basılmayınca 1, basılınca 0 okunur.",
+    "en": "One side of the button goes to GPIO10, the other to GND. Thanks to INPUT_PULLUP the pin reads 1 while it is free and 0 while it is pressed."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "4"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oda: kart ve buzzer",
+    "en": "The room: a board and a buzzer"
+   },
+   "text": {
+    "tr": "Buzzer 220 Ω dirençle GPIO4'e bağlanır. Direnç pini korur.",
+    "en": "The buzzer is connected to GPIO4 through a 220 Ω resistor, which protects the pin."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "room",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sunucu ve istemci",
+    "en": "Server and client"
+   },
+   "text": {
+    "tr": "Kapıdaki kart sunucudur: bir değer sunar. Odadaki kart istemcidir: 1 saniye arar, doğru servisi yayan karta bağlanır ve değeri dinler. Listeden iki programı da aç ve karşılaştır.",
+    "en": "The board at the door is the server: it offers a value. The board in the room is the client: it looks for one second, connects to the board that calls out the right service and listens to the value. Open both programs in the list and compare them."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "room",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi adını üret",
+    "en": "Make a name of your own"
+   },
+   "text": {
+    "tr": "Hazır bir kısa ad yoksa 36 karakterli uzun bir ad (UUID) kullanılır. İnternetteki bir UUID üreticisi her seferinde başka bir ad verir, böylece komşunun ziliyle karışmaz.",
+    "en": "Where there is no short name, a long one with 36 characters (a UUID) is used. A UUID generator on the internet gives a new one each time, so your bell does not mix with the one of your neighbour."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <BLEDevice.h>\n#include <BLE2902.h>\n\nconst int BUTTON_PIN = 10;\nBLECharacteristic *button;\nbool wasPressed = false;\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  BLEDevice::init(\"Door\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n  BLEService *bell = server->createService(\"5d1c0001-7a3e-4f52-8b60-2f9e4c71a001\");\n  button = bell->createCharacteristic(\"5d1c0002-7a3e-4f52-8b60-2f9e4c71a001\", BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);\n  button->addDescriptor(new BLE2902());\n  bell->start();\n  BLEDevice::getAdvertising()->addServiceUUID(\"5d1c0001-7a3e-4f52-8b60-2f9e4c71a001\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed != wasPressed) {\n    uint8_t value = pressed;\n    button->setValue(&value, 1);\n    button->notify();  // dinleyen herkese yolla\n    wasPressed = pressed;\n  }\n  delay(20);\n}\n",
+  "en": "#include <BLEDevice.h>\n#include <BLE2902.h>\n\nconst int BUTTON_PIN = 10;\nBLECharacteristic *button;\nbool wasPressed = false;\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override { BLEDevice::startAdvertising(); }\n};\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  BLEDevice::init(\"Door\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n  BLEService *bell = server->createService(\"5d1c0001-7a3e-4f52-8b60-2f9e4c71a001\");\n  button = bell->createCharacteristic(\"5d1c0002-7a3e-4f52-8b60-2f9e4c71a001\", BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);\n  button->addDescriptor(new BLE2902());\n  bell->start();\n  BLEDevice::getAdvertising()->addServiceUUID(\"5d1c0001-7a3e-4f52-8b60-2f9e4c71a001\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed != wasPressed) {\n    uint8_t value = pressed;\n    button->setValue(&value, 1);\n    button->notify();  // send it to whoever listens\n    wasPressed = pressed;\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Odaya ikinci bir zil koyarsan ikisi de çalar mı?",
+    "en": "Would a second bell in another room ring as well?"
+   },
+   "answer": {
+    "tr": "Bu programla hayır: ilk kart bağlanınca yayın durur, ikincisi kapıyı bulamaz. onConnect içinde yayını yeniden başlatırsan ikisi de bağlanabilir.",
+    "en": "Not with this program: the door stops calling out once the first one is connected, so the second one cannot find it. If you start calling out again in onConnect, both can connect."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3,
+   "said": "Door found",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "sounds": {
+    "buzzer": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "button": {}
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

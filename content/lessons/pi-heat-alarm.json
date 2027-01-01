@@ -1,0 +1,328 @@
+{
+ "id": "pi-heat-alarm",
+ "order": 689,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıcaklık alarmı",
+  "en": "A heat alarm"
+ },
+ "summary": {
+  "tr": "DS18B20 sensörünü bir dosya gibi okursun; 30 derece aşılınca kırmızı LED yanar.",
+  "en": "You read the sensor DS18B20 like a file; above 30 degrees a red LED lights."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heat alarm",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     5.22,
+     -64.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     7.82,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     33.22,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     42.35,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Put in the sensor"
+   },
+   "text": {
+    "tr": "Düz yüzü sana bakarken soldaki bacak GND, ortadaki veri, sağdaki 3,3 V'tur. Ters takarsan sensör hemen ısınır; elini değdirmeden kabloyu çek.",
+    "en": "With the flat side towards you, the left leg is GND, the middle one the data, the right one 3.3 V. If it is the wrong way round it gets hot at once; pull the wire before you touch it."
+   },
+   "pins": [
+    [
+     "probe",
+     "GND"
+    ],
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "probe",
+     "VDD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "4,7 kΩ direnç",
+    "en": "The 4.7 kΩ resistor"
+   },
+   "text": {
+    "tr": "Sensör hattı yalnız GND'ye çekebilir. Veri bacağı ile 3,3 V arasındaki direnç onu yeniden 1 yapar.",
+    "en": "The sensor can only pull the line to GND. The resistor between the data leg and 3.3 V makes it 1 again."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "pi",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "1-Wire'ı aç",
+    "en": "Switch 1-Wire on"
+   },
+   "text": {
+    "tr": "Gerçek kartta sudo raspi-config ile Interface Options altında 1-Wire'ı aç. Linux o zaman GPIO4'teki her sensör için /sys/bus/w1/devices altında bir klasör gösterir.",
+    "en": "On a real board switch on 1-Wire with sudo raspi-config, under Interface Options. Linux then shows a folder under /sys/bus/w1/devices for each sensor on GPIO4."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosyayı oku",
+    "en": "Read the file"
+   },
+   "text": {
+    "tr": "Birinci satır YES ile biterse ölçüm sağlamdır. İkinci satırdaki t=21500, 21,5 derece demektir. Dosyayı okumak 0,75 saniye sürer, çünkü sensör o sırada ölçer.",
+    "en": "If the first line ends with YES the reading is good. t=21500 in the second line means 21.5 degrees. Reading the file takes 0.75 seconds, because the sensor measures in that time."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from glob import glob\nfrom time import sleep\nfrom gpiozero import LED\n\nLIMIT = 30  # derece\nalarm = LED(17)\npath = glob(\"/sys/bus/w1/devices/28-*/w1_slave\")[0]  # ilk sensör\n\nwhile True:\n    with open(path) as file:\n        first, second = file.read().splitlines()\n    if first.endswith(\"YES\"):\n        celsius = int(second.split(\"t=\")[1]) / 1000\n        alarm.value = celsius > LIMIT\n        print(f\"{celsius:.2f} °C\")\n    sleep(0.5)\n",
+  "en": "from glob import glob\nfrom time import sleep\nfrom gpiozero import LED\n\nLIMIT = 30  # degrees\nalarm = LED(17)\npath = glob(\"/sys/bus/w1/devices/28-*/w1_slave\")[0]  # the first sensor\n\nwhile True:\n    with open(path) as file:\n        first, second = file.read().splitlines()\n    if first.endswith(\"YES\"):\n        celsius = int(second.split(\"t=\")[1]) / 1000\n        alarm.value = celsius > LIMIT\n        print(f\"{celsius:.2f} °C\")\n    sleep(0.5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İkinci bir sensör için kaç pin daha gerekir?",
+    "en": "How many more pins does a second sensor need?"
+   },
+   "answer": {
+    "tr": "Hiç. Bütün sensörler aynı kabloyu paylaşır; her birinin kendi numarası ve kendi klasörü vardır. glob ikisini de bulur.",
+    "en": "None. All sensors share one wire; each has a number and a folder of its own. glob finds both of them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "21.50 °C",
+   "lit": {
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 35
+     }
+    }
+   },
+   "run": 2.6,
+   "said": "35.00 °C",
+   "lit": {
+    "red": true
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 18.25
+     }
+    }
+   },
+   "run": 2.6,
+   "said": "18.25 °C",
+   "lit": {
+    "red": false
+   }
+  }
+ ]
+}

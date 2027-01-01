@@ -1,5 +1,5 @@
 import { checkProject, type Items, type Project } from '@coff/project';
-import { build, runsSketches } from '@coff/sketch';
+import { build, languageOf, runsSketches } from '@coff/sketch';
 import type { Role } from '@coff/assistant';
 import type { Text } from '@coff/catalog';
 import { useMemo } from 'react';
@@ -33,7 +33,7 @@ function waysFor(project: Project, items: Items): Way[] {
   if (finding) out.push({ icon: finding.level === 'danger' ? 'danger' : 'warn', role: 'find', label: both(C.findingStart, finding.title), asks: aboutFinding(finding) });
   for (const p of project.items) {
     const item = items.get(p.item);
-    const problem = p.code?.trim() && item && runsSketches(item) ? build(p.code, item, p.language ?? 'arduino').problem : undefined;
+    const problem = p.code?.trim() && item && runsSketches(item) ? build(p.code, item, languageOf(item, p.language)).problem : undefined;
     if (!problem) continue;
     out.push({ icon: 'code', role: 'find', label: C.programStart, asks: aboutProgram(problem) });
     break;

@@ -1,0 +1,12 @@
+/* The serial monitor: which line, how a line ends, and how fast it goes. */
+.monitor form { display: flex; flex-wrap: wrap; gap: 6px; }
+.monitor form input { flex: 1 1 180px; width: 0; text-overflow: ellipsis; }
+.serial-how { display: flex; gap: 6px; }
+.monitor form select, .monitor .serial-line { height: 32px; padding: 0 6px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.monitor .serial-line { height: 28px; min-width: 0; max-width: 55%; margin-left: auto; text-overflow: ellipsis; }
+.monitor .serial-line + .button { margin-left: 0; }
+.serial-note { margin: 0; padding: 0 16px 8px; font-size: 13.5px; line-height: 1.4; color: var(--soft); }
+form .serial-note { flex: 1 0 100%; display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--raised); color: var(--text); }
+.serial-note .icon { flex: none; margin-top: 1px; color: var(--caution); }
+/* On a phone the note about the speed would take the whole room of the letters that it is about. */
+.lesson-power .monitor:has(form .serial-note) { max-height: 290px; }

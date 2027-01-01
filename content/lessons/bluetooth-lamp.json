@@ -1,0 +1,258 @@
+{
+ "id": "bluetooth-lamp",
+ "order": 480,
+ "minutes": 25,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Telefondan yanan lamba",
+  "en": "A lamp you switch by phone"
+ },
+ "summary": {
+  "tr": "Telefon Bluetooth ile karta bağlanır ve LED'i yakıp söndürür. WiFi gerekmez.",
+  "en": "A phone connects to the board over Bluetooth and switches an LED. No WiFi is needed."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp you switch by phone",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.9,
+     -18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     69.25,
+     19.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     78.38,
+     1.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ile direnci tak",
+    "en": "Put in the LED and the resistor"
+   },
+   "text": {
+    "tr": "LED'in uzun bacağı 12., kısa bacağı 13. sütuna gelir. 220 Ω direnç akımı (3,3 - 2) / 220 = 6 mA yapar.",
+    "en": "The long leg of the LED goes to column 12, the short one to column 13. The 220 Ω resistor makes the current (3.3 - 2) / 220 = 6 mA."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kart kendini duyurur",
+    "en": "The board calls out"
+   },
+   "text": {
+    "tr": "BLEDevice::startAdvertising() kartın adını havaya yayar. Telefon bu yayını duyunca kartı listesinde gösterir.",
+    "en": "BLEDevice::startAdvertising() sends the name of the board into the air. The phone hears it and shows the board in its list."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefondan bağlan",
+    "en": "Connect with the phone"
+   },
+   "text": {
+    "tr": "Simülasyonu başlat. Hiçbir parça seçili değilken sağda telefon görünür: \"Lamp\" satırına bas, \"Dijital değer\" kutusuna 1 yaz ve gönder. 0 yazınca lamba söner.",
+    "en": "Start the simulation. While no part is selected, a phone is on the right: press \"Lamp\", write 1 into the box \"Digital\" and send it. With 0 the lamp goes out."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servis ve değer",
+    "en": "Services and values"
+   },
+   "text": {
+    "tr": "Bluetooth LE'de bir kart servisler sunar, servislerin içinde de değerler vardır. 1815 \"giriş ve çıkışlar\", 2A56 \"dijital\" demektir. Bu kısa adlar herkeste aynıdır, bu yüzden telefon onları tanır.",
+    "en": "With Bluetooth LE a board offers services, and in them are values. 1815 stands for inputs and outputs, 2A56 for a digital value. These short names are the same everywhere, so the phone knows them."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO6"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <BLEDevice.h>\n\nconst int LAMP_PIN = 6;\n\nclass Switch : public BLECharacteristicCallbacks {\n  void onWrite(BLECharacteristic *value) override {\n    bool on = value->getData()[0] == 1;\n    digitalWrite(LAMP_PIN, on);\n    Serial.println(on ? \"Lamba yandı\" : \"Lamba söndü\");\n  }\n};\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override {\n    BLEDevice::startAdvertising();  // başkası da bulabilsin\n  }\n};\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n\n  BLEDevice::init(\"Lamp\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n\n  BLEService *outputs = server->createService(\"1815\");\n  BLECharacteristic *lamp = outputs->createCharacteristic(\"2A56\", BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);\n  lamp->setCallbacks(new Switch());\n  outputs->start();\n\n  BLEDevice::getAdvertising()->addServiceUUID(\"1815\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  delay(1000);  // iş, telefon bir şey yazınca yapılır\n}\n",
+  "en": "#include <BLEDevice.h>\n\nconst int LAMP_PIN = 6;\n\nclass Switch : public BLECharacteristicCallbacks {\n  void onWrite(BLECharacteristic *value) override {\n    bool on = value->getData()[0] == 1;\n    digitalWrite(LAMP_PIN, on);\n    Serial.println(on ? \"Lamp on\" : \"Lamp off\");\n  }\n};\n\nclass Visits : public BLEServerCallbacks {\n  void onDisconnect(BLEServer *server) override {\n    BLEDevice::startAdvertising();  // so that the next one can find it\n  }\n};\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n\n  BLEDevice::init(\"Lamp\");\n  BLEServer *server = BLEDevice::createServer();\n  server->setCallbacks(new Visits());\n\n  BLEService *outputs = server->createService(\"1815\");\n  BLECharacteristic *lamp = outputs->createCharacteristic(\"2A56\", BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);\n  lamp->setCallbacks(new Switch());\n  outputs->start();\n\n  BLEDevice::getAdvertising()->addServiceUUID(\"1815\");\n  BLEDevice::startAdvertising();\n}\n\nvoid loop() {\n  delay(1000);  // the work is done when the phone writes\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefon bağlıyken kart neden listeden kaybolur?",
+    "en": "Why does the board leave the list while a phone is connected?"
+   },
+   "answer": {
+    "tr": "Bağlanınca yayın durur. Program, bağlantı kesilince onDisconnect içinde yayını yeniden başlatır.",
+    "en": "It stops calling out once somebody is connected. When the connection ends, the program starts again in onDisconnect."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "connect": "Lamp"
+   },
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 0.2,
+   "bluetooth": {
+    "write": {
+     "2a56": 1
+    }
+   },
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "esp.GPIO6": [
+     -8,
+     -4
+    ]
+   },
+   "said": "Lamp on"
+  },
+  {
+   "run": 0.2,
+   "bluetooth": {
+    "write": {
+     "2a56": 0
+    }
+   },
+   "lit": {
+    "lamp": false
+   },
+   "said": "Lamp off"
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "leave": true
+   }
+  },
+  {
+   "run": 0.2,
+   "bluetooth": {
+    "connect": "Lamp",
+    "write": {
+     "2a56": 1
+    }
+   },
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

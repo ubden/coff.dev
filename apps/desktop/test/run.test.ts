@@ -236,6 +236,16 @@ describe('a board with a program', () => {
     expect(run.solved.volts('u', 'D9')).toBeCloseTo(4.7 * 0.25, 1);
   });
 
+  it('keeps the time of the wall when a library waits for long within one call', () => {
+    const code = 'import dht, machine\nd = dht.DHT11(machine.Pin(4))\nwhile True:\n    try:\n        d.measure()\n    except OSError:\n        pass\n';
+    const run = new Run({ format: 1, name: '', items: [{ ...place('u', 'raspberry-pi/pico'), code, language: 'python' }], wires: [] }, new Map([['raspberry-pi/pico', load('boards/raspberry-pi/pico/board.json')]]), new Map(), () => undefined);
+    // Each reading takes a quarter of a second, and a picture 16 ms.
+    frames(125);
+    const seconds = run.controller('u')!.machine.time / 1e6;
+    expect(seconds).toBeGreaterThan(1.8);
+    expect(seconds).toBeLessThan(2.4);
+  });
+
   it('keeps running while the text changes, until the new one is started', () => {
     const first = withCode(blink);
     const run = new Run(first, items, new Map(), () => undefined);

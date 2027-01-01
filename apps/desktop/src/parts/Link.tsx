@@ -130,8 +130,8 @@ function usePorts(look: boolean): Port[] | undefined {
   return ports;
 }
 
-/** Three steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. */
-export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => void }) {
+/** Three steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. `pi`: one of the boards there is a Raspberry Pi. */
+export function LinkDialog({ usual, pi, onClose }: { usual: number; pi: boolean; onClose: () => void }) {
   const text = useText();
   const [speed, setSpeed] = useState(usual);
   const box = useRef<HTMLDialogElement>(null);
@@ -163,6 +163,7 @@ export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => v
         <p className="link-intro">
           {text(LINK.intro)} <strong>{text(LINK.onlyWords)}</strong>
         </p>
+        {pi && <Remark look="caution" icon="warn" words={LINK.notPi} />}
         <p className="note">
           <Icon name="info" />
           <span>{text(LINK.untried)}</span>

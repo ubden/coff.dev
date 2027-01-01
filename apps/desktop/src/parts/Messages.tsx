@@ -1,13 +1,14 @@
 import '../style-messages.css';
-import { nameOf, type Items, type Project } from '@coff/project';
+import type { Items, Project } from '@coff/project';
 import type { Message } from '@coff/sketch';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { namesOf } from '../names.ts';
 import type { Run } from '../run.ts';
 import { hex, signalOf, wordsOf, type Signal } from '../signal.ts';
 import { useText } from '../store.ts';
 import { M } from '../texts-messages.ts';
 import { Icon } from './Icon.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 /** Rows on the screen at most, and bytes in a row. */
 const ROWS = 150;
@@ -37,11 +38,14 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
     if (!held && list.current) list.current.scrollTop = list.current.scrollHeight;
   }, [held, last]);
   const picked = held && all.find((m) => m.n === held.n);
-  const names = useMemo(() => new Map(project.items.flatMap((p) => (items.has(p.item) ? [[p.uid, text(nameOf(p, items.get(p.item)!))]] : []))), [project.items, items, text]);
+  const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const name = (uid: string) => names.get(uid) ?? '';
-  /** I2C and SPI lines always belong to a board, so a row only names the other side. */
-  const who = (m: Message, whole = m.bus === 'uart') => {
-    const other = m.to.map(name).join(', ') || (m.address === undefined ? text(M.noEar) : `0x${hex(m.address)}`);
+  /** With one program on the desk the lines belong to its board, so a row only names the other side. */
+  const who = (m: Message, whole = run.programs.size > 1 || !run.controller(m.from)) => {
+    // The first line of an Uno and its kind also goes to the USB cable.
+    const wired = run.controller(m.from)?.board;
+    const cable = m.bus === 'uart' && wired?.chip.uarts[0] && wired.numbers.get(m.pins['TX'] ?? '') === wired.chip.uarts[0].tx;
+    const other = [...m.to.map(name), ...(cable ? [text(M.computer)] : [])].join(', ') || (m.address === undefined ? text(M.noEar) : `0x${hex(m.address)}`);
     return `${whole ? `${name(m.from)} ` : ''}${m.asks ? '←' : '→'} ${other}`;
   };
   const label = (b: Message['bus']) => (b === 'uart' ? text(M.uart) : b.toUpperCase());
@@ -85,13 +89,20 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
         )}
       </div>
       {shown.length ? (
-        <ol ref={list}>
+        <ol ref={list} className={run.programs.size > 1 ? 'pairs' : ''}>
           {shown.map((m) => (
             <li key={m.n}>
               <button type="button" aria-pressed={m.n === held?.n} onClick={() => setHeld({ list: all, n: m.n })}>
                 <time>{number(Math.round(m.at * 1e4) / 1e4)} s</time>
                 <b>{label(m.bus)}</b>
-                <span title={who(m, true)}>{who(m)}</span>
+                <span className="who" title={who(m, true)}>
+                  {/* Both names keep a part of the room, however long they are. */}
+                  {who(m).split(/ (?=[←→] )/).map((name, i, { length }) => (
+                    <span key={name} style={{ minWidth: `min(${name.length / 2 + 0.4}em, ${length < 2 ? 100 : i ? 55 : 45}%)` }}>
+                      {name}
+                    </span>
+                  ))}
+                </span>
                 {gist(m)}
               </button>
             </li>

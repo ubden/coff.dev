@@ -9,7 +9,7 @@ import { T } from '../texts.ts';
 import { O } from '../texts-meter.ts';
 import { Icon } from './Icon.tsx';
 import { endName } from './Meter.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 /** The meter as an ammeter: what flows through these wires. */
 export function Currents({ run, wires, project, items, onOff }: { run: Run; wires: Wire[]; project: Project; items: Items; onOff: (wire: string) => void }) {

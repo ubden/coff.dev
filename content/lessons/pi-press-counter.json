@@ -1,0 +1,294 @@
+{
+ "id": "pi-press-counter",
+ "order": 681,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Basış sayacı",
+  "en": "Counting presses"
+ },
+ "summary": {
+  "tr": "RPi.GPIO kütüphanesi basışları sayar, LED her basışta durum değiştirir, Ctrl+C programı düzgünce bitirir.",
+  "en": "The library RPi.GPIO counts presses, the LED changes with each of them, and Ctrl+C ends the program tidily."
+ },
+ "project": {
+  "format": 1,
+  "name": "Counting presses",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     1.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     18.77,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     27.9,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     49.25,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynı devre, başka kütüphane",
+    "en": "The same circuit, another library"
+   },
+   "text": {
+    "tr": "LED GPIO17'de, düğme GPIO27'de. RPi.GPIO daha eski bir kütüphanedir; internetteki programların çoğu onunla yazılmıştır.",
+    "en": "The LED is on GPIO17, the button on GPIO27. RPi.GPIO is an older library, and most programs on the web are written with it."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GPIO27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce hazırlık",
+    "en": "First the preparation"
+   },
+   "text": {
+    "tr": "setmode pinlerin nasıl sayılacağını seçer. setup her pini giriş ya da çıkış yapar. PUD_UP düğme için içerideki direnci açar: basılmazken 1, basılınca 0 okunur.",
+    "en": "setmode chooses how pins are counted. setup makes each pin an input or an output. PUD_UP switches on the resistor inside: the button reads 1 while it is open and 0 when it is pressed."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titremeyi sayma",
+    "en": "Do not count the bouncing"
+   },
+   "text": {
+    "tr": "Düğmenin içindeki metal, basınca birkaç kez zıplar. bouncetime=200, ilk değişmeden sonraki 0,2 saniyeyi görmezden gelir; bir basış bir kez sayılır.",
+    "en": "The metal inside a button bounces a few times when you press it. bouncetime=200 ignores the 0.2 seconds after the first change, so one press counts once."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ctrl+C ile bitir",
+    "en": "End it with Ctrl+C"
+   },
+   "text": {
+    "tr": "Programı terminalde Ctrl+C ile durdur. finally bölümü her durumda çalışır ve cleanup pinleri yeniden giriş yapar.",
+    "en": "Stop the program with Ctrl+C in the terminal. The part under finally always runs, and cleanup turns the pins back into inputs."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import time\nimport RPi.GPIO as GPIO\n\nLED = 17\nBUTTON = 27\ncount = 0\n\ndef pressed(channel):\n    global count\n    count += 1\n    GPIO.output(LED, count % 2)  # tek sayıda yanar, çift sayıda söner\n    print(\"Basış\", count)\n\nGPIO.setmode(GPIO.BCM)  # GPIO numaralarıyla\nGPIO.setup(LED, GPIO.OUT, initial=GPIO.LOW)\nGPIO.setup(BUTTON, GPIO.IN, pull_up_down=GPIO.PUD_UP)\nGPIO.add_event_detect(BUTTON, GPIO.FALLING, callback=pressed, bouncetime=200)\n\ntry:\n    while True:\n        time.sleep(1)  # basışları pressed yakalar\nexcept KeyboardInterrupt:\n    print(\"Bitti\")\nfinally:\n    GPIO.cleanup()\n",
+  "en": "import time\nimport RPi.GPIO as GPIO\n\nLED = 17\nBUTTON = 27\ncount = 0\n\ndef pressed(channel):\n    global count\n    count += 1\n    GPIO.output(LED, count % 2)  # on for odd numbers, off for even ones\n    print(\"Press\", count)\n\nGPIO.setmode(GPIO.BCM)  # by the GPIO numbers\nGPIO.setup(LED, GPIO.OUT, initial=GPIO.LOW)\nGPIO.setup(BUTTON, GPIO.IN, pull_up_down=GPIO.PUD_UP)\nGPIO.add_event_detect(BUTTON, GPIO.FALLING, callback=pressed, bouncetime=200)\n\ntry:\n    while True:\n        time.sleep(1)  # pressed catches the presses\nexcept KeyboardInterrupt:\n    print(\"Done\")\nfinally:\n    GPIO.cleanup()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "GPIO.BOARD seçersen 17 ve 27 yerine ne yazarsın?",
+    "en": "What do you write for 17 and 27 with GPIO.BOARD?"
+   },
+   "answer": {
+    "tr": "11 ve 13: pinlerin kenardaki sıraları. BOARD sırayı, BCM ise GPIO numarasını sayar.",
+    "en": "11 and 13, their places at the edge. BOARD counts places, BCM counts GPIO numbers."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   },
+   "said": "Press 1"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   },
+   "unsaid": "Press"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "led": false
+   },
+   "said": "Press 2"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   },
+   "said": "Press 3"
+  },
+  {
+   "send": "\u0003",
+   "run": 0.3,
+   "lit": {
+    "led": false
+   },
+   "said": "Done"
+  }
+ ]
+}

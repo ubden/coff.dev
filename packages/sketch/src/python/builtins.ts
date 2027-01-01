@@ -1,14 +1,14 @@
 import { Op } from './code.ts';
 import { compileProgram, compileValue } from './compile.ts';
 import { andThen as then, call, Later, Resume, type Steps } from './later.ts';
-import { attrs, float, func, int, MISSING, text, type Table } from './native.ts';
+import { attrs, data, float, func, int, MISSING, text, type Table } from './native.ts';
 import { binary, compare, floorDiv, forgot, length, truncate } from './operate.ts';
 import { parse, parseValue } from './parse.ts';
 import { Gen, type Runner } from './runner.ts';
 import { format, repr, str, writing } from './show.ts';
 import { sorted, step } from './types.ts';
 import * as V from './value.ts';
-import { Bound, BUILTINS, Bytes, Class, Dict, DONE, Float, Fn, Instance, isInt, Iter, ListIter, MadeIter, Module, Native, raise, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Value } from './value.ts';
+import { Bound, BUILTINS, Bytes, Class, Dict, DONE, era, Float, Fn, Instance, isInt, Iter, ListIter, MadeIter, Module, Native, raise, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Value } from './value.ts';
 
 /** The functions that every program knows without importing anything. */
 
@@ -27,7 +27,7 @@ function* best(m: Runner, op: number, args: Value[], key: Value, other: Value): 
     if (top === undefined || compare(m, op, k, by)) [top, by] = [v, k];
   }
   if (top !== undefined) return top;
-  return other === MISSING ? raise(VALUE_ERROR, 'arg is an empty sequence') : other;
+  return other === MISSING ? V.told(VALUE_ERROR, 'arg is an empty sequence', op === Op.LT ? 'min' : 'max') : other;
 }
 
 /** All values of anything one can go through. */
@@ -41,9 +41,9 @@ function* next(it: Value): Steps {
   return yield new Resume(it);
 }
 
-const isA = (cls: Class, of: Value): boolean => {
+const isA = (cls: Class, of: Value, asks = 'issubclass'): boolean => {
   if (of instanceof Class) return cls.is(of);
-  return of instanceof Tuple ? of.items.some((c) => isA(cls, c)) : raise(TYPE_ERROR, 'issubclass() arg 2 must be a class or a tuple of classes');
+  return of instanceof Tuple ? of.items.some((c) => isA(cls, c, asks)) : raise(TYPE_ERROR, `${asks}() arg 2 must be a class or a tuple of classes`);
 };
 
 const round = (v: number): number => {
@@ -51,7 +51,7 @@ const round = (v: number): number => {
   return Math.abs(v % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
 };
 
-const hash = (v: Value): number => {
+export const hash = (v: Value): number => {
   if (isInt(v)) return Number(v);
   if (typeof v === 'string' || v instanceof Bytes) {
     let h = 5381;
@@ -179,7 +179,7 @@ const table: Table = {
     if (n !== 1) raise(TYPE_ERROR, `ord() expected a character, but string of length ${n} found`);
     return typeof v === 'string' ? v.codePointAt(0) : (v as Bytes).data[0];
   },
-  'isinstance(object, type, /)': (_: Runner, v: Value, c: Value) => isA(typeOf(v), c),
+  'isinstance(object, type, /)': (_: Runner, v: Value, c: Value) => isA(typeOf(v), c, era.three ? 'isinstance' : undefined),
   'issubclass(type, of, /)': (_: Runner, a: Value, b: Value) => (a instanceof Class ? isA(a, b) : raise(TYPE_ERROR, 'issubclass() arg 1 must be a class')),
   'id(object, /)': (_: Runner, v: Value) => (typeof v === 'object' && v !== null ? V.idOf(v) : typeof v === 'number' ? v * 2 + 1 : hash(v)),
   'hash(object, /)': (m: Runner, v: Value) => {
@@ -246,7 +246,7 @@ const table: Table = {
   'map(fn, *items)': (m: Runner, f: Value, items: Value[]) => through(m, items, (v) => new Later(call(f, ...v))),
   'filter(fn, items, /)': (m: Runner, f: Value, items: Value) => {
     const from = m.iterate(items);
-    return then(from, (it) => new MadeIter(() => new Later(pick(m, f, it))));
+    return then(from, (it) => new MadeIter(() => new Later(pick(m, f, it)), [f, it]));
   },
 };
 
@@ -275,7 +275,7 @@ function* pick(m: Runner, f: Value, it: Value): Steps {
 /** Goes through several things side by side, until one of them has no more. */
 function through(m: Runner, items: Value[], make: (v: Value[]) => Value): Value {
   const its: Value[] = [];
-  const open = (i: number): Value => (i === items.length ? new MadeIter(() => side()) : then(m.iterate(items[i]), (it) => (its.push(it), open(i + 1))));
+  const open = (i: number): Value => (i === items.length ? new MadeIter(() => side(), its) : then(m.iterate(items[i]), (it) => (its.push(it), open(i + 1))));
   const side = (): Value => {
     // In most cases nobody has to work for the values.
     const v: Value[] = [];
@@ -309,7 +309,7 @@ BUILTINS.set('__debug__', true);
 BUILTINS.set('__name__', '__main__');
 
 {
-  const f = func("str(object='', encoding=None, errors=None, /)", (m: Runner, v: Value, coded: Value) => (coded !== null && v instanceof Bytes ? new Later(call(m.attr(v, 'decode'), coded)) : typeof v === 'string' ? v : (m.took(writing([v])), m.text(str(v)))));
+  const f = func("str(object='', encoding=None, errors=None, /)", (m: Runner, v: Value, coded: Value) => (coded !== null && typeof v !== 'string' ? new Later(call(m.attr(v instanceof Bytes ? v : new Bytes(data(v).slice()), 'decode'), coded)) : typeof v === 'string' ? v : (m.took(writing([v])), m.text(str(v)))));
   V.STR.way = f.way;
   V.STR.make = (m, _cls, args) => f.run(m, ...([args[0] ?? '', args[1] ?? null, null] as never[]));
   V.TYPE.make = (m, _cls, args) => {

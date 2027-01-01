@@ -7,13 +7,13 @@ import { compileProgram } from './compile.ts';
 import { diskOf, type Disk } from './disk.ts';
 import { explain } from './explain.ts';
 import { andThen as then, call, Call, got, Later, Resume, Wait, type Steps } from './later.ts';
-import { measure, textsOf } from './memory.ts';
-import { func, LIBRARY, ordered } from './native.ts';
+import { measure, reach, textsOf } from './memory.ts';
+import { func, libraries, ordered, type Library } from './native.ts';
 import { binary, compare, contains, delItem, getItem, setItem, truth, unary, wide } from './operate.ts';
 import { parse } from './parse.ts';
 import { caller, format, repr, str, writing } from './show.ts';
 import * as V from './value.ts';
-import { Bound, Cell, Class, Dict, DONE, Exc, Float, Fn, Instance, Iter, ListIter, Module, Native, raise, Raised, Range, RangeIter, Tuple, typeOf, type Named, type Value } from './value.ts';
+import { Bound, Cell, Class, Dict, DONE, era, Exc, Float, Fn, Instance, Iter, ListIter, Module, Native, raise, Raised, Range, RangeIter, Tuple, typeOf, type Named, type Value } from './value.ts';
 
 /** A function at work: where it stands, its variables, and behind them the values it is working with. */
 export class Frame {
@@ -30,6 +30,8 @@ export class Frame {
   /** What the body of a class has made so far, and the class as soon as it is there. */
   names: Map<string, Value> | undefined;
   home: { cls?: Class } | undefined;
+  /** It has made an object that wants to know when nobody holds it any more. */
+  made = false;
   /** Bytes of the stack a call takes: about 200, and four for every variable. */
   readonly bytes: number;
   constructor(fn: Fn) {
@@ -57,8 +59,11 @@ export class Frame {
 class Task {
   readonly bytes = 120;
   readonly steps: Steps;
-  constructor(steps: Steps) {
+  /** What a thread begins with, which nobody sees in `steps`. */
+  readonly with: readonly Value[] | undefined;
+  constructor(steps: Steps, begin?: readonly Value[]) {
     this.steps = steps;
+    this.with = begin;
   }
 }
 
@@ -101,13 +106,25 @@ export class Gen {
   frame: Frame | undefined;
   running = false;
   started = false;
+  /** Written with `async`. */
+  readonly async: boolean;
   constructor(frame: Frame) {
     this.name = frame.code.name;
+    this.async = frame.code.kind === 'coroutine';
     this.frame = frame;
     frame.gen = this;
   }
   show(): string {
+    if (era.three) return `<${this.async ? 'coroutine' : 'generator'} object ${this.name} at 0x${V.idOf(this).toString(16)}>`;
     return `<generator object '${this.name}' at ${V.idOf(this).toString(16)}>`;
+  }
+}
+
+/** What `yield` gives in a function written with async, so that an `async for` tells it from a wait. */
+export class Handed {
+  readonly value: Value;
+  constructor(value: Value) {
+    this.value = value;
   }
 }
 
@@ -177,7 +194,11 @@ const CHIPS: Record<string, Chip> = {
   'esp32-s3': { slow: 0.45, heap: 200_000, stack: 15_360 },
   'esp32-c3': { slow: 0.67, heap: 160_000, stack: 15_360 },
   esp8266: { slow: 2.3, heap: 38_000, stack: 6144 },
+  // A Raspberry Pi is faster still, 10 to 100 times an RP2040. A loop that never sleeps would hold up the whole desk then. Calls are counted one by one there.
+  linux: { slow: 0.2, heap: 67_108_864, stack: Infinity },
 };
+/** So many functions of Python 3 may call each other: `sys.getrecursionlimit()`. */
+const DEEP = 1000;
 export const chipOf = (model: string, family: string): Chip => CHIPS[Object.keys(CHIPS).filter((k) => model.startsWith(k)).sort((a, b) => b.length - a.length)[0] ?? family] ?? CHIPS['rp2040']!;
 
 /** What `object.__init__` does: nothing. */
@@ -185,8 +206,10 @@ const INIT = func('__init__(*args)', () => null);
 V.OBJECT.attrs.set('__init__', INIT);
 
 const nameOf = (v: Value): string => typeOf(v).name;
+/** A method of a built-in class that gets an object of a class made from it. */
+const underneath = (fn: Native, v: Value): boolean => v instanceof Instance && v.native !== undefined && fn.way.params[0]?.name === 'self' && !fn.way.name.includes('attr');
 
-/** A chip that works through a MicroPython program. */
+/** A chip that works through a program in MicroPython, or the Python 3 of a Raspberry Pi. */
 export class Runner implements Engine {
   time = 0;
   problem: Problem | undefined;
@@ -195,6 +218,16 @@ export class Runner implements Engine {
   readonly world: World;
   readonly disk: Disk;
   readonly chip: Chip;
+  /** What `import` finds. */
+  readonly libraries: ReadonlyMap<string, Library>;
+  /** The text of the program. */
+  readonly source: string;
+  /** The program is over. Nothing of it goes on. */
+  over = false;
+  /** Runs Python 3. */
+  readonly three: boolean;
+  /** What a program for Python 3 wants to happen when somebody presses Ctrl+C, instead of a KeyboardInterrupt. */
+  onBreak: Value;
   /** The global names of the program. */
   readonly main = new Module('__main__');
   readonly modules = new Map<string, Module>([['__main__', this.main]]);
@@ -232,6 +265,12 @@ export class Runner implements Engine {
   private readonly alarms: Alarm[] = [];
   private readonly asked: { fn: Value; args: Value[] }[] = [];
   private readonly kept = new Map<unknown, unknown>();
+  /** Objects that do something as soon as nobody holds them any more, as `__del__` says in Python 3. */
+  private readonly kin = new Map<Value, (m: Runner) => void>();
+  /** Values that only a function written in TypeScript holds for now. */
+  readonly open = new Set<unknown>();
+  /** What does not count as holding something: lists that a library keeps for itself, and the numbers of its threads. */
+  readonly weak = new Set<unknown>();
   private texts: ReadonlySet<string> | undefined;
   private spare = 0;
   /** Moment at which the last letter has left the serial line. */
@@ -241,13 +280,18 @@ export class Runner implements Engine {
   constructor(code: Code, source: string, world: World) {
     this.code = code;
     this.world = world;
+    this.source = source;
+    this.three = world.chip.family === 'linux';
+    this.libraries = libraries(world.chip.family);
     this.disk = diskOf(world);
     this.chip = chipOf(world.chip.model, world.chip.family);
     this.slow = this.chip.slow;
-    this.clock = world.chip.family === 'rp2040' ? 1_609_459_200 : 0;
+    // A Raspberry Pi asks the internet for the time.
+    this.clock = this.three ? Math.round(Date.now() / 1000) : world.chip.family === 'rp2040' ? 1_609_459_200 : 0;
     this.costs = COSTS.map((c) => c * this.slow);
     this.base = this.used = 4864 + Math.round(source.length * 0.6);
-    this.main.set('__file__', 'main.py');
+    this.main.set('__file__', this.three ? '/home/pi/main.py' : 'main.py');
+    if (this.three) this.main.set('__doc__', code.doc ?? null);
     const task = new Task(this.life(source));
     this.frames.push(task);
     // The first step of its life waits for the first call of `run`.
@@ -261,12 +305,40 @@ export class Runner implements Engine {
       yield* call(new Fn(this.code, this.main));
     } catch (e) {
       if (!(e instanceof Raised)) throw e;
+      if (this.three) return yield* this.finish(e.exc);
       if (!e.exc.cls.is(V.SYSTEM_EXIT)) {
         this.crash(e.exc);
         return yield new Wait(Infinity);
       }
     }
+    if (this.three) return yield* this.finish();
     return yield* this.prompt();
+  }
+
+  /** The program ends, and nothing comes after it: the computer goes on without it. */
+  private *finish(exc?: Exc): Steps {
+    yield* era.end(this, exc);
+    this.over = true;
+    // Whoever switches it off has stopped the program too, which is no mistake.
+    if (exc && !exc.cls.is(V.SYSTEM_EXIT) && !exc.cls.is(V.KEYBOARD_INTERRUPT)) this.crash(exc, false);
+    this.stopAll();
+    return yield new Wait(Infinity);
+  }
+  /** The computer goes on without the program. Somebody pressed Ctrl+C, or `pkill` did it. */
+  private broken(): boolean {
+    const { inbox } = this.world;
+    const i = this.three && !this.over ? inbox.indexOf(3) : -1;
+    if (i < 0) return false;
+    inbox.splice(0, i + 1);
+    this.world.print('^C');
+    if (this.onBreak) {
+      this.interrupt(this.onBreak, 2, null);
+      return false;
+    }
+    if (this.strand) this.turnTo(this.strands[0]!);
+    this.wait = undefined;
+    this.raised(new Raised(new Exc(V.KEYBOARD_INTERRUPT)));
+    return true;
   }
 
   /** The board waits for more lines, as it does on a real one. */
@@ -300,7 +372,7 @@ export class Runner implements Engine {
           const c = Number(yield new Wait(Infinity, () => m.world.inbox.shift()));
           m.time += 20;
           if (c === 10 || c === 13) break;
-          if (c === 4 && !typed.length) raise(V.EOF_ERROR);
+          if (c === 4 && !typed.length) raise(V.EOF_ERROR, ...(m.three ? ['EOF when reading a line'] : []));
           if (c === 8 || c === 127) {
             if (typed.length) m.world.print('\b \b');
             // A letter such as ş has two bytes.
@@ -327,7 +399,7 @@ export class Runner implements Engine {
       return work();
     } catch (e) {
       if (!(e instanceof SketchError)) throw e;
-      const exc = new Exc(V.SYNTAX_ERROR, ['invalid syntax']);
+      const exc = new Exc(V.SYNTAX_ERROR, [era.three && file !== '<stdin>' ? e.problem.text.en : 'invalid syntax']);
       exc.trace.push({ file, spot: e.problem, name: '' });
       exc.hint = { tr: `${file}, ${e.problem.line}. satır: ${e.problem.text.tr}`, en: `${file}, line ${e.problem.line}: ${e.problem.text.en}` };
       throw new Raised(exc);
@@ -336,12 +408,13 @@ export class Runner implements Engine {
 
   /** The text that MicroPython shows for an exception nobody caught. */
   traceback(exc: Exc): string {
+    if (era.three) return era.trace(this, exc);
     const places = exc.trace.map((p) => `  File "${p.file}", line ${p.spot.line}${p.name ? `, in ${p.name}` : ''}\n`).reverse().join('');
     return `Traceback (most recent call last):\n${places}${exc.cls.name}: ${str(exc)}\n`;
   }
 
-  private crash(exc: Exc): void {
-    this.print(this.traceback(exc));
+  private crash(exc: Exc, show = true): void {
+    if (show) this.print(this.traceback(exc));
     const place = exc.trace.find((p) => p.file === this.code.file);
     this.problem = { ...(place?.spot ?? this.last), text: explain(exc, this) };
   }
@@ -350,6 +423,12 @@ export class Runner implements Engine {
 
   get line(): number {
     return this.spot().line;
+  }
+
+  /** The file that is at work, which may be a library, and the line in it. */
+  get place(): { file: string; line: number } {
+    const f = this.frames.findLast((x) => x instanceof Frame) as Frame | undefined;
+    return { file: f?.code.file ?? this.code.file, line: (f?.spot ?? this.last).line };
   }
 
   spot(): Spot {
@@ -373,7 +452,9 @@ export class Runner implements Engine {
   run(until: number, work = Infinity): void {
     if (this.problem || this.resting) return;
     const stop = work === Infinity ? Infinity : performance.now() + work;
-    const [before, family, key] = [caller.call, caller.family, V.own.key];
+    const [before, family, key, machine, { three }] = [caller.call, caller.family, V.own.key, caller.machine, era];
+    era.three = this.three;
+    caller.machine = this;
     caller.call = (fn, args) => this.now(fn, ...args);
     caller.family = this.world.chip.family;
     V.own.key = (v) => this.key(v);
@@ -394,6 +475,8 @@ export class Runner implements Engine {
       if (!(e instanceof SketchError)) throw e;
       this.problem = e.problem;
     } finally {
+      era.three = three;
+      caller.machine = machine;
       caller.call = before;
       caller.family = family;
       V.own.key = key;
@@ -417,6 +500,7 @@ export class Runner implements Engine {
         this.raised(e);
       }
     }
+    if (this.three && this.world.inbox.length && this.broken()) return;
     if (!this.asked.length || this.masked) return;
     // Interrupts belong to the main strand.
     if (this.strand) this.turnTo(this.strands[0]!);
@@ -453,12 +537,22 @@ export class Runner implements Engine {
   spawn(fn: Value, args: Value[], named?: Named): number {
     if (!this.strand) this.strands.push((this.strand = { id: 1, frames: this.frames, wait: undefined, stack: 0, result: null }));
     const id = this.strands.at(-1)!.id + 1;
-    this.strands.push({ id, frames: [new Task(this.thread(fn, args, named))], wait: { until: this.time, each: Infinity, result: undefined }, stack: 0, result: null });
+    this.strands.push({ id, frames: [new Task(this.thread(fn, args, named), [fn, ...args])], wait: { until: this.time, each: Infinity, result: undefined }, stack: 0, result: null });
     return id;
   }
   /** The number of the strand that is at work, and how many there are. */
   get threads(): { id: number; count: number } {
     return { id: this.strand?.id ?? 1, count: this.strands.length || 1 };
+  }
+  /** The strands besides the main one, by their numbers. */
+  get others(): number[] {
+    return this.strands.slice(1).map((s) => s.id);
+  }
+  /** Ends all other strands, whatever they are at. */
+  alone(): void {
+    if (this.strand !== this.strands[0]) return;
+    this.strands = [];
+    this.strand = undefined;
   }
   private *thread(fn: Value, args: Value[], named?: Named): Steps {
     try {
@@ -582,7 +676,7 @@ export class Runner implements Engine {
   write(bytes: string): void {
     if (!bytes) return;
     this.world.print(bytes);
-    if (this.world.chip.family === 'rp2040') this.took(20 + bytes.length);
+    if (this.world.chip.family === 'rp2040' || this.three) this.took(20 + bytes.length);
     else {
       // 115200 bits a second. The line keeps 128 letters, then the program has to wait.
       this.sent = Math.max(this.sent, this.time) + bytes.length * 86.8;
@@ -626,7 +720,7 @@ export class Runner implements Engine {
   /** Counts what is still in use. This stops the program for a few milliseconds, as on the board. */
   collect(bytes = 0): void {
     this.took(3000);
-    const live = this.base + measure([...this.modules.values(), this.result, ...this.asked.flatMap((a) => [a.fn, ...a.args]), ...[this.frames, ...this.strands.map((s) => s.frames)].flat().flatMap((f) => (f instanceof Frame ? [f.regs, f.names] : []))], (this.texts ??= textsOf(this.code)));
+    const live = this.base + measure(this.roots, (this.texts ??= textsOf(this.code)));
     this.used = live + bytes;
     if (this.used <= this.chip.heap) this.spare = 0;
     if (this.used <= this.chip.heap + this.spare) return;
@@ -636,7 +730,68 @@ export class Runner implements Engine {
     raise(V.MEMORY_ERROR, `memory allocation failed, allocating ${Math.round(bytes) || 512} bytes`);
   }
 
+  /** Where the program can get at its values from. */
+  private get roots(): Value[] {
+    return [...this.modules.values(), this.result, ...this.asked.flatMap((a) => [a.fn, ...a.args]), ...[this.frames, ...this.strands.map((s) => s.frames)].flat().flatMap((f) => (f instanceof Frame ? [f.regs, f.names] : []))];
+  }
+  /** Calls `lost` once the program has no way to this object any more. */
+  watch(o: Value, lost: (m: Runner) => void): void {
+    this.kin.set(o, lost);
+    for (const f of this.frames) if (f instanceof Frame && !this.libraries.has(f.code.file.replace(/\.py$/, ''))) f.made = true;
+  }
+  unwatch(o: Value): void {
+    this.kin.delete(o);
+  }
+  /** Looks for objects that nobody holds any more. A function has ended, or somebody needs what they use. */
+  part(): void {
+    if (!this.kin.size || this.over) return;
+    const held = this.held();
+    for (const [o, lost] of [...this.kin]) {
+      if (held.has(o)) continue;
+      this.kin.delete(o);
+      lost(this);
+    }
+  }
+  /** Whether the program still has a way to this object. */
+  holds(v: Value): boolean {
+    return this.held().has(v);
+  }
+  private held(): Set<unknown> {
+    const { weak } = this;
+    for (const x of [this, this.world, this.disk]) weak.add(x);
+    const all = this.strands.length ? this.strands.filter((s) => !weak.has(s.id)).map((s) => s.frames) : [this.frames];
+    // The values of a call lie above `sp` until a function written in TypeScript is done with them.
+    const above = all.flatMap((frames) => frames.flatMap((f, i) => (f instanceof Frame && i + 1 < frames.length && !(frames[i + 1] instanceof Frame) ? [f.regs] : [])));
+    return reach([...this.modules.values(), this.result, this.onBreak, this.asked, this.kept, this.open, ...all, ...above], weak);
+  }
+
+  /** The exception that is being handled right now, which `raise` alone raises again. */
+  get handled(): Exc | undefined {
+    for (let i = this.frames.length - 1; i >= 0; i--) {
+      const f = this.frames[i];
+      const h = f instanceof Frame ? f.code.handlers.find((x) => f.pc - 2 >= x.from && f.pc - 2 < x.to) : undefined;
+      const exc = h && (f as Frame).regs[h.slot];
+      if (exc instanceof Exc) return exc;
+    }
+    return undefined;
+  }
+  /** The variables of the function that is at work. Undefined outside of functions. */
+  get locals(): Dict | undefined {
+    const f = this.frames.findLast((x) => x instanceof Frame);
+    if (!f || f.code.kind === 'module') return undefined;
+    if (f.names) return new Dict(f.names);
+    return new Dict(f.code.locals.flatMap((name, i) => {
+      const v = f.regs[i] instanceof Cell ? (f.regs[i] as Cell).v : f.regs[i];
+      return name && !name.startsWith('.') && v !== undefined ? [[name, v] as const] : [];
+    }));
+  }
+
   // ---- calling
+
+  /** Takes a value that comes later, but is needed at once. */
+  soon(v: Value): Value {
+    return v instanceof Later ? this.now(func('soon()', () => v)) : v;
+  }
 
   /** Calls a function of the program and waits here for its result. For small things such as `__eq__`; better is `yield* call(...)`. */
   now(fn: Value, ...args: Value[]): Value {
@@ -668,18 +823,24 @@ export class Runner implements Engine {
 
   /** Begins a call. Gives the result, or PENDING when it comes to the frame below later. */
   private start(fn: Value, args: Value[], named?: Named): Value {
+    let owner: Value;
     if (fn instanceof Bound) {
-      args = [fn.fn instanceof Native ? V.bare(fn.self) : fn.self, ...args];
+      owner = fn.self;
+      args = [fn.fn instanceof Native && !fn.fn.way.name.includes('attr') ? V.bare(owner) : owner, ...args];
       fn = fn.fn;
     }
     let v: Value;
+    if (args.length && fn instanceof Native && underneath(fn, args[0])) {
+      owner = args[0];
+      args = [V.bare(owner), ...args.slice(1)];
+    }
     if (fn instanceof Fn) {
       const f = this.bind(fn, undefined, args, 0, args.length, named);
       if (f.code.kind === 'generator' || f.code.kind === 'coroutine') return new Gen(f);
       return this.enter(f);
     } else if (fn instanceof Native) {
       this.time += NATIVE * this.slow;
-      v = fn.run(this, ...(ordered(fn.way, args, named) as never[]));
+      v = this.whole(fn.run(this, ...(ordered(fn.way, args, named) as never[])), owner);
     } else if (fn instanceof Class) {
       v = this.make(fn, args, named);
     } else {
@@ -690,11 +851,15 @@ export class Runner implements Engine {
     return v instanceof Later ? this.later(v) : v === undefined ? null : v;
   }
 
+  /** What gives the object back that it was called on gives all of it, also when a class of the program stands on a built-in one. */
+  private whole(v: Value, owner: Value): Value {
+    return this.three && v instanceof Instance && owner instanceof Instance && owner.native === v ? owner : v;
+  }
   /** Puts a function on top. */
   private enter(f: Frame | Task): typeof PENDING {
     this.stack += f.bytes;
     this.frames.push(f);
-    if (this.stack > this.chip.stack) {
+    if (this.stack > this.chip.stack || (this.three && this.frames.length > DEEP)) {
       this.leave();
       raise(V.RUNTIME_ERROR, 'maximum recursion depth exceeded');
     }
@@ -726,6 +891,10 @@ export class Runner implements Engine {
   private fill(fn: Fn, regs: Value[], args: readonly Value[], named: Named | undefined): void {
     const { params, positional, defaults, star, stars } = fn.code;
     const n = args.length;
+    if (this.three) {
+      const words = unfit(fn, n, named);
+      if (words) raise(V.TYPE_ERROR, `${qualified(fn)}() ${words}`);
+    }
     if (n > positional && star < 0) raise(V.TYPE_ERROR, `function takes ${positional} positional arguments but ${n} were given`);
     for (let i = 0; i < Math.min(n, positional); i++) regs[i] = args[i];
     if (star >= 0) regs[star] = new Tuple(args.slice(positional));
@@ -753,6 +922,11 @@ export class Runner implements Engine {
 
   /** Makes an object of a class. */
   private make(cls: Class, args: Value[], named?: Named): Value {
+    if (this.three) {
+      const call = cls.meta?.find('__call__');
+      if (call !== undefined) return this.calling(call, cls, args, named);
+      if (cls.abstract?.length) raise(V.TYPE_ERROR, `Can't instantiate abstract class ${cls.name} without an implementation for abstract method${cls.abstract.length > 1 ? 's' : ''} ${cls.abstract.map((n) => `'${n}'`).join(', ')}`);
+    }
     if (cls.make) return cls.make(this, cls, args, named);
     if (!cls.bases.length) return new Instance(cls);
     this.used += 32;
@@ -761,8 +935,15 @@ export class Runner implements Engine {
     if (f instanceof Fn) return then(new Later(this.fresh(f, cls, args, named)), (v) => v);
     return this.init(cls.is(V.BASE_EXCEPTION) ? new Exc(cls, args) : new Instance(cls), args, named);
   }
+  private calling(fn: Value, first: Value, args: Value[], named?: Named): Later {
+    return new Later((function* () {
+      return yield new Call(fn, [first, ...args], named);
+    })());
+  }
   private *fresh(f: Fn, cls: Class, args: Value[], named?: Named): Steps {
     const o = yield new Call(f, [cls, ...args], named);
+    // Whoever writes a `__new__` alone has used the values there.
+    if (this.three && o instanceof Instance && (o.cls.find('__init__') ?? INIT) === INIT) return o;
     return o instanceof Instance && o.cls.is(cls) ? yield* got(this.init(o, args, named)) : o;
   }
 
@@ -776,25 +957,28 @@ export class Runner implements Engine {
         return o;
       });
     };
+    if (this.three && init instanceof Native && init !== INIT && !o.cls.make && !(o instanceof Exc)) return then(this.calling(init, o, args, named), under);
     if (init instanceof Fn) {
       const f = this.bind(init, o, args, 0, args.length, named);
       f.then = (v) => (v === null ? under() : raise(V.TYPE_ERROR, `__init__() should return None, not '${nameOf(v)}'`));
       return this.enter(f);
     }
-    if (o instanceof Exc) return named?.size ? raise(V.TYPE_ERROR, "function doesn't take keyword arguments") : o;
+    if (o instanceof Exc) return named?.size ? (this.three ? raise(V.TYPE_ERROR, `${o.cls.name}() takes no keyword arguments`) : raise(V.TYPE_ERROR, "function doesn't take keyword arguments")) : o;
+    if (this.three && !native && args.length + (named?.size ?? 0)) raise(V.TYPE_ERROR, `${o.cls.name}() takes no arguments`);
     if (!native && args.length + (named?.size ?? 0)) raise(V.TYPE_ERROR, `function takes 0 positional arguments but ${args.length + (named?.size ?? 0)} were given`);
     return under();
   }
 
   /** Makes a class out of what its body left behind. */
-  type(name: string, bases: Value[], attrs: Map<string, Value>, home: { cls?: Class } = {}): Class {
+  type(name: string, bases: Value[], attrs: Map<string, Value>, home: { cls?: Class } = {}, named: Named = new Map()): Value {
     for (const b of bases) {
       if (!(b instanceof Class) || [V.BOOL, V.NONE, V.FUNCTION, V.GENERATOR, V.RANGE, V.TYPE, V.MODULE].includes(b)) raise(V.TYPE_ERROR, `type '${b instanceof Class ? b.name : nameOf(b)}' isn't an acceptable base type`);
     }
     const list = bases as Class[];
     if (new Set(list.flatMap((b) => b.native ?? [])).size > 1) raise(V.TYPE_ERROR, 'multiple bases have instance lay-out conflict');
     attrs.delete('__qualname__');
-    return (home.cls = new Class(name, list.length ? list : [V.OBJECT], attrs));
+    home.cls = new Class(name, list.length ? list : [V.OBJECT], attrs);
+    return this.three ? era.grow(this, home.cls, named) : home.cls;
   }
 
   private later(l: Later): Value {
@@ -912,13 +1096,14 @@ export class Runner implements Engine {
 
   private excOf(e: unknown): Exc {
     if (e instanceof Raised) return e.exc;
-    if (e instanceof RangeError) return /call stack/.test(e.message) ? new Exc(V.RUNTIME_ERROR, ['maximum recursion depth exceeded']) : new Exc(V.MEMORY_ERROR, ['memory allocation failed']);
+    if (e instanceof RangeError) return /call stack/.test(e.message) ? V.made(V.RUNTIME_ERROR, ['maximum recursion depth exceeded']) : new Exc(V.MEMORY_ERROR, ['memory allocation failed']);
     throw e;
   }
 
   /** Looks for somebody who catches an exception. */
   private raised(e: unknown): void {
     let exc = this.excOf(e);
+    let made = false;
     for (;;) {
       const top = this.frames.at(-1);
       if (top instanceof Frame) {
@@ -926,19 +1111,26 @@ export class Runner implements Engine {
         if (exc.again) exc.again = false;
         else exc.trace.push({ file: code.file, spot: top.spot, name: code.name });
         const at = top.pc - 2;
+        if (this.three && exc.context === undefined) {
+          const h = code.handlers.find((x) => at >= x.from && at < x.to);
+          const old = h && top.regs[h.slot];
+          if (old instanceof Exc && old !== exc && !chain(old).has(exc)) exc.context = old;
+        }
         const t = code.tries.find((x) => at >= x.from && at < x.to);
         if (t) {
           top.sp = code.slots + t.depth;
           top.regs[top.sp++] = exc;
           top.pc = t.catch;
+          if (made) this.part();
           return;
         }
         if (code.file === this.code.file) this.last = top.spot;
         this.leave();
+        made ||= top.made;
         if (top.gen) {
           top.gen.frame = undefined;
           top.gen.running = false;
-          if (exc.cls.is(V.STOP_ITERATION)) exc = new Exc(V.RUNTIME_ERROR, ['generator raised StopIteration']);
+          if (exc.cls.is(V.STOP_ITERATION)) exc = Object.assign(new Exc(V.RUNTIME_ERROR, ['generator raised StopIteration']), this.three && { cause: exc });
         }
       } else if (top instanceof Task) {
         try {
@@ -950,6 +1142,11 @@ export class Runner implements Engine {
         }
       } else if (top instanceof Aside) {
         this.back();
+        if (this.three) {
+          // What the handler of a signal raises goes on in the program itself.
+          this.wait = undefined;
+          continue;
+        }
         this.print(`Unhandled exception in IRQ callback handler\n${this.traceback(exc)}`);
         const { tr, en } = explain(exc, this);
         this.world.note('interrupt', `Kesme fonksiyonunda bir hata oldu: ${tr}`, `Something went wrong in the interrupt function: ${en}`);
@@ -964,10 +1161,7 @@ export class Runner implements Engine {
   attr(o: Value, name: string): Value {
     const v = this.look(o, name);
     if (v !== undefined) return v;
-    const exc = new Exc(V.ATTRIBUTE_ERROR, [o instanceof Class ? `type object '${o.name}' has no attribute '${name}'` : `'${nameOf(o instanceof V.Super ? o.self : o)}' object has no attribute '${name}'`]);
-    exc.about = name;
-    exc.of = o;
-    throw new Raised(exc);
+    throw new Raised(V.made(V.ATTRIBUTE_ERROR, [o instanceof Class ? `type object '${o.name}' has no attribute '${name}'` : `'${nameOf(o instanceof V.Super ? o.self : o)}' object has no attribute '${name}'`], { about: name, of: o }));
   }
 
   /** The same, but undefined when there is none. */
@@ -982,13 +1176,19 @@ export class Runner implements Engine {
         if (n !== undefined) return n;
       }
       if (name === '__class__') return o.cls;
-      if (name === '__dict__') return new Dict(o.attrs);
+      if (name === '__dict__' && !this.three) return new Dict(o.attrs);
       if (o instanceof Exc) {
         if (name === 'args') return new Tuple(o.args);
         if ((name === 'value' && o.cls.is(V.STOP_ITERATION)) || (name === 'errno' && o.cls.is(V.OS_ERROR))) return o.args[0] ?? null;
       }
+      const more = this.three ? era.look(this, o, name) : undefined;
+      if (more !== undefined) return more;
       const f = o.cls.find('__getattr__');
       return f === undefined ? undefined : new Later(call(new Bound(o, f), name));
+    }
+    if (this.three) {
+      const more = o instanceof Module || o instanceof V.Super ? undefined : era.look(this, o, name);
+      if (more !== undefined) return more;
     }
     if (o instanceof Module) return name === '__dict__' ? new Dict([...o.cells].flatMap(([k, c]) => (c.v === undefined ? [] : [[k, c.v] as const]))) : o.get(name);
     if (o instanceof Class) {
@@ -1016,7 +1216,10 @@ export class Runner implements Engine {
   /** What `super().name` gives. */
   private above(o: V.Super, name: string): Value | undefined {
     const { self } = o;
-    for (const base of o.cls.bases) {
+    if (this.three) {
+      const v = (self instanceof Class ? self : typeOf(self)).after(o.cls, name);
+      if (v !== undefined && v !== INIT) return this.tie(v, self, self instanceof Class ? self : typeOf(self));
+    } else for (const base of o.cls.bases) {
       const v = base.find(name);
       if (v !== undefined && v !== INIT) return this.tie(v, self, self instanceof Class ? self : typeOf(self));
     }
@@ -1043,6 +1246,10 @@ export class Runner implements Engine {
     if (v instanceof V.Field) return v.get(this, V.bare(self) as never);
     if (v instanceof V.StaticMethod) return v.fn;
     if (v instanceof V.ClassMethod) return new Bound(cls, v.fn);
+    if (this.three && v instanceof Instance) {
+      const get = this.method(v, '__get__');
+      if (get !== undefined) return new Later(call(get, self, cls));
+    }
     return v;
   }
 
@@ -1052,9 +1259,18 @@ export class Runner implements Engine {
     return v === undefined ? undefined : this.tie(v, o, o.cls);
   }
 
-  setAttr(o: Value, name: string, v: Value): Value {
+  /** `raw`: past a `__setattr__` of the program. */
+  setAttr(o: Value, name: string, v: Value, raw = false): Value {
+    if (this.three && o instanceof Fn) return ((o.attrs ??= new Map()).set(name, v), null);
     if (o instanceof Instance) {
       const c = o.cls.find(name);
+      if (this.three) {
+        const own = raw ? undefined : o.cls.find('__setattr__');
+        if (own !== undefined && own !== V.OBJECT.more?.get('__setattr__')) return new Later(call(own, o, name, v));
+        const set = c instanceof Instance ? this.method(c, '__set__') : undefined;
+        if (set !== undefined) return new Later(call(set, o, v));
+        if (c instanceof V.Property && c.set === null) return V.hinted(V.ATTRIBUTE_ERROR, `${name} yalnız okunur, ona = ile değer verilmez.`, `${name} can only be read, not set with =.`, `property '${name}' of '${o.cls.name}' object has no setter`);
+      }
       if (c instanceof V.Property) return c.set === null ? raise(V.ATTRIBUTE_ERROR, `'${o.cls.name}' object has no attribute '${name}'`) : new Later(call(c.set, o, v));
       if (c instanceof V.Field) {
         if (!c.set) raise(V.ATTRIBUTE_ERROR, `'${o.cls.name}' object has no attribute '${name}'`);
@@ -1067,14 +1283,13 @@ export class Runner implements Engine {
         o.attrs.set(name, v);
         return null;
       }
-    } else if (o instanceof Module && o.name === '__main__') return (o.set(name, v), null);
-    else if (o instanceof Module && (!LIBRARY.has(o.name) || LOOSE.has(o.name) || LIBRARY.get(o.name)!.source)) return (o.set(name, v), null);
+    } else if (o instanceof Module && (o.name === '__main__' || this.three)) return (o.set(name, v), null);
+    else if (o instanceof Module && (!this.libraries.has(o.name) || LOOSE.has(o.name) || this.libraries.get(o.name)!.source)) return (o.set(name, v), null);
     else if (o instanceof Class && !o.make && !KNOWN.has(o)) return (o.attrs.set(name, v), null);
-    const exc = new Exc(V.ATTRIBUTE_ERROR, [o instanceof Class ? `type object '${o.name}' has no attribute '${name}'` : `'${nameOf(o)}' object has no attribute '${name}'`]);
-    exc.about = name;
-    exc.of = o;
+    const exc = V.made(V.ATTRIBUTE_ERROR, [o instanceof Class ? `type object '${o.name}' has no attribute '${name}'` : `'${nameOf(o)}' object has no attribute '${name}'`], { about: name, of: o });
     const there = o instanceof Instance ? o.cls.find(name) : o instanceof Module ? o.get(name) : o instanceof Class ? o.find(name) : undefined;
     // `led.value = 1`
+    if (this.three && !(o instanceof Class)) exc.args = [there === undefined ? `${exc.args[0]} and no __dict__ for setting new attributes` : `'${nameOf(o)}' object attribute '${name}' is read-only`];
     if (there instanceof Native) exc.hint = { tr: `${name} bir fonksiyon, ona = ile değer verilmez. Değer parantezin içine yazılır: ${name}(...)`, en: `${name} is a function and takes no value with =. The value goes into brackets: ${name}(...)` };
     else if (there !== undefined) exc.hint = { tr: `${name} buradan değiştirilemez.`, en: `${name} cannot be changed like this.` };
     throw new Raised(exc);
@@ -1084,6 +1299,7 @@ export class Runner implements Engine {
     if (o instanceof Instance) {
       const c = o.cls.find(name);
       if (c instanceof V.Property && c.del !== null) return new Later(call(c.del, o));
+      if (this.three && c instanceof Instance && this.method(c, '__delete__') !== undefined) return new Later(call(this.method(c, '__delete__'), o));
       if (o.attrs.delete(name)) return null;
     } else if (o instanceof Module && o.get(name) !== undefined) return (o.set(name, undefined), null);
     else if (o instanceof Class && !KNOWN.has(o) && o.attrs.delete(name)) return null;
@@ -1093,7 +1309,8 @@ export class Runner implements Engine {
   /** What an object of the program is found by in a dict. */
   private key(o: Instance): Value {
     const hash = this.method(o, '__hash__');
-    if (hash === undefined) {
+    // Members of an IntEnum are found by their number as well.
+    if (hash === undefined || (o.native !== undefined && o.cls.find('__hash__') instanceof Native)) {
       if (o.native !== undefined && !(o.native instanceof Instance)) return V.keyOf(o.native);
       if (this.method(o, '__eq__') !== undefined) raise(V.TYPE_ERROR, `unsupported type for __hash__: '${o.cls.name}'`);
       return o;
@@ -1123,6 +1340,9 @@ export class Runner implements Engine {
       if (item !== undefined) return new ItemIter(item);
       if (v.native !== undefined) return this.iterate(v.native);
     }
+    // The members of an Enum.
+    const f = v instanceof Class ? v.meta?.find('__iter__') : undefined;
+    if (f !== undefined) return then(new Later(call(f, v)), (r) => this.iterator(r));
     return raise(V.TYPE_ERROR, `'${nameOf(v)}' object isn't iterable`);
   }
   /** What an `__iter__` gave. */
@@ -1160,16 +1380,25 @@ export class Runner implements Engine {
   private *collectAll(v: Value, go: (items: readonly Value[]) => Value): Steps {
     const it = yield* got(this.iterate(v));
     const out: Value[] = [];
-    for (;;) {
-      const x = yield new Resume(it);
-      if (x === DONE) return yield* got(go(out));
-      this.take(4);
-      out.push(x);
+    this.open.add(out);
+    try {
+      for (;;) {
+        const x = yield new Resume(it);
+        if (x === DONE) return yield* got(go(out));
+        this.take(4);
+        out.push(x);
+      }
+    } finally {
+      this.open.delete(out);
     }
   }
 
   // ---- libraries
 
+  /** Whether a library has other modules inside of it. */
+  private folder(name: string): boolean {
+    return [...this.libraries.keys()].some((k) => k.startsWith(`${name}.`));
+  }
   /** `import a.b`. `last`: gives b, else a. */
   private *load(path: string, last: boolean): Steps {
     let first: Module | undefined;
@@ -1180,7 +1409,7 @@ export class Runner implements Engine {
       let there = this.modules.get(name);
       if (!there) {
         const file = this.disk.module(name);
-        const library = LIBRARY.get(name);
+        const library = this.libraries.get(name);
         const fits = library && (!library.families || library.families.includes(this.world.chip.family));
         there = new Module(name);
         // A file on the board comes first.
@@ -1197,7 +1426,7 @@ export class Runner implements Engine {
             this.modules.delete(name);
             throw e;
           }
-        } else if (!fits && ![...LIBRARY.keys()].some((k) => k.startsWith(`${name}.`))) raise(V.IMPORT_ERROR, `no module named '${path}'`);
+        } else if (!fits && !this.folder(name)) raise(V.IMPORT_ERROR, this.three ? `no module named '${name}'${above && (above.name === 'os' || !this.folder(above.name)) ? `; '${above.name}' is not a package` : ''}` : `no module named '${path}'`);
         this.modules.set(name, there);
         above?.set(part, there);
       }
@@ -1218,11 +1447,8 @@ export class Runner implements Engine {
   private *from(o: Module, name: string): Steps {
     const v = o.get(name);
     if (v !== undefined) return v;
-    if (LIBRARY.has(`${o.name}.${name}`) || this.disk.module(`${o.name}.${name}`)) return yield* this.load(`${o.name}.${name}`, true);
-    const exc = new Exc(V.IMPORT_ERROR, [`can't import name ${name}`]);
-    exc.about = name;
-    exc.of = o;
-    throw new Raised(exc);
+    if (this.libraries.has(`${o.name}.${name}`) || this.disk.module(`${o.name}.${name}`)) return yield* this.load(`${o.name}.${name}`, true);
+    throw new Raised(V.made(V.IMPORT_ERROR, [`can't import name ${name}`], { about: name, of: o }));
   }
 
   // ---- the machine
@@ -1284,6 +1510,11 @@ export class Runner implements Engine {
           case 4 /* DEL */:
             if (regs[arg] === undefined) unset(code, arg);
             regs[arg] = undefined;
+            if (this.kin.size) {
+              f.sp = sp;
+              this.time = time;
+              this.part();
+            }
             continue;
           case 5 /* CLOAD */:
             if ((r = (regs[arg] as Cell).v) === undefined) unset(code, arg);
@@ -1309,6 +1540,11 @@ export class Runner implements Engine {
           case 10 /* GDEL */:
             if (cells[arg]!.v === undefined) raise(V.NAME_ERROR, `name '${code.globals[arg]}' isn't defined`);
             cells[arg]!.v = undefined;
+            if (this.kin.size) {
+              f.sp = sp;
+              this.time = time;
+              this.part();
+            }
             continue;
           case 11 /* NLOAD */:
             if ((r = f.names!.get(names[arg]!)) !== undefined) {
@@ -1527,6 +1763,7 @@ export class Runner implements Engine {
               const below = frames[frames.length - 1];
               if (below instanceof Frame) {
                 below.regs[below.sp++] = r;
+                if (f.made) this.part();
                 return;
               }
             }
@@ -1540,6 +1777,7 @@ export class Runner implements Engine {
               if (r instanceof Later) r = this.later(r);
             }
             if (r !== PENDING) this.give(r);
+            if (f.made) this.part();
             return;
           }
           case 55 /* MAKE */: {
@@ -1550,11 +1788,13 @@ export class Runner implements Engine {
             continue;
           }
           case 56 /* CLASS */: {
-            sp -= arg;
+            const named = arg >= 65536 ? (regs[--sp] as Dict) : undefined;
+            const count = arg & 65535;
+            sp -= count;
             f.pc = pc;
             f.sp = sp - 1;
             this.time = time;
-            this.body(regs[sp - 1] as Fn, regs.slice(sp, sp + arg));
+            this.body(regs[sp - 1] as Fn, regs.slice(sp, sp + count), named);
             return;
           }
           case 57 /* LIST */: case 58 /* TUPLE */: case 59 /* SET */: {
@@ -1606,6 +1846,7 @@ export class Runner implements Engine {
             f.pc = pc;
             if (!(more instanceof Dict)) raise(V.TYPE_ERROR, `'${nameOf(more)}' object isn't a mapping`);
             for (const [k, v] of more.map.values()) {
+              if (this.three && arg && typeof k !== 'string') raise(V.TYPE_ERROR, 'keywords must be strings');
               if (arg && into.has(k)) raise(V.TYPE_ERROR, `function got multiple values for argument '${str(k)}'`);
               into.set(k, v);
             }
@@ -1627,7 +1868,7 @@ export class Runner implements Engine {
               break;
             }
             const n = items.length;
-            if (n < before + after) raise(V.VALUE_ERROR, `need more than ${n} values to unpack`);
+            if (n < before + after) V.told(V.VALUE_ERROR, `need more than ${n} values to unpack`, `${op === Op.UNPACK ? '' : 'at least '}${before + after}`);
             if (op === Op.UNPACK) {
               if (n > arg) raise(V.VALUE_ERROR, `too many values to unpack (expected ${arg})`);
               for (let i = n; i > 0; ) regs[sp++] = items[--i];
@@ -1677,6 +1918,7 @@ export class Runner implements Engine {
             continue;
           case 72 /* POP */:
             sp--;
+            if (arg === 1 && regs[sp] instanceof Gen) era.lost(this, regs[sp] as Gen);
             continue;
           case 73 /* DUP */:
             regs[sp] = regs[sp - 1];
@@ -1717,6 +1959,7 @@ export class Runner implements Engine {
               pc = arg;
             }
             r = regs[--sp];
+            if (op === Op.YIELD && arg === 1) r = new Handed(r);
             f.pc = pc;
             f.sp = sp;
             this.time = time;
@@ -1732,9 +1975,18 @@ export class Runner implements Engine {
             break;
           }
           case 81 /* RAISE */: {
-            if (arg === 0) raise(V.RUNTIME_ERROR, 'No active exception to reraise');
+            if (arg === 0) {
+              const exc = this.three ? this.handled : undefined;
+              if (exc) throw new Raised(exc);
+              raise(V.RUNTIME_ERROR, 'No active exception to reraise');
+            }
             sp -= arg;
             r = regs[sp];
+            if (this.three && arg === 2) {
+              f.pc = pc;
+              r = new Later(raising(r, regs[sp + 1]));
+              break;
+            }
             if (r instanceof Exc) throw new Raised(r);
             if (r instanceof Class && KNOWN.has(r) && r.is(V.BASE_EXCEPTION)) raise(r);
             f.pc = pc;
@@ -1864,11 +2116,12 @@ export class Runner implements Engine {
     return fn;
   }
   /** Starts the body of a class. */
-  private body(body: Fn, bases: Value[]): void {
+  private body(body: Fn, bases: Value[], named?: Dict): void {
     const g = this.bind(body, undefined, [], 0, 0);
     const attrs = (g.names = new Map<string, Value>([['__module__', body.module.name]]));
     const home = (g.home = {});
-    g.then = () => this.type(body.code.name, bases, attrs, home);
+    if (this.three) attrs.set('__doc__', body.code.doc ?? null);
+    g.then = () => this.type(body.code.name, bases, attrs, home, new Map([...(named?.map.values() ?? [])].map(([k, v]) => [k as string, v])));
     this.enter(g);
   }
   private extend(into: Value[] | V.PySet, from: Value): Value {
@@ -1883,10 +2136,15 @@ export class Runner implements Engine {
 
   /** Calls a function written in TypeScript with values that lie on the stack. */
   private native(fn: Native, self: Value | undefined, regs: readonly Value[], at: number, count: number): Value {
+    // `list.append(self, v)` in a class made from list, which some write instead of `super().append(v)`.
+    if (self === undefined && count && underneath(fn, regs[at])) return this.native(fn, regs[at], regs, at + 1, count - 1);
+    // The attributes belong to the object itself, not to the list or dict in it.
+    return self instanceof Instance && self.native !== undefined && !fn.way.name.includes('attr') ? this.whole(this.reach(fn, self.native, regs, at, count), self) : this.reach(fn, self, regs, at, count);
+  }
+  private reach(fn: Native, self: Value | undefined, regs: readonly Value[], at: number, count: number): Value {
     this.time += NATIVE * this.slow;
     const { way } = fn;
     const run = fn.run as (m: Runner, ...values: Value[]) => Value;
-    if (self instanceof Instance && self.native !== undefined) self = self.native;
     const given = self === undefined ? count : count + 1;
     if (given === way.positional && given === way.params.length && !way.more && !way.moreNamed) {
       if (count === 0) return self === undefined ? run(this) : run(this, self);
@@ -1917,10 +2175,42 @@ export class Runner implements Engine {
 }
 
 const unset = (code: Code, slot: number): never => {
-  const exc = new Exc(V.NAME_ERROR, ['local variable referenced before assignment']);
-  exc.about = code.locals[slot];
-  throw new Raised(exc);
+  throw new Raised(V.made(V.NAME_ERROR, ['local variable referenced before assignment'], { about: code.locals[slot] }));
 };
+
+/** An exception, and those that were being handled when it came. */
+const chain = (exc: Exc | undefined): Set<Exc> => {
+  const all = new Set<Exc>();
+  for (let e = exc; e && !all.has(e); e = e.context) all.add(e);
+  return all;
+};
+
+/** `Dog.bark` for a function that stands in a class. */
+export const qualified = (fn: Fn): string => {
+  const { name } = fn.code;
+  const cls = fn.home?.cls;
+  const there = cls?.attrs.get(name);
+  return there !== undefined && !(there instanceof Fn && there !== fn) ? `${cls!.name}.${name}` : name;
+};
+/** What is wrong with the values of a call, in the words of Python 3. */
+function unfit(fn: Fn, given: number, named: Named | undefined): string | undefined {
+  const { params, positional, defaults, star, stars } = fn.code;
+  const all = [...params].slice(0, positional);
+  for (const k of named?.keys() ?? []) {
+    const i = params.indexOf(k);
+    if (i < 0 && stars < 0) return `got an unexpected keyword argument '${k}'`;
+    if (i >= 0 && i < Math.min(given, positional)) return `got multiple values for argument '${k}'`;
+  }
+  if (given > positional && star < 0) {
+    const least = positional - defaults;
+    return `takes ${defaults ? `from ${least} to ${positional}` : positional} positional argument${positional === 1 && !defaults ? '' : 's'} but ${given} ${given === 1 ? 'was' : 'were'} given`;
+  }
+  const missing = all.filter((p, i) => i >= given && i < positional - defaults && !named?.has(p));
+  const late = missing.length ? missing : params.slice(positional).filter((p) => !named?.has(p) && fn.named?.get(p) === undefined);
+  if (!late.length) return undefined;
+  const list = late.map((n) => `'${n}'`);
+  return `missing ${late.length} required ${missing.length ? 'positional' : 'keyword-only'} argument${late.length > 1 ? 's' : ''}: ${list.length < 3 ? list.join(' and ') : `${list.slice(0, -1).join(', ')}, and ${list.at(-1)!}`}`;
+}
 
 const nothing = (): Value => NOTHING;
 const opposite = (v: Value): Value => !v;
@@ -1934,9 +2224,11 @@ function matches(exc: Exc, cls: Value): boolean {
 /** `a is b` */
 const same = (a: Value, b: Value): boolean => a === b;
 
-function* raising(v: Value): Steps {
+/** `cause`: what stands behind `from`. */
+function* raising(v: Value, cause?: Value): Steps {
   const exc = v instanceof Class && v.is(V.BASE_EXCEPTION) ? yield* call(v) : v;
   if (!(exc instanceof Exc)) raise(V.TYPE_ERROR, 'exceptions must derive from BaseException');
+  if (cause !== undefined) (exc as Exc).cause = (cause instanceof Class ? yield* call(cause) : cause) as Exc | null;
   throw new Raised(exc as Exc);
 }
 

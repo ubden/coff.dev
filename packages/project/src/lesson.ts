@@ -53,6 +53,10 @@ export interface Check {
   /** The phone opens this address after joining the network, and `page` stands in the answer. */
   visit?: Visit;
   page?: string | string[];
+  /** The phone uses Bluetooth LE: it connects to a device and stays connected in the steps after this one. */
+  bluetooth?: Bluetooth;
+  /** What stands in values of that device at the end, by their UUID: words, or a number as `[from, to]`. */
+  values?: Record<string, string | Range>;
 }
 
 /** A page that the phone opens. Without a network it is in the one at home. */
@@ -64,6 +68,25 @@ export interface Visit {
   method?: string;
   /** What a form sends, `name=Ada&age=9`. */
   body?: string;
+}
+
+/** The name of a service or a value in Bluetooth LE: `2a19`, or the long form with 36 characters. */
+export const isUuid = (name: string): boolean => /^(?:[\da-f]{4}|[\da-f]{8}|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.test(name);
+
+/** What the phone does with Bluetooth LE, in this order. */
+export interface Bluetooth {
+  /** Metres between the phone and the desk from now on. Without it 0.5. */
+  away?: number;
+  /** The phone calls out itself under the name `Phone`, so that boards hear how near it is. */
+  beacon?: boolean;
+  /** Ends the connection. */
+  leave?: boolean;
+  /** Connects to the device that calls out under this name. */
+  connect?: string;
+  /** UUIDs of values of which it wants to hear every change. */
+  hear?: string | string[];
+  /** Writes values, by their UUID: words, a number, or bytes such as `[1, 255]`. */
+  write?: Record<string, string | number | number[]>;
 }
 
 /** What a lesson can be about, and how much somebody has to know before it. The list of the app can be filtered by both. */
@@ -134,6 +157,8 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
     const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
+    if (c.bluetooth?.away !== undefined && !(c.bluetooth.away > 0)) bad(`check ${i + 1} puts the phone ${c.bluetooth.away} metres away`);
+    for (const uuid of [c.bluetooth?.hear ?? [], Object.keys(c.bluetooth?.write ?? {}), Object.keys(c.values ?? {})].flat()) if (!isUuid(uuid)) bad(`check ${i + 1} names the value "${uuid}", which is no UUID such as "2a19"`);
     for (const name of named) if (!uids.has(name.split('.')[0]!)) bad(`check ${i + 1} looks at "${name}", which is not on the desk`);
   });
   if (lesson.code) checkCode(lesson.code, lesson.language, bad);
@@ -152,12 +177,12 @@ function checkCode(program: Record<'tr' | 'en', string>, language: string | unde
   const python = language === 'python';
   for (const lang of ['tr', 'en'] as const) {
     const code = program[lang] ?? '';
-    if (python ? !/^while True:/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
+    if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
   }
   // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment, as // in an address is none in C++.
   const strip = (code: string) =>
     python
-      ? code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
+      ? code.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
       : code.replace(/R"(\w*)\([\s\S]*?\)\1"|"(?:[^"\\]|\\.)*"|\/\/.*$/gm, (s) => (s[0] === '/' ? '' : '""')).replace(/\s+/g, ' ').trim();
   if (strip(program.tr) !== strip(program.en)) bad('the two programs differ in more than comments and texts');
 }

@@ -1,0 +1,377 @@
+{
+ "id": "pico-safe-dial",
+ "order": 498,
+ "minutes": 35,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kasa kadranı",
+  "en": "The dial of a safe"
+ },
+ "summary": {
+  "tr": "Kadranı PIO sayar: program uyurken çevirsen bile hiçbir tık kaybolmaz. 7'de durursan kasa açılır.",
+  "en": "The PIO counts the clicks of a dial, and none gets lost even while the program sleeps. Stop at 7 and the safe opens."
+ },
+ "project": {
+  "format": 1,
+  "name": "The dial of a safe",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "open",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "dial",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     31.6,
+     -44.475
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "dial",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "dial",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "dial",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "dial",
+     "DT"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "dial",
+     "SW"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kadranı bağla",
+    "en": "Connect the dial"
+   },
+   "text": {
+    "tr": "CLK GP16'ya, DT GP17'ye gider; ikisi yan yana olmalı, çünkü PIO onları tek komutla birlikte okur. SW kadranın düğmesidir ve GP18'dedir. Modül 3,3V ile çalışır.",
+    "en": "CLK goes to GP16 and DT to GP17. They have to be neighbours, because the PIO reads both with one instruction. SW is the button of the dial, on GP18. The module runs on 3.3V."
+   },
+   "pins": [
+    [
+     "dial",
+     "CLK"
+    ],
+    [
+     "dial",
+     "DT"
+    ],
+    [
+     "dial",
+     "SW"
+    ],
+    [
+     "dial",
+     "VCC"
+    ],
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "pico",
+     "GP17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi yöne döndü?",
+    "en": "Which way did it turn?"
+   },
+   "text": {
+    "tr": "Her tıkta CLK bir kez 0 olur. O anda DT hâlâ 1 ise kadran saat yönünde dönmüştür. DT ondan önce 0 olduysa ters yöne dönmüştür.",
+    "en": "With every click CLK goes to 0 once. If DT is still 1 at that moment, the dial went clockwise. If DT got to 0 first, it went the other way."
+   },
+   "pins": [
+    [
+     "dial",
+     "CLK"
+    ],
+    [
+     "dial",
+     "DT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titreyen kontaklar",
+    "en": "Contacts that bounce"
+   },
+   "text": {
+    "tr": "Kadranın içindeki metal uçlar değerken kısa bir an titrer. [9] bekleyişi 1 milisaniyedir: titreme biter, sonra okunur.",
+    "en": "The metal contacts inside the dial shake for a moment when they touch. The wait [9] is 1 millisecond: the shaking is over before the pins are read."
+   },
+   "pins": [
+    [
+     "dial",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyuyan program",
+    "en": "A program that sleeps"
+   },
+   "text": {
+    "tr": "Program yarım saniyede bir uyanır. O arada PIO 8 tıka kadar sıraya koyar, program uyanınca hepsini alır. Kadranı 7'ye getir: yeşil LED yanar. Kadrana basarsan sayı 0 olur.",
+    "en": "The program wakes up twice a second. Meanwhile the PIO keeps up to 8 clicks in line, and the program takes them all when it wakes. Turn the dial to 7 and the green LED comes on. Press the dial and the number is 0 again."
+   },
+   "pins": [
+    [
+     "open",
+     "A"
+    ],
+    [
+     "dial",
+     "SW"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nSECRET = 7\n\n@asm_pio(in_shiftdir=PIO.SHIFT_LEFT, fifo_join=PIO.JOIN_RX)\ndef clicks():\n    wait(1, pin, 0) [9]    # CLK 1 olana kadar bekle\n    wait(0, pin, 0) [9]    # sonra 0 olana kadar: bir tık\n    in_(pins, 2)           # CLK ile DT'yi birlikte oku\n    push(noblock)          # programın alması için sıraya koy\n\nclk = Pin(16, Pin.IN, Pin.PULL_UP)\ndt = Pin(17, Pin.IN, Pin.PULL_UP)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nlamp = Pin(15, Pin.OUT, value=0)\n\nmachine = StateMachine(0, clicks, freq=10_000, in_base=clk)\nmachine.active(1)\nnumber = 0\n\nwhile True:\n    sleep_ms(500)\n    before = number\n    while machine.rx_fifo():\n        number += 1 if machine.get() & 2 else -1   # 2 olan bit DT'dir\n    if button.value() == 0:\n        number = 0\n    if number != before:\n        lamp.value(number == SECRET)\n        print(\"Kasa açıldı:\" if number == SECRET else \"Sayı:\", number)\n",
+  "en": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nSECRET = 7\n\n@asm_pio(in_shiftdir=PIO.SHIFT_LEFT, fifo_join=PIO.JOIN_RX)\ndef clicks():\n    wait(1, pin, 0) [9]    # wait until CLK is 1\n    wait(0, pin, 0) [9]    # then until it is 0: one click\n    in_(pins, 2)           # read CLK and DT together\n    push(noblock)          # put it in line for the program\n\nclk = Pin(16, Pin.IN, Pin.PULL_UP)\ndt = Pin(17, Pin.IN, Pin.PULL_UP)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nlamp = Pin(15, Pin.OUT, value=0)\n\nmachine = StateMachine(0, clicks, freq=10_000, in_base=clk)\nmachine.active(1)\nnumber = 0\n\nwhile True:\n    sleep_ms(500)\n    before = number\n    while machine.rx_fifo():\n        number += 1 if machine.get() & 2 else -1   # the bit worth 2 is DT\n    if button.value() == 0:\n        number = 0\n    if number != before:\n        lamp.value(number == SECRET)\n        print(\"Open:\" if number == SECRET else \"Number:\", number)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program 10 saniye uyusaydı ne olurdu?",
+    "en": "What would happen if the program slept for 10 seconds?"
+   },
+   "answer": {
+    "tr": "Sırada 8 tıklık yer var. Daha çok çevirirsen push(noblock) beklemez, sonraki tıklar kaybolur.",
+    "en": "There is room for 8 clicks in line. If you turn further, push(noblock) does not wait and the clicks after that are lost."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "lit": {
+    "open": false
+   },
+   "unsaid": [
+    "Number",
+    "Open"
+   ]
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Number: 3",
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 7
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Open: 7",
+   "lit": {
+    "open": true
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Number: 5",
+   "unsaid": "Open",
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 5
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "Number: 0",
+   "lit": {
+    "open": false
+   }
+  }
+ ]
+}

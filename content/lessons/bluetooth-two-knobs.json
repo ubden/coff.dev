@@ -1,0 +1,311 @@
+{
+ "id": "bluetooth-two-knobs",
+ "order": 486,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki yerden ayarlanan ışık",
+  "en": "A light with two knobs"
+ },
+ "summary": {
+  "tr": "Işığın parlaklığını kartın yanındaki düğmeden de telefondan da ayarla. Uno R4 WiFi ve ArduinoBLE ile.",
+  "en": "Set the brightness with a knob next to the board or on the phone. With the Uno R4 WiFi and ArduinoBLE."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light with two knobs",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-wifi",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     133.19,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ve düğmeyi tak",
+    "en": "Put in the LED and the knob"
+   },
+   "text": {
+    "tr": "Bu kartın bir pini güvenle 4 mA verir, bu yüzden direnç 1 kΩ: (5 - 2) / 1000 = 3 mA. Potansiyometrenin orta bacağı A0'a gider.",
+    "en": "A pin of this board gives 4 mA safely, so the resistor has 1 kΩ: (5 - 2) / 1000 = 3 mA. The middle leg of the potentiometer goes to A0."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "BLE.poll() unutulmaz",
+    "en": "Do not forget BLE.poll()"
+   },
+   "text": {
+    "tr": "ArduinoBLE yalnız program ona bakınca çalışır. loop() her turda BLE.poll() çağırır ve uzun delay() kullanmaz.",
+    "en": "ArduinoBLE only works when the program looks at it. loop() calls BLE.poll() in every round and uses no long delay()."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değer iki yönlü",
+    "en": "A value that goes both ways"
+   },
+   "text": {
+    "tr": "Telefonda \"Light\" cihazına bağlan, yazma biçimini \"sayı\" yap ve 0 ile 100 arasında bir sayı gönder: ışık değişir. Sonra \"Dinle\" de ve düğmeyi çevir: kart yeni sayıyı telefona yollar.",
+    "en": "Connect to \"Light\" on the phone, set the way of writing to \"number\" and send a number from 0 to 100: the light changes. Then press \"Listen\" and turn the knob: the board sends the new number to the phone."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <ArduinoBLE.h>\n\nconst int LAMP_PIN = 9;\n\nBLEService light(\"5d1c0020-7a3e-4f52-8b60-2f9e4c71a001\");\nBLEByteCharacteristic brightness(\"5d1c0021-7a3e-4f52-8b60-2f9e4c71a001\", BLERead | BLEWrite | BLENotify);\nBLEDescriptor label(\"2901\", \"Parlaklık\");  // telefonda görünen ad\n\nint lastKnob = -100;\n\nvoid setBrightness(int percent) {\n  analogWrite(LAMP_PIN, constrain(percent, 0, 100) * 255 / 100);\n  Serial.println(percent);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!BLE.begin()) {\n    Serial.println(\"Bluetooth açılmadı\");\n    while (true) delay(10);\n  }\n  BLE.setLocalName(\"Light\");\n  BLE.setAdvertisedService(light);\n  brightness.addDescriptor(label);\n  light.addCharacteristic(brightness);\n  BLE.addService(light);\n  BLE.advertise();\n}\n\nvoid loop() {\n  BLE.poll();\n\n  if (brightness.written()) setBrightness(brightness.value());\n\n  int knob = map(analogRead(A0), 0, 1023, 0, 100);\n  if (abs(knob - lastKnob) >= 2) {  // düğme gerçekten döndüyse\n    lastKnob = knob;\n    brightness.writeValue(knob);\n    setBrightness(knob);\n  }\n}\n",
+  "en": "#include <ArduinoBLE.h>\n\nconst int LAMP_PIN = 9;\n\nBLEService light(\"5d1c0020-7a3e-4f52-8b60-2f9e4c71a001\");\nBLEByteCharacteristic brightness(\"5d1c0021-7a3e-4f52-8b60-2f9e4c71a001\", BLERead | BLEWrite | BLENotify);\nBLEDescriptor label(\"2901\", \"Brightness\");  // the name that the phone shows\n\nint lastKnob = -100;\n\nvoid setBrightness(int percent) {\n  analogWrite(LAMP_PIN, constrain(percent, 0, 100) * 255 / 100);\n  Serial.println(percent);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!BLE.begin()) {\n    Serial.println(\"Bluetooth did not start\");\n    while (true) delay(10);\n  }\n  BLE.setLocalName(\"Light\");\n  BLE.setAdvertisedService(light);\n  brightness.addDescriptor(label);\n  light.addCharacteristic(brightness);\n  BLE.addService(light);\n  BLE.advertise();\n}\n\nvoid loop() {\n  BLE.poll();\n\n  if (brightness.written()) setBrightness(brightness.value());\n\n  int knob = map(analogRead(A0), 0, 1023, 0, 100);\n  if (abs(knob - lastKnob) >= 2) {  // only when the knob was really turned\n    lastKnob = knob;\n    brightness.writeValue(knob);\n    setBrightness(knob);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden \"düğme en az 2 değiştiyse\" diye bakılıyor?",
+    "en": "Why does the program wait until the knob has moved by 2?"
+   },
+   "answer": {
+    "tr": "Analog okuma hep biraz oynar. Bu şart olmasa düğme, telefonun yazdığı sayıyı hemen silerdi.",
+    "en": "An analog reading always jumps a little. Without this condition the knob would wipe out the number from the phone at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "volts": {
+    "uno.D9": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "connect": "Light",
+    "hear": "5d1c0021-7a3e-4f52-8b60-2f9e4c71a001",
+    "write": {
+     "5d1c0021-7a3e-4f52-8b60-2f9e4c71a001": 60
+    }
+   },
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "uno.D9": [
+     2.8,
+     3.2
+    ]
+   },
+   "said": "60"
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "volts": {
+    "uno.D9": [
+     4.8,
+     5.05
+    ]
+   },
+   "values": {
+    "5d1c0021-7a3e-4f52-8b60-2f9e4c71a001": [
+     98,
+     100
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "write": {
+     "5d1c0021-7a3e-4f52-8b60-2f9e4c71a001": 0
+    }
+   },
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

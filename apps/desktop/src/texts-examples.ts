@@ -67,12 +67,13 @@ export const BRAIN: Record<Brain, Text> = {
   avr: t('Arduino Uno ve Nano', 'Arduino Uno and Nano'),
   esp: t('ESP32', 'ESP32'),
   pico: t('Raspberry Pi Pico', 'Raspberry Pi Pico'),
+  pi: t('Raspberry Pi (Linux)', 'Raspberry Pi (Linux)'),
   other: t('Öbür kartlar', 'Other boards'),
 };
 
 export const LANGUAGE: Record<(typeof LANGUAGES)[number], Text> = {
   arduino: t('Arduino (C++)', 'Arduino (C++)'),
-  python: t('MicroPython', 'MicroPython'),
+  python: t('Python', 'Python'),
 };
 
 export const SPAN: Record<Span, Text> = {

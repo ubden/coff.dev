@@ -121,6 +121,15 @@ export class Tm1637 extends Device {
 const DARK_AMPS = 0.001;
 const FULL_AMPS = 0.06;
 
+/**
+ * Data sheet of the WS2812B: a 0 is high for 0.4 us and a 1 for 0.8 us, each give or take 0.15 us, and the wire has to be low
+ * for more than 50 us before the lights show what came.
+ */
+const ONE = 0.6e-6;
+const BREAK = 50e-6;
+/** The shortest 0 and the longest 1 that newer versions of the chip still take. */
+const PULSES = [0.2e-6, 1e-6] as const;
+
 /** Lights in a row with a chip WS2812 in each. Each one keeps the first three bytes and hands on the rest. */
 export class Ws2812 extends Device {
   readonly data = this.job('data')!;
@@ -129,10 +138,50 @@ export class Ws2812 extends Device {
   /** Green, red, blue. A few want red first. */
   private readonly redFirst = colorLight(this.site.item)?.order === 'RGB';
   private readonly memory = new Uint8Array(this.count * 3);
+  /** A program that makes the pulses itself: when the wire went up and down last, and the bits so far. */
+  private up = 0;
+  private down = 0;
+  private bits = 0;
+  private bytes: number[] = [];
 
   override start(): void {
     this.memory.fill(0);
+    this.bits = 0;
     this.changed();
+  }
+
+  /** One bit after the other, told apart by how long the wire is up. Libraries do not come this way, they hand over all bytes at once. */
+  override edge(pin: string, high: boolean): void {
+    if (pin !== this.data) return;
+    const now = this.site.now();
+    if (high) {
+      this.act(now);
+      this.up = now;
+      return;
+    }
+    // The wire is pulled low for the first time: that is not the end of a pulse.
+    if (this.up <= this.down) return;
+    const long = now - this.up;
+    if (!this.bits) this.bytes = [];
+    if ((this.bits & 7) === 0) this.bytes.push(0);
+    if (long > ONE) this.bytes[this.bits >> 3]! |= 0x80 >> (this.bits & 7);
+    this.bits++;
+    this.down = now;
+    if (this.bits >= 8 && (long < PULSES[0] || long > PULSES[1])) {
+      const us = Math.round(long * 1e8) / 100;
+      this.advice = {
+        tr: `Işıklar yanlış renkler gösterebilir: veri kablosu her bitte 0,4 ya da 0,8 mikrosaniye açık kalmalı, burada ${us.toLocaleString('tr')} mikrosaniye kalıyor. Programın hızını denetle.`,
+        en: `The lights may show wrong colours: the data wire has to be high for 0.4 or 0.8 microseconds for each bit, but here it is ${us} microseconds. Check the speed of the program.`,
+      };
+    }
+  }
+  /** The wire was quiet for long enough: the lights show what came. */
+  override act(now = this.site.now()): void {
+    if (!this.bits || this.up > this.down || now - this.down <= BREAK) return;
+    // Bits that do not fill a byte are lost on the way.
+    const whole = this.bits >> 3;
+    this.bits = 0;
+    if (whole) this.receive(this.bytes.slice(0, whole));
   }
 
   /** Bytes from one break on the wire to the next one. */
@@ -162,6 +211,9 @@ export class Ws2812 extends Device {
     return { level: seen(top / 255), color: (full(r) << 16) | (full(g) << 8) | full(b) };
   }
 }
+
+/** The pin through which such lights get their colours. */
+export const isStrip = (device: Device | undefined, pin: string): boolean => device instanceof Ws2812 && device.data === pin;
 
 /** Digits and colored lights: TM1637, WS2812. */
 export const LIGHTS: Kinds = { tm1637: Tm1637, ws2812: Ws2812 };

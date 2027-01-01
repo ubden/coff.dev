@@ -151,6 +151,7 @@ export const T = {
   programStop: t('Elektriği kes', 'Power off'),
   programStep: t('Bir satır ilerle', 'Go one line further'),
   programOn: t('Çalışıyor', 'Running'),
+  programOver: t('Bitti', 'Ended'),
   programReady: t('Hazır', 'Ready'),
   programChanged: t('Değişti. Kartta eskisi çalışıyor.', 'Changed. The board still runs the old one.'),
   programWrong: t('{}. satırda hata var', 'Mistake in line {}'),
@@ -158,7 +159,7 @@ export const T = {
   programLine: t('Satır {}', 'Line {}'),
   programHint: t('Bir komutun üstüne gel, ne yaptığı burada yazsın. Satır numarasına tıklarsan program orada durur.', 'Put the cursor on a command to read here what it does. Click a line number to stop the program there.'),
   programNoBoard: t('Program bir kartta çalışır. Önce Parçalar bölümünden masaya bir kart koy, örneğin Uno R3.', 'A program runs on a board. First put a board on the desk from the parts, for example an Uno R3.'),
-  programLinux: t('Bu kart bir bilgisayardır, Arduino programı çalıştırmaz. Python ile programlanır; o bölüm henüz hazır değil.', 'This board is a computer and runs no Arduino programs. It is programmed in Python; that part is not ready yet.'),
+  programSilent: t('Bu kartta henüz program çalışmıyor. Masaya program çalıştıran bir kart koy, örneğin Uno R3.', 'No programs run on this board yet. Put a board on the desk that runs them, for example an Uno R3.'),
   programOffers: t('Öneriler', 'Suggestions'),
   stopHere: t('Program burada dursun', 'Stop the program here'),
   yourName: t('senin verdiğin ad', 'your own name'),
@@ -228,7 +229,7 @@ export const T = {
   plotter: t('Çizici', 'Plotter'),
   plotterHint: t('Programın yazdığı sayıları eğri olarak çizer', 'Draws the numbers that the program prints as curves'),
   plotterEmpty: t('Program sayı yazınca eğrisi burada çizilir, örneğin Serial.println(analogRead(A0));', 'When the program prints numbers, their curve is drawn here, for example Serial.println(analogRead(A0));'),
-  plotterEmptyPython: t('Program sayı yazınca eğrisi burada çizilir, örneğin print(adc.read_u16())', 'When the program prints numbers, their curve is drawn here, for example print(adc.read_u16())'),
+  plotterEmptyPython: t('Program sayı yazınca eğrisi burada çizilir, örneğin print(sicaklik)', 'When the program prints numbers, their curve is drawn here, for example print(temperature)'),
   curveHide: t('Eğriyi gizle', 'Hide the curve'),
   curveShow: t('Eğriyi göster', 'Show the curve'),
   noCurrent: t('Akım yok', 'No current'),
@@ -369,6 +370,12 @@ export const STARTER = {
 export const STARTER_PYTHON = {
   tr: 'from machine import Pin\nfrom time import sleep\n\n# Buradaki komutlar yukarıdan aşağıya bir kez çalışır.\n\nwhile True:\n    # Buradakiler durmadan tekrarlanır.\n    sleep(1)\n',
   en: 'from machine import Pin\nfrom time import sleep\n\n# These commands run once, from top to bottom.\n\nwhile True:\n    # These run again and again.\n    sleep(1)\n',
+};
+
+/** For a Raspberry Pi, which runs Python 3. */
+export const STARTER_LINUX = {
+  tr: 'from gpiozero import LED\nfrom time import sleep\n\n# Buradaki komutlar yukarıdan aşağıya bir kez çalışır.\nled = LED(17)\n\nwhile True:\n    # Buradakiler durmadan tekrarlanır.\n    led.toggle()\n    sleep(1)\n',
+  en: 'from gpiozero import LED\nfrom time import sleep\n\n# These commands run once, from top to bottom.\nled = LED(17)\n\nwhile True:\n    # These run again and again.\n    led.toggle()\n    sleep(1)\n',
 };
 
 /** `Mod` is Ctrl, or the Command key of a Mac. */

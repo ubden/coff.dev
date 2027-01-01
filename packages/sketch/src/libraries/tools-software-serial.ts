@@ -3,7 +3,7 @@ import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 
 /** A second serial line on two usual pins. The program itself times every bit, so it does nothing else meanwhile. */
-class SoftwareSerial extends SerialLine {
+export class SoftwareSerial extends SerialLine {
   private readonly receive: number;
   private readonly send: number;
 

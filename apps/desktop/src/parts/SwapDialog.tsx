@@ -10,7 +10,7 @@ import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { CircuitThumb } from './CircuitThumb.tsx';
 import { Icon } from './Icon.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 import { SearchField, searchEntries } from './Shelf.tsx';
 import { Thumb } from './Thumb.tsx';
 

@@ -2,12 +2,14 @@ import type { Item } from '@coff/catalog';
 import { boardOf } from '../board.ts';
 import type { Word, Words } from '../words.ts';
 import './builtins.ts';
+import './linux/index.ts';
 import './modules/index.ts';
 import { KEYWORDS } from './lex.ts';
-import { LIBRARY } from './native.ts';
+import { libraries as librariesOf } from './native.ts';
 import type { Runner } from './runner.ts';
+import { ASSEMBLER } from './modules/rp2-asm.ts';
 import * as V from './value.ts';
-import { BUILTINS, Class, Field, Fn, Native, StaticMethod, type Value } from './value.ts';
+import { BUILTINS, BUILTINS_3, Class, Field, Fn, Native, StaticMethod, type Value } from './value.ts';
 
 /** The words that belong to the language itself: if, def, True. */
 export const PYTHON_KEYWORDS: ReadonlySet<string> = KEYWORDS;
@@ -27,9 +29,12 @@ const listed = (map: Iterable<[string, Value]>): Members => new Map([...map].fil
 
 /** What an object of a class can do, with what comes from the classes above. */
 const methods = new Map<Class, Members>();
-function membersOf(cls: Class): Members {
-  let list = methods.get(cls);
-  if (!list) methods.set(cls, (list = new Map([...cls.order].reverse().flatMap((c) => [...listed(c.attrs)]))));
+/** The same in Python 3, where the types of the language can do more. */
+const methods3 = new Map<Class, Members>();
+function membersOf(cls: Class, three = false): Members {
+  const all = three ? methods3 : methods;
+  let list = all.get(cls);
+  if (!list) all.set(cls, (list = new Map([...cls.order].reverse().flatMap((c) => [...listed(c.attrs), ...(three && c.more ? listed(c.more) : [])]))));
   return list;
 }
 
@@ -50,17 +55,19 @@ interface Contents {
   /** What stands behind the dot of the name itself. */
   behind(name: string): Members | undefined;
 }
-const contentsOf = (values: ReadonlyMap<string, Value>): Contents => {
+const contentsOf = (values: ReadonlyMap<string, Value>, three: boolean): Contents => {
   const cls = (name: string): Class | undefined => {
     const v = values.get(name);
     return v instanceof Class ? v : undefined;
   };
   return {
     words: listed(values),
-    makes: (name) => (cls(name) ? membersOf(cls(name)!) : undefined),
+    makes: (name) => (cls(name) ? membersOf(cls(name)!, three) : undefined),
     behind: (name) => (cls(name) ? fixed(cls(name)!) : undefined),
   };
 };
+/** Both together, for a library that is written partly in TypeScript and partly in Python. */
+const joined = (a: Contents, b: Contents): Contents => ({ words: new Map([...a.words, ...b.words]), makes: (name) => b.makes(name) ?? a.makes(name), behind: (name) => b.behind(name) ?? a.behind(name) });
 /** The same for a library that is a program in Python itself. */
 const programs = new Map<string, Contents>();
 function contentsOfProgram(source: string): Contents {
@@ -81,12 +88,15 @@ export function wordsForPython(source: string, item?: Item): Words {
   const chip = item && boardOf(item)?.chip;
   // To know what to offer, a module needs nothing of the program but its chip.
   const board = chip && ({ world: { chip, item } } as unknown as Runner);
-  const known = [...LIBRARY].filter(([, lib]) => !chip || !lib.families || lib.families.includes(chip.family));
+  const three = chip?.family === 'linux';
+  const builtin: ReadonlyMap<string, Value> = three ? new Map([...new Map([...BUILTINS, ...BUILTINS_3])].filter(([, v]) => v !== undefined)) : BUILTINS;
+  const known = [...librariesOf(chip?.family)].filter(([, lib]) => !chip || !lib.families || lib.families.includes(chip.family));
   const open = (name: string): Contents | undefined => {
     const lib = known.find(([n]) => n === name)?.[1];
-    if (lib?.source) return contentsOfProgram(lib.source);
+    if (lib?.source && !three) return contentsOfProgram(lib.source);
     try {
-      return lib && contentsOf(lib.open(board));
+      const own = lib && contentsOf(lib.open(three ? undefined : board), three);
+      return own && lib.source ? joined(own, contentsOfProgram(lib.source)) : own;
     } catch {
       // Such as network on a board without a radio.
       return undefined;
@@ -94,13 +104,13 @@ export function wordsForPython(source: string, item?: Item): Words {
   };
   const all = new Map<string, Word>();
   const members: Words['members'] = new Map();
-  for (const [name, v] of BUILTINS) if (!name.startsWith('_')) all.set(name, word(name, v));
+  for (const [name, v] of builtin) if (!name.startsWith('_')) all.set(name, word(name, v));
 
   // What stands in quotes and behind a # is no name.
   const bare = source.replace(/("""|''')[\s\S]*?(?:\1|$)|#[^\n]*|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, (t) => (t[0] === '#' ? '' : t[0]! + t[0]!));
   const classes = new Map<string, () => Members | undefined>();
   const libraries = new Map<string, Contents>();
-  for (const [name, v] of BUILTINS) if (v instanceof Class) classes.set(name, () => membersOf(v));
+  for (const [name, v] of builtin) if (v instanceof Class) classes.set(name, () => membersOf(v, three));
   for (const m of bare.matchAll(/^[ \t]*import[ \t]+([^\n;]+)/gm)) {
     for (const part of m[1]!.split(',')) {
       const [path, , as] = part.trim().split(/\s+/) as [string, string?, string?];
@@ -131,13 +141,16 @@ export function wordsForPython(source: string, item?: Item): Words {
     }
   }
 
+  // A function under it is written in the words of the PIO.
+  if (/@(?:rp2\.)?asm_pio\b/.test(bare)) for (const [name, v] of ASSEMBLER) all.set(name, word(name, v));
+
   // Objects: `led = Pin(...)`, `led = machine.Pin(...)`, `names = []`.
   for (const m of bare.matchAll(/^[ \t]*(?:self\.)?([\p{L}_][\p{L}\p{N}_]*)[ \t]*=[ \t]*((?:([\p{L}_][\p{L}\p{N}_]*)\.)?([\p{L}_][\p{L}\p{N}_]*)\(|[fb]?["'[{][^\n]*)/gmu)) {
     const start = m[4] ? undefined : STARTS.find(([re]) => re.test(m[2]!))?.[1];
-    const made = m[4] ? (m[3] ? libraries.get(m[3])?.makes(m[4]) : classes.get(m[4])?.()) : start && membersOf(start);
+    const made = m[4] ? (m[3] ? libraries.get(m[3])?.makes(m[4]) : classes.get(m[4])?.()) : start && membersOf(start, three);
     if (made) members.set(m[1]!, made);
   }
-  const file = LIBRARY.get('io')!.open().get('StringIO') as Class;
+  const file = librariesOf(chip?.family).get('io')!.open().get(three ? 'TextIOWrapper' : 'StringIO') as Class;
   for (const m of bare.matchAll(/\bopen\([^\n]*\)[ \t]+as[ \t]+([\p{L}_][\p{L}\p{N}_]*)|([\p{L}_][\p{L}\p{N}_]*)[ \t]*=[ \t]*open\(/gu)) members.set((m[1] ?? m[2])!, new Map([...membersOf(file)].filter(([k]) => k !== 'getvalue')));
 
   const own = read(bare, (name) => classes.get(name)?.());

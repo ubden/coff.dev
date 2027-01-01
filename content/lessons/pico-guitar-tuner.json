@@ -1,0 +1,420 @@
+{
+ "id": "pico-guitar-tuner",
+ "order": 690,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gitar akort sesi",
+  "en": "Notes to tune a guitar"
+ },
+ "summary": {
+  "tr": "Düğmeye her basışta sıradaki telin tam sesini çalar: 82,41 Hz bile tamı tamına.",
+  "en": "Each press plays the exact note of the next string, even one of 82.41 Hz."
+ },
+ "project": {
+  "format": 1,
+  "name": "Notes to tune a guitar",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     57.31,
+     -50.83
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlörü ve düğmeyi bağla",
+    "en": "Connect the speaker and the button"
+   },
+   "text": {
+    "tr": "Hoparlör modülünün SIG pini GP16'ya, düğme GP14 ile GND arasına gider. Modül gücünü 3,3V raydan alır.",
+    "en": "SIG of the speaker module goes to GP16, the button between GP14 and GND. The module takes its power from the 3.3V rail."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden tone değil?",
+    "en": "Why not tone?"
+   },
+   "text": {
+    "tr": "tone yalnız tam sayı alır: kalın mi teli için 82. Doğrusu 82,41'dir. İkisini birlikte çalarsan aradaki farkı duyarsın.",
+    "en": "tone only takes whole numbers: 82 for the low E string. The right one is 82.41. Play both together and you hear the difference."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki komutluk program",
+    "en": "A program of two instructions"
+   },
+   "text": {
+    "tr": "PIO pini açar ve 32 adım bekler, kapatır ve yine 32 adım bekler. Bir tur 64 adımdır. Program saati öyle böler ki saniyede tam 82,41 tur atılır.",
+    "en": "The PIO switches the pin on and waits 32 steps, switches it off and waits 32 more. One round is 64 steps. The program divides the clock so that there are exactly 82.41 rounds a second."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telini akort et",
+    "en": "Tune your string"
+   },
+   "text": {
+    "tr": "Düğmeye bas, sesi dinle ve gitarının telini aynı sese gelene kadar sık ya da gevşet. Son telden sonra ses kesilir.",
+    "en": "Press the button, listen, and tighten or loosen the string of your guitar until both sound the same. After the last string it goes quiet."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <hardware/clocks.h>\n#include <hardware/pio.h>\n\nconst int BUTTON_PIN = 14;\nconst int SPEAKER_PIN = 16;\nconst int MACHINE = 0;\n\n// PIO'nun komutları sayıdır. Bunları pioasm adlı araç yazar.\nconst uint16_t INSTRUCTIONS[] = {\n  0xff01,  // set pins, 1 [31]\n  0xff00,  // set pins, 0 [31]\n};\nconst pio_program_t PROGRAM = {INSTRUCTIONS, 2, -1};\n\nconst int COUNT = 6;\nconst char* STRINGS[COUNT] = {\"6. tel, mi\", \"5. tel, la\", \"4. tel, re\", \"3. tel, sol\", \"2. tel, si\", \"1. tel, mi\"};\nconst float TONES[COUNT] = {82.41, 110.00, 146.83, 196.00, 246.94, 329.63};\nint place = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n\n  uint offset = pio_add_program(pio0, &PROGRAM);\n  pio_sm_config config = pio_get_default_sm_config();\n  sm_config_set_wrap(&config, offset, offset + 1);     // son komuttan sonra başa dön\n  sm_config_set_set_pins(&config, SPEAKER_PIN, 1);\n  pio_gpio_init(pio0, SPEAKER_PIN);                    // pin artık PIO'nun\n  pio_sm_set_consecutive_pindirs(pio0, MACHINE, SPEAKER_PIN, 1, true);\n  pio_sm_init(pio0, MACHINE, offset, &config);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    if (place < COUNT) {\n      float divider = clock_get_hz(clk_sys) / (64 * TONES[place]);\n      pio_sm_set_clkdiv(pio0, MACHINE, divider);\n      pio_sm_set_enabled(pio0, MACHINE, true);\n      Serial.printf(\"%s: %.2f Hz\\n\", STRINGS[place], TONES[place]);\n      place++;\n    } else {\n      pio_sm_set_enabled(pio0, MACHINE, false);\n      pio_sm_set_pins(pio0, MACHINE, 0);\n      Serial.println(\"Sustu\");\n      place = 0;\n    }\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);  // düğme bırakılana kadar bekle\n    delay(30);\n  }\n  delay(5);\n}\n",
+  "en": "#include <hardware/clocks.h>\n#include <hardware/pio.h>\n\nconst int BUTTON_PIN = 14;\nconst int SPEAKER_PIN = 16;\nconst int MACHINE = 0;\n\n// The instructions of a PIO are numbers. A tool called pioasm writes them.\nconst uint16_t INSTRUCTIONS[] = {\n  0xff01,  // set pins, 1 [31]\n  0xff00,  // set pins, 0 [31]\n};\nconst pio_program_t PROGRAM = {INSTRUCTIONS, 2, -1};\n\nconst int COUNT = 6;\nconst char* STRINGS[COUNT] = {\"String 6, E\", \"String 5, A\", \"String 4, D\", \"String 3, G\", \"String 2, B\", \"String 1, E\"};\nconst float TONES[COUNT] = {82.41, 110.00, 146.83, 196.00, 246.94, 329.63};\nint place = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n\n  uint offset = pio_add_program(pio0, &PROGRAM);\n  pio_sm_config config = pio_get_default_sm_config();\n  sm_config_set_wrap(&config, offset, offset + 1);     // after the last instruction go back to the first\n  sm_config_set_set_pins(&config, SPEAKER_PIN, 1);\n  pio_gpio_init(pio0, SPEAKER_PIN);                    // the pin now belongs to the PIO\n  pio_sm_set_consecutive_pindirs(pio0, MACHINE, SPEAKER_PIN, 1, true);\n  pio_sm_init(pio0, MACHINE, offset, &config);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    if (place < COUNT) {\n      float divider = clock_get_hz(clk_sys) / (64 * TONES[place]);\n      pio_sm_set_clkdiv(pio0, MACHINE, divider);\n      pio_sm_set_enabled(pio0, MACHINE, true);\n      Serial.printf(\"%s: %.2f Hz\\n\", STRINGS[place], TONES[place]);\n      place++;\n    } else {\n      pio_sm_set_enabled(pio0, MACHINE, false);\n      pio_sm_set_pins(pio0, MACHINE, 0);\n      Serial.println(\"Quiet\");\n      place = 0;\n    }\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);  // wait until the button is let go\n    delay(30);\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hangi tel en hızlı titrer?",
+    "en": "Which string vibrates fastest?"
+   },
+   "answer": {
+    "tr": "Birinci tel, yani en ince olanı: saniyede yaklaşık 330 kez. En kalın tel saniyede 82 kez titrer.",
+    "en": "The first and thinnest one: about 330 times a second. The thickest one does it 82 times."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   },
+   "unsaid": "String"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "String 6, E: 82.41 Hz",
+   "hertz": {
+    "pico.GP16": [
+     82.4,
+     82.42
+    ]
+   },
+   "sounds": {
+    "speaker": [
+     82.3,
+     82.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "unsaid": "String",
+   "hertz": {
+    "pico.GP16": [
+     82.4,
+     82.42
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "String 5, A: 110.00 Hz",
+   "sounds": {
+    "speaker": [
+     109.9,
+     110.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "String 4, D: 146.83 Hz",
+   "hertz": {
+    "pico.GP16": [
+     146.8,
+     146.86
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "String 1, E: 329.63 Hz",
+   "hertz": {
+    "pico.GP16": [
+     329.6,
+     329.66
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Quiet",
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

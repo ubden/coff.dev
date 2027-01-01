@@ -47,6 +47,8 @@ export interface Struct {
   kind?: number;
   /** All of its fields lie at the same place. */
   union?: boolean;
+  /** `__attribute__((packed))`: no gaps between its fields, on large chips as well. */
+  packed?: boolean;
   /** The class it stands in. */
   outer?: Struct;
   /** Classes and functions that may use everything in here. `*`: it is not known which ones. */
@@ -333,7 +335,7 @@ export function placed(t: Struct, s: Sizes): { spots: { at: number; bit: number 
   // The small chips pack fields without gaps, the others start each one at a multiple of its size.
   let [now, end, most] = [0, 0, 1];
   const spots = t.fields.map(({ type }) => {
-    const align = s.int === 2 ? 1 : alignOf(type, s);
+    const align = s.int === 2 || t.packed ? 1 : alignOf(type, s);
     most = Math.max(most, align);
     if (t.union) now = 0;
     const unit = sizeOf(type, s) * 8;
@@ -356,7 +358,7 @@ export function placed(t: Struct, s: Sizes): { spots: { at: number; bit: number 
 
 function alignOf(t: Type, s: Sizes): number {
   if (t.k === 'array') return alignOf(t.of, s);
-  if (t.k === 'struct') return Math.max(1, ...t.fields.map((f) => alignOf(f.type, s)));
+  if (t.k === 'struct') return t.packed ? 1 : Math.max(1, ...t.fields.map((f) => alignOf(f.type, s)));
   if (t.k === 'string') return 4;
   return sizeOf(t, s);
 }

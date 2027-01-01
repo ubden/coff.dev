@@ -7,6 +7,7 @@ import { known, useExamples } from '../examples.ts';
 import { FACETS, findLessons, SORTS, sortLessons, type Facet, type Listed, type Sort } from '../find-lessons.ts';
 import { highlight } from '../highlight.ts';
 import { EMPTY, isFiltered, pagesOf, PER, readView, withPer, withPick, writeView, type View } from '../lesson-pages.ts';
+import { namesOf } from '../names.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { Ink } from '../code/Ink.tsx';
 import { ExampleFilters, PickedFilters } from '../parts/ExampleFilters.tsx';
@@ -158,6 +159,10 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
   const { items, ready, project, fit, setDrive } = useLessonProject(lesson);
   const nameOfNeed = useNeedName();
   const { code } = lesson;
+  /** Boards with a program of their own beside the one that the lesson is about. */
+  const others = lesson.project.items.filter((i) => i.code);
+  const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
+  const main = others.length ? project.items.find((i) => items.get(i.item)?.kind === 'board') : undefined;
   useLayoutEffect(() => {
     const box = scroller();
     if (box) box.scrollTop = 0;
@@ -194,6 +199,7 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
               {`${lesson.minutes} ${text(T.minutes)}`}
             </p>
           )}
+          {/* The program finds its board only when the parts are there. */}
           <div className="actions">
             <Button look="main" icon="wire" label={text(T.startLesson)} disabled={!ready} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
             {code && <Button icon="swap" label={text(SWAP.lesson)} disabled={!ready} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
@@ -220,7 +226,10 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
           </ol>
           {code && (
             <>
-              <h2>{text(T.code)}</h2>
+              <h2>
+                {text(T.code)}
+                {main && `: ${names.get(main.uid)}`}
+              </h2>
               <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
               <pre className="code">
                 <code>
@@ -230,6 +239,20 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
               <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
             </>
           )}
+          {others.map((i) => (
+            <Fragment key={i.uid}>
+              <h2>
+                {text(T.code)}: {names.get(i.uid)}
+              </h2>
+              {i.language !== lesson.language && <p className="quiet">{text(i.language === 'python' ? T.codeNotePython : T.codeNote)}</p>}
+              <pre className="code">
+                <code>
+                  <Ink pieces={highlight(i.code!, i.language === 'python')} />
+                </code>
+              </pre>
+              <CopyButton label={text(T.copyCode)} words={() => i.code!} />
+            </Fragment>
+          ))}
           {lesson.questions.map((q) => (
             <details key={q.ask.en} className="question">
               <summary>{text(q.ask)}</summary>

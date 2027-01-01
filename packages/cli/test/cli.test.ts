@@ -109,7 +109,7 @@ describe('the command line', { timeout: 60_000 }, () => {
   });
 
   it('makes a folder that passes its own test, and does not write over files', async () => {
-    for (const board of ['arduino/uno-r3', 'raspberry-pi/pico']) {
+    for (const board of ['arduino/uno-r3', 'raspberry-pi/pico', 'raspberry-pi/zero-2-w']) {
       const to = join(folder, board.replace('/', '-'));
       expect((await coff('init', to, '--board', board)).code).toBe(0);
       expect(await coff('test', to)).toMatchObject({ code: 0 });
@@ -118,6 +118,18 @@ describe('the command line', { timeout: 60_000 }, () => {
     const to = join(folder, 'from');
     expect((await coff('init', to, '--from', 'example:doorbell-melody')).code).toBe(0);
     expect((await coff('test', to)).code).toBe(0);
+  });
+
+  it('runs Python 3 on a Raspberry Pi and nothing else', async () => {
+    const pi = change({ ...EMPTY, items: [], wires: [] }, { parts: { pi: { part: 'raspberry-pi/4-model-b', program: 'print(f"{7/2:.2f}")' } } }, shelf, 'en');
+    expect(pi.items[0]).toMatchObject({ language: 'python' });
+    const path = file('pi.coff', pi);
+    expect(await coff('run', path)).toMatchObject({ code: 0, out: expect.stringContaining('3.50') });
+    expect(await coff('run', path, '--program', file('name.py', 'print("Hello", input("Name? "))'), '--send', 'Ada')).toMatchObject({ code: 0, out: expect.stringContaining('Name? Ada\nHello Ada') });
+    expect(await coff('run', path, '--program', file('blink.ino', PROGRAM))).toMatchObject({ code: 2, err: expect.stringContaining('.py') });
+    expect(() => change(pi, { parts: { pi: { language: 'arduino' } } }, shelf, 'en')).toThrow(/Python 3/);
+    expect((await coff('boards')).out).toContain('raspberry-pi/4-model-b  BCM2711, Python 3');
+    expect((await coff('part', 'raspberry-pi/4-model-b')).out).toContain('Languages: Python 3.');
   });
 
   it('opens a diagram of Wokwi with the program next to it', async () => {

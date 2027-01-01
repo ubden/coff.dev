@@ -1,0 +1,431 @@
+{
+ "id": "pi-knob-dimmer",
+ "order": 685,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Raspberry Pi gerilim ölçer",
+  "en": "A Raspberry Pi measures volts"
+ },
+ "summary": {
+  "tr": "Pi'nin analog pini yoktur. MCP3008 çipi potansiyometrenin gerilimini ölçer, LED'in parlaklığı onu izler.",
+  "en": "A Pi has no analog pin. The chip MCP3008 measures the voltage of a knob, and the brightness of the LED follows it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A Raspberry Pi measures volts",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adc",
+    "item": "microchip/mcp3008",
+    "at": [
+     22.01,
+     -65.31
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     42.11,
+     -64.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.91,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     69.04,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO8"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO9"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO11"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "g12"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Put in the chip"
+   },
+   "text": {
+    "tr": "MCP3008 ortadaki yarığın üstüne oturur. VDD ve VREF 3,3 V'a, AGND ve DGND GND'ye gider. Çipe 5 V verilmediği için Pi'ye 3,3 V'tan fazlasını göndermez.",
+    "en": "The MCP3008 sits across the gap in the middle. VDD and VREF go to 3.3 V, AGND and DGND to GND. Because it does not get 5 V, it never sends more than 3.3 V to the Pi."
+   },
+   "pins": [
+    [
+     "adc",
+     "VDD"
+    ],
+    [
+     "adc",
+     "VREF"
+    ],
+    [
+     "adc",
+     "AGND"
+    ],
+    [
+     "adc",
+     "DGND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "SPI hattı",
+    "en": "The SPI line"
+   },
+   "text": {
+    "tr": "SCLK GPIO11'e, DOUT GPIO9'a, DIN GPIO10'a, CS GPIO8'e gider. Gerçek kartta önce sudo raspi-config ile SPI'ı aç.",
+    "en": "SCLK goes to GPIO11, DOUT to GPIO9, DIN to GPIO10 and CS to GPIO8. On a real board first switch on SPI with sudo raspi-config."
+   },
+   "pins": [
+    [
+     "adc",
+     "SCLK"
+    ],
+    [
+     "adc",
+     "DOUT"
+    ],
+    [
+     "adc",
+     "DIN"
+    ],
+    [
+     "adc",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Potansiyometre",
+    "en": "The knob"
+   },
+   "text": {
+    "tr": "Kenar bacakları 3,3 V ile GND'ye, orta bacağı çipin CH0 girişine bağla. Doğrudan bir GPIO pinine bağlasan Pi yalnız 0 ya da 1 okurdu.",
+    "en": "Connect the outer legs to 3.3 V and GND and the middle one to the input CH0 of the chip. On a GPIO pin the Pi would only read 0 or 1."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "adc",
+     "CH0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çevir ve bak",
+    "en": "Turn it and look"
+   },
+   "text": {
+    "tr": "value 0 ile 1 arasındadır. Çip gerilimi 1024 basamakta ölçer: her basamak yaklaşık 3 mV'tur.",
+    "en": "value goes from 0 to 1. The chip measures in 1024 steps, about 3 mV each."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import MCP3008, PWMLED\n\nknob = MCP3008(channel=0)\nled = PWMLED(17)\n\nwhile True:\n    led.value = knob.value\n    print(f\"{knob.value * 3.3:.2f} V\")\n    sleep(0.1)\n",
+  "en": "from time import sleep\nfrom gpiozero import MCP3008, PWMLED\n\nknob = MCP3008(channel=0)\nled = PWMLED(17)\n\nwhile True:\n    led.value = knob.value\n    print(f\"{knob.value * 3.3:.2f} V\")\n    sleep(0.1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı çipe başka ne bağlayabilirsin?",
+    "en": "What else can you connect to the same chip?"
+   },
+   "answer": {
+    "tr": "Yedi girişi daha boş. Işık sensörü, nem sensörü ya da başka potansiyometreler: her biri için channel sayısını değiştirirsin.",
+    "en": "Seven inputs are still free. A light sensor, a moisture sensor or more knobs: change the number of channel for each of them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.6,
+   "volts": {
+    "pi.GPIO17": [
+     -0.01,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.5,
+   "said": "1.65 V",
+   "volts": {
+    "pi.GPIO17": [
+     1.5,
+     1.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "said": "3.30 V",
+   "volts": {
+    "pi.GPIO17": [
+     3.2,
+     3.35
+    ]
+   }
+  }
+ ]
+}

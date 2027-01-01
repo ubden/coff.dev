@@ -16,7 +16,8 @@ import { FeedChoice, FeedName, FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
 import { Keys } from './Keys.tsx';
 import { Linked } from './Linked.tsx';
-import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
+import { LimitTable, PinFacts, PropFields } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 import { ItemNow, PinNow, PowerPanel, type PowerState } from './Power.tsx';
 
 interface Props {

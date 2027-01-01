@@ -5,7 +5,7 @@ import { useText } from '../store.ts';
 import { TOOL } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { NumberField } from './NumberField.tsx';
-import { useNumber } from './Pins.tsx';
+import { useNumber } from './numbers.ts';
 
 const SCREENS = [
   { id: 'oled', name: 'OLED 128 x 64 (SSD1306)', width: 128, height: 64, color: false },

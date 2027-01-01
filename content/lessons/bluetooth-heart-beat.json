@@ -1,0 +1,317 @@
+{
+ "id": "bluetooth-heart-beat",
+ "order": 487,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Nabzını telefona yolla",
+  "en": "Send your pulse to the phone"
+ },
+ "summary": {
+  "tr": "Parmağını bileğine koy, her vuruşta düğmeye bas: telefon dakikada kaç vuruş olduğunu yazar.",
+  "en": "Put a finger on your wrist and press the button with every beat: the phone shows the beats a minute."
+ },
+ "project": {
+  "format": 1,
+  "name": "Send your pulse to the phone",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.9,
+     -18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     74.33,
+     4.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     94.65,
+     19.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "heart",
+    "item": "generic/led-5mm",
+    "at": [
+     103.78,
+     1.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğme ve kalp ışığı",
+    "en": "A button and a light for the heart"
+   },
+   "text": {
+    "tr": "Düğmenin bir yanı GPIO10'a, öbür yanı GND'ye gider. Basınca kırmızı LED yanar. 220 Ω ile içinden 6 mA geçer.",
+    "en": "One side of the button goes to GPIO10, the other to GND. The red LED lights up while you press. With 220 Ω a current of 6 mA flows through it."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "heart",
+     "A"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki vuruşun arası",
+    "en": "The time between two beats"
+   },
+   "text": {
+    "tr": "Program iki basış arasındaki milisaniyeyi ölçer. Dakikada 60000 milisaniye vardır, bu yüzden 60000 / 800 = 75 vuruş eder.",
+    "en": "The program measures the milliseconds between two presses. A minute has 60000 of them, so 60000 / 800 makes 75 beats."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nabız bandı gibi konuş",
+    "en": "Talk like a pulse belt"
+   },
+   "text": {
+    "tr": "180D servisi ve 2A37 değeri, spor bantlarının kullandığı hazır adlardır. İlk bayt 0 ise nabız tek bayttır. Telefonda \"Heart\" cihazına bağlan ve \"Dinle\" de.",
+    "en": "The service 180D and the value 2A37 are the names that sports belts use. If the first byte is 0, the pulse has one byte. Connect to \"Heart\" on the phone and press \"Listen\"."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük kütüphane",
+    "en": "The small library"
+   },
+   "text": {
+    "tr": "NimBLE-Arduino, BLEDevice.h ile aynı işi görür ama daha az bellek ister. Bildirim için BLE2902 eklemek gerekmez, kendisi ekler.",
+    "en": "NimBLE-Arduino does the same as BLEDevice.h with less memory. You do not have to add a BLE2902 for notifications, it does that itself."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <NimBLEDevice.h>\n\nconst int BUTTON_PIN = 10;\nconst int HEART_PIN = 6;\n\nNimBLECharacteristic *pulse;\nunsigned long lastBeat = 0;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(HEART_PIN, OUTPUT);\n\n  NimBLEDevice::init(\"Heart\");\n  NimBLEServer *server = NimBLEDevice::createServer();\n  server->advertiseOnDisconnect(true);\n  NimBLEService *heart = server->createService(\"180D\");\n  pulse = heart->createCharacteristic(\"2A37\", NIMBLE_PROPERTY::NOTIFY);\n\n  NimBLEAdvertising *advertising = NimBLEDevice::getAdvertising();\n  advertising->setName(\"Heart\");\n  advertising->addServiceUUID(\"180D\");\n  advertising->start();\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  digitalWrite(HEART_PIN, pressed);\n  if (pressed && !wasPressed) {\n    unsigned long now = millis();\n    unsigned long between = now - lastBeat;\n    lastBeat = now;\n    if (between > 250 && between < 2000) {  // 30 ile 240 vuruş arası\n      uint8_t message[2] = {0, (uint8_t)(60000 / between)};\n      pulse->setValue(message, 2);\n      pulse->notify();\n      Serial.println(message[1]);\n    }\n  }\n  wasPressed = pressed;\n  delay(20);  // düğmenin titremesi geçsin\n}\n",
+  "en": "#include <NimBLEDevice.h>\n\nconst int BUTTON_PIN = 10;\nconst int HEART_PIN = 6;\n\nNimBLECharacteristic *pulse;\nunsigned long lastBeat = 0;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(HEART_PIN, OUTPUT);\n\n  NimBLEDevice::init(\"Heart\");\n  NimBLEServer *server = NimBLEDevice::createServer();\n  server->advertiseOnDisconnect(true);\n  NimBLEService *heart = server->createService(\"180D\");\n  pulse = heart->createCharacteristic(\"2A37\", NIMBLE_PROPERTY::NOTIFY);\n\n  NimBLEAdvertising *advertising = NimBLEDevice::getAdvertising();\n  advertising->setName(\"Heart\");\n  advertising->addServiceUUID(\"180D\");\n  advertising->start();\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  digitalWrite(HEART_PIN, pressed);\n  if (pressed && !wasPressed) {\n    unsigned long now = millis();\n    unsigned long between = now - lastBeat;\n    lastBeat = now;\n    if (between > 250 && between < 2000) {  // from 30 to 240 beats\n      uint8_t message[2] = {0, (uint8_t)(60000 / between)};\n      pulse->setValue(message, 2);\n      pulse->notify();\n      Serial.println(message[1]);\n    }\n  }\n  wasPressed = pressed;\n  delay(20);  // let the button settle\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nabız daha sakin görünsün istersen ne yaparsın?",
+    "en": "How could you make the number calmer?"
+   },
+   "answer": {
+    "tr": "Son dört aralığın ortalamasını yollarsın. Tek bir geç basış sayıyı o zaman pek değiştirmez.",
+    "en": "Send the mean of the last four times. A single press that comes late then changes the number only a little."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "bluetooth": {
+    "connect": "Heart",
+    "hear": "2a37"
+   },
+   "lit": {
+    "heart": false
+   }
+  },
+  {
+   "run": 0.1,
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "button": {}
+   }
+  },
+  {
+   "run": 0.1,
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "button": {}
+   }
+  },
+  {
+   "run": 0.1,
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "run": 0.4,
+   "hold": {
+    "button": {}
+   }
+  },
+  {
+   "run": 0.1,
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "lit": {
+    "heart": true
+   },
+   "said": "1"
+  },
+  {
+   "run": 0.3,
+   "hold": {
+    "button": {}
+   },
+   "lit": {
+    "heart": false
+   },
+   "values": {
+    "2a37": [
+     29440,
+     32000
+    ]
+   }
+  }
+ ]
+}

@@ -625,7 +625,7 @@ function alone(id: string, pins: Record<string, string | string[]>, senses: Part
   const state = { now: 0, volts: {} as Record<string, number>, hand: undefined as PinHand | undefined, since: 0 };
   const site: Site = {
     uid: 'd', item, props: undefined, now: () => state.now, sense: (name) => senses[name] ?? 0, finger: () => undefined, load: () => undefined,
-    volts: (pin) => state.volts[pin], level: (pin) => (state.volts[pin] ?? 0) / 5, drive: (_pin, hand) => void Object.assign(state, { hand, since: state.now }), others: () => [], say: () => undefined, near: () => [], slide: () => undefined, swing: () => undefined,
+    volts: (pin) => state.volts[pin], level: (pin) => (state.volts[pin] ?? 0) / 5, drive: (_pin, hand) => void Object.assign(state, { hand, since: state.now }), others: () => [], say: () => undefined, near: () => [], slide: () => undefined, swing: () => undefined, play: () => undefined,
   };
   /** What its output shows now. A pulse begins with a 1. */
   const wire = () => (isPulse(state.hand) ? Number(state.now - state.since < state.hand.duty / state.hand.hertz) : Number(state.hand === 'high'));

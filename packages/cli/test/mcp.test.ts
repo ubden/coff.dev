@@ -147,6 +147,14 @@ describe('the tools of an assistant', { timeout: 60_000 }, () => {
     }
   });
 
+  it('use a board as a phone does, over Bluetooth LE', () => {
+    const lamp = (step: object) => use('run_circuit', { file: 'example:bluetooth-lamp', steps: [{ run: 0.3, bluetooth: { connect: 'Lamp', write: { '2a56': 1 } } }, { run: 0.2, ...step }] });
+    expect(lamp({ lit: { lamp: true }, values: { '2a56': [1, 1] } })).toMatchObject({ bad: false, text: expect.not.stringContaining('✗') });
+    expect(lamp({ values: { '2a56': [0, 0] } }).text).toContain('the Bluetooth value 2a56 is 1, not from 0 to 0');
+    expect(lamp({ bluetooth: { conect: 'Lamp' } })).toMatchObject({ bad: true, text: expect.stringContaining('"connect"') });
+    expect(lamp({ values: { battery: [0, 1] } }).bad).toBe(true);
+  });
+
   it('say what is wrong with a wish, so that it can be put right', () => {
     expect(use('run_circuit', { file: 'example:alarm', secconds: 1 }).text).toContain('Known are: file, seconds');
     expect(use('run_circuit', { file: 'example:alarm', seconds: 1e9 }).bad).toBe(true);

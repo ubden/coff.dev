@@ -1,0 +1,478 @@
+{
+ "id": "your-own-sensor",
+ "order": 495,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi sensörünü yap",
+  "en": "Build a sensor of your own"
+ },
+ "summary": {
+  "tr": "Bir Pico, dükkândan alınmış bir I2C sensörü gibi davranır; öteki Pico onu adresinden okur.",
+  "en": "One Pico behaves like an I2C sensor from the shop; the other Pico reads it at its address."
+ },
+ "project": {
+  "format": 1,
+  "name": "Build a sensor of your own",
+  "items": [
+   {
+    "uid": "sensor",
+    "item": "raspberry-pi/pico",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "name": "Pico S"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     43,
+     -1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reader",
+    "item": "raspberry-pi/pico",
+    "at": [
+     54.5,
+     59.65
+    ],
+    "rot": 270,
+    "name": "Pico R",
+    "code": "from machine import I2C, Pin\nfrom time import sleep_ms\n\nbus = I2C(0, scl=Pin(21), sda=Pin(20), freq=100000)\nsleep_ms(100)\nprint(\"ID\", hex(bus.readfrom_mem(0x41, 0, 1)[0]))\nwhile True:\n    light = bus.readfrom_mem(0x41, 1, 1)[0]\n    print(\"->\", light)\n    bus.writeto_mem(0x41, 2, bytes([100 - light]))\n    sleep_ms(200)\n",
+    "language": "python"
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     55.19,
+     36.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     52.65,
+     31.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     79.91,
+     9.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     83.13,
+     21.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     103.45,
+     36.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     112.58,
+     18.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "sensor",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "sensor",
+     "GND5"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "sensor",
+     "GP20"
+    ],
+    "to": [
+     "bb",
+     "c4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "sensor",
+     "GP21"
+    ],
+    "to": [
+     "bb",
+     "c3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "reader",
+     "GP20"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "reader",
+     "GP21"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "reader",
+     "GND6"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f14"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "sensor",
+     "GP26"
+    ],
+    "to": [
+     "bb",
+     "h15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "sensor",
+     "GP16"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hattı kur",
+    "en": "Lay the line"
+   },
+   "text": {
+    "tr": "İki Pico'nun GP20 pinleri SDA, GP21 pinleri SCL kablosunda buluşur. İki 4,7 kΩ direnç hattı 3,3 V'a çeker; I2C'de kartlar hattı yalnız 0 yapar, 1 yapan bu dirençlerdir.",
+    "en": "The two GP20 pins meet on the wire SDA, the two GP21 pins on SCL. Two resistors of 4.7 kΩ pull the line up to 3.3 V; on I2C the boards only make the line 0, these resistors make it 1."
+   },
+   "pins": [
+    [
+     "sensor",
+     "GP20"
+    ],
+    [
+     "reader",
+     "GP20"
+    ],
+    [
+     "sensor",
+     "GP21"
+    ],
+    [
+     "reader",
+     "GP21"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörün parçaları",
+    "en": "The parts of the sensor"
+   },
+   "text": {
+    "tr": "Işık sensörü ile 10 kΩ direnç GP26'ya, sarı LED 470 Ω dirençle GP16'e bağlanır.",
+    "en": "The light sensor with its 10 kΩ resistor goes to GP26, the yellow LED through 470 Ω to GP16."
+   },
+   "pins": [
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "sensor",
+     "GP26"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "sensor",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kutulu bellek",
+    "en": "A memory with three boxes"
+   },
+   "text": {
+    "tr": "Gerçek sensörlerin de içinde numaralı kutular, yani yazmaçlar vardır. Bizimkinde 0 numara kimlik, 1 numara ışık, 2 numara LED'in parlaklığıdır. I2CTarget bu kutuları hatta açar, soruları kendisi cevaplar.",
+    "en": "Real sensors have numbered boxes inside too, called registers. In ours number 0 is the name, number 1 the light and number 2 the brightness of the LED. I2CTarget opens these boxes to the line and answers the questions by itself."
+   },
+   "pins": [
+    [
+     "sensor",
+     "GP20"
+    ],
+    [
+     "sensor",
+     "GP21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karanlıkta yanan ışık",
+    "en": "A light for the dark"
+   },
+   "text": {
+    "tr": "Okuyan Pico 1 numaralı kutuyu okur, 100'den çıkarır ve sonucu 2 numaralı kutuya yazar. Oda karardıkça LED parlar. Kararı okuyan verir, sensör yalnız kutularına bakar.",
+    "en": "The reading Pico reads box number 1, takes it away from 100 and writes the result into box number 2. The darker the room, the brighter the LED. The reader decides, the sensor only looks into its boxes."
+   },
+   "pins": [
+    [
+     "reader",
+     "GP20"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, I2CTarget, PWM, Pin\nfrom time import sleep_ms\n\nregisters = bytearray(3)\nregisters[0] = 0xC0  # kimlik: okuyan doğru sensörü bulduğunu anlar\n\nlight = ADC(26)\nlamp = PWM(Pin(16), freq=1000)\ntarget = I2CTarget(0, addr=0x41, mem=registers, scl=Pin(21), sda=Pin(20))\n\nwhile True:\n    registers[1] = light.read_u16() * 100 // 65535\n    lamp.duty_u16(registers[2] * 65535 // 100)\n    sleep_ms(10)\n",
+  "en": "from machine import ADC, I2CTarget, PWM, Pin\nfrom time import sleep_ms\n\nregisters = bytearray(3)\nregisters[0] = 0xC0  # the name: the reader knows it found the right sensor\n\nlight = ADC(26)\nlamp = PWM(Pin(16), freq=1000)\ntarget = I2CTarget(0, addr=0x41, mem=registers, scl=Pin(21), sda=Pin(20))\n\nwhile True:\n    registers[1] = light.read_u16() * 100 // 65535\n    lamp.duty_u16(registers[2] * 65535 // 100)\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hatta 0x41 adresli hazır bir sensör daha olsaydı?",
+    "en": "What if the line already had a sensor at 0x41?"
+   },
+   "answer": {
+    "tr": "İkisi birden cevap verirdi ve baytlar karışırdı. Kendi sensörünün adresini sen seçersin: boş olan bir sayı yaz, örneğin 0x42.",
+    "en": "Both would answer and the bytes would mix. You choose the address of your own sensor: write a free one, such as 0x42."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "said": [
+    "ID 0xc0",
+    "-> 0"
+   ],
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "sensor.GP16": [
+     3.1,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.6,
+   "said": "-> 80",
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "sensor.GP16": [
+     0.55,
+     0.75
+    ]
+   }
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import type { Run } from '../run.ts';
+import { PhoneBle } from './PhoneBle.tsx';
 import { PhoneTalk } from './PhoneTalk.tsx';
 import { PhoneWeb } from './PhoneWeb.tsx';
 
@@ -8,6 +9,7 @@ export function Phone(props: { run: Run; uid?: string }) {
     <>
       <PhoneWeb {...props} />
       <PhoneTalk {...props} />
+      <PhoneBle {...props} />
     </>
   );
 }

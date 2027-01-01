@@ -5,10 +5,12 @@ export { compile, showVariable, type Compiled, type Setting, type Variable } fro
 export * from './core.ts';
 export * from './engine.ts';
 export * from './net.ts';
+export { CAN, short as shortUuid, type Air, type Attribute, type Char, type Service } from './ble.ts';
+export * from './ble-phone.ts';
 export { Disk, diskAt, PYTHON_KEYWORDS, speaksPython, wordsForPython } from './python/index.ts';
 export { FONT } from './libraries/font.ts';
 export { Talk } from './talk.ts';
-export { Ear } from './uart.ts';
+export { Ear, Format, PLAIN } from './uart.ts';
 export * from './esp.ts';
 export * from './macros.ts';
 export { AVR, WIDE, type Sizes } from './types.ts';

@@ -1,0 +1,264 @@
+{
+ "id": "pi-sleep-lamp",
+ "order": 682,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uyku lambası",
+  "en": "A bedtime lamp"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca lamba yanar ve beş saniyede yumuşakça söner.",
+  "en": "Press the button: the lamp lights and fades out softly in five seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bedtime lamp",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     7.82,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     16.95,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     38.3,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lambayı bağla",
+    "en": "Connect the lamp"
+   },
+   "text": {
+    "tr": "GPIO18, 330 Ω dirençle sarı LED'e gider. En parlak halinde LED'den yaklaşık 4 mA geçer.",
+    "en": "GPIO18 goes to the yellow LED through 330 Ω. At its brightest about 4 mA flow through the LED."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO18"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğme GPIO23 ile GND arasındadır. wait_for_press, düğmeye basılana kadar programı bekletir.",
+    "en": "The button sits between GPIO23 and GND. wait_for_press lets the program wait until somebody presses it."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pi",
+     "GPIO23"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parlaklık nasıl değişir",
+    "en": "How the brightness changes"
+   },
+   "text": {
+    "tr": "PWMLED ışığı saniyede 100 kez açıp kapatır; göz bunu görmez, yalnız ortalamasını görür. value 1 ise hep açık, 0.25 ise sürenin dörtte birinde açıktır.",
+    "en": "PWMLED switches the light on and off 100 times a second. The eye does not see that, only the mean of it. With value 1 it is always on, with 0.25 for a quarter of the time."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO18"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import Button, PWMLED\n\nlamp = PWMLED(18)\nbutton = Button(23)\n\nwhile True:\n    button.wait_for_press()\n    for step in range(100, -1, -1):\n        lamp.value = (step / 100) ** 2  # karesi göze daha düzgün gelir\n        sleep(0.05)\n",
+  "en": "from time import sleep\nfrom gpiozero import Button, PWMLED\n\nlamp = PWMLED(18)\nbutton = Button(23)\n\nwhile True:\n    button.wait_for_press()\n    for step in range(100, -1, -1):\n        lamp.value = (step / 100) ** 2  # squared, it looks smoother\n        sleep(0.05)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lambanın bir dakikada sönmesi için neyi değiştirirsin?",
+    "en": "What do you change so that the lamp takes a minute to go out?"
+   },
+   "answer": {
+    "tr": "sleep(0.05) yerine sleep(0.6) yaz: 100 basamak 60 saniye sürer.",
+    "en": "Write sleep(0.6) for sleep(0.05): 100 steps then take 60 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "volts": {
+    "pi.GPIO18": [
+     -0.01,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "pi.GPIO18": [
+     3,
+     3.35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.4,
+   "volts": {
+    "pi.GPIO18": [
+     0.7,
+     0.95
+    ]
+   }
+  },
+  {
+   "run": 2.8,
+   "volts": {
+    "pi.GPIO18": [
+     -0.01,
+     0.05
+    ]
+   }
+  }
+ ]
+}

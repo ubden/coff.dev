@@ -1,0 +1,276 @@
+{
+ "id": "pi-first-light",
+ "order": 680,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Raspberry Pi ile ilk ışık",
+  "en": "First light on a Raspberry Pi"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca LED yanar, bırakınca söner. gpiozero ile dört satır yeter.",
+  "en": "Press the button and the LED lights, let go and it goes out. With gpiozero four lines are enough."
+ },
+ "project": {
+  "format": 1,
+  "name": "First light on a Raspberry Pi",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     19.27,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     28.4,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     49.75,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ve direnç",
+    "en": "The LED and its resistor"
+   },
+   "text": {
+    "tr": "LED'in uzun bacağı 10., kısa bacağı 11. sütuna gelir. Raspberry Pi 4'ün bir pini rahatça 4 mA verir; 470 Ω ile LED'den yaklaşık 3 mA geçer.",
+    "en": "The long leg of the LED goes to column 10, the short one to column 11. A pin of the Raspberry Pi 4 is happy to give 4 mA; with 470 Ω about 3 mA flow through the LED."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pinleri say",
+    "en": "Count the pins"
+   },
+   "text": {
+    "tr": "GPIO17, kenardaki 40 pinin 11.'sidir. Programda sıra numarası değil, GPIO numarası yazılır. Kabloyu takarken Pi'nin fişi çekili olsun.",
+    "en": "GPIO17 is number 11 of the 40 pins at the edge. A program uses the GPIO number, not the place. Unplug the Pi while you connect wires."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi tak",
+    "en": "Put in the button"
+   },
+   "text": {
+    "tr": "Düğmenin bir yanı GPIO27'ye, öbür yanı GND'ye gider. Direnç gerekmez: Button, çipin içindeki direnci kendisi açar.",
+    "en": "One side of the button goes to GPIO27, the other to GND. It needs no resistor: Button switches on the one inside the chip."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pi",
+     "GPIO27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı çalıştır",
+    "en": "Run the program"
+   },
+   "text": {
+    "tr": "Raspberry Pi OS'te Thonny'yi aç, programı yapıştır, çalıştır düğmesine bas. pause() olmasa program hemen biter ve düğmeyi kimse dinlemezdi.",
+    "en": "Open Thonny in Raspberry Pi OS, paste the program and press the run button. Without pause() the program would end at once and nobody would listen to the button."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GPIO27"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from signal import pause\nfrom gpiozero import LED, Button\n\nled = LED(17)\nbutton = Button(27)\n\nbutton.when_pressed = led.on     # parantez yok: çağırmıyoruz, adını veriyoruz\nbutton.when_released = led.off\n\npause()  # program açık kalır ve düğmeyi dinler\n",
+  "en": "from signal import pause\nfrom gpiozero import LED, Button\n\nled = LED(17)\nbutton = Button(27)\n\nbutton.when_pressed = led.on     # no brackets: we do not call it, we give its name\nbutton.when_released = led.off\n\npause()  # the program stays open and listens to the button\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "led.on yerine led.toggle yazıp when_released satırını silersen ne olur?",
+    "en": "What happens if you write led.toggle for led.on and delete the line with when_released?"
+   },
+   "answer": {
+    "tr": "LED her basışta durum değiştirir: bir basış yakar, sonraki söndürür.",
+    "en": "The LED changes with every press: one press lights it, the next one turns it off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "r1.1": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

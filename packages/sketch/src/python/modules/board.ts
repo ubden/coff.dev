@@ -19,11 +19,11 @@ export const core = (m: Runner): Machine => m as unknown as Machine;
 /** Something per family. Without a board, as in the editor, everything there is. */
 export const each = <T>(make: (family: Family) => T): Record<Family, T> => ({ rp2040: make('rp2040'), esp32: make('esp32'), esp8266: make('esp8266') });
 
-/** Clock of the chip in hertz. A program can change it with `machine.freq`. */
-export const clockOf = (m: Runner): { hertz: number } =>
+/** Clock of the chip in hertz. A program can change it with `machine.freq`. `told`: what in the chip runs with this clock. */
+export const clockOf = (m: Runner): { hertz: number; told: (() => void)[] } =>
   m.keep('clock', () => {
     const { family, model } = m.world.chip;
-    return { hertz: family === 'rp2040' ? (model.startsWith('rp2350') ? 150e6 : 125e6) : family === 'esp8266' ? 80e6 : 160e6 };
+    return { hertz: family === 'rp2040' ? (model.startsWith('rp2350') ? 150e6 : 125e6) : family === 'esp8266' ? 80e6 : 160e6, told: [] };
   });
 export const CLOCK = (m: Runner): number => clockOf(m).hertz;
 

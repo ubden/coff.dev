@@ -1,7 +1,7 @@
 import { change, PROMISED, Wrong } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
 import { writeProject, type Check, type Project } from '@coff/project';
-import { runsSketches, speaksPython } from '@coff/sketch';
+import { languageOf, runsLinux, runsSketches } from '@coff/sketch';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { open } from './open.ts';
@@ -37,6 +37,19 @@ void loop() {
   delay(500);
 }
 `,
+  python: (pin: string) => `from time import sleep
+from gpiozero import LED
+
+led = LED(${pin})
+
+while True:
+    led.on()
+    print("on")
+    sleep(0.5)
+    led.off()
+    print("off")
+    sleep(0.5)
+`,
 };
 
 /** A first circuit on this board: an LED that blinks, on a pin that nothing else needs. 1 kΩ is right for the weakest pin too. */
@@ -44,9 +57,10 @@ function blink(id: string, shelf: Shelf, lang: Lang): { project: Project; check:
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const item = shelf.get(id);
   if (!item || !runsSketches(item)) throw new Wrong(t(`"${id}" program çalıştıran bir kart değil. "coff boards" hepsini gösterir`, `"${id}" is no board that runs programs. "coff boards" shows all of them`));
+  const write = runsLinux(item) ? BLINK.python : BLINK.arduino;
   const wish = (pin: string) => ({
     name: 'blink',
-    parts: { board: { part: id, program: BLINK.arduino(pin) }, r1: { part: 'generic/resistor', props: { ohms: 1000 } }, led: 'generic/led-5mm' },
+    parts: { board: { part: id, program: write(pin) }, r1: { part: 'generic/resistor', props: { ohms: 1000 } }, led: 'generic/led-5mm' },
     wires: [[`board.${pin}`, 'r1.1'], ['r1.2', 'led.A'], ['led.K', 'board.GND']] as [string, string][],
   });
   const plain = item.pins.filter((p) => p.kind === 'io' && !p.notes?.some((n) => n.level !== 'info') && !(p.functions ?? []).some((f) => /^(UART|I2C|SPI|USB|TX|RX)/.test(f)));
@@ -55,7 +69,7 @@ function blink(id: string, shelf: Shelf, lang: Lang): { project: Project; check:
     const word = /^(?:D|GPIO|GP)(\d+)$/.exec(pin.id)?.[1] ?? pin.id;
     try {
       const project = change({ format: 1, name: 'blink', items: [], wires: [] }, wish(pin.id), shelf, lang);
-      project.items[0]!.code = BLINK.arduino(word);
+      project.items[0]!.code = write(word);
       return { project, check: [{ run: 0.25, said: 'on', lit: { led: true } }, { run: 0.5, said: 'off', lit: { led: false } }] };
     } catch {
       continue;
@@ -73,7 +87,7 @@ export function init(folder: string, { from, board = 'arduino/uno-r3' }: { from?
   const items = project.items.map((p) => {
     const { code, language, ...rest } = p;
     if (!code?.trim() || !runsSketches(shelf.get(p.item)!)) return p;
-    const file = `${p.uid}.${language === 'python' && speaksPython(shelf.get(p.item)!) ? 'py' : 'ino'}`;
+    const file = `${p.uid}.${languageOf(shelf.get(p.item), language) === 'python' ? 'py' : 'ino'}`;
     programs[p.uid] = file;
     files.set(file, code.endsWith('\n') ? code : `${code}\n`);
     return rest;

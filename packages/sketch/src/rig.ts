@@ -1,9 +1,11 @@
 import type { Item } from '@coff/catalog';
 import { isFlat, isPulse, resetsOf, type Bench, type PinHand } from '@coff/project';
 import { wakeUp } from './avr.ts';
+import type { Beside } from './beside.ts';
 import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
+import { isStrip } from './devices/lights.ts';
 import type { Engine, Language, Program } from './engine.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
@@ -14,6 +16,7 @@ import { Net } from './net.ts';
 import { readPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
 import type { Talk } from './talk.ts';
+import { PLAIN, through } from './uart.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
@@ -26,7 +29,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
   const board = boardOf(item);
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
-    if (language === 'python') return { program: readPython(source, board.chip) };
+    if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip) };
     const { code, warnings, lines, variables } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints });
     return {
       program: {
@@ -53,11 +56,16 @@ export function build(source: string, item: Item, language: Language = 'arduino'
 
 /** Seconds that go by between two looks at the other boards. */
 const SLICE = 1e-3;
+/** The same when one of several boards has something that works next to its program, such as the PIO of a Pico. */
+const THIN = 2e-5;
 /** Microseconds a program may be ahead of the circuit when it reads a pin. Where nothing moves in the circuit, there is nothing to miss. */
 const AHEAD = 12;
 const CALM = 1000;
 /** Characters of the serial monitor that are kept. */
 const ROOM = 60_000;
+
+/** A pin that is really held at 1 or 0. */
+const strong = (hand: PinHand | undefined): boolean => hand === 'high' || hand === 'low';
 
 /** A board that works through its program. */
 export class Controller implements World {
@@ -68,6 +76,7 @@ export class Controller implements World {
   readonly program: Program;
   machine: Engine;
   watching = false;
+  beside: Beside | undefined;
   inbox: number[] = [];
   /** What the program told its pins, for the drawing. */
   readonly hands = new Map<string, PinHand>();
@@ -120,6 +129,7 @@ export class Controller implements World {
     this.inbox = [];
     this.talks = [];
     this.watching = this.again = false;
+    this.beside = undefined;
     this.leave();
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
@@ -129,6 +139,11 @@ export class Controller implements World {
         mode(this.machine, n, 'out');
         write(this.machine, n, 1);
       }
+    // Its pins start with these resistors: "Pull" in the table of alternative functions, BCM2835 ARM Peripherals.
+    if (this.chip.family === 'linux') {
+      for (const n of this.chip.pins.keys()) this.drive(n, n < 9 ? 'up' : 'down');
+      this.used.clear();
+    }
   }
 
   /** Seconds since the start of the program. */
@@ -179,9 +194,9 @@ export class Controller implements World {
   }
 
   /** A line the person sends over the serial line. */
-  send(words: string): void {
+  send(words: string, end = '\n'): void {
     // 64 bytes fit into the board. What comes on top is lost.
-    for (const c of toBytes(`${words}\n`)) if (this.inbox.length < (this.chip.kind === 'avr' ? 64 : 256)) this.inbox.push(c.charCodeAt(0));
+    for (const c of this.across(toBytes(`${words}${end}`), this.window, this.rate)) if (this.inbox.length < (this.chip.kind === 'avr' ? 64 : 256)) this.inbox.push(c.charCodeAt(0));
   }
 
   run(until: number, work: number): void {
@@ -193,28 +208,79 @@ export class Controller implements World {
   }
 
   sync(time: number): void {
+    // What works next to the program is late, so it comes first.
+    this.beside?.run(time);
+    this.own(time);
+  }
+  /** Second at which something next to the program wants to do something. */
+  get besides(): number {
+    return this.beside && !this.held ? this.start + this.beside.next / 1e6 : Infinity;
+  }
+  /** That goes on while the program sleeps, and also after it has ended. */
+  aside(until: number, turn = false): void {
+    this.beside?.run((until - this.start) * 1e6, turn);
+  }
+  together(time: number): boolean {
+    return this.rig.together(this.start + time / 1e6);
+  }
+  /** The circuit alone comes up to this moment. */
+  private own(time: number): void {
     const { bench } = this.rig;
+    if (this.late.size) {
+      for (const id of this.late) bench.drive(this.uid, id, this.hands.get(id));
+      this.late.clear();
+    }
     const more = this.start + time / 1e6 - bench.time;
     if (more > 1e-9) bench.run(more);
+  }
+
+  /** Pins that only lead to lights which take their bits one by one. The circuit does not have to work out each of these. */
+  private quick(id: string): boolean {
+    const { bench, wiring } = this.rig;
+    if (bench.recording) return false;
+    if (this.quickAt !== bench.version) (this.quicks.clear(), (this.quickAt = bench.version));
+    let yes = this.quicks.get(id);
+    if (yes === undefined) {
+      const ends = bench.reach(this.uid, id);
+      this.quicks.set(id, (yes = ends.length > 0 && ends.every(([uid, pin]) => isStrip(wiring.device(uid), pin) || bench.project.items.some((p) => p.uid === uid && bench.items.get(p.item)?.category === 'passive'))));
+    }
+    return yes;
+  }
+  private quickAt = -1;
+  private readonly quicks = new Map<string, boolean>();
+  /** Such pins, as long as the circuit has not heard of their last change. */
+  private readonly late = new Set<string>();
+
+  quiet(time: number): number {
+    this.sync(time);
+    return (this.rig.bench.quiet - this.start) * 1e6;
+  }
+  get changed(): number {
+    return this.rig.bench.changed;
+  }
+  get circuit(): number {
+    return (this.rig.bench.time - this.start) * 1e6;
   }
 
   check(): void {
     if (this.machine instanceof Machine) watch(this.machine);
   }
 
-  drive(pin: number, hand: PinHand | undefined): void {
+  drive(pin: number, hand: PinHand | undefined, time = this.machine?.time ?? 0): void {
     const ids = this.board.ids.get(pin);
     if (!ids) return;
     this.used.add(pin);
     const before = this.hands.get(ids[0]!);
     if (before === hand || (isPulse(before) && isPulse(hand) && before.duty === hand.duty && before.hertz === hand.hertz) || (isFlat(before) && isFlat(hand) && before.volts === hand.volts)) return;
-    this.sync(this.machine?.time ?? 0);
+    const quick = this.beside?.busy === true && strong(before) && strong(hand) && ids.length === 1 && this.quick(ids[0]!);
+    if (!quick) this.sync(time);
     for (const id of ids) {
       if (hand === undefined) this.hands.delete(id);
       else this.hands.set(id, hand);
-      this.rig.bench.drive(this.uid, id, hand);
+      if (quick) this.late.add(id);
+      else this.rig.bench.drive(this.uid, id, hand);
     }
-    this.rig.wiring.now = this.at;
+    this.rig.wiring.now = this.start + time / 1e6;
     for (const id of ids) this.rig.wiring.tell(this.uid, id, hand);
     this.rig.changes++;
   }
@@ -224,7 +290,7 @@ export class Controller implements World {
     const { bench } = this.rig;
     const ids = this.board.ids.get(pin);
     if (!ids || !this.board.ground) return undefined;
-    if (this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
+    if (this.beside ? !this.beside.busy : this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
     for (const id of ids) {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
@@ -254,7 +320,17 @@ export class Controller implements World {
     return now;
   }
 
-  print(bytes: string): void {
+  /** Bits in a second on the line to the computer, where the program sets them, and those that a person chose for the window. */
+  rate: number | undefined;
+  window: number | undefined;
+  /** What arrives when both sides do not have the same speed. */
+  private across(bytes: string, from: number | undefined, to: number | undefined): string {
+    return from && to && from !== to ? through(bytes, from, PLAIN, to, PLAIN) : bytes;
+  }
+
+  print(bytes: string, baud?: number): void {
+    this.rate = baud;
+    bytes = this.across(bytes, baud, this.window);
     this.bytes += bytes;
     this.received += bytes.length;
     if (this.bytes.length > ROOM * 1.2) this.bytes = this.bytes.slice(-ROOM);
@@ -286,6 +362,9 @@ export class Controller implements World {
 
   note(key: string, tr: string, en: string): void {
     if (!this.notes.has(key)) this.notes.set(key, { ...this.machine.spot(), text: { tr: readable(tr), en: readable(en) } });
+  }
+  unsay(key: string): void {
+    this.notes.delete(key);
   }
 }
 
@@ -366,20 +445,50 @@ export class Rig {
     while (bench.time < end - 1e-10 && !bench.short && !bench.lost && !this.halted) {
       const left = stop - performance.now();
       if (left <= 0) break;
-      let to = Math.min(end, bench.time + SLICE);
+      let to = Math.min(end, bench.time + (controllers.length > 1 && controllers.some((c) => c.beside) ? THIN : SLICE));
       for (const { c, pin } of this.resets) {
         const volts = pin === undefined ? undefined : bench.probe(c.uid, pin, c.board.ground!);
         c.hold(bench.pressed(c.uid, 'RESET') || (volts !== undefined && volts < 0.3 * c.chip.volts));
       }
-      for (const c of controllers) {
+      for (const c of this.wiring.inTurn(controllers)) {
         if (c.problem || c.held) continue;
         c.run(to, left);
         to = Math.max(bench.time, Math.min(to, c.at));
       }
+      this.aside(to);
       if (to > bench.time) bench.run(to - bench.time, Math.max(1, stop - performance.now()));
       this.wiring.tend();
+      this.net.air.phone.tend(bench.time);
     }
     if (bench.short) this.off = true;
     return bench.time - begin;
+  }
+
+  /** Two boards may talk over wires with what works next to their programs, so neither of them runs ahead. */
+  together(to: number): boolean {
+    if (this.turns || !this.several) return false;
+    this.turns = true;
+    this.aside(to);
+    this.turns = false;
+    return true;
+  }
+  private turns = false;
+  private get several(): boolean {
+    return this.controllers.filter((c) => c.beside).length > 1;
+  }
+  /** What works next to the programs does so up to this second, in the right order across all boards. */
+  private aside(to: number): void {
+    const { several } = this;
+    for (;;) {
+      let first: Controller | undefined;
+      let [at, second] = [to, to];
+      for (const c of this.controllers) {
+        const next = c.beside ? c.besides : Infinity;
+        if (next < at) [first, second, at] = [c, at, next];
+        else if (next < second) second = next;
+      }
+      if (!first) return;
+      first.aside(Math.max(second, at + 1e-10), several);
+    }
   }
 }

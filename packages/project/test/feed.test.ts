@@ -20,7 +20,7 @@ const fed = ({ project, items }: { project: Project; items: Parameters<typeof fe
 describe('where a board has its power from', () => {
   it('is the cable of a computer as long as nothing else leads to it', () => {
     expect(fed(build(PARTS, LED))).toBe('computer');
-    expect(fed(build({ u: 'raspberry-pi/4-model-b' }, []))).toBe('charger');
+    for (const pi of ['4-model-b', '3-model-b', 'zero']) expect(fed(build({ u: `raspberry-pi/${pi}` }, []))).toBe('charger');
   });
 
   it('is the battery that is wired to its input, also over a switch', () => {

@@ -1,5 +1,8 @@
 import type { Library } from '../library.ts';
+import { ESP_HEADERS } from '../esp-rmt.ts';
+import { PICO_HEADERS } from '../pico/index.ts';
 import { AIR } from './air.ts';
+import { BLE } from './ble.ts';
 import { BUS } from './bus.ts';
 import { CLIMATE } from './climate.ts';
 import { FONT_HEADERS } from './gfx-fonts.ts';
@@ -16,6 +19,7 @@ import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { ESP32_SERVO, SERVO } from './servo.ts';
 import { SPI } from './spi.ts';
+import { ESP_SPI_COMMON, ESP_SPI_SLAVE, PICO_SPI_SLAVE } from './spi-slave.ts';
 import { STD } from './std.ts';
 import { STORE } from './store.ts';
 import { TALK } from './talk.ts';
@@ -29,6 +33,9 @@ import { WIRE } from './wire.ts';
 export const HEADERS: Record<string, Library> = {
   'Wire.h': WIRE,
   'SPI.h': SPI,
+  'SPISlave.h': PICO_SPI_SLAVE,
+  'driver/spi_common.h': ESP_SPI_COMMON,
+  'driver/spi_slave.h': ESP_SPI_SLAVE,
   'CoffLink.h': LINK,
   'Servo.h': SERVO,
   'ESP32Servo.h': ESP32_SERVO,
@@ -44,6 +51,7 @@ export const HEADERS: Record<string, Library> = {
   ...STORE,
   ...TALK,
   ...RADIO,
+  ...BLE,
   ...NET,
   ...AIR,
   ...HEAT,
@@ -52,4 +60,6 @@ export const HEADERS: Record<string, Library> = {
   ...PANELS,
   ...BUS,
   ...STD,
+  ...ESP_HEADERS,
+  ...PICO_HEADERS,
 };

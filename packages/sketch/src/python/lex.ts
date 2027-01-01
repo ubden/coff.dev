@@ -1,6 +1,6 @@
 import { fail, type Spot } from '../problem.ts';
 import { toBytes } from '../lex.ts';
-import { Bytes, Float, small, type Value } from './value.ts';
+import { Bytes, era, Float, small, type Value } from './value.ts';
 
 /** A piece of an f-string: text, or something to work out. */
 export type FToken = string | { code: string; at: Spot; show: 0 | 1 | 2; form?: FToken[] };
@@ -152,6 +152,20 @@ export function tokens(source: string, line = 1, col = 1): Token[] {
     }
   }
 
+  /** The place behind the brace that closes this one. Quotes in between are texts of their own. */
+  function behind(from: number): number {
+    let quote = '';
+    for (let j = from, deep = 0; j < code.length && code[j] !== '\n'; j++) {
+      const c = code[j]!;
+      if (quote) {
+        if (c === quote) quote = '';
+      } else if (c === '"' || c === "'") quote = c;
+      else if (c === '{') deep++;
+      else if (c === '}' && --deep === 0) return j + 1;
+    }
+    return from + 1;
+  }
+
   /** Reads a text up to its closing quote. */
   function readText(prefix: string, quote: string): void {
     const from = i;
@@ -169,6 +183,12 @@ export function tokens(source: string, line = 1, col = 1): Token[] {
         fail(first, `Bu metin kapanmamış: sonunda ${name} eksik.`, `This text was never closed: a ${name} is missing at its end.`);
       }
       if (code.startsWith(quote, i)) break;
+      // Since Python 3.12 the same quotes may stand again between the braces of an f-string.
+      if (c === '{' && era.three && prefix.includes('f')) {
+        if (code[i + 1] === '{') i += 2;
+        else i = behind(i);
+        continue;
+      }
       if (c === '\\') i++;
       if (code[i] === '\n') {
         line++;
@@ -181,13 +201,22 @@ export function tokens(source: string, line = 1, col = 1): Token[] {
     const token: Token = { kind: 'text', text: quote, ...first, length: line === firstLine ? i - from : first.length };
     if (prefix.includes('f')) out.push({ ...token, kind: 'fstring', parts: pieces(inner, raw, firstLine, first.col + prefix.length + quote.length) });
     else if (bytes) out.push({ ...token, value: new Bytes(Uint8Array.from(raw ? toBytes(inner) : unescape(inner, true), (ch) => ch.charCodeAt(0))) });
-    else out.push({ ...token, value: raw ? inner : unescape(inner, false) });
+    else out.push({ ...token, value: raw ? inner : unescape(inner, false, first) });
   }
 }
 
+/** Signs that programs call by their name in Unicode: "\\N{DEGREE SIGN}". There are far too many to know all of them. */
+const NAMED: Record<string, string> = { 'DEGREE SIGN': '°', 'DEGREE CELSIUS': '℃', 'DEGREE FAHRENHEIT': '℉', 'MICRO SIGN': 'µ', 'GREEK SMALL LETTER MU': 'μ', 'GREEK SMALL LETTER PI': 'π', 'GREEK CAPITAL LETTER OMEGA': 'Ω', 'OHM SIGN': 'Ω', 'PLUS-MINUS SIGN': '±', 'SUPERSCRIPT TWO': '²', 'SUPERSCRIPT THREE': '³', 'EURO SIGN': '€', BULLET: '•', 'MIDDLE DOT': '·', 'EN DASH': '\u2013', 'EM DASH': '\u2014', 'NO-BREAK SPACE': '\u00a0', 'FULL BLOCK': '█', 'LIGHT SHADE': '░', 'BLACK CIRCLE': '●', 'WHITE CIRCLE': '○', 'BLACK HEART SUIT': '♥', 'CHECK MARK': '✓', 'HEAVY CHECK MARK': '✔', 'LEFTWARDS ARROW': '←', 'UPWARDS ARROW': '↑', 'RIGHTWARDS ARROW': '→', 'DOWNWARDS ARROW': '↓', SNOWMAN: '☃', 'BLACK SUN WITH RAYS': '☀', CLOUD: '☁' };
+
 /** Puts the real characters in the place of \n and the like. */
-function unescape(text: string, bytes: boolean): string {
+function unescape(text: string, bytes: boolean, at?: Spot): string {
   if (!text.includes('\\')) return bytes ? toBytes(text) : text;
+  if (era.three && !bytes) {
+    text = text.replace(/((?:^|[^\\])(?:\\\\)*)\\N\{([^}]*)\}/g, (_, before: string, name: string) => {
+      const sign = NAMED[name.toUpperCase()];
+      return sign === undefined && at ? fail(at, `Coff "${name}" adını bilmiyor. İşaretin kendisini tırnağın içine yaz.`, `Coff does not know the name "${name}". Write the sign itself into the quotes.`) : `${before}${sign}`;
+    });
+  }
   const whole = text.replace(/\\(?:\n|x([\da-fA-F]{2})|u([\da-fA-F]{4})|U([\da-fA-F]{8})|([0-7]{1,3})|([\s\S]))|[^\\]+/g, (all, hex?: string, u?: string, big?: string, octal?: string, one?: string) => {
     if (all[0] !== '\\') return bytes ? toBytes(all) : all;
     if (hex) return String.fromCharCode(parseInt(hex, 16));
@@ -206,7 +235,7 @@ function pieces(text: string, raw: boolean, line: number, col: number, nested = 
   let plain = '';
   let i = 0;
   const flush = (): void => {
-    if (plain) out.push(raw ? plain : unescape(plain, false));
+    if (plain) out.push(raw ? plain : unescape(plain, false, { line, col, length: 1 }));
     plain = '';
   };
   /** Line and column of a place in the text. */
@@ -222,6 +251,13 @@ function pieces(text: string, raw: boolean, line: number, col: number, nested = 
       continue;
     }
     if (c === '}') fail(place(i, 1), 'f metninde } tek başına durmaz. Ekranda } görmek istiyorsan iki kez yaz: }}', 'A } cannot stand alone in an f-string. To show one, write it twice: }}');
+    // The brackets of \N{DEGREE SIGN} belong to the name of the sign.
+    const named = era.three && !raw && c === '{' && /(^|[^\\])(\\\\)*\\N$/.test(plain) ? text.indexOf('}', i) : -1;
+    if (named > 0) {
+      plain += text.slice(i, named + 1);
+      i = named + 1;
+      continue;
+    }
     if (c !== '{') {
       plain += c;
       i++;
@@ -254,8 +290,8 @@ function pieces(text: string, raw: boolean, line: number, col: number, nested = 
     }
     if (text[i] === '!') {
       const how = text[i + 1];
-      if (how !== 'r' && how !== 's') fail(place(i, 2), 'Ünlemden sonra r ya da s gelir: {ad!r}', 'After the exclamation mark comes r or s: {name!r}');
-      show = how === 'r' ? 1 : 2;
+      if (how !== 'r' && how !== 's' && !(how === 'a' && era.three)) fail(place(i, 2), 'Ünlemden sonra r ya da s gelir: {ad!r}', 'After the exclamation mark comes r or s: {name!r}');
+      show = how === 's' ? 2 : 1;
       i += 2;
     }
     let form: FToken[] | undefined;

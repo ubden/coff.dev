@@ -1,0 +1,310 @@
+{
+ "id": "orders-for-a-pico",
+ "order": 492,
+ "minutes": 30,
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pico'ya sözle emir",
+  "en": "Orders for a Pico"
+ },
+ "summary": {
+  "tr": "ESP32'ye yazdığın söz seri hattan Pico'ya gider; C++ ile Python aynı iki kabloda anlaşır.",
+  "en": "The word you type into the ESP32 goes to a Pico over a serial line; C++ and Python get along on the same two wires."
+ },
+ "project": {
+  "format": 1,
+  "name": "Orders for a Pico",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     72.9,
+     1.05
+    ],
+    "rot": 0,
+    "name": "Pico",
+    "code": "from machine import PWM, Pin, UART\n\nuart = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5), timeout=100)\nled = PWM(Pin(16), freq=1000)\nPERCENT = {\"off\": 0, \"half\": 50, \"on\": 100}\n\nwhile True:\n    order = uart.readline()\n    if not order:\n        continue\n    word = order.decode().strip()\n    if word in PERCENT:\n        led.duty_u16(PERCENT[word] * 65535 // 100)\n        uart.write(\"LED {}%\\n\".format(PERCENT[word]))\n    else:\n        uart.write(\"?\\n\")\n",
+    "language": "python"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     115.9,
+     0.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     130.63,
+     37.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     139.76,
+     19.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "pico",
+     "GP5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "pico",
+     "GP4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "pico",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pico",
+     "GP16"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pico",
+     "GND7"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kabloları çaprazla",
+    "en": "Cross the wires"
+   },
+   "text": {
+    "tr": "Birinin TX pini ötekinin RX pinine gider: ESP32'nin GPIO17'si Pico'nun GP5'ine, Pico'nun GP4'ü ESP32'nin GPIO16'sına. Konuşanın ağzı dinleyenin kulağına bağlanır. İki kart da 3,3 volttur, araya bir şey gerekmez.",
+    "en": "TX of one goes to RX of the other: GPIO17 of the ESP32 to GP5 of the Pico, and GP4 of the Pico to GPIO16 of the ESP32. The mouth of one belongs to the ear of the other. Both boards work with 3.3 V, so nothing is needed in between."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO17"
+    ],
+    [
+     "pico",
+     "GP5"
+    ],
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND ve LED",
+    "en": "GND and the LED"
+   },
+   "text": {
+    "tr": "GND'leri birleştir. LED, 470 Ω dirençle Pico'nun GP16 pinine bağlanır; direnç akımı 3 mA'de tutar.",
+    "en": "Join the GNDs. The LED goes to GP16 of the Pico through 470 Ω, which keeps the current at 3 mA."
+   },
+   "pins": [
+    [
+     "esp",
+     "GND3"
+    ],
+    [
+     "pico",
+     "GND2"
+    ],
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dil değil, hız aynı olsun",
+    "en": "Same speed, any language"
+   },
+   "text": {
+    "tr": "ESP32 C++ ile, Pico MicroPython ile yazıldı. Hattan yalnız harfler geçer, dilin önemi yoktur. Hız iki yanda da 9600 olmalı.",
+    "en": "The program of the ESP32 is C++, that of the Pico is MicroPython. Only letters go over the wire, so the language does not matter. The speed has to be 9600 on both sides."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO17"
+    ],
+    [
+     "pico",
+     "GP5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Emir ver",
+    "en": "Give an order"
+   },
+   "text": {
+    "tr": "ESP32'nin seri ekranına on, half ya da off yaz. Pico emri satır sonuna kadar okur, LED'i ayarlar ve cevap yazar. Bilmediği söze soru işareti gönderir.",
+    "en": "Type on, half or off into the serial monitor of the ESP32. The Pico reads up to the end of the line, sets the LED and writes an answer. For a word it does not know it sends a question mark."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "// Bilgisayardan geleni Pico'ya, Pico'dan geleni bilgisayara verir\nvoid setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);  // 16 dinler, 17 konuşur\n  Serial.println(\"on, half ya da off yaz\");\n}\n\nvoid loop() {\n  while (Serial.available()) Serial2.write(Serial.read());\n  while (Serial2.available()) {\n    char letter = Serial2.read();\n    Serial.write(letter);\n  }\n}\n",
+  "en": "// Hands what the computer sends to the Pico, and back\nvoid setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);  // 16 listens, 17 talks\n  Serial.println(\"Type on, half or off\");\n}\n\nvoid loop() {\n  while (Serial.available()) Serial2.write(Serial.read());\n  while (Serial2.available()) {\n    char letter = Serial2.read();\n    Serial.write(letter);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki TX pinini birbirine bağlarsan ne olur?",
+    "en": "What if you join the two TX pins?"
+   },
+   "answer": {
+    "tr": "İki kart aynı kabloya konuşur, dinleyen kalmaz. Boşta ikisi de 1 verir ve bir şey bozulmaz; ama biri 0 verince iki çıkış birbirine karşı çalışır, pinlerden fazla akım geçer.",
+    "en": "Both boards talk into the same wire and nobody listens. At rest both give 1 and nothing breaks; but when one gives 0 the two outputs work against each other and too much current flows through the pins."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Type on",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "send": "on\n",
+   "run": 0.4,
+   "said": "LED 100%",
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "pico.GP16": [
+     3.1,
+     3.4
+    ]
+   }
+  },
+  {
+   "send": "half\n",
+   "run": 0.4,
+   "said": "LED 50%",
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "pico.GP16": [
+     1.5,
+     1.75
+    ]
+   }
+  },
+  {
+   "send": "off\n",
+   "run": 0.4,
+   "said": "LED 0%",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "send": "dance\n",
+   "run": 0.4,
+   "said": "?",
+   "unsaid": "LED"
+  }
+ ]
+}

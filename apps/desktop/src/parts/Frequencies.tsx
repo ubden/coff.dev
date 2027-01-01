@@ -11,7 +11,7 @@ import { F } from '../texts-frequency.ts';
 import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
 import { endName, hertzText, partName, type Channel } from './Meter.tsx';
-import { useNumber, usePercent } from './Pins.tsx';
+import { useNumber, usePercent } from './numbers.ts';
 
 /** How much arrives, how far it shifts, and what the circuit hisses by itself. */
 export type View = 'times' | 'degrees' | 'noise';

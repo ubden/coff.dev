@@ -3,10 +3,12 @@ import { buttonsOf } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
+import { RMT_HINTS, rmtMacros } from './esp-rmt.ts';
 import { TASKS } from './tasks.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';
 import { MACROS } from './macros.ts';
+import { PICO, PICO_HINTS, picoMacros } from './pico/index.ts';
 import { AVR, WIDE, type Sizes } from './types.ts';
 
 /** What a program finds on a board. */
@@ -41,8 +43,10 @@ const INSIDE: Record<string, Record<string, number>> = {
   'sparkfun/pro-micro-5v': { LED_BUILTIN_RX: 17, LED_BUILTIN_TX: 30 },
   'arduino/nano-33-ble': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25 },
   'arduino/nano-33-ble-sense-rev2': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25 },
-  'arduino/nano-r4': { LED_BUILTIN: 22, LEDR: 23, LEDG: 24, LEDB: 25 },
+  'arduino/nano-r4': { LED_BUILTIN: 22, LEDR: 23, LEDG: 24, LEDB: 25, QWIIC_SDA: 27, J4: 27, QWIIC_SCL: 26, J3: 26 },
   'arduino/nano-esp32': { GPIO45: 16 },
+  // variant.cpp of the core for the Uno R4.
+  'arduino/uno-r4-wifi': { QWIIC_SDA: 27, QWIIC_SCL: 26 },
   'raspberry-pi/pico-w': { WL_GPIO0: 64 },
   'raspberry-pi/pico-2-w': { WL_GPIO0: 64 },
   'seeed/xiao-nrf52840': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12 },
@@ -224,6 +228,8 @@ const SECOND: Record<string, readonly [sda: number, scl: number]> = {
   'adafruit/metro-rp2040': [2, 3],
   'adafruit/qt-py-esp32-s3': [41, 40],
   'adafruit/qt-py-rp2040': [22, 23],
+  'arduino/nano-r4': [27, 26],
+  'arduino/uno-r4-wifi': [27, 26],
   'dfrobot/beetle-rp2040': [2, 3],
   'pimoroni/pico-plus-2': [6, 7],
   'pimoroni/tiny-2040': [6, 7],
@@ -580,8 +586,8 @@ const familyOf = (chip: string): Chip['family'] | undefined => {
   if (/RA4M1/.test(chip)) return 'other';
   if (/^ESP/.test(chip)) return 'esp32';
   if (/^RP2\d{3}/.test(chip)) return 'rp2040';
-  // The Raspberry Pi with Linux runs no sketches.
-  if (/^(BCM|RP3A0)/.test(chip)) return undefined;
+  // The Raspberry Pi with Linux runs no sketches, only programs in Python.
+  if (/^(BCM|RP3A0)/.test(chip)) return 'linux';
   return /^(nRF|(AT)?SAMD|STM32|IMXRT)/.test(chip) ? 'other' : undefined;
 };
 
@@ -591,6 +597,8 @@ const modelOf = (chip: string): string => /^ESP32-(?:S[23]|C[356]|H2|P4)/.exec(c
 /** What to say about names that this board does not have, although many others do. */
 function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: Item, ids: ReadonlyMap<number, readonly string[]>): Record<string, Text> {
   const hints: Record<string, Text> = coreOf(modelOf(item.chip!)).length ? { ...ELSEWHERE } : strangers();
+  if (family === 'rp2040') Object.assign(hints, PICO_HINTS);
+  if (family === 'esp32') Object.assign(hints, RMT_HINTS);
   if (!('INPUT_PULLDOWN' in WAYS[family])) hints['INPUT_PULLDOWN'] = { tr: 'Bu kartın çipinde aşağı çeken direnç yok. Düğmeyi GND\'ye bağla ve INPUT_PULLUP yaz; ya da INPUT yaz ve pinle GND arasına 10 kΩ direnç koy.', en: 'The chip of this board has no resistor to ground. Wire the button to GND and write INPUT_PULLUP, or write INPUT and put a resistor of 10 kΩ between the pin and GND.' };
   if (alone) {
     const [rx, tx] = [alone.rx, alone.tx].map((n) => item.pins.find((p) => p.id === ids.get(n)?.[0])?.id);
@@ -600,8 +608,12 @@ function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: I
   return hints;
 }
 
-/** Whether a board is programmed with Arduino sketches. A Raspberry Pi with Linux is not. */
+/** Whether programs run on a board. */
 export const runsSketches = (item: Pick<Item, 'kind' | 'chip'>): boolean => item.kind === 'board' && !!item.chip && !!familyOf(item.chip);
+/** Whether it is a computer with Linux: a Raspberry Pi. It runs Python 3 and no Arduino sketches. */
+export const runsLinux = (item: Pick<Item, 'kind' | 'chip'> | undefined): boolean => item?.kind === 'board' && !!item.chip && familyOf(item.chip) === 'linux';
+/** The language of the program on a board. A Raspberry Pi knows Python only. */
+export const languageOf = (item: Item | undefined, language: 'arduino' | 'python' | undefined): 'arduino' | 'python' => (runsLinux(item) ? 'python' : (language ?? 'arduino'));
 
 /** Serial1, Serial2 and so on where the chip has them. `zero`: the line that a program reaches as Serial0. */
 const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });
@@ -669,7 +681,7 @@ function read(item: Item): Board | undefined {
     }
     return undefined;
   };
-  const byGpio = (family === 'esp32' || family === 'esp8266' || family === 'rp2040') && !/^arduino\/nano-(esp32|rp2040-connect)$/.test(item.id);
+  const byGpio = (family === 'esp32' || family === 'esp8266' || family === 'rp2040' || family === 'linux') && !/^arduino\/nano-(esp32|rp2040-connect)$/.test(item.id);
   const late: Pin[] = [];
   for (const p of io) {
     const n = byGpio ? numbered(p, /^(?:GPIO|IO|GP)(\d+)(?:_\d)?$/) : numbered(p, /^[DP](\d+)$/);
@@ -743,6 +755,8 @@ function read(item: Item): Board | undefined {
   // The core for the chips of Raspberry Pi has D0, D1 and so on for every board, by the number of the chip.
   if (family === 'rp2040' && byGpio && !NAMED.test(item.id)) for (const n of pins.keys()) if (n < 30 && !NAMES[item.id]?.[`D${n}`]) name(`D${n}`, n);
   const lamp = colorLight(item);
+  // A0 is the first pin that can measure: 26, and 40 on the larger RP2350B. The core names all of them, also those that end inside of the board.
+  if (family === 'rp2040' && byGpio) for (let i = 0; i < (pins.has(40) ? 8 : 4); i++) name(`A${i}`, (pins.has(40) ? 40 : 26) + i);
   const [rgbPin, count] = RGB[item.id] ?? [];
   const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin, order: lamp?.order };
   if (rgb) names['RGB_BUILTIN'] = rgb.alias;
@@ -761,7 +775,8 @@ function read(item: Item): Board | undefined {
   const own = LINES[item.id];
   // The boards of ST with a second USB chip only have Serial. A program has to make every other line itself.
   const alone = /^STM32/.test(item.chip!) && !SHARED.test(item.id);
-  const uarts = alone ? [undefined] : own ? [undefined, ...own.map((l) => l && { rx: l[0], tx: l[1] })] : SHARED.test(item.id) ? [main, ...more] : zero > 0 ? [undefined, ...more, main] : [undefined, ...(main ? [main] : []), ...more];
+  // What a Raspberry Pi prints comes to its screen. Its pins 14 and 15 are a line of their own.
+  const uarts = alone ? [undefined] : family === 'linux' ? [undefined, main] : own ? [undefined, ...own.map((l) => l && { rx: l[0], tx: l[1] })] : SHARED.test(item.id) ? [main, ...more] : zero > 0 ? [undefined, ...more, main] : [undefined, ...(main ? [main] : []), ...more];
 
   const lines: Chip['lines'] = {};
   const second = SECOND[item.id] ?? (family === 'rp2040' && !ONE_WIRE.test(item.id) ? ([26, 27] as const) : undefined);
@@ -786,9 +801,11 @@ function read(item: Item): Board | undefined {
   // The macro of the small boards gives a whole number, the function of the others does not.
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
   for (const word of BOARDS[item.id]?.split(' ') ?? []) macros[word] = '1';
-  if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
+  if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' }, rmtMacros(modelOf(item.chip!)));
   // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
   if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1', CONFIG_IDF_TARGET_ESP32: '1' });
+  // Bluetooth LE. The newer chips of Espressif bring NimBLE for it. The name of the board is read as words of C++, where 32s is none, so a number gets a _ in front.
+  if (item.features?.some((f) => f.what === 'bluetooth-le')) Object.assign(macros, { COFF_HAS_BLE: item.id.replace(/\b(?=\d)/g, '_') }, family === 'esp32' && modelOf(item.chip!) !== 'esp32' && { CONFIG_BT_ENABLED: '1', CONFIG_BT_NIMBLE_ENABLED: '1', CONFIG_NIMBLE_ENABLED: '1' });
   if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64', ...(/^(espressif|generic|waveshare|wemos)\//.test(item.id) && { PIN_RGB_LED: String(rgb.pin) }) });
   // Programs for many boards ask `#ifndef LED_BUILTIN` before they take a pin of their own. The name stands for itself, so messages keep it.
   if (names['LED_BUILTIN'] !== undefined) macros['LED_BUILTIN'] = 'LED_BUILTIN';
@@ -796,7 +813,7 @@ function read(item: Item): Board | undefined {
   if (names['LED_BUILTIN'] !== undefined && /^esp/.test(family)) macros['BUILTIN_LED'] = 'LED_BUILTIN';
   Object.assign(macros, NAMES[item.id]);
   if (family === 'esp8266') Object.assign(macros, { ESP8266: '1', ARDUINO_ARCH_ESP8266: '1' });
-  if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' });
+  if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' }, picoMacros(item.chip!));
   const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
@@ -804,11 +821,11 @@ function read(item: Item): Board | undefined {
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,
-    always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32, TASKS] : family === 'esp8266' ? [ESP8266] : [])],
+    always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32, TASKS] : family === 'esp8266' ? [ESP8266] : family === 'rp2040' ? [PICO] : [])],
     ids,
     numbers,
     high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,

@@ -1,0 +1,440 @@
+{
+ "id": "wifi-for-an-uno",
+ "order": 489,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uno'ya Wi-Fi ekle",
+  "en": "Give an Uno WiFi"
+ },
+ "summary": {
+  "tr": "Uno odadaki ışığı ölçer ve ESP32'ye söyler; ESP32 onu telefonda açılan bir sayfada gösterir.",
+  "en": "An Uno measures the light in the room and tells an ESP32, which shows it on a page for your phone."
+ },
+ "project": {
+  "format": 1,
+  "name": "Give an Uno WiFi",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     48,
+     0.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shifter",
+    "item": "adafruit/bss138-level-shifter-4",
+    "at": [
+     57.045,
+     18.595
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     100.15,
+     20.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     103.37,
+     37.68
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     52,
+     74
+    ],
+    "rot": 180,
+    "name": "Uno",
+    "code": "#include <Wire.h>\n\nvoid setup() {\n  Wire.begin();\n}\n\nvoid loop() {\n  byte light = map(analogRead(A0), 0, 1023, 0, 100);\n  Wire.beginTransmission(0x10);\n  Wire.write(light);\n  Wire.endTransmission();\n  delay(500);\n}\n"
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO21"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "5 volt ile 3,3 volt arasında",
+    "en": "Between 5 and 3.3 volts"
+   },
+   "text": {
+    "tr": "Uno hattı 5 V'a çeker, ESP32'nin pini en çok 3,6 V'a dayanır. Araya seviye çevirici koy: HV yanı Uno'nun, LV yanı ESP32'nindir. Baytlar iki yöne de geçer.",
+    "en": "The Uno pulls the line up to 5 V, a pin of the ESP32 takes 3.6 V at most. Put a level shifter in between: the HV side is for the Uno, the LV side for the ESP32. Bytes get through both ways."
+   },
+   "pins": [
+    [
+     "shifter",
+     "HV"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "shifter",
+     "LV"
+    ],
+    [
+     "esp",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hattı çek",
+    "en": "Lay the line"
+   },
+   "text": {
+    "tr": "Uno'nun A4 (SDA) ve A5 (SCL) pinleri B1 ile B2'ye, ESP32'nin GPIO21 ve GPIO22 pinleri A1 ile A2'ye gider. Bütün GND'ler ortaktır.",
+    "en": "A4 (SDA) and A5 (SCL) of the Uno go to B1 and B2, GPIO21 and GPIO22 of the ESP32 to A1 and A2. All GNDs are joined."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ],
+    [
+     "shifter",
+     "B1"
+    ],
+    [
+     "shifter",
+     "B2"
+    ],
+    [
+     "esp",
+     "GPIO21"
+    ],
+    [
+     "esp",
+     "GPIO22"
+    ],
+    [
+     "shifter",
+     "A1"
+    ],
+    [
+     "shifter",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı ölç",
+    "en": "Measure the light"
+   },
+   "text": {
+    "tr": "Işık sensörü ile 10 kΩ direnç 5 voltu bölüşür. Işık artınca sensörün direnci düşer, A0'daki gerilim yükselir.",
+    "en": "The light sensor and the 10 kΩ resistor share the 5 V. With more light the resistance of the sensor falls and the voltage at A0 rises."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uno yazar, ESP32 dinler",
+    "en": "The Uno writes, the ESP32 listens"
+   },
+   "text": {
+    "tr": "ESP32 Wire.begin(0x10) ile bir sensör gibi hatta oturur. Uno yarım saniyede bir 0x10 adresine bir bayt yazar. Baytlar gelince ESP32'deki receive fonksiyonu çalışır ve sayıyı saklar.",
+    "en": "With Wire.begin(0x10) the ESP32 sits on the line like a sensor. Twice a second the Uno writes a byte to the address 0x10. When it has come, the function receive on the ESP32 runs and keeps the number."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO21"
+    ],
+    [
+     "uno",
+     "A4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefondan bak",
+    "en": "Look with the phone"
+   },
+   "text": {
+    "tr": "Telefonunu \"Uno\" adlı ağa bağla, parola 12345678. Tarayıcıda 192.168.4.1 adresini aç: sayfa iki saniyede bir yenilenir.",
+    "en": "Connect your phone to the network \"Uno\" with the password 12345678. Open 192.168.4.1 in the browser: the page refreshes every two seconds."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n\nWebServer server(80);\nvolatile int light = -1;  // -1: Uno henüz yazmadı\n\n// Uno bir şey yazınca kendiliğinden çalışır\nvoid receive(int count) {\n  while (Wire.available()) light = Wire.read();\n}\n\nvoid showPage() {\n  String page = \"<!DOCTYPE html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\"\n                \"<meta http-equiv='refresh' content='2'><h1>\";\n  if (light < 0) page += \"Uno bekleniyor\";\n  else page += \"Işık: %\" + String(light);\n  server.send(200, \"text/html\", page + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.onReceive(receive);\n  Wire.begin(0x10);  // ESP32'nin hattaki adresi\n  WiFi.softAP(\"Uno\", \"12345678\");\n  Serial.println(WiFi.softAPIP());\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n\nWebServer server(80);\nvolatile int light = -1;  // -1: the Uno has not written yet\n\n// Runs by itself when the Uno has written something\nvoid receive(int count) {\n  while (Wire.available()) light = Wire.read();\n}\n\nvoid showPage() {\n  String page = \"<!DOCTYPE html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\"\n                \"<meta http-equiv='refresh' content='2'><h1>\";\n  if (light < 0) page += \"Waiting for the Uno\";\n  else page += \"Light (%): \" + String(light);\n  server.send(200, \"text/html\", page + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.onReceive(receive);\n  Wire.begin(0x10);  // the address of the ESP32 on the line\n  WiFi.softAP(\"Uno\", \"12345678\");\n  Serial.println(WiFi.softAPIP());\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "ESP32 varken Uno'ya ne gerek var?",
+    "en": "With an ESP32 there, what is the Uno for?"
+   },
+   "answer": {
+    "tr": "Bu devrede ESP32 ışığı kendisi de ölçebilir. Ama elinde 5 voltluk sensörleri olan, çalışan bir Uno projesi varsa ona dokunmadan yalnız Wi-Fi eklemiş olursun.",
+    "en": "In this circuit the ESP32 could measure the light itself. But if you already have a working Uno project with 5 V sensors, this adds WiFi and leaves the rest as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 1.5,
+   "said": "192.168.4.1",
+   "volts": {
+    "esp.GPIO21": [
+     3,
+     3.4
+    ],
+    "uno.A4": [
+     4.8,
+     5.1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Uno",
+    "password": "12345678"
+   },
+   "page": "Light (%): 0",
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.8
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Uno",
+    "password": "12345678"
+   },
+   "page": "Light (%): 80",
+   "run": 0.1
+  }
+ ]
+}

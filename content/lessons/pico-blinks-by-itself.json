@@ -1,0 +1,352 @@
+{
+ "id": "pico-blinks-by-itself",
+ "order": 496,
+ "minutes": 25,
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi kendine yanıp sönen LED",
+  "en": "An LED that blinks by itself"
+ },
+ "summary": {
+  "tr": "İki LED yanıp söner: birini program, ötekini Pico'nun PIO birimi sürer. Program takılınca yalnız birincisi durur.",
+  "en": "Two LEDs blink: the program works one, the PIO of the Pico the other. When the program gets stuck, only the first one stops."
+ },
+ "project": {
+  "format": 1,
+  "name": "An LED that blinks by itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.51,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki LED ve bir düğme",
+    "en": "Two LEDs and a button"
+   },
+   "text": {
+    "tr": "Yeşil LED GP15'e, kırmızı LED GP14'e 470 Ω dirençle bağlanır. Düğme GP16 ile GND arasındadır.",
+    "en": "The green LED goes to GP15 and the red one to GP14, each through 470 Ω. The button sits between GP16 and GND."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "PIO nedir?",
+    "en": "What is the PIO?"
+   },
+   "text": {
+    "tr": "Pico'nun içinde, işlemciden ayrı çalışan sekiz küçük makine vardır. Her biri birkaç komutluk kısa bir programı durmadan tekrarlar ve pinleri kendisi açıp kapatır. @asm_pio yazan fonksiyon böyle bir programdır.",
+    "en": "Inside a Pico there are eight small machines that work apart from the processor. Each one repeats a short program of a few instructions for ever and switches the pins by itself. The function below @asm_pio is such a program."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adımları say",
+    "en": "Count the steps"
+   },
+   "text": {
+    "tr": "Her komut bir adım sürer, köşeli parantezdeki sayı kadar da bekler. Makine saniyede 2000 adım atar. LED 7 + 1 + 32 × 31 = 1000 adım yanık kalır; bu yarım saniyedir.",
+    "en": "Each instruction takes one step and then waits as many as the number in the square brackets. The machine makes 2000 steps a second. The LED stays on for 7 + 1 + 32 × 31 = 1000 steps, which is half a second."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı takılı bırak",
+    "en": "Get the program stuck"
+   },
+   "text": {
+    "tr": "Düğmeyi basılı tut. Program küçük while döngüsünde kalır ve kırmızı LED donar. Yeşil LED hiçbir şey olmamış gibi devam eder.",
+    "en": "Hold the button down. The program stays in the little while loop and the red LED freezes. The green one goes on as if nothing had happened."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef blink():\n    set(pins, 1)     [6]     # yak\n    set(x, 31)\n    label(\"on\")\n    nop()            [29]\n    jmp(x_dec, \"on\")         # 32 kez döner, her turu 31 adım\n    set(pins, 0)     [6]     # söndür\n    set(x, 31)\n    label(\"off\")\n    nop()            [29]\n    jmp(x_dec, \"off\")\n\nmachine = StateMachine(0, blink, freq=2000, set_base=Pin(15))\nmachine.active(1)            # buradan sonra kendi başına çalışır\n\nred = Pin(14, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    red.toggle()\n    sleep_ms(500)\n    while button.value() == 0:   # düğme basılıyken program burada takılır\n        pass\n",
+  "en": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef blink():\n    set(pins, 1)     [6]     # on\n    set(x, 31)\n    label(\"on\")\n    nop()            [29]\n    jmp(x_dec, \"on\")         # 32 rounds of 31 steps\n    set(pins, 0)     [6]     # off\n    set(x, 31)\n    label(\"off\")\n    nop()            [29]\n    jmp(x_dec, \"off\")\n\nmachine = StateMachine(0, blink, freq=2000, set_base=Pin(15))\nmachine.active(1)            # from here on it works alone\n\nred = Pin(14, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    red.toggle()\n    sleep_ms(500)\n    while button.value() == 0:   # the program is stuck here while the button is down\n        pass\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yeşil LED'i iki kat hızlı yakıp söndürmek için neyi değiştirirsin?",
+    "en": "What do you change to make the green LED blink twice as fast?"
+   },
+   "answer": {
+    "tr": "freq değerini 4000 yaparsın. Adım sayısı aynı kalır, her adım yarı süre alır.",
+    "en": "Set freq to 4000. The number of steps stays the same, but each takes half the time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.25,
+   "lit": {
+    "green": true,
+    "red": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "green": false,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "green": false,
+    "red": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  },
+  {
+   "run": 2.2,
+   "hertz": {
+    "pico.GP15": [
+     0.99,
+     1.01
+    ],
+    "pico.GP14": [
+     0.98,
+     1.01
+    ]
+   }
+  }
+ ]
+}

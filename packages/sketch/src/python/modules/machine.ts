@@ -6,6 +6,7 @@ import { Bytes, hinted, NOT_IMPLEMENTED_ERROR, raise, VALUE_ERROR, type Value } 
 import { adcClass, DAC, padsOf, TOUCH } from './adc.ts';
 import { clockOf, core, FAMILIES, familyOf, macOf } from './board.ts';
 import { i2cClass, softI2cClass } from './i2c.ts';
+import { i2cTargetClass } from './i2c-target.ts';
 import { pinClass, pinOf, SIGNAL } from './pins.ts';
 import { pwmClass } from './pwm.ts';
 import { softSpiClass, spiClass } from './spi.ts';
@@ -29,7 +30,9 @@ function freq(m: Runner, v: Value): number | null {
     if (mhz !== 80 && mhz !== 160) raise(VALUE_ERROR, 'frequency can only be either 80Mhz or 160MHz');
   } else if (mhz < 16 || mhz > 300) raise(VALUE_ERROR, 'cannot change frequency');
   if (hertz !== clock.hertz) m.world.note('freq', 'machine.freq(...) burada programı hızlandırmaz ya da yavaşlatmaz: Coff çipi hep baştaki hızında çalıştırır.', 'machine.freq(...) does not make the program faster or slower here: Coff runs the chip at its first speed all the time.');
+  m.sync();
   clock.hertz = hertz;
+  for (const f of clock.told) f();
   return null;
 }
 
@@ -170,7 +173,7 @@ register(
       'bootloader(value=None, /)': nothing('bootloader()', 'bootloader()'),
       'I2S(*args, **named)': nothing('I2S (ses)', 'I2S for sound'),
       'SDCard(*args, **named)': nothing('machine.SDCard', 'machine.SDCard'),
-      ...(family === 'rp2040' && { 'I2CTarget(*args, **named)': nothing('I2CTarget', 'I2CTarget') }),
+      ...(m && family !== 'esp8266' && { I2CTarget: i2cTargetClass(m) }),
     };
     return table;
   },

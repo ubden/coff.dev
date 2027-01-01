@@ -15,7 +15,7 @@ import { useAnswer } from './answer.ts';
 import { Currents } from './Currents.tsx';
 import { Icon } from './Icon.tsx';
 import { Messages } from './Messages.tsx';
-import { useNumber, usePercent } from './Pins.tsx';
+import { useNumber, usePercent } from './numbers.ts';
 import { Resistances } from './Resistances.tsx';
 import { TriggerBar, type Watch } from './TriggerBar.tsx';
 import { paintSpectrum, type Band } from './spectrum.ts';

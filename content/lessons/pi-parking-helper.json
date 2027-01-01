@@ -1,0 +1,472 @@
+{
+ "id": "pi-parking-helper",
+ "order": 683,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Park yardımcısı",
+  "en": "Parking helper"
+ },
+ "summary": {
+  "tr": "Uzaklık sensörü duvara ne kadar kaldığını ölçer; yeşil, sarı ve kırmızı ışık sana ne zaman duracağını söyler.",
+  "en": "A distance sensor measures how far the wall is; a green, a yellow and a red light tell you when to stop."
+ },
+ "project": {
+  "format": 1,
+  "name": "Parking helper",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     14,
+     -86.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     43.97,
+     -51.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     53.1,
+     -67.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     59.21,
+     -51.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     68.34,
+     -67.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     74.45,
+     -51.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     83.58,
+     -67.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     21.11,
+     -51.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     31.27,
+     -54.1
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2000
+    }
+   },
+   {
+    "uid": "sonar",
+    "item": "generic/hc-sr04",
+    "at": [
+     -55,
+     -79.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "sonar",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "sonar",
+     "Trig"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "sonar",
+     "Echo"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "sonar",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GND4"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç ışık",
+    "en": "Three lights"
+   },
+   "text": {
+    "tr": "Yeşil LED GPIO22'ye, sarı GPIO27'ye, kırmızı GPIO17'ye 470 Ω dirençle bağlanır.",
+    "en": "The green LED goes to GPIO22, the yellow one to GPIO27 and the red one to GPIO17, each through 470 Ω."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensöre 5 V ver",
+    "en": "Give the sensor 5 V"
+   },
+   "text": {
+    "tr": "HC-SR04 5 V ile çalışır. VCC, Pi'nin 5 V pinine gider. Trig pinine giden 3,3 V sensöre yeter.",
+    "en": "The HC-SR04 works with 5 V. VCC goes to the 5 V pin of the Pi. The 3.3 V that go to Trig are enough for the sensor."
+   },
+   "pins": [
+    [
+     "sonar",
+     "VCC"
+    ],
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Echo'yu böl",
+    "en": "Divide Echo"
+   },
+   "text": {
+    "tr": "Echo 5 V verir, Pi'nin pini ise en çok 3,3 V'a dayanır; doğrudan bağlarsan Pi bozulabilir. 1 kΩ ile 2 kΩ gerilimi bölüşür ve GPIO24'e 3,3 V gelir.",
+    "en": "Echo gives 5 V, but a pin of the Pi survives 3.3 V at most; connected directly, it can destroy the Pi. 1 kΩ and 2 kΩ share the voltage, and 3.3 V arrive at GPIO24."
+   },
+   "pins": [
+    [
+     "sonar",
+     "Echo"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r5",
+     "2"
+    ],
+    [
+     "pi",
+     "GPIO24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elini yaklaştır",
+    "en": "Move your hand closer"
+   },
+   "text": {
+    "tr": "distance uzaklığı metre olarak verir. 50 cm'den uzakta yeşil, 20 cm'ye kadar sarı, daha yakında kırmızı yanar.",
+    "en": "distance gives the distance in metres. Green is on beyond 50 cm, yellow down to 20 cm, and red when it is closer."
+   },
+   "pins": [
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "sonar",
+     "Echo"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import DistanceSensor, TrafficLights\n\nlights = TrafficLights(red=17, amber=27, green=22)\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)  # metre\n\nwhile True:\n    cm = sensor.distance * 100\n    lights.green.value = cm > 50\n    lights.amber.value = 20 < cm <= 50\n    lights.red.value = cm <= 20\n    print(f\"{cm:.0f} cm\")\n    sleep(0.2)\n",
+  "en": "from time import sleep\nfrom gpiozero import DistanceSensor, TrafficLights\n\nlights = TrafficLights(red=17, amber=27, green=22)\nsensor = DistanceSensor(echo=24, trigger=23, max_distance=2)  # metres\n\nwhile True:\n    cm = sensor.distance * 100\n    lights.green.value = cm > 50\n    lights.amber.value = 20 < cm <= 50\n    lights.red.value = cm <= 20\n    print(f\"{cm:.0f} cm\")\n    sleep(0.2)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "max_distance yazmasan ne olurdu?",
+    "en": "What would happen without max_distance?"
+   },
+   "answer": {
+    "tr": "gpiozero en çok 1 metre sayar: 1,5 metredeki duvar için de 100 cm yazardı.",
+    "en": "gpiozero counts up to 1 metre: it would print 100 cm for a wall 1.5 metres away too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 120
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "green": true,
+    "yellow": false,
+    "red": false
+   },
+   "said": "120 cm",
+   "volts": {
+    "pi.GPIO24": [
+     -0.01,
+     3.35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 35
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "green": false,
+    "yellow": true,
+    "red": false
+   },
+   "said": "35 cm"
+  },
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 12
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "green": false,
+    "yellow": false,
+    "red": true
+   },
+   "said": "12 cm"
+  }
+ ]
+}
