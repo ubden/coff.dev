@@ -50,6 +50,7 @@ export const SYMBOLS = {
   motor: loose.motor,
   terminal: loose.terminal,
   block: loose.block,
+  barrel: loose.barrel,
   disc: loose.disc,
   ldr: loose.ldr,
   breadboard: loose.breadboard,

@@ -439,6 +439,19 @@ export const block = define<{ w: number; h: number; tone: string; r?: number; te
   },
 });
 
+/** Round body that lies up and down the drawing: the housing of a motor, a shaft, a spring ring. `z`: height of its axis above the ground, `d / 2` when it lies there. */
+export const barrel = define<{ d: number; length: number; tone: string; z?: number; material?: Solid['material'] }>({
+  size: (p) => [p.d, p.length],
+  draw: (pen, p) => {
+    const [r, h] = [p.d / 2, p.length / 2];
+    pen.shadow(-r, -h, p.d, p.length, 0.2, (p.z ?? r) + r);
+    // The light falls from the left above, as on all other bodies.
+    const stops: [number, string][] = [[0, darker(p.tone, 0.5)], [0.1, darker(p.tone, 0.24)], [0.3, lighter(p.tone, 0.08)], [0.42, lighter(p.tone, 0.3)], [0.56, lighter(p.tone, 0.04)], [0.84, darker(p.tone, 0.26)], [1, darker(p.tone, 0.54)]];
+    pen.rect(-r, -h, p.d, p.length, { r: Math.min(0.2, h * 0.4), fill: { linear: [-r, 0, r, 0], stops }, stroke: darker(p.tone, 0.6), width: 0.08 });
+  },
+  solids: (p) => [{ body: 'rod', from: [0, -p.length / 2, p.z ?? p.d / 2], to: [0, p.length / 2, p.z ?? p.d / 2], r: p.d / 2, material: p.material ?? paint(p.tone) }],
+});
+
 export const disc = define<{ d: number; tone: string; height?: number; material?: Solid['material'] }>({
   size: (p) => [p.d, p.d],
   draw: (pen, p) => {
