@@ -368,6 +368,15 @@ export class Controller implements World {
   }
 
   sees = (): number => this.rig.bench.sense(this.uid, 'view');
+  private before: { picture: Picture; view: number } | undefined;
+  /** Holds a picture before the camera, until a button picks something else. */
+  show(picture: Picture | undefined): void {
+    this.before = picture && { picture, view: this.sees() };
+  }
+  shown = (): Picture | undefined => {
+    if (this.before?.view !== this.sees()) this.before = undefined;
+    return this.before?.picture;
+  };
 
   /** The last picture its program took. */
   get photo(): Picture | undefined {

@@ -1,7 +1,7 @@
 import { jpeg } from '../jpeg.ts';
 import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
-import { dress, look, VIEWS, type Looks, type Picture } from '../view.ts';
+import { dress, fit, look, VIEWS, type Looks, type Picture } from '../view.ts';
 import { bytesOf } from './radio-bytes.ts';
 import type { Type } from '../types.ts';
 
@@ -32,6 +32,7 @@ interface Shot {
   at: number;
   view: number;
   lamp: number;
+  held: Picture | undefined;
 }
 
 interface Camera {
@@ -66,7 +67,7 @@ const lampOf = (m: Machine): number => {
   const pin = m.world.chip.camera?.lamp;
   return pin === undefined ? 0 : Math.min(1, Math.max(0, (m.world.volts(pin) ?? 0) / m.world.chip.volts));
 };
-const shoot = (m: Machine, at: number): Shot => ({ at, view: m.world.sees?.() ?? 0, lamp: lampOf(m) });
+const shoot = (m: Machine, at: number): Shot => ({ at, view: m.world.sees?.() ?? 0, lamp: lampOf(m), held: m.world.shown?.() });
 /** The sensor sends large pictures less often. */
 const lasts = (c: Camera): number => c.clock * (c.size > SIZE_NAMES.indexOf('SVGA') ? 2 : 1);
 
@@ -174,11 +175,11 @@ function take(m: Machine): Ref | 0 {
   if (!c || c.broken || !c.free.length) return 0;
   const shot = c.free.shift()!;
   const now = shoot(m, m.time);
-  if (shot.view === VIEWS.indexOf('dark') && now.lamp > 0.3 && shot.lamp < 0.3)
+  if (!shot.held && shot.view === VIEWS.indexOf('dark') && now.lamp > 0.3 && shot.lamp < 0.3)
     m.world.note('camera early', 'Bu resim lamba yanmadan önce çekildi: kamera bir sonraki resmi hemen hazırlar. Lambayı yaktıktan sonra bir resim alıp geri ver, sonrakini kullan.', 'This picture was taken before the lamp went on: the camera gets the next one ready at once. After switching the lamp on, take one picture and give it back, then use the next.');
   const [width, height] = SIZES[SIZE_NAMES[c.size]!];
   const seconds = shot.at / 1e6;
-  const picture = dress(look(VIEWS[shot.view] ?? 'room', seconds, width, height, shot.lamp), c.looks);
+  const picture = dress(shot.held ? fit(shot.held, width, height) : look(VIEWS[shot.view] ?? 'room', seconds, width, height, shot.lamp), c.looks);
   const bytes: unknown[] = c.format === JPEG ? Array.from(jpeg(width, height, picture.rgb, share(c.quality))) : raw(picture, c.format, seconds);
   shown.set(bytes, picture);
   c.last = picture;

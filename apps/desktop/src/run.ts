@@ -108,6 +108,9 @@ export class Run {
   /** The last picture that the program of a board took with its camera. */
   photo = (uid: string): Photo | undefined => this.controller(uid)?.photo;
 
+  /** Holds a picture of the person before the camera of a board. Undefined: takes it away. */
+  show = (uid: string, picture: Photo | undefined): void => this.controller(uid)?.show(picture);
+
   /** What people still see when the power is gone: the picture on e-paper. Undefined: nothing. */
   get rest(): PinSource | undefined {
     const { wiring } = this.rig;

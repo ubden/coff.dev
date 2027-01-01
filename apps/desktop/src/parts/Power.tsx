@@ -13,6 +13,7 @@ import { FeedNow, Unpowered } from './Feed.tsx';
 import { LastPhoto } from './LastPhoto.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
+import { OwnView } from './OwnView.tsx';
 import { Phone } from './Phone.tsx';
 import { useNumber, usePercent } from './numbers.ts';
 
@@ -175,7 +176,7 @@ export function ItemHands(props: Handed) {
     <>
       <Turned {...props} />
       {props.item.senses?.map((sense) => <Around key={sense.id} {...props} sense={sense} />)}
-      {props.item.camera && <LastPhoto photo={props.run?.photo(props.placed.uid)} />}
+      {props.item.camera && <BeforeCamera {...props} />}
       {props.item.own && <ChipControls {...props} />}
       <Contacts {...props} />
     </>
@@ -223,6 +224,16 @@ function Remote({ title, buttons, value, set, stays }: { title: string; buttons:
 }
 
 /** What a sensor feels. */
+/** The camera of a board: what the person holds before it, and the last picture it took. */
+function BeforeCamera({ hands, placed, run }: Handed) {
+  return (
+    <>
+      {run && <OwnView run={run} uid={placed.uid} view={hands.get(placed.uid)?.sense?.view ?? 0} />}
+      <LastPhoto photo={run?.photo(placed.uid)} />
+    </>
+  );
+}
+
 function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense }) {
   const text = useText();
   const number = useNumber();

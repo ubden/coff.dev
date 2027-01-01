@@ -160,6 +160,23 @@ export function look(view: View, seconds: number, width: number, height: number,
   return { width, height, rgb: p.rgb };
 }
 
+/** A picture that somebody holds before the camera fills the whole frame; what does not fit is cut off at the sides. */
+export function fit(from: Picture, width: number, height: number): Picture {
+  const scale = Math.min(from.width / width, from.height / height);
+  const [left, top] = [(from.width - width * scale) / 2, (from.height - height * scale) / 2];
+  const rgb = new Uint8Array(width * height * 3);
+  for (let y = 0, i = 0; y < height; y++) {
+    const row = Math.floor(top + (y + 0.5) * scale) * from.width;
+    for (let x = 0; x < width; x++) {
+      const at = (row + Math.floor(left + (x + 0.5) * scale)) * 3;
+      rgb[i++] = from.rgb[at]!;
+      rgb[i++] = from.rgb[at + 1]!;
+      rgb[i++] = from.rgb[at + 2]!;
+    }
+  }
+  return { width, height, rgb };
+}
+
 /** The settings of a sensor that change how its picture looks, as its library counts them. */
 export interface Looks {
   brightness: number;

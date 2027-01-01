@@ -401,6 +401,9 @@ meter::-webkit-meter-suboptimum-value { background: var(--caution); }
 .press { padding: 5px 14px; border-radius: 8px; background: var(--raised); border: 1px solid var(--edge); }
 .remote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 220px; }
 .remote span { grid-column: 1 / -1; }
+.before .remote { grid-template-columns: 1fr 1fr; max-width: 240px; }
+.before .press { padding: 7px 8px; }
+.before p { max-width: 240px; margin: 6px 0 0; }
 .remote .press { padding: 7px 0; text-align: center; font-size: 14px; user-select: none; touch-action: none; }
 .photo { margin: 0; max-width: 240px; }
 .photo canvas { display: block; width: 100%; border: 1px solid var(--edge-strong); border-radius: 6px; }

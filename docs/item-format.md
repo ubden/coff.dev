@@ -175,7 +175,7 @@ A board with a camera, or with a socket for one, names it in `camera`:
 
 - `pins` has the numbers of the chip as programs write them, -1 for a line that is not joined. The lists of Espressif count the data lines from Y2 to Y9; here they are D0 to D7.
 - `lamp` is the pin of a bright lamp beside the camera. `"socket": true` belongs to boards that are sold without the camera.
-- The sense `view` lets a person choose what the camera sees. The pictures are drawn in [packages/sketch/src/view.ts](../packages/sketch/src/view.ts).
+- The sense `view` lets a person choose what the camera sees. The pictures are drawn in [packages/sketch/src/view.ts](../packages/sketch/src/view.ts). In the app a person can also hold up a picture, or let the board see what the camera of the computer sees.
 
 `ohms` belongs to chips that measure a current through a small resistor on the module (`ina226`, `ina260`, `ina3221`; the `ina219` has 0.1 Ω without it) and to resistors with a sliding contact that a program moves (`mcp4131`, `x9c103`: the resistance between the two ends).
 

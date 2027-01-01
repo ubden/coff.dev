@@ -66,6 +66,24 @@ test('sees what the person puts in front of it', () => {
   expect(all.at(-1)).toBeGreaterThan(300);
 });
 
+test('sees a picture of the person, until something else is put there', () => {
+  const t = new Trial({ u: 'ai-thinker/esp32-cam' }, [], program('', 'config.pixel_format = PIXFORMAT_GRAYSCALE; config.frame_size = FRAMESIZE_QQVGA; config.grab_mode = CAMERA_GRAB_LATEST; config.fb_count = 2;', PINS, 'camera_fb_t *fb = esp_camera_fb_get(); Serial.printf("%d %d\\n", fb->buf[10], fb->buf[150]); esp_camera_fb_return(fb); delay(300);'));
+  // The sensor adds a little noise.
+  const half = /^25\d \d$/;
+  // White on the left, black on the right, and wider than the camera: both sides are cut off.
+  const [width, height] = [200, 60];
+  const rgb = new Uint8Array(width * height * 3).map((_, i) => (Math.floor(i / 3) % width < width / 2 ? 255 : 0));
+  t.board.show({ width, height, rgb });
+  t.run(1);
+  expect(t.text.split('\n').at(-1)).toMatch(half);
+  t.sense('u', { view: 2 });
+  t.run(1);
+  expect(t.text.split('\n').at(-1)).not.toMatch(half);
+  t.sense('u', { view: 0 });
+  t.run(1);
+  expect(t.text.split('\n').at(-1)).not.toMatch(half);
+});
+
 test('names the pins that are wrong', () => {
   const t = run(program('', '', { ...PINS, sccb_sda: 21, sccb_scl: 22 }));
   expect(t.text).toBe('Camera init failed with error 0x105');
