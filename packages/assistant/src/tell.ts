@@ -99,6 +99,7 @@ export function tellReport(r: Report, lang: Lang): string {
   const lines: string[] = [];
   for (const s of r.steps) lines.push(`${s.problems.length ? '✗' : '✓'} ${s.name}`, ...s.problems.map((p) => `    ${p}`));
   for (const p of r.problems) lines.push(`✗ ${p}`);
+  for (const f of r.facts) lines.push(`${t('Bilgi', 'Note')}: ${f}`);
   for (const p of r.printed) if (p.text) lines.push('', `${p.chip ? t('Çipin günlüğü', 'Log of the chip') : t('Seri port', 'Serial port')}, ${p.board}:`, ...(p.text.length > 4000 ? ['…', p.text.slice(-4000)] : [p.text]).map((x) => x.trimEnd()));
   const sees = tellSight(r.sight, lang);
   if (sees.length) lines.push('', ...sees);

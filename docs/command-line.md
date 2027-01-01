@@ -32,7 +32,7 @@ A circuit is a `.coff` file, the folder of a project (see [project-format.md](pr
 
 A program of several files is a folder, as the Arduino IDE has it: `coff run circuit.coff --program Lamp` takes `Lamp/Lamp.ino` with its other `.ino`, `.h` and `.cpp` files. A folder with a `main.py` is a program in MicroPython, or in Python 3 for a Raspberry Pi, with its modules and the files it opens. `--library` adds a library that does not come with Coff.dev, from the `.zip` file or the folder that the Arduino IDE would take, or from a `.py` file. It can have up to 400 files. When a header is built in as well, the built-in library is used and the command says so. It works for `coff test` too.
 
-Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it). What was left out while a circuit was opened stands under `notes` in the JSON; without `--json` it goes to the error output.
+Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it). What was left out while a circuit was opened stands under `notes` in the JSON; without `--json` it goes to the error output. What a person should know about a run although nothing is wrong stands under `facts`, or behind "Note:": that the time comes from this computer, for example. It does not change the exit code.
 
 | Exit code | Meaning |
 |---|---|

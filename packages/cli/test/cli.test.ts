@@ -61,6 +61,14 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect(broken).toMatchObject({ code: 1, out: expect.stringContaining('Line 2') });
   });
 
+  it('tells where the time comes from without calling it wrong', async () => {
+    const circuit = file('clock.coff', JSON.stringify({ ...EMPTY, items: [{ uid: 'esp', item: 'espressif/esp32-devkitc-v4', at: [0, 0], rot: 0 }] }));
+    const clock = file('clock.ino', '#include <WiFi.h>\nvoid setup() { WiFi.begin("Coff-WiFi", "coffcoff"); while (WiFi.status() != WL_CONNECTED) delay(100); configTime(0, 0, "pool.ntp.org"); struct tm t; getLocalTime(&t); }\nvoid loop() {}');
+    const run = await coff('run', circuit, '--program', clock, '--for', '4');
+    expect(run).toMatchObject({ code: 0, out: expect.stringMatching(/Note: .*The time here comes from the clock of your computer/) });
+    expect(JSON.parse((await coff('run', circuit, '--program', clock, '--for', '4', '--json')).out)).toMatchObject({ good: true, problems: [], facts: [expect.stringContaining('clock of your computer')] });
+  });
+
   it('gives a recording and numbers for other programs', async () => {
     const blink = 'void setup() { tone(8, 1000); }\nvoid loop() {}';
     const vcd = file('tone.vcd');

@@ -34,11 +34,16 @@ export interface TrialOptions {
   clock?: string | undefined;
 }
 
+/** Notes that only say how things are done here, by their name. The program is right. */
+const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio']);
+
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
 export class Trial {
   readonly rig: Rig;
   /** What went wrong, a sentence for each. */
   readonly problems: string[] = [];
+  /** What a person should know although nothing went wrong: where the time comes from, for example. */
+  readonly facts: string[] = [];
   /** It took too long and was stopped. */
   late = false;
   private readonly called: Called;
@@ -194,12 +199,12 @@ export class Trial {
 
   private complain(seen: Solved): void {
     const { lang, called: { name } } = this;
-    const once = (tr: string, en: string, key = en) => {
+    const once = (tr: string, en: string, key = en, list = this.problems) => {
       if (this.told.has(key)) return;
       this.told.add(key);
       const wanted = this.expected.filter((words) => en.includes(words) || tr.includes(words));
       for (const words of wanted) this.came.add(words);
-      if (!wanted.length) this.problems.push(lang === 'tr' ? tr : en);
+      if (!wanted.length) list.push(lang === 'tr' ? tr : en);
     };
     if (seen.short) once(`kısa devre: ${name(seen.short.uid)} ${seen.short.pin}`, `short circuit at ${name(seen.short.uid)} ${seen.short.pin}`);
     else if (!seen.settled) once('devre durulmuyor, bu yüzden hesaplanamıyor', 'the circuit does not come to rest');
@@ -208,7 +213,7 @@ export class Trial {
     for (const uid of this.programs.keys()) if (!this.awake.has(uid)) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
     for (const c of this.rig.controllers) {
       if (c.problem) once(`${name(c.uid)} durdu. ${c.problem.file ? `${c.problem.file}, satır` : 'Satır'} ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. ${c.problem.file ? `${c.problem.file}, line` : 'Line'} ${c.problem.line}: ${c.problem.text.en}`);
-      for (const n of c.notes.values()) once(`${name(c.uid)}, ${n.file ? `${n.file} ` : ''}satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, ${n.file ? `${n.file} ` : ''}line ${n.line}: ${n.text.en}`);
+      for (const [key, n] of c.notes) once(`${name(c.uid)}, ${n.file ? `${n.file} ` : ''}satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, ${n.file ? `${n.file} ` : ''}line ${n.line}: ${n.text.en}`, undefined, FACTS.has(key) ? this.facts : this.problems);
     }
     for (const chip of this.rig.wiring.chips()) for (const { tr, en } of chip.troubles) once(`${name(chip.site.uid)}: ${tr}`, `${name(chip.site.uid)}: ${en}`);
     for (const { uid } of this.lesson.project.items) {

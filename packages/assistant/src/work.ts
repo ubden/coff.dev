@@ -48,6 +48,8 @@ export interface Report {
   took: number;
   /** What went wrong outside of the steps. */
   problems: string[];
+  /** What is good to know although it is no mistake. */
+  facts: string[];
   steps: { name: string; problems: string[] }[];
   /** `chip`: the log of a chip that somebody wrote, not the serial port of a board. */
   printed: { board: string; text: string; chip?: true }[];
@@ -141,6 +143,7 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
     seconds: round(rig.bench.time),
     took: round((performance.now() - began) / 1000, 3),
     problems,
+    facts: trial.facts,
     steps: told,
     printed: [...rig.controllers.map((c) => ({ board: called.name(c.uid), text: c.text })), ...[...rig.wiring.chips()].flatMap((c) => (c.log.length ? [{ board: called.name(c.site.uid), text: c.log.map((l) => `${l.text}\n`).join(''), chip: true as const }] : []))],
     sight: look(trial, called, seen, project, items),
