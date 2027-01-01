@@ -7,6 +7,7 @@ import { bytesInto, bytesOf } from '../libraries/radio-bytes.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { memory } from '../memory.ts';
+import { SORTING, SORTS } from '../sorting.ts';
 import type { Type } from '../types.ts';
 import { EDGE, MODE, type ChipPinState, type Runner } from './run.ts';
 import type { ChipWorld } from './world.ts';
@@ -256,6 +257,7 @@ struct uart_config_t { void* user_data; pin_t rx; pin_t tx; uint32_t baud_rate; 
 const FROM_CORE = new Set(['strlen', 'strcmp', 'strncmp', 'strcasecmp', 'strcpy', 'strncpy', 'strcat', 'strncat', 'strchr', 'strstr', 'atoi', 'atol', 'atof', 'memset', 'memcpy', 'toupper', 'tolower', 'isnan', 'isinf', 'abs']);
 const nameIn = (text: string): string => /(\w+)\(/.exec(text)![1]!;
 const base = (): Library => ({
+  homes: SORTS,
   functions: {
     ...C,
     ...Object.fromEntries(Object.entries(CORE.functions!).filter(([text]) => FROM_CORE.has(nameIn(text)))),
@@ -291,6 +293,7 @@ export const chipLibraries = (): Record<string, Library> => (made ??= {
   '': base(),
   'wokwi-api.h': HEADER,
   ...Object.fromEntries(['stdio.h', 'stdlib.h', 'stdint.h', 'stdbool.h', 'stddef.h', 'string.h', 'math.h', 'limits.h', 'float.h', 'inttypes.h', 'ctype.h', 'assert.h', 'time.h'].map((name) => [name, {}])),
+  'stdlib.h': SORTING,
 });
 
 const BOARD = { tr: 'Bu bir kartın işlevi. Çipin programında onun yerine', en: 'This belongs to the program of a board. In the program of a chip write' };

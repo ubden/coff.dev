@@ -114,9 +114,11 @@ export function charsText(m: Machine, r: unknown): string {
     if (r === 0) return '';
     throw new Error('no text');
   }
-  let [out, i] = ['', r.i];
+  // The address of a whole text in a list of texts is the address of its first letter.
+  const row = r.at[r.i];
+  let [out, { at, i }] = ['', Array.isArray(row) && typeof row[0] === 'number' ? { at: row as unknown[], i: 0 } : r];
   for (; ; i++) {
-    const c = r.at[i];
+    const c = at[i];
     if (typeof c !== 'number') return m.stop('Metnin sonundaki sıfır yok. Listede harflerden bir fazla yer olmalı.', 'The text has no zero at its end. The list needs one place more than there are characters.');
     if (c === 0) return out;
     out += String.fromCharCode(c & 255);
@@ -297,7 +299,7 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
     used.push(lib);
   };
   for (const { name, at, quoted } of lexed.includes) include(name, at, quoted);
-  for (const { homes } of setting.always ?? []) if (homes) for (const t of lexed.tokens) if (t.kind === 'name' && Object.hasOwn(homes, t.text)) include(homes[t.text]!, undefined);
+  for (const { homes } of [libraries['']!, ...(setting.always ?? [])]) if (homes) for (const t of lexed.tokens) if (t.kind === 'name' && Object.hasOwn(homes, t.text)) include(homes[t.text]!, undefined);
   if (libraries['vector']) {
     // Other headers often bring them along, so the program may work without this line.
     const { tokens } = lexed;
@@ -2105,7 +2107,11 @@ class Compiler {
       return;
     }
     if (to.k === 'lib' && this.serving(from, to)) return this.face(from, to);
-    if (to.k === 'fn' && from.k === 'fn') return;
+    if (to.k === 'fn' && from.k === 'fn') {
+      const other = ({ params, ret }: typeof from): boolean => to.ret.k !== 'auto' && ret.k !== 'auto' && params.length > 0 && (params.length !== to.params.length || params.some((p, i) => (isNum(p) && to.params[i]!.k === 'ptr') || (p.k === 'ptr' && isNum(to.params[i]!))));
+      if (e.k !== 'cast' && !from.open && !to.open && !from.self && !to.self && other(from)) fail(e.at, `Burada şöyle bir fonksiyon gerekiyor: ${typeName(to)}. Bu ise ${typeName(from)}.`, `A function like this is needed here: ${typeName(to)}. This one is ${typeName(from)}.`);
+      return;
+    }
     if (to.k === 'fn' && (from.k === 'ptr' ? e.k === 'null' : isNum(from) && this.known(e) === 0)) return;
     if (to.k === 'array' && from.k === 'array' && sameType(from.of, to.of)) fail(e.at, 'Bir liste "=" ile kopyalanmaz. Öğeleri bir döngüyle tek tek kopyala.', 'A list is not copied with "=". Copy its items one by one in a loop.');
     if (isNum(to) && to.name === 'bool' && (from.k === 'ptr' || from.k === 'fn')) return this.emit(Op.BOOL);

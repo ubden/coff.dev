@@ -1,4 +1,4 @@
-import { titleOf, type Text } from '@coff/catalog';
+import { titleOf, type Item, type Text } from '@coff/catalog';
 import type { Picture } from '@coff/project';
 import { readProgram } from '../own/chip.ts';
 import { HandWire } from '../own/hand-wire.ts';
@@ -16,6 +16,11 @@ const NAMES = {
 
 /** Seconds that a bit of a WS2812B takes, and those of its high part: https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf, "Data transfer time". */
 const PULSE = { bit: 1.25e-6, one: 8e-7, zero: 4e-7, rest: 1e-7 } as const;
+
+/** Everything that the circuit and the program see of a chip, without its looks. */
+const inside = ({ pins, limits, i2c, own }: Item): string => JSON.stringify([own!.code, own!.controls, own!.display, own!.ohms, limits, i2c, pins.map(({ id, kind, functions, optional }) => [id, kind, functions, optional])]);
+/** Do two versions of a chip do the same? Another colour or another language is no reason to start it again. */
+export const sameInside = (a: Item, b: Item): boolean => !!a.own && !!b.own && a.id === b.id && (a.own.stamp === b.own.stamp || inside(a) === inside(b));
 
 /** A chip that a person wrote. Its program runs in `Runner`, its pins lie in the circuit (OwnPins), and messages come in here. */
 export class OwnChip extends Device {

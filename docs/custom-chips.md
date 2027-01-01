@@ -167,10 +167,10 @@ No time goes by while a function of the chip works. To wait, start a timer and g
 - A chip has up to 64 timers, 64 attributes and 8 buses of each kind. A project holds up to 50 chips.
 - The description has up to 100,000 letters, the program 400,000. The log keeps the last 500 lines.
 - A display has up to 800 dots along a side and 384,000 in all. A chip can ask for 4 MB of memory.
-- A timer comes after 50 ns at the earliest.
+- A timer comes after 50 ns at the earliest. One that repeats with a time of 0 comes once in a microsecond, and a note says so.
 - The bytes of a WS2812 strip come to a chip as pulses with their real times, so it can read them. A chip that sends such pulses to a strip, or that makes the bits of a serial line for a board by hand, is not understood on the other side yet. Use `uart_write` for the serial line.
 - A chip hears I2C and SPI from every library of a board, from its registers, and from programs that move the pins themselves. A few libraries talk to their part directly and not over the pins: those for the DHT sensors, OneWire, TM1637, TM1638, HX711 and infrared receivers. A chip that takes the place of such a part hears nothing from them, and a note says so. A program that makes these signals itself reaches it.
-- Numbers of 64 bits are exact up to 2^53. `qsort` and `goto` are not there, and the editor says so.
+- Numbers of 64 bits are exact up to 2^53. `goto` is not there, and the editor says so.
 - The functions that look into the memory of the board (`_mcu_read_memory` and the like) are not there. The program says so. Get the data over a pin, I2C, SPI or a serial line.
 - Only C runs here. Chips written in Rust, Zig, AssemblyScript or Verilog, or given as a `.wasm` file, do not.
 

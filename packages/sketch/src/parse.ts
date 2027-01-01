@@ -102,7 +102,7 @@ const POINTED = new Set(['addLeds']);
 /** Functions of libraries that take a type between < and >: `doc["a"].is<int>()` is `is_int()` here, `as<int>()` a change of type. */
 const TYPED = new Set(['as', 'is', 'to', 'add', 'createNestedArray']);
 /** What `std::` only puts another name on. */
-const STANDARD = new Set(['min', 'max', 'abs', 'fabs', 'round', 'floor', 'ceil', 'trunc', 'pow', 'sqrt', 'exp', 'log', 'log10', 'sin', 'cos', 'tan', 'atan', 'atan2', 'fmod', 'isnan', 'isinf', 'move', 'strlen', 'strcmp', 'memcpy', 'memset', 'forward']);
+const STANDARD = new Set(['min', 'max', 'abs', 'fabs', 'round', 'floor', 'ceil', 'trunc', 'pow', 'sqrt', 'exp', 'log', 'log10', 'sin', 'cos', 'tan', 'atan', 'atan2', 'fmod', 'isnan', 'isinf', 'move', 'strlen', 'strcmp', 'memcpy', 'memset', 'forward', 'strncmp', 'strcpy', 'strncpy', 'strcat', 'strchr', 'strstr', 'atoi', 'atol', 'atof', 'rand', 'srand', 'printf', 'sprintf', 'snprintf', 'sscanf', 'toupper', 'tolower', 'isdigit', 'isalpha', 'isalnum', 'isspace', 'isupper', 'islower', 'qsort', 'bsearch', 'malloc', 'free', 'hypot', 'cbrt', 'asin', 'acos', 'tanh']);
 
 /** The square brackets of a lambda: what it takes along from the function around it. */
 export interface Taking {
@@ -1432,6 +1432,13 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     }
   };
 
+  /** `(int (*)(const void*, const void*))compare`: the address of a function as another kind of function. */
+  const toCast = (type: Type): Type => {
+    if (!is('(') || !is('*', 1) || !is(')', 2)) return type;
+    for (let i = 0; i < 3; i++) take();
+    return { k: 'fn', ret: type, params: paramList().map((p) => p.type) };
+  };
+
   const unary = (): Expr => {
     const t = cur();
     if (t.kind === 'op') {
@@ -1443,7 +1450,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       }
       if (t.text === '(' && castAhead()) {
         take();
-        const type = dimension(stars(base().type));
+        const type = toCast(dimension(stars(base().type)));
         want(')');
         if (is('{')) {
           const init = plain(type, list());
@@ -1501,7 +1508,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       const more = word(k);
       if (more) k += more;
       else if (u.kind === 'op' && (u.text === '*' || u.text === '&')) k++;
-      else return u.kind === 'op' && (u.text === ')' || (u.text === '[' && k > n));
+      else return u.kind === 'op' && (u.text === ')' || (u.text === '[' && k > n) || (u.text === '(' && ['*', ')', '('].every((sign, i) => peek(k + 1 + i).text === sign)));
     }
   };
   const castAhead = () => typeAhead(1);
@@ -1625,7 +1632,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       if (/^(static|reinterpret|const|dynamic)_cast$/.test(t.text)) {
         take();
         want('<');
-        const type = stars(base().type);
+        const type = toCast(stars(base().type));
         closeAngle();
         want('(');
         const e = expression();

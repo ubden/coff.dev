@@ -19,6 +19,8 @@ export const EDGE = { RISING: 1, FALLING: 2, BOTH: 3 } as const;
 const PATIENCE = 100_000;
 /** The shortest time of a timer, in seconds. */
 const QUICKEST = 5e-8;
+/** What a timer gets that repeats with a time of 0. */
+const RESTLESS = 1e-6;
 /** Lines of its log that are kept, letters in a line, and things of one kind that it can have. */
 const ROOM = { lines: 500, letters: 500, timers: 64, attributes: 64, buses: 8 } as const;
 
@@ -332,7 +334,10 @@ export class Runner implements Brain {
   startTimer(n: number, seconds: number, repeat: boolean): void {
     const t = this.timers[n];
     if (!t) return;
-    const every = Math.max(QUICKEST, seconds);
+    // Again and again without a pause would be all that the chip does, and the circuit would hardly get on.
+    const restless = repeat && !(seconds > 0);
+    if (restless) this.note(`timer ${n}`, 'Bir zamanlayıcı 0 aralıkla tekrarlıyor. Burada mikrosaniyede bir çağrılır ve devreyi yavaşlatır. Aralığı büyüt. Bir pini beklemek için pin_watch(…) kullan.', 'A timer repeats with a time of 0. Here it is called once in a microsecond, and it slows the circuit down. Give it a longer time. To wait for a pin use pin_watch(…).');
+    const every = restless ? RESTLESS : Math.max(QUICKEST, seconds);
     t.due = this.now() + every;
     t.every = repeat ? every : 0;
   }

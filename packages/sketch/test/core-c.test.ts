@@ -131,3 +131,41 @@ describe('libraries that are missing', () => {
     expect(() => missing('Servoo.h')).toThrow(/Did you mean "Servo.h"/);
   });
 });
+
+describe('qsort and bsearch', () => {
+  const says = (source: string, u = 'arduino/uno-r3') => new Trial({ u }, [], `${source}\nvoid loop() {}`).run(0.5).text;
+  const wrong = (source: string) => () => new Trial({ u: 'arduino/uno-r3' }, [], `${source}\nvoid loop() {}`).run(0.5);
+  const UP = 'int up(const void* x, const void* y) { return *(const int*)x - *(const int*)y; }\n';
+  const show = (list: string, n: number) => `for (int i = 0; i < ${n}; i++) { Serial.print(${list}[i]); Serial.print(' '); }`;
+
+  it('sort numbers, also only a part of them and the other way round', () => {
+    expect(says(`${UP}int a[] = {5, 2, 9, -1, 7};
+void setup() { Serial.begin(9600); qsort(a, 5, sizeof(int), up); ${show('a', 5)} qsort(a + 1, 3, sizeof a[0], [](const void* x, const void* y) { return *(int*)y - *(int*)x; }); ${show('a', 5)} }`)).toBe('-1 2 5 7 9 -1 7 5 2 9');
+  });
+  it('sort texts, addresses of texts and structs', () => {
+    expect(says(`char names[3][10] = {"pear", "apple", "fig"};
+int words(const void* x, const void* y) { return strcmp((const char*)x, (const char*)y); }
+void setup() { Serial.begin(9600); qsort(names, 3, sizeof(names[0]), words); ${show('names', 3)} }`)).toBe('apple fig pear');
+    expect(says(`const char* names[] = {"pear", "apple", "fig"};
+int words(const void* x, const void* y) { return strcmp(*(const char**)x, *(const char**)y); }
+void setup() { Serial.begin(9600); qsort(names, 3, sizeof(names[0]), words); ${show('names', 3)} const char* key = "fig"; const char** at = (const char**)bsearch(&key, names, 3, sizeof(names[0]), words); Serial.print(at - names); }`)).toBe('apple fig pear 1');
+    expect(says(`struct Score { char name[8]; float points; }; Score all[] = {{"Ada", 3.5}, {"Can", 9}, {"Ece", 1}};
+int down(const void* x, const void* y) { const Score* a = (const Score*)x; const Score* b = (const Score*)y; return (b->points > a->points) - (b->points < a->points); }
+void setup() { Serial.begin(9600); qsort(all, 3, sizeof(Score), down); for (Score& s : all) Serial.print(s.name); }`)).toBe('CanAdaEce');
+  });
+  it('leave functions of the program with the same name alone', () => {
+    expect(says(`int a[] = {5, 2, 9, 1};
+void qsort(int* l, int lo, int hi) { if (lo >= hi) return; int p = l[hi], i = lo; for (int j = lo; j < hi; j++) if (l[j] < p) { int t = l[i]; l[i] = l[j]; l[j] = t; i++; } int t = l[i]; l[i] = l[hi]; l[hi] = t; qsort(l, lo, i - 1); qsort(l, i + 1, hi); }
+void setup() { Serial.begin(9600); qsort(a, 0, 3); ${show('a', 4)} }`)).toBe('1 2 5 9');
+  });
+  it('take a function as another kind with a cast, and say when it does not fit', () => {
+    expect(says(`int a[] = {5, 2, 9}; int up(const int* x, const int* y) { return *x - *y; }
+void setup() { Serial.begin(9600); qsort((void*)a, 3, sizeof(a[0]), (int (*)(const void*, const void*))up); ${show('a', 3)} void (*say)() = reinterpret_cast<void (*)()>(setup); Serial.print(say == setup); }`)).toBe('2 5 9 1');
+    expect(wrong(`int a[] = {5, 2, 9}; int up(int x, int y) { return x - y; }
+void setup() { qsort(a, 3, sizeof(int), up); }`)).toThrow(/A function like this is needed here: int\(void\*, void\*\)\. This one is int\(int, int\)/);
+  });
+  it('say when the number is that of the bytes', () => {
+    expect(wrong(`${UP}int a[] = {5, 2, 9};
+void setup() { qsort(a, sizeof(a), sizeof(int), up); }`)).toThrow(/should work on 6 items, but the list has 3/);
+  });
+});

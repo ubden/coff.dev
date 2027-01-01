@@ -5,6 +5,7 @@ import { pulsesTo } from './devices/own.ts';
 import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
 import { analogPin, FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
+import { SORTS } from './sorting.ts';
 import { isChars, isNum, type Type } from './types.ts';
 import { formatOf, FORMATS, PLAIN, type Ear } from './uart.ts';
 
@@ -703,6 +704,7 @@ export const SERIAL_METHODS: Functions = {
 };
 
 export const CORE: Library = {
+  homes: SORTS,
   functions: {
     ...C,
     'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, wayOf(m, n, v)),

@@ -4,7 +4,7 @@ import type { Board } from './board.ts';
 import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
-import { OwnChip, without } from './devices/own.ts';
+import { OwnChip, sameInside, without } from './devices/own.ts';
 import { stock } from './devices/store-files.ts';
 import type { Engine, Program } from './engine.ts';
 import { mixed, type I2cPeer, type Open, type Seat, type SpiPeer, type SpiSeat } from './peers.ts';
@@ -333,13 +333,12 @@ export class Wiring {
   }
 
   /** Gives a place the chip that belongs there: the one that was there before, or a new one. */
-  private put(place: Place, { item: id, stored }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
+  private put(place: Place, { stored }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
     const { uid, item } = place;
     const Kind = place instanceof Aboard && place.chip.light ? Ws2812 : kindOf(item);
     if (!Kind) return;
     const before = old.get(uid);
-    // Words in another language on a chip of one's own are no reason to start it again.
-    if (before && (before.place.item === item || (item.own && before.place.item.id === id && before.place.item.own?.stamp === item.own.stamp))) {
+    if (before && (before.place.item === item || sameInside(before.place.item, item))) {
       place.on = before.place.on;
       const { device } = before;
       (device as { site: Site }).site = place;

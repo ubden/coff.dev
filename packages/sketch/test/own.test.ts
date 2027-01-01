@@ -96,6 +96,44 @@ describe('time', () => {
     expect(d.log()).toEqual(['n 1', 'n 2', 'once 2500000']);
   });
 
+  it('lets the circuit get on when a timer repeats without a pause', () => {
+    const d = alone(['VCC', 'GND'], `
+      static int n = 0;
+      void tick(void *p) { n++; }
+      void late(void *p) { printf("%d\\n", n); }
+      void chip_init() {
+        timer_config_t c = { .callback = tick };
+        timer_start(timer_init(&c), 0, true);
+        c.callback = late;
+        timer_start(timer_init(&c), 1000, false);
+      }`);
+    d.run(0.002);
+    expect(d.wrong()).toBeUndefined();
+    expect(Number(d.log()[0])).toBeGreaterThan(990);
+    expect(Number(d.log()[0])).toBeLessThan(1010);
+    expect(JSON.stringify([...d.chip('c').notes.values()])).toContain('repeats with a time of 0');
+  });
+
+  it('sorts a list with qsort and finds something in it with bsearch', () => {
+    const d = alone(['VCC', 'GND'], `
+      #include <stdlib.h>
+      typedef struct { int id; float value; } entry_t;
+      static int by_value(const void *a, const void *b) { float d = ((const entry_t*)a)->value - ((const entry_t*)b)->value; return d > 0 ? 1 : d < 0 ? -1 : 0; }
+      static int whole(const void *a, const void *b) { return *(const int*)a - *(const int*)b; }
+      void chip_init() {
+        entry_t *list = malloc(3 * sizeof(entry_t));
+        for (int i = 0; i < 3; i++) { list[i].id = i; list[i].value = 3.5 - i; }
+        qsort(list, 3, sizeof(entry_t), by_value);
+        printf("%d %d %d\\n", list[0].id, list[1].id, list[2].id);
+        int sorted[] = { 2, 3, 5, 7, 11 }, key = 7;
+        int *at = bsearch(&key, sorted, 5, sizeof(int), whole);
+        printf("%d\\n", at ? (int)(at - sorted) : -1);
+      }`);
+    d.run(0.001);
+    expect(d.wrong()).toBeUndefined();
+    expect(d.log()).toEqual(['2 1 0', '3']);
+  });
+
   it('starts again when the power was gone', () => {
     const d = new OwnDesk({ t: chip(['VCC', 'GND'], `${HEAD}int n; void chip_init() { n++; printf("start %d at %.0f us\\n", n, get_sim_nanos_d() / 1000); }`) }, { b: BATTERY, s: 'generic/push-button-6mm', c: 'own/t' }, ['b:+ s:1', 's:3 c:VCC', 'b:- c:GND']);
     d.run(0.01);
@@ -342,9 +380,13 @@ describe('a chip that changes', () => {
     d.lang = 'tr';
     d.change((p) => p).run(0.001);
     expect(d.log()).toEqual(['old 1', 'old 2', 'old 3', 'old 4']);
+    // It gets another colour and another name on it.
+    d.change((p) => ({ ...p, chips: { t: chip(['VCC', 'GND'], code('old'), { look: { color: 'blue', text: 'Mine' } }) } })).run(0.001);
+    expect(d.log()).toHaveLength(5);
+    expect(d.chip().site.item.own!.stamp).not.toBe('');
     d.change((p) => ({ ...p, chips: { t: chip(['VCC', 'GND'], code('new')) } })).run(0.0015);
     expect(d.log()).toEqual(['new 1']);
-    expect(d.chip().log[0]!.at).toBeCloseTo(0.0055, 6);
+    expect(d.chip().log[0]!.at).toBeCloseTo(0.0065, 6);
     d.change((p) => ({ ...p, wires: p.wires.filter((w) => w.id !== 'w1') })).run(0.001);
     expect(d.chip().runner.on).toBe(false);
     d.change((p) => ({ ...p, wires: [...p.wires, { id: 'w1', from: ['b', '-'], to: ['c', 'GND'], color: 'black' }] })).run(0.0015);
