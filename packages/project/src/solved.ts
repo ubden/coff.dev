@@ -67,6 +67,9 @@ export interface Solved {
   skipped: string[];
 }
 
+/** So much above a limit still counts as reaching it. */
+const TOLERATED = 1.02;
+
 /** The mean of stretches of time of the same length, the latest one last. */
 export function meanOf(list: readonly Solved[]): Solved {
   const last = list.at(-1)!;
@@ -78,7 +81,10 @@ export function meanOf(list: readonly Solved[]): Solved {
   const worst = new Map<string, Overload>();
   // Capacitors that fill ask a supply for a lot, but only for a moment. That harms nothing.
   const lasts = (o: Overload) => o.kind !== 'rail' || list.filter((s) => s.overloads.some((x) => x.kind === 'rail' && x.uid === o.uid && x.pin === o.pin)).length >= list.length / 2;
-  for (const o of list.flatMap((s) => s.overloads)) {
+  for (const one of list.flatMap((s) => s.overloads)) {
+    // Nothing gets hot in the moment of one pulse: what counts is the mean.
+    const o = one.kind === 'heat' ? { ...one, value: mean((s) => s.watts(one.uid))! } : one;
+    if (o.kind === 'heat' && !(o.value > o.max * TOLERATED)) continue;
     const key = `${o.uid} ${o.kind} ${o.pin ?? ''}`;
     if (!(worst.get(key)?.value! >= o.value) && lasts(o)) worst.set(key, o);
   }
@@ -97,11 +103,11 @@ export function meanOf(list: readonly Solved[]): Solved {
 /** Pins of a chip through which a load can draw its current: outputs, and legs that go either way. */
 const CARRIES = new Set(['output', 'io', 'passive']);
 
-/** Limits that the currents break. */
-export function overloadsOf(present: { placed: Placed; item: Item }[], solved: Solved): Overload[] {
+/** Limits that the currents break. `warmth`: the heat of an item over a time in which it can get warm. */
+export function overloadsOf(present: { placed: Placed; item: Item }[], solved: Solved, warmth: (uid: string) => number = solved.watts): Overload[] {
   const out: Overload[] = [];
   const check = (kind: Trouble, uid: string, value: number, max: number | undefined, pin?: string) => {
-    if (max !== undefined && value > max * 1.02) out.push({ kind, uid, value, max, ...(pin === undefined ? {} : { pin }) });
+    if (max !== undefined && value > max * TOLERATED) out.push({ kind, uid, value, max, ...(pin === undefined ? {} : { pin }) });
   };
   for (const { placed, item } of present) {
     const { uid } = placed;
@@ -136,7 +142,7 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     // Hardly any board comes close, and this is asked many times a second.
     else if (total !== undefined && together > total) for (const { pin, value } of boardSums(item, uid, solved)) check('pin', uid, value, total, pin);
     const watts = wattsOf(item, uid, solved);
-    if (watts !== undefined) check('heat', uid, watts, limitOf(item, 'powerWattsMax', placed)?.value);
+    if (watts !== undefined) check('heat', uid, warmth(uid), limitOf(item, 'powerWattsMax', placed)?.value);
     const top = limitOf(item, 'supplyVoltsMax', placed)?.value;
     const plus = item.kind === 'part' && item.category !== 'passive' ? (item.pins.find((p) => p.kind === 'supply') ?? (item.category === 'motor' ? item.pins[0] : undefined)) : undefined;
     const minus = plus && (item.pins.find((p) => p.kind === 'ground') ?? item.pins[1]);

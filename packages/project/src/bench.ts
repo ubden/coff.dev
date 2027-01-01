@@ -104,6 +104,8 @@ const AWAKE = 1e-5;
 const FLIP = 1e-5;
 /** How far from its old voltage a place starts at most where the circuit has to find its way step by step. */
 const TILT = 1e-3;
+/** Seconds. A look that saw less than this does not know yet how hot a part gets. */
+const WARMS = 0.02;
 /** The turns of a small coil next to each other, where the maker does not say at which frequency it swings by itself. */
 const TURNS_FARADS = 1e-11;
 
@@ -361,6 +363,8 @@ export class Bench {
   /** The current at each end without the shortest peaks, and the most of it since the last look. */
   private readonly slow: Float64Array;
   private readonly heavy: Float64Array;
+  /** Heat of each item so far, for looks that are shorter than it takes to get warm. */
+  private warm = new Map<string, number>();
   /** Nodes that were connected to something at some time since the last look. */
   private readonly held: Uint8Array;
   /** When each node was connected to something for the last time, and when somebody last looked at that. */
@@ -1878,7 +1882,11 @@ export class Bench {
       watts: (uid) => heat.get(uid) ?? 0,
       wire: wireAmps(this.project, this.items, this.nets.list, (uid, pin) => into.get(pinKey(uid, pin)) ?? 0),
     };
-    result.overloads = overloadsOf(this.present, result);
+    // A look of a thousandth of a second may see nothing but one pulse. What was before still counts then.
+    const share = time ? Math.min(1, time / WARMS) : 1;
+    const warm = new Map([...heat].map(([uid, watts]) => [uid, share * watts + (1 - share) * (this.warm.get(uid) ?? watts)]));
+    if (time) this.warm = warm;
+    result.overloads = overloadsOf(this.present, result, (uid) => warm.get(uid) ?? 0);
     meter.clear();
     this.held.fill(0);
     heavy.set(this.slow);

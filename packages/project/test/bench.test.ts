@@ -191,6 +191,20 @@ describe('meanOf', () => {
     expect(meanOf(looks).overloads.map((o) => o.kind)).toContain('light');
   });
 
+  it('warms a part with the mean of short pulses, not with one of them', () => {
+    // 9 V at 150 ohms are about 0.5 W while the transistor is on. The resistor bears 0.25 W.
+    const heat = (duty: number, each: number) => {
+      const b = wire({ u: 'arduino/uno-r3', p: 'generic/battery-9v', q: 'diodes-incorporated/zvn4306a', r: ['generic/resistor', { ohms: 150 }] }, ['p:+ r:1', 'r:2 q:D', 'q:S p:-', 'u:GND1 p:-', 'u:D3 q:G']);
+      b.setHands(new Map([['u', { pins: { D3: { duty, hertz: 100 } } }]]));
+      b.run(0.1);
+      b.look();
+      const looks = Array.from({ length: 20 }, () => (b.run(each), b.look()));
+      return [looks.flatMap((s) => s.overloads).some((o) => o.kind === 'heat'), meanOf(looks).overloads.some((o) => o.kind === 'heat')];
+    };
+    expect(heat(0.3, 0.001)).toEqual([false, false]);
+    expect(heat(1, 0.001)).toEqual([true, true]);
+  });
+
   it('forgives a supply the moment in which capacitors fill, but nothing that lasts', () => {
     const rails = (ohm: number) => {
       const b = wire({ p: 'mean-well/gst25a12-p1j', c: ['generic/capacitor-electrolytic', { microfarads: 100 }], r: ['generic/resistor', { ohms: ohm }] }, ['p:+ c:+', 'p:- c:-', 'p:+ r:1', 'p:- r:2']);

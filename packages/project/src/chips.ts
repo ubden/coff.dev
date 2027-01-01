@@ -199,10 +199,11 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
 
   if (works.as === 'shunt') {
     const [reference, cathode, anode] = ['reference', 'cathode', 'anode'].map((job) => list(job)[0]!) as [string, string, string];
+    // It needs a voltage of its own to work. One with a pin for its reference, used as a switch, keeps about 2 V (TL431, section 9.2.1.2.2).
+    const least = reference === cathode ? 1.2 : 2;
     add(
       new Block(uid, [reference, cathode, anode], [node(reference), node(cathode), node(anode)], ([r, k, a]) => {
-        // It needs a little voltage of its own to work.
-        const amps = 2 * above(r! - a! - works.volts!, 0.001) * clamp((k! - a! - 1.2) / 0.5);
+        const amps = 2 * above(r! - a! - works.volts!, 0.001) * clamp((k! - a! - least) / 0.5);
         return [0, amps, -amps];
       }),
     );

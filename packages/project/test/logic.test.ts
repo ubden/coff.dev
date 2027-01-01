@@ -261,6 +261,10 @@ describe('chips that connect and choose', () => {
     const c = chip({ as: 'shunt', pins: { cathode: 'K', anode: 'A', reference: 'REF' }, volts: 2.5, drive: undefined }, []);
     const d = on(c, '', ['u:5V r:1', 'r:2 c:K', 'c:K c:REF', 'c:A u:GND2'], { r: ['generic/resistor', { ohms: 1000 }] });
     expect(d.set({}).volts('c', 'K')).toBeCloseTo(2.5, 1);
+    // As a switch its output only falls to about 2 V, which a pin with 5 V reads as 0 and one with 3.3 V does not.
+    const s = wire({ u: uno, c: 'texas-instruments/tl431aclp', r: ['generic/resistor', { ohms: 1000 }] }, ['u:5V r:1', 'r:2 c:CATHODE', 'u:3V3 c:REF', 'c:ANODE u:GND2']);
+    s.run(0.01);
+    expect(s.look().volts('c', 'CATHODE')).toBeCloseTo(2, 1);
     const a = chip({ as: 'amplifiers', pins: { plus: 'P', minus: 'M', out: 'O' }, gain: 20 }, ['O']);
     const e = on(a, '', ['u:3V3 r:1', 'r:2 c:P', 'c:P q:1', 'q:2 u:GND2', 'u:GND2 c:M'], { r: ['generic/resistor', { ohms: 33_000 }], q: ['generic/resistor', { ohms: 1000 }] });
     const v = e.set({});
