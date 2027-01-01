@@ -53,6 +53,11 @@ describe('the pages of the library', () => {
     expect(pages.filter((p) => /[,(=:]$|bağlantısı, bağlantısı/.test(p.title) || p.title.split('(').length !== p.title.split(')').length).map((p) => p.title)).toEqual([]);
   });
 
+  it('shows the program of every board of an example', () => {
+    const words = (lang: string) => render(examples.find((p) => p.path === 'examples/boat-by-radio/' && p.lang === lang)!, HOMES[0]!);
+    expect(words('en')).toMatch(/The program of the other board: [^<]+<[\s\S]*\/\/ left wheel/);
+    expect(words('tr')).toMatch(/Öteki kartın programı: [^<]+<[\s\S]*\/\/ sol çark/);
+  });
   it('calls the examples examples, as the program does', () => {
     for (const p of [...frontPages(lib, [], undefined), ...examples].filter((x) => x.path === '' || x.path === 'examples/weather/')) {
       // The steps of an example are its own text.

@@ -131,6 +131,8 @@ export interface Lesson {
   files?: Record<'tr' | 'en', ProgramFile[]>;
   /** The programs of its own chips with Turkish comments, by the name of the chip. Those in the project have English ones. */
   chips?: Record<string, string>;
+  /** The programs of further boards with Turkish comments and texts, by the name of the board in the project. Those in the project have English ones. */
+  others?: Record<string, string>;
   /** Questions to think about, with the answer. */
   questions: { ask: Text; answer: Text }[];
   /** What the finished circuit does, for the tests. One after the other, without switching off in between. */
@@ -140,6 +142,13 @@ export interface Lesson {
 /** The chips of a lesson with comments in one of the languages. */
 export const lessonChips = ({ project, chips }: Pick<Lesson, 'project' | 'chips'>, lang: 'tr' | 'en'): Record<string, ChipFiles> | undefined =>
   lang === 'en' || !chips ? project.chips : project.chips && Object.fromEntries(Object.entries(project.chips).map(([name, chip]) => [name, { ...chip, program: chips[name] ?? chip.program }]));
+
+/** The circuit of a lesson with its chips and the programs of its further boards in one of the languages. */
+export function lessonProject(lesson: Pick<Lesson, 'project' | 'chips' | 'others'>, lang: 'tr' | 'en'): Project {
+  const { project, chips, others } = lesson;
+  if (lang === 'en' || !(chips || others)) return project;
+  return { ...project, ...(project.chips && { chips: lessonChips(lesson, lang)! }), ...(others && { items: project.items.map((i) => (others[i.uid] === undefined ? i : { ...i, code: others[i.uid]! })) }) };
+}
 
 const isDay = (day: string): boolean => /^\d{4}-\d\d-\d\d$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day;
 
@@ -188,6 +197,11 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   const own = lesson.project.chips ?? {};
   for (const name of new Set([...Object.keys(own), ...Object.keys(lesson.chips ?? {})]))
     if (!own[name] || strip(own[name].program) !== strip(lesson.chips?.[name] ?? '')) bad(`the chip "${name}" needs the same program in the project and, with Turkish comments, in "chips"`);
+  for (const [uid, code] of Object.entries(lesson.others ?? {})) {
+    const board = lesson.project.items.find((i) => i.uid === uid);
+    if (!board?.code) bad(`"others" has a program for "${uid}", which has none in the project`);
+    else if (strip(board.code, board.language === 'python') !== strip(code, board.language === 'python')) bad(`the programs of "${uid}" in the project and in "others" differ in more than comments and texts`);
+  }
   if (problems.length) return problems;
 
   // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone.

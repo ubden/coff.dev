@@ -18,6 +18,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
 | `files` | Further files of the program, once in Turkish and once in English like `code`: `{ "tr": [{ "name": "Lamp.h", "text": "..." }], "en": [...] }`. Libraries of its own stand in the `project`, under `libraries` |
 | `chips` | The programs of its own chips with Turkish comments, by the name of the chip: `{ "dice": "..." }`. The chips themselves stand in the `project` with English ones, see [custom-chips.md](custom-chips.md) |
+| `others` | The programs of further boards with Turkish comments and texts, by the name of the board in `items`: `{ "boat": "..." }`. The boards themselves have the English ones in their `code` in the `project`. Left out when such a program has nothing to translate |
 | `language` | Left out for an Arduino sketch, `python` for MicroPython and for the Python 3 of a Raspberry Pi |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 | `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |

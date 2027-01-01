@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { filesOf, kindOf, lessonChips, mainOf, needsOf, type Lesson } from '@coff/project';
+import { filesOf, kindOf, lessonChips, lessonProject, mainOf, needsOf, type Lesson } from '@coff/project';
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLesson } from '../content.ts';
@@ -177,7 +177,7 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
   const nameOfNeed = useNeedName(items);
   const { code } = lesson;
   /** Boards with a program of their own beside the one that the lesson is about. */
-  const others = lesson.project.items.filter((i) => i.code);
+  const others = lessonProject(lesson, lang).items.filter((i) => i.code);
   const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const main = others.length ? project.items.find((i) => items.get(i.item)?.kind === 'board') : undefined;
   // Its own files and those of the libraries that it brings along.

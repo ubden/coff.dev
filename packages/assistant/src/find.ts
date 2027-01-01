@@ -1,5 +1,5 @@
 import { findFaults, fold, mended, titleOf, vocabularyOf, type Fault, type Item, type Lang } from '@coff/catalog';
-import type { Lesson, Placed, Project } from '@coff/project';
+import { lessonProject, type Lesson, type Placed, type Project } from '@coff/project';
 import { boardsWith, runsSketches, searchBuiltIn, type BuiltIn } from '@coff/sketch';
 
 /** What a search has to know of a board or part. The list of the whole catalogue holds no more. */
@@ -105,7 +105,9 @@ export function findExamples(all: readonly ListedExample[], words: string): Foun
 export const PROMISED: Lang = 'en';
 
 /** An example keeps its circuit, its program in two languages and what it promises side by side. Here the program is on its board. */
-export function circuitOf({ project, code, files, language }: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, runs: (p: Placed) => boolean, lang: Lang): Project {
+export function circuitOf(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others'>, runs: (p: Placed) => boolean, lang: Lang): Project {
+  const { code, files, language } = lesson;
+  const project = lessonProject(lesson, lang);
   const program = code?.[lang];
   if (!program) return project;
   const more = files?.[lang];

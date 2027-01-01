@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { hasContacts, lessonChips, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
+import { hasContacts, lessonProject, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
 import { fitRobot, type Fit } from '@coff/robot';
 import { speaksPython } from '@coff/sketch';
 import type { Floor, Taken } from '@coff/world3d';
@@ -37,11 +37,8 @@ interface LessonProject {
 /** The circuit of a lesson, once its parts are loaded. */
 export function useLessonProject(lesson: Lesson): LessonProject {
   const lang = useApp((s) => s.lang);
-  // Its own chips have their words in the language of the app too.
-  const plain = useMemo(() => {
-    const chips = lessonChips(lesson, lang);
-    return chips ? { ...lesson.project, chips } : lesson.project;
-  }, [lesson, lang]);
+  // Its own chips and its further boards have their words in the language of the app too.
+  const plain = useMemo(() => lessonProject(lesson, lang), [lesson, lang]);
   const items = useItemsFor(plain);
   const wanted = [...new Set(lesson.project.items.map((i) => i.item))];
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);

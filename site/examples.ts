@@ -1,6 +1,6 @@
 // Examples as pages: the circuit, the list of parts, every wire and the program.
 import { titleOf } from '../packages/catalog/src/index.ts';
-import { filesOf, lessonChips, mainOf, settingsOf, needsOf, seatList, wireList, type Items, type Lesson } from '../packages/project/src/index.ts';
+import { filesOf, lessonChips, lessonProject, mainOf, namesOf, settingsOf, needsOf, seatList, wireList, type Items, type Lesson } from '../packages/project/src/index.ts';
 import { withChips } from '../packages/sketch/src/index.ts';
 import { drawSheet } from '../packages/canvas/src/sheet.ts';
 import { WIRE_COLOR } from '../apps/desktop/src/texts.ts';
@@ -43,6 +43,8 @@ function body(l: Lesson, lang: Lang, lib: Library, size: [number, number], to: L
   const others = lib.lessons.filter((o) => o !== l && family(o, lib) === family(l, lib)).sort((a, b) => Math.abs(a.order - l.order) - Math.abs(b.order - l.order)).slice(0, 6);
   const more = [...(l.files?.[lang] ?? []), ...filesOf(l.project.libraries)];
   const chips = Object.entries(lessonChips(l, lang) ?? {}).flatMap(([name, chip]) => [{ name: `${name}.chip.json`, text: chip.description }, { name: `${name}.chip.c`, text: chip.program }]);
+  const names = namesOf(l.project, items, lang);
+  const further = lessonProject(l, lang).items.filter((i) => i.code);
   const files = (list: { name: string; text: string }[]) => list.map((f) => `\n<h3><code>${esc(f.name)}</code></h3>\n<pre tabindex="0"><code>${esc(f.text.trimEnd())}</code></pre>`).join('');
   return `<article class="item example">
 <header>
@@ -60,6 +62,8 @@ ${wires.length ? table([t('Buradan', 'From'), t('Buraya', 'To'), t('Kablo', 'Wir
 <ol class="steps">${l.steps.map((s) => `<li><strong>${esc(s.title[lang])}</strong> ${esc(s.text[lang])}</li>`).join('\n')}</ol></section>
 ${l.code ? `<section><h2>${l.language === 'python' ? (family(l, lib) === 'Raspberry Pi' ? t('Python programı', 'The Python program') : t('MicroPython programı', 'The MicroPython program')) : t('Arduino programı', 'The Arduino program')}</h2>
 ${more.length ? `<h3><code>${mainOf(l.language)}</code></h3>\n` : ''}<pre tabindex="0"><code>${esc(l.code[lang].trimEnd())}</code></pre>${files(more)}</section>` : ''}
+${further.map((i) => `<section><h2>${esc(t(`Öteki kartın programı: ${names.get(i.uid)}`, `The program of the other board: ${names.get(i.uid)}`))}</h2>
+${i.files?.length ? `<h3><code>${mainOf(i.language)}</code></h3>\n` : ''}<pre tabindex="0"><code>${esc(i.code!.trim())}</code></pre>${files(i.files ?? [])}</section>`).join('\n')}
 ${chips.length ? `<section><h2>${t('Kendi çipinin dosyaları', 'The files of its own chip')}</h2>${files(chips)}</section>` : ''}
 ${l.questions.length ? `<section><h2>${t('Düşün', 'Think about it')}</h2>${l.questions.map((q) => `<h3>${esc(q.ask[lang])}</h3><p>${esc(q.answer[lang])}</p>`).join('')}</section>` : ''}
 ${others.length ? `<section><h2>${t('Benzer örnekler', 'More examples')}</h2><ul class="rows">${others.map((o) => `<li><a href="${to.page(`examples/${o.id}/`)}">${esc(o.title[lang])}</a> <span class="soft">${esc(o.summary[lang])}</span></li>`).join('')}</ul></section>` : ''}

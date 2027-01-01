@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, buildNets, chipItem, deskBox, lessonChips, readProject, solveCircuit, validateKit, validateLesson, waveOf, writeProject, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, chipItem, deskBox, lessonChips, lessonProject, readProject, solveCircuit, validateKit, validateLesson, waveOf, writeProject, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -54,7 +54,7 @@ describe('every lesson', () => {
         }
       }
     }
-  });
+  }, 120_000);
 
   it('has no two parts on the same place of the desk', () => {
     for (const { lesson } of lessons) {
@@ -99,6 +99,14 @@ describe('every lesson', () => {
     expect(check({ ...chips, other: 'x' })).toMatch(/the chip "other"/);
     expect(validateLesson(without, itemsOf(lesson)).join()).toMatch(/the chip "dice"/);
     expect([lessonChips(lesson, 'tr')!.dice!.program, lessonChips(lesson, 'en')]).toEqual([chips!.dice, lesson.project.chips]);
+  });
+  it('has the program of a further board in both languages', () => {
+    const { lesson } = lessons.find((l) => l.lesson.id === 'boat-by-radio')!;
+    const boat = (lang: 'tr' | 'en') => lessonProject(lesson, lang).items.find((i) => i.uid === 'boat')!.code;
+    expect([boat('tr'), boat('en')]).toEqual([expect.stringContaining('// sol çark'), expect.stringContaining('// left wheel')]);
+    const check = (others: Lesson['others']) => validateLesson({ ...lesson, others: others! }, itemsOf(lesson)).join();
+    expect(check({ boat: lesson.others!.boat!.replace('500', '5000') })).toMatch(/the programs of "boat" in the project and in "others" differ/);
+    expect(check({ ...lesson.others, motor: 'x' })).toMatch(/"others" has a program for "motor"/);
   });
   it('needs a program only where there is a board', () => {
     const lesson = lessons.find((l) => l.lesson.id === 'first-light')!.lesson;

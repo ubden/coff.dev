@@ -1,5 +1,5 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, overloadText, Supply, waveOf, type Bluetooth, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, lessonProject, overloadText, Supply, waveOf, type Bluetooth, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
 import type { Char } from './ble.ts';
 import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
 import type { Program } from './engine.ts';
@@ -62,13 +62,13 @@ export class Trial {
   /** What was printed and no check has looked at. */
   private heard = '';
 
-  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
+  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
     this.lesson = lesson;
     this.hands = new Map(Object.entries(hands));
     if (clock !== undefined) this.starts = Date.parse(clock) / 1000;
     this.lang = lang;
     this.until = performance.now() + patience;
-    const { project } = lesson;
+    const project = lessonProject(lesson, lang);
     this.items = items = withChips(items, project);
     this.called = new Called(project, items, lang);
     const t = this.say;
