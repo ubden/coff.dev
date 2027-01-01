@@ -1,6 +1,6 @@
 import { itemLights, type Item, type Lang, type Text } from '@coff/catalog';
-import { Called, checkProject, isPulse, ledsOf, legsOf, toVcd, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
-import { Trial } from '@coff/sketch';
+import { Called, checkProject, ledsOf, legsOf, toVcd, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
+import { lampsOn, Trial } from '@coff/sketch';
 import type { Dots } from './png.ts';
 import { readSteps } from './steps.ts';
 import { glanceAt, tellFindings, tellReport } from './tell.ts';
@@ -152,11 +152,12 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
 }
 
 function look(trial: Trial, called: Called, seen: Solved, project: Opened['project'], items: Opened['items']): Sight {
-  const { bench, wiring, controllers } = trial.rig;
+  const { bench, wiring } = trial.rig;
   const sight: Sight = { lights: [], dark: [], screens: [], sounds: [], motors: [] };
   if (!seen.settled || seen.short) return sight;
-  for (const { uid, item: id, props } of project.items) {
-    const item = items.get(id)!;
+  for (const placed of project.items) {
+    const { uid, props } = placed;
+    const item = items.get(placed.item)!;
     const part = called.name(uid);
     const device = wiring.device(uid);
 
@@ -168,22 +169,14 @@ function look(trial: Trial, called: Called, seen: Solved, project: Opened['proje
       if (amps > LIT_AMPS) sight.lights.push({ part, ...(pairs.length > 1 && { light: pin }), milliamps: round(amps * 1000, 3) });
       else sight.dark.push(pairs.length > 1 ? `${part}.${pin}` : part);
     }
-    const hands = controllers.find((c) => c.uid === uid)?.hands;
-    const names = new Set(itemLights(item, props).flatMap((l) => (l.signal && l.signal !== 'power' && l.signal !== 'lit' ? [l.signal] : [])));
+    const names = new Set(itemLights(item, props).flatMap((l) => (l.signal?.startsWith('light:') ? [l.signal.slice(6)] : [])));
     let dark = 0;
-    for (const signal of names) {
-      const cut = signal.indexOf(':');
-      const [kind, light] = [signal.slice(0, cut), signal.slice(cut + 1)];
-      if (kind === 'light') {
-        const glow = device?.light(light);
-        if (glow && glow.level > LIT_LEVEL) sight.lights.push({ part, light, ...(glow.color !== undefined && { color: `#${glow.color.toString(16).padStart(6, '0')}` }) });
-        else if (glow) dark++;
-      } else if (hands) {
-        const hand = hands.get(light);
-        const level = isPulse(hand) ? hand.duty : hand === 'high' ? 1 : hand === 'low' ? 0 : undefined;
-        if (level !== undefined && (kind === 'pin-low' ? 1 - level : level) > LIT_LEVEL) sight.lights.push({ part, light });
-      }
+    for (const light of names) {
+      const glow = device?.light(light);
+      if (glow && glow.level > LIT_LEVEL) sight.lights.push({ part, light, ...(glow.color !== undefined && { color: `#${glow.color.toString(16).padStart(6, '0')}` }) });
+      else if (glow) dark++;
     }
+    if (!pairs.length) for (const [light, on] of lampsOn(trial.rig, placed, item, seen)) if (on) sight.lights.push({ part, light });
     if (dark) sight.dark.push(dark === names.size ? part : `${part} (${dark})`);
 
     const picture = wiring.picture(uid);

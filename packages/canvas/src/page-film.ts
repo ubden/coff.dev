@@ -1,5 +1,5 @@
 import { drawTurning, itemLights, itemScreens, itemTurning, toSvg, type Item, type Op, type Point, type PropValues } from '@coff/catalog';
-import { itemGrips, type Film, type Items, type Placed, type Project } from '@coff/project';
+import { itemGrips, needsPower, type Film, type Items, type Placed, type Project } from '@coff/project';
 
 /** A recording that plays in a saved page. */
 export interface PageFilm {
@@ -68,7 +68,7 @@ function partLayer(p: Placed, item: Item, has: ReadonlySet<string>, moves: boole
     const line = (width: number, color: string, opacity: number) => `<path d="${bar}" stroke="${color}" stroke-width="${r(width)}" stroke-linecap="round" opacity="${opacity}"/>`;
     const disc = (radius: number, color: string, opacity: number) => `<circle cx="${x}" cy="${y}" r="${r(radius)}" fill="${color}" opacity="${opacity}"/>`;
     const own = l.square ? `<path d="M${r(x - l.r)} ${r(y - l.r)}h${r(2 * l.r)}v${r(2 * l.r)}h${r(-2 * l.r)}z" fill="currentColor" opacity=".85"/>` : disc(l.r, 'currentColor', 0.85);
-    out.push(light(uid, esc(name), `${l.signal!.startsWith('pin-low:') ? ' data-low' : ''} color="${esc(l.color)}"`, bar ? line(4.4 * l.r, 'currentColor', 0.16) + line(2 * l.r, 'currentColor', 1) + line(0.7 * l.r, '#fff', 0.35) : disc(l.r * 2.6, 'currentColor', 0.12) + disc(l.r * 1.7, 'currentColor', 0.2) + own + disc(l.r * 0.55, '#fff', 0.55)));
+    out.push(light(uid, esc(name), `${l.signal!.startsWith('pin-low:') ? ' data-low' : ''}${needsPower(item, l.signal!) ? ' data-fed' : ''} color="${esc(l.color)}"`, bar ? line(4.4 * l.r, 'currentColor', 0.16) + line(2 * l.r, 'currentColor', 1) + line(0.7 * l.r, '#fff', 0.35) : disc(l.r * 2.6, 'currentColor', 0.12) + disc(l.r * 1.7, 'currentColor', 0.2) + own + disc(l.r * 0.55, '#fff', 0.55)));
   }
   const grips = itemGrips(item, props);
   for (const g of grips) if (g.does === 'press' && has.has(`${p.uid} pin:closed:${g.pin ?? g.contact}`)) out.push(light(uid, esc(`closed:${g.pin ?? g.contact}`), '', `<circle cx="${r(g.at[0])}" cy="${r(g.at[1])}" r="${r(Math.max(1.4, Math.min(...g.size) * 0.45))}" fill="${PRESSED}" opacity=".6"/>`));
@@ -142,13 +142,13 @@ export const FILM_SCRIPT = `
     };
 
     const set = (e, on) => { if (e.shown !== on) e.style.display = (e.shown = on) ? '' : 'none'; };
-    const lights = all('[data-on]').map((e) => ({ e, uid: e.dataset.on, name: e.dataset.name, low: 'low' in e.dataset, own: e.getAttribute('color') }));
+    const lights = all('[data-on]').map((e) => ({ e, uid: e.dataset.on, name: e.dataset.name, low: 'low' in e.dataset, fed: 'fed' in e.dataset, own: e.getAttribute('color') }));
     const moves = all('[data-move]').map((e) => ({ e, uid: e.dataset.move, spot: e.dataset.spot.split(' ').map(Number) }));
     const screens = all('[data-screen]').map((e) => ({ e, uid: e.dataset.screen, shot: -1 }));
     const flows = all('[data-flow]').map((e) => ({ e, id: e.dataset.flow })), burnt = all('[data-burnt]'), texts = all('[data-said]');
     const show = () => {
-      for (const { e, uid, name, low, own } of lights) {
-        const s = state(uid, name), on = !!s && (low ? s[0] === 0 : s[0] === 1);
+      for (const { e, uid, name, low, fed, own } of lights) {
+        const s = state(uid, name), on = !!s && (low ? s[0] === 0 : s[0] === 1) && !(fed && state(uid, 'power')?.[0] === 0);
         set(e, on);
         if (!on || own === null) continue;
         e.setAttribute('color', s[2] == null ? own : '#' + s[2].toString(16).padStart(6, '0'));

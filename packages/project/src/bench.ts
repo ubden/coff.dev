@@ -140,7 +140,7 @@ const coilOf = (item: Item) => (item.contacts && item.limits.coilOhms ? item.pin
 /** The contacts have nothing to do with the rest of the item. A button on a module joins one of its pins with plus or ground. */
 const apart = (item: Item): boolean => item.contacts!.flat().every((id) => item.pins.find((p) => p.id === id)?.kind === 'passive');
 /** A contact that the item closes itself when its input gets a signal or its coil a voltage. */
-const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && ((item.pins.some((p) => p.kind === 'input') && apart(item)) || coilOf(item).length === 2);
+export const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && ((item.pins.some((p) => p.kind === 'input') && apart(item)) || coilOf(item).length === 2);
 /** Contacts a person closes: buttons, switches, a magnet switch. */
 export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(item) && !isRelay(item) && !isCoupler(item);
 

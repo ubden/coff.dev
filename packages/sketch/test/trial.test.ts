@@ -126,3 +126,28 @@ describe('light behind a chip that lifts the signal', () => {
     expect(wrong(parts, [...wires, 'p.3V3 c.1OE'], [{ run: 0.2 }], show).join()).toMatch(/does not answer/);
   });
 });
+
+describe('the light on a module', () => {
+  const HIGH = 'void setup() { pinMode(7, OUTPUT); digitalWrite(7, HIGH); }\nvoid loop() {}';
+  const LOW = HIGH.replace('HIGH', 'LOW');
+  const led = { uno: { item: UNO }, led: { item: 'dfrobot/dfr0021' } };
+  const fed = ['uno.5V led.VCC', 'uno.GND1 led.GND'];
+  it('is known by its part when it is the only one, or by its pin', () => {
+    expect(wrong(led, [...fed, 'uno.D7 led.D'], [{ run: 0.1, lit: { led: true, 'led.D': true } }], HIGH)).toEqual([]);
+    expect(wrong(led, [...fed, 'uno.D7 led.D'], [{ run: 0.1, lit: { led: true } }], LOW)).toEqual([expect.stringContaining('led is off')]);
+  });
+  it('stays dark without power, also where a 0 switches it on', () => {
+    expect(wrong(led, ['uno.GND1 led.GND', 'uno.D7 led.D'], [{ run: 0.1, lit: { led: false } }], HIGH)).toEqual([]);
+    const relay = { uno: { item: UNO }, relay: { item: 'generic/relay-module-5v-2' } };
+    const wires = ['uno.GND1 relay.GND1', 'uno.D7 relay.IN1'];
+    expect(wrong(relay, wires, [{ run: 0.1, lit: { 'relay.IN1': false } }], LOW)).toEqual([]);
+    expect(wrong(relay, [...wires, 'uno.5V relay.VCC'], [{ run: 0.1, lit: { 'relay.IN1': true } }], LOW)).toEqual([]);
+  });
+  it('asks which one is meant when there are several', () => {
+    const relay = { uno: { item: UNO }, relay: { item: 'generic/relay-module-5v-2' } };
+    expect(wrong(relay, ['uno.GND1 relay.GND1'], [{ run: 0.1, lit: { relay: true } }], LOW)[0]).toContain('relay.IN1');
+  });
+  it('is found on a board too', () => {
+    expect(wrong({ uno: { item: UNO } }, [], [{ run: 0.1, lit: { 'uno.D13': true } }], HIGH.replaceAll('7', '13'))).toEqual([]);
+  });
+});

@@ -1,5 +1,5 @@
 import { itemLights, lookOf, type Item, type Light, type Point } from '@coff/catalog';
-import { itemGrips, type PinSource, type Placed } from '@coff/project';
+import { itemGrips, lampState, type PinSource, type Placed } from '@coff/project';
 import * as THREE from 'three';
 import { heightAt, itemHeight, makeBody, pinTop, type Body, type Materials } from './body.ts';
 import { Extra } from './extra.ts';
@@ -136,9 +136,9 @@ export class Cast {
       const sound = item.category === 'sound' ? live!.read(placed.uid, 'sound') : undefined;
       if (sound?.on) shine([item.size[0] / 2, item.size[1] / 2], top + 1.5, Math.min(...item.size) * (1.6 + 0.8 * ((performance.now() / 600) % 1)), '#5cc8ff', 0.25 + 0.45 * (sound.level ?? 1));
       for (const { light, height } of this.kinds.get(keyOf(role))?.lights ?? []) {
-        const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
-        const { on, level = 1, color } = live!.read(placed.uid, pin ?? '') ?? {};
-        if (light.signal?.startsWith('pin-low:') ? on !== false : !on) continue;
+        const state = lampState(item, light.signal, (name) => live!.read(placed.uid, name));
+        if (!state) continue;
+        const { level = 1, color } = state;
         const tone = color === undefined ? light.color : `#${color.toString(16).padStart(6, '0')}`;
         // The bar of a digit lights up as a body of its own and only glimmers around it.
         if (light.to) shine([(light.at[0] + light.to[0]) / 2, (light.at[1] + light.to[1]) / 2], height, light.r * 9, tone, 0.3 * level);

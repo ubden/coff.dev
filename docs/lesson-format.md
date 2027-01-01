@@ -61,7 +61,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `run` | Seconds until the look, 60 at most |
 | `until` | Texts that end the wait as soon as the program has printed them in this order. `run` is then the longest time to wait |
 | `said`, `unsaid` | The program printed these texts since the last look, in this order; it printed none of those. Texts are the English ones |
-| `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0` |
+| `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0`. A light on a module or a board that follows a pin goes by that pin: `relay.IN1`, `uno.D13` |
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
 | `hertz` | How often the voltage at a pin goes up and down |
 | `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |

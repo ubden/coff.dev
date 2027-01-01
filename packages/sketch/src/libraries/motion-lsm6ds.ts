@@ -138,7 +138,6 @@ const family = (name: string, title: string, chip: number, steps: number, more: 
         },
         'bool awake()': (m: Machine, d: Six) => (d.byte(m, 0x1b) >> 3) & 1,
         'bool shake()': (m: Machine, d: Six) => ((d.byte(m, 0x58) & 0x90) === 0x90 ? (d.byte(m, 0x1b) >> 3) & 1 : 0),
-        // The simulator does not count steps, so the number stays 0.
         'void enablePedometer(bool enable)': (m: Machine, d: Six, on: number) => {
           d.change(m, 0x58, 0x40, on ? 0x40 : 0);
           d.change(m, 0x19, 4, on ? 4 : 0);

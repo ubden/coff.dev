@@ -1,13 +1,9 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
 import { supplyLight } from './faces.ts';
-import { boardOfCable, hasContacts, isFlat, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
-
-/** Volts from which a pin counts as 1 where the maker names no level. */
-const HIGH_VOLTS = 2;
+import { boardOfCable, hasContacts, isFed, isFlat, isHigh, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
 
 /** Slower than this the eye sees the light go on and off. */
 const FLICKERS = 25;
-
 
 /**
  * What the circuit does with power on, for the drawing. Everything is worked out, nothing is made up.
@@ -43,10 +39,9 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
       if (asked) return { on: asked === 'high' || asked === 'up', ...voltsOf(asked === 'low' || asked === 'down' ? 0 : logic) };
       return p?.kind === 'rail' && p.volts !== undefined ? { on: true, volts: p.volts } : undefined;
     }
-    const least = p && (p.kind === 'io' || p.kind === 'input') ? limitOf(item, 'inputHighVoltsMin', { pin: p })?.value : undefined;
     const shown = mean.volts(uid, pin) ?? volts;
     // A pin that switches too fast to see is on, however low its mean is.
-    const on = isPulse(asked) && asked.hertz > FLICKERS ? asked.duty > 0 : volts >= (least ?? HIGH_VOLTS);
+    const on = isPulse(asked) && asked.hertz > FLICKERS ? asked.duty > 0 : isHigh(item, pin, volts);
     return { on, volts: Math.abs(shown) < 5e-4 ? 0 : shown };
   };
   return { kind: 'simulation', read, wire: (id) => (works ? mean.wire(id) : undefined), subscribe: () => () => undefined };
@@ -70,18 +65,6 @@ function isClosed(hand: Hands | undefined, item: Item, name: string): boolean {
 }
 
 const voltsOf = (volts: number | undefined): { volts?: number } => (volts === undefined ? {} : { volts });
-
-/** Whether a part gets about the voltage it needs. */
-export function isFed(item: Item, uid: string, solved: Solved): boolean {
-  const volts = fedVolts(item, uid, solved);
-  return volts !== undefined && volts > 1 && volts >= 0.75 * (limitOf(item, 'supplyVoltsMin')?.value ?? 0);
-}
-
-/** Voltage between plus and minus of a part. */
-export function fedVolts(item: Item, uid: string, solved: Solved): number | undefined {
-  const [plus, minus] = (['supply', 'ground'] as const).map((kind) => item.pins.flatMap((p) => (p.kind === kind ? (solved.volts(uid, p.id) ?? []) : []))[0]);
-  return plus === undefined || minus === undefined ? undefined : plus - minus;
-}
 
 export const withHands = (hands: AllHands, uid: string, change: Partial<Hands>): AllHands => new Map(hands).set(uid, { ...hands.get(uid), ...change });
 

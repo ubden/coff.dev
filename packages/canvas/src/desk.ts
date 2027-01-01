@@ -7,6 +7,7 @@ import {
   GRID,
   gripAt,
   itemGrips,
+  lampState,
   pinDirection,
   snap,
   together,
@@ -898,13 +899,10 @@ export class Desk {
           dots.circle(...at(pin.at), 0.94 * U).fill(LIVE).stroke({ width: 0.1 * U, color: this.tone.rim, alpha: 0.8 });
         }
         for (const light of itemLights(item, placed.props)) {
-          const signal = light.signal;
-          const pin = signal?.slice(signal.indexOf(':') + 1);
-          const state = pin ? this.live.read(placed.uid, pin) : undefined;
-          const lit = signal?.startsWith('pin-low:') ? state?.on === false : state?.on;
-          if (!lit) continue;
-          const level = state?.level ?? 1;
-          const color = state?.color ?? Number.parseInt(light.color.slice(1), 16);
+          const state = lampState(item, light.signal, (name) => this.live!.read(placed.uid, name));
+          if (!state) continue;
+          const level = state.level ?? 1;
+          const color = state.color ?? Number.parseInt(light.color.slice(1), 16);
           this.lightUp(light, color, level, at, marks, shine);
         }
         // Buttons that are pressed. What moves shows itself how it stands.

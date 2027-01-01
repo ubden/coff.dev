@@ -13,6 +13,7 @@ export * from './rules.ts';
 export * from './fit.ts';
 export * from './history.ts';
 export * from './live.ts';
+export * from './lamps.ts';
 export * from './film.ts';
 export * from './ink.ts';
 export * from './lesson.ts';

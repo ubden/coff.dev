@@ -25,6 +25,7 @@ export { Tap, type Message } from './tap.ts';
 export * from './wiring.ts';
 export { Device, type Glow, type Site } from './devices/device.ts';
 export { keepStored } from './devices/store-files.ts';
+export * from './lamps.ts';
 export * from './trial.ts';
 export * from './words.ts';
 export { boardsWith, BUILT_IN, builtIn, covered, LIBRARY_KINDS, PIECES, searchBuiltIn, type BuiltIn, type LibraryKind } from './library-list.ts';

@@ -4,6 +4,7 @@ import type { Char } from './ble.ts';
 import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
 import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
+import { lampsOn } from './lamps.ts';
 import type { Exchange } from './net-ask.ts';
 import { HOME_NAME, HOME_PASSWORD } from './net.ts';
 import { withChips } from './own/item.ts';
@@ -379,12 +380,16 @@ export class Trial {
     // The lights of a strip have numbers, and so do pins.
     const [uid, light] = this.called.split(name) ?? [name, ''];
     const [, rest] = this.partOf(name);
-    const item = this.items.get(this.lesson.project.items.find((i) => i.uid === uid)?.item ?? '');
+    const placed = this.lesson.project.items.find((i) => i.uid === uid);
+    const item = this.items.get(placed?.item ?? '');
     const device = light ? this.rig.wiring.device(uid) : undefined;
     const glow = device?.light(light) ?? device?.light(rest);
     const amps = glow ? undefined : seen.light(uid, rest || anodeOf(item, seen, uid) || 'A');
-    if (!glow && amps === undefined) return bad(t(`${name} bir ışık değil`, `${name} is no light`));
-    const on = glow ? glow.level > 0.01 : amps! > LIT_AMPS;
+    const lamps = glow || amps !== undefined || !placed || !item ? undefined : lampsOn(this.rig, placed, item, seen);
+    if (lamps && lamps.size > 1 && !rest) return bad(t(`${name} üstünde birkaç ışık var, birini seç: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`, `${name} has several lights, name one of them: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`));
+    const lamp = lamps?.get(rest || [...lamps.keys()][0]!);
+    if (!glow && amps === undefined && lamp === undefined) return bad(t(`${name} bir ışık değil`, `${name} is no light`));
+    const on = lamp ?? (glow ? glow.level > 0.01 : amps! > LIT_AMPS);
     if (typeof want === 'boolean') {
       if (on !== want) bad(on ? t(`${name} yanıyor`, `${name} is on`) : t(`${name} sönük`, `${name} is off`));
     } else {
