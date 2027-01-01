@@ -34,8 +34,8 @@ export interface PowerBudget {
   /** While everything runs, and at most for a moment. */
   steady: number;
   total: number;
-  /** While only half of the servos turn, as in a robot that lifts one leg after the other. */
-  least: number;
+  /** The same without the motors that the program can hold back: their own supply only has to give what the program asks for. `least`: while only half of the servos turn, as in a robot that lifts one leg after the other. */
+  sure: { steady: number; total: number; least: number };
   /** Items whose current the catalogue does not know. */
   unknown: number;
 }
@@ -908,7 +908,15 @@ export function checkProject(project: Project, items: Items): Finding[] {
       );
     if (b.max === undefined || b.total <= b.max) continue;
     // Enough while it runs, but not for the short peaks: that is a warning, not a fault.
-    if (b.least > b.max)
+    if (b.sure.total <= b.max)
+      add(
+        'power-peak',
+        'info',
+        t('Besleme, motorların tam gücüne yetmez', 'Less than the motors take at full power'),
+        t(`Motorlar birden tam güçte kalkarsa ya da zorlanırsa bağlı parçalar ${v(b.total, 'tr')} mA çeker, ${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir. Program motorları yavaş kaldırırsa ve tam güç istemezse yeter.`, `When the motors start at full power or strain, the parts draw ${v(b.total, 'en')} mA; ${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most. It is enough as long as the program starts them slowly and does not ask for full power.`),
+        [[b.uid, b.pin]],
+      );
+    else if (b.sure.least > b.max)
       add(
         'power',
         'danger',
@@ -916,7 +924,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.steady, 'tr')} mA çeker. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts draw ${v(b.steady, 'en')} mA. Use a separate supply.`),
         [[b.uid, b.pin]],
       );
-    else if (b.steady > b.max)
+    else if (b.sure.steady > b.max)
       add(
         'power-peak',
         'caution',
@@ -952,20 +960,49 @@ export const powerBudget = (project: Project, items: Items): PowerBudget[] => bu
 /** A motor draws its peak only while it starts or strains, and hardly ever more than two do so in the same instant: the two wheels of a robot, the two joints that carry an arm. */
 const STRAIN = 2;
 
+/** The power pin that feeds a bare motor or coil: straight or over a switch, else through the driver or the transistor that it hangs on. */
+function feederOf(circuit: Circuit, placed: Placed, item: Item): { rail: Known; chops: boolean } | undefined {
+  const railAt = (k: Known | undefined) => k && circuit.near(k).find((s) => s.k.rails.length && !s.k.grounds.length)?.k;
+  const nets = item.pins.flatMap((p) => circuit.at(placed, p.id) ?? []);
+  const straight = nets.map(railAt).find(Boolean);
+  if (straight) return { rail: straight, chops: false };
+  for (const c of nets.flatMap((k) => circuit.near(k)).flatMap((s) => s.k.real)) {
+    if (c.placed.uid === placed.uid) continue;
+    const works = c.item.works;
+    const power = works && 'pins' in works && works.pins && 'power' in works.pins ? (works.pins as { power?: unknown }).power : undefined;
+    const through = typeof power === 'string' ? [power] : c.item.category === 'semiconductor' ? c.item.pins.map((p) => p.id).filter((id) => id !== c.pin.id) : [];
+    const rail = through.map((id) => railAt(circuit.at(c.placed, id))).find(Boolean);
+    if (rail) return { rail, chops: works?.as === 'step-driver' };
+  }
+  return undefined;
+}
+
 function budgetOf(circuit: Circuit): PowerBudget[] {
   const byRail = new Map<Known, Map<string, PowerUse>>();
+  /** Motors and coils without electronics of their own. */
+  const bare = new Set<string>();
   const items = new Map(circuit.all.map(({ placed, item }) => [placed.uid, item]));
   for (const { placed, item } of circuit.all) {
     if (item.kind === 'board') continue;
     const typical = item.limits.supplyMilliamps?.value;
     const peak = item.limits.supplyMilliampsPeak?.value;
+    const hangs = (rail: Known, known = true) => {
+      const uses = byRail.get(rail) ?? new Map<string, PowerUse>();
+      byRail.set(rail, uses);
+      uses.set(placed.uid, { uid: placed.uid, name: nameOf(placed, item), ...(typical === undefined || !known ? {} : { milliamps: typical }), ...(peak === undefined || !known ? {} : { peak }) });
+    };
     for (const p of item.pins) {
       const k = p.kind === 'supply' ? circuit.at(placed, p.id) : undefined;
       const rail = k && circuit.near(k).find((s) => s.k.rails.length)?.k;
-      if (!rail || rail.grounds.length) continue;
-      const uses = byRail.get(rail) ?? new Map<string, PowerUse>();
-      byRail.set(rail, uses);
-      uses.set(placed.uid, { uid: placed.uid, name: nameOf(placed, item), ...(typical === undefined ? {} : { milliamps: typical }), ...(peak === undefined ? {} : { peak }) });
+      if (rail && !rail.grounds.length) hangs(rail);
+    }
+    if ((typical ?? peak) !== undefined && !item.pins.some((p) => p.kind === 'supply')) {
+      // A driver that chops takes less from the supply than flows in the coils. How much less is not known here.
+      const by = feederOf(circuit, placed, item);
+      if (by) {
+        hangs(by.rail, !by.chops);
+        bare.add(placed.uid);
+      }
     }
   }
   return [...byRail].map(([k, uses]) => {
@@ -975,11 +1012,19 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
     const capacity = limitOf(rail.item, 'capacityMilliampHours', rail)?.value;
     const running = (u: PowerUse) => u.milliamps ?? u.peak ?? 0;
     const more = (u: PowerUse) => (u.peak ?? running(u)) - running(u);
-    const motors = list.filter((u) => ['motor', 'driver'].includes(items.get(u.uid)!.category));
-    const servos = motors.filter((u) => items.get(u.uid)!.works?.as.startsWith('servo'));
     const sum = (of: PowerUse[], what: (u: PowerUse) => number, most = of.length) => of.map(what).sort((a, b) => b - a).slice(0, most).reduce((s, n) => s + n, 0);
     const round = (n: number) => Math.round(n * 100) / 100;
-    const steady = sum(list, running);
+    const count = (of: PowerUse[]) => {
+      const motors = of.filter((u) => ['motor', 'driver'].includes(items.get(u.uid)!.category));
+      const servos = motors.filter((u) => items.get(u.uid)!.works?.as.startsWith('servo'));
+      const steady = sum(of, running);
+      return {
+        steady: round(steady),
+        total: round(steady + sum(of.filter((u) => !motors.includes(u)), more) + sum(motors, more, STRAIN)),
+        least: round(steady - sum(servos, running) + sum(servos, running, Math.max(STRAIN, Math.ceil(servos.length / 2)))),
+      };
+    };
+    const all = count(list);
     return {
       uid: rail.placed.uid,
       pin: rail.pin.id,
@@ -988,9 +1033,9 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
       ...(max === undefined ? {} : { max }),
       ...(capacity === undefined ? {} : { capacity }),
       uses: list,
-      steady: round(steady),
-      total: round(steady + sum(list.filter((u) => !motors.includes(u)), more) + sum(motors, more, STRAIN)),
-      least: round(steady - sum(servos, running) + sum(servos, running, Math.max(STRAIN, Math.ceil(servos.length / 2)))),
+      steady: all.steady,
+      total: all.total,
+      sure: count(rail.item.kind === 'board' ? list : list.filter((u) => !bare.has(u.uid))),
       unknown: list.filter((u) => u.peak === undefined && u.milliamps === undefined).length,
     };
   });

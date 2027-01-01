@@ -365,6 +365,29 @@ describe('powerBudget', () => {
     expect(b).toMatchObject({ pin: '5V', volts: 5, max: 400, total: 715, unknown: 0 });
   });
 
+  it('counts a bare motor or coil, whatever switches it', () => {
+    const uses = (parts: Record<string, string>, wires: string[]) => {
+      const { project, items } = desk(parts, wires);
+      return powerBudget(project, items).flatMap((b) => b.uses.filter((u) => u.uid === 'm').map((u) => [b.uid, b.pin, u.milliamps]));
+    };
+    // A module with a transistor, a bare transistor below the motor, a driver with two bridges.
+    expect(uses({ b: 'mean-well/gst25a12-p1j', s: 'adafruit/mosfet-driver', m: 'adafruit/412-solenoid-12v' }, ['b:+ s:V+', 'b:- s:GND', 'm:+ s:OUT+', 'm:- s:OUT-'])).toEqual([['b', '+', 300]]);
+    expect(uses({ b: 'generic/battery-aa-4', s: 'infineon/irlz44n', m: 'generic/dc-motor-130' }, ['b:+ m:M1', 'm:M2 s:D', 's:S b:-'])).toEqual([['b', '+', 250]]);
+    expect(uses({ u: 'arduino/uno-r3', b: 'generic/battery-aa-4', s: 'generic/l298n-module', m: 'generic/dc-motor-130' }, ['b:+ s:12V', 'b:- s:GND', 'u:GND1 s:GND', 'm:M1 s:OUT1', 'm:M2 s:OUT2'])).toEqual([['b', '+', 250]]);
+    // A driver that chops takes an unknown part of what flows in the coils.
+    expect(uses({ b: 'mean-well/gst25a12-p1j', s: 'pololu/a4988-carrier', m: 'stepperonline/17hs13-0404s1' }, ['b:+ s:VMOT', 'b:- s:GND1', 'm:A+ s:1A', 'm:A- s:1B'])).toEqual([['b', '+', undefined]]);
+  });
+
+  it('leaves it to the program how much a motor on its own supply takes, but not on the pin of a board', () => {
+    const rules = (parts: Record<string, string>, wires: string[]) => {
+      const { project, items } = desk(parts, wires);
+      return checkProject(project, items).filter((f) => f.rule.startsWith('power')).map((f) => `${f.rule} ${f.level}`);
+    };
+    const bridge = { s: 'generic/bts7960-module', m: 'tsl-motor/rs-775-1280' };
+    expect(rules({ p: 'korad/ka3005d', ...bridge }, ['p:+ s:B+', 'p:- s:B-', 'm:M1 s:M+', 'm:M2 s:M-'])).toEqual(['power-peak info']);
+    expect(rules({ u: 'arduino/uno-r3', s: 'infineon/irlz44n', m: 'generic/dc-motor-130' }, ['u:5V m:M1', 'm:M2 s:D', 's:S u:GND1', 's:G u:D9'])).toEqual(['power-peak caution']);
+  });
+
   it('looks through a closed switch', () => {
     const [b] = powerBudget(build({ u: 'uno', s: 'slide', a: 'beeper' }, 'u.5V-s.2 s.1-a.VCC'), catalogue);
     expect(b).toMatchObject({ pin: '5V', total: 30 });
