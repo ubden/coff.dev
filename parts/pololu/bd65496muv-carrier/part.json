@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "pololu/bd65496muv-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "BD65496MUV carrier (item 2960)",
+  "title": {"tr": "Küçük motor sürücü, 2-16 V (BD65496MUV)", "en": "Small motor driver, 2-16 V (BD65496MUV)"},
+  "category": "driver",
+  "summary": {"tr": "Küçük bir motoru iki kalem pilden 12 V'a kadar pek çok kaynakla çalıştırır. 2 V'ta bile çalıştığı için pili zayıflayan oyuncaklarda da motoru döndürür. Dikkat: PWM yazan pin hız pini değildir, hızı INA ve INB ayarlar.", "en": "Runs one small motor from two AA cells up to 12 V. It still works at 2 V, so it turns the motor of a toy whose batteries get weak. Watch out: the pin named PWM is not the speed pin, INA and INB set the speed."},
+  "chip": "BD65496MUV",
+  "aliases": ["2960", "BD65496", "BD65496MUV", "3 V motor", "oyuncak motor", "toy motor", "ROHM", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "PS", "at": [1.27, 1.27], "kind": "control", "side": "left", "optional": true, "functions": ["Sleep"], "notes": [{"level": "info", "text": {"tr": "0 yaparsan sürücü uyur ve motor boşta kalır. Kart onu 1'de tutar, boş kalabilir.", "en": "At 0 the driver sleeps and the motor is let go. The board holds it at 1, so it may stay free."}, "source": "product"}]},
+    {"id": "TR1", "at": [1.27, 3.81], "kind": "control", "side": "left", "optional": true, "functions": ["Mode"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Çıkışların ne kadar çabuk açılıp kapandığını seçer.", "en": "Leave it free. It chooses how quickly the outputs switch."}, "source": "product"}]},
+    {"id": "TR2", "at": [1.27, 6.35], "kind": "control", "side": "left", "optional": true, "functions": ["Mode"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Çıkışların ne kadar çabuk açılıp kapandığını seçer.", "en": "Leave it free. It chooses how quickly the outputs switch."}, "source": "product"}]},
+    {"id": "INA", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "İlk yön pini. INA 1, INB 0 iken motor bir yöne döner. PWM verirsen hızı ayarlanır.", "en": "The first direction pin. With INA at 1 and INB at 0 the motor turns one way. PWM sets its speed."}, "source": "product"}]},
+    {"id": "INB", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "İkinci yön pini. INA 0, INB 1 iken motor öteki yöne döner. İkisi 0 iken motor boşta kalır, ikisi 1 iken fren yapar.", "en": "The second direction pin. With INA at 0 and INB at 1 the motor turns the other way. Both at 0 let it go, both at 1 brake."}, "source": "datasheet"}]},
+    {"id": "PWM", "label": "PWM (MODE)", "at": [1.27, 13.97], "kind": "control", "side": "left", "optional": true, "functions": ["Mode"], "notes": [{"level": "caution", "text": {"tr": "Adı yanıltır: buraya PWM verilmez. Boş ya da 0 iken INA ile INB iki yön pinidir. 1 iken INA hız, INB yön pini olur.", "en": "The name misleads: no PWM goes here. Open or at 0, INA and INB are two direction pins. At 1 INA is the speed pin and INB the direction pin."}, "source": "product"}]},
+    {"id": "VCC", "at": [13.97, 1.27], "kind": "supply", "side": "right", "functions": ["Logic supply"], "limits": {"supplyVoltsMin": {"value": 2.5, "source": "product", "where": "Features, logic supply voltage 2.5 V to 5.5 V", "when": {"tr": "VCC için.", "en": "For VCC."}}, "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Features, logic supply voltage 2.5 V to 5.5 V", "when": {"tr": "VCC için üst sınır.", "en": "The upper edge for VCC."}}}, "notes": [{"level": "info", "text": {"tr": "Çipin kendi beslemesi: kartının 5 V ya da 3,3 V pini. Motor pilini buraya bağlama.", "en": "The supply of the chip itself: the 5 V or 3.3 V pin of your board. Do not put the motor battery here."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [13.97, 3.81], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "OUTA", "at": [13.97, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUTB arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUTB. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUTB", "at": [13.97, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUTA arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUTA. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "VIN", "at": [13.97, 11.43], "kind": "supply", "side": "right", "ownSupply": true, "functions": ["Motor supply 2-16 V"], "limits": {"supplyVoltsMin": {"value": 2, "source": "product", "where": "Features, motor supply voltage 2 V to 16 V", "when": {"tr": "VIN için.", "en": "For VIN."}}}, "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 2 V ile 16 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker. Artı ile eksiyi ters bağlarsan kart kendini korur.", "en": "The plus of the motor supply goes here, 2 V to 16 V. Do not take this voltage from a pin of your board, a motor draws a lot of current. If you swap plus and minus here, the board protects itself."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [13.97, 13.97], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. GND pinleri kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The GND pins are joined on the board."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"]],
+  "drawing": [
+    {"use": "sot23", "at": [8.86, 12.75]},
+    {"use": "diode-smd", "at": [8.64, 10.15], "w": 1.7, "h": 1.3},
+    {"use": "passive", "at": [4.33, 9.98], "rot": 90, "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [10.91, 10.67], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.19, 1.74], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.81, 13.46], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.2, 10.77], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [3.36, 4.01], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [8.74, 5.81], "w": 4, "h": 4, "height": 0.9, "text": ["65496"], "textSize": 1, "sides": [6, 6], "pitch": 0.5, "lead": "flat", "mark": "bottom-right", "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "Motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the motor on and off are in here. It can get hot enough to burn your finger while it works; do not touch it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "product", "where": "Features, logic supply voltage 2.5 V to 5.5 V", "when": {"tr": "VCC için. Motor kaynağı VIN en az 2 V ister.", "en": "For VCC. The motor supply VIN needs 2 V at least."}},
+    "supplyVoltsMax": {"value": 16, "source": "product", "where": "Features, motor supply voltage 2 V to 16 V", "when": {"tr": "VIN için üst sınır.", "en": "The upper edge for VIN."}},
+    "supplyMilliamps": {"value": 1.3, "source": "datasheet", "where": "Electrical characteristics, circuit current ICC2 while the motor turns, max", "when": {"tr": "Çipin kendisi için. Motorun akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motor is not included."}},
+    "inputHighVoltsMin": {"value": 1.45, "source": "datasheet", "where": "Electrical characteristics, control input, high-level input voltage, min", "when": {"tr": "3,3 V ile çalışan kartlar da yeter.", "en": "Boards with 3.3 V are enough too."}},
+    "ioVoltsMax": {"value": 5.5, "source": "product", "where": "Features, logic supply voltage 2.5 V to 5.5 V; data sheet, recommended operating conditions: control input voltage 0 to VCC", "when": {"tr": "Sinyaller VCC'den yüksek olmamalı.", "en": "The signals must not be higher than VCC."}},
+    "switchMilliampsMax": {"value": 1200, "source": "product", "where": "Features, output current up to 1.2 A continuous (5 A peak for a few milliseconds)", "when": {"tr": "Sürekli.", "en": "Continuous."}},
+    "switchVoltsMax": {"value": 16, "source": "product", "where": "Features, motor supply voltage 2 V to 16 V"}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": [".a", ".b"], "out": ["OUTA", "OUTB"], "on": "PS", "power": "VIN"},
+    "gates": {".two": ["not", "PWM"], ".na": ["not", "INA"], ".x": ["nand", "INA", "INB"], ".y": ["or", ".na", "INB"], ".1": ["and", ".two", "INA"], ".2": ["and", ".two", "INB"], ".3": ["and", "PWM", ".x"], ".4": ["and", "PWM", ".y"], ".a": ["or", ".1", ".3"], ".b": ["or", ".2", ".4"]},
+    "levels": {"up": 1.45, "down": 0.5, "of": "volts"},
+    "open": ["PS"],
+    "drive": [{"supply": 5, "high": [[0.0875, 500]], "low": [[0.0875, 500]]}],
+    "source": "datasheet",
+    "where": "Electrical characteristics: output on resistance 0.35 Ω for both sides together at VM 5 V, typical; half for each side here. Table of the functions on page 7: IN/IN with PWM low, EN/IN with PWM high"
+  },
+  "guide": [
+    {"text": {"tr": "Motor kaynağının artısını VIN'e, eksisini yanındaki GND'ye bağla: 2 V ile 16 V arası, örneğin dört AA pil.", "en": "Connect the plus of the motor supply to VIN and the minus to the GND next to it: 2 V to 16 V, for example four AA cells."}, "pins": ["VIN", "GND2"]},
+    {"text": {"tr": "VCC'yi kartının 5 V ya da 3,3 V pinine, yanındaki GND'yi kartın GND pinine bağla.", "en": "Connect VCC to the 5 V or 3.3 V pin of your board and the GND next to it to its GND."}, "pins": ["VCC", "GND1"]},
+    {"text": {"tr": "Motorun iki ucunu OUTA ve OUTB pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the motor to OUTA and OUTB. If it turns the wrong way, swap the two ends."}, "pins": ["OUTA", "OUTB"]},
+    {"text": {"tr": "INA ve INB'yi PWM verebilen iki pine bağla. Birine PWM ver, ötekini 0'da tut: motor o yöne döner. PS, TR1, TR2 ve PWM boş kalır.", "en": "Connect INA and INB to two pins that can do PWM. Give one of them PWM and hold the other at 0: the motor turns that way. PS, TR1, TR2 and PWM stay free."}, "pins": ["INA", "INB"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "BD65496MUV Single Brushed DC Motor Driver Carrier, item 2960, Pololu", "url": "https://www.pololu.com/product/2960", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "BD65496MUV H-bridge driver datasheet, ROHM (Rev.001, May 2013)", "url": "https://www.pololu.com/file/0J886/bd65496muv-e.pdf", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2960, Pololu", "url": "https://www.pololu.com/file/0J1313/bd65496muv-single-brushed-dc-motor-driver-carrier-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.6 x 0.6 inch, 12 holes of 1.02 mm in two rows 12.7 mm apart, holes and the places of all parts: Pololu dimension diagram. Pin order: labelled pictures on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The data sheet names 0.35 Ω for both sides together; the two halves are an assumption. The heat of the chip is not calculated. TR1 and TR2 change nothing here."
+  }
+}

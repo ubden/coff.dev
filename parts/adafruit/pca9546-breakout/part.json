@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "adafruit/pca9546-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "PCA9546 4-Channel I2C Multiplexer (5663)",
+  "title": {"tr": "4 kanallı I2C çoğaltıcı (Adafruit PCA9546)", "en": "4-channel I2C multiplexer (Adafruit PCA9546)"},
+  "category": "module",
+  "summary": {"tr": "Tek I2C hattını dört kanala ayırır. Adresi değişmeyen iki, üç ya da dört sensör, örneğin dört köşesinde birer VL53L0X olan bir robot, böyle tek karta bağlanır. Program önce kanalı açmalı, sonra sensörle konuşmalı.", "en": "Splits one I2C bus into four channels. This is how two, three or four sensors with a fixed address get on with one board, for example a robot with a VL53L0X at each corner. The program has to open the channel first and then talk to the sensor."},
+  "chip": "PCA9546A",
+  "aliases": ["5663", "PCA9546A", "TCA9546A", "TCA9546", "multiplexer", "mux", "çoğaltıcı", "çoklayıcı", "I2C switch", "aynı adres", "same address", "4 kanal", "4 channel", "I2C expander"],
+  "size": [17.78, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.27, 1.27], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [1.27, 3.81], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.27, 6.35], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Section 6.3, Recommended Operating Conditions, VIH of SCL and SDA min 0.7 x VCC", "when": {"tr": "VIN 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VIN at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır, sensörler buraya değil kanallara gelir.", "en": "Goes to the SDA pin of your board. The sensors go to the channels, not here."}, "source": "pinouts"}, {"level": "info", "text": {"tr": "Bu hatta 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "This line already has its 10 kΩ resistor on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SCL", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Section 6.3, Recommended Operating Conditions, VIH of SCL and SDA min 0.7 x VCC", "when": {"tr": "VIN 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VIN at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "pinouts"}, {"level": "info", "text": {"tr": "Bu hatta 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "This line already has its 10 kΩ resistor on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [1.27, 11.43], "kind": "control", "side": "left", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. GND'ye bağlayınca bütün kanallar kapanır.", "en": "Leave it open. Connected to GND it closes all channels."}, "source": "pinouts"}]},
+    {"id": "A0", "at": [1.27, 13.97], "kind": "control", "side": "left", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Boşken 0 sayılır. VIN'e bağlarsan adres 1 artar.", "en": "Counts as 0 when left open. Connected to VIN it adds 1 to the address."}, "source": "pinouts"}]},
+    {"id": "A1", "at": [1.27, 16.51], "kind": "control", "side": "left", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Boşken 0 sayılır. VIN'e bağlarsan adres 2 artar.", "en": "Counts as 0 when left open. Connected to VIN it adds 2 to the address."}, "source": "pinouts"}]},
+    {"id": "A2", "at": [1.27, 19.05], "kind": "control", "side": "left", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Boşken 0 sayılır. VIN'e bağlarsan adres 4 artar.", "en": "Counts as 0 when left open. Connected to VIN it adds 4 to the address."}, "source": "pinouts"}]},
+    {"id": "SC3", "at": [16.51, 1.27], "kind": "output", "side": "right", "optional": true, "functions": ["Channel 3 SCL"], "notes": [{"level": "info", "text": {"tr": "3. kanaldaki sensörün SCL pini.", "en": "SCL of the sensor on channel 3."}, "source": "pinouts"}]},
+    {"id": "SD3", "at": [16.51, 3.81], "kind": "io", "side": "right", "optional": true, "functions": ["Channel 3 SDA"], "notes": [{"level": "info", "text": {"tr": "3. kanaldaki sensörün SDA pini.", "en": "SDA of the sensor on channel 3."}, "source": "pinouts"}]},
+    {"id": "SC2", "at": [16.51, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Channel 2 SCL"], "notes": [{"level": "info", "text": {"tr": "2. kanaldaki sensörün SCL pini.", "en": "SCL of the sensor on channel 2."}, "source": "pinouts"}]},
+    {"id": "SD2", "at": [16.51, 8.89], "kind": "io", "side": "right", "optional": true, "functions": ["Channel 2 SDA"], "notes": [{"level": "info", "text": {"tr": "2. kanaldaki sensörün SDA pini.", "en": "SDA of the sensor on channel 2."}, "source": "pinouts"}]},
+    {"id": "SC1", "at": [16.51, 11.43], "kind": "output", "side": "right", "optional": true, "functions": ["Channel 1 SCL"], "notes": [{"level": "info", "text": {"tr": "1. kanaldaki sensörün SCL pini.", "en": "SCL of the sensor on channel 1."}, "source": "pinouts"}]},
+    {"id": "SD1", "at": [16.51, 13.97], "kind": "io", "side": "right", "optional": true, "functions": ["Channel 1 SDA"], "notes": [{"level": "info", "text": {"tr": "1. kanaldaki sensörün SDA pini.", "en": "SDA of the sensor on channel 1."}, "source": "pinouts"}]},
+    {"id": "SC0", "at": [16.51, 16.51], "kind": "output", "side": "right", "optional": true, "functions": ["Channel 0 SCL"], "notes": [{"level": "info", "text": {"tr": "0. kanaldaki sensörün SCL pini.", "en": "SCL of the sensor on channel 0."}, "source": "pinouts"}]},
+    {"id": "SD0", "at": [16.51, 19.05], "kind": "io", "side": "right", "optional": true, "functions": ["Channel 0 SDA"], "notes": [{"level": "info", "text": {"tr": "0. kanaldaki sensörün SDA pini.", "en": "SDA of the sensor on channel 0."}, "source": "pinouts"}, {"level": "info", "text": {"tr": "Kanalların üstünde direnç yoktur. Taktığın sensör kartında SDA ve SCL için direnç yoksa iki tane 4,7 kΩ ekle.", "en": "The channels have no resistors. If the sensor board has none for SDA and SCL, add two of 4.7 kΩ."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 5.21]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 7.62]},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [4.57, 2.67]},
+    {"use": "silk-frame", "at": [8.89, 17.78], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [8.89, 17.78], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [8.89, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [8.89, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 17.78]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 15.24]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 12.7]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.57, 10.16]},
+    {"use": "chip", "id": "chip", "at": [8.89, 8.89], "w": 4.4, "h": 5.05, "sides": [8, 0], "pitch": 0.65, "lead": "gull", "height": 1, "rot": -90, "title": {"tr": "PCA9546A çipi", "en": "PCA9546A chip"}, "info": {"tr": "Kartının I2C hattını seçtiğin kanala bağlayan dört elektronik anahtar.", "en": "Four electronic switches that join the I2C bus of your board to the channel you choose."}},
+    {"use": "silk-text", "at": [3.62, 1.27], "text": "VIN", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.62, 3.81], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.62, 6.35], "text": "SDA", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.62, 8.89], "text": "SCL", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.62, 11.43], "text": "RST", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.37, 13.97], "text": "A0", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.37, 16.51], "text": "A1", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [3.37, 19.05], "text": "A2", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 1.27], "text": "SC3", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 3.81], "text": "SD3", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 6.35], "text": "SC2", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 8.89], "text": "SD2", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 11.43], "text": "SC1", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 13.97], "text": "SD1", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 16.51], "text": "SC0", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.41, 19.05], "text": "SD0", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 13.9], "text": "PCA", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 15.1], "text": "9546A", "size": 1.15, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power Pins: the multiplexer chip uses 3-5 VDC", "when": {"tr": "Adafruit'in verdiği aralığın alt ucu. Çip 2,3 V'a kadar iner.", "en": "Lower end of the range Adafruit gives. The chip goes down to 2.3 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 6.3, Recommended Operating Conditions, supply voltage VCC max 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu.", "en": "Upper end of the working range of the chip."}}
+  },
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "legs": ["A0", "A1", "A2"], "source": "pinouts"},
+  "works": {
+    "as": "tca9548a",
+    "pins": {"data": ["SD0", "SD1", "SD2", "SD3"], "clock": ["SC0", "SC1", "SC2", "SC3"], "reset": "RST"},
+    "source": "datasheet",
+    "where": "Section 8.6.3, Table 8-1: the four lowest bits of the control byte open one channel each"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı adlı pinlerine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA and SCL to the pins with the same names on your board: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Birinci sensörün SDA ve SCL uçlarını SD0 ve SC0 pinlerine, ikincininkini SD1 ve SC1 pinlerine bağla. Sensörlerin güç ve GND uçları ortaktır.", "en": "Connect SDA and SCL of the first sensor to SD0 and SC0, those of the second to SD1 and SC1. Power and GND are shared by all sensors."}, "pins": ["SD0", "SC0", "SD1", "SC1"]},
+    {"text": {"tr": "Programda Wire.beginTransmission(0x70); Wire.write(1 << 0); Wire.endTransmission(); 0. kanalı açar. 1 << 1 yazarsan 1. kanal açılır, 0 yazarsan hepsi kapanır.", "en": "In the program Wire.beginTransmission(0x70); Wire.write(1 << 0); Wire.endTransmission(); opens channel 0. Write 1 << 1 for channel 1, or 0 to close them all."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "PCA9546 4-Channel I2C Multiplexer, product 5663, Adafruit", "url": "https://www.adafruit.com/product/5663", "accessed": "2027-01-01"},
+    {"id": "pinouts", "title": "Adafruit PCA9546 4-Channel I2C Multiplexer, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-pca9546-4-channel-i2c-multiplexer/pinouts", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "PCA9546A Low Voltage 4-Channel I2C and SMBus Switch With Reset, SCPS148I, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/pca9546a.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit PCA9546 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-PCA9546-PCB", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Prints and colors: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "On the first boards the channel names were printed wrongly (SD0/SC1, SD2/SC2, SD3/SC3, SD4/SC5); drawn is the corrected print. The supply current is not named, because it depends on the bus."
+  }
+}

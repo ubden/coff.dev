@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "keyestudio/ks0011",
+  "kind": "part",
+  "brand": "Keyestudio",
+  "name": "KS0011 Single Relay Module",
+  "title": {"tr": "Tek röle modülü, 5 V (Keyestudio KS0011)", "en": "Single relay module, 5 V (Keyestudio KS0011)"},
+  "category": "driver",
+  "summary": {"tr": "S pini 1 olunca çeken bir röle. Röle, elektrikle çalışan bir anahtardır: Arduino’nun küçük sinyali pille çalışan bir motoru, pompayı ya da LED şeridini açar. Mantığı düzdür, 1 açar, 0 kapatır. Her saniye birkaç kez açıp kapama; kontakları yorulur ve sesi can sıkar.", "en": "A relay that switches on while S is 1. A relay is a switch that works with electricity: the small signal of an Arduino switches a motor, a pump or an LED strip that runs from a battery. Its logic is straight, 1 is on and 0 is off. Do not switch it several times a second; its contacts wear out and the noise gets annoying."},
+  "aliases": ["KS0011", "relay module", "röle modülü", "5V röle", "SRD-05VDC-SL-C", "tek kanal röle", "1 channel relay", "high level trigger relay", "Keyestudio", "keyestudio sensör"],
+  "size": [40, 27.2],
+  "pcb": {"outline": {"shape": "path", "d": "M1.5 0H24.2A2.9 2.9 0 0 0 30 0H36.5A1.5 1.5 0 0 1 38 1.5V25.7A1.5 1.5 0 0 1 36.5 27.2H30A2.9 2.9 0 0 0 24.2 27.2H1.5A1.5 1.5 0 0 1 0 25.7V1.5A1.5 1.5 0 0 1 1.5 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "-", "label": "−", "at": [35.3, 8.55], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "wiring"}]},
+    {"id": "+", "at": [35.3, 11.09], "kind": "supply", "side": "right", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kartın 5V pinine bağlanır. Röle çekiliyken bobini yaklaşık 71 mA çeker.", "en": "It goes to the 5V pin of the board. While the relay is on its coil draws about 71 mA."}, "source": "songle"}, {"level": "caution", "text": {"tr": "3,3 V yetmez: bobin en geç 3,75 V’ta çekmeye söz verir.", "en": "3.3 V is not enough: the coil promises to pull in at 3.75 V at the latest."}, "source": "songle"}]},
+    {"id": "S", "at": [35.3, 13.63], "kind": "input", "side": "right", "functions": ["Relay on when 1"], "notes": [{"level": "info", "text": {"tr": "Pin 1 olunca röle çeker, 0 olunca bırakır.", "en": "The relay switches on while the pin is 1 and lets go at 0."}, "source": "page"}, {"level": "info", "text": {"tr": "Modülü yapan yalnız 5 V’luk bir Arduino ile gösterir. 3,3 V’luk kartta önce yük bağlamadan dene.", "en": "The maker only shows it with a 5 V Arduino. On a 3.3 V board try it without a load first."}, "source": "page"}]},
+    {"id": "NO", "at": [4.2, 8.5], "kind": "passive", "style": "socket", "side": "left", "optional": true, "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle bırakılmışken boştadır, röle çekince ortadaki vidayla birleşir. Çoğu projede bu kullanılır.", "en": "Open while the relay is off; joined with the screw in the middle when the relay switches on. Most projects use this one."}, "source": "page"}, {"level": "caution", "text": {"tr": "Pilin iki ucunu COM ile NO’ya bağlama: röle çekince pil kısa devre olur. Arada hep bir lamba ya da motor olmalı.", "en": "Do not put both ends of a battery on COM and NO: when the relay switches on the battery is shorted. There must always be a lamp or a motor in between."}, "source": "page"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım veren bir adaptör.", "en": "Connect only low voltage to these screws: a battery or an adapter of 24 V DC at most."}, "source": "page"}]},
+    {"id": "COM", "at": [4.2, 13.55], "kind": "passive", "style": "socket", "side": "left", "optional": true, "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Ortak uç, ortadaki vida.", "en": "The shared contact, the screw in the middle."}, "source": "page"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım veren bir adaptör.", "en": "Connect only low voltage to these screws: a battery or an adapter of 24 V DC at most."}, "source": "page"}]},
+    {"id": "NC", "at": [4.2, 18.6], "kind": "passive", "style": "socket", "side": "left", "optional": true, "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle bırakılmışken ortadaki vidayla birleşiktir, röle çekince ayrılır.", "en": "Joined with the screw in the middle while the relay is off; it opens when the relay switches on."}, "source": "page"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım veren bir adaptör.", "en": "Connect only low voltage to these screws: a battery or an adapter of 24 V DC at most."}, "source": "page"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [34.8, 3.1], "d": 3.5, "ring": 0.35},
+    {"use": "mounting-hole", "at": [34.8, 23.9], "d": 3.5, "ring": 0.35},
+    {"use": "block", "at": [35.3, 11.09], "w": 2.5, "h": 7.58, "tone": "#f2c916", "r": 0.3, "height": 2.5},
+    {"use": "leg", "at": [35.3, 8.55], "to": [8.5, 0], "width": 0.64},
+    {"use": "leg", "at": [35.3, 11.09], "to": [8.5, 0], "width": 0.64},
+    {"use": "leg", "at": [35.3, 13.63], "to": [8.5, 0], "width": 0.64},
+    {"use": "silk-frame", "at": [18.5, 13.2], "w": 21.4, "h": 16, "width": 0.2, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [16.2, 3.1], "text": "keyestudio", "size": 2, "weight": 700, "color": "#e9dd49"},
+    {"use": "block", "id": "relay", "at": [21.3, 14.1], "w": 18.8, "h": 15.4, "tone": "#1d7fe0", "r": 0.4, "height": 15.3, "material": "plastic-blue", "text": ["SRD-05VDC", "SL-C", "5 V"], "textColor": "#eef3fb", "textSize": 1.7, "title": {"tr": "Röle", "en": "Relay"}, "info": {"tr": "İçindeki bobin küçük bir metal kolu çeker; duyduğun \"tık\" sesi budur.", "en": "A coil inside pulls a small metal arm; that is the click you hear."}},
+    {"use": "terminal", "id": "screws", "at": [4.6, 13.55], "rot": 90, "ways": 3, "pitch": 5.08, "tone": "#1f86dd", "title": {"tr": "Anahtar vidaları", "en": "Switch screws"}, "info": {"tr": "Açıp kapatmak istediğin düşük gerilimli devre buraya bağlanır. Kartta üç vidanın adı yazmaz; üstten alta NO, COM ve NC’dir.", "en": "The low voltage circuit that you want to switch goes here. The board does not print the names of the three screws; from top to bottom they are NO, COM and NC."}},
+    {"use": "silk-text", "at": [3.9, 21.9], "text": "CON2", "size": 1.3, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [9.3, 22.5], "text": "D1", "size": 1.3, "weight": 700, "color": "#e9dd49"},
+    {"use": "diode-smd", "at": [14.6, 23.6], "w": 4.3, "h": 2.6},
+    {"use": "silk-text", "at": [19.3, 25.6], "text": "Q1", "size": 1.3, "weight": 700, "color": "#e9dd49"},
+    {"use": "sot23", "at": [21.5, 23.3], "pins": 3, "rot": 90},
+    {"use": "silk-frame", "at": [25.3, 23.7], "w": 4.1, "h": 2.1, "width": 0.2, "color": "#e9dd49"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [25.3, 23.7]},
+    {"use": "silk-text", "at": [28.8, 23.4], "text": "R1", "size": 1.3, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [6.2, 25.7], "text": "Relay module", "size": 1.35, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [35.1, 18.4], "w": 2, "h": 4.6, "width": 0.2, "color": "#e9dd49"},
+    {"use": "led-chip", "id": "relay-light", "color": "red", "size": "1206", "at": [35.1, 18.4], "rot": 90, "light": "pin:S", "title": {"tr": "Röle ışığı", "en": "Relay light"}, "info": {"tr": "Röle çekince yanar.", "en": "Lit while the relay is on."}},
+    {"use": "silk-text", "at": [37.2, 19.5], "text": "Led", "size": 1.1, "weight": 700, "rot": 90, "color": "#e9dd49"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "page", "where": "Introduction: this module uses SONGLE 5v high-quality relay", "when": {"tr": "Modülü yapan yalnız 5 V gösterir.", "en": "The maker only shows 5 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Introduction: this module uses SONGLE 5v high-quality relay", "when": {"tr": "Modülü yapan yalnız 5 V gösterir.", "en": "The maker only shows 5 V."}},
+    "supplyMilliamps": {"value": 71, "source": "songle", "where": "Section 6, coil data chart, 5 V high sensitivity type, 71.4 mA", "when": {"tr": "Röle çekiliyken bobinin çektiği akım. Işık birkaç mA daha ekler.", "en": "Current of the coil while the relay is on. The light adds a few mA."}},
+    "ioVoltsMax": {"value": 5, "source": "page", "where": "Connection diagram, S on a pin of an Uno board with 5 V", "when": {"tr": "S için. Beslemeden yüksek sinyal verme.", "en": "For S. Do not give it more than the supply."}},
+    "switchVoltsMax": {"value": 24, "source": "page", "where": "Specification, maximum switching voltage 24VDC", "when": {"tr": "Doğru akım için üst sınır.", "en": "Upper limit for direct current."}},
+    "switchMilliampsMax": {"value": 3000, "source": "songle", "where": "Section 7, inductive load, form C, 3 A at 28 V DC", "when": {"tr": "Motor gibi yüklerde üst sınır.", "en": "Upper limit for loads such as motors."}}
+  },
+  "works": {
+    "as": "relays",
+    "pins": {"select": ["S"], "common": ["COM"], "rest": ["NC"], "way": ["NO"]},
+    "levels": {"up": 2.5, "down": 1, "of": "volts"},
+    "drive": [{"supply": 5, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}],
+    "source": "page",
+    "where": "Test result: this relay module is active HIGH level. The two levels are assumed: S leads through R1 to the transistor Q1. Contacts at most 100 mΩ: Songle sheet"
+  },
+  "guide": [
+    {"text": {"tr": "+ pinini Arduino’nun 5V pinine, − pinini GND’ye, S pinini bir dijital pine bağla.", "en": "Connect + to the 5V pin of the Arduino, − to GND and S to a digital pin."}, "pins": ["+", "-", "S"]},
+    {"text": {"tr": "Pini HIGH yapınca \"tık\" sesini duyar ve ışığın yandığını görürsün.", "en": "Set the pin HIGH: you hear a click and the light comes on."}, "pins": ["S"]},
+    {"text": {"tr": "Pilin artısını ortadaki vidaya, motorun bir ucunu üstteki vidaya bağla. Motorun öteki ucu pilin eksisine gider.", "en": "Connect the plus of the battery to the screw in the middle and one end of the motor to the upper screw. The other end of the motor goes to the minus of the battery."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Röle çekince Arduino yeniden başlıyorsa akım yetmiyordur. Röleyi ayrı bir 5 V kaynaktan besle ve GND’leri birleştir.", "en": "If the Arduino restarts when the relay switches on the current is not enough. Feed the relay from a 5 V supply of its own and join the GNDs."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yalnız pil ya da düşük gerilimli adaptör kullan. Bu program prizdeki elektriği anlatmaz.", "en": "Use only a battery or a low voltage adapter. This program is not about the electricity of a wall socket."}, "pins": ["NC", "COM", "NO"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "KS0011 Single Relay Module, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0011/en/latest/docs/KS0011.html", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "KS0011 product photo, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0011/en/latest/_images/wps1.jpg", "accessed": "2027-01-01"},
+    {"id": "wiring", "title": "KS0011 connection diagram, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0011/en/latest/_images/wps2.png", "accessed": "2027-01-01"},
+    {"id": "songle", "title": "SRD relay data sheet, Songle (copy at Handson Technology)", "url": "https://www.handsontec.com/dataspecs/relay/SRD-05VDC-SL-C.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "The maker gives no size. Board about 38 x 27 mm and the places of all parts: measured in the product photo, with the header (2.54 mm) and the relay (19 mm) as the scale. Names of the pins and screws: connection diagram. Drawn from scratch, without artwork of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page promises up to 10 A at 24 V DC; the Songle sheet allows 7 A, and 3 A for motors, which is used here. Comments in the maker’s program say the opposite of its text; the text (on at 1) is followed. The mains ratings are left out on purpose."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "pololu/u1v11f5",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "U1V11F5 5 V step-up regulator (item 2562)",
+  "title": {"tr": "Pilden 5 V yapan yükseltici (U1V11F5)", "en": "Step-up that makes 5 V from a battery (U1V11F5)"},
+  "category": "power",
+  "summary": {"tr": "Tek bir AA pilden bile 5 V yapar: küçük bir kart ve birkaç sensör iki AA pille çalışır. Pil zayıfladıkça gerilimi düşer, ama çıkış 5 V'ta kalır. Gerilimi yükseltmenin bir bedeli vardır: pilden, çıkıştakinden daha çok akım çeker, bu yüzden motor beslemek için uygun değildir.", "en": "Makes 5 V even from a single AA cell: a small board and some sensors run on two of them. The voltage of the cells falls as they get weak, but the output stays at 5 V. Lifting the voltage has its price: it draws more current from the battery than it gives, so it is not made for feeding motors."},
+  "aliases": ["2562", "U1V11F5", "AA pil", "AA battery", "kalem pil", "tek pil", "1.5V 5V", "3V 5V", "gerilim yükseltici", "voltaj yükseltici", "step up", "boost converter", "regülatör", "voltage regulator", "DC-DC", "5 V", "Pololu"],
+  "size": [11.43, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "SHDN", "at": [1.91, 13.97], "kind": "control", "style": "hole", "side": "bottom", "optional": true, "functions": ["Shutdown"], "notes": [{"level": "caution", "text": {"tr": "Boşken modül çalışır. GND'ye bağlarsan çıkış tamamen kapanır, pil boşuna harcanmaz. Kart bu pini girişin artısına bağlı bir dirençle tutar.", "en": "Open, the module works. Joined with GND the output is off completely and the battery is saved. A resistor on the board ties this pin to the plus of the input."}, "source": "product"}]},
+    {"id": "VIN", "at": [4.45, 13.97], "kind": "supply", "style": "hole", "side": "bottom", "ownSupply": true, "volts": 3, "functions": ["Input 0.5-5.5 V"], "notes": [{"level": "caution", "text": {"tr": "Pilin artısı: bir AA pil, iki AA pil ya da bir lityum pil. 5,5 V'u geçme. Ters bağlantı koruması yoktur, artı ile eksi yer değişirse modül bozulabilir. 4,5 V'tan yüksek bir kaynakta VIN ile GND arasına 33 µF'lık bir kondansatör koy.", "en": "The plus of the battery: one AA cell, two AA cells or one lithium cell. Never more than 5.5 V. There is no protection against a reversed supply; with plus and minus swapped the module may break. With a supply above 4.5 V put a capacitor of 33 µF between VIN and GND."}, "source": "product"}]},
+    {"id": "GND", "label": "GND", "at": [6.99, 13.97], "kind": "ground", "style": "hole", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]},
+    {"id": "VOUT", "at": [9.53, 13.97], "kind": "rail", "converts": "up", "style": "hole", "side": "bottom", "optional": true, "volts": 5, "functions": ["Output 5 V"], "notes": [{"level": "danger", "text": {"tr": "Buradan 5 V çıkar. GND'ye değdirme. Kartı USB'den de besliyorsan buradan ayrıca 5 V verme.", "en": "5 V come out here. Do not let it touch GND. If your board is also fed by USB, do not feed it 5 V from here as well."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "coil", "at": [3.81, 5.33], "w": 4.1, "h": 4.1, "tone": "#34373b", "r": 1.3, "height": 2.6, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Çip açıkken enerji depolar, kapalıyken geri verir. Böylece çıkışa düzgün bir akım gider.", "en": "It stores energy while the chip is switched on and gives it back while it is off, so a steady current flows to the output."}},
+    {"use": "passive", "at": [1.94, 8.51], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.51, 11.76], "kind": "c", "size": "0805"},
+    {"use": "block", "at": [7.11, 4.8], "w": 0.9, "h": 0.8, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [7.11, 6.4], "w": 0.9, "h": 0.8, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [3.5, 1.14], "w": 0.8, "h": 0.9, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [5.1, 1.14], "w": 0.8, "h": 0.9, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [8.75, 4.75], "w": 0.8, "h": 0.9, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [10.35, 4.75], "w": 0.8, "h": 0.9, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [6.9, 1.25], "w": 1.2, "h": 1.1, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [6.9, 3.35], "w": 1.2, "h": 1.1, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "block", "at": [10.2, 2.3], "w": 1.3, "h": 1.6, "tone": "#c8ccd0", "r": 0.1, "height": 0.05},
+    {"use": "passive", "at": [9.53, 6.22], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.03, 11.8], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.4, 8.64], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [9.4, 10.16], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [2.03, 10.29], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [3.3, 2.54], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [5.72, 10.16], "w": 3, "h": 3, "height": 0.9, "sides": [5, 0], "pitch": 0.5, "lead": "flat", "mark": "top-left", "rot": -90, "title": {"tr": "Regülatör çipi", "en": "Regulator chip"}, "info": {"tr": "Akımı saniyede yüz binlerce kez açıp kapatır ve çıkışı ölçerek açık kalma süresini ayarlar.", "en": "It switches the current on and off hundreds of thousands of times a second and sets the on time by measuring the output."}},
+    {"use": "mounting-hole", "at": [1.91, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [4.45, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [6.99, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [9.53, 13.97], "d": 1.02, "ring": true}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 0.5, "source": "product", "where": "Features, input voltage 0.5 V to 5.5 V", "when": {"tr": "Çalışmaya başlamak için. Başladıktan sonra pil 0,3 V'a düşene kadar sürer.", "en": "To start working. Once it runs it goes on until the battery is down to 0.3 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Features, input voltage 0.5 V to 5.5 V", "when": {"tr": "Üst sınır. Dört AA pil bunu geçer.", "en": "The upper edge. Four AA cells are above it."}},
+    "railMilliampsMax": {"value": 800, "source": "product", "where": "Typical efficiency and output current, graph for the U1V11F5: the curve for 3.3 V at the input ends at about 800 mA, for 2.4 V at about 550 mA, for 1.5 V at about 280 mA", "when": {"tr": "Girişte 3,3 V varken, yaklaşık. 2,4 V'ta yaklaşık 550 mA, tek AA pille yaklaşık 280 mA.", "en": "With 3.3 V at the input, about. With 2.4 V about 550 mA, with a single AA cell about 280 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "İki AA pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma yoktur.", "en": "Connect the plus of two AA cells to VIN and the minus to GND. Do not swap them, there is no protection."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VOUT'u kartının 5 V pinine bağla. O sırada USB kablosu takılı olmasın.", "en": "Connect VOUT to the 5 V pin of your board. The USB cable must not be plugged in at the same time."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Kartın GND pinini ve besleyeceğin parçanın eksisini de aynı GND'ye bağla.", "en": "Connect GND of your board and the minus of the part you feed to the same GND."}, "pins": ["GND"]},
+    {"text": {"tr": "Yükseltici akımı çoğaltmaz, azaltır. VOUT'tan iki şarjlı AA pille (2,4 V) en çok yaklaşık 0,5 A, tek AA pille (1,5 V) en çok yaklaşık 0,3 A alabilirsin.", "en": "A step-up does not make more current, it gives less. With two rechargeable AA cells (2.4 V) you can take about 0.5 A at most from VOUT, with a single AA cell (1.5 V) about 0.3 A."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pololu 5V Step-Up Voltage Regulator U1V11F5, item 2562, Pololu", "url": "https://www.pololu.com/product/2562", "accessed": "2027-01-01"},
+    {"id": "specs", "title": "Item 2562, specs, Pololu", "url": "https://www.pololu.com/product/2562/specs", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2562, Pololu", "url": "https://www.pololu.com/file/0J1674/step-up-voltage-regulator-u1v11x-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.45 x 0.6 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. The bare pads are for parts of the adjustable sister board, their places are read off the photo. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "In the calculation SHDN does nothing: there a step-up that is off still lets its input through, while this board cuts it. The largest output current is read off a graph and falls with the voltage of the battery; the calculation warns only above 800 mA."
+  }
+}

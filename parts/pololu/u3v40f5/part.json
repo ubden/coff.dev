@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "pololu/u3v40f5",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "U3V40F5 5 V step-up regulator (item 4012)",
+  "title": {"tr": "Güçlü 5 V yükseltici, lityum pil için (U3V40F5)", "en": "Strong 5 V step-up for a lithium cell (U3V40F5)"},
+  "category": "power",
+  "summary": {"tr": "Tek hücreli lityum pilden servo ya da uzun bir LED şeridi için güçlü bir 5 V yapar: pilden 4 A'e kadar çeker. O kadar akımı küçük bir pil veremez; pilin ne kadar akım verebildiğine bak. EN'i 0 yapmak çıkışı kapatmaz, bunun için ayrı bir anahtar gerekir.", "en": "Makes a strong 5 V from a single lithium cell for servos or a long LED strip: it takes up to 4 A from the battery. A small cell cannot give that much; look up what yours can deliver. Setting EN to 0 does not switch the output off, you need a separate switch for that."},
+  "aliases": ["4012", "U3V40F5", "lityum pil", "LiPo", "18650", "3.7V 5V", "servo beslemesi", "LED şerit beslemesi", "gerilim yükseltici", "voltaj yükseltici", "step up", "boost converter", "regülatör", "voltage regulator", "DC-DC", "5 V", "Pololu"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "EN", "at": [1.27, 13.97], "kind": "control", "style": "hole", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "caution", "text": {"tr": "Boşken modül çalışır. 0 yaparsan yükseltme durur, ama çıkış kapanmaz: girişin gerilimi bobinden geçip çıkışta görünür.", "en": "Open, the module works. At 0 it stops lifting the voltage, but the output is not off: the voltage of the input passes through the coil and shows up there."}, "source": "product"}]},
+    {"id": "VIN", "at": [3.81, 13.97], "kind": "supply", "style": "hole", "side": "bottom", "ownSupply": true, "volts": 3.7, "functions": ["Input 2.7-5 V"], "notes": [{"level": "caution", "text": {"tr": "Pilin artısı: iki ya da üç AA pil, bir lityum pil. 5 V'u geçme, çalışmaya başlaması için en az 2,7 V ver. Ters bağlantı koruması yoktur.", "en": "The plus of the battery: two or three AA cells or one lithium cell. Not more than 5 V, and 2.7 V at least to start. There is no protection against a reversed supply."}, "source": "product"}]},
+    {"id": "VIN2", "label": "VIN", "at": [6.35, 13.97], "kind": "supply", "style": "hole", "side": "bottom", "ownSupply": true, "optional": true, "volts": 3.7, "functions": ["Input 2.7-5 V"], "notes": [{"level": "info", "text": {"tr": "Yandaki VIN ile birleşiktir. Akım büyükse ikisini birden kullan: bir pin en çok 3 A taşır.", "en": "Joined with the VIN next to it. Use both for a large current: one pin carries 3 A at most."}, "source": "product"}]},
+    {"id": "GND", "label": "GND", "at": [8.89, 13.97], "kind": "ground", "style": "hole", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [11.43, 13.97], "kind": "ground", "style": "hole", "side": "bottom", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]},
+    {"id": "VOUT", "at": [13.97, 13.97], "kind": "rail", "converts": "up", "enable": "EN", "style": "hole", "side": "bottom", "optional": true, "volts": 5, "functions": ["Output 5 V"], "notes": [{"level": "danger", "text": {"tr": "Buradan 5 V çıkar. Kısa devre koruması yoktur: GND'ye değdirirsen modül bozulur. Kartı USB'den de besliyorsan buradan ayrıca 5 V verme.", "en": "5 V come out here. There is no protection against a short circuit: if it touches GND the module breaks. If your board is also fed by USB, do not feed it 5 V from here as well."}, "source": "product"}]}
+  ],
+  "joined": [["VIN", "VIN2"], ["GND", "GND2"]],
+  "drawing": [
+    {"use": "block", "id": "coil", "at": [3.69, 3.8], "w": 6, "h": 6, "tone": "#34373b", "r": 1.1, "height": 5, "text": ["1R8"], "textColor": "#c3c8cd", "textSize": 1.7, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Çip açıkken enerji depolar, kapalıyken geri verir. Böylece çıkışa düzgün bir akım gider.", "en": "It stores energy while the chip is switched on and gives it back while it is off, so a steady current flows to the output."}},
+    {"use": "passive", "at": [12.33, 1.81], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.02, 1.81], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [10.68, 1.81], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [13.98, 1.81], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [1.28, 11.13], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [2.0, 8.38], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [6.82, 11.68], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.6, 11.68], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [13.25, 11.68], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [13.25, 5.84], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.6, 10.03], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [13.25, 4.21], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.84, 11.68], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.84, 10.03], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.21, 7.87], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.03, 4.18], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.63, 9.39], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [7.5, 1.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [7.75, 6.42], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [12.81, 10.18], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [9.91, 7.36], "w": 2, "h": 2.5, "height": 0.9, "sides": [2, 3], "pitch": 0.65, "lead": "flat", "mark": "none", "title": {"tr": "Regülatör çipi", "en": "Regulator chip"}, "info": {"tr": "Akımı saniyede yüz binlerce kez açıp kapatır ve çıkışı ölçerek açık kalma süresini ayarlar.", "en": "It switches the current on and off hundreds of thousands of times a second and sets the on time by measuring the output."}},
+    {"use": "mounting-hole", "at": [1.27, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [3.81, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [6.35, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [8.89, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [11.43, 13.97], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [13.97, 13.97], "d": 1.02, "ring": true}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Features and specifications, minimum start-up voltage 2.7 V, afterwards down to 1.3 V", "when": {"tr": "Çalışmaya başlamak için. Sonra 1,3 V'a kadar sürdürür.", "en": "To start. Afterwards it goes on down to 1.3 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Features and specifications, input voltage 1.3 V to 5 V", "when": {"tr": "Üst sınır. Daha yükseği çıkışa geçer ve modülü bozabilir.", "en": "The upper edge. More than that reaches the output and can break the module."}},
+    "railMilliampsMax": {"value": 2800, "source": "product", "where": "Maximum continuous output current, graph, curve for 5 V: about 2.8 A at 3.7 V input, 2.1 A at 2.7 V", "when": {"tr": "Girişte 3,7 V varken, uzun süre, yaklaşık. 2,7 V'ta yaklaşık 2,1 A.", "en": "With 3.7 V at the input, for a long time, about. With 2.7 V about 2.1 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "Lityum pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma yoktur. Büyük akımda iki VIN ile iki GND deliğini birlikte kullan.", "en": "Connect the plus of the lithium cell to VIN and the minus to GND. Do not swap them, there is no protection. For a large current use both VIN and both GND holes."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VOUT'u servoların kırmızı teline ya da LED şeridinin 5 V ucuna bağla.", "en": "Connect VOUT to the red wires of the servos or to the 5 V end of the LED strip."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Kartın GND pinini ve besleyeceğin parçanın eksisini de aynı GND'ye bağla.", "en": "Connect GND of your board and the minus of the part you feed to the same GND."}, "pins": ["GND"]},
+    {"text": {"tr": "3,7 V'luk pille VOUT'tan uzun süre en çok yaklaşık 2,8 A alabilirsin, pil zayıflayınca 2 A. Çok akım çekerken modül parmağını yakacak kadar ısınabilir.", "en": "With a cell of 3.7 V you can take about 2.8 A at most from VOUT for a long time, with a weak cell 2 A. With a large current the module can get hot enough to burn your finger."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pololu 5V Step-Up Voltage Regulator U3V40F5, item 4012, Pololu", "url": "https://www.pololu.com/product/4012", "accessed": "2027-01-01"},
+    {"id": "specs", "title": "Item 4012, specs, Pololu", "url": "https://www.pololu.com/product/4012/specs", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 4012, Pololu", "url": "https://www.pololu.com/file/0J1844/step-up-voltage-regulator-u3v40fx-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.6 x 0.6 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The calculation knows one lowest voltage only, so it already stops somewhat below 2.7 V, while the real module goes on to 1.3 V once it runs. The largest output current is read off a graph and falls with the voltage of the battery; the calculation warns only above 2.8 A."
+  }
+}

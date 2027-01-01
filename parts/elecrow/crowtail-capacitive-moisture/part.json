@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "elecrow/crowtail-capacitive-moisture",
+  "kind": "part",
+  "brand": "Elecrow",
+  "name": "Crowtail- Capacitive Moisture V2.0 (CMS00810C)",
+  "title": {"tr": "Paslanmayan toprak nemi sensörü (Crowtail)", "en": "Soil moisture sensor that does not rust (Crowtail)"},
+  "category": "sensor",
+  "summary": {"tr": "Saksıdaki toprağın ıslaklığını ölçer; metali toprağa değmediği için paslanmaz. Susayan çiçeği haber veren bir saksı yapabilirsin. Ters çalışır: toprak ıslandıkça sayı küçülür. Çizginin üstündeki çipleri ıslatma.", "en": "It measures how wet the soil in a pot is; its metal does not touch the soil, so it does not rust. You can build a flower pot that tells you when the plant is thirsty. It works the other way round: the wetter the soil, the smaller the number. Do not wet the chips above the line."},
+  "aliases": ["toprak nemi", "toprak nem sensörü", "soil moisture", "capacitive moisture", "CMS00810C", "saksı sulama", "plant watering"],
+  "size": [23, 101.9],
+  "pcb": {"outline": {"shape": "path", "d": "M0 0L23 0L23 23A2 2 0 0 0 23 27L23 91L11.5 101.9L0 91L0 27A2 2 0 0 0 0 23L0 0Z"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [8.98, 3], "kind": "output", "style": "socket", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun sarı teli.", "en": "The yellow wire of the Crowtail cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kuru toprakta yüksek, ıslak toprakta düşüktür. Analog okuyan bir pine bağla.", "en": "High in dry soil, low in wet soil. Connect it to a pin that reads analog values."}, "source": "wiki"}]},
+    {"id": "NC", "at": [10.98, 3], "kind": "nc", "style": "socket", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun beyaz teli.", "en": "The white wire of the Crowtail cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde boştur.", "en": "Not used on this module."}, "source": "brd"}]},
+    {"id": "VCC", "at": [12.98, 3], "kind": "supply", "style": "socket", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun kırmızı teli.", "en": "The red wire of the Crowtail cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "SIG gerilimi, modüldeki regülatör yüzünden 5 V beslemede de 3,3 V'un altında kalır.", "en": "Because of the regulator on the module, SIG stays below 3.3 V even with a 5 V supply."}, "source": "brd"}]},
+    {"id": "GND", "at": [14.98, 3], "kind": "ground", "style": "socket", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun siyah teli.", "en": "The black wire of the Crowtail cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [18.08, 3.16], "w": 1.9, "h": 1.9, "tone": "#c9ccce", "r": 0.15, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [5.88, 3.16], "w": 1.9, "h": 1.9, "tone": "#c9ccce", "r": 0.15, "height": 0.5, "material": "metal"},
+    {"use": "leg", "at": [14.98, 8.66], "to": [0, 2.1], "width": 0.8},
+    {"use": "leg", "at": [12.98, 8.66], "to": [0, 2.1], "width": 0.8},
+    {"use": "leg", "at": [10.98, 8.66], "to": [0, 2.1], "width": 0.8},
+    {"use": "leg", "at": [8.98, 8.66], "to": [0, 2.1], "width": 0.8},
+    {"use": "block", "id": "socket", "at": [11.98, 5.06], "w": 11.6, "h": 7.8, "tone": "#cdc4a6", "r": 0.15, "height": 4, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Crowtail kablosu buraya takılır, lehim gerekmez. Fiş yalnız bir yönde girer.", "en": "The Crowtail cable goes in here, no soldering needed. The plug only fits one way round."}},
+    {"use": "block", "at": [16.53, 5.06], "w": 2.5, "h": 7.8, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [7.43, 5.06], "w": 2.5, "h": 7.8, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [11.98, 7.56], "w": 6.8, "h": 2.8, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [11.98, 3.16], "w": 1.7, "h": 2.4, "tone": "#f1ead3", "r": 0.15, "height": 5.6},
+    {"use": "block", "at": [14.98, 4.96], "w": 0.5, "h": 2.2, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [12.98, 4.96], "w": 0.5, "h": 2.2, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [10.98, 4.96], "w": 0.5, "h": 2.2, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [8.98, 4.96], "w": 0.5, "h": 2.2, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "silk-text", "at": [8.92, 13.95], "text": "SIG", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [12.98, 13.82], "text": "VCC", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [15.02, 13.7], "text": "GND", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [11.08, 13.61], "text": "NC", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-path", "id": "probe", "at": [11.5, 63], "w": 17, "h": 62, "width": 5.2, "color": "#c0202c", "d": "M-7 -31V24A7 7 0 0 0 7 24V-31", "hand": "feel:moisture", "title": {"tr": "Toprağa giren uç", "en": "The end that goes into the soil"}, "info": {"tr": "Bakır yollar lakın altındadır, toprağa değmez; bu yüzden paslanmaz. Sensör toprağın elektriği ne kadar iyi biriktirdiğini ölçer.", "en": "The copper tracks lie under the varnish and do not touch the soil, so they do not rust. The sensor measures how well the soil stores electric charge."}},
+    {"use": "silk-path", "at": [11.5, 58], "w": 5.4, "h": 56, "width": 5.2, "color": "#c0202c", "d": "M0 -26V22"},
+    {"use": "silk-path", "at": [11.5, 31.6], "w": 22, "h": 0.3, "width": 0.25, "color": "#ffffff", "d": "M-11 0H11"},
+    {"use": "silk-text", "at": [8.8, 62], "text": "Crowtail-", "size": 1.7, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [12.2, 62], "text": "Capacitive Moisture V2.0", "size": 1.7, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [15.6, 62], "text": "www.elecrow.com", "size": 1.7, "weight": 700, "rot": -90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.69, 23.73], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [19.61, 18.61], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [2.41, 13.19], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.17, 13.16], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.59, 23.68], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.82, 23.69], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.63, 18.57], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.63, 15.12], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [19.54, 15.14], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.72, 23.64], "rot": 90},
+    {"use": "silk-frame", "at": [6.66, 13.53], "w": 1.6, "h": 3.1, "width": 0.15},
+    {"use": "diode-smd", "at": [12.26, 24.56], "w": 3.4, "h": 1.5, "rot": 90},
+    {"use": "sot23", "pins": 3, "at": [3.79, 18.48], "rot": 180},
+    {"use": "chip", "id": "chip", "at": [11.89, 18.16], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "rot": 180, "title": {"tr": "Zamanlayıcı çip", "en": "Timer chip"}, "info": {"tr": "Bakır yollara durmadan hızlı vuruşlar yollar. Islak toprakta çıkışa daha az gerilim kalır.", "en": "Sends fast pulses to the copper tracks without a break. In wet soil less voltage is left at the output."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V~5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "outputVoltsMax": {"value": 3.3, "source": "brd", "where": "U2 662K, the 3.3 V regulator that feeds the timer chip; the output comes from it through the diode D1"}
+  },
+  "senses": [
+    {"id": "moisture"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "moisture", "at": [[0, 2.93], [100, 1.76]], "ohms": 10000}},
+    "source": "wiki",
+    "where": "Usage, demo program for a 5 V board: AirValue = 600 and WaterValue = 360 of 1023 steps, so 2.93 V and 1.76 V; R4 10 kΩ in the board file"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli A0 gibi analog bir pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to an analog pin such as A0. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Önce havada tut ve analogRead sayısını not et; üreticinin örneğinde 600 dolayındadır. Sonra çizgiye kadar suya batır ve yeniden not et; örnekte 360 dolayındadır.", "en": "Hold it in the air first and note the number of analogRead; it is about 600 in the example of the maker. Then dip it into water up to the line and note it again; about 360 in the example."}, "pins": ["SIG"]},
+    {"text": {"tr": "Toprağın bu iki sayının arasındadır. Aralığı üçe bölersen kuru, nemli ve ıslak diyebilirsin.", "en": "Your soil lies between these two numbers. Split the range into three and you can say dry, moist and wet."}, "pins": ["SIG"]},
+    {"text": {"tr": "Beyaz çizgiden yukarısını toprağa ya da suya sokma, çipler korumasızdır.", "en": "Do not push it into soil or water above the white line; the chips are not protected."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Crowtail- Capacitive Moisture V2.0, Elecrow wiki", "url": "https://www.elecrow.com/wiki/crowtail-capacitive-moisture-v20.html", "accessed": "2027-01-01"},
+    {"id": "brd", "title": "Crowtail- Capacitive Moisture V2.0, Eagle files, Elecrow", "url": "https://www.elecrow.com/wiki/image/a/ac/Crowtail-Capacitive_Moisture-V2.0-20190408-01-Eagle.zip", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Edge, holes, places of the parts and printed names: read from the maker's board file. Shape of the cable socket: photo on the wiki page. Drawn from scratch, without the logo of the maker. Shape of the copper tracks: photo on the wiki page.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The two voltages come from the example numbers of the maker and are not guaranteed; measure your own sensor dry and wet. The board file marks the regulator U2 as an option; the photo shows it fitted."
+  }
+}

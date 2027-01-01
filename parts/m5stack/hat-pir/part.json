@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "m5stack/hat-pir",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Hat PIR",
+  "title": {"tr": "StickC için hareket sensörü (M5Stack Hat PIR)", "en": "Motion sensor for the StickC (M5Stack Hat PIR)"},
+  "category": "sensor",
+  "summary": {"tr": "StickC’ye takılınca pilli, küçücük bir hareket alarmı olur: önünden biri geçince 1 verir, son hareketten 2 saniye sonra 0’a döner. Çekmeceni biri kurcalıyor mu ya da kedi mamasına ne zaman geliyor, bununla anlarsın. Kıpırdamadan duran birini görmez. Yürürken elinde tutma; sen kımıldadıkça o da hareket bildirir.", "en": "On a StickC it makes a tiny motion alarm with its own battery: it gives 1 when somebody walks by and 0 two seconds after the last movement. It tells you whether somebody searches your drawer or when the cat comes to eat. It does not see somebody who stands still. Do not walk around with it: while you move it reports movement too."},
+  "chip": "AS312",
+  "aliases": ["M5Stack", "M5StickC Hat", "Hat", "StickC", "Hat PIR", "U054", "AS312", "PIR", "motion", "hareket", "alarm", "presence", "kızılötesi", "şapka"],
+  "size": [24, 25],
+  "pins": [
+    {"id": "NC8", "at": [3.11, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "3V3", "at": [5.65, 23.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "StickC kartının 3V3 deliğine girer.", "en": "Goes into the 3V3 hole of the StickC."}, "source": "page"}]},
+    {"id": "NC6", "at": [8.19, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC5", "at": [10.73, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "OUT", "at": [13.27, 23.3], "kind": "output", "style": "lead", "side": "bottom", "functions": ["1 when something moves"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G36 deliğine girer (Plus2 kartında G36/G25). Hareket olunca 3,3 V, son hareketten 2 saniye sonra 0 V.", "en": "Goes into the G36 hole of the StickC (G36/G25 on the Plus2). 3.3 V when something moves and 0 V two seconds after the last movement."}, "source": "page"}]},
+    {"id": "NC3", "at": [15.81, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC2", "at": [18.35, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "GND", "at": [20.89, 23.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "StickC kartının GND deliğine girer. Önden bakınca sağ uçtadır.", "en": "Goes into the GND hole of the StickC. Seen from the front it is at the right end."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [3.11, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [5.65, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [8.19, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [10.73, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [13.27, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [15.81, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [20.89, 21.7], "w": 0.64, "h": 6.6, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [12, 20.1], "w": 20.6, "h": 1, "tone": "#17191c", "r": 0.1, "height": 3.4},
+    {"use": "block", "id": "case", "at": [12, 9.95], "w": 24, "h": 19.9, "tone": "#f1f2f1", "r": 3, "height": 13.7, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde kartı korur. Arkasındaki iki küçük vidayla kapanır.", "en": "The white plastic housing protects the board. Two small screws at the back close it."}},
+    {"use": "lens", "id": "lens", "hand": "feel:motion", "at": [12, 9.45], "d": 10.3, "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "İnsanların yaydığı ısı ışınını toplar. Önünde biri kımıldayınca sensör bunu görür.", "en": "It collects the heat rays that people give off. The sensor notices when somebody moves in front of it."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 3.3, "source": "page", "where": "Pin map: pin 7 is 3V3 of the StickC", "when": {"tr": "StickC kartının verdiği gerilim. 5 V bağlama.", "en": "The voltage the StickC gives. Do not connect 5 V."}},
+    "supplyMilliamps": {"value": 0.06, "source": "page", "where": "Features, static current < 60uA", "when": {"tr": "Hareket yokken, en çok.", "en": "While nothing moves, at most."}}
+  },
+  "senses": [
+    {"id": "motion"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "motion", "at": [[0, 0], [1, 3.3]], "ohms": 1000, "holds": 2}},
+    "source": "sch",
+    "where": "AS312 fed with 3.3 V, 1 kΩ in series with the output; the page names a delay of 2 seconds"
+  },
+  "guide": [
+    {"text": {"tr": "Hat’i StickC kartının üst kenarındaki sekiz deliğe tak. İkisinin de ön yüzü sana baksın; GND sağda kalır.", "en": "Push the hat into the eight holes at the top edge of the StickC. Both fronts face you, and GND is at the right."}},
+    {"text": {"tr": "Pini INPUT yap ve digitalRead() ile oku. StickC’de 36, Plus2’de de 36 numaralı pindir.", "en": "Set the pin to INPUT and use digitalRead(). It is pin 36 on the StickC and on the Plus2."}, "pins": ["OUT"]},
+    {"text": {"tr": "Plus2 kartında G36 ile G25 aynı delikte birleşir. pinMode(25, INPUT) da yaz ki G25 hattı zorlamasın.", "en": "On the Plus2 G36 and G25 share one hole. Also write pinMode(25, INPUT) so that G25 does not drive the line."}, "pins": ["OUT"]},
+    {"text": {"tr": "Kaloriferi, güneş gören pencereyi ve fanı görmeyecek bir yere koy; bunlar da ısı değişikliği yapar.", "en": "Do not point it at a heater, a sunny window or a fan; they change the warmth as well."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Hat PIR, M5Stack documentation", "url": "https://docs.m5stack.com/en/hat/Hat_PIR", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/853/U054_model_size_page_01.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the hat, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/853/StickHat_PIR_page_01.png", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, body, opening and pins: measured in the drawing with measures and the photos of the maker. Order of the pins: list on the page and the letters in the photo, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page gives a distance of 500 cm and less than 100 degrees; neither is calculated. The data sheet of the AS312 is not on the page, so its own supply range is not given here."
+  }
+}

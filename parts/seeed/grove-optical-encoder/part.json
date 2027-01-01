@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "seeed/grove-optical-encoder",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Optical Rotary Encoder (TCUT1600X01)",
+  "title": {"tr": "Işıklı dönme sayıcısı (Grove Optical Encoder)", "en": "Optical rotary encoder (Grove TCUT1600X01)"},
+  "category": "sensor",
+  "summary": {"tr": "Aralığında dönen delikli bir diskin deliklerini iki ışık gözüyle sayar ve hangi yöne döndüğünü de söyler. Robotun tekerinin kaç tur attığını ölçmek için uygundur. Dokunmadığı için aşınmaz. Diski kendin yapman gerekir: ışık geçirmeyen ince bir plastik ya da metal kullan.", "en": "Two light eyes count the slots of a disc that turns in its gap and tell the direction too. Good for counting the turns of a robot wheel. Nothing touches, so nothing wears out. You have to make the disc yourself, from thin plastic or metal that lets no light through."},
+  "chip": "TCUT1600X01",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Optical Rotary Encoder", "TCUT1600X01", "Vishay", "optik enkoder", "döner kodlayıcı", "ışık çatalı", "devir", "teker", "photo interrupter", "encoder", "speed", "wheel"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG1", "at": [3.64, 14.93], "kind": "output", "style": "socket", "side": "left", "functions": ["Pulse 1"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Işık geçerken 1, önü kapanınca 0.", "en": "1 while light passes, 0 when it is blocked."}, "source": "wiki"}]},
+    {"id": "SIG2", "at": [3.64, 12.93], "kind": "output", "style": "socket", "side": "left", "functions": ["Pulse 2"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "SIG1 ile aynı darbeyi biraz sonra ya da önce verir; bu fark yönü söyler.", "en": "The same pulse a little later or earlier than SIG1; that difference tells the direction."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [3.64, 10.93], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. İki sinyal de bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. Both signals rise up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [3.64, 8.93], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "passive", "at": [18.35, 17.13], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.3, 17.13], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [16.82, 17.13], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [17.33, 7.48], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [11.49, 7.48], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.55, 7.48], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [13.52, 7.48], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "block", "at": [12.25, 11.93], "w": 1.6, "h": 2, "tone": "#3b3f43", "r": 0.15, "height": 1, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Karttaki gerilimi düzenleyen devrenin parçası.", "en": "Part of the circuit that sets the voltage on the board."}},
+    {"use": "sot23", "at": [15.55, 11.93], "pins": 6, "rot": 90},
+    {"use": "passive", "at": [19.87, 17.13], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [18.35, 11.93], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [19.87, 11.93], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "block", "at": [32.7, 11.93], "w": 5.5, "h": 4, "tone": "#1d2023", "r": 0.2, "height": 1.6, "material": "plastic"},
+    {"use": "block", "id": "fork", "hand": "turn:notches", "at": [30.7, 11.93], "w": 1.3, "h": 4, "tone": "#2b2f34", "r": 0.2, "height": 5.7, "material": "plastic", "title": {"tr": "Işık çatalı", "en": "Light fork"}, "info": {"tr": "Bir kolundan görünmez ışık çıkar, öteki kolda iki göz durur. Delikli disk 3 mm'lik aralıkta döner.", "en": "One arm sends invisible light, two eyes sit in the other. A disc with slots turns in the gap of 3 mm."}},
+    {"use": "block", "at": [34.7, 11.93], "w": 1.3, "h": 4, "tone": "#2b2f34", "r": 0.2, "height": 5.7, "material": "plastic"},
+    {"use": "passive", "at": [26.6, 7.48], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [25.08, 7.48], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [18.86, 7.48], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "sot23", "at": [22.54, 11.93], "pins": 3, "rot": 270},
+    {"use": "sot23", "at": [25.84, 11.93], "pins": 3, "rot": 270},
+    {"use": "passive", "at": [21.4, 17.13], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [22.92, 17.13], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "sot23", "at": [23.18, 7.48], "pins": 3, "rot": 270},
+    {"use": "sot23", "at": [20.76, 7.48], "pins": 3, "rot": 270},
+    {"use": "passive", "at": [20.51, 4.31], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [17.46, 4.31], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "d1", "at": [23.56, 4.31], "color": "red", "size": "0603", "light": "pin:SIG1", "title": {"tr": "1. ışık", "en": "Light 1"}, "info": {"tr": "SIG1 1 iken yanar.", "en": "It shines while SIG1 is 1."}},
+    {"use": "led-chip", "id": "d2", "at": [14.41, 4.31], "color": "red", "size": "0603", "light": "pin:SIG2", "title": {"tr": "2. ışık", "en": "Light 2"}, "info": {"tr": "SIG2 1 iken yanar.", "en": "It shines while SIG2 is 1."}},
+    {"use": "silk-text", "at": [8.11, 8.96], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [8.11, 10.99], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [8.11, 14.93], "text": "SIG1", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [8.11, 13.02], "text": "SIG2", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [13.19, 3.05], "text": "LED2", "size": 0.8, "align": "left"},
+    {"use": "silk-text", "at": [22.34, 3.05], "text": "LED1", "size": 0.8, "align": "left"},
+    {"use": "block", "at": [6.74, 8.93], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6.74, 10.93], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6.74, 12.93], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6.74, 14.93], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [3.94, 11.93], "w": 5.2, "h": 11.9, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [1.79, 11.93], "w": 0.9, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.94, 6.43], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.94, 17.43], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.19, 8.2], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.19, 15.66], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.64, 8.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.64, 10.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.64, 12.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.64, 14.93], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [
+    {"id": "notches"}
+  ],
+  "works": {
+    "as": "encoder",
+    "pins": {"a": "SIG1", "b": "SIG2"},
+    "source": "wiki",
+    "where": "Tip: from left to right the outputs go 11, 01, 00, 10; both are 1 while light passes. One notch stands for one slot of the disc"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli (SIG1) 2, beyaz teli (SIG2) 3 numaralı pine bağla; Uno kartında kesme (interrupt) yakalayabilen pinler bunlardır.", "en": "Connect the yellow wire (SIG1) to pin 2 and the white one (SIG2) to pin 3; these are the pins of an Uno that can catch interrupts."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "Kenarında eşit aralıklı yarıklar olan bir disk yap ve 3 mm'lik aralıkta çatala değmeden döndür.", "en": "Make a disc with evenly spaced slots at its edge and let it turn in the gap of 3 mm without touching the fork."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "SIG1 değiştiği anda SIG2'ye bak; aynı ya da farklı olması dönüş yönünü söyler. Diskte 20 yarık varsa 20 darbe bir turdur.", "en": "Look at SIG2 at the moment when SIG1 changes; equal or different tells the direction. With 20 slots in the disc, 20 pulses are one turn."}, "pins": ["SIG1", "SIG2"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Optical Rotary Encoder (TCUT1600X01), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Optical_Rotary_Encoder-TCUT1600X01/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Optical Rotary Encoder (TCUT1600X01) v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Optical_Rotary_Encoder-TCUT1600X01/res/Grove-Optical_Rotary_Encoder-TCUT1600X01.zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "TCUT1600X01 data sheet, Vishay (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Optical_Rotary_Encoder-TCUT1600X01/res/Optical_Sensor.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page names no current. The board file shows 100 kΩ from each output to VCC; the program uses 10 kΩ. The disc is not part of the kit."
+  }
+}

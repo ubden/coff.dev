@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "adafruit/light-sensor-hw5p-1",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Photo Transistor Light Sensor (HW5P-1)",
+  "title": {"tr": "Işık sensörü, fototransistör (HW5P-1)", "en": "Light sensor, phototransistor (HW5P-1)"},
+  "category": "sensor",
+  "summary": {"tr": "Işık aldıkça içinden daha çok akım geçiren küçük, saydam bir parça. LDR'nin yerine kullanılır, örneğin hava kararınca yanan bir lambada. Akımı ışıkla doğru orantılı artar ve içindeki süzgeç sayesinde ışığı insan gözüne benzer biçimde görür. LDR'den farkı: yönü vardır.", "en": "A small clear part that lets more current through the more light it gets. Use it in place of an LDR, for example in a lamp that comes on at dusk. Its current grows in step with the light, and a filter inside makes it see light much like your eye does. Unlike an LDR it has a direction."},
+  "aliases": ["2831", "HW5P-1", "fototransistör", "phototransistor", "ışık sensörü", "ambient light", "LDR yerine", "CdS", "photocell"],
+  "size": [5.8, 14],
+  "pins": [
+    {"id": "E", "at": [1.63, 13.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kısa bacak. Akım buradan çıkar: bir dirençle GND'ye bağlanır, gerilim burada ölçülür.", "en": "The short leg. The current leaves here: it goes to GND through a resistor and the voltage is measured here."}, "source": "product"}]},
+    {"id": "C", "at": [4.17, 13.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Uzun bacak, artı gerilime bağlanır.", "en": "The long leg, goes to the plus voltage."}, "source": "product"}, {"level": "caution", "text": {"tr": "Işık değiştiği hâlde okuduğun değer hep aynı kalıyorsa parça ters takılmış olabilir, bacakları değiştir. Uzun bacak LED'de olduğu gibi artı taraftadır.", "en": "If the light changes but your reading always stays the same, the part may sit the wrong way round; swap the legs. The long leg is on the plus side, as with an LED."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 6.2], "to": [0, 7.5]},
+    {"use": "leg", "at": [4.17, 6.2], "to": [0, 7.5]},
+    {"use": "block", "at": [2.9, 5.9], "w": 5.6, "h": 0.9, "tone": "#cfd8dc", "r": 0.2, "height": 5, "material": "glass"},
+    {"use": "block", "id": "body", "at": [2.9, 2.9], "w": 5, "h": 5.4, "tone": "#dfe7ea", "r": 0.5, "height": 4.6, "material": "glass", "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Işığı düz olan üst yüzünden alır, LED gibi kubbesi yoktur. Bacakları aşağı gelecek biçimde tak, üstü ışığa baksın.", "en": "It takes the light through its flat top; it has no dome like an LED. Plug it in with the legs down and the top towards the light."}},
+    {"use": "block", "at": [4.05, 4.1], "w": 1.6, "h": 2.4, "tone": "#b9c0c4", "r": 0.1, "height": 4.65, "material": "metal"},
+    {"use": "block", "at": [1.7, 4.4], "w": 0.8, "h": 1.8, "tone": "#b9c0c4", "r": 0.1, "height": 4.65, "material": "metal"},
+    {"use": "block", "id": "chip", "at": [4, 2.6], "w": 0.9, "h": 0.9, "tone": "#27303a", "r": 0.05, "height": 4.7, "title": {"tr": "Işığı gören parça", "en": "Part that sees the light"}, "info": {"tr": "Işığı akıma çeviren küçük silisyum. 10 lükste yaklaşık 60 µA geçirir; aynı ışıkta 50 µA ya da 70 µA geçiren parçalar da çıkar.", "en": "The small silicon that turns light into current. At 10 lux it lets about 60 µA through; other pieces of the same type let 50 µA or 70 µA through."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "Page 2, table Maximum Ratings, supply voltage 3-15 V; the shop page names 3-15 VDC too", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 15, "source": "datasheet", "where": "Page 2, table Maximum Ratings, supply voltage 3-15 V; the shop page names 3-15 VDC too", "when": {"tr": "Sınır değerler tablosundaki en üst uç. Ölçtüğün nokta karta gidiyorsa kartının sinyal gerilimini geçme.", "en": "The very edge, from the table of maximum ratings. If the point you measure goes to a board, do not go above the signal voltage of the board."}}
+  },
+  "senses": [
+    {"id": "lux", "min": 0, "max": 1000, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "photodiode",
+    "pins": {"anode": "E", "cathode": "C"},
+    "light": [[0, 0], [10, 60], [1000, 6000]],
+    "source": "datasheet",
+    "where": "Page 2, collector photo-current at 10 lux and 5 V: 60 uA typical; features: linear output in line with the illuminance. The value at 1000 lux is worked out from this straight line"
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacağı (C) kartının sinyal gerilimine bağla: Uno'da 5 V, ESP32 ve Pico'da 3,3 V.", "en": "Connect the long leg (C) to the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico."}, "pins": ["C"]},
+    {"text": {"tr": "Kısa bacağı (E) analog bir pine bağla ve bu noktadan GND'ye bir direnç koy.", "en": "Connect the short leg (E) to an analog pin and put a resistor from this point to GND."}, "pins": ["E"]},
+    {"text": {"tr": "Direnci ışığa göre seç: akşam karanlığı için 10 kΩ, aydınlık oda için 1 kΩ. 10 kΩ ile 5 V, yaklaşık 80 lükste tükenir; daha parlak ışıkta değer artık değişmez.", "en": "Choose the resistor for the light: 10 kΩ for dusk, 1 kΩ for a bright room. With 10 kΩ the 5 V are used up at about 80 lux; in brighter light the value no longer changes."}},
+    {"text": {"tr": "1 kΩ ile 100 lüks yaklaşık 0,6 V eder: 0,0006 A × 1000 Ω. Bu düz oran sayesinde kabaca lüks hesaplayabilirsin.", "en": "With 1 kΩ, 100 lux make about 0.6 V: 0.0006 A × 1000 Ω. Because the relation is straight, you can work out rough lux values."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Photo Transistor Light Sensor, product 2831, Adafruit", "url": "https://www.adafruit.com/product/2831", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Ambient light detector HW5P-1, Shenzhen Haiwang Sensor (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/2831/HW5P-1_2015__1_.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Product page: 5 x 5.3 mm; photo there: clear body with a flat top, a rim, the long leg on the side of the larger metal piece. Legs drawn 2.54 mm apart and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The calculation treats it as a light diode: in very bright light the reading ends about 0.4 V above the supply, the real part stops about 0.3 V below it. Above 10 lux the current follows the straight line of the data sheet. The distance of the legs was measured on the photo."
+  }
+}

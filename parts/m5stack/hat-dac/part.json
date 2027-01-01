@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "m5stack/hat-dac",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Hat DAC",
+  "title": {"tr": "StickC için sayıdan gerilim yapan şapka (M5Stack Hat DAC)", "en": "Voltage from a number for the StickC (M5Stack Hat DAC)"},
+  "category": "module",
+  "summary": {"tr": "StickC kartının tepesine takılır ve programda yazdığın sayıyı vidalı uçta düz bir gerilime çevirir. 4096 basamağı vardır; kartın kendi analog çıkışı 256 basamak sayar, bu ondan çok daha ince ayarlanır. Bir sensörü taklit etmek ya da motor sürücünün hız girişini beslemek için kullanılır, motoru ya da lambayı kendisi çalıştıramaz.", "en": "It sits on top of the StickC and turns the number in your program into a steady voltage at the screw terminal. It has 4096 steps, much finer than the 256 steps of the analog output of the board itself. Play the part of a sensor with it or feed the speed input of a motor driver; it cannot run a motor or a lamp itself."},
+  "chip": "MCP4725",
+  "aliases": ["M5Stack", "M5StickC Hat", "Hat", "StickC", "Hat DAC", "U068", "MCP4725", "DAC", "analog output", "analog çıkış", "dijital analog çevirici", "gerilim", "voltage", "şapka"],
+  "size": [24, 25],
+  "pins": [
+    {"id": "NC8", "at": [3.11, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC7", "at": [5.65, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC6", "at": [8.19, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SDA", "at": [10.73, 23.3], "kind": "io", "style": "lead", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G0 deliğine girer.", "en": "Goes into the G0 hole of the StickC."}, "source": "page"}, {"level": "caution", "text": {"tr": "SDA ve SCL içeride 5 V hattına 4,7 kΩ dirençlerle bağlıdır. StickC için yapılmıştır; başka bir ESP32 ya da Pico ile araya seviye çevirici koy.", "en": "SDA and SCL are tied to the 5 V line inside with 4.7 kΩ resistors. It is made for the StickC; with another ESP32 or a Pico put a level shifter in between."}, "source": "sch"}]},
+    {"id": "NC4", "at": [13.27, 23.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SCL", "at": [15.81, 23.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G26 deliğine girer.", "en": "Goes into the G26 hole of the StickC."}, "source": "page"}]},
+    {"id": "5V", "at": [18.35, 23.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "StickC kartının 5V OUT deliğine girer.", "en": "Goes into the 5V OUT hole of the StickC."}, "source": "page"}, {"level": "info", "text": {"tr": "Çip bu 5 V ile çalışır ve çıkışını buna göre böler.", "en": "The chip runs from these 5 V and divides them for its output."}, "source": "sch"}]},
+    {"id": "GND", "at": [20.89, 23.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "StickC kartının GND deliğine girer. Önden bakınca sağ uçtadır.", "en": "Goes into the GND hole of the StickC. Seen from the front it is at the right end."}, "source": "page"}]},
+    {"id": "OUT", "at": [10.02, 0.9], "kind": "output", "style": "socket", "side": "top", "functions": ["Analog output"], "label": "+", "notes": [{"level": "info", "text": {"tr": "Programın seçtiği gerilim. Üretici 0 V ile 3,3 V arasını söyler. Motor ya da lamba bağlama.", "en": "The voltage that the program picks. The maker names 0 to 3.3 V. Connect no motor or lamp."}, "source": "page"}]},
+    {"id": "GND2", "at": [13.98, 0.9], "kind": "ground", "style": "socket", "side": "top", "optional": true, "functions": ["GND"], "label": "−", "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi, GND ile aynı hattır.", "en": "The minus of the output, the same line as GND."}, "source": "sch"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "block", "at": [3.11, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [5.65, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [8.19, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [10.73, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [13.27, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [15.81, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [20.89, 21.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [12, 20.2], "w": 20.6, "h": 1, "tone": "#17191c", "r": 0.1, "height": 3.4},
+    {"use": "block", "id": "case", "at": [12, 10], "w": 24, "h": 20, "tone": "#f1f2f1", "r": 3, "height": 13, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde kartı korur. Arkasındaki iki küçük vidayla kapanır.", "en": "The white plastic housing protects the board. Two small screws at the back close it."}},
+    {"use": "block", "id": "contacts", "at": [12, 4.2], "w": 8.2, "h": 8.4, "tone": "#ee8142", "r": 0.3, "height": 13.2, "title": {"tr": "Takma vidalı klemens (VH3.96)", "en": "Pluggable screw terminal (VH3.96)"}, "info": {"tr": "Kutudan çıkan vidalı fiş buraya takılır. Üretilen gerilim + ile − arasındadır.", "en": "The plug with screws from the box goes here. The voltage it makes lies between + and −."}},
+    {"use": "block", "at": [10.02, 4.2], "w": 3.5, "h": 2.8, "tone": "#d23a34", "r": 0.1, "height": 13.22, "text": ["+"], "textSize": 2.1},
+    {"use": "block", "at": [10.02, 7.3], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 13.22},
+    {"use": "block", "at": [10.02, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 13.22, "material": "metal"},
+    {"use": "block", "at": [13.98, 4.2], "w": 3.5, "h": 2.8, "tone": "#24262a", "r": 0.1, "height": 13.22, "text": ["−"], "textSize": 2.1},
+    {"use": "block", "at": [13.98, 7.3], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 13.22},
+    {"use": "block", "at": [13.98, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 13.22, "material": "metal"},
+    {"use": "block", "at": [12, 13], "w": 17, "h": 5.4, "tone": "#dfe2e3", "r": 0.3, "height": 13.03},
+    {"use": "silk-text", "at": [12, 12.4], "text": "DAC", "size": 3.4, "color": "#24272b"},
+    {"use": "block", "at": [12, 16.6], "w": 17, "h": 2.4, "tone": "#1f79c1", "r": 0.3, "height": 13.75, "text": ["0~3.3V OUT"], "textSize": 1.6, "textColor": "#ffffff"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: pin 2 is 5V", "when": {"tr": "StickC kartının verdiği gerilim.", "en": "The voltage the StickC gives."}},
+    "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Electrical characteristics on page 2, supply current, typical 210 µA, maximum 400 µA", "when": {"tr": "Yalnız DAC çipi, çıkış boştayken. Arkasındaki yükselteç LM321 yaklaşık 0,4 mA daha çeker.", "en": "The DAC chip alone with a free output. The amplifier LM321 behind it takes about 0.4 mA more."}}
+  },
+  "i2c": {"addresses": ["0x60"], "source": "page"},
+  "works": {
+    "as": "mcp4725",
+    "pins": {"out": "OUT"},
+    "source": "datasheet",
+    "where": "Section 6.0, theory of operation: write commands, power-down modes and the read command"
+  },
+  "guide": [
+    {"text": {"tr": "Hat’i StickC kartının üst kenarındaki sekiz deliğe tak. İkisinin de ön yüzü sana baksın; GND sağda kalır.", "en": "Push the hat into the eight holes at the top edge of the StickC. Both fronts face you, and GND is at the right."}},
+    {"text": {"tr": "StickC-Plus2 programında önce Wire.begin(0, 26) yaz: SDA G0, SCL G26’dır. Uno kartında A4 ve A5 kullanılır.", "en": "In a program for the StickC-Plus2 write Wire.begin(0, 26) first: SDA is G0 and SCL is G26. On an Uno use A4 and A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_MCP4725 kütüphanesinde dac.begin(0x60) yaz. dac.setVoltage(sayı, false) gerilimi ayarlar.", "en": "With the library Adafruit_MCP4725 write dac.begin(0x60). dac.setVoltage(number, false) sets the voltage."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Sayı 5 V’u 4096’ya böler: 819 sayısı 1 V, 2048 sayısı 2,5 V verir. 3,3 V’u aşmamak için 2700’ün üstüne çıkma.", "en": "The number divides 5 V by 4096: 819 gives 1 V, 2048 gives 2.5 V. To stay below 3.3 V do not go above 2700."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Hat DAC, M5Stack documentation", "url": "https://docs.m5stack.com/en/hat/Hat_DAC", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the hat, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-dac/hat-dac_sch_01.webp", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "MCP4725 12-Bit Digital-to-Analog Converter data sheet, Microchip (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/MCP4725_en.pdf", "accessed": "2027-01-01"},
+    {"id": "amp", "title": "LM321 low power single operational amplifier data sheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/lm321.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, body, opening and pins: from the size on the page and the photos of the maker. Order of the pins: list on the page and the letters in the photo, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page has no drawing with measures; the body follows the size on the page and the photos. In the calculation the output rises up to 5 V with large numbers; the real amplifier LM321 behind the chip stops earlier, and the page promises 0 to 3.3 V."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-tof4m",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit ToF4M",
+  "title": {"tr": "Uzun menzilli lazerli mesafe ölçer (M5Stack Unit ToF4M)", "en": "Long range laser distance sensor (M5Stack Unit ToF4M)"},
+  "category": "sensor",
+  "summary": {"tr": "Unit ToF’a benzer ama iki kat uzağı görür: 4 santimetreden 4 metreye kadar. Kapıdan geçeni saymak, su deposunun seviyesine ya da odada nerede durduğuna bakmak için uygundur. 4 metre beyaz bir hedef ve karanlık içindir; güneşte ve koyu renkli hedefte menzil kısalır. Unit ToF’un kütüphanesi bu çiple çalışmaz.", "en": "Like Unit ToF, but it sees twice as far: from 4 centimetres to 4 metres. Good for counting people at a door, the level in a water tank or where somebody stands in the room. The 4 metres are for a white target in the dark; sunlight and dark things make it shorter. The library for Unit ToF does not work with this chip."},
+  "chip": "VL53L1X",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit ToF4M", "U172", "VL53L1X", "VL53L1CX", "ToF", "distance", "laser", "mesafe", "lazer", "uzaklık"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13, 30.4], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "SDA ve SCL, modülün içindeki 3,3 V’a 4,7 kΩ dirençlerle bağlıdır. 5 V’luk besleme bu tellere çıkmaz; ESP32 ve Pico doğrudan bağlanabilir.", "en": "SDA and SCL are tied to the 3.3 V inside the unit with 4.7 kΩ resistors. The 5 V of the supply does not reach these wires, so an ESP32 or Pico can be connected directly."}, "source": "sch"}]},
+    {"id": "SCL", "at": [15, 30.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#b3284a", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Kırmızı yuva I2C içindir.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A red socket is for I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#5f1428", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#b3284a", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [12, 8], "w": 7.8, "h": 6.2, "tone": "#d5d8d8", "r": 1.4, "height": 8.02},
+    {"use": "block", "id": "sensor", "hand": "feel:centimetres", "at": [12, 8], "w": 5.9, "h": 3.4, "tone": "#1c1f22", "r": 0.4, "height": 8.04, "title": {"tr": "Mesafe sensörü", "en": "Distance sensor"}, "info": {"tr": "VL53L1X. Bir penceresinden görünmez lazer çıkar, öbüründen geri dönen ışık girer.", "en": "VL53L1X. Invisible laser light leaves through one window and comes back through the other."}},
+    {"use": "block", "at": [10.5, 8], "w": 1.7, "h": 2, "tone": "#d8b83a", "r": 0.1, "height": 8.06},
+    {"use": "block", "at": [13.5, 8], "w": 1.7, "h": 2, "tone": "#d8b83a", "r": 0.1, "height": 8.06}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Table 16, ranging average, typical 16 mA, max 18 mA (note 3: long distance mode)", "when": {"tr": "Yalnız sensör, sürekli ölçerken, en çok.", "en": "The sensor alone while it keeps measuring, at most."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 16, note 4: peak current including the laser can reach 40 mA", "when": {"tr": "Lazer yandığı kısa anda yalnız sensör.", "en": "The sensor alone for the short moment when its laser is on."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "page"},
+  "senses": [
+    {"id": "centimetres", "min": 4, "max": 400, "source": "page"}
+  ],
+  "works": {
+    "as": "vl53l1x",
+    "source": "datasheet",
+    "where": "Table 4 for the distance modes, section 2.5.2 for the timing budget and Table 11 for the reference registers; the other registers are not in it, they follow the open libraries"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "VL53L1X (Pololu) ya da Adafruit_VL53L1X kütüphanesini kullan, adres 0x29.", "en": "Use the library VL53L1X (Pololu) or Adafruit_VL53L1X, address 0x29."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "4 metreye ulaşmak için uzun mesafe ayarını seç ve her ölçüme 140 ms ver (Pololu: setMeasurementTimingBudget(140000)). Kısa mesafe ayarı güneşte daha iyidir.", "en": "To reach 4 metres choose the long distance mode and give each measurement 140 ms (Pololu: setMeasurementTimingBudget(140000)). The short mode is better in sunlight."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit ToF4M, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_ToF4M", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-ToF4M/img-0c360975-630d-412d-a109-8f9f7e672f85.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/626/UNIT-ToF4M.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "VL53L1X data sheet, STMicroelectronics (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-ToF4M/VL53L1CXV0FY.PDF", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shorter range in sunlight, with dark things or with less time for a measurement is not calculated. The cone of 15 to 27 degrees is not calculated either."
+  }
+}

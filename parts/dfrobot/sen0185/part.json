@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0185",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0185 Gravity: Digital Hall Sensor",
+  "title": {"tr": "Mıknatıs sensörü, iki kutba da duyarlı (DFRobot SEN0185)", "en": "Magnet sensor for both poles (DFRobot SEN0185)"},
+  "category": "sensor",
+  "summary": {"tr": "Mıknatıs yaklaşınca çıkışı 1 olur ve ışığı yanar. Kuzey ya da güney kutbu fark etmez, bu yüzden mıknatısı ters yapıştırsan da çalışır. Kapının açık kaldığını ya da yavaş bir tekerleğin döndüğünü anlamak için uygundur; hangi kutup olduğunu söylemez.", "en": "Its output goes to 1 and its light comes on when a magnet comes near. It does not matter whether that is the north or the south pole, so a magnet glued on the wrong way round still works. Good for noticing an open door or a wheel that turns slowly; it cannot tell which pole it is."},
+  "chip": "OH9249",
+  "aliases": ["SEN0185", "OH9249", "hall", "hall sensörü", "manyetik sensör", "mıknatıs", "Gravity", "kapı", "hall sensor", "magnetic", "magnet", "door"],
+  "size": [22, 30],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "D", "style": "socket", "at": [9, 28.4], "kind": "output", "side": "bottom", "functions": ["Magnet near"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda yeşil tel. Mıknatıs yakınken 1, uzakta 0'dır.", "en": "The green wire of a Gravity cable. It is 1 with a magnet near and 0 without."}, "source": "sch"}]},
+    {"id": "VCC", "style": "socket", "at": [11, 28.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Gravity kablosunda kırmızı tel. Kartının sinyal gerilimini ver; D pini de bu gerilimi verir.", "en": "The red wire of a Gravity cable. Give it the signal voltage of your board; D gives the same voltage."}, "source": "sch"}]},
+    {"id": "GND", "style": "socket", "at": [13, 28.4], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]}
+  ],
+  "resistors": [[".l", "GND", 1000]],
+  "leds": [["D", ".l"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.5, 17.66], "d": 3.2, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 17.66], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [18.5, 17.66], "d": 3.2, "ring": 1.55},
+    {"use": "silk-path", "at": [18.5, 17.66], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "silk-path", "at": [11, 3.35], "w": 6.2, "h": 6.2, "width": 0.25, "d": "M-2.95 0A2.95 2.95 0 1 0 2.95 0A2.95 2.95 0 1 0 -2.95 0Z"},
+    {"use": "sot23", "at": [11, 2.5], "rot": -90, "pins": 3, "id": "sensor", "hand": "feel:field", "title": {"tr": "Hall sensörü", "en": "Hall sensor"}, "info": {"tr": "İçinden geçen küçük akım mıknatısın yanında yana kayar; çip bunu fark eder. Alan 3 mT olunca çıkış değişir; bunun hangi uzaklıkta olacağı mıknatısın gücüne bağlıdır.", "en": "The small current inside it is pushed aside near a magnet, and the chip notices. The output changes at a field of 3 mT; how near that is depends on the strength of your magnet."}},
+    {"use": "passive", "at": [11, 5.2], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11, 13.4], "kind": "c", "size": "0603"},
+    {"use": "sot23", "at": [11, 15.7], "pins": 5, "id": "gate", "title": {"tr": "Tersleyici", "en": "Inverter"}, "info": {"tr": "Sensör mıknatıs yakınken 0 verir. Bu çip onu çevirir, böylece D 1 olur.", "en": "The sensor gives 0 with a magnet near. This chip turns that round, so that D is 1."}},
+    {"use": "passive", "at": [9.6, 18.3], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "light", "color": "green", "size": "0603", "at": [12.8, 18.3], "light": "light:light", "title": {"tr": "Mıknatıs ışığı", "en": "Magnet light"}, "info": {"tr": "D 1 iken yanar.", "en": "Lit while D is 1."}},
+    {"use": "silk-text", "at": [3.6, 7.6], "text": "Hall Sensor V1", "size": 1.35, "weight": 700, "rot": 90},
+    {"use": "block", "at": [3.2, 26.6], "w": 2.8, "h": 2.8, "tone": "#eef1f3", "r": 0.05, "height": 0.04, "text": ["D"], "textColor": "#14171a", "textSize": 2.1},
+    {"use": "block", "at": [9, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [11, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [13, 22.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [6.4, 26], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [15.6, 26], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [11, 26.85], "w": 10.2, "h": 6.3, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Üç telli Gravity kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Gravity cable with three wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [7.9, 26.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [14.1, 26.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 4, "source": "datasheet", "where": "Electrical characteristics, supply current, awake, max 4 mA at 3 V", "when": {"tr": "Yalnız sensör, ölçtüğü kısa anda en çok. Aralarda uyur. Işık yanınca birkaç mA eklenir.", "en": "The sensor alone, at most, in the short moment it measures. It sleeps in between. The light adds a few mA."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"D": {"of": "field", "at": [[-3.1, 1], [-3, 0], [3, 0], [3.1, 1]], "share": true, "ohms": 100}},
+    "source": "datasheet",
+    "where": "Magnetic characteristics at 3 V and 25 °C: the output goes low at 30 gauss typical (55 at most) for either pole, 10 gauss are 1 mT; an inverter follows (schematic)"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi kartının sinyal gerilimine, GND'yi GND'ye, D'yi dijital bir pine bağla.", "en": "Connect VCC to the signal voltage of your board, GND to GND and D to a digital pin."}, "pins": ["VCC", "GND", "D"]},
+    {"text": {"tr": "digitalRead ile oku: mıknatıs yakınsa 1 gelir. Işık da aynı anda yanar, program olmadan deneyebilirsin.", "en": "Read it with digitalRead: 1 means a magnet is near. The light comes on at the same time, so you can try it without a program."}, "pins": ["D"]},
+    {"text": {"tr": "Tekerleğe bir mıknatıs yapıştır ve 0'dan 1'e geçişleri say: her geçiş bir turdur. Sensör saniyede yaklaşık on kez bakar, mıknatıs önünden hızla geçerse onu kaçırabilir.", "en": "Glue a magnet to a wheel and count the changes from 0 to 1: each one is a turn. The sensor looks only about ten times a second, so it may miss a magnet that passes quickly."}, "pins": ["D"]},
+    {"text": {"tr": "Telefonunu, hoparlörleri ve banka kartlarını güçlü mıknatıslardan uzak tut.", "en": "Keep strong magnets away from phones, loudspeakers and bank cards."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Digital Hall Sensor (SEN0185), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0185/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Gravity: Digital Hall Sensor, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17051/SEN0185_digital-omnipolar-hall-magnetic-detection-module_schematics_1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "dim", "title": "Gravity: Digital Hall Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/5facf5a6c913a99430e41558/wikien/c58587ebe9520b7181aeffee5569d536.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "OH9249 omnipolar Hall switch, data sheet, Ouzhuo Technology (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/17051/SEN0185_digital-omnipolar-hall-magnetic-detection-module_datasheet_1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "cable", "title": "Colours of the Gravity cable with three wires: photo of the DFR0030 with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0030_ShipList_04.jpg", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker. Drawn from scratch, without the logos. Side of each wire: picture on the wiki page.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The real sensor lets go at 2 mT, a little below the 3 mT where it switches on; here both happen at 3 mT. It looks only about every 90 ms, here it answers at once. The 100 Ω of the output are assumed. The colour of the light is taken from a drawing on the page."
+  }
+}

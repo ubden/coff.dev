@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "seeed/grove-mouse-encoder",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Mouse Encoder",
+  "title": {"tr": "Fare tekerleği kodlayıcısı (Grove Mouse Encoder)", "en": "Mouse wheel encoder (Grove Mouse Encoder)"},
+  "category": "switch",
+  "summary": {"tr": "Farenin kaydırma tekerleğindeki parça: iki yöne de sonsuza kadar döner ve her tıkta iki telin her birinde bir darbe verir. Menüde gezmek ya da bir sayıyı artırmak için uygundur. Konumunu bilmez, yalnız kaç tık döndüğünü söyler; açılışta saymaya sıfırdan başlarsın.", "en": "The part in the scroll wheel of a mouse: it turns both ways without an end and gives one pulse on each of its two wires at every click. Good for walking through a menu or raising a number. It does not know its place, only how many clicks it was turned, so your count starts at zero."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Mouse Encoder", "rotary encoder", "döner kodlayıcı", "enkoder", "fare tekerleği", "scroll wheel", "tekerlek", "quadrature", "incremental"],
+  "size": [20, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L19.2 21.92A0.8 0.8 0 0 0 20 21.12L20 14.62A0.3 0.3 0 0 0 19.7 14.32A2.42 2.42 0 0 1 19.7 9.52A0.3 0.3 0 0 0 20 9.22L20 2.72A0.8 0.8 0 0 0 19.2 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIGA", "at": [5.39, 14.94], "kind": "output", "style": "socket", "side": "left", "functions": ["Pulse A"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Çevirdikçe 1 ve 0 olur; dururken ikisinden biri olabilir. Kesme yakalayabilen bir pine bağla ki hızlı çevirince tık kaçmasın.", "en": "It goes 1 and 0 as you turn; at rest it may be either. Use a pin that can catch interrupts, so no click is lost when you turn fast."}, "source": "wiki"}]},
+    {"id": "SIGB", "at": [5.39, 12.94], "kind": "output", "style": "socket", "side": "left", "functions": ["Pulse B"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "SIGA ile aynı darbeyi biraz önce ya da sonra verir. Bu fark yönü söyler.", "en": "The same pulse a little earlier or later than SIGA. That difference tells the direction."}, "source": "sch"}]},
+    {"id": "VCC", "at": [5.39, 10.94], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. Karttaki 1 kΩ dirençler iki sinyali bu gerilime çeker.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. The 1 kΩ resistors on the board pull both signals up to it."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.39, 8.94], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "contacts": [["SIGA", "GND"], ["SIGB", "GND"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "passive", "at": [6.05, 3.81], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [4.4, 3.81], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [7.7, 20.07], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [2.75, 20.07], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [6.05, 20.07], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [4.4, 20.07], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "block", "at": [15.94, 11.94], "w": 5.4, "h": 10.6, "tone": "#c9cdd1", "r": 0.3, "height": 5, "material": "metal"},
+    {"use": "block", "id": "wheel", "hand": "turn:notches", "at": [15.54, 11.94], "w": 3.8, "h": 8.6, "tone": "#1c1f22", "r": 0.4, "height": 10.5, "material": "plastic", "title": {"tr": "Tekerlek kodlayıcı", "en": "Wheel encoder"}, "info": {"tr": "Fare tekerleğinin arkasındaki parça. Dik durur ve yandan bakınca ortasında altıgen bir delik vardır; oraya altıgen bir mil geçirip çevirirsin. Kutuda tekerlek yoktur.", "en": "The part behind the wheel of a mouse. It stands upright and has a hexagon hole you see from the side; put a hexagon shaft in there and turn it. No wheel comes with it."}},
+    {"use": "block", "at": [17.94, 11.94], "w": 0.5, "h": 7, "tone": "#b98a4a", "r": 0.2, "height": 11, "material": "metal"},
+    {"use": "block", "at": [10.49, 8.94], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.49, 10.94], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.49, 12.94], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.49, 14.94], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.39, 11.94], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [3.09, 11.94], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.79, 11.94], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specifications, operating voltage typical 3.3 V, maximum 5.5 V", "when": {"tr": "Üst sınır. Kartının sinyal geriliminden yükseğini verme.", "en": "Upper edge. Do not give more than the signal voltage of your board."}},
+    "supplyMilliamps": {"value": 10, "source": "wiki", "where": "Specifications, operating current typical 10 mA", "when": {"tr": "İki kontak da kapalıyken, tipik değer.", "en": "With both contacts closed, typical value."}}
+  },
+  "senses": [
+    {"id": "notches"}
+  ],
+  "works": {
+    "as": "encoder",
+    "pins": {"a": "SIGA", "b": "SIGB"},
+    "source": "wiki",
+    "where": "Specifications: 12 pulses per circle. The page prints a phase difference of π/4; the program uses a quarter of a pulse, as other encoders with two outputs do. The board file shows two contacts to GND with 1 kΩ to VCC, the program uses 10 kΩ"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli (SIGA) 2, beyaz teli (SIGB) 3 numaralı pine bağla. Uno kartında kesme (interrupt) yakalayabilen pinler bunlardır.", "en": "Connect the yellow wire (SIGA) to pin 2 and the white one (SIGB) to pin 3. These are the pins of an Uno that can catch interrupts."}, "pins": ["SIGA", "SIGB"]},
+    {"text": {"tr": "Encoder kütüphanesiyle Encoder myEnc(2, 3) yaz, read() sana sayıyı verir. Bir tık bu sayıyı dört artırır, sonucu 4'e böl.", "en": "With the library Encoder write Encoder myEnc(2, 3); read() gives you the count. One click adds four, so divide it by 4."}, "pins": ["SIGA", "SIGB"]},
+    {"text": {"tr": "Bir turda 12 tık vardır. Sayı ters yönde artıyorsa programda iki pinin yerini değiştir.", "en": "There are 12 clicks in one turn. If the number rises in the wrong direction, swap the two pins in the program."}, "pins": ["SIGA", "SIGB"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Mouse Encoder, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Mouse_Encoder/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Mouse Encoder v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Mouse_Encoder/res/Grove_Mouse_Encoder_v1.0_Schematic_File.zip", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page prints a phase difference of π/4, an eighth of a pulse; the program uses a quarter. That one click is one pulse, and which output changes first when turned to the right, is assumed. The capacitors of 47 nF that smooth the contacts are not shown."
+  }
+}

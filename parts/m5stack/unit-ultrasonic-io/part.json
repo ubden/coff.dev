@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-ultrasonic-io",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Ultrasonic-IO",
+  "title": {"tr": "Ultrasonik mesafe ölçer (M5Stack Unit Ultrasonic-IO)", "en": "Ultrasonic distance sensor (M5Stack Unit Ultrasonic-IO)"},
+  "category": "sensor",
+  "summary": {"tr": "Yarasa gibi çalışır: duyamadığın bir ses yollar ve yankıyı bekler. 2 santimetreden 4,5 metreye kadar ölçer; cam ve saydam plastik de sesi geri yollar, lazerli sensör ise bunları kaçırır. Yumuşak kumaş ve eğik yüzey sesi yutar ya da başka yana gönderir, o zaman uzaklık yanlış çıkar.", "en": "It works like a bat: it sends a sound you cannot hear and waits for the echo. It measures from 2 centimetres to 4.5 metres; glass and clear plastic send the sound back too, where a laser sensor misses them. Soft cloth and slanted faces swallow the sound or send it elsewhere, and the distance comes out wrong."},
+  "chip": "RCWL-9620",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Ultrasonic-IO", "U098-B2", "RCWL-9620", "ultrasonic", "ultrasonik", "HC-SR04", "distance", "mesafe", "uzaklık", "sonar", "robot"],
+  "size": [24, 56],
+  "pins": [
+    {"id": "GND", "at": [9, 54.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 54.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}]},
+    {"id": "TRIG", "at": [13, 54.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["Start pulse"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Kart buraya 10 mikrosaniyelik bir vuruş gönderince ses yola çıkar.", "en": "The sound starts when your board sends a pulse of 10 microseconds here."}, "source": "datasheet"}]},
+    {"id": "ECHO", "at": [15, 54.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["Echo time"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Ses yoldayken 1 kalır. Süreden uzaklık bulunur.", "en": "It stays 1 while the sound is under way. The distance follows from this time."}, "source": "page"}, {"level": "caution", "text": {"tr": "Çip 5 V ile çalıştığı için bu tel de 5 V’a kadar çıkabilir. ESP32 ya da Pico ile araya iki dirençten bir gerilim bölücü koy.", "en": "The chip runs from 5 V, so this wire can go up to 5 V too. With an ESP32 or Pico put a voltage divider of two resistors in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 28], "w": 24, "h": 56, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 44], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 44], "d": 5},
+    {"use": "disc", "at": [20, 44], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 44], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 52.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 53.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 52], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 53.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 53.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "disc", "id": "probeT", "hand": "feel:centimetres", "at": [12, 10], "d": 16, "tone": "#17191c", "height": 15.2, "title": {"tr": "Ultrason gözü", "en": "Ultrasound eye"}, "info": {"tr": "Üstteki göz duyulmayan bir ses yollar, alttaki yankısını dinler. Önlerini kapatma.", "en": "The upper eye sends a sound you cannot hear, the lower one listens for its echo. Keep both free."}},
+    {"use": "disc", "at": [12, 10], "d": 12.6, "tone": "#6f757a", "height": 15.22},
+    {"use": "disc", "at": [12, 10], "d": 11.6, "tone": "#3c4146", "height": 15.24},
+    {"use": "disc", "at": [12, 10], "d": 3, "tone": "#8b9196", "height": 15.26},
+    {"use": "disc", "id": "probeR", "at": [12, 32], "d": 16, "tone": "#17191c", "height": 15.2, "title": {"tr": "Ultrason gözü", "en": "Ultrasound eye"}, "info": {"tr": "Üstteki göz duyulmayan bir ses yollar, alttaki yankısını dinler. Önlerini kapatma.", "en": "The upper eye sends a sound you cannot hear, the lower one listens for its echo. Keep both free."}},
+    {"use": "disc", "at": [12, 32], "d": 12.6, "tone": "#6f757a", "height": 15.22},
+    {"use": "disc", "at": [12, 32], "d": 11.6, "tone": "#3c4146", "height": 15.24},
+    {"use": "disc", "at": [12, 32], "d": 3, "tone": "#8b9196", "height": 15.26}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.8, "source": "datasheet", "where": "Working voltage 2.8 to 5.5 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Working voltage 2.8 to 5.5 V", "when": {"tr": "Çipin aralığının üst ucu. M5Stack 5 V verir.", "en": "The upper edge for the chip. M5Stack gives 5 V."}},
+    "supplyMilliamps": {"value": 3, "source": "page", "where": "Specification, operating current 3mA; the sheet of the chip names 3 mA typical and 3.5 mA at most at 5 V"}
+  },
+  "senses": [
+    {"id": "centimetres", "min": 2, "max": 400, "source": "page"}
+  ],
+  "works": {
+    "as": "ranger",
+    "pins": {"trigger": "TRIG", "echo": "ECHO"},
+    "levels": {"up": 2, "down": 0.8, "of": "volts"},
+    "source": "datasheet",
+    "where": "Mode with a trigger pulse of 10 µs and an echo as long as the sound is under way. The two levels are those of a TTL input"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel (TRIG) bir çıkış pinine, beyaz tel (ECHO) bir giriş pinine gider.", "en": "The yellow wire (TRIG) goes to an output pin, the white one (ECHO) to an input pin."}, "pins": ["TRIG", "ECHO"]},
+    {"text": {"tr": "HC-SR04 için yazılmış program aynen çalışır: NewPing ya da Ultrasonic kütüphanesini kullanabilirsin.", "en": "A program for the HC-SR04 works as it is: you can use the library NewPing or Ultrasonic."}, "pins": ["TRIG", "ECHO"]},
+    {"text": {"tr": "Kütüphanesiz: 10 µs vuruş ver, pulseIn(ECHO, HIGH) sonucunu 58’e böl, santimetre çıkar.", "en": "Without a library: give a pulse of 10 µs and divide the result of pulseIn(ECHO, HIGH) by 58 to get centimetres."}, "pins": ["ECHO"]},
+    {"text": {"tr": "İki ölçüm arasında en az 50 ms bekle, yoksa önceki yankıyı duyabilir.", "en": "Wait at least 50 ms between two measurements, or it may hear the echo of the one before."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Ultrasonic-IO, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Ultrasonic-IO", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/UNIT%20SONIC%20I2C/model%20size.jpg", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "RCWL-9620 data sheet (copy at M5Stack)", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/697/RCWL-9620-V1.0.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The slider for the distance ends at 400 cm, the real unit reaches 450 cm. M5Stack shows no schematic; that ECHO reaches the supply and the two levels of TRIG are taken from the kind of chip. The beam of 60 degrees is not calculated."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "keyestudio/ks0347",
+  "kind": "part",
+  "brand": "Keyestudio",
+  "name": "KS0347 HR1124S Motor Driver Module",
+  "title": {"tr": "Tek motor sürücü (Keyestudio HR1124S)", "en": "Driver for one motor (Keyestudio HR1124S)"},
+  "category": "driver",
+  "summary": {"tr": "Tek bir küçük motoru ya da su pompasını iki yöne de döndürür ve hızını ayarlar. Saksı sulama projelerindeki mini pompalar için yapılmıştır. Motoru Arduino’nun 5V pini besler; bu yüzden yalnız küçük motorlar içindir. En çok 6,5 V ile çalışır, 9 V pil çipi yakar.", "en": "Turns one small motor or water pump in both directions and sets its speed. It was made for the mini pumps of plant watering projects. The motor runs from the 5V pin of the Arduino, so it is only for small motors. It works with 6.5 V at most; a 9 V battery burns the chip."},
+  "chip": "HR1124S",
+  "aliases": ["KS0347", "HR1124S", "motor driver", "motor sürücü", "pump driver", "pompa sürücü", "H bridge", "H köprüsü", "tek motor sürücü", "water pump module", "Keyestudio", "keyestudio sensör"],
+  "size": [32, 23.7],
+  "pcb": {"outline": {"shape": "path", "d": "M1.9 0H30.5A1.5 1.5 0 0 1 32 1.5V22.2A1.5 1.5 0 0 1 30.5 23.7H1.9A1.5 1.5 0 0 1 0.4 22.2V1.5A1.5 1.5 0 0 1 1.9 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "M1", "label": "V", "at": [2, 10.5], "kind": "passive", "style": "socket", "side": "left", "functions": ["Motor"], "notes": [{"level": "info", "text": {"tr": "İki motor kablosundan biri. Motorun yönü ters çıkarsa iki kabloyu yer değiştir.", "en": "One of the two motor wires. If the motor turns the wrong way swap the two wires."}, "source": "page"}, {"level": "caution", "text": {"tr": "Kartta bu iki ucun yanında V ve G yazar ama bunlar besleme değildir. Buraya pil bağlama.", "en": "The board prints V and G next to these two contacts, but they are no supply. Do not connect a battery here."}, "source": "scheme"}]},
+    {"id": "M2", "label": "G", "at": [2, 13], "kind": "passive", "style": "socket", "side": "left", "functions": ["Motor"], "notes": [{"level": "info", "text": {"tr": "İki motor kablosundan biri. Motorun yönü ters çıkarsa iki kabloyu yer değiştir.", "en": "One of the two motor wires. If the motor turns the wrong way swap the two wires."}, "source": "page"}]},
+    {"id": "IN+", "at": [26.1, 7.8], "kind": "input", "side": "right", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "IN+ 1, IN- 0 iken motor bir yöne döner. Hız için buraya PWM ver, IN- 0 kalsın.", "en": "With IN+ at 1 and IN- at 0 the motor turns one way. For the speed give this pin PWM and keep IN- at 0."}, "source": "page"}, {"level": "info", "text": {"tr": "Boşta 0 sayılır, çünkü çipin içinde GND’ye giden bir direnç vardır.", "en": "Open it counts as 0, because inside the chip a resistor goes to GND."}, "source": "chip"}]},
+    {"id": "IN-", "at": [26.1, 10.34], "kind": "input", "side": "right", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "IN- 1, IN+ 0 iken motor öteki yöne döner. İkisi 0 motoru serbest bırakır, ikisi 1 fren yapar.", "en": "With IN- at 1 and IN+ at 0 the motor turns the other way. Both at 0 let it go, both at 1 brake it."}, "source": "page"}, {"level": "info", "text": {"tr": "Boşta 0 sayılır, çünkü çipin içinde GND’ye giden bir direnç vardır.", "en": "Open it counts as 0, because inside the chip a resistor goes to GND."}, "source": "chip"}]},
+    {"id": "V", "at": [26.1, 12.88], "kind": "supply", "side": "right", "volts": 5, "functions": ["3.3 V", "5 V", "Motor supply"], "notes": [{"level": "info", "text": {"tr": "Hem çipin hem motorun beslemesi, 3,3 V ya da 5 V. Motorun bütün akımı buradan geçer.", "en": "The supply of the chip and of the motor, 3.3 V or 5 V. All the current of the motor comes in here."}, "source": "page"}, {"level": "caution", "text": {"tr": "Sinyal, V geriliminin en az 0,7 katı olmalı. ESP32 ya da Pico gibi 3,3 V’luk bir kartta V’ye 3,3 V ver; 5 V’ta 3,3 V’luk sinyal sınırın altında kalır.", "en": "A signal has to reach at least 0.7 times the voltage at V. On a 3.3 V board such as an ESP32 or Pico give V 3.3 V; with 5 V a signal of 3.3 V is below the limit."}, "source": "chip"}]},
+    {"id": "G", "at": [26.1, 15.42], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [20.3, 3.6], "d": 4.7, "ring": 1.1},
+    {"use": "mounting-hole", "at": [20.3, 19.9], "d": 4.7, "ring": 1.1},
+    {"use": "block", "at": [26.1, 11.61], "w": 2.5, "h": 10.12, "tone": "#f2c916", "r": 0.3, "height": 2.5},
+    {"use": "leg", "at": [26.1, 7.8], "to": [7.5, 0], "width": 0.64},
+    {"use": "leg", "at": [26.1, 10.34], "to": [7.5, 0], "width": 0.64},
+    {"use": "leg", "at": [26.1, 12.88], "to": [7.5, 0], "width": 0.64},
+    {"use": "leg", "at": [26.1, 15.42], "to": [7.5, 0], "width": 0.64},
+    {"use": "silk-text", "at": [23.4, 7.8], "text": "IN+", "size": 1.3, "weight": 700, "color": "#f2efe6"},
+    {"use": "silk-text", "at": [23.4, 10.34], "text": "IN-", "size": 1.3, "weight": 700, "color": "#f2efe6"},
+    {"use": "silk-text", "at": [23.4, 12.88], "text": "V", "size": 1.3, "weight": 700, "color": "#f2efe6"},
+    {"use": "silk-text", "at": [23.4, 15.42], "text": "G", "size": 1.3, "weight": 700, "color": "#f2efe6"},
+    {"use": "plug", "id": "motor-socket", "at": [3.6, 11.75], "rot": 90, "w": 7.6, "h": 7.2, "ways": 2, "tone": "#f3f1ec", "height": 5.8, "title": {"tr": "Motor yuvası", "en": "Motor socket"}, "info": {"tr": "Motorun ya da pompanın iki telli kablosu buraya girer.", "en": "The cable with the two wires of the motor or pump goes in here."}},
+    {"use": "mounting-hole", "at": [7.5, 10.5], "d": 0.9, "ring": 0.45},
+    {"use": "mounting-hole", "at": [7.5, 13], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.2, 10.5], "text": "V", "size": 1.4, "weight": 700, "color": "#f2efe6"},
+    {"use": "silk-text", "at": [9.2, 13], "text": "G", "size": 1.4, "weight": 700, "color": "#f2efe6"},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.9, 7.8], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.9, 11.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.9, 15.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.2, 8]},
+    {"use": "passive", "kind": "c", "size": "1206", "at": [15.1, 15.8]},
+    {"use": "chip", "id": "chip", "at": [17.4, 11.8], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.5, "rot": 180, "title": {"tr": "Sürücü çip HR1124S", "en": "Driver chip HR1124S"}, "info": {"tr": "İçindeki dört elektronik anahtar motorun artısını ve eksisini yer değiştirir. Çok ısınırsa kendini kapatır.", "en": "Four electronic switches inside exchange plus and minus of the motor. It switches itself off when it gets too hot."}},
+    {"use": "silk-text", "at": [8.7, 20.6], "text": "Motor module", "size": 1.6, "weight": 700, "color": "#c9a877"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "chip", "where": "Page 4, recommended operating conditions, VM minimum 2 V", "when": {"tr": "Çip için. Motorların çoğu 3 V’un altında zor döner.", "en": "For the chip. Most motors hardly turn below 3 V."}},
+    "supplyVoltsMax": {"value": 6.5, "source": "chip", "where": "Page 4, recommended operating conditions, VM maximum 6.5 V", "when": {"tr": "Çalışma aralığının üst ucu. Modül sayfası 6,8 V yazar; 7 V çipin dayanma sınırıdır.", "en": "Upper end of the working range. The page of the module names 6.8 V; 7 V is the edge the chip survives."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "chip", "where": "Page 5, VINH minimum 0.7 x VCC", "when": {"tr": "V 5 V iken. V 3,3 V iken 2,3 V yeter.", "en": "While V is 5 V. With V at 3.3 V, 2.3 V are enough."}},
+    "switchMilliampsMax": {"value": 1200, "source": "page", "where": "Parameters, continuous output current 1.2A", "when": {"tr": "Modül için sürekli akımın üst sınırı. Arduino’nun 5V pini bu kadarını vermez.", "en": "Upper limit of the continuous current of the module. The 5V pin of an Arduino does not give that much."}}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": ["IN+", "IN-"], "out": ["M1", "M2"], "power": "V"},
+    "levels": {"up": 0.55, "down": 0.45},
+    "drive": [{"supply": 3, "high": [[0.03, 200]], "low": [[0.03, 200]]}],
+    "source": "chip",
+    "where": "Page 6, truth table: 00 standby, 10 forward, 01 reverse, 11 brake; page 5, on resistance of high and low side together 0.3 Ω typical at 200 mA, shared equally; inputs 1 from 0.7 x VCC, 0 below 0.3 x VCC, the change is set in the middle"
+  },
+  "guide": [
+    {"text": {"tr": "V’yi Uno’da 5V’a, G’yi GND’ye, IN+ ve IN-’yi PWM yapabilen iki pine bağla (5 ve 6 gibi).", "en": "Connect V to 5V on an Uno, G to GND and IN+ and IN- to two pins that can do PWM (such as 5 and 6)."}, "pins": ["V", "G", "IN+", "IN-"]},
+    {"text": {"tr": "Motoru beyaz yuvaya tak. Kartta orada V ve G yazsa da bu iki uç motorundur.", "en": "Put the motor into the white socket. The board prints V and G there, but these two contacts belong to the motor."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "İleri: analogWrite(5, 150) ve IN- 0. Geri: tersi. Yön değiştirmeden önce motoru kısa bir süre durdur.", "en": "Forwards: analogWrite(5, 150) and IN- at 0. Backwards: the other way round. Stop the motor for a moment before you change the direction."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "Motor kalkarken Arduino yeniden başlıyorsa V’yi ayrı bir 5 V kaynaktan besle ve GND’leri birleştir.", "en": "If the Arduino restarts when the motor starts feed V from a 5 V supply of its own and join the GNDs."}, "pins": ["V", "G"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "KS0347 HR1124S Motor Driver Module, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0347/en/latest/docs/KS0347.html", "accessed": "2027-01-01"},
+    {"id": "scheme", "title": "KS0347 schematic, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0347/en/latest/_images/image-20260116173608481.png", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "KS0347 connection diagram, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0347/en/latest/_images/image-20260116173735854.png", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "HR1124S/HR9110S single-channel low voltage H-bridge motor driver, version 1.2 (in Chinese), Heroic", "url": "https://dfsimg3.hqewimg.com/group5/M00/16/BF/wKhk3mYeALGAOM4cABbnv5aDY3c138.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 31.6 x 23.7 mm: parameters of the maker. Places of the holes, parts, pins and printed letters: measured in the product photo. The small drawing of a motor on the board is left out. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The chip sheet allows 1.5 A, the module page 1.2 A, which is used. Schematic and chip sheet lead IN+ to OUTB; that OUTB is the contact marked V follows only from the place of the chip on the board. The picture of the maker prints \"Moter module\"; it is drawn with the right spelling."
+  }
+}

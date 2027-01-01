@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "adafruit/flex-sensor-long",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Long Flex sensor",
+  "title": {"tr": "Bükülme sensörü, uzun (Spectra Symbol, 11 cm)", "en": "Bend sensor, long (Spectra Symbol, 11 cm)"},
+  "category": "sensor",
+  "summary": {"tr": "Büküldükçe direnci artan esnek bir şerit. Bir eldivenin parmağına dikersen parmağının ne kadar kıvrıldığını okur, robot el de aynı hareketi yapar. Yalnız bir yöne bükülmeyi ölçer. Tuzağı bacaklarının takıldığı uçtur: o bölüm çok hassastır, çekilirse bacaklar kopar.", "en": "A flexible strip whose resistance grows when it bends. Sewn onto the finger of a glove it reads how far your finger is curled, and a robot hand can do the same movement. It measures bending in one direction only. The trap is the end with the legs: that part is very delicate, and pulling tears the legs out."},
+  "aliases": ["182", "flex sensor", "bend sensor", "FS-L-0095-103-ST", "esneklik sensörü", "bükülme sensörü", "eğilme", "Spectra Symbol", "SpectraFlex", "eldiven", "glove", "4.5 inç", "4.5 inch"],
+  "size": [6.6, 116.6],
+  "pins": [
+    {"id": "1", "at": [2.56, 116.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur, iki bacaktan hangisini nereye bağladığın fark etmez.", "en": "It has no direction; it does not matter which leg goes where."}, "source": "product"}, {"level": "caution", "text": {"tr": "Bacakların takıldığı yer çok hassastır. Bu bölümü bükme ve çekme; bantla ya da küçük bir kıskaçla sabitle.", "en": "The place where the legs are fixed is very delicate. Do not bend or pull it; hold this part with tape or a small clamp."}, "source": "product"}]},
+    {"id": "2", "at": [5.1, 116.3], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Bükülme", "en": "Bend"}, "steps": [{"label": {"tr": "Düz", "en": "Flat"}, "ohms": 10000}, {"label": {"tr": "Yarı bükülü", "en": "Half bent"}, "ohms": 15000}, {"label": {"tr": "Tam bükülü", "en": "Fully bent"}, "ohms": 20000}], "source": "product"},
+  "drawing": [
+    {"use": "leg", "at": [2.56, 112.4], "to": [0, 4.2], "width": 0.7},
+    {"use": "leg", "at": [5.1, 112.4], "to": [0, 4.2], "width": 0.7},
+    {"use": "block", "id": "strip", "at": [3.3, 56.2], "w": 6.35, "h": 112.2, "tone": "#7a3d22", "r": 0.4, "height": 0.4, "title": {"tr": "Esnek şerit", "en": "Flexible strip"}, "info": {"tr": "Şeridi kareler dışta kalacak biçimde bük. Kâğıt gibi keskin katlama, içindeki yol çatlayabilir.", "en": "Bend the strip so that the squares are on the outside. Do not fold it sharply like paper, the track inside may crack."}},
+    {"use": "block", "at": [4.45, 54.1], "w": 3.3, "h": 98, "tone": "#33302d", "r": 0.1, "height": 0.44},
+    {"use": "block", "at": [4.45, 4.7], "w": 3.3, "h": 1.2, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 103.5], "w": 3.3, "h": 1.2, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 9.1], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 13.39], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 17.68], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 21.97], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 26.26], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 30.55], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 34.84], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 39.13], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 43.42], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 47.71], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 52.0], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 56.29], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 60.58], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 64.87], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 69.16], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 73.45], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 77.74], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 82.03], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 86.32], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 90.61], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 94.9], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [4.45, 99.19], "w": 3.25, "h": 4.05, "tone": "#d9d3c2", "r": 0.1, "height": 0.47},
+    {"use": "block", "at": [1.85, 55.6], "w": 0.75, "h": 101, "tone": "#d9d3c2", "r": 0.1, "height": 0.46},
+    {"use": "block", "at": [2.4, 5.1], "w": 1.2, "h": 0.7, "tone": "#d9d3c2", "r": 0.1, "height": 0.46},
+    {"use": "block", "at": [5.1, 105], "w": 0.7, "h": 2.4, "tone": "#d9d3c2", "r": 0.1, "height": 0.46},
+    {"use": "block", "at": [2.56, 109.3], "w": 1.7, "h": 5.8, "tone": "#c3c8cc", "r": 0.3, "height": 0.7, "material": "metal"},
+    {"use": "block", "at": [5.1, 109.3], "w": 1.7, "h": 5.8, "tone": "#c3c8cc", "r": 0.3, "height": 0.7, "material": "metal"}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "Page 1, electrical specifications, power rating: 0.50 watts continuous (1 watt peak)", "when": {"tr": "Sürekli dayandığı en yüksek güç. 5 V ve 10 kΩ ile bunun çok altında kalırsın.", "en": "The highest power it stands all the time. With 5 V and 10 kΩ you stay far below it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir bacağı GND'ye, öbür bacağı analog okuyan bir pine bağla.", "en": "Connect one leg to GND and the other one to a pin that reads analog values."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Analog pin ile kartın 5 V ya da 3,3 V pini arasına 10 kΩ direnç koy: Uno'da 5 V, ESP32'de 3,3 V. Şerit büküldükçe okuduğun sayı büyür. Uno'da düzken yaklaşık 510, tam bükülüyken 680 okursun.", "en": "Put 10 kΩ between the analog pin and the supply pin of the board: 5 V on an Uno, 3.3 V on an ESP32. The more the strip bends, the bigger the number. On an Uno it is about 510 when flat and 680 when fully bent."}, "pins": ["2"]},
+    {"text": {"tr": "Kendi şeridinde düz ve tam bükülü iken okunan iki sayıyı not et. map ile bunları servonun 0 ve 180 derecesine çevir.", "en": "Write down the two numbers that your strip gives flat and fully bent. Turn them into 0 and 180 degrees of a servo with map."}},
+    {"text": {"tr": "Direnç parçadan parçaya yüzde 30 değişebilir. Başkasının programını kullanıyorsan bu iki sayıyı yeniden ölç.", "en": "The resistance can differ by 30 percent from piece to piece. If you use the program of somebody else, measure these two numbers again."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Long Flex sensor, product 182, Adafruit", "url": "https://www.adafruit.com/product/182", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Flex Sensor FS, Rev A1, Spectra Symbol (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/SpectraFlex.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Data sheet, page 1: 112.24 mm long, 6.35 mm wide, active part 95.25 mm, two solder tabs. The 22 squares, the thin track and the place of the legs: measured in the photo of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop names about 20 kΩ when fully bent, the data sheet 60 to 110 kΩ without an angle. The values of the shop are used, the middle step is half way between them. That the squares go to the outside, and the distance of the legs, come from a photo of the shop."
+  }
+}

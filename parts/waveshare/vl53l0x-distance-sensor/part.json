@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "waveshare/vl53l0x-distance-sensor",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "VL53L0X Distance Sensor",
+  "title": {"tr": "Lazerli mesafe sensörü, 2 m (Waveshare VL53L0X)", "en": "Laser distance sensor, 2 m (Waveshare VL53L0X)"},
+  "category": "sensor",
+  "summary": {"tr": "Lazer ışığıyla 3 cm ile 2 m arasındaki uzaklığı ölçer ve milimetre olarak verir. Ses değil ışık kullandığı için yumuşak kumaşı da görür. Çöp kovasının kapağını açmak ya da küçük bir robotun önünü görmesi için uygundur.", "en": "It measures distances from 3 cm to 2 m with laser light and gives them in millimetres. As it uses light and not sound, it also sees soft cloth. Good for opening the lid of a bin or for a small robot that watches its way."},
+  "chip": "VL53L0X",
+  "aliases": ["14930", "VL53L0X", "ToF", "time of flight", "lazer mesafe", "mesafe sensörü", "distance sensor", "laser distance", "2 m", "I2C", "0x29", "Waveshare"],
+  "size": [24, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "INT", "optional": true, "style": "socket", "at": [22.4, 5], "kind": "output", "side": "right", "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini, boş kalabilir. Ölçüm hazır olunca 0 olur. Modülde 3,3 V'a bağlı 10 kΩ direnci vardır.", "en": "Alarm pin, it can stay open. It goes to 0 when a measurement is ready. The module has a 10 kΩ resistor from it to 3.3 V."}, "source": "sch"}]},
+    {"id": "SHUT", "optional": true, "style": "socket", "at": [22.4, 7], "kind": "input", "side": "right", "functions": ["Shutdown"], "notes": [{"level": "caution", "text": {"tr": "0 yapınca sensör uyur, boş kalınca çalışır. Seviye çeviricisi yoktur: 5 V ile çalışan kartta bu pine 5 V verme, ya boş bırak ya GND'ye bağla.", "en": "With a 0 the sensor sleeps, left open it runs. It has no level shifter: on a 5 V board do not give this pin 5 V, leave it open or connect it to GND."}, "source": "sch"}], "limits": {"ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 6, absolute maximum ratings, SCL, SDA, XSHUT and GPIO1: max 3.6 V", "when": {"tr": "Çipin kendi pinidir. Bozulmadan dayandığı en üst uç.", "en": "This is a pin of the chip itself. The very edge that it survives."}}}},
+    {"id": "SCL", "style": "socket", "at": [22.4, 9], "kind": "input", "side": "right", "functions": ["I2C SCL"]},
+    {"id": "SDA", "style": "socket", "at": [22.4, 11], "kind": "io", "side": "right", "functions": ["I2C SDA"]},
+    {"id": "GND", "style": "socket", "at": [22.4, 13], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "style": "socket", "at": [22.4, 15], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. Modüldeki dirençler SDA ve SCL hatlarını bu gerilime çeker.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. Resistors on the module pull SDA and SCL up to this voltage."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 2], "d": 2, "ring": 0.45},
+    {"use": "mounting-hole", "at": [2, 18], "d": 2, "ring": 0.45},
+    {"use": "silk-path", "at": [4.15, 4.9], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [4.15, 4.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [5.7, 4.9], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.7, 4.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [11.55, 4.9], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [11.55, 4.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [13.05, 4.9], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [13.05, 4.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [4.15, 14.8], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [4.15, 14.8], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [5.7, 14.8], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.7, 14.8], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [11.55, 14.8], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [11.55, 14.8], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [13.05, 14.8], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [13.05, 14.8], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [4.15, 9.7], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [4.15, 9.7], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [11.55, 9.7], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [11.55, 9.7], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [13.05, 9.7], "rot": 90, "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [13.05, 9.7], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "sot23", "id": "regulator", "at": [8.35, 4.9], "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pininden gelen gerilimi 3,3 V yapar. Sensörün çipi bu gerilimle çalışır.", "en": "It turns the voltage from the VCC pin into 3.3 V. The chip of the sensor runs on that."}},
+    {"use": "sot23", "id": "shifter", "at": [8.35, 14.8], "pins": 6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Bu küçük transistörler, kartının sinyalini sensörün 3,3 V sinyaliyle birleştirir. Bu sayede Uno da ESP32 de doğrudan bağlanır.", "en": "These tiny transistors join the signal of your board with the 3.3 V signal of the sensor. That is why an Uno and an ESP32 both connect directly."}},
+    {"use": "silk-frame", "at": [7.7, 9.7], "w": 3, "h": 5.4, "width": 0.15},
+    {"use": "block", "id": "sensor", "hand": "feel:centimetres", "at": [7.7, 9.7], "w": 2.5, "h": 4.9, "tone": "#191b1e", "r": 0.1, "height": 1.0, "title": {"tr": "VL53L0X sensörü", "en": "VL53L0X sensor"}, "info": {"tr": "Bir gözü görünmeyen lazer ışığı yollar, öteki dönen ışığı bekler. Çip ışığın gidip gelme süresini ölçer. Işığı göze zarar vermez.", "en": "One eye sends out invisible laser light and the other waits for it to return. The chip measures how long the light takes. The light does not harm your eyes."}},
+    {"use": "disc", "at": [7.7, 8.3], "d": 0.7, "tone": "#3b3f45", "height": 1.02},
+    {"use": "disc", "at": [7.7, 11.4], "d": 0.9, "tone": "#3b3f45", "height": 1.02},
+    {"use": "block", "at": [16.3, 5], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [16.3, 7], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [16.3, 9], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [16.3, 11], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [16.3, 13], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [16.3, 15], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [20, 2.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [20, 17.6], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [20.85, 10], "w": 6.3, "h": 16.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-6P)", "en": "Cable socket (PH2.0-6P)"}, "info": {"tr": "Kutudan çıkan 6 telli kablo buraya takılır ve yalnız bir yönde girer.", "en": "The cable with 6 wires from the box goes in here. It fits in one direction only."}},
+    {"use": "block", "at": [20.8, 3.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [20.8, 16.1], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Specifications, Operating voltage: 3.3V/5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Specifications, Operating voltage: 3.3V/5V", "when": {"tr": "VCC pini için. Sensörün çipi 3,3 V ile çalışır, onu modüldeki regülatör sağlar.", "en": "For the VCC pin. The chip of the sensor runs on 3.3 V, which the regulator on the module makes."}},
+    "supplyMilliamps": {"value": 19, "source": "datasheet", "where": "Table 9, active ranging average consumption (including VCSEL), typ. 19 mA", "when": {"tr": "Yalnız sensör, sürekli ölçerken, ortalama.", "en": "The sensor alone while it keeps measuring, on average."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 9, note 4: peak current (including VCSEL) can reach 40 mA", "when": {"tr": "Lazer yandığı kısa anlarda çipin çektiği en yüksek akım.", "en": "The highest current of the chip in the short moments when the laser is on."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "4.7 kΩ resistors R5 and R7 from SCL_EXT and SDA_EXT to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "datasheet"},
+  "senses": [
+    {"id": "centimetres", "min": 3, "max": 200, "source": "product"}
+  ],
+  "works": {
+    "as": "vl53l0x",
+    "source": "datasheet",
+    "where": "I2C interface, reference registers 0xC0 to 0xC2"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. GND pini GND'ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22. INT ve SHUT boş kalabilir.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32. INT and SHUT can stay open."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_VL53L0X kütüphanesinde lox.begin() ile başlat. lox.rangingTest(&measure, false) ölçer, measure.RangeMilliMeter uzaklığı milimetre olarak verir.", "en": "With the library Adafruit_VL53L0X start with lox.begin(). lox.rangingTest(&measure, false) measures and measure.RangeMilliMeter gives the distance in millimetres."}},
+    {"text": {"tr": "Bir şey görmezse 8190 gibi büyük bir sayı gelir. Önce measure.RangeStatus sayısına bak: 4 ise ölçüm yoktur.", "en": "If it sees nothing, a large number such as 8190 comes. Look at measure.RangeStatus first: a 4 means there is no measurement."}},
+    {"text": {"tr": "Sensörün üstündeki koruyucu filmi çıkar. Camın arkasına koyarsan cam ışığı geri yansıtır ve sayı küçülür.", "en": "Take the protective film off the sensor. Behind a window the glass sends light back and the number gets smaller."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "VL53L0X Distance Sensor, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/vl53l0x-distance-sensor.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "VL53LX Distance Sensor schematic, Waveshare", "url": "https://files.waveshare.com/upload/6/6b/VL53LX-Distance-Sensor-Schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "VL53L0X data sheet, STMicroelectronics (copy at Waveshare)", "url": "https://files.waveshare.com/upload/0/0e/Vl53l0x.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 24 x 20 mm, holes, parts and socket: size drawing on the product page. Look of the sensor: photos. Order of the pins: names on the photo of the back. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Waveshare names no current for the module; the numbers are those of the sensor alone. INT and SHUT have 10 kΩ to 3.3 V, so INT gives 3.3 V also with a 5 V supply. Both pins are not calculated for this sensor."
+  }
+}

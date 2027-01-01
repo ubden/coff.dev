@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "pololu/drv8801-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "DRV8801 carrier (item 2136)",
+  "title": {"tr": "Motor sürücü, 8-36 V, iki pinle (DRV8801)", "en": "Motor driver, 8-36 V, with two pins (DRV8801)"},
+  "category": "driver",
+  "summary": {"tr": "9 V, 12 V ya da 24 V'luk bir motoru iki pinle yönetir: DIR yönü, PWM hızı verir. BRK pini motorun duruşunu seçer: fren yaparak ya da boşta dönüp yavaşlayarak. En az 8 V ister, bu yüzden 6 V'luk pil kutusuyla çalışmaz.", "en": "Runs a motor of 9 V, 12 V or 24 V with two pins: DIR gives the direction and PWM the speed. The BRK pin chooses how the motor stops: by braking or by rolling until it stands. It needs 8 V at least, so it does not work with a 6 V battery box."},
+  "chip": "DRV8801",
+  "aliases": ["2136", "DRV8801", "12 V motor", "24 V motor", "fren", "brake", "PHASE ENABLE", "Texas Instruments", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VDD", "at": [1.27, 1.27], "kind": "supply", "side": "left", "functions": ["Logic supply"], "limits": {"supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Features, logic supply voltage 3.3 V to 6.5 V", "when": {"tr": "VDD için.", "en": "For VDD."}}, "supplyVoltsMax": {"value": 6.5, "source": "product", "where": "Features, logic supply voltage 3.3 V to 6.5 V", "when": {"tr": "VDD için üst sınır.", "en": "The upper edge for VDD."}}}, "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi: 5 V ya da 3,3 V. BRK, SLP ve FLT pinlerini 1'de tutan dirençleri besler. Boş kalırsa sürücü uyur.", "en": "The signal voltage of your board: 5 V or 3.3 V. It feeds the resistors that hold BRK, SLP and FLT at 1. If it stays open the driver sleeps."}, "source": "product"}]},
+    {"id": "BRK", "at": [1.27, 3.81], "kind": "control", "side": "left", "optional": true, "functions": ["Brake"], "notes": [{"level": "info", "text": {"tr": "PWM 0 iken ne olacağını seçer: 1 ya da boş iken motor fren yapar, 0 iken boşta kalır ve yavaş yavaş durur.", "en": "Chooses what happens while PWM is 0: at 1 or open the motor brakes, at 0 it is let go and slows down by itself."}, "source": "product"}]},
+    {"id": "SLP", "at": [1.27, 6.35], "kind": "control", "side": "left", "optional": true, "functions": ["Sleep"], "notes": [{"level": "info", "text": {"tr": "0 yaparsan sürücü uyur ve motor boşta kalır. Kart onu 1'de tutar, boş kalabilir.", "en": "At 0 the driver sleeps and the motor is let go. The board holds it at 1, so it may stay free."}, "source": "product"}]},
+    {"id": "DIR", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["Direction"], "notes": [{"level": "caution", "text": {"tr": "Yön pini: 1 iken OUT+ artı olur, 0 iken OUT−; motor ters yöne döner. Boş bırakma; onu tutan bir direnç yoktur, motorun ne yapacağı belli olmaz.", "en": "The direction pin: at 1 OUT+ is the plus, at 0 it is OUT− and the motor turns the other way. Do not leave it open; no resistor holds it and nobody knows what the motor will do."}, "source": "product"}]},
+    {"id": "PWM", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Hız pini. 1 iken motor tam hızla döner, PWM verince hızı ayarlanır. Boşken 0 sayılır.", "en": "The speed pin. At 1 the motor runs at full speed, PWM sets the speed. Open it counts as 0."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [1.27, 13.97], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "FLT", "at": [13.97, 1.27], "kind": "output", "side": "right", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini. Akım çok yükselince ya da çip aşırı ısınınca 0 olur. VMM yaklaşık 12 V'un altındayken de 0 kalır, ama motor yine döner.", "en": "The fault pin. It goes to 0 when the current is far too high or the chip gets too hot. It also stays at 0 while VMM is below about 12 V, but the motor turns all the same."}, "source": "product"}]},
+    {"id": "CS", "at": [13.97, 3.81], "kind": "output", "side": "right", "optional": true, "functions": ["ANALOG OUT"], "notes": [{"level": "caution", "text": {"tr": "Motorun akımını gösterir: her amper için yaklaşık 0,5 V. Fren anında, yani BRK 1 ve PWM 0 iken 0 V'a iner. Bu yüzden hızı PWM ile ayarlarken okuduğun değer inip çıkar.", "en": "Shows the current of the motor: about 0.5 V for each ampere. While the motor brakes, with BRK at 1 and PWM at 0, it drops to 0 V. So the value you read jumps up and down while you set the speed with PWM."}, "source": "datasheet"}]},
+    {"id": "VMM", "at": [13.97, 6.35], "kind": "supply", "side": "right", "ownSupply": true, "functions": ["Motor supply 8-36 V"], "limits": {"supplyVoltsMin": {"value": 8, "source": "product", "where": "Features, motor supply voltage 8 V to 36 V", "when": {"tr": "VMM için.", "en": "For VMM."}}}, "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 8 V ile 36 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker.", "en": "The plus of the motor supply goes here, 8 V to 36 V. Do not take this voltage from a pin of your board, a motor draws a lot of current."}, "source": "product"}, {"level": "caution", "text": {"tr": "Bu kartta ters bağlantı koruması yoktur. Artı ile eksi yer değişirse çip bozulabilir.", "en": "This board has no protection against a reversed supply. With plus and minus swapped the chip may break."}, "source": "specs"}]},
+    {"id": "OUTN", "label": "OUT−", "at": [13.97, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT+ arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT+. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUTP", "label": "OUT+", "at": [13.97, 11.43], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT− arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT−. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [13.97, 13.97], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. GND pinleri kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The GND pins are joined on the board."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"]],
+  "drawing": [
+    {"use": "passive", "at": [8.75, 1.42], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [3.34, 3.49], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.02, 13.18], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.91, 2.17], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.73, 4.18], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.41, 13.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.61, 3.49], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.46, 7.07], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.65, 3.29], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.83, 1.12], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11.18, 4.59], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [11.78, 7.15], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "id": "sense", "at": [11.52, 12.29], "rot": 90, "kind": "r", "size": "1206", "title": {"tr": "Ölçme direnci", "en": "Sense resistor"}, "info": {"tr": "Motorun akımı bunun içinden geçer, sürücü akımı burada ölçer. Üstünde R100 yazar: 0,1 Ω.", "en": "The current of the motor flows through it and the driver measures it here. It is printed R100: 0.1 Ω."}},
+    {"use": "silk-text", "at": [11.52, 12.29], "text": "R100", "size": 0.72, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "chip", "id": "driver", "at": [7.75, 7.94], "w": 4, "h": 4, "height": 0.9, "text": ["8801"], "textSize": 1, "sides": [4, 4], "pitch": 0.65, "lead": "flat", "mark": "top-left", "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "Motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the motor on and off are in here. It can get hot enough to burn your finger while it works; do not touch it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Features, logic supply voltage 3.3 V to 6.5 V", "when": {"tr": "VDD için. Motor kaynağı VMM en az 8 V ister.", "en": "For VDD. The motor supply VMM needs 8 V at least."}},
+    "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, motor supply voltage 8 V to 36 V", "when": {"tr": "VMM için üst sınır.", "en": "The upper edge for VMM."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, motor supply current, PWM below 50 kHz, typical", "when": {"tr": "Çipin kendisi için. Motorun akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motor is not included."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, PHASE, ENABLE and MODE input voltage VIH, min", "when": {"tr": "3,3 V ile çalışan kartlar da yeter.", "en": "Boards with 3.3 V are enough too."}},
+    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 6.3, Recommended operating conditions, VDD, max; section 6.1 uses the name VDD for the logic inputs", "when": {"tr": "DIR, PWM, BRK ve SLP için üst sınır.", "en": "The upper edge for DIR, PWM, BRK and SLP."}},
+    "switchMilliampsMax": {"value": 1000, "source": "product", "where": "Features, output current 1 A continuous (2.8 A peak)", "when": {"tr": "Sürekli. 2,8 A'i yalnız birkaç saniye verebilir, sonra çip ısınıp durur.", "en": "Continuous. It can give 2.8 A only for a few seconds, then the chip gets hot and stops."}},
+    "switchVoltsMax": {"value": 36, "source": "product", "where": "Features, motor supply voltage 8 V to 36 V"}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": [".a", ".b"], "out": ["OUTP", "OUTN"], "on": "SLP", "power": "VMM"},
+    "gates": {".n": ["not", "DIR"], ".off": ["not", "PWM"], ".stop": ["and", ".off", "BRK"], ".f": ["and", "PWM", "DIR"], ".r": ["and", "PWM", ".n"], ".a": ["or", ".f", ".stop"], ".b": ["or", ".r", ".stop"]},
+    "levels": {"up": 2, "down": 0.8, "of": "volts"},
+    "open": ["BRK", "SLP"],
+    "drive": [{"supply": 24, "high": [[1.34, 2800]], "low": [[1.26, 2800]]}],
+    "source": "datasheet",
+    "where": "Section 6.5, output on resistance at 2.8 A and 25 °C, typical: 0.48 Ω towards plus, 0.35 Ω towards ground. To ground the sense resistor of the board is added, 0.1 Ω. Table 8-1, control logic"
+  },
+  "guide": [
+    {"text": {"tr": "Motor kaynağının artısını VMM'ye, eksisini aynı sıradaki GND'ye bağla. 9 V ya da 12 V'luk bir adaptör uygundur.", "en": "Connect the plus of the motor supply to VMM and the minus to the GND in the same row. A 9 V or 12 V adapter is fine."}, "pins": ["VMM", "GND2"]},
+    {"text": {"tr": "Motorun iki ucunu OUT+ ve OUT− pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the motor to OUT+ and OUT−. If it turns the wrong way, swap the two ends."}, "pins": ["OUTP", "OUTN"]},
+    {"text": {"tr": "VDD'yi kartının 5 V ya da 3,3 V pinine, soldaki GND'yi kartın GND pinine bağla.", "en": "Connect VDD to the 5 V or 3.3 V pin of your board and the GND on the left to its GND."}, "pins": ["VDD", "GND1"]},
+    {"text": {"tr": "DIR'i herhangi bir pine, PWM'i PWM verebilen bir pine bağla. digitalWrite ile yönü seç, analogWrite ile hızı ayarla.", "en": "Connect DIR to any pin and PWM to a pin that can do PWM. Choose the direction with digitalWrite and the speed with analogWrite."}, "pins": ["DIR", "PWM"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "DRV8801 Single Brushed DC Motor Driver Carrier, item 2136, Pololu", "url": "https://www.pololu.com/product/2136", "accessed": "2027-01-01"},
+    {"id": "specs", "title": "DRV8801 Single Brushed DC Motor Driver Carrier, specs, Pololu", "url": "https://www.pololu.com/product/2136/specs", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "DRV8800, DRV8801 full-bridge motor drivers datasheet, Texas Instruments (SLVS855K, revised March 2021)", "url": "https://www.ti.com/lit/ds/symlink/drv8801.pdf", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2136, Pololu", "url": "https://www.pololu.com/file/0J1311/drv8801-single-brushed-dc-motor-driver-carrier-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.6 x 0.6 inch, 12 holes of 1.02 mm in two rows 12.7 mm apart, holes and the places of all parts: Pololu dimension diagram. Pin order: labelled pictures on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "CS and FLT stay without a voltage and the heat of the chip is not calculated. With BRK at 0 the real chip first turns the voltage round to end the current quickly; here it lets go at once. Here the driver also runs with less than 8 V at VMM; only a warning appears. An open VDD does not put it to sleep."
+  }
+}

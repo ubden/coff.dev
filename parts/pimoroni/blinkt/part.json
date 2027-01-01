@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "pimoroni/blinkt",
+  "kind": "part",
+  "brand": "Pimoroni",
+  "name": "Pimoroni Blinkt! (PIM184)",
+  "title": {"tr": "Raspberry Pi için 8 renkli ışık çubuğu (Pimoroni Blinkt!)", "en": "Bar with 8 colour lights for a Raspberry Pi (Pimoroni Blinkt!)"},
+  "category": "module",
+  "summary": {"tr": "Raspberry Pi'nin pinlerine takılan, sekiz renkli ışıklı ince bir çubuk. Yeni posta geldi, yedekleme bitti, oda sıcak gibi haberleri ekransız gösterir; çoğu kutunun içine sığar. Işıkları APA102'dir: veriyle birlikte saat hattı da vardır, bu yüzden Python'dan rahat sürülür. Ters takma, yuvarlak köşeler Pi'nin köşeleriyle aynı yere gelir.", "en": "A slim bar with eight colour lights that plugs onto the pins of a Raspberry Pi. It tells without a screen that post has come, a backup is done or the room is hot, and it fits inside most cases. The lights are APA102: they have a clock line beside the data, so Python drives them with ease. Do not plug it in the wrong way round; the round corners belong over the corners of the Pi."},
+  "chip": "APA102",
+  "aliases": ["PIM184", "Blinkt", "APA102", "DotStar", "renkli ışık çubuğu", "ışık çubuğu", "RGB LED", "LED bar", "gösterge ışığı", "bildirim ışığı", "status light", "Raspberry Pi", "pHAT", "Pimoroni"],
+  "size": [65, 8],
+  "pcb": {"outline": {"shape": "path", "d": "M3 0H62A3 3 0 0 1 65 3V8H0V3A3 3 0 0 1 3 0z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "5V", "at": [10.91, 2.23], "kind": "supply", "style": "socket", "side": "top", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Raspberry Pi'nin 5 V pinine oturur (4 numaralı yer). Kabloyla denersen 5 V buraya gelir.", "en": "Sits on the 5 V pin of the Raspberry Pi (place 4). With wires, 5 V goes in here."}, "source": "pinout"}]},
+    {"id": "GND", "at": [13.45, 2.23], "kind": "ground", "style": "socket", "side": "top", "functions": ["GND"]},
+    {"id": "DAT", "at": [26.15, 2.23], "kind": "input", "style": "socket", "side": "top", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Veri. Raspberry Pi'de GPIO23'e oturur (16 numaralı yer).", "en": "The data. On a Raspberry Pi it sits on GPIO23 (place 16)."}, "source": "pinout"}]},
+    {"id": "CLK", "at": [28.69, 2.23], "kind": "input", "style": "socket", "side": "top", "functions": ["Clock"], "notes": [{"level": "info", "text": {"tr": "Saat. Raspberry Pi'de GPIO24'e oturur (18 numaralı yer). Her yükselişinde bir bit okunur.", "en": "The clock. On a Raspberry Pi it sits on GPIO24 (place 18). One bit is read each time it rises."}, "source": "pinout"}]}
+  ],
+  "drawing": [
+    {"use": "rgb-led", "id": "led0", "at": [4.07, 3.75], "size": 5, "light": "light:0", "title": {"tr": "0 numaralı ışık", "en": "Light number 0"}, "info": {"tr": "Soldan 1. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 1 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led1", "at": [12.17, 3.75], "size": 5, "light": "light:1", "title": {"tr": "1 numaralı ışık", "en": "Light number 1"}, "info": {"tr": "Soldan 2. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 2 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led2", "at": [20.27, 3.75], "size": 5, "light": "light:2", "title": {"tr": "2 numaralı ışık", "en": "Light number 2"}, "info": {"tr": "Soldan 3. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 3 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led3", "at": [28.37, 3.75], "size": 5, "light": "light:3", "title": {"tr": "3 numaralı ışık", "en": "Light number 3"}, "info": {"tr": "Soldan 4. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 4 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led4", "at": [36.47, 3.75], "size": 5, "light": "light:4", "title": {"tr": "4 numaralı ışık", "en": "Light number 4"}, "info": {"tr": "Soldan 5. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 5 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led5", "at": [44.57, 3.75], "size": 5, "light": "light:5", "title": {"tr": "5 numaralı ışık", "en": "Light number 5"}, "info": {"tr": "Soldan 6. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 6 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led6", "at": [52.67, 3.75], "size": 5, "light": "light:6", "title": {"tr": "6 numaralı ışık", "en": "Light number 6"}, "info": {"tr": "Soldan 7. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 7 from the left. Programs count from 0."}},
+    {"use": "rgb-led", "id": "led7", "at": [60.77, 3.75], "size": 5, "light": "light:7", "title": {"tr": "7 numaralı ışık", "en": "Light number 7"}, "info": {"tr": "Soldan 8. ışık. Programda saymaya 0'dan başlanır.", "en": "Light 8 from the left. Programs count from 0."}},
+    {"use": "silk-text", "at": [8.12, 1.75], "text": "B", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [16.22, 1.75], "text": "L", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [24.32, 1.75], "text": "I", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [32.42, 1.75], "text": "N", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [40.52, 1.75], "text": "K", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [48.62, 1.75], "text": "T", "size": 2.3, "weight": 700},
+    {"use": "silk-text", "at": [56.72, 1.75], "text": "!", "size": 2.3, "weight": 700},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [8.12, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.22, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [24.32, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [32.42, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [40.52, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [48.62, 5.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [56.72, 5.4], "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Page 3, Electrical Characteristics, supply voltage VDD typical 5.0 V, max 5.5 V; absolute maximum 6.0 V", "when": {"tr": "Işıkların çalışma aralığının üst ucu. 5 V ver.", "en": "Upper end of the working range of the lights. Give them 5 V."}},
+    "supplyMilliampsPeak": {"value": 588, "source": "chip", "where": "Page 3, Electrical Characteristics, sink current for each colour typical 24.5 mA at 5 V, times 3 colours and 8 lights (calculated)", "when": {"tr": "Sekiz ışığın hepsi tam parlaklıkta beyaz yanarken.", "en": "With all eight lights at full brightness white."}}
+  },
+  "works": {
+    "as": "apa102",
+    "pins": {"data": "DAT", "clock": "CLK"},
+    "source": "chip",
+    "where": "Pages 3 and 4, function description: start frame, LED frame with 5-bit brightness, blue, green, red, end frame. The leftmost light is number 0: guide"
+  },
+  "guide": [
+    {"text": {"tr": "Blinkt!'i Raspberry Pi kapalıyken tak. Yuvarlak köşeler Pi'nin yuvarlak köşelerinin üstüne gelsin. Kabloyla bağlayacaksan 5V, GND, DAT ve CLK yeter.", "en": "Plug Blinkt! on while the Raspberry Pi is off. The round corners go over the round corners of the Pi. With wires 5V, GND, DAT and CLK are enough."}, "pins": ["5V", "GND", "DAT", "CLK"]},
+    {"text": {"tr": "Python'da RPi.GPIO ile DAT için 23, CLK için 24 numaralı GPIO'yu çıkış yap. Önce 32 sıfır gönder, sonra her ışık için 4 bayt: 224 + parlaklık (0-31), mavi, yeşil, kırmızı.", "en": "In Python with RPi.GPIO make GPIO 23 (DAT) and 24 (CLK) outputs. Send 32 zeros first, then 4 bytes for each light: 224 + brightness (0 to 31), blue, green, red."}, "pins": ["DAT", "CLK"]},
+    {"text": {"tr": "Sonda 32 bit daha gönder, yoksa son ışıklar eski rengini gösterebilir. Gerçek Pi'de bu işi blinkt kütüphanesi yapar; burada o kütüphane yoktur.", "en": "Send another 32 bits at the end, or the last lights may keep their old colour. On a real Pi the library blinkt does this work; it is not here."}, "pins": ["DAT", "CLK"]},
+    {"text": {"tr": "Arduino ile de çalışır: Adafruit_DotStar(8, veri, saat, DOTSTAR_BGR) yaz. setBrightness(20) ile başla: tam parlaklık göz alır ve Uno'nun 5V pininin verebildiğinden fazla akım çeker.", "en": "It works with an Arduino too: write Adafruit_DotStar(8, data, clock, DOTSTAR_BGR). Begin with setBrightness(20): full brightness dazzles and takes more current than the pin 5V of an Uno can give."}, "pins": ["DAT", "CLK"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Blinkt!, Pimoroni shop", "url": "https://web.archive.org/web/20260706194020/https://shop.pimoroni.com/products/blinkt", "accessed": "2027-01-01"},
+    {"id": "pinout", "title": "Blinkt! at Raspberry Pi GPIO Pinout", "url": "https://pinout.xyz/pinout/blinkt", "accessed": "2027-01-01"},
+    {"id": "guide", "title": "Getting Started with Blinkt!, Pimoroni Learning", "url": "https://learn.pimoroni.com/article/getting-started-with-blinkt", "accessed": "2027-01-01"},
+    {"id": "library", "title": "Blinkt! Python library, Pimoroni", "url": "https://github.com/pimoroni/blinkt", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Blinkt!, photo from above, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/products/Blinkt_67c0ebde-d0ab-474f-be1a-3a05b1e35489.JPG", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "APA102C data sheet, Shiji Lighting (iPixel LED), copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/APA102.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Length and width from the product page; lights, letters and capacitors measured on the front view at pinout.xyz, scaled with the length. The places of the pins from the 40-pin header of the Raspberry Pi: the board covers its upper corners. The socket is on the back. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No circuit was found. On a Raspberry Pi the data come with 3.3 V, a little below the 0.7 VDD of the lights' data sheet; the maker sells it for this use, so no warning is set. Boards of the first run take 5 V from place 2."
+  }
+}

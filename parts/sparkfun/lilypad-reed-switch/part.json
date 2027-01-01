@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "sparkfun/lilypad-reed-switch",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "LilyPad Reed Switch",
+  "title": {"tr": "Dikilebilir mıknatıslı anahtar (LilyPad)", "en": "Sewable magnet switch (LilyPad)"},
+  "category": "switch",
+  "summary": {"tr": "Yanına mıknatıs gelince iki ucunu birleştirir, uzaklaşınca ayırır; kendisi pil istemez. Bunu çantana, küçük bir mıknatısı da kapağına dikersen programın kapağın açık mı kapalı mı olduğunu bilir. Cam anahtar siyah plastiğin içindedir, bu yüzden kolay kırılmaz ve dikkatlice yıkanabilir.", "en": "It joins its two ends when a magnet comes near and parts them when it leaves, and needs no battery itself. Sew it into your bag and a small magnet onto the flap, and your program knows whether the bag is open or closed. The glass switch sits in black plastic, so it does not break easily and can be washed with care."},
+  "aliases": ["DEV-13343", "13343", "reed switch", "manyetik anahtar", "mıknatıslı anahtar", "reed kontak", "kapı sensörü", "magnetic switch", "magnet sensor", "59165", "LilyPad", "giyilebilir", "dikilebilir", "e-tekstil", "wearable", "sewable", "e-textile", "SparkFun"],
+  "size": [7.6, 33.38],
+  "pcb": {"outline": {"shape": "path", "d": "M0 3.8A3.8 3.8 0 0 1 7.6 3.8V29.58A3.8 3.8 0 0 1 0 29.58Z"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "1", "at": [3.8, 3.61], "kind": "passive", "style": "flat", "side": "top", "notes": [{"level": "info", "text": {"tr": "İki uç aynıdır, hangisinin nereye gittiği fark etmez.", "en": "Both ends are alike, it does not matter which one goes where."}, "source": "design"}]},
+    {"id": "2", "at": [3.8, 29.77], "kind": "passive", "style": "flat", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Öteki uç. Mıknatıs yaklaşınca 1 ile birleşir.", "en": "The other end. It joins 1 when a magnet comes near."}, "source": "product"}]}
+  ],
+  "contacts": [["1", "2"]],
+  "drawing": [
+    {"use": "silk-path", "at": [3.8, 3.8], "w": 7.1, "h": 7.1, "d": "M-3.55 0A3.55 3.55 0 0 1 3.55 0L3.1 1.8A3.3 3.3 0 0 0 -3.1 1.8Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [3.8, 29.58], "w": 7.1, "h": 7.1, "d": "M-3.55 0A3.55 3.55 0 0 0 3.55 0L3.1 -1.8A3.3 3.3 0 0 1 -3.1 -1.8Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [3.8, 3.61], "w": 4, "h": 4, "d": "M-2 0A2 2 0 1 0 2 0A2 2 0 1 0 -2 0Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [3.8, 3.61], "d": 2.79},
+    {"use": "silk-path", "at": [3.8, 29.77], "w": 4, "h": 4, "d": "M-2 0A2 2 0 1 0 2 0A2 2 0 1 0 -2 0Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [3.8, 29.77], "d": 2.79},
+    {"use": "silk-path", "at": [0, 0], "d": "M3.8 7.8V9.2M3.8 24.2V25.58", "w": 0.5, "color": "#c9ced2"},
+    {"use": "disc", "at": [3.8, 7.8], "d": 1.7, "tone": "#c9ced2", "height": 0.8},
+    {"use": "disc", "at": [3.8, 25.58], "d": 1.7, "tone": "#c9ced2", "height": 0.8},
+    {"use": "block", "at": [3.8, 16.69], "w": 3.3, "h": 15.4, "tone": "#1b1d20", "r": 0.2, "height": 3.3, "id": "body", "title": {"tr": "Reed kontak", "en": "Reed switch"}, "info": {"tr": "Siyah plastiğin içinde bir cam boru, onun içinde iki ince demir dil vardır. Mıknatıs yaklaşınca diller birbirine değer, uzaklaşınca ayrılır.", "en": "Inside the black plastic is a glass tube with two thin iron tongues. They touch when a magnet comes near and part when it leaves."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 200, "source": "datasheet", "where": "Page 2, Electrical Ratings, switching voltage max 200 Vdc", "when": {"tr": "Doğru gerilim için kesin üst sınır. Kumaşa dikilen devrelerde 12 V'u geçme.", "en": "The absolute upper edge for a steady voltage. In circuits sewn onto cloth stay at 12 V or less."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "Page 2, Electrical Ratings, switching current max 0.5 Adc", "when": {"tr": "Açıp kapatırken kesin üst sınır. Motor ve güçlü LED şeridi için transistör kullan.", "en": "The absolute upper edge while it switches. Use a transistor for motors and strong LED strips."}},
+    "powerWattsMax": {"value": 10, "source": "datasheet", "where": "Page 2, Electrical Ratings, contact rating max 10 VA/Watt; note 1: product of the switching voltage and current", "when": {"tr": "Gerilim × akım bunu geçmemeli.", "en": "Voltage × current must stay below this."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir ucu GND'ye, öteki ucu 2. pine bağla ve pini INPUT_PULLUP yap.", "en": "Connect one end to GND and the other to pin 2 and set the pin to INPUT_PULLUP."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Siyah gövdeye bir mıknatıs yaklaştır: 0 okursun. Uzaklaştır: 1 okursun.", "en": "Bring a magnet close to the black body: you read 0. Take it away: you read 1."}},
+    {"text": {"tr": "Mıknatısı çevresinde gezdirip en iyi çalıştığı yeri bul, sonra dik. Veri sayfasındaki örnek mıknatısla ortalama 5 mm'den kapanır; senin mıknatısında bu uzaklık değişir.", "en": "Move the magnet around it, find the place where it works best, and sew then. With the magnet of the data sheet it closes at 5 mm on average; with yours the distance will differ."}},
+    {"text": {"tr": "Kartın arkasından iki kesik bacak ucu çıkar. Kumaşı delmesinler diye üstlerini bantla ya da bir parça keçeyle kapat.", "en": "Two cut legs stick out of the back of the board. Cover them with tape or a piece of felt so that they do not damage the cloth."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "LilyPad Reed Switch, product 13343, SparkFun", "url": "https://www.sparkfun.com/products/13343", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "59165 surface mount reed switch, data sheet, Littelfuse", "url": "https://cdn.sparkfun.com/assets/5/3/d/b/7/Littelfuse-Reed-Switch-59165-Datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LilyPad_Reed_Switch", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, pads and parts: read from the open Eagle file of the maker; colour of the switch: photo of the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The distance of 5.1 mm belongs to version U of the data sheet, whose 20 to 25 AT are the values the shop names; the photo of the shop shows a switch of another maker. The highest temperature differs: 105 °C at the shop, 125 °C in the sheet."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "sparkfun/lilypad-buzzer",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "LilyPad Buzzer",
+  "title": {"tr": "Dikilebilir buzzer (LilyPad)", "en": "Sewable buzzer (LilyPad)"},
+  "category": "sound",
+  "summary": {"tr": "Madeni para büyüklüğünde mor bir kart üstünde pasif buzzer. İletken iplikle kumaşa dikilir; kapağı açılınca öten bir çanta ya da ninni çalan bir oyuncak yapabilirsin. Notaları programda sen verirsin; sürekli gerilim verirsen yalnız bir \"tık\" duyulur. Bu kart yıkanmaz, su buzzer'ı bozar: çıtçıtla tak ki yıkamadan önce sökebilesin.", "en": "A passive buzzer on a purple board as big as a coin. You sew it onto cloth with conductive thread, for a bag that chirps when it opens or a toy that plays a lullaby. The notes come from you, a steady voltage gives just one click. This board cannot be washed, water ruins the buzzer: fix it with snaps so that you can take it off first."},
+  "aliases": ["DEV-08463", "8463", "buzzer", "zil", "ses", "melodi", "pasif buzzer", "beeper", "sound", "tone", "CBT-09427", "LilyPad", "giyilebilir", "dikilebilir", "e-tekstil", "wearable", "sewable", "e-textile", "SparkFun"],
+  "size": [20, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M0 10A10 10 0 0 1 20 10A10 10 0 0 1 0 10Z"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "+", "at": [16.49, 13.75], "kind": "supply", "style": "flat", "side": "right", "functions": ["PWM"], "notes": [{"level": "caution", "text": {"tr": "Ses veren pine gider. Bobin yalnız 16 Ω'dur: 5 V'luk kartta araya 100 Ω koy, pin korunur ama ses kısılır. Daha gür ses için araya transistör koy. Ses çalmazken pin 0'da kalsın.", "en": "Goes to the pin that makes the sound. The coil has only 16 Ω: with a 5 V board put 100 Ω in between, this protects the pin but makes the sound quieter. For a louder sound use a transistor. Keep the pin at 0 while nothing plays."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [3.5, 6.25], "kind": "ground", "style": "flat", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "GND'ye dik.", "en": "Sew it to GND."}, "source": "hookup"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-10 0A10 10 0 1 1 10 0A10 10 0 1 1 -10 0zM-2.7 -4.68A2.75 2.75 0 0 0 -5.4 0A2.75 2.75 0 0 0 -2.7 4.68A2.75 2.75 0 0 0 2.7 4.68A2.75 2.75 0 0 0 5.4 0A2.75 2.75 0 0 0 2.7 -4.68A2.75 2.75 0 0 0 -2.7 -4.68z", "fill": true, "color": "#8e9482"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-2.18 -6.62A2.35 2.35 0 1 1 2.18 -6.62A2.75 2.75 0 0 0 -2.18 -6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M4.65 -5.2A2.35 2.35 0 1 1 6.83 -1.42A2.75 2.75 0 0 0 4.65 -5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M6.83 1.42A2.35 2.35 0 1 1 4.65 5.2A2.75 2.75 0 0 0 6.83 1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M2.18 6.62A2.35 2.35 0 1 1 -2.18 6.62A2.75 2.75 0 0 0 2.18 6.62z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-4.65 5.2A2.35 2.35 0 1 1 -6.83 1.42A2.75 2.75 0 0 0 -4.65 5.2z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10, 10], "w": 20, "h": 20, "d": "M-6.83 -1.42A2.35 2.35 0 1 1 -4.65 -5.2A2.75 2.75 0 0 0 -6.83 -1.42z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [3.5, 6.25], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [3.5, 6.25], "d": 2.2},
+    {"use": "silk-path", "at": [16.49, 13.75], "w": 3.04, "h": 3.04, "d": "M-1.52 0a1.52 1.52 0 1 1 3.04 0a1.52 1.52 0 1 1 -3.04 0z", "fill": true, "color": "#cdd2d5"},
+    {"use": "mounting-hole", "at": [16.49, 13.75], "d": 2.2},
+    {"use": "block", "at": [5.25, 10], "w": 1.5, "h": 1.5, "tone": "#d9b45a", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [14.75, 10], "w": 1.5, "h": 1.5, "tone": "#d9b45a", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [10, 13.8], "w": 5.2, "h": 4.4, "tone": "#2a2d31", "r": 0.1, "height": 2.5},
+    {"use": "disc", "id": "body", "at": [10, 10], "d": 9, "tone": "#2a2d31", "height": 2.5, "title": {"tr": "Buzzer", "en": "Buzzer"}, "info": {"tr": "İçinde bir bobin ve küçük bir mıknatıs vardır. Akım her açılıp kapandığında bir \"tık\" olur, saniyede binlerce tık bir nota olarak duyulur. Ses, çıkıntının ucundaki yarıktan çıkar.", "en": "There is a coil and a small magnet inside. Each time the current goes on and off it makes a click, and thousands of clicks a second sound like a note. The sound comes out of the slot at the end of the nose."}},
+    {"use": "silk-text", "at": [6.4, 6.0], "text": "−", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [13.95, 14.1], "text": "+", "size": 1.6, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "Page 1, Specifications, operating voltage 2.5 to 4.5 Vo-p", "when": {"tr": "Açılıp kapanan gerilimin tepe değeri, alt uç.", "en": "The top value of the voltage that switches on and off, lower end."}},
+    "supplyVoltsMax": {"value": 4.5, "source": "datasheet", "where": "Page 1, Specifications, operating voltage 2.5 to 4.5 Vo-p", "when": {"tr": "Açılıp kapanan gerilimin tepe değeri, üst uç. Sürekli gerilim verme.", "en": "The top value of the voltage that switches on and off, upper end. Do not give it a steady voltage."}},
+    "supplyMilliamps": {"value": 110, "source": "datasheet", "where": "Page 1, Specifications, current consumption max 110 mA at rated voltage, 2,730 Hz square wave, half duty", "when": {"tr": "3,6 V'luk 2730 Hz ses çalarken en çok, araya direnç koymadan.", "en": "At most, while it plays 2730 Hz with 3.6 V and no resistor in between."}},
+    "coilOhms": {"value": 16, "source": "datasheet", "where": "Page 1, Specifications, coil resistance 13, 16, 19 Ω", "when": {"tr": "Ortalama değer; 13 ile 19 Ω arasında olabilir.", "en": "The usual value; it can be between 13 and 19 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "− ucunu GND'ye, + ucunu ton verecek pine dik. Pin ile + arasına 100 Ω direnç koy.", "en": "Sew − to GND and + to the pin that gives the tone, with 100 Ω between the pin and +."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Programda tone(5, 1047) ile do notasını, tone(5, 2093) ile bir oktav ince do'yu çal. noTone(5) sesi keser.", "en": "Play a C with tone(5, 1047) and the C an octave higher with tone(5, 2093). noTone(5) stops the sound."}, "pins": ["+"]},
+    {"text": {"tr": "İletken ipliği kısa tut. Uzun iplik direnç ekler ve sesi kısar.", "en": "Keep the conductive thread short. A long thread adds resistance and the sound gets quieter."}},
+    {"text": {"tr": "Kartın öteki dört yaprağı hiçbir yere bağlı değildir.", "en": "The other four petals of the board are not connected to anything."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "LilyPad Buzzer, product 8463, SparkFun", "url": "https://www.sparkfun.com/products/8463", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "LilyPad Buzzer Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/lilypad-buzzer-hookup-guide/all", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "CBT-09427-SMT-TR Magnetic Buzzer Transducer, data sheet, Same Sky", "url": "https://cdn.sparkfun.com/assets/7/8/7/6/a/cbt-09427-smt-tr.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LilyPad_Buzzer", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, pads, petals and print: read from the open Eagle file of the maker. Size of the buzzer: mechanical drawing in its data sheet. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The value of 100 Ω is a choice that keeps the current below 40 mA at 5 V, not a rule of the maker; the buzzer then gets less than the 2.5 V of its range and is quiet."
+  }
+}

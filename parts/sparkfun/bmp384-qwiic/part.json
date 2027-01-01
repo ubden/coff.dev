@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "id": "sparkfun/bmp384-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Pressure Sensor - BMP384 (Qwiic)",
+  "title": {"tr": "Neme dayanıklı basınç sensörü, Qwiic kablolu (SparkFun BMP384)", "en": "Moisture resistant pressure sensor with Qwiic plugs (SparkFun BMP384)"},
+  "category": "sensor",
+  "summary": {"tr": "Hava basıncını ve sıcaklığı ölçer; ölçüm boşluğu jelle dolu olduğu için neme açık sensörlerden daha iyi dayanır. Dışarıda duran bir hava istasyonuna ya da ne kadar yükseldiğini ölçen bir uçurtmaya uyar. Jel onu su geçirmez yapmaz, suya batırma. BMP280 kütüphanesi bu çipi okuyamaz.", "en": "It measures air pressure and temperature; its opening is filled with gel, so it stands moisture better than open sensors. Good for a weather station outdoors or a kite that knows how high it is. The gel does not make it waterproof: do not dip it into water. A library for the BMP280 cannot read this chip."},
+  "chip": "BMP384",
+  "aliases": ["SEN-19662", "19662", "BMP384", "BMP3XX", "basınç", "barometre", "yükseklik", "rakım", "hava durumu", "jel dolgulu", "pressure", "barometer", "altitude", "gel filled", "0x77", "Qwiic", "I2C", "SPI", "SparkFun"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [5.08, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [7.62, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [10.16, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "I2C'de kartının SDA pinine gider, 2,2 kΩ direnci hazırdır. SPI'da MOSI hattıdır.", "en": "With I2C it goes to SDA of your board, its 2.2 kΩ resistor is on the board. With SPI it is the line MOSI."}, "source": "design"}]},
+    {"id": "SCL", "at": [12.7, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "I2C'de kartının SCL pinine gider. SPI'da saat hattıdır.", "en": "With I2C it goes to SCL of your board. With SPI it is the clock."}, "source": "design"}]},
+    {"id": "ADR", "at": [15.24, 24.13], "kind": "io", "side": "bottom", "optional": true, "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x77'dir, 10 kΩ direnç onu 1'de tutar. GND'ye bağlayınca 0x76 olur. SPI'da MISO hattıdır; SPI için önce arkadaki ADR köprüsünü kesmen gerekir.", "en": "Open, the address is 0x77, a 10 kΩ resistor holds it at 1. Connected to GND it becomes 0x76. With SPI it is the line MISO; for SPI you first have to cut the bridge ADR on the back."}, "source": "hookup"}], "limits": {"ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 8, Table 3, absolute maximum ratings, voltage at any interface pin VDDIO + 0.3 V (VDDIO is 3.3 V on this board)", "when": {"tr": "Kesin üst sınırdır, 3V3 pinine 3,3 V verirken. 5 V'luk kartla SPI için araya gerilim çevirici koy.", "en": "The absolute upper edge, with 3.3 V at the pin 3V3. With a 5 V board and SPI put a level converter in between."}}}},
+    {"id": "CS", "at": [17.78, 24.13], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI için. I2C ile boş bırak.", "en": "Only for SPI. Leave it open with I2C."}, "source": "hookup"}], "limits": {"ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 8, Table 3, absolute maximum ratings, voltage at any interface pin VDDIO + 0.3 V (VDDIO is 3.3 V on this board)", "when": {"tr": "Kesin üst sınırdır, 3V3 pinine 3,3 V verirken. 5 V'luk kartla SPI için araya gerilim çevirici koy.", "en": "The absolute upper edge, with 3.3 V at the pin 3V3. With a 5 V board and SPI put a level converter in between."}}}},
+    {"id": "INT", "at": [20.32, 24.13], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Yeni ölçüm hazır olunca haber verebilir. İlk denemede gerekmez.", "en": "Can tell when a new measurement is ready. Not needed for a first try."}, "source": "hookup"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [12.7, 8.25], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "passive", "at": [13.97, 17.91], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.79, 8.25], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14.61, 8.25], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [22.61, 8.25], "kind": "r", "size": "0603"},
+    {"use": "plug", "id": "qwiic-left", "at": [2.98, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins."}},
+    {"use": "plug", "id": "qwiic-right", "at": [22.42, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Öteki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the other port. You can plug a second I2C part in here."}},
+    {"use": "passive", "id": "pull-ups", "at": [11.43, 17.91], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 2,2 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 2.2 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "led-chip", "id": "power-led", "at": [22.61, 6.98], "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "block", "at": [12.69, 12.7], "w": 2, "h": 2, "tone": "#26292b", "r": 0.1, "height": 0.9},
+    {"use": "disc", "id": "chip", "at": [12.69, 12.7], "d": 1.6, "tone": "#c9ced2", "height": 1, "title": {"tr": "BMP384 basınç çipi", "en": "BMP384 pressure chip"}, "info": {"tr": "Metal halkanın içi yumuşak bir jelle doludur. Jel havanın basıncını içeriye iletir ama nemi uzak tutar. Üstüne parmağınla ya da tornavidayla bastırma.", "en": "The metal ring is filled with a soft gel. It passes the pressure of the air on to the inside but keeps moisture away. Do not press on it with a finger or a screwdriver."}},
+    {"use": "disc", "at": [12.69, 12.7], "d": 1.05, "tone": "#e9edee", "height": 1.02},
+    {"use": "silk-text", "at": [12.7, 1.7], "text": "Pressure", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 3.3], "text": "Sensor", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 5.1], "text": "BMP384", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [22.61, 5.6], "text": "PWR", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [5.08, 21.6], "text": "GND", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [7.62, 21.6], "text": "3V3", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [10.16, 21.6], "text": "SDA", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [12.7, 21.6], "text": "SCL", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [15.24, 21.6], "text": "ADR", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [17.78, 21.6], "text": "CS", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [20.32, 21.6], "text": "INT", "size": 0.95, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.65, "source": "datasheet", "where": "Page 6, Table 2, sensor supply voltage VDD min 1.65 V", "when": {"tr": "3V3 pini için, çalışma aralığının alt ucu.", "en": "For the pin 3V3, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 6, Table 2, sensor supply voltage VDD max 3.6 V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. 5 V verme.", "en": "For the pin 3V3, upper end of the working range. Do not give it 5 V."}},
+    "supplyMilliamps": {"value": 0.7, "source": "datasheet", "where": "Page 6, Table 2, peak current during pressure measurement, typical 700 µA", "when": {"tr": "Yalnız çip, basınç ölçtüğü anda. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at the moment it measures the pressure. The power light is not included."}}
+  },
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "ADR", "ground": "0x76", "plus": "0x77"}, "source": "hookup"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "hectopascal"}
+  ],
+  "works": {
+    "as": "bmp388",
+    "pins": {"out": "INT"},
+    "source": "datasheet",
+    "where": "Section 4, global memory map and register description (chip number 0x50 as in the BMP388); appendix, computation formulae"
+  },
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND'ye bağla.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SDA ve SCL'yi kartının aynı adlı pinlerine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA and SCL to the pins with the same names on your board: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_BMP3XX kütüphanesini kur ve bmp.begin_I2C() ile başlat; adres 0x77 olduğu için başka bir şey yazman gerekmez.", "en": "Install the library Adafruit_BMP3XX and start it with bmp.begin_I2C(); the address is 0x77, so you need to write nothing else."}},
+    {"text": {"tr": "Kartı yerden masanın üstüne kaldır: 75 cm yükseklik basıncı ancak 0,09 hPa kadar düşürür. Farkı görmek için birkaç ölçümün ortalamasını al.", "en": "Lift the board from the floor onto the table: 75 cm lower the pressure by only about 0.09 hPa. Take the average of several readings to see it."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Pressure Sensor - BMP384 (Qwiic), product 19662, SparkFun", "url": "https://www.sparkfun.com/products/19662", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "Qwiic Pressure Sensor (BMP384) Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/qwiic-pressure-sensor-bmp384-hookup-guide/all", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "BMP384 Digital pressure sensor, data sheet, Bosch Sensortec", "url": "https://cdn.sparkfun.com/assets/0/c/d/5/3/bmp384-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The guide uses the library of SparkFun; here the library for the BMP3 family is named, which the program has. What the power light draws is in no document. The store for many values inside the chip (FIFO) is left out."
+  }
+}

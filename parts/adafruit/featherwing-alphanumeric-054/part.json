@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "adafruit/featherwing-alphanumeric-054",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 0.54\" Quad Alphanumeric FeatherWing Display - Red",
+  "title": {"tr": "Feather için 4 harfli gösterge (Adafruit 3130)", "en": "4-letter display for Feather boards (Adafruit 3130)"},
+  "category": "display",
+  "summary": {"tr": "Feather kartının üstünü kaplayan, 14 çizgili dört büyük kırmızı hane. Yaklaşık 7 metreden okunur: kısa bir kelime, saat ya da puan göstermek için iyidir; K, M, R gibi harfleri de yazar. Parçaları ayrı gelir, göstergeleri ve bacakları sen lehimlersin. Tuzağı yönüdür: noktalar altta kalmalı, ters lehimlenen gösterge çalışmaz.", "en": "Four large red digits of 14 bars each that cover a Feather board. You can read them from about 7 metres: good for a short word, the time or a score, and it also writes letters such as K, M and R. It comes in parts, you solder the displays and the pins yourself. The trap is the direction: the dots belong at the bottom, a display soldered upside down does not work."},
+  "chip": "HT16K33",
+  "aliases": ["3130", "3127", "3128", "3129", "3131", "3132", "FeatherWing", "Feather", "HT16K33", "14 segment", "alfanumerik", "alphanumeric", "harf göstergesi", "letter display", "saat", "clock", "0.54", "I2C"],
+  "size": [50.8, 22.86],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüleri", "en": "Address bridges on the back"}, "default": "0x70", "options": [{"value": "0x70", "label": {"tr": "Hepsi açık (0x70)", "en": "All open (0x70)"}}, {"value": "0x71", "label": {"tr": "A0 lehimli (0x71)", "en": "A0 soldered (0x71)"}}, {"value": "0x72", "label": {"tr": "A1 lehimli (0x72)", "en": "A1 soldered (0x72)"}}, {"value": "0x73", "label": {"tr": "A0 + A1 lehimli (0x73)", "en": "A0 + A1 soldered (0x73)"}}, {"value": "0x74", "label": {"tr": "A2 lehimli (0x74)", "en": "A2 soldered (0x74)"}}, {"value": "0x75", "label": {"tr": "A0 + A2 lehimli (0x75)", "en": "A0 + A2 soldered (0x75)"}}, {"value": "0x76", "label": {"tr": "A1 + A2 lehimli (0x76)", "en": "A1 + A2 soldered (0x76)"}}, {"value": "0x77", "label": {"tr": "A0 + A1 + A2 lehimli (0x77)", "en": "A0 + A1 + A2 soldered (0x77)"}}]}},
+  "pins": [
+    {"id": "3V", "label": "3.3V", "at": [8.89, 21.59], "kind": "supply", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Göstergeler ve çip Feather'ın 3,3 V çıkışından beslenir; pil ya da USB pinini kullanmaz.", "en": "The digits and the chip run from the 3.3 V output of the Feather and do not use the battery or USB pin."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [13.97, 21.59], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [41.91, 1.27], "kind": "input", "side": "top", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 10 kΩ direnci kartın üstündedir, ayrıca direnç gerekmez.", "en": "The 10 kΩ resistor of this line is on the board, you need no other one."}, "source": "design"}]},
+    {"id": "SDA", "at": [44.45, 1.27], "kind": "io", "side": "top", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Bu hattın da 10 kΩ direnci kartın üstündedir. Aynı iki hatta başka adresli kartlar da durabilir.", "en": "The 10 kΩ resistor of this line is on the board too. Boards with other addresses can sit on the same two lines."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": true},
+    {"use": "mounting-hole", "at": [2.54, 20.32], "d": 2.5, "ring": true},
+    {"use": "mounting-hole", "at": [48.26, 2.54], "d": 2.5},
+    {"use": "mounting-hole", "at": [48.26, 20.32], "d": 2.5},
+    {"use": "mounting-hole", "at": [16.51, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [19.05, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [21.59, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.13, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [26.67, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [29.21, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [31.75, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [34.29, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.83, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [39.37, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [6.35, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [11.43, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [16.51, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [19.05, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [21.59, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.13, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [26.67, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [29.21, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [31.75, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [34.29, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.83, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [39.37, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [41.91, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [44.45, 21.59], "d": 1, "ring": 0.4},
+    {"use": "digits", "id": "display", "at": [25.4, 11.43], "w": 50.4, "h": 21, "count": 4, "digit": [8, 13.7], "pitch": 12.6, "segments": 14, "points": true, "by": "light", "tone": "#17191b", "off": "#6f6c68", "height": 7, "title": {"tr": "Dört hane", "en": "Four digits"}, "info": {"tr": "İki parça yan yanadır, her birinde iki hane vardır. Her hane 14 çizgi ve bir noktadan oluşur. Hangi çizgilerin yanacağını kartın arkasındaki çip aklında tutar.", "en": "Two blocks sit side by side with two digits each. Each digit has 14 bars and a dot. The chip on the back of the board remembers which bars are lit."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Page 6, D.C. Characteristics, operating voltage VDD, max", "when": {"tr": "Çipin çalışma aralığının üst ucu. Kart Feather'dan 3,3 V alacak şekilde tasarlanmıştır.", "en": "Upper end of the working range of the chip. The board is made to get 3.3 V from a Feather."}},
+    "supplyMilliamps": {"value": 80, "source": "pinouts", "where": "Power Pins: about 80mA for most uses", "when": {"tr": "Yaklaşık değer. Ne kadar çok çizgi yanarsa o kadar çok akım çeker.", "en": "A rough value. The more bars are lit, the more current it takes."}},
+    "inputHighVoltsMin": {"value": 2.3, "ofSupply": 0.7, "source": "chip", "where": "Page 6, D.C. Characteristics, input high voltage VIH of SDA and SCL: 0.7 VDD", "when": {"tr": "SDA ve SCL için, 3,3 V beslemede.", "en": "For SDA and SCL, with a supply of 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "pinouts"},
+  "works": {
+    "as": "ht16k33",
+    "source": "chip",
+    "where": "Command summary, display memory and system oscillator, pages 9 to 15 and 30"
+  },
+  "guide": [
+    {"text": {"tr": "Bacakları lehimle ve kartı Feather'ın üstüne tak: delikler tek bir yönde tam oturur. Burada kabloyla bağlayacaksan 3.3V ve GND ile başla.", "en": "Solder the pins and plug the board onto the Feather: the holes fit in one direction only. If you connect it with wires here, begin with 3.3V and GND."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "SDA'yı kartının SDA pinine, SCL'yi SCL pinine bağla. Adres 0x70'tir. İki gösterge birlikte çalışacaksa birinin arkasındaki A0 köprüsünü lehimle, onun adresi 0x71 olur.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin. The address is 0x70. For two displays together solder the bridge A0 on the back of one, its address becomes 0x71."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Programda Adafruit LED Backpack kütüphanesinin Adafruit_AlphaNum4 sınıfını kullan ve setup içinde begin(0x70) yaz. Yedi çizgili göstergenin sınıfı (Adafruit_7segment) burada yanlış çizgileri yakar.", "en": "Use the class Adafruit_AlphaNum4 of the library Adafruit LED Backpack and write begin(0x70) in setup. The class for seven bars (Adafruit_7segment) lights the wrong bars here."}},
+    {"text": {"tr": "Harfi writeDigitAscii(0, 'M') ile hazırla, sonra writeDisplay() ile göster. Uzun bir kelimeyi kaydırmak için her adımda dört harfi yeniden yaz.", "en": "Prepare a letter with writeDigitAscii(0, 'M') and show it with writeDisplay(). To let a long word run through, write four letters again at every step."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "0.54\" Quad Alphanumeric FeatherWing Display, Red, product 3130, Adafruit", "url": "https://www.adafruit.com/product/3130", "accessed": "2027-01-01"},
+    {"id": "pinouts", "title": "14-Segment Alpha-numeric LED FeatherWing, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/14-segment-alpha-numeric-led-featherwing/pinouts", "accessed": "2027-01-01"},
+    {"id": "assembly", "title": "14-Segment Alpha-numeric LED FeatherWing, Assembly, Adafruit Learning System", "url": "https://learn.adafruit.com/14-segment-alpha-numeric-led-featherwing/assembly", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit LED Backpack FeatherWing PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpack-FeatherWing-PCB", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board outline, holes, pins and place of the two display blocks: open Eagle file of the maker. Size of a block 25 x 21 x 7 mm: product page. Bars drawn by eye after the photo. The chip and the bridges are on the back. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker feeds the chip with 3.3 V, while its data sheet starts at 4.5 V. Only the holes that the wing uses are pins here. The other colours have product numbers of their own and the same board; only red is drawn."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "m5stack/hat-vibrator",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Hat Vibrator",
+  "title": {"tr": "StickC için titreşim (M5Stack Hat Vibrator)", "en": "Vibration for the StickC (M5Stack Hat Vibrator)"},
+  "category": "motor",
+  "summary": {"tr": "StickC’yi telefon gibi titretir. Sesin duyulmayacağı ya da istenmediği yerde uyarı vermek için iyidir: bileğe takılan hatırlatıcı, sessiz çalar saat, tuşa basınca his veren oyun. Motoru pil besler, bu yüzden USB takılı olmasa da çalışır. Farklı uyarıları kısa ve uzun vuruşlarla ayırt ettir.", "en": "It makes the StickC shake like a phone. Good for an alert where sound is not heard or not wanted: a reminder on your wrist, a silent alarm clock, a game you can feel. The battery feeds the motor, so it works without USB too. Use short and long bursts to tell different alerts apart."},
+  "aliases": ["M5Stack", "M5StickC Hat", "Hat", "StickC", "Hat Vibrator", "U159", "vibration motor", "titreşim motoru", "haptic", "dokunsal", "ERM", "buzz", "şapka"],
+  "size": [24, 24],
+  "pins": [
+    {"id": "NC8", "at": [3.11, 22.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC7", "at": [5.65, 22.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "BAT", "at": [8.19, 22.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 3.7, "functions": ["Battery"], "notes": [{"level": "info", "text": {"tr": "StickC kartının BAT deliğine girer. Motor doğrudan pilden beslenir, kartı yormaz.", "en": "Goes into the BAT hole of the StickC. The motor lives straight from the battery and does not strain the board."}, "source": "page"}, {"level": "caution", "text": {"tr": "Başka bir kartla denerken 3,3 V ver. 5 V, motorun sınırını aşar.", "en": "With another board give it 3.3 V. 5 V is beyond what the motor allows."}, "source": "page"}]},
+    {"id": "NC5", "at": [10.73, 22.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "NC4", "at": [13.27, 22.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "MOTOR", "at": [15.81, 22.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["Motor on when 1"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G26 deliğine girer. 1 yapınca motor titretir; PWM ile kısabilirsin.", "en": "Goes into the G26 hole of the StickC. The motor shakes when it is 1; PWM makes it weaker."}, "source": "page"}]},
+    {"id": "NC2", "at": [18.35, 22.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "GND", "at": [20.89, 22.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "StickC kartının GND deliğine girer. Önden bakınca sağ uçtadır.", "en": "Goes into the GND hole of the StickC. Seen from the front it is at the right end."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [3.11, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [5.65, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [8.19, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [10.73, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [13.27, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [15.81, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [20.89, 20.55], "w": 0.64, "h": 6.9, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [12, 18.8], "w": 20.6, "h": 1, "tone": "#17191c", "r": 0.1, "height": 3.4},
+    {"use": "block", "id": "case", "at": [12, 9.3], "w": 24, "h": 18.6, "tone": "#f1f2f1", "r": 3, "height": 14, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde kartı korur. Arkasındaki iki küçük vidayla kapanır.", "en": "The white plastic housing protects the board. Two small screws at the back close it."}},
+    {"use": "block", "id": "motor", "at": [12, 8.6], "w": 19.6, "h": 13.4, "tone": "#fbfcfb", "r": 1, "height": 14.02, "title": {"tr": "Titreşim motoru", "en": "Vibration motor"}, "info": {"tr": "Bu kapağın altındaki 4 mm’lik motorun milinde, ortasından tutturulmamış bir ağırlık vardır. Dönünce kartı titretir.", "en": "Below this cover sits a motor of 4 mm with a weight that is not fixed at its middle. When it turns the board shakes."}},
+    {"use": "silk-path", "at": [12, 8.6], "w": 12, "h": 8, "width": 0.3, "color": "#3a3f44", "d": "M-5.2 -2.6L-4.2 -1.3L-5.2 0L-4.2 1.3L-5.2 2.6M5.2 -2.6L4.2 -1.3L5.2 0L4.2 1.3L5.2 2.6M-2.2 -3.8H2.2V3.8H-2.2Z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.3, "source": "page", "where": "Specification, operating voltage 2.3V ~ 4.5V"},
+    "supplyVoltsMax": {"value": 4.5, "source": "page", "where": "Specification, operating voltage 2.3V ~ 4.5V", "when": {"tr": "Motorun çalışma aralığının üst ucu. StickC pili bunun altında kalır, 5 V kalmaz.", "en": "Upper end of the working range of the motor. The battery of the StickC stays below it, 5 V does not."}},
+    "supplyMilliamps": {"value": 85, "source": "page", "where": "Specification, rated current 85mA", "when": {"tr": "Motor çalışırken, 3,0 V ile.", "en": "While the motor runs, at 3.0 V."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "BAT", "minus": "GND", "in": "MOTOR"},
+    "levels": {"up": 2, "down": 0.6, "of": "volts"},
+    "spins": [[2.2, 0], [2.3, 9200], [3, 12000]],
+    "source": "page",
+    "where": "Specification, rated speed 12000 RPM at 3.0 V, working range from 2.3 V. The speed at 2.3 V is scaled with the voltage; the two levels are assumed for the MOSFET behind 1 kΩ"
+  },
+  "guide": [
+    {"text": {"tr": "Hat’i StickC kartının üst kenarındaki sekiz deliğe tak. İkisinin de ön yüzü sana baksın; GND sağda kalır.", "en": "Push the hat into the eight holes at the top edge of the StickC. Both fronts face you, and GND is at the right."}},
+    {"text": {"tr": "pinMode(26, OUTPUT) yaz. digitalWrite(26, HIGH) titretir, LOW durdurur.", "en": "Write pinMode(26, OUTPUT). digitalWrite(26, HIGH) makes it shake, LOW stops it."}, "pins": ["MOTOR"]},
+    {"text": {"tr": "Uyarı için 100 ms titret, 100 ms bekle, bunu üç kez yap. Sürekli titretirsen pil çabuk biter.", "en": "For an alert shake 100 ms, wait 100 ms and repeat three times. Shaking all the time empties the battery quickly."}, "pins": ["MOTOR"]},
+    {"text": {"tr": "Başka bir kartla: BAT 3,3 V’a, GND GND’ye, MOTOR bir dijital pine.", "en": "With another board: BAT to 3.3 V, GND to GND, MOTOR to a digital pin."}, "pins": ["BAT", "GND", "MOTOR"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Hat Vibrator, M5Stack documentation", "url": "https://docs.m5stack.com/en/hat/Hat_Vibrator", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/HAT-Vibrator/img-f907f409-6f6f-48ec-837d-bd0728b14c52.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the hat, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/614/Sch_HAT-Vibrator.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, body, opening and pins: measured in the drawing with measures and the photos of the maker. Order of the pins: list on the page and the letters in the photo, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The speed is given for 3.0 V only; that the motor starts just below 2.3 V, the lower end of its range, is assumed. The two levels of the MOSFET behind 1 kΩ are assumed too."
+  }
+}

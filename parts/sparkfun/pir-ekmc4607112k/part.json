@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "sparkfun/pir-ekmc4607112k",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun PIR Breakout - 170uA (EKMC4607112K)",
+  "title": {"tr": "Küçük hareket sensörü (SparkFun PIR EKMC4607112K)", "en": "Small motion sensor (SparkFun PIR EKMC4607112K)"},
+  "category": "sensor",
+  "summary": {"tr": "Önünden geçen insanı vücut ısısından fark eder ve OUT'u 1 yapar; yaklaşık 5 metreye kadar görür. Büyük beyaz kubbeli PIR modüllerinden küçüktür, üstünde ayar vidası yoktur. Hareketsiz duran birini fark etmez. Güç verince hazır olması 30 saniye kadar sürer, o sırada yanlış haber verebilir.", "en": "It notices a person walking past by the heat of the body and sets OUT to 1; it sees about 5 metres far. It is smaller than the PIR modules with a big white dome and has no screws to turn. It does not notice someone who stands still. After power-on it takes up to 30 seconds to get ready and may give false alarms."},
+  "chip": "EKMC4607112K",
+  "aliases": ["SEN-17372", "17372", "PIR", "EKMC4607112K", "PaPIRs", "hareket sensörü", "hareket algılayıcı", "insan algılama", "alarm", "motion sensor", "presence", "infrared", "Panasonic", "SparkFun"],
+  "size": [12.7, 21.59],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [3.81, 20.32], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağlanır.", "en": "Goes to GND of your board."}, "source": "design"}]},
+    {"id": "OUT", "at": [6.35, 20.32], "kind": "output", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Hareket varken 1, yokken 0. En çok 0,1 mA verir; doğrudan LED ya da röle bağlama, kartın bir pini okusun.", "en": "1 while something moves, 0 otherwise. It gives 0.1 mA at most; do not connect an LED or a relay straight to it, let a pin of your board read it."}, "source": "datasheet"}], "functions": ["Digital out"], "limits": {"ioMilliampsMax": {"value": 0.1, "source": "datasheet", "where": "Page 2, 4-3 Electrical Characteristics, output current max 100 µA at Vout ≥ Vdd − 0.5 V", "when": {"tr": "OUT ucundan alınabilecek en büyük akım.", "en": "The most current that may be taken from OUT."}}}},
+    {"id": "3V3", "at": [8.89, 20.32], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "3 V ile 6 V arası olur. OUT'un 1'i bu gerilime yakındır: 5 V ile çalışan Uno'da 5 V, 3,3 V ile çalışan kartta 3,3 V ver.", "en": "Anything from 3 V to 6 V works. The 1 of OUT is close to this voltage: give it 5 V with an Uno that runs on 5 V, and 3.3 V with a 3.3 V board."}, "source": "datasheet"}]}
+  ],
+  "resistors": [["OUT", "GND", 47000]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [6.35, 2.54], "d": 3.3},
+    {"use": "passive", "at": [2.54, 18.29], "size": "0603", "kind": "r"},
+    {"use": "passive", "at": [6.35, 18.29], "size": "0603", "kind": "c"},
+    {"use": "passive", "at": [10.16, 18.29], "size": "0603", "kind": "r"},
+    {"use": "block", "at": [1.4, 5.8], "w": 0.95, "h": 0.95, "tone": "#eef0f0", "r": 0.05, "height": 0.05},
+    {"use": "block", "at": [11.3, 5.8], "w": 0.95, "h": 0.95, "tone": "#1b1d20", "r": 0.05, "height": 0.05},
+    {"use": "silk-text", "at": [1.35, 2.9], "text": "170uA", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.35, 3.9], "text": "1uA", "size": 1, "weight": 700, "rot": -90},
+    {"use": "disc", "at": [6.35, 11.43], "d": 11, "tone": "#25282c", "height": 5.8},
+    {"use": "disc", "at": [6.35, 11.43], "d": 10.4, "tone": "#1d2024", "height": 5.9},
+    {"use": "disc", "id": "lens", "at": [6.35, 11.43], "d": 9.3, "tone": "#3c4248", "height": 10.9, "title": {"tr": "Mercekli sensör", "en": "Sensor with lens"}, "info": {"tr": "Siyah mercek odayı 32 bölgeye ayırır. İnsan gibi sıcak bir şey bir bölgeden ötekine geçince içindeki sensör değişimi fark eder. Araya cam ya da saydam plastik girerse göremeyebilir.", "en": "The black lens cuts the room into 32 zones. When something warm like a person moves from one zone to the next the sensor inside notices the change. Glass or clear plastic in between may block its view."}},
+    {"use": "silk-path", "at": [6.35, 11.43], "d": "M0.92 0.38L2.60 0.09A0.95 0.95 0 0 1 1.90 1.78ZM0.38 0.92L1.78 1.90A0.95 0.95 0 0 1 0.09 2.60ZM-0.38 0.92L-0.09 2.60A0.95 0.95 0 0 1 -1.78 1.90ZM-0.92 0.38L-1.90 1.78A0.95 0.95 0 0 1 -2.60 0.09ZM-0.92 -0.38L-2.60 -0.09A0.95 0.95 0 0 1 -1.90 -1.78ZM-0.38 -0.92L-1.78 -1.90A0.95 0.95 0 0 1 -0.09 -2.60ZM0.38 -0.92L0.09 -2.60A0.95 0.95 0 0 1 1.78 -1.90ZM0.92 -0.38L1.90 -1.78A0.95 0.95 0 0 1 2.60 -0.09Z", "w": 0.15, "color": "#6b737a"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "Page 2, 4-3 Electrical Characteristics, operating voltage min 3.0 VDC", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "Page 2, 4-3 Electrical Characteristics, operating voltage max 6.0 VDC", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.3, "source": "datasheet", "where": "Page 2, 4-3 Electrical Characteristics, current consumption average 170 µA, max 300 µA at Iout = 0", "when": {"tr": "En çok, OUT'a bir şey bağlı değilken. Ortalama 0,17 mA.", "en": "At most, with nothing connected to OUT. The average is 0.17 mA."}}
+  },
+  "senses": [
+    {"id": "motion"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "motion", "at": [[0, 0], [1, 1]], "share": true, "ohms": 5000, "sinks": 10000000}},
+    "source": "datasheet",
+    "where": "Page 2, output voltage at least Vdd − 0.5 V at up to 100 µA: 0.5 V / 100 µA = 5 kΩ. Without motion the sensor lets go of the output, and the 47 kΩ resistor of the board pulls it to 0"
+  },
+  "guide": [
+    {"text": {"tr": "Uno kullanıyorsan 3V3 ucunu 5 V'a, GND'yi GND'ye, OUT'u 2. pine bağla. 3,3 V ile çalışan kartta 3V3 ucunu 3,3 V'a bağla.", "en": "With an Uno connect the pin 3V3 to 5 V, GND to GND and OUT to pin 2. With a board that runs on 3.3 V connect 3V3 to 3.3 V."}, "pins": ["3V3", "GND", "OUT"]},
+    {"text": {"tr": "Güç verdikten sonra 30 saniye bekle; bunun için setup() içine delay(30000); yazabilirsin.", "en": "Wait 30 seconds after power-on; for that you can write delay(30000); in setup()."}},
+    {"text": {"tr": "Hareket bitince ışık hemen sönmesin diye son hareketin zamanını millis() ile sakla ve ışığı 10 saniye sonra kapat.", "en": "To keep the light from going out at once store the time of the last motion with millis() and switch off 10 seconds later."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sensörü insanların önünden yanlamasına geçeceği yere koy. Ona doğru yürüyen birini fark etmeyebilir.", "en": "Mount it where people walk across in front of it. It may not notice someone who walks straight towards it."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun PIR Breakout - 170uA (EKMC4607112K), product 17372, SparkFun", "url": "https://www.sparkfun.com/products/17372", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "EKMC460711xK PIR Motion Sensor PaPIRs, specification, Panasonic", "url": "https://cdn.sparkfun.com/assets/7/2/a/4/3/EKMC460711xK_Spec.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/SparkFun_PIR_Breakout", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker; size of the sensor: page 1 of its data sheet; print and lens: photo of the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "How long OUT stays at 1 after a motion is not named, so it follows the motion directly here. The 30 seconds of getting ready are not calculated. The 5 kΩ of the output is worked out from the guaranteed edge. The pin names stand only on the back of the board."
+  }
+}

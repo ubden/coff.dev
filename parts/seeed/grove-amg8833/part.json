@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "seeed/grove-amg8833",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Infrared Temperature Sensor Array (AMG8833)",
+  "title": {"tr": "Isı kamerası, 8 x 8 nokta (Grove AMG8833)", "en": "Heat camera, 8 x 8 dots (Grove AMG8833)"},
+  "category": "sensor",
+  "summary": {"tr": "Sıcaklığı 8 sıra ve 8 sütun halinde 64 noktada, dokunmadan ölçer. Elini, sıcak bir bardağı ya da odaya giren birini renkli kareler olarak gösterebilirsin. Resim çok kabadır, yüz tanımaz. Doğruluğu 2,5 °C'dir, ateş ölçmek için uygun değildir.", "en": "It measures temperature at 64 dots in 8 rows and 8 columns without touching. You can show your hand, a hot cup or a person entering the room as coloured squares. The picture is very coarse and knows no faces. It is exact to 2.5 °C, so it is not for measuring fever."},
+  "chip": "AMG8833",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "AMG8833", "Grid-EYE", "Panasonic", "termal kamera", "ısı kamerası", "kızılötesi", "thermal camera", "infrared array", "I2C", "0x68", "0x69"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki AD noktası", "en": "Pad AD on the back"}, "default": "0x68", "options": [{"value": "0x68", "label": {"tr": "Geldiği gibi (0x68)", "en": "As delivered (0x68)"}}, {"value": "0x69", "label": {"tr": "Değiştirilmiş (0x69)", "en": "Changed (0x69)"}}]}},
+  "pins": [
+    {"id": "SCL", "at": [5.24, 14.93], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [5.24, 12.93], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Adresi 0x68'dir. Arkadaki AD noktasıyla 0x69 yapılabilir.", "en": "Its address is 0x68. The pad AD on the back can change it to 0x69."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.24, 10.93], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA rise up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.24, 8.93], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "sot23", "at": [17.84, 10.66], "pins": 3, "rot": 180},
+    {"use": "sot23", "at": [17.84, 13.83], "pins": 3, "rot": 180},
+    {"use": "sot23", "at": [17.84, 16.37], "pins": 3, "rot": 180},
+    {"use": "passive", "at": [20.51, 9.13], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "block", "id": "sensor", "at": [31.43, 11.93], "w": 11.6, "h": 8, "height": 4.3, "title": {"tr": "AMG8833 sensörü", "en": "AMG8833 sensor"}, "info": {"tr": "Küçük pencerenin arkasında 64 ısı ölçer durur. 60 derecelik bir açıyı görür; cam ve plastiğin arkasını göremez.", "en": "Behind the small window are 64 heat meters. It sees an angle of 60 degrees and cannot look through glass or plastic."}, "tone": "#b9bfc5", "r": 0.4, "material": "metal"},
+    {"use": "disc", "at": [31.43, 11.93], "d": 2.6, "tone": "#1d2126", "height": 4.35},
+    {"use": "passive", "at": [16.95, 6.85], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [18.35, 6.85], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.51, 6.85], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [22.16, 9.13], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [22.16, 16.37], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.43, 13.83], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.43, 16.37], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.51, 13.83], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.51, 16.37], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.43, 6.85], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.51, 11.29], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.43, 9.13], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.43, 11.29], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [22.16, 11.29], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "silk-text", "at": [11.79, 14.93], "text": "SCL", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.79, 13.02], "text": "SDA", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.79, 10.99], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.79, 8.96], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "block", "at": [10.34, 8.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 10.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 12.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 14.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.24, 11.93], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.94, 11.93], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.64, 11.93], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
+    "supplyMilliamps": {"value": 4.5, "source": "datasheet", "where": "Performance table, current consumption in normal mode, typical 4.5 mA", "when": {"tr": "Yalnız sensör, ölçüm yaparken. Karttaki regülatör ve dirençler biraz ekler.", "en": "The sensor alone while it measures. The regulator and the resistors of the board add a little."}}
+  },
+  "i2c": {"addresses": ["0x68", "0x69"], "source": "wiki"},
+  "senses": [
+    {"id": "target", "min": 0, "max": 80, "source": "wiki"},
+    {"id": "celsius", "min": 0, "max": 80, "source": "wiki"}
+  ],
+  "works": {
+    "as": "amg8833",
+    "source": "datasheet",
+    "where": "Output: 64 temperatures in steps of 0.25 °C and a thermistor; the numbers of the registers are those that the library Adafruit_AMG88xx uses"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_AMG88xx kütüphanesinde adresi elle ver: amg.begin(0x68). Sonra readPixels() 64 sıcaklığı bir diziye yazar.", "en": "In the library Adafruit_AMG88xx give the address yourself: amg.begin(0x68). Then readPixels() writes 64 temperatures into an array."}},
+    {"text": {"tr": "Açtıktan sonra 15 saniye bekle, değerler ancak o zaman oturur. Saniyede 10'dan sık okuma, yeni resim gelmez.", "en": "Wait 15 seconds after switching on, only then the values settle. Do not read more than 10 times a second, there is no new picture."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Infrared Temperature Sensor Array (AMG8833), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Infrared_Temperature_Sensor_Array-AMG8833/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Infrared Temperature Sensor Array (AMG8833), schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Infrared_Temperature_Sensor_Array-AMG8833/res/Grove%20-%20Infrared%20Array%20Sensor%20(AMG8833).zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Grid-EYE AMG88 data sheet, Panasonic (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Infrared_Temperature_Sensor_Array-AMG8833/res/AMG88.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page names no current for the whole module. The data sheet does not list the registers; they come from the library. The interrupt is only a round pad on the back and is not drawn."
+  }
+}

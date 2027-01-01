@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "pololu/d24v22f5",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "D24V22F5 5 V 2.5 A step-down regulator (item 2858)",
+  "title": {"tr": "Servo ve kart için 5 V 2,5 A düşürücü (D24V22F5)", "en": "5 V 2.5 A step-down for servos and boards (D24V22F5)"},
+  "category": "power",
+  "summary": {"tr": "Kartını ve üç dört küçük servoyu pilden beslemek için 5 V yapar. Artı ile eksiyi ters bağlarsan kendini korur; iki deliğiyle robotun gövdesine vidalanır. Uzun süre çok akım çekince ısınır, üstü kapalı bir kutuda daha az akım verebilir.", "en": "Makes 5 V to feed your board and three to four small servos from a battery. It protects itself if plus and minus are swapped, and two holes hold it on the body of a robot. With a large current for a long time it gets hot; inside a closed box it can give less."},
+  "aliases": ["2858", "D24V22F5", "5V 2.5A", "servo beslemesi", "servo power", "BEC", "UBEC", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "5 V", "Pololu"],
+  "size": [17.78, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "PG", "at": [1.27, 16.51], "kind": "output", "style": "hole", "side": "bottom", "optional": true, "functions": ["Power good", "SINK"], "notes": [{"level": "info", "text": {"tr": "Çıkış 5 V'tan uzaklaşınca 0 olur, yoksa boştadır. Okumak istersen pini INPUT_PULLUP olarak ayarla.", "en": "It is 0 while the output is far from 5 V, otherwise it floats. If you want to read it, set the pin of your board to INPUT_PULLUP."}, "source": "product"}]},
+    {"id": "EN", "at": [3.81, 16.51], "kind": "control", "style": "hole", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "caution", "text": {"tr": "Boşken modül çalışır. 0 yaparsan çıkış kapanır, pil boşuna harcanmaz. Bu pinde giriş gerilimi görülür; kartının pinine doğrudan bağlama, arada bir transistör kullan.", "en": "Open, the module works. At 0 the output is off and the battery is saved. This pin shows the input voltage: do not connect it straight to a pin of your board, use a transistor in between."}, "source": "product"}]},
+    {"id": "VIN", "at": [6.35, 16.51], "kind": "supply", "style": "hole", "side": "bottom", "ownSupply": true, "volts": 7.4, "functions": ["Input 6-36 V"], "notes": [{"level": "caution", "text": {"tr": "Pilin ya da adaptörün artısı, 6 V ile 36 V arası. Ters bağlanırsa modül kendini korur; yine de önce ölç.", "en": "The plus of the battery or adapter, 6 V to 36 V. The module protects itself if it is connected the wrong way round; measure first all the same."}, "source": "product"}]},
+    {"id": "GND", "label": "GND", "at": [8.89, 16.51], "kind": "ground", "style": "hole", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]},
+    {"id": "VOUT", "at": [11.43, 16.51], "kind": "rail", "converts": "down", "enable": "EN", "style": "hole", "side": "bottom", "optional": true, "volts": 5, "functions": ["Output 5 V"], "notes": [{"level": "danger", "text": {"tr": "Buradan 5 V çıkar, 2 A'den çok akım gelir. GND'ye değdirme. Kartı USB'den de besliyorsan buradan ayrıca 5 V verme.", "en": "5 V come out here, with more than 2 A. Do not let it touch GND. If your board is also fed by USB, do not feed it 5 V from here as well."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [1.27, 5.84], "kind": "ground", "style": "hole", "side": "left", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.29, 2.29], "d": 2.18},
+    {"use": "mounting-hole", "at": [15.5, 15.5], "d": 2.18},
+    {"use": "block", "id": "coil", "at": [13.85, 3.7], "w": 6, "h": 6, "tone": "#34373b", "r": 1.1, "height": 4, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Çip açıkken enerji depolar, kapalıyken geri verir. Böylece çıkışa düzgün bir akım gider.", "en": "It stores energy while the chip is switched on and gives it back while it is off, so a steady current flows to the output."}},
+    {"use": "passive", "at": [5.85, 4.81], "rot": 90, "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [6.89, 1.53], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [11.81, 14.3], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.29, 5.98], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [9.29, 4.45], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [8.78, 14.36], "kind": "c", "size": "0805"},
+    {"use": "cap-can", "id": "cap-in", "at": [3.94, 10.55], "d": 6.3, "height": 7.7, "text": "47", "title": {"tr": "Giriş kondansatörü", "en": "Input capacitor"}, "info": {"tr": "47 µF. Girişteki gerilimi sakin tutar.", "en": "47 µF. It keeps the input voltage calm."}},
+    {"use": "cap-can", "id": "cap-out", "at": [11.95, 10.17], "d": 6.3, "height": 7.7, "text": "330", "title": {"tr": "Çıkış kondansatörü", "en": "Output capacitor"}, "info": {"tr": "330 µF. Servolar birden akım isteyince 5 V'un çökmesini azaltır.", "en": "330 µF. When servos suddenly want current it keeps the 5 V from dropping much."}},
+    {"use": "silk-text", "at": [2.6, 14.7], "rot": -90, "text": "PG", "size": 1},
+    {"use": "silk-text", "at": [5.3, 14.5], "rot": -90, "text": "EN", "size": 1},
+    {"use": "silk-text", "at": [6.75, 14.6], "rot": -90, "text": "IN", "size": 1},
+    {"use": "silk-text", "at": [13.2, 16.1], "rot": -90, "text": "OUT", "size": 1},
+    {"use": "silk-text", "at": [1.75, 4.15], "text": "GND", "size": 1},
+    {"use": "mounting-hole", "at": [1.27, 16.51], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [3.81, 16.51], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [6.35, 16.51], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [8.89, 16.51], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [11.43, 16.51], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [1.27, 5.84], "d": 1.02, "ring": true}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.3, "source": "specs", "where": "Specs, notes: 5.3 V for small loads, rising to around 5.8 V at 2.5 A output", "when": {"tr": "Küçük yükler için; 2,5 A çekerken yaklaşık 5,8 V gerekir. 6 V'un altına inme.", "en": "For small loads; at 2.5 A about 5.8 V are needed. Stay above 6 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. 24 V'luk bir adaptör altında kalır.", "en": "The upper edge. A 24 V adapter stays below it."}},
+    "dropoutVolts": {"value": 0.3, "source": "specs", "where": "Specs, notes: 5.3 V for small loads, rising to around 5.8 V at 2.5 A output", "when": {"tr": "Küçük yükler için, 5 V'luk çıkışa göre. 2,5 A'de yaklaşık 0,8 V olur.", "en": "For small loads, against the 5 V of the output. It is about 0.8 V at 2.5 A."}},
+    "railMilliampsMax": {"value": 2200, "source": "specs", "where": "Specs, continuous output current 2.2 A, typical at 24 V in, limited by heat", "when": {"tr": "Sürekli, giriş 24 V iken. Daha düşük girişte biraz daha çok, sıcak yerde daha az.", "en": "Continuous, with 24 V at the input. A little more with a lower input, less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "7,4 V pil yuvasının ya da 12 V'luk bir adaptörün artısını VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 7.4 V battery holder or of a 12 V adapter to VIN and the minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VOUT'u servoların kırmızı teline, GND'yi kahverengi ya da siyah teline bağla.", "en": "Connect VOUT to the red wires of the servos and GND to their brown or black wires."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Kartın GND pinini de bu GND'ye bağla, yoksa servolar sinyali anlamaz. Kenardaki ikinci GND deliği bunun içindir.", "en": "Connect GND of your board to this GND too, or the servos do not understand the signal. The second GND hole at the edge is there for it."}, "pins": ["GND2"]},
+    {"text": {"tr": "Servoların zorlanınca çektiği akımları topla. Toplam 2,2 A'i geçerse daha güçlü bir modül kullan.", "en": "Add up the currents that the servos draw under heavy load. If they come to more than 2.2 A, use a stronger module."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pololu 5V, 2.5A Step-Down Voltage Regulator D24V22F5, item 2858, Pololu", "url": "https://www.pololu.com/product/2858", "accessed": "2027-01-01"},
+    {"id": "specs", "title": "Item 2858, specs, Pololu", "url": "https://www.pololu.com/product/2858/specs", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2858, Pololu", "url": "https://www.pololu.com/file/0J1031/d24v22fx-step-down-voltage-regulator-dimension-diagram.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.7 x 0.7 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo. The dimension diagram does not show the exact edge of the coil; its place is read off the photo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "PG stays without a voltage in the calculation. The drop-out is the one for a small load, it does not grow with the load there. The heat of the module is not calculated. Beside the GND hole of the row there is no print."
+  }
+}

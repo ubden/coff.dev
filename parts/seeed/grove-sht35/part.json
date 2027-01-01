@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "seeed/grove-sht35",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - I2C High Accuracy Temp&Humi Sensor (SHT35)",
+  "title": {"tr": "Hassas nem ve sıcaklık sensörü (Grove SHT35)", "en": "Precise humidity and temperature sensor (Grove SHT35)"},
+  "category": "sensor",
+  "summary": {"tr": "SHT3x ailesinin en doğru üyesi: sıcaklıkta 0,1 °C, nemde %1,5. Kuluçka kutusu ya da müze vitrini gibi küçük farkların önemli olduğu yerde işe yarar. Adresi, kardeşi SHT31'in aksine 0x45'tir; örnek programdaki adresi değiştirmeyi unutma.", "en": "The most exact member of the SHT3x family: 0.1 °C and 1.5 % humidity. Useful where small differences matter, as in an egg incubator or a museum showcase. Unlike its sister SHT31 it answers at 0x45, so change the address in the example program."},
+  "chip": "SHT35",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "SHT35", "SHT3x", "Sensirion", "nem", "sıcaklık", "termometre", "kuluçka", "humidity", "temperature", "I2C", "0x45", "0x44", "101020592"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92ZM28.35 7.43L34.59 7.43L34.59 16.43L28.35 16.43L28.35 15.43L33.59 15.43L33.59 8.43L28.35 8.43Z"}, "color": "blue", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x45", "options": [{"value": "0x45", "label": {"tr": "Geldiği gibi (0x45)", "en": "As delivered (0x45)"}}, {"value": "0x44", "label": {"tr": "Değiştirilmiş (0x44)", "en": "Changed (0x44)"}}]}},
+  "pins": [
+    {"id": "SCL", "at": [5.25, 14.92], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [5.25, 12.92], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Adresi 0x45'tir. Arkadaki noktalarla 0x44 yapılabilir.", "en": "Its address is 0x45. The pads on the back can change it to 0x44."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.25, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA rise up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.25, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "mounting-hole", "id": "spare", "at": [23.18, 3.67], "d": 1, "ring": 0.4, "title": {"tr": "Boş delikler", "en": "Empty holes"}, "info": {"tr": "ALERT çipin uyarı ucuna, RST sıfırlama ucuna gider. Grove kablosu kullanırken boş kalırlar.", "en": "ALERT leads to the alarm pin of the chip, RST to its reset pin. They stay empty while you use the Grove cable."}},
+    {"use": "mounting-hole", "at": [25.72, 3.67], "d": 1, "ring": 0.4},
+    {"use": "chip", "id": "sensor", "at": [30.92, 11.93], "w": 2.5, "h": 2.5, "sides": [0, 0], "lead": "none", "height": 0.9, "mark": "none", "title": {"tr": "SHT35 çipi", "en": "SHT35 chip"}, "info": {"tr": "Ortasındaki açıklıktan hava girer. Açıklığa dokunma, su ya da yapıştırıcı değdirme.", "en": "Air enters through the opening in the middle. Do not touch it and keep water and glue away."}},
+    {"use": "disc", "at": [30.92, 11.93], "d": 1.1, "tone": "#4a5058", "height": 0.92},
+    {"use": "passive", "at": [22.54, 11.93], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [22.54, 8.88], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [22.54, 13.45], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [22.54, 14.98], "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [11.67, 8.96], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 10.86], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 12.89], "text": "SDA", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 14.93], "text": "SCL", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [20.69, 5.72], "text": "ALERT", "size": 0.8, "align": "left"},
+    {"use": "silk-text", "at": [25, 5.78], "text": "RST", "size": 0.93, "align": "left"},
+    {"use": "block", "at": [10.35, 8.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 10.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 12.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 14.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.25, 11.92], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.95, 11.92], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.65, 11.92], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
+    "supplyMilliamps": {"value": 0.6, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 600 µA", "when": {"tr": "Yalnız ölçtüğü anda, tipik değer.", "en": "Only at the moment it measures, typical value."}}
+  },
+  "i2c": {"addresses": ["0x45", "0x44"], "source": "wiki"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "sht3x",
+    "source": "datasheet",
+    "where": "Section 4: commands, checksum in section 4.12, conversion of the signal in section 4.13"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_SHT31 kütüphanesi bu sensörle de çalışır; başlatırken sht31.begin(0x45) yaz.", "en": "The library Adafruit_SHT31 works with this sensor too; start it with sht31.begin(0x45)."}},
+    {"text": {"tr": "Saniyede bir ölçüm yeter. Çok sık ölçersen sensör kendi ısısıyla birkaç onda bir derece fazla gösterebilir.", "en": "One reading a second is enough. If you measure very often, the sensor may show some tenths of a degree too much from its own heat."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - I2C High Accuracy Temp&Humi Sensor (SHT35), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-I2C_High_Accuracy_Temp-Humi_Sensor-SHT35/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - I2C High Accuracy Temp&Humi Sensor (SHT35), schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-I2C_High_Accuracy_Temp-Humi_Sensor-SHT35/res/Grove%20-%20I2C%20High%20Accuracy%20Temp%26Humi%20Sensor%20(SHT35).zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SHT3x-DIS data sheet, Sensirion (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-I2C_High_Accuracy_Temp-Humi_Sensor-SHT35/res/Datasheet%20SHT3x-DIS.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The holes for RST and ALERT are empty on the real board and are not counted as pins. The current is for the sensor alone; the board adds a little."
+  }
+}

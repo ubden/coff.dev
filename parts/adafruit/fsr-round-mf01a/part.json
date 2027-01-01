@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "adafruit/fsr-round-mf01a",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Round Force-Sensitive Resistor (FSR) - 0.3 ~ 10 Newton [Alpha MF01A-N-221-A01]",
+  "title": {"tr": "Yuvarlak kuvvet sensörü (FSR, Alpha MF01A)", "en": "Round force sensor (FSR, Alpha MF01A)"},
+  "category": "sensor",
+  "summary": {"tr": "Bastıkça direnci düşen ince, yuvarlak bir folyo. Ne kadar sert bastığını anlayan bir düğme, vurunca ses çıkaran bir davul ya da adım sayan bir ayakkabı tabanı yapılır. Tuzağı tartı sanmaktır: iki parça aynı kuvvette yüzde 10 kadar farklı sonuç verebilir. \"Basıldı mı, ne kadar sert\" sorusunu yanıtlar, \"kaç gram\" sorusunu değil.", "en": "A thin round foil whose resistance falls when you press it. It makes a button that feels how hard you press, a drum pad, or an insole that counts steps. The trap is to take it for a scale: two pieces can differ by about 10 percent at the same force. It answers \"was it pressed, and how hard\", not \"how many grams\"."},
+  "aliases": ["166", "MF01A-N-221-A01", "MF01A", "FSR", "FSR402", "FSR 402", "kuvvet", "basınç", "baskı", "force", "pressure", "Alpha", "kuvvet duyarlı direnç", "force sensitive resistor"],
+  "size": [18.4, 60.6],
+  "pins": [
+    {"id": "1", "at": [7.93, 60.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Aslında bir dirençtir ve yönü yoktur: iki bacaktan hangisini nereye bağladığın fark etmez.", "en": "It is basically a resistor and has no direction: it does not matter which leg goes where."}, "source": "product"}, {"level": "caution", "text": {"tr": "Bacakları lehimlemeye çalışma: havya birkaç saniyede plastiği eritir. Breadboard'a, klemense ya da dişi konnektöre tak.", "en": "Do not try to solder the legs: the iron melts the plastic within a few seconds. Use a breadboard, a terminal block or a female connector."}, "source": "product"}]},
+    {"id": "2", "at": [10.47, 60.3], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Kuvvet", "en": "Force"}, "steps": [{"label": {"tr": "Basılmıyor", "en": "Not pressed"}, "ohms": 20000000}, {"label": {"tr": "Hafif dokunuş, yaklaşık 20 g", "en": "Light touch, about 20 g"}, "ohms": 30000}, {"label": {"tr": "Parmakla basış, yaklaşık 100 g", "en": "Finger press, about 100 g"}, "ohms": 6000}, {"label": {"tr": "Sert basış, yaklaşık 1 kg", "en": "Hard press, about 1 kg"}, "ohms": 1000}], "source": "learn"},
+  "drawing": [
+    {"use": "leg", "at": [7.93, 56.2], "to": [0, 4.4], "width": 0.7},
+    {"use": "leg", "at": [10.47, 56.2], "to": [0, 4.4], "width": 0.7},
+    {"use": "block", "id": "tail", "at": [9.2, 36.6], "w": 7.62, "h": 40.4, "tone": "#5c9c90", "r": 0.3, "height": 0.35, "title": {"tr": "Şerit", "en": "Tail"}, "info": {"tr": "İçinden iki gümüş yol geçer. Şeridi geniş bir yay yapacak biçimde kıvırabilirsin, ama bacakların takıldığı yerden katlama.", "en": "Two silver tracks run inside. You may bend the tail in a wide curve, but do not fold it where the legs are fixed."}},
+    {"use": "block", "at": [7.85, 36.6], "w": 1.5, "h": 40, "tone": "#cfd2cd", "r": 0.2, "height": 0.38},
+    {"use": "block", "at": [10.55, 36.6], "w": 1.5, "h": 40, "tone": "#cfd2cd", "r": 0.2, "height": 0.38},
+    {"use": "disc", "at": [9.2, 9.2], "d": 18.3, "tone": "#26292b", "height": 0.45},
+    {"use": "disc", "id": "pad", "at": [9.2, 9.2], "d": 14.7, "tone": "#b8b4a6", "height": 0.5, "title": {"tr": "Basılan yer", "en": "Place to press"}, "info": {"tr": "Çapı 14,7 mm'dir. Sert bastıkça üst tabaka, alttaki tarak biçimli yollara daha çok değer ve direnç düşer. Kuvveti bu dairenin ortasına veren küçük bir lastik ayak daha düzenli sonuç verir.", "en": "It measures 14.7 mm across. The harder you press, the more the top layer touches the comb of tracks below and the lower the resistance. A small rubber foot that puts the force on the middle gives a steadier result."}},
+    {"use": "silk-path", "at": [9.2, 9.2], "w": 14.2, "h": 14.2, "color": "#8a877b", "width": 0.28, "d": "M-2.37 -6.88H2.37 M-3.97 -6.02H3.97 M-4.96 -5.16H4.96 M-5.66 -4.3H5.66 M-6.18 -3.44H6.18 M-6.55 -2.58H6.55 M-6.8 -1.72H6.8 M-6.95 -0.86H6.95 M-7 0H7 M-6.95 0.86H6.95 M-6.8 1.72H6.8 M-6.55 2.58H6.55 M-6.18 3.44H6.18 M-5.66 4.3H5.66 M-4.96 5.16H4.96 M-3.97 6.02H3.97 M-2.37 6.88H2.37"},
+    {"use": "block", "at": [7.93, 55.6], "w": 1.5, "h": 2.6, "tone": "#c3c8cc", "r": 0.2, "height": 0.6, "material": "metal"},
+    {"use": "block", "at": [10.47, 55.6], "w": 1.5, "h": 2.6, "tone": "#c3c8cc", "r": 0.2, "height": 0.6, "material": "metal"}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Bir bacağı kartın 3,3 V pinine, Uno gibi 5 V'luk bir kartta 5 V pinine bağla.", "en": "Connect one leg to the 3.3 V pin of the board, on a 5 V board like the Uno to 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağı analog okuyan bir pine bağla ve bu pin ile GND arasına 10 kΩ direnç koy. Sert bastıkça okuduğun sayı büyür: Uno'da hafif dokunuşta yaklaşık 255, sert basışta 930.", "en": "Connect the other leg to a pin that reads analog values and put 10 kΩ between this pin and GND. The harder you press, the bigger the number: on an Uno about 255 for a light touch and 930 for a hard press."}, "pins": ["2"]},
+    {"text": {"tr": "Yalnız hafif dokunuşu yakalamak istiyorsan 10 kΩ yerine 100 kΩ koy. O zaman sayı daha az kuvvetle büyür.", "en": "To catch only a light touch, take 100 kΩ instead of 10 kΩ. Then the number rises with less force."}, "pins": ["2"]},
+    {"text": {"tr": "Programdaki sınırı tahmin etme: basmadan ve basarken okuduğun iki sayıyı not et, sınırı ikisinin arasından seç.", "en": "Do not guess the limit in the program: write down the two numbers without and with your finger and choose a limit between them."}},
+    {"text": {"tr": "Üstünde duran bir ağırlıkta okunan değer yavaş yavaş kayar. Düğme ve adım için uygundur, saatlerce duran bir yük için değil.", "en": "Under a weight that stays on it, the reading slowly drifts. It suits buttons and steps, not a load that rests for hours."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Round Force-Sensitive Resistor (FSR) [Alpha MF01A-N-221-A01], product 166, Adafruit", "url": "https://www.adafruit.com/product/166", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Membrane Force Sensor MF01A-N-221-A01, Taiwan Alpha Electronic (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/166/166_MF01A-A01.pdf", "accessed": "2027-01-01"},
+    {"id": "learn", "title": "Force Sensitive Resistor (FSR), Using an FSR, Adafruit Learning System", "url": "https://learn.adafruit.com/force-sensitive-resistor-fsr/using-an-fsr", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Data sheet, page 1: active area 14.7 mm, round part 18.3 mm, 56.3 mm long without the legs, legs 4 mm, tail 7.62 mm wide, legs 2.54 mm apart. Colours: photo of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The data sheet (30 to 1000 g, more than 20 MΩ unloaded) has no curve of force and resistance and no limit for the current. The steps come from the table of the Adafruit guide, which was made for a similar sensor of Interlink. Difference between two pieces: 5 % in the data sheet, 10 % at the shop."
+  }
+}

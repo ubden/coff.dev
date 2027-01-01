@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-mic",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit MIC",
+  "title": {"tr": "Mikrofonlu ses sensörü (M5Stack Unit MIC)", "en": "Sound sensor with microphone (M5Stack Unit MIC)"},
+  "category": "sensor",
+  "summary": {"tr": "Sesi duyar ve iki yoldan haber verir: beyaz tel sesin dalgasını, sarı tel yalnız \"sınırı geçti\" bilgisini taşır. Alkışla yanan lamba ya da gürültü göstergesi için uygundur. Beyaz telden tek bir sayı okumak işe yaramaz, dalganın neresine denk geldiğin belli olmaz: 50 ms boyunca en büyük ile en küçüğün farkına bak.", "en": "It hears sound and reports in two ways: the white wire carries the wave of the sound, the yellow one only says \"over the limit\". Good for a lamp that reacts to a clap or a noise meter. A single number from the white wire is of no use, since you do not know which part of the wave you hit: look for 50 ms and take the largest minus the smallest."},
+  "chip": "MAX4466",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit MIC", "U096", "MAX4466", "LM393", "microphone", "mikrofon", "ses", "sound", "noise", "gürültü", "alkış", "clap"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu 3,3 V’a düşürür; 3,3 V verirsen devreye daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "DOUT", "at": [13, 30.4], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["1 when loud"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Ses, mavi vidayla ayarladığın sınırı geçince 1 olur. Çok kısa sürer, bu yüzden kesme (attachInterrupt) ile yakalamak daha kolaydır.", "en": "It becomes 1 when the sound passes the limit set with the blue screw. That is very short, so it is easier to catch with an interrupt (attachInterrupt)."}, "source": "sch"}]},
+    {"id": "AOUT", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Sessizlikte 1,65 V’ta durur, ses gelince bunun iki yanına salınır.", "en": "It rests at 1.65 V in silence and swings to both sides of it with sound."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "disc", "id": "mic", "hand": "feel:loudness", "at": [12, 6], "d": 5.2, "tone": "#5b6166", "height": 8.02, "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Sesi küçük bir gerilime çevirir; içerideki yükselteç bunu 101 kat büyütür.", "en": "It turns sound into a small voltage; the amplifier inside makes it 101 times larger."}},
+    {"use": "disc", "at": [12, 6], "d": 3.9, "tone": "#23272a", "height": 8.04},
+    {"use": "trimmer", "id": "trimmer", "at": [12, 13.75], "w": 6.9, "h": 7.1, "tone": "#2f74c4", "title": {"tr": "Eşik vidası", "en": "Threshold screw"}, "info": {"tr": "Sarı telin hangi ses gürlüğünde 1 olacağını bu vidayla ayarlarsın.", "en": "This screw sets how loud a sound must be until the yellow wire turns to 1."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Specification, input voltage 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}}
+  },
+  "senses": [
+    {"id": "loudness"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"AOUT": {"of": "loudness", "at": [[0, 1.65], [20, 1.7], [100, 2.6]], "ohms": 100, "swings": 500}, "DOUT": {"of": "loudness", "at": [[49, 0], [50, 3.3]], "ohms": 10000, "sinks": 38}},
+    "source": "sch",
+    "where": "AOUT rests at half of the 3.3 V behind the regulator, gain 101 (100 kΩ to 1 kΩ); LM393 with 10 kΩ to 3.3 V is 1 while AOUT is above the voltage of the trimmer. The size of the swing, the limit and the 38 Ω are examples"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir analog pine, sarı teli kesme alabilen bir dijital pine bağla (Uno: 2 ya da 3).", "en": "Connect the white wire to an analog pin and the yellow one to a digital pin that can interrupt (Uno: 2 or 3)."}, "pins": ["AOUT", "DOUT"]},
+    {"text": {"tr": "Sessizken analogRead() Uno kartında 338 dolayında durur. 50 ms boyunca oku, en büyük eksi en küçük gürlüğü verir.", "en": "In silence analogRead() stays near 338 on an Uno. Read for 50 ms; the largest minus the smallest is the loudness."}, "pins": ["AOUT"]},
+    {"text": {"tr": "Vidayı sessizlikte sarı tel 0 olana kadar çevir, sonra alkışla dene.", "en": "Turn the screw until the yellow wire is 0 in silence, then try it with a clap."}, "pins": ["DOUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit MIC, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_MIC", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/mic/Module%20Size.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/mic/mic_sch_01.webp", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "MAX4465 to MAX4469 microphone amplifier data sheet, Maxim (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/MAX4466_V2.PDF", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker names no numbers for the swing of each loudness, for the limit of the digital output or for the current; the first two are an example. In the program the yellow wire stays 1 as long as it is loud and the screw does not turn."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "waveshare/lcd-114-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "1.14inch LCD Module",
+  "title": {"tr": "Küçük renkli IPS ekran (1,14 inç)", "en": "Small colour IPS display (1.14 inch)"},
+  "category": "display",
+  "summary": {"tr": "240 x 135 noktalı küçük ve geniş bir renkli ekran. Bir iki satır yazı ve bir simge sığar; cebe giren ölçüm aletleri ve küçük oyunlar için uygundur.", "en": "A small wide colour display with 240 x 135 dots. A line or two of text and an icon fit on it, so it suits pocket meters and small games."},
+  "chip": "ST7789",
+  "aliases": ["18231", "ST7789", "ST7789VW", "IPS", "TFT", "renkli ekran", "colour display", "color display", "LCD", "SPI ekran", "1.14 inch", "1,14 inç", "135x240", "240x135", "küçük ekran"],
+  "size": [35, 32],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.5}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [26.39, 2.95], "kind": "supply", "side": "top", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Kartın 3,3 V pinine bağla. Üretici 5 V de yazar, ama devre şemasında VCC doğrudan ekrana gider; onun çipi 5 V'a dayanmaz.", "en": "Connect it to the 3.3 V pin of the board. The maker also names 5 V, but in the circuit diagram VCC goes straight to the glass, and its chip does not stand 5 V."}, "source": "sch"}]},
+    {"id": "GND", "at": [23.85, 2.95], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "DIN", "at": [21.31, 2.95], "kind": "input", "side": "top", "functions": ["SPI MOSI"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "CLK", "at": [18.77, 2.95], "kind": "input", "side": "top", "functions": ["SPI SCK"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "CS", "at": [16.23, 2.95], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "DC", "at": [13.69, 2.95], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "RST", "at": [11.15, 2.95], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "BL", "optional": true, "at": [8.61, 2.95], "kind": "input", "side": "top", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır. Boş kalırsa yanar, 0 olunca söner. Parlaklığı PWM ile kısabilirsin.", "en": "The switch of the backlight. It is lit while the pin is open and dark while it is 0. PWM can dim it."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 3, "ring": 0.5},
+    {"use": "mounting-hole", "at": [32.5, 2.5], "d": 3, "ring": 0.5},
+    {"use": "mounting-hole", "at": [2.5, 29.5], "d": 3, "ring": 0.5},
+    {"use": "mounting-hole", "at": [32.5, 29.5], "d": 3, "ring": 0.5},
+    {"use": "silk-text", "at": [26.39, 4.95], "text": "VCC", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [23.85, 4.95], "text": "GND", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [21.31, 4.95], "text": "DIN", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [18.77, 4.95], "text": "CLK", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [16.23, 4.95], "text": "CS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [13.69, 4.95], "text": "DC", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [11.15, 4.95], "text": "RST", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.61, 4.95], "text": "BL", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [17.5, 29.2], "text": "1.14inch LCD Module", "size": 1.6, "weight": 700},
+    {"use": "block", "at": [17.45, 15.8], "w": 32.3, "h": 18.2, "tone": "#e6e8ea", "r": 0.2, "height": 0.5},
+    {"use": "block", "at": [33, 15.6], "w": 1.5, "h": 9.5, "tone": "#2a2320", "r": 0.2, "height": 1.0},
+    {"use": "screen", "id": "screen", "at": [15.8, 15.8], "rot": -90, "w": 14.86, "h": 24.91, "frame": [1.35, 1.45, 1.35, 4.2], "kind": "tft", "pixels": [135, 240], "height": 1.7, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "135 x 240 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler. IPS, yandan bakınca da renklerin bozulmadığı ekran türüdür.", "en": "135 x 240 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them. IPS is a kind of screen whose colours stay right when seen from the side."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 3.3, "source": "chip", "where": "Section 7.2, DC characteristics, system voltage VDD, max 3.3 V", "when": {"tr": "Ekran çipinin çalışma aralığının üst ucu; şemada VCC doğrudan ona gider. Çip 4,6 V'un üstünde bozulabilir.", "en": "Upper end of the working range of the chip in the display; in the diagram VCC goes straight to it. Above 4.6 V the chip can be damaged."}},
+    "inputHighVoltsMin": {"value": 2.31, "source": "chip", "where": "Section 7.2, logic high level input voltage, min 0.7 x VDDI; calculated for VDDI = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.8, "source": "chip", "where": "Section 7.1, Table 1, absolute maximum ratings, logic input voltage range up to VDDI + 0.5 V; calculated for VDDI = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}},
+    "supplyMilliamps": {"value": 29.5, "source": "wiki", "where": "Questions and answers, maximum power consumption: 3.3V 29.5mA", "when": {"tr": "3,3 V ile, modülün en çok harcadığı an.", "en": "At 3.3 V, when the module takes the most."}}
+  },
+  "works": {
+    "as": "st7789",
+    "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"},
+    "open": ["BL"],
+    "source": "sch",
+    "where": "BL switches the transistor of the backlight, R3 pulls it up, so an open pin means lit"
+  },
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 3,3 V pinine bağla.", "en": "Connect GND to GND and VCC to the 3.3 V pin of the board."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "CLK pinini kartın SCK pinine, DIN pinini MOSI pinine bağla. CS, DC ve RST için üç boş dijital pin seç.", "en": "Connect CLK to SCK and DIN to MOSI of the board. Choose three free digital pins for CS, DC and RST."}, "pins": ["CLK", "DIN", "CS", "DC", "RST"]},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesinde tft.init(135, 240); yaz. Ekranı yatay kullanmak için tft.setRotation(3); ekle.", "en": "In the program write tft.init(135, 240); with the library Adafruit_ST7789. To use the display lying on its side add tft.setRotation(3);"}},
+    {"text": {"tr": "Ölçüyü 240 x 240 yazarsan resim kayar. Bu ekran, çipin 240 x 320 noktalık belleğinin yalnız ortasını gösterir ve kütüphane bunu yazdığın ölçüden anlar.", "en": "If you write 240 x 240 as the size the picture is shifted. This display shows only the middle of the 240 x 320 dots in the memory of the chip, and the library knows that from the size you write."}},
+    {"text": {"tr": "BL boş kalırsa arka ışık hep yanar. Kısmak istersen PWM veren bir pine bağla.", "en": "With BL open the backlight is always lit. To dim it connect it to a pin with PWM."}, "pins": ["BL"]},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta sinyal hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on the signal lines. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["DIN", "CLK", "CS", "DC", "RST"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.14inch LCD Module, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/1.14inch_LCD_Module", "accessed": "2027-01-01"},
+    {"id": "product", "title": "1.14inch LCD Module, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/1.14inch-lcd-module.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "1.14inch LCD Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/4/44/1.14inch_LCD_Module_SchDoc.pdf", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "ST7789VW datasheet, Sitronix (copy at Waveshare)", "url": "https://files.waveshare.com/upload/a/ad/ST7789VW.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes and picture: size drawing on the product page and the measures in the wiki. Pin order: photos of both sides; the names are printed on the back and drawn on the front here. The cable socket on the back carries the same eight lines and is not drawn. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker names 5 V as a supply too, but the published diagram has no regulator; newer boards may differ. The place of the picture inside the glass is estimated from the photo."
+  }
+}

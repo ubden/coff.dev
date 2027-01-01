@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "sparkfun/photo-interrupter-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Photo Interrupter Breakout Board - GP1A57HRJ00F",
+  "title": {"tr": "Işık kapısı ara kartı (SparkFun GP1A57)", "en": "Light gate breakout (SparkFun GP1A57)"},
+  "category": "sensor",
+  "summary": {"tr": "U biçimli sensörün 10 mm'lik aralığından bir şey geçince haber verir. Delikli bir tekerlekle devir sayacı, bir yarıkla para sayan bir kumbara yapabilirsin. Aralık açıkken SIG 1, kapanınca 0 olur. Kart boş gelir: U biçimli sensörü ve 220 Ω direnci ayrıca alıp lehimlersin. 5 V ile çalışır.", "en": "It tells you when something passes through the 10 mm gap of its U-shaped sensor. With a wheel full of holes you get a rev counter, with a slot a money box that counts coins. SIG is 1 while the gap is free and 0 when it is blocked. The board comes bare: you buy the sensor and a 220 Ω resistor as well and solder them in. It works with 5 V."},
+  "chip": "GP1A57HRJ00F",
+  "aliases": ["BOB-09322", "9322", "GP1A57", "GP1A57HRJ00F", "foto interrupter", "ışık kapısı", "optik sensör", "devir sayacı", "enkoder", "para sayma", "photo interrupter", "photogate", "optical switch", "slot sensor", "rev counter", "SparkFun"],
+  "size": [20.32, 15.24],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "PWR", "at": [7.62, 2.54], "kind": "supply", "side": "top", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "5 V ver. Sensör en az 4,5 V ister, 3,3 V yetmez.", "en": "Give it 5 V. The sensor wants at least 4.5 V, so 3.3 V is not enough."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [10.16, 2.54], "kind": "ground", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağlanır.", "en": "Goes to GND of your board."}, "source": "design"}]},
+    {"id": "SIG", "at": [12.7, 2.54], "kind": "output", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Aralık açıkken 1, kapalıyken 0. 1 olunca yaklaşık 5 V verir; 3,3 V ile çalışan karta araya gerilim bölücü koymadan bağlama.", "en": "1 while the gap is free, 0 when it is blocked. Its 1 is about 5 V; put a voltage divider in between for a board that works with 3.3 V."}, "source": "datasheet"}], "functions": ["Digital out"]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "resistor", "at": [10.16, 6.35], "w": 5.6, "h": 1.9, "tone": "#d9c49a", "r": 0.7, "height": 2, "title": {"tr": "220 Ω direnç", "en": "220 Ω resistor"}, "info": {"tr": "Sensörün görünmez ışığının akımını sınırlar. Kartla gelmez, sen lehimlersin.", "en": "Limits the current of the invisible light of the sensor. It does not come with the board, you solder it in."}},
+    {"use": "block", "at": [8.5, 6.35], "w": 0.5, "h": 1.9, "tone": "#b3392f", "r": 0, "height": 2.02},
+    {"use": "block", "at": [9.6, 6.35], "w": 0.5, "h": 1.9, "tone": "#b3392f", "r": 0, "height": 2.02},
+    {"use": "block", "at": [10.7, 6.35], "w": 0.5, "h": 1.9, "tone": "#7a4a24", "r": 0, "height": 2.02},
+    {"use": "block", "at": [12.2, 6.35], "w": 0.5, "h": 1.9, "tone": "#b58a2c", "r": 0, "height": 2.02},
+    {"use": "block", "at": [6.9, 6.35], "w": 0.9, "h": 0.4, "tone": "#c9ced2", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [13.42, 6.35], "w": 0.9, "h": 0.4, "tone": "#c9ced2", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [10.16, 11.43], "w": 18.6, "h": 5, "tone": "#17191c", "r": 0.4, "height": 3},
+    {"use": "block", "at": [3.0, 11.43], "w": 4.3, "h": 5, "tone": "#1f2226", "r": 0.4, "height": 15.2},
+    {"use": "block", "at": [17.32, 11.43], "w": 4.3, "h": 5, "tone": "#1f2226", "r": 0.4, "height": 15.2, "id": "sensor", "title": {"tr": "Işık kapısı", "en": "Light gate"}, "info": {"tr": "Bir kolunda görünmez ışık veren LED, öteki kolunda onu gören çip vardır. Aralarına giren kâğıt, para ya da parmak ışığı keser.", "en": "One arm holds an LED with invisible light, the other a chip that sees it. Paper, a coin or a finger in between cuts the light off."}},
+    {"use": "silk-text", "at": [4.9, 2.54], "text": "PWR", "size": 1.0, "weight": 700},
+    {"use": "silk-text", "at": [15.3, 2.54], "text": "SIG", "size": 1.0, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 4.5], "text": "GND", "size": 0.9, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "Page 4, Electro-optical characteristics, operating supply voltage min 4.5 V", "when": {"tr": "Sensörün çalışma aralığının alt ucu.", "en": "Lower end of the working range of the sensor."}},
+    "supplyVoltsMax": {"value": 5, "source": "datasheet", "where": "Page 4, all output values are given for VCC = 5 V; operating supply voltage of the sensor alone up to 17 V", "when": {"tr": "220 Ω dirençle 5 V ver. Sensör tek başına 17 V'a kadar çalışır, ama o zaman ışığı için daha büyük direnç gerekir.", "en": "With the 220 Ω resistor give it 5 V. The sensor alone works up to 17 V, but its light would then need a bigger resistor."}},
+    "supplyMilliamps": {"value": 19, "source": "datasheet", "where": "Page 4, worked out: (5 V − 1.14 V) through 220 Ω is 17.5 mA, plus low level supply current 1.7 mA, all typical", "when": {"tr": "5 V ile, aralık kapalıyken, tipik. Çoğu sensörün görünmez ışığına gider.", "en": "With 5 V and the gap blocked, typical. Most of it goes to the invisible light of the sensor."}}
+  },
+  "senses": [
+    {"id": "touch"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "touch", "at": [[0, 1], [1, 0.03]], "share": true, "ohms": 15000, "sinks": 10, "snaps": true}},
+    "source": "datasheet",
+    "where": "Page 2, internal connection diagram with 15 kΩ from the output to VCC; page 4, low level output voltage 0.15 V typical when no light arrives"
+  },
+  "guide": [
+    {"text": {"tr": "Sensörü ve 220 Ω direnci karta lehimledikten sonra PWR'yi 5 V'a, GND'yi GND'ye, SIG'i 2. pine bağla.", "en": "Once the sensor and the 220 Ω resistor are soldered in, connect PWR to 5 V, GND to GND and SIG to pin 2."}, "pins": ["PWR", "GND", "SIG"]},
+    {"text": {"tr": "Aralığa bir karton parçası sok: digitalRead(2) 1'den 0'a düşer.", "en": "Put a piece of card into the gap: digitalRead(2) falls from 1 to 0."}, "pins": ["SIG"]},
+    {"text": {"tr": "Hızlı geçişleri saymak için kesme kullan: attachInterrupt(digitalPinToInterrupt(2), say, FALLING); Sinyal her düştüğünde kart senin yazdığın say() işlevini çağırır.", "en": "To count fast passes use an interrupt: attachInterrupt(digitalPinToInterrupt(2), count, FALLING); Each time the signal falls the board calls your function count()."}, "pins": ["SIG"]},
+    {"text": {"tr": "Güneş ışığında sayılar şaşarsa sensörü gölgede tut ya da üstünü siyah kartonla kapat.", "en": "If the counts go wrong in the sun keep it in the shade or cover it with black card."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Photo Interrupter Breakout Board - GP1A57HRJ00F, product 9322, SparkFun", "url": "https://www.sparkfun.com/products/9322", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "GP1A57HRJ00F Gap: 10mm Slit: 1.8mm OPIC Output Transmissive Photointerrupter, Sharp", "url": "https://www.sparkfun.com/datasheets/Components/GP1A57HRJ00F.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Photo_Interrupter_Breakout", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, pins and places of sensor and resistor: read from the open Eagle file of the maker; height of the sensor from its data sheet. Sensor and resistor are drawn in place although they are sold on their own. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The current of 19 mA is worked out from typical values. The place of the gap is right, but the program asks with a slider called touch, which here means something in the gap. The board is sold bare; the drawing shows it with sensor and resistor."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "adafruit/potentiometer-stemma",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear",
+  "title": {"tr": "Kablolu ayar düğmesi (STEMMA potansiyometre, 10 kΩ)", "en": "Knob on a cable (STEMMA potentiometer, 10 kΩ)"},
+  "category": "sensor",
+  "summary": {"tr": "Lehimsiz bağlanan bir ayar düğmesi: kablosunu tak, mili çevir, gerilim 0'dan beslemeye kadar düzgün artar. Ses, hız, ışık ya da menü ayarı için uygundur. Breadboard'a takılan bacaklı potansiyometre de aynı işi yapar; bunu ise yapacağın kutuya vidalayabilir, kabloyla karta uzatabilirsin.", "en": "A knob you connect without soldering: plug in the cable, turn the shaft, and the voltage rises evenly from 0 to the supply. Good for setting a volume, a speed, a light or a menu. A potentiometer with legs on a breadboard does the same job; this one can be screwed into a box and reaches the board with its cable."},
+  "aliases": ["4493", "potansiyometre", "potentiometer", "pot", "ayar düğmesi", "STEMMA", "JST PH", "10K", "10 kΩ", "B10K", "lineer", "linear", "knob"],
+  "size": [20.8, 27.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.4}, "color": "blue", "pinText": null},
+  "props": {"ohms": {"type": "number", "label": {"tr": "Toplam direnç", "en": "Total resistance"}, "unit": "Ω", "default": 10000, "min": 10000, "max": 10000}},
+  "pins": [
+    {"id": "S", "at": [8.5, 26.5], "kind": "output", "style": "socket", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kablonun beyaz teli. 0 V ile V pinindeki gerilim arasında, milin durduğu yere göre bir gerilim verir.", "en": "The white wire of the cable. It gives a voltage between 0 V and that of the pin V, depending on where the shaft stands."}, "source": "product"}]},
+    {"id": "V", "at": [10.4, 26.5], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kablonun kırmızı teli. Analog girişin dayandığı gerilimi ver: Uno'da 5 V, ESP32 ve Pico'da 3,3 V. Fazlası S telinden karta gider ve pini bozabilir.", "en": "The red wire of the cable. Give it the voltage that the analog input can take: 5 V on an Uno, 3.3 V on an ESP32 or a Pico. More goes through the wire S to the board and can damage the pin."}, "source": "product"}]},
+    {"id": "G", "at": [12.4, 26.5], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kablonun siyah teli.", "en": "The black wire of the cable."}, "source": "product"}]}
+  ],
+  "contacts": [["S", "G"], ["S", "V"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3, 25.4], "d": 3, "ring": 0.4},
+    {"use": "mounting-hole", "at": [17.8, 25.4], "d": 3, "ring": 0.4},
+    {"use": "block", "at": [10.45, 19.6], "w": 6.2, "h": 2.6, "tone": "#d5d9dc", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "id": "plug", "at": [10.45, 23.5], "w": 9.9, "h": 6.3, "tone": "#efe6c8", "r": 0.3, "height": 5, "material": "plastic-white", "title": {"tr": "Kablo yuvası (JST PH)", "en": "Cable plug (JST PH)"}, "info": {"tr": "Üç telli STEMMA kablosu buraya girer: beyaz sinyal, kırmızı besleme, siyah GND. Aralığı 2 mm'dir.", "en": "A STEMMA cable with three wires goes in here: white is the signal, red the supply, black GND. The pitch is 2 mm."}},
+    {"use": "block", "at": [10.45, 25.5], "w": 7.4, "h": 1.9, "tone": "#8f8b7c", "r": 0.2, "height": 5.02},
+    {"use": "block", "at": [8.5, 25.5], "w": 0.5, "h": 1.7, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "block", "at": [10.4, 25.5], "w": 0.5, "h": 1.7, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "block", "at": [12.4, 25.5], "w": 0.5, "h": 1.7, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "mounting-hole", "at": [5.2, 7.2], "d": 1.8, "ring": 0.6},
+    {"use": "mounting-hole", "at": [15.8, 7.2], "d": 1.8, "ring": 0.6},
+    {"use": "block", "at": [7.9, 13.6], "w": 1, "h": 2.6, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [10.5, 13.6], "w": 1, "h": 2.6, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [13.1, 13.6], "w": 1, "h": 2.6, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [10.5, 7.2], "w": 13.4, "h": 2.4, "tone": "#aeb4b8", "r": 0.3, "height": 1.5, "material": "metal"},
+    {"use": "block", "id": "pot", "at": [10.5, 7.2], "w": 10.7, "h": 11.1, "tone": "#dfe1de", "r": 0.3, "height": 6.5, "title": {"tr": "Potansiyometre", "en": "Potentiometer"}, "info": {"tr": "İçinde 10 kΩ'luk bir direnç yolu ve onun üstünde kayan bir uç vardır. Yol düzgündür: milin yarısı gerilimin de yarısıdır.", "en": "Inside is a resistive track of 10 kΩ with a contact that slides on it. The track is even: half the turn is half the voltage."}},
+    {"use": "disc", "at": [10.5, 7.2], "d": 7, "tone": "#b7bcc0", "height": 8, "material": "metal"},
+    {"use": "knob", "id": "shaft", "hand": "turn", "at": [10.5, 7.2], "d": 6, "tone": "#25282b", "title": {"tr": "Çevirme mili", "en": "Turning shaft"}, "info": {"tr": "Saat yönünde, yani Max yazısına doğru çevirince gerilim artar. İki uçta durur, orada zorlama.", "en": "Turned with the clock, towards the print Max, the voltage rises. It stops at both ends, do not force it there."}},
+    {"use": "silk-text", "at": [2.5, 5], "text": "Min", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [18.4, 5], "text": "Max", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [8.5, 16.9], "text": "S", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [10.4, 16.9], "text": "V", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [12.4, 16.9], "text": "G", "size": 1.4, "weight": 700},
+    {"use": "silk-path", "at": [2.6, 2.6], "w": 3.4, "h": 2, "color": "#eef2f4", "width": 0.25, "d": "M1.5 0.9A1.9 1.9 0 0 0 -1.4 0.1M-1.6 -0.9L-1.5 0.3L-0.4 0.1"},
+    {"use": "silk-path", "at": [18.2, 2.6], "w": 3.4, "h": 2, "color": "#eef2f4", "width": 0.25, "d": "M-1.5 0.9A1.9 1.9 0 0 1 1.4 0.1M1.6 -0.9L1.5 0.3L0.4 0.1"}
+  ],
+  "limits": {
+    "supplyMilliamps": {"value": 0.5, "source": "pinout", "where": "Pinout drawing: VR1 10K between 5 V and GND; worked out as 5 V / 10 kΩ", "when": {"tr": "5 V ile, 10 kΩ'dan hesaplandı. 3,3 V ile 0,33 mA olur.", "en": "At 5 V, worked out from the 10 kΩ. At 3.3 V it is 0.33 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND'ye, kırmızı teli kartının sinyal gerilimine bağla: Uno'da 5 V, ESP32 ya da Pico'da 3,3 V.", "en": "Connect the black wire to GND and the red one to the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico."}, "pins": ["G", "V"]},
+    {"text": {"tr": "Beyaz teli bir analog pine bağla: Uno'da A0, ESP32'de 34.", "en": "Connect the white wire to an analog pin: A0 on an Uno, 34 on an ESP32."}, "pins": ["S"]},
+    {"text": {"tr": "analogRead ile oku ve map ile istediğin aralığa çevir, örneğin servo için 0 ile 180 arasına.", "en": "Read it with analogRead and use map to turn it into the range you want, for example 0 to 180 for a servo."}, "pins": ["S"]},
+    {"text": {"tr": "Sayı, düğmeye dokunmasan da bir iki oynayabilir. Menüde kullanıyorsan bu küçük değişiklikleri sayma.", "en": "The number may move by one or two even if nobody touches the knob. In a menu ignore such small changes."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear, product 4493, Adafruit", "url": "https://www.adafruit.com/product/4493", "accessed": "2027-01-01"},
+    {"id": "board", "title": "STEMMA potentiometer 4493, PCB diagram, Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/4493/4493_diagram1.png", "accessed": "2027-01-01"},
+    {"id": "pinout", "title": "STEMMA potentiometer 4493, pinout, Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/4493/4493_pinout.png", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "PCB diagram of the shop: board 20.80 x 27.70 mm, places of the holes, the potentiometer and the plug, the print Min, Max and S V G; pinout drawing: S to the wiper. Look: photo on the product page. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Places inside the board are read off the picture of the shop. The turning angle, the tolerance and the highest voltage of the potentiometer are in none of the sources; the shop only says to match the analog input."
+  }
+}

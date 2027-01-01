@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0650",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0650 Fermion: 0.96\" 128x64 OLED Display",
+  "title": {"tr": "Beyaz OLED ekran, 0,96 inç (DFRobot SSD1306)", "en": "White OLED screen, 0.96 inch (DFRobot SSD1306)"},
+  "category": "display",
+  "summary": {"tr": "128 x 64 beyaz noktalı küçük ekran. Yazı, ölçüm grafiği ve basit oyunlar için uygundur. Kartında regülatör ve seviye çevirici vardır; Uno'nun 5 V'u da ESP32'nin 3,3 V'u da doğrudan bağlanır. Aynı resim çok uzun süre kalırsa o noktalar zamanla soluklaşabilir.", "en": "A small screen with 128 x 64 white dots, good for text, graphs of measurements and simple games. It has a regulator and level shifters, so both the 5 V of an Uno and the 3.3 V of an ESP32 connect directly. If the same picture stays for very long, those dots may fade with time."},
+  "chip": "SSD1306",
+  "aliases": ["DFR0650", "SSD1306", "OLED", "128x64", "0.96", "ekran", "Fermion", "display", "screen", "I2C", "SPI", "0x3C"],
+  "size": [30, 30],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.5}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [8.65, 1.6], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 10 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 10 kΩ resistors."}, "source": "sch"}]},
+    {"id": "GND", "at": [11.19, 1.6], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "SCL", "at": [13.73, 1.6], "kind": "input", "side": "top", "functions": ["I2C SCL"]},
+    {"id": "SDA", "at": [16.27, 1.6], "kind": "io", "side": "top", "functions": ["I2C SDA"]},
+    {"id": "D/C", "optional": true, "at": [18.81, 1.6], "kind": "input", "side": "top", "functions": ["SPI data/command"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile gerekir. Kart I2C'ye ayarlı gelir, boş bırak.", "en": "Needed for SPI only. The board comes set to I2C, leave it open."}, "source": "wiki"}]},
+    {"id": "CS", "optional": true, "at": [21.35, 1.6], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile gerekir, boş bırak.", "en": "Needed for SPI only, leave it open."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2, "ring": 0.9},
+    {"use": "mounting-hole", "at": [2.5, 27.5], "d": 2, "ring": 0.9},
+    {"use": "mounting-hole", "at": [27.5, 2.5], "d": 2, "ring": 0.9},
+    {"use": "mounting-hole", "at": [27.5, 27.5], "d": 2, "ring": 0.9},
+    {"use": "silk-text", "at": [8.65, 3.7], "text": "VCC", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [11.19, 3.7], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [13.73, 3.7], "text": "SCL", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [16.27, 3.7], "text": "SDA", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [18.81, 3.7], "text": "D/C", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [21.35, 3.7], "text": "CS", "size": 1, "weight": 700},
+    {"use": "screen", "id": "screen", "at": [15, 12.95], "w": 21.74, "h": 10.86, "frame": [2.83, 2.5, 2.83, 6.4], "kind": "oled", "pixels": [128, 64], "height": 1.6, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, arkada lamba yoktur. Siyah noktalar hiç akım harcamaz, bu yüzden koyu bir resim pili az yorar.", "en": "Each dot makes its own light, there is no lamp behind it. Black dots take no current, so a dark picture is easy on the battery."}},
+    {"use": "silk-text", "at": [14.9, 27.6], "text": "0.96\" 128x64 OLED(V1.0)", "size": 1.3, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 24, "source": "wiki", "where": "Specification, full-screen lighting power approx. 24 mA, off approx. 2 mA, both over I2C", "when": {"tr": "Bütün noktalar yanarken. Ekran kapalıyken yaklaşık 2 mA.", "en": "With all dots lit. About 2 mA while the screen is off."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors R10 and R12 from D0 (SCL) and D1 (SDA) to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x3c"], "source": "wiki"},
+  "works": {
+    "as": "ssd1306",
+    "source": "datasheet",
+    "where": "Command table and graphic display data RAM"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. GND pini GND'ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SSD1306 kütüphanesinde ekranı Adafruit_SSD1306 display(128, 64, &Wire); diye tanımla ve setup içinde display.begin(SSD1306_SWITCHCAPVCC, 0x3C); yaz.", "en": "With the library Adafruit_SSD1306 define the screen as Adafruit_SSD1306 display(128, 64, &Wire); and write display.begin(SSD1306_SWITCHCAPVCC, 0x3C); in setup."}},
+    {"text": {"tr": "display.setTextColor(SSD1306_WHITE); display.println(\"Merhaba\"); ve en sonda display.display(); yaz. Son satır olmadan ekranda hiçbir şey görünmez.", "en": "Write display.setTextColor(SSD1306_WHITE); display.println(\"Hello\"); and display.display(); at the end. Without that last line nothing shows on the screen."}},
+    {"text": {"tr": "Uno'nun belleğinin yarısını resim kaplar (1 KB). Program tuhaf davranırsa sabit yazıları F(\"...\") içine al.", "en": "The picture fills half the memory of an Uno (1 KB). If the program behaves oddly, put fixed texts into F(\"...\")."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Fermion: 0.96\" 128x64 OLED Display (DFR0650), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0650/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Fermion: 0.96\" 128x64 OLED Display, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21114/DFR0650_fermion-oled-display-module_schematics_V1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "dim", "title": "Fermion: 0.96\" 128x64 OLED Display, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21114/DFR0650_fermion-oled-display-module_dimension_V1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SSD1306 data sheet, Solomon Systech (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/21114/DFR0650_fermion-oled-display-module_datasheet_V1.0.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes, header and glass: measured in the drawing with measures of the maker; lit area 21.744 x 10.864 mm from the table of the page. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Using it with SPI needs a small resistor moved on the back; that is not simulated. Setting D/C to 1 would change the address on the real board, here it changes nothing. The 1 KB for the picture is 128 x 64 bits, worked out."
+  }
+}

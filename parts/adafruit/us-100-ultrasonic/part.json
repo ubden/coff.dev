@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "adafruit/us-100-ultrasonic",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "US-100 Ultrasonic Distance Sensor - 3V or 5V Logic",
+  "title": {"tr": "Ultrasonik mesafe sensörü, 3 V ve 5 V'luk (US-100)", "en": "Ultrasonic distance sensor for 3 V and 5 V (US-100)"},
+  "category": "sensor",
+  "summary": {"tr": "HC-SR04'e benzer ama 3,3 V ile de çalışır: ESP32 ya da Pico'ya gerilim bölücü olmadan bağlanır. Robotun önündeki engeli ya da su deposunun doluluğunu ölçmek için uygundur. Arkasındaki küçük köprü takılıyken seri haberleşir; Trig ve Echo ile kullanacaksan köprüyü çıkar, yoksa hiç yankı alamazsın.", "en": "It is like an HC-SR04 but also works with 3.3 V: it connects to an ESP32 or a Pico without a voltage divider. Good for finding things in front of a robot or measuring how full a tank is. With the small jumper on its back in place it talks over serial; take the jumper off to use Trig and Echo, or you will get no echo at all."},
+  "aliases": ["4019", "US-100", "US100", "HC-SR04", "ultrasonik", "ultrasonic", "mesafe sensörü", "distance sensor", "sonar", "3.3V", "engel", "obstacle", "robot", "park sensörü"],
+  "size": [45, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.6}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [17.42, 18.6], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ve Pico için 3,3 V. Echo da bu gerilimi verir.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico. Echo gives the same voltage."}, "source": "product"}]},
+    {"id": "Trig", "label": "Trig/Tx", "at": [19.96, 18.6], "kind": "input", "side": "bottom", "functions": ["Trigger"], "notes": [{"level": "info", "text": {"tr": "Ölçümü başlatır: program bu pini 10 mikrosaniye 1 yapar.", "en": "Starts a measurement: the program sets this pin to 1 for 10 microseconds."}, "source": "sr04"}]},
+    {"id": "Echo", "label": "Echo/Rx", "at": [22.5, 18.6], "kind": "output", "side": "bottom", "functions": ["Echo"], "notes": [{"level": "info", "text": {"tr": "Ses gidip dönene kadar 1 kalır; bu süreden mesafe hesaplanır.", "en": "It stays at 1 while the sound travels there and back; the distance is worked out from that time."}, "source": "sr04"}]},
+    {"id": "GND", "at": [25.04, 18.6], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "GND2", "label": "GND", "at": [27.58, 18.6], "kind": "ground", "side": "bottom", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Öteki GND ile aynıdır, biri yeter.", "en": "The same as the other GND, one is enough."}, "source": "product"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.5, 18.7], "d": 2},
+    {"use": "mounting-hole", "at": [43.4, 1.9], "d": 2},
+    {"use": "silk-text", "at": [4.2, 1.1], "text": "US-100", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [3.2, 18], "text": "T", "size": 3, "weight": 700},
+    {"use": "silk-text", "at": [41.6, 18], "text": "R", "size": 3, "weight": 700},
+    {"use": "silk-text", "at": [22.4, 6.3], "text": "Y401", "size": 2, "weight": 700},
+    {"use": "silk-text", "at": [19.96, 14.6], "text": "Trig/Tx", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [22.5, 14.6], "text": "Echo/Rx", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [25.04, 14.6], "text": "GND", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [18.15, 17.05], "text": "VCC", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [28.3, 17.05], "text": "GND", "size": 0.8, "weight": 700},
+    {"use": "crystal", "id": "crystal", "at": [22.8, 3], "w": 10.3, "h": 3.9, "title": {"tr": "Kristal", "en": "Crystal"}, "info": {"tr": "Modülün çipinin saatidir; sesin süresini onunla sayar.", "en": "The clock of the chip on the module; it counts the time of the sound with it."}},
+    {"use": "can", "id": "transmitter", "at": [11.1, 11], "d": 16.2, "height": 12, "mesh": true, "title": {"tr": "Ses veren göz (T)", "en": "Sound sender (T)"}, "info": {"tr": "Kulağın duyamayacağı kadar ince bir ses vuruşu gönderir.", "en": "It sends a burst of sound too high for your ear."}},
+    {"use": "can", "id": "receiver", "at": [34.8, 11], "d": 16.2, "height": 12, "mesh": true, "title": {"tr": "Ses alan göz (R)", "en": "Sound receiver (R)"}, "info": {"tr": "Cisimden dönen yankıyı dinler. Yumuşak kumaş ya da eğik yüzey yankıyı az döndürür.", "en": "It listens for the echo. Soft cloth or a slanted surface sends little of it back."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.4, "source": "product", "where": "Technical details, power & logic voltage DC 2.4V~5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Technical details, power & logic voltage DC 2.4V~5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 2, "source": "product", "where": "Technical details, current 2mA", "when": {"tr": "Modülün tamamı için, mağazanın verdiği değer.", "en": "For the whole module, as the shop gives it."}}
+  },
+  "senses": [
+    {"id": "centimetres", "min": 2, "max": 450, "source": "product"}
+  ],
+  "works": {
+    "as": "ranger",
+    "pins": {"trigger": "Trig", "echo": "Echo"},
+    "source": "product",
+    "where": "Description: with the jumper on the back removed it acts like an HC-SR04 with a trigger and an echo pin; 2 cm to 450 cm"
+  },
+  "guide": [
+    {"text": {"tr": "Arkadaki küçük köprüyü çek. Köprü takılı kalırsa modül seri haberleşir ve Echo cevap vermez.", "en": "Pull the small jumper off the back. With it in place the module talks over serial and Echo does not answer."}},
+    {"text": {"tr": "VCC'yi Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND'lerden birini GND'ye bağla.", "en": "Connect VCC to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, and one of the GND pins to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Trig ve Echo'yu iki dijital pine bağla. Modülü 3,3 V ile beslersen Echo da en çok 3,3 V verir; ESP32'de bile araya direnç gerekmez.", "en": "Connect Trig and Echo to two digital pins. When the module is supplied with 3.3 V, Echo gives 3.3 V at most; even with an ESP32 no resistors are needed in between."}, "pins": ["Trig", "Echo"]},
+    {"text": {"tr": "Trig'i 10 mikrosaniye 1 yap, pulseIn ile Echo'nun süresini ölç ve 58'e böl: sonuç santimetredir. Ölçümler arasında en az 60 milisaniye bekle. Üretici sınırı 4,5 metredir, ama en iyi sonuç 10 cm ile 2,5 metre arasında çıkar.", "en": "Set Trig to 1 for 10 microseconds, measure the time of Echo with pulseIn and divide by 58: the result is in centimetres. Wait at least 60 milliseconds between measurements. The limit is 4.5 metres, but the best results come between 10 cm and 2.5 metres."}, "pins": ["Trig", "Echo"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "US-100 Ultrasonic Distance Sensor, 3V or 5V Logic, product 4019, Adafruit", "url": "https://www.adafruit.com/product/4019", "accessed": "2027-01-01"},
+    {"id": "sr04", "title": "HC-SR04 user guide, timing of trigger and echo, copy at SparkFun", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 45 x 20 mm: product page. Eyes, crystal, holes, pins and print: measured on the photo of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No data sheet of the maker could be opened: the voltage from which Trig counts as 1 is missing, and the 10 microseconds and the 58 come from the guide of the HC-SR04, which it copies. The serial mode with the jumper, which also tells the temperature, is not calculated; here the jumper is always off."
+  }
+}

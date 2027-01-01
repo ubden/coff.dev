@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "keyestudio/ks0466",
+  "kind": "part",
+  "brand": "Keyestudio",
+  "name": "KS0466 AD Key Module",
+  "title": {"tr": "Tek pinden okunan beş buton (Keyestudio AD Key)", "en": "Five buttons on one pin (Keyestudio AD Key)"},
+  "category": "module",
+  "summary": {"tr": "Beş büyük buton, ama kartında yalnız bir analog pin kullanır. Her buton farklı bir gerilim verir; program gelen sayıya bakıp hangisine bastığını anlar. Pinleri az kalan projelerde menü ya da oyun kumandası için uygundur. İki butona birlikte basarsan yalnız birini görürsün.", "en": "Five big buttons that use only one analog pin of your board. Each button gives another voltage and the program tells from the number which one you pressed. Good for a menu or a game pad when pins are scarce. If you press two buttons together you only see one of them."},
+  "aliases": ["KS0466", "AD key", "analog button", "analog keypad", "analog buton", "beşli buton", "5 button module", "ADKey", "button ladder", "direnç merdiveni", "Keyestudio", "keyestudio sensör"],
+  "size": [68, 37],
+  "pcb": {"outline": {"shape": "path", "d": "M1.5 0H66.5A1.5 1.5 0 0 1 68 1.5V35.5A1.5 1.5 0 0 1 66.5 37H1.5A1.5 1.5 0 0 1 0 35.5V1.5A1.5 1.5 0 0 1 1.5 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "OUT", "at": [52.4, 3.65], "kind": "output", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Hangi butona bastığını gösteren gerilim. Analog bir pine bağla. Hiçbirine basmıyorken VCC’ye yakındır.", "en": "A voltage that shows which button you press. Connect it to an analog pin. While none is pressed it is close to VCC."}, "source": "page"}, {"level": "caution", "text": {"tr": "Sayılar besleme gerilimine göre değişir. VCC’ye, kartının analog pinlerinin ölçtüğü gerilimi ver: Uno’da 5 V, ESP32’de 3,3 V.", "en": "The numbers change with the supply. Give VCC the voltage that the analog pins of your board measure: 5 V on an Uno, 3.3 V on an ESP32."}, "source": "page"}]},
+    {"id": "VCC", "at": [54.94, 3.65], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Besleme, 3,3 ile 5 V arası. OUT hiçbir zaman bu gerilimin üstüne çıkmaz.", "en": "The supply, 3.3 to 5 V. OUT never rises above this voltage."}, "source": "page"}]},
+    {"id": "GND", "at": [57.48, 3.65], "kind": "ground", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "page"}]}
+  ],
+  "contacts": [["OUT", "GND"], ["OUT", ".a"], ["OUT", ".b"], ["OUT", ".c"], ["OUT", ".d"]],
+  "resistors": [["OUT", "VCC", 2000], [".a", "GND", 330], [".b", ".a", 620], [".c", ".b", 1000], [".d", ".c", 3300]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.3, 3.8], "d": 3, "ring": 0.9},
+    {"use": "mounting-hole", "at": [64.7, 3.8], "d": 3, "ring": 0.9},
+    {"use": "mounting-hole", "at": [3.3, 33.3], "d": 3, "ring": 0.9},
+    {"use": "mounting-hole", "at": [64.7, 33.3], "d": 3, "ring": 0.9},
+    {"use": "block", "at": [54.94, 3.65], "w": 7.58, "h": 2.5, "tone": "#f2c916", "r": 0.3, "height": 2.5},
+    {"use": "leg", "at": [52.4, 3.65], "to": [0, -7.6], "width": 0.64},
+    {"use": "leg", "at": [54.94, 3.65], "to": [0, -7.6], "width": 0.64},
+    {"use": "leg", "at": [57.48, 3.65], "to": [0, -7.6], "width": 0.64},
+    {"use": "silk-text", "at": [52.4, 7.8], "text": "OUT", "size": 1.3, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [54.94, 7.8], "text": "VCC", "size": 1.3, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [57.48, 7.8], "text": "GND", "size": 1.3, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [31.4, 10.2]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [19.7, 18.6]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [25.7, 18.6]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [46.9, 15.7]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [46.9, 18.2]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [31.4, 27]},
+    {"use": "silk-frame", "at": [9.4, 18.5], "w": 11.8, "h": 13, "width": 0.2, "color": "#e9dd49"},
+    {"use": "push-button", "id": "sw1", "at": [9.4, 18.5], "size": 11.4, "capColor": "#f5d020", "hand": "press:0", "title": {"tr": "Buton SW1", "en": "Button SW1"}, "info": {"tr": "Basınca Uno’da yaklaşık 0, ESP32’de yaklaşık 0 okursun. Gerçek butonun sarı kapağı daha büyüktür.", "en": "Pressed you read about 0 on an Uno and about 0 on an ESP32. The yellow cap of the real button is larger."}},
+    {"use": "silk-text", "at": [9.8, 27.3], "text": "SW1", "size": 1.5, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [22.7, 9.7], "w": 11.8, "h": 13, "width": 0.2, "color": "#e9dd49"},
+    {"use": "push-button", "id": "sw2", "at": [22.7, 9.7], "size": 11.4, "capColor": "#f5d020", "hand": "press:1", "title": {"tr": "Buton SW2", "en": "Button SW2"}, "info": {"tr": "Basınca Uno’da yaklaşık 145, ESP32’de yaklaşık 581 okursun. Gerçek butonun sarı kapağı daha büyüktür.", "en": "Pressed you read about 145 on an Uno and about 581 on an ESP32. The yellow cap of the real button is larger."}},
+    {"use": "silk-text", "at": [22.6, 1.3], "text": "SW2", "size": 1.5, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [22.7, 27], "w": 11.8, "h": 13, "width": 0.2, "color": "#e9dd49"},
+    {"use": "push-button", "id": "sw3", "at": [22.7, 27], "size": 11.4, "capColor": "#f5d020", "hand": "press:2", "title": {"tr": "Buton SW3", "en": "Button SW3"}, "info": {"tr": "Basınca Uno’da yaklaşık 329, ESP32’de yaklaşık 1319 okursun. Gerçek butonun sarı kapağı daha büyüktür.", "en": "Pressed you read about 329 on an Uno and about 1319 on an ESP32. The yellow cap of the real button is larger."}},
+    {"use": "silk-text", "at": [22.6, 35.9], "text": "SW3", "size": 1.5, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [35.4, 18.3], "w": 11.8, "h": 13, "width": 0.2, "color": "#e9dd49"},
+    {"use": "push-button", "id": "sw4", "at": [35.4, 18.3], "size": 11.4, "capColor": "#f5d020", "hand": "press:3", "title": {"tr": "Buton SW4", "en": "Button SW4"}, "info": {"tr": "Basınca Uno’da yaklaşık 505, ESP32’de yaklaşık 2022 okursun. Gerçek butonun sarı kapağı daha büyüktür.", "en": "Pressed you read about 505 on an Uno and about 2022 on an ESP32. The yellow cap of the real button is larger."}},
+    {"use": "silk-text", "at": [35.8, 27.3], "text": "SW4", "size": 1.5, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [58.2, 18.5], "w": 11.8, "h": 13, "width": 0.2, "color": "#e9dd49"},
+    {"use": "push-button", "id": "sw5", "at": [58.2, 18.5], "size": 11.4, "capColor": "#f5d020", "hand": "press:4", "title": {"tr": "Buton SW5", "en": "Button SW5"}, "info": {"tr": "Basınca Uno’da yaklaşık 741, ESP32’de yaklaşık 2966 okursun. Gerçek butonun sarı kapağı daha büyüktür.", "en": "Pressed you read about 741 on an Uno and about 2966 on an ESP32. The yellow cap of the real button is larger."}},
+    {"use": "silk-text", "at": [58.1, 27.3], "text": "SW5", "size": 1.5, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [49.3, 33.1], "text": "keyestudio_AD_Key", "size": 1.75, "weight": 700, "color": "#e9dd49"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "page", "where": "Technical parameters, working voltage DC 3.3-5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Technical parameters, working voltage DC 3.3-5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC’yi Uno’da 5V’a, ESP32’de 3V3’e bağla. GND GND’ye, OUT analog bir pine gider (Uno’da A0, ESP32’de GPIO34).", "en": "Connect VCC to 5V on an Uno or to 3V3 on an ESP32. GND goes to GND and OUT to an analog pin (A0 on an Uno, GPIO34 on an ESP32)."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "Önce yalnız analogRead(A0) değerini yazdır ve beş butona sırayla bas. Uno’da yaklaşık 0, 145, 330, 505 ve 740 görürsün.", "en": "First only print analogRead(A0) and press the five buttons one after the other. On an Uno you see about 0, 145, 330, 505 and 740."}, "pins": ["OUT"]},
+    {"text": {"tr": "Programda tam eşitlik arama, aralık kullan: 75’in altı SW1, 75 ile 240 arası SW2 gibi.", "en": "Do not ask for equal numbers, use ranges: below 75 is SW1, from 75 to 240 is SW2 and so on."}, "pins": ["OUT"]},
+    {"text": {"tr": "Parmağın basarken sayı bir an yolda yakalanabilir. 20 ms sonra bir daha oku ve iki okuma aynı aralıktaysa kabul et.", "en": "While your finger goes down a reading may catch the number on its way. Read again 20 ms later and accept it if both are in the same range."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "KS0466 Keyestudio AD Key Module, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0466/en/latest/docs/KS0466.html", "accessed": "2027-01-01"},
+    {"id": "serial", "title": "KS0466 numbers of the test program, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0466/en/latest/_images/image-20260121150616021.png", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "KS0466 product photo, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0466/en/latest/_images/image-20260121150315911.png", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 68 x 37 mm and holes of 3 mm: technical parameters of the maker. Places of the holes, buttons, parts, pins and printed letters: measured in the product photo. Drawn from scratch, without artwork of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The resistors are worked out, not stated: 2 kΩ, 330 Ω, 620 Ω, 1 kΩ and 3.3 kΩ give 145, 329, 505 and 741; the maker’s program prints 144, 330, 505 and 742 at 5 V. The picture does not say which number belongs to which button; they are taken in the order of the names."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "sparkfun/babybuck-ap63203",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun BabyBuck Regulator Breakout - 3.3V (AP63203)",
+  "title": {"tr": "Minik 3,3 V güç kartı (SparkFun BabyBuck)", "en": "Tiny 3.3 V power board (SparkFun BabyBuck)"},
+  "category": "power",
+  "summary": {"tr": "Tırnak büyüklüğündeki bu kart 3,8 V ile 32 V arası bir gerilimden 3,3 V yapar. Fazla gerilimi ısıya çevirmez, bobiniyle küçük paketler hâlinde aktarır; bu yüzden az ısınır ve pil uzun gider. Pille çalışan küçük bir ESP32 projesine sığar. Büyük kardeşindeki vidalı uçlar ve soğutma alanı bunda yoktur, uzun süre 1 A üstüne çıkma.", "en": "No bigger than a fingernail, this board makes 3.3 V from anything between 3.8 V and 32 V. It does not turn the extra voltage into heat but hands it on in small packets through a coil, so it stays cooler and the battery lasts. It fits into a small ESP32 project. It lacks the screw places and the cooling area of its big sister, so do not draw more than 1 A for long."},
+  "chip": "AP63203",
+  "aliases": ["COM-18357", "18357", "BabyBuck", "AP63203", "regülatör", "gerilim düşürücü", "3.3V", "güç modülü", "pil", "buck converter", "step down", "voltage regulator", "DC-DC", "SparkFun"],
+  "size": [12.7, 10.16],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "3V3", "at": [1.27, 1.27], "kind": "rail", "converts": "down", "enable": "EN", "side": "left", "volts": 3.3, "functions": ["3.3 V output"], "notes": [{"level": "caution", "text": {"tr": "Kartının 3V3 pinine gider, VIN ya da 5V pinine değil. Aynı anda USB takma.", "en": "Goes to the 3V3 pin of your board, not to VIN or 5V. Do not plug in USB at the same time."}, "source": "hookup"}]},
+    {"id": "GND", "at": [1.27, 3.81], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VIN", "at": [1.27, 6.35], "kind": "supply", "side": "left", "ownSupply": true, "functions": ["3.8-32 V"], "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı. 3,8 V'un altında düzgün çalışacağının sözü verilmez: tek bir Li-Po pil boşalırken çıkış düşer, sonra kart kendini kapatır.", "en": "Plus of the battery or adapter. Below 3.8 V nothing is promised: while a single Li-Po battery runs empty the output falls, then the board switches itself off."}, "source": "datasheet"}]},
+    {"id": "EN", "at": [1.27, 8.89], "kind": "control", "side": "left", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boş bırak: iki 100 kΩ direnç onu VIN'in yarısında tutar, kart çalışır. GND'ye bağlayınca çıkış kapanır.", "en": "Leave it open: two resistors of 100 kΩ hold it at half of VIN and the board works. Connected to GND the output switches off."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [5.84, 1.14], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [9.27, 7.37], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [9.27, 5.84], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.32, 8.89], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.27, 8.89], "kind": "r", "size": "0603"},
+    {"use": "sot23", "id": "chip", "at": [4.7, 3.56], "rot": 0, "pins": 6, "title": {"tr": "AP63203 çipi", "en": "AP63203 chip"}, "info": {"tr": "Bobini saniyede bir milyondan çok kez açıp kapatır ve çıkışı 3,3 V'ta tutar.", "en": "Switches the coil more than a million times a second and holds the output at 3.3 V."}},
+    {"use": "passive", "kind": "c", "size": "1206", "at": [4.95, 6.48]},
+    {"use": "block", "id": "coil", "at": [9.91, 2.79], "w": 4, "h": 4, "tone": "#3a3d40", "r": 0.5, "height": 2, "title": {"tr": "4,7 µH bobin", "en": "4.7 µH coil"}, "info": {"tr": "Enerjiyi kısa süre saklar ve düzgün akıtır. Fazla gerilim bu yüzden ısıya dönüşmez.", "en": "It stores energy for a moment and lets it flow evenly. That is why the extra voltage does not turn into heat."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.8, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V", "when": {"tr": "VIN için, alt sınır.", "en": "For VIN, the lower edge."}},
+    "supplyVoltsMax": {"value": 32, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V", "when": {"tr": "VIN için, üst sınır.", "en": "For VIN, the upper edge."}},
+    "dropoutVolts": {"value": 0.5, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V, VOUT 3.3V, so at least 0.5 V more at the input", "when": {"tr": "Girişin çıkıştan en az bu kadar büyük olması gerekir.", "en": "The input has to be larger than the output by at least this much."}},
+    "railMilliampsMax": {"value": 1000, "source": "hookup", "where": "Thermal characteristics, graph of the BabyBuck: chip about 65 °C at 1 A with VIN 12 V; the line for 24 V ends at 1.1 A, the one for 32 V at 0.8 A and about 110 °C", "when": {"tr": "VIN 12 V ile çip yaklaşık 65 °C'ye ısınır. Çip en çok 2 A verebilir ama bu küçük kart o ısıyı atamaz. VIN 32 V ise 800 mA'i geçme.", "en": "With VIN at 12 V the chip gets about 65 °C warm. The chip alone can give 2 A, but this small board cannot get rid of that heat. With VIN at 32 V stay below 800 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma diyotu yoktur.", "en": "Connect plus of the battery to VIN and minus to GND. Do not swap them, there is no protection diode."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "3V3 çıkışını multimetreyle ölç, sonra kartının 3V3 pinine bağla.", "en": "Measure the output 3V3 with a multimeter, then connect it to the 3V3 pin of your board."}, "pins": ["3V3"]},
+    {"text": {"tr": "Gücü bir anahtarla kesmek istersen anahtarı EN ile GND arasına koy; büyük akım o anahtardan geçmez.", "en": "To switch the power off use a switch between EN and GND; the big current does not flow through it."}, "pins": ["EN"]},
+    {"text": {"tr": "Karta bağlayacağın pinleri lehimle. Delikler 2,54 mm aralıklıdır, breadboard'a uyar.", "en": "Solder pins into the holes. They are 2.54 mm apart and fit a breadboard."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun BabyBuck Regulator Breakout - 3.3V (AP63203), product 18357, SparkFun", "url": "https://www.sparkfun.com/products/18357", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "Buck Regulator Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/buck-regulator-hookup-guide/all", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "AP63200/AP63201/AP63203/AP63205, data sheet DS41326, Diodes Incorporated", "url": "https://cdn.sparkfun.com/assets/e/3/d/9/d/AP63200-AP63201-AP63203-AP63205.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Buck_Regulator_AP63203", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as in that file. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Heat is not calculated. The calculation takes 90 % as the share of the power that comes out. The pin names are printed on the back of the board only."
+  }
+}

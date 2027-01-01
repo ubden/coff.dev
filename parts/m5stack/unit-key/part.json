@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-key",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Key",
+  "title": {"tr": "Işıklı klavye tuşu (M5Stack Unit Key)", "en": "Keyboard key with light (M5Stack Unit Key)"},
+  "category": "switch",
+  "summary": {"tr": "Tek bir mekanik klavye tuşu ve altında renkli bir ışık. Basınca belirgin bir \"klik\" hissedersin; bu yüzden zil, yarışma düğmesi ya da makro tuşu için küçük butonlardan daha keyiflidir. Işık tuşa bağlı değildir: basınca renk değişsin istiyorsan bunu programında sen yaparsın.", "en": "A single mechanical keyboard key with a colour light below. You feel a clear click, which makes it nicer than a small button for a bell, a quiz buzzer or a macro key. The light is not tied to the key: if it should change when you press, your program has to do that."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Key", "U144", "key", "mechanical key", "mekanik tuş", "tuş", "buton", "button", "SK6812", "NeoPixel", "klavye"],
+  "size": [24, 40],
+  "pins": [
+    {"id": "GND", "at": [9, 38.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 38.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}]},
+    {"id": "LED", "at": [13, 38.4], "kind": "input", "style": "socket", "side": "bottom", "optional": true, "functions": ["Light data"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Tuşun altındaki renkli ışığın verisi.", "en": "The data for the colour light below the key."}, "source": "page"}, {"level": "info", "text": {"tr": "Işık modülün içinde 3,3 V ile çalışır, bu yüzden 3,3 V’luk kartlarla da konuşur.", "en": "Inside the unit the light runs on 3.3 V, so it understands 3.3 V boards too."}, "source": "sch"}]},
+    {"id": "KEY", "at": [15, 38.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["0 when pressed"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Boşken 3,3 V, basınca 0 V. Direnci içindedir.", "en": "3.3 V at rest, 0 V when pressed. The resistor is inside."}, "source": "sch"}]}
+  ],
+  "contacts": [["KEY", "GND"]],
+  "resistors": [["5V", "KEY", 15150], ["KEY", "GND", 29400]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 20], "w": 24, "h": 40, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 28], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 28], "d": 5},
+    {"use": "disc", "at": [20, 28], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 28], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 36.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 37.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 36], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 37.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 37.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "id": "key", "hand": "press:0", "at": [12, 12], "w": 17.4, "h": 18, "tone": "#c43a34", "r": 1.6, "height": 16, "title": {"tr": "Tuş", "en": "Key"}, "info": {"tr": "Bilgisayar klavyelerindeki gibi mekanik bir tuş. Basınca \"klik\" eder. Başlığı çıkar, başka bir başlık takılır.", "en": "A mechanical key as in computer keyboards. It clicks when you press it. The cap comes off and another one fits."}},
+    {"use": "block", "at": [12, 11.4], "w": 12.6, "h": 13, "tone": "#d64c44", "r": 1.6, "height": 20},
+    {"use": "rgb-led", "id": "led0", "at": [12, 22.6], "size": 2.4, "light": "light:0", "title": {"tr": "0 numaralı ışık", "en": "Light number 0"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Saymaya 0’dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Counting starts at 0."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 13, "source": "page", "where": "Specification, operating current DC 5V@13mA; standby 2 mA", "when": {"tr": "Işık yanarken.", "en": "While the light is on."}}
+  },
+  "works": {
+    "as": "ws2812",
+    "pins": {"data": "LED"},
+    "source": "chip",
+    "where": "Data transmission and composition of 24 bit data: green, red, blue"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir dijital giriş pinine bağla ve 0 okuyunca \"basıldı\" de.", "en": "Connect the white wire to a digital input and take 0 as \"pressed\"."}, "pins": ["KEY"]},
+    {"text": {"tr": "Sarı teli başka bir pine bağla. Adafruit_NeoPixel kütüphanesinde ışık sayısı 1’dir.", "en": "Connect the yellow wire to another pin. With the library Adafruit_NeoPixel the count is 1."}, "pins": ["LED"]},
+    {"text": {"tr": "Metal uçlar basarken birkaç kez titrer. Tek basış iki sayılıyorsa Bounce2 kütüphanesini kullan ya da 20 ms bekle.", "en": "The metal contacts bounce a few times. If one press counts twice, use the library Bounce2 or wait 20 ms."}, "pins": ["KEY"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Key, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Key", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/803/U144_Model_Size_page_01.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/599/SCH_unitKey_V1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "SK6812 data sheet, a larger light with the same signal (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The key hangs on 3.3 V behind a regulator through 10 kΩ; the calculation uses two resistors to 5 V and GND that give the same. It does not bounce there. The calculation counts up to 60 mA for the light, the real one takes far less."
+  }
+}

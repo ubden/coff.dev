@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "seeed/grove-oled-yellow-blue",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - OLED Yellow&Blue Display 0.96 (SSD1315)",
+  "title": {"tr": "Sarı ve mavi küçük ekran (Grove 0,96\" OLED)", "en": "Yellow and blue small display (Grove 0.96\" OLED)"},
+  "category": "display",
+  "summary": {"tr": "128 x 64 noktalı küçük ekran. Üstteki şerit sarı, altı mavidir; başlığı üste, değerleri alta yazınca hazır bir gösterge paneli gibi durur. İki rengin arasına yazı getirme, harf ikiye bölünür.", "en": "A small display with 128 x 64 dots. The strip at the top is yellow, the rest blue; put a heading at the top and the values below and it looks like a finished instrument. Do not write across the border of the colours, it cuts a letter in two."},
+  "chip": "SSD1315",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "OLED Yellow Blue", "SSD1315", "SSD1306", "iki renkli ekran", "sarı mavi", "ekran", "display", "screen", "128x64", "two colour", "I2C"],
+  "size": [42.1, 24.2],
+  "pcb": {"outline": {"shape": "path", "d": "M7.8 2.1L0.8 2.1A0.8 0.8 0 0 0 0 2.9L0 9.9A0.1 0.1 0 0 0 0.1 10A2 2 0 0 1 2.1 12L2.1 12.2A2 2 0 0 1 0.1 14.2A0.1 0.1 0 0 0 0 14.3L0 21.3A0.8 0.8 0 0 0 0.8 22.1L7.8 22.1A0.1 0.1 0 0 1 7.9 22.2A2 2 0 0 0 9.9 24.2L10.1 24.2A2 2 0 0 0 12.1 22.2A0.1 0.1 0 0 1 12.2 22.1L27.8 22.1A0.1 0.1 0 0 0 27.9 22A2 2 0 0 1 29.9 20L30.1 20A2 2 0 0 1 32.1 22A0.1 0.1 0 0 0 32.2 22.1L39.2 22.1A0.8 0.8 0 0 0 40 21.3L40 14.3A0.1 0.1 0 0 1 40.1 14.2A2 2 0 0 0 42.1 12.2L42.1 12A2 2 0 0 0 40.1 10A0.1 0.1 0 0 1 40 9.9L40 2.9A0.8 0.8 0 0 0 39.2 2.1L32.2 2.1A0.1 0.1 0 0 0 32.1 2.2A2 2 0 0 1 30.1 4.2L29.9 4.2A2 2 0 0 1 27.9 2.2A0.1 0.1 0 0 0 27.8 2.1L12.2 2.1A0.1 0.1 0 0 1 12.1 2A2 2 0 0 0 10.1 0L9.9 0A2 2 0 0 0 7.9 2A0.1 0.1 0 0 1 7.8 2.1Z"}, "color": "blue", "pinText": null},
+  "props": {"address": {"type": "choice", "label": {"tr": "Adres köprüsü (arkada)", "en": "Address bridge (on the back)"}, "default": "0x3c", "options": [{"value": "0x3c", "label": {"tr": "0x78 yazan taraf (0x3C)", "en": "Side with the print 0x78 (0x3C)"}}, {"value": "0x3d", "label": {"tr": "0x7A yazan taraf (0x3D)", "en": "Side with the print 0x7A (0x3D)"}}]}},
+  "pins": [
+    {"id": "SCL", "at": [14.5, 21.4], "kind": "input", "style": "contact", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [16.5, 21.4], "kind": "io", "style": "contact", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [18.5, 21.4], "kind": "supply", "style": "contact", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA rise up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [20.5, 21.4], "kind": "ground", "style": "contact", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 22.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 2.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 12.1], "d": 2.2},
+    {"use": "silk-frame", "at": [14.92, 12.05], "w": 25.6, "h": 17.4, "width": 0.15},
+    {"use": "screen", "id": "screen", "at": [14.92, 10.55], "w": 21.74, "h": 10.86, "frame": [1.5, 1.5, 1.5, 4.54], "kind": "oled", "pixels": [128, 64], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Üstteki 16 satır sarı, alttaki 48 satır mavi yanar. Renkler camın içindedir, programla değişmez.", "en": "The upper 16 rows shine yellow, the lower 48 blue. The colours are fixed in the glass, a program cannot change them."}},
+    {"use": "mounting-hole", "id": "spi", "at": [36.69, 4.43], "d": 1.1, "ring": 0.4, "title": {"tr": "SPI delikleri", "en": "SPI holes"}, "info": {"tr": "Ekran SPI ile de bağlanabilir. Bunun için önce arkadaki ince yolları kesmek, sonra köprüleri SPI tarafına lehimlemek gerekir.", "en": "The display can be connected with SPI too. For that you first cut the thin tracks on the back and then solder the bridges to the SPI side."}},
+    {"use": "mounting-hole", "at": [36.69, 6.97], "d": 1.1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.69, 9.51], "d": 1.1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.69, 12.05], "d": 1.1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.69, 14.59], "d": 1.1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.69, 17.13], "d": 1.1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.69, 19.67], "d": 1.1, "ring": 0.4},
+    {"use": "silk-text", "at": [33.4, 12.1], "text": "OLED Display 0.96\"", "size": 1.1, "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, input voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, input voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "i2c": {"addresses": ["0x3c", "0x3d"], "source": "chip"},
+  "works": {
+    "as": "ssd1306",
+    "source": "chip",
+    "where": "Command table: the same commands as in the SSD1306; slave address 0111100 or 0111101"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SSD1306 için yazılmış kütüphaneler bu ekranla da çalışır: Adafruit_SSD1306 ya da U8g2lib. Boyut 128 x 64, adres 0x3C.", "en": "Libraries written for the SSD1306 also work with this display: Adafruit_SSD1306 or U8g2lib. The size is 128 x 64, the address 0x3C."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Başlığı 0 ile 15 arasındaki satırlara yaz, orası sarıdır. 16. satırdan sonrası mavidir.", "en": "Write the heading into the rows 0 to 15, they are yellow. From row 16 on it is blue."}, "pins": ["SDA"]},
+    {"text": {"tr": "Çizdiklerin display() gibi bir gönderme komutuyla görünür. Ekran boşsa önce bunu ara.", "en": "What you draw shows up only after a command that sends it, such as display(). If the screen stays dark, look for that first."}, "pins": ["SDA"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - OLED Yellow&Blue Display 0.96(SSD1315), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-OLED-Yellow&Blue-Display-0.96-SSD1315_V1.0/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - OLED Yellow&Blue Display 0.96 v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-OLED-Yellow%26Blue-Display-0.96-(SSD1315)_V1.0/res/Grove%20-%20OLED%20Yellow%26Blue%20Display%200.96%20(SSD1315)_V1.0.zip", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "SSD1315 data sheet, Solomon Systech (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-OLED-Yellow%26Blue-Display-0.96-(SSD1315)_V1.0/res/SSD1315.pdf", "accessed": "2027-01-01"},
+    {"id": "panel", "title": "0.96 inch OLED panel data sheet (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-OLED-Yellow%26Blue-Display-0.96-(SSD1315)_V1.0/res/0.96-30PIN-ZJY096-2864KSWPG01.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, the row of seven holes and place of the glass: board file. Lit field of 21.74 x 10.86 mm and glass of 24.74 x 16.9 mm: panel data sheet. The socket sits on the back; its four pins are drawn at the lower edge. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The program shows all dots in one colour. That the yellow part is 16 rows high is read from the photo. The holes for SPI are drawn but cannot be wired. The page names no current."
+  }
+}

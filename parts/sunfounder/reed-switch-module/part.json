@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "sunfounder/reed-switch-module",
+  "kind": "part",
+  "brand": "SunFounder",
+  "name": "Reed Switch Module, Sensor Kit V2.0",
+  "title": {"tr": "Mıknatıs anahtarı modülü (SunFounder Reed Switch)", "en": "Magnet switch module (SunFounder Reed Switch)"},
+  "category": "sensor",
+  "summary": {"tr": "Cam tüpün içindeki iki ince metal dil, mıknatıs yaklaşınca birbirine değer. Modülü çerçeveye, mıknatısı kapıya tak: kapı alarmın hazır. Bisiklet tekerindeki mıknatısla tur da sayar. Cam kırılgandır, tüpü tutup çekme.", "en": "Two thin metal tongues in a glass tube touch when a magnet comes close. Put the module on the frame and the magnet on the door and you have a door alarm. With a magnet on a bicycle wheel it counts the turns. The glass is fragile, do not pull at the tube."},
+  "aliases": ["reed switch", "reed", "mıknatıs sensörü", "manyetik kapı sensörü", "reed röle", "door sensor", "kapı alarmı", "magnetic switch", "SunFounder Sensor Kit", "Sensor Kit V2", "Sensor Kit V2.0", "sensör seti"],
+  "size": [25, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M7 0H23A2 2 0 0 1 25 2V18A2 2 0 0 1 23 20H7A2 2 0 0 1 5 18V2A2 2 0 0 1 7 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [2.6, 7.46], "kind": "output", "style": "socket", "side": "left", "functions": ["Magnet"], "notes": [{"level": "info", "text": {"tr": "Mıknatıs yakınken 0, uzaktayken 1.", "en": "0 while a magnet is near, 1 when it is far."}, "source": "scheme"}, {"level": "info", "text": {"tr": "Diller birleşirken birkaç kez sekebilir. Tur sayıyorsan değişimden sonra birkaç milisaniye bekle.", "en": "The tongues may bounce a few times while they close. When you count turns wait a few milliseconds after a change."}, "source": "rpi"}]},
+    {"id": "VCC", "at": [2.6, 10], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Besleme. Kartının sinyal gerilimi neyse onu ver: Arduino Uno’da 5 V, ESP32, Pico ya da Raspberry Pi’de 3,3 V.", "en": "The supply. Give it the voltage of the signals of your board: 5 V on an Arduino Uno, 3.3 V on an ESP32, Pico or Raspberry Pi."}, "source": "uno"}]},
+    {"id": "GND", "at": [2.6, 12.54], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "uno"}]}
+  ],
+  "leds": [["VCC", ".d1"], [".d0", "GND"]],
+  "resistors": [[".d1", "SIG", 1000], ["SIG", "VCC", 10000], ["VCC", ".d0", 1000]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [7.5, 2.35], "d": 3.3, "ring": 0.65},
+    {"use": "mounting-hole", "at": [7.45, 17.65], "d": 3.3, "ring": 0.65},
+    {"use": "silk-path", "at": [8.9, 7.46], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 7.46], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [10.66, 7.46], "text": "SIG", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 10], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 10], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [10.66, 10], "text": "VCC", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 12.54], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 12.54], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [10.66, 12.54], "text": "GND", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "plug", "id": "socket", "at": [3.75, 10], "rot": 90, "w": 10.1, "h": 7.5, "ways": 3, "tone": "#f0efea", "height": 6, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Üç telli kablo buraya girer. Yuvanın yarıkları kablonun ters takılmasını önler. Pinlerin arası 2,54 mm’dir.", "en": "The cable with three wires goes in here. The slots keep you from putting it in the wrong way. The pins are 2.54 mm apart."}},
+    {"use": "led-chip", "id": "magnet-lamp", "color": "red", "size": "0805", "at": [12.1, 2.7], "light": "light:SIG", "title": {"tr": "Mıknatıs ışığı", "en": "Magnet light"}, "info": {"tr": "Mıknatıs yakınken yanar.", "en": "Lit while a magnet is near."}},
+    {"use": "silk-text", "at": [15.1, 2.7], "text": "D1", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [12.2, 5.7]},
+    {"use": "silk-text", "at": [15.1, 5.7], "text": "C1", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [13.9, 8.7]},
+    {"use": "silk-text", "at": [16.2, 8.7], "text": "R2", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [13.9, 11.7]},
+    {"use": "silk-text", "at": [16.2, 11.7], "text": "R1", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [12.2, 14.7]},
+    {"use": "silk-text", "at": [15.1, 14.7], "text": "R0", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "led-chip", "id": "power-lamp", "color": "red", "size": "0805", "at": [12.1, 17.8], "light": "light:GND", "title": {"tr": "Besleme ışığı", "en": "Power light"}, "info": {"tr": "VCC ve GND bağlıyken yanar.", "en": "Lit while VCC and GND are connected."}},
+    {"use": "silk-text", "at": [15.1, 17.8], "text": "D0", "size": 1.2, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-frame", "at": [18.9, 9.95], "w": 2.4, "h": 17.7, "width": 0.25, "color": "#eef2f6"},
+    {"use": "leg", "at": [18.9, 2.3], "to": [3.7, 0.2], "width": 0.6},
+    {"use": "leg", "at": [18.9, 17.6], "to": [3.7, -0.2], "width": 0.6},
+    {"use": "block", "id": "reed", "at": [22.6, 9.9], "w": 2.1, "h": 14.2, "tone": "#a9c9c2", "r": 1, "height": 2.8, "hand": "feel:field=20", "title": {"tr": "Cam tüp", "en": "Glass tube"}, "info": {"tr": "İçindeki iki metal dil mıknatısla birleşir. Cam ince; telleri bükersen çatlayabilir.", "en": "A magnet joins the two metal tongues inside. The glass is thin and may crack when you bend the wires."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "rpi", "where": "Lesson 11, step 1, table of connections, 3.3V to VCC", "when": {"tr": "Raspberry Pi seti modülü 3,3 V ile çalıştırır.", "en": "The Raspberry Pi kit runs the module at 3.3 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "uno", "where": "Lesson 18, connection picture, VCC on 5 V", "when": {"tr": "Arduino seti modülü 5 V ile çalıştırır. Çalışma değerlerinin üst ucudur.", "en": "The Arduino kit runs the module at 5 V. It is the upper end of the working values."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "field", "at": [[-3, 0], [-2, 1], [2, 1], [3, 0]], "share": true, "ohms": 1000000000000.0, "sinks": 1}},
+    "source": "scheme",
+    "where": "The reed switch connects SIG to GND when a magnet closes it; 10 kΩ and the light hold SIG at VCC. How strong the magnet must be is in no lesson, the 2 to 3 mT are an example"
+  },
+  "guide": [
+    {"text": {"tr": "VCC’yi kartının sinyal gerilimine, GND’yi GND’ye, SIG’i bir dijital pine bağla.", "en": "Connect VCC to the signal voltage of your board, GND to GND and SIG to a digital pin."}, "pins": ["VCC", "GND", "SIG"]},
+    {"text": {"tr": "Mıknatısı cam tüpe yaklaştır: karttaki ışık yanar, digitalRead 0 verir.", "en": "Bring the magnet close to the glass tube: the light comes on and digitalRead gives 0."}, "pins": ["SIG"]},
+    {"text": {"tr": "Kapı alarmında mantık terstir: kapı kapalıyken 0, açılınca 1 okursun.", "en": "In a door alarm the logic is upside down: you read 0 while the door is closed and 1 when it opens."}, "pins": ["SIG"]},
+    {"text": {"tr": "Önce mıknatısı farklı yönlerde dene. Tüpün ucuna bakan kutup, ortasına bakandan farklı uzaklıkta çalışabilir.", "en": "Try the magnet in different directions first. A pole that faces the end of the tube may work from another distance than one that faces its middle."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "uno", "title": "Lesson 18 Reed Switch, Sensor Kit V2.0 for Arduino, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/lesson_18.html", "accessed": "2027-01-01"},
+    {"id": "rpi", "title": "Lesson 11 Reed Switch, Sensor Kit V2.0 for Raspberry Pi, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-pi/en/latest/lesson_11.html", "accessed": "2027-01-01"},
+    {"id": "scheme", "title": "Schematic of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/_images/image121.png", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Product photo of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/_images/image18.png", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Places of the sockets, holes, parts and printed letters: measured in the product photo; the scale comes from the three or four pins of the socket, which are 2.54 mm apart. That makes the board 20 x 20 mm. Resistors and their connections: schematic of the lesson. Drawn from scratch, without artwork of the maker. Glass tube about 14 mm long: measured the same way.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "SunFounder gives no size for the board; it is measured from the photo. R2 (10 kΩ) and C1 are in the photo but not in the schematic; they are taken to sit as on the tilt switch of this kit. The switching field is an example. The colours of the two lamps differ between photos of the maker."
+  }
+}

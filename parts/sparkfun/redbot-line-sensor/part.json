@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "sparkfun/redbot-line-sensor",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun RedBot Sensor - Line Follower",
+  "title": {"tr": "Vida delikli çizgi sensörü (SparkFun RedBot)", "en": "Line sensor with a screw hole (SparkFun RedBot)"},
+  "category": "sensor",
+  "summary": {"tr": "Yere görünmez ışık gönderir, geri dönen ışığa göre açık ve koyu zemini ayırır. Ortasındaki delikten robotun altına tek vidayla tutturulur; iki ya da üç tanesiyle siyah bandı izleyen bir araba yaparsın. Satıcı 3 mm yükseklik önerir. Okuduğun değer beyazda düşer, siyahta yükselir.", "en": "It shines invisible light at the floor and tells light from dark by what comes back. One screw through the hole in the middle holds it under a robot; with two or three you build a car that follows black tape. The shop advises 3 mm above the floor. The value you read falls over white and rises over black."},
+  "chip": "QRE1113",
+  "aliases": ["SEN-11769", "11769", "QRE1113", "QRE1113GR", "RedBot", "çizgi izleyen", "çizgi sensörü", "yansıma sensörü", "kızılötesi", "robot", "line follower", "reflectance sensor", "IR sensor", "edge sensor", "SparkFun"],
+  "size": [7.62, 24.13],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "OUT", "at": [1.27, 22.86], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "caution", "text": {"tr": "Analog bir pine bağla. Kartta 10 kΩ direnç hazırdır: siyah zeminde VCC'ye yakın, beyaz zeminde düşük gerilim verir. 3,3 V ile çalışan kartın pinine araya gerilim bölücü koymadan bağlama.", "en": "Connect it to an analog pin. The 10 kΩ resistor is on the board: a voltage close to VCC over black, a low one over white. Put a voltage divider in between for a board that works with 3.3 V."}, "source": "design"}]},
+    {"id": "VCC", "at": [3.81, 22.86], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "5 V ver. Kızılötesi LED sürekli yanar ve akımı buradan geçer: birkaç sensör bağlarsan akımları topla.", "en": "Give it 5 V. The infrared LED is on all the time and its current flows through here: add the currents up when you connect several sensors."}, "source": "design"}]},
+    {"id": "GND", "at": [6.35, 22.86], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağlanır.", "en": "Goes to GND of your board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.81, 11.43], "d": 3.3},
+    {"use": "passive", "at": [5.08, 6.35], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [2.54, 6.35], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "block", "at": [2.05, 1.65], "w": 0.8, "h": 0.45, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [2.05, 3.43], "w": 0.8, "h": 0.45, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.57, 1.65], "w": 0.8, "h": 0.45, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.57, 3.43], "w": 0.8, "h": 0.45, "tone": "#cfd3d6", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [3.81, 2.54], "w": 2.9, "h": 3.6, "tone": "#1a1c1f", "r": 0.15, "height": 1.7, "title": {"tr": "QRE1113 sensör", "en": "QRE1113 sensor"}, "info": {"tr": "Bir yarısında kızılötesi LED, öteki yarısında ışığı gören transistör vardır. Yüzü yere bakacak şekilde tak; güneş ışığında da kızılötesi olduğu için değer şaşabilir.", "en": "One half holds an infrared LED, the other a transistor that sees the light. Mount it facing the floor; sunlight holds infrared too and can upset the value."}},
+    {"use": "disc", "at": [3.81, 1.75], "d": 1.1, "tone": "#3a2b40", "height": 1.72},
+    {"use": "disc", "at": [3.81, 3.35], "d": 1.1, "tone": "#2a2d31", "height": 1.72},
+    {"use": "silk-text", "at": [3.81, 14.4], "text": "QRE1113", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 15.7], "text": "Analog", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 17], "text": "Line", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 18.3], "text": "Sensor", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [1.27, 20.75], "text": "OUT", "size": 0.8, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [3.81, 20.75], "text": "VCC", "size": 0.8, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [6.35, 20.75], "text": "GND", "size": 0.8, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "product", "where": "Features & Specs, 5VDC operating voltage", "when": {"tr": "Kartın yapıldığı gerilim.", "en": "The voltage the board is made for."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Features & Specs, 5VDC operating voltage", "when": {"tr": "Kartın yapıldığı gerilim.", "en": "The voltage the board is made for."}},
+    "supplyMilliamps": {"value": 38, "source": "datasheet", "where": "Worked out: (5 V − 1.2 V of the infrared LED, page 3, typical) through the 100 Ω resistor R1 of the design file", "when": {"tr": "5 V ile, kızılötesi LED sürekli yanarken. Satıcının sayfası 25 mA yazar; 100 Ω dirençle hesap daha büyük çıkar.", "en": "With 5 V, while the infrared LED is on all the time. The shop page says 25 mA; the sum with the 100 Ω resistor gives more."}}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "white", "at": [[0, 1], [100, 0.2]], "share": true, "ohms": 10000}},
+    "source": "datasheet",
+    "where": "Page 3, on-state collector current typical 0.40 mA with a mirror 1 mm away: 4 V of the 5 V drop across the 10 kΩ resistor of the board; without a reflecting surface 1 µA at most"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'a, GND'yi GND'ye, OUT'u A0'a bağla. OUT siyah zeminde 5 V'a yaklaşır; 3,3 V ile çalışan karta doğrudan bağlama.", "en": "Connect VCC to 5 V, GND to GND and OUT to A0. Over black OUT comes close to 5 V; do not connect it straight to a board that runs on 3.3 V."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "Sensörü önce siyah bandın, sonra beyaz kâğıdın üstünde tut; analogRead(A0) ile okuduğun iki değeri not et. Programda sınır olarak ikisinin ortasını kullan.", "en": "Hold it above black tape and then above white paper and note both values of analogRead(A0). Use the middle of the two as the limit in your program."}, "pins": ["OUT"]},
+    {"text": {"tr": "Yerden 3 ile 5 mm yüksekte kalacak biçimde vidala. Uzaklaştıkça geri dönen ışık azalır ve beyaz da siyah gibi okunmaya başlar.", "en": "Screw it on so that it stays 3 to 5 mm above the floor. Farther away less light comes back, and white starts to read like black."}},
+    {"text": {"tr": "İki sensörü çizginin iki yanına koy: hangisi siyahı görürse robotu onun olduğu yana döndür.", "en": "Put two sensors at both sides of the line: turn the robot towards the one that sees black."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun RedBot Sensor - Line Follower, product 11769, SparkFun", "url": "https://www.sparkfun.com/products/11769", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "QRE1113, QRE1113GR Minature Reflective Object Sensor, Fairchild Semiconductor", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/QRE1113.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/RedBot_Line_Sensor", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "Experiment Guide for RedBot with Shadow Chassis, SparkFun", "url": "https://learn.sparkfun.com/tutorials/experiment-guide-for-redbot-with-shadow-chassis/all", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as in that file. Drawn from scratch, without the logo. The three bent pins of the real board lie on its back and stick out 6 mm.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The value between black and white is a straight line here; its white end holds for a mirror 1 mm away, real paper 3 mm away sends back less. The shop names 25 mA, the design gives 38 mA. The print follows the design file; the photo shows the words in another order."
+  }
+}

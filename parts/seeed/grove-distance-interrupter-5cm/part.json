@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "seeed/grove-distance-interrupter-5cm",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Digital Distance Interrupter 0.5 to 5cm (GP2Y0D805Z0F)",
+  "title": {"tr": "Yakınlık anahtarı, 5 cm (Grove GP2Y0D805)", "en": "Proximity switch, 5 cm (Grove GP2Y0D805)"},
+  "category": "sensor",
+  "summary": {"tr": "Önüne 5 cm'den yakın bir şey gelince haber verir: SIG 0 olur, ışık yanar. Dokunmadan açılan bir çöp kutusu ya da masadan düşmek üzere olan bir robot için uygundur. Mesafeyi sayı olarak vermez. Yarım santimden yakınını göremeyebilir.", "en": "It tells you when something comes nearer than 5 cm: SIG goes to 0 and the light comes on. Good for a bin that opens without a touch or a robot about to drive off the table. It gives no distance as a number. It may miss things nearer than half a centimetre."},
+  "chip": "GP2Y0D805Z0F",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "GP2Y0D805Z0F", "Sharp", "kızılötesi", "yakınlık", "mesafe", "engel", "temassız düğme", "proximity", "infrared", "distance", "obstacle", "touchless", "edge"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [5.24, 14.93], "kind": "output", "style": "socket", "side": "left", "functions": ["Digital out"], "limits": {"outputVoltsMax": {"value": 3.3, "source": "sch", "where": "Regulator XC6206P332 of 3.3 V feeds the detector and the resistor at its output", "when": {"tr": "Algılayıcı karttaki regülatörden beslendiği için.", "en": "Because the detector runs on the regulator of the board."}}}, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Önünde 5 cm'den yakın bir şey varsa 0, yoksa 1. Kartta OUT yazar.", "en": "0 while something is nearer than 5 cm, otherwise 1. The board says OUT."}, "source": "wiki"}, {"level": "info", "text": {"tr": "En çok 3,3 V olur; algılayıcı karttaki 3,3 V regülatörden beslenir. ESP32 ve Pico pinlerine de uyar.", "en": "It rises to 3.3 V at most, because the detector runs on the 3.3 V regulator of the board. It suits the pins of an ESP32 or Pico too."}, "source": "sch"}]},
+    {"id": "NC", "at": [5.24, 12.93], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde boştur. Kablodaki teli takılı kalabilir, hiçbir şey yapmaz.", "en": "Not used on this module. Its wire may stay connected, it does nothing."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.24, 10.93], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "GND", "at": [5.24, 8.93], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "sot23", "at": [35.24, 11.93], "pins": 3, "rot": 90},
+    {"use": "passive", "at": [35.24, 14.72], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [35.24, 16.5], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [35.24, 9.13], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [35.24, 7.36], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [35.24, 18.28], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [31.43, 16.75], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [35.24, 5.58], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "d1", "at": [31.43, 6.21], "color": "green", "size": "0603", "light": "pin-low:SIG", "title": {"tr": "Yeşil ışık", "en": "Green light"}, "info": {"tr": "Karşısında bir şey varken yanar.", "en": "It shines while something is in front."}},
+    {"use": "passive", "at": [31.43, 7.99], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [31.43, 9.77], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [31.43, 11.55], "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "hand": "feel:centimetres", "at": [20.64, 11.92], "w": 13.6, "h": 7, "tone": "#1d2023", "r": 0.4, "height": 7.95, "material": "plastic", "title": {"tr": "GP2Y0D805Z0F algılayıcı", "en": "GP2Y0D805Z0F detector"}, "info": {"tr": "Bir gözü görünmez kızılötesi ışık yollar, öteki gözü geri dönen ışığın açısına bakar.", "en": "One eye sends invisible infrared light, the other looks at the angle of the light that comes back."}},
+    {"use": "disc", "at": [17.1, 11.6], "d": 4.2, "tone": "#34383d", "height": 8.6},
+    {"use": "disc", "at": [24.1, 11.6], "d": 4.6, "tone": "#34383d", "height": 8.6},
+    {"use": "silk-text", "at": [11.67, 14.99], "text": "OUT", "size": 0.8, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 12.95], "text": "NC", "size": 0.8, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 10.92], "text": "VCC", "size": 0.8, "align": "left"},
+    {"use": "silk-text", "at": [11.67, 9.02], "text": "GND", "size": 0.8, "align": "left"},
+    {"use": "block", "at": [10.34, 8.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 10.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 12.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 14.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.24, 11.93], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.94, 11.93], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.64, 11.93], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, working voltage 3.3v/5v"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 3.3v/5v", "when": {"tr": "Çalışma aralığının üst ucu. SIG bu gerilimi izlemez, en çok 3,3 V olur.", "en": "Upper end of the working range. SIG does not follow this voltage, it rises to 3.3 V at most."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "Electro-optical characteristics, average supply current ICC1, typical 5 mA", "when": {"tr": "Yalnız algılayıcı, tipik değer. Işık yanınca birkaç yüz µA eklenir.", "en": "The detector alone, typical value. The light adds a few hundred µA while it is on."}}
+  },
+  "senses": [
+    {"id": "centimetres"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "centimetres", "at": [[4.9, 0], [5, 3.3]], "ohms": 10000, "sinks": 500, "snaps": true}},
+    "source": "datasheet",
+    "where": "Detecting distance typical 50 mm, output low while an object is detected (wiki page); fed with 3.3 V in the board file. The page of the detector names no output resistance: 10 kΩ and 500 Ω are examples"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla, pinMode ile INPUT yap. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a digital pin and set it to INPUT with pinMode. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Programda digitalRead 0 ise önünde bir şey vardır: if (digitalRead(2) == LOW).", "en": "In the program, digitalRead giving 0 means that something is there: if (digitalRead(2) == LOW)."}, "pins": ["SIG"]},
+    {"text": {"tr": "Beyaz kâğıtla dene. Siyah yüzeyler ışığı az geri verir; onları görmesi için daha yakın olmaları gerekebilir.", "en": "Try it with white paper. Black things send back less light; they may have to come nearer to be seen."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Digital Distance Interrupter 0.5 to 5cm (GP2Y0D805Z0F), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Digital_Distance_Interrupter_0.5_to_5cm-GP2Y0D805Z0F/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Digital Distance Interrupter 0.5 to 5cm v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Digital_Distance_Interrupter_0.5_to_5cm-GP2Y0D805Z0F/res/Grove-Digital_Distance_Interrupter_0.5_to_5cm-GP2Y0D805Z0F.zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "GP2Y0D805Z0F data sheet, Sharp (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Digital_Distance_Interrupter_0.5_to_5cm-GP2Y0D805Z0F/res/GP2Y0D805Z0F.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The introduction of the data sheet says the output is high with an object, but its figure and the page say low; low is used. The bench starts at 2 cm, so the blind zone below 0.5 cm is not shown. The 10 kΩ and 500 Ω of the output are assumed."
+  }
+}

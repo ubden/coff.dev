@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "adafruit/door-sensor-magnetic",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Magnetic contact switch (door sensor)",
+  "title": {"tr": "Mıknatıslı kapı sensörü (375)", "en": "Magnetic door sensor (375)"},
+  "category": "switch",
+  "summary": {"tr": "Kapının ya da çekmecenin açılıp kapandığını haber veren iki plastik parça. Birinin içinde mıknatısla kapanan bir anahtar (reed), öbüründe mıknatıs vardır; yan yana gelince iki tel birleşir. Alarm, dolap ışığı ya da \"buzdolabı açık kaldı\" uyarısı için uygundur. Kendisi güç harcamaz, besleme istemez.", "en": "Two plastic pieces that tell whether a door or a drawer is open. One holds a switch that a magnet closes (a reed switch), the other one the magnet; side by side they join the two wires. Good for an alarm, a cupboard light or a warning that the fridge was left open. It uses no power itself and needs no supply."},
+  "aliases": ["375", "kapı sensörü", "pencere sensörü", "manyetik kontak", "reed", "reed anahtar", "door sensor", "window sensor", "magnetic contact", "mıknatıslı anahtar", "alarm"],
+  "size": [34.6, 58],
+  "pins": [
+    {"id": "1", "at": [6, 57.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki telin farkı yoktur, hangisini nereye bağladığın önemli değildir.", "en": "There is no difference between the two wires, connect them either way round."}, "source": "product"}]},
+    {"id": "2", "at": [14, 57.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Ürün sayfasındaki 200 V ve 100 mA üst sınırdır. Bu program prizdeki elektrik için değildir; sensörü yalnız kartının 3,3 V ya da 5 V'uyla kullan.", "en": "The 200 V and 100 mA on the product page are the upper edge. This program is not about the mains; use the sensor only with the 3.3 V or 5 V of your board."}, "source": "product"}]}
+  ],
+  "contacts": [["1", "2"]],
+  "drawing": [
+    {"use": "leg", "at": [6, 53.1], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [14, 53.1], "to": [0, 4.6], "width": 0.7},
+    {"use": "cable", "at": [8.1, 41.05], "color": "#e4e6e4", "width": 1.7, "z": 2, "points": [[2.1, -12.45], [1.92, -9.34], [1.44, -6.22], [0.77, -3.11], [0, 0], [-0.77, 3.11], [-1.44, 6.23], [-1.92, 9.34], [-2.1, 12.45]]},
+    {"use": "cable", "at": [13.2, 41.05], "color": "#e4e6e4", "width": 1.7, "z": 2, "points": [[-0.8, -12.45], [-0.73, -9.34], [-0.55, -6.22], [-0.29, -3.11], [0, 0], [0.29, 3.11], [0.55, 6.23], [0.73, 9.34], [0.8, 12.45]]},
+    {"use": "block", "id": "switch-half", "at": [7.8, 14.7], "w": 15.2, "h": 29, "tone": "#e9ebea", "r": 0.6, "height": 4, "material": "plastic-white", "title": {"tr": "Anahtarlı yarı", "en": "Half with the switch"}, "info": {"tr": "Telleri olan yarıdır. Kasaya, yani hareket etmeyen yere vidalanır.", "en": "The half with the wires. Screw it to the frame, the part that does not move."}},
+    {"use": "block", "at": [11.6, 14.7], "w": 7.6, "h": 29, "tone": "#f6f7f6", "r": 0.5, "height": 9, "material": "plastic-white"},
+    {"use": "silk-path", "at": [4.2, 7.2], "w": 3, "h": 6.6, "fill": true, "color": "#8d9396", "d": "M-1.4 -1.8A1.4 1.4 0 0 1 1.4 -1.8V1.8A1.4 1.4 0 0 1 -1.4 1.8Z"},
+    {"use": "silk-path", "at": [4.2, 22.2], "w": 3, "h": 6.6, "fill": true, "color": "#8d9396", "d": "M-1.4 -1.8A1.4 1.4 0 0 1 1.4 -1.8V1.8A1.4 1.4 0 0 1 -1.4 1.8Z"},
+    {"use": "block", "id": "magnet-half", "at": [26.8, 14.7], "w": 15.2, "h": 29, "tone": "#e9ebea", "r": 0.6, "height": 4, "material": "plastic-white", "hand": "press:0", "title": {"tr": "Mıknatıslı yarı", "en": "Half with the magnet"}, "info": {"tr": "Kapıya vidalanır. Üstüne basılı tutunca mıknatıs yaklaşmış sayılır ve iki tel birleşir.", "en": "Screw it to the door. While you hold it pressed here, the magnet counts as close and the two wires are joined."}},
+    {"use": "block", "at": [23, 14.7], "w": 7.6, "h": 29, "tone": "#f6f7f6", "r": 0.5, "height": 9, "material": "plastic-white"},
+    {"use": "silk-path", "at": [30.4, 7.2], "w": 3, "h": 6.6, "fill": true, "color": "#8d9396", "d": "M-1.4 -1.8A1.4 1.4 0 0 1 1.4 -1.8V1.8A1.4 1.4 0 0 1 -1.4 1.8Z"},
+    {"use": "silk-path", "at": [30.4, 22.2], "w": 3, "h": 6.6, "fill": true, "color": "#8d9396", "d": "M-1.4 -1.8A1.4 1.4 0 0 1 1.4 -1.8V1.8A1.4 1.4 0 0 1 -1.4 1.8Z"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 200, "source": "product", "where": "Technical Details, Rated voltage: 200 VDC max", "when": {"tr": "Üst sınırdır, bir öneri değildir. Kartınla 3,3 V ya da 5 V kullan.", "en": "The upper edge, not advice. With your board use 3.3 V or 5 V."}},
+    "switchMilliampsMax": {"value": 100, "source": "product", "where": "Technical Details, Rated current: 100 mA max", "when": {"tr": "Üst sınırdır. Motoru ya da şerit LED'i bununla doğrudan değil, bir transistörle aç.", "en": "The upper edge. Do not switch a motor or an LED strip with it directly, use a transistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir teli GND'ye, öbür teli bir dijital pine bağla ve programda pini INPUT_PULLUP yap.", "en": "Connect one wire to GND and the other one to a digital pin, and set the pin to INPUT_PULLUP in the program."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kapı kapalıyken 0, açıkken 1 okursun.", "en": "You read 0 with the door closed and 1 with it open."}},
+    {"text": {"tr": "İki yarıyı, kapı kapalıyken araları 13 mm'den az olacak biçimde karşılıklı tak. Metal kapıda bu uzaklık kısalabilir; vidalamadan önce bantla dene.", "en": "Mount the halves face to face so that less than 13 mm stay between them with the door closed. On a metal door this distance may be shorter; try it with tape before you use the screws."}},
+    {"text": {"tr": "Kapı kapalı durdukça pinin iç direncinden hep küçük bir akım geçer. Pille çalışan bir alarmda pini INPUT yap ve pin ile 3,3 V arasına 1 MΩ koy; bu akım çok azalır.", "en": "As long as the door is closed, a small current flows through the inner resistor of the pin. In an alarm on a battery set the pin to INPUT and put 1 MΩ between the pin and 3.3 V; that makes this current much smaller."}, "pins": ["2"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Magnetic contact switch (door sensor), product 375, Adafruit", "url": "https://www.adafruit.com/product/375", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Product page: each box 29 x 15.2 x 9 mm, white cable about 29 cm, closes below 13 mm; photo there: slots at the outer sides, raised inner halves. The cable is drawn shorter. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page names less than 13 mm in the text and 15 mm at most in the table; the shorter one is used. There is no data sheet. The hints about a metal door and about the resistor for a battery are general practice."
+  }
+}

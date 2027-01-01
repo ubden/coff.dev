@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "sparkfun/oled-091-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Qwiic OLED Display - 0.91 in., 128x32",
+  "title": {"tr": "0,91 inç OLED ekran, Qwiic kablolu (SparkFun)", "en": "0.91 inch OLED display with Qwiic plugs (SparkFun)"},
+  "category": "display",
+  "summary": {"tr": "Parmak genişliğinde, 128 x 32 noktalı mavi bir ekran: dört satır küçük yazı, iki satır iri yazı ya da küçük bir grafik gösterir. Fişleri arkada olduğu için bir kutunun yüzüne düz oturur. Lehimlenecek pini yoktur; kartında Qwiic soketi yoksa bir ucu açık Qwiic kablosu kullan.", "en": "A blue display as wide as a finger with 128 x 32 dots: it shows four lines of small text, two lines of large text or a small graph. Its plugs are on the back, so it sits flat in the face of a box. It has no pins to solder; if your board has no Qwiic socket, use a Qwiic cable with loose ends."},
+  "chip": "SSD1306",
+  "aliases": ["LCD-24606", "24606", "OLED", "SSD1306", "ekran", "gösterge", "küçük ekran", "128x32", "0.91 inch", "display", "screen", "0x3C", "Qwiic", "I2C", "SparkFun"],
+  "size": [44.41, 12.71],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [2.6, 7.4], "kind": "ground", "style": "flat", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Qwiic kablosunun siyah teli. Kartının GND pinine gider.", "en": "The black wire of a Qwiic cable. Goes to GND of your board."}, "source": "design"}]},
+    {"id": "3V3", "at": [2.6, 8.4], "kind": "supply", "style": "flat", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Qwiic kablosunun kırmızı teli. Yalnız 3,3 V; Uno'nun 5 V pinine bağlama.", "en": "The red wire of a Qwiic cable. 3.3 V only; do not use the 5 V pin of an Uno."}, "source": "product"}]},
+    {"id": "SDA", "at": [2.6, 9.4], "kind": "io", "style": "flat", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Qwiic kablosunun mavi teli. Kartının SDA pinine gider; 4,7 kΩ direnci karttadır.", "en": "The blue wire of a Qwiic cable. Goes to SDA of your board; its 4.7 kΩ resistor is on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [2.6, 10.4], "kind": "input", "style": "flat", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Qwiic kablosunun sarı teli. Kartının SCL pinine gider; 4,7 kΩ direnci karttadır.", "en": "The yellow wire of a Qwiic cable. Goes to SCL of your board; its 4.7 kΩ resistor is on the board."}, "source": "design"}]},
+    {"id": "SCL2", "label": "SCL", "at": [41.85, 7.4], "kind": "passive", "style": "flat", "side": "right", "optional": true, "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Soldaki yuvayla aynı hat. Buraya ikinci bir Qwiic modül takılır.", "en": "The same line as in the left socket. A second Qwiic module plugs in here."}, "source": "design"}]},
+    {"id": "SDA2", "label": "SDA", "at": [41.85, 8.4], "kind": "passive", "style": "flat", "side": "right", "optional": true, "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Soldaki yuvayla aynı hat. Buraya ikinci bir Qwiic modül takılır.", "en": "The same line as in the left socket. A second Qwiic module plugs in here."}, "source": "design"}]},
+    {"id": "3V32", "label": "3V3", "at": [41.85, 9.4], "kind": "passive", "style": "flat", "side": "right", "optional": true, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Soldaki yuvayla aynı hat. Buraya ikinci bir Qwiic modül takılır.", "en": "The same line as in the left socket. A second Qwiic module plugs in here."}, "source": "design"}]},
+    {"id": "GND2", "label": "GND", "at": [41.85, 10.4], "kind": "ground", "style": "flat", "side": "right", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Soldaki yuvayla aynı hat. Buraya ikinci bir Qwiic modül takılır.", "en": "The same line as in the left socket. A second Qwiic module plugs in here."}, "source": "design"}]}
+  ],
+  "joined": [["GND", "GND2"], ["3V3", "3V32"], ["SDA", "SDA2"], ["SCL", "SCL2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.55], "d": 3.05},
+    {"use": "mounting-hole", "at": [41.91, 2.55], "d": 3.05},
+    {"use": "block", "at": [2.79, 8.9], "w": 3.3, "h": 6.35, "tone": "#24272b", "r": 0.3, "height": 0.4},
+    {"use": "block", "at": [2.6, 7.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [2.6, 8.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [2.6, 9.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [2.6, 10.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [41.66, 8.9], "w": 3.3, "h": 6.35, "tone": "#24272b", "r": 0.3, "height": 0.4},
+    {"use": "block", "at": [41.85, 7.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [41.85, 8.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [41.85, 9.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [41.85, 10.4], "w": 1.2, "h": 0.45, "tone": "#d9b25a", "r": 0.05, "height": 0.45, "material": "metal"},
+    {"use": "block", "at": [37.1, 6.2], "w": 3, "h": 6.4, "tone": "#a5661f", "r": 0.4, "height": 0.3},
+    {"use": "screen", "id": "screen", "at": [19.4, 5.0], "w": 22.38, "h": 5.58, "frame": [2.1, 2.1, 5.5, 3.8], "kind": "oled", "pixels": [128, 32], "height": 1.2, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi mavi ışığını verir, arkadan aydınlatma yoktur. Bu yüzden siyah yerler karanlıktır ve az nokta yakarsan az akım çeker.", "en": "Every dot makes its own blue light, there is no lamp behind them. So black areas are dark, and it draws little current when few dots are lit."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Features & Specs, operating voltage 3.3V", "when": {"tr": "Üreticinin istediği tek değer.", "en": "The only value the maker asks for."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "product", "where": "Features & Specs, operating voltage 3.3V", "when": {"tr": "Üreticinin istediği tek değer. 5 V verme.", "en": "The only value the maker asks for. Do not give it 5 V."}},
+    "supplyMilliamps": {"value": 23, "source": "display", "where": "Page 8, DC Characteristics, operating current for VBAT max 23.0 mA, typical 18.0 mA; note 8: 100% display area turned on", "when": {"tr": "Bütün noktalar yanarken en çok. Az nokta yanarsa çok daha az çeker.", "en": "At most, with all dots lit. With few dots lit it draws much less."}}
+  },
+  "i2c": {"addresses": ["0x3c"], "source": "product"},
+  "works": {
+    "as": "ssd1306",
+    "source": "display",
+    "where": "Page 4, 1.1 and page 5: 128 x 32 dots, driver chip SSD1306, interface I2C"
+  },
+  "guide": [
+    {"text": {"tr": "Kablonun kırmızı telini 3,3 V'a, siyah telini GND'ye bağla.", "en": "Connect the red wire of the cable to 3.3 V and the black one to GND."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "Mavi tel SDA'ya, sarı tel SCL'ye gider. Uno'da bunlar A4 ve A5'tir.", "en": "The blue wire goes to SDA, the yellow one to SCL. On an Uno these are A4 and A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SSD1306 kütüphanesini kur. Ekranı Adafruit_SSD1306 display(128, 32, &Wire); satırıyla tanıt, display.begin() içine 0x3C adresini yaz.", "en": "Install the library Adafruit_SSD1306. Name the display with the line Adafruit_SSD1306 display(128, 32, &Wire); and give display.begin() the address 0x3C."}},
+    {"text": {"tr": "Çizdiklerin display.display() satırına kadar görünmez; resim önce kartının belleğinde hazırlanır.", "en": "What you draw stays invisible until the line display.display(); the picture is first prepared in the memory of your board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Qwiic OLED Display - 0.91 in., 128x32, product 24606, SparkFun", "url": "https://www.sparkfun.com/products/24606", "accessed": "2027-01-01"},
+    {"id": "display", "title": "AMO091-12832BFG02-H14 OLED display with SSD1306, specification version A, Amotec", "url": "https://github.com/sparkfun/SparkFun_Qwiic_OLED-0.91/blob/main/docs/assets/component_documentation/SPEC%20AMO091-12832BFG02-H14%20VER%20A.pdf._%E7%9C%8B%E5%9B%BE%E7%8E%8B.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/SparkFun_Qwiic_OLED-0.91", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes and plugs: read from the open Eagle file of the maker. The two plugs sit on the back and are drawn as if you could see through. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The specification of the display asks for 3.5 V at its own voltage converter, while the board gives it 3.3 V; the maker sells the board for 3.3 V. The place of the display on the board is measured from a photo."
+  }
+}

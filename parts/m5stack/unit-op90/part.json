@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-op90",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit OP90",
+  "title": {"tr": "Işık çatalı, yukarı bakan (M5Stack Unit OP90)", "en": "Light fork that points up (M5Stack Unit OP90)"},
+  "category": "sensor",
+  "summary": {"tr": "U biçimli çatalın kolları arasında görünmez bir ışık durur; araya giren şey ışığı keser ve beyaz tel 1 olur. Hiçbir şeye değmediği için aşınmaz: delikli bir diski çevirip hız ölçmek ya da bir kapağın kapandığını anlamak için uygundur. Çatal yukarı bakar, yani cisim kutunun üstünden geçer. Saydam plastik ışığı çoğu zaman kesmez.", "en": "Invisible light runs between the arms of a U-shaped fork; anything in the gap cuts it and the white wire becomes 1. Nothing touches, so nothing wears out: good for measuring speed with a slotted disc or to know that a lid is closed. The fork points up, so the thing passes above the box. Clear plastic mostly does not cut the light."},
+  "chip": "ITR9606",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit OP90", "U057", "ITR9606", "photo interrupter", "ışık kapısı", "ışık bariyeri", "limit switch", "endstop", "sayaç", "counter", "optik"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}]},
+    {"id": "NC", "at": [13, 30.4], "kind": "nc", "style": "socket", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything in this unit. Leave it open."}, "source": "sch"}]},
+    {"id": "OUT", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["1 when blocked"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Çatalın arası boşken 0, bir şey ışığı kesince 3,3 V olur. Direnci içindedir.", "en": "0 while the gap is free and 3.3 V when something cuts the light. The resistors are inside."}, "source": "sch"}, {"level": "info", "text": {"tr": "Kutunun arkasında bu telin yanında IN yazar: kartının girişi demektir.", "en": "The label at the back says IN for this wire: it means the input of your board."}, "source": "page"}, {"level": "info", "text": {"tr": "İçerideki kondansatör 1 olmasını yaklaşık 1 ms geciktirir; bundan kısa geçişler kaçabilir.", "en": "A capacitor inside delays the 1 by about 1 ms; things that pass faster may be missed."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "at": [12, 4.6], "w": 14, "h": 2.8, "tone": "#1b1e21", "r": 0.2, "height": 12.7},
+    {"use": "block", "id": "fork", "hand": "feel:touch", "at": [7.3, 3], "w": 4.6, "h": 6, "tone": "#1b1e21", "r": 0.2, "height": 12.8, "title": {"tr": "Işık çatalı", "en": "Light fork"}, "info": {"tr": "Bir kolundan görünmez ışık çıkar, öbür kolu onu görür. Araya giren her şey ışığı keser.", "en": "Invisible light leaves one arm and the other arm sees it. Anything in the gap cuts the light."}},
+    {"use": "block", "id": "fork2", "at": [16.7, 3], "w": 4.6, "h": 6, "tone": "#1b1e21", "r": 0.2, "height": 12.8, "title": {"tr": "Işık çatalı", "en": "Light fork"}, "info": {"tr": "Bir kolundan görünmez ışık çıkar, öbür kolu onu görür. Araya giren her şey ışığı keser.", "en": "Invisible light leaves one arm and the other arm sees it. Anything in the gap cuts the light."}},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 5.5, "source": "sch", "where": "Worked out from the resistors: 5 V over 1 kΩ before the light is 5 mA at most, 5 V over 10 kΩ at the output another 0.5 mA", "when": {"tr": "Şemadaki dirençlerden hesaplandı, en çok.", "en": "Worked out from the resistors in the schematic, at most."}}
+  },
+  "senses": [
+    {"id": "touch"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "touch", "at": [[0, 0], [1, 0.6667]], "share": true, "ohms": 6670, "sinks": 100}},
+    "source": "sch",
+    "where": "The phototransistor of the ITR9606 pulls to GND while it sees the light; 10 kΩ to 5 V and 20 kΩ to GND give 3.3 V when it is dark. How far the transistor pulls down is not named, 100 Ω are an example. \"Touch\" stands for a thing in the fork"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir dijital giriş pinine bağla. Sarı tel boş kalır.", "en": "Connect the white wire to a digital input. The yellow wire stays free."}, "pins": ["OUT", "NC"]},
+    {"text": {"tr": "Araya bir kâğıt parçası sok: digitalRead() 1 olur, kâğıdı çıkarınca 0’a döner.", "en": "Put a piece of paper into the gap: digitalRead() becomes 1 and goes back to 0 when you take it out."}, "pins": ["OUT"]},
+    {"text": {"tr": "Hızlı geçişleri saymak için kesme kullan: attachInterrupt(digitalPinToInterrupt(2), say, RISING).", "en": "To count fast ones use an interrupt: attachInterrupt(digitalPinToInterrupt(2), count, RISING)."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit OP90, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_OP90", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/OP.90/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/OP.90/img-2e3ce6f3-673a-4a87-9d0f-e355656ec33f.webp", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker names no current. How dark a thing must be to cut the light and the delay of the capacitor are not calculated."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0051",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0051 Gravity: Analog Voltage Divider V2",
+  "title": {"tr": "Gerilim ölçme modülü, 25 V'a kadar (DFRobot DFR0051)", "en": "Voltage measuring module up to 25 V (DFRobot DFR0051)"},
+  "category": "module",
+  "summary": {"tr": "Kartının ölçemeyeceği kadar yüksek bir gerilimi beşe böler; böylece 12 V'luk bir akünün ya da güneş panelinin durumunu izleyebilirsin. İçinde yalnız iki direnç iş görür. Pilin eksisi kartının GND'si ile birleşir, bu yüzden pilin artısı ile eksisini ters bağlama.", "en": "It divides a voltage that is too high for your board by five, so you can watch a 12 V battery or a solar panel. Only two resistors do the work. The minus of the battery is joined with GND of your board, so do not swap the plus and minus of the battery."},
+  "aliases": ["DFR0051", "gerilim bölücü", "voltmetre", "akü ölçme", "pil ölçme", "Gravity", "voltage divider", "voltage sensor", "voltmeter", "battery", "0-25V"],
+  "size": [30, 22],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "style": "socket", "at": [28.4, 9], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel. Kartta adı yazmaz.", "en": "The black wire of a Gravity cable. The board shows no name."}, "source": "cable"}]},
+    {"id": "VCC", "optional": true, "style": "socket", "at": [28.4, 11], "kind": "nc", "side": "right", "functions": ["Not connected"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel. Modülün içinde hiçbir yere bağlı değildir, takılı kalabilir.", "en": "The red wire of a Gravity cable. It leads nowhere inside the module and may stay plugged in."}, "source": "sch"}]},
+    {"id": "S", "style": "socket", "at": [28.4, 13], "kind": "output", "side": "right", "functions": ["Voltage divided by 5"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda mavi tel. Ölçtüğün gerilimin beşte birini verir; bir analog pine bağla.", "en": "The blue wire of a Gravity cable. It gives a fifth of the voltage you measure; connect it to an analog pin."}, "source": "sch"}, {"level": "danger", "text": {"tr": "3,3 V'luk kartta en çok 16 V ölç. 25 V bağlarsan bu pinden 5 V çıkar ve kart zarar görebilir.", "en": "With a 3.3 V board measure 16 V at most. With 25 V this pin gives 5 V and the board may be damaged."}, "source": "sch"}]},
+    {"id": "GND2", "label": "GND", "style": "socket", "at": [9.4, 8.5], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Ölçeceğin pilin eksisi. İçeride kartının GND'si ile birleşiktir.", "en": "The minus of the battery you measure. Inside it is joined with GND of your board."}, "source": "sch"}]},
+    {"id": "IN", "label": "Input", "style": "socket", "at": [9.4, 13.5], "kind": "input", "side": "left", "functions": ["0-25 V"], "notes": [{"level": "caution", "text": {"tr": "Ölçeceğin pilin artısı, en çok 25 V doğru akım.", "en": "The plus of the battery you measure, 25 V DC at most."}, "source": "wiki"}], "limits": {"ioVoltsMax": {"value": 25, "source": "wiki", "where": "Specification, input voltage (DC) maximum 25 V", "when": {"tr": "Ölçebildiğin en yüksek gerilim. Yalnız pil ve adaptör için; prizdeki elektrik için değildir.", "en": "The highest voltage you can measure. For batteries and adapters only, not for the wall socket."}}}}
+  ],
+  "joined": [["GND", "GND2"]],
+  "resistors": [["IN", "S", 30000], ["S", "GND", 7500]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [4, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [4, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [4, 18.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [4, 18.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "terminal", "id": "screws", "at": [12.2, 11], "rot": 90, "ways": 2, "pitch": 5.08, "tone": "#5cb85f", "title": {"tr": "Vidalı uçlar", "en": "Screw terminal"}, "info": {"tr": "Ölçeceğin pilin eksisi üste (GND), artısı alta (Input) girer. Vidayı sıkmadan önce telin ucunu soy.", "en": "The minus of the battery goes in at the top (GND), the plus at the bottom (Input). Strip the end of the wire before you tighten the screw."}},
+    {"use": "silk-text", "at": [7, 8.2], "text": "GND", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [7, 13.8], "text": "Input", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "passive", "at": [18.2, 14.2], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "light", "color": "red", "size": "0805", "at": [18, 17.6], "title": {"tr": "Gerilim ışığı", "en": "Voltage light"}, "info": {"tr": "Gerçek kartta Input'a gerilim gelince yanar. Pilden biraz akım çeker, bu yüzden ölçmediğin zaman pili ayır. Burada yanmaz.", "en": "On the real board it lights when Input gets a voltage. It draws some current from the battery, so disconnect the battery when you do not measure. Here it stays dark."}},
+    {"use": "block", "at": [25.7, 3.6], "w": 2.6, "h": 2.6, "tone": "#eef1f3", "r": 0.05, "height": 0.04},
+    {"use": "silk-text", "at": [25.7, 3.6], "text": "A", "size": 2, "weight": 700, "rot": -90, "color": "#14171a"},
+    {"use": "silk-text", "at": [27.1, 18.9], "text": "V2", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [17.4, 20.6], "text": "Analog Voltage Divider", "size": 1.3, "weight": 700},
+    {"use": "block", "at": [22.3, 9], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 11], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 13], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [26, 6.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [26, 15.6], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [26.85, 11], "w": 6.3, "h": 10.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Üç telli Gravity kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Gravity cable with three wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [26.8, 7.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [26.8, 14.1], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "outputVoltsMax": {"value": 5, "source": "sch", "where": "R2 30 kΩ and R1 7.5 kΩ in series: a fifth of 25 V", "when": {"tr": "S pininde, 25 V ölçerken.", "en": "At S while you measure 25 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "S'yi A0'a, siyah teli GND'ye bağla. Pilin eksisini GND vidasına, artısını Input vidasına sık.", "en": "Connect S to A0 and the black wire to GND. Fix the minus of the battery under the GND screw and the plus under the Input screw."}, "pins": ["S", "GND", "GND2", "IN"]},
+    {"text": {"tr": "Uno'da pilin gerilimi şöyle bulunur: analogRead(A0) * 5.0 / 1023 * 5. Sondaki 5, dirençlerin gerilimi kaça böldüğüdür.", "en": "On an Uno the voltage of the battery is analogRead(A0) * 5.0 / 1023 * 5. The 5 at the end is the number the resistors divide by."}, "pins": ["S"]},
+    {"text": {"tr": "Uno yaklaşık 0,025 V'luk basamaklarla ölçer. Birkaç okumanın ortalamasını al, sayı daha az oynar.", "en": "An Uno measures in steps of about 0.025 V. Average a few readings and the number jumps less."}},
+    {"text": {"tr": "Yalnız pil ve düşük gerilimli adaptör ölç. Bu modül prizdeki elektriği ölçmek için değildir.", "en": "Measure only batteries and low voltage adapters. This module is not for the electricity of the wall socket."}, "pins": ["IN"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Analog Voltage Divider Module (DFR0051), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0051/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Gravity: Analog Voltage Divider Module, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17193/DFR0051_analog-voltage-divider-module_schematics_v1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Gravity: Analog Voltage Divider V2, photo of the board, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0051/DFR0051_Main_01_1200x630.jpg.webp", "accessed": "2027-01-01"},
+    {"id": "cable", "title": "Colours of the Gravity cable for analog modules: photo of the DFR0054 with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0054_ShipList_04.jpg", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 30 x 22 mm: table of the wiki page. Holes, terminal, socket, parts and print: measured in the photo of the maker, flattened to the size of the board; two resistors hidden behind the terminal are not drawn. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The light and its resistor are not calculated, nor the current they take from the battery: the schematic says 470 Ω, the part in the photo carries another number. The colour of the light is not stated anywhere. The order of the three cable pins is taken from the schematic and from sister modules with the same socket."
+  }
+}

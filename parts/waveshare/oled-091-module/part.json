@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "waveshare/oled-091-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "0.91inch OLED Module",
+  "title": {"tr": "İnce uzun OLED ekran (0,91 inç)", "en": "Slim OLED display (0.91 inch)"},
+  "category": "display",
+  "summary": {"tr": "128 x 32 noktalı, parmak boyunda bir ekran. Yalnız iki sinyal teli ister. Sıcaklık, saat ya da pil yüzdesi gibi bir iki satırı kutunun kenarında göstermek için uygundur.", "en": "A display with 128 x 32 dots, as long as a finger. It needs only two signal wires. Good for showing a line or two, such as a temperature, the time or a battery level, on the edge of a case."},
+  "chip": "SSD1306",
+  "aliases": ["14657", "SSD1306", "OLED", "128x32", "I2C ekran", "I2C display", "0.91 inch", "0,91 inç", "ince ekran", "küçük ekran", "0x3C"],
+  "size": [36, 12.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.8}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.27, 2.44], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"]},
+    {"id": "GND", "at": [1.27, 4.98], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.27, 7.52], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Ekranın veri hattı. Modüldeki 4,7 kΩ direnç onu 3,3 V'a çeker, ayrıca direnç takman gerekmez.", "en": "The data line of the display. A 4.7 kΩ resistor on the module pulls it up to 3.3 V, so you need no resistor of your own."}, "source": "sch"}]},
+    {"id": "SCL", "at": [1.27, 10.06], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartın verdiği saat vuruşu. Bunun da modülde 4,7 kΩ direnci vardır.", "en": "The clock beat from your board. It has a 4.7 kΩ resistor on the module too."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "silk-text", "at": [2.95, 2.44], "text": "VCC", "size": 0.72, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [2.95, 4.98], "text": "GND", "size": 0.72, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [2.95, 7.52], "text": "SDA", "size": 0.72, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [2.95, 10.06], "text": "SCL", "size": 0.72, "weight": 700, "rot": -90},
+    {"use": "block", "at": [32.7, 6.4], "w": 5, "h": 9, "tone": "#1a1c1f", "r": 0.4, "height": 0.9},
+    {"use": "block", "at": [35, 6.6], "w": 1.4, "h": 6.2, "tone": "#a9772f", "r": 0.2, "height": 0.7},
+    {"use": "screen", "id": "screen", "at": [17.0, 5.65], "w": 22.38, "h": 5.58, "frame": [1.9, 2.9, 1.9, 3.5], "kind": "oled", "pixels": [128, 32], "height": 1.4, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, bu yüzden siyah yerler gerçekten karanlıktır ve arka ışık yoktur. Hep aynı görüntü kalırsa o noktalar zamanla solar.", "en": "Every dot makes its own light, so black areas are really dark and there is no backlight. Dots that show the same picture all the time fade slowly."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Pinout, VCC: 3.3V/5V power input"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Pinout, VCC: 3.3V/5V power input", "when": {"tr": "Modülün VCC pini. Üstündeki regülatör bunu 3,3 V yapar.", "en": "The VCC pin of the module. The regulator on it turns this into 3.3 V."}},
+    "inputHighVoltsMin": {"value": 2.64, "source": "chip", "where": "Table 12-1, DC characteristics, high logic input level VIH, min 0.8 x VDD; calculated for VDD = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Table 11-1, maximum ratings, input voltage up to VDD + 0.3 V; calculated for VDD = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. I2C hatlarını modülün kendi dirençleri 3,3 V'ta tutar.", "en": "The very edge the chip survives while it runs on 3.3 V. The resistors of the module hold the I2C lines at 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x3c"], "source": "code"},
+  "works": {
+    "as": "ssd1306",
+    "source": "chip",
+    "where": "Command table and graphic display data RAM; the module uses 32 of the 64 lines"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartın 3,3 V ya da 5 V pinine, GND pinini GND pinine bağla.", "en": "Connect VCC to the 3.3 V or the 5 V pin of the board and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SSD1306 kütüphanesinde ekranı Adafruit_SSD1306 display(128, 32, &Wire, -1); ile tanımla ve display.begin(SSD1306_SWITCHCAPVCC, 0x3C); ile başlat.", "en": "With the library Adafruit_SSD1306 define the display with Adafruit_SSD1306 display(128, 32, &Wire, -1); and start it with display.begin(SSD1306_SWITCHCAPVCC, 0x3C);"}},
+    {"text": {"tr": "Yükseklik olarak 64 yazma, bu ekranda yalnız 32 satır vardır. 64 yazarsan harflerin satırlarının yarısı görünmez, yazı ezilmiş durur.", "en": "Do not write 64 as the height, this display has only 32 rows. With 64 half of the rows of each letter are missing and the text looks squashed."}},
+    {"text": {"tr": "Yalnız güç bağlarsan ekran karanlık kalır. Çizdiklerin de display.display(); satırına gelene kadar görünmez.", "en": "With only the power connected the display stays dark. What you draw does not show either before the line display.display();"}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "0.91inch OLED Module, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/0.91inch_OLED_Module", "accessed": "2027-01-01"},
+    {"id": "product", "title": "0.91inch OLED Module, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/0.91inch-oled-module.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "0.91inch OLED Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/2/2a/0.91inch_OLED_Module_Schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "code", "title": "OLED module example programs, Waveshare (Arduino/OLED_0in91)", "url": "https://files.waveshare.com/upload/2/2c/OLED_Module_Code.7z", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "SSD1306 datasheet, Solomon Systech (copy at Waveshare)", "url": "https://files.waveshare.com/upload/a/af/SSD1306-Revision_1.1.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board and pin holes: size drawing on the product page. Picture 22.38 x 5.58 mm: table on the product page; its place is measured on the photo of the front. The names of the pins are printed on the back and drawn on the front here. The cable socket on the back carries the same four lines and is not drawn. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker publishes no current. The place of the picture on the board is measured on the photo. On an Uno the module resistors hold the I2C lines near 3.3 V; the weak ones inside the Uno pull a little higher."
+  }
+}

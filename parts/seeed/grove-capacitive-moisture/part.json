@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "seeed/grove-capacitive-moisture",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Capacitive Moisture Sensor (Corrosion Resistant)",
+  "title": {"tr": "Paslanmayan toprak nemi sensörü (Grove kapasitif)", "en": "Soil moisture sensor that does not rust (Grove capacitive)"},
+  "category": "sensor",
+  "summary": {"tr": "Toprağın ıslaklığını metali toprağa değdirmeden ölçer. İki çubuklu nem sensörleri haftalar içinde paslanır, bu ise saksıda aylarca kalabilir. Ters çalışır: toprak ıslandıkça sayı küçülür. Kesin bir yüzde vermez, kuru ve ıslak hali kendin ölçüp not edersin.", "en": "It measures how wet the soil is without metal touching it. Moisture sensors with two bare prongs rust within weeks, this one can stay in a flower pot for months. It works the other way round: the wetter the soil, the smaller the number. It gives no exact percent; measure dry and wet yourself and note the two numbers."},
+  "chip": "NE555",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Capacitive Moisture Sensor", "capacitive soil moisture", "kapasitif nem sensörü", "toprak nemi", "saksı", "çiçek", "sulama", "soil", "plant", "watering", "NE555"],
+  "size": [24, 95.03],
+  "pcb": {"outline": {"shape": "path", "d": "M3 0L21 0A1 1 0 0 1 22 1L22 8A2 2 0 0 1 22 12L22 83L22 84.01A5.03 5.03 0 0 1 21.01 87.03L12.01 95.03L3.01 87.03A5.05 5.05 0 0 1 2 84L2 83L2 12A2 2 0 0 1 2 8L2 1A1 1 0 0 1 3 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [9.01, 4.71], "kind": "output", "style": "socket", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kuru toprakta yüksek, ıslak toprakta düşüktür. Analog okuyan bir pine bağla.", "en": "High in dry soil, low in wet soil. Connect it to a pin that reads analog values."}, "source": "wiki"}]},
+    {"id": "NC", "at": [11.01, 4.71], "kind": "nc", "style": "socket", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde boştur. Kablodaki teli takılı kalabilir, hiçbir şey yapmaz.", "en": "Not used on this module. Its wire may stay connected, it does nothing."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [13.01, 4.71], "kind": "supply", "style": "socket", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SIG bu gerilime yaklaşabilir.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SIG can come close to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [15.01, 4.71], "kind": "ground", "style": "socket", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 10], "d": 2},
+    {"use": "mounting-hole", "at": [22, 10], "d": 2},
+    {"use": "silk-path", "id": "probe", "hand": "feel:moisture", "at": [12, 55.5], "w": 13, "h": 62, "width": 2.2, "color": "#0f3c75", "d": "M-5.4 -30V24.6A5.4 5.4 0 0 0 5.4 24.6V-30", "title": {"tr": "Toprağa giren uç", "en": "The end that goes into the soil"}, "info": {"tr": "Koyu yollar boyanın altındaki bakırdır, bu yüzden paslanmaz. Beyaz çizginin üstü toprağın dışında kalır.", "en": "The dark tracks are copper below the paint, so they do not rust. Everything above the white line stays out of the soil."}},
+    {"use": "silk-path", "at": [12, 53], "w": 2, "h": 54, "width": 2.2, "color": "#0f3c75", "d": "M0 -26V26"},
+    {"use": "silk-path", "at": [12, 28.8], "w": 15.6, "h": 0.3, "width": 0.3, "color": "#ffffff", "d": "M-7.8 0H7.8"},
+    {"use": "passive", "at": [19.96, 19.09], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [19.96, 14.39], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [19.96, 20.74], "kind": "c", "size": "0603"},
+    {"use": "diode-smd", "at": [10.77, 23.3], "w": 3.4, "h": 1.4, "rot": 180},
+    {"use": "passive", "at": [19.96, 16.04], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [19.96, 17.56], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13.03, 21.54], "kind": "r", "size": "0603"},
+    {"use": "chip", "at": [14.55, 16.29], "w": 3.9, "h": 4.9, "sides": [4, 0], "height": 1.6, "text": ["NE555"]},
+    {"use": "chip", "at": [6.93, 19.47], "w": 3.9, "h": 4.9, "sides": [4, 0], "height": 1.6, "text": ["LMV358"]},
+    {"use": "passive", "at": [8.35, 15.66], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.65, 23.3], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.35, 14.01], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [5.2, 14.01], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [12.9, 19.97], "kind": "c", "size": "0603"},
+    {"use": "silk-text", "at": [9.2, 57], "text": "Capacitive Moisture Sensor", "size": 1.33, "rot": 90},
+    {"use": "silk-text", "at": [14.98, 11.21], "text": "GND", "size": 0.93, "rot": 90, "align": "left"},
+    {"use": "silk-text", "at": [13.07, 11.21], "text": "VCC", "size": 0.93, "rot": 90, "align": "left"},
+    {"use": "silk-text", "at": [11.04, 11.21], "text": "NC", "size": 0.93, "rot": 90, "align": "left"},
+    {"use": "silk-text", "at": [9.07, 11.21], "text": "SIG", "size": 0.93, "rot": 90, "align": "left"},
+    {"use": "block", "at": [9.01, 9.81], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [11.01, 9.81], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [13.01, 9.81], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [15.01, 9.81], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [12.01, 4.71], "w": 11.9, "h": 9.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [12.01, 2.41], "w": 8.4, "h": 4.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [12.01, 3.11], "w": 3.2, "h": 3, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [
+    {"id": "moisture"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "moisture", "at": [[0, 0.6], [30, 0.52], [70, 0.4], [100, 0.33]], "share": true, "ohms": 100}},
+    "source": "wiki",
+    "where": "Text: when the humidity of the soil rises, the value of the output decreases. The maker names no values; the four voltages are an example. R6 100 Ω in the board file"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli A0 gibi analog bir pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to an analog pin such as A0. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Önce havada tut ve analogRead sayısını not et, sonra bir bardak suya beyaz çizgiye kadar batır ve yeniden not et. Toprağının sayısı bu ikisinin arasında çıkar.", "en": "Hold it in the air first and note the number of analogRead, then dip it into a glass of water up to the white line and note it again. The number of your soil lies between these two."}, "pins": ["SIG"]},
+    {"text": {"tr": "Çizginin yukarısını toprağa ya da suya sokma; oradaki çipler korumasızdır.", "en": "Do not push it into soil or water above the line; the chips are not protected."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Capacitive Moisture Sensor (Corrosion Resistant), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Capacitive_Moisture_Sensor-Corrosion-Resistant/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Capacitive Moisture Sensor (Corrosion Resistant) v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Capacitive_Moisture_Sensor_Corrosion_Resistant/res/Grove-Capacitive%20Moisture%20Sensor%20(Corrosion%20Resistant).zip", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker gives no output values and no current; the voltages in the program are an example. Measure your own sensor dry and wet."
+  }
+}

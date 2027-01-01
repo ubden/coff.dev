@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "adafruit/am2315c-humidity-probe",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "AM2315C - Encased I2C Temperature/Humidity Sensor",
+  "title": {"tr": "Kılıflı nem ve sıcaklık sensörü (AM2315C)", "en": "Humidity and temperature sensor in a case (AM2315C)"},
+  "category": "sensor",
+  "summary": {"tr": "Uzun kablosu ve sağlam kılıfıyla çıplak bir sensör kartından daha rahat yerleştirilir: serada duvara ya da bir dolabın içine takılır. İçinde AHT20 çipi vardır ve aynı kütüphaneyle okunur. Rüzgârda ve yağmurda çıplak karttan iyi dayanır ama üreticisi ona su geçirmez demez. Adresi değişmez, bu yüzden aynı iki hatta yalnız bir tanesi çalışır.", "en": "With its long cable and firm case it is easier to place than a bare sensor board: on the wall of a greenhouse or in a cupboard. Inside is the AHT20 chip, read with the same library. It stands wind and rain better than a bare board, but it is not rated as weatherproof. Its address is fixed, so only one works on the same two lines."},
+  "chip": "AHT20",
+  "aliases": ["5182", "AM2315C", "AHT20", "nem sensörü", "sıcaklık sensörü", "humidity sensor", "temperature sensor", "kablolu", "dış ortam", "outdoor", "sera", "greenhouse", "I2C", "Aosong"],
+  "size": [16, 136],
+  "pins": [
+    {"id": "VCC", "at": [4.19, 135.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Kartının sinyal gerilimini ver: Uno'da 5 V, ESP32 ve Pico'da 3,3 V. Dirençler SCL ve SDA'yı bu gerilime çeker.", "en": "The red wire. Give it the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico. The resistors pull SCL and SDA up to this voltage."}, "source": "product"}]},
+    {"id": "GND", "at": [6.73, 135.6], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo.", "en": "The black wire."}, "source": "product"}]},
+    {"id": "SDA", "at": [9.27, 135.6], "kind": "io", "style": "lead", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo, kartının SDA pinine gider. 4,7 kΩ direnci içeride hazırdır.", "en": "The yellow wire, goes to SDA of your board. Its 4.7 kΩ resistor is already inside."}, "source": "product"}]},
+    {"id": "SCL", "at": [11.81, 135.6], "kind": "input", "style": "lead", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz kablo, kartının SCL pinine gider. 4,7 kΩ direnci içeride hazırdır.", "en": "The white wire, goes to SCL of your board. Its 4.7 kΩ resistor is already inside."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.19, 131], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [6.73, 131], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [9.27, 131], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [11.81, 131], "to": [0, 4.6], "width": 0.7},
+    {"use": "cable", "at": [5.64, 121.95], "color": "#d0332a", "width": 1.4, "z": 2, "points": [[1.46, -9.45], [1.33, -7.09], [1, -4.73], [0.53, -2.36], [0, 0], [-0.53, 2.36], [-1, 4.73], [-1.33, 7.09], [-1.45, 9.45]]},
+    {"use": "cable", "at": [7.21, 121.95], "color": "#23272b", "width": 1.4, "z": 2, "points": [[0.49, -9.45], [0.44, -7.09], [0.33, -4.73], [0.18, -2.36], [0, 0], [-0.18, 2.36], [-0.33, 4.73], [-0.44, 7.09], [-0.48, 9.45]]},
+    {"use": "cable", "at": [8.79, 121.95], "color": "#e8bf1f", "width": 1.4, "z": 2, "points": [[-0.48, -9.45], [-0.44, -7.09], [-0.33, -4.73], [-0.18, -2.36], [0, 0], [0.18, 2.36], [0.33, 4.73], [0.44, 7.09], [0.48, 9.45]]},
+    {"use": "cable", "at": [10.36, 121.95], "color": "#e4e6e4", "width": 1.4, "z": 2, "points": [[-1.46, -9.45], [-1.33, -7.09], [-1, -4.73], [-0.53, -2.36], [0, 0], [0.53, 2.36], [1, 4.73], [1.33, 7.09], [1.46, 9.45]]},
+    {"use": "cable", "at": [8, 105], "color": "#b9bcbd", "width": 4.6, "z": 3, "points": [[0, -8], [0, -6], [0, -4], [0, -2], [0, 0], [0, 2], [0, 4], [0, 6], [0, 8]]},
+    {"use": "cable", "at": [8, 112], "color": "#23272b", "width": 5, "z": 3, "points": [[0, -3], [0, 3]]},
+    {"use": "block", "id": "body", "at": [8, 49], "w": 16, "h": 98, "tone": "#d5d8d8", "r": 0.2, "height": 8, "title": {"tr": "Beyaz gövde", "en": "White case"}, "info": {"tr": "Plastik boru, ucundaki pencerelerin arkasında AHT20 çipi vardır. Yanındaki tutucu ve vidalarla duvara takılır, ama su geçirmez değildir.", "en": "A plastic tube with the AHT20 chip behind the windows at its end. It goes on a wall with the holder and screws that come with it, but it is not rated as weatherproof."}},
+    {"use": "block", "at": [8, 49], "w": 13.76, "h": 98, "tone": "#d5d8d8", "r": 0.2, "height": 12},
+    {"use": "block", "at": [8, 49], "w": 11.2, "h": 98, "tone": "#d5d8d8", "r": 0.2, "height": 13.76},
+    {"use": "block", "at": [8, 49], "w": 7.2, "h": 98, "tone": "#d5d8d8", "r": 0.2, "height": 15.2},
+    {"use": "block", "at": [8, 49], "w": 3.2, "h": 98, "tone": "#d5d8d8", "r": 0.2, "height": 16},
+    {"use": "silk-path", "at": [8, 49], "w": 15.68, "h": 97.51, "fill": true, "color": "#8f9394", "d": "M-7.84 -48.76H7.84V48.76H-7.84Z"},
+    {"use": "silk-path", "at": [7.52, 49], "w": 13.8, "h": 97.51, "fill": true, "color": "#b2b5b6", "d": "M-6.9 -48.76H6.9V48.76H-6.9Z"},
+    {"use": "silk-path", "at": [7.04, 49], "w": 11.29, "h": 97.51, "fill": true, "color": "#d5d8d8", "d": "M-5.64 -48.76H5.64V48.76H-5.64Z"},
+    {"use": "silk-path", "at": [6.08, 49], "w": 7.06, "h": 97.51, "fill": true, "color": "#e4e7e7", "d": "M-3.53 -48.76H3.53V48.76H-3.53Z"},
+    {"use": "silk-path", "at": [5.28, 49], "w": 3.14, "h": 97.51, "fill": true, "color": "#f4f6f6", "d": "M-1.57 -48.76H1.57V48.76H-1.57Z"},
+    {"use": "block", "id": "window", "at": [5.2, 15.1], "w": 2.5, "h": 25, "tone": "#c9a94e", "r": 0.3, "height": 15.5, "material": "gold", "title": {"tr": "Hava pencereleri", "en": "Air windows"}, "info": {"tr": "Hava bu ince metal elekten girer; sensör çipi hemen arkasındadır. Üstünü kapatma ve boyama.", "en": "Air enters through this fine metal sieve; the sensor chip sits right behind it. Do not cover or paint it."}},
+    {"use": "block", "at": [10.8, 15.1], "w": 2.5, "h": 25, "tone": "#c9a94e", "r": 0.3, "height": 15.5, "material": "gold"},
+    {"use": "block", "at": [8, 39.4], "w": 16.1, "h": 3.2, "tone": "#1a1c1e", "r": 0.1, "height": 16.3},
+    {"use": "silk-path", "at": [8, 88], "w": 13, "h": 15, "width": 0.35, "color": "#b4b8b9", "d": "M-6 -7.5V7.5M-4 -7.5V7.5M-2 -7.5V7.5M0 -7.5V7.5M2 -7.5V7.5M4 -7.5V7.5M6 -7.5V7.5"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "product", "where": "Technical details: 2.5V to 5.5V power and logic level", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Technical details: 2.5V to 5.5V power and logic level", "when": {"tr": "Çalışma aralığının üst ucu. Sensörün kesin sınırı da 5,5 V'tur, üstüne çıkma.", "en": "Upper end of the working range. The absolute limit of the sensor is 5.5 V as well, so do not go above it."}},
+    "supplyMilliamps": {"value": 0.98, "source": "datasheet", "where": "Table 2, supply current IDD, measure: typical 980 µA; note 5: at VCC = 3.3 V", "when": {"tr": "Ölçtüğü anda, 3,3 V ile. Ölçmediği zaman çok daha az çeker.", "en": "At the moment it measures, at 3.3 V. Between two measurements it takes far less."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Table 7, high voltage VIH: min 70 % VDD", "when": {"tr": "5 V ile beslenirken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With a supply of 5 V. With a 3.3 V supply 2.31 V is enough."}},
+    "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "Table 7, high voltage VIH: max VDD", "when": {"tr": "SCL ve SDA için, 5,5 V ile beslenirken. Sinyal, besleme gerilimini geçmemeli.", "en": "For SCL and SDA with a supply of 5.5 V. The signal must not be higher than the supply."}}
+  },
+  "i2c": {"addresses": ["0x38"], "source": "product"},
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 80, "source": "product"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "aht20",
+    "source": "datasheet",
+    "where": "Section 7 Sensor communication, section 8 Signal conversion"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah kabloyu GND'ye bağla.", "en": "Connect the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Beyaz kabloyu SCL'ye, sarı kabloyu SDA'ya bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect the white wire to SCL and the yellow one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_AHTX0 kütüphanesinde aht.begin() ile başlat, getEvent ile sıcaklık ve nemi birlikte oku.", "en": "In the library Adafruit_AHTX0 start with aht.begin() and read temperature and humidity together with getEvent."}},
+    {"text": {"tr": "Serada nem günlerce %80'in üstünde kalırsa ölçtüğü nem biraz kayabilir. Hava kuruyunca yavaş yavaş düzelir.", "en": "If the air in a greenhouse stays above 80 % humidity for days, its reading may drift a little. In drier air it slowly recovers."}},
+    {"text": {"tr": "İki yerde birden ölçmek istersen ikincisini başka bir çiple yap (örneğin SHT30). Aynı adresli iki sensör bir hatta karışır.", "en": "To measure in two places take another chip for the second one (an SHT30, for example). Two sensors with the same address get mixed up on one pair of lines."}, "pins": ["SCL", "SDA"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "AM2315C - Encased I2C Temperature/Humidity Sensor, product 5182, Adafruit", "url": "https://www.adafruit.com/product/5182", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "AM2315C data sheet, Aosong, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5182/5182_AM2315C.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Case 98 mm long and 16 mm thick, colours of the wires: product page. Windows, black ring and grip measured on the photos of the shop. The cable is about 50 cm long in reality and drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The product page gives both 5 cm and 50 cm for the cable; the photo shows the long one. Its range of 2.5 to 5.5 V is used although the data sheet starts at 2.2 V. The 4.7 kΩ resistors are only on the product page."
+  }
+}

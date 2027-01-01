@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "pololu/a4990-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "A4990 dual carrier (item 2137)",
+  "title": {"tr": "İki motor sürücüsü, 6-32 V (A4990)", "en": "Driver for two motors, 6-32 V (A4990)"},
+  "category": "driver",
+  "summary": {"tr": "Akımı az, gerilimi yüksek iki motor içindir: her birine 0,7 A verir, 12 V'luk ve 24 V'luk motorlarla çalışır. Akımı kendisi 0,9 A dolayında tuttuğu için sıkışan motor onu kolay bozmaz. Yön pinlerinden biri ters çalışır; programı yazarken buna dikkat et.", "en": "For two motors that take little current at a high voltage: it gives 0.7 A to each and works with 12 V and 24 V motors. It holds the current at about 0.9 A by itself, so a stuck motor does not break it easily. One pin of each pair works the other way round; think of that in your program."},
+  "chip": "A4990",
+  "aliases": ["2137", "A4990", "dual motor driver", "iki motor", "24 V motor", "Allegro", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [15.24, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "EF1", "at": [1.27, 1.27], "kind": "output", "side": "left", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini: sorun varken 0 olur, yoksa boştadır. Okumak istersen pini INPUT_PULLUP olarak ayarla.", "en": "A fault pin: 0 while something is wrong, otherwise it floats. If you want to read it, set the pin of your board to INPUT_PULLUP."}, "source": "product"}]},
+    {"id": "EF2", "at": [1.27, 3.81], "kind": "output", "side": "left", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini: sorun varken 0 olur, yoksa boştadır. Okumak istersen pini INPUT_PULLUP olarak ayarla.", "en": "A fault pin: 0 while something is wrong, otherwise it floats. If you want to read it, set the pin of your board to INPUT_PULLUP."}, "source": "product"}]},
+    {"id": "INH", "at": [1.27, 6.35], "kind": "control", "side": "left", "functions": ["Enable"], "notes": [{"level": "caution", "text": {"tr": "Açma pini: 1 olmadan motorlar dönmez, boşken 0 sayılır. Kartının 5 V ya da 3,3 V pinine bağla.", "en": "The enable pin: the motors do not turn until it is 1, and open it counts as 0. Connect it to the 5 V or 3.3 V pin of your board."}, "source": "product"}]},
+    {"id": "IN1", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "OUT1 ucunu yönetir: 1 iken OUT1 artıya, 0 iken eksiye bağlanır. Boşken 0 sayılır.", "en": "Works OUT1: at 1 OUT1 is joined to plus, at 0 to minus. Open it counts as 0."}, "source": "product"}]},
+    {"id": "IN2", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "caution", "text": {"tr": "OUT2 ucunu ters yönetir: 0 iken OUT2 artıya, 1 iken eksiye bağlanır. Boşken 1 sayılır. Bu yüzden IN1 ile IN2 birlikte 1 olunca motor döner.", "en": "Works OUT2 the other way round: at 0 OUT2 is joined to plus, at 1 to minus. Open it counts as 1. So the motor turns when IN1 and IN2 are both 1."}, "source": "product"}]},
+    {"id": "IN3", "at": [1.27, 13.97], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "OUT3 ucunu yönetir, IN1 gibi çalışır. İkinci motor yoksa boş kalabilir.", "en": "Works OUT3 in the way of IN1. Without a second motor it may stay free."}, "source": "product"}]},
+    {"id": "IN4", "at": [1.27, 16.51], "kind": "input", "side": "left", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "OUT4 ucunu ters yönetir, IN2 gibi çalışır. İkinci motor yoksa boş kalabilir.", "en": "Works OUT4 the other way round, like IN2. Without a second motor it may stay free."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [1.27, 19.05], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "OUT1", "at": [13.97, 1.27], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT2 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUT2", "at": [13.97, 3.81], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT1 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUT3", "at": [13.97, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT4 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT4. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUT4", "at": [13.97, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT3 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT3. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [13.97, 11.43], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"]},
+    {"id": "VBB", "at": [13.97, 13.97], "kind": "supply", "side": "right", "ownSupply": true, "optional": true, "functions": ["Motor supply"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının artısı, ters bağlantı korumasından geçtikten sonra buraya gelir. Başka bir parçayı buradan besleyebilirsin. Boş kalabilir; kartının sinyal pinlerine bağlama.", "en": "The plus of the motor supply, behind the protection. You can feed another part from here. It may stay free; do not connect it to signal pins of your board."}, "source": "product"}]},
+    {"id": "VIN", "at": [13.97, 16.51], "kind": "supply", "side": "right", "ownSupply": true, "functions": ["Motor supply 6-32 V"], "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 6 V ile 32 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker.", "en": "The plus of the motor supply goes here, 6 V to 32 V. Do not take this voltage from a pin of your board, a motor draws a lot of current."}, "source": "product"}]},
+    {"id": "GND3", "label": "GND", "at": [13.97, 19.05], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. GND pinleri kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The GND pins are joined on the board."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2", "GND3"], ["VIN", "VBB"]],
+  "drawing": [
+    {"use": "block", "id": "protection", "at": [10.66, 17.31], "w": 3.3, "h": 3.3, "tone": "#26292d", "r": 0.1, "height": 0.9, "title": {"tr": "Ters bağlantı koruması", "en": "Reverse protection"}, "info": {"tr": "Motor kaynağının artısı ile eksisi yanlışlıkla ters bağlanırsa akımı keser. Yalnız VIN pini için.", "en": "Cuts the current if plus and minus of the motor supply are connected the wrong way round by mistake. Only for the VIN pin."}},
+    {"use": "diode-smd", "at": [6.53, 15.73], "rot": 90, "w": 1.7, "h": 1.3},
+    {"use": "passive", "at": [4.97, 18.6], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [4.93, 15.9], "rot": 90, "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.97, 18.27], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.94, 4.57], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.46, 15.96], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.31, 6.46], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.32, 9.6], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.02, 14.84], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [5.22, 13.18], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [10.25, 14.18], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [7.62, 7.25], "w": 6.5, "h": 4.4, "height": 0.9, "text": ["A4990"], "textSize": 1, "sides": [0, 10], "pitch": 0.65, "lead": "gull", "mark": "bottom-left", "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "Motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the motor on and off are in here. It can get hot enough to burn your finger while it works; do not touch it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "product", "where": "Features, operating voltage 6 V to 32 V", "when": {"tr": "VIN için.", "en": "For VIN."}},
+    "supplyVoltsMax": {"value": 32, "source": "product", "where": "Features, operating voltage 6 V to 32 V, note 1", "when": {"tr": "VIN için üst sınır. Çip fazla gerilimi genellikle 34 V'ta fark edip kendini kapatır, ama bu 32 V'ta da olabilir.", "en": "The upper edge for VIN. The chip usually notices too much voltage at 34 V and switches itself off, but this can happen at 32 V too."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "Electrical characteristics, load supply quiescent current, INH high, max", "when": {"tr": "Çipin kendisi için. Motorun akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motor is not included."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Electrical characteristics, logic input high voltage, min", "when": {"tr": "3,3 V ile çalışan kartlar da yeter.", "en": "Boards with 3.3 V are enough too."}},
+    "ioVoltsMax": {"value": 5.5, "source": "product", "where": "Using the motor driver: INH must be driven high (2.0 V to 5.5 V)", "when": {"tr": "INH için üst sınır; IN pinlerini de aynı kartla kullan.", "en": "The upper edge for INH; use the IN pins with the same board."}},
+    "switchMilliampsMax": {"value": 700, "source": "product", "where": "Features, output current 0.7 A continuous per motor", "when": {"tr": "Her motor için, sürekli. Sürücü akımı 0,9 A dolayında keser; o akımda yaklaşık 20 saniye sonra aşırı ısınıp durur.", "en": "For each motor, continuous. The driver cuts the current at about 0.9 A; at that current it gets hot in about 20 seconds and stops."}},
+    "switchVoltsMax": {"value": 32, "source": "product", "where": "Features, operating voltage 6 V to 32 V"}
+  },
+  "works": {
+    "as": "half-bridges",
+    "pins": {"in": ["IN1", ".2", "IN3", ".4"], "on": ["INH", "INH", "INH", "INH"], "out": ["OUT1", "OUT2", "OUT3", "OUT4"], "power": "VIN"},
+    "gates": {".2": ["not", "IN2"], ".4": ["not", "IN4"]},
+    "levels": {"up": 2, "down": 0.8, "of": "volts"},
+    "open": ["IN2", "IN4"],
+    "drive": [{"supply": 7, "high": [[0.625, 1000]], "low": [[0.625, 1000]]}, {"supply": 13.5, "high": [[0.5, 1000]], "low": [[0.5, 1000]]}],
+    "source": "datasheet",
+    "where": "Electrical characteristics, on resistance of each side at 1 A and 25 °C, typical: 625 mΩ at 7 V, 500 mΩ at 13.5 V. IN2 and IN4 work the other way round and open count as 1: table of pins on the product page"
+  },
+  "guide": [
+    {"text": {"tr": "Motor kaynağının artısını VIN'e, eksisini yanındaki GND'ye bağla: 6 V ile 32 V arası, örneğin 12 V'luk adaptör.", "en": "Connect the plus of the motor supply to VIN and the minus to the GND next to it: 6 V to 32 V, for example a 12 V adapter."}, "pins": ["VIN", "GND3"]},
+    {"text": {"tr": "Motorun iki ucunu OUT1 ve OUT2 pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the motor to OUT1 and OUT2. If it turns the wrong way, swap the two ends."}, "pins": ["OUT1", "OUT2"]},
+    {"text": {"tr": "INH'yi kartının 5 V ya da 3,3 V pinine, soldaki GND'yi kartın GND pinine bağla.", "en": "Connect INH to the 5 V or 3.3 V pin of your board and the GND on the left to its GND."}, "pins": ["INH", "GND1"]},
+    {"text": {"tr": "IN1 ile IN2'yi PWM verebilen iki pine bağla. İkisi 1 iken motor bir yöne, ikisi 0 iken öteki yöne döner. IN1 0, IN2 1 iken durur.", "en": "Connect IN1 and IN2 to two pins that can do PWM. With both at 1 the motor turns one way, with both at 0 the other way. With IN1 at 0 and IN2 at 1 it stops."}, "pins": ["IN1", "IN2"]},
+    {"text": {"tr": "Hız için IN2'yi 1'de bırak ve IN1'e PWM ver. İkinci motor OUT3 ve OUT4'e gelir, IN3 ve IN4 ile aynı biçimde çalışır.", "en": "For the speed leave IN2 at 1 and give PWM to IN1. A second motor goes to OUT3 and OUT4 and works in the same way with IN3 and IN4."}, "pins": ["IN1", "OUT3", "OUT4"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "A4990 Dual Motor Driver Carrier, item 2137, Pololu", "url": "https://www.pololu.com/product/2137", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "A4990 automotive dual full bridge motor driver datasheet, Allegro MicroSystems", "url": "https://www.pololu.com/file/0J710/A4990-Datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2137, Pololu", "url": "https://www.pololu.com/file/0J1728/a4990-dual-motor-driver-carrier-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.6 x 0.8 inch, 16 holes of 1.02 mm in two rows 12.7 mm apart, holes and the places of all parts: Pololu dimension diagram. Pin order: labelled pictures on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The limit of 0.9 A, the heat and the two fault pins are not calculated. Nor is the protection against too much voltage."
+  }
+}

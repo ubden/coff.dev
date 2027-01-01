@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "m5stack/hat-ncir",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Hat NCIR",
+  "title": {"tr": "StickC için temassız termometre (M5Stack Hat NCIR)", "en": "Touchless thermometer for the StickC (M5Stack Hat NCIR)"},
+  "category": "sensor",
+  "summary": {"tr": "StickC’nin tepesine takınca elde tutulan bir temassız termometre olur. Sensör arkada durur: ekran sana bakarken o karşıya, örneğin çaya ya da radyatöre bakar. −70 ile 380 °C arasını görür. 90 derecelik geniş bir alana bakar; küçük bir cismi ölçmek için iyice yaklaş, yoksa çevresini de katar. Ateş ölçmek için tıbbi bir alet değildir.", "en": "On top of a StickC it makes a touchless thermometer for your hand. The sensor sits at the back: while the display faces you it looks the other way, at tea or a radiator for example. It sees from −70 to 380 °C. Its view is 90 degrees wide; go very close to a small object, or it mixes in what is around it. It is no medical device for fever."},
+  "chip": "MLX90614",
+  "aliases": ["M5Stack", "M5StickC Hat", "Hat", "StickC", "Hat NCIR", "U061", "MLX90614", "infrared thermometer", "kızılötesi termometre", "temassız", "sıcaklık", "temperature", "şapka"],
+  "size": [24, 24.9],
+  "pins": [
+    {"id": "NC8", "at": [3.11, 23.2], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "3V3", "at": [5.65, 23.2], "kind": "supply", "style": "lead", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "StickC kartının 3V3 deliğine girer.", "en": "Goes into the 3V3 hole of the StickC."}, "source": "page"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V ver. İçinde regülatör yoktur, 5 V sensöre doğrudan ulaşır.", "en": "Give it 3.3 V only. There is no regulator inside, so 5 V would reach the sensor directly."}, "source": "sch"}]},
+    {"id": "NC6", "at": [8.19, 23.2], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SDA", "at": [10.73, 23.2], "kind": "io", "style": "lead", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G0 deliğine girer.", "en": "Goes into the G0 hole of the StickC."}, "source": "page"}, {"level": "info", "text": {"tr": "SDA ve SCL içeride 3V3 hattına 4,7 kΩ dirençlerle bağlıdır, ayrıca direnç gerekmez.", "en": "SDA and SCL are tied to the 3V3 line inside with 4.7 kΩ resistors, no more are needed."}, "source": "sch"}]},
+    {"id": "NC4", "at": [13.27, 23.2], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SCL", "at": [15.81, 23.2], "kind": "input", "style": "lead", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G26 deliğine girer.", "en": "Goes into the G26 hole of the StickC."}, "source": "page"}]},
+    {"id": "NC2", "at": [18.35, 23.2], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "GND", "at": [20.89, 23.2], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "StickC kartının GND deliğine girer. Önden bakınca sağ uçtadır.", "en": "Goes into the GND hole of the StickC. Seen from the front it is at the right end."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [3.11, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [5.65, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [8.19, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [10.73, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [13.27, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [15.81, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [20.89, 21.65], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [12, 20.1], "w": 20.6, "h": 1, "tone": "#17191c", "r": 0.1, "height": 3.4},
+    {"use": "block", "id": "case", "at": [12, 9.95], "w": 24, "h": 19.9, "tone": "#f1f2f1", "r": 3, "height": 13.7, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde kartı korur. Arkasındaki iki küçük vidayla kapanır.", "en": "The white plastic housing protects the board. Two small screws at the back close it."}},
+    {"use": "block", "at": [12, 6.1], "w": 20, "h": 8.2, "tone": "#f0686b", "r": 0.8, "height": 13.72},
+    {"use": "block", "id": "sensor", "hand": "feel:target", "at": [12, 13.7], "w": 20, "h": 7, "tone": "#24262a", "r": 0.8, "height": 13.74, "title": {"tr": "Kızılötesi sensör arkada (MLX90614)", "en": "Infrared sensor at the back (MLX90614)"}, "info": {"tr": "Sensörün yuvarlak penceresi arka yüzde, iki vidanın arasındadır ve cisimlerin yaydığı ısı ışınını toplar. Pencereye dokunma, parmak izi ölçümü bozar.", "en": "The round window of the sensor is at the back between the two screws and collects the heat rays of objects. Do not touch it, a fingerprint spoils the measurement."}},
+    {"use": "silk-text", "at": [12, 6.2], "text": "NCIR", "size": 5.6, "color": "#17191c"},
+    {"use": "silk-text", "at": [12, 12.5], "text": "MLX90614", "size": 3, "color": "#e9ebec"},
+    {"use": "silk-text", "at": [12, 15.5], "text": "-70°C~380°C", "size": 1.8, "color": "#e9ebec"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "datasheet", "where": "Electrical specifications of the 3 V version (MLX90614Bxx), supply voltage min 2.6 V"},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Electrical specifications of the 3 V version (MLX90614Bxx), supply voltage max 3.6 V", "when": {"tr": "3 V’luk sürümün çalışma aralığının üst ucu. 5 V bağlama.", "en": "Upper end of the working range of the 3 V version. Do not connect 5 V."}},
+    "supplyMilliamps": {"value": 1.3, "source": "datasheet", "where": "Electrical specifications of the 3 V version, supply current, no load, typical 1.3 mA, max 2 mA", "when": {"tr": "Yalnız sensör, en çok 2 mA.", "en": "The sensor alone, 2 mA at most."}}
+  },
+  "i2c": {"addresses": ["0x5a"], "source": "page"},
+  "senses": [
+    {"id": "target", "min": -70, "max": 380, "source": "page"},
+    {"id": "celsius"}
+  ],
+  "works": {
+    "as": "mlx90614",
+    "source": "datasheet",
+    "where": "Memory addresses and commands of the SMBus protocol, words with the check byte"
+  },
+  "guide": [
+    {"text": {"tr": "Hat’i StickC kartının üst kenarındaki sekiz deliğe tak. İkisinin de ön yüzü sana baksın; GND sağda kalır.", "en": "Push the hat into the eight holes at the top edge of the StickC. Both fronts face you, and GND is at the right."}},
+    {"text": {"tr": "StickC-Plus2 programında önce Wire.begin(0, 26) yaz: SDA G0, SCL G26’dır. Uno kartında A4 ve A5 kullanılır.", "en": "In a program for the StickC-Plus2 write Wire.begin(0, 26) first: SDA is G0 and SCL is G26. On an Uno use A4 and A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_MLX90614 kütüphanesini kullan, adres 0x5A. readObjectTempC() cismin, readAmbientTempC() sensörün kendi sıcaklığıdır.", "en": "Use the library Adafruit_MLX90614, address 0x5A. readObjectTempC() is the object, readAmbientTempC() the sensor itself."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Ekranı kendine, arkadaki sensörü cisme çevir. Parlak metale mat siyah bant yapıştırıp ölç; parlak yüzey kendi sıcaklığını değil, karşısındakini yansıtır.", "en": "Turn the display to you and the sensor at the back to the object. Stick matt black tape on shiny metal and measure that; a shiny surface reflects the warmth of other things instead of its own."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Hat NCIR, M5Stack documentation", "url": "https://docs.m5stack.com/en/hat/Hat_NCIR", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/851/U061_Model_Size_page_01.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the hat, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/851/U061-StickHat_NCIR-SCHE.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "MLX90614 data sheet, Melexis (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90614-Datasheet-Melexis_en.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, body, opening and pins: measured in the drawing with measures and the photos of the maker. Order of the pins: list on the page and the letters in the photo, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The front with its label is drawn; the sensor sits at the back and cannot be seen here. How wide it looks is not calculated. It is no medical device."
+  }
+}

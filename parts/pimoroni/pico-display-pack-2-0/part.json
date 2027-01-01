@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "pimoroni/pico-display-pack-2-0",
+  "kind": "part",
+  "brand": "Pimoroni",
+  "name": "Pimoroni Pico Display Pack 2.0 (PIM580)",
+  "title": {"tr": "Pico için 2 inç renkli ekran, 4 düğme (Pimoroni Pico Display Pack 2.0)", "en": "2 inch colour screen with 4 buttons for a Pico (Pimoroni Pico Display Pack 2.0)"},
+  "category": "display",
+  "summary": {"tr": "Pico Display Pack'in büyük kardeşi: 320 x 240 nokta, yani neredeyse iki buçuk kat resim. Grafik çizen bir termometre ya da menülü bir kutu için uygundur. Pinler küçük kartla aynıdır ama iki fark var: programda 240 ve 320 yazarsın, arka ışığı da GP20 ile kendin yakarsın.", "en": "The large sister of the Pico Display Pack: 320 x 240 dots, well over twice the picture. It suits a thermometer that draws a curve or a box with a menu. The pins are the same as on the small board, with two differences: you write 240 and 320 in the program, and you switch the backlight on yourself with GP20."},
+  "chip": "ST7789",
+  "aliases": ["PIM580", "Pico Display 2", "Pico Display 2.0", "ST7789", "2.0", "2 inç", "320x240", "240x320", "Pico ekranı", "renkli ekran", "düğmeli ekran", "RGB LED", "TFT", "IPS", "SPI", "Raspberry Pi Pico", "RP2040", "Pimoroni"],
+  "size": [34.6, 55.2],
+  "pcb": {"outline": {"shape": "rect", "radius": 2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GP6", "at": [26.19, 23.79], "kind": "input", "style": "socket", "side": "right", "optional": true, "functions": ["LED red", "PWM"], "notes": [{"level": "info", "text": {"tr": "Renkli ışığın kırmızı parçası. 0 verince yanar, 1 verince söner; PWM ile parlaklığını ayarlarsın.", "en": "The red part of the colour light. It is lit at 0 and dark at 1; with PWM you set how bright it is."}, "source": "schematic"}]},
+    {"id": "GP7", "at": [26.19, 26.33], "kind": "input", "style": "socket", "side": "right", "optional": true, "functions": ["LED green", "PWM"], "notes": [{"level": "info", "text": {"tr": "Renkli ışığın yeşil parçası. 0 verince yanar, 1 verince söner; PWM ile parlaklığını ayarlarsın.", "en": "The green part of the colour light. It is lit at 0 and dark at 1; with PWM you set how bright it is."}, "source": "schematic"}]},
+    {"id": "GP8", "at": [26.19, 28.87], "kind": "input", "style": "socket", "side": "right", "optional": true, "functions": ["LED blue", "PWM"], "notes": [{"level": "info", "text": {"tr": "Renkli ışığın mavi parçası. 0 verince yanar, 1 verince söner; PWM ile parlaklığını ayarlarsın.", "en": "The blue part of the colour light. It is lit at 0 and dark at 1; with PWM you set how bright it is."}, "source": "schematic"}]},
+    {"id": "GP12", "at": [26.19, 41.57], "kind": "passive", "style": "socket", "side": "right", "optional": true, "functions": ["Button A"], "notes": [{"level": "info", "text": {"tr": "A düğmesi. Basılıyken bu pini GND ile birleştirir. Kartta direnci yoktur, pini INPUT_PULLUP yap.", "en": "Button A. Pressed, it joins this pin with GND. It has no resistor on the board, so set the pin to INPUT_PULLUP."}, "source": "schematic"}]},
+    {"id": "GP13", "at": [26.19, 44.11], "kind": "passive", "style": "socket", "side": "right", "optional": true, "functions": ["Button B"], "notes": [{"level": "info", "text": {"tr": "B düğmesi. Basılıyken bu pini GND ile birleştirir. Kartta direnci yoktur, pini INPUT_PULLUP yap.", "en": "Button B. Pressed, it joins this pin with GND. It has no resistor on the board, so set the pin to INPUT_PULLUP."}, "source": "schematic"}]},
+    {"id": "GP14", "at": [26.19, 49.19], "kind": "passive", "style": "socket", "side": "right", "optional": true, "functions": ["Button X"], "notes": [{"level": "info", "text": {"tr": "X düğmesi. Basılıyken bu pini GND ile birleştirir. Kartta direnci yoktur, pini INPUT_PULLUP yap.", "en": "Button X. Pressed, it joins this pin with GND. It has no resistor on the board, so set the pin to INPUT_PULLUP."}, "source": "schematic"}]},
+    {"id": "GP15", "at": [26.19, 51.73], "kind": "passive", "style": "socket", "side": "right", "optional": true, "functions": ["Button Y"], "notes": [{"level": "info", "text": {"tr": "Y düğmesi. Basılıyken bu pini GND ile birleştirir. Kartta direnci yoktur, pini INPUT_PULLUP yap.", "en": "Button Y. Pressed, it joins this pin with GND. It has no resistor on the board, so set the pin to INPUT_PULLUP."}, "source": "schematic"}]},
+    {"id": "GP16", "at": [8.41, 51.73], "kind": "input", "style": "socket", "side": "left", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gelen verinin resim mi komut mu olduğunu söyler. Programdaki adı DC'dir.", "en": "Tells whether the data coming in is a picture or a command. Its name in the program is DC."}, "source": "schematic"}]},
+    {"id": "GP17", "at": [8.41, 49.19], "kind": "input", "style": "socket", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Programdaki adı CS'dir.", "en": "Selects the screen. Its name in the program is CS."}, "source": "schematic"}]},
+    {"id": "GP18", "at": [8.41, 44.11], "kind": "input", "style": "socket", "side": "left", "functions": ["SPI SCK"]},
+    {"id": "GP19", "at": [8.41, 41.57], "kind": "input", "style": "socket", "side": "left", "functions": ["SPI MOSI"]},
+    {"id": "GP20", "at": [8.41, 39.03], "kind": "input", "style": "socket", "side": "left", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışık. 1 verince yanar, PWM ile kısılır. Bu kartta onu kendiliğinden yakan bir direnç yoktur; programda 1 yapmazsan ekran karanlık kalır.", "en": "The backlight. It is on at 1, PWM dims it. This board has no resistor that switches it on by itself; without a 1 from your program the screen stays dark."}, "source": "schematic"}]},
+    {"id": "GP21", "at": [8.41, 36.49], "kind": "output", "style": "socket", "side": "left", "optional": true, "functions": ["Tearing effect"], "notes": [{"level": "info", "text": {"tr": "Ekranın yeni bir resme ne zaman başladığını bildirir. Hızlı oyunlarda yırtık görüntüyü önlemek için kullanılır; burada hesaplanmaz, boş bırakabilirsin.", "en": "Tells when the screen begins a new picture. Fast games use it against torn pictures; it is not calculated here, you can leave it open."}, "source": "schematic"}]},
+    {"id": "RUN", "at": [8.41, 28.87], "kind": "input", "style": "socket", "side": "left", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "Ekranın reset hattı Pico'nun RUN pinine bağlıdır: Pico yeniden başlarken ekran da sıfırlanır. Programda reset pini için -1 yaz.", "en": "The reset line of the screen is joined to RUN of the Pico: when the Pico restarts, the screen is reset too. Write -1 for the reset pin in the program."}, "source": "product"}]},
+    {"id": "3V3", "at": [8.41, 13.63], "kind": "supply", "style": "socket", "side": "left", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Ekranın gücü Pico'nun 3V3 çıkışından gelir, bu yüzden pille de çalışır. 5 V verme.", "en": "The screen is powered from the 3V3 output of the Pico, so it runs on a battery too. Do not give it 5 V."}, "source": "product"}]},
+    {"id": "GND", "at": [8.41, 8.55], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"]}
+  ],
+  "contacts": [["GP12", "GND"], ["GP13", "GND"], ["GP14", "GND"], ["GP15", "GND"]],
+  "leds": [["3V3", ".r"], ["3V3", ".g"], ["3V3", ".b"]],
+  "resistors": [[".r", "GP6", 330], [".g", "GP7", 330], [".b", "GP8", 330], ["3V3", "RUN", 10000]],
+  "drawing": [
+    {"use": "silk-path", "at": [5.2, 1.8], "fill": true, "d": "M-1.2 -1.6H1.2A1.6 1.6 0 0 1 1.2 1.6H-1.2A1.6 1.6 0 0 1 -1.2 -1.6Z"},
+    {"use": "silk-text", "at": [5.2, 1.8], "text": "B", "size": 1.9, "weight": 700, "rot": 90, "color": "#15181a"},
+    {"use": "silk-path", "at": [29.4, 1.8], "fill": true, "d": "M-1.2 -1.6H1.2A1.6 1.6 0 0 1 1.2 1.6H-1.2A1.6 1.6 0 0 1 -1.2 -1.6Z"},
+    {"use": "silk-text", "at": [29.4, 1.8], "text": "A", "size": 1.9, "weight": 700, "rot": -90, "color": "#15181a"},
+    {"use": "silk-path", "at": [5.2, 53.4], "fill": true, "d": "M-1.2 -1.6H1.2A1.6 1.6 0 0 1 1.2 1.6H-1.2A1.6 1.6 0 0 1 -1.2 -1.6Z"},
+    {"use": "silk-text", "at": [5.2, 53.4], "text": "Y", "size": 1.9, "weight": 700, "rot": 90, "color": "#15181a"},
+    {"use": "silk-path", "at": [29.4, 53.4], "fill": true, "d": "M-1.2 -1.6H1.2A1.6 1.6 0 0 1 1.2 1.6H-1.2A1.6 1.6 0 0 1 -1.2 -1.6Z"},
+    {"use": "silk-text", "at": [29.4, 53.4], "text": "X", "size": 1.9, "weight": 700, "rot": -90, "color": "#15181a"},
+    {"use": "button", "id": "button-b", "at": [9.65, 1.8], "w": 4.3, "h": 2.7, "cap": "oval", "capSize": 2.1, "capColor": "#ece7d8", "body": "metal", "hand": "press:1", "title": {"tr": "B düğmesi", "en": "Button B"}, "info": {"tr": "Basılıyken GP13 pinini GND ile birleştirir: program 0 okur.", "en": "While pressed it joins GP13 with GND: the program reads 0."}},
+    {"use": "button", "id": "button-a", "at": [24.95, 1.8], "w": 4.3, "h": 2.7, "cap": "oval", "capSize": 2.1, "capColor": "#ece7d8", "body": "metal", "hand": "press:0", "title": {"tr": "A düğmesi", "en": "Button A"}, "info": {"tr": "Basılıyken GP12 pinini GND ile birleştirir: program 0 okur.", "en": "While pressed it joins GP12 with GND: the program reads 0."}},
+    {"use": "button", "id": "button-y", "at": [9.65, 53.4], "w": 4.3, "h": 2.7, "cap": "oval", "capSize": 2.1, "capColor": "#ece7d8", "body": "metal", "hand": "press:3", "title": {"tr": "Y düğmesi", "en": "Button Y"}, "info": {"tr": "Basılıyken GP15 pinini GND ile birleştirir: program 0 okur.", "en": "While pressed it joins GP15 with GND: the program reads 0."}},
+    {"use": "button", "id": "button-x", "at": [24.95, 53.4], "w": 4.3, "h": 2.7, "cap": "oval", "capSize": 2.1, "capColor": "#ece7d8", "body": "metal", "hand": "press:2", "title": {"tr": "X düğmesi", "en": "Button X"}, "info": {"tr": "Basılıyken GP14 pinini GND ile birleştirir: program 0 okur.", "en": "While pressed it joins GP14 with GND: the program reads 0."}},
+    {"use": "screen", "id": "screen", "at": [17.3, 25.8], "w": 30.6, "h": 40.8, "frame": [2, 1.8, 2, 5.2], "kind": "tft", "pixels": [240, 320], "height": 2.2, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "240 nokta genişlik, 320 nokta yükseklik. Ekran düğmelerden biraz yüksektir: düğmeye parmak ucuyla bas, cama bastırma. En hassas yeri kablo şeridinin olduğu alt kenardır.", "en": "240 dots wide and 320 dots high. The screen stands a little higher than the buttons: press them with a fingertip and not on the glass. The edge with the ribbon cable, at the bottom, needs the most care."}},
+    {"use": "rgb-chip", "id": "rgb", "at": [17.3, 53.4], "w": 3.2, "h": 2.7, "red": "light:GP6", "green": "light:GP7", "blue": "light:GP8", "title": {"tr": "Renkli ışık (RGB)", "en": "Colour light (RGB)"}, "info": {"tr": "Kırmızı GP6, yeşil GP7, mavi GP8 pinindedir. Ortak ucu 3,3 V'tadır, bu yüzden pin 0 olunca yanar.", "en": "Red is at GP6, green at GP7, blue at GP8. Their common end is at 3.3 V, so a light is on while its pin is 0."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.4, "source": "chip", "where": "DC characteristics, system voltage VDD min 2.4 V", "when": {"tr": "3V3 pini için, ekran çipinin çalışma aralığının alt ucu.", "en": "For the pin 3V3, lower end of the working range of the display chip."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "chip", "where": "DC characteristics, system voltage VDD max 3.3 V", "when": {"tr": "3V3 pini için, ekran çipinin çalışma aralığının üst ucu. Pico'nun 3V3 çıkışı tam buna uyar.", "en": "For the pin 3V3, upper end of the working range of the display chip. The output 3V3 of a Pico fits exactly."}},
+    "supplyMilliamps": {"value": 60, "source": "schematic", "where": "Circuit diagram, backlight driver AP2502: 20mA sink per ch; three channels (LED1 to LED3) drive the backlight (calculated)", "when": {"tr": "Yalnız arka ışık, tam parlaklıkta. Ekran çipi ve renkli ışık buna dahil değildir.", "en": "The backlight alone at full brightness. The display chip and the colour light are not included."}},
+    "inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "chip", "where": "DC characteristics, logic-high input voltage VIH min 0.7 VDDI", "when": {"tr": "SCK, MOSI, CS ve DC için, 3,3 V beslemede.", "en": "For SCK, MOSI, CS and DC, with a supply of 3.3 V."}}
+  },
+  "works": {
+    "as": "st7789",
+    "pins": {"command": "GP16", "select": "GP17", "reset": "RUN", "light": "GP20"},
+    "open": ["RUN"],
+    "source": "schematic",
+    "where": "LCD_DC GP16, LCD_CS GP17, LCD_SCLK GP18, LCD_MOSI GP19, BACKLIGHT_EN GP20 without a pull-up, RESET on RUN with 10 kΩ to 3V3"
+  },
+  "guide": [
+    {"text": {"tr": "Pico'nun pinleri lehimli ve aşağı bakıyor olmalı. Kartı bu pinlere tak; altındaki USB işareti Pico'nun USB girişiyle aynı tarafa gelsin. Kabloyla denersen 3V3 ve GND ile başla.", "en": "The Pico needs pins soldered on, pointing down. Push the board onto them; the USB mark below goes to the side of the USB socket of the Pico. With wires, begin with 3V3 and GND."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "Arduino'da Adafruit_ST7789 tft(17, 16, -1); yaz ve setup içinde tft.init(240, 320); ile başlat. Küçük kartın 135, 240 sayılarıyla resmin yalnız bir parçası görünür.", "en": "In Arduino write Adafruit_ST7789 tft(17, 16, -1); and start with tft.init(240, 320); in setup. With the numbers 135, 240 of the small board only a part of the picture appears."}, "pins": ["GP17", "GP16", "GP18", "GP19"]},
+    {"text": {"tr": "Yönü setRotation ile seç: 2 verince A ve B düğmeleri üstte, 3 verince solda kalır. Hiç yazmazsan resim ters durur.", "en": "Choose the direction with setRotation: with 2 the buttons A and B are at the top, with 3 on the left. Without it the picture is upside down."}},
+    {"text": {"tr": "Arka ışığı yakmak için pinMode(20, OUTPUT); ve digitalWrite(20, HIGH); yaz. Ekran kapkaraysa önce buna bak.", "en": "To switch the backlight on write pinMode(20, OUTPUT); and digitalWrite(20, HIGH);. If the screen is black, check this first."}, "pins": ["GP20"]},
+    {"text": {"tr": "Düğmeler için 12 (A), 13 (B), 14 (X) ve 15 (Y) numaralı pinleri INPUT_PULLUP yap. Basılıyken 0 okunur.", "en": "For the buttons set the pins 12 (A), 13 (B), 14 (X) and 15 (Y) to INPUT_PULLUP. They read 0 while pressed."}, "pins": ["GP12", "GP13", "GP14", "GP15"]},
+    {"text": {"tr": "Renkli ışık 0 ile yanar: kırmızı 6, yeşil 7, mavi 8. Işığın hiç yanmaması için setup içinde üçünü de HIGH yap.", "en": "The colour light is on at 0: red 6, green 7, blue 8. To keep it dark set all three to HIGH in setup."}, "pins": ["GP6", "GP7", "GP8"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pico Display Pack 2.0, Pimoroni shop", "url": "https://web.archive.org/web/20260429141902/https://shop.pimoroni.com/products/pico-display-pack-2-0", "accessed": "2027-01-01"},
+    {"id": "drawing", "title": "Pico Display Pack 2.0 PIM580, drawing with dimensions, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/PIM580_dimensional_drawing.png", "accessed": "2027-01-01"},
+    {"id": "schematic", "title": "Pico Display Pack 2.0, circuit diagram, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/files/pico_display_2_schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Pico Display Pack 2.0, photo of the front, Pimoroni", "url": "https://cdn.shopify.com/s/files/1/0174/1800/products/picodisplay2-08.jpg", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "ST7789VW display driver, data sheet, Sitronix, copy at Waveshare", "url": "https://files.waveshare.com/upload/a/ad/ST7789VW.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, glass, picture, buttons and light from the dimension drawing of the maker; the places of the pins from the 2.54 mm grid of the Pico in the middle of the board. The sockets for the Pico are on the back and not visible from this side: with the buttons A and B at the top the pins 1 to 20 of the Pico are on the right. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop was busy, so the copy of its page at the Internet Archive was read. Of the eight GND pins only one is listed. What the backlight does with GP20 open is not in the papers; here it stays dark."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "adafruit/flora-neopixel-v3",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Flora RGB Smart NeoPixel version 3",
+  "title": {"tr": "Kumaşa dikilen renkli LED (Flora NeoPixel, 1260)", "en": "Colour LED to sew on cloth (Flora NeoPixel, 1260)"},
+  "category": "module",
+  "summary": {"tr": "İletken iplikle kumaşa dikilen yuvarlak bir NeoPixel. Şapkaya, kostüme ya da çantaya ışık eklemek için yapılmıştır. Karşılıklı iki delik veri, öteki ikisi güç içindir, böylece iplikler kesişmez. Tuzağı ipliğin direncidir: yaklaşık ondan fazla ışıkta güç zayıflar, o zaman beslemeyi gerçek telle yap.", "en": "A round NeoPixel that is sewn on cloth with conductive thread. It is made for lights on a hat, a costume or a bag. Two holes facing each other carry the data and the other two the power, so the threads do not cross. The trap is the resistance of the thread: with more than about ten lights the power gets weak, then use real wire for the supply."},
+  "chip": "SK6812",
+  "aliases": ["1260", "Flora", "NeoPixel", "SK6812", "giyilebilir", "wearable", "dikilebilir", "sewable", "iletken iplik", "conductive thread", "kostüm", "costume", "RGB LED"],
+  "size": [12.7, 12.7],
+  "pcb": {"outline": {"shape": "path", "d": "M0 6.35A6.35 6.35 0 0 1 12.7 6.35A6.35 6.35 0 0 1 0 6.35Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "IN", "at": [6.35, 11.56], "kind": "input", "style": "hole", "side": "bottom", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Okun başladığı, alttaki delik. Veri buradan girer.", "en": "The lower hole, where the arrow starts. The data goes in here."}, "source": "product"}]},
+    {"id": "OUT", "at": [6.35, 1.14], "kind": "output", "style": "hole", "side": "top", "optional": true, "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "Okun gösterdiği, üstteki delik. Sonraki ışığın IN deliğine dikilir. Son ışıkta boş kalır.", "en": "The upper hole, where the arrow points to. It is sewn to the hole IN of the next light. On the last light it stays open."}, "source": "product"}]},
+    {"id": "GND", "label": "−", "at": [1.14, 6.35], "kind": "ground", "style": "hole", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Bütün ışıkların − delikleri aynı iplikle birleşebilir.", "en": "The − holes of all lights can share one thread."}, "source": "product"}]},
+    {"id": "5V", "label": "+", "at": [11.56, 6.35], "kind": "supply", "style": "hole", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "En çok 5,5 V ver. Ekim 2024'ten önceki sürüm 9 V'a kadar çalışırdı, bu sürüm çalışmaz: 6 V'luk pil kutusuna bağlama.", "en": "Give it 5.5 V at most. The version from before October 2024 worked up to 9 V, this one does not: do not connect it to a 6 V battery box."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "disc", "at": [6.35, 11.4], "d": 2.7, "tone": "#d9a441", "height": 0.06, "material": "gold"},
+    {"use": "disc", "at": [6.35, 1.3], "d": 2.7, "tone": "#d9a441", "height": 0.06, "material": "gold"},
+    {"use": "disc", "at": [1.3, 6.35], "d": 2.7, "tone": "#d9a441", "height": 0.06, "material": "gold"},
+    {"use": "disc", "at": [11.4, 6.35], "d": 2.7, "tone": "#d9a441", "height": 0.06, "material": "gold"},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [3.55, 3.0]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [9.15, 3.0]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [3.55, 9.75]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [9.15, 9.75]},
+    {"use": "rgb-led", "size": 5, "at": [6.35, 6.35], "id": "led0", "light": "light:0", "title": {"tr": "0 numaralı ışık", "en": "Light number 0"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile onları yöneten küçük bir çip vardır. Programda ilk ışığın numarası 0'dır.", "en": "It holds a red, a green and a blue light and a small chip that runs them. In the program the first light is number 0."}},
+    {"use": "silk-text", "at": [1.35, 4.5], "text": "−", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [11.15, 8.5], "text": "+", "size": 1.5, "weight": 700},
+    {"use": "silk-path", "at": [6.35, 3.05], "w": 0.9, "h": 0.8, "d": "M0 0.4V-0.4M-0.4 0L0 -0.4L0.4 0", "width": 0.18},
+    {"use": "silk-path", "at": [6.35, 9.65], "w": 0.9, "h": 0.8, "d": "M0 0.4V-0.4M-0.4 0L0 -0.4L0.4 0", "width": 0.18}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "product", "where": "Technical details: can run at 3.5V but color will be dimmed", "when": {"tr": "Mağazaya göre çalıştığı en düşük gerilim, ama renkler soluk olur. Çipin belgesi 4,5 V'tan başlar.", "en": "The lowest voltage at which it runs according to the shop, but the colours are dimmer. The data sheet of the chip begins at 4.5 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Revision history: the highest voltage you can use has dropped from 9V to 5.5V", "when": {"tr": "Kullanabileceğin en yüksek gerilim. Çipin belgesindeki aralık da 5,5 V'ta biter.", "en": "The highest voltage you can use. The range in the data sheet of the chip ends at 5.5 V too."}},
+    "supplyMilliamps": {"value": 20, "source": "power", "where": "Estimating power requirements: 20 mA per pixel as a rule of thumb", "when": {"tr": "Karışık renklerde kabaca ortalama değer.", "en": "A rough average with mixed colours."}},
+    "supplyMilliampsPeak": {"value": 55, "source": "product", "where": "Technical details: constant current 18.5mA per LED (~55mA max total per pixel)", "when": {"tr": "Tam parlaklıkta beyazken.", "en": "At full brightness white."}},
+    "inputHighVoltsMin": {"value": 3.4, "source": "chip", "where": "Page 4, signal input flip threshold, VIH 3.4 V (typical) at VDD = 5.0 V", "when": {"tr": "5 V beslemede, tipik değer. 3,3 V'luk kartla çoğu zaman çalışır ama kesin değildir.", "en": "With a supply of 5 V, typical value. It often works with a 3.3 V board, but that is not certain."}}
+  },
+  "works": {
+    "as": "ws2812",
+    "pins": {"data": "IN", "next": "OUT"},
+    "source": "chip",
+    "where": "Pages 5 and 6, data transmission time, connection mode and data structure of 24 bit data"
+  },
+  "guide": [
+    {"text": {"tr": "Dikmeden önce kabloyla dene: + deliğini 5 V'a, − deliğini GND'ye, IN deliğini bir dijital pine bağla.", "en": "Try it with wires before you sew: the hole + to 5 V, the hole − to GND and the hole IN to a digital pin."}, "pins": ["5V", "GND", "IN"]},
+    {"text": {"tr": "Adafruit NeoPixel kütüphanesinde ışık sayısını yaz ve setBrightness(20) ile başla. Kıyafette düşük parlaklık yeter, pil de daha uzun dayanır.", "en": "With the library Adafruit NeoPixel give the number of lights and begin with setBrightness(20). On clothes a low brightness is enough and the battery lasts longer."}},
+    {"text": {"tr": "Zinciri okların yönünde dik: bir ışığın üstteki deliği sonraki ışığın alttaki deliğine gider.", "en": "Sew the chain in the direction of the arrows: the upper hole of one light goes to the lower hole of the next."}, "pins": ["OUT", "IN"]},
+    {"text": {"tr": "İplikler birbirine değmesin. + ile − ipliği değerse kısa devre olur ve pil ısınır.", "en": "Keep the threads apart. If the + thread and the − thread touch, that is a short circuit and the battery gets hot."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Flora RGB Smart NeoPixel version 3, product 1260, Adafruit", "url": "https://www.adafruit.com/product/1260", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit Flora Smart NeoPixel PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-Flora-Smart-NeoPixel", "accessed": "2027-01-01"},
+    {"id": "power", "title": "Adafruit NeoPixel Überguide, Powering NeoPixels, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "SK6812 data sheet, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Round board, four sewing holes, place of the light and of the small parts: open Eagle file of the maker, which still shows an older version with the same shape. Print, arrows and colours: photo of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop names 36 mA in one place and about 55 mA in another for one light at full white. The open Eagle file belongs to an older version; place of holes and print were compared with the photo of version 3. The resistance of conductive thread is not calculated, only that of the wires you choose."
+  }
+}

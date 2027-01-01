@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "sparkfun/level-shifting-microsd",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Level Shifting microSD Breakout",
+  "title": {"tr": "Gerilim çeviricili microSD kart yuvası (SparkFun)", "en": "microSD card socket with level shifter (SparkFun)"},
+  "category": "module",
+  "summary": {"tr": "microSD kart 3,3 V ile, Uno 5 V ile konuşur; bu modül ikisinin arasında gerilimi kendisi çevirir. Sıcaklıkları bir dosyaya yazan bir günlük yapabilirsin. Çeviriyi TXB0104 çipi yapar. CD pini kartın takılı olduğunu haber verir. Arduino'nun SD kütüphanesinde dosya adı en çok 8, uzantısı en çok 3 harf olur.", "en": "A microSD card talks with 3.3 V and an Uno with 5 V; this board translates between the two by itself. You can build a logger that writes temperatures into a file. The chip TXB0104 does the translating. The pin CD tells that a card is inside. With the SD library of Arduino a file name has at most 8 letters and 3 more after the dot."},
+  "chip": "TXB0104",
+  "aliases": ["DEV-13743", "13743", "microSD", "SD kart", "hafıza kartı", "kart okuyucu", "veri kaydı", "günlük tutma", "dosya", "TXB0104", "SD card", "memory card", "data logger", "storage", "SPI", "SparkFun"],
+  "size": [17.78, 24.13],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.27, 22.86], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Uno gibi 5 V'luk kartlar için yapıldı, buraya 5 V ver. microSD kartın 3,3 V'unu arkadaki regülatör üretir. 3,3 V'luk kartlar için üretici çevirici taşımayan microSD yuvasını önerir.", "en": "Made for 5 V boards such as the Uno, so give it 5 V. A regulator on the back makes the 3.3 V for the card. For 3.3 V boards the maker recommends its microSD socket without a level shifter."}, "source": "hookup"}]},
+    {"id": "CS", "at": [3.81, 22.86], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Kartı seçen hat: 0 iken kart dinler. Uno'da genellikle 10. pin, SparkFun örneğinde 8. pin kullanılır.", "en": "The line that picks the card: it listens while this is 0. On an Uno pin 10 is common, the example of SparkFun uses pin 8."}, "source": "hookup"}]},
+    {"id": "DI", "at": [6.35, 22.86], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Karta giden veri. Kartının MOSI pinine bağlanır, Uno'da 11.", "en": "Data to the card. Connects to MOSI of your board, 11 on an Uno."}, "source": "hookup"}]},
+    {"id": "SCK", "at": [8.89, 22.86], "kind": "input", "side": "bottom", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı, Uno'da 13.", "en": "The clock, 13 on an Uno."}, "source": "hookup"}]},
+    {"id": "DO", "at": [11.43, 22.86], "kind": "output", "side": "bottom", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Karttan gelen veri. Kartının MISO pinine bağlanır, Uno'da 12.", "en": "Data from the card. Connects to MISO of your board, 12 on an Uno."}, "source": "hookup"}]},
+    {"id": "CD", "at": [13.97, 22.86], "kind": "output", "side": "bottom", "optional": true, "functions": ["Card detect"], "notes": [{"level": "info", "text": {"tr": "Kart takılıyken 100 kΩ üzerinden VCC'ye bağlanır ve 1 okunur, kart yokken boşta kalır. Bağlamasan da kart çalışır.", "en": "With a card inside it is tied to VCC through 100 kΩ and reads 1, without a card it is open. The card works even if you leave this pin out."}, "source": "design"}]},
+    {"id": "GND", "at": [16.51, 22.86], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [8.84, 9.94], "w": 14, "h": 15.3, "tone": "#c9ced2", "r": 0.4, "height": 1.85, "material": "metal", "id": "slot", "title": {"tr": "microSD kart yuvası", "en": "microSD card socket"}, "info": {"tr": "Kartı altın renkli uçları aşağı bakacak biçimde, tık sesi gelene kadar it. Çıkarmak için bir daha it. Program dosyaya yazarken kartı çıkarma, dosya bozulabilir.", "en": "Push the card in with its gold contacts facing down until it clicks. Push again to take it out. Do not take it out while the program writes, the file can be damaged."}},
+    {"use": "block", "at": [7.9, 7.5], "w": 3.6, "h": 2.8, "tone": "#2a2e33", "r": 0.3, "height": 1.86},
+    {"use": "block", "at": [12.3, 7.5], "w": 3.6, "h": 2.8, "tone": "#2a2e33", "r": 0.3, "height": 1.86},
+    {"use": "silk-text", "at": [8.89, 1.25], "text": "Shifting µSD", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [1.27, 19.95], "text": "VCC", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [3.81, 19.95], "text": "CS", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [6.35, 19.95], "text": "DI", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.89, 19.95], "text": "SCK", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [11.43, 19.95], "text": "DO", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.97, 19.95], "text": "CD", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [16.51, 19.95], "text": "GND", "size": 0.95, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "hookup", "where": "Hardware Overview: additional feature of being 5.0V tolerant; Hardware Hookup: wired to a 5V RedBoard", "when": {"tr": "VCC için, üreticinin yazdığı ve bağlantı örneğinde kullandığı değer.", "en": "For VCC, the value the maker names and uses in the wiring example."}}
+  },
+  "works": {
+    "as": "sd-card",
+    "pins": {"select": "CS"},
+    "source": "hookup",
+    "where": "Example with the SD library of Arduino: files on the card over SPI"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi Uno'da 5 V'a, GND'yi GND'ye bağla.", "en": "On an Uno connect VCC to 5 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DI, DO ve SCK'yi 11, 12 ve 13. pine, CS'yi 10. pine bağla.", "en": "Connect DI, DO and SCK to pins 11, 12 and 13 and CS to pin 10."}, "pins": ["DI", "DO", "SCK", "CS"]},
+    {"text": {"tr": "microSD kartı bilgisayarda FAT32 olarak biçimlendir ve yuvaya it.", "en": "Format the microSD card as FAT32 on a computer and push it into the socket."}},
+    {"text": {"tr": "Programda SD.begin(10) ile başla, SD.open(\"gunluk.txt\", FILE_WRITE) ile dosyayı aç, yazdıktan sonra close() ile kapat. Kapatmazsan son satırlar karta geçmeyebilir.", "en": "Start with SD.begin(10), open a file with SD.open(\"log.txt\", FILE_WRITE) and close it with close() after writing. Without it the last lines may never reach the card."}, "pins": ["CS"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Level Shifting microSD Breakout, product 13743, SparkFun", "url": "https://www.sparkfun.com/products/13743", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "Shifting microSD Breakout with built-in level shifter Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/microsd-breakout-with-level-shifter-hookup-guide/all", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/Shifting_microSD", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, pins, socket and print: read from the open Eagle file of the maker. Drawn from scratch; the regulator and the level shifter sit on the back and are not drawn.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The current depends on the card and is not named by the maker. Whether the board works with 3.3 V at VCC is not stated. CD is not calculated: in the program it does not tell whether a card is inside."
+  }
+}

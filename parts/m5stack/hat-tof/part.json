@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "m5stack/hat-tof",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Hat ToF",
+  "title": {"tr": "StickC için lazerli mesafe ölçer (M5Stack Hat ToF)", "en": "Laser distance sensor for the StickC (M5Stack Hat ToF)"},
+  "category": "sensor",
+  "summary": {"tr": "StickC’yi dijital metreye çevirir: üst kenarını duvara doğrult, uzaklığı ekranda oku. Ekranın baktığı yöne değil, tepesinin gösterdiği yöne ölçer. 120 santimetreye kadar rahat ölçer; uzun mesafe ayarında ve karanlıkta 2 metreye çıkar. Üreticinin tablosu 30 santimetreden başlar, daha yakında sayıya çok güvenme.", "en": "It turns the StickC into a digital tape measure: point the upper edge at a wall and read the distance on the display. It measures where the top points, not where the display looks. Up to 120 centimetres is easy; with the long range setting and in the dark it reaches 2 metres. The table of the maker starts at 30 centimetres, so do not trust the number too much when something is closer."},
+  "chip": "VL53L0X",
+  "aliases": ["M5Stack", "M5StickC Hat", "Hat", "StickC", "Hat ToF", "U072", "VL53L0X", "ToF", "distance", "laser", "mesafe", "lazer", "uzaklık", "metre", "şapka"],
+  "size": [24, 20],
+  "pins": [
+    {"id": "NC8", "at": [3.11, 18.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "3V3", "at": [5.65, 18.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "StickC kartının 3V3 deliğine girer.", "en": "Goes into the 3V3 hole of the StickC."}, "source": "page"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V ver. İçinde regülatör yoktur, 5 V sensöre doğrudan ulaşır.", "en": "Give it 3.3 V only. There is no regulator inside, so 5 V would reach the sensor directly."}, "source": "sch"}]},
+    {"id": "NC6", "at": [8.19, 18.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SDA", "at": [10.73, 18.3], "kind": "io", "style": "lead", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G0 deliğine girer.", "en": "Goes into the G0 hole of the StickC."}, "source": "page"}, {"level": "info", "text": {"tr": "SDA ve SCL içeride 3V3 hattına 2 kΩ dirençlerle bağlıdır, ayrıca direnç gerekmez.", "en": "SDA and SCL are tied to the 3V3 line inside with 2 kΩ resistors, no more are needed."}, "source": "sch"}]},
+    {"id": "NC4", "at": [13.27, 18.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "SCL", "at": [15.81, 18.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "StickC kartının G26 deliğine girer.", "en": "Goes into the G26 hole of the StickC."}, "source": "page"}]},
+    {"id": "NC2", "at": [18.35, 18.3], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "label": "NC", "notes": [{"level": "info", "text": {"tr": "Bu uç bu Hat’te hiçbir yere bağlı değil. Boş kalır.", "en": "This pin is not connected to anything in this hat. It stays free."}, "source": "page"}]},
+    {"id": "GND", "at": [20.89, 18.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "StickC kartının GND deliğine girer. Önden bakınca sağ uçtadır.", "en": "Goes into the GND hole of the StickC. Seen from the front it is at the right end."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [3.11, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [5.65, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [8.19, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [10.73, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [13.27, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [15.81, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [20.89, 16.75], "w": 0.64, "h": 6.5, "tone": "#c9ced2", "r": 0.05, "height": 2.2, "material": "metal"},
+    {"use": "block", "at": [12, 15.2], "w": 20.6, "h": 1, "tone": "#17191c", "r": 0.1, "height": 3.4},
+    {"use": "block", "id": "case", "at": [12, 7.5], "w": 24, "h": 15, "tone": "#f1f2f1", "r": 3, "height": 13.7, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde kartı korur. Arkasındaki iki küçük vidayla kapanır.", "en": "The white plastic housing protects the board. Two small screws at the back close it."}},
+    {"use": "block", "id": "sensor", "hand": "feel:centimetres", "at": [12, 0.9], "w": 5.6, "h": 1.8, "tone": "#24272b", "r": 0.2, "height": 10, "title": {"tr": "Mesafe sensörü", "en": "Distance sensor"}, "info": {"tr": "VL53L0X üst kenardan dışarı bakar. Pencereyi kapatma ve temiz tut.", "en": "The VL53L0X looks out of the upper edge. Keep the window free and clean."}},
+    {"use": "block", "at": [12, 0.5], "w": 3, "h": 1, "tone": "#4a3f63", "r": 0.1, "height": 10.02},
+    {"use": "block", "at": [12, 8.2], "w": 19, "h": 8.4, "tone": "#e6e9ea", "r": 0.6, "height": 13.72},
+    {"use": "silk-text", "at": [12, 8.2], "text": "ToF", "size": 5, "color": "#1f79c1"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "datasheet", "where": "Table 7 on page 22, recommended operating conditions, AVDD min 2.6 V"},
+    "supplyVoltsMax": {"value": 3.5, "source": "datasheet", "where": "Table 7 on page 22, recommended operating conditions, AVDD max 3.5 V", "when": {"tr": "Sensörün çalışma aralığının üst ucu. StickC 3,3 V verir, 5 V bağlama.", "en": "Upper end of the working range of the sensor. The StickC gives 3.3 V; do not connect 5 V."}},
+    "supplyMilliamps": {"value": 19, "source": "datasheet", "where": "Table 9 on page 23, active ranging average consumption, typical 19 mA", "when": {"tr": "Yalnız sensör, durmadan ölçerken ortalama.", "en": "The sensor alone, on average while it measures without a break."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Page 23, note 4: peak current including the light source can reach 40 mA", "when": {"tr": "Lazer yandığı kısa anlarda, en çok.", "en": "For the short moments when the laser is on, at most."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "page"},
+  "senses": [
+    {"id": "centimetres", "max": 200, "source": "page"}
+  ],
+  "works": {
+    "as": "vl53l0x",
+    "source": "datasheet",
+    "where": "I2C interface, reference registers 0xC0 to 0xC2"
+  },
+  "guide": [
+    {"text": {"tr": "Hat’i StickC kartının üst kenarındaki sekiz deliğe tak. İkisinin de ön yüzü sana baksın; GND sağda kalır.", "en": "Push the hat into the eight holes at the top edge of the StickC. Both fronts face you, and GND is at the right."}},
+    {"text": {"tr": "StickC-Plus2 programında önce Wire.begin(0, 26) yaz: SDA G0, SCL G26’dır. Uno kartında A4 ve A5 kullanılır.", "en": "In a program for the StickC-Plus2 write Wire.begin(0, 26) first: SDA is G0 and SCL is G26. On an Uno use A4 and A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_VL53L0X ya da VL53L0X (Pololu) kütüphanesini kullan, adres 0x29.", "en": "Use the library Adafruit_VL53L0X or VL53L0X (Pololu), address 0x29."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Düz bir yüzeye dik tut. Eğik tutarsan ışık başka yana gider ve uzaklık yanlış çıkar.", "en": "Hold it at a right angle to a flat surface. Tilted, the light goes elsewhere and the distance is wrong."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Hat ToF, M5Stack documentation", "url": "https://docs.m5stack.com/en/hat/Hat_ToF", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/854/U072_model_size_page_01.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the hat, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-tof/hat-tof_sch_01.webp", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "VL53L0X data sheet, STMicroelectronics (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/VL53L0X_en.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, body, opening and pins: measured in the drawing with measures and the photos of the maker. Order of the pins: list on the page and the letters in the photo, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page gives 0.3 to 2 m, the label on the housing 0 to 2 m; the slider also goes to closer distances. The shorter range in bright light is not calculated."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "adafruit/neopixel-ring-60-quarter",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "NeoPixel 1/4 60 Ring - 5050 RGB LED w/ Integrated Drivers",
+  "title": {"tr": "60'lık renkli LED halkanın çeyreği, 15 ışık (Adafruit 1768)", "en": "A quarter of the 60 light colour ring, 15 lights (Adafruit 1768)"},
+  "category": "module",
+  "summary": {"tr": "Dört tanesini birleştirince 16 cm'lik dev bir halka olur; her dakikaya bir ışık düşen duvar saati bununla yapılır. Tek başına da bir ışık yayıdır, gökkuşağı ya da gösterge yapabilirsin. Pakette yalnız bir çeyrek vardır. Lehim yerleri halkayı taşıyacak kadar sağlam değildir, arkasına bir destek koy.", "en": "Four of them joined make a huge ring of 16 cm; a wall clock with one light for each minute is made with it. On its own it is an arc of light, for a rainbow or a dial. The pack holds only one quarter. The solder joints are not strong enough to carry the ring, so give it something to rest on."},
+  "chip": "SK6812 / WS2812B",
+  "aliases": ["1768", "NeoPixel", "WS2812B", "SK6812", "RGB LED", "halka", "çeyrek halka", "yay", "ring", "quarter ring", "arc", "60", "duvar saati", "clock", "adreslenebilir LED", "addressable LED"],
+  "size": [27.66, 111.51],
+  "pcb": {"outline": {"shape": "path", "d": "M4.56 0A78.85 78.85 0 0 1 4.56 111.51L0 106.95A72.4 72.4 0 0 0 0 4.56z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [4.23, 1.4], "kind": "ground", "style": "hole", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Önce GND hattını bağla, sonra 5 V, en son veri.", "en": "Connect GND first, then 5 V and the data line last."}, "source": "best"}]},
+    {"id": "IN", "label": "DIN", "at": [2.81, 2.81], "kind": "input", "style": "hole", "side": "top", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Veri buradan girer. 470 Ω'luk koruma direnci kartın üstündedir.", "en": "The data goes in here. A protecting resistor of 470 Ω is on the board."}, "source": "design"}]},
+    {"id": "5V", "at": [1.4, 4.22], "kind": "supply", "style": "hole", "side": "left", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "On beş ışık tam beyazda 900 mA kadar çeker, dört çeyrek 3,6 A. Tam parlaklık için ayrı bir 5 V kaynak kullan ve GND hatlarını birleştir.", "en": "Fifteen lights at full white take up to 900 mA, four quarters 3.6 A. For full brightness use a separate 5 V supply and join the GND lines."}, "source": "power"}]},
+    {"id": "GND2", "label": "GND", "at": [4.23, 110.11], "kind": "ground", "style": "hole", "side": "bottom", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Sonraki çeyreğin GND'sine lehimlenir. Öteki uçtaki GND ile aynıdır.", "en": "Soldered to GND of the next quarter. The same as GND at the other end."}, "source": "product"}]},
+    {"id": "OUT", "label": "DOUT", "at": [2.81, 108.7], "kind": "output", "style": "hole", "side": "bottom", "optional": true, "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "Sonraki çeyreğin DIN ucuna lehimlenir. Halkayı kapatırken son çeyrekte açık kalır.", "en": "Soldered to DIN of the next quarter. On the last quarter of a closed ring it stays open."}, "source": "product"}]},
+    {"id": "5V2", "label": "5V", "at": [1.4, 107.29], "kind": "passive", "style": "hole", "side": "left", "optional": true, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Sonraki çeyreğin 5 V ucuna lehimlenir.", "en": "Soldered to 5 V of the next quarter."}, "source": "product"}]}
+  ],
+  "joined": [["GND", "GND2"], ["5V", "5V2"]],
+  "drawing": [
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.03, 14.05], "rot": 33},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [20.29, 28.31], "rot": 21},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [24.44, 67.73], "rot": 171},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [22.77, 75.57], "rot": 165},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [22.77, 35.94], "rot": 15},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [25.27, 51.75], "rot": 3},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [8.31, 103.94], "rot": 141},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [24.44, 43.78], "rot": 9},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [20.29, 83.2], "rot": 159},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.03, 97.46], "rot": 147},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.99, 7.74], "rot": 39},
+    {"use": "rgb-led", "size": 5, "at": [5.1, 5.07], "rot": 138, "id": "led0", "light": "light:0", "title": {"tr": "0 numaralı ışık", "en": "Light number 0"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [10.09, 11.23], "rot": 144, "id": "led1", "light": "light:1", "title": {"tr": "1 numaralı ışık", "en": "Light number 1"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [14.41, 17.88], "rot": 150, "id": "led2", "light": "light:2", "title": {"tr": "2 numaralı ışık", "en": "Light number 2"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [18.01, 24.94], "rot": 156, "id": "led3", "light": "light:3", "title": {"tr": "3 numaralı ışık", "en": "Light number 3"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [20.85, 32.35], "rot": 162, "id": "led4", "light": "light:4", "title": {"tr": "4 numaralı ışık", "en": "Light number 4"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [22.9, 40.01], "rot": 168, "id": "led5", "light": "light:5", "title": {"tr": "5 numaralı ışık", "en": "Light number 5"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [24.14, 47.84], "rot": 174, "id": "led6", "light": "light:6", "title": {"tr": "6 numaralı ışık", "en": "Light number 6"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [24.56, 55.76], "rot": 180, "id": "led7", "light": "light:7", "title": {"tr": "7 numaralı ışık", "en": "Light number 7"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [24.14, 63.67], "rot": -174, "id": "led8", "light": "light:8", "title": {"tr": "8 numaralı ışık", "en": "Light number 8"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [22.9, 71.5], "rot": -168, "id": "led9", "light": "light:9", "title": {"tr": "9 numaralı ışık", "en": "Light number 9"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [20.85, 79.16], "rot": -162, "id": "led10", "light": "light:10", "title": {"tr": "10 numaralı ışık", "en": "Light number 10"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [18.01, 86.57], "rot": -156, "id": "led11", "light": "light:11", "title": {"tr": "11 numaralı ışık", "en": "Light number 11"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [14.41, 93.63], "rot": -150, "id": "led12", "light": "light:12", "title": {"tr": "12 numaralı ışık", "en": "Light number 12"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [10.09, 100.28], "rot": -144, "id": "led13", "light": "light:13", "title": {"tr": "13 numaralı ışık", "en": "Light number 13"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}},
+    {"use": "rgb-led", "size": 5, "at": [5.1, 106.44], "rot": -138, "id": "led14", "light": "light:14", "title": {"tr": "14 numaralı ışık", "en": "Light number 14"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "chip", "where": "Electrical characteristics are given for VDD = 4.5 to 5.5 V", "when": {"tr": "Çalışma aralığının alt ucu. Işıklar 5 V için yapılmıştır.", "en": "Lower end of the working range. The lights are made for 5 V."}},
+    "supplyVoltsMax": {"value": 5.3, "source": "chip", "where": "Absolute maximum ratings, power supply voltage +3.5 to +5.3 V", "when": {"tr": "WS2812B ışıkların bozulmadan dayandığı en üst uç, çalışma değeri değildir. 5 V ver.", "en": "The very edge that WS2812B lights survive, not a working value. Give it 5 V."}},
+    "supplyMilliamps": {"value": 300, "source": "power", "where": "Estimating power requirements: 20 mA per pixel as a rule of thumb, times 15", "when": {"tr": "Karışık renklerde kaba bir ortalama: ışık başına 20 mA.", "en": "A rough average with mixed colours: 20 mA per light."}},
+    "supplyMilliampsPeak": {"value": 900, "source": "power", "where": "Estimating power requirements: up to 60 mA per pixel at full white, times 15", "when": {"tr": "Bütün ışıklar tam parlaklıkta beyazken.", "en": "With all lights at full brightness white."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "chip", "where": "Electrical characteristics, input voltage level VIH: 0.7 VDD", "when": {"tr": "5 V besleme ile. 3,3 V'luk kart çoğu zaman çalışır ama kesin değildir.", "en": "With a 5 V supply. A 3.3 V board often works, but that is not certain."}},
+    "ioVoltsMax": {"value": 5.5, "source": "chip", "where": "Absolute maximum ratings, input voltage VDD + 0.5 V", "when": {"tr": "5 V besleme ile bozulmadan dayandığı en üst uç. Normalde 5 V sinyal ver.", "en": "The very edge it survives with a 5 V supply. Normally give it a 5 V signal."}}
+  },
+  "works": {
+    "as": "ws2812",
+    "pins": {"data": "IN", "next": "OUT"},
+    "source": "chip",
+    "where": "Data transmission method, composition of 24 bit data"
+  },
+  "guide": [
+    {"text": {"tr": "Tek çeyrekle başla: GND'yi kartının GND'sine, 5V'u 5 V'a, DIN'i bir dijital pine bağla.", "en": "Start with one quarter: GND to GND of your board, 5V to 5 V and DIN to a digital pin."}, "pins": ["GND", "5V", "IN"]},
+    {"text": {"tr": "Adafruit_NeoPixel kütüphanesinde ışık sayısını 15, tam halka için 60 yap. Önce setBrightness(30) ile dene.", "en": "In the library Adafruit_NeoPixel set the number of lights to 15, or 60 for the full ring. Try setBrightness(30) first."}},
+    {"text": {"tr": "Halka yaparken bir çeyreğin DOUT ucu ötekinin DIN ucuna gelir. Dört GND ve dört 5V de birbirine lehimlenir.", "en": "For the ring, DOUT of one quarter meets DIN of the next. The four GND and the four 5V are soldered together too."}, "pins": ["OUT", "GND2", "5V2"]},
+    {"text": {"tr": "Halkayı kapatırken son birleşim yerinde DOUT ile DIN'i lehimleme. Karttan gelen veri oradaki DIN'e girer.", "en": "When you close the ring do not solder DOUT to DIN at the last joint. The data from your board goes into the DIN there."}},
+    {"text": {"tr": "ESP32 ya da Pico 3,3 V sinyal verir. Yanlış renk görürsen veri hattına 74AHCT125 gibi bir seviye çevirici koy.", "en": "An ESP32 or a Pico gives a signal of 3.3 V. If you see wrong colours, put a level shifter such as a 74AHCT125 into the data line."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "NeoPixel 1/4 60 Ring, product 1768, Adafruit", "url": "https://www.adafruit.com/product/1768", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit NeoPixel Ring (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-NeoPixel-Ring", "accessed": "2027-01-01"},
+    {"id": "best", "title": "Adafruit NeoPixel Überguide, Best Practices, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices", "accessed": "2027-01-01"},
+    {"id": "power", "title": "Adafruit NeoPixel Überguide, Powering NeoPixels, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "WS2812B data sheet, Worldsemi, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Arc, place and order of the lights and small parts: open Eagle file of the maker. The pads for the wires are on the back; they are drawn at the ends, in the order of the print there. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Boards may carry SK6812 or WS2812B lights; the limits are those of the WS2812B, which are stricter. The pads for the wires are flat and on the back; here they are drawn at the front as small holes so that wires can reach them. The round + and G pads on the back are not drawn."
+  }
+}

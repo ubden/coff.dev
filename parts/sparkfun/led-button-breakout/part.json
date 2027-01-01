@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "sparkfun/led-button-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun LED Tactile Button Breakout",
+  "title": {"tr": "Işıklı buton için ara kart (SparkFun)", "en": "Breakout for a button with light (SparkFun)"},
+  "category": "switch",
+  "summary": {"tr": "12 mm'lik ışıklı butonun bacakları breadboard deliklerine kolay uymaz; bu küçük kart onları dört düzgün pine taşır. Basınca yanan bir oyun butonu yapabilirsin. Pakette yalnız boş kart vardır, buton ayrı satılır. Kartta ışık için direnç yoktur, A pininin önüne sen takarsın.", "en": "The legs of the 12 mm button with a light do not fit easily into a breadboard; this small board brings them to four neat pins. You can make a game button that lights up when you press it. You get the bare board, the button is sold on its own. It has no resistor for the light, so put one in front of A yourself."},
+  "aliases": ["BOB-10467", "10467", "ışıklı buton", "LED buton", "düğme", "tuş", "oyun butonu", "tactile button", "illuminated button", "LED switch", "push button", "SparkFun"],
+  "size": [15.24, 20.32],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "C", "at": [3.81, 19.05], "kind": "passive", "side": "bottom", "optional": true, "functions": ["LED −"], "notes": [{"level": "info", "text": {"tr": "Işığın eksi ucu, GND'ye gider. Işığı kullanmıyorsan boş kalır.", "en": "Minus of the light, goes to GND. It stays open when you do not use the light."}, "source": "design"}]},
+    {"id": "A", "at": [6.35, 19.05], "kind": "passive", "side": "bottom", "optional": true, "functions": ["LED +"], "notes": [{"level": "caution", "text": {"tr": "Işığın artı ucu. Kartta direnç yoktur, araya sen koy: 5 V'ta 330 Ω iyi bir başlangıçtır.", "en": "Plus of the light. There is no resistor on the board, so put one in between: 330 Ω is a good start with 5 V."}, "source": "design"}]},
+    {"id": "B1", "at": [8.89, 19.05], "kind": "passive", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Butonun bir ucu. B1 ile B2'nin yerini değiştirebilirsin, fark etmez.", "en": "One end of the button. You can swap B1 and B2, it makes no difference."}, "source": "design"}]},
+    {"id": "B2", "at": [11.43, 19.05], "kind": "passive", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Butonun öteki ucu. Basınca B1 ile birleşir.", "en": "The other end of the button. It joins B1 while you press."}, "source": "design"}]}
+  ],
+  "contacts": [["B1", "B2"]],
+  "leds": [["A", "C"]],
+  "drawing": [
+    {"use": "button", "id": "button", "at": [7.62, 7.62], "w": 12, "h": 12, "cap": "round", "capSize": 8.3, "capColor": "#eceff0", "title": {"tr": "Işıklı buton", "en": "Button with light"}, "info": {"tr": "Yarı saydam başlığın altında bir LED vardır. Buton ile ışık birbirinden ayrıdır: basınca yanmasını istiyorsan bunu programda yaz ya da butonu ışığın yoluna bağla.", "en": "There is an LED under the milky cap. Button and light are separate: to make it light up when pressed, write that in the program or put the button into the line of the light."}},
+    {"use": "led-chip", "at": [7.62, 7.62], "size": "0603", "color": "blue", "light": "light:A"},
+    {"use": "silk-text", "at": [3.81, 16.6], "text": "C", "size": 1.0, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 16.6], "text": "A", "size": 1.0, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 16.6], "text": "B1", "size": 1.0, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 16.6], "text": "B2", "size": 1.0, "weight": 700}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 12, "source": "spec", "where": "Page 1, General Characteristics, rating value DC 12V 50mA", "when": {"tr": "Butonun içindeki kontak için, en çok.", "en": "For the contact inside the button, at most."}},
+    "switchMilliampsMax": {"value": 50, "source": "spec", "where": "Page 1, General Characteristics, rating value DC 12V 50mA", "when": {"tr": "Butonun içindeki kontak için, en çok. Motorun akımını buradan geçirme.", "en": "For the contact inside the button, at most. Do not run the current of a motor through it."}}
+  },
+  "guide": [
+    {"text": {"tr": "B1'i GND'ye, B2'yi 2. pine bağla ve pini INPUT_PULLUP yap. Basınca 0 okursun.", "en": "Connect B1 to GND and B2 to pin 2 and set the pin to INPUT_PULLUP. You read a 0 while it is pressed."}, "pins": ["B1", "B2"]},
+    {"text": {"tr": "C'yi GND'ye, A'yı 330 Ω dirençle 9. pine bağla.", "en": "Connect C to GND and A through 330 Ω to pin 9."}, "pins": ["C", "A"]},
+    {"text": {"tr": "Basınca digitalWrite(9, HIGH) yaz; analogWrite ile yavaşça da yakabilirsin.", "en": "Write digitalWrite(9, HIGH) when it is pressed; with analogWrite you can fade the light too."}, "pins": ["A"]},
+    {"text": {"tr": "Işık hiç yanmıyorsa buton ters lehimlenmiş olabilir: LED'in artı bacağı, kartın üstündeki + işaretinin yanındaki deliğe gelir.", "en": "If the light never comes on, the button may be soldered the wrong way round: the plus leg of the LED goes into the hole beside the + printed on the board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun LED Tactile Button Breakout, product 10467, SparkFun", "url": "https://www.sparkfun.com/products/10467", "accessed": "2027-01-01"},
+    {"id": "button", "title": "LED Tactile Button - Blue, product 10443, SparkFun", "url": "https://www.sparkfun.com/products/10443", "accessed": "2027-01-01"},
+    {"id": "outline", "title": "TSD1265 button, drawing, linked on the page of product 10443, SparkFun", "url": "https://cdn.sparkfun.com/assets/e/7/5/c/8/TSD1265.png", "accessed": "2027-01-01"},
+    {"id": "spec", "title": "TSL12121 tactile switch, product specification", "url": "https://cdn.sparkfun.com/assets/7/d/3/2/f/TSL12121.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/LED_Tactile_Button_Breakout", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, pins and place of the button: read from the open Eagle file of the maker. Size of the button: drawing TSD1265. The button is drawn in place although it is sold on its own. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The specification of the button says nothing about its light, so no forward voltage is given and the calculation takes 2 V; a blue light needs more, its real current is then smaller. The resistor of 330 Ω is a careful choice."
+  }
+}

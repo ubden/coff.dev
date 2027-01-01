@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "seeed/grove-analog-gyro",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Single Axis Analog Gyro",
+  "title": {"tr": "Dönme hızı sensörü, tek eksen (Grove Gyro)", "en": "Rotation speed sensor, one axis (Grove Gyro)"},
+  "category": "sensor",
+  "summary": {"tr": "Kartın ne kadar hızlı döndüğünü tek bir gerilimle söyler: dururken 1,35 V, bir yana dönünce artar, öteki yana dönünce azalır. İki tekerlek üstünde dengede duran robotlarda ne kadar hızlı devrildiğini anlamaya yarar. Açıyı değil hızı ölçer; yavaş ve uzun süren dönüşü kaçırır.", "en": "One voltage tells how fast the board is turning: 1.35 V at rest, more when it turns one way, less when it turns the other way. It is used in two-wheeled robots to feel how fast they fall. It measures the speed, not the angle, and misses a turn that is slow and long."},
+  "chip": "ENC-03R",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Single Axis Analog Gyro", "gyroscope", "jiroskop", "gyro", "dönme hızı", "açısal hız", "denge robotu", "ENC-03R", "Murata", "angular velocity", "balance"],
+  "size": [24.2, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M22.1 12.2A0.1 0.1 0 0 1 22.2 12.1A2 2 0 0 0 24.2 10.1L24.2 9.9A2 2 0 0 0 22.2 7.9A0.1 0.1 0 0 1 22.1 7.8L22.1 0.8A0.8 0.8 0 0 0 21.3 0L14.3 0A0.1 0.1 0 0 0 14.2 0.1A2 2 0 0 1 12.2 2.1L12 2.1A2 2 0 0 1 10 0.1A0.1 0.1 0 0 0 9.9 0L2.9 0A0.8 0.8 0 0 0 2.1 0.8L2.1 7.8A0.1 0.1 0 0 1 2 7.9A2 2 0 0 0 0 9.9L0 10.1A2 2 0 0 0 2 12.1A0.1 0.1 0 0 1 2.1 12.2L2.1 19.2A0.8 0.8 0 0 0 2.9 20L9.9 20A0.1 0.1 0 0 0 10 19.9A2 2 0 0 1 12 17.9L12.2 17.9A2 2 0 0 1 14.2 19.9A0.1 0.1 0 0 0 14.3 20L21.3 20A0.8 0.8 0 0 0 22.1 19.2L22.1 12.2Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [6.13, 13], "kind": "output", "style": "socket", "side": "left", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 3.06, "source": "datasheet", "where": "Worked out: 1.35 V + 300 °/s × 0.67 mV × 8.5, the gain from 75 kΩ and 10 kΩ in the board file", "when": {"tr": "Saniyede 300 derecede; sensör en çok bu hızı ölçer.", "en": "At 300 degrees a second, the fastest turn that the sensor measures."}}}, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Dururken yaklaşık 1,35 V. Saniyede 100 derecelik dönüş bunu yaklaşık 0,57 V değiştirir.", "en": "About 1.35 V at rest. Turning at 100 degrees a second changes it by about 0.57 V."}, "source": "sch"}]},
+    {"id": "NC", "at": [6.13, 11], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde boştur. Kablodaki teli takılı kalabilir, hiçbir şey yapmaz.", "en": "Not used on this module. Its wire may stay connected, it does nothing."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [6.13, 9], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Ölçü aralığında SIG en çok 3 V dolayına çıkar. ESP32 ya da Pico kullanıyorsan yine de 3,3 V ver; 5 V ile çok sert bir dönüş SIG pinini 3,3 V'un üstüne itebilir.", "en": "Within its range SIG rises to about 3 V at most. With an ESP32 or Pico still use 3.3 V; on 5 V a very hard turn could push SIG above 3.3 V."}, "source": "sch"}]},
+    {"id": "GND", "at": [6.13, 7], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.1, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [22.1, 10], "d": 2.2},
+    {"use": "passive", "at": [18.83, 14.45], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [16.8, 14.45], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [10.2, 14.45], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [15.02, 14.45], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [13.5, 14.45], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [11.97, 14.45], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.99, 6.19], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "chip", "at": [12.73, 8.73], "w": 3.9, "h": 4.9, "sides": [4, 0], "rot": 270, "height": 1.6, "text": ["LMV358"]},
+    {"use": "passive", "at": [11.46, 3.65], "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "hand": "feel:spin", "at": [17.6, 8.3], "w": 4, "h": 8, "tone": "#b9bfc5", "r": 0.4, "height": 2, "material": "metal", "title": {"tr": "ENC-03R dönme algılayıcısı", "en": "ENC-03R rotation detector"}, "info": {"tr": "İçinde titreşen küçük bir seramik çubuk var. Kart dönünce çubuk yana kayar ve küçük bir gerilim çıkar.", "en": "A tiny ceramic bar vibrates inside. When the board turns, the bar is pushed sideways and gives a small voltage."}},
+    {"use": "block", "id": "socket", "at": [6.43, 10], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [4.38, 10], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.43, 5.45], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.43, 14.55], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [8.58, 6.75], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [8.58, 13.25], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.13, 7], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.13, 9], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.13, 11], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.13, 13], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Feature, input voltage: 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Feature, input voltage: 3.3V/5V", "when": {"tr": "Çalışma aralığının üst ucu. ESP32 ve Pico kartında 3,3 V ver.", "en": "Upper end of the working range. Use 3.3 V with an ESP32 or Pico."}}
+  },
+  "senses": [
+    {"id": "spin", "min": -300, "max": 300, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "spin", "at": [[-237, 0], [300, 3.06]], "ohms": 100}},
+    "source": "datasheet",
+    "where": "1.35 V at rest and 0.67 mV for each degree a second; the amplifier on the board (75 kΩ and 10 kΩ in the board file) makes 5.7 mV of it. The 100 Ω are an example"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli A0 gibi analog bir pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to an analog pin such as A0. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Program açılırken kartı kıpırdatma: 200 kez oku ve ortalamasını al. Bu senin sıfır noktandır.", "en": "Do not move the board while the program starts: read 200 times and take the mean. That is your zero."}, "pins": ["SIG"]},
+    {"text": {"tr": "Hız = (okunan gerilim − sıfır noktası) / 0,0057. Sonuç saniyede derecedir.", "en": "Speed = (voltage you read − zero) / 0.0057. The result is in degrees a second."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Single Axis Analog Gyro, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Single_Axis_Analog_Gyro/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Single Axis Analog Gyro, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Single_Axis_Analog_Gyro/res/Grove-Signal_Axis_Analog_Gyro_Eagle_File.zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "ENC-03R data sheet, Murata (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Single_Axis_Analog_Gyro/res/Analog_Gyro_datasheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "On the real board a filter lets the value drift back to 1.35 V within about a second when the turning goes on evenly; the program keeps showing it. Faster than about 237 degrees a second to one side the output stays at 0 V. The page names no current."
+  }
+}

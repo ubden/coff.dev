@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-ina226-1a",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit INA226-1A",
+  "title": {"tr": "Akım, gerilim ve güç ölçer, 1 A (M5Stack Unit INA226-1A)", "en": "Meter for current, voltage and power, 1 A (M5Stack Unit INA226-1A)"},
+  "category": "module",
+  "summary": {"tr": "Bir devreden geçen akımı, gerilimi ve gücü aynı anda ölçer. ESP32’li bir kartın Wi-Fi açıkken ne çektiğini ya da küçük bir güneş panelinin ne verdiğini görmek için uygundur. En küçük adımı 32 mikroamperdir. Ölçen taraf kartından tamamen yalıtılmıştır, başka kaynaktan beslenen bir devreyi de ölçersin. 1 ampere kadardır; motor ve şerit LED için 10A sürümünü al.", "en": "It measures current, voltage and power of a circuit at the same time. Good to see what a board with an ESP32 takes while its Wi-Fi is on or what a small solar panel gives. Its smallest step is 32 microamperes. The measuring side is fully isolated from your board, so you can measure a circuit with a supply of its own too. It ends at 1 ampere; for motors and LED strips take the 10A version."},
+  "chip": "INA226",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit INA226-1A", "U200-1A", "INA226", "current", "akım", "voltage", "gerilim", "power", "güç", "wattmeter", "güneş paneli", "solar", "isolated", "yalıtılmış"],
+  "size": [24, 58],
+  "pins": [
+    {"id": "GND", "at": [9, 56.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 56.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu 3,3 V’a düşürür; 3,3 V verirsen devreye daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13, 56.4], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "SDA ve SCL, modülün içindeki 3,3 V’a 4,7 kΩ dirençlerle bağlıdır. 5 V’luk besleme bu tellere çıkmaz; ESP32 ve Pico doğrudan bağlanabilir.", "en": "SDA and SCL are tied to the 3.3 V inside the unit with 4.7 kΩ resistors. The 5 V of the supply does not reach these wires, so an ESP32 or Pico can be connected directly."}, "source": "sch"}]},
+    {"id": "SCL", "at": [15, 56.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}]},
+    {"id": "IN+", "at": [6.06, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Current in"], "label": "+", "limits": {"ioVoltsMax": {"value": 30, "source": "page", "where": "Specification, voltage detection range DC 0 ~ 30V", "when": {"tr": "Doğru akım, üst sınır. − ucuna göre.", "en": "Direct current, the upper edge, seen from −."}}}, "notes": [{"level": "info", "text": {"tr": "Beslemenin ya da pilin artısı buraya gelir. Akım buradan girer.", "en": "The plus of the supply or battery goes here. The current goes in."}, "source": "page"}, {"level": "danger", "text": {"tr": "En çok 30 V doğru gerilim bağla. Prizdeki elektrik bu programın konusu değildir.", "en": "Connect 30 V of direct current at most. Mains voltage is not a subject of this program."}, "source": "page"}, {"level": "info", "text": {"tr": "Bu hattın içinde bir sigorta vardır. Ölçüm sınırı aşılınca yolu keser, sonra kendiliğinden düzelir.", "en": "There is a fuse in this line. It cuts the path when the current goes beyond the range and recovers by itself."}, "source": "page"}]},
+    {"id": "IN-", "at": [10.02, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Minus"], "label": "−", "notes": [{"level": "info", "text": {"tr": "Beslemenin eksisi.", "en": "The minus of the supply."}, "source": "page"}]},
+    {"id": "OUT-", "at": [13.98, 0.9], "kind": "passive", "style": "socket", "side": "top", "optional": true, "functions": ["Minus"], "label": "−", "notes": [{"level": "info", "text": {"tr": "Ölçtüğün parçanın eksisi. İçeride IN- ile birdir.", "en": "The minus of the part that you measure. Inside it is one with IN-."}, "source": "page"}]},
+    {"id": "OUT+", "at": [17.94, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Current out"], "label": "+", "limits": {"ioVoltsMax": {"value": 30, "source": "page", "where": "Specification, voltage detection range DC 0 ~ 30V", "when": {"tr": "Doğru akım, üst sınır. − ucuna göre.", "en": "Direct current, the upper edge, seen from −."}}}, "notes": [{"level": "info", "text": {"tr": "Ölçtüğün parçanın artısı. Akım buradan çıkar.", "en": "The plus of the part that you measure. The current comes out."}, "source": "page"}]}
+  ],
+  "joined": [["IN-", "OUT-"]],
+  "resistors": [["IN-", "GND", 10000000]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 30], "w": 24, "h": 56, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 46], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 46], "d": 4.85},
+    {"use": "disc", "at": [20, 46], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 46], "d": 4.85},
+    {"use": "block", "id": "contacts", "at": [12, 5.2], "w": 16, "h": 10.4, "tone": "#ee8142", "r": 0.3, "height": 10.2, "title": {"tr": "Takma vidalı klemens (VH3.96)", "en": "Pluggable screw terminal (VH3.96)"}, "info": {"tr": "Kutudan çıkan vidalı fiş buraya takılır. Soldaki iki uç giriş (IN), sağdaki iki uç çıkıştır (OUT).", "en": "The plug with screws from the box goes here. The two on the left are the input (IN), the two on the right the output (OUT)."}},
+    {"use": "block", "at": [6.06, 9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [6.06, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [10.02, 9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [10.02, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [13.98, 9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [13.98, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [17.94, 9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [17.94, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [6.06, 14.6], "w": 3.6, "h": 3.2, "tone": "#d23a34", "r": 0.1, "height": 10.24, "text": ["+"], "textSize": 2.4},
+    {"use": "block", "at": [10.02, 14.6], "w": 3.6, "h": 3.2, "tone": "#24262a", "r": 0.1, "height": 10.24, "text": ["−"], "textSize": 2.4},
+    {"use": "block", "at": [13.98, 14.6], "w": 3.6, "h": 3.2, "tone": "#24262a", "r": 0.1, "height": 10.24, "text": ["−"], "textSize": 2.4},
+    {"use": "block", "at": [17.94, 14.6], "w": 3.6, "h": 3.2, "tone": "#d23a34", "r": 0.1, "height": 10.24, "text": ["+"], "textSize": 2.4},
+    {"use": "silk-text", "at": [7.9, 18.6], "text": "IN", "size": 1.8, "color": "#4a5055"},
+    {"use": "silk-text", "at": [15.9, 18.6], "text": "OUT", "size": 1.8, "color": "#4a5055"},
+    {"use": "silk-text", "at": [12, 29], "text": "INA226", "size": 2.6, "color": "#24272b"},
+    {"use": "block", "id": "range", "at": [12, 34.4], "w": 9, "h": 4.6, "tone": "#ef8a22", "r": 1.2, "height": 8.04, "text": ["1 A"], "textSize": 3, "title": {"tr": "Akım sınırı", "en": "Current range"}, "info": {"tr": "Bu modül 1 ampere kadar ölçer. İki sürümü kutudaki bu yazıdan ayırırsın.", "en": "This unit measures up to 1 ampere. This print tells the two versions apart."}},
+    {"use": "block", "id": "socket", "at": [12, 54.6], "w": 10, "h": 6.8, "tone": "#b3284a", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Kırmızı yuva I2C içindir.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A red socket is for I2C."}},
+    {"use": "block", "at": [12, 55.8], "w": 5.6, "h": 4.4, "tone": "#5f1428", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 54], "w": 4.8, "h": 1.2, "tone": "#b3284a", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 55.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 55.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 16.55, "source": "page", "where": "Specification, operating current DC 5.01V@16.55mA", "when": {"tr": "Bütün modül; ölçülen akım bunun içinde değildir.", "en": "The whole unit; the measured current is not in it."}}
+  },
+  "i2c": {"addresses": ["0x41"], "source": "page"},
+  "works": {
+    "as": "ina226",
+    "pins": {"plus": "IN+", "minus": "OUT+"},
+    "ohms": 0.08,
+    "source": "datasheet",
+    "where": "Register maps: configuration, shunt voltage, bus voltage, power, current, calibration, ID registers; resistor between input and output from the schematic"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Akım yolunu kur: pilin artısı sol +, eksisi yanındaki − vidasına. Ölçtüğün parçanın artısı sağ +, eksisi öteki − vidasına.", "en": "Build the path of the current: plus of the battery to the left +, minus to the − next to it. The plus of the part that you measure goes to the right +, its minus to the other −."}, "pins": ["IN+", "IN-", "OUT+", "OUT-"]},
+    {"text": {"tr": "INA226 kütüphanesinde (Rob Tillaart) INA226 ina(0x41); ve ina.setMaxCurrentShunt(1, 0.08); yaz. Akım ina.getCurrent_mA(), gerilim ina.getBusVoltage() ile gelir.", "en": "With the library INA226 (Rob Tillaart) write INA226 ina(0x41); and ina.setMaxCurrentShunt(1, 0.08);. ina.getCurrent_mA() gives the current, ina.getBusVoltage() the voltage."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Akım eksi çıkıyorsa parçadan pile doğru gidiyordur: pil doluyor ya da giriş ile çıkış yer değiştirmiş.", "en": "If the current comes out negative it runs towards the battery: the battery is charging or input and output are swapped."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit INA226-1A, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_INA226-1A", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1172/U200_U200-1A_model_size.pdf", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1172/SCH_Unit_ina226-1A_SCH_Main_V0.3_20250625_2025_08_11_11_28_24.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "INA226 data sheet, Texas Instruments (copy at M5Stack)", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1171/INA226.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The measured side is fully isolated on the real unit. In the calculation 10 MΩ tie its minus to GND so that voltages can be compared; no useful current flows through them. The fuse is not calculated, so more than 1 A passes there without a break."
+  }
+}

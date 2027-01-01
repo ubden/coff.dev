@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "elecrow/crowtail-vl53l0x",
+  "kind": "part",
+  "brand": "Elecrow",
+  "name": "Crowtail- VL53L0X Laser Ranging Sensor V2.0 (CRT32115R)",
+  "title": {"tr": "Lazerli mesafe sensörü (Crowtail VL53L0X)", "en": "Laser distance sensor (Crowtail VL53L0X)"},
+  "category": "sensor",
+  "summary": {"tr": "Görünmez bir lazer ışığı yollar ve geri dönme süresinden uzaklığı bulur. Elini yaklaştırınca açılan çöp kovası ya da kutudaki doluluğu ölçmek için uygundur. Sensör kartın arka yüzündedir; parçaların olduğu yüzü hedefe çevirirsen ölçemez.", "en": "It sends out invisible laser light and works out the distance from the time it takes to come back. Good for a bin that opens when your hand comes near, or for measuring how full a box is. The sensor sits on the back of the board; with the side of the parts towards the target it measures nothing."},
+  "chip": "VL53L0X",
+  "aliases": ["VL53L0X", "CRT32115R", "mesafe sensörü", "lazer sensör", "ToF", "time of flight", "distance sensor", "laser ranging", "uzaklık ölçer"],
+  "size": [20, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [2.44, 13.22], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun sarı teli.", "en": "The yellow wire of the Crowtail cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [2.44, 11.22], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun beyaz teli.", "en": "The white wire of the Crowtail cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Uzaklık bu telden milimetre olarak gelir. Adresi 0x29'dur.", "en": "The distance comes over this wire in millimetres. The address is 0x29."}, "source": "vl"}]},
+    {"id": "VCC", "at": [2.44, 9.22], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun kırmızı teli.", "en": "The red wire of the Crowtail cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "SCL ve SDA bu gerilime kadar çıkar. Uno için 5 V, ESP32 ya da Pico için 3,3 V ver.", "en": "SCL and SDA rise up to this voltage. Use 5 V for an Uno and 3.3 V for an ESP32 or Pico."}, "source": "brd"}]},
+    {"id": "GND", "at": [2.44, 7.22], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun siyah teli.", "en": "The black wire of the Crowtail cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [6, 2], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [6, 2], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [6, 18], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [6, 18], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [18, 2], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [18, 2], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [18, 18], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [18, 18], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [9.7, 18.3], "w": 2.9, "h": 2.9, "width": 0.2},
+    {"use": "silk-path", "at": [9.7, 18.3], "w": 1.7, "h": 1, "width": 0.28, "d": "M-0.8 0H0.8M-0.8 -0.45V0.45M0.8 -0.45V0.45"},
+    {"use": "silk-text", "at": [8.26, 13.23], "text": "SCL", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.26, 11.23], "text": "SDA", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.26, 9.23], "text": "VCC", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.26, 7.25], "text": "GND", "size": 0.85, "weight": 700},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [13.85, 2.39], "rot": 0, "title": {"tr": "2,8 V regülatörü", "en": "2.8 V regulator"}, "info": {"tr": "Kablodan gelen gerilimi sensörün istediği 2,8 V'a indirir.", "en": "Lowers the voltage from the cable to the 2.8 V that the sensor wants."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.53, 1.58]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.89, 6.16]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.89, 7.68]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.89, 13.78]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.89, 10.73]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.89, 12.25]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.89, 9.21]},
+    {"use": "sot23", "id": "shifter", "pins": 3, "at": [10.16, 5.39], "rot": 180, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "SDA hattını sensörün 2,8 V'una uydurur. Alttaki eşi SCL hattı için aynı işi yapar.", "en": "Fits the SDA line to the 2.8 V of the sensor. Its twin below does the same for SCL."}},
+    {"use": "sot23", "pins": 3, "at": [11.81, 13.02], "rot": 180},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.41, 9.84], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.21, 15.81]},
+    {"use": "block", "at": [2.45, 3.87], "w": 1.9, "h": 1.5, "tone": "#c9ccce", "r": 0.1, "height": 0.6, "material": "metal"},
+    {"use": "block", "at": [2.45, 16.57], "w": 1.9, "h": 1.5, "tone": "#c9ccce", "r": 0.1, "height": 0.6, "material": "metal"},
+    {"use": "leg", "at": [4.75, 7.22], "to": [1.8, 0], "width": 0.9},
+    {"use": "leg", "at": [4.75, 9.22], "to": [1.8, 0], "width": 0.9},
+    {"use": "leg", "at": [4.75, 11.22], "to": [1.8, 0], "width": 0.9},
+    {"use": "leg", "at": [4.75, 13.22], "to": [1.8, 0], "width": 0.9},
+    {"use": "block", "id": "socket", "at": [2.45, 10.22], "w": 5.2, "h": 12, "tone": "#cdc4a6", "r": 0.15, "height": 1.6, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Crowtail kablosu buraya takılır, lehim gerekmez. Fiş yalnız bir yönde girer.", "en": "The Crowtail cable goes in here, no soldering needed. The plug only fits one way round."}},
+    {"use": "block", "at": [0.25, 10.22], "w": 0.8, "h": 12, "tone": "#f1ead3", "r": 0.15, "height": 8},
+    {"use": "block", "at": [2.45, 4.67], "w": 5.2, "h": 0.9, "tone": "#f1ead3", "r": 0.15, "height": 8},
+    {"use": "block", "at": [2.45, 15.77], "w": 5.2, "h": 0.9, "tone": "#f1ead3", "r": 0.15, "height": 8},
+    {"use": "block", "at": [4.65, 5.92], "w": 0.8, "h": 3.4, "tone": "#f1ead3", "r": 0.15, "height": 8},
+    {"use": "block", "at": [4.65, 14.52], "w": 0.8, "h": 3.4, "tone": "#f1ead3", "r": 0.15, "height": 8},
+    {"use": "block", "at": [4.65, 10.22], "w": 0.7, "h": 5.2, "tone": "#f1ead3", "r": 0.15, "height": 4},
+    {"use": "block", "at": [2.1, 7.22], "w": 0.5, "h": 0.5, "tone": "#b9b3a0", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [2.1, 9.22], "w": 0.5, "h": 0.5, "tone": "#b9b3a0", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [2.1, 11.22], "w": 0.5, "h": 0.5, "tone": "#b9b3a0", "r": 0.05, "height": 6, "material": "metal"},
+    {"use": "block", "at": [2.1, 13.22], "w": 0.5, "h": 0.5, "tone": "#b9b3a0", "r": 0.05, "height": 6, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.1, "source": "mic", "where": "Electrical characteristics: output 2.8 V (value of U2 in the board file) plus a dropout voltage of at most 300 mV at 50 mA"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Hardware, table of wires: 5V of the Crowduino Uno to VCC", "when": {"tr": "Üreticinin gösterdiği en yüksek besleme.", "en": "The highest supply that the maker shows."}},
+    "supplyMilliamps": {"value": 19, "source": "vl", "where": "Table 9, active ranging average consumption, typical", "when": {"tr": "Durmadan ölçerken, ortalama.", "en": "On average while it measures without a break."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "vl", "where": "Table 9, note 4: peak current (including VCSEL) can reach 40mA"}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "vl"},
+  "senses": [
+    {"id": "centimetres", "max": 200, "source": "wiki"}
+  ],
+  "works": {
+    "as": "vl53l0x",
+    "source": "vl",
+    "where": "Section 3, control interface: device address 0x52 with the read bit, reference registers 0xC0 to 0xC2"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider. Uno kartında bunlar A5 ve A4 pinleridir, ESP32 kartında çoğunlukla 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA. On an Uno these are A5 and A4, on an ESP32 mostly 22 and 21."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Kartı arka yüzü hedefe bakacak biçimde yerleştir. Yeni sensörün üstünde ince bir koruyucu bant varsa çıkar.", "en": "Mount the board so that its back looks at the target. If a thin protective film sits on a new sensor, take it off."}},
+    {"text": {"tr": "Programda Adafruit_VL53L0X ya da VL53L0X kütüphanesini kullan. Hedef görüş dışındaysa gelen sayıya güvenme, önce ölçümün geçerli olup olmadığına bak.", "en": "Use the library Adafruit_VL53L0X or VL53L0X in the program. If the target is out of sight do not trust the number; check first whether the reading is valid."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Renk sensörü TCS34725 ile aynı hatta kullanma, ikisinin adresi de 0x29'dur.", "en": "Do not use it on the same bus as the colour sensor TCS34725; both have the address 0x29."}, "pins": ["SDA", "SCL"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Crowtail- VL53L0X Laser Ranging Sensor, Elecrow wiki", "url": "https://www.elecrow.com/wiki/crowtail--vl53l0x-laser-ranging-sensor.html", "accessed": "2027-01-01"},
+    {"id": "brd", "title": "Crowtail- VL53L0X Laser Ranging Sensor V2.0, Eagle files, Elecrow", "url": "https://www.elecrow.com/wiki/image/2/2b/Crowtail-VL53L0X_Laser_Ranging_Sensor-V2.0-Eagle.zip", "accessed": "2027-01-01"},
+    {"id": "vl", "title": "VL53L0X data sheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J1187/vl53l0x.pdf", "accessed": "2027-01-01"},
+    {"id": "mic", "title": "MIC5225 150 mA low dropout regulator, data sheet, Micrel (copy at Microchip)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/mic5225.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Edge, holes, places of the parts and printed names: read from the maker's board file. Shape of the cable socket: photo on the wiki page. Drawn from scratch, without the logo of the maker. The sensor itself sits on the other side and is not drawn.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The wiki page names no supply range. The lower limit is worked out from the sheet of the 2.8 V regulator, the upper one is the 5 V of the maker's wiring table."
+  }
+}

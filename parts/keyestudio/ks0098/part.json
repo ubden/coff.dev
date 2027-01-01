@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "keyestudio/ks0098",
+  "kind": "part",
+  "brand": "Keyestudio",
+  "name": "KS0098 TEMT6000 Ambient Light Sensor",
+  "title": {"tr": "Göz gibi gören ışık sensörü (Keyestudio TEMT6000)", "en": "Light sensor that sees like an eye (Keyestudio TEMT6000)"},
+  "category": "sensor",
+  "summary": {"tr": "Işığı gözümüzün gördüğü gibi ölçen bir sensör. Işık iki katına çıkınca sayı da iki katına çıkar, bu yüzden LDR’den daha kolay hesaplanır. Ekran parlaklığını odaya göre ayarlamak için iyidir. Güneşte işe yaramaz: yaklaşık 1000 lüksün üstünde sayı hep en üstte kalır.", "en": "A sensor that measures light the way our eyes see it. Twice the light gives twice the number, so it is easier to calculate with than an LDR. Good for fitting the brightness of a display to the room. It is no use in the sun: above about 1000 lux the number stays at the top."},
+  "chip": "TEMT6000",
+  "aliases": ["KS0098", "TEMT6000", "ışık sensörü", "ambient light sensor", "fototransistör", "phototransistor", "lux", "lüks", "parlaklık sensörü", "Keyestudio", "keyestudio sensör"],
+  "size": [32, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M1.2 0H18.65A2.45 2.45 0 0 0 23.55 0H28.8A1.2 1.2 0 0 1 30 1.2V18.8A1.2 1.2 0 0 1 28.8 20H23.55A2.45 2.45 0 0 0 18.65 20H1.2A1.2 1.2 0 0 1 0 18.8V1.2A1.2 1.2 0 0 1 1.2 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [28.2, 7.46], "kind": "output", "side": "right", "functions": ["ANALOG OUT", "Light"], "notes": [{"level": "info", "text": {"tr": "Işık arttıkça yükselen gerilim. Analog bir pine bağla, Uno’da A0.", "en": "A voltage that rises with the light. Connect it to an analog pin, A0 on an Uno."}, "source": "page"}]},
+    {"id": "+", "at": [28.2, 10], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimini ver. 3,3 V ile de çalışır; S o zaman en çok 3,3 V’a çıkar.", "en": "Give it the voltage of the signals of your board. It works with 3.3 V too; S then rises to 3.3 V at most."}, "source": "page"}]},
+    {"id": "-", "label": "−", "at": [28.2, 12.54], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi ucu, kartın GND pinine bağlanır.", "en": "The minus side; it goes to GND of the board."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [21.1, 10], "d": 3.2, "ring": 1.45},
+    {"use": "block", "at": [28.2, 10], "w": 2.5, "h": 7.58, "tone": "#f2c916", "r": 0.3, "height": 2.5},
+    {"use": "leg", "at": [28.2, 7.46], "to": [7.7, 0], "width": 0.64},
+    {"use": "leg", "at": [28.2, 10], "to": [7.7, 0], "width": 0.64},
+    {"use": "leg", "at": [28.2, 12.54], "to": [7.7, 0], "width": 0.64},
+    {"use": "silk-text", "at": [25.5, 7.46], "text": "S", "size": 1.5, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [25.5, 10], "text": "+", "size": 1.9, "weight": 700, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [25.5, 12.54], "text": "−", "size": 1.9, "weight": 700, "color": "#e9dd49"},
+    {"use": "block", "at": [6.1, 8.9], "w": 1.7, "h": 0.6, "tone": "#d5b24a", "r": 0.2, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [6.1, 13.1], "w": 1.7, "h": 0.6, "tone": "#d5b24a", "r": 0.2, "height": 0.3, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [6.1, 11], "w": 2, "h": 3.8, "tone": "#c9b06a", "r": 0.15, "height": 1.05, "hand": "feel:lux", "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Fototransistör: üstüne düşen ışık arttıkça daha çok akım geçirir. Kızılötesini neredeyse görmez.", "en": "A phototransistor: the more light falls on it, the more current it lets through. It hardly sees infrared."}},
+    {"use": "block", "at": [6.1, 11.1], "w": 1.1, "h": 1.1, "tone": "#20242a", "r": 0.05, "height": 1.07},
+    {"use": "silk-text", "at": [6.1, 14.8], "text": "U1", "size": 1.4, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "silk-frame", "at": [11.3, 10.9], "w": 2.6, "h": 4, "width": 0.2, "color": "#e9dd49"},
+    {"use": "passive", "id": "resistor", "kind": "r", "size": "0805", "at": [11.3, 10.9], "rot": 90, "title": {"tr": "10 kΩ direnç", "en": "10 kΩ resistor"}, "info": {"tr": "Sensörden geçen akım bu dirençte gerilime dönüşür. S pininde bu gerilimi okursun.", "en": "The current of the sensor turns into a voltage at this resistor. That voltage is what you read at S."}},
+    {"use": "silk-text", "at": [11.3, 14.2], "text": "R1", "size": 1.4, "weight": 700, "rot": -90, "color": "#e9dd49"},
+    {"use": "silk-text", "at": [12.5, 17.4], "text": "Keyestudio", "size": 2, "weight": 700, "color": "#e9dd49"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "page", "where": "Connection diagram, text: You can power this off of 3.3v", "when": {"tr": "Sayfada adı geçen en düşük besleme.", "en": "The lowest supply named on the page."}},
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Specification, supply voltage +5VDC", "when": {"tr": "Çalışma geriliminin üst ucu.", "en": "Upper end of the working voltage."}}
+  },
+  "senses": [
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"S": {"of": "lux", "at": [[0, 0], [20, 0.1], [100, 0.5], [1000, 5]], "ohms": 10000}},
+    "source": "datasheet",
+    "where": "Basic characteristics, collector light current typical 10 µA at 20 lx and 50 µA at 100 lx, times the 10 kΩ on the board (R1 reads 103 in the photo)"
+  },
+  "guide": [
+    {"text": {"tr": "+ pinini Uno’da 5V’a, 3,3 V’luk kartta 3V3’e, − pinini GND’ye, S pinini analog bir pine bağla.", "en": "Connect + to 5V on an Uno or to 3V3 on a 3.3 V board, − to GND and S to an analog pin."}, "pins": ["+", "-", "S"]},
+    {"text": {"tr": "Uno’da 100 lükste yaklaşık 100 okursun. Yani okuduğun sayı kabaca lükstür.", "en": "On an Uno you read about 100 at 100 lux. So the number is roughly the lux."}, "pins": ["S"]},
+    {"text": {"tr": "Sensörü elinle kapat: sayı düşmeli. LDR’li modüllerde çoğu zaman tam tersi olur.", "en": "Cover the sensor with your hand: the number must fall. With LDR modules it is often the other way round."}, "pins": ["S"]},
+    {"text": {"tr": "Yakacağın lambanın ışığı sensöre düşmesin, yoksa lamba yanınca kendini söndürür.", "en": "Keep the light of the lamp you switch away from the sensor, otherwise the lamp switches itself off as soon as it is lit."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "KS0098 TEMT6000 Ambient Light Sensor, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0098/en/latest/docs/KS0098.html", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "KS0098 product photo, Keyestudio Wiki (archive)", "url": "https://web.archive.org/web/20230315210202/https://wiki.keyestudio.com/images/thumb/6/60/KS0098.jpg/500px-KS0098.jpg", "accessed": "2027-01-01"},
+    {"id": "wiring", "title": "KS0098 connection diagram, Keyestudio Docs", "url": "https://docs.keyestudio.com/projects/KS0098/en/latest/_images/wps2.png", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "TEMT6000X01 Ambient Light Sensor, document 81579, Vishay", "url": "https://www.vishay.com/docs/81579/temt6000.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 30 x 20 mm: the maker gives this size for the KS0459 of the same form. Places of the parts: connection diagram and product photo of the maker. Drawn from scratch, without artwork of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page names 36.5 x 16 mm, which fits neither the photo nor the usual form. The light currents are typical ones for an old type of bulb; the data sheet gives 3.5 to 16 µA at 20 lx. Above 100 lx the straight line is continued. R1 is read from the photo."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "adafruit/nav-switch-5way",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Thru-hole 5-way Navigation switch",
+  "title": {"tr": "Beş yönlü mini kumanda düğmesi (navigasyon anahtarı)", "en": "Tiny five-way switch (navigation switch)"},
+  "category": "switch",
+  "summary": {"tr": "Küçük bir kolda beş düğme: yukarı, aşağı, sola, sağa ve ortaya basma. Avuç içi bir oyun konsolunda ya da ekranlı bir menüde beş ayrı düğmenin yerini tutar. Kolun ne kadar yattığını ölçmez, yalnız yönü söyler.", "en": "Five buttons in one small stick: up, down, left, right and a press in the middle. In a tiny game console or a menu on a display it replaces five separate buttons. It does not measure how far the stick leans, it only tells the direction."},
+  "aliases": ["504", "SKQUCAA010", "navigasyon anahtarı", "5 yönlü anahtar", "yön tuşu", "joystick", "D-pad", "navigation switch", "5-way", "tactile", "ALPS"],
+  "size": [11.5, 10.8],
+  "pins": [
+    {"id": "1", "at": [0.6, 2.15], "kind": "passive", "style": "lead", "side": "left", "optional": true, "functions": ["Up"], "notes": [{"level": "info", "text": {"tr": "Kol yukarı itilince 4 numaralı ortak uçla birleşir.", "en": "Joined with the common pin 4 while the stick is pushed up."}, "source": "datasheet"}]},
+    {"id": "2", "at": [0.6, 5.85], "kind": "passive", "style": "lead", "side": "left", "optional": true, "functions": ["Left"], "notes": [{"level": "info", "text": {"tr": "Kol sola itilince 4 ile birleşir.", "en": "Joined with 4 while the stick is pushed to the left."}, "source": "datasheet"}]},
+    {"id": "3", "at": [0.6, 8.65], "kind": "passive", "style": "lead", "side": "left", "optional": true, "functions": ["Down"], "notes": [{"level": "info", "text": {"tr": "Kol aşağı, yani sana doğru itilince 4 ile birleşir.", "en": "Joined with 4 while the stick is pushed down, that is towards you."}, "source": "datasheet"}]},
+    {"id": "4", "at": [10.9, 8.65], "kind": "passive", "style": "lead", "side": "right", "functions": ["Common"], "notes": [{"level": "info", "text": {"tr": "Beş düğmenin ortak ucu. GND'ye bağla.", "en": "The common pin of the five buttons. Connect it to GND."}, "source": "datasheet"}]},
+    {"id": "5", "at": [10.9, 5.85], "kind": "passive", "style": "lead", "side": "right", "optional": true, "functions": ["Right"], "notes": [{"level": "info", "text": {"tr": "Kol sağa itilince 4 ile birleşir.", "en": "Joined with 4 while the stick is pushed to the right."}, "source": "datasheet"}]},
+    {"id": "6", "at": [10.9, 2.15], "kind": "passive", "style": "lead", "side": "right", "optional": true, "functions": ["Press"], "notes": [{"level": "info", "text": {"tr": "Kola yukarıdan basınca 4 ile birleşir. Veri sayfasındaki adı Center.", "en": "Joined with 4 while the stick is pressed down. The data sheet calls it Center."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["1", "4"], ["2", "4"], ["3", "4"], ["5", "4"], ["6", "4"]],
+  "drawing": [
+    {"use": "leg", "at": [1.4, 2.1500000000000004], "to": [-0.8, 0], "width": 0.8},
+    {"use": "leg", "at": [1.4, 5.8500000000000005], "to": [-0.8, 0], "width": 0.8},
+    {"use": "leg", "at": [1.4, 8.65], "to": [-0.8, 0], "width": 0.8},
+    {"use": "leg", "at": [10.1, 2.1500000000000004], "to": [0.8, 0], "width": 0.8},
+    {"use": "leg", "at": [10.1, 5.8500000000000005], "to": [0.8, 0], "width": 0.8},
+    {"use": "leg", "at": [10.1, 8.65], "to": [0.8, 0], "width": 0.8},
+    {"use": "block", "at": [5.75, 5.4], "w": 10, "h": 10, "tone": "#1c1f21", "r": 0.3, "height": 3.15},
+    {"use": "block", "at": [5.75, 5.4], "w": 9.5, "h": 9.9, "tone": "#c9cdd0", "r": 0.4, "height": 3.3, "material": "metal"},
+    {"use": "disc", "at": [1.85, 1.5], "d": 1.3, "tone": "#24282a", "height": 3.6},
+    {"use": "disc", "at": [1.85, 9.3], "d": 1.3, "tone": "#24282a", "height": 3.6},
+    {"use": "disc", "at": [9.65, 1.5], "d": 1.3, "tone": "#24282a", "height": 3.6},
+    {"use": "disc", "at": [9.65, 9.3], "d": 1.3, "tone": "#24282a", "height": 3.6},
+    {"use": "disc", "at": [5.75, 5.4], "d": 6, "tone": "#3a3f42", "height": 5.8},
+    {"use": "block", "id": "up", "hand": "press:0", "at": [5.75, 3.3], "w": 2.6, "h": 1.2, "tone": "#2a2e31", "r": 0.3, "height": 7, "title": {"tr": "Yukarı", "en": "Up"}, "info": {"tr": "Kolu bu yöne itince 1 ile 4 birleşir.", "en": "Push the stick this way: 1 joins 4."}},
+    {"use": "block", "id": "left", "hand": "press:1", "at": [3.65, 5.4], "w": 1.2, "h": 2.6, "tone": "#2a2e31", "r": 0.3, "height": 7, "title": {"tr": "Sola", "en": "Left"}, "info": {"tr": "Kolu bu yöne itince 2 ile 4 birleşir.", "en": "Push the stick this way: 2 joins 4."}},
+    {"use": "block", "id": "down", "hand": "press:2", "at": [5.75, 7.5], "w": 2.6, "h": 1.2, "tone": "#2a2e31", "r": 0.3, "height": 7, "title": {"tr": "Aşağı", "en": "Down"}, "info": {"tr": "Kolu bu yöne itince 3 ile 4 birleşir.", "en": "Push the stick this way: 3 joins 4."}},
+    {"use": "block", "id": "right", "hand": "press:3", "at": [7.85, 5.4], "w": 1.2, "h": 2.6, "tone": "#2a2e31", "r": 0.3, "height": 7, "title": {"tr": "Sağa", "en": "Right"}, "info": {"tr": "Kolu bu yöne itince 5 ile 4 birleşir.", "en": "Push the stick this way: 5 joins 4."}},
+    {"use": "block", "id": "push", "hand": "press:4", "at": [5.75, 5.4], "w": 2.7, "h": 2.7, "tone": "#3a3f43", "r": 0.3, "height": 10, "title": {"tr": "Kol", "en": "Stick"}, "info": {"tr": "Üstüne basınca 6 ile 4 birleşir. Üzerine geçen lastik başlık ayrı satılır.", "en": "Press it down: 6 joins 4. The rubber cap that fits on it is sold separately."}},
+    {"use": "silk-path", "at": [5.75, 1.85], "rot": 0, "w": 2, "h": 1.2, "fill": true, "color": "#3b4146", "d": "M-1 0.6L0 -0.6L1 0.6Z"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 12, "source": "datasheet", "where": "Page 291, SKQUCAA010, rating (max.) 50 mA 12 V DC, resistive load", "when": {"tr": "Dayanabildiği en yüksek gerilim. 3,3 V ya da 5 V ile kullan.", "en": "The highest voltage it is rated for. Use it with 3.3 V or 5 V."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "Page 291, SKQUCAA010, rating (max.) 50 mA 12 V DC, resistive load", "when": {"tr": "Dayanabildiği en yüksek akım. Motor ya da lamba bağlama, düğmeyi kart okusun.", "en": "The highest current it is rated for. Connect no motor and no lamp, let the board read the switch."}}
+  },
+  "guide": [
+    {"text": {"tr": "4 numaralı bacağı GND'ye, öbür beş bacağı beş dijital pine bağla. Pinleri INPUT_PULLUP yap.", "en": "Connect leg 4 to GND and the other five legs to five digital pins. Set the pins to INPUT_PULLUP."}, "pins": ["1", "2", "3", "4", "5", "6"]},
+    {"text": {"tr": "Hangi pin 0 okuyorsa kol o yöndedir. Çapraz iterken iki pin birden 0 olabilir; yana iterken bastırırsan 6 da 0 olur.", "en": "The pin that reads 0 tells the direction. Pushed at an angle, two pins may be 0 at once; press down while you push and 6 reads 0 as well."}},
+    {"text": {"tr": "Bacaklar 2,54 mm'lik aralığa tam uymaz. Breadboard'a takmadan önce onları hafifçe bük, zorlarsan kırılabilirler.", "en": "The legs do not quite fit the 2.54 mm grid. Bend them a little before you plug it into a breadboard; forced, they can break."}},
+    {"text": {"tr": "Düğme basılırken birkaç kez açılıp kapanabilir. Menüde bir basışı bir kez saymak için Bounce2 kütüphanesini kullan.", "en": "While it is pressed a contact may open and close a few times. To count one press once in a menu, use the library Bounce2."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Thru-hole 5-way Navigation switch, product 504, Adafruit", "url": "https://www.adafruit.com/product/504", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "TACT Switch, 4-directional with Center Push, SKQU Series, ALPS (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/SKQUCAA010-ALPS.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Data sheet of the similar part SKQUCAA010, page 293: body 10 x 10 mm, stem 3.2 mm, legs 10.3 mm and 6.5 mm apart, the middle ones 0.45 mm lower, heights 3.15, 5.8 and 10 mm, directions A to D and the circuit with the common leg 4. Look: photo on the product page. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop calls the data sheet the one of a similar part. That its switch has the same order of legs is likely but not said, so measure it once with a multimeter. The four small keys around the stick are drawn to make the directions clickable; the real stick has none."
+  }
+}

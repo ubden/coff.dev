@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-reflective-ir",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Reflective IR",
+  "title": {"tr": "Yansıma sensörü (M5Stack Unit Reflective IR)", "en": "Reflection sensor (M5Stack Unit Reflective IR)"},
+  "category": "sensor",
+  "summary": {"tr": "Görünmez bir ışık yollar ve ne kadarının geri döndüğüne bakar. Beyaz kâğıt 13 santimetreye kadar fark edilir, siyah kâğıt neredeyse hiç; çizgi izleyen robot tam da bundan yararlanır. Kutuya yaklaşan eli de sezer. Mesafe ölçer sanma: parlak metal uzaktan bile yakınmış gibi görünür.", "en": "It sends invisible light and looks how much comes back. White paper is noticed up to 13 centimetres away, black paper hardly at all, and that is what a line-following robot lives from. It also notices a hand near a box. Do not take it for a distance sensor: shiny metal looks close even from far away."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Reflective IR", "U175", "LM393", "infrared", "kızılötesi", "çizgi izleyen", "line tracking", "yansıma", "reflection", "obstacle", "engel", "IR"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu 3,3 V’a düşürür; 3,3 V verirsen devreye daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "DO", "at": [13, 30.4], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["0 when something reflects"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Önünde ışığı geri yansıtan bir şey varken 0, yokken 1.", "en": "0 while something in front of it sends the light back, 1 otherwise."}, "source": "sch"}, {"level": "info", "text": {"tr": "Kutunun arkasında bu telin yanında IN yazar: kartının girişi demektir.", "en": "The label at the back says IN for this wire: it means the input of your board."}, "source": "page"}]},
+    {"id": "AO", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Yansıma yokken 3,3 V’a yakındır, yansıma arttıkça düşer.", "en": "Close to 3.3 V without a reflection; it falls as more light comes back."}, "source": "sch"}, {"level": "info", "text": {"tr": "Kutunun arkasında bu telin yanında IN yazar: kartının girişi demektir.", "en": "The label at the back says IN for this wire: it means the input of your board."}, "source": "page"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "disc", "at": [12, 8], "d": 8.4, "tone": "#dfe5e4", "height": 8.02},
+    {"use": "disc", "id": "sender", "at": [7, 8], "d": 5.4, "tone": "#dfe6ea", "height": 12, "title": {"tr": "Kızılötesi ışık", "en": "Infrared light"}, "info": {"tr": "Gözle görülmeyen bir ışık yollar. Telefonun kamerasında mor bir nokta gibi görünebilir.", "en": "It sends light that the eye does not see. In the camera of a phone it may show as a purple dot."}},
+    {"use": "disc", "at": [7, 8], "d": 3, "tone": "#b9c4cb", "height": 12.02},
+    {"use": "disc", "id": "sensor", "hand": "feel:white", "at": [17, 8], "d": 5.4, "tone": "#16181b", "height": 12, "title": {"tr": "Kızılötesi alıcı", "en": "Infrared receiver"}, "info": {"tr": "Geri dönen ışığı görür. Siyah kılıfı oda ışığının bir bölümünü tutar.", "en": "It sees the light that comes back. Its black case holds off some of the light in the room."}},
+    {"use": "disc", "at": [17, 8], "d": 3, "tone": "#2b2f34", "height": 12.02}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Specification, operating voltage 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DO": {"of": "white", "at": [[49, 3.3], [50, 0]], "ohms": 10000, "sinks": 38}, "AO": {"of": "white", "at": [[0, 3.1], [49, 1.7], [100, 0.2]], "ohms": 10000}},
+    "source": "sch",
+    "where": "10 kΩ to 3.3 V with the phototransistor to GND at AO; LM393 compares it with 1.65 V (page) and has 10 kΩ to 3.3 V at DO. The voltages for black and white and the 38 Ω are examples"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı teli bir dijital girişe, beyaz teli bir analog pine bağla. Yalnız birini kullanabilirsin.", "en": "Connect the yellow wire to a digital input and the white one to an analog pin. You can use just one of them."}, "pins": ["DO", "AO"]},
+    {"text": {"tr": "Beyaz kâğıtta ve siyah şeritte analogRead() sayısını yaz, ikisinin ortasını sınır yap.", "en": "Write down analogRead() on white paper and on the black tape and take the middle as your limit."}, "pins": ["AO"]},
+    {"text": {"tr": "Arkadaki vida sarı telin sınırıdır ve fabrikada 1,65 V’a ayarlanmıştır. Gerekmedikçe çevirme.", "en": "The screw at the back is the limit for the yellow wire, set to 1.65 V at the factory. Do not turn it unless you need to."}, "pins": ["DO"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Reflective IR, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Reflective_IR", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Reflective%20IR/img-9dca38e0-16f9-4657-aecf-5c1c22cc1889.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/628/SCH_UNIT_Reflective_IR_V1.0.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "How the voltage falls between black and white is an example; the maker gives only the distances at which the output turns. Distance is not calculated, only how white the thing in front is. The maker names no current; the infrared light behind 100 Ω takes the most of it."
+  }
+}

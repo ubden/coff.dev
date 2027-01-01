@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0641",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0641 Fermion: DS3231M MEMS Precise RTC",
+  "title": {"tr": "Pilli küçük saat (DFRobot DS3231M)", "en": "Small clock with battery (DFRobot DS3231M)"},
+  "category": "module",
+  "summary": {"tr": "Tarihi ve saati düğme piliyle, kartın kapalıyken de tutar. Günde yarım saniyeden az şaşar. Çiçekleri her sabah aynı saatte sulamak ya da her ölçümün yanına saatini yazmak için kullanabilirsin. Pinleri sen lehimlersin, pili sen takarsın.", "en": "It keeps the date and time with a coin cell while your board is off, and it is wrong by less than half a second a day. Useful for watering plants each morning or for writing the time beside a measurement. You solder the pins and put in the battery yourself."},
+  "chip": "DS3231M",
+  "aliases": ["DFR0641", "DS3231M", "DS3231", "RTC", "gerçek zaman saati", "saat modülü", "takvim", "Fermion", "real time clock", "calendar", "CR1220", "I2C", "0x68"],
+  "size": [22.5, 21],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [21, 2.85], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 10 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 10 kΩ resistors."}, "source": "sch"}]},
+    {"id": "GND", "at": [21, 5.39], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "SCL", "at": [21, 7.93], "kind": "input", "side": "right", "functions": ["I2C SCL"]},
+    {"id": "SDA", "at": [21, 10.47], "kind": "io", "side": "right", "functions": ["I2C SDA"]},
+    {"id": "INT", "optional": true, "at": [21, 13.01], "kind": "output", "side": "right", "functions": ["INTERRUPT", "SINK"], "notes": [{"level": "info", "text": {"tr": "Kurduğun alarm çalınca 0 olur ya da saniyede bir vuran bir sinyal verir. Karttaki 100 kΩ direnç onu 1'de tutar. Boş kalabilir.", "en": "Goes to 0 when the alarm you set goes off, or gives a signal that beats once a second. The 100 kΩ resistor on the board holds it at 1. It can stay open."}, "source": "sch"}]},
+    {"id": "RST", "optional": true, "at": [21, 15.55], "kind": "io", "side": "right", "functions": ["RESET", "SINK"], "notes": [{"level": "info", "text": {"tr": "VCC çok düşünce 0 olur. Çip onu kendisi 1'de tutar. Çoğu projede boş kalır.", "en": "Goes to 0 when VCC falls too low. The chip holds it at 1 itself. Most projects leave it open."}, "source": "datasheet"}]},
+    {"id": "32K", "optional": true, "at": [21, 18.09], "kind": "output", "side": "right", "functions": ["CLOCK", "SINK"], "notes": [{"level": "info", "text": {"tr": "Saniyede 32768 kez değişen sinyal. Çoğu projede boş kalır.", "en": "A signal that beats 32,768 times a second. Most projects leave it open."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 3], "d": 2, "ring": 0.85},
+    {"use": "mounting-hole", "at": [2.5, 18], "d": 2, "ring": 0.85},
+    {"use": "silk-text", "at": [12.2, 2.4], "text": "DFRobot.com", "size": 1.35, "weight": 700},
+    {"use": "passive", "at": [7, 4.9], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [10.5, 4.9], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [14.9, 4.9], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14.9, 9], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14.9, 12], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7, 16], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [14.9, 16], "kind": "r", "size": "0603"},
+    {"use": "chip", "id": "main-chip", "at": [8.5, 10.4], "w": 4.9, "h": 3.9, "sides": [0, 4], "pitch": 1.27, "height": 1.6, "mark": "bottom-left", "text": ["DS3231M"], "title": {"tr": "DS3231M saat çipi", "en": "DS3231M clock chip"}, "info": {"tr": "Zamanı içindeki minik titreşen parçayla sayar; dışarıda kristal yoktur. Kendi sıcaklığını ölçer ve ona göre düzeltme yapar.", "en": "It counts time with a tiny vibrating part inside; there is no crystal outside. It measures its own temperature and corrects itself."}},
+    {"use": "disc", "at": [12, 6.6], "d": 1.1, "tone": "#c9cdd1", "height": 0.05},
+    {"use": "disc", "at": [12, 14], "d": 1.1, "tone": "#c9cdd1", "height": 0.05},
+    {"use": "silk-text", "at": [20.9, 1.58], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 4.12], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 6.66], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 9.2], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 11.74], "text": "INT", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 14.28], "text": "RST", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.9, 16.82], "text": "32K", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.6, 18.2], "text": "Precision DS3231M", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [12.4, 19.7], "text": "MEMS Real Time Clock(V1.0)", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, supply voltage 3.3V~5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specification, supply voltage 3.3V~5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.13, "source": "wiki", "where": "Specification, operating current 130 µA, low power current 2 µA", "when": {"tr": "Bütün modül. Pille beklerken yaklaşık 2 µA.", "en": "The whole module. About 2 µA while it waits on the battery."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Recommended operating conditions, logic 1 VIH min 0.7 x VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken.", "en": "For SDA and SCL with VCC at 5 V."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors R3 and R4 from SCL and SDA to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x68"], "source": "datasheet"},
+  "senses": [
+    {"id": "celsius"}
+  ],
+  "works": {
+    "as": "ds3231",
+    "pins": {"out": "INT"},
+    "source": "datasheet",
+    "where": "Table of the timekeeping registers, control and status register, temperature registers"
+  },
+  "guide": [
+    {"text": {"tr": "Arkadaki yuvaya bir CR1220 pil tak. Takmadan önce pilin + yazan yüzünün hangi yana geleceğine bak. Pil yoksa elektrik her kesildiğinde saat baştan başlar.", "en": "Put a CR1220 battery into the holder on the back. Check first which way the side marked + has to face. Without it the clock starts again each time the power goes."}},
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. GND pini GND'ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "RTClib kütüphanesinde rtc.begin() ile başlat, saati bir kez rtc.adjust(DateTime(F(__DATE__), F(__TIME__))); ile ayarla. Sonra bu satırı sil, yoksa her açılışta saat geri gider.", "en": "With the library RTClib start with rtc.begin() and set the time once with rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));. Then remove that line, or the clock jumps back at each start."}},
+    {"text": {"tr": "MPU6050 de 0x68 adresini kullanır. İkisi birlikte gerekiyorsa MPU6050'nin AD0 pinini 3,3 V'a bağla.", "en": "The MPU6050 uses the address 0x68 too. If you need both, connect AD0 of the MPU6050 to 3.3 V."}, "pins": ["SDA", "SCL"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Fermion: DS3231M MEMS Precise RTC (DFR0641), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0641/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Fermion: DS3231M MEMS Precise RTC, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21791/DFR0641_ds3231-rtc_schematics_V1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "dim", "title": "Fermion: DS3231M MEMS Precise RTC, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21791/DFR0641_ds3231-rtc_dimension_V1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "DS3231M data sheet, Maxim Integrated (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/21791/DFR0641_ds3231-rtc_datasheet_V1.0.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes, header, parts and print: measured in the drawing with measures of the maker. The battery holder is on the back and is not drawn. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The battery is not calculated: the simulated clock starts from the time of the computer. RST and 32K do nothing in the calculation. Which way the battery goes in is stated nowhere on the pages of the maker."
+  }
+}

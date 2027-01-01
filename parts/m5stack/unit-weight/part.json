@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-weight",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Weight",
+  "title": {"tr": "Yük hücresi okuyucu (M5Stack Unit Weight)", "en": "Reader for load cells (M5Stack Unit Weight)"},
+  "category": "module",
+  "summary": {"tr": "Mutfak tartısındaki metal çubuğun (yük hücresi) çok küçük gerilimini büyütür ve sayıya çevirir. Mama kabı, posta tartısı ya da arı kovanı izlemek için kullanılır. Hücre kutudan çıkmaz, ayrıca alman gerekir. Verdiği sayı gram değildir: bildiğin bir ağırlıkla bir kez ayar yaparsın.", "en": "It makes the tiny voltage of the metal bar in a kitchen scale (a load cell) larger and turns it into a number. Used for a pet bowl, a letter scale or to follow a beehive. The load cell is not in the box, you buy it separately. The number is not in grams: you set it once with a weight that you know."},
+  "chip": "HX711",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Weight", "U030", "HX711", "load cell", "yük hücresi", "tartı", "scale", "ağırlık", "weight", "ADC"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}]},
+    {"id": "CLK", "at": [13, 30.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["Clock"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Kart bu telden vuruş gönderir, çip her vuruşta bir bit verir. Uzun süre 1 kalırsa uykuya geçer.", "en": "Your board sends pulses here and gets one bit for each. If it stays at 1 for long, the chip falls asleep."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "CLK ve DAT 4,7 kΩ dirençlerle kırmızı tele bağlıdır, yani boştayken 5 V’tadır. Uno için uygundur; ESP32 ya da Pico ile arada bir seviye çevirici kullan.", "en": "CLK and DAT are tied to the red wire with 4.7 kΩ resistors, so they rest at 5 V. That suits an Uno; with an ESP32 or Pico put a level shifter in between."}, "source": "sch"}]},
+    {"id": "DAT", "at": [15, 30.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["Data"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Yeni ölçüm hazır olunca 0 olur, sonra 24 bitlik sayıyı verir.", "en": "It becomes 0 when a new reading is ready and then gives the number of 24 bits."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Saniyede 10 yeni ölçüm gelir.", "en": "There are 10 new readings a second."}, "source": "page"}]},
+    {"id": "A+", "at": [6.06, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Load cell signal +"], "notes": [{"level": "info", "text": {"tr": "Sinyalin artı ucu, çoğu hücrede yeşil tel. Ağırlık koyunca sayı azalıyorsa A− ile yerini değiştir.", "en": "The plus end of the signal, the green wire on most cells. If the number falls when you add weight, swap it with A−."}, "source": "wire"}]},
+    {"id": "A-", "at": [10.02, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Load cell signal -"], "label": "A−", "notes": [{"level": "info", "text": {"tr": "Sinyalin eksi ucu, çoğu hücrede beyaz tel.", "en": "The minus end of the signal, the white wire on most cells."}, "source": "wire"}]},
+    {"id": "E-", "at": [13.98, 0.9], "kind": "passive", "style": "socket", "side": "top", "functions": ["Load cell supply -"], "label": "E−", "notes": [{"level": "info", "text": {"tr": "Yük hücresinin eksisi, çoğu hücrede siyah tel.", "en": "The minus of the load cell, the black wire on most cells."}, "source": "wire"}]},
+    {"id": "E+", "at": [17.94, 0.9], "kind": "rail", "style": "socket", "side": "top", "volts": 4.3, "functions": ["Load cell supply +"], "notes": [{"level": "info", "text": {"tr": "Yük hücresinin artısı, çoğu hücrede kırmızı tel. Çip buradan yaklaşık 4,3 V verir.", "en": "The plus of the load cell, the red wire on most cells. The chip gives about 4.3 V here."}, "source": "wire"}]}
+  ],
+  "joined": [["GND", "E-"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "contacts", "at": [12, 5], "w": 15.8, "h": 10, "tone": "#ee8142", "r": 0.3, "height": 10.2, "title": {"tr": "Takma vidalı klemens (VH3.96)", "en": "Pluggable screw terminal (VH3.96)"}, "info": {"tr": "Kutudan çıkan vidalı fiş buraya takılır. Yük hücresinin dört teli fişteki vidalara girer.", "en": "The plug with screws from the box goes here. The four wires of the load cell go under its screws."}},
+    {"use": "block", "at": [6.06, 5], "w": 3.5, "h": 2.8, "tone": "#2f8f4a", "r": 0.1, "height": 10.22, "text": ["A+"], "textSize": 2.1},
+    {"use": "block", "at": [6.06, 8.9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [6.06, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [10.02, 5], "w": 3.5, "h": 2.8, "tone": "#e6e7e6", "r": 0.1, "height": 10.22, "text": ["A−"], "textSize": 2.1, "textColor": "#3a3f44"},
+    {"use": "block", "at": [10.02, 8.9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [10.02, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [13.98, 5], "w": 3.5, "h": 2.8, "tone": "#24262a", "r": 0.1, "height": 10.22, "text": ["E−"], "textSize": 2.1},
+    {"use": "block", "at": [13.98, 8.9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [13.98, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [17.94, 5], "w": 3.5, "h": 2.8, "tone": "#d23a34", "r": 0.1, "height": 10.22, "text": ["E+"], "textSize": 2.1},
+    {"use": "block", "at": [17.94, 8.9], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [17.94, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "datasheet", "where": "Page 1, operation supply voltage range 2.6 ~ 5.5V", "when": {"tr": "Yalnız çip için. Yük hücresinin 4,3 V alması için 5 V gerekir.", "en": "For the chip alone. The load cell gets its 4.3 V only from 5 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Page 1, operation supply voltage range 2.6 ~ 5.5V", "when": {"tr": "Çipin aralığının üst ucu. M5Stack 5 V verir.", "en": "The upper edge for the chip. M5Stack gives 5 V."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "Page 1, current consumption, normal operation below 1.5 mA", "when": {"tr": "Yük hücresinin kendi akımı buna eklenir.", "en": "The current of the load cell itself comes on top."}}
+  },
+  "works": {
+    "as": "hx711",
+    "pins": {"data": "DAT", "clock": "CLK", "excite": "E+", "cell": ["A+", "A-"]},
+    "source": "datasheet",
+    "where": "Serial interface, reset and power-down sequence"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel saat (CLK), beyaz tel veri (DAT) içindir. İkisini iki dijital pine bağla; I2C pinleri gerekmez.", "en": "The yellow wire is the clock (CLK), the white one the data (DAT). Connect them to two digital pins; I2C pins are not needed."}, "pins": ["CLK", "DAT"]},
+    {"text": {"tr": "Yük hücresinin kırmızı telini E+, siyahı E−, beyazı A−, yeşili A+ vidasına bağla. Renkler değişebilir, hücrenin kâğıdına bak.", "en": "Connect the red wire of the load cell to E+, black to E−, white to A− and green to A+. The colours can differ, so check the sheet of your cell."}, "pins": ["E+", "E-", "A-", "A+"]},
+    {"text": {"tr": "HX711 kütüphanesinde scale.begin(DAT pini, CLK pini) yaz. Boşken scale.tare(), sonra bildiğin bir ağırlıkla scale.set_scale() ayarını bul.", "en": "With the library HX711 write scale.begin(DAT pin, CLK pin). Call scale.tare() with nothing on it, then find the value for scale.set_scale() with a known weight."}, "pins": ["DAT", "CLK"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Weight, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Weight", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/WEIGHT/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/704/U030-UNIT_WEIGHT-weight.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "HX711 data sheet, Avia Semiconductor (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/HX711_en.pdf", "accessed": "2027-01-01"},
+    {"id": "wire", "title": "Picture of the unit with the colours of the wires, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/WEIGHT/img-a0113c8c-ed62-43b9-ad38-5cb934811d9e.webp", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The 4.3 V at E+ are calculated from the two resistors in the schematic (20 kΩ and 8.2 kΩ with 1.25 V in the chip)."
+  }
+}

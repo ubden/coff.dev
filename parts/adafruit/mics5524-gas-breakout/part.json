@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "adafruit/mics5524-gas-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MiCS5524 CO, Alcohol and VOC Gas Sensor Breakout",
+  "title": {"tr": "Gaz ve alkol buharı sensörü (MiCS5524)", "en": "Sensor for gas and alcohol vapour (MiCS5524)"},
+  "category": "sensor",
+  "summary": {"tr": "Karbonmonoksit, alkol buharı ya da hidrojen gibi gazlar çoğaldıkça çıkış gerilimi yükselir. Yalnız 1,55 mm kalınlığında bir algılayıcısı vardır, ısıtıcısı 32 mA çeker. Hangi gazın geldiğini söyleyemez, yalnız havanın değiştiğini gösterir. Deney içindir: evini ya da kendini korumak için kullanma, bunun için belgeli bir dedektör gerekir.", "en": "Its output voltage rises when there is more of a gas such as carbon monoxide, alcohol vapour or hydrogen. The sensor on it is only 1.55 mm thick and its heater takes 32 mA. It cannot tell which gas has come, only that the air has changed. It is for experiments: do not protect your home or yourself with it, that takes a certified detector."},
+  "chip": "MiCS-5524",
+  "aliases": ["3199", "MiCS5524", "MiCS-5524", "gaz sensörü", "gas sensor", "karbonmonoksit", "CO", "alkol", "alcohol", "VOC", "hava kalitesi", "air quality", "MQ-2 yerine", "SGX Sensortech"],
+  "size": [12.7, 19.05],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "5V", "at": [2.54, 17.14], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Isıtıcı için 5 V ver. Algılayıcının veri sayfası 4,9 ile 5,1 V arasını ister; USB'den gelen 5 V biraz düşük olabilir, ölçüp bak.", "en": "Give it 5 V for the heater. The data sheet of the sensor asks for 4.9 to 5.1 V; the 5 V from USB may be a little lower, so measure it."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.08, 17.14], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "Ao", "at": [7.62, 17.14], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Gaz arttıkça buradaki gerilim yükselir.", "en": "The more gas, the higher the voltage here."}, "source": "product"}, {"level": "danger", "text": {"tr": "Çok gazda 3,3 V'u geçebilir. 3,3 V'luk karta (ESP32, Pico) araya gerilim bölücü koyarak bağla.", "en": "With a lot of gas it can pass 3.3 V. Connect it to a 3.3 V board (ESP32, Pico) through a voltage divider."}, "source": "datasheet"}]},
+    {"id": "!En", "at": [10.16, 17.14], "kind": "input", "side": "bottom", "optional": true, "functions": ["Heater off"], "notes": [{"level": "info", "text": {"tr": "Isıtıcıyı kapatmak için 5 V ver; boşken açıktır. Tekrar açınca ölçmeden önce en az bir saniye ısınmasını bekle.", "en": "Give it 5 V to switch the heater off; left open it is on. After switching on again let it heat for at least a second before you measure."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "sensor", "at": [6.35, 8.64], "w": 5, "h": 7, "tone": "#e9e4d6", "r": 0.2, "height": 1.2, "title": {"tr": "Gaz algılayıcı (MiCS-5524)", "en": "Gas sensor (MiCS-5524)"}, "info": {"tr": "Delikli kapağın altında sıcak bir levha ve gaza duyarlı bir katman vardır. Gaz gelince katmanın direnci düşer. Isınır, parmağınla kapatma.", "en": "Under the lid with holes sit a hot plate and a layer that feels gases. When gas arrives the resistance of the layer falls. It gets warm; do not cover it with your finger."}},
+    {"use": "block", "at": [6.35, 8.64], "w": 4.5, "h": 6.4, "tone": "#d3d6d8", "r": 0.3, "height": 1.55, "material": "metal"},
+    {"use": "disc", "at": [4.95, 6.1], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [4.95, 7.12], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [4.95, 8.13], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [4.95, 9.15], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [4.95, 10.16], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [4.95, 11.18], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 6.1], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 7.12], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 8.13], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 9.15], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 10.16], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [6.35, 11.18], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 6.1], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 7.12], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 8.13], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 9.15], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 10.16], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "disc", "at": [7.75, 11.18], "d": 0.55, "tone": "#26292c", "height": 1.6},
+    {"use": "block", "at": [3.5, 7.39], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [3.5, 8.64], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [3.5, 9.89], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [9.2, 7.39], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [9.2, 8.64], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [9.2, 9.89], "w": 1.1, "h": 0.6, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.08, 4.8], "w": 0.6, "h": 1.1, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [7.62, 4.8], "w": 0.6, "h": 1.1, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [5.08, 12.4], "w": 0.6, "h": 1.1, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [7.62, 12.4], "w": 0.6, "h": 1.1, "tone": "#c9cdd0", "r": 0.05, "height": 0.3, "material": "metal"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [1.52, 8.89], "rot": 90},
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [10.16, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [10.16, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [1.52, 12.95], "rot": 90},
+    {"use": "sot23", "id": "transistor", "pins": 3, "at": [10.67, 13.08], "rot": 90, "title": {"tr": "Transistör", "en": "Transistor"}, "info": {"tr": "!En 5 V olunca ısıtıcının akımını keser.", "en": "Cuts the current of the heater when !En is 5 V."}},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [11.18, 8.89], "rot": 90},
+    {"use": "silk-text", "at": [5.7, 2.2], "text": "MiCS", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [7.3, 2.2], "text": "5524", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [2.54, 15.35], "text": "5V", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [5.08, 15.35], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 15.35], "text": "Ao", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 15.35], "text": "!En", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.9, "source": "datasheet", "where": "Page 3, ratings, voltage supply 4.9 - 5.1 V", "when": {"tr": "Isıtıcının doğru sıcaklığa çıkması için alt uç.", "en": "Lower edge at which the heater reaches the right temperature."}},
+    "supplyVoltsMax": {"value": 5.1, "source": "datasheet", "where": "Page 3, ratings, voltage supply 4.9 - 5.1 V; page 2, precautions", "when": {"tr": "Isıtıcı için üst sınır. Fazlası algılayıcıyı aşırı ısıtıp bozar.", "en": "Upper edge for the heater. More overheats the sensor and destroys it."}},
+    "supplyMilliamps": {"value": 32, "source": "datasheet", "where": "Page 3, heating current IH, typical 32 mA", "when": {"tr": "Isıtıcının akımı, tipik değer. Ölçüm direnci yanında çok az çeker.", "en": "Current of the heater, typical value. The measuring resistor takes very little beside it."}}
+  },
+  "senses": [
+    {"id": "gas", "start": 10, "max": 1000, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"Ao": {"of": "gas", "at": [[10, 0.048], [30, 0.113], [100, 0.262], [300, 0.474], [1000, 0.714]], "share": true, "ohms": 8000}},
+    "source": "datasheet",
+    "where": "Page 1, curve for CO: Rs/R0 3.5 at 1 ppm, 0.5 at 10 ppm and 0.01 at 1000 ppm. Divider of the sensor and 10 kΩ on the board (design files). R0 is given as 100 to 1500 kΩ, 400 kΩ are taken from that range"
+  },
+  "guide": [
+    {"text": {"tr": "5V pinini kartının 5 V pinine, GND'yi GND'ye bağla.", "en": "Connect 5V to the 5 V pin of your board and GND to GND."}, "pins": ["5V", "GND"]},
+    {"text": {"tr": "Ao'yu Uno'da A0'a bağla. ESP32 ya da Pico'da önce 10 kΩ, sonra GND'ye 20 kΩ ile gerilim bölücü yap.", "en": "Connect Ao to A0 on an Uno. On an ESP32 or a Pico make a voltage divider: 10 kΩ first and 20 kΩ to GND."}, "pins": ["Ao"]},
+    {"text": {"tr": "Açtıktan sonra ısınmasını bekle ve temiz havadaki sayıyı yaz. Programın, değerin bu sayının ne kadar üstüne çıktığına baksın.", "en": "After switching on give it time to warm up and write down the number in clean air. Let the program look at how far the reading rises above it."}, "pins": ["Ao"]},
+    {"text": {"tr": "Denemek için eline biraz kolonya sür ve sensöre birkaç santim yaklaştır. Üstüne sıvı damlatma; ocak ya da çakmak gazı açma.", "en": "To try it, put a little cologne on your hand and hold it a few centimetres from the sensor. Do not drip liquid on it and do not let gas out of a stove or a lighter."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit MiCS5524 CO, Alcohol and VOC Gas Sensor Breakout, product 3199, Adafruit", "url": "https://www.adafruit.com/product/3199", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Data Sheet MiCS-5524, 1084 rev 6, SGX Sensortech, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/3199/MiCS-5524.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit MiCS-5524 Gas Sensor Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MiCS-5524-Gas-Sensor-Breakout-PCB", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Lid of the sensor and print: pictures of the shop. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The resistance in clean air differs up to 15 times from sensor to sensor; 400 kΩ is a choice from that range. The curve is the one for carbon monoxide, read by eye. The !En pin, the warming up and the wait after switching on are not calculated: the output works all the time."
+  }
+}

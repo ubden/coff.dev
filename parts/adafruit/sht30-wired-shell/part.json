@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "id": "adafruit/sht30-wired-shell",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "SHT30 Temperature And Humidity Sensor - Wired Enclosed Shell",
+  "title": {"tr": "Duvar kutulu nem ve sıcaklık sensörü (SHT30)", "en": "Humidity and temperature sensor in a wall case (SHT30)"},
+  "category": "sensor",
+  "summary": {"tr": "Oda duvarına asılan delikli bir kutu ve dört kablo; içinde SHT30 çipi vardır. DHT22 kutusuna çok benzer ama I2C ile konuşur, bu yüzden okuması daha kolay ve ölçümü daha doğrudur. Kart lehimlemeden oda termometresi yapmak için iyidir. Kutunun delikleri açıktır: yağmur alan bir yere asma, orası için metal elekli prob vardır.", "en": "A case with slots for the wall of a room and four wires; inside is the SHT30 chip. It looks much like the case of a DHT22 but speaks I2C, so it is easier to read, and it measures more exactly. Good for a room thermometer without soldering a board. The slots are open: do not hang it where it rains, the probe in a metal mesh is made for that."},
+  "chip": "SHT30",
+  "aliases": ["5064", "SHT30", "SHT3x", "SHT30-D", "Sensirion", "nem sensörü", "sıcaklık sensörü", "humidity sensor", "temperature sensor", "kutulu", "duvar tipi", "enclosed", "oda termometresi", "room thermometer", "I2C", "DHT22 yerine"],
+  "size": [27.9, 90],
+  "pins": [
+    {"id": "SDA", "at": [10.14, 89.6], "kind": "io", "style": "lead", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Yeşil ya da beyaz kablo, kartının SDA pinine gider. 10 kΩ direnci içeride hazırdır.", "en": "The green or white wire, goes to SDA of your board. Its 10 kΩ resistor is already inside."}, "source": "product"}]},
+    {"id": "VCC", "at": [12.68, 89.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Kartının sinyal gerilimini ver: Uno'da 5 V, ESP32 ve Pico'da 3,3 V. Dirençler SCL ve SDA'yı bu gerilime çeker.", "en": "The red wire. Give it the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico. The resistors pull SCL and SDA up to this voltage."}, "source": "product"}]},
+    {"id": "SCL", "at": [15.22, 89.6], "kind": "input", "style": "lead", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo, kartının SCL pinine gider. 10 kΩ direnci içeride hazırdır.", "en": "The yellow wire, goes to SCL of your board. Its 10 kΩ resistor is already inside."}, "source": "product"}]},
+    {"id": "GND", "at": [17.76, 89.6], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo.", "en": "The black wire."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [10.14, 85], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [12.68, 85], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [15.22, 85], "to": [0, 4.6], "width": 0.7},
+    {"use": "leg", "at": [17.76, 85], "to": [0, 4.6], "width": 0.7},
+    {"use": "cable", "at": [11.1, 71.2], "color": "#1f8a4c", "width": 1.4, "z": 2, "points": [[0.96, -14.2], [0.87, -10.65], [0.66, -7.1], [0.35, -3.55], [0, 0], [-0.35, 3.55], [-0.66, 7.1], [-0.87, 10.65], [-0.96, 14.2]]},
+    {"use": "cable", "at": [13.06, 71.2], "color": "#d0332a", "width": 1.4, "z": 2, "points": [[0.38, -14.2], [0.35, -10.65], [0.26, -7.1], [0.14, -3.55], [0, 0], [-0.14, 3.55], [-0.26, 7.1], [-0.35, 10.65], [-0.38, 14.2]]},
+    {"use": "cable", "at": [15.04, 71.2], "color": "#e8bf1f", "width": 1.4, "z": 2, "points": [[-0.19, -14.2], [-0.17, -10.65], [-0.13, -7.1], [-0.07, -3.55], [0, 0], [0.07, 3.55], [0.13, 7.1], [0.17, 10.65], [0.19, 14.2]]},
+    {"use": "cable", "at": [17.01, 71.2], "color": "#23272b", "width": 1.4, "z": 2, "points": [[-0.76, -14.2], [-0.69, -10.65], [-0.52, -7.1], [-0.28, -3.55], [0, 0], [0.28, 3.55], [0.52, 7.1], [0.69, 10.65], [0.75, 14.2]]},
+    {"use": "block", "at": [13.95, 4.4], "w": 13, "h": 8.6, "tone": "#dfe1df", "r": 2, "height": 3.4},
+    {"use": "mounting-hole", "at": [13.95, 4], "d": 3.4},
+    {"use": "block", "at": [13.95, 55.2], "w": 16, "h": 6.4, "tone": "#dcdedc", "r": 0.6, "height": 15},
+    {"use": "block", "id": "body", "at": [13.95, 30.4], "w": 27.9, "h": 44.6, "tone": "#e6e8e6", "r": 2.6, "height": 17, "material": "plastic-white", "title": {"tr": "Delikli kutu", "en": "Case with slots"}, "info": {"tr": "Hava yarıklardan girip çıkar. İçeride SHT30 çipli küçük bir yeşil kart vardır. Üstteki delikten vidayla duvara asılır.", "en": "Air goes in and out through the slots. Inside is a small green board with the SHT30 chip. It hangs on a wall with a screw through the hole at the top."}},
+    {"use": "block", "at": [13.95, 23], "w": 21.4, "h": 19, "tone": "#eceeec", "r": 1.4, "height": 17.6, "material": "plastic-white"},
+    {"use": "silk-frame", "at": [13.95, 45], "w": 14, "h": 9, "r": 1, "width": 0.3, "color": "#c4c7c4"},
+    {"use": "block", "at": [6.95, 16.5], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [11.65, 16.5], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [16.35, 16.5], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [21.05, 16.5], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [6.95, 19.6], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [11.65, 19.6], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [16.35, 19.6], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [21.05, 19.6], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [6.95, 22.7], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [11.65, 22.7], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [16.35, 22.7], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [21.05, 22.7], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [6.95, 25.8], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [11.65, 25.8], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [16.35, 25.8], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [21.05, 25.8], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [6.95, 28.9], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [11.65, 28.9], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [16.35, 28.9], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7},
+    {"use": "block", "at": [21.05, 28.9], "w": 3.1, "h": 1, "tone": "#2c3331", "r": 0.45, "height": 17.7}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.15, "source": "product", "where": "Technical details, power 2.15-5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Technical details, power 2.15-5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.6, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 600 µA", "when": {"tr": "Ölçtüğü anda.", "en": "At the moment it measures."}},
+    "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "Table 21, high level input voltage, max 1xVDD", "when": {"tr": "SCL ve SDA için, 5,5 V ile beslenirken. Sinyal, besleme gerilimini geçmemeli.", "en": "For SCL and SDA with a supply of 5.5 V. The signal must not be higher than the supply."}}
+  },
+  "i2c": {"addresses": ["0x44"], "source": "product"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "sht3x",
+    "source": "datasheet",
+    "where": "Section 4, measurement commands, checksum and conversion of the signal"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyahı GND'ye bağla.", "en": "Connect the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL ve SDA kablolarını kartın aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL and SDA to the pins of the same name: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_SHT31 kütüphanesinde sht31.begin(0x44) ile başlat, readTemperature() ve readHumidity() ile oku. Kütüphanenin adı seni yanıltmasın, SHT30 için de odur.", "en": "In the library Adafruit_SHT31 start with sht31.begin(0x44) and read with readTemperature() and readHumidity(). Do not be misled by the name of the library, it serves the SHT30 too."}},
+    {"text": {"tr": "Sensör bulunamazsa önce kabloların yerini denetle. Yine olmazsa SCL ile SDA kablolarını yer değiştirip dene: aynı çipin metal kılıflı kardeşinde bu iki rengin ters olduğu örnekler çıkmıştır.", "en": "If the sensor is not found, check the places of the wires first. If that does not help, swap the wires of SCL and SDA: with the sister of this sensor in a metal mesh the two colours sometimes come the other way round."}, "pins": ["SCL", "SDA"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "SHT30 Temperature And Humidity Sensor - Wired Enclosed Shell, product 5064, Adafruit", "url": "https://www.adafruit.com/product/5064", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Datasheet SHT3x-DIS Humidity and Temperature Sensor, version 6, Sensirion, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5064/5064_Sensirion_Humidity_Sensors_SHT3x_Datasheet_digital.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Case 58.4 x 27.9 x 17.7 mm and the colours of the wires: product page. Slots, tab and edges: photos of the shop, by eye. The wires are about 23 cm long in reality and drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The text of the shop calls the data wire white, its photos show a green one. Since July 2026 the case is slightly larger; no size of the new one is given. The places of the slots were taken from photos by eye."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "adafruit/bs612-mini-pir",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Mini PIR Sensor with Time and Sensitivity Control - BS612",
+  "title": {"tr": "Minik hareket sensörü (BS612)", "en": "Tiny motion sensor (BS612)"},
+  "category": "sensor",
+  "summary": {"tr": "Yalnız 9 mm genişliğinde bir hareket sensörü: algılayıcı ve çip aynı metal kutudadır, yanında takmalı bir mercek kapağı gelir. Küçük bir oyuncağa ya da dolap ışığına sığar. Beklerken yalnız 10 µA kadar çeker, bu yüzden pille çalışan işlere uygundur. Tuzağı gerilimdir: 3,7 V'a kadar çalışır, 5 V'a bağlama.", "en": "A motion sensor only 9 mm wide: sensor and chip sit together in one metal can, and a snap-on lens cap comes with it. It fits into a small toy or a cupboard light. While it waits it draws only about 10 µA, so it suits things that run on a battery. The trap is the voltage: it works up to 3.7 V, so do not connect it to 5 V."},
+  "chip": "BS612",
+  "aliases": ["5578", "BS612", "BS-612", "PIR", "hareket sensörü", "motion sensor", "mini", "minik", "pilli", "battery", "insan algılama", "Senba"],
+  "size": [15.2, 20.4],
+  "pins": [
+    {"id": "SENS", "at": [1.25, 20], "kind": "input", "style": "lead", "side": "bottom", "functions": ["Sensitivity"], "notes": [{"level": "info", "text": {"tr": "GND'ye bağlarsan en uzağı görür. Gerilimini VDD'nin yarısına doğru artırdıkça yalnız yakını görür.", "en": "Connected to GND it sees furthest. The closer its voltage gets to half of VDD, the nearer you have to be."}, "source": "datasheet"}]},
+    {"id": "OEN", "at": [3.79, 20], "kind": "control", "style": "lead", "side": "bottom", "functions": ["Output enable"], "notes": [{"level": "caution", "text": {"tr": "VDD'ye bağla. Gerilimi 0,8 V'un altında kalırsa çıkış kapanır, 1,2 V'tan sonra açılır.", "en": "Connect it to VDD. Below 0.8 V the output is off, from 1.2 V on it is on."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [6.33, 20], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.87, 20], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["2.2-3.7 V"], "notes": [{"level": "danger", "text": {"tr": "Uno'da bile 3,3 V pinine bağla. Sensör en çok 3,7 V ile çalışır, 5 V onu bozabilir.", "en": "Use the 3.3 V pin even on an Uno. The sensor works with 3.7 V at most, 5 V can break it."}, "source": "datasheet"}]},
+    {"id": "REL", "at": [11.41, 20], "kind": "output", "style": "lead", "side": "bottom", "functions": ["Motion"], "notes": [{"level": "info", "text": {"tr": "Hareket görünce 1 olur, süre bitince 0'a döner.", "en": "It becomes 1 when something moves and goes back to 0 when the time is over."}, "source": "datasheet"}]},
+    {"id": "ONTIME", "at": [13.95, 20], "kind": "input", "style": "lead", "side": "bottom", "functions": ["Time"], "notes": [{"level": "info", "text": {"tr": "GND'ye bağlarsan çıkış 2 saniye 1 kalır. Bir gerilim bölücüyle bu süre bir saate kadar uzar; gerilimi VDD'nin yarısını geçmemeli.", "en": "Connected to GND the output stays at 1 for 2 seconds. A voltage divider makes that up to one hour; its voltage must stay below half of VDD."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.25, 15], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [3.79, 15], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [6.33, 15], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [8.87, 15], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [11.41, 15], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [13.95, 15], "to": [0, 5], "width": 0.45},
+    {"use": "cable", "at": [3.92, 8.85], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[2.67, -6.35], [2.45, -4.76], [1.84, -3.17], [0.98, -1.59], [0, 0], [-0.98, 1.59], [-1.84, 3.17], [-2.45, 4.76], [-2.67, 6.35]]},
+    {"use": "cable", "at": [4.37, 9.6], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[0.58, -5.6], [0.53, -4.2], [0.4, -2.8], [0.21, -1.4], [0, 0], [-0.21, 1.4], [-0.4, 2.8], [-0.53, 4.2], [-0.58, 5.6]]},
+    {"use": "cable", "at": [5.64, 10.7], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[-0.69, -4.5], [-0.63, -3.37], [-0.47, -2.25], [-0.25, -1.12], [0, 0], [0.25, 1.12], [0.47, 2.25], [0.63, 3.38], [0.69, 4.5]]},
+    {"use": "cable", "at": [8.74, 11.3], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[-0.13, -3.7], [-0.12, -2.78], [-0.09, -1.85], [-0.05, -0.93], [0, 0], [0.05, 0.93], [0.09, 1.85], [0.12, 2.77], [0.13, 3.7]]},
+    {"use": "cable", "at": [10.8, 10.7], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[-0.61, -4.5], [-0.55, -3.37], [-0.42, -2.25], [-0.22, -1.12], [0, 0], [0.22, 1.12], [0.42, 2.25], [0.55, 3.38], [0.61, 4.5]]},
+    {"use": "cable", "at": [12.07, 9.6], "color": "#b9bec2", "width": 0.5, "z": 0.6, "points": [[-1.88, -5.6], [-1.71, -4.2], [-1.29, -2.8], [-0.69, -1.4], [0, 0], [0.69, 1.4], [1.29, 2.8], [1.71, 4.2], [1.88, 5.6]]},
+    {"use": "disc", "id": "rim", "at": [7.6, 5.1], "d": 9.1, "tone": "#a9afb4", "height": 0.6, "material": "metal", "title": {"tr": "Metal taban ve çentik", "en": "Metal base and tab"}, "info": {"tr": "Yandaki çentik SENS ile OEN bacaklarının tam arasındadır. Pencereye bakarken bacaklar oradan saat yönünün tersine sıralanır: OEN, VSS, VDD, REL, ONTIME, SENS.", "en": "The tab at the side sits exactly between the legs SENS and OEN. Looking at the window, the legs follow from there against the clock: OEN, VSS, VDD, REL, ONTIME, SENS."}},
+    {"use": "block", "at": [4.24, 1.74], "w": 1, "h": 1.1, "tone": "#a9afb4", "r": 0.1, "height": 0.6, "rot": -45, "material": "metal"},
+    {"use": "disc", "at": [7.6, 5.1], "d": 8.2, "tone": "#c3c8cc", "height": 4.2, "material": "metal"},
+    {"use": "block", "id": "window", "at": [7.6, 5.1], "w": 4, "h": 3, "tone": "#27324f", "r": 0.5, "height": 4.25, "material": "glass", "title": {"tr": "Pencere", "en": "Window"}, "info": {"tr": "İki algılayıcı bu koyu pencerenin ardındadır. Sıcak bir şey birinin önünden ötekinin önüne geçerse çip bunu hareket sayar. Pencereye dokunma, parmak izi görüşü bozar.", "en": "Two sensors sit behind this dark window. When something warm passes from one to the other, the chip takes it for movement. Do not touch the window, a fingerprint spoils the view."}, "rot": 45},
+    {"use": "silk-text", "at": [5.76, 6.94], "text": "PIR", "size": 0.9, "weight": 700, "color": "#6b7278", "rot": -135},
+    {"use": "silk-text", "at": [9.65, 3.05], "text": "BS612", "size": 0.8, "weight": 700, "color": "#6b7278", "rot": -135}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.2, "source": "datasheet", "where": "Operating conditions, regular voltage VDD, min", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.7, "source": "datasheet", "where": "Operating conditions, regular voltage VDD, max", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.0095, "source": "datasheet", "where": "Operating conditions (3 V, 25 °C), supply current IDD: 9 to 11 µA, typical 9.5 µA", "when": {"tr": "3 V ile, REL bacağından akım almazken.", "en": "At 3 V, with no current taken from REL."}},
+    "inputHighVoltsMin": {"value": 1.2, "source": "datasheet", "where": "Operating conditions, input OEN, input high voltage VIH: 1.2 V", "when": {"tr": "OEN bacağı için.", "en": "For the OEN leg."}},
+    "ioMilliampsSafe": {"value": 10, "source": "datasheet", "where": "Operating conditions, outputs REL: output current low 10 mA at VOL < 1 V, output current high -10 mA at VOH > VDD - 1 V", "when": {"tr": "REL bacağı için. Bu akımda çıkış gerilimi 1 V kadar düşer. LED'in yanına direnç koy; röleyi doğrudan bağlama.", "en": "For the REL leg. At this current its voltage is already up to 1 V lower. Give an LED its resistor; do not connect a relay directly."}}
+  },
+  "senses": [
+    {"id": "motion"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"REL": {"of": "motion", "at": [[0, 0], [1, 1]], "share": true, "ohms": 100, "holds": 2, "rests": 2}},
+    "source": "datasheet",
+    "where": "Section 4.2, table for ONTIME, no. 1: 2 s with ONTIME at 0 V; operating conditions, low REL output locking time 2 s; output current high 10 mA at 1 V below VDD, that is 100 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "VDD ile OEN'i kartının 3,3 V pinine, VSS'yi GND'ye bağla.", "en": "Connect VDD and OEN to the 3.3 V pin of your board and VSS to GND."}, "pins": ["VDD", "OEN", "VSS"]},
+    {"text": {"tr": "Başlangıçta SENS ile ONTIME'ı da GND'ye bağla: en duyarlı ayar ve 2 saniyelik çıkış.", "en": "To begin with connect SENS and ONTIME to GND too: the most sensitive setting and an output of 2 seconds."}, "pins": ["SENS", "ONTIME"]},
+    {"text": {"tr": "REL'i bir dijital pine bağla ve digitalRead ile oku. Sinyal 0'a döndükten sonra sensör 2 saniye hiçbir şeye bakmaz.", "en": "Connect REL to a digital pin and read it with digitalRead. After the signal has gone back to 0 the sensor looks at nothing for 2 seconds."}, "pins": ["REL"]},
+    {"text": {"tr": "Mercek kapağını tak. Isı ışınlarını pencerede toplar ve sensör yaklaşık 5 metreyi, 120 derecelik bir açıyla görür. Cam ise bu ışınları keser: pencerenin arkasındaki birini pek fark etmez.", "en": "Put on the lens cap. It gathers the heat rays at the window, and the sensor sees about 5 metres far at an angle of 120 degrees. Glass stops these rays: it hardly notices anybody behind a window."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Mini PIR Sensor with Time and Sensitivity Control, BS612, product 5578, Adafruit", "url": "https://www.adafruit.com/product/5578", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Digital Intelligent PIR Sensor BS-612 data sheet V4.1, Senba Sensing Technology, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5578/C17724.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Can 8.2 mm and rim 9.1 mm wide, window 4 x 3 mm, place of the legs and the tab: drawing on page 7 of the data sheet, turned so that leg 1 is at the top. Seen from the window, the long legs are drawn bent into a row as for a breadboard. Print: photo of the shop. The lens cap is not drawn. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The time is always 2 seconds, as with ONTIME at GND; voltages at ONTIME and SENS and a closed OEN change nothing in the calculation. The data sheet gives no absolute maximum for the supply, only 3.7 V as the end of the working range."
+  }
+}

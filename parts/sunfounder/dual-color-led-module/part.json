@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "sunfounder/dual-color-led-module",
+  "kind": "part",
+  "brand": "SunFounder",
+  "name": "Dual-Color LED Module, Sensor Kit V2.0",
+  "title": {"tr": "İki renkli LED modülü (SunFounder Dual-Color LED)", "en": "Two-colour LED module (SunFounder Dual-Color LED)"},
+  "category": "led",
+  "summary": {"tr": "Tek bir LED’in içinde bir kırmızı, bir yeşil ışık var. Dirençleri kartın üstünde, bu yüzden iki pine doğrudan takılır. Kapı zili ya da sıcaklık uyarısı gibi işlerde \"iyi\" için yeşil, \"dikkat\" için kırmızı yak. İkisi birlikte yanınca sarıya yakın bir renk çıkar.", "en": "One LED with a red and a green light inside. Its resistors are on the board, so it plugs straight into two pins. In a doorbell or a temperature alarm let green say \"fine\" and red \"take care\". Both together give a colour close to yellow."},
+  "aliases": ["dual color LED", "dual-color LED", "iki renkli led", "çift renkli led", "kırmızı yeşil led", "red green LED module", "bi-color LED", "SunFounder Sensor Kit", "Sensor Kit V2", "Sensor Kit V2.0", "sensör seti"],
+  "size": [25, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M7 0H23A2 2 0 0 1 25 2V18A2 2 0 0 1 23 20H7A2 2 0 0 1 5 18V2A2 2 0 0 1 7 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "R", "at": [2.6, 7.46], "kind": "input", "style": "socket", "side": "left", "functions": ["PWM", "Red"], "limits": {"forwardVolts": {"value": 1.9, "source": "red", "where": "Electrical characteristics, forward voltage at 10 mA, typical; SunFounder names no type"}}, "notes": [{"level": "info", "text": {"tr": "Kırmızı ışık. Pin 1 olunca yanar. 220 Ω direnci kartın üstündedir.", "en": "The red light. It is lit while the pin is 1. Its resistor of 220 Ω is on the board."}, "source": "scheme"}]},
+    {"id": "G", "at": [2.6, 10], "kind": "input", "style": "socket", "side": "left", "functions": ["PWM", "Green"], "limits": {"forwardVolts": {"value": 2.2, "source": "green", "where": "Electrical characteristics, forward voltage at 20 mA, typical; SunFounder names no type"}}, "notes": [{"level": "info", "text": {"tr": "Yeşil ışık. Pin 1 olunca yanar. Onun da kendi 220 Ω direnci vardır.", "en": "The green light. It is lit while the pin is 1. It has a 220 Ω resistor of its own too."}, "source": "scheme"}]},
+    {"id": "GND", "at": [2.6, 12.54], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "İki rengin ortak eksisi, GND’ye bağlanır.", "en": "The common minus of both colours; it goes to GND."}, "source": "scheme"}]}
+  ],
+  "leds": [[".r", "GND"], [".g", "GND"]],
+  "resistors": [["R", ".r", 220], ["G", ".g", 220]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [7.5, 2.35], "d": 3.3, "ring": 0.65},
+    {"use": "mounting-hole", "at": [7.45, 17.65], "d": 3.3, "ring": 0.65},
+    {"use": "silk-path", "at": [8.9, 7.46], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 7.46], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.89, 7.46], "text": "R", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 10], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 10], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.89, 10], "text": "G", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 12.54], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 12.54], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [10.66, 12.54], "text": "GND", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "plug", "id": "socket", "at": [3.75, 10], "rot": 90, "w": 10.1, "h": 7.5, "ways": 3, "tone": "#f0efea", "height": 6, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Üç telli kablo buraya girer. Yuvanın yarıkları kablonun ters takılmasını önler. Pinlerin arası 2,54 mm’dir.", "en": "The cable with three wires goes in here. The slots keep you from putting it in the wrong way. The pins are 2.54 mm apart."}},
+    {"use": "silk-text", "at": [17.15, 2.5], "text": "Dual-Color LED", "size": 1.95, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-text", "at": [14.5, 6.1], "text": "R1", "size": 1.3, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [14.8, 7.5]},
+    {"use": "silk-text", "at": [14.5, 11.2], "text": "R2", "size": 1.3, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [14.8, 12.6]},
+    {"use": "led", "id": "lamp", "at": [19, 9.85], "color": "white", "d": 5, "title": {"tr": "İki renkli ışık", "en": "Lamp with two colours"}, "info": {"tr": "Süt beyazı gövdenin içinde yan yana bir kırmızı ve bir yeşil ışık vardır. Beyaz gövde iki rengi birbirine karıştırır.", "en": "Inside the milky body a red and a green light sit side by side. The milky body mixes the two colours."}},
+    {"use": "block", "at": [18.2, 9.85], "w": 0.7, "h": 0.7, "tone": "#d8392f", "r": 0.1, "height": 8.7, "light": "light:R", "shines": "red"},
+    {"use": "block", "at": [19.8, 9.85], "w": 0.7, "h": 0.7, "tone": "#2f9e4b", "r": 0.1, "height": 8.7, "light": "light:G", "shines": "green"}
+  ],
+  "limits": {
+    "ioVoltsMax": {"value": 5, "source": "uno", "where": "Lesson 26, R and G on pins of an Uno board with 5 V", "when": {"tr": "R ve G için çalışma değerlerinin üst ucu. 5 V’ta 220 Ω ile en çok yaklaşık 14 mA geçer.", "en": "Upper end of the working values for R and G. At 5 V at most about 14 mA flow through the 220 Ω."}},
+    "forwardVolts": {"value": 2.2, "source": "green", "where": "Electrical characteristics, forward voltage, typical; each pin has its own"},
+    "forwardMilliampsMax": {"value": 25, "source": "green", "where": "Absolute maximum ratings, DC forward current", "when": {"tr": "Yeşil ışığın dayandığı üst sınır; olağan bir 5 mm LED’in değeridir. Kartta 15 mA’in altında kalırsın.", "en": "The most the green light survives; the value of a usual 5 mm LED. On the board you stay below 15 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "GND’yi kartın GND pinine, R ve G’yi PWM yapabilen iki pine bağla. Ayrı direnç gerekmez.", "en": "Connect GND to GND of the board and R and G to two pins that can do PWM. No extra resistors are needed."}, "pins": ["GND", "R", "G"]},
+    {"text": {"tr": "R’yi 1 yapınca kırmızı, G’yi 1 yapınca yeşil yanar.", "en": "R at 1 lights red, G at 1 lights green."}, "pins": ["R", "G"]},
+    {"text": {"tr": "İki pine analogWrite ile farklı değerler ver. Kırmızı 255, yeşil 80 iken turuncu görürsün.", "en": "Give the two pins different values with analogWrite. With red at 255 and green at 80 you see orange."}, "pins": ["R", "G"]},
+    {"text": {"tr": "Renkleri ters görüyorsan kabloya bak: üstten alta sıra R, G, GND’dir.", "en": "If the colours look swapped check the cable: from top to bottom the order is R, G, GND."}, "pins": ["R", "G", "GND"]}
+  ],
+  "sources": [
+    {"id": "uno", "title": "Lesson 26 Dual-color LED, Sensor Kit V2.0 for Arduino, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/lesson_26.html", "accessed": "2027-01-01"},
+    {"id": "rpi", "title": "Lesson 1 Dual-Color LED, Sensor Kit V2.0 for Raspberry Pi, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-pi/en/latest/lesson_1.html", "accessed": "2027-01-01"},
+    {"id": "scheme", "title": "Schematic of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/_images/image150.png", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Product photo of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-pi/en/latest/_images/image96.png", "accessed": "2027-01-01"},
+    {"id": "red", "title": "WP7113ID red 5 mm LED datasheet, Kingbright", "url": "https://kingbrightusa.com/images/catalog/spec/wp7113id.pdf", "accessed": "2027-01-01"},
+    {"id": "green", "title": "WP7113SGD green 5 mm LED datasheet, Kingbright", "url": "https://kingbrightusa.com/images/catalog/SPEC/WP7113SGD.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Places of the sockets, holes, parts and printed letters: measured in the product photo; the scale comes from the three or four pins of the socket, which are 2.54 mm apart. That makes the board 20 x 20 mm. Resistors and their connections: schematic of the lesson. Drawn from scratch, without artwork of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "SunFounder gives no size for the board; it is measured from the photo. It names no type for the LED either; the voltages are those of usual red and green 5 mm LEDs."
+  }
+}

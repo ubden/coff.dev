@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0528",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0528 Gravity: AHT20 Temperature and Humidity Sensor",
+  "title": {"tr": "Küçük sıcaklık ve nem sensörü (DFRobot AHT20)", "en": "Small temperature and humidity sensor (DFRobot AHT20)"},
+  "category": "sensor",
+  "summary": {"tr": "DHT11'in yerini alabilecek ucuz ve küçük bir sensör: sayıları virgüllü gelir ve kablosu hazırdır. Buzdolabının ya da bir çekmecenin içini izlemek için uygundur. Adresi tektir, aynı hatta iki tane takılmaz.", "en": "A cheap and small sensor that can replace a DHT11: its numbers come with decimals and its cable is ready to plug in. Good for watching the inside of a fridge or a drawer. It has one address only, so two of them do not fit on the same wires."},
+  "chip": "AHT20",
+  "aliases": ["SEN0528", "AHT20", "Gravity", "sıcaklık", "nem", "termometre", "DHT11 yerine", "temperature", "humidity", "thermometer", "I2C", "0x38"],
+  "size": [22, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 3.4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "SDA", "style": "socket", "at": [8, 18.4], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda yeşil tel. Kartının SDA pinine gider.", "en": "The green wire of a Gravity cable. It goes to the SDA pin of your board."}, "source": "cable"}]},
+    {"id": "SCL", "style": "socket", "at": [10, 18.4], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda mavi tel. Kartının SCL pinine gider.", "en": "The blue wire of a Gravity cable. It goes to the SCL pin of your board."}, "source": "cable"}]},
+    {"id": "GND", "style": "socket", "at": [12, 18.4], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]},
+    {"id": "VCC", "style": "socket", "at": [14, 18.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel.", "en": "The red wire of a Gravity cable."}, "source": "cable"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. Kartta regülatör ve seviye çevirici yoktur.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. The board has no regulator and no level shifter."}, "source": "dim"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "mounting-hole", "at": [18.5, 3.5], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [18.5, 3.5], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.9A0.32 0.32 0 1 0 2.49 0.9A0.32 0.32 0 1 0 1.85 0.9ZM0.58 2.17A0.32 0.32 0 1 0 1.22 2.17A0.32 0.32 0 1 0 0.58 2.17ZM-1.22 2.17A0.32 0.32 0 1 0 -0.58 2.17A0.32 0.32 0 1 0 -1.22 2.17ZM-2.49 0.9A0.32 0.32 0 1 0 -1.85 0.9A0.32 0.32 0 1 0 -2.49 0.9ZM-2.49 -0.9A0.32 0.32 0 1 0 -1.85 -0.9A0.32 0.32 0 1 0 -2.49 -0.9ZM-1.22 -2.17A0.32 0.32 0 1 0 -0.58 -2.17A0.32 0.32 0 1 0 -1.22 -2.17ZM0.58 -2.17A0.32 0.32 0 1 0 1.22 -2.17A0.32 0.32 0 1 0 0.58 -2.17ZM1.85 -0.9A0.32 0.32 0 1 0 2.49 -0.9A0.32 0.32 0 1 0 1.85 -0.9Z"},
+    {"use": "silk-path", "at": [8.4, 4], "w": 2.2, "h": 5.6, "width": 0.8, "color": "#05080a", "d": "M-0.7 -2.6V2.6H0.9"},
+    {"use": "silk-path", "at": [13.6, 4], "w": 2.2, "h": 5.6, "width": 0.8, "color": "#05080a", "d": "M0.7 -2.6V2.6H-0.9"},
+    {"use": "passive", "at": [11, 1.2], "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "hand": "feel:humidity", "at": [11, 4], "w": 3, "h": 3, "tone": "#d3d6d8", "r": 0.1, "height": 1, "material": "metal", "title": {"tr": "AHT20 sensörü", "en": "AHT20 sensor"}, "info": {"tr": "Metal kapağın altında hem sıcaklığı hem nemi ölçen iki küçük parça vardır. Ölçüm yaklaşık 80 milisaniye sürer.", "en": "Under the metal lid are two tiny parts, one for temperature and one for humidity. A measurement takes about 80 milliseconds."}},
+    {"use": "block", "at": [11, 3.6], "w": 0.9, "h": 0.5, "tone": "#17191c", "r": 0.2, "height": 1.02},
+    {"use": "passive", "at": [8.9, 8.4], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [13, 8.4], "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [8, 10.1], "text": "D", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [10, 10.1], "text": "C", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [12, 10.1], "text": "-", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [14, 10.1], "text": "+", "size": 1.3, "weight": 700},
+    {"use": "block", "at": [8, 12.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [10, 12.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [12, 12.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [14, 12.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [5.4, 16], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [16.6, 16], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [11, 16.85], "w": 12.2, "h": 6.3, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-4P)", "en": "Cable socket (PH2.0-4P)"}, "info": {"tr": "Dört telli Gravity kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Gravity cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [6.9, 16.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [15.1, 16.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "wiki", "where": "Specification, supply voltage DC2V~5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, supply voltage DC2V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.27, "source": "wiki", "where": "Specification, operating current 0.27 mA at 3.3 V", "when": {"tr": "Bütün modül, 3,3 V ile.", "en": "The whole module, at 3.3 V."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 3, Figure 16, note 1: the pull-up voltage of SCL and SDA must be that of VDD", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x38"], "source": "wiki"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "aht20",
+    "source": "datasheet",
+    "where": "Section 5 sensor communication, section 6 signal transformation"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Yeşil tel SDA, mavi tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir, ESP32 kartında çoğunlukla 21 ve 22.", "en": "The green wire goes to SDA and the blue one to SCL. On an Uno these are A4 and A5, on an ESP32 mostly 21 and 22."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_AHTX0 kütüphanesinde aht.begin() ile başlat. sensors_event_t humidity, temp; ve aht.getEvent(&humidity, &temp); ile iki değeri birden al.", "en": "With the library Adafruit_AHTX0 start with aht.begin(). Get both values at once with sensors_event_t humidity, temp; and aht.getEvent(&humidity, &temp);."}},
+    {"text": {"tr": "temp.temperature dereceyi, humidity.relative_humidity nemi verir. İki saniyede bir ölçmek yeter; sensörün yeni havaya alışması zaten birkaç saniye sürer.", "en": "temp.temperature holds the degrees and humidity.relative_humidity the humidity. Once every two seconds is enough; the sensor itself needs some seconds to follow the air."}},
+    {"text": {"tr": "Soğuk yerden sıcak odaya getirince üstünde su buğusu oluşabilir. Kuruyana kadar nem yüzde 100'e yakın görünebilir.", "en": "When you bring it from the cold into a warm room, dew may form on it. Until it is dry the humidity may read close to 100 per cent."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: AHT20 Temperature and Humidity Sensor (SEN0528), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0528/", "accessed": "2027-01-01"},
+    {"id": "dim", "title": "Gravity: AHT20 Temperature and Humidity Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/19331/SEN0528_aht20_dimension_1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "AHT20 data sheet, ASAIR (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove-AHT20_I2C_Industrial_Grade_Temperature_and_Humidity_Sensor/AHT20-datasheet-2020-4-16.pdf", "accessed": "2027-01-01"},
+    {"id": "cable", "title": "Colours of the Gravity cable with four wires: Gravity: VL53L0X (SEN0245), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0245/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes, socket, parts and print: measured in the drawing with measures of the maker. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page offers no schematic; the drawing shows two resistors marked 103 (10 kΩ) beside SDA and SCL, taken as going to VCC. The page gives 30 x 20.5 mm, the drawing 22 x 20 mm, which is followed."
+  }
+}

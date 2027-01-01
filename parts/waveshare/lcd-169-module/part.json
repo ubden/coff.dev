@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "waveshare/lcd-169-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "1.69inch LCD Module",
+  "title": {"tr": "Saat ekranı biçiminde renkli ekran (1,69 inç)", "en": "Colour display shaped like a watch face (1.69 inch)"},
+  "category": "display",
+  "summary": {"tr": "240 x 280 noktalı, köşeleri yuvarlak bir renkli ekran. Akıllı saatlerin ekranına benzer; saat, adımsayar ve küçük gösterge yapmak için uygundur.", "en": "A colour display with 240 x 280 dots and round corners. It looks like the screen of a smart watch and suits clocks, step counters and small gauges."},
+  "chip": "ST7789",
+  "aliases": ["24382", "ST7789", "ST7789V2", "IPS", "TFT", "renkli ekran", "colour display", "color display", "LCD", "SPI ekran", "1.69 inch", "1,69 inç", "240x280", "saat ekranı", "watch display"],
+  "size": [31.5, 43.3],
+  "pcb": {"outline": {"shape": "path", "d": "M5 0H26.5A5 5 0 0 1 31.5 5V34A5 5 0 0 1 26.5 39H5A5 5 0 0 1 0 34V5A5 5 0 0 1 5 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "style": "flat", "at": [20.12, 42.3], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "sch"}]},
+    {"id": "GND", "style": "flat", "at": [18.88, 42.3], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "DIN", "style": "flat", "at": [17.62, 42.3], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "CLK", "style": "flat", "at": [16.38, 42.3], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "CS", "style": "flat", "at": [15.12, 42.3], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}]},
+    {"id": "DC", "style": "flat", "at": [13.88, 42.3], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "RST", "style": "flat", "at": [12.62, 42.3], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "BL", "optional": true, "style": "flat", "at": [11.38, 42.3], "kind": "input", "side": "bottom", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır. Boş kalırsa yanar, 0 olunca söner. Parlaklığı PWM ile kısabilirsin.", "en": "The switch of the backlight. It is lit while the pin is open and dark while it is 0. PWM can dim it."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [15.75, 40.5], "w": 14, "h": 6, "tone": "#ece7da", "r": 0.3, "height": 0.6, "material": "plastic-white"},
+    {"use": "plug", "id": "connector", "at": [15.75, 41.7], "w": 11.5, "h": 2.4, "ways": 8, "tone": "#ece7da", "height": 0.8, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Kartın arka yüzündedir. 8 telli kablonun ucu buraya takılır. Tellerin rengine güvenme, kartın arkasındaki yazıları oku.", "en": "It sits on the back of the board. The end of the 8-wire cable goes in here. Do not trust the colours of the wires, read the names on the back of the board."}},
+    {"use": "silk-text", "at": [11.38, 39.95], "text": "BL", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [12.62, 39.95], "text": "RST", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [13.88, 39.95], "text": "DC", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [15.12, 39.95], "text": "CS", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [16.38, 39.95], "text": "CLK", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [17.62, 39.95], "text": "DIN", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [18.88, 39.95], "text": "GND", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [20.12, 39.95], "text": "VCC", "size": 0.62, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "block", "at": [15.75, 19.5], "w": 30.07, "h": 37.43, "tone": "#101214", "r": 5, "height": 1.5},
+    {"use": "block", "at": [15.75, 37.3], "w": 12, "h": 1.6, "tone": "#1c1f22", "r": 0.3, "height": 1.6},
+    {"use": "screen", "id": "screen", "at": [15.75, 18.2], "w": 27.97, "h": 32.63, "frame": [0.6, 0.6, 0.6, 0.6], "kind": "tft", "pixels": [240, 280], "height": 1.7, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "240 x 280 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler. IPS, yandan bakınca da renklerin bozulmadığı ekran türüdür.", "en": "240 x 280 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them. IPS is a kind of screen whose colours stay right when seen from the side."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyMilliamps": {"value": 90, "source": "wiki", "where": "Questions and answers, maximum power consumption: 3.3V 90mA", "when": {"tr": "3,3 V ile, modülün en çok harcadığı an.", "en": "At 3.3 V, when the module takes the most."}},
+    "inputHighVoltsMin": {"value": 4.6, "ofSupply": 0.92, "source": "shifter", "where": "Section 5.3, high-level input voltage of the B-port, min VCCI - 0.4 V; calculated for 5 V", "when": {"tr": "VCC 5 V iken. Bu yüzden VCC 5 V iken 3,3 V sinyal yetmez. 3,3 V ile beslersen 2,9 V yeter.", "en": "With VCC at 5 V, so a 3.3 V signal is not enough then. With a 3.3 V supply 2.9 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "Level shift: the signals of the socket lie on the VCC side of the converter", "when": {"tr": "VCC 5 V iken. Sinyal, besleme gerilimini geçmemeli.", "en": "With VCC at 5 V. The signal must not exceed the supply voltage."}}
+  },
+  "works": {
+    "as": "st7789",
+    "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"},
+    "open": ["BL"],
+    "source": "sch",
+    "where": "BL switches the transistor of the backlight, R2 pulls it up, so an open pin means lit"
+  },
+  "guide": [
+    {"text": {"tr": "VCC telini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND pinine gider.", "en": "Connect the VCC wire to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "CLK pinini kartın SCK pinine, DIN pinini MOSI pinine bağla. CS, DC ve RST için üç boş dijital pin seç.", "en": "Connect CLK to SCK and DIN to MOSI of the board. Choose three free digital pins for CS, DC and RST."}, "pins": ["CLK", "DIN", "CS", "DC", "RST"]},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesinde tft.init(240, 280); yaz. Resim ters durursa tft.setRotation(2); ekle. Yatay kullanmak için parantezin içine 1 yaz.", "en": "In the program write tft.init(240, 280); with the library Adafruit_ST7789. If the picture is upside down add tft.setRotation(2); To use it lying on its side write 1 in the brackets."}},
+    {"text": {"tr": "Kablonun yuvası çok küçüktür (GH1.25). Ucunu zorlamadan, düz tutarak tak. Çıkarırken tellerden değil, plastik ucundan tut.", "en": "The socket of the cable is tiny (GH1.25). Push the end in straight and without force. To pull it out hold the plastic end, not the wires."}},
+    {"text": {"tr": "BL boş kalırsa arka ışık hep yanar. Kısmak istersen PWM veren bir pine bağla.", "en": "With BL open the backlight is always lit. To dim it connect it to a pin with PWM."}, "pins": ["BL"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.69inch LCD Module, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/1.69inch_LCD_Module", "accessed": "2027-01-01"},
+    {"id": "product", "title": "1.69inch LCD Module, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/1.69inch-lcd-module.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "1.69inch LCD Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/2/2b/1.69inch_LCD_Module.pdf", "accessed": "2027-01-01"},
+    {"id": "size", "title": "1.69inch LCD Module 2D drawing, Waveshare", "url": "https://files.waveshare.com/upload/4/41/1.69inch_LCD_Module_2Ddrawing.pdf", "accessed": "2027-01-01"},
+    {"id": "shifter", "title": "TXS0108E 8-bit bidirectional voltage-level translator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "ST7789V2 datasheet, Sitronix (copy at Waveshare)", "url": "https://files.waveshare.com/upload/c/c9/ST7789V2.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, glass and picture: 2D drawing of the maker. The socket sits on the back; here it is drawn a little beyond the lower edge so that its eight contacts can be reached, in the order printed on the back. The four threaded posts are on the back too. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The diagram names the converter TXB0108E, while the chip on the photo is marked YF08E, which means TXS0108E at Texas Instruments; the limits are those of the TXS0108E. The round corners are not calculated: the picture is drawn with square ones. The current is published only for 3.3 V."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-buzzer",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Buzzer",
+  "title": {"tr": "Pasif buzzer (M5Stack Unit Buzzer)", "en": "Passive buzzer (M5Stack Unit Buzzer)"},
+  "category": "sound",
+  "summary": {"tr": "Bozuk para büyüklüğünde bir ses kutusu. tone() ile yolladığın her notayı çalar: oyun sesi, tuş sesi, uyarı. Üretici 4000 Hz dolayındaki ince sesleri önerir. Yalnız HIGH yaparsan şarkı değil, tek bir tık duyarsın.", "en": "A sound box the size of a coin. It plays each note you send with tone(): game sounds, key clicks, warnings. The maker recommends high notes near 4000 Hz. If you only write HIGH you hear a single click, not a song."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Buzzer", "U132", "buzzer", "zil", "ses", "melodi", "sound", "tone", "beep", "passive buzzer", "pasif buzzer"],
+  "size": [24, 24],
+  "pins": [
+    {"id": "GND", "at": [9, 22.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 22.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}]},
+    {"id": "SIG", "at": [13, 22.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["Sound signal"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Pini hızla 1 ve 0 yapınca ses çıkar; tone() bunu senin yerine yapar.", "en": "It makes a sound when the pin goes to 1 and 0 quickly; tone() does that for you."}, "source": "page"}, {"level": "caution", "text": {"tr": "Sürekli 1 bırakma, üretici bunu kesinlikle yasaklar. Ses çıkmaz, ama içinden durmadan akım geçer.", "en": "Do not leave it at 1, the maker strictly forbids it. There is no sound, but current flows without a break."}, "source": "page"}]},
+    {"id": "NC", "at": [15, 22.4], "kind": "nc", "style": "socket", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Bu tel bu modülde hiçbir yere bağlı değil. Boş bırak.", "en": "This wire is not connected to anything in this unit. Leave it open."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 12], "w": 24, "h": 24, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 12], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 12], "d": 5},
+    {"use": "disc", "at": [20, 12], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 12], "d": 5},
+    {"use": "block", "id": "socket", "at": [12, 20.6], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 21.8], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 20], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 21.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 21.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [8, 2.1], "w": 0.8, "h": 3, "tone": "#3a3e42", "r": 0.4, "height": 8.02},
+    {"use": "block", "at": [10, 2.1], "w": 0.8, "h": 3, "tone": "#3a3e42", "r": 0.4, "height": 8.02},
+    {"use": "block", "at": [12, 2.1], "w": 0.8, "h": 3, "tone": "#3a3e42", "r": 0.4, "height": 8.02},
+    {"use": "block", "at": [14, 2.1], "w": 0.8, "h": 3, "tone": "#3a3e42", "r": 0.4, "height": 8.02},
+    {"use": "block", "at": [16, 2.1], "w": 0.8, "h": 3, "tone": "#3a3e42", "r": 0.4, "height": 8.02},
+    {"use": "block", "id": "buzzer", "at": [12, 6.4], "w": 17.6, "h": 2.9, "tone": "#e4e8ea", "r": 1.2, "height": 8.03, "text": ["BUZZER"], "textColor": "#1769b0", "textSize": 2, "title": {"tr": "Buzzer", "en": "Buzzer"}, "info": {"tr": "Bu etiketin altındadır. Ses üstteki yarıklardan çıkar, onları kapatma.", "en": "It sits below this label. The sound comes out of the slits above, so keep them free."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 86, "source": "page", "where": "Specification, power consumption 5V@86mA, drive frequency 4KHz 1/2 duty square wave", "when": {"tr": "Çalarken.", "en": "While it plays."}}
+  },
+  "works": {
+    "as": "switched",
+    "pins": {"in": "SIG"},
+    "source": "sch",
+    "where": "The signal drives an SS8050 through 1 kΩ, which lies between the buzzer and GND, so the skin moves with each pulse. The page calls it a passive buzzer"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a digital pin. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "tone(8, 4000, 200) kısa ve gür bir uyarı verir. Melodi için 262 do, 294 re, 330 mi, 349 fa, 392 sol.", "en": "tone(8, 4000, 200) gives a short loud beep. For a tune use 262 for C, 294 D, 330 E, 349 F, 392 G."}, "pins": ["SIG"]},
+    {"text": {"tr": "Uno kartında tone() çalarken 3 ve 11 numaralı pinlerin analogWrite() ayarı bozulur. LED’i başka bir pine tak.", "en": "On an Uno tone() disturbs analogWrite() on pins 3 and 11. Put your LED on another pin."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Buzzer, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Buzzer", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/buzzer/moudle_zize.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/buzzer/buzzer_sch_01.webp", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "How the loudness changes with the pitch is not calculated; the page names 72 dB at 4 kHz and 10 cm. The buzzer itself runs behind a regulator of 3.3 V and 10 Ω, so the real current depends on the signal."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-dac",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit DAC",
+  "title": {"tr": "Sayıdan gerilim yapan modül (M5Stack Unit DAC)", "en": "Voltage from a number, DAC (M5Stack Unit DAC)"},
+  "category": "module",
+  "summary": {"tr": "Programda bir sayı yazarsın, vidalı uçta o kadar gerilim çıkar. Uno’nun analogWrite() komutu pini yalnız hızla açıp kapatır; bu modül gerçek ve düz bir gerilim verir. Bir motor sürücünün hız girişini beslemek ya da sensör taklidi yapmak için uygundur. Sayıyı istersen saklar, elektrik gelince aynı gerilimle başlar.", "en": "Write a number in the program and that much voltage appears at the screw terminal. On an Uno analogWrite() only switches the pin on and off quickly; this unit gives a real, steady voltage. Use it for the speed input of a motor driver or to play the part of a sensor. It can store the number and start with the same voltage after power-up."},
+  "chip": "MCP4725",
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit DAC", "U012", "MCP4725", "DAC", "analog çıkış", "analog output", "dijital analog çevirici", "digital to analog", "voltage", "gerilim", "LM321"],
+  "size": [24, 32],
+  "pins": [
+    {"id": "GND", "at": [9, 30.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 30.4], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Çip bu 5 V ile çalışır ve çıkışını buna göre böler.", "en": "The chip runs from these 5 V and divides them for its output."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13, 30.4], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "caution", "text": {"tr": "SDA ve SCL 4,7 kΩ dirençlerle kırmızı tele bağlıdır, yani boştayken 5 V’tadır. Uno için uygundur; ESP32 ya da Pico ile arada bir seviye çevirici kullan.", "en": "SDA and SCL are tied to the red wire with 4.7 kΩ resistors, so they rest at 5 V. That suits an Uno; with an ESP32 or Pico put a level shifter in between."}, "source": "sch"}]},
+    {"id": "SCL", "at": [15, 30.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}]},
+    {"id": "OUT", "at": [10.02, 0.9], "kind": "output", "style": "socket", "side": "top", "functions": ["Analog output"], "label": "+", "notes": [{"level": "info", "text": {"tr": "Programın seçtiği gerilim: 0 V ile 3,3 V arası için yapılmıştır. Yalnız küçük akımlar içindir; motor ya da lamba bağlama.", "en": "The voltage that the program picks, meant for 0 to 3.3 V. For small currents only; connect no motor or lamp."}, "source": "page"}]},
+    {"id": "GND2", "at": [13.98, 0.9], "kind": "ground", "style": "socket", "side": "top", "optional": true, "functions": ["GND"], "label": "−", "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi, siyah tel ile aynı hattır.", "en": "The minus of the output, the same line as the black wire."}, "source": "sch"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [12, 16], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 20], "d": 5},
+    {"use": "disc", "at": [20, 20], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 20], "d": 5},
+    {"use": "block", "id": "contacts", "at": [12, 5.1], "w": 8.2, "h": 10.2, "tone": "#ee8142", "r": 0.3, "height": 10.2, "title": {"tr": "Takma vidalı klemens (VH3.96)", "en": "Pluggable screw terminal (VH3.96)"}, "info": {"tr": "Kutudan çıkan vidalı fiş buraya takılır. Üretilen gerilim + ile − arasındadır.", "en": "The plug with screws from the box goes here. The voltage it makes lies between + and −."}},
+    {"use": "block", "at": [10.02, 5.1], "w": 3.5, "h": 2.8, "tone": "#d23a34", "r": 0.1, "height": 10.22, "text": ["+"], "textSize": 2.1},
+    {"use": "block", "at": [10.02, 9.1], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [10.02, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "block", "at": [13.98, 5.1], "w": 3.5, "h": 2.8, "tone": "#24262a", "r": 0.1, "height": 10.22, "text": ["−"], "textSize": 2.1},
+    {"use": "block", "at": [13.98, 9.1], "w": 2.1, "h": 1, "tone": "#7d3610", "r": 0.1, "height": 10.22},
+    {"use": "block", "at": [13.98, 0.9], "w": 1.1, "h": 1.1, "tone": "#d9dde0", "r": 0.1, "height": 10.22, "material": "metal"},
+    {"use": "silk-path", "at": [12, 12.6], "w": 4, "h": 2, "width": 0.3, "color": "#a9aeb0", "d": "M-1.8 0.9L0 -0.9L1.8 0.9Z"},
+    {"use": "silk-text", "at": [12, 15.4], "text": "DAC", "size": 2.4, "color": "#a9aeb0"},
+    {"use": "block", "id": "socket", "at": [12, 28.6], "w": 10, "h": 6.8, "tone": "#b3284a", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Kırmızı yuva I2C içindir.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A red socket is for I2C."}},
+    {"use": "block", "at": [12, 29.8], "w": 5.6, "h": 4.4, "tone": "#5f1428", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 28], "w": 4.8, "h": 1.2, "tone": "#b3284a", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 29.3], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Electrical characteristics on page 2, supply current, typical 210 µA, maximum 400 µA", "when": {"tr": "Yalnız DAC çipi; arkasındaki yükselteç buna eklenir.", "en": "The DAC chip alone; the amplifier behind it comes on top."}}
+  },
+  "i2c": {"addresses": ["0x60"], "source": "page"},
+  "works": {
+    "as": "mcp4725",
+    "pins": {"out": "OUT"},
+    "source": "datasheet",
+    "where": "Section 6.0, theory of operation: write commands, power-down modes and the read command"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_MCP4725 kütüphanesinde dac.begin(0x60) yaz. dac.setVoltage(sayı, false) gerilimi ayarlar.", "en": "With the library Adafruit_MCP4725 write dac.begin(0x60). dac.setVoltage(number, false) sets the voltage."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Sayı 0 ile 4095 arasındadır ve 5 V’u böler: 819 sayısı 1 V, 2048 sayısı 2,5 V verir. 2700’ün üstüne çıkma, modül 3,3 V’a kadar yapılmıştır.", "en": "The number runs from 0 to 4095 and divides the 5 V: 819 gives 1 V, 2048 gives 2.5 V. Stay below 2700, the unit is meant for up to 3.3 V."}, "pins": ["OUT"]},
+    {"text": {"tr": "Multimetrenin kırmızı ucunu +, siyah ucunu − vidasına değdir ve gerilimi oku.", "en": "Touch + with the red tip of a multimeter and − with the black one and read the voltage."}, "pins": ["OUT", "GND2"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit DAC, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_DAC", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/dac/MODULE%20SIZE.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/dac/dac_sch_01.webp", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "MCP4725 12-Bit Digital-to-Analog Converter data sheet, Microchip (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/MCP4725_en.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page gives 0 to 3.3 V. In the schematic the chip and the LM321 behind it run from 5 V; the calculation goes on to 5 V above the number 2700, the real amplifier stops earlier."
+  }
+}

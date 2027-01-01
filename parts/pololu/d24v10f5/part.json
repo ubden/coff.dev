@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "pololu/d24v10f5",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "D24V10F5 5 V 1 A step-down regulator (item 2831)",
+  "title": {"tr": "Kart için 5 V 1 A düşürücü (D24V10F5)", "en": "5 V 1 A step-down for a board (D24V10F5)"},
+  "category": "power",
+  "summary": {"tr": "Pilden ya da 24 V'a kadar bir adaptörden 5 V yapar: bir kart, birkaç sensör ve bir küçük servo için yeter. 7805'ten çok daha az ısınır, çünkü akımı hızla açıp kapatır ve fazla gerilimin çoğunu ısıya çevirmez. Büyük servolar 1 A'den çok çeker; onlar için daha güçlü bir modül seç.", "en": "Makes 5 V from a battery or from an adapter of up to 24 V: enough for a board, some sensors and one small servo. It gets much less hot than a 7805, because it switches the current on and off quickly and does not turn most of the extra voltage into heat. Large servos draw more than 1 A; choose a stronger module for them."},
+  "aliases": ["2831", "D24V10F5", "7805 yerine", "7805 replacement", "5V 1A", "pil beslemesi", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "regülatör", "voltage regulator", "DC-DC", "5 V", "Pololu"],
+  "size": [12.7, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "PG", "at": [1.27, 16.52], "kind": "output", "style": "hole", "side": "bottom", "optional": true, "functions": ["Power good", "SINK"], "notes": [{"level": "info", "text": {"tr": "Çıkış 5 V'tan uzaklaşınca 0 olur, yoksa boştadır. Okumak istersen pini INPUT_PULLUP olarak ayarla.", "en": "It is 0 while the output is far from 5 V, otherwise it floats. If you want to read it, set the pin of your board to INPUT_PULLUP."}, "source": "product"}]},
+    {"id": "SHDN", "at": [3.81, 16.52], "kind": "control", "style": "hole", "side": "bottom", "optional": true, "functions": ["Shutdown"], "notes": [{"level": "caution", "text": {"tr": "Boşken modül çalışır. 0 yaparsan çıkış kapanır. Bu pinde giriş gerilimi görülür; kartının pinine doğrudan bağlama, arada bir transistör kullan.", "en": "Open, the module works. At 0 the output is off. This pin shows the input voltage: do not connect it straight to a pin of your board, use a transistor in between."}, "source": "product"}]},
+    {"id": "VIN", "at": [6.35, 16.52], "kind": "supply", "style": "hole", "side": "bottom", "ownSupply": true, "volts": 7.4, "functions": ["Input 6-36 V"], "notes": [{"level": "caution", "text": {"tr": "Pilin ya da adaptörün artısı, 6 V ile 36 V arası. Ters bağlantı koruması yoktur: artı ile eksi yer değişirse modül bozulabilir. 20 V'tan yüksek bir kaynak kullanacaksan VIN ile GND arasına 33 µF, 50 V'luk bir kondansatör koy.", "en": "The plus of the battery or adapter, 6 V to 36 V. There is no protection against a reversed supply: with plus and minus swapped the module may break. With a supply above 20 V put a capacitor of 33 µF, 50 V between VIN and GND."}, "source": "product"}]},
+    {"id": "GND", "label": "GND", "at": [8.89, 16.52], "kind": "ground", "style": "hole", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, besleyeceğin parçanın eksisi ve kartının GND pini buraya gelir.", "en": "The minus of the supply, the minus of the part you feed and GND of your board go here."}, "source": "product"}]},
+    {"id": "VOUT", "at": [11.43, 16.52], "kind": "rail", "converts": "down", "enable": "SHDN", "style": "hole", "side": "bottom", "optional": true, "volts": 5, "functions": ["Output 5 V"], "notes": [{"level": "danger", "text": {"tr": "Buradan 5 V çıkar, 1 A'e kadar akım gelir. GND'ye değdirme. Kartı USB'den de besliyorsan buradan ayrıca 5 V verme.", "en": "5 V come out here, with up to 1 A. Do not let it touch GND. If your board is also fed by USB, do not feed it 5 V from here as well."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "coil", "at": [8.86, 11.94], "w": 6, "h": 6.2, "tone": "#34373b", "r": 1.1, "height": 3.2, "text": ["220"], "textColor": "#c3c8cd", "textSize": 1.7, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Çip açıkken enerji depolar, kapalıyken geri verir. Böylece çıkışa düzgün bir akım gider.", "en": "It stores energy while the chip is switched on and gives it back while it is off, so a steady current flows to the output."}},
+    {"use": "passive", "at": [2.9, 13.93], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [10.14, 3.19], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.15, 4.84], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [10.14, 6.28], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.51, 8.0], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.15, 6.39], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [10.14, 4.73], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [10.61, 7.9], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [7.14, 2.03], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.64, 2.03], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.26, 12.06], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [1.15, 10.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [1.09, 2.61], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.89, 9.78], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [7.14, 3.34], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [3.34, 6.45], "w": 4, "h": 3, "height": 0.9, "sides": [5, 0], "pitch": 0.65, "lead": "flat", "mark": "top-right", "title": {"tr": "Regülatör çipi", "en": "Regulator chip"}, "info": {"tr": "Akımı saniyede yüz binlerce kez açıp kapatır ve çıkışı ölçerek açık kalma süresini ayarlar.", "en": "It switches the current on and off hundreds of thousands of times a second and sets the on time by measuring the output."}},
+    {"use": "mounting-hole", "at": [1.27, 16.52], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [3.81, 16.52], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [6.35, 16.52], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [8.89, 16.52], "d": 1.02, "ring": true},
+    {"use": "mounting-hole", "at": [11.43, 16.52], "d": 1.02, "ring": true}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.1, "source": "specs", "where": "Specs, notes: 5.1 V for small loads, rising to 5.8 V at 1 A output", "when": {"tr": "Küçük yükler için; 1 A çekerken 5,8 V gerekir. 6 V'un altına inme.", "en": "For small loads; at 1 A 5.8 V are needed. Stay above 6 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. 20 V'tan yüksek bir kaynağı taktığın anda oluşan kısa gerilim tepesi bunu aşabilir.", "en": "The upper edge. The short voltage peak when you plug in a supply above 20 V can go over it."}},
+    "dropoutVolts": {"value": 0.1, "source": "specs", "where": "Specs, notes: 5.1 V for small loads, rising to 5.8 V at 1 A output", "when": {"tr": "Küçük yükler için, 5 V'luk çıkışa göre. 1 A'de 0,8 V olur.", "en": "For small loads, against the 5 V of the output. It is 0.8 V at 1 A."}},
+    "railMilliampsMax": {"value": 1000, "source": "product", "where": "Features, maximum output current 1 A", "when": {"tr": "En çok. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "At most. At work it can get hot enough to burn you, do not touch it."}}
+  },
+  "guide": [
+    {"text": {"tr": "7,4 V pil yuvasının ya da 9 V ile 12 V arası bir adaptörün artısını VIN'e, eksisini GND'ye bağla. Önce artıyı eksiyi multimetreyle ölç.", "en": "Connect the plus of a 7.4 V battery holder or of a 9 V to 12 V adapter to VIN and the minus to GND. Check plus and minus with a multimeter first."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VOUT'u kartının 5 V pinine bağla. O sırada USB kablosu takılı olmasın.", "en": "Connect VOUT to the 5 V pin of your board. The USB cable must not be plugged in at the same time."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Kartın GND pinini ve besleyeceğin parçanın eksisini de aynı GND'ye bağla.", "en": "Connect GND of your board and the minus of the part you feed to the same GND."}, "pins": ["GND"]},
+    {"text": {"tr": "SHDN ve PG boş kalabilir. Modül bağlanır bağlanmaz çalışır.", "en": "SHDN and PG may stay free. The module works as soon as it is connected."}, "pins": ["SHDN", "PG"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Pololu 5V, 1A Step-Down Voltage Regulator D24V10F5, item 2831, Pololu", "url": "https://www.pololu.com/product/2831", "accessed": "2027-01-01"},
+    {"id": "specs", "title": "Item 2831, specs, Pololu", "url": "https://www.pololu.com/product/2831/specs", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 2831, Pololu", "url": "https://www.pololu.com/file/0J1662/d24v10fx-step-down-voltage-regulator-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.5 x 0.7 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "PG stays without a voltage in the calculation. The drop-out is the one for a small load, it does not grow with the load there. The calculation takes 90 % as the share of the power that comes out; the page shows 80 % to 93 %."
+  }
+}

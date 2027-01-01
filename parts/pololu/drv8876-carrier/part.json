@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "pololu/drv8876-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "DRV8876 carrier (item 4036)",
+  "title": {"tr": "Motor sürücü, 1,3 A, 4,5-37 V (DRV8876)", "en": "Motor driver, 1.3 A, 4.5-37 V (DRV8876)"},
+  "category": "driver",
+  "summary": {"tr": "6 V, 12 V ya da 24 V'luk orta boy bir motor için sürücü. DRV8874 kartının küçük kardeşidir: pinleri aynıdır, daha az akım verir, ama CS pini küçük akımları daha iyi gösterir. Motor sıkışınca akım yükselir; bunu CS'den okuyup motoru durdurabilirsin.", "en": "A driver for a medium motor of 6 V, 12 V or 24 V. It is the smaller brother of the DRV8874 board: the same pins, less current, but its CS pin shows small currents better. When the motor is stuck the current rises; read that on CS and stop the motor."},
+  "chip": "DRV8876",
+  "aliases": ["4036", "DRV8876", "12 V motor", "24 V motor", "akım ölçme", "current sense", "sıkışma", "stall", "Texas Instruments", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "Pololu"],
+  "size": [15.24, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VM", "at": [1.27, 1.27], "kind": "supply", "side": "left", "ownSupply": true, "optional": true, "functions": ["Motor supply"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının artısı, ters bağlantı korumasından geçtikten sonra buraya gelir. Başka bir parçayı buradan besleyebilirsin. Boş kalabilir; kartının sinyal pinlerine bağlama.", "en": "The plus of the motor supply, behind the protection. You can feed another part from here. It may stay free; do not connect it to signal pins of your board."}, "source": "product"}]},
+    {"id": "GND1", "label": "GND", "at": [1.27, 3.81], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağla. Bu kablo olmadan sürücü sinyalleri anlayamaz.", "en": "Connect it to GND of your board. Without this wire the driver cannot understand the signals."}, "source": "product"}]},
+    {"id": "IN1", "label": "EN/IN1", "at": [1.27, 6.35], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "PMODE 0 iken EN, yani hız pinidir: PWM ver, 0 iken motor fren yapar. PMODE 1 iken ilk yön pinidir; iki yön pini de 0 iken motor boşta kalır, ikisi 1 iken fren yapar.", "en": "With PMODE at 0 it is EN, the speed pin: give it PWM, at 0 the motor brakes. With PMODE at 1 it is the first direction pin; with both direction pins at 0 the motor is let go, with both at 1 it brakes."}, "source": "product"}]},
+    {"id": "IN2", "label": "PH/IN2", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "PMODE 0 iken PH, yani yön pinidir: 1 iken OUT1 artı olur, 0 iken OUT2; motor ters yöne döner. PMODE 1 iken ikinci yön pinidir.", "en": "With PMODE at 0 it is PH, the direction pin: at 1 OUT1 is the plus, at 0 it is OUT2 and the motor turns the other way. With PMODE at 1 it is the second direction pin."}, "source": "product"}]},
+    {"id": "PMODE", "at": [1.27, 11.43], "kind": "control", "side": "left", "functions": ["Mode"], "notes": [{"level": "caution", "text": {"tr": "Boş bırakma. GND'ye bağlarsan PH/EN, 1 yaparsan IN/IN düzeni olur. Sürücü bu pine yalnız uyanırken bakar; değiştirmek için SLP'yi önce 0, sonra 1 yap.", "en": "Do not leave it open. Joined with GND it gives the PH/EN mode, at 1 the IN/IN mode. The driver only looks at this pin while it wakes up; to change it set SLP to 0 and then to 1."}, "source": "product"}]},
+    {"id": "SLP", "at": [1.27, 13.97], "kind": "control", "side": "left", "functions": ["Sleep"], "notes": [{"level": "caution", "text": {"tr": "Boş kalırsa sürücü uyur ve motor dönmez. Kartının 5 V ya da 3,3 V pinine bağla. Akım sınırı da buradan gelir: 5 V ile yaklaşık 2 A, 3,3 V ile orantılı olarak daha az.", "en": "If it stays open the driver sleeps and the motor does not turn. Connect it to the 5 V or 3.3 V pin of your board. It also sets the current limit: about 2 A with 5 V, less in proportion with 3.3 V."}, "source": "product"}]},
+    {"id": "VREF", "at": [1.27, 16.51], "kind": "passive", "side": "left", "optional": true, "functions": ["Current limit"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Buradan GND'ye takılan bir direnç akım sınırını düşürür.", "en": "Leave it free. A resistor from here to GND lowers the current limit."}, "source": "product"}]},
+    {"id": "VIN", "at": [13.97, 1.27], "kind": "supply", "side": "right", "ownSupply": true, "functions": ["Motor supply 4.5-37 V"], "notes": [{"level": "caution", "text": {"tr": "Motor kaynağının artısı buraya gelir, 4,5 V ile 37 V arası. Bu gerilimi kartının bir pininden alma, motor çok akım çeker.", "en": "The plus of the motor supply goes here, 4.5 V to 37 V. Do not take this voltage from a pin of your board, a motor draws a lot of current."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [13.97, 3.81], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Motor kaynağının eksisi buraya gelir. GND pinleri kartın içinde birleşiktir.", "en": "The minus of the motor supply goes here. The GND pins are joined on the board."}, "source": "product"}]},
+    {"id": "OUT1", "at": [13.97, 6.35], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT2 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "OUT2", "at": [13.97, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Motor"], "notes": [{"level": "caution", "text": {"tr": "Motor burası ile OUT1 arasına bağlanır. Kartının bir pinine bağlama, burada motor kaynağının gerilimi olur.", "en": "The motor goes between this pin and OUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "product"}]},
+    {"id": "IMODE", "at": [13.97, 11.43], "kind": "passive", "side": "right", "optional": true, "functions": ["Mode"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. Akım sınırlamanın biçimini seçer, kart onu uygun yere bağlamıştır.", "en": "Leave it free. It chooses how the current is limited, and the board has set it already."}, "source": "product"}]},
+    {"id": "FLT", "at": [13.97, 13.97], "kind": "output", "side": "right", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini. Akım sınırına gelince ya da çip aşırı ısınınca 0 olur. Okumak istersen pini INPUT_PULLUP olarak ayarla, yoksa boşta kalır.", "en": "The fault pin. It goes to 0 when the current reaches the limit or the chip gets too hot. If you want to read it, set the pin of your board to INPUT_PULLUP, otherwise it floats."}, "source": "product"}]},
+    {"id": "CS", "at": [13.97, 16.51], "kind": "output", "side": "right", "optional": true, "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Motorun akımını gerilim olarak gösterir: her amper için yaklaşık 2,5 V. 3,3 V'luk kartta 1,3 A'in üstünü okuyamazsın.", "en": "Shows the current of the motor as a voltage: about 2.5 V for each ampere. A 3.3 V board cannot read more than 1.3 A with it."}, "source": "product"}]}
+  ],
+  "joined": [["GND1", "GND2"], ["VIN", "VM"]],
+  "drawing": [
+    {"use": "block", "id": "protection", "at": [10.47, 1.96], "w": 3.3, "h": 3.3, "tone": "#26292d", "r": 0.1, "height": 0.9, "title": {"tr": "Ters bağlantı koruması", "en": "Reverse protection"}, "info": {"tr": "Motor kaynağının artısı ile eksisi yanlışlıkla ters bağlanırsa akımı keser. Yalnız VIN pini için.", "en": "Cuts the current if plus and minus of the motor supply are connected the wrong way round by mistake. Only for the VIN pin."}},
+    {"use": "diode-smd", "at": [7.85, 2.24], "rot": 90, "w": 1.7, "h": 1.3},
+    {"use": "passive", "at": [4.89, 1.52], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [4.89, 3.68], "kind": "c", "size": "1206"},
+    {"use": "passive", "at": [11.82, 12.7], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.05, 4.69], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [3.44, 15.75], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.82, 15.75], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.06, 5.97], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.96, 6.96], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [4.96, 5.46], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [8.01, 5.97], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "driver", "at": [7.63, 11.78], "w": 5, "h": 4.4, "height": 0.9, "text": ["8876"], "textSize": 0.95, "sides": [0, 8], "pitch": 0.65, "lead": "gull", "mark": "bottom-left", "title": {"tr": "Sürücü çip", "en": "Driver chip"}, "info": {"tr": "Motorun akımını açıp kapatan elektronik anahtarlar bunun içindedir. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "The electronic switches that turn the current of the motor on and off are in here. It can get hot enough to burn your finger while it works; do not touch it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "product", "where": "Features, motor supply voltage 4.5 V to 37 V", "when": {"tr": "VIN için.", "en": "For VIN."}},
+    "supplyVoltsMax": {"value": 37, "source": "product", "where": "Features, motor supply voltage 4.5 V to 37 V", "when": {"tr": "VIN için üst sınır.", "en": "The upper edge for VIN."}},
+    "supplyMilliamps": {"value": 7, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, VM active mode current at 24 V, max", "when": {"tr": "Çipin kendisi için. Motorun akımı bunun içinde değildir.", "en": "For the chip itself. The current of the motor is not included."}},
+    "inputHighVoltsMin": {"value": 1.5, "source": "datasheet", "where": "Section 6.5, Electrical characteristics, input logic high voltage, min", "when": {"tr": "3,3 V ile çalışan kartlar da yeter.", "en": "Boards with 3.3 V are enough too."}},
+    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 6.3, Recommended operating conditions, logic input voltage, max", "when": {"tr": "IN1, IN2, PMODE ve SLP için üst sınır.", "en": "The upper edge for IN1, IN2, PMODE and SLP."}},
+    "switchMilliampsMax": {"value": 1300, "source": "product", "where": "Features, DRV8876: 1.3 A continuous (2 A default current limit)", "when": {"tr": "Sürekli. Akım sınırı 5 V'luk kartta 2 A'dir; o kadar akımda çip bir süre sonra ısınıp durur.", "en": "Continuous. With a 5 V board the current limit is 2 A; at that current the chip gets hot after a while and stops."}},
+    "switchVoltsMax": {"value": 37, "source": "product", "where": "Features, motor supply voltage 4.5 V to 37 V"}
+  },
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": [".1", ".2"], "out": ["OUT1", "OUT2"], "on": "SLP", "power": "VIN"},
+    "gates": {".ph": ["not", "PMODE"], ".r": ["not", "IN2"], ".x": ["nand", "IN1", ".r"], ".y": ["nand", "IN1", "IN2"], ".a": ["and", ".ph", ".x"], ".b": ["and", ".ph", ".y"], ".c": ["and", "PMODE", "IN1"], ".d": ["and", "PMODE", "IN2"], ".1": ["or", ".a", ".c"], ".2": ["or", ".b", ".d"]},
+    "levels": {"up": 1.5, "down": 0.8, "of": "volts"},
+    "drive": [{"supply": 24, "high": [[0.35, 1000]], "low": [[0.35, 1000]]}],
+    "source": "datasheet",
+    "where": "Section 6.5, on resistance 350 mΩ for each side at 1 A, 24 V and 25 °C, typical, and logic input voltages. Truth tables: product page, PMODE = 0 and PMODE = 1"
+  },
+  "guide": [
+    {"text": {"tr": "Motor kaynağının artısını VIN'e, eksisini yanındaki GND'ye bağla. 12 V'luk bir adaptör uygundur.", "en": "Connect the plus of the motor supply to VIN and the minus to the GND next to it. A 12 V adapter is fine."}, "pins": ["VIN", "GND2"]},
+    {"text": {"tr": "Motorun iki ucunu OUT1 ve OUT2 pinlerine bağla. Ters yöne dönerse iki ucu yer değiştir.", "en": "Connect the two ends of the motor to OUT1 and OUT2. If it turns the wrong way, swap the two ends."}, "pins": ["OUT1", "OUT2"]},
+    {"text": {"tr": "PMODE pinini GND'ye, SLP pinini kartının 5 V ya da 3,3 V pinine bağla. Soldaki GND de kartın GND pinine gider.", "en": "Join PMODE with GND and connect SLP to the 5 V or 3.3 V pin of your board. The GND on the left goes to GND of the board."}, "pins": ["PMODE", "SLP", "GND1"]},
+    {"text": {"tr": "EN/IN1'i PWM verebilen bir pine, PH/IN2'yi herhangi bir pine bağla. PH yönü seçer, EN'e verdiğin PWM hızı ayarlar.", "en": "Connect EN/IN1 to a pin that can do PWM and PH/IN2 to any pin. PH chooses the direction and the PWM on EN sets the speed."}, "pins": ["IN1", "IN2"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "DRV8876 Single Brushed DC Motor Driver Carrier, item 4036, Pololu", "url": "https://www.pololu.com/product/4036", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "DRV8876 H-Bridge Motor Driver with integrated current sense and regulation, datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/drv8876.pdf", "accessed": "2027-01-01"},
+    {"id": "dimensions", "title": "Dimension diagram, item 4036, Pololu", "url": "https://www.pololu.com/file/0J1882/drv887x-single-brushed-dc-motor-driver-carrier-dimensions.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 0.6 x 0.7 inch, 14 holes of 1.02 mm in two rows 12.7 mm apart, holes and the places of all parts: Pololu dimension diagram. Pin order: labelled pictures on the product page. Colours and prints: photos there. Drawn from scratch, without the logo. The names of the pins are printed on the underside of the real board; here they stand beside it.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "In the calculation an open PMODE counts as 0, while the real chip then drives the two outputs one by one; a change at PMODE also works at once there, not only at waking up. CS and FLT stay without a voltage and the current limit is not calculated."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "sparkfun/mems-mic-sph8878",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Analog MEMS Microphone Breakout - SPH8878LR5H-1",
+  "title": {"tr": "Küçük analog mikrofon modülü (SparkFun SPH8878)", "en": "Small analog microphone module (SparkFun SPH8878)"},
+  "category": "sensor",
+  "summary": {"tr": "Sesi gerilime çevirir, karttaki kuvvetlendirici de onu 64 kat büyütür. Bir iki metreden normal konuşmada AUD gerilimi yaklaşık 0,2 V inip çıkar. Alkışla yanan bir LED ya da müzikle oynayan ışıklar yapabilirsin. Ses deliği kartın altındadır; breadboard'a takınca altında boşluk kalsın.", "en": "It turns sound into a voltage and an amplifier on the board makes it 64 times bigger. With normal speech from a metre or two the voltage at AUD moves by about 0.2 V. You can build an LED that listens for clapping or lights that dance to music. The hole for the sound is on the bottom; leave a gap below when it sits on a breadboard."},
+  "chip": "SPH8878LR5H-1",
+  "aliases": ["BOB-19389", "19389", "SPH8878", "SPH8878LR5H-1", "OPA344", "ADMP401", "ICS-40180", "mikrofon", "ses sensörü", "alkış", "gürültü", "microphone", "sound sensor", "audio", "MEMS", "clap", "SparkFun"],
+  "size": [13.97, 10.16],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [12.7, 7.62], "kind": "supply", "side": "right", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "3,3 V ver. Mikrofon 2,3 V ile 3,6 V arasında çalışır, 5 V onu bozabilir.", "en": "Give it 3.3 V. The microphone works from 2.3 V to 3.6 V, 5 V can destroy it."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [12.7, 5.08], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartının GND pinine bağlanır.", "en": "Goes to GND of your board."}, "source": "hookup"}]},
+    {"id": "AUD", "at": [12.7, 2.54], "kind": "output", "side": "right", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Sessizlikte VCC'nin yarısında durur: 3,3 V beslemede 1,65 V. Ses gelince bu değerin altına ve üstüne hızla gidip gelir.", "en": "Rests at half of VCC when it is quiet: 1.65 V with a supply of 3.3 V. With sound it moves quickly below and above that."}, "source": "hookup"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [10.95, 6.71], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.95, 3.43], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.75, 2.13], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.11, 2.72], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.11, 1.24], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [6.43, 7.77], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [2.31, 1.24], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [9.47, 3.43], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "sot23", "at": [6.84, 5.41], "rot": 180, "pins": 5},
+    {"use": "block", "id": "chip", "at": [2.54, 5.59], "w": 2.65, "h": 3.6, "tone": "#cdb583", "r": 0.25, "height": 1.1, "material": "metal", "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Metal kutunun içinde çok ince bir zar titrer. Ses, kartın altındaki küçük delikten girer; deliğe iğne gibi sivri bir şey sokma.", "en": "Inside the metal box a very thin membrane moves. Sound comes in through a small hole at the bottom of the board; do not put anything sharp into it."}},
+    {"use": "silk-text", "at": [7.9, 9.15], "text": "MEMS Mic", "size": 1.15, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.3, "source": "datasheet", "where": "Page 2, Table 2, supply voltage min 2.3 V", "when": {"tr": "Mikrofonun çalışma aralığının alt ucu.", "en": "Lower end of the working range of the microphone."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 2, Table 2, supply voltage max 3.6 V", "when": {"tr": "Mikrofonun çalışma aralığının üst ucu. 5 V verme.", "en": "Upper end of the working range of the microphone. Do not give it 5 V."}},
+    "supplyMilliamps": {"value": 0.265, "source": "datasheet", "where": "Page 2, Table 2, supply current typical 265 µA at 3.6 V", "when": {"tr": "Yalnız mikrofon, tipik. Kuvvetlendiricinin akımı bunun içinde değildir.", "en": "The microphone alone, typical. The amplifier is not included."}}
+  },
+  "senses": [
+    {"id": "loudness"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"AUD": {"of": "loudness", "at": [[0, 0.5], [50, 0.53], [100, 1]], "share": true, "ohms": 600, "swings": 500}},
+    "source": "product",
+    "where": "Product overview: bias voltage of 1/2 VCC; a normal speaking voice a few feet away gives about 200 mV peak to peak. Features: 600 Ω output impedance"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 3,3 V'a, GND'yi GND'ye, AUD'u bir analog pine bağla.", "en": "Connect VCC to 3.3 V, GND to GND and AUD to an analog pin."}, "pins": ["VCC", "GND", "AUD"]},
+    {"text": {"tr": "Sessizlikte Uno'da analogRead() yaklaşık 338 verir, bu 1,65 V demektir. Ses gelince sayı bunun iki yanına oynar.", "en": "When it is quiet analogRead() gives about 338 on an Uno, which is 1.65 V. With sound the number moves to both sides of that."}, "pins": ["AUD"]},
+    {"text": {"tr": "50 ms boyunca hiç beklemeden oku ve en büyük değerden en küçüğü çıkar: fark ne kadar büyükse ses o kadar güçlüdür. Tek bir okuma bunu söylemez.", "en": "Read for 50 ms without waiting and take the smallest value from the largest: the bigger the difference, the louder the sound. One single reading does not tell you that."}, "pins": ["AUD"]},
+    {"text": {"tr": "Kutuya koyacaksan kartın altını kutunun duvarına daya ve ses deliğinin önüne küçük bir delik aç.", "en": "For a case put the bottom of the board against the wall and drill a small hole right in front of its sound hole."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Analog MEMS Microphone Breakout - SPH8878LR5H-1, product 19389, SparkFun", "url": "https://www.sparkfun.com/products/19389", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "MEMS Microphone Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/mems-microphone-hookup-guide/all", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SPH8878LR5H-1 Lovato analog bottom port SiSonic microphone, data sheet, Knowles", "url": "https://cdn.sparkfun.com/assets/0/5/8/b/1/SPH8878LR5H-1_Lovato_DS.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/SparkFun_Analog_MEMS_Microphone_Breakout_SPH8878LR5H-1", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as in that file. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Where normal speech sits on the scale of 0 to 100 is a choice: 50. The gain of 64 is worked out from the resistors 300 kΩ and 4.7 kΩ of the design file. The current of the amplifier is not named. The pin names are printed only on the back."
+  }
+}

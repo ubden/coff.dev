@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "elecrow/crowtail-am2302",
+  "kind": "part",
+  "brand": "Elecrow",
+  "name": "Crowtail- AM2302 Humidity & Temperature Sensor V2.0 (CT009180A)",
+  "title": {"tr": "Hassas sıcaklık ve nem sensörü (Crowtail AM2302)", "en": "Precise temperature and humidity sensor (Crowtail AM2302)"},
+  "category": "sensor",
+  "summary": {"tr": "DHT22 adıyla bilinen beyaz sensörün kablolu halidir; eksi dereceleri de ölçer. Balkon, buzluk ya da sera için hava istasyonu yapmaya uygundur. Yavaştır: iki okuma arasında en az 2 saniye bekle.", "en": "The white sensor known as DHT22 with a cable socket; it also measures below zero. Good for a weather station on a balcony, in a freezer or a greenhouse. It is slow: wait at least 2 seconds between two readings."},
+  "chip": "AM2302",
+  "aliases": ["AM2302", "DHT22", "CT009180A", "sıcaklık sensörü", "nem sensörü", "temperature sensor", "humidity sensor", "RHT03"],
+  "size": [40, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [35.1, 6.71], "kind": "io", "style": "socket", "side": "right", "functions": ["Data"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun sarı teli.", "en": "The yellow wire of the Crowtail cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Soru da cevap da bu telden geçer. Kartın üstündeki 5 kΩ direnç teli boştayken 1 düzeyinde tutar, ek direnç gerekmez.", "en": "Question and answer both use this wire. The 5 kΩ resistor on the board keeps it at 1 while it rests, so you need no other one."}, "source": "brd"}]},
+    {"id": "NC", "at": [35.1, 8.71], "kind": "nc", "style": "socket", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun beyaz teli.", "en": "The white wire of the Crowtail cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir.", "en": "It is connected to nothing on this module."}, "source": "brd"}]},
+    {"id": "VCC", "at": [35.1, 10.71], "kind": "supply", "style": "socket", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun kırmızı teli.", "en": "The red wire of the Crowtail cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "SIG teli bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V pinlerini bozabilir.", "en": "The SIG wire rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage their pins."}, "source": "brd"}]},
+    {"id": "GND", "at": [35.1, 12.71], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Crowtail kablosunun siyah teli.", "en": "The black wire of the Crowtail cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [2, 2], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [2, 2], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [2, 18], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [2, 18], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [38, 2], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [38, 2], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [38, 18], "w": 3.89, "h": 3.89, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [38, 18], "d": 2.29, "ring": 0.28},
+    {"use": "silk-frame", "at": [32.3, 1.95], "w": 2.9, "h": 2.9, "width": 0.2},
+    {"use": "silk-text", "at": [32.3, 1.95], "text": "D", "size": 1.9, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [24.59, 12.79], "text": "GND", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [24.59, 10.73], "text": "VCC", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [24.39, 6.67], "text": "SIG", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [24.73, 8.8], "text": "NC", "size": 0.85, "weight": 700},
+    {"use": "silk-frame", "at": [12.2, 9.98], "w": 21.4, "h": 12.9, "width": 0.2},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [23.82, 1.62]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [24.94, 18.08]},
+    {"use": "block", "at": [34.89, 15.81], "w": 1.9, "h": 1.9, "tone": "#c9ccce", "r": 0.15, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [34.89, 3.61], "w": 1.9, "h": 1.9, "tone": "#c9ccce", "r": 0.15, "height": 0.5, "material": "metal"},
+    {"use": "leg", "at": [29.39, 12.71], "to": [-2.1, 0], "width": 0.8},
+    {"use": "leg", "at": [29.39, 10.71], "to": [-2.1, 0], "width": 0.8},
+    {"use": "leg", "at": [29.39, 8.71], "to": [-2.1, 0], "width": 0.8},
+    {"use": "leg", "at": [29.39, 6.71], "to": [-2.1, 0], "width": 0.8},
+    {"use": "block", "id": "socket", "at": [32.99, 9.71], "w": 7.8, "h": 11.6, "tone": "#cdc4a6", "r": 0.15, "height": 4, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Crowtail kablosu buraya takılır, lehim gerekmez. Fiş yalnız bir yönde girer.", "en": "The Crowtail cable goes in here, no soldering needed. The plug only fits one way round."}},
+    {"use": "block", "at": [32.99, 14.26], "w": 7.8, "h": 2.5, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [32.99, 5.16], "w": 7.8, "h": 2.5, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [30.49, 9.71], "w": 2.8, "h": 6.8, "tone": "#f1ead3", "r": 0.15, "height": 5.9},
+    {"use": "block", "at": [34.89, 9.71], "w": 2.4, "h": 1.7, "tone": "#f1ead3", "r": 0.15, "height": 5.6},
+    {"use": "block", "at": [33.09, 12.71], "w": 2.2, "h": 0.5, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [33.09, 10.71], "w": 2.2, "h": 0.5, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [33.09, 8.71], "w": 2.2, "h": 0.5, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "block", "at": [33.09, 6.71], "w": 2.2, "h": 0.5, "tone": "#b9b3a0", "r": 0.15, "height": 4.1, "material": "metal"},
+    {"use": "leg", "at": [21.69, 6.17], "to": [-2.6, 0], "width": 0.5},
+    {"use": "leg", "at": [21.69, 8.71], "to": [-2.6, 0], "width": 0.5},
+    {"use": "leg", "at": [21.69, 11.26], "to": [-2.6, 0], "width": 0.5},
+    {"use": "leg", "at": [21.69, 13.79], "to": [-2.6, 0], "width": 0.5},
+    {"use": "vented", "id": "housing", "at": [9.3, 9.98], "w": 20, "h": 15.1, "tone": "#eef0ee", "height": 7.7, "title": {"tr": "AM2302 sensörü", "en": "AM2302 sensor"}, "info": {"tr": "Hava aralıklardan girer. İçeride nemi ve sıcaklığı ölçen iki parça ve küçük bir çip durur.", "en": "Air enters through the slots. Inside are two elements for humidity and temperature and a small chip."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "am2302", "where": "Section 6 (1), power and pins: 3.3-5.5V DC"},
+    "supplyVoltsMax": {"value": 5.5, "source": "am2302", "where": "Section 6 (1), power and pins: 3.3-5.5V DC", "when": {"tr": "Çalışma aralığının üst ucu. SIG teli de bu gerilime çıkar.", "en": "Upper end of the working range. The SIG wire rises to this voltage too."}},
+    "supplyMilliamps": {"value": 1.5, "source": "am2302", "where": "Section 7, electrical characteristics, current supply, measuring: 1 to 1.5 mA", "when": {"tr": "Ölçüm yaparken en çok.", "en": "At most while it measures."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 80, "source": "am2302"},
+    {"id": "humidity", "min": 0, "max": 100, "source": "am2302"}
+  ],
+  "works": {
+    "as": "dht",
+    "pins": {"data": "SIG"},
+    "source": "am2302",
+    "where": "Section 6 (2), communication and signal: start signal of the board, then 40 bits, tenths of a degree with a sign bit"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli (SIG) bir dijital pine bağla. Beyaz tel boşta kalır.", "en": "Connect the yellow wire (SIG) to a digital pin. The white one stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "DHT kütüphanesinde tür olarak DHT22 yaz. DHT11 yazarsan program çalışır ama saçma sayılar gösterir.", "en": "Write DHT22 as the type in the DHT library. With DHT11 the program runs but shows nonsense numbers."}, "pins": ["SIG"]},
+    {"text": {"tr": "Açılışta 1 saniye, iki okuma arasında 2 saniye bekle.", "en": "Wait 1 second after the start and 2 seconds between two readings."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Crowtail- AM2302 Humidity & Temperature Sensor, Elecrow wiki", "url": "https://www.elecrow.com/wiki/crowtail--am2302-humidity26temperature-sensor.html", "accessed": "2027-01-01"},
+    {"id": "brd", "title": "Crowtail- AM2302 Humidity & Temperature Sensor V2.0, Eagle files, Elecrow", "url": "https://www.elecrow.com/wiki/image/6/66/Crowtail-AM2302_Humidity%26Temperature_Sensor-V2.0.zip", "accessed": "2027-01-01"},
+    {"id": "am2302", "title": "AM2302/DHT22 digital humidity and temperature sensor, data sheet, Aosong (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Edge, holes, places of the parts and printed names: read from the maker's board file. Shape of the cable socket: photo on the wiki page. Drawn from scratch, without the logo of the maker. Size of the white sensor: drawing in its data sheet.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The wiki page gives a length of 43.2 mm; the edge in the board file is 40 mm, which is used. The colours of the wires are those of the other Crowtail pages."
+  }
+}

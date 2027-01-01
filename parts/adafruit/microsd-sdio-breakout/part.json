@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "id": "adafruit/microsd-sdio-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Micro SD SPI or SDIO Card Breakout Board - 3V ONLY! (4682)",
+  "title": {"tr": "3,3 V microSD kart modülü (Adafruit SDIO)", "en": "3.3 V microSD card board (Adafruit SDIO)"},
+  "category": "module",
+  "summary": {"tr": "ESP32 ve Pico gibi 3,3 V'luk kartlar için sade bir microSD yuvası: arada seviye çevirici olmadığı için hızlıdır. SPI ile kullanırsın; dört veri hattıyla daha hızlı olan SDIO yolu da dışarı çıkarılmıştır. Arduino Uno'ya bağlama, 5 V'luk sinyaller kartı bozar.", "en": "A plain microSD slot for 3.3 V boards such as an ESP32 or a Pico: fast, because there is no level shifter in between. You use it with SPI; the pins for SDIO, which is faster with four data lines, are brought out too. Do not connect it to an Arduino Uno, its 5 V signals damage the card."},
+  "chip": "microSD",
+  "aliases": ["4682", "microSD", "SD kart", "SD card", "SDIO", "SPI", "hafıza kartı", "memory card", "kart okuyucu", "card reader", "data logger", "veri kaydı"],
+  "size": [25.4, 22.86],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "3V", "at": [2.54, 20.32], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Yalnız 3,3 V ver. Kartın üstünde regülatör yoktur, 5 V microSD kartı bozar.", "en": "Give it 3.3 V only. There is no regulator on the board, and 5 V damages the microSD card."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [5.08, 20.32], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "CLK", "at": [7.62, 20.32], "kind": "input", "side": "bottom", "functions": ["SPI SCK", "SDIO CLK"]},
+    {"id": "SO", "at": [10.16, 20.32], "kind": "output", "side": "bottom", "functions": ["SPI MISO", "SDIO D0"], "notes": [{"level": "info", "text": {"tr": "Karttan gelen veri. SDIO ile çalışırken aynı deliğin adı D0'dır.", "en": "Data from the card. With SDIO the same hole is called D0."}, "source": "pinouts"}]},
+    {"id": "SI", "at": [12.7, 20.32], "kind": "input", "side": "bottom", "functions": ["SPI MOSI", "SDIO CMD"], "notes": [{"level": "info", "text": {"tr": "Karta giden veri. SDIO ile çalışırken aynı deliğin adı CMD'dir.", "en": "Data to the card. With SDIO the same hole is called CMD."}, "source": "pinouts"}]},
+    {"id": "CS", "at": [15.24, 20.32], "kind": "input", "side": "bottom", "functions": ["SPI CS", "SDIO D3"], "notes": [{"level": "info", "text": {"tr": "Kartı seçer: 0 iken kart dinler. SD kütüphanesine bu pinin numarasını verirsin.", "en": "Selects the card: it listens while this is 0. You give the number of this pin to the SD library."}, "source": "pinouts"}]},
+    {"id": "D1", "at": [17.78, 20.32], "kind": "io", "side": "bottom", "optional": true, "functions": ["SDIO D1"], "notes": [{"level": "info", "text": {"tr": "Yalnız SDIO için. SPI ile çalışırken boş kalır.", "en": "Only for SDIO. It stays open with SPI."}, "source": "pinouts"}]},
+    {"id": "DAT2", "at": [20.32, 20.32], "kind": "io", "side": "bottom", "optional": true, "functions": ["SDIO D2"], "notes": [{"level": "info", "text": {"tr": "Yalnız SDIO için. SPI ile çalışırken boş kalır.", "en": "Only for SDIO. It stays open with SPI."}, "source": "pinouts"}]},
+    {"id": "DET", "at": [22.86, 20.32], "kind": "output", "side": "bottom", "optional": true, "functions": ["Card detect"], "notes": [{"level": "info", "text": {"tr": "Kart yokken GND'ye bağlıdır, kart takılınca karttaki bir direnç onu 3,3 V'a çeker. Programda 1 okuyorsan kart takılıdır.", "en": "Tied to GND while there is no card; with a card inside a resistor on the board pulls it to 3.3 V. Reading 1 means a card is in."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [3.3, 14.73]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.32, 6.6], "rot": 90},
+    {"use": "resistor-array", "at": [3.3, 11.18], "w": 3.2, "h": 1.6, "ways": 4, "rot": 90},
+    {"use": "resistor-array", "at": [22.1, 11.18], "w": 3.2, "h": 1.6, "ways": 4, "rot": 90},
+    {"use": "block", "id": "slot", "at": [12.63, 8.35], "w": 14.2, "h": 15, "tone": "#c9ccce", "r": 0.3, "height": 1.9, "material": "metal", "title": {"tr": "Kart yuvası", "en": "Card slot"}, "info": {"tr": "microSD kart üst kenardan, yaylı yuvaya itilir. Bir daha itince dışarı çıkar. Takılıyken ucu kartın kenarından biraz taşar.", "en": "The microSD card is pushed in from the upper edge. Push again and it comes out. While it is in, its end sticks out a little over the board."}},
+    {"use": "block", "at": [10.1, 4.2], "w": 4, "h": 2.4, "tone": "#24282c", "r": 0.2, "height": 1.92},
+    {"use": "block", "at": [14.7, 4.2], "w": 4, "h": 2.4, "tone": "#24282c", "r": 0.2, "height": 1.92},
+    {"use": "block", "at": [8.8, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [9.9, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [11, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [11.7, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [13.3, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [14.3, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [15.3, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "block", "at": [16.3, 4.2], "w": 0.6, "h": 1.9, "tone": "#b9bdc1", "r": 0.05, "height": 1.94, "material": "metal"},
+    {"use": "silk-path", "at": [12.3, 12], "w": 10, "h": 6, "color": "#6d7276", "line": 0.35, "d": "M-3.2 -1.3V1.3M-1.4 -1.6V2.9M0.1 -1.6V2.9M4.1 -1.6V2.9M5.6 -1.6V2.9"},
+    {"use": "silk-text", "at": [12.7, 17.1], "text": "microSD SPI or SDIO", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [2.54, 18.55], "text": "3V", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [7.3, 18.55], "text": "CLK", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.05, 18.55], "text": "D0", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [12.75, 18.55], "text": "CMD", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [15.5, 18.55], "text": "D3", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [17.9, 18.55], "text": "D1", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [22.86, 18.55], "text": "DET", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [5.08, 21.97], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 21.97], "text": "SO", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.97], "text": "SI", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.97], "text": "CS", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [20.32, 21.97], "text": "DAT2", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 3.3, "source": "pinouts", "where": "Power Pins: MicroSD cards must use 3.3V, hooking 5V or VBAT to this pin will damage your microSD card", "when": {"tr": "Üreticinin yazdığı tek değer. Bunun üstü kartı bozar.", "en": "The only value the maker gives. More damages the card."}},
+    "ioVoltsMax": {"value": 3.3, "source": "pinouts", "where": "SPI Logic Pins: its an input to the chip and can use 3V logic only", "when": {"tr": "CLK, SI, CS ve SDIO pinleri için.", "en": "For CLK, SI, CS and the SDIO pins."}}
+  },
+  "works": {
+    "as": "sd-card",
+    "pins": {"select": "CS"},
+    "source": "library",
+    "where": "Library description: files on SD cards over SPI, with short 8.3 names"
+  },
+  "guide": [
+    {"text": {"tr": "3V pinini ESP32 ya da Pico'nun 3,3 V pinine, GND pinini GND'ye bağla. Kartının 5 V'luk pinini kullanma.", "en": "Connect 3V to the 3.3 V pin of an ESP32 or a Pico and GND to GND. Do not use the 5 V pin of your board."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "SPI pinlerini bağla. ESP32'de CLK 18, SO 19, SI 23, CS 5.", "en": "Connect the SPI pins. On an ESP32 CLK 18, SO 19, SI 23, CS 5."}, "pins": ["CLK", "SO", "SI", "CS"]},
+    {"text": {"tr": "Kartı bilgisayarda FAT32 olarak biçimlendir ve yuvaya it.", "en": "Format the card as FAT32 on a computer and push it into the slot."}},
+    {"text": {"tr": "Programda SD.begin(5) ile başla. Dosyaya yazdıktan sonra close() de, yoksa son satırlar karta geçmeyebilir.", "en": "Start with SD.begin(5) in the program. Call close() after writing to a file, or the last lines may not reach the card."}, "pins": ["CS"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Micro SD SPI or SDIO Card Breakout Board - 3V ONLY!, product 4682, Adafruit", "url": "https://www.adafruit.com/product/4682", "accessed": "2027-01-01"},
+    {"id": "pinouts", "title": "Adafruit MicroSD SPI or SDIO Card Breakout Board, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-microsd-spi-sdio/pinouts", "accessed": "2027-01-01"},
+    {"id": "library", "title": "SD library for Arduino, description in its repository, Arduino", "url": "https://github.com/arduino-libraries/SD/blob/master/docs/readme.md", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Adafruit MicroSD SPI or SDIO card breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MicroSD-SPI-or-SDIO-card-breakout-PCB", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. The slot: photos on the product page. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Only the SPI way is calculated, SDIO is not. DET does not tell in the calculation whether a card is inside. The guide names 4.7 kΩ for the resistor at DET, the board file 47 kΩ. The current depends on the card and is not named."
+  }
+}

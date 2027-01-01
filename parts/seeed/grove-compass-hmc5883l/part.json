@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "seeed/grove-compass-hmc5883l",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - 3-Axis Compass V1.0",
+  "title": {"tr": "Pusula sensörü (Grove HMC5883L)", "en": "Compass sensor (Grove HMC5883L)"},
+  "category": "sensor",
+  "summary": {"tr": "Dünyanın manyetik alanını ölçer, sen de bundan kuzeyi bulursun. Robotun hep aynı yöne gitmesi için uygundur. Motorlar, mıknatıslar ve demir vidalar onu şaşırtır; onu bunlardan en az bir karış uzağa koy ve kartı yatay tut.", "en": "It measures the magnetic field of the earth, and you find north from it. Good for a robot that has to keep its direction. Motors, magnets and iron screws confuse it; put it a hand's width away from them and keep the board level."},
+  "chip": "HMC5883L",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "3-Axis Compass", "HMC5883L", "pusula", "manyetometre", "manyetik alan", "kuzey", "yön", "magnetometer", "heading", "north", "0x1E", "I2C"],
+  "size": [24.2, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M22.1 12.2A0.1 0.1 0 0 1 22.2 12.1A2 2 0 0 0 24.2 10.1L24.2 9.9A2 2 0 0 0 22.2 7.9A0.1 0.1 0 0 1 22.1 7.8L22.1 0.8A0.8 0.8 0 0 0 21.3 0L14.3 0A0.1 0.1 0 0 0 14.2 0.1A2 2 0 0 1 12.2 2.1L12 2.1A2 2 0 0 1 10 0.1A0.1 0.1 0 0 0 9.9 0L2.9 0A0.8 0.8 0 0 0 2.1 0.8L2.1 7.8A0.1 0.1 0 0 1 2 7.9A2 2 0 0 0 0 9.9L0 10.1A2 2 0 0 0 2 12.1A0.1 0.1 0 0 1 2.1 12.2L2.1 19.2A0.8 0.8 0 0 0 2.9 20L9.9 20A0.1 0.1 0 0 0 10 19.9A2 2 0 0 1 12 17.9L12.2 17.9A2 2 0 0 1 14.2 19.9A0.1 0.1 0 0 0 14.3 20L21.3 20A0.8 0.8 0 0 0 22.1 19.2L22.1 12.2Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [6.51, 13], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [6.51, 11], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [6.51, 9], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA rise up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [6.51, 7], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.1, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [22.1, 10], "d": 2.2},
+    {"use": "mounting-hole", "id": "int", "at": [20.74, 18.64], "d": 0.9, "ring": 0.4, "title": {"tr": "Boş delik (INT)", "en": "Empty hole (INT)"}, "info": {"tr": "Çipin ölçüm hazır ucuna gider. Grove kablosu kullanırken boş kalır.", "en": "It leads to the pin that tells when a reading is ready. It stays empty while you use the Grove cable."}},
+    {"use": "passive", "at": [12.1, 4.29], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [20.61, 4.29], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "block", "at": [15.07, 12.18], "w": 1.6, "h": 3.2, "tone": "#24272a", "r": 0.1, "height": 0.5},
+    {"use": "chip", "id": "sensor", "hand": "feel:heading", "at": [18.68, 12.13], "w": 3, "h": 3, "sides": [0, 0], "height": 0.9, "text": ["5883"], "title": {"tr": "HMC5883L manyetik sensör", "en": "HMC5883L magnetic sensor"}, "info": {"tr": "Dünyanın zayıf manyetik alanını üç yönde ölçer. Kuzey bu üç sayıdan hesaplanır.", "en": "It measures the weak magnetic field of the earth in three directions. North is worked out from these three numbers."}},
+    {"use": "passive", "at": [19.09, 15.84], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [17.43, 16.22], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "sot23", "at": [15.28, 4.29], "pins": 3, "rot": 180},
+    {"use": "sot23", "at": [15.28, 8.1], "pins": 3, "rot": 270},
+    {"use": "sot23", "at": [19.09, 8.1], "pins": 3, "rot": 270},
+    {"use": "passive", "at": [20.48, 15.84], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "silk-text", "at": [11.11, 10.71], "text": "SDA", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.13, 12.75], "text": "SCL", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.13, 8.94], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.13, 7.06], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [17.69, 19.1], "text": "INT", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [10.1, 16.03], "text": "X", "size": 0.93, "rot": 180},
+    {"use": "silk-text", "at": [11.75, 17.3], "text": "Y", "size": 0.93, "rot": 180},
+    {"use": "silk-text", "at": [11.75, 15.65], "text": "Z", "size": 0.93, "rot": 180},
+    {"use": "silk-path", "at": [11.46, 16.23], "w": 2.6, "h": 2.6, "d": "M1.27 -1.14V1.27M0.89 0.89L1.27 1.27L1.65 0.89M1.14 -1.27H-1.27M-0.89 -1.65L-1.27 -1.27L-0.89 -0.89", "width": 0.15},
+    {"use": "block", "at": [9.61, 7], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [9.61, 9], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [9.61, 11], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [9.61, 13], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [6.81, 10], "w": 5.2, "h": 11.9, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [4.66, 10], "w": 0.9, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.81, 4.5], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.81, 15.5], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [9.06, 6.27], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [9.06, 13.73], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.51, 7], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.51, 9], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.51, 11], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [6.51, 13], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, input voltage: 3.3V, 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, input voltage: 3.3V, 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
+    "supplyMilliamps": {"value": 0.64, "source": "wiki", "where": "Specifications, measurement mode current 640 µA", "when": {"tr": "Ölçüm yaparken.", "en": "While it measures."}}
+  },
+  "i2c": {"addresses": ["0x1e"], "source": "datasheet"},
+  "senses": [
+    {"id": "heading"},
+    {"id": "roll"},
+    {"id": "pitch"}
+  ],
+  "works": {
+    "as": "hmc5883l",
+    "source": "datasheet",
+    "where": "Register list, gain settings and operating modes"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_HMC5883_U kütüphanesiyle mag.begin() yaz. Adresi 0x1E'dir ve değişmez.", "en": "With the library Adafruit_HMC5883_U write mag.begin(). The address is 0x1E and cannot be changed."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Yön = atan2(y, x). Sonuç radyandır; 57,3 ile çarpınca derece olur, eksiyse 360 ekle.", "en": "Heading = atan2(y, x). The result is in radians; times 57.3 makes degrees; add 360 if it is negative."}, "pins": ["SDA"]},
+    {"text": {"tr": "Telefonunu yaklaştırıp uzaklaştır: sayılar değişir. Bu yüzden sensörü yerine takınca yeniden ayarla.", "en": "Move your phone close and away again: the numbers change. That is why you adjust the sensor again once it is in its place."}, "pins": ["SDA"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - 3-Axis Compass V1.0, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-3-Axis_Compass_V1.0/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - 3-Axis Digital Compass v1.2, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-3-Axis_Compass_V1.0/res/Grove-3-Axis_Digital_Compass_Eagle_File.zip", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "HMC5883 data sheet, Honeywell (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-3-Axis_Compass_V1.0/res/HMC5883.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The data sheet at Seeed is headed HMC5883, without the L; page and board file name the HMC5883L. This chip is no longer made and later Grove compasses carry another chip with another address. The outline is the one of a Grove board of the same size."
+  }
+}

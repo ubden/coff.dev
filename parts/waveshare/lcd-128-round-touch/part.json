@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "waveshare/lcd-128-round-touch",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "1.28inch Touch LCD",
+  "title": {"tr": "Yuvarlak dokunmatik ekran (1,28 inç)", "en": "Round display with touch (1.28 inch)"},
+  "category": "display",
+  "summary": {"tr": "240 x 240 noktalı yuvarlak bir renkli ekran, camı parmağı da algılar. Bu programda dokunma çalışmaz, resim çalışır. Oda termostatının düğmesi ya da kol saati gibi yuvarlak şeyler yapmak için uygundur.", "en": "A round colour display with 240 x 240 dots whose glass also feels a finger. In this program the touch does not work, the picture does. Good for round things such as the dial of a room thermostat or a wrist watch."},
+  "chip": "GC9A01",
+  "aliases": ["24155", "GC9A01", "GC9A01A", "CST816S", "IPS", "TFT", "renkli ekran", "colour display", "color display", "LCD", "SPI ekran", "yuvarlak ekran", "round display", "dokunmatik ekran", "touch screen", "1.28 inch", "1,28 inç", "240x240"],
+  "size": [38.5, 45.6],
+  "pcb": {"outline": {"shape": "path", "d": "M5.4 31.6A18.5 18.5 0 1 1 33.1 31.6L26.37 39.89H12.13Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "TP_RST", "optional": true, "style": "flat", "at": [11.75, 44.5], "kind": "input", "side": "bottom", "functions": ["Touch reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca dokunma çipi CST816S baştan başlar. Bu program dokunmayı hesaplamaz, boş bırakabilirsin.", "en": "The touch chip CST816S restarts when this is 0. This program does not calculate touches, so you may leave it open."}, "source": "wiki"}]},
+    {"id": "TP_INT", "optional": true, "style": "flat", "at": [13, 44.5], "kind": "output", "side": "bottom", "functions": ["Touch interrupt"], "notes": [{"level": "info", "text": {"tr": "Cama dokununca kartına haber veren teldir. Bu program dokunmayı hesaplamaz, boş bırakabilirsin.", "en": "The wire that tells your board when the glass is touched. This program does not calculate touches, so you may leave it open."}, "source": "wiki"}]},
+    {"id": "TP_SCL", "optional": true, "style": "flat", "at": [14.25, 44.5], "kind": "input", "side": "bottom", "functions": ["Touch I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Dokunma çipinin I2C saat hattıdır. Bu program dokunmayı hesaplamaz, boş bırakabilirsin.", "en": "The I2C clock line of the touch chip. This program does not calculate touches, so you may leave it open."}, "source": "wiki"}]},
+    {"id": "TP_SDA", "optional": true, "style": "flat", "at": [15.5, 44.5], "kind": "io", "side": "bottom", "functions": ["Touch I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Parmağın yeri bu I2C hattından okunur. Bu program dokunmayı hesaplamaz, boş bırakabilirsin.", "en": "The place of the finger is read over this I2C line. This program does not calculate touches, so you may leave it open."}, "source": "wiki"}]},
+    {"id": "LCD_BL", "style": "flat", "at": [16.75, 44.5], "kind": "input", "side": "bottom", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır. Boş kalırsa ekran karanlıktır. Hep yansın istersen VCC hattına bağla, kısmak istersen PWM veren bir pine.", "en": "The switch of the backlight. While it is open the screen is dark. Connect it to VCC to keep it lit, or to a pin with PWM to dim it."}, "source": "sch"}]},
+    {"id": "LCD_RST", "style": "flat", "at": [18, 44.5], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "LCD_DC", "style": "flat", "at": [19.25, 44.5], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "LCD_CS", "style": "flat", "at": [20.5, 44.5], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}]},
+    {"id": "SCLK", "style": "flat", "at": [21.75, 44.5], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "MOSI", "style": "flat", "at": [23, 44.5], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "MISO", "optional": true, "style": "flat", "at": [24.25, 44.5], "kind": "output", "side": "bottom", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ekrandan geri okumak içindir. Resim çizmek için gerekmez, boş kalabilir.", "en": "For reading back from the display. Drawing a picture does not need it, so it may stay open."}, "source": "wiki"}]},
+    {"id": "GND", "style": "flat", "at": [25.5, 44.5], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "style": "flat", "at": [26.75, 44.5], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [19.25, 42], "w": 19.8, "h": 7.2, "tone": "#ece7da", "r": 0.3, "height": 0.6, "material": "plastic-white"},
+    {"use": "plug", "id": "connector", "at": [19.25, 43.9], "w": 17.3, "h": 2.4, "ways": 13, "tone": "#ece7da", "height": 0.8, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Kartın arka yüzündedir. 13 telli kablonun ucu buraya takılır. Tellerin rengine güvenme, kartın arkasındaki yazıları oku.", "en": "It sits on the back of the board. The end of the 13-wire cable goes in here. Do not trust the colours of the wires, read the names on the back of the board."}},
+    {"use": "silk-text", "at": [11.75, 41.3], "text": "TP_RST", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [13, 41.3], "text": "TP_INT", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [14.25, 41.3], "text": "TP_SCL", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [15.5, 41.3], "text": "TP_SDA", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [16.75, 41.3], "text": "LCD_BL", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [18, 41.3], "text": "LCD_RST", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [19.25, 41.3], "text": "LCD_DC", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [20.5, 41.3], "text": "LCD_CS", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [21.75, 41.3], "text": "SCLK", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [23, 41.3], "text": "MOSI", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [24.25, 41.3], "text": "MISO", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [25.5, 41.3], "text": "GND", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-text", "at": [26.75, 41.3], "text": "VCC", "size": 0.56, "weight": 700, "rot": -90, "color": "#4a4538"},
+    {"use": "silk-path", "at": [19.25, 19.25], "w": 38.5, "h": 38.5, "fill": true, "color": "#15171a", "d": "M-14.64 12.5A19.25 19.25 0 1 1 14.64 12.5L7.15 19.25H-7.15Z"},
+    {"use": "block", "at": [19.25, 39.1], "w": 12.4, "h": 1.3, "tone": "#241d17", "r": 0.2, "height": 0.8},
+    {"use": "screen", "id": "screen", "at": [19.25, 19.1], "w": 32.4, "h": 32.4, "frame": [2.2, 2.2, 2.2, 2.2], "kind": "tft", "pixels": [240, 240], "height": 1.8, "round": true, "title": {"tr": "Yuvarlak IPS ekran", "en": "Round IPS screen"}, "info": {"tr": "240 x 240 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Köşeleri yoktur: programın köşelere çizdiği şeyler görünmez. Arka ışık yanmazsa resim de görünmez.", "en": "240 x 240 dots, each made of a red, a green and a blue part. It has no corners: what the program draws there cannot be seen. Without the backlight the picture cannot be seen either."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyMilliamps": {"value": 33.2, "source": "wiki", "where": "Questions and answers, maximum power consumption: 3.3V 33.2mA", "when": {"tr": "3,3 V ile, modülün en çok harcadığı an.", "en": "At 3.3 V, when the module takes the most."}},
+    "inputHighVoltsMin": {"value": 4.6, "ofSupply": 0.92, "source": "shifter", "where": "Section 5.3, high-level input voltage of the B-port, min VCCI - 0.4 V; calculated for 5 V", "when": {"tr": "VCC 5 V iken. Bu yüzden VCC 5 V iken 3,3 V sinyal yetmez. 3,3 V ile beslersen 2,9 V yeter.", "en": "With VCC at 5 V, so a 3.3 V signal is not enough then. With a 3.3 V supply 2.9 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "Level conversion: the signals of the socket lie on the VCC side of the converter", "when": {"tr": "VCC 5 V iken. Sinyal, besleme gerilimini geçmemeli.", "en": "With VCC at 5 V. The signal must not exceed the supply voltage."}}
+  },
+  "works": {
+    "as": "gc9a01",
+    "pins": {"command": "LCD_DC", "select": "LCD_CS", "reset": "LCD_RST", "light": "LCD_BL"},
+    "source": "sch",
+    "where": "LCD_BL switches the transistor of the backlight; R14 pulls its gate down, so an open pin means dark"
+  },
+  "guide": [
+    {"text": {"tr": "VCC telini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND pinine gider.", "en": "Connect the VCC wire to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCLK pinini kartın SCK pinine, MOSI pinini MOSI pinine bağla. LCD_CS, LCD_DC ve LCD_RST için üç boş dijital pin seç. MISO boş kalabilir.", "en": "Connect SCLK to SCK and MOSI to MOSI of the board. Choose three free digital pins for LCD_CS, LCD_DC and LCD_RST. MISO may stay open."}, "pins": ["SCLK", "MOSI", "LCD_CS", "LCD_DC", "LCD_RST", "MISO"]},
+    {"text": {"tr": "LCD_BL pinini boş bırakma, yoksa ekran karanlık kalır. VCC hattına ya da PWM veren bir pine bağla.", "en": "Do not leave LCD_BL open or the screen stays dark. Connect it to VCC or to a pin with PWM."}, "pins": ["LCD_BL"]},
+    {"text": {"tr": "Programda Adafruit_GC9A01A kütüphanesini kullan ve tft.begin(); yaz.", "en": "In the program use the library Adafruit_GC9A01A and write tft.begin();"}},
+    {"text": {"tr": "Yazıyı ortaya yakın yaz. Ekran yuvarlak olduğu için sol üst köşeye, (0, 0) noktasına yazdığın harfler görünmez.", "en": "Write text near the middle. The screen is round, so letters at the upper left corner, the point (0, 0), cannot be seen."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.28inch Touch LCD, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/1.28inch_Touch_LCD", "accessed": "2027-01-01"},
+    {"id": "product", "title": "1.28inch Touch LCD, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/1.28inch-touch-lcd.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "1.28inch Touch LCD schematic, Waveshare", "url": "https://files.waveshare.com/upload/c/c8/1.28inch_Touch_LCD_Schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "shifter", "title": "TXS0108E 8-bit bidirectional voltage-level translator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline 38.5 x 39.89 mm and foot: size drawing on the product page. Picture 32.4 mm across: wiki page. The socket sits on the back; here it is drawn a little beyond the lower edge, the side on which the cable leaves, so that its thirteen contacts can be reached, in the order printed on the back. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The touch chip CST816S is not simulated. The diagram names the converter TXB0108PWR, but the chip on the photo is marked YF08E, which means TXS0108E at Texas Instruments; the limits are those of the TXS0108E. The current is published only for 3.3 V."
+  }
+}

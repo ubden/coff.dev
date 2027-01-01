@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "m5stack/unit-earth",
+  "kind": "part",
+  "brand": "M5Stack",
+  "name": "Unit Earth",
+  "title": {"tr": "Toprak nemi sensörü (M5Stack Unit Earth)", "en": "Soil moisture sensor (M5Stack Unit Earth)"},
+  "category": "sensor",
+  "summary": {"tr": "Çatalını saksıya saplarsın, toprağın kuruyup kurumadığını söyler. Islak toprak elektriği daha iyi iletir, bu yüzden toprak ıslandıkça beyaz teldeki sayı düşer. Sulama hatırlatıcısı için sarı tel yeter. Metal kollar suda zamanla aşınır: toprakta sürekli bırakma, ölç ve çıkar.", "en": "Stick its fork into a flower pot and it tells whether the soil is dry. Wet soil conducts better, so the number on the white wire falls as the soil gets wetter. For a watering reminder the yellow wire is enough. The metal prongs wear away in water: do not leave it in the soil, measure and take it out."},
+  "aliases": ["M5Stack", "M5 Unit", "Grove", "Unit Earth", "U019", "soil moisture", "toprak nemi", "nem", "saksı", "sulama", "plant", "watering", "LM393"],
+  "size": [24, 64.3],
+  "pins": [
+    {"id": "GND", "at": [9, 62.7], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "Black wire."}, "source": "page"}]},
+    {"id": "5V", "at": [11, 62.7], "kind": "supply", "style": "socket", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "Red wire."}, "source": "page"}, {"level": "info", "text": {"tr": "5 V ver. İçerideki regülatör bunu sensör için 3,3 V’a düşürür; 3,3 V verirsen sensöre daha azı kalır.", "en": "Give it 5 V. The regulator inside lowers it to 3.3 V for the sensor; from 3.3 V less than that would be left."}, "source": "sch"}]},
+    {"id": "DOUT", "at": [13, 62.7], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["1 when dry"], "notes": [{"level": "info", "text": {"tr": "Sarı tel.", "en": "Yellow wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Toprak kuruysa 1, mavi vidayla ayarladığın sınırdan ıslaksa 0.", "en": "1 while the soil is dry, 0 when it is wetter than the limit set with the blue screw."}, "source": "sch"}]},
+    {"id": "AOUT", "at": [15, 62.7], "kind": "output", "style": "socket", "side": "bottom", "optional": true, "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 3.3, "source": "sch", "where": "10 kΩ from the probe to the 3.3 V of the regulator HT7533"}}, "notes": [{"level": "info", "text": {"tr": "Beyaz tel.", "en": "White wire."}, "source": "page"}, {"level": "info", "text": {"tr": "Kuruda 3,3 V’a yakındır, toprak ıslandıkça düşer.", "en": "Close to 3.3 V when dry; it falls as the soil gets wetter."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "id": "probe", "hand": "feel:moisture", "at": [7.95, 17], "w": 4.1, "h": 33, "width": 0.1, "fill": true, "color": "#c9a24a", "d": "M-2 16.4V-13L0 -16.4L2 -13V16.4Z", "title": {"tr": "Toprak çatalı", "en": "Soil fork"}, "info": {"tr": "İki kolunu toprağa sapla. Aralarından geçen çok küçük akım toprağın ne kadar ıslak olduğunu söyler.", "en": "Stick both prongs into the soil. The tiny current between them tells how wet it is."}},
+    {"use": "silk-path", "at": [16.05, 17], "w": 4.1, "h": 33, "width": 0.1, "fill": true, "color": "#c9a24a", "d": "M-2 16.4V-13L0 -16.4L2 -13V16.4Z"},
+    {"use": "block", "id": "case", "at": [12, 48.3], "w": 24, "h": 32, "tone": "#f1f2f1", "r": 4, "height": 8, "material": "plastic-white", "title": {"tr": "Gövde", "en": "Housing"}, "info": {"tr": "Beyaz plastik gövde devreyi korur. İki deliğe 5 mm’lik LEGO pimi ya da vida girer.", "en": "The white plastic housing protects the circuit. The two holes take a 5 mm LEGO pin or a screw."}},
+    {"use": "disc", "at": [4, 52.3], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [4, 52.3], "d": 5},
+    {"use": "disc", "at": [20, 52.3], "d": 4.9, "tone": "#1b1e22", "height": 8.02},
+    {"use": "mounting-hole", "at": [20, 52.3], "d": 5},
+    {"use": "trimmer", "id": "trimmer", "at": [12, 40.2], "w": 6.9, "h": 7.1, "tone": "#2f74c4", "title": {"tr": "Eşik vidası", "en": "Threshold screw"}, "info": {"tr": "Sarı telin hangi ıslaklıkta 0 olacağını bu vidayla ayarlarsın.", "en": "This screw sets how wet the soil must be until the yellow wire turns to 0."}},
+    {"use": "block", "id": "socket", "at": [12, 60.9], "w": 10, "h": 6.8, "tone": "#2a2c30", "r": 0.2, "height": 8.03, "title": {"tr": "Kablo yuvası (HY2.0-4P)", "en": "Cable socket (HY2.0-4P)"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer. Siyah yuva I2C değil, ayrı sinyaller taşır.", "en": "The Grove cable with four wires goes here. It fits in one direction only. A black socket carries separate signals, not I2C."}},
+    {"use": "block", "at": [12, 62.1], "w": 5.6, "h": 4.4, "tone": "#101113", "r": 0.1, "height": 8.05},
+    {"use": "block", "at": [12, 60.3], "w": 4.8, "h": 1.2, "tone": "#2a2c30", "r": 0.15, "height": 8.07},
+    {"use": "block", "at": [11, 61.6], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"},
+    {"use": "block", "at": [13, 61.6], "w": 0.5, "h": 1.2, "tone": "#d7dbde", "r": 0.05, "height": 8.06, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}}
+  },
+  "senses": [
+    {"id": "moisture"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"AOUT": {"of": "moisture", "at": [[0, 3.3], [30, 2.4], [70, 1.5], [100, 1]], "ohms": 10000}, "DOUT": {"of": "moisture", "at": [[62, 3.3], [63, 0]], "ohms": 10000, "sinks": 38}},
+    "source": "sch",
+    "where": "The probe lies between the white wire and GND with 10 kΩ to 3.3 V; LM393 compares it with the trimmer, 10 kΩ to 3.3 V at its output. The voltages for each moisture are an example, the screw stands in the middle at 1.65 V. The 38 Ω of the output when it is 0 are an example too"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
+    {"text": {"tr": "Beyaz teli bir analog pine, sarı teli bir dijital giriş pinine bağla. Birini kullanmayacaksan boş bırakabilirsin.", "en": "Connect the white wire to an analog pin and the yellow one to a digital input. Leave one open if you do not need it."}, "pins": ["AOUT", "DOUT"]},
+    {"text": {"tr": "Çatalı önce havada, sonra bir bardak suda ölç ve iki sayıyı yaz. Toprağın sayısı bu ikisinin arasında kalır.", "en": "Measure in the air first, then in a glass of water, and write both numbers down. Soil gives a number in between."}, "pins": ["AOUT"]},
+    {"text": {"tr": "Çatalı yalnız beyaz gövdeye kadar suya sok. Gövde su geçirir.", "en": "Dip the fork only as far as the white housing. The housing is not waterproof."}},
+    {"text": {"tr": "Uno, sarı teldeki 3,3 V’u 1 olarak okur. digitalRead() 1 verirse saksıyı sulama zamanı gelmiştir.", "en": "An Uno reads the 3.3 V on the yellow wire as 1. When digitalRead() gives 1 it is time to water the plant."}, "pins": ["DOUT"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "Unit Earth, M5Stack documentation", "url": "https://docs.m5stack.com/en/unit/Unit_Earth", "accessed": "2027-01-01"},
+    {"id": "size", "title": "Drawing with the measures of the housing, M5Stack", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/earth/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Schematic of the unit, M5Stack", "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/728/U019_UNIT_EARTH_SCHE.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing, holes, openings and plug: measured in the drawing with measures and the photos of the maker. Order of the pins: label on the back, seen from the front. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker names no voltages for dry or wet soil; the four voltages are an example. The blue screw does not turn in the program and stands in the middle. The maker gives no current."
+  }
+}

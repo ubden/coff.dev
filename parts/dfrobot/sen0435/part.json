@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0435",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0435 Fermion: MCP9808 High Accuracy Temperature Sensor",
+  "title": {"tr": "Hassas sıcaklık sensörü (DFRobot MCP9808)", "en": "Precise temperature sensor (DFRobot MCP9808)"},
+  "category": "sensor",
+  "summary": {"tr": "Sıcaklığı çoğu zaman çeyrek derece, en kötü yarım derece hatayla ölçer. Kuluçka makinesi gibi yarım derecenin önemli olduğu yerler içindir. Bu kartın adresi alıştığın 0x18 değil 0x1F'dir. Pinlerini sen lehimlersin.", "en": "It measures temperature to a quarter of a degree as a rule and to half a degree at worst, for places where that matters, such as an incubator. The address of this board is 0x1F and not the usual 0x18. You solder its pins yourself."},
+  "chip": "MCP9808",
+  "aliases": ["SEN0435", "MCP9808", "Fermion", "sıcaklık", "termometre", "kuluçka", "hassas", "temperature", "thermometer", "incubator", "precise", "I2C", "0x1F"],
+  "size": [23, 18.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "A2", "optional": true, "at": [2.6, 17.03], "kind": "input", "side": "bottom", "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres seçici. Boşken 1'dir. GND'ye bağlayınca adres 4 azalır.", "en": "Address selector. Open it counts as 1. Joined with GND it lowers the address by 4."}, "source": "sch"}]},
+    {"id": "A1", "optional": true, "at": [5.14, 17.03], "kind": "input", "side": "bottom", "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres seçici. Boşken 1'dir. GND'ye bağlayınca adres 2 azalır.", "en": "Address selector. Open it counts as 1. Joined with GND it lowers the address by 2."}, "source": "sch"}]},
+    {"id": "A0", "optional": true, "at": [7.68, 17.03], "kind": "input", "side": "bottom", "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adres seçici. Boşken 1'dir. GND'ye bağlayınca adres 1 azalır.", "en": "Address selector. Open it counts as 1. Joined with GND it lowers the address by 1."}, "source": "sch"}]},
+    {"id": "ALE", "optional": true, "at": [10.22, 17.03], "kind": "output", "side": "bottom", "functions": ["Alarm", "SINK"], "notes": [{"level": "info", "text": {"tr": "Programla koyduğun sıcaklık sınırı geçince 0 olur. Karttaki 10 kΩ direnç onu 1'de tutar. Boş kalabilir.", "en": "Goes to 0 when the temperature passes a limit you set. The 10 kΩ resistor on the board holds it at 1. It can stay open."}, "source": "sch"}]},
+    {"id": "SDA", "at": [12.76, 17.03], "kind": "io", "side": "bottom", "functions": ["I2C SDA"]},
+    {"id": "SCL", "at": [15.3, 17.03], "kind": "input", "side": "bottom", "functions": ["I2C SCL"]},
+    {"id": "GND", "at": [17.84, 17.03], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [20.38, 17.03], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SDA ve SCL, 10 kΩ dirençlerle bu gerilime bağlıdır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SDA and SCL are tied to this voltage with 10 kΩ resistors."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2, "ring": 0.75},
+    {"use": "mounting-hole", "at": [20.5, 2.5], "d": 2, "ring": 0.75},
+    {"use": "silk-path", "at": [11.55, 2.4], "w": 10, "h": 3, "width": 0.9, "color": "#05080a", "d": "M-4.6 1V-1H4.6V1"},
+    {"use": "silk-path", "at": [11.55, 9.1], "w": 10, "h": 3, "width": 0.9, "color": "#05080a", "d": "M-4.6 -1V1H4.6V-1"},
+    {"use": "passive", "at": [7.05, 5.8], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "sensor", "at": [11.5, 5.8], "w": 3, "h": 3, "sides": [4, 0], "pitch": 0.65, "height": 0.9, "mark": "bottom-right", "hand": "feel:celsius", "title": {"tr": "MCP9808 sensörü", "en": "MCP9808 sensor"}, "info": {"tr": "Sıcaklığı kendi gövdesiyle ölçer. Çevresindeki oyuklar, kartın ısısının ona geçmesini zorlaştırır.", "en": "It feels the temperature with its own body. The slots around it make it hard for the heat of the board to reach it."}},
+    {"use": "passive", "at": [7.2, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [8.9, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.6, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [12.3, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [15.7, 12.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [2.6, 14.9], "text": "A2", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [5.14, 14.9], "text": "A1", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7.68, 14.9], "text": "A0", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.22, 14.9], "text": "ALE", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.76, 14.9], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [15.3, 14.9], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [17.84, 14.9], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [20.38, 14.9], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [1.1, 8.3], "text": "MCP9808 Digital", "size": 0.95, "weight": 700, "rot": -90, "color": "#c79a3a"},
+    {"use": "silk-text", "at": [2.4, 8.3], "text": "Temperature", "size": 0.95, "weight": 700, "rot": -90, "color": "#c79a3a"},
+    {"use": "silk-text", "at": [3.7, 8.3], "text": "Sensor (V1.0)", "size": 0.95, "weight": 700, "rot": -90, "color": "#c79a3a"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "wiki", "where": "Specification, supply voltage 2.7~5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specification, supply voltage 2.7~5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.2, "source": "wiki", "where": "Specification, operating current 200 µA (typical); 400 µA at most in the data sheet of the chip", "when": {"tr": "Ölçerken, tipik.", "en": "While it measures, typical."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors R3 and R2 from SDA and SCL to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "resistors": [["ALE", "VCC", 10000]],
+  "i2c": {"addresses": ["0x1f", "0x1e"], "leg": {"pin": "A0", "ground": "0x1e", "plus": "0x1f"}, "source": "sch"},
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "mcp9808",
+    "pins": {"out": "ALE"},
+    "source": "datasheet",
+    "where": "Section 5.1 (registers) and 5.2 (features, alert output)"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. GND pini GND'ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_MCP9808 kütüphanesinde adresi yaz: sensor.begin(0x1F). Yazmazsan 0x18'i arar ve sensörü bulamaz.", "en": "With the library Adafruit_MCP9808 write the address: sensor.begin(0x1F). Without it, it looks for 0x18 and does not find the sensor."}},
+    {"text": {"tr": "sensor.readTempC() dereceyi verir. En ince ölçüm yaklaşık 250 ms sürer; daha hızlı okursan aynı sayıyı görürsün.", "en": "sensor.readTempC() gives the degrees. The finest measurement takes about 250 ms; read faster and you see the same number."}},
+    {"text": {"tr": "Aynı hatta sekiz tane kullanabilirsin. A0'ı GND'ye bağlayınca adres 0x1E, A0 ve A1'i bağlayınca 0x1C olur.", "en": "Eight of them fit on the same wires. With A0 at GND the address is 0x1E, with A0 and A1 it is 0x1C."}, "pins": ["A0", "A1", "A2"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Fermion: MCP9808 High Accuracy Temperature Sensor (SEN0435), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0435/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Fermion: MCP9808 High Accuracy Temperature Sensor, schematic, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21795/SEN0435_mcp9808-temperature-sensor_schematics_1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "dim", "title": "Fermion: MCP9808 High Accuracy Temperature Sensor, drawing with measures, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21795/SEN0435_mcp9808-temperature-sensor_dimension_1.0.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "MCP9808 data sheet, Microchip (copy at DFRobot)", "url": "https://dfimg.dfrobot.com/wiki/21795/SEN0435_mcp9808-temperature-sensor_datasheet_1.0.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, holes, header, slots, parts and print: measured in the drawing with measures of the maker. Drawn from scratch, without the logos.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The alarm pin is printed ALE on the board, ALT in the table and ALERT in the schematic; the print is used. Of the three address pins only A0 changes the address here: joining A1 or A2 with GND does nothing in the simulation."
+  }
+}

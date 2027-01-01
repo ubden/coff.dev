@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "adafruit/fsr-square-mf02a",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Square Force-Sensitive Resistor (FSR) [Alpha MF02A-N-221-A01]",
+  "title": {"tr": "Kare kuvvet sensörü, büyük (FSR, Alpha MF02A)", "en": "Square force sensor, large (FSR, Alpha MF02A)"},
+  "category": "sensor",
+  "summary": {"tr": "Kenarı yaklaşık 4 cm olan kare bir basınç yüzeyi. Paspasın altına koyarsan üstüne basılınca ışık yakarsın, sandalyeye koyarsan birinin oturduğunu anlarsın. Ne kadar sert basıldığını kabaca söyler. Tuzağı büyüklüğüdür: karenin neresine bastığını söyleyemez, kaç kilo olduğunu da ölçemez.", "en": "A square pressure pad with sides of about 4 cm. Under a mat it switches a light when someone steps on it, in a chair it notices that somebody sits there. It roughly tells how hard it is pressed. The trap is its size: it cannot tell where on the square you press, and it cannot weigh anything."},
+  "aliases": ["1075", "MF02A-N-221-A01", "MF02A", "FSR", "FSR406", "FSR 406", "kuvvet", "basınç", "oturma", "paspas", "force", "pressure", "seat", "mat", "Alpha", "kuvvet duyarlı direnç", "force sensitive resistor"],
+  "size": [43.7, 87.4],
+  "pins": [
+    {"id": "1", "at": [20.58, 87.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Aslında bir dirençtir ve yönü yoktur: iki bacaktan hangisini nereye bağladığın fark etmez.", "en": "It is basically a resistor and has no direction: it does not matter which leg goes where."}, "source": "product"}, {"level": "caution", "text": {"tr": "Bacakları lehimlemeye çalışma: havya birkaç saniyede plastiği eritir. Breadboard'a, klemense ya da dişi konnektöre tak.", "en": "Do not try to solder the legs: the iron melts the plastic within a few seconds. Use a breadboard, a terminal block or a female connector."}, "source": "product"}]},
+    {"id": "2", "at": [23.12, 87.1], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Kuvvet", "en": "Force"}, "steps": [{"label": {"tr": "Basılmıyor", "en": "Not pressed"}, "ohms": 20000000}, {"label": {"tr": "Hafif basış", "en": "Light press"}, "ohms": 30000}, {"label": {"tr": "Orta basış", "en": "Medium press"}, "ohms": 6000}, {"label": {"tr": "Sert basış", "en": "Hard press"}, "ohms": 1000}], "source": "learn"},
+  "drawing": [
+    {"use": "leg", "at": [20.58, 83], "to": [0, 4.4], "width": 0.7},
+    {"use": "leg", "at": [23.12, 83], "to": [0, 4.4], "width": 0.7},
+    {"use": "block", "id": "tail", "at": [21.85, 62.4], "w": 7.62, "h": 40.6, "tone": "#2f8f86", "r": 0.3, "height": 0.35, "title": {"tr": "Şerit", "en": "Tail"}, "info": {"tr": "İçinden iki gümüş yol geçer. Bacakları zorlamamak için şeridi bantla sabitle.", "en": "Two silver tracks run inside. Fix the tail with tape so that nothing pulls at the legs."}},
+    {"use": "block", "at": [20.5, 62.4], "w": 1.5, "h": 40.2, "tone": "#d5d8d3", "r": 0.2, "height": 0.38},
+    {"use": "block", "at": [23.2, 62.4], "w": 1.5, "h": 40.2, "tone": "#d5d8d3", "r": 0.2, "height": 0.38},
+    {"use": "block", "at": [21.85, 21.85], "w": 43.7, "h": 43.7, "tone": "#26292b", "r": 2, "height": 0.45},
+    {"use": "block", "id": "pad", "at": [21.85, 21.85], "w": 39.6, "h": 39.6, "tone": "#c2bdac", "r": 0.6, "height": 0.5, "title": {"tr": "Basılan yer", "en": "Place to press"}, "info": {"tr": "Kenarı 39,6 mm olan karenin tamamı basıncı algılar. Üstüne konan düz ve sert bir plaka kuvveti daha eşit dağıtır.", "en": "The whole square with sides of 39.6 mm senses pressure. A flat stiff plate on top spreads the force more evenly."}},
+    {"use": "silk-path", "at": [21.85, 21.85], "w": 39, "h": 39, "color": "#99958a", "width": 0.35, "d": "M-19.2 -19.2H19.2 M-19.2 -17.6H19.2 M-19.2 -16H19.2 M-19.2 -14.4H19.2 M-19.2 -12.8H19.2 M-19.2 -11.2H19.2 M-19.2 -9.6H19.2 M-19.2 -8H19.2 M-19.2 -6.4H19.2 M-19.2 -4.8H19.2 M-19.2 -3.2H19.2 M-19.2 -1.6H19.2 M-19.2 0H19.2 M-19.2 1.6H19.2 M-19.2 3.2H19.2 M-19.2 4.8H19.2 M-19.2 6.4H19.2 M-19.2 8H19.2 M-19.2 9.6H19.2 M-19.2 11.2H19.2 M-19.2 12.8H19.2 M-19.2 14.4H19.2 M-19.2 16H19.2 M-19.2 17.6H19.2 M-19.2 19.2H19.2"},
+    {"use": "block", "at": [20.58, 82.4], "w": 1.5, "h": 2.6, "tone": "#c3c8cc", "r": 0.2, "height": 0.6, "material": "metal"},
+    {"use": "block", "at": [23.12, 82.4], "w": 1.5, "h": 2.6, "tone": "#c3c8cc", "r": 0.2, "height": 0.6, "material": "metal"}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Bir bacağı kartın 3,3 V pinine, Uno gibi 5 V'luk bir kartta 5 V pinine bağla.", "en": "Connect one leg to the 3.3 V pin of the board, on a 5 V board like the Uno to 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağı analog okuyan bir pine bağla ve bu pin ile GND arasına 10 kΩ direnç koy. Sert bastıkça okuduğun sayı büyür: Uno'da hafif dokunuşta yaklaşık 255, sert basışta 930.", "en": "Connect the other leg to a pin that reads analog values and put 10 kΩ between this pin and GND. The harder you press, the bigger the number: on an Uno about 255 for a light touch and 930 for a hard press."}, "pins": ["2"]},
+    {"text": {"tr": "Üstüne bir insan çıkınca sayı hemen en yüksek değere yaklaşır. \"Biri var mı\" diye sor, \"kaç kilo\" diye sorma.", "en": "When a person stands on it, the number comes close to its highest value at once. Ask \"is someone there\", not \"how many kilograms\"."}},
+    {"text": {"tr": "Sensörü düz bir yere koy. Eğri yerde folyo bükülür ve kimse basmadan da değer verebilir.", "en": "Put the sensor on a flat surface. On a curve the foil bends and may give a reading although nobody presses."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Square Force-Sensitive Resistor (FSR) [Alpha MF02A-N-221-A01], product 1075, Adafruit", "url": "https://www.adafruit.com/product/1075", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Membrane Force Sensor MF02A-N-221-A01, Taiwan Alpha Electronic (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/1075/MF02A__c3_a2_c2_96_c2_a1_A01-2634350.pdf", "accessed": "2027-01-01"},
+    {"id": "learn", "title": "Force Sensitive Resistor (FSR), Using an FSR, Adafruit Learning System", "url": "https://learn.adafruit.com/force-sensitive-resistor-fsr/using-an-fsr", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Data sheet, page 1: active area 39.6 mm, outside 43.7 mm, 83.1 mm long without the legs, legs 4 mm, tail 7.62 mm wide, legs 2.54 mm apart. Colours and the direction of the tracks: photo of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop names 1 to 49 N, the data sheet 0.3 to 9.8 N. The steps come from the Adafruit guide, whose table was made for a small round sensor; here they only show the direction, so they carry no grams. No limit for the current was found. The hints about a plate and flat ground are general practice."
+  }
+}

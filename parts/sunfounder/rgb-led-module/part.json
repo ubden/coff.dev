@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "sunfounder/rgb-led-module",
+  "kind": "part",
+  "brand": "SunFounder",
+  "name": "RGB LED Module, Sensor Kit V2.0",
+  "title": {"tr": "RGB LED modülü, 10 mm (SunFounder RGB LED)", "en": "RGB LED module, 10 mm (SunFounder RGB LED)"},
+  "category": "led",
+  "summary": {"tr": "Kocaman süt beyazı bir LED’in içinde kırmızı, yeşil ve mavi ışık. Gece lambası ya da sıcaklığa göre renk değiştiren bir kutu için güzeldir, çünkü renkler gövdede iyi karışır. Tuzağı: ortak ucu artıdır, yani her şey tersine çalışır. Pini 0 yapınca renk yanar, 255 yazınca söner.", "en": "A big milky LED with a red, a green and a blue light inside. Good for a night light or a box that changes its colour with the temperature, because the colours mix well in the body. The trap: its common leg is plus, so everything works upside down. A pin at 0 lights its colour and 255 switches it off."},
+  "aliases": ["RGB LED", "rgb led modülü", "üç renkli led", "10 mm RGB LED", "common anode RGB", "ortak anot", "ortak artı RGB", "Rainbow LED", "SunFounder Sensor Kit", "Sensor Kit V2", "Sensor Kit V2.0", "sensör seti"],
+  "size": [25, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M7 0H23A2 2 0 0 1 25 2V18A2 2 0 0 1 23 20H7A2 2 0 0 1 5 18V2A2 2 0 0 1 7 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [2.6, 6.19], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V", "Common plus"], "notes": [{"level": "info", "text": {"tr": "Üç rengin ortak artısı. Kartının sinyal gerilimi neyse onu ver.", "en": "The common plus of the three colours. Give it the voltage of the signals of your board."}, "source": "scheme"}, {"level": "caution", "text": {"tr": "3,3 V’luk bir kartın yanında VCC’ye 5 V verme. Pin 1 iken bile arada 1,7 V kalır, kırmızı tam sönmeyebilir.", "en": "Do not give VCC 5 V next to a board with 3.3 V. Even with the pin at 1 there are 1.7 V left and red may not go out completely."}, "source": "scheme"}]},
+    {"id": "R", "at": [2.6, 8.73], "kind": "input", "style": "socket", "side": "left", "functions": ["PWM", "Red"], "limits": {"forwardVolts": {"value": 1.9, "source": "led", "where": "Hyper Red, forward voltage at 20 mA, typical; SunFounder names no type"}}, "notes": [{"level": "info", "text": {"tr": "Kırmızı ışık. Pin 0 olunca yanar, 1 olunca söner. 330 Ω direnci kartın üstündedir.", "en": "The red light. It is lit while the pin is 0 and dark at 1. Its resistor of 330 Ω is on the board."}, "source": "scheme"}]},
+    {"id": "G", "at": [2.6, 11.27], "kind": "input", "style": "socket", "side": "left", "functions": ["PWM", "Green"], "limits": {"forwardVolts": {"value": 3.3, "source": "led", "where": "Green, forward voltage at 20 mA, typical; SunFounder names no type"}}, "notes": [{"level": "info", "text": {"tr": "Yeşil ışık. Pin 0 olunca yanar, 1 olunca söner. 330 Ω direnci kartın üstündedir.", "en": "The green light. It is lit while the pin is 0 and dark at 1. Its resistor of 330 Ω is on the board."}, "source": "scheme"}]},
+    {"id": "B", "at": [2.6, 13.81], "kind": "input", "style": "socket", "side": "left", "functions": ["PWM", "Blue"], "limits": {"forwardVolts": {"value": 3.3, "source": "led", "where": "Blue, forward voltage at 20 mA, typical; SunFounder names no type"}}, "notes": [{"level": "info", "text": {"tr": "Mavi ışık. Pin 0 olunca yanar, 1 olunca söner. 330 Ω direnci kartın üstündedir.", "en": "The blue light. It is lit while the pin is 0 and dark at 1. Its resistor of 330 Ω is on the board."}, "source": "scheme"}]}
+  ],
+  "leds": [[".r", "R"], [".g", "G"], [".b", "B"]],
+  "resistors": [["VCC", ".r", 330], ["VCC", ".g", 330], ["VCC", ".b", 330]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [7.5, 2.35], "d": 3.3, "ring": 0.65},
+    {"use": "mounting-hole", "at": [7.45, 17.65], "d": 3.3, "ring": 0.65},
+    {"use": "silk-path", "at": [8.9, 6.19], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 6.19], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [10.66, 6.19], "text": "VCC", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 8.73], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 8.73], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.89, 8.73], "text": "R", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 11.27], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 11.27], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.89, 11.27], "text": "G", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "silk-path", "at": [8.9, 13.81], "w": 1.4, "h": 2.4, "width": 0.2, "d": "M-0.6 -1.2L0.2 -0.75V0.75L-0.6 1.2", "color": "#eef2f6"},
+    {"use": "mounting-hole", "at": [7.85, 13.81], "d": 0.9, "ring": 0.45},
+    {"use": "silk-text", "at": [9.89, 13.81], "text": "B", "size": 1.25, "weight": 700, "color": "#eef2f6"},
+    {"use": "plug", "id": "socket", "at": [3.75, 10], "rot": 90, "w": 12.9, "h": 7.5, "ways": 4, "tone": "#f0efea", "height": 6, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Dört telli kablo buraya girer. Yuvanın yarıkları kablonun ters takılmasını önler. Pinlerin arası 2,54 mm’dir.", "en": "The cable with four wires goes in here. The slots keep you from putting it in the wrong way. The pins are 2.54 mm apart."}},
+    {"use": "silk-text", "at": [23.6, 4.9], "text": "RGB LED", "size": 1.95, "weight": 700, "rot": -90, "color": "#eef2f6"},
+    {"use": "silk-text", "at": [16.9, 1.5], "text": "R2", "size": 1.3, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [16.9, 3.2]},
+    {"use": "silk-text", "at": [16.4, 16.6], "text": "R3", "size": 1.3, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [16.4, 18.2]},
+    {"use": "silk-text", "at": [19.9, 16.6], "text": "R1", "size": 1.3, "weight": 700, "color": "#eef2f6"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [19.9, 18.2]},
+    {"use": "led", "id": "lamp", "at": [17.9, 9.9], "color": "white", "d": 10, "title": {"tr": "Üç renkli büyük ışık", "en": "Big lamp with three colours"}, "info": {"tr": "10 mm’lik süt beyazı gövdede üç küçük ışık vardır. Gövde ışığı dağıttığı için ayrı noktalar yerine tek bir renk görürsün.", "en": "Three small lights sit in a milky body of 10 mm. The body spreads the light, so you see one colour instead of separate dots."}},
+    {"use": "block", "at": [16.9, 9.9], "w": 0.8, "h": 0.8, "tone": "#d8392f", "r": 0.1, "height": 13, "light": "light:R", "shines": "red"},
+    {"use": "block", "at": [17.9, 9.9], "w": 0.8, "h": 0.8, "tone": "#2f9e4b", "r": 0.1, "height": 13, "light": "light:G", "shines": "green"},
+    {"use": "block", "at": [18.9, 9.9], "w": 0.8, "h": 0.8, "tone": "#2b66d9", "r": 0.1, "height": 13, "light": "light:B", "shines": "blue"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "rpi", "where": "Lesson 2, step 1, table of connections, 3.3V to VCC", "when": {"tr": "Raspberry Pi seti modülü 3,3 V ile çalıştırır.", "en": "The Raspberry Pi kit runs the module at 3.3 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "uno", "where": "Lesson 24, connection picture, VCC on 5 V", "when": {"tr": "Arduino seti modülü 5 V ile çalıştırır. Çalışma değerlerinin üst ucudur.", "en": "The Arduino kit runs the module at 5 V. It is the upper end of the working values."}},
+    "forwardVolts": {"value": 3.3, "source": "led", "where": "Forward voltage at 20 mA, typical, green and blue; each pin has its own"},
+    "forwardMilliampsMax": {"value": 25, "source": "led", "where": "Absolute maximum ratings, DC forward current: green 25 mA, red and blue 30 mA", "when": {"tr": "Yeşilin dayandığı üst sınır; kırmızı ve mavi 30 mA’e dayanır. Benzer bir LED’in değerleridir. Kartta 5 V’ta bile 10 mA’in altında kalırsın.", "en": "The most green survives; red and blue stand 30 mA. The values are those of a similar LED. On the board you stay below 10 mA even at 5 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC’yi Arduino Uno’da 5V’a, 3,3 V’luk kartta 3V3’e bağla. R, G ve B’yi PWM yapabilen üç pine tak.", "en": "Connect VCC to 5V on an Arduino Uno or to 3V3 on a board with 3.3 V. Put R, G and B on three pins that can do PWM."}, "pins": ["VCC", "R", "G", "B"]},
+    {"text": {"tr": "Renkler ters çalışır: analogWrite(pin, 255 - değer) yaz. Böylece 255 yine \"tam parlak\" olur.", "en": "The colours work upside down, so write analogWrite(pin, 255 - value). Then 255 means fully bright again."}, "pins": ["R", "G", "B"]},
+    {"text": {"tr": "Hiçbir şey yazmadığın pin boşta kalır ve o renk sönük durur. Kapatmak için pini 1 yap.", "en": "A pin you never write to is open and its colour stays dark. To switch a colour off set its pin to 1."}, "pins": ["R", "G", "B"]},
+    {"text": {"tr": "3,3 V’ta mavi ve yeşile çok az gerilim kalır, renkler kırmızıya kayar. Kırmızıyı biraz kıs.", "en": "At 3.3 V little voltage is left for blue and green and the colours lean to red. Dim red a little."}, "pins": ["R", "G", "B"]}
+  ],
+  "sources": [
+    {"id": "uno", "title": "Lesson 24 Rainbow LED, Sensor Kit V2.0 for Arduino, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/lesson_24.html", "accessed": "2027-01-01"},
+    {"id": "rpi", "title": "Lesson 2 RGB LED, Sensor Kit V2.0 for Raspberry Pi, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-pi/en/latest/lesson_2.html", "accessed": "2027-01-01"},
+    {"id": "scheme", "title": "Schematic of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-arduino/en/latest/_images/image144.png", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Product photo of the module, SunFounder", "url": "https://docs.sunfounder.com/projects/sensorkit-v2-pi/en/latest/_images/image100.png", "accessed": "2027-01-01"},
+    {"id": "led", "title": "WP154A4SUREQBFZGC 5 mm full color LED lamp datasheet, Kingbright", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP154A4SUREQBFZGC.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Places of the sockets, holes, parts and printed letters: measured in the product photo; the scale comes from the three or four pins of the socket, which are 2.54 mm apart. That makes the board 20 x 20 mm. Resistors and their connections: schematic of the lesson. Drawn from scratch, without artwork of the maker. Lamp 10 mm: measured the same way.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "SunFounder gives no size for the board; it is measured from the photo. The Raspberry Pi lesson calls the LED \"common cathode\", but its own schematic, its wiring to 3.3 V and the Arduino lesson show a common plus. The type of the LED is not named; the voltages are those of a 5 mm RGB LED."
+  }
+}

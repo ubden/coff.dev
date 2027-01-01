@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "sparkfun/level-translator-pca9306",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Level Translator Breakout - PCA9306",
+  "title": {"tr": "I2C gerilim çevirici (SparkFun PCA9306)", "en": "I2C level translator (SparkFun PCA9306)"},
+  "category": "module",
+  "summary": {"tr": "5 V'luk Uno ile 3,3 V'luk bir I2C sensörünü güvenle konuşturur: iki hattı iki yöne de çevirir, yön seçmen gerekmez. I2C'nin 2,2 kΩ dirençleri iki yanda hazırdır. I2C için yapılmıştır; SPI gibi daha hızlı hatlar için başka bir çevirici seç. Düşük gerilim hep 1 numaralı yana bağlanır.", "en": "It lets a 5 V Uno talk safely with a 3.3 V I2C sensor: two lines are translated both ways and you choose no direction. The 2.2 kΩ resistors for I2C are ready on both sides. It is made for I2C; take another shifter for faster lines such as SPI. The lower voltage always belongs on side 1."},
+  "chip": "PCA9306",
+  "aliases": ["BOB-15439", "15439", "PCA9306", "gerilim çevirici", "seviye dönüştürücü", "lojik çevirici", "3.3V 5V", "level shifter", "logic level converter", "I2C translator", "I2C", "SparkFun"],
+  "size": [19.05, 12.7],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SCL1", "at": [1.27, 3.81], "kind": "io", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "3,3 V'luk sensörün SCL pinine gider.", "en": "Goes to SCL of the 3.3 V sensor."}, "source": "hookup"}]},
+    {"id": "SDA1", "at": [1.27, 6.35], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "3,3 V'luk sensörün SDA pinine gider.", "en": "Goes to SDA of the 3.3 V sensor."}, "source": "hookup"}]},
+    {"id": "VREF1", "at": [1.27, 8.89], "kind": "supply", "side": "left", "functions": ["1.2-3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Düşük gerilim: sensörü besleyen 3,3 V. VREF2 bundan en az 1 V yüksek olmalı.", "en": "The lower voltage: the 3.3 V that feeds the sensor. VREF2 should be at least 1 V higher."}, "source": "datasheet"}], "limits": {"supplyVoltsMin": {"value": 1.2, "source": "hookup", "where": "Hardware Overview, Allowable Voltage Level Translation, table: VREF1 1.2V to 3.3V", "when": {"tr": "Düşük gerilimli yan için, alt uç.", "en": "For the side with the lower voltage, lower end."}}, "supplyVoltsMax": {"value": 3.3, "source": "hookup", "where": "Hardware Overview, Allowable Voltage Level Translation, table: VREF1 1.2V to 3.3V", "when": {"tr": "Düşük gerilimli yan için, üst uç. VREF2'den en az 1 V düşük olsun.", "en": "For the side with the lower voltage, upper end. Keep it at least 1 V below VREF2."}}}},
+    {"id": "GND", "at": [1.27, 11.43], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "EN", "at": [17.78, 1.27], "kind": "control", "side": "right", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boş bırak: kartın arkasındaki hazır köprü çeviriciyi açık tutar. Bu pinle açıp kapatmak istersen o köprüyü kesip yanındaki iki noktayı lehimlemen gerekir.", "en": "Leave it open: a ready bridge on the back keeps the translator switched on. To switch it with this pin you have to cut that bridge and solder the two points next to it."}, "source": "hookup"}]},
+    {"id": "SCL2", "at": [17.78, 3.81], "kind": "io", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "5 V'luk kartın SCL pinine gider, Uno'da A5.", "en": "Goes to SCL of the 5 V board, A5 on an Uno."}, "source": "hookup"}]},
+    {"id": "SDA2", "at": [17.78, 6.35], "kind": "io", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "5 V'luk kartın SDA pinine gider, Uno'da A4.", "en": "Goes to SDA of the 5 V board, A4 on an Uno."}, "source": "hookup"}]},
+    {"id": "VREF2", "at": [17.78, 8.89], "kind": "supply", "side": "right", "functions": ["1.8-5 V"], "notes": [{"level": "caution", "text": {"tr": "Yüksek gerilim: kontrol kartının sinyal gerilimi, Uno'da 5 V.", "en": "The higher voltage: the signal voltage of the control board, 5 V on an Uno."}, "source": "hookup"}], "limits": {"supplyVoltsMin": {"value": 1.8, "source": "hookup", "where": "Hardware Overview, Allowable Voltage Level Translation, table: VREF2 1.8V to 5V", "when": {"tr": "Yüksek gerilimli yan için, alt uç. VREF1 en çok 1,2 V iken.", "en": "For the side with the higher voltage, lower end, with VREF1 at 1.2 V."}}, "supplyVoltsMax": {"value": 5, "source": "hookup", "where": "Hardware Overview, Allowable Voltage Level Translation, table: VREF2 1.8V to 5V", "when": {"tr": "Yüksek gerilimli yan için, üst uç.", "en": "For the side with the higher voltage, upper end."}}}},
+    {"id": "GND2", "label": "GND", "at": [17.78, 11.43], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Soldaki GND ile aynı hattır.", "en": "The same line as GND at the left."}, "source": "design"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "resistors": [["SDA1", "VREF1", 2820], ["SCL1", "VREF1", 2820], ["SDA2", "VREF2", 2820], ["SCL2", "VREF2", 2820]],
+  "drawing": [
+    {"use": "passive", "at": [7.62, 9.64], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.14, 9.65], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.15, 3.3], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [9.65, 3.3], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [7.87, 3.29], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [12.62, 3.3], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [10.16, 6.35], "w": 2.3, "h": 2, "sides": [4, 0], "pitch": 0.5, "lead": "gull", "height": 0.9, "title": {"tr": "PCA9306 çipi", "en": "PCA9306 chip"}, "info": {"tr": "Her hat için içinde küçük bir elektronik anahtar vardır. Bir yan hattı 0 yapınca anahtar iki yanı birleştirir, öteki yan da 0 olur.", "en": "It has a small electronic switch for each line. When one side pulls the line to 0 the switch joins both sides and the other side becomes 0 too."}},
+    {"use": "silk-text", "at": [2.4, 3.81], "text": "SCL1", "size": 0.85, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [2.4, 6.35], "text": "SDA1", "size": 0.85, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [2.4, 8.89], "text": "VREF1", "size": 0.85, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [2.4, 11.43], "text": "GND", "size": 0.85, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [16.6, 1.27], "text": "EN", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [16.6, 3.81], "text": "SCL2", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [16.6, 6.35], "text": "SDA2", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [16.6, 8.89], "text": "VREF2", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [16.6, 11.43], "text": "GND", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [6.1, 1.9], "text": "LOW", "size": 1.0, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [11.6, 10.2], "text": "HIGH", "size": 1.0, "weight": 700, "rot": 90}
+  ],
+  "limits": {
+
+  },
+  "works": {
+    "as": "level-shifter",
+    "pins": {"high": ["SDA2", "SCL2"], "low": ["SDA1", "SCL1"], "above": "VREF2", "below": "VREF1"},
+    "source": "hookup",
+    "where": "Introduction: no direction pin; design file: 2.2 kΩ to VREF1 and to VREF2 on each line"
+  },
+  "guide": [
+    {"text": {"tr": "Sensör yanı: VREF1'i 3,3 V'a, SDA1 ve SCL1'i sensöre bağla.", "en": "Sensor side: VREF1 to 3.3 V, SDA1 and SCL1 to the sensor."}, "pins": ["VREF1", "SDA1", "SCL1"]},
+    {"text": {"tr": "Uno yanı: VREF2'yi 5 V'a, SDA2'yi A4'e, SCL2'yi A5'e bağla.", "en": "Uno side: VREF2 to 5 V, SDA2 to A4 and SCL2 to A5."}, "pins": ["VREF2", "SDA2", "SCL2"]},
+    {"text": {"tr": "GND ortak olmalı: Uno, sensör ve bu kart aynı GND'ye bağlanır.", "en": "GND must be shared: the Uno, the sensor and this board all go to the same GND."}, "pins": ["GND"]},
+    {"text": {"tr": "Programda bir şey değişmez: sensörün adresini her zamanki gibi kullan.", "en": "Nothing changes in the program; use the address of the sensor as always."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Level Translator Breakout - PCA9306, product 15439, SparkFun", "url": "https://www.sparkfun.com/products/15439", "accessed": "2027-01-01"},
+    {"id": "hookup", "title": "PCA9306 Logic Level Translator Hookup Guide v2, SparkFun", "url": "https://learn.sparkfun.com/tutorials/pca9306-logic-level-translator-hookup-guide-v2/all", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "PCA9306 Dual bidirectional I2C-bus and SMBus voltage-level translator, data sheet, NXP", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/PCA9306DC.pdf", "accessed": "2027-01-01"},
+    {"id": "design", "title": "Open Eagle design files of the board, SparkFun", "url": "https://github.com/sparkfun/PCA9306_Level_Translator_Breakout", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as in that file. Drawn from scratch, without the logo.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "EN is not calculated: on the real board it can separate the two sides after a change of the bridge, here the board always translates. The calculation takes 10 kΩ and 2.82 kΩ side by side, which makes the 2.2 kΩ of the board."
+  }
+}

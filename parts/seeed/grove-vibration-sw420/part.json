@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "seeed/grove-vibration-sw420",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Vibration Sensor (SW-420)",
+  "title": {"tr": "Titreşim sensörü (Grove SW-420)", "en": "Vibration sensor (Grove SW-420)"},
+  "category": "sensor",
+  "summary": {"tr": "Sarsıldığını haber verir: dururken SIG 1, sarsılınca kısa bir an 0 olur. Bisiklet alarmı ya da kapı çalındığını anlayan bir kutu için uygundur. Darbe çok kısadır; programın ara sıra bakarsa kaçırır, bu yüzden kesme (interrupt) kullan.", "en": "It tells you that it was shaken: SIG is 1 at rest and drops to 0 for a moment when shaken. Good for a bicycle alarm or a box that notices a knock. The dip is very short; a program that looks only now and then misses it, so use an interrupt."},
+  "chip": "SW-420",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Vibration Sensor", "SW-420", "SW420", "LM393", "titreşim", "sarsıntı", "deprem", "alarm", "vibration", "shake", "knock", "101020586"],
+  "size": [41.91, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [5.24, 14.93], "kind": "output", "style": "socket", "side": "left", "functions": ["Digital out"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Dururken 1, sarsılınca kısa süre 0.", "en": "1 at rest, 0 for a moment when shaken."}, "source": "wiki"}]},
+    {"id": "NC", "at": [5.24, 12.93], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde boştur. Kablodaki teli takılı kalabilir, hiçbir şey yapmaz.", "en": "Not used on this module. Its wire may stay connected, it does nothing."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.24, 10.93], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SIG bu gerilime kadar çıkar.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SIG rises up to this voltage."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.24, 8.93], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [34.6, 4.23], "d": 0.8, "ring": 0.3},
+    {"use": "mounting-hole", "at": [34.6, 19.63], "d": 0.8, "ring": 0.3},
+    {"use": "block", "at": [34.6, 5.75], "w": 0.6, "h": 2.9, "tone": "#c9ced2", "r": 0.2, "material": "metal", "height": 1.2},
+    {"use": "block", "at": [34.6, 18.11], "w": 0.6, "h": 2.9, "tone": "#c9ced2", "r": 0.2, "material": "metal", "height": 1.2},
+    {"use": "chip", "at": [27.62, 11.93], "w": 3.9, "h": 4.9, "sides": [4, 0], "rot": 90, "height": 1.6, "text": ["LM393"]},
+    {"use": "trimmer", "id": "pot", "at": [21.27, 13.2], "w": 4.6, "h": 3.7, "tone": "#d6d8da", "title": {"tr": "Duyarlık vidası", "en": "Sensitivity screw"}, "info": {"tr": "Ne kadar küçük bir sarsıntının sayılacağını belirler.", "en": "It sets how small a shake still counts."}},
+    {"use": "sot23", "at": [16.19, 11.42], "pins": 3, "rot": 270},
+    {"use": "passive", "at": [16.19, 13.83], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [19.75, 8.75], "kind": "r", "size": "0603"},
+    {"use": "block", "id": "sensor", "hand": "feel:shaking", "at": [34.6, 11.93], "w": 5, "h": 9.5, "tone": "#4fa6d8", "r": 2.2, "material": "plastic", "height": 5, "title": {"tr": "SW-420 titreşim anahtarı", "en": "SW-420 vibration switch"}, "info": {"tr": "Kapalı bir tüpün içindeki parça dururken iki ucu birleştirir, sarsılınca kısa süre ayırır.", "en": "A part inside the closed tube joins the two ends at rest and lets go for a moment when shaken."}},
+    {"use": "passive", "at": [23.05, 8.75], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [16.19, 15.48], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [16.19, 8.75], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "d3", "at": [21.27, 4.05], "color": "red", "size": "0603", "light": "pin:SIG", "title": {"tr": "Işık", "en": "Light"}, "info": {"tr": "SIG 1 iken, yani modül dururken yanar. Sarsılınca kısa süre söner.", "en": "It shines while SIG is 1, that is at rest. When shaken it goes dark for a moment."}},
+    {"use": "silk-text", "at": [11.6, 10.99], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 14.93], "text": "SIG", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 12.89], "text": "NC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.6, 8.96], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [23.1, 4], "text": "LED", "size": 0.93, "align": "left"},
+    {"use": "block", "at": [10.34, 8.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 10.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 12.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.34, 14.93], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.24, 11.93], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.94, 11.93], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.64, 11.93], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V / 5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [
+    {"id": "shaking"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"SIG": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10000, "sinks": 38}},
+    "source": "wiki",
+    "where": "Text: when the module is stable the output is high, with vibration it goes low for a moment. 10 kΩ to VCC from the board file; 38 Ω from 150 mV at 4 mA, the output low voltage of an LM393 in the data sheet of TI"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli kesme yakalayan bir pine bağla: Uno kartında 2 ya da 3. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a pin that can catch interrupts: 2 or 3 on an Uno. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "attachInterrupt ile FALLING olayını say. Bir sarsıntı pek çok darbe verebilir; ilk darbeden sonra 200 ms bekle.", "en": "Count the event FALLING with attachInterrupt. One shake may give many dips, so wait 200 ms after the first one."}, "pins": ["SIG"]},
+    {"text": {"tr": "Masaya hafifçe vur ve ışığa bak. Işık hiç sönmüyorsa vidayı biraz çevir.", "en": "Knock on the table gently and watch the light. If it never goes dark, turn the screw a little."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Vibration Sensor (SW-420), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Vibration_Sensor_SW-420/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "Grove - Vibration Sensor (SW-420) v1.1, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Vibration_Sensor-SW-420/res/Grove%20-%20Vibration%20Sensor%20(SW-420)%20v1.1.zip", "accessed": "2027-01-01"},
+    {"id": "lm393", "title": "LM393 data sheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Outline, holes, places of the parts and printed names: read from the board file. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The page names no current. How long the dip lasts and how strong the shake must be is not given; the program shows it as 0 for as long as the sensor is shaken."
+  }
+}

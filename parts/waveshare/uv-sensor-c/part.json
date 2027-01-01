@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "waveshare/uv-sensor-c",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "UV Sensor (C)",
+  "title": {"tr": "Güneş yakar mı: UV sensörü (Waveshare LTR390)", "en": "Will the sun burn: UV sensor (Waveshare LTR390)"},
+  "category": "sensor",
+  "summary": {"tr": "Güneşin cildi yakan morötesi ışığını ölçer, istersen gözün gördüğü parlaklığı da verir. Bahçedeki hava istasyonuna UV indeksi eklemek için uygundur. Pencere camı bu ışığın bir bölümünü tutar, bu yüzden sensörü dışarıya koy.", "en": "It measures the ultraviolet light of the sun that burns the skin, and also the brightness your eye sees. Good for adding the UV index to a weather station in the garden. Window glass holds back part of this light, so put the sensor outdoors."},
+  "chip": "LTR390",
+  "aliases": ["20467", "LTR390", "LTR-390UV", "UV sensörü", "morötesi", "ultraviyole", "UV indeksi", "UV index", "ultraviolet", "güneş", "sunburn", "I2C", "0x53", "Waveshare"],
+  "size": [27, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "INT", "optional": true, "style": "socket", "at": [25.4, 6], "kind": "output", "side": "right", "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini, boş kalabilir. Programla sınır koyarsan ışık sınırı geçince 0 olur. Modüldeki direnç onu 3,3 V'a çeker.", "en": "Alarm pin, it can stay open. If your program sets a limit, it goes to 0 when the light passes it. A resistor on the module pulls it up to 3.3 V."}, "source": "sch"}]},
+    {"id": "SCL", "style": "socket", "at": [25.4, 8], "kind": "input", "side": "right", "functions": ["I2C SCL"]},
+    {"id": "SDA", "style": "socket", "at": [25.4, 10], "kind": "io", "side": "right", "functions": ["I2C SDA"]},
+    {"id": "GND", "style": "socket", "at": [25.4, 12], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "style": "socket", "at": [25.4, 14], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. Modüldeki dirençler SDA ve SCL hatlarını bu gerilime çeker.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. Resistors on the module pull SDA and SCL up to this voltage."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 2], "d": 2, "ring": 0.45},
+    {"use": "mounting-hole", "at": [2, 18], "d": 2, "ring": 0.45},
+    {"use": "silk-path", "at": [5.75, 2.4], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.75, 2.4], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [5.75, 5.4], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.75, 5.4], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [5.75, 8.7], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.75, 8.7], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [5.75, 11.8], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.75, 11.8], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [5.75, 14.9], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [5.75, 14.9], "kind": "c", "size": "0603"},
+    {"use": "silk-path", "at": [14.95, 2.4], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [14.95, 2.4], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [14.95, 5.5], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [14.95, 5.5], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [14.95, 8.7], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [14.95, 8.7], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [14.95, 11.8], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [14.95, 11.8], "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [14.95, 14.9], "w": 3, "h": 1.6, "width": 0.15, "d": "M-0.25 -0.75H-1.45V0.75H-0.25M0.25 -0.75H1.45V0.75H0.25"},
+    {"use": "passive", "at": [14.95, 14.9], "kind": "c", "size": "0603"},
+    {"use": "sot23", "id": "shifter", "at": [10.5, 3.7], "pins": 6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Bu küçük transistörler, kartının sinyalini sensörün 3,3 V sinyaliyle birleştirir. Bu sayede Uno da ESP32 de doğrudan bağlanır.", "en": "These tiny transistors join the signal of your board with the 3.3 V signal of the sensor. That is why an Uno and an ESP32 both connect directly."}},
+    {"use": "sot23", "id": "regulator", "at": [10.5, 13.4], "rot": 180, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pininden gelen gerilimi 3,3 V yapar. Sensörün çipi bu gerilimle çalışır.", "en": "It turns the voltage from the VCC pin into 3.3 V. The chip of the sensor runs on that."}},
+    {"use": "silk-frame", "at": [10.45, 8.5], "w": 2.8, "h": 3, "width": 0.15},
+    {"use": "block", "id": "sensor", "hand": "feel:uv", "at": [10.45, 8.5], "w": 2, "h": 2.1, "tone": "#23211a", "r": 0.05, "height": 0.7, "title": {"tr": "LTR390 sensörü", "en": "LTR390 sensor"}, "info": {"tr": "Saydam kutusunda iki göz vardır. Biri morötesini, öteki gözümüzün gördüğü ışığı ölçer. Çip bir anda yalnız birini okur.", "en": "Inside the clear case are two eyes. One measures ultraviolet, the other the light that we see. The chip reads only one of them at a time."}},
+    {"use": "silk-path", "at": [10.45, 8.5], "w": 1.7, "h": 1.8, "width": 0.12, "color": "#c79a3a", "d": "M-0.75 -0.8H0.75V0.8H-0.75z"},
+    {"use": "silk-text", "at": [9.9, 18], "text": "UV Sensor (C)", "size": 1.6, "weight": 700},
+    {"use": "block", "at": [19.3, 6], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 8], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 10], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 12], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [19.3, 14], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [23, 3.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [23, 16.6], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [23.85, 10], "w": 6.3, "h": 14.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-5P)", "en": "Cable socket (PH2.0-5P)"}, "info": {"tr": "Kutudan çıkan 5 telli kablo buraya takılır ve yalnız bir yönde girer.", "en": "The cable with 5 wires from the box goes in here. It fits in one direction only."}},
+    {"use": "block", "at": [23.8, 4.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [23.8, 15.1], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Specifications, Operating voltage: 3.3V/5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Specifications, Operating voltage: 3.3V/5V", "when": {"tr": "VCC pini için. Sensörün çipi 3,3 V ile çalışır, onu modüldeki regülatör sağlar.", "en": "For the VCC pin. The chip of the sensor runs on 3.3 V, which the regulator on the module makes."}},
+    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "4.3 Electrical specifications, UVS active mode current, max 200 µA", "when": {"tr": "Yalnız çip, morötesini ölçerken en çok.", "en": "The chip alone while it measures ultraviolet, at most."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "Resistors R1 and R4 from SDA_EXT and SCL_EXT to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x53"], "source": "product"},
+  "senses": [
+    {"id": "uv"},
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "ltr390",
+    "pins": {"out": "INT"},
+    "source": "datasheet",
+    "where": "Register set, and 7. ALS/UVI formula; 2300 counts for each step of the UV index from the older data sheet V1.1"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. GND pini GND'ye gider.", "en": "Connect VCC to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22. INT boş kalabilir.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32. INT can stay open."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_LTR390 kütüphanesinde begin() ile başlat, setMode(LTR390_MODE_UVS) seç ve newDataAvailable() doğru olunca readUVS() ile oku.", "en": "With the library Adafruit_LTR390 start with begin(), choose setMode(LTR390_MODE_UVS) and read with readUVS() once newDataAvailable() is true."}},
+    {"text": {"tr": "Kazancı LTR390_GAIN_18, çözünürlüğü LTR390_RESOLUTION_20BIT yap ve sayıyı 2300'e böl. Çıkan sayı yaklaşık UV indeksidir. 3 ve üstündeyse güneşten korunmak gerekir.", "en": "Set the gain to LTR390_GAIN_18 and the resolution to LTR390_RESOLUTION_20BIT and divide the number by 2300. That is roughly the UV index. At 3 and above you need protection from the sun."}},
+    {"text": {"tr": "Dışarıda modülü naylon poşete ya da cam kavanoza koyma, bunlar morötesini tutabilir. Sensörün yüzü gökyüzüne baksın.", "en": "Outdoors do not put the module into a plastic bag or a glass jar, they may hold back the ultraviolet. Let the sensor face the sky."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "UV Sensor (C), Waveshare Wiki", "url": "https://www.waveshare.com/wiki/UV_Sensor_(C)", "accessed": "2027-01-01"},
+    {"id": "product", "title": "UV Sensor (C), Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/uv-sensor-c.htm", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "UV Sensor (C) schematic, Waveshare", "url": "https://files.waveshare.com/upload/b/bd/UV_Sensor_%28C%29.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "LTR-390UV data sheet V1.2, Lite-On (copy at Waveshare)", "url": "https://files.waveshare.com/upload/3/38/LTR-390UV_Final_DS_V1_2.pdf", "accessed": "2027-01-01"},
+    {"id": "older", "title": "LTR-390UV-01 data sheet V1.1, Lite-On (UV sensitivity 2300 counts/UVI)", "url": "https://optoelectronics.liteon.com/upload/download/DS86-2015-0004/LTR-390UV_Final_%20DS_V1%201.pdf", "accessed": "2027-01-01"},
+    {"id": "who", "title": "Ultraviolet radiation, fact sheet, World Health Organization (protection from index 3 on)", "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 27 x 20 mm and holes: size drawing on the product page. Parts, print and socket: measured on that drawing and the photo from above. Order of the pins: names on the photo of the back. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "For one step of the UV index the older data sheet V1.1 gives 2300 counts, the newer V1.2 gives 1400. The simulation and the guide use 2300, so a real module may show less than the true index. The diagram gives no value for the resistors at SDA and SCL. INT is pulled to 3.3 V, also with 5 V at VCC."
+  }
+}
