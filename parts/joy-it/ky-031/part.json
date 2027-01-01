@@ -63,9 +63,9 @@
   ],
   "works": {
     "as": "sensor",
-    "gives": {"S": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 1000000000000.0, "sinks": 1}},
+    "gives": {"S": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 1000000000000.0, "sinks": 1, "swings": 4, "lasts": 0.01}},
     "source": "joyit",
-    "where": "Text: on a knock the two outputs are short-circuited; the code example reports a knock at the value 0. 10 kΩ on the board (arduinomodules). The 1 Ω stand for the closed contact"
+    "where": "Text: on a knock the two outputs are short-circuited; the code example reports a knock at the value 0. 10 kΩ on the board (arduinomodules). The 1 Ω stand for the closed contact. While it shakes the contact closes again and again: four times a second for 10 ms are assumed"
   },
   "guide": [
     {"text": {"tr": "Ortadaki pini kartının sinyal gerilimine (5 V ya da 3,3 V), − pinini GND'ye, S pinini bir dijital pine bağla.", "en": "Connect the middle pin to the signal voltage of your board (5 V or 3.3 V), − to GND and S to a digital pin."}, "pins": ["+", "-", "S"]},

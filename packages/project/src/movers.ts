@@ -73,6 +73,8 @@ export function buildMover(kit: Kit): boolean {
         const [does, ends] = [2 * i, 2 * i + 1];
         [memory[does], memory[ends]] = [0, Infinity];
         const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
+        /** Seconds at its value, each time that it swings. */
+        const up = g.lasts ?? 0.5 / (g.swings ?? 1);
         const feels = () => (lamp === undefined || bit(lamp) ? socket.sense(g.of) : g.at.at(-1)![0]);
         const measured = () => between(g.at, feels());
         const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : g.swings ? Math.max(0, 2 * quiet - measured()) : quiet);
@@ -85,7 +87,7 @@ export function buildMover(kit: Kit): boolean {
           } else if (g.swings) {
             // In silence it does not swing, and there is nothing to work out.
             if (Math.abs(measured() - quiet) < 1e-3) [memory[does], memory[ends]] = [0, Infinity];
-            else if (memory[ends] === Infinity) memory[ends] = socket.now() + 0.5 / g.swings;
+            else if (memory[ends] === Infinity) memory[ends] = socket.now() + up;
           } else if (g.holds && memory[does] !== 2) {
             // It starts to count when what it saw is gone.
             if (measured() >= most) [memory[does], memory[ends]] = [1, Infinity];
@@ -93,7 +95,7 @@ export function buildMover(kit: Kit): boolean {
           }
         };
         const end = () => {
-          if (g.swings) [memory[does], memory[ends]] = [1 - memory[does]!, memory[ends]! + 0.5 / g.swings];
+          if (g.swings) [memory[does], memory[ends]] = [1 - memory[does]!, memory[ends]! + (memory[does] ? up : 1 / g.swings - up)];
           else if (memory[does] === 1 && g.rests) [memory[does], memory[ends]] = [2, socket.now() + g.rests];
           else [memory[does], memory[ends]] = [0, Infinity];
           look();

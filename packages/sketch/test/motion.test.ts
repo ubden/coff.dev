@@ -131,6 +131,19 @@ void loop() {
     expect(t.notes).toEqual([]);
   });
 
+  it('is a spring that only touches for a moment: an interrupt sees each knock, a look now and then misses it', () => {
+    const wires = ['m:S u:D2', 'm:+ u:5V', 'm:- u:GND1'];
+    const counts = new Trial({ u: UNO, m: 'joy-it/ky-002' }, wires, 'volatile int n = 0;\nvoid hit() { n++; }\nvoid setup() { Serial.begin(9600); pinMode(2, INPUT); attachInterrupt(digitalPinToInterrupt(2), hit, FALLING); }\nvoid loop() { delay(500); Serial.println(n); }').run(0.6);
+    expect(lines(counts)).toEqual(['0']);
+    counts.sense('m', { shaking: 1 }).run(1);
+    expect(lines(counts).at(-1)).toBe('4');
+    counts.sense('m', { shaking: 0 }).run(1);
+    expect(lines(counts).at(-1)).toBe('4');
+    const looks = new Trial({ u: UNO, m: 'joy-it/ky-002' }, wires, 'void setup() { Serial.begin(9600); pinMode(2, INPUT); }\nvoid loop() { delay(200); if (digitalRead(2) == LOW) Serial.println("hit"); }').run(0.1);
+    looks.sense('m', { shaking: 1 }).run(2);
+    expect(lines(looks).length).toBeLessThan(4);
+  });
+
   it('names the chip that is really on the module', () => {
     const t = new Trial({ u: UNO, m: 'generic/gy-521' }, four(), adafruit('0x68')).run(0.1);
     expect(t.text).toBe('none');

@@ -44,7 +44,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
   },
   "senses": [{"id": "shaking"}],
-  "works": {"as": "sensor", "gives": {"D": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10470, "sinks": 470}}, "source": "sch", "where": "The spring switch joins the line to ground, 10 kΩ (R1) hold it at VCC, 470 Ω (R2) lead to the signal"},
+  "works": {"as": "sensor", "gives": {"D": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10470, "sinks": 470, "swings": 4, "lasts": 0.01}}, "source": "sch", "where": "The spring switch joins the line to ground, 10 kΩ (R1) hold it at VCC, 470 Ω (R2) lead to the signal. While it shakes the contact closes again and again: four times a second for 10 ms are assumed"},
   "guide": [
     {"text": {"tr": "Kabloyu yuvaya tak. Siyah teli GND'ye, kırmızı teli Uno'da 5 V, ESP32 ya da Pico'da 3,3 V pinine bağla.", "en": "Plug the cable into the socket. Connect the black wire to GND and the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "Yeşil teli bir dijital pine bağla. Uno'da 2 ya da 3 numaralı pini seç, bunlar kesme pinidir.", "en": "Connect the green wire to a digital pin. On an Uno choose pin 2 or 3, these are the interrupt pins."}, "pins": ["D"]},

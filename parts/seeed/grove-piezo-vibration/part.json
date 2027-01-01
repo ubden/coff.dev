@@ -62,9 +62,9 @@
   ],
   "works": {
     "as": "sensor",
-    "gives": {"OUT": {"of": "shaking", "at": [[0, 0], [1, 1]], "share": true, "ohms": 3000, "sinks": 38}},
+    "gives": {"OUT": {"of": "shaking", "at": [[0, 0], [1, 1]], "share": true, "ohms": 3000, "sinks": 38, "swings": 4, "lasts": 0.01}},
     "source": "wiki",
-    "where": "Getting started: the module outputs a logic HIGH when vibration was detected. 3 kΩ to VCC from the board file, 150 mV at 4 mA from the LM393 data sheet"
+    "where": "Getting started: the module outputs a logic HIGH when vibration was detected. 3 kΩ to VCC from the board file, 150 mV at 4 mA from the LM393 data sheet. While it shakes it answers again and again: four times a second for 10 ms are assumed"
   },
   "guide": [
     {"text": {"tr": "Yaprağın kablosunu iki telli yuvaya tak, yaprağı titreyecek yere bandla yapıştır. Bir ucu boşta kalırsa daha iyi sallanır.", "en": "Put the cable of the leaf into the socket with two pins and tape the leaf to the thing that will shake. It moves better if one end stays free."}},
@@ -81,6 +81,6 @@
   "review": {
     "state": "checked",
     "date": "2026-12-31",
-    "open": "The page gives no supply voltage and no current, so none is given here; the pictures show it on 5 V boards. The waiting time of 200 ms is an example. The program shows the shaking as steady, not as quick jumps."
+    "open": "The page gives no supply voltage and no current, so none is given here; the pictures show it on 5 V boards. The waiting time of 200 ms is an example."
   }
 }

@@ -121,8 +121,10 @@ export interface Gives {
   holds?: number;
   /** Seconds after `holds` in which it notices nothing. */
   rests?: number;
-  /** Times in a second that the output goes up to its value and down by the same amount on the other side of its first one, as the signal of a microphone does. It never goes below zero. */
+  /** Times in a second that the output goes up to its value and down by the same amount on the other side of its first one, as the signal of a microphone does, or a spring that touches its contact again and again. It never goes below zero. */
   swings?: number;
+  /** With `swings`: seconds at its value each time, where that is not half of the time. */
+  lasts?: number;
   /** For two pairs in `at`: the output jumps to the second value when it is reached and stays there until the first one is, as a switch for magnets does. */
   snaps?: true;
 }
@@ -499,10 +501,11 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
-    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'below', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
+    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'below', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'lasts', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
     if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
-    for (const key of ['below', 'sinks', 'holds', 'rests', 'swings'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
+    for (const key of ['below', 'sinks', 'holds', 'rests', 'swings', 'lasts'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
     if ((g.rests && !g.holds) || (g.swings && g.holds)) bad(`"${out}" cannot do both: "rests" goes with "holds", and "swings" stands alone`);
+    if (g.lasts && !(g.lasts * g.swings! < 1)) bad(`"lasts" at "${out}" goes with "swings" and is shorter than one of them`);
     if (g.snaps && (g.at?.length !== 2 || g.holds || g.swings)) bad(`"snaps" at "${out}" needs two pairs and stands alone`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
   }

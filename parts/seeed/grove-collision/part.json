@@ -49,7 +49,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, voltage 3.3/5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
   },
   "senses": [{"id": "shaking"}],
-  "works": {"as": "sensor", "gives": {"SIG1": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 47000, "sinks": 100}}, "source": "sch", "where": "R5 47 kΩ from SIG1 to VCC, Q1 joins it with GND at a hit; the 100 Ω of the switched-on transistor are assumed"},
+  "works": {"as": "sensor", "gives": {"SIG1": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 47000, "sinks": 100, "swings": 4, "lasts": 0.01}}, "source": "sch", "where": "R5 47 kΩ from SIG1 to VCC, Q1 joins it with GND at a hit; the 100 Ω of the switched-on transistor are assumed. While it shakes the contact closes again and again: four times a second for 10 ms are assumed"},
   "guide": [
     {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Sarı teli (SIG1) kesme bilen bir pine bağla: Uno kartında 2 ya da 3. Beyaz tel boş kalır.", "en": "Connect the yellow wire (SIG1) to a pin that knows interrupts: 2 or 3 on an Uno. The white wire stays free."}, "pins": ["SIG1", "SIG2"]},
