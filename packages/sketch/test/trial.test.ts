@@ -61,6 +61,17 @@ const wrong = (parts: Record<string, Part>, wires: string[], check: Check[], cod
 const UNO = 'arduino/uno-r3';
 const PICO = 'raspberry-pi/pico';
 
+describe('words on a display', () => {
+  const code = '#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup() { lcd.init(); lcd.backlight(); lcd.print("Wait"); delay(600); lcd.clear(); lcd.print("Ready"); }\nvoid loop() {}';
+  const wires = ['u.5V l.VCC', 'u.GND1 l.GND', 'u.A4 l.SDA', 'u.A5 l.SCL'];
+
+  it('stand there, or do not stand there any more', () => {
+    expect(wrong({ u: UNO, l: 'generic/lcd1602-i2c' }, wires, [{ run: 1.3, shows: { l: 'Wait' }, hides: { l: 'Ready' } }, { run: 0.8, shows: { l: 'Ready' }, hides: { l: ['Wait', 'Error'] } }], code)).toEqual([]);
+    expect(wrong({ u: UNO, l: 'generic/lcd1602-i2c' }, wires, [{ run: 1.3, hides: { l: 'Wait' } }], code).join()).toMatch(/"Wait" still stands on l/);
+    expect(wrong({ u: UNO, r: 'generic/resistor' }, ['u.D2 r.1', 'r.2 u.GND1'], [{ run: 0.1, hides: { r: 'Wait' } }], code).join()).toMatch(/r shows no letters/);
+  });
+});
+
 describe('a hand at the power and at the reset pin', () => {
   const count = 'void setup() { Serial.begin(9600); Serial.println("start"); }\nvoid loop() { Serial.println(millis() / 100); delay(100); }';
 

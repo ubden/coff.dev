@@ -342,6 +342,14 @@ describe('checkProject', () => {
   it('finds the light without a resistor on a breadboard too', () =>
     expect(rules({ u: 'uno', b: { item: 'board', at: [0, 100] }, d: { item: 'led', at: [2.54 - 1.23, 100 + 2.54 * 2 - 8] } }, 'u.D2-b.e1 u.GND1-b.e2')).toEqual(['led-no-resistor']));
 
+  it('notices that the rows of a breadboard join both sides of a module', () => {
+    const at = (x: number, y: number) => checkProject(build({ b: { item: 'board', at: [0, 100] }, m: { item: 'twosided', at: [x, y] } }, ''), catalogue);
+    const found = at(1.27, 101.27).filter((f) => f.rule === 'same-row');
+    expect(found.map((f) => f.pins)).toEqual([[['m', 'SDA'], ['m', 'OUT']]]);
+    // Pushed in with one side only.
+    expect(at(1.27, 101.27 + 2.54 * 3).filter((f) => f.rule === 'same-row')).toEqual([]);
+  });
+
   it('writes numbers the way each language does', () => {
     const [f] = checkProject(build({ e: 'esp', s: 'sonar' }, 'e.5V-s.VCC e.GND-s.GND e.IO4-s.ECHO'), catalogue);
     expect(f?.text.tr).toContain('3,6 V');

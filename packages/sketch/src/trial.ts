@@ -348,11 +348,17 @@ export class Trial {
       if (range) within(uid, hertz, range, ' Hz');
       else if (hertz !== undefined) bad(t(`${uid} susmuyor, ${Math.round(hertz)} Hz ses veriyor`, `${uid} is not silent, it sounds at ${Math.round(hertz)} Hz`));
     }
-    for (const [uid, words] of Object.entries(check.shows ?? {})) {
-      const letters = wiring.device(uidOf(uid))?.written();
-      if (!letters) bad(t(`${uid} üstünde yazı yok`, `${uid} shows no letters`));
-      else for (const w of list(words)) if (!letters.some((l) => l.includes(w))) bad(t(`"${w}" ${uid} üstünde yazmıyor: ${JSON.stringify(letters)}`, `"${w}" does not stand on ${uid}: ${JSON.stringify(letters)}`));
-    }
+    for (const [all, there] of [[check.shows, true], [check.hides, false]] as const)
+      for (const [uid, words] of Object.entries(all ?? {})) {
+        const letters = wiring.device(uidOf(uid))?.written();
+        if (!letters) bad(t(`${uid} üstünde yazı yok`, `${uid} shows no letters`));
+        else
+          for (const w of list(words)) {
+            if (letters.some((l) => l.includes(w)) === there) continue;
+            const on = JSON.stringify(letters);
+            bad(there ? t(`"${w}" ${uid} üstünde yazmıyor: ${on}`, `"${w}" does not stand on ${uid}: ${on}`) : t(`"${w}" ${uid} üstünde hâlâ yazıyor: ${on}`, `"${w}" still stands on ${uid}: ${on}`));
+          }
+      }
     for (const [uid, range] of Object.entries(check.drawn ?? {})) within(t(`${uid} üstündeki çizim`, `the picture on ${uid}`), drawnOn(wiring.picture(uidOf(uid))), range, '%');
     const changed = new Map((check.changed ?? []).map((name) => [uidOf(name), name]));
     for (const { uid } of this.lesson.project.items) {

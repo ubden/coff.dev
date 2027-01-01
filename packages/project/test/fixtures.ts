@@ -76,6 +76,7 @@ export const catalogue: Items = new Map(
     }),
     item('mains', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 12 }), pin('MINUS', 'ground', [3, 9])] }),
     item('battery', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 6 }), pin('MINUS', 'ground', [3, 9])] }),
+    item('twosided', { category: 'module', pins: [pin('SDA', 'io', [1.27, 1.27]), pin('OUT', 'output', [1.27, 8.89]), pin('GND1', 'ground', [3.81, 1.27]), pin('GND2', 'ground', [3.81, 8.89])] }),
     item('board', { category: 'breadboard', size: [30, 15], pins: holes, joined: Array.from({ length: 10 }, (_, c) => [...'abcde'].map((r) => `${r}${c + 1}`)) }),
   ].map((i) => [i.id, i]),
 );

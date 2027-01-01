@@ -66,7 +66,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `hertz` | How often the voltage at a pin goes up and down |
 | `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
-| `shows` | Texts on a display for letters |
+| `shows`, `hides` | Texts on a display for letters; texts that do not stand there any more, or not yet |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
 | `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home. `method` and `body` send a form |
 | `bluetooth` | The phone uses Bluetooth LE: `{ "connect": "Lamp", "hear": "2a19", "write": { "2a56": 1 } }`. It connects to the device that calls out under this name, listens to changes and writes values, all by their UUID. It stays connected in the next checks until one says `"leave": true`. `"away": 3` puts it three metres away (beyond about 60 the two lose each other), `"beacon": true` lets it call out itself as `Phone` |

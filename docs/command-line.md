@@ -72,7 +72,7 @@ The steps follow each other, and the circuit goes on running between them:
 | `lit` | `{ "led": true, "strip.0": "#ff0000" }` |
 | `volts`, `milliamps`, `hertz` | `{ "uno.D9": [least, most] }` |
 | `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |
-| `shows` | Text on a display for letters |
+| `shows`, `hides` | Text on a display for letters; text that must not stand there |
 | `drawn`, `changed` | `{ "oled": [5, 40] }`: percent of the dots that are not the ground; displays with another picture than before |
 | `visit`, `page` | `{ "address": "http://192.168.1.100/" }`: a phone opens this address, and `page` stands in the answer. It is in the WiFi at home unless `network` and `password` name one that a board opened; `method` and `body` send a form |
 | `bluetooth` | `{ "connect": "Lamp", "hear": "2a19", "write": { "2a56": 1 } }`: a phone connects over Bluetooth LE to the device that calls out under this name, listens to changes of values and writes values. It stays connected in the next steps until one says `"leave": true`. `"away": 3` puts the phone three metres away (beyond about 60 the two lose each other), `"beacon": true` lets it call out itself as `Phone` |

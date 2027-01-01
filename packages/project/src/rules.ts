@@ -1,7 +1,7 @@
 import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
 import { Circuit, currentLimit, givesPower, diodesOf, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import { shopOhms } from './calc.ts';
-import type { Contact } from './nets.ts';
+import { buildPieces, type Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 import { signalsOf } from './signal.ts';
 
@@ -127,6 +127,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
     // Two lights behind one resistor share its current.
     if (milliamps > (entry.parts.get(by)?.milliamps ?? 0)) entry.parts.set(by, { milliamps, me, light, at });
   };
+  /** What the rows of a breadboard join, without any wire. Null: there is none. */
+  let pieces: ReturnType<typeof buildPieces> | null | undefined;
   /** Parts whose plus and minus are swapped, and pins that were already mentioned. */
   const swapped = new Set<string>();
   const told = new Set<string>();
@@ -520,6 +522,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         add('same-row', 'caution', t('Anahtarın bacakları birbirine bağlı', 'The legs of the switch are joined'), t(`${me.tr} bir işe yaramaz, çünkü ${pair[0]} ve ${pair[1]} bacakları aynı yere bağlı. Parçayı çevir ya da bir bacağı başka bir sıraya tak.`, `${me.en} does nothing, because legs ${pair[0]} and ${pair[1]} are connected to the same place. Turn it or move one leg to another row.`), pair.map((id): End => [placed.uid, id]));
     }
 
+    if (!both && item.category !== 'breadboard') checkRows(placed, item, me);
     for (const light of ledsOf(item)) checkLed(placed, item, me, light);
     if (item.category === 'passive') checkCapacitor(placed, item, me);
     for (const [from, to] of diodesOf(item)) {
@@ -532,6 +535,30 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (item.limits.zenerVolts) checkZener(placed, item, me, item.limits.zenerVolts.value);
     checkDropout(placed, item, me);
     checkInputs(placed, item, me);
+  }
+
+  /** A module whose pins all went into one half of a breadboard: its two sides then touch each other in the rows. */
+  function checkRows(placed: Placed, item: Item, me: Text): void {
+    pieces ??= project.items.some((p) => items.get(p.item)?.category === 'breadboard') ? buildPieces(project, items) : null;
+    if (!pieces || item.contacts) return;
+    const met = new Map<number, Pin>();
+    for (const pin of item.pins) {
+      const piece = pin.kind === 'nc' ? undefined : pieces.of(placed.uid, pin.id);
+      if (!piece) continue;
+      const first = met.get(piece.id);
+      if (!first) met.set(piece.id, pin);
+      else if (!(pin.kind === 'ground' && first.kind === 'ground') && !item.joined?.some((g) => g.includes(pin.id) && g.includes(first.id))) {
+        const [a, b] = [first.label ?? first.id, pin.label ?? pin.id];
+        add(
+          'same-row',
+          'caution',
+          t("Breadboard iki ucu birbirine bağlıyor", 'The breadboard joins two pins'),
+          t(`${me.tr} için ${a} ve ${b} aynı sırada, bu yüzden birbirine bağlı. Parçayı iki yanındaki uçlar orta boşluğun iki yanında kalacak biçimde tak ya da çevir.`, `${a} and ${b} of ${me.en} are in the same row, so they are joined. Push the part in so that its two sides stand on both sides of the gap in the middle, or turn it.`),
+          [[placed.uid, first.id], [placed.uid, pin.id]],
+        );
+        return;
+      }
+    }
   }
 
   /** A capacitor with a plus leg must not be turned round, and none may see more volts than it survives. */

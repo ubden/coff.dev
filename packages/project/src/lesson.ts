@@ -48,6 +48,8 @@ export interface Check {
   sounds?: Record<string, false | Range>;
   /** Stands on a display for text, or in the lines of one. */
   shows?: Record<string, string | string[]>;
+  /** Does not stand there any more, or not yet. */
+  hides?: Record<string, string | string[]>;
   /** Percent of the dots of a display that are not the ground. */
   drawn?: Record<string, Range>;
   /** Displays with another picture than at the last check. */
@@ -167,7 +169,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   const uids = new Set(lesson.project.items.map((i) => i.uid));
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
-    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
     if (c.bluetooth?.away !== undefined && !(c.bluetooth.away > 0)) bad(`check ${i + 1} puts the phone ${c.bluetooth.away} metres away`);
     for (const uuid of [c.bluetooth?.hear ?? [], Object.keys(c.bluetooth?.write ?? {}), Object.keys(c.values ?? {})].flat()) if (!isUuid(uuid)) bad(`check ${i + 1} names the value "${uuid}", which is no UUID such as "2a19"`);
