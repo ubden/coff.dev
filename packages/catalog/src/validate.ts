@@ -16,7 +16,7 @@ const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor', 'fuse']);
 
 /** Limits that only mean something next to others: each one needs all of the names behind it. */
 const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {

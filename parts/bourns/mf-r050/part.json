@@ -35,6 +35,13 @@
   "limits": {
     "supplyVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Electrical Characteristics, Vmax, MF-R050: 60 V", "when": {"tr": "Kesin üst sınır: atmış haldeyken iki bacağı arasında bundan fazlası olmamalı.", "en": "The absolute upper edge: there must not be more than this between its legs while it is tripped."}}
   },
+  "works": {
+    "as": "fuse",
+    "pins": {"one": "1", "other": "2"},
+    "trips": {"holds": 0.5, "at": 1, "fast": [2.5, 4], "watts": 0.75},
+    "source": "datasheet",
+    "where": "page 1, Electrical Characteristics, MF-R050 at 23 °C: Ihold 0.50 A, Itrip 1.00 A, at most 4.0 s at 2.5 A, tripped power dissipation 0.75 W. How far it has to cool down is not stated"
+  },
   "guide": [
     {"text": {"tr": "Pilin ya da adaptörün artısını sigortanın bir bacağına, öbür bacağını devrenin artı hattına bağla. Eksi kablo doğrudan gider.", "en": "Connect the plus of the battery or adapter to one leg of the fuse and the other leg to the plus line of your circuit. The minus wire goes straight."}, "pins": ["1", "2"]},
     {"text": {"tr": "Devren en çok 0,5 A çekiyorsa bu tip uygundur. Sıcak yerde sınır düşer: 40 °C'de 0,41 A, 50 °C'de 0,36 A.", "en": "This type fits when your circuit draws 0.5 A at most. In a warm place the limit is lower: 0.41 A at 40 °C and 0.36 A at 50 °C."}},
@@ -46,5 +53,5 @@
     {"id": "datasheet", "title": "MF-R series PTC resettable fuses datasheet, Bourns (Rev. AR, 09/26), model MF-R050", "url": "https://www.bourns.com/docs/Product-Datasheets/mfr.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Bourns datasheet MF-R, pages 3 and 4, MF-R050: round body of 7.9 mm at most and 3.1 mm thick at most, legs 0.51 mm wide and 5.1 mm apart (here 5.08 mm), coated where they leave the body, with a small bend inwards that ends 13.7 mm at most below the top; colour from the photo on page 1 (it shows a bigger, square type). The legs are drawn shorter than they are. The maker's mark is left out. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The format has no name for hold and trip current, so the 0.5 A and 1 A stand only in the texts and the program does not let the fuse trip. The 0.2 to 0.6 V are worked out from 0.41 to 1.17 Ω. The waiting time of a few minutes is our guess."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "In the simulator it trips between 0.5 and 1 A, at about 0.7 A after some minutes, and as slowly as the maker allows at most; warm air around it is not counted. The 0.2 to 0.6 V are worked out from 0.41 to 1.17 Ω. The waiting time of a few minutes is our guess."}
 }

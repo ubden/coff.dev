@@ -984,6 +984,7 @@ export class Bench {
         uid,
         item,
         node: (pin) => this.nodeOf(uid, pin),
+        prop: (name) => propOf(item, placed.props, name),
         wired,
         meets: (a, b) => this.roots[a] === this.roots[b],
         add: this.add,
@@ -1006,7 +1007,7 @@ export class Bench {
       if (chip) this.chips.push(chip);
       if (chip?.links) this.links.push(chip);
       if (chip?.share) this.shares.set(uid, () => chip.share!());
-      if (item.works.as === 'stepper') return;
+      if (item.works.as === 'stepper' || item.works.as === 'fuse') return;
     }
 
     if (coil !== undefined && item.contacts) {

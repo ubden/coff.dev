@@ -442,7 +442,7 @@ function useFacts(item: Item, uid: string, solved: Solved, perMinute?: number): 
 }
 
 /** Nothing breaks, the circuit only does not do what it should. */
-const mild = ({ kind }: Overload): boolean => kind === 'limited' || kind === 'under' || kind === 'over';
+const mild = ({ kind }: Overload): boolean => kind === 'limited' || kind === 'tripped' || kind === 'under' || kind === 'over';
 
 /** Everything that carries too much, or only what concerns one item. */
 export function Overloads({ solved, uid, project, items, onPick }: PowerState & { uid?: string; project?: Project; items?: Items; onPick?: (t: Target) => void }) {

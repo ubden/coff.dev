@@ -69,6 +69,11 @@ export interface Works {
    * while the shaft turns once. `a` changes first when the motor turns the way it does with plus at `plus`.
    */
   steps?: number;
+  /**
+   * For "fuse": the amperes that it always holds, those at which it always trips, `fast` as amperes and the seconds
+   * after which it has tripped with them, and the watts that keep it hot after that.
+   */
+  trips?: { holds: number; at: number; fast: [amps: number, seconds: number]; watts: number };
   /** For "photodiode" and "solar": microamperes that light makes, at some values of `lux`. Flat outside. */
   light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
@@ -234,6 +239,8 @@ export const WORKS = {
   servo: { signal: 'one' },
   /** Turns without end, as fast as the length of the pulses says, see `turns` and `draws`. */
   'servo-endless': { signal: 'one' },
+  /** A fuse that recovers: its own current warms it until hardly anything gets through, see `trips`. Cold it has the `ohms` of its props. */
+  fuse: { one: 'one', other: 'one' },
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
@@ -435,7 +442,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'steps', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'trips', 'steps', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -509,6 +516,11 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     const { at, free, held, torque = 1 } = works.draws;
     if ((!works.spins && !endless) || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "servo-endless" or a "motor" without a transistor in front of it, and needs "load" in "senses"');
     if (!(at > 0) || !(free > 0) || !(held > free) || !(torque > 0)) bad('"draws" needs a voltage "at", and "held" above "free"');
+  }
+  if ((works.as === 'fuse') !== !!works.trips) bad('"trips" belongs to the behaviour "fuse"');
+  if (works.trips) {
+    const { holds, at, fast, watts } = works.trips;
+    if (!(holds > 0) || !(at > holds) || !(fast?.[0] > at) || !(fast[1] > 0) || !(watts > 0)) bad('"trips" needs rising amperes "holds", "at" and "fast", and "watts"');
   }
   if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');

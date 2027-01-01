@@ -2,6 +2,7 @@ import { senseOf, type Works } from '@coff/catalog';
 import type { Kit } from './chips.ts';
 import { buildEndless } from './endless.ts';
 import { Block, Curve, junction, Line, Reader } from './flow.ts';
+import { buildFuse } from './fuse.ts';
 import { above, clamp } from './math.ts';
 
 /** Shortest way from one angle to another, -180 to 180. */
@@ -325,6 +326,9 @@ export function buildMover(kit: Kit): boolean {
       chip.turn = () => ({ turn: degrees / 2 - place(), shows: place() });
       return true;
     }
+    case 'fuse':
+      buildFuse(kit);
+      return true;
     case 'servo-endless':
       buildEndless(kit);
       return true;

@@ -8,6 +8,8 @@ export interface Socket {
   uid: string;
   item: Item;
   node(pin: string): number;
+  /** What the person set at this part. */
+  prop(name: string): unknown;
   wired(pin: string): boolean;
   /** Whether anything leads from one node to the other. Without a common ground a signal has no way back. */
   meets(a: number, b: number): boolean;

@@ -7,9 +7,10 @@ import type { End, Items, Placed, Project } from './project.ts';
 /**
  * `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should.
  * `under` and `over`: an input of an amplifier is too near to ground or to the supply to be understood. `value` and `max` are its volts and where that begins.
+ * `tripped`: a fuse that has got hot. `value` is what still flows, `max` what it holds.
  * `cable`: a board takes more over its USB cable than the other end gives.
  */
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over' | 'cable';
+export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over' | 'cable' | 'tripped';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 /** What is wrong and what to do. {0} is the pin, {1} and {2} are `value` and `max`. */
@@ -24,6 +25,7 @@ export const OVERLOAD: Record<Trouble, Text> = {
   under: t('{0} bacağında {1} V var. Bu çip orada en az {2} V ister, daha azında sonucuna güvenilmez: gerçek devrede çıkışı ters davranabilir.', 'There are {1} V at {0}. This chip needs {2} V or more there; below that you cannot trust it: in a real circuit its output may do the opposite.'),
   over: t('{0} bacağında {1} V var. Bu çip orada en çok {2} V anlar, daha fazlasında sonucuna güvenilmez. Besleme gerilimini yükselt ya da girişi böl.', 'There are {1} V at {0}. This chip understands {2} V there at most; above that you cannot trust it. Raise the supply or divide the input.'),
   cable: t('Kart USB kablosundan {1} mA çekiyor, kaynağı en çok {2} mA verir. Çok akım isteyen parçayı ayrı bir pilden ya da adaptörden besle.', 'The board takes {1} mA over its USB cable, the other end gives {2} mA at most. Feed what needs that much from a battery or a supply of its own.'),
+  tripped: t('Sigorta attı: {2} mA taşır, devre daha çoğunu istedi. Şimdi yalnız {1} mA geçiyor. Kısa devreyi gider ya da yükü azalt; gücü kesince soğur ve yeniden çalışır.', 'The fuse has tripped: it holds {2} mA, and the circuit wanted more. Only {1} mA flow now. Remove the short circuit or take some load away; without power it cools down and works again.'),
   limited: t('Akım sınırında: devre daha çok istiyor, bu yüzden {2} V yerine {1} V veriyor. Kısa devre yoksa sınırı büyüt.', 'At its current limit: the circuit wants more, so it gives {1} V instead of {2} V. If nothing is shorted, raise the limit.'),
 };
 
@@ -141,6 +143,11 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     if (total !== undefined && item.kind === 'part') for (const { pin, value } of throughSupply(item, uid, solved)) check('pin', uid, value, total, pin);
     // Hardly any board comes close, and this is asked many times a second.
     else if (total !== undefined && together > total) for (const { pin, value } of boardSums(item, uid, solved)) check('pin', uid, value, total, pin);
+    if (item.works?.trips) {
+      const [one, other] = item.pins.map((p) => solved.volts(uid, p.id));
+      const amps = Math.abs(solved.amps(uid, item.pins[0]!.id));
+      if (one !== undefined && other !== undefined && Math.abs(one - other) > 4 * amps * (propOf(item, placed.props, 'ohms') as number) + 0.01) out.push({ kind: 'tripped', uid, value: amps * 1000, max: item.works.trips.holds * 1000 });
+    }
     const watts = wattsOf(item, uid, solved);
     if (watts !== undefined) check('heat', uid, warmth(uid), limitOf(item, 'powerWattsMax', placed)?.value);
     const top = limitOf(item, 'supplyVoltsMax', placed)?.value;
