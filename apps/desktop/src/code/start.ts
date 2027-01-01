@@ -3,7 +3,7 @@ import { boardOf, type Language } from '@coff/sketch';
 
 /** A first program that blinks the light on the board itself, so nothing has to be wired. Undefined for a board without a light. */
 export function blinkFor(item: Item, language: Language): { tr: string; en: string } | undefined {
-  const board = boardOf(item);
+  const board = boardOf(item, language);
   const light = board?.names['LED_BUILTIN'];
   if (!board || light === undefined) return undefined;
   // A light that takes any colour needs a message with three numbers, not a level. On some boards the core means another pin than

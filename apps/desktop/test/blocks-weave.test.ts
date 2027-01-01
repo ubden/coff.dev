@@ -398,7 +398,7 @@ describe('the list', () => {
     expect(whyNot(blockOf('watchdog'), at('', { board: ESP32 }))!.en).toMatch(/Uno/);
     expect(whyNot(blockOf('avr-sleep'), at('', { board: 'arduino/nano-every' }))!.en).toMatch(/Uno/);
     expect(whyNot(blockOf('blink'), at(''))).toBeUndefined();
-    expect(whyNot(blockOf('blink'), at('', { board: 'arduino/nano-esp32', language: 'python' }))!.en).toMatch(/MicroPython/);
+    expect(whyNot(blockOf('blink'), at('', { board: 'arduino/nano-esp32', language: 'python' }))).toBeUndefined();
     expect(whyNot(blockOf('blink'), at('', { board: 'arduino/nano-esp32' }))).toBeUndefined();
     // The same family, but not the same chip.
     expect(whyNot(blockOf('bluetooth-serial'), at('', { board: ESP32 }))).toBeUndefined();

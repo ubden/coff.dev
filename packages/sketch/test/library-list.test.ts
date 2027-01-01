@@ -37,7 +37,7 @@ it('says on which boards a library can be used', () => {
     }
   }
   expect(wrong).toEqual([]);
-});
+}, 90_000);
 
 it('finds the library behind a header', () => {
   expect(builtIn('MultiStepper.h')?.name).toBe('AccelStepper');

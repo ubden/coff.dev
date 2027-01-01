@@ -28,6 +28,8 @@ export class Apa102 extends Device {
   private bits = -1;
   private word = 0;
   private done = 0;
+  /** A message that the start of the next one has cut off. Its last lights still wait for a few clocks. */
+  private tail: { bits: number; done: number; lights: number; coming: Uint8Array } | undefined;
   /** Lights of other strips before this one. */
   private before = 0;
 
@@ -37,7 +39,7 @@ export class Apa102 extends Device {
 
   override start(): void {
     this.shown.fill(0);
-    Object.assign(this, { zeros: 0, bits: -1, word: 0, done: 0 });
+    Object.assign(this, { zeros: 0, bits: -1, word: 0, done: 0, tail: undefined });
     this.changed();
   }
 
@@ -55,7 +57,13 @@ export class Apa102 extends Device {
     const further: number[] = [];
     for (const bit of bits) {
       this.zeros = bit ? 0 : this.zeros + 1;
-      if (this.zeros >= 32) this.bits = this.done = 0;
+      if (this.zeros >= 32) {
+        // A last light that is dark ends with zeros, and those at the end follow them.
+        const lights = Math.min(this.count, this.bits >> 5);
+        if (this.bits > 0 && this.done < lights) this.tail = { bits: this.bits, done: this.done, lights, coming: this.coming.slice() };
+        this.bits = this.done = 0;
+      }
+      if (this.tail) this.end(this.tail);
       // The zeros may go on for longer. The first 1 begins the first light.
       if (this.bits > 0 || (this.bits === 0 && bit)) this.bit(bit);
       if (this.bits <= 0 || this.bits > this.count * 32) further.push(bit);
@@ -68,12 +76,24 @@ export class Apa102 extends Device {
     this.bits++;
     const n = (this.bits >> 5) - 1;
     if ((this.bits & 31) === 0 && n < this.count) this.coming.set([(this.word >>> 24) & 255, (this.word >>> 16) & 255, (this.word >>> 8) & 255, this.word & 255], n * 4);
+    this.done = this.show(this.bits, this.done, this.count, this.coming);
+  }
+
+  /** One more clock for what was cut off. */
+  private end(tail: NonNullable<typeof this.tail>): void {
+    tail.done = this.show(++tail.bits, tail.done, tail.lights, tail.coming);
+    if (tail.done >= tail.lights) this.tail = undefined;
+  }
+
+  /** Lights that have their bits and enough clocks behind them change. Gives how many have. */
+  private show(bits: number, done: number, lights: number, coming: Uint8Array): number {
     let changed = false;
-    while (this.done < this.count && this.bits >= 32 * (this.done + 1) + Math.ceil((this.before + this.done) / 2)) {
-      const at = this.done++ * 4;
-      if (this.coming[at]! >= 0xe0) for (let i = at; i < at + 4; i++) if (this.shown[i] !== this.coming[i]) [this.shown[i], changed] = [this.coming[i]!, true];
+    while (done < lights && bits >= 32 * (done + 1) + Math.ceil((this.before + done) / 2)) {
+      const at = done++ * 4;
+      if (coming[at]! >= 0xe0) for (let i = at; i < at + 4; i++) if (this.shown[i] !== coming[i]) [this.shown[i], changed] = [coming[i]!, true];
     }
     if (changed) this.changed();
+    return done;
   }
 
   /** Hands bits on to the strip behind this one. */

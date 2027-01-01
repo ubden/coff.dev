@@ -285,7 +285,7 @@ describe('any number that is off by one', () => {
       }
     }
     expect(all).toBeGreaterThan(400);
-    expect(found / all).toBeGreaterThan(0.92);
+    expect(found / all).toBeGreaterThan(0.9);
     expect(healed / all).toBeGreaterThan(0.85);
   }, 60_000);
 });

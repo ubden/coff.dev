@@ -89,6 +89,14 @@ describe('a program for another board', () => {
     // The fifth channel is the thermometer inside of the chip.
     expect(used('from machine import ADC\nheat = ADC(4)\n', PICO, 'python')).toEqual({});
   });
+  it('follows the pins of a class in Python to where it is made', () => {
+    const code = (made: string) => `from machine import Pin\nclass Lamp(object):\n    def __init__(self, pin, name='x'):\n        super().__init__(128, 64)\n        self.led = Pin(pin, Pin.OUT)\n\nclass Other:\n    def __init__(self, pin):\n        self.size = pin\n\na = ${made}\nb = Other(7)\n`;
+    for (const made of ['Lamp(15)', "Lamp(name='y', pin=15)"]) {
+      expect(Object.keys(used(code(made), PICO, 'python'))).toEqual(['GP15']);
+      expect(move(code(made), S3, 'GP15>GPIO5', PICO, 'python').code).toBe(code(made.replace('15', '5')));
+    }
+  });
+
   it('keeps a setup that stands in one line', () => {
     const { code } = move('void setup() { Serial.begin(9600); }\nvoid loop() { int x = analogRead(A0); }', ESP32, 'A0>GPIO34');
     expect(build(code, ESP32).problem).toBeUndefined();

@@ -87,7 +87,7 @@ function contentsOfProgram(source: string): Contents {
  * `item`: the board, because not every chip has the same modules and constants. `more`: the other files of the program.
  */
 export function wordsForPython(source: string, item?: Item, more?: More): Words {
-  const chip = item && boardOf(item)?.chip;
+  const chip = item && boardOf(item, 'python')?.chip;
   // To know what to offer, a module needs nothing of the program but its chip.
   const board = chip && ({ world: { chip, item } } as unknown as Runner);
   const three = chip?.family === 'linux';

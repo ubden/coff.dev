@@ -33,6 +33,12 @@ void show(const void* p) { const T* w = (const T*)p; Serial.print(w[0].text); Se
     expect(says('show(&what); show(what);', head)).toEqual(['ab2', 'ab2']);
   });
 
+  it('makes a String with round brackets', () => {
+    expect(says("String a(3.14159, 1); String b(65); String c('x'); String d(255, HEX); String e(a); String f(\"ab\"); Serial.println(a + b + c + d + e + f);")).toEqual(['3.165xff3.1ab']);
+    expect(says('Serial.println(one + two);', 'String one(7), two(2.5, 2);')).toEqual(['72.50']);
+    expect(() => says('String s(1, 2, 3);')).toThrow('takes one value');
+  });
+
   it('copies bytes into a struct through void*', () => {
     const head = 'struct D { uint16_t a, b, c; }; D d; uint16_t w[3] = {1, 2, 515};';
     expect(says('memcpy((void *)&d, (void *)w, 6); Serial.println(d.c); memset((void *)&d, 0, sizeof(d)); Serial.println(d.c); memcpy(&d, w, sizeof d); Serial.println(d.b);', head)).toEqual(['515', '0', '2']);

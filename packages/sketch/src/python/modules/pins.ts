@@ -1,5 +1,6 @@
 import { digital, memory, mode, onlyListens, write } from '../../core.ts';
 import { field, int, kind, MISSING, type Table } from '../native.ts';
+import { allPinNames } from '../pin-names.ts';
 import type { Runner } from '../runner.ts';
 import { ATTRIBUTE_ERROR, bare, Class, hinted, Instance, isInt, OS_ERROR, raise, VALUE_ERROR, type Named, type Value } from '../value.ts';
 import { core, each, familyOf, given, type Family } from './board.ts';
@@ -108,6 +109,13 @@ export function pinOf(m: Runner, v: Value): Pin {
   if (o instanceof Pin) return o;
   const family = familyOf(m);
   if (typeof o === 'string') {
+    const { named } = m.world.chip;
+    const at = named?.get(o);
+    if (at !== undefined) return pinAt(m, at);
+    if (family !== 'rp2040' && named) {
+      const list = [...named.keys()].slice(0, 8).join(', ');
+      hinted(VALUE_ERROR, `"${o}" adında bir pin yok. Bu kartın adları şöyle: ${list}... Pinin numarası da yazılır: Pin(2)`, `There is no pin called "${o}". The names of this board are ${list}... The number of the pin works, too: Pin(2)`, 'invalid pin');
+    }
     if (family !== 'rp2040') {
       const digits = /(\d+)$/.exec(o)?.[1];
       hinted(VALUE_ERROR, `Bu kartta pinin adı değil numarası yazılır${digits ? `. Kartın üzerinde ${o} yazan pinin numarası başka olabilir: pin sayfasında GPIO sözcüğünün yanındaki sayıya bak` : ''}. Örnek: Pin(2)`, `On this board pins go by their number, not by a name${digits ? `. The pin marked ${o} may have another number: look for the one next to GPIO` : ''}. Example: Pin(2)`, 'invalid pin');
@@ -234,6 +242,8 @@ const value = (m: Runner, self: Pin, v: Value) => (v === MISSING ? self.get(m) :
 const on = (m: Runner, self: Pin) => self.set(m, true);
 const off = (m: Runner, self: Pin) => self.set(m, false);
 
+/** `Pin.board.D5` on the boards with a chip of Espressif that have names. */
+const BOARD = new Instance(kind('board', undefined, Object.fromEntries(allPinNames.map((name) => [name, field((m: Runner) => pinOf(m, name))]))));
 /** `Pin.board.LED`, `Pin.cpu.GPIO15`. */
 const NAMES = new Instance(
   kind('board', undefined, {
@@ -262,7 +272,7 @@ const PIN = each((family) => {
     'toggle()': (m: Runner, self: Pin) => self.set(m, !self.out),
     'irq(handler=..., trigger=..., *, wake=None, hard=False)': listen,
     '__str__()': (_: Runner, self: Pin) => (pico ? shown(self) : `Pin(${self.n})`),
-    ...(pico && { board: NAMES, cpu: NAMES }),
+    ...(pico ? { board: NAMES, cpu: NAMES } : family === 'esp32' && { board: BOARD }),
   };
   table['__repr__()'] = table['__str__()'];
   const cls: Class = kind(

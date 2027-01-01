@@ -189,6 +189,13 @@ void loop() {}`,
     expect(errorOf(ESP32, with_('ESP8266WiFi.h'))).toContain('WiFi.h');
     expect(errorOf(ESP32, with_('ESP8266WebServer.h'))).toContain('WebServer.h');
     expect(errorOf('arduino/uno-r4-wifi', with_('WiFi.h'))).toContain('WiFiS3.h');
+    for (const board of ['arduino/nano-33-iot', 'arduino/mkr-wifi-1010', 'arduino/nano-rp2040-connect']) {
+      expect(errorOf(board, with_('WiFi.h')), board).toContain('WiFiNINA.h');
+      expect(errorOf(board, with_('WiFiS3.h')), board).toContain('WiFiNINA.h');
+      expect(errorOf(board, with_('WiFiNINA.h')), board).toBeUndefined();
+    }
+    expect(errorOf('arduino/uno-r4-wifi', with_('WiFiNINA.h'))).toContain('WiFiS3.h');
+    expect(errorOf('raspberry-pi/pico-w', with_('WiFiNINA.h'))).toContain('"WiFi.h"');
     expect(errorOf('arduino/uno-r3', with_('WiFi.h'))).toBeTruthy();
   });
   test('scanning, and what happens when the network goes away', () => {

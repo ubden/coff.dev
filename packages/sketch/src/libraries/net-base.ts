@@ -36,13 +36,6 @@ export function hasWifi(m: Machine): boolean {
   m.world.note('no wifi', `Bu kartta WiFi yok. WiFi için adında W olan Pico'yu ya da ESP32 ve ESP8266 taşıyan bir kart seç.`, 'This board has no WiFi. For WiFi choose the Pico with a W in its name, or a board with an ESP32 or ESP8266.');
   return false;
 }
-/** The boards of Arduino with a radio have a library each. */
-export function rightHeader(m: Machine, header: string): void {
-  const id = itemOf(m)?.id ?? '';
-  const right = id === 'arduino/nano-33-iot' ? 'WiFiNINA.h' : id === 'arduino/uno-r4-wifi' ? 'WiFiS3.h' : undefined;
-  if (right && right !== header) m.stop(`Bu kartta "${header}" kütüphanesi yok. Yerine "${right}" yaz.`, `This board has no library "${header}". Write "${right}" instead.`);
-}
-
 /** Says why nothing goes out, when the board is in no network. True when it is in one. */
 export function inNetwork(m: Machine): boolean {
   const { net } = m.world;

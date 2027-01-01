@@ -135,6 +135,8 @@ export interface Chip {
   model: string;
   /** Numbers of the pins and what they can do. */
   pins: ReadonlyMap<number, ChipPin>;
+  /** Names of pins in MicroPython, as in `Pin("D5")`. Most boards only have numbers. */
+  named?: ReadonlyMap<string, number> | undefined;
   /** Volts of a 1. */
   volts: number;
   adcBits: number;

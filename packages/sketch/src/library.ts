@@ -17,6 +17,8 @@ export interface LibClass {
 export interface Library {
   functions?: Functions;
   classes?: Record<string, LibClass>;
+  /** Methods for every class that prints, whichever header brings the class. `print`: what its `print(any value)` does. */
+  printing?: (print: Native) => Functions;
   /** Numbers with a name. The type is int unless it is given. */
   constants?: Record<string, number | [type: string, value: number]>;
   /** Objects that exist without being declared, such as Serial. `cls` is a class of a library or a struct from `code`. */
@@ -31,6 +33,8 @@ export interface Library {
   needs?: string[];
   /** Boards that have no such library, and the one they use in its place. */
   instead?: Partial<Record<Chip['family'], string>>;
+  /** The same for single boards, by a macro of theirs. It comes before the family. The own name of the header: this board has it. */
+  insteadOn?: Record<string, string>;
   /** Why a board cannot use it, by the macros of the board. */
   lacks?: (macros: Record<string, string>) => { tr: string; en: string } | undefined;
   /** For the core of a board: names that bring a header along, because `Arduino.h` includes it there. */
@@ -46,6 +50,12 @@ export interface Signature {
   native: Native;
   /** As it is shown to people. */
   text: string;
+}
+
+/** The header that a board uses in place of this one. Undefined: it has this one. */
+export function standIn(name: string, lib: Library, family: Chip['family'] | undefined, macros: Record<string, string> = {}): string | undefined {
+  const own = Object.entries(lib.insteadOn ?? {}).find(([macro]) => macro in macros)?.[1];
+  return own === name ? undefined : (own ?? (family && lib.instead?.[family]));
 }
 
 /** Reads how a function is written. */

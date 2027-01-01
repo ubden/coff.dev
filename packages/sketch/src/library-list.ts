@@ -238,7 +238,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['WiFi', 'WiFi.h WiFiClient.h WiFiClientSecure.h WiFiUdp.h IPAddress.h', 'ESP32 ve Pico W ile WiFi', 'WiFi with an ESP32 or Pico W', ['esp32', 'rp2040']],
     ['ESP8266WiFi', 'ESP8266WiFi.h WiFiEventHandler.h', 'ESP8266 ile WiFi', 'WiFi with an ESP8266', ['esp8266']],
     ['WiFiS3', 'WiFiS3.h', 'UNO R4 WiFi ile WiFi', 'WiFi with the UNO R4 WiFi', ['other']],
-    ['WiFiNINA', 'WiFiNINA.h', 'NINA modüllü Arduino kartlarıyla WiFi', 'WiFi with Arduino boards that have a NINA module', ['other']],
+    ['WiFiNINA', 'WiFiNINA.h', 'NINA modüllü Arduino kartlarıyla WiFi', 'WiFi with Arduino boards that have a NINA module', ['rp2040', 'other']],
     ['WiFiMulti', 'WiFiMulti.h', 'Birkaç ağdan en güçlüsüne bağlanır', 'Joins the strongest of several networks', ['esp32', 'rp2040']],
     ['ESP8266WiFiMulti', 'ESP8266WiFiMulti.h', 'ESP8266 ile birkaç ağdan en güçlüsüne bağlanır', 'Joins the strongest of several networks with an ESP8266', ['esp8266']],
     ['WebServer', 'WebServer.h uri/UriBraces.h', 'Karttan açılan web sayfası', 'A web page that comes from the board', ['esp32', 'rp2040']],

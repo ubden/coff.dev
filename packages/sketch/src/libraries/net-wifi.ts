@@ -3,10 +3,13 @@ import { takes } from '../core.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
 import { AccessPoint, HOME_NAME, HOME_PASSWORD, type Standing } from '../net.ts';
-import { chars, clock, hasWifi, hostOf, Ip, poll, rightHeader, tell, until } from './net-base.ts';
+import { chars, clock, hasWifi, hostOf, Ip, poll, tell, until } from './net-base.ts';
 import { background, forget } from './tools-help.ts';
 
 type Family = Machine['world']['chip']['family'];
+
+/** The boards of Arduino with a radio of their own have a library each. */
+const OWN = { ARDUINO_UNOR4_WIFI: 'WiFiS3.h', ARDUINO_NANO_RP2040_CONNECT: 'WiFiNINA.h', ARDUINO_SAMD_NANO_33_IOT: 'WiFiNINA.h', ARDUINO_SAMD_MKRWIFI1010: 'WiFiNINA.h' };
 
 /** What status() says, as the header files of each core number it. */
 const STATUS: Record<Standing, number> = { idle: 0, trying: 6, joined: 3, missing: 1, refused: 4, lost: 5 };
@@ -423,6 +426,7 @@ typedef WiFiClient NetworkClient;
 typedef WiFiServer NetworkServer;
 typedef WiFiUDP NetworkUDP;`,
   instead: { avr: '', esp8266: 'ESP8266WiFi.h', other: 'WiFiS3.h' },
+  insteadOn: OWN,
 };
 /** The parts of WiFi.h under their new names. */
 export const NETWORK: Library = { needs: ['WiFi.h'], instead: { avr: '', esp8266: 'ESP8266WiFi.h', rp2040: 'WiFi.h', other: 'WiFiS3.h' } };
@@ -446,26 +450,25 @@ export const WIFI_HANDLER: Library = { classes: { WiFiEventHandler: { make: { '(
 export const ESP8266_MULTI: Library = { needs: ['ESP8266WiFi.h'], classes: { ESP8266WiFiMulti: MULTI }, instead: { avr: '', esp32: 'WiFiMulti.h', rp2040: 'WiFiMulti.h', other: 'WiFiS3.h' } };
 
 /** The boards of Arduino with a radio of their own. Both libraries have the same functions. */
-const arduino = (header: string): Library => {
-  const checked = (functions: Functions): Functions => Object.fromEntries(Object.entries(functions).map(([text, run]) => [text, (m: Machine, ...values: never[]) => (rightHeader(m, header), run(m, ...values))]));
+const arduino = (): Library => {
   const { classes, objects } = wifi({
-    'const char* firmwareVersion()': (m: Machine) => (rightHeader(m, header), chars('coff')),
+    'const char* firmwareVersion()': () => chars('coff'),
     'uint8_t beginAP(text name)': (m: Machine, _w: unknown, name: string) => (openOwn(m, name, '') ? 7 : 9),
     'uint8_t beginAP(text name, text password, int channel = 1)': (m: Machine, _w: unknown, name: string, password: string, channel: number) => (openOwn(m, name, password, channel) ? 7 : 9),
     // The address of its own network counts as its address here.
     'IPAddress localIP()': (m: Machine) => Ip.of(hostOf(m).link?.ip ?? hostOf(m).own?.gateway ?? ''),
     'unsigned long getTime()': (m: Machine) => (hostOf(m).link ? Math.floor(m.world.net.clock()) : 0),
   });
-  const cls = classes!['WiFiClass']!;
   return {
-    classes: { WiFiClass: { ...cls, methods: { ...cls.methods, ...checked({ 'uint8_t status()': METHODS['uint8_t status()']!, 'int begin(text name, text password = "")': METHODS['int begin(text name, text password = "")']! }) } } },
+    classes: classes!,
     objects: objects!,
     needs: ['WiFiClient.h', 'WiFiUdp.h'],
     constants: { ...COMMON, WL_NO_MODULE: NO_SHIELD, WL_DISCONNECTED: 6, WL_AP_LISTENING: 7, WL_AP_CONNECTED: 8, WL_AP_FAILED: 9, ENC_TYPE_WEP: 5, ENC_TYPE_TKIP: 2, ENC_TYPE_CCMP: 4, ENC_TYPE_NONE: 7 },
     // Programs compare the two and only complain when they differ.
     code: 'const char* WIFI_FIRMWARE_LATEST_VERSION = "coff";',
     instead: { avr: '', esp32: 'WiFi.h', rp2040: 'WiFi.h', esp8266: 'ESP8266WiFi.h' },
+    insteadOn: OWN,
   };
 };
-export const WIFI_S3: Library = arduino('WiFiS3.h');
-export const WIFI_NINA: Library = arduino('WiFiNINA.h');
+export const WIFI_S3: Library = arduino();
+export const WIFI_NINA: Library = arduino();

@@ -556,6 +556,23 @@ void loop() { ${loop} }`);
     }
   });
 
+  it('puts the last light out as well, whose zeros run into those of the end', () => {
+    const t = strip('strip.begin(); strip.fill(0xFF0000); strip.show(); delay(100); strip.setBrightness(1); strip.clear(); strip.show();').run(0.05);
+    expect(color(t, 7)).toBe('ff0000');
+    t.run(0.1);
+    expect([0, 6, 7].map((n) => light(t, String(n))!.level)).toEqual([0, 0, 0]);
+    // The same with plain bytes: E0 00 00 00 for the last light, then only zeros.
+    const plain = new Trial(uno, wires, `
+#include <SPI.h>
+void frame(byte head, byte red) { SPI.transfer(head); SPI.transfer(0); SPI.transfer(0); SPI.transfer(red); }
+void all(byte red, byte head) { frame(0, 0); for (int i = 0; i < 8; i++) frame(head, red); frame(0, 0); }
+void setup() { SPI.begin(); all(255, 255); delay(100); all(0, 0xE0); }
+void loop() {}`).run(0.05);
+    expect(color(plain, 7)).toBe('ff0000');
+    plain.run(0.1);
+    expect([0, 6, 7].map((n) => light(plain, String(n))!.level)).toEqual([0, 0, 0]);
+  });
+
   it('dims without losing the stored colors, and shows rainbows', () => {
     const t = strip('strip.begin(); strip.setBrightness(127); strip.fill(0xFF0000); strip.show(); Serial.println(strip.getPixelColor(3), HEX); delay(100); strip.setBrightness(255); strip.rainbow(0, 1, 255, 255, false); strip.show();').run(0.05);
     expect(light(t, '3')).toEqual({ level: Math.sqrt(127 / 255), color: 0xff0000 });

@@ -124,11 +124,11 @@ interface Wake {
 export const wakeOf = (m: Runner): Wake => m.keep('wake', () => ({ one: undefined, oneLevel: 0, some: [], someLevel: 0, touch: false }));
 
 /** The program starts from its first line again. */
-export function restart(m: Runner, cause: Memory['cause']): void {
+export function restart(m: Runner, cause: Memory['cause'], ...why: Parameters<Runner['world']['restart']>): void {
   const l = lastingOf(m);
   l.cause = cause;
   if (cause !== 'deep') l.reason = 0;
-  m.world.restart();
+  m.world.restart(...why);
   m.rest();
 }
 
@@ -139,8 +139,7 @@ class Watchdog extends Instance {
 const feed = (m: Runner, self: Watchdog) => {
   if (self.alarm) m.cancel(self.alarm);
   self.alarm = m.at(m.time + self.us, () => {
-    m.world.note('wdt', 'Bekçi (WDT) kartı yeniden başlattı, çünkü wdt.feed() zamanında çağrılmadı.', 'The watchdog (WDT) started the board again because wdt.feed() was not called in time.');
-    restart(m, 'watchdog');
+    restart(m, 'watchdog', 'wdt', 'Bekçi (WDT) kartı yeniden başlattı, çünkü wdt.feed() zamanında çağrılmadı.', 'The watchdog (WDT) started the board again because wdt.feed() was not called in time.');
   });
 };
 export const WDT = kind(

@@ -2,7 +2,7 @@ import type { Item, Text } from '@coff/catalog';
 import { buttonsOf, type PinUse } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
 import { HEADERS } from './libraries/index.ts';
-import type { Library } from './library.ts';
+import { standIn, type Library } from './library.ts';
 import { analogPin } from './machine.ts';
 
 /** A line that a person has to look at after the board was changed. */
@@ -254,7 +254,7 @@ function classesOf(lib: Library): Map<string, Signatures> {
 
 /** Where pins stand in a program, and what it does with them. */
 function find(code: string, from: Item, python: boolean): Found {
-  const board = boardOf(from)!;
+  const board = boardOf(from, python ? 'python' : undefined)!;
   const tokens = read(code, python);
   const n = tokens.length;
   const is = (i: number, text: string) => tokens[i]?.t === text && tokens[i]!.k !== 'text';
@@ -372,7 +372,13 @@ function find(code: string, from: Item, python: boolean): Found {
       const indent = /[^\S\n]*$/.exec(code.slice(0, tokens[i - 1]!.at))![0].length;
       let j = end;
       for (; j < n; j++) if (is(j, '\n') && tokens[j + 1] && !is(j + 1, '\n') && tokens[j + 1]!.at >= 0 && /[^\S\n]*$/.exec(code.slice(0, tokens[j + 1]!.at))![0].length <= indent) break;
-      functions.push({ name: tokens[i]!.t, params: params.filter((p) => p !== 'self'), from: i, open: end + 1, to: j, fills: [] });
+      // The class that this function stands in: the next line above that is further out.
+      let of: string | undefined;
+      if (indent) {
+        const head = code.slice(0, tokens[i - 1]!.at).split('\n').findLast((l) => l.trim() && /^\s*/.exec(l)![0].length < indent);
+        of = /^\s*class\s+(\w+)/.exec(head ?? '')?.[1];
+      }
+      functions.push({ name: tokens[i]!.t, ...(of !== undefined && { of }), params: params.filter((p) => p !== 'self'), from: i, open: end + 1, to: j, fills: [] });
       continue;
     }
     let b = end + 1;
@@ -724,10 +730,17 @@ function find(code: string, from: Item, python: boolean): Found {
   const calls = (fn: Fn, index: number, how: PinUse): void => {
     const hand = (o: number) => {
       const args = split(o + 1, closes(o));
+      const named = python ? args.find(([a]) => is(a, fn.params[index]!) && is(a + 1, '=')) : undefined;
+      if (named) return mark(named[0] + 2, named[1], how);
       const arg = args[index];
+      if (python && arg && is(arg[0] + 1, '=')) return;
       // In a declaration a type and a name stand there.
       if (arg && !(arg[1] - arg[0] > 1 && tokens.slice(arg[0], arg[1]).every((x) => x.k === 'name'))) mark(arg[0], arg[1], how);
     };
+    if (python && fn.name === '__init__') {
+      for (const i of fn.of === undefined ? [] : named(fn.of)) if (is(i + 1, '(') && !is(i - 1, 'class')) hand(i + 1);
+      return;
+    }
     const makes = fn.of === fn.name;
     for (const i of named(fn.name)) {
       if (defined(i)) continue;
@@ -1011,7 +1024,7 @@ function buses(code: string): string[] {
 
 /** Which pins of its board a program uses, by their ids in the catalogue, and what for. */
 export function pinsUsed(code: string, item: Item, language?: 'python'): Map<string, PinUse> {
-  const board = boardOf(item);
+  const board = boardOf(item, language);
   const out = new Map<string, PinUse>();
   if (!board || !code.trim()) return out;
   const { uses } = find(code, item, language === 'python');
@@ -1043,7 +1056,7 @@ function nameOf(board: Board, item: Item, pin: number, python: boolean): string 
  * What cannot be changed safely is not touched, but named in `left`.
  */
 export function moveProgram(code: string, from: Item, to: Item, pins: readonly (readonly [string, string])[], lang: 'tr' | 'en', language?: 'python'): Moved {
-  const [old, next] = [boardOf(from), boardOf(to)];
+  const [old, next] = [boardOf(from, language), boardOf(to, language)];
   if (!old || !next || !code.trim()) return { code, changes: 0, left: [] };
   const python = language === 'python';
   const { spots, loops, left, tokens } = find(code, from, python);
@@ -1106,7 +1119,7 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
     for (const m of code.matchAll(/^([^\S\n]*#\s*include\s*[<"])([^>"]+)[>"]/gm)) {
       const lib = HEADERS[m[2]!];
       const at = m.index + m[1]!.length;
-      const other = lib?.instead?.[family];
+      const other = lib && standIn(m[2]!, lib, family, next.macros);
       if (/^(?:avr|util)\//.test(m[2]!) && family !== 'avr') leave(at, REASONS.register);
       if (other === undefined) continue;
       const [mine, theirs] = [Object.keys(lib!.classes ?? {}), Object.keys(HEADERS[other]?.classes ?? {})];
@@ -1144,7 +1157,7 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
 
 /** How a program writes this pin of a board: `9`, `A0`, `D4`. Undefined when no program can reach it. */
 export function writtenPin(item: Item, id: string, language?: 'python'): string | undefined {
-  const board = boardOf(item);
+  const board = boardOf(item, language);
   const pin = board?.numbers.get(id);
   return board && pin !== undefined ? nameOf(board, item, pin, language === 'python') : undefined;
 }

@@ -4,7 +4,7 @@ import { fileOf, placed } from './files.ts';
 import { fromBytes, lex, toBytes, type Lexed } from './lex.ts';
 import { seenAs, united } from './libraries/radio-bytes.ts';
 import { HOMES, STD } from './libraries/std.ts';
-import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
+import { signature, standIn, typeOf, type LibClass, type Library, type Signature } from './library.ts';
 import { shape } from './memory.ts';
 import { copy, FnRef, Kind, Op, Ref, wrap, type Chip, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
 import { missing, parse, takings, type Home, type Program, type Taking } from './parse.ts';
@@ -100,6 +100,8 @@ interface Register {
 const WRAPS = [Op.I8, Op.U8, Op.I16, Op.U16, Op.I32, Op.U32];
 const kindOf = (t: Num): number => (t.size === 1 ? 0 : t.size === 2 ? 2 : 4) + (t.signed ? 0 : 1);
 
+/** The method by which a class that prints is known. */
+const PRINT = 'size_t print(any value)';
 // Texts out of numbers, as the class String makes them.
 const wholeText: Native = (_m, v: number) => String(v);
 const charText: Native = (_m, v: number) => String.fromCharCode(v & 255);
@@ -280,7 +282,7 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
     }
     const why = at && lib.lacks?.(setting.macros ?? {});
     if (why) fail(at, why.tr, why.en);
-    const other = setting.family && lib.instead?.[setting.family];
+    const other = standIn(name, lib, setting.family, setting.macros);
     // An empty name: this board has no radio, and no other library helps.
     if (other === '' && at && name in STD) fail(at, `Bu kartın derleyicisinde C++ kitaplığının "${name}" bölümü yok. Dizi (int liste[10];) kullan ya da ESP32 gibi büyük bir kart seç.`, `The compiler for this board comes without "${name}" of the C++ library. Use a plain list (int list[10];) or choose a larger board such as an ESP32.`);
     if (other === '' && at) {
@@ -318,7 +320,7 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
   if (lexed.units.length > 1) {
     const place = new Map(used.map((lib, i) => [lib, -1 - i]));
     const brings = (name: string, into: Set<number>): void => {
-      const lib = libraries[(setting.family && libraries[name]?.instead?.[setting.family]) || name] ?? {};
+      const lib = libraries[(libraries[name] && standIn(name, libraries[name], setting.family, setting.macros)) || name] ?? {};
       const number = place.get(lib);
       if (number !== undefined && into.has(number)) return;
       if (number !== undefined) into.add(number);
@@ -339,6 +341,8 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
   }
   const classes = new Map<string, LibClass>();
   for (const lib of used) for (const [name, c] of Object.entries(lib.classes ?? {})) classes.set(name, c);
+  // What a library adds to everything that takes text, whichever library brought that.
+  for (const { printing } of used) if (printing) for (const [name, c] of classes) if (c.methods?.[PRINT]) classes.set(name, { ...c, methods: { ...c.methods, ...printing(c.methods[PRINT]!) } });
 
   // A type from an older version of a library. Without it nothing that follows can be read.
   for (const t of lexed.tokens) if (t.kind === 'name' && t.text.endsWith('_t') && Object.hasOwn(setting.hints ?? {}, t.text)) fail(t, setting.hints![t.text]!.tr, setting.hints![t.text]!.en);
@@ -2769,6 +2773,8 @@ class Compiler {
       this.reference(d.init, t.to, v.where === 'local' ? this.mortals : []);
     } else if (d.args) {
       if (t.k === 'struct' || t.k === 'lib') this.create(t, d.args, d.at);
+      // `String s(3.14, 1);` is the same as `String s = String(3.14, 1);`.
+      else if (t.k === 'string' && d.args.length && d.args.length < 3) this.value({ k: 'cast', to: t, args: d.args, at: d.at });
       else if (d.args.length === 1) this.into(d.args[0]!, t);
       else fail(d.at, `"${d.name}" tek değer alır.`, `"${d.name}" takes one value.`);
     } else if (!d.init) {

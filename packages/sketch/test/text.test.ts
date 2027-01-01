@@ -215,6 +215,16 @@ void loop() {}`);
     expect(lcd('void setup() { lcd.begin(20, 4); lcd.print("x"); }\nvoid loop() {}').run(0.3).notes[0]).toContain('has 20 columns and 4 rows, but the one that is connected has 16 columns and 2 rows');
   });
 
+  it('writes a time on an ESP32 as the serial line does', () => {
+    const t = new Trial({ u: 'espressif/esp32-devkitc-v4', d: 'generic/lcd1602-i2c' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:GPIO21 d:SDA', 'u:GPIO22 d:SCL'], `
+#include <LiquidCrystal_I2C.h>
+#include <time.h>
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+void setup() { struct tm now = {0, 5, 7}; lcd.init(); lcd.backlight(); lcd.print(&now, "%H:%M"); }
+void loop() {}`).run(2);
+    expect(lines(t)[0]).toBe('07:05           ');
+  });
+
   it('works on an ESP32 and takes little computing', () => {
     const wires = ['u:5V d:VDD', 'u:GND1 d:VSS', 'u:5V p:1', 'u:GND1 p:3', 'p:2 d:V0', 'd:RW u:GND1', 'u:GPIO19 d:RS', 'u:GPIO23 d:E', 'u:GPIO18 d:D4', 'u:GPIO17 d:D5', 'u:GPIO16 d:D6', 'u:GPIO15 d:D7', 'u:5V r:1', 'r:2 d:A', 'd:K u:GND1'];
     const t = new Trial({ ...parts, u: 'espressif/esp32-devkitc-v4' }, wires, `

@@ -92,6 +92,24 @@ describe('machine.Pin', () => {
     }
   });
 
+  it('counts the pins of a board by the chip, also where Arduino does not', () => {
+    for (const [board, pin, id] of [['arduino/nano-esp32', '48', 'D13'], ['arduino/nano-esp32', '5', 'D2'], ['arduino/nano-esp32', '"D2"', 'D2'], ['arduino/nano-esp32', 'Pin.board.A7', 'A7'], ['arduino/nano-rp2040-connect', '6', 'D13'], ['arduino/nano-rp2040-connect', '"D2"', 'D2'], ['arduino/nano-rp2040-connect', '"LED"', 'D13'], ['seeed/xiao-esp32s3', '"D6"', 'D6'], ['seeed/xiao-rp2040', '"D10"', 'D10']] as const) {
+      const t = new Trial({ u: board }, [], `from machine import Pin\nPin(${pin}, Pin.OUT, value=1)`).run(0.1);
+      expect([board, pin, t.board.problem?.text.en, t.hand(id)]).toEqual([board, pin, undefined, 'high']);
+    }
+    // What its board measures on A0 is pin 1 of the chip.
+    const t = new Trial({ u: 'arduino/nano-esp32', p: ['generic/potentiometer'] as never }, ['u:3V3 p:1', 'u:GND1 p:3', 'u:A0 p:2'], 'from machine import ADC, Pin\na = ADC(Pin(1), atten=ADC.ATTN_11DB)\nprint(a.read_u16() > 20000)').run(0.3);
+    expect([t.lines, t.board.problem?.text.en]).toEqual([['True'], undefined]);
+    expect(fails('arduino/nano-esp32', 'from machine import Pin\nPin("X1")').en).toContain('The names of this board are D0, D1');
+    expect(fails(ESP32, 'from machine import Pin\nPin("D5")').en).toContain('by their number');
+  });
+
+  it('says that the watchdog started the board again', () => {
+    const t = new Trial({ u: PICO }, [], 'from machine import WDT\nimport time\nprint("go")\nWDT(timeout=300)\ntime.sleep(2)').run(1);
+    expect(t.lines.length).toBeGreaterThan(2);
+    expect(t.notes).toEqual(['wdt']);
+  });
+
   it('knows the names that each port allows', () => {
     expect(prints(PICO, 'from machine import Pin\nprint(Pin("LED"), Pin("GP15"), Pin(14, Pin.IN, Pin.PULL_UP), Pin.board.GP3)\np = Pin(15, Pin.OUT)\np.high(); print(p.value(), p()); p.off(); print(p.value()); p(1); print(p.value(), p is Pin(15))')).toEqual([
       'Pin(GPIO25, mode=ALT, pull=PULL_DOWN, alt=31) Pin(GPIO15, mode=ALT, pull=PULL_DOWN, alt=31) Pin(GPIO14, mode=IN, pull=PULL_UP) Pin(GPIO3, mode=ALT, pull=PULL_DOWN, alt=31)',

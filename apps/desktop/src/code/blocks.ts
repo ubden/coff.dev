@@ -1,6 +1,6 @@
 import { fold, itemLights, itemScreens, propOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildNets, Circuit, type Contact, type End, type Net, type Placed } from '@coff/project';
-import { boardOf, build, INTERRUPTS, LIBRARIES, pinsUsed, speaksPython, writtenPin, type Board, type Problem } from '@coff/sketch';
+import { boardOf, build, INTERRUPTS, LIBRARIES, pinsUsed, speaksPython, standIn, writtenPin, type Board, type Problem } from '@coff/sketch';
 import { moreOf } from '../program.ts';
 import type { Block, Edit, Kind, Pieces, Place, Slot } from './types.ts';
 import { mask, soundsLikePin, unreachable, weave, type Put, type Way } from './weave.ts';
@@ -96,7 +96,7 @@ function ofKind({ kind, slots }: { kind: Kind; slots: Asked[] }, place: Place, u
 /** Pins that the program works with, also those that only stand behind a name so far: const int LED_PIN = 9. */
 function spoken(place: Place): Set<string> {
   const python = place.language === 'python';
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   const code = wholeOf(place.board.code ?? '', { ...place, file: undefined }).text;
   const out = new Set(pinsUsed(code, place.item, python ? 'python' : undefined).keys());
   for (const [, value] of mask(code, python).matchAll(/\w*pins?\d*(?:\s*\[\w*\])?\s*=(?!=)([^;\n]+)/gi))
@@ -137,7 +137,7 @@ function behind(c: Contact): string[] {
 /** Pins of the board that a pin of a part leads to, the closest one first. */
 export function leads(place: Place, [uid, pin]: End): string[] {
   const nets = buildNets(place.project, place.items);
-  const numbers = boardOf(place.item)?.numbers;
+  const numbers = boardOf(place.item, place.language)?.numbers;
   const out: string[] = [];
   const seen = new Set<Net>();
   let edge = [nets.of(uid, pin)];
@@ -160,7 +160,7 @@ export function leads(place: Place, [uid, pin]: End): string[] {
 
 const reach = (place: Place, placed: Placed, slot: Asked): string[] => {
   const item = place.items.get(placed.item);
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   if (!item || !board || !slot.part) return [];
   const all = anyOf(item, slot.part).flatMap((p) => leads(place, [placed.uid, p.id]));
   // Servo.h makes its signal on any pin that can give one.
@@ -239,7 +239,7 @@ function onBus(place: Place, id: string, can: Slot['can'], used: ReadonlySet<str
   const net = buildNets(place.project, place.items).of(place.board.uid, id);
   const others = net?.contacts.filter((c) => c.placed.uid !== place.board.uid && c.item.category !== 'breadboard' && !c.item.props?.['ohms']) ?? [];
   if (others.length) return others.some((c) => c.pin.functions?.includes(`I2C ${can.toUpperCase()}`));
-  const board = boardOf(place.item)!;
+  const board = boardOf(place.item, place.language)!;
   const code = wholeOf(place.board.code ?? '', { ...place, file: undefined }).text;
   const named = new RegExp(`\\b${can}\\s*=\\s*(?:Pin\\()?\\s*(\\w+)`).exec(code)?.[1];
   if (named) return named === writtenPin(place.item, id, 'python');
@@ -252,7 +252,7 @@ export function busyPins(place: Place): Set<string> {
   const out = new Set(place.item.pins.filter((p) => nets.of(place.board.uid, p.id)?.contacts.some((c) => c.placed.uid !== place.board.uid && c.item.category !== 'breadboard')).map((p) => p.id));
   for (const id of spoken(place)) out.add(id);
   // Two holes for the same pin.
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   for (const id of [...out]) for (const twin of board?.ids.get(board.numbers.get(id) ?? -1) ?? []) out.add(twin);
   return out;
 }
@@ -285,7 +285,7 @@ export interface Filled {
 
 /** A pin for each slot: what the wires say, and what can do the job. `uid`: the part that is meant when there are several. */
 export function slotsOf(block: Block, place: Place, uid?: string): Filled[] {
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   const slots = slotsIn(block, place.language);
   if (!board) return slots.map((slot) => ({ slot, choices: [] }));
   const used = spoken(place);
@@ -363,7 +363,7 @@ const SPI = /SPI\b|\{\{(?:SCK|MOSI|MISO)\}\}/;
 
 /** Pins that a block uses without a choice: the lines of SPI. */
 export function fixedPins(block: Block, place: Place): { name: string; pin: string }[] {
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   const text = JSON.stringify(piecesOf(block, place, 'en') ?? {});
   if (!board || !SPI.test(text)) return [];
   const { sck, mosi, miso } = board.chip.lines;
@@ -390,7 +390,7 @@ export function whyNot(block: Block, place: Place): Text | undefined {
 }
 
 function judge(block: Block, place: Place): Text | undefined {
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   if (!board) return t('Bu kart program çalıştırmaz.', 'This board runs no programs.');
   const { chips } = block;
   const pieces = piecesOf(block, place, 'en');
@@ -407,8 +407,6 @@ function judge(block: Block, place: Place): Text | undefined {
   const spi = fixedPins(block, place);
   if (spi.length ? spi.some(({ pin }) => !place.item.pins.some((p) => p.id === pin)) : SPI.test(JSON.stringify(pieces))) return t('SPI ister. Bu kartta SPI için hazır pin yok.', 'It needs SPI. This board has no pins that are set for it.');
   const analog = JSON.stringify(pieces).includes('{{ANALOG_PIN}}');
-  // Arduino counts the pins of these two in its own way, MicroPython by the numbers of the chip. Its programs do not find their pins here yet.
-  if (place.language === 'python' && /^arduino\/nano-(esp32|rp2040-connect)$/.test(place.item.id) && (analog || spi.length || slotsIn(block, 'python').length)) return t('Bu kartın pinleri MicroPython programlarında henüz çalışmıyor. Arduino programında çalışır.', 'The pins of this board do not work in MicroPython programs yet. They do in Arduino programs.');
   // What the board can do, whatever hangs on it now.
   const bare = { ...place.board, code: '' };
   const first = slotsOf(block, { ...place, board: bare, project: { ...place.project, items: [bare], wires: [] } }).map((s) => board.numbers.get(s.choices[0] ?? ''));
@@ -468,7 +466,7 @@ const PIN_CALL = 'pinMode|digitalWrite|digitalRead|analogRead|analogWrite|tone|n
 
 /** The pins, and what else depends on the board: how far analogRead counts, the volts of a 1, the address of a part. */
 function fill(text: string, block: Block, chosen: ReadonlyMap<string, string>, written: ReadonlyMap<string, string>, source: string, place: Place, uid?: string): string {
-  const board = boardOf(place.item)!;
+  const board = boardOf(place.item, place.language)!;
   const { chip } = board;
   const python = place.language === 'python';
   const [part] = partsFor(block, place, uid);
@@ -560,7 +558,7 @@ function forChip(pieces: Pieces, board: Board): { pieces: Pieces; missing?: stri
   const swaps = new Map<string, string>();
   let missing: string | undefined;
   const include = (pieces.include ?? []).map((h) => {
-    const other = LIBRARIES[h]?.instead?.[board.chip.family];
+    const other = LIBRARIES[h] && standIn(h, LIBRARIES[h], board.chip.family, board.macros);
     if (other === undefined) return h;
     const [mine, theirs] = [Object.keys(LIBRARIES[h]!.classes ?? {})[0], Object.keys(LIBRARIES[other]?.classes ?? {})[0]];
     if (!other) missing = h;
@@ -581,7 +579,7 @@ function forEsp8266(pieces: Pieces): Pieces {
 
 /** `Wire.begin();` with the pins, where they are not the usual ones of the board. */
 function onWire(setup: string, block: Block, chosen: ReadonlyMap<string, string>, place: Place): string {
-  const board = boardOf(place.item)!;
+  const board = boardOf(place.item, place.language)!;
   const { family, lines } = board.chip;
   const [sda, scl] = (['sda', 'scl'] as const).map((can) => chosen.get(block.slots?.find((s) => s.can === can)?.name ?? ''));
   if (!sda || !scl || (board.numbers.get(sda) === lines.sda && board.numbers.get(scl) === lines.scl)) return setup;
@@ -595,7 +593,7 @@ const firstRight = ({ line, text }: Problem): Text => t(`Önce programındaki ha
 
 /** Everything about adding a block: the edit, and the lines with their places for a preview. `uid`: the part that a person chose. */
 export function planBlock(source: string, block: Block, pins: Record<string, string>, place: Place, lang: 'tr' | 'en', uid?: string): Plan {
-  const board = boardOf(place.item);
+  const board = boardOf(place.item, place.language);
   const raw = piecesOf(block, place, lang);
   const python = place.language === 'python';
   if (!board || !raw) return no(python ? t('Bu blok yalnız Arduino programında var.', 'This block only exists for Arduino programs.') : t('Bu blok yalnız MicroPython programında var.', 'This block only exists for MicroPython programs.'));

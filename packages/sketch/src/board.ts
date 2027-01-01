@@ -5,10 +5,12 @@ import { SerialLine, WAYS } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
 import { RMT_HINTS, rmtMacros } from './esp-rmt.ts';
 import { TASKS } from './tasks.ts';
+import type { Language } from './engine.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';
 import { MACROS } from './macros.ts';
 import { PICO, PICO_HINTS, picoMacros } from './pico/index.ts';
+import { pinNames } from './python/pin-names.ts';
 import { AVR, WIDE, type Sizes } from './types.ts';
 
 /** What a program finds on a board. */
@@ -483,6 +485,9 @@ const BOARDS: Record<string, string> = {
   'arduino/leonardo': 'ARDUINO_AVR_LEONARDO',
   'arduino/micro': 'ARDUINO_AVR_MICRO',
   'arduino/nano-r4': 'ARDUINO_NANO_R4',
+  'arduino/uno-r4-wifi': 'ARDUINO_UNOR4_WIFI',
+  'arduino/uno-r4-minima': 'ARDUINO_UNOR4_MINIMA',
+  'arduino/nano-33-iot': 'ARDUINO_SAMD_NANO_33_IOT',
   'arduino/nano-rp2040-connect': 'ARDUINO_NANO_RP2040_CONNECT',
   'arduino/nano-33-ble-sense-rev2': 'ARDUINO_ARDUINO_NANO33BLE',
   'arduino/mkr-wifi-1010': 'ARDUINO_SAMD_MKRWIFI1010',
@@ -622,6 +627,8 @@ const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Obj
 const TOP: Record<string, number> = { 'arduino/mega-2560-rev3': 54, 'dfrobot/dfrduino-mega2560': 54, 'arduino/mkr-wifi-1010': 15, 'arduino/mkr-zero': 15, 'arduino/nano-esp32': 17 };
 
 const boards = new WeakMap<Item, { board: Board | undefined }>();
+/** The same for boards on which MicroPython counts in another way. */
+const chips = new WeakMap<Item, { board: Board | undefined }>();
 
 /** The names that the ESP32 has for the pins that feel a finger and for those with a real voltage. */
 const TOUCH: Record<string, readonly (readonly [string, number])[]> = {
@@ -639,14 +646,19 @@ const WAKES: Record<string, readonly number[]> = {
   'adafruit/qt-py-m0': [12],
 };
 
-/** The board as its programs see it. Undefined when it does not run sketches. */
-export function boardOf(item: Item): Board | undefined {
-  let known = boards.get(item);
-  if (!known) boards.set(item, (known = { board: read(item) }));
+/** Boards whose Arduino core counts the pins by what is printed next to them. MicroPython counts every pin by the number of the chip. */
+const PRINTED = /^arduino\/nano-(esp32|rp2040-connect)$/;
+
+/** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
+export function boardOf(item: Item, language?: Language): Board | undefined {
+  const python = language === 'python' && PRINTED.test(item.id);
+  const all = python ? chips : boards;
+  let known = all.get(item);
+  if (!known) all.set(item, (known = { board: read(item, python) }));
   return known.board;
 }
 
-function read(item: Item): Board | undefined {
+function read(item: Item, python: boolean): Board | undefined {
   const family = item.kind === 'board' && item.chip ? familyOf(item.chip) : undefined;
   if (!family) return undefined;
   const ids = new Map<number, string[]>();
@@ -681,7 +693,7 @@ function read(item: Item): Board | undefined {
     }
     return undefined;
   };
-  const byGpio = (family === 'esp32' || family === 'esp8266' || family === 'rp2040' || family === 'linux') && !/^arduino\/nano-(esp32|rp2040-connect)$/.test(item.id);
+  const byGpio = (family === 'esp32' || family === 'esp8266' || family === 'rp2040' || family === 'linux') && (python || !PRINTED.test(item.id));
   const late: Pin[] = [];
   for (const p of io) {
     const n = byGpio ? numbered(p, /^(?:GPIO|IO|GP)(\d+)(?:_\d)?$/) : numbered(p, /^[DP](\d+)$/);
@@ -690,7 +702,7 @@ function read(item: Item): Board | undefined {
   }
   // A0 comes after the last digital pin.
   const top = TOP[item.id] ?? (/^stmicroelectronics\/nucleo/.test(item.id) ? 192 : /32U4/.test(item.chip!) ? 18 : family === 'esp8266' ? 17 : 14);
-  for (const p of late) {
+  for (const p of python ? [] : late) {
     const a = numbered(p, /^A(\d+)$/);
     const st = /^P([A-H])(\d+)$/.exec(words(p).find((w) => /^P[A-H]\d+$/.test(w)) ?? '');
     if (st && !/^A\d+$/.test(p.id)) place(100 + (st[1]!.charCodeAt(0) - 65) * 16 + Number(st[2]), p.id, p);
@@ -701,7 +713,7 @@ function read(item: Item): Board | undefined {
     const n = group.map((id) => numbers.get(id)).find((x) => x !== undefined);
     if (n !== undefined) for (const id of group) if (!numbers.has(id) && io.some((p) => p.id === id)) place(n, id);
   }
-  for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
+  if (!python) for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
   for (const id of item.internal ?? []) {
     const m = /^(?:GPIO|GP)(\d+)$/.exec(id);
     if (m && !numbers.has(id)) place(Number(m[1]), id);
@@ -769,7 +781,7 @@ function read(item: Item): Board | undefined {
   const main = names['RX'] !== undefined && names['TX'] !== undefined ? { rx: names['RX'], tx: names['TX'] } : undefined;
   const usual = family === 'esp32' ? (USUAL[modelOf(item.chip!)] ?? []) : family === 'rp2040' && byGpio && pins.has(9) && pins.has(8) ? ([[9, 8]] as const) : [];
   // A line whose pins are not on the board stays, but the program has to name other pins.
-  const more = (MORE[item.id] ?? usual).map(([rx, tx]) => (pins.has(rx) || pins.has(tx) ? { rx, tx } : undefined));
+  const more = ((python ? undefined : MORE[item.id]) ?? usual).map(([rx, tx]) => (pins.has(rx) || pins.has(tx) ? { rx, tx } : undefined));
   // The first line of an ESP32 has the name Serial0 when Serial is the USB port.
   const zero = LINES[item.id] ? LINES[item.id]!.indexOf(undefined) + 1 || -1 : family === 'esp32' && main && !SHARED.test(item.id) ? more.length + 1 : -1;
   const own = LINES[item.id];
@@ -821,7 +833,7 @@ function read(item: Item): Board | undefined {
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

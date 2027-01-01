@@ -79,7 +79,7 @@ export function deskOf(place: Place): Desk | undefined {
 
 function look(place: Place): Desk | undefined {
   const { project, items, item } = place;
-  const board = boardOf(item);
+  const board = boardOf(item, place.language);
   if (!board) return undefined;
   const circuit = new Circuit(project, items);
   const parts = circuit.all.filter((x) => x.placed.uid !== place.board.uid);
@@ -227,6 +227,8 @@ function hangs(c: Contact, k: Known, job: string, circuit: Circuit): Hang | unde
   if (item.category === 'semiconductor') return undefined;
 
   if (has('ANALOG OUT')) return made(['analog']);
+  // The two contacts of an encoder on a module have their resistors with them.
+  if (as === 'encoder' && /\.[ab]$/.test(job) && item.pins.some((p) => p.kind === 'supply')) return made(['sense'], true);
   const touching = (item.contacts ?? []).some(([a, b]) => legsJoined(item, a).includes(pin.id) || legsJoined(item, b).includes(pin.id));
   if (touching && item.props?.['ohms']) return made(['analog']);
   if (touching && (item.category === 'switch' || pin.kind === 'passive')) {
@@ -355,16 +357,18 @@ export const able = (desk: Desk, spot: Spot, can: string): boolean => {
   const does = desk.board.chip.pins.get(spot.n);
   if (!does) return false;
   if (can === 'analog') return does.analog;
-  if (can === 'pwm') return does.pwm && spot.pin.kind === 'io';
+  // analogWrite() on a pin with a DAC sets a true voltage.
+  if (can === 'pwm') return (does.pwm || (does.dac && desk.place.language !== 'python')) && spot.pin.kind !== 'input';
   if (can === 'touch') return does.touch;
   // On an ESP32 only dacWrite() uses it, so the chip does not count it.
   if (can === 'dac') return does.dac || spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => f.startsWith('DAC')));
   if (can === 'interrupt') return desk.board.chip.family !== 'avr' || spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => /^INT\d/.test(f)));
-  if (can === 'out') return spot.pin.kind === 'io';
+  if (can === 'out') return spot.pin.kind !== 'input';
   if (can === 'sda' || can === 'scl') {
     const { family, lines } = desk.board.chip;
     if (spot.n === lines[can]) return true;
-    if (family === 'rp2040') return spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => f.startsWith(`${can.toUpperCase()} (I2C`)));
+    // On this chip every even pin can be SDA and every odd one SCL.
+    if (family === 'rp2040') return spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => f.startsWith(`${can.toUpperCase()} (I2C`) || (/^GPIO\d+$/.test(f) && Number(f.slice(4)) % 2 === (can === 'sda' ? 0 : 1))));
     return (family === 'esp32' || family === 'esp8266') && spot.pin.kind === 'io';
   }
   return true;

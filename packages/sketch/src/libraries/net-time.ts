@@ -1,6 +1,7 @@
-import { CORE, putChars, type SerialLine } from '../core.ts';
-import type { LibClass, Library } from '../library.ts';
+import { putChars } from '../core.ts';
+import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { STRING } from '../types.ts';
 import { chars, clock, hostOf, poll, until } from './net-base.ts';
 
 /** Seconds that a time server needs for its answer. */
@@ -242,17 +243,11 @@ struct timeval { long tv_sec; long tv_usec; };`,
       return 0;
     },
   },
-  classes: {
-    // `Serial.println(&timeinfo, "%H:%M")` is a special of the ESP32.
-    HardwareSerial: {
-      ...(CORE.classes!['HardwareSerial'] as LibClass),
-      methods: {
-        ...CORE.classes!['HardwareSerial']!.methods,
-        'size_t print(tm* time, text pattern)': (m: Machine, s: SerialLine, from: unknown, pattern: string) => s.write(m, written(m, pattern, list(m, from))),
-        'size_t println(tm* time, text pattern)': (m: Machine, s: SerialLine, from: unknown, pattern: string) => s.write(m, `${written(m, pattern, list(m, from))}\r\n`),
-      },
-    },
-  },
+  // `Serial.println(&timeinfo, "%H:%M")` is a special of the ESP32. It works on displays as well.
+  printing: (print) => ({
+    'size_t print(tm* time, text pattern)': (m: Machine, self: unknown, from: unknown, pattern: string) => print(m, ...([self, written(m, pattern, list(m, from)), STRING] as never[])),
+    'size_t println(tm* time, text pattern)': (m: Machine, self: unknown, from: unknown, pattern: string) => print(m, ...([self, `${written(m, pattern, list(m, from))}\r\n`, STRING] as never[])),
+  }),
 };
 
 /** Asks for the time and counts on by itself in between. */

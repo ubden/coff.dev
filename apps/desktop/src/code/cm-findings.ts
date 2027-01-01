@@ -136,8 +136,8 @@ const OF_PIN = /^(?:mode|pin|pull|floating|analog(?: wifi)?|pwm|ledc|touch|flash
  * What a running program notes and was not found before. The comparison with the circuit often says the same about a pin, with a button
  * that puts it right: once is enough.
  */
-export function noted(source: string, notes: ReadonlyMap<string, Problem>, found: readonly Finding[], item: Item, uid: string, textIn: (file: OpenFile) => string = () => source): Finding[] {
-  const ids = boardOf(item)?.ids;
+export function noted(source: string, notes: ReadonlyMap<string, Problem>, found: readonly Finding[], item: Item, uid: string, textIn: (file: OpenFile) => string = () => source, language?: Language): Finding[] {
+  const ids = boardOf(item, language)?.ids;
   const told = (n: number) => found.some((f) => f.shows?.some(([owner, id]) => owner === uid && ids?.get(n)?.includes(id)) || textIn(f.file).slice(f.from, f.to) === `${n}`);
   return [...notes].flatMap(([key, note]) => {
     const pin = OF_PIN.exec(key)?.[1];

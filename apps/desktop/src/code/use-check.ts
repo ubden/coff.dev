@@ -69,7 +69,7 @@ export function useCheck(source: string, place: Place, loaded: Loaded | undefine
     const { board, file, project } = place;
     const textIn = (f: OpenFile): string => (f === file ? source : f === undefined ? (board.code ?? '') : (textOf(f, moreOf(project, board)) ?? ''));
     const known = [...read.findings, ...read.others];
-    const more = [...(crash ? [said(textIn(crash.file), crash, 'wrong')] : []), ...noted(source, controller!.notes, known, item, uid, textIn)];
+    const more = [...(crash ? [said(textIn(crash.file), crash, 'wrong')] : []), ...noted(source, controller!.notes, known, item, uid, textIn, language)];
     return more.length ? { ...read, ...parted([...known, ...more], file) } : read;
   }, [read, source, crash, notes, controller, item, uid, place]);
 }

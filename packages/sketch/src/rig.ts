@@ -28,7 +28,7 @@ export type Built = { program: Program; problem?: undefined } | { program?: unde
 
 /** Reads a program for a board. `more`: its other files, and the libraries of the project. */
 export function build(source: string, item: Item, language: Language = 'arduino', more: More = {}): Built {
-  const board = boardOf(item);
+  const board = boardOf(item, language);
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
@@ -114,7 +114,7 @@ export class Controller implements World {
     this.rig = rig;
     this.uid = uid;
     this.item = item;
-    this.board = boardOf(item)!;
+    this.board = boardOf(item, program.language)!;
     this.chip = this.board.chip;
     this.program = program;
     this.net = rig.net;
