@@ -55,6 +55,16 @@ describe('a converter with a coil', () => {
     expect(volts).toEqual([5, 0, 5]);
   });
 
+  it('whose input is cut off comes to rest at nothing, also with a relay behind it', () => {
+    const b = wire({ a: 'mean-well/gst25a12-p1j', s: 'generic/toggle-switch', m: 'generic/lm2596-module', l: 'joy-it/ky-019' }, ['a:+ s:2', 's:1 m:IN+', 'a:- m:IN-', 'm:OUT+ l:+', 'm:OUT+ l:S', 'm:OUT- l:-']);
+    for (const on of [true, false, true, false]) {
+      b.setHands(new Map([['s', { closed: on ? [] : [0] }]]));
+      const s = seen(b, 0.02);
+      expect(s.settled).toBe(true);
+      expect(s.volts('m', 'OUT+')).toBeCloseTo(on ? 5 : 0, 1);
+    }
+  });
+
   it('that gives more than comes in takes more current, and gives up when too little comes', () => {
     const { project, items } = build({ a: lab(3.7), m: 'generic/lm2596-module', l: r(50) }, ['a:+ m:IN+', 'a:- m:IN-', 'm:OUT+ l:1', 'l:2 m:OUT-']);
     const module = items.get('generic/lm2596-module')!;
@@ -82,5 +92,16 @@ describe('a bridge of diodes', () => {
       expect(volts).toBeCloseTo(s.amps('l', '1') * 1000, 1);
       expect(b.probe('g', '+', '-')).toBeCloseTo(volts, 0);
     }
+  });
+});
+
+describe('a relay with a described behaviour', () => {
+  it('moves its contacts once, also when they are listed', () => {
+    const module = build({ m: 'sunfounder/relay-module' }, []).items.get('sunfounder/relay-module')!;
+    const { project, items } = build({ a: lab(5), m: 'sunfounder/relay-module', n: r(1000), c: r(1000) }, ['a:+ m:VCC', 'a:- m:GND', 'a:+ m:COM', 'm:NO n:1', 'n:2 a:-', 'm:NC c:1', 'c:2 a:-']);
+    const both = new Map(items).set(module.id, { ...module, contacts: [['COM', 'NC'], ['COM', 'NO']] });
+    // Nothing at SIG: the relay rests.
+    const s = seen(new Bench(project, both), 0.05);
+    expect([s.volts('n', '1'), s.volts('c', '1')].map((v) => Math.round(v!))).toEqual([0, 5]);
   });
 });

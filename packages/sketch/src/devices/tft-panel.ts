@@ -14,6 +14,8 @@ interface Kind {
   bottom: boolean;
   /** The glass has blue where the others have red, so programs set the bit BGR for it. */
   bgr: boolean;
+  /** Lines of the memory that the glass does not have. The chip drives the glass with its first outputs. */
+  spare?: number;
   /** IPS glass: it is dark without a picture, and shows wrong colors until the command for inverting comes. */
   ips: boolean;
 }
@@ -300,12 +302,12 @@ export class Panel extends SpiScreen {
     else {
       const flip = this.inverse !== glass.ips ? 0xffffff : 0;
       const swapped = ((this.walk & BGR) !== 0) !== glass.bgr;
-      const { wide, tall } = glass;
+      const { wide, tall, spare = 0 } = glass;
       const { top, first } = this;
       const rolling = Math.min(this.rolling, tall - top);
       const step = glass.right ? -1 : 1;
       for (let y = 0; y < height; y++) {
-        let row = glass.bottom ? tall - 1 - y : y;
+        let row = glass.bottom ? tall - 1 - spare - y : y + spare;
         // A part of the lines may start further down in the memory.
         if (first !== undefined && row >= top && row < top + rolling) row = top + ((((row - 2 * top + first) % rolling) + rolling) % rolling);
         let from = row * wide + (glass.right ? wide - 1 : 0);

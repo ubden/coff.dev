@@ -140,6 +140,8 @@ export class Controller implements World {
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
     this.start = this.rig.bench.time;
+    // What its own pins switch is off until the program says so.
+    for (const p of this.item.pins) if (p.switched && !this.hands.has(p.switched.by)) this.rig.bench.drive(this.uid, p.switched.by, undefined);
     if (this.machine instanceof Machine)
       for (const n of this.chip.wakes ?? []) {
         mode(this.machine, n, 'out');
@@ -150,6 +152,11 @@ export class Controller implements World {
       for (const n of this.chip.pins.keys()) this.drive(n, n < 9 ? 'up' : 'down');
       this.used.clear();
     }
+  }
+
+  /** It has not begun yet, and the supply of the board needed a moment to rise. */
+  waits(): void {
+    if (!this.machine.time) this.start = this.rig.bench.time;
   }
 
   /** Seconds since the start of the program. */
@@ -455,9 +462,10 @@ export class Rig {
     const stop = work === Infinity ? Infinity : performance.now() + work;
     if (this.off && !bench.short && !bench.lost) {
       // The power is back: every program starts from the beginning.
-      this.off = false;
+      this.off = this.stands = false;
       for (const c of controllers) c.reset();
     }
+    if (!this.stands) this.rise();
     while (bench.time < end - 1e-10 && !bench.short && !bench.lost && !this.halted) {
       const left = stop - performance.now();
       if (left <= 0) break;
@@ -478,6 +486,19 @@ export class Rig {
     }
     if (bench.short) this.off = true;
     return bench.time - begin;
+  }
+
+  /** The supply of every board stands. */
+  private stands = false;
+  /** A board begins its program only when its supply stands: a large capacitor on the line takes a moment to fill. */
+  private rise(): void {
+    const { bench } = this;
+    this.stands = true;
+    const lines = this.controllers.flatMap((c) => c.item.pins.flatMap((p) => (p.kind === 'rail' && p.volts !== undefined && c.board.ground && bench.wired(c.uid, p.id) ? [{ uid: c.uid, pin: p.id, ground: c.board.ground, volts: p.volts }] : [])));
+    for (let i = 0; i < 20 && lines.some((l) => (bench.probe(l.uid, l.pin, l.ground) ?? l.volts) < 0.98 * l.volts); i++) {
+      bench.run(1e-3);
+      for (const c of this.controllers) c.waits();
+    }
   }
 
   /** Two boards may talk over wires with what works next to their programs, so neither of them runs ahead. */

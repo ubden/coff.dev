@@ -373,6 +373,18 @@ void loop() {}`);
     }
   });
 
+  it('stands at the right place on a glass with 96 lines', () => {
+    for (let r = 0; r < 4; r++) {
+      const t = new Trial({ u: UNO, d: 'adafruit/ssd1351-oled-127' }, ['u:5V d:VIN', 'u:GND1 d:GND', 'u:D13 d:SCK', 'u:D11 d:MOSI', 'u:D10 d:TFT_CS', 'u:D7 d:DC', 'u:D8 d:RST'], `
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1351.h>
+Adafruit_SSD1351 tft(128, 96, &SPI, 10, 7, 8);
+void setup() { tft.begin(); tft.setRotation(${r}); ${corner('tft.')} }
+void loop() {}`).run(2);
+      expect(corners(t), `rotation ${r}`).toEqual(TURNED[r]);
+    }
+  });
+
   it('writes, inverts and goes dark', () => {
     const text = 'tft.begin(); tft.fillScreen(0); tft.fillRect(0, 0, 9, 9, 0xF800);';
     expect(dot(ada(text).run(1), 4, 4)).toBe(RED);

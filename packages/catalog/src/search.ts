@@ -39,8 +39,13 @@ export function vocabularyOf(texts: Iterable<string>): Vocabulary {
       const key = bare(word);
       if (key.length < 2) continue;
       const known = all.get(key);
-      if (known) known.count++;
-      else all.set(key, { word: word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), count: 1 });
+      const clean = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      if (!known) all.set(key, { word: clean, count: 1 });
+      else {
+        known.count++;
+        // "Ultrasonic" at the beginning of a sentence is "ultrasonic" elsewhere. HC-SR04 is written small nowhere.
+        if (clean === known.word.toLowerCase()) known.word = clean;
+      }
     }
   return all;
 }

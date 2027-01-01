@@ -740,6 +740,15 @@ void loop() { Serial.println(scale.read()); }`;
     expect(without.map((w) => Math.abs(w.value) < 10)).toEqual([true, true, false, false]);
   });
 
+  it('reads the load cell on the terminals of other modules', () => {
+    const source = `${START}
+void setup() { Serial.begin(9600); scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN); }
+void loop() { Serial.println(scale.read()); }`;
+    const read = (grams: number) =>
+      Number(lines(new Trial({ u: UNO, d: 'adafruit/hx711-breakout', c: 'generic/load-cell-5kg' }, ['u:5V d:VIN', 'u:GND1 d:GND', 'u:D2 d:DATA', 'u:D3 d:SCK', ...CELL], source).sense('c', { grams }).run(1))[1]);
+    expect((read(5000) - read(0)) / ((1e-3 / (0.5 / 128)) * 2 ** 23)).toBeCloseTo(1, 3);
+  });
+
   it('gives its bits out one after the other', () => {
     const { state, site, senses, wire } = alone('adafruit/hx711-breakout', { data: 'DATA', clock: 'SCK' }, { grams: 100 });
     const chip = new Hx711(site);

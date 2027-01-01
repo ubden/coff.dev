@@ -58,7 +58,8 @@ describe('a recording of a running circuit', () => {
     const run = new Run(project, items, new Map(), () => undefined);
     expect(run.programs.get('u')?.problem).toBeUndefined();
     const filming = new Filming(project, items, { ...run.source, read: (uid, name) => run.moment.read(uid, name) }, () => [['u', run.controller('u')?.text ?? '']], 'x', 1);
-    const seen: { lit: boolean; amps: boolean; text: string; dots: number }[] = [];
+    const seen: { lit: boolean; text: string; dots: number }[] = [];
+    const amps: number[] = [];
     const dots = (pixels?: ArrayLike<number>) => Array.from({ length: (pixels?.length ?? 0) / 4 }, (_, i) => pixels![i * 4 + 3]!).filter((v) => v > 128).length;
     for (let i = 0; i <= 100; i++) {
       for (let k = 0; k < 3 && next; k++) {
@@ -67,21 +68,23 @@ describe('a recording of a running circuit', () => {
         f((clock += 1000 / 60));
       }
       filming.shoot(i / 20);
-      seen.push({ lit: !!run.source.read('d', 'lit')?.on, amps: Math.abs(run.source.wire!('a')!) > 1e-3, text: run.controller('u')!.text, dots: dots(run.source.screen!('o')?.pixels) });
+      amps.push(run.source.wire!('a')!);
+      seen.push({ lit: !!run.source.read('d', 'lit')?.on, text: run.controller('u')!.text, dots: dots(run.source.screen!('o')?.pixels) });
     }
     expect(new Set(seen.map((s) => s.lit)).size).toBe(2);
     expect(new Set(seen.map((s) => s.dots)).size).toBeGreaterThan(3);
     const play = new FilmPlay('k', filming.film);
     for (const i of [0, 100, 37, 12, 88, 60]) {
       play.seek(i);
-      const now = { lit: !!play.read('d', 'lit')?.on, amps: Math.abs(play.wire('a') ?? 0) > 1e-3, text: play.reader.said('u'), dots: dots(play.screen('o')?.pixels) };
+      const now = { lit: !!play.read('d', 'lit')?.on, text: play.reader.said('u'), dots: dots(play.screen('o')?.pixels) };
       expect(now, `frame ${i}`).toEqual(seen[i]);
+      // A recording leaves out small changes of a current.
+      expect(Math.abs((play.wire('a') ?? 0) - amps[i]!), `current of frame ${i}`).toBeLessThan(Math.max(5e-5, 0.15 * Math.abs(amps[i]!)));
     }
     // A pin that is switched has one of its two voltages at each moment, and nothing between them.
     const volts = seen.flatMap((_, i) => (play.seek(i), play.read('u', 'D9')?.volts ?? []));
     expect(volts).toHaveLength(101);
     expect(volts.filter((v) => v > 1 && v < 4).length).toBeLessThan(18);
-    console.log((await packFilm(filming.film)).length);
     // Five seconds with a display are a few kilobytes.
     expect((await packFilm(filming.film)).length).toBeLessThan(12_000);
   });

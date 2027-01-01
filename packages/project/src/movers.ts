@@ -178,11 +178,17 @@ export function buildMover(kit: Kit): boolean {
       memory.push(0, 0, 0, 0);
       /** What the load on the shaft takes off the voltage. */
       const strain = () => (draws ? (socket.sense('load') / 100) * (draws.at - spins[0]![0]) : 0);
+      /** Which way it turns, or would begin to turn. */
+      const wayOf = (now: number, volts: number): number => Math.sign(rounds(now)) || Math.sign(volts);
+      /** What pulls at its speed from here. A load also pulls while nothing drives it, between two pulses. */
+      const pull = (now: number, volts: number): number => {
+        const way = wayOf(now, volts);
+        return (volts * way - strain()) * way;
+      };
       /** Where its speed is heading from here. A load only slows it down, it never turns it back. */
       const goal = (now: number, volts: number): number => {
-        const way = Math.sign(rounds(now)) || Math.sign(volts);
-        const left = volts * way - strain();
-        return left < 0 && (!rounds(now) || volts * way >= 0) ? 0 : left * way;
+        const [way, to] = [wayOf(now, volts), pull(now, volts)];
+        return to * way < 0 && (!rounds(now) || volts * way >= 0) ? 0 : to;
       };
       const place = (): [turns: number, now: number] => {
         const [turned, was, since, volts] = memory as [number, number, number, number];
@@ -195,7 +201,10 @@ export function buildMover(kit: Kit): boolean {
         let [turns, now] = [turned, was];
         for (let i = 0; i < parts; i++) {
           const heads = goal(now, volts);
-          const next = heads + (now - heads) * share;
+          const pulls = heads ? heads : rounds(now) ? pull(now, volts) : 0;
+          let next = pulls + (now - pulls) * share;
+          // The load has used up what was left of its turning.
+          if (!heads && next * now < 0) next = 0;
           turns += (rounds((now + next) / 2) * seconds) / parts / 60;
           now = Math.abs(next) < grain && !heads ? 0 : next;
         }

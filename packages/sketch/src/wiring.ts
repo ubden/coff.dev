@@ -912,6 +912,16 @@ export class Lines implements Bus {
   /** Bytes over SPI that no part has heard, until one has heard something. */
   private unheard = 0;
 
+  /** A part does not answer because it has no power. */
+  private dark(key: string, { site: { item, uid } }: Device): void {
+    const { tr, en } = titleOf(item);
+    const asleep = item.pins.flatMap((p) => (p.kind === 'supply' ? [this.wiring.bench.asleep(uid, p.id)] : [])).find((x) => x);
+    if (!asleep) return this.note(key, `${tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${en} does not answer because it has no power. Look at its wires to plus and GND.`);
+    const { pin } = asleep;
+    const [by, one] = [pin.switched!.by, pin.switched!.at ? 'HIGH' : 'LOW'];
+    this.note(key, `${tr} cevap vermiyor, çünkü elektriği yok: kartın ${pin.label ?? pin.id} pini yalnız ${by} ${one} iken elektrik verir. Programın başında ${by} pinini OUTPUT yapıp ${one} ver.`, `${en} does not answer because it has no power: pin ${pin.label ?? pin.id} of the board gives power only while ${by} is ${one}. Set ${by} to OUTPUT and ${one} at the beginning of the program.`);
+  }
+
   /** Says why nobody listens to SPI, if there is a part that should. */
   private explainSpi(lines: SpiLines): void {
     const pinName = (n: number) => this.board.ids.get(n)?.[0] ?? String(n);
@@ -923,7 +933,7 @@ export class Lines implements Bus {
         const pins = [port.clock, port.hears, port.speaks, port.select].map(mine);
         if (pins.every((p) => p === undefined)) continue;
         const key = `spi ${uid} ${port.clock}`;
-        if (!on) return this.note(key, `${tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${en} does not answer because it has no power. Look at its wires to plus and GND.`);
+        if (!on) return this.dark(key, device);
         const checks = [[port.clock, lines.clock], [port.hears, lines.out], ...(port.select !== undefined && lines.select !== undefined ? [[port.select, lines.select] as const] : [])] as const;
         for (const [i, [id, number]] of checks.entries()) {
           if (id === undefined || number === undefined || this.reach(number).some((c) => c.device === device && c.pin === id)) continue;
@@ -962,7 +972,7 @@ export class Lines implements Bus {
     }
     if (others.length)
       return this.note(key, `${hex(address)} adresinde kimse cevap vermiyor. Bu hatta şunlar var: ${others.map((o) => `${o.at} (${o.name.tr})`).join(', ')}.`, `Nobody answers at ${hex(address)}. On these wires there are: ${others.map((o) => `${o.at} (${o.name.en})`).join(', ')}.`);
-    if (dark) return this.note(key, `${name(dark).tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${name(dark).en} does not answer because it has no power. Look at its wires to plus and GND.`);
+    if (dark) return this.dark(key, dark);
     for (const { device } of this.wiring.all()) {
       const { item, uid } = device.site;
       if (!item.i2c) continue;

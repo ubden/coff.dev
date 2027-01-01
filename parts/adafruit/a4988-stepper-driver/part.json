@@ -111,6 +111,7 @@
     "switchMilliampsMax": {"value": 2000, "source": "pinouts", "where": "Current potentiometer: up to 2 A max, heat sink may be needed", "when": {"tr": "Her bobin için en çok. Yüksek akımda çipe soğutucu gerekebilir.", "en": "For each coil, at most. At high current the chip may need a heat sink."}},
     "switchVoltsMax": {"value": 35, "source": "pinouts", "where": "+: supply 8 V to 35 VDC for your motor"}
   },
+  "senses": [{"id": "amps", "max": 2, "source": "pinouts"}],
   "works": {
     "as": "step-driver",
     "pins": {"step": "STEP", "direction": "DIR", "size": ["MS1", "MS2", "MS3"], "off": "EN", "sleep": "SLP", "reset": "RST", "power": "M+", "out": ["1A", "1B", "2A", "2B"]},
@@ -139,6 +140,6 @@
   "review": {
     "state": "checked",
     "date": "2026-12-31",
-    "open": "There is no measuring point for the reference voltage; the resistors on this board have 0.05 Ω, so the voltage at the middle leg of the knob is 0.4 V for each ampere. The calculation starts with a limit of 0.4 A; the knob does not turn there."
+    "open": "There is no measuring point for the reference voltage; the resistors on this board have 0.05 Ω, so the voltage at the middle leg of the knob is 0.4 V for each ampere. The limit is set with a slider, not by turning the drawn knob."
   }
 }

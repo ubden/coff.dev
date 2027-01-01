@@ -357,6 +357,16 @@ void loop() { ${loop} }`);
     expect(amps('0xff0000')).toBeLessThan(175);
   });
 
+  it('draws what the maker of other lights says, also beside a diode', () => {
+    const white = (part: string, pin: string) =>
+      draws(
+        new Trial({ u: 'arduino/uno-r3', d: part }, [`u:5V d:${pin}`, 'u:GND1 d:GND', 'u:D6 d:IN'], '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel pixels(1, 6);\nvoid setup() { pixels.begin(); pixels.fill(0xffffff); pixels.show(); }\nvoid loop() {}').run(0.1),
+        pin,
+      );
+    expect(white('adafruit/neopixel-breadboard', '5V')).toBeCloseTo(36, 0);
+    expect(white('adafruit/neokey-breakout', '5V')).toBeCloseTo(60, 0);
+  });
+
   it('goes on from the stick to the ring, on an ESP32', () => {
     const t = new Trial({ u: 'espressif/esp32-devkitc-v4', d: 'adafruit/neopixel-stick-8', e: 'adafruit/neopixel-ring-16' }, ['u:5V d:5V', 'u:GND1 d:GND', 'u:GPIO18 d:DIN', 'd:DOUT e:IN', 'd:5V2 e:V+', 'd:GND2 e:G'], `
 #include <Adafruit_NeoPixel.h>

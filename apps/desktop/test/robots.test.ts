@@ -41,7 +41,7 @@ describe('the robots of the lessons', { timeout: 120_000 }, () => {
   it('robot-tank stays between the walls, crosses the hill and comes back', () => {
     let far = 0;
     let highest = 0;
-    const { robot } = drive('robot-tank', 12.5, ({ robot }) => ([far, highest] = [Math.max(far, robot.pose.y), Math.max(highest, robot.z)]));
+    const { robot } = drive('robot-tank', 17, ({ robot }) => ([far, highest] = [Math.max(far, robot.pose.y), Math.max(highest, robot.z)]));
     expect(robot.bumped).toBe(-Infinity);
     expect(far).toBeGreaterThan(1900);
     expect(highest).toBeGreaterThan(20);

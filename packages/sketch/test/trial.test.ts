@@ -224,3 +224,29 @@ describe('between two holds', () => {
     expect(wrong(parts, wires, [{ run: 0.1, milliamps: { 'b.+': [-50, -48] } }, { run: 0.5, milliamps: { 'b.+': [-98, -97] } }], waits)).toEqual([]);
   });
 });
+
+describe('a large capacitor on the supply', () => {
+  it('fills before the program begins, and nobody is told that the line is too weak', () => {
+    const code = '#include <MD_AD9833.h>\nMD_AD9833 gen(10);\nvoid setup() { Serial.begin(9600); gen.begin(); gen.setFrequency(MD_AD9833::CHAN_0, 100); Serial.println("up"); }\nvoid loop() {}';
+    for (const microfarads of [100, 1000])
+      expect(wrong({ u: UNO, c: { item: 'generic/capacitor-electrolytic', props: { microfarads } }, d: 'generic/ad9833-module' }, ['u.5V c.+', 'c.- u.GND1', 'u.5V d.VCC', 'u.GND2 d.GND', 'u.D10 d.FNC', 'u.D11 d.DAT', 'u.D13 d.CLK'], [{ run: 0.1, said: 'up' }], code)).toEqual([]);
+  });
+});
+
+describe('a supply pin that the program switches', () => {
+  const show = (before: string) => `#include <Wire.h>\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  ${before}\n  delay(10);\n  Wire.beginTransmission(0x3C);\n  Wire.write(0);\n  Wire.write(0xAF);\n  Serial.println(Wire.endTransmission() ? "nobody" : "here");\n}\nvoid loop() {}`;
+  const oled = (board: string, rail: string, sda: string, scl: string, before: string) =>
+    wrong({ u: board, d: 'generic/ssd1306-128x64-i2c' }, [`u.${rail} d.VCC`, `u.${board === 'unexpected-maker/feathers3' ? 'GND' : 'GND1'} d.GND`, `u.${sda} d.SDA`, `u.${scl} d.SCL`], [{ run: 0.3, said: 'here' }], show(before)).join(' ');
+
+  it('feeds a display once its pin is set, and says so before', () => {
+    expect(oled('unexpected-maker/feathers3', '3V3_2', 'SDA', 'SCL', 'pinMode(39, OUTPUT); digitalWrite(39, HIGH);')).toBe('');
+    expect(oled('unexpected-maker/feathers3', '3V3_2', 'SDA', 'SCL', '')).toMatch(/gives power only while GPIO39 is HIGH/);
+    expect(oled('unexpected-maker/feathers3', '3V3_1', 'SDA', 'SCL', '')).toBe('');
+  });
+
+  it('may also want a 0', () => {
+    const before = 'Wire.begin(41, 42);';
+    expect(oled('heltec/wifi-lora-32-v3', 'Ve1', 'GPIO41', 'GPIO42', `${before} pinMode(36, OUTPUT); digitalWrite(36, LOW);`)).toBe('');
+    expect(oled('heltec/wifi-lora-32-v3', 'Ve1', 'GPIO41', 'GPIO42', before)).toMatch(/gives power only while GPIO36 is LOW/);
+  });
+});

@@ -12,11 +12,11 @@ const STRENGTH = [0x8a, 0x51, 0x8a];
 /**
  * The color OLED chip SSD1351. It has other commands than the TFT chips, but its memory works alike:
  * windows, directions, colors of 16 or 18 bits. So its commands are told to a panel in the panel's words.
- * Left out: the tables for shades of gray, fewer lines than 128, rolling text sideways.
+ * Left out: the tables for shades of gray, a program that drives fewer lines than 128, rolling text sideways.
  */
 export class OledPanel extends Panel {
   /** The memory of the chip has these lines. */
-  private readonly pane = { wide: 128, tall: 128, right: false, bottom: true, bgr: true, ips: true };
+  private readonly pane = { wide: 128, tall: 128, right: false, bottom: true, bgr: true, ips: true, spare: 0 };
   private readonly wires = new Bits();
   private readonly picked: Canvas;
   private readonly shown: Uint32Array;
@@ -44,6 +44,8 @@ export class OledPanel extends Panel {
     const { pane } = this;
     const canvas = new Canvas(...(itemScreens(site.item)[0]?.pixels ?? [128, 128]));
     this.picked = canvas;
+    // A glass with fewer lines has them at the first outputs of the chip.
+    pane.spare = pane.tall - canvas.height;
     this.shown = new Uint32Array(canvas.pixels.buffer);
     Object.assign(this, { site, kind: 'ssd1351', glass: pane, size: [canvas.width, canvas.height], ram: new Uint32Array(pane.wide * pane.tall), canvas, dots: this.shown });
   }

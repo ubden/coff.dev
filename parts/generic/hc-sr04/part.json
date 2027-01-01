@@ -7,7 +7,7 @@
   "title": { "tr": "Mesafe sensörü (HC-SR04)", "en": "Distance sensor (HC-SR04)" },
   "category": "sensor",
   "summary": {"tr": "Mesafe ölçer. Kulağın duyamadığı bir ses gönderir, yankının dönme süresinden önündeki cismin uzaklığını buldurur. 2 cm ile 4 m arasını ölçer.", "en": "Measures distance. It sends a sound you cannot hear, and the time until the echo comes back tells how far away an object is. It measures from 2 cm to 4 m."},
-  "aliases": ["ultrasonic", "ultrasonik", "mesafe sensörü", "distance sensor", "sonar", "uzaklık"],
+  "aliases": ["ultrasonic", "ultrasonic sensor", "ultrasonik sensör", "ultrasonik", "mesafe sensörü", "distance sensor", "sonar", "uzaklık"],
   "size": [45, 20],
   "pcb": {"outline": {"shape": "rect", "radius": 0.6}, "color": "blue", "pinText": {"size": 1.35, "gap": 1.5, "max": 5.5}},
   "pins": [

@@ -200,7 +200,8 @@ export class Trial {
     };
     if (seen.short) once(`kısa devre: ${name(seen.short.uid)} ${seen.short.pin}`, `short circuit at ${name(seen.short.uid)} ${seen.short.pin}`);
     else if (!seen.settled) once('devre durulmuyor, bu yüzden hesaplanamıyor', 'the circuit does not come to rest');
-    for (const o of seen.overloads) once(`${name(o.uid)}: ${overloadText(o, 'tr')}`, `${name(o.uid)}: ${overloadText(o, 'en')}`, `${o.uid} ${o.kind} ${o.pin}`);
+    // Capacitors that fill ask a line for a lot, but only for a moment.
+    for (const o of seen.overloads) if (o.kind !== 'rail' || Math.abs(seen.amps(o.uid, o.pin!)) * 1000 > o.max) once(`${name(o.uid)}: ${overloadText(o, 'tr')}`, `${name(o.uid)}: ${overloadText(o, 'en')}`, `${o.uid} ${o.kind} ${o.pin}`);
     for (const uid of this.programs.keys()) if (!this.awake.has(uid)) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
     for (const c of this.rig.controllers) {
       if (c.problem) once(`${name(c.uid)} durdu. ${c.problem.file ? `${c.problem.file}, satır` : 'Satır'} ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. ${c.problem.file ? `${c.problem.file}, line` : 'Line'} ${c.problem.line}: ${c.problem.text.en}`);

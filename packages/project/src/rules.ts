@@ -64,8 +64,9 @@ const WHEN: Record<How, Text> = {
 /** The legs that matter when something has only two ends. */
 const endsOf = (item: Item): [Pin, Pin] | undefined => {
   if (item.pins.length === 2) return item.pins as [Pin, Pin];
-  const pair = item.contacts?.length === 1 ? item.contacts[0]!.map((id) => item.pins.find((p) => p.id === id)!) : undefined;
-  return pair as [Pin, Pin] | undefined;
+  // One of the two may lead to a place inside that has no pin.
+  const pair = item.contacts?.length === 1 ? item.contacts[0]!.flatMap((id) => item.pins.find((p) => p.id === id) ?? []) : [];
+  return pair.length === 2 ? (pair as [Pin, Pin]) : undefined;
 };
 
 /** Notes about measuring while WiFi is on. They say nothing about a pin that only switches. */

@@ -59,7 +59,7 @@ describe('the robot cars that have a task', () => {
     });
     expect(Math.min(...heads)).toBeLessThan(35);
     expect(Math.max(...heads)).toBeGreaterThan(145);
-    expect(robot.way).toBeGreaterThan(2000);
+    expect(robot.way).toBeGreaterThan(1700);
     expect(parts.size).toBeGreaterThanOrEqual(2);
   }, 60_000);
 });

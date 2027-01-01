@@ -1,4 +1,4 @@
-import { controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
+import { controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
 import { buildChip, type Chip, type Socket, type Turn } from './chips.ts';
 import { OwnPins } from './own.ts';
 import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
@@ -58,6 +58,8 @@ const SOURCE_OHMS = 0.05;
 const SUPPLY_SEEPS = 1e-6;
 /** What a regulated supply gives when its output is `under` volts too low. Above `most` amperes it lowers the voltage. */
 const regulated = (under: number, most = Infinity): number => (under < 0 ? under * SUPPLY_SEEPS : Math.min(under / SOURCE_OHMS, most + under * SUPPLY_SEEPS));
+/** What is left of a line that is switched off: next to nothing, but it is at 0 V. */
+const OFF_OHMS = 1e6;
 /** Typical for an output of a chip: at 5 V an ATmega328P loses half a volt when 20 mA go through its pin. */
 const PIN_OHMS = 25;
 /** The share of the power that a converter with a coil passes on. Most reach 85 to 95 % with a usual load. */
@@ -66,6 +68,8 @@ const CONVERTS = 0.9;
 const THROUGH_VOLTS = 0.3;
 /** Above this voltage at its enable leg a regulator works, below half of it it is off. Usual for legs that a chip with 1.8 V can switch too. */
 const ENABLE_VOLTS = 1;
+/** What the chip of a converter takes for itself, so little that no meter shows it. */
+const EMPTIES_OHMS = 100_000;
 /** The resistor to the input that holds this leg up when nothing is on it. */
 const ENABLE_OHMS = 100_000;
 const CONTACT_OHMS = 0.05;
@@ -530,6 +534,7 @@ export class Bench {
     for (const l of this.loads.values()) scene += `,${l.amps}`;
     for (const share of this.slid.values()) scene += `,${share}`;
     for (const p of this.pins.values()) scene += `,${p.state}`;
+    for (const lines of this.switched.values()) scene += lines[0]!.on ? ',on' : ',off';
     return scene;
   }
 
@@ -644,14 +649,35 @@ export class Bench {
     this.follow.push(() => this.swings.has(pinKey(uid, pin)) || set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
   }
 
+  /** Lines of boards that a program switches, by the pin that does it. */
+  private readonly switched = new Map<string, { part: Line; uid: string; pin: Pin; volts: number; on: boolean }[]>();
+
+  /** Without a program nobody can switch such a line, so it is on then. */
+  private flip(line: { part: Line; pin: Pin; volts: number; on: boolean }, program: boolean, hand: PinHand | undefined): void {
+    const { at, starts } = line.pin.switched!;
+    const one = hand === undefined ? undefined : typeof hand === 'string' ? hand === 'high' || hand === 'up' : isFlat(hand) ? hand.volts > 1 : hand.duty > 0.5;
+    line.on = !program || (one === undefined ? !!starts : one === (at === 1));
+    line.part.volts = line.on ? line.volts : 0;
+    line.part.passes = 1 / (line.on ? SOURCE_OHMS : OFF_OHMS);
+  }
+
+  /** The line of a board that feeds this pin and that its program has not switched on. */
+  asleep(uid: string, pin: string): { uid: string; pin: Pin } | undefined {
+    const net = this.nets.of(uid, pin);
+    return net && [...this.switched.values()].flat().find((l) => !l.on && net.contacts.some((c) => c.placed.uid === l.uid && (c.pin.id === l.pin.id || this.nets.of(l.uid, l.pin.id) === net)));
+  }
+
   /** A program sets a pin of its board. The rest stays as it is, so this is much quicker than new hands. `volts`: how high a 1 is. */
   drive(uid: string, pin: string, hand: PinHand | undefined, volts?: number): void {
     const key = pinKey(uid, pin);
     this.driven.set(key, hand);
-    const p = this.pins.get(key);
-    if (!p) return;
-    p.set(hand, volts);
-    p.state = wordOf(hand) + (volts === undefined ? '' : volts.toFixed(4));
+    const [p, lines] = [this.pins.get(key), this.switched.get(key)];
+    if (!p && !lines) return;
+    for (const l of lines ?? []) this.flip(l, true, hand);
+    if (p) {
+      p.set(hand, volts);
+      p.state = wordOf(hand) + (volts === undefined ? '' : volts.toFixed(4));
+    }
     this.scene = this.sceneOf();
     this.ground();
     this.sudden = true;
@@ -836,8 +862,17 @@ export class Bench {
         if (p.kind === 'ground' && !this.nets.of(uid, p.id)) this.loose.set(pinKey(uid, p.id), this.nodeOf(uid, ground.id));
         const node = this.nodeOf(uid, p.id);
         if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node) && (!over || over.rails.has(p.id))) {
-          this.source(uid, p.id, ground.id, p.volts);
+          const part = this.source(uid, p.id, ground.id, p.volts);
           fed.add(node);
+          if (p.switched) {
+            const key = pinKey(uid, p.switched.by);
+            const line = { part, uid, pin: p, volts: p.volts, on: true };
+            this.switched.set(key, [...(this.switched.get(key) ?? []), line]);
+            this.follow.push(() => {
+              const hand = this.driven.has(key) ? this.driven.get(key) : this.hands.get(uid)?.pins?.[line.pin.switched!.by];
+              this.flip(line, this.driven.has(key) || hand !== undefined, hand);
+            });
+          }
         }
         if (p.kind === 'io') this.pin(uid, p.id, ground.id, limitOf(item, 'logicVolts', { pin: p })?.value);
       }
@@ -889,11 +924,13 @@ export class Bench {
       const off = p.enable !== undefined && wired(p.enable) ? p.enable : undefined;
       // Its own resistor holds the leg up while nothing else pulls at it.
       if (off) line(uid, into.id, off, ENABLE_OHMS);
+      // A converter that is cut off empties its input itself.
+      if (p.converts) line(uid, into.id, base, EMPTIES_OHMS);
       this.block(uid, [into.id, base, p.id, ...(off ? [off] : [])], ([i, b, o, e]) => {
         const comes = i! - b!;
         const on = e === undefined ? 1 : clamp((e - b! - ENABLE_VOLTS / 2) / (ENABLE_VOLTS / 2));
         // One that lifts gives up when too little comes in. Then, or switched off, its input reaches the output through its coil and a diode.
-        const makes = p.converts === 'up' ? Math.max(own * on * clamp((comes / least - 0.6) / 0.2), comes - THROUGH_VOLTS) : Math.min(own * on, comes - less);
+        const makes = p.converts === 'up' ? Math.max(own * on * clamp((comes / least - 0.6) / 0.2), comes - THROUGH_VOLTS) : Math.min(own * on, Math.max(Math.min(0, comes), comes - less));
         const amps = regulated(b! + makes - o!);
         // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
         const takes = p.converts ? amps * clamp((o! - b!) / (Math.max(1, comes) * CONVERTS), 0, p.converts === 'up' ? 20 : 1) : amps;
@@ -954,7 +991,8 @@ export class Bench {
         }));
         sides.apart = [dark.map((_, i) => i), [count, count + 1]];
       });
-    } else if (isRelay(item)) this.relay(uid, item, coil);
+      // One whose behaviour is described moves its contacts by itself.
+    } else if (isRelay(item)) void (item.works?.as === 'relays' || this.relay(uid, item, coil));
     else if (item.contacts) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
       this.follow.push(() => {
@@ -1039,7 +1077,8 @@ export class Bench {
       const amps = (limit('zenerMilliamps') ?? ZENER_MILLIAMPS) / 1000;
       const back = zener === undefined ? undefined : junction(off * zener, amps, amps * (limit('zenerOhms') ?? ZENER_OHMS));
       for (const pair of diodes) this.diode(uid, ...pair, back ? (v) => forward(v) - back(-v) : forward);
-      return;
+      // A board with a chip and a diode takes its current as well.
+      if (!item.works || !isDevice(item.works)) return;
     }
     if (item.category === 'semiconductor') {
       const [base, gate] = [has('BASE'), has('GATE')];

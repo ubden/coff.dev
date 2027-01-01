@@ -76,6 +76,11 @@ export interface Pin {
   converts?: 'down' | 'up';
   /** The leg that switches this `rail` off while it is at 0. With nothing on it the `rail` works. */
   enable?: string;
+  /**
+   * A `rail` of a board that its program switches: it works while the pin `by` is at `at`. `by` is a pin of the board or
+   * one of its `internal` ones. Until the program sets that pin the `rail` is off, or on with `starts`.
+   */
+  switched?: { by: string; at: 0 | 1; starts?: true };
   /** Power input that never comes from a board, for example the motor supply of a driver. */
   ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */

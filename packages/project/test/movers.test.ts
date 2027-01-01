@@ -418,6 +418,26 @@ describe('motors that run', () => {
       expect(new Set(edges(back, 0.02))).toEqual(new Set(['0001', '0111', '1110', '1000']));
     });
 
+    it('pulls its load on pulses as on the voltage that they are on average', () => {
+      const pulses = (duty: number, load: number) => {
+        const d = new Desk(wire({ u: uno, b: ['korad/ka3005d', { volts: 6, milliamps: 5000 }], d: 'pololu/max14870-carrier', m: 'pololu/4865-gearmotor-encoder' }, ['b:+ d:VIN', 'b:- d:GND2', 'u:GND1 d:GND1', 'u:D9 d:PWM', 'u:D8 d:DIR', 'd:M1 m:M1', 'd:M2 m:M2']));
+        d.bench.setHands(hands({ u: { pins: { D9: { hertz: 490, duty }, D8: 'high' } }, m: { sense: { load } } }));
+        d.bench.run(1.5);
+        return Math.abs(spin(d.bench).perMinute);
+      };
+      const steady = (volts: number, load: number) => {
+        const b = wire({ a: ['korad/ka3005d', { volts, milliamps: 5000 }], m: 'pololu/4865-gearmotor-encoder' }, ['a:+ m:M1', 'a:- m:M2']);
+        b.setHands(hands({ m: { sense: { load } } }));
+        b.run(1.5);
+        return Math.abs(spin(b).perMinute);
+      };
+      // Too little to move it at all.
+      expect([pulses(96 / 255, 30), steady((6 * 96) / 255, 30)].map((v) => Math.round(v))).toEqual([0, 0]);
+      const [fast, slow] = [pulses(0.8, 0), pulses(0.8, 30)];
+      expect(slow).toBeLessThan(fast * 0.9);
+      expect(Math.abs(slow - steady(4.8, 30)) / fast).toBeLessThan(0.08);
+    });
+
     it('turns without counting when the encoder has no supply', () => {
       const b = desk('m:M1', 'm:M2', []);
       b.run(1);
@@ -500,6 +520,20 @@ describe('step motor 17HS13 with a driver', () => {
     expect(Math.abs(walk(d, 2 * parts))).toBeCloseTo(3.6, 1);
     // One small step is seen as well.
     expect(Math.abs(walk(d, 1))).toBeCloseTo(1.8 / parts, 2);
+  });
+
+  it('gives no more than the current that is set at it', () => {
+    for (const [id, power, ground] of [['pololu/a4988-carrier', 'VMOT', 'GND1'], ['adafruit/a4988-stepper-driver', 'M+', 'M-']] as const) {
+      const d = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', d: id, m: 'stepperonline/17hs13-0404s1' }, [`b:+ d:${power}`, `b:- d:${ground}`, `u:GND1 d:${ground === 'M-' ? 'GND' : 'GND2'}`, 'u:5V d:VDD', 'u:D3 d:STEP', 'u:D4 d:DIR', 'd:RST d:SLP', 'd:1A m:A+', 'd:1B m:A-', 'd:2A m:B+', 'd:2B m:B-']));
+      const at = (amps: number) => {
+        d.bench.setHands(hands({ u: { pins: { D3: 'low', D4: 'high' } }, d: { sense: { amps } } }));
+        d.bench.run(0.05);
+        return Math.abs(d.bench.look().amps('m', 'A+'));
+      };
+      const [little, more] = [at(0.1), at(0.3)];
+      expect(more / little, id).toBeGreaterThan(2.5);
+      expect(more, id).toBeLessThan(0.31);
+    }
   });
 
   it('A4988 stands still when RST and SLP are not joined, and when EN is 1', () => {

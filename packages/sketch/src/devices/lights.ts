@@ -117,7 +117,7 @@ export class Tm1637 extends Device {
   }
 }
 
-/** Current of one light, in amperes: dark, and all of it with all three colors at full. */
+/** Current of one light, in amperes: dark, and all of it with all three colors at full if its maker says nothing else. */
 const DARK_AMPS = 0.001;
 const FULL_AMPS = 0.06;
 
@@ -138,6 +138,7 @@ export class Ws2812 extends Device {
   /** Green, red, blue. A few want red first. */
   private readonly redFirst = colorLight(this.site.item)?.order === 'RGB';
   private readonly memory = new Uint8Array(this.count * 3);
+  private readonly full = (limitOf(this.site.item, 'supplyMilliampsPeak')?.value ?? 0) / 1000 / itemLights(this.site.item).length || FULL_AMPS;
   /** A program that makes the pulses itself: when the wire went up and down last, and the bits so far. */
   private up = 0;
   private down = 0;
@@ -196,7 +197,7 @@ export class Ws2812 extends Device {
   private changed(): void {
     this.version++;
     const sum = this.memory.reduce((a, b) => a + b, 0);
-    this.site.load(this.count * DARK_AMPS + (sum / 765) * (FULL_AMPS - DARK_AMPS));
+    this.site.load(this.count * DARK_AMPS + (sum / 765) * (this.full - DARK_AMPS));
   }
 
   override light(name: string): Glow | undefined {
