@@ -197,6 +197,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['EEPROM', 'EEPROM.h', 'Elektrik kesilince silinmeyen küçük bellek', 'A small memory that stays without power'],
     ['avr/eeprom.h', 'avr/eeprom.h', 'Aynı bellek, çipin kendi komutlarıyla', 'The same memory with the commands of the chip', ['avr']],
     ['Preferences', 'Preferences.h', 'ESP32 üzerinde ayarları adlarıyla saklar', 'Keeps settings by their names on an ESP32', ['esp32']],
+    ['SD_MMC', 'SD_MMC.h', 'ESP32 için hafıza kartı, SPI kullanmadan', 'Memory card for an ESP32, without SPI', ['esp32']],
     ['SD', 'SD.h', 'Hafıza kartındaki dosyalar', 'Files on a memory card'],
     ['LittleFS', 'LittleFS.h FS.h', 'Kartın kendi içindeki dosyalar', 'Files inside of the board', WITH_WIFI],
     ['SPIFFS', 'SPIFFS.h', 'ESP32 içindeki dosyalar, eski yol', 'Files inside of an ESP32, the older way', ['esp32']],
@@ -307,7 +308,10 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
     ['ds3231', 'ds3231', 'DS3231 saat çipi', 'DS3231 clock chip'],
     ['urtc', 'urtc', 'DS1307 ve DS3231 saat çipleri için başka bir modül', 'Another module for the clock chips DS1307 and DS3231'],
   ],
-  memory: [['os', 'os uos', 'Karttaki dosyalar ve klasörler', 'Files and folders on the board']],
+  memory: [
+    ['os', 'os uos vfs', 'Karttaki dosyalar ve klasörler', 'Files and folders on the board'],
+    ['sdcard', 'sdcard', 'Hafıza kartındaki dosyalar', 'Files on a memory card'],
+  ],
   pins: [
     ['machine', 'machine umachine', 'Kartın pinleri, analog giriş, PWM, I2C, SPI ve seri hat', 'Pins of the board, analog inputs, PWM, I2C, SPI and serial lines'],
     ['rp2', 'rp2 _rp2', 'Raspberry Pi Pico çipine özel işler', 'What only the chip of the Raspberry Pi Pico can do', ['rp2040']],

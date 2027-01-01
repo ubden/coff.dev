@@ -169,6 +169,8 @@
     {"what": "sd-card", "source": "guide", "where": "Hardware Overview page, µSD Card Slot: on the SDIO-4 pins"},
     {"what": "battery-charger", "source": "guide", "where": "Hardware Overview page: MCP73831 battery charger, 214mA"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO38", "MOSI": "GPIO34", "MISO": "GPIO39", "CS": "GPIO33", "D1": "GPIO40", "D2": "GPIO47"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Hardware Overview, µSD Card Slot, and SDIO_CLK, SDIO_CMD and SDIO0 to SDIO3 in the core for Arduino"}}],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de SparkFun ESP32-S3 Thing Plus kartını seç. Seri ekranda yazı görmek için USB CDC On Boot ayarını Enabled yap.", "en": "Connect the board to the computer with a USB-C cable and choose the board SparkFun ESP32-S3 Thing Plus in the Arduino IDE. To see text in the serial monitor, set USB CDC On Boot to Enabled."}},
     {"text": {"tr": "İlk deneme için rgbLedWrite(LED_BUILTIN, 40, 0, 0) yaz: karttaki renkli ışık kırmızı yanar. Kablo gerekmez.", "en": "For a first try write rgbLedWrite(LED_BUILTIN, 40, 0, 0): the colour light on the board turns red. No wires needed."}},

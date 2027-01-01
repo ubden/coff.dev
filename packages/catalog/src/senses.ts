@@ -91,6 +91,8 @@ export const SENSES = {
   /** The small remote control that comes with most kits. */
   remote: { title: { tr: 'Kumandada basılan düğme', en: 'Button pressed on the remote' }, unit: '', min: 0, max: 21, start: 0, step: 1, buttons: ['CH−', 'CH', 'CH+', '|<<', '>>|', '>||', '−', '+', 'EQ', '0', '100+', '200+', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
   card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  /** For readers of memory cards. 0: the card is in. */
+  cardOut: { title: { tr: 'Hafıza kartını çıkar', en: 'Take the memory card out' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   sky: { title: { tr: 'Gökyüzünü görüyor', en: 'It sees the sky' }, unit: '', min: 0, max: 1, start: 1, step: 1, flips: true },
   // The place it starts at is Anıtkabir in Ankara.
   latitude: { title: { tr: 'Enlem', en: 'Latitude' }, unit: '°', min: -90, max: 90, start: 39.9251, step: 0.0001 },

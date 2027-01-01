@@ -159,6 +159,10 @@ export interface Chip {
   light?: { data: number; feeds: number } | undefined;
   /** Bytes of the extra memory that comes on top of the one in the chip. */
   psram?: number | undefined;
+  /** Pins of SD_MMC that need no setPins: clock, command and data lines 0 to 3. */
+  sdmmc?: readonly number[];
+  /** The wires to the card slot where the SD library takes them instead of SPI. `as`: only when a program names this number as CS. */
+  slot?: { sck: number; mosi: number; miso: number; ss: number; as?: number };
   /** The camera of the board, or the one for its socket. `lamp`: the pin of a lamp beside it. */
   camera?: (Omit<Camera, 'source' | 'where' | 'lamp'> & { lamp?: number | undefined }) | undefined;
   /** Pins between the chip and the memory of the board. A program that uses them stops the board. */

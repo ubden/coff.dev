@@ -154,6 +154,8 @@
     {"what": "usb-micro", "source": "manual", "where": "1.1. ESP32-POE features: Micro USB with programmer"},
     {"what": "battery-charger", "source": "manual", "where": "1.1. ESP32-POE features: Li-Po battery charger and connector"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO2"}, "works": {"as": "sd-card", "source": "manual", "where": "MicroSD card working in 1-bit mode: pins 2, 14 and 15"}}],
   "guide": [
     {"text": {"tr": "Programı yüklerken ağ kablosu takılı olmasın. Micro USB kablosunu tak, Arduino IDE'de OLIMEX ESP32-PoE kartını seç ve yükle.", "en": "Keep the network cable unplugged while you upload. Plug in the micro USB cable, choose the board OLIMEX ESP32-PoE in the Arduino IDE and upload."}},
     {"text": {"tr": "Yükleme bitince USB'yi çıkar, sonra ağ kablosunu tak. Anahtar PoE veriyorsa kart kendiliğinden açılır.", "en": "After the upload unplug USB, then plug in the network cable. If the switch gives PoE, the board starts by itself."}},

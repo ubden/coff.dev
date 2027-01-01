@@ -36,6 +36,7 @@
   "limits": {
     "supplyVoltsMax": {"value": 5, "source": "hookup", "where": "Hardware Overview: additional feature of being 5.0V tolerant; Hardware Hookup: wired to a 5V RedBoard", "when": {"tr": "VCC için, üreticinin yazdığı ve bağlantı örneğinde kullandığı değer.", "en": "For VCC, the value the maker names and uses in the wiring example."}}
   },
+  "senses": [{"id": "cardOut"}],
   "works": {
     "as": "sd-card",
     "pins": {"select": "CS"},

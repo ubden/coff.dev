@@ -322,7 +322,8 @@ export const DEVICES = {
   '24lc256': { protect: 'maybe' },
   mcp23017: { out: 'many', reset: 'maybe' },
   pcf8574: { out: 'many' },
-  'sd-card': { select: 'one' },
+  /** The slots of some boards have only the lines of SD_MMC, with none to select the card. */
+  'sd-card': { select: 'maybe' },
   // Parts with a serial line
   'hc-05': { out: 'maybe', key: 'maybe' },
   'hc-12': { set: 'maybe' },

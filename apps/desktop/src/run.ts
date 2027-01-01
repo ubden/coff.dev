@@ -188,6 +188,11 @@ export class Run {
     return this.rig.wiring.has(uid) ? this.rig.wiring.device(uid) : undefined;
   }
 
+  /** The memory card in the slot of a board. */
+  slot(uid: string): Device | undefined {
+    return this.rig.wiring.slot(uid);
+  }
+
   /** The person does something to a phone, a card or a part. The circuit follows at once. */
   act(what: () => void): void {
     what();

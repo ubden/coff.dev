@@ -24,15 +24,25 @@ const MOST_SHOWN = 512;
 
 /** The files on a memory card or in a board, the bytes of a memory chip and the values that a program keeps. */
 export function Files({ run, uid }: { run: Run; uid: string }) {
-  const text = useText();
+  const card = run.slot(uid);
   const thing = run.device(uid) ?? run.controller(uid);
-  const stored = thing && storedIn(thing);
+  return (
+    <>
+      {card && <Stored run={run} uid={uid} thing={card} title={STORE.onCard} />}
+      {thing && <Stored run={run} uid={uid} thing={thing} title={card ? STORE.inBoard : STORE.files} />}
+    </>
+  );
+}
+
+function Stored({ run, uid, thing, title }: { run: Run; uid: string; thing: Parameters<typeof storedIn>[0]; title: Text }) {
+  const text = useText();
+  const stored = storedIn(thing);
   if (!stored) return null;
   const { files, cells, values } = stored;
   return (
     <>
-      {files && <FileList files={files} act={(what) => run.act(what)} />}
-      {run.device(uid) && isCard(files) && <CardBox uid={uid} disk={files} act={(what) => run.act(what)} />}
+      {files && <FileList title={title} files={files} act={(what) => run.act(what)} />}
+      {'site' in thing && isCard(files) && <CardBox uid={uid} disk={files} act={(what) => run.act(what)} />}
       {cells && (
         <div className="stored">
           <header>
@@ -61,7 +71,7 @@ export function Files({ run, uid }: { run: Run; uid: string }) {
   );
 }
 
-function FileList({ files, act }: { files: Place; act: (what: () => void) => void }) {
+function FileList({ title, files, act }: { title: Text; files: Place; act: (what: () => void) => void }) {
   const text = useText();
   const size = useSize();
   const input = useRef<HTMLInputElement>(null);
@@ -90,7 +100,7 @@ function FileList({ files, act }: { files: Place; act: (what: () => void) => voi
   return (
     <div className="stored" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), void put(e.dataTransfer.files[0]))}>
       <header>
-        <strong>{text(STORE.files)}</strong>
+        <strong>{text(title)}</strong>
         <span>
           {text(STORE.taken)} {size(files.used)} {text(STORE.of)} {size(files.room)}
         </span>

@@ -163,6 +163,8 @@
     {"what": "sd-card", "source": "wemos", "where": "Features: TF (Micro SD) Card slot, support SPI mode"},
     {"what": "usb-micro", "source": "schematic", "where": "P2, USB-MICRO_5P"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO23", "MISO": "GPIO19", "CS": "GPIO4"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "schematic", "where": "TF card socket"}}],
   "guide": [
     {"text": {"tr": "İki kenara pin başlığı lehimle, kartı USB kablosuyla bağla ve Arduino IDE'de \"LOLIN D32 PRO\" kartını seç.", "en": "Solder pin headers along both edges, connect the board with a USB cable and choose the board \"LOLIN D32 PRO\" in the Arduino IDE."}},
     {"text": {"tr": "İlk deneme için karttaki ışığı yakıp söndür; programdaki adı LED_BUILTIN. LOW yakar, HIGH söndürür.", "en": "For a first try, blink the light on the board; its name in a program is LED_BUILTIN. LOW turns it on, HIGH turns it off."}},

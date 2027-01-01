@@ -458,8 +458,9 @@
     {"what": "usb-c", "source": "wiki", "where": "On-board Function Diagram: Type-C USB port"},
     {"what": "sd-card", "source": "wiki", "where": "On-board Function Diagram: MicroSD, TF card slot"}
   ],
-  "senses": [{"id": "view"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}],
   "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 45, "SDA": 1, "SCL": 2, "D0": 39, "D1": 40, "D2": 41, "D3": 4, "D4": 7, "D5": 8, "D6": 46, "D7": 48, "VSYNC": 6, "HREF": 42, "PCLK": 5}, "socket": true, "source": "camera-pins", "where": "CAMERA_MODEL_DFRobot_Romeo_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO17", "MOSI": "GPIO15", "MISO": "GPIO16", "CS": "GPIO0"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "schematic", "where": "microSD slot; the wiki names GPIO0 as SD_CS"}}],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"DFRobot Romeo ESP32-S3\" kartını seç. Seri ekranda yazı görmek için USB CDC On Boot ayarını Enabled yap.", "en": "Choose the board \"DFRobot Romeo ESP32-S3\" in the Arduino IDE. To see text in the serial monitor, set USB CDC On Boot to Enabled."}},
     {"text": {"tr": "Anahtarı OFF yap, robotun pilini VIN vidalarına bağla (7-24 V, artıya dikkat). JP1 atlaması takılıysa motorlar da bu pilden beslenir.", "en": "Set the switch to OFF and connect the battery of the robot to the VIN screws (7-24 V, mind the plus). With the JP1 jumper on, the motors run from this battery too."}, "pins": ["VIN", "VIN-"]},

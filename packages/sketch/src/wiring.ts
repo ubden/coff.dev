@@ -5,6 +5,7 @@ import { Canvas, pinWith, type Contact, type Device, type Site } from './devices
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { OwnChip, sameInside, without } from './devices/own.ts';
+import { SdCard } from './devices/store-card.ts';
 import { stock } from './devices/store-files.ts';
 import type { Engine, Program } from './engine.ts';
 import { mixed, type I2cPeer, type Open, type Seat, type SpiPeer, type SpiSeat } from './peers.ts';
@@ -346,13 +347,22 @@ export class Wiring {
       return;
     }
     const device = new Kind(place);
-    if (!(place instanceof Aboard)) stock(device, stored);
+    if (!(place instanceof Aboard) || device instanceof SdCard) stock(device, stored);
     this.places.set(uid, { place, device });
   }
 
   /** Chips that a person wrote. They also work in a circuit without any board. */
   *chips(): Generator<OwnChip, void> {
     for (const { device } of this.places.values()) if (device instanceof OwnChip) yield device;
+  }
+
+  /** The memory card in the slot of a board. */
+  slot(uid: string): SdCard | undefined {
+    for (const key of this.aboard.get(uid) ?? []) {
+      const { device } = this.places.get(key)!;
+      if (device instanceof SdCard) return device;
+    }
+    return undefined;
   }
 
   /** The part, as long as it has power. */

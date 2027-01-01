@@ -49,7 +49,7 @@
     {"id": "USBH_DP", "label": "D+", "at": [70.74, 40.84], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "USB D+", "GPIO1"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İki USB girişinin veri hattıdır. Klavye ya da fare takılıyken buraya bir şey bağlama.", "en": "It is the data line of the two USB ports. Connect nothing here while a keyboard or mouse is plugged in."}, "source": "guide"}]},
     {"id": "USBH_DM", "label": "D-", "at": [70.74, 43.38], "kind": "io", "style": "hole", "side": "right", "functions": ["PWM", "USB D-", "GPIO2"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İki USB girişinin veri hattıdır. Klavye ya da fare takılıyken buraya bir şey bağlama.", "en": "It is the data line of the two USB ports. Connect nothing here while a keyboard or mouse is plugged in."}, "source": "guide"}]}
   ],
-  "internal": ["GPIO4", "GPIO5", "GPIO29", "GPIO32"],
+  "internal": ["GPIO4", "GPIO5", "GPIO29", "GPIO32", "GPIO34", "GPIO35", "GPIO36", "GPIO37", "GPIO38", "GPIO39"],
   "joined": [["GND_1", "GND_2", "GND_3", "GND_4", "GND_JST"], ["3V3_1", "3V3_2", "3V3_3", "3V3_4"], ["5V_1", "5V_2", "5V_3", "5V_4", "5V_JST"]],
   "drawing": [
     {"use": "silk-text", "at": [28.4, 2.32], "text": "MicroSD", "size": 1.3},
@@ -274,6 +274,8 @@
     {"what": "wifi", "source": "guide", "where": "Pinout page, ESP32-C6 Co-Processor"},
     {"what": "speaker", "source": "guide", "where": "Pinout page, Speaker Output; Overview page: the kit comes with a mini speaker"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO34", "MOSI": "GPIO35", "MISO": "GPIO36", "CS": "GPIO39", "D1": "GPIO37", "D2": "GPIO38"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Pinout page, MicroSD Card Slot"}}],
   "guide": [
     {"text": {"tr": "Arduino IDE'de earlephilhower'ın Pico kart paketini kur, kartı USB-C kablosuyla bağla, düğmesini ON yap ve Adafruit Fruit Jam RP2350 kartını seç.", "en": "In the Arduino IDE install the Pico board package by earlephilhower, connect the board with a USB-C cable, set its switch to ON and choose the board Adafruit Fruit Jam RP2350."}},
     {"text": {"tr": "İlk deneme için LED_BUILTIN ile kırmızı ışığı yakıp söndür. Bu kartta ışık LOW iken yanar.", "en": "For a first try, switch the red light on and off with LED_BUILTIN. On this board the light is on at LOW."}},

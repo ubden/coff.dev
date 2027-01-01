@@ -3,6 +3,7 @@
  * How such a file is written stands at the top of ../native.ts.
  */
 import './files.ts';
+import './cards.ts';
 import './time.ts';
 import './math.ts';
 import './random.ts';

@@ -166,6 +166,21 @@ A chip that is soldered on a board stands in `aboard`, for example the display o
 - `screen` is the `id` of the display in `drawing`. `turned` is 90, 180 or 270 when the glass lies turned on the board: so far clockwise from the place in which the chip shows an upright picture.
 - `switched`: the chip has power only while this pin of the board is at `at`. Until the program sets the pin there is none; `"starts": true` belongs to boards where a resistor or the start-up code of the core sees to it.
 
+The slot for a memory card on a board is such a chip too:
+
+```json
+"senses": [{"id": "cardOut"}],
+"aboard": [{
+  "title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"},
+  "legs": {"SCK": "IO14", "MOSI": "IO15", "MISO": "IO2", "CS": "IO13", "D1": "IO4", "D2": "IO12"},
+  "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "spec", "where": "Page 1, Support TF card"}
+}]
+```
+
+- The legs have the names of SPI also where programs use `SD_MMC.h`: `SCK` is CLK, `MOSI` is CMD, `MISO` is D0 and `CS` is D3. Leave out `D1`, `D2` and `CS` where the board does not join them.
+- The sense `cardOut` lets a person take the card out. Its files show up in the app and stay with the board.
+- A board whose core knows other pins for the slot than the usual ones needs a line in `SLOTS` (for `SD_MMC.h`) or `CARD_LINES` (for `SD.h`) in [board.ts](../packages/sketch/src/board.ts).
+
 A board with a camera, or with a socket for one, names it in `camera`:
 
 ```json

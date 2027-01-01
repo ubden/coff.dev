@@ -61,6 +61,7 @@
     "supplyVoltsMax": {"value": 3.3, "source": "pinouts", "where": "Power Pins: MicroSD cards must use 3.3V, hooking 5V or VBAT to this pin will damage your microSD card", "when": {"tr": "Üreticinin yazdığı tek değer. Bunun üstü kartı bozar.", "en": "The only value the maker gives. More damages the card."}},
     "ioVoltsMax": {"value": 3.3, "source": "pinouts", "where": "SPI Logic Pins: its an input to the chip and can use 3V logic only", "when": {"tr": "CLK, SI, CS ve SDIO pinleri için.", "en": "For CLK, SI, CS and the SDIO pins."}}
   },
+  "senses": [{"id": "cardOut"}],
   "works": {
     "as": "sd-card",
     "pins": {"select": "CS"},

@@ -4,6 +4,7 @@ import { wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
 import { Bytes, hinted, NOT_IMPLEMENTED_ERROR, raise, VALUE_ERROR, type Value } from '../value.ts';
 import { adcClass, DAC, padsOf, TOUCH } from './adc.ts';
+import { SD_CARD } from './cards.ts';
 import { clockOf, core, FAMILIES, familyOf, macOf } from './board.ts';
 import { i2cClass, softI2cClass } from './i2c.ts';
 import { i2cTargetClass } from './i2c-target.ts';
@@ -176,7 +177,7 @@ register(
       },
       'bootloader(value=None, /)': nothing('bootloader()', 'bootloader()'),
       'I2S(*args, **named)': nothing('I2S (ses)', 'I2S for sound'),
-      'SDCard(*args, **named)': nothing('machine.SDCard', 'machine.SDCard'),
+      ...(family === 'esp32' && { SDCard: SD_CARD }),
       ...(m && family !== 'esp8266' && { I2CTarget: i2cTargetClass(m) }),
     };
     return table;

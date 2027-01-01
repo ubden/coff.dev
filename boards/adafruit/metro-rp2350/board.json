@@ -54,7 +54,7 @@
     {"id": "USBH_DM", "label": "D-", "at": [21.28, 34.29], "kind": "io", "style": "hole", "side": "left", "functions": ["PWM", "GPIO33"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Karta klavye ya da fare takmak için: USB yuvasının veri ucu buraya lehimlenir. Yuva kartla gelmez. Başka işte sıradan pin olarak da kullanılır.", "en": "For plugging a keyboard or mouse into the board: the data contact of a USB socket is soldered here. The socket does not come with the board. It can also be used as an ordinary pin."}, "source": "guide"}]},
     {"id": "USBH_5V", "label": "5V", "at": [21.28, 36.83], "kind": "rail", "style": "hole", "side": "left", "volts": 5, "switched": {"by": "GPIO29", "at": 1}, "functions": ["5 V"], "optional": true, "limits": {"railMilliampsMax": {"value": 500, "source": "usb", "where": "Section 7.2.1: up to five unit loads of 100 mA; the guide names the same 500 mA as a peak on USB (Pinouts page, Power Outputs: 5V)", "when": {"tr": "Bilgisayarın USB'sinden beslenirken; kartın kendi harcadığı da bunun içinde.", "en": "While running from the USB port of a computer; what the board itself uses is included."}}}, "notes": [{"level": "info", "text": {"tr": "Bu delikteki 5 V'u program açar: GPIO29 (PIN_5V_EN) HIGH olunca gelir.", "en": "A program switches on the 5 V at this hole: it comes when GPIO29 (PIN_5V_EN) is HIGH."}, "source": "schematic"}]}
   ],
-  "internal": ["GPIO24", "GPIO25", "GPIO29"],
+  "internal": ["GPIO24", "GPIO25", "GPIO29", "GPIO34", "GPIO35", "GPIO36", "GPIO37", "GPIO38", "GPIO39"],
   "joined": [["GND_1", "GND_2", "GND_3", "ICSP_GND", "USBH_GND"], ["3V3_1", "3V3_2", "3V3_3"], ["5V", "ICSP_5V"], ["RST", "ICSP_RST"]],
   "drawing": [
     {"use": "silk-text", "at": [22.3, 5.75], "rot": 270, "text": "SCL", "size": 1.5},
@@ -267,6 +267,8 @@
     {"what": "usb-c", "source": "guide", "where": "Pinouts page, Power Inputs: USB C connector"},
     {"what": "sd-card", "source": "schematic", "where": "connector X1: MICROSD on GPIO34 to GPIO40"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO34", "MOSI": "GPIO35", "MISO": "GPIO36", "CS": "GPIO39", "D1": "GPIO37", "D2": "GPIO38"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "schematic", "where": "connector X1: MICROSD on GPIO34 to GPIO40"}}],
   "guide": [
     {"text": {"tr": "Arduino IDE'de earlephilhower'ın Pico kart paketini kur, kartı USB-C kablosuyla bağla ve Adafruit Metro RP2350 kartını seç.", "en": "In the Arduino IDE install the Pico board package by earlephilhower, connect the board with a USB-C cable and choose the board Adafruit Metro RP2350."}},
     {"text": {"tr": "İlk deneme için LED_BUILTIN ile karttaki kırmızı #23 ışığını yakıp söndür. Kablo gerekmez.", "en": "For a first try, switch the red light #23 on the board on and off with LED_BUILTIN. No wires needed."}, "pins": ["D23"]},

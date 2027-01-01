@@ -5,14 +5,20 @@ import type { Functions, LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { outputs, shift, Spi, SPI_OBJECT } from './spi.ts';
 
-type Kind = 'sd' | 'spiffs' | 'littlefs';
-const NAMES: Record<Kind, string> = { sd: 'SD', spiffs: 'SPIFFS', littlefs: 'LittleFS' };
+type Kind = 'sd' | 'mmc' | 'spiffs' | 'littlefs';
+const NAMES: Record<Kind, string> = { sd: 'SD', mmc: 'SD_MMC', spiffs: 'SPIFFS', littlefs: 'LittleFS' };
 
 /** Ways to open a file as numbers. The boards with an ESP32 have words for them, and there `FILE_WRITE` empties the file. */
 const [READ, WRITE, APPEND, CREATE, EMPTY] = [1, 2, 4, 0x10, 0x40] as const;
 const FILE_WRITE = READ | WRITE | APPEND | CREATE;
 const FILE_APPEND = 0x100 | WRITE | APPEND | CREATE;
 const WORDS: Record<string, number> = { r: READ, w: WRITE | CREATE | EMPTY, a: WRITE | APPEND | CREATE, 'r+': READ | WRITE, 'w+': READ | WRITE | CREATE | EMPTY, 'a+': READ | WRITE | APPEND | CREATE };
+
+/** SD_MMC: the lines in the order of `setPins`, and the pins that the first ESP32 always uses for them. */
+const LANES = ['CLK', 'CMD', 'D0', 'D1', 'D2', 'D3'] as const;
+export const CLASSIC = [14, 15, 2, 4, 12, 13] as const;
+const lanesText = (pins: readonly number[]): string => pins.map((n, i) => `${LANES[i]} ${n}`).join(', ');
+const MOST_KILOHERTZ = 40_000;
 
 const family = (m: Machine): string => m.world.chip.family;
 /** The library of the small boards: names of eight letters, and a file that nobody closes stays open for ever. */
@@ -211,6 +217,51 @@ interface Mounted {
   hertz?: number;
 }
 
+const LINES: readonly Parameters<SdCard['lane']>[0][] = ['clock', 'command', 0, 1, 2, 3];
+
+const noCard = (m: Machine): undefined => void m.world.note('sd empty', 'Yuvada hafıza kartı yok.', 'There is no memory card in the slot.');
+const gone = (m: Machine): undefined => void m.world.note('sd gone', 'SD kart artık cevap vermiyor. Yuvasına ve kablolarına bak.', 'The SD card does not answer any more. Look at its slot and its wires.');
+
+/** Looks for a card on the wires of SPI, and says what is wrong when none answers. Gives the way to its files, which may be gone later. */
+export function cardOverSpi(m: Machine, pins: { sck?: number | undefined; mosi?: number | undefined; miso?: number | undefined }, cs: number): (() => Disk | undefined) | undefined {
+  outputs(m, cs);
+  // The first command to a card, slowly as every card understands it. A card says 1, which means that it waits.
+  const answer = shift(m, { clock: pins.sck!, out: pins.mosi, in: pins.miso, select: cs }, [0x40, 0, 0, 0, 0, 0x95, 255, 255], 400e3);
+  const at = (pin: number | undefined, job: 'hears' | 'speaks' | 'select'): SdCard | undefined =>
+    pin === undefined ? undefined : (m.world.bus.at(pin).find(({ device, pin: id }) => device instanceof SdCard && device.ports[0]?.[job] === id)?.device as SdCard | undefined);
+  const card = at(cs, 'select');
+  if (card && answer.includes(1)) return () => (at(cs, 'select') === card && !card.out ? card.files : gone(m));
+  if (card?.out) return noCard(m);
+  // The wires themselves have a word for most mistakes, but one of two data wires alone does not strike them.
+  const [name, pin] = card && !at(pins.miso, 'speaks') ? ['MISO', pins.miso] : ['MOSI', pins.mosi];
+  if (card) m.world.note('sd card', `SD kart cevap vermiyor: ${name} ucu ${pin} numaralı pine bağlı olmalı.`, `The SD card does not answer: its ${name} belongs to pin ${pin}.`);
+  else if (![cs, pins.sck!, pins.mosi!, pins.miso ?? cs].some((n) => m.world.bus.wired(n))) {
+    const wires = `CS ${cs}, SCK ${pins.sck}, MOSI ${pins.mosi}, MISO ${pins.miso}`;
+    m.world.note('sd card', `SD kart bulunamadı. Kart modülünün uçları şu pinlere bağlı olmalı: ${wires}.`, `No SD card was found. The card module belongs to these pins: ${wires}.`);
+  }
+  return undefined;
+}
+
+/** The same for a card without SPI: clock, command and one or four lines for data. `who` and `one`: what the program calls it, and how it asks for one line. */
+export function cardOnLanes(m: Machine, pins: readonly number[], { who, one }: { who: string; one: string }): (() => Disk | undefined) | undefined {
+  outputs(m, undefined, pins[0], pins[1]);
+  takes(m, 20_000);
+  const at = (i: number): SdCard | undefined => m.world.bus.at(pins[i]!).find(({ device, pin }) => device instanceof SdCard && device.lane(LINES[i]!) === pin)?.device as SdCard | undefined;
+  const card = at(0) ?? at(1);
+  if (!card) {
+    if (!pins.some((n) => m.world.bus.wired(n))) m.world.note('sd card', `SD kart bulunamadı. ${who} kartı şu pinlerde arar: ${lanesText(pins)}.`, `No SD card was found. ${who} looks for it on these pins: ${lanesText(pins)}.`);
+    return undefined;
+  }
+  if (card.out) return noCard(m);
+  const wrong = pins.findIndex((_, i) => at(i) !== card);
+  if (wrong > 2) m.world.note('sd single', `Bu hafıza kartı tek veri hattıyla bağlı. ${one} yaz.`, `This memory card is connected with one line for data. Write ${one}`);
+  else if (wrong >= 0) m.world.note('sd card', `SD kart cevap vermiyor: ${LANES[wrong]} ucu ${pins[wrong]} numaralı pine bağlı olmalı.`, `The SD card does not answer: its ${LANES[wrong]} belongs to pin ${pins[wrong]}.`);
+  if (wrong >= 0) return undefined;
+  const lamp = m.world.chip.camera?.lamp;
+  if (pins.length > 3 && lamp !== undefined && pins.includes(lamp)) m.world.note('sd lamp', `${lamp} numaralı pin hem hafıza kartına hem parlak lambaya gider, bu yüzden dosya okunurken lamba da yanar. ${one} yazarsan o pin boşta kalır.`, `Pin ${lamp} leads to the memory card and to the bright lamp, so the lamp lights up while files are read. With ${one} that pin stays free.`);
+  return () => (at(0) === card && !card.out ? card.files : gone(m));
+}
+
 /** What programs call SD, LittleFS or SPIFFS. */
 export class FileSystem {
   readonly kind: Kind;
@@ -223,15 +274,19 @@ export class FileSystem {
     this.bare = bare;
   }
 
+  /** On a card, and not in the flash of the board. */
+  get card(): boolean {
+    return this.kind === 'sd' || this.kind === 'mmc';
+  }
   get where(): { tr: string; en: string } {
-    return this.kind === 'sd' ? { tr: 'SD kartta', en: 'on the SD card' } : { tr: `${NAMES[this.kind]} alanında`, en: `in the area of ${NAMES[this.kind]}` };
+    return this.card ? { tr: 'SD kartta', en: 'on the SD card' } : { tr: `${NAMES[this.kind]} alanında`, en: `in the area of ${NAMES[this.kind]}` };
   }
 
   /** The files, or undefined with a word about why there are none. */
   disk(m: Machine): Disk | undefined {
     const state = this.states.get(m);
     const name = NAMES[this.kind];
-    const begin = this.kind === 'sd' ? 'SD.begin(CS pini)' : `${name}.begin(${family(m) === 'esp32' ? 'true' : ''})`;
+    const begin = this.kind === 'sd' ? 'SD.begin(CS pini)' : this.kind === 'mmc' ? 'SD_MMC.begin("/sdcard", true)' : `${name}.begin(${family(m) === 'esp32' ? 'true' : ''})`;
     if (state) return state.disk();
     if (state === undefined) m.world.note(`${name} begin`, `${begin}; yazılmadığı için dosyalara ulaşılamıyor.`, `The program cannot reach any files because ${begin.replace('CS pini', 'CS pin')}; is missing.`);
     else m.world.note(`${name} failed`, `${name}.begin başarısız oldu, bu yüzden dosyalara ulaşılamıyor. Program sonucuna bakmalı: if (!${begin}) { ... }`, `${name}.begin failed, so the program cannot reach any files. It should look at the result: if (!${begin.replace('CS pini', 'CS pin')}) { ... }`);
@@ -255,25 +310,47 @@ export class FileSystem {
 
   /** Looks for a card on the SPI wires. */
   beginCard(m: Machine, select: number, spi: Spi = SPI_OBJECT, hertz = 4e6): number {
-    const cs = select >= 0 ? select : (m.world.chip.lines.ss ?? 10);
-    if (!spi.of(m).begun) spi.begin(m);
-    const { begun, pins } = spi.of(m);
-    if (!begun) return this.mount(m, undefined);
-    outputs(m, cs);
-    // The first command to a card, slowly as every card understands it. A card says 1, which means that it waits.
-    const answer = shift(m, { clock: pins.sck!, out: pins.mosi, in: pins.miso, select: cs }, [0x40, 0, 0, 0, 0, 0x95, 255, 255], 400e3);
-    const at = (pin: number | undefined, job: 'hears' | 'speaks' | 'select'): SdCard | undefined =>
-      pin === undefined ? undefined : (m.world.bus.at(pin).find(({ device, pin: id }) => device instanceof SdCard && device.ports[0]?.[job] === id)?.device as SdCard | undefined);
-    const card = at(cs, 'select');
-    if (card && answer.includes(1)) return this.mount(m, { hertz, disk: () => (at(cs, 'select') === card ? card.files : (m.world.note('sd gone', 'SD kart artık cevap vermiyor. Kablolarına bak.', 'The SD card does not answer any more. Look at its wires.'), undefined)) });
-    // The wires themselves have a word for most mistakes, but one of two data wires alone does not strike them.
-    const [name, pin] = card && !at(pins.miso, 'speaks') ? ['MISO', pins.miso] : ['MOSI', pins.mosi];
-    if (card) m.world.note('sd card', `SD kart cevap vermiyor: ${name} ucu ${pin} numaralı pine bağlı olmalı.`, `The SD card does not answer: its ${name} belongs to pin ${pin}.`);
-    else if (![cs, pins.sck!, pins.mosi!, pins.miso ?? cs].some((n) => m.world.bus.wired(n))) {
-      const wires = `CS ${cs}, SCK ${pins.sck}, MOSI ${pins.mosi}, MISO ${pins.miso}`;
-      m.world.note('sd card', `SD kart bulunamadı. Kart modülünün uçları şu pinlere bağlı olmalı: ${wires}.`, `No SD card was found. The card module belongs to these pins: ${wires}.`);
+    const { slot } = m.world.chip;
+    const own = slot && (slot.as === undefined ? spi === SPI_OBJECT : slot.as === select) ? slot : undefined;
+    const cs = own ? (select >= 0 && select !== own.as ? select : own.ss) : select >= 0 ? select : (m.world.chip.lines.ss ?? 10);
+    if (!own && !spi.of(m).begun) spi.begin(m);
+    const pins = own ?? spi.of(m).pins;
+    if (!own && !spi.of(m).begun) return this.mount(m, undefined);
+    const disk = cardOverSpi(m, pins, cs);
+    return this.mount(m, disk && { hertz, disk });
+  }
+
+  /** The pins that a program has chosen for SD_MMC. */
+  private readonly lanes = new WeakMap<Machine, readonly number[]>();
+  /** Chooses the pins of SD_MMC: clock, command and one or four lines for data. The first ESP32 cannot move them. */
+  setLanes(m: Machine, pins: readonly number[]): number {
+    mmc(m, this, 'setPins');
+    if (this.states.get(m)) {
+      m.world.note('sd late', 'SD_MMC.setPins(...) satırını SD_MMC.begin satırından önceye yaz. Şimdi hiçbir etkisi olmadı.', 'Write SD_MMC.setPins(...) before SD_MMC.begin. Here it has changed nothing.');
+      return 0;
     }
-    return this.mount(m, undefined);
+    const fixed = m.world.chip.model === 'esp32' ? CLASSIC : undefined;
+    if (fixed && pins.some((n, i) => n !== fixed[i] && (i < 3 || n >= 0))) {
+      m.world.note('sd fixed', `Bu çipte SD_MMC pinleri değişmez: ${lanesText(fixed)}. Kart başka pinlere bağlıysa SD.h kullan.`, `On this chip the pins of SD_MMC are fixed: ${lanesText(fixed)}. Use SD.h if the card hangs on others.`);
+      return 0;
+    }
+    this.lanes.set(m, pins);
+    return 1;
+  }
+  /** Looks for a card on the wires of SD_MMC, which have no pin to select it. `single`: with one line for data instead of four. */
+  beginLanes(m: Machine, single: boolean, kilohertz: number): number {
+    if (this.states.get(m)) return 1;
+    const pins = this.lanes.get(m) ?? m.world.chip.sdmmc ?? [];
+    // The core knows that the slot of some boards has one line for data.
+    if (pins === m.world.chip.sdmmc && pins.length === 3) single = true;
+    const lines = LINES.slice(0, single ? 3 : 6);
+    if (lines.some((_, i) => !(pins[i]! >= 0))) {
+      if (pins[0]! >= 0) m.world.note('sd lanes', 'SD_MMC dört veri hattı bekliyor, ama yalnız biri verildi. SD_MMC.begin("/sdcard", true); yaz.', 'SD_MMC expects four lines for data, but only one is given. Write SD_MMC.begin("/sdcard", true);');
+      else m.world.note('sd lanes', 'SD_MMC hangi pinleri kullanacağını bilmiyor. Önce SD_MMC.setPins(CLK, CMD, D0); yaz.', 'SD_MMC does not know which pins to use. First write SD_MMC.setPins(CLK, CMD, D0);');
+      return this.mount(m, undefined);
+    }
+    const disk = cardOnLanes(m, pins.slice(0, lines.length), { who: 'SD_MMC', one: 'SD_MMC.begin("/sdcard", true);' });
+    return this.mount(m, disk && { hertz: kilohertz * 1000 * (single ? 1 : 4), disk });
   }
 
   /** Opens the part of the flash that is meant for files. `make`: prepares it if nobody has done so yet. */
@@ -495,17 +572,21 @@ const file: Functions = {
   'void rewindDirectory()': (_m: Machine, f: OpenFile) => f.rewind(),
 };
 
-const onCard = (m: Machine, fs: FileSystem, name: string): void => only(m, fs.kind === 'sd' && family(m) === 'esp32', name, 'Bu fonksiyon ESP32 kartlarında SD.h ile gelir.', 'This function comes with SD.h on boards with an ESP32.');
-const inFlash = (m: Machine, fs: FileSystem, name: string): void => only(m, fs.kind !== 'sd', name, 'SD kart burada biçimlendirilemez.', 'An SD card cannot be formatted here.');
+const onCard = (m: Machine, fs: FileSystem, name: string): void => only(m, fs.card && family(m) === 'esp32', name, 'Bu fonksiyon ESP32 kartlarında SD.h ile gelir.', 'This function comes with SD.h on boards with an ESP32.');
+const mmc = (m: Machine, fs: FileSystem, name: string): void => only(m, fs.kind === 'mmc', name, 'Bu yazılış SD_MMC.h kütüphanesinindir.', 'This belongs to the library SD_MMC.h.');
+const inFlash = (m: Machine, fs: FileSystem, name: string): void => only(m, !fs.card, name, 'SD kart burada biçimlendirilemez.', 'An SD card cannot be formatted here.');
 const totals = (m: Machine, name: string): void => only(m, family(m) === 'esp32', name, 'Yerine FSInfo bilgi; ve info(bilgi) kullan.', 'Use FSInfo info; and info(info) instead.');
 
 const place: Functions = {
-  'bool begin()': (m: Machine, fs: FileSystem) => (fs.kind === 'sd' ? fs.beginCard(m, -1) : fs.beginFlash(m, family(m) !== 'esp32')),
+  'bool begin()': (m: Machine, fs: FileSystem) => (fs.kind === 'mmc' ? fs.beginLanes(m, false, MOST_KILOHERTZ) : fs.kind === 'sd' ? fs.beginCard(m, -1) : fs.beginFlash(m, family(m) !== 'esp32')),
   // For a card the number is the pin CS, in the flash it says whether the area may be prepared.
   'bool begin(int first)': (m: Machine, fs: FileSystem, first: number) => (fs.kind === 'sd' ? fs.beginCard(m, first) : fs.beginFlash(m, first !== 0 || family(m) !== 'esp32')),
   'bool begin(uint32_t first, int second)': (m: Machine, fs: FileSystem, first: number, second: number) => (small(m) ? fs.beginCard(m, second, SPI_OBJECT, Math.min(first, 8e6)) : fs.beginCard(m, first)),
   'bool begin(int select, SPIClass spi, uint32_t hertz = 4000000, text path = "/sd", uint8_t files = 5, bool format = false)': (m: Machine, fs: FileSystem, select: number, spi: Spi, hertz: number) => fs.beginCard(m, select, spi, hertz),
   'bool begin(bool format, text path, uint8_t files = 10, text label = "spiffs")': (m: Machine, fs: FileSystem, format: number) => fs.beginFlash(m, format !== 0),
+  'bool begin(text path, bool single = false, bool format = false, int kilohertz = 40000, uint8_t files = 5)': (m: Machine, fs: FileSystem, _path: string, single: number, _format: number, kilohertz: number) => (mmc(m, fs, 'begin("/sdcard")'), fs.beginLanes(m, single !== 0, Math.min(MOST_KILOHERTZ, Math.max(400, kilohertz)))),
+  'bool setPins(int clk, int cmd, int d0)': (m: Machine, fs: FileSystem, ...pins: number[]) => fs.setLanes(m, pins),
+  'bool setPins(int clk, int cmd, int d0, int d1, int d2, int d3)': (m: Machine, fs: FileSystem, ...pins: number[]) => fs.setLanes(m, pins),
   'void end()': (m: Machine, fs: FileSystem) => fs.end(m),
   'bool format()': (m: Machine, fs: FileSystem) => (inFlash(m, fs, 'format'), fs.format(m)),
   'File open(text path)': (m: Machine, fs: FileSystem, path: string) => openWith(m, fs, path, READ),
@@ -571,8 +652,21 @@ export const FS: Library = {
 const EEPROM_INSTEAD = { avr: 'EEPROM.h', other: 'EEPROM.h' } as const;
 export const SPIFFS: Library = { needs: ['FS.h'], objects: { SPIFFS: ['FS', () => new FileSystem('spiffs')] }, instead: { ...EEPROM_INSTEAD, esp8266: 'FS.h', rp2040: 'LittleFS.h' } };
 export const LITTLE_FS: Library = { needs: ['FS.h'], objects: { LittleFS: ['FS', () => new FileSystem('littlefs')] }, instead: EEPROM_INSTEAD };
+const CARD_TYPES = { CARD_NONE: 0, CARD_MMC: 1, CARD_SD: 2, CARD_SDHC, CARD_UNKNOWN: 4 };
 export const SD: Library = {
   needs: ['FS.h'],
   objects: { SD: ['FS', () => new FileSystem('sd')] },
-  constants: { O_READ: READ, O_RDONLY: READ, O_WRITE: WRITE, O_WRONLY: WRITE, O_RDWR: READ | WRITE, O_APPEND: APPEND, O_CREAT: CREATE, O_TRUNC: EMPTY, CARD_NONE: 0, CARD_MMC: 1, CARD_SD: 2, CARD_SDHC, CARD_UNKNOWN: 4 },
+  constants: { O_READ: READ, O_RDONLY: READ, O_WRITE: WRITE, O_WRONLY: WRITE, O_RDWR: READ | WRITE, O_APPEND: APPEND, O_CREAT: CREATE, O_TRUNC: EMPTY, ...CARD_TYPES },
+};
+/** Memory cards without SPI, which only some chips of Espressif can do. */
+export const SD_MMC: Library = {
+  needs: ['FS.h'],
+  objects: { SD_MMC: ['FS', () => new FileSystem('mmc')] },
+  constants: { ...CARD_TYPES, SDMMC_FREQ_DEFAULT: 20_000, SDMMC_FREQ_HIGHSPEED: 40_000, SDMMC_FREQ_PROBING: 400 },
+  lacks: (macros) =>
+    macros['SOC_SDMMC_HOST_SUPPORTED']
+      ? undefined
+      : macros['ESP32']
+        ? { tr: 'Bu çipte SD_MMC yok. Hafıza kartı için <SD.h> kullan.', en: 'This chip has no SD_MMC. Use <SD.h> for memory cards.' }
+        : { tr: '"SD_MMC.h" yalnız ESP32, ESP32-S3 ve ESP32-P4 kartlarında çalışır. Hafıza kartı için <SD.h> kullan.', en: '"SD_MMC.h" only works on boards with an ESP32, ESP32-S3 or ESP32-P4. Use <SD.h> for memory cards.' },
 };

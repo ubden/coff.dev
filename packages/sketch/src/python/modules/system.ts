@@ -4,6 +4,7 @@ import { float, int, kind, register, text, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
 import { ERRNO, errnos } from '../show.ts';
 import { Bytes, Class, Dict, Exc, Instance, OS_ERROR, raise, RUNTIME_ERROR, SYSTEM_EXIT, Tuple, TYPE_ERROR, type Value } from '../value.ts';
+import { MOUNTING } from './cards.ts';
 import { tuples } from './collections.ts';
 import { STREAM } from './files.ts';
 import { WIFI_PIN } from './pins.ts';
@@ -138,6 +139,8 @@ register('os uos', {
   'unlink(path, /)': remove,
   'rename(old, new, /)': (m: Runner, a: Value, b: Value) => {
     if (!m.disk.read(path(m, a)) && !m.disk.isFolder(path(m, a))) error('ENOENT');
+    // A file does not move from one memory to another this way.
+    if (m.disk.mounted(path(m, a)) !== m.disk.mounted(path(m, b))) error('EPERM');
     m.sleep(10_000);
     m.disk.rename(path(m, a), path(m, b));
   },
@@ -151,7 +154,7 @@ register('os uos', {
   'rmdir(path, /)': (m: Runner, v: Value) => {
     const p = path(m, v);
     if (!m.disk.isFolder(p) || !p) error('ENOENT');
-    if (m.disk.inside(p).length) raise(OS_ERROR, 39);
+    if (m.disk.inside(p).length) raise(OS_ERROR, m.disk.mounted(p) ? ERRNO['EACCES'] : 39);
     m.disk.removeFolder(p);
   },
   'chdir(path, /)': (m: Runner, v: Value) => {
@@ -160,10 +163,12 @@ register('os uos', {
   },
   'getcwd()': (m: Runner) => `/${folder(m).path}`,
   'stat(path, /)': (m: Runner, v: Value) => info(m, path(m, v)),
-  'statvfs(path, /)': (m: Runner) => {
-    const free = Math.floor((m.disk.room - m.disk.used) / 4096);
-    return new Tuple([4096, 4096, Math.floor(m.disk.room / 4096), free, free, 0, 0, 0, 0, 255]);
+  'statvfs(path, /)': (m: Runner, v: Value) => {
+    const { room, used } = m.disk.space(path(m, v));
+    const free = Math.floor((room - used) / 4096);
+    return new Tuple([4096, 4096, Math.floor(room / 4096), free, free, 0, 0, 0, 0, 255]);
   },
+  ...MOUNTING,
   'sync()': () => null,
   'uname()': (m: Runner) => {
     const port = PORT[familyOf(m)]!;

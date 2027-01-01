@@ -52,7 +52,7 @@
     {"id": "GND8", "label": "GND", "at": [56.6, 4.74], "kind": "ground", "side": "top"},
     {"id": "NC_45", "label": "NC(45)", "at": [56.6, 2.2], "kind": "nc", "side": "top", "notes": [{"level": "info", "text": {"tr": "Bu kartta boştur. Çipin GPIO45 pini microSD kartın gücünü açar; buraya gelmesi için karttaki bir direncin yeri değişmelidir.", "en": "Not connected on this board. Pin GPIO45 of the chip switches the power of the microSD card; to bring it out here, a resistor on the board has to be moved."}, "source": "guide"}]}
   ],
-  "internal": ["GPIO35"],
+  "internal": ["GPIO35", "GPIO39", "GPIO40", "GPIO41", "GPIO42", "GPIO43", "GPIO44"],
   "joined": [
     ["GND1", "GND2", "GND3", "GND4", "GND5", "GND6", "GND7", "GND8"],
     ["5V_1", "5V_2"],
@@ -536,6 +536,8 @@
     {"what": "sd-card", "source": "guide", "where": "Key components, MicroSD Card Slot on the back"},
     {"what": "usb-c", "source": "guide", "where": "Key components: three USB Type-C ports, all of them can power the board"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO43", "MOSI": "GPIO44", "MISO": "GPIO39", "CS": "GPIO42", "D1": "GPIO40", "D2": "GPIO41"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "bsp", "where": "BSP_SD_CLK, BSP_SD_CMD and BSP_SD_D0 to BSP_SD_D3"}}],
   "guide": [
     {"text": {"tr": "USB kablosunu ortadaki USB Serial/JTAG girişine tak ve düğmeyi ON tarafına getir. Kırmızı 5V ışığı yanmalı.", "en": "Plug the USB cable into the middle port, USB Serial/JTAG, and slide the switch to ON. The red 5V light should come on."}},
     {"text": {"tr": "Arduino IDE'de ESP32P4 Dev Module kartını seç. Kartının adında P4X yazmıyorsa Chip Variant menüsünden Before v3.00 seçeneğini al.", "en": "Choose the board ESP32P4 Dev Module in the Arduino IDE. If the name of your board does not say P4X, pick Before v3.00 in the menu Chip Variant."}},
@@ -545,6 +547,7 @@
     {"text": {"tr": "Ekran, kamera ya da hoparlör takarken önce düğmeyi OFF tarafına getir. Büyük ekranla birlikte bilgisayarın USB girişi yetmezse kartı bir USB-C adaptörden besle.", "en": "Slide the switch to OFF before you plug in a display, a camera or a speaker. If the USB port of the computer is too weak for the large display, power the board from a USB-C adapter."}}
   ],
   "sources": [
+    {"id": "bsp", "title": "Board support package of the ESP32-P4-Function-EV-Board, Espressif", "url": "https://github.com/espressif/esp-bsp/blob/master/bsp/esp32_p4_function_ev_board/include/bsp/esp32_p4_function_ev_board.h", "accessed": "2027-01-02"},
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"},
     {"id": "guide", "title": "ESP32-P4-Function-EV-Board v1.5.2 User Guide, Espressif", "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html", "accessed": "2026-12-30"},

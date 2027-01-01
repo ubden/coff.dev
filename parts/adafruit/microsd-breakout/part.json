@@ -53,6 +53,7 @@
     "logicVolts": {"value": 3.3, "source": "intro", "where": "Look out!: SD cards are strictly 3.3V devices", "when": {"tr": "DO pininin verdiği sinyal.", "en": "The signal that the DO pin gives."}},
     "ioVoltsMax": {"value": 5, "source": "wiring", "where": "Arduino Wiring: level shifter converts the interface logic from 3.3V-5V to 3.3V", "when": {"tr": "CS, DI ve CLK için.", "en": "For CS, DI and CLK."}}
   },
+  "senses": [{"id": "cardOut"}],
   "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "library", "where": "Library description: files on SD cards over SPI, with short 8.3 names"},
   "guide": [
     {"text": {"tr": "5V pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla; GND pinini GND'ye.", "en": "Connect 5V to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["5V", "GND"]},

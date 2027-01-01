@@ -6,6 +6,7 @@ import { ESP32, ESP8266 } from './esp.ts';
 import { RMT_HINTS, rmtMacros } from './esp-rmt.ts';
 import { TASKS } from './tasks.ts';
 import type { Language } from './engine.ts';
+import { CLASSIC } from './libraries/store-fs.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';
 import { MACROS } from './macros.ts';
@@ -66,7 +67,8 @@ const INSIDE: Record<string, Record<string, number>> = {
   'adafruit/gemma-m0': { D13: 13 },
   'adafruit/metro-m0-express': { D40: 40 },
   'adafruit/itsybitsy-m0-express': { D40: 40, D41: 41 },
-  'arduino/mkr-zero': { D32: 32 },
+  'arduino/mkr-zero': { D26: 26, D27: 27, D28: 28, D29: 29, D32: 32 },
+  'pjrc/teensy-4-1': { D42: 42, D43: 43, D44: 44, D45: 45, D46: 46, D47: 47 },
   'stmicroelectronics/nucleo-f429zi': { PB7: 73, PB14: 74, PC13: 75 },
 };
 
@@ -379,6 +381,12 @@ const SEEED_NRF = { LED_RED: '11', LED_GREEN: '13', LED_BLUE: '12' };
 
 /** More names of pins and lights that the Arduino cores of these boards give to a program. */
 const NAMES: Record<string, Record<string, string>> = {
+  'generic/esp32-2432s028r': {
+    ...{ SS: '5', MOSI: '23', MISO: '19', SCK: '18', CYD_SD_SS: '5', CYD_SD_MOSI: '23', CYD_SD_MISO: '19', CYD_SD_SCK: '18' },
+    ...{ CYD_TFT_DC: '2', CYD_TFT_RS: '2', CYD_TFT_MISO: '12', CYD_TFT_MOSI: '13', CYD_TFT_SCK: '14', CYD_TFT_CS: '15', CYD_TFT_BL: '21', CYD_TFT_WIDTH: '320', CYD_TFT_HEIGHT: '240', CYD_SCREEN_WIDTH: '320', CYD_SCREEN_HEIGHT: '240' },
+    ...{ CYD_TP_IRQ: '36', CYD_TP_MOSI: '32', CYD_TP_MISO: '39', CYD_TP_CLK: '25', CYD_TP_CS: '33', CYD_LED_RED: '4', CYD_LED_GREEN: '16', CYD_LED_BLUE: '17', CYD_AUDIO_OUT: '26', CYD_USER_BUTTON: '0', CYD_LDR: '34' },
+  },
+  'pjrc/teensy-4-1': { BUILTIN_SDCARD: '254' },
   'adafruit/feather-esp32-c6': { PIN_NEOPIXEL: '9', NEOPIXEL_I2C_POWER: '20', PIN_NEOPIXEL_I2C_POWER: '20', A6: '0' },
   'adafruit/feather-esp32-s2': { PIN_NEOPIXEL: '33', NEOPIXEL_NUM: '1', NEOPIXEL_POWER: '21', NEOPIXEL_POWER_ON: 'HIGH', I2C_POWER: '7', PIN_I2C_POWER: '7', SS: '42' },
   'adafruit/feather-esp32-v2': { PIN_NEOPIXEL: '0', NEOPIXEL_I2C_POWER: '2', BUTTON: '38', BATT_MONITOR: '35', BAT_VOLT_PIN: '35', A13: '35' },
@@ -398,6 +406,7 @@ const NAMES: Record<string, Record<string, string>> = {
   'adafruit/metro-esp32-s3': { PIN_NEOPIXEL: '46', NEOPIXEL_NUM: '1', PIN_BUTTON1: '0', SS: '45' },
   'cytron/maker-nano-rp2040': { PIN_NEOPIXEL: '11', NUM_NEOPIXEL: '2', PIN_RGB: '11', PIN_BUZZER: '22', PIN_BUTTON: '20' },
   'cytron/maker-uno-rp2040': { PIN_NEOPIXEL: '25', NUM_NEOPIXEL: '2', PIN_RGB: '25', PIN_BUZZER: '8', PIN_BUTTON: '2' },
+  'deneyap/deneyap-kart-1a': { GPKEY: '0', KEY_BUILTIN: '0', BUILTIN_KEY: '0', PWM0: '23', PWM1: '22', CAMSD: '33', CAMSC: '25', CAMPC: '5', CAMXC: '32', CAMH: '39', CAMV: '36', ...row('CAMD', [19, 22, 23, 21, 18, 26, 35, 34], 2), SDMI: '2', SDMO: '14', SDCS: '12', SDCK: '27' },
   'deneyap/deneyap-kart-1a-v2': { GPKEY: '0', KEY_BUILTIN: '0', BUILTIN_KEY: '0', A8: '9', BAT: '9', BAT_VOLT_PIN: '9', SDMI: '14', SDMO: '12', SDCS: '11', SDCK: '13', ...row('D', [0, 13, 12, 11, 14], 15), ...row('PWM', [15, 16, 17, 18, 38], 0) },
   'deneyap/deneyap-kart-g': { GPKEY: '9', KEY_BUILTIN: '9', BUILTIN_KEY: '9', BT: '9', ...row('PWM', [0, 1, 3], 0) },
   'deneyap/deneyap-mini-v2': { GPKEY: '0', KEY_BUILTIN: '0', BUILTIN_KEY: '0', D13: '0', D14: '33', PWM0: '42', PWM1: '41', DAC0: '17', DAC1: '18' },
@@ -680,11 +689,24 @@ export function stampOf(at: Date, timeZone?: string): { __DATE__: string; __TIME
   return { __DATE__: `"${part({ month: 'short' })} ${part({ day: 'numeric' }).padStart(2)} ${part({ year: 'numeric' })}"`, __TIME__: `"${part({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })}"` };
 }
 
-/** What belongs to the board and not to its chip: extra memory and a camera. */
-function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera'> {
+/** Boards whose core knows the pins of SD_MMC: clock, command and one or four lines for data (pins_arduino.h). */
+const SLOTS: Record<string, readonly number[]> = {
+  'espressif/esp32-p4-function-ev-board': [43, 44, 39, 40, 41, 42],
+  'olimex/esp32-evb': CLASSIC.slice(0, 3),
+  'olimex/esp32-poe': CLASSIC.slice(0, 3),
+};
+/** Boards whose card slot has wires of its own, which the SD library knows. */
+const CARD_LINES: Record<string, NonNullable<Chip['slot']>> = {
+  'arduino/mkr-zero': { sck: 27, mosi: 26, miso: 29, ss: 28 },
+  'pjrc/teensy-4-1': { sck: 44, mosi: 45, miso: 43, ss: 46, as: 254 },
+};
+
+/** What belongs to the board and not to its chip: extra memory, a camera and the pins of SD_MMC that its core knows. */
+function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera' | 'sdmmc' | 'slot'> {
+  const sdmmc = SLOTS[item.id] ?? (item.chip && modelOf(item.chip) === 'esp32' ? CLASSIC : undefined);
   const psram = limitOf(item, 'psramKilobytes')?.value;
   const { sensor, pins, lamp, socket } = item.camera ?? {};
-  return { ...(psram && { psram: psram * 1024 }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+  return { ...(psram && { psram: psram * 1024 }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
 }
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
@@ -853,6 +875,7 @@ function read(item: Item, python: boolean): Board | undefined {
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
   for (const word of BOARDS[item.id]?.split(' ') ?? []) macros[word] = '1';
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' }, rmtMacros(modelOf(item.chip!)));
+  if (/^esp32(-s3|-p4)?$/.test(modelOf(item.chip!))) macros['SOC_SDMMC_HOST_SUPPORTED'] = '1';
   // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
   if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1', CONFIG_IDF_TARGET_ESP32: '1' });
   // Bluetooth LE. The newer chips of Espressif bring NimBLE for it. The name of the board is read as words of C++, where 32s is none, so a number gets a _ in front.

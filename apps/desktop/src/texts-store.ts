@@ -3,6 +3,8 @@ import { t } from './texts.ts';
 /** Words of the files on a card or a board, and of the memory chips. */
 export const STORE = {
   files: t('Dosyalar', 'Files'),
+  onCard: t('Hafıza kartındaki dosyalar', 'Files on the memory card'),
+  inBoard: t('Kartın kendi belleğindeki dosyalar', 'Files in the memory of the board'),
   none: t('Henüz dosya yok. Program bir dosya yazınca burada görünür.', 'No files yet. A file that the program writes shows up here.'),
   taken: t('dolu:', 'used:'),
   of: t('/', 'of'),

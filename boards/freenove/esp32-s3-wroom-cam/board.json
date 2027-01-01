@@ -166,8 +166,9 @@
     {"what": "sd-card", "source": "guide", "where": "SDcard Pin: SD card slot on the back of the board"},
     {"what": "usb-c", "source": "tutorial", "where": "Chapter 9, page 145: two USB interfaces, USB-OTG and USB-UART"}
   ],
-  "senses": [{"id": "view"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}],
   "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 15, "SDA": 4, "SCL": 5, "D0": 11, "D1": 9, "D2": 8, "D3": 10, "D4": 12, "D5": 18, "D6": 17, "D7": 16, "VSYNC": 6, "HREF": 7, "PCLK": 13}, "source": "camera", "where": "CAMERA_MODEL_ESP32S3_EYE; Y2 to Y9 are the lines D0 to D7"},
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO39", "MOSI": "GPIO38", "MISO": "GPIO40"}, "works": {"as": "sd-card", "source": "guide", "where": "SDcard Pin: CLK, CMD and D0"}}],
   "guide": [
     {"text": {"tr": "Kartı sağdaki USB-C girişinden bilgisayara bağla ve Arduino IDE'de ESP32S3 Dev Module kartını seç.", "en": "Connect the board to the computer with the USB-C port on the right and choose the board ESP32S3 Dev Module in the Arduino IDE."}},
     {"text": {"tr": "İlk deneme için 2 numaralı pine bağlı IO2 ışığını yakıp söndür. Kablo gerekmez.", "en": "For a first try, switch the light IO2 on pin 2 on and off. No wires needed."}, "pins": ["GPIO2"]},

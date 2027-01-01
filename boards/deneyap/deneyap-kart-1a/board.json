@@ -161,8 +161,9 @@
     {"what": "sd-card", "source": "specs", "where": "Teknik Özellikler: SD Kart"},
     {"what": "battery-charger", "source": "specs", "where": "Teknik Özellikler: Li-Po Batarya Şarjı"}
   ],
-  "senses": [{"id": "view"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}],
   "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 32, "SDA": 33, "SCL": 25, "D0": 19, "D1": 22, "D2": 23, "D3": 21, "D4": 18, "D5": 26, "D6": 35, "D7": 34, "VSYNC": 36, "HREF": 39, "PCLK": 5}, "socket": true, "source": "camera-pins", "where": "CAMD2 to CAMD9 are the lines D0 to D7"},
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D15", "MOSI": "D14", "MISO": "D9", "CS": "D13"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "pins", "where": "SDCK, SDMO, SDMI and SDCS"}}],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Arduino IDE'ye Deneyap kart paketini ekle ve \"Deneyap Kart 1A\"yı seç.", "en": "Connect the board to the computer with a micro USB cable. Add the Deneyap board package to the Arduino IDE and choose \"Deneyap Kart 1A\"."}},
     {"text": {"tr": "Kablo bağlamadan ilk denemeyi yap: renkli ışık D12'ye, BUT düğmesi D8'e bağlıdır.", "en": "Make a first try without any wires: the colour light is on D12 and the BUT button on D8."}, "pins": ["D12", "D8"]},

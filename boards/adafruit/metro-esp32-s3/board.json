@@ -223,6 +223,8 @@
     {"what": "sd-card", "source": "guide", "where": "Pinouts page, MicroSD Slot"},
     {"what": "battery-charger", "source": "guide", "where": "Pinouts page, Power Inputs: LiPoly connector/charger"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "SCK", "MOSI": "MOSI", "MISO": "MISO", "CS": "GPIO45"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Pinouts page, MicroSD Slot"}}],
   "guide": [
     {"text": {"tr": "Alttaki düğmeyi ON tarafına al, kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de Adafruit Metro ESP32-S3 kartını seç.", "en": "Set the switch at the bottom to ON, connect the board to the computer with a USB-C cable and choose the board Adafruit Metro ESP32-S3 in the Arduino IDE."}},
     {"text": {"tr": "Bir Uno shield'ı takmadan önce 3,3 V ile çalıştığından emin ol; bu kartın pinlerine 5 V gelmemeli.", "en": "Before you plug in an Uno shield, make sure it works at 3.3 V; no 5 V may reach the pins of this board."}},

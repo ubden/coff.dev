@@ -63,8 +63,10 @@
     {"what": "display", "source": "docs", "where": "Features: 1.47-inch LCD screen, 172 x 320"},
     {"what": "sd-card", "source": "docs", "where": "Features: on-board TF card slot"}
   ],
+  "senses": [{"id": "cardOut"}],
   "aboard": [
-    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO40", "MOSI": "GPIO45", "CS": "GPIO42", "DC": "GPIO41", "RST": "GPIO39", "BL": "GPIO48"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCLK IO40, MOSI IO45, CS IO42, DC IO41, RST IO39, BL IO48"}, "screen": "screen", "turned": 180}
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO40", "MOSI": "GPIO45", "CS": "GPIO42", "DC": "GPIO41", "RST": "GPIO39", "BL": "GPIO48"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCLK IO40, MOSI IO45, CS IO42, DC IO41, RST IO39, BL IO48"}, "screen": "screen", "turned": 180},
+    {"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO16", "CS": "GPIO21", "D1": "GPIO18", "D2": "GPIO17"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "wiki", "where": "Interfaces, TF Card"}}
   ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"Waveshare ESP32-S3-LCD-1.47\" kartını seç. Serial.print yazıları görünsün diye Araçlar menüsünden \"USB CDC On Boot\" ayarını Enabled yap.", "en": "Choose the board \"Waveshare ESP32-S3-LCD-1.47\" in the Arduino IDE. To see what Serial.print writes, set \"USB CDC On Boot\" to Enabled in the Tools menu."}},
@@ -75,6 +77,7 @@
     {"text": {"tr": "Micro SD kart yuvası da arkadadır. SPI ile kullanırken SCK 14, MOSI 15, MISO 16 ve CS 21 numaralı iç pinlerdir.", "en": "The micro SD slot is on the back too. Over SPI it uses the inner pins 14 (SCK), 15 (MOSI), 16 (MISO) and 21 (CS)."}}
   ],
   "sources": [
+    {"id": "wiki", "title": "ESP32-S3-LCD-1.47, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/ESP32-S3-LCD-1.47", "accessed": "2027-01-02"},
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-31"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-31"},
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-31"},

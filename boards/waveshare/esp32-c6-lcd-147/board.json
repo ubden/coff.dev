@@ -61,8 +61,10 @@
     {"what": "display", "source": "docs", "where": "Features: 1.47-inch LCD screen, 172 x 320"},
     {"what": "sd-card", "source": "docs", "where": "Features: onboard TF card slot"}
   ],
+  "senses": [{"id": "cardOut"}],
   "aboard": [
-    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO7", "MOSI": "GPIO6", "CS": "GPIO14", "DC": "GPIO15", "RST": "GPIO21", "BL": "GPIO22"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCLK IO7, MOSI IO6, CS IO14, DC IO15, RST IO21, BL IO22"}, "screen": "screen", "turned": 180}
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO7", "MOSI": "GPIO6", "CS": "GPIO14", "DC": "GPIO15", "RST": "GPIO21", "BL": "GPIO22"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCLK IO7, MOSI IO6, CS IO14, DC IO15, RST IO21, BL IO22"}, "screen": "screen", "turned": 180},
+    {"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO7", "MOSI": "GPIO6", "MISO": "GPIO5", "CS": "GPIO4"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "wiki", "where": "Interfaces, TF Card"}}
   ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"ESP32C6 Dev Module\" kartını seç. Serial.print yazıları görünsün diye Araçlar menüsünden \"USB CDC On Boot\" ayarını Enabled yap.", "en": "Choose the board \"ESP32C6 Dev Module\" in the Arduino IDE. To see what Serial.print writes, set \"USB CDC On Boot\" to Enabled in the Tools menu."}},
@@ -73,6 +75,7 @@
     {"text": {"tr": "Yükleme başlamazsa sağdaki BOOT düğmesini basılı tut, soldaki RST düğmesine bir kez bas, sonra bırak ve yeniden yükle.", "en": "If the upload does not start, hold BOOT on the right, press RST on the left once, let go and upload again."}}
   ],
   "sources": [
+    {"id": "wiki", "title": "ESP32-C6-LCD-1.47, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/ESP32-C6-LCD-1.47", "accessed": "2027-01-02"},
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-31"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-31"},
     {"id": "datasheet", "title": "ESP32-C6 Series Datasheet v1.6, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf", "accessed": "2026-12-31"},

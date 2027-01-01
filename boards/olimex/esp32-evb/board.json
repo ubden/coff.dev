@@ -259,6 +259,8 @@
     {"what": "usb-micro", "source": "manual", "where": "Features: USB micro connector for powering and programming"},
     {"what": "battery-charger", "source": "manual", "where": "Features: LiPo charger"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO2"}, "works": {"as": "sd-card", "source": "manual", "where": "MicroSD card working in 1-bit mode: pins 2, 14 and 15"}}],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bağla ve Arduino IDE'de OLIMEX ESP32-EVB kartını seç. İlk deneme: GPIO32'yi OUTPUT yap, HIGH ve LOW ver; röle 1 tıklar ve ışığı yanıp söner.", "en": "Connect the board with a micro USB cable and choose the board OLIMEX ESP32-EVB in the Arduino IDE. First test: set GPIO32 to OUTPUT and switch it HIGH and LOW; relay 1 clicks and its light goes on and off."}, "pins": ["GPIO32"]},
     {"text": {"tr": "Röleyle bir lambayı açmak için pilin artısını COM1'e, lambanın bir ucunu NO1'e bağla; lambanın öteki ucu pilin eksisine gider.", "en": "To switch a lamp with the relay, connect the plus of a battery to COM1 and one end of the lamp to NO1; the other end of the lamp goes to the minus of the battery."}, "pins": ["COM1", "NO1"]},

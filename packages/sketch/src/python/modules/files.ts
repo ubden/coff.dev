@@ -87,8 +87,9 @@ class File extends Stream {
   override flush(m: Runner): void {
     if (!this.changed) return;
     this.changed = false;
-    // Clearing a block of the flash and writing it again takes about 50 milliseconds.
-    m.sleep(50_000);
+    // Clearing a block of the flash and writing it again takes about 50 milliseconds. A card needs the time on its wires.
+    const card = m.disk.mounted(this.path);
+    m.sleep(card ? 5000 + ((Math.ceil(this.bytes.data.length / 512) + 4) * 516 * 8e6) / card.hertz : 50_000);
     if (!m.disk.write(this.path, this.bytes.data.slice(), m.clock + m.time / 1e6)) error('ENOSPC');
   }
 }
@@ -162,6 +163,8 @@ const open = (m: Runner, name: Value, mode: Value): Value => {
   if (m.disk.isFolder(path)) error('EISDIR');
   const folder = path.split('/').slice(0, -1).join('/');
   const there = m.disk.read(path);
+  const card = m.disk.mounted(path);
+  if (card && there) m.sleep((Math.ceil(there.length / 512) * 516 * 8e6) / card.hertz);
   if (!there && (how.includes('r') || !m.disk.isFolder(folder))) {
     hinted(OS_ERROR, `"${text(name)}" adında bir dosya yok. Önce "w" ile açıp yazmak gerekir ya da ad yanlış yazılmış olabilir.`, `There is no file called "${text(name)}". It has to be written with "w" first, or its name may be misspelled.`, ERRNO['ENOENT']);
   }

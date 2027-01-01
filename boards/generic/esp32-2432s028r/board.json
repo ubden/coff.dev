@@ -26,7 +26,7 @@
     {"id": "SPK1", "at": [60.18, 1.6], "kind": "output", "style": "flat", "side": "top", "functions": ["Speaker"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Yalnız küçük bir hoparlör için: iki ucunu bu iki pine bağla. Hiçbirini GND'ye ya da başka bir pine bağlama, ses çipi bozulabilir.", "en": "Only for a small loudspeaker: connect its two ends to these two pins. Do not connect either of them to GND or to another pin, the sound chip may be damaged."}, "source": "screenside"}]},
     {"id": "SPK2", "at": [61.43, 1.6], "kind": "output", "style": "flat", "side": "top", "functions": ["Speaker"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Yalnız küçük bir hoparlör için: iki ucunu bu iki pine bağla. Hiçbirini GND'ye ya da başka bir pine bağlama, ses çipi bozulabilir.", "en": "Only for a small loudspeaker: connect its two ends to these two pins. Do not connect either of them to GND or to another pin, the sound chip may be damaged."}, "source": "screenside"}]}
   ],
-  "internal": ["GPIO0", "GPIO2", "GPIO4", "GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO16", "GPIO17", "GPIO25", "GPIO32", "GPIO33", "GPIO36", "GPIO39"],
+  "internal": ["GPIO0", "GPIO2", "GPIO4", "GPIO5", "GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO16", "GPIO17", "GPIO18", "GPIO19", "GPIO23", "GPIO25", "GPIO32", "GPIO33", "GPIO36", "GPIO39"],
   "joined": [
     ["GND_1", "GND_2", "GND_3"],
     ["GPIO22", "GPIO22_2"]
@@ -84,8 +84,10 @@
     {"what": "display", "source": "spec", "where": "Page 4: 2.8 inch TFT, ILI9341, 320 x 240, resistive touch"},
     {"what": "sd-card", "source": "spec", "where": "Page 3: TF card interface"}
   ],
+  "senses": [{"id": "cardOut"}],
   "aboard": [
-    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO13", "MISO": "GPIO12", "CS": "GPIO15", "DC": "GPIO2", "BL": "GPIO21", "T_SCK": "GPIO25", "T_MOSI": "GPIO32", "T_MISO": "GPIO39", "T_CS": "GPIO33", "T_IRQ": "GPIO36"}, "works": {"as": "ili9341", "pins": {"command": "DC", "select": "CS", "light": "BL", "touchSelect": "T_CS", "touchIrq": "T_IRQ"}, "source": "pins", "where": "Display and Touch Screen"}, "screen": "screen", "turned": 270}
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO13", "MISO": "GPIO12", "CS": "GPIO15", "DC": "GPIO2", "BL": "GPIO21", "T_SCK": "GPIO25", "T_MOSI": "GPIO32", "T_MISO": "GPIO39", "T_CS": "GPIO33", "T_IRQ": "GPIO36"}, "works": {"as": "ili9341", "pins": {"command": "DC", "select": "CS", "light": "BL", "touchSelect": "T_CS", "touchIrq": "T_IRQ"}, "source": "pins", "where": "Display and Touch Screen"}, "screen": "screen", "turned": 270},
+    {"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO23", "MISO": "GPIO19", "CS": "GPIO5"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "pins", "where": "SD Card"}}
   ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bağla ve Arduino IDE'de \"ESP32-2432S028R CYD\" kartını seç. Bazı satıcıların kartında ikinci bir USB-C girişi de vardır; o giriş iki ucu da USB-C olan kabloyla çalışmaz.", "en": "Connect the board with a micro USB cable and choose the board \"ESP32-2432S028R CYD\" in the Arduino IDE. Some sellers have a board with a second port, USB-C; that port does not work with a cable that has USB-C at both ends."}},

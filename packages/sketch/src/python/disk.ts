@@ -1,6 +1,9 @@
+import type { Disk as Card } from '../devices/store-files.ts';
 import { Lasting } from '../lasting.ts';
+import { fromBytes, toBytes } from '../lex.ts';
 import type { World } from '../machine.ts';
 import type { Net } from '../net.ts';
+import { OS_ERROR, raise } from './value.ts';
 
 /** Bytes that the file system of a board holds. The rest of the flash belongs to MicroPython. */
 const ROOM: Record<string, number> = { rp2040: 1_441_792, esp32: 2_097_152, esp8266: 3_145_728, linux: 33_554_432 };
@@ -36,6 +39,17 @@ export function absolute(path: string, module: string, isPackage: boolean): stri
   return [...parts, ...(path.length > dots ? [path.slice(dots)] : [])].join('.');
 }
 
+/** A memory card that a program has hung into a folder. */
+export interface Mount {
+  /** Its files. Raises an error when the card is gone. */
+  files(): Card;
+  /** Bits in a second on its wires. */
+  hertz: number;
+  /** What the program gave to `mount`. */
+  by: unknown;
+  readonly?: boolean;
+}
+
 /** The files of a board. They stay when the program starts again. */
 export class Disk {
   /** Full names without the first stroke: `data/log.csv`. */
@@ -63,11 +77,32 @@ export class Disk {
     return out.join('/');
   }
 
+  /** Memory cards by the names of their folders. They are gone when the program starts again. */
+  readonly mounts = new Map<string, Mount>();
+  /** The card on which something lies. */
+  mounted(path: string): Mount | undefined {
+    return this.mounts.size ? this.mounts.get(path.split('/', 1)[0]!) : undefined;
+  }
+  /** Its files and the way to this one. A card keeps the names as bytes. */
+  private on(path: string, changes = false): [card: Card, path: string] | undefined {
+    const mount = this.mounted(path);
+    if (!mount) return undefined;
+    if (changes && mount.readonly) raise(OS_ERROR, 30);
+    return [mount.files(), toBytes(path.slice(path.split('/', 1)[0]!.length) || '/')];
+  }
+  /** Bytes that there are, and how many of them are taken. */
+  space(path: string): { room: number; used: number } {
+    const [card] = this.on(path) ?? [];
+    return card ?? this;
+  }
+
   /** Names of everything on it, with the bytes of each file. */
   list(): { name: string; size: number }[] {
     return [...this.files].map(([name, f]) => ({ name, size: f.data.length })).sort((a, b) => (a.name < b.name ? -1 : 1));
   }
   read(path: string): Uint8Array | undefined {
+    const on = this.on(path);
+    if (on) return on[0].read(on[1]);
     return this.files.get(path)?.data;
   }
   time(path: string): number {
@@ -75,33 +110,46 @@ export class Disk {
   }
   /** False when it does not fit any more. */
   write(path: string, data: Uint8Array, time = 0): boolean {
+    const on = this.on(path, true);
+    if (on) return on[0].write(on[1], data);
     if (this.used - (this.files.get(path)?.data.length ?? 0) + data.length > this.room) return false;
     this.files.set(path, { data, time });
     this.version++;
     return true;
   }
   remove(path: string): boolean {
+    const on = this.on(path, true);
+    if (on) return on[0].remove(on[1]);
     this.version++;
     return this.files.delete(path);
   }
 
   isFolder(path: string): boolean {
-    return path === '' || this.folders.has(path);
+    const on = this.on(path);
+    return path === '' || (on ? on[1] === '/' || !!on[0].find(on[1])?.inside : this.folders.has(path));
   }
   addFolder(path: string): void {
+    const on = this.on(path, true);
+    if (on) return void on[0].make(on[1], true);
     this.folders.add(path);
     this.version++;
   }
   removeFolder(path: string): void {
+    const on = this.on(path, true);
+    if (on) return void on[0].drop(on[1]);
     this.folders.delete(path);
     this.version++;
   }
   /** Names directly in a folder. */
   inside(path: string): string[] {
+    const on = this.on(path);
+    if (on) return on[0].inside(on[0].find(on[1])!).map((e) => fromBytes(e.name));
     const from = path ? `${path}/` : '';
-    return [...this.files.keys(), ...this.folders].filter((n) => n.startsWith(from) && n !== path && !n.slice(from.length).includes('/')).map((n) => n.slice(from.length)).sort();
+    return [...this.files.keys(), ...this.folders, ...this.mounts.keys()].filter((n) => n.startsWith(from) && n !== path && !n.slice(from.length).includes('/')).map((n) => n.slice(from.length)).sort();
   }
   rename(from: string, to: string): void {
+    const on = this.on(from, true);
+    if (on) return void on[0].rename(on[1], this.on(to)![1]);
     for (const [name, f] of [...this.files]) {
       if (name !== from && !name.startsWith(`${from}/`)) continue;
       this.files.delete(name);
@@ -129,6 +177,7 @@ export class Disk {
    * into since then stays as it is, until somebody changes it in the project. False when they do not fit.
    */
   program(source: string, more: ReadonlyMap<string, string> = new Map()): boolean {
+    this.mounts.clear();
     const all = [['main.py', source] as const, ...more].map(([path, text]) => [this.home + path, text] as const);
     const names = new Set(all.map(([path]) => path));
     for (const path of this.put.keys()) if (!names.has(path)) {
@@ -149,8 +198,8 @@ export class Disk {
 
   /** A file that `import name` finds in this folder: `name.py`, or a folder with this name. That may have no `__init__.py`, and is `bare` then. */
   module(name: string, folder = this.home.slice(0, -1)): { path: string; source: string; folder?: string; bare?: boolean } | undefined {
-    const there = moduleIn(name, folder, (p) => this.files.has(p), (p) => this.folders.has(p), !!this.home);
-    return there && { ...there, source: new TextDecoder().decode(this.read(there.path)), ...(!this.files.has(there.path) && { bare: true }) };
+    const there = moduleIn(name, folder, (p) => !!this.read(p), (p) => this.isFolder(p), !!this.home);
+    return there && { ...there, source: new TextDecoder().decode(this.read(there.path)), ...(!this.read(there.path) && { bare: true }) };
   }
 }
 

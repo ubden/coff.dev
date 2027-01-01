@@ -174,6 +174,8 @@
     {"what": "sd-card", "source": "guide", "where": "Hardware Overview, µSD Slot"},
     {"what": "battery-charger", "source": "guide", "where": "Hardware Overview, Charging Circuit: MCP73831, 500mA"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO12", "CS": "GPIO9", "D1": "GPIO11", "D2": "GPIO10"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Hardware Overview, µSD Slot"}}],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de SparkFun Thing Plus RP2040 kartını seç (Raspberry Pi Pico/RP2040/RP2350 paketi). Program ilk kez yüklenmezse Boot'u basılı tutup Reset'e bas.", "en": "Connect the board to the computer with a USB-C cable and choose the board SparkFun Thing Plus RP2040 in the Arduino IDE (package Raspberry Pi Pico/RP2040/RP2350). If the first upload fails, hold Boot and press Reset."}},
     {"text": {"tr": "LED bağlamak için 16 numaralı pinden 330 Ω dirence, dirençten LED'in uzun bacağına, kısa bacağından GND'ye git.", "en": "For an LED go from pin 16 to a 330 Ω resistor, from the resistor to the long leg of the LED and from its short leg to GND."}, "pins": ["GPIO16", "GND"]},

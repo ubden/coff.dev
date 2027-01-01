@@ -267,6 +267,8 @@
     {"what": "usb-c", "source": "guide", "where": "Pinouts page, Power Inputs: USB C port"},
     {"what": "sd-card", "source": "guide", "where": "Pinouts page, MicroSD Card Slot"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "SCK", "MOSI": "MOSI", "MISO": "MISO", "CS": "GPIO23", "D1": "GPIO21", "D2": "GPIO22"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Pinouts page, MicroSD Card Slot"}}],
   "guide": [
     {"text": {"tr": "Arduino IDE'de earlephilhower'ın Pico kart paketini kur, kartı USB-C kablosuyla bağla ve Adafruit Metro RP2040 kartını seç.", "en": "In the Arduino IDE install the Pico board package by earlephilhower, connect the board with a USB-C cable and choose the board Adafruit Metro RP2040."}},
     {"text": {"tr": "İlk deneme için LED_BUILTIN ile karttaki kırmızı 13 ışığını yakıp söndür. Kablo gerekmez.", "en": "For a first try, switch the red light 13 on the board on and off with LED_BUILTIN. No wires needed."}, "pins": ["D13"]},

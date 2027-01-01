@@ -161,6 +161,8 @@
     {"what": "battery-charger", "source": "wemos", "where": "Features: 1x Battery port with 500mA charging"},
     {"what": "sd-card", "source": "wemos", "where": "Features: 1x MicroSD(TF) card slot"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO12", "MOSI": "GPIO11", "MISO": "GPIO13", "CS": "GPIO46"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "schematic", "where": "TF card socket"}}],
   "guide": [
     {"text": {"tr": "İki kenara pin başlığı lehimle, kartı USB kablosuyla bağla ve Arduino IDE'de \"LOLIN S3 Pro\" kartını seç. Araçlar menüsünden USB CDC On Boot ayarını Enabled yap; yoksa seri ekran boş kalır.", "en": "Solder pin headers along both edges, connect the board with a USB cable and choose the board \"LOLIN S3 Pro\" in the Arduino IDE. In the Tools menu set USB CDC On Boot to Enabled, or the serial monitor stays empty."}},
     {"text": {"tr": "Bilgisayar kartı görmezse 0 düğmesini basılı tut, RST düğmesine bir kez bas, sonra 0 düğmesini bırak. Kart yeni program bekler.", "en": "If the computer does not see the board, hold button 0, press RST once, then let go of 0. The board now waits for a new program."}},

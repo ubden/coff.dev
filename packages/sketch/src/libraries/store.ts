@@ -1,7 +1,7 @@
 import type { Library } from '../library.ts';
 import { CARD_INFO } from './store-card-info.ts';
 import { EXTERNAL_EEPROM } from './store-eeprom.ts';
-import { FS, LITTLE_FS, SD, SPIFFS } from './store-fs.ts';
+import { FS, LITTLE_FS, SD, SD_MMC, SPIFFS } from './store-fs.ts';
 import { ADAFRUIT_PCF8574, MCP23017, MCP23X17, PCF8574 } from './store-pins.ts';
 import { PREFERENCES } from './store-preferences.ts';
 
@@ -9,6 +9,7 @@ import { PREFERENCES } from './store-preferences.ts';
 export const STORE: Record<string, Library> = {
   'FS.h': FS,
   'SD.h': { ...SD, ...CARD_INFO, constants: { ...SD.constants, ...CARD_INFO.constants } },
+  'SD_MMC.h': SD_MMC,
   'SPIFFS.h': SPIFFS,
   'LittleFS.h': LITTLE_FS,
   'Preferences.h': PREFERENCES,

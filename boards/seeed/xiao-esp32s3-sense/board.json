@@ -82,8 +82,9 @@
     {"what": "sd-card", "source": "board", "where": "Section 2.3.3, MicroSD Card Interface Module"},
     {"what": "battery-charger", "source": "board", "where": "Table 1-1, Battery Charging: built-in PMIC"}
   ],
-  "senses": [{"id": "view"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}],
   "camera": {"sensor": "OV5640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 10, "SDA": 40, "SCL": 39, "D0": 15, "D1": 17, "D2": 18, "D3": 16, "D4": 14, "D5": 12, "D6": 11, "D7": 48, "VSYNC": 38, "HREF": 47, "PCLK": 13}, "source": "camera-pins", "where": "CAMERA_MODEL_XIAO_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D8", "MOSI": "D10", "MISO": "D9", "CS": "GPIO21"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "wiki", "where": "Section 2.3.3, MicroSD Card Interface Module: SD.begin(21), and the pins D8, D9 and D10"}}],
   "guide": [
     {"text": {"tr": "Üst kartı ana karta düz bastırarak oturt. Kutudan çıkan anteni alttaki küçük yuvarlak sokete tak.", "en": "Press the upper board straight onto the main board. Clip the antenna from the box onto the small round socket below it."}},
     {"text": {"tr": "USB-C kablosunu tak. Arduino IDE'de XIAO_ESP32S3 kartını seç ve Araçlar menüsünde PSRAM'i OPI PSRAM yap; kamera buna ihtiyaç duyar.", "en": "Plug in the USB-C cable. In the Arduino IDE choose the board XIAO_ESP32S3 and set PSRAM to OPI PSRAM in the Tools menu; the camera needs it."}},

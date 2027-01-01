@@ -82,6 +82,7 @@
     ["3V3", "3V3_2", "3V3_3"],
     ["5V", "VUSB"]
   ],
+  "internal": ["D42", "D43", "D44", "D45", "D46", "D47"],
   "drawing": [
     {"use": "usb", "id": "usb", "at": [8.89, 2.8], "rot": 180, "type": "micro", "title": {"tr": "Micro USB girişi", "en": "Micro USB port"}, "info": {"tr": "Karta güç verir, program yükler ve seri ekranı bilgisayara taşır. Bazı kablolar yalnız şarj eder; veri de taşıyan bir kablo kullan.", "en": "Powers the board, uploads programs and carries the serial monitor. Some cables only charge; use one that also carries data."}},
     {"use": "silk-frame", "at": [12.24, 15.95], "w": 6, "h": 4, "width": 0.18},
@@ -191,6 +192,8 @@
     {"what": "sd-card", "source": "page", "where": "Memory, SD Card: built in SD socket"},
     {"what": "usb-micro", "source": "back", "where": "System Requirements: USB Micro-B cable"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D44", "MOSI": "D45", "MISO": "D43", "CS": "D46", "D1": "D42", "D2": "D47"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "page", "where": "Memory, SD Card: 4 bit native SDIO; the pins 42 to 47 stand in core_pins.h of the core"}}],
   "guide": [
     {"text": {"tr": "Kart, pinleri lehimlenmemiş gelir: önce iki kenarına 24'lük pin başlıkları lehimle, sonra breadboard'un ortasındaki oluğun üstüne tak.", "en": "The board comes without pins: solder a 24-way pin header along each edge first, then plug it into a breadboard across the gap in the middle."}},
     {"text": {"tr": "Arduino IDE'de Kart Yöneticisi'ne Teensy adresini ekleyip paketini kur, sonra kart olarak Teensy 4.1'i seç. Adres pjrc.com/teensy sayfasındadır.", "en": "In the Arduino IDE add the Teensy address to the Boards Manager and install its package, then choose Teensy 4.1 as the board. The address is on the page pjrc.com/teensy."}},

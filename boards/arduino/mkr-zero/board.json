@@ -42,7 +42,7 @@
     {"id": "BAT", "label": "BAT+", "at": [7.9, 15.7], "kind": "supply", "style": "flat", "side": "left", "volts": 3.7, "functions": ["3.7 V Li-Po"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Tek hücreli 3,7 V Li-Po pilin kırmızı (artı) kablosu USB'ye yakın uca gelmeli. Pillerde kablo sırası değişebilir; ters takarsan kart ve pil zarar görür.", "en": "The red (plus) wire of a single-cell 3.7 V Li-Po battery must meet the contact nearer to USB. The wire order differs between batteries; the wrong way round damages board and battery."}, "source": "schematic"}, {"level": "caution", "text": {"tr": "USB takılıyken pil dolar. En az 700 mAh kapasiteli pil kullan; daha küçük pile bu dolum fazla gelir.", "en": "The battery charges while USB is plugged in. Use a battery of at least 700 mAh; the charging is too strong for a smaller one."}, "source": "specs"}]},
     {"id": "GND_BAT", "label": "BAT-", "at": [7.9, 17.7], "kind": "ground", "style": "flat", "side": "left", "optional": true}
   ],
-  "internal": ["D32"],
+  "internal": ["D26", "D27", "D28", "D29", "D32"],
   "joined": [["GND", "GND_BAT"]],
   "drawing": [
     {"use": "mounting-hole", "at": [2.25, 3.65], "d": 2.25},
@@ -202,6 +202,8 @@
     {"what": "sd-card", "source": "manual", "where": "MKR Zero Overview: on-board SD connector with dedicated SPI interfaces (SPI1)"},
     {"what": "battery-charger", "source": "pinout", "where": "Battery Charger LED; schematic: charger U9 MCP73831 between +5V and VBATT"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D27", "MOSI": "D26", "MISO": "D29", "CS": "D28"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "core", "where": "SPI1 and SDCARD_SS_PIN"}}],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla ve Arduino IDE'de Arduino MKR Zero kartını seç. Kablolarını iki yandaki siyah yuvalara tak; erkek uçlu kablo kullan.", "en": "Connect the board to the computer with a micro USB cable and choose the board Arduino MKR Zero in the Arduino IDE. Your wires go into the black sockets on both sides; use wires with pins at the ends."}},
     {"text": {"tr": "İlk deneme için hazır Blink örneğini yükle; L ışığı yanıp söner. Programda 13 yerine LED_BUILTIN yazılı olmalı.", "en": "For a first try upload the ready-made Blink example; the L light blinks. The program has to say LED_BUILTIN, not 13."}},

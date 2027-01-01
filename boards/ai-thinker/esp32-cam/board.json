@@ -130,8 +130,9 @@
     {"what": "camera", "source": "spec", "where": "Page 1, OV2640 camera"},
     {"what": "sd-card", "source": "spec", "where": "Page 1, Support TF card"}
   ],
-  "senses": [{"id": "view"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}],
   "camera": {"sensor": "OV2640", "pins": {"PWDN": 32, "RESET": -1, "XCLK": 0, "SDA": 26, "SCL": 27, "D0": 5, "D1": 18, "D2": 19, "D3": 21, "D4": 36, "D5": 39, "D6": 34, "D7": 35, "VSYNC": 25, "HREF": 23, "PCLK": 22}, "lamp": "IO4", "source": "camera-pins", "where": "CAMERA_MODEL_AI_THINKER; Y2 to Y9 are the lines D0 to D7"},
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "IO14", "MOSI": "IO15", "MISO": "IO2", "CS": "IO13", "D1": "IO4", "D2": "IO12"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "spec", "where": "Page 1, Support TF card, and the pins SD CLK, CMD and DATA0 to DATA3"}}],
   "guide": [
     {"text": {"tr": "Program yüklemek için USB - seri adaptör gerekir. Adaptörün 5 V'unu 5V'a, GND'sini GND'ye, TX'ini U0R'ye, RX'ini U0T'ye bağla. Adaptörün sinyalleri 3,3 V'a ayarlı olmalı.", "en": "You need a USB to serial adapter for uploads. Connect its 5 V to 5V, its GND to GND, its TX to U0R and its RX to U0T. The signals of the adapter must be set to 3.3 V."}, "pins": ["5V", "GND1", "U0R", "U0T"]},
     {"text": {"tr": "Yüklemeden önce IO0'ı GND'ye bağla ve kartın arkasındaki RST düğmesine bas. Arduino IDE'de \"AI Thinker ESP32-CAM\" kartını seç ve programı yükle.", "en": "Before the upload connect IO0 to GND and press the RST button on the back. Choose \"AI Thinker ESP32-CAM\" in the Arduino IDE and upload the program."}, "pins": ["IO0", "GND2"]},

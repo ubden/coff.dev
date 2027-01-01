@@ -178,6 +178,8 @@
     {"what": "sd-card", "source": "specs", "where": "Teknik Özellikler: SD Kart"},
     {"what": "battery-charger", "source": "specs", "where": "Teknik Özellikler: Li-Po Batarya Şarjı"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO13", "MOSI": "GPIO12", "MISO": "GPIO14", "CS": "GPIO11"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "pins", "where": "SDCK, SDMO, SDMI and SDCS"}}],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla. Arduino IDE'de kart olarak \"Deneyap Kart 1A v2\"yi seç; eski Deneyap Kart 1A ayrı bir seçenektir.", "en": "Connect the board to the computer with a USB-C cable. Choose \"Deneyap Kart 1A v2\" in the Arduino IDE; the older Deneyap Kart 1A is a separate entry."}},
     {"text": {"tr": "Kablo bağlamadan ilk denemeyi yap: renkli ışık D9'da, BUTON düğmesi programda GPKEY adındadır.", "en": "Make a first try without any wires: the colour light is on D9 and the BUTON button is called GPKEY in the program."}, "pins": ["D9"]},

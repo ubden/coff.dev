@@ -137,6 +137,8 @@
     {"what": "sd-card", "source": "guide", "where": "µSD Card Slot"},
     {"what": "battery-charger", "source": "guide", "where": "2-Pin JST Connector, Battery Charger & Fuel Gauge: MCP73831, 214mA"}
   ],
+  "senses": [{"id": "cardOut"}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO19", "MOSI": "GPIO20", "MISO": "GPIO21", "CS": "GPIO18"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "guide", "where": "Hardware Overview, µSD Card Slot"}}],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de SparkFun ESP32-C6 Thing Plus kartını seç. Program yüklenmezse Boot'u basılı tutup Reset'e bas ve yeniden dene.", "en": "Connect the board to the computer with a USB-C cable and choose the board SparkFun ESP32-C6 Thing Plus in the Arduino IDE. If the upload fails, hold Boot, press Reset and try again."}},
     {"text": {"tr": "Bir LED bağlamak için IO2 pininden 330 Ω dirence, dirençten LED'in uzun bacağına, kısa bacağından GND'ye git.", "en": "To connect an LED, go from pin IO2 to a 330 Ω resistor, from the resistor to the long leg of the LED and from its short leg to GND."}, "pins": ["GPIO2", "GND"]},
