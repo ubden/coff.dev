@@ -655,7 +655,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
   function pick(stops: Stop[], real: (k: Known) => boolean, uid: string): { stop: Stop; pin?: Contact } | undefined {
     const found = stops.find((s) => real(s.k));
     let pin: Contact | undefined;
-    const drive = stops.find((s) => (pin = s.k.real.find((c) => c.placed.uid !== uid && canDrive(c) && !(found && s.ohms === 0 && canMeasure(c)))));
+    const drives = (s: Stop) => s.k.real.find((c) => c.placed.uid !== uid && canDrive(c));
+    const other = !!found || stops.some((s) => s.ohms > 0 && drives(s));
+    const drive = stops.find((s) => (pin = s.k.real.find((c) => c.placed.uid !== uid && canDrive(c) && !(other && s.ohms === 0 && canMeasure(c)))));
     if (drive && pin && (!found || drive.ohms < found.ohms)) return { stop: drive, pin };
     return found && { stop: found };
   }

@@ -259,6 +259,8 @@ describe('checkProject', () => {
     ['a light between two pins', ['led-no-resistor'], { u: 'uno', d: 'led' }, 'u.D2-d.A d.K-u.D3'],
     ['a pin that measures the voltage of a light', [], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-r.1 r.2-d.A d.K-u.GND1 u.A0-d.A'],
     ['a pin that measures at the minus leg', [], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-d.A d.K-r.1 r.2-u.GND1 u.A0-d.K'],
+    ['a pin that measures a light which another pin feeds', [], { u: 'uno', d: 'led', r: ohm(10000) }, 'u.A0-r.1 r.2-d.A d.K-u.GND1 u.A1-d.A'],
+    ['a light between two such pins without a resistor', ['led-no-resistor'], { u: 'uno', d: 'led' }, 'u.A0-d.A d.K-u.GND1'],
     ['two resistors side by side', ['pin-current'], { u: 'uno', a: 'resistor', b: 'resistor', d: 'led' }, 'u.D2-a.1 u.D2-b.1 a.2-d.A b.2-d.A d.K-u.GND1'],
     ['a weak resistor beside a strong one', ['led-current'], { u: 'uno', a: ohm(10000), b: ohm(10), d: 'led' }, 'u.D2-a.1 u.D2-b.1 a.2-d.A b.2-d.A d.K-u.GND1'],
     ['a pull-down beside a missing resistor', ['led-current'], { u: 'uno', a: ohm(10000), b: ohm(10), d: 'led' }, 'a.1-d.A a.2-u.GND1 u.D2-b.1 b.2-d.A d.K-u.GND1'],
