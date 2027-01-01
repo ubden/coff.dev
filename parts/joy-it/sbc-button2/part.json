@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "joy-it/sbc-button2",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "SBC-Button2",
+  "title": {"tr": "İki düğmeli modül (SBC-Button2)", "en": "Module with two buttons (SBC-Button2)"},
+  "category": "switch",
+  "summary": {"tr": "Dirençleri üstünde iki düğme: arttır ve azalt, ileri ve geri ya da aç ve kapat için. Basınca 1 verir; kitlerdeki çoğu düğme örneği ise basınca 0 bekler, programı ona göre yaz.", "en": "Two buttons with their resistors: for more and less, forward and back, or on and off. It gives 1 while pressed; many button examples expect 0 instead, so write your program to match."},
+  "aliases": ["SBC-Button2", "düğme modülü", "buton modülü", "iki buton", "button module", "two buttons", "push button", "tact switch", "high active", "pull-down"],
+  "size": [21.5, 21.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S1", "at": [7.18, 18.1], "kind": "output", "side": "bottom", "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Basınca 1, bırakınca 0 olur. Modüldeki direnç onu GND'de tutar; kartın iç direncine gerek yoktur.", "en": "Becomes 1 while the button is pressed and 0 when you let go. A resistor on the module holds it at GND, so the resistor inside your board is not needed."}, "source": "manual"}]},
+    {"id": "S2", "optional": true, "at": [9.72, 18.1], "kind": "output", "side": "bottom", "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "İkinci düğme, S1 gibi çalışır.", "en": "The second button, works like S1."}, "source": "manual"}]},
+    {"id": "VCC", "at": [12.26, 18.1], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. Basınca bu gerilim doğrudan S1 ya da S2'ye geçer; 5 V, ESP32 ya da Pico'nun pinini bozabilir.", "en": "Give it the signal voltage of your board. While a button is pressed this voltage goes straight to S1 or S2; 5 V can damage a pin of an ESP32 or a Pico."}, "source": "manual"}]},
+    {"id": "GND", "at": [14.8, 18.1], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "contacts": [["S1", "VCC"], ["S2", "VCC"]],
+  "resistors": [["S1", "GND", 10000], ["S2", "GND", 10000]],
+  "drawing": [
+    {"use": "block", "at": [10.99, 18.1], "w": 10.16, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "leg", "at": [7.18, 18.1], "to": [0, 6], "width": 0.64},
+    {"use": "leg", "at": [9.72, 18.1], "to": [0, 6], "width": 0.64},
+    {"use": "leg", "at": [12.26, 18.1], "to": [0, 6], "width": 0.64},
+    {"use": "leg", "at": [14.8, 18.1], "to": [0, 6], "width": 0.64},
+    {"use": "silk-frame", "at": [10.99, 18.35], "w": 11.4, "h": 5.7, "width": 0.2},
+    {"use": "mounting-hole", "at": [1.6, 1.6], "d": 2.7},
+    {"use": "mounting-hole", "at": [1.6, 19.9], "d": 2.7},
+    {"use": "mounting-hole", "at": [19.9, 1.6], "d": 2.7},
+    {"use": "mounting-hole", "at": [19.9, 19.9], "d": 2.7},
+    {"use": "silk-frame", "at": [1.7, 3.7], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [1.7, 8.2], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [9.5, 3.7], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [9.5, 8.2], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "push-button", "at": [5.6, 5.95], "id": "s1", "size": 6, "capColor": "#2a2d31", "hand": "press:0", "title": {"tr": "Düğme S1", "en": "Button S1"}, "info": {"tr": "Basılı tutunca S1 pini VCC'ye bağlanır.", "en": "Hold it down to join S1 with VCC."}},
+    {"use": "silk-frame", "at": [11.8, 3.7], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [11.8, 8.2], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [19.6, 3.7], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "silk-frame", "at": [19.6, 8.2], "w": 1.9, "h": 1.9, "r": 0.95, "width": 0.35, "color": "#c3c8cc"},
+    {"use": "push-button", "at": [15.7, 5.95], "id": "s2", "size": 6, "capColor": "#2a2d31", "hand": "press:1", "title": {"tr": "Düğme S2", "en": "Button S2"}, "info": {"tr": "Basılı tutunca S2 pini VCC'ye bağlanır.", "en": "Hold it down to join S2 with VCC."}},
+    {"use": "passive", "at": [1.9, 12.8], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [3.8, 12.8], "text": "R1", "size": 1.4, "rot": 90},
+    {"use": "passive", "at": [19.7, 12.8], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [17.8, 12.8], "text": "R2", "size": 1.4, "rot": -90},
+    {"use": "silk-text", "at": [10.7, 1.6], "text": "SBC-Button2", "size": 1.5},
+    {"use": "silk-text", "at": [7.18, 16.25], "text": "S1", "size": 0.9},
+    {"use": "silk-text", "at": [9.72, 16.25], "text": "S2", "size": 0.9},
+    {"use": "silk-text", "at": [12.26, 16.25], "text": "VCC", "size": 0.9},
+    {"use": "silk-text", "at": [14.8, 16.25], "text": "GND", "size": 0.9}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 12, "source": "product", "where": "Specifications, load limit 12 V / 50 mA DC", "when": {"tr": "Düğmelerin dayandığı üst sınır. Kartla 3,3 V ya da 5 V kullan.", "en": "The upper limit of the buttons. With a board use 3.3 V or 5 V."}},
+    "switchMilliampsMax": {"value": 50, "source": "product", "where": "Specifications, load limit 12 V / 50 mA DC", "when": {"tr": "Bir düğmenin üst sınırı.", "en": "The upper limit of one button."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini 5 V ile çalışan kartta 5V'a, 3,3 V ile çalışan kartta 3V3'e, GND pinini GND'ye bağla.", "en": "Connect VCC to 5V on a 5 V board and to 3V3 on a 3.3 V board, and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "S1 ve S2 pinlerini iki dijital pine bağla ve onları INPUT yap.", "en": "Connect S1 and S2 to two digital pins and set them to INPUT."}, "pins": ["S1", "S2"]},
+    {"text": {"tr": "Programda if (digitalRead(2) == HIGH) diye sor: 1, basıldı demektir.", "en": "In the program ask if (digitalRead(2) == HIGH): 1 means pressed."}, "pins": ["S1"]},
+    {"text": {"tr": "Hazır bir örnek basınca 0 bekliyorsa programdaki LOW yerine HIGH, INPUT_PULLUP yerine INPUT yaz.", "en": "If a ready example expects 0 while pressed, change LOW to HIGH and INPUT_PULLUP to INPUT in the program."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SBC-Button2 button module, Joy-IT (product page)", "url": "https://joy-it.net/en/products/SBC-Button2", "accessed": "2027-01-01"},
+    {"id": "manual", "title": "SBC-Button2 manual, Joy-IT: how it works, wiring and programs", "url": "https://joy-it.net/files/files/Produkte/SBC-Button2/SBC-Button2_Manual_2024-12-20.pdf", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "SBC-Button2, photo from above, Joy-IT", "url": "https://joy-it.net/files/files/Produkte/SBC-Button2/SBC-Button2-2.png", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Places of pins, holes, buttons, resistors and print: measured in the photo from above, scale from the pin spacing of 2.54 mm. That gives a board of 21.5 x 21.5 mm; the maker names 22 x 27 mm with the bent pins. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The value of the resistors is read from their print in the photo (01C, which is 10 kΩ). The maker also allows VCC and GND swapped, which turns the signal round; here the program calls that a wrong connection. In the manual the Arduino table and the program name S1 and S2 the other way round."
+  }
+}

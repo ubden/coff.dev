@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "generic/ssd1306-128x32-i2c",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "OLED 0.91\" 128x32 I2C (MC091GX)",
+  "title": {"tr": "İnce uzun OLED ekran (0,91 inç)", "en": "Slim OLED display (0.91 inch)"},
+  "category": "display",
+  "summary": {"tr": "128 x 32 noktalı ince uzun ekran: küçük yazıyla dört satır ya da büyük yazıyla bir iki satır gösterir. Alçak bir kutuda saat ya da sıcaklık göstermek için uygundur. Programda yükseklik 64 kalırsa yazılar ezik ya da çizgili çıkar.", "en": "A slim display with 128 x 32 dots: four lines of small text or one or two lines of large text. Good for showing the time or the temperature on a low case. If the program still says a height of 64, the text comes out squeezed or striped."},
+  "chip": "SSD1306",
+  "aliases": ["SSD1306", "OLED", "ekran", "display", "screen", "0.91", "0,91 inç", "128x32", "MC091GW", "MC091GB", "MC091GX"],
+  "size": [38, 12],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.5, 9.81], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "danger", "text": {"tr": "Bu modülde sıra GND, VCC, SCL, SDA'dır. Kabloyu takmadan önce kendi kartındaki yazıyı oku; GND ile VCC yer değiştirirse ekran bozulabilir.", "en": "On this module the order is GND, VCC, SCL, SDA. Read the print on your own board before you connect the wires; if GND and VCC change places the display can break."}, "source": "size"}]},
+    {"id": "VCC", "at": [1.5, 7.27], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Modül 3,3 V ile de 5 V ile de çalışır. Üstündeki küçük regülatör ekrana 3,3 V verir.", "en": "The module runs on 3.3 V and on 5 V. A small regulator on it gives the display 3.3 V."}, "source": "sch"}]},
+    {"id": "SCL", "at": [1.5, 4.73], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattı 3,3 V hattına bağlayan 4,7 kΩ direnç modülün üstünde hazır.", "en": "A 4.7 kΩ resistor from this line to 3.3 V is already on the module."}, "source": "sch"}]},
+    {"id": "SDA", "at": [1.5, 2.19], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Bu hattı 3,3 V hattına bağlayan 4,7 kΩ direnç modülün üstünde hazır.", "en": "A 4.7 kΩ resistor from this line to 3.3 V is already on the module."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "silk-text", "at": [3.95, 9.81], "text": "GND", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [3.95, 7.27], "text": "VCC", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [3.95, 4.73], "text": "SCL", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [3.95, 2.19], "text": "SDA", "size": 0.95, "weight": 700, "rot": -90},
+    {"use": "block", "at": [36.1, 5.97], "w": 2.2, "h": 8.6, "tone": "#17191c", "r": 0.2, "height": 1.0},
+    {"use": "screen", "at": [18.29, 5.22], "id": "screen", "w": 22.38, "h": 5.58, "frame": [2.1, 2.18, 5.52, 3.74], "kind": "oled", "pixels": [128, 32], "height": 1.4, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, bu yüzden siyah yerler gerçekten karanlıktır. Cam incedir, köşelerinden bastırma.", "en": "Every dot makes its own light, so black areas are really dark. The glass is thin; do not press on its corners."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Product parameters, operating voltage 3.3V~5V", "when": {"tr": "Modülün VCC pini.", "en": "VCC pin of the module."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Product parameters, operating voltage 3.3V~5V", "when": {"tr": "Modülün VCC pini. Ekranın kendisi regülatörden 3,3 V alır.", "en": "VCC pin of the module. The display itself gets 3.3 V from the regulator."}},
+    "ioVoltsMax": {"value": 5, "source": "wiki", "where": "Product description: compatible with 3.3V and 5V logic levels, no level shifting chip required", "when": {"tr": "Üretici bu modülün SCL ve SDA pinlerinin 5 V kartla doğrudan çalıştığını yazar. Başka üreticilerin modülünde böyle olmayabilir.", "en": "The maker states that SCL and SDA of this module work directly with a 5 V board. Modules of other makers may differ."}}
+  },
+  "i2c": {"addresses": ["0x3c"], "source": "manual"},
+  "works": {
+    "as": "ssd1306",
+    "source": "datasheet",
+    "where": "Command table and graphic display data RAM"
+  },
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine bağla. VCC pini 3,3 V ile çalışan kartta 3,3 V pinine, Uno gibi 5 V ile çalışan kartta 5 V pinine gider.", "en": "Connect GND to GND. VCC goes to 3.3 V on a 3.3 V board and to 5 V on a 5 V board such as an Uno."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA and SCL to the pins with the same names on the board: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit SSD1306 kütüphanesinde ekranı Adafruit_SSD1306 display(128, 32, &Wire, -1); diye tanıt ve display.begin(SSD1306_SWITCHCAPVCC, 0x3C); ile başlat.", "en": "With the library Adafruit SSD1306 describe the display with Adafruit_SSD1306 display(128, 32, &Wire, -1); and start it with display.begin(SSD1306_SWITCHCAPVCC, 0x3C);."}},
+    {"text": {"tr": "Çizdiklerin display.display(); yazınca görünür. Adres 0x3C olarak sabittir; aynı iki tele bu ekrandan iki tane takılmaz.", "en": "What you draw appears when you write display.display();. The address is always 0x3C, so two of these displays cannot share the same two wires."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "0.91inch IIC OLED Module SSD1306 SKU:MC091GX, LCD wiki (maker page)", "url": "https://www.lcdwiki.com/0.91inch_IIC_OLED_Module_SSD1306_SKU:MC091GX", "accessed": "2027-01-01"},
+    {"id": "size", "title": "MC091GX size drawing, LCD wiki", "url": "https://www.lcdwiki.com/images/4/4f/0.91_size.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "MC091GX circuit diagram, LCD wiki", "url": "https://www.lcdwiki.com/res/MC091GX/0.91inch_OLED_Schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "manual", "title": "0.91inch IIC OLED Module MC091GX user manual, page 18: I2C_SLA (0x3c*2), LCD wiki", "url": "https://www.lcdwiki.com/res/MC091GX/0.91inch_IIC_OLED_Module_MC091GX_User_Manual_EN.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SSD1306 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver datasheet, Solomon Systech", "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board, pins, glass and lit area: size drawing of the maker. The folded strip at the right end and the colours: photo on the maker page, seen at an angle, so the width of the strip is an estimate. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The circuit diagram has no pin that chooses the address, so there is one address only. Copies with the order VCC, GND, SCL, SDA are sold too. The current is left out: the maker says only 0.06 W."
+  }
+}

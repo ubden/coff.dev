@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-005",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-005",
+  "title": {"tr": "Kızılötesi verici (KY-005)", "en": "Infrared transmitter (KY-005)"},
+  "category": "led",
+  "summary": {"tr": "Gözle görülmeyen ışık gönderen LED. Kendi uzaktan kumandanı yaparsın ya da karşısına bir KY-022 alıcı koyup iki kart arasında veri taşırsın. Üstünde ne direnç ne transistör vardır: direnci sen eklersin, ışığı da az akımla yandığı için yakın mesafeye yeter.", "en": "An LED that sends light you cannot see. Build your own remote control with it, or carry data between two boards with a KY-022 receiver at the other end. It has neither a resistor nor a transistor: you add the resistor, and with so little current the light is enough for a short distance."},
+  "aliases": ["KY-005", "KY005", "IR LED", "IR emitter", "IR transmitter", "infrared", "kızılötesi", "kumanda", "kumanda vericisi", "remote control", "940 nm", "38 kHz", "SEN-KY005IT"],
+  "size": [33, 15.3],
+  "pcb": {"outline": {"shape": "path", "d": "M0 0H18.5V15.3H0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [1.9, 5.1], "kind": "input", "side": "left", "functions": ["PWM", "Signal"], "notes": [{"level": "danger", "text": {"tr": "Kartın pini ile S arasına direnç koy: 5 V'ta 220 Ω, 3,3 V'ta 120 Ω. Modülün üstünde direnç yoktur, onsuz LED ve kartın pini bozulabilir.", "en": "Put a resistor between the pin of your board and S: 220 Ω at 5 V, 120 Ω at 3.3 V. The module has none, and without it the LED and the pin of the board can break."}, "source": "shop"}]},
+    {"id": "NC", "label": " ", "optional": true, "at": [1.9, 7.64], "kind": "nc", "side": "left", "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlı değildir. R1 yerine bir direnç lehimlersen bu pin, dirençten geçen GND olur.", "en": "Connected to nothing. If you solder a resistor to the place R1, this pin becomes GND through the resistor."}, "source": "joyit"}]},
+    {"id": "GND", "label": "−", "at": [1.9, 10.18], "kind": "ground", "side": "left", "functions": ["GND"]}
+  ],
+  "leds": [["S", "GND"]],
+  "drawing": [
+    {"use": "leg", "at": [1.9, 5.1], "to": [-5, 0], "width": 0.64},
+    {"use": "leg", "at": [1.9, 7.64], "to": [-5, 0], "width": 0.64},
+    {"use": "leg", "at": [1.9, 10.18], "to": [-5, 0], "width": 0.64},
+    {"use": "block", "at": [1.9, 7.64], "w": 2.5, "h": 7.62, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "silk-frame", "at": [2, 7.64], "w": 3, "h": 8.3, "width": 0.18},
+    {"use": "silk-text", "at": [2.9, 2.1], "text": "S", "size": 1.8, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [2.9, 13.7], "text": "−", "size": 1.8, "weight": 700, "rot": 90},
+    {"use": "silk-frame", "at": [5.2, 7.1], "w": 2.2, "h": 4.3, "width": 0.18},
+    {"use": "block", "at": [5.2, 6], "w": 1.4, "h": 1.4, "tone": "#3a3d41", "r": 0.1, "height": 0.1},
+    {"use": "block", "at": [5.2, 8.2], "w": 1.4, "h": 1.4, "tone": "#3a3d41", "r": 0.1, "height": 0.1},
+    {"use": "silk-text", "at": [5.3, 10.2], "text": "R1", "size": 1.1, "rot": 90},
+    {"use": "mounting-hole", "at": [10.9, 3.9], "d": 2},
+    {"use": "mounting-hole", "at": [10.9, 11.4], "d": 2},
+    {"use": "mounting-hole", "at": [14.2, 2.2], "d": 2},
+    {"use": "mounting-hole", "at": [14.2, 13.1], "d": 2},
+    {"use": "silk-frame", "at": [11, 7.7], "w": 3.6, "h": 3.6, "r": 1.8, "width": 0.18},
+    {"use": "leg", "at": [11, 6.4], "to": [13.5, 0], "width": 0.5},
+    {"use": "leg", "at": [11, 8.94], "to": [13.5, 0], "width": 0.5},
+    {"use": "block", "at": [25, 7.67], "w": 1, "h": 5.8, "tone": "#dfe6ec", "r": 0.2, "height": 5.8, "material": "glass"},
+    {"use": "block", "at": [28, 7.67], "w": 5.4, "h": 5, "tone": "#d5dfe8", "r": 0.6, "height": 5, "material": "glass", "id": "led", "title": {"tr": "Kızılötesi LED", "en": "Infrared LED"}, "info": {"tr": "940 nm ışık verir; gözün bunu göremez. Işık öne, kubbeli uçtan çıkar.", "en": "It gives light of 940 nm that your eye cannot see. The light leaves at the front, through the rounded tip."}},
+    {"use": "disc", "at": [30.5, 7.67], "d": 5, "tone": "#d5dfe8", "height": 5, "material": "glass"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.1, "source": "joyit", "where": "Technical data, forward voltage (Vf) 1,1 V"},
+    "forwardMilliamps": {"value": 20, "source": "joyit", "where": "Technical data, forward current (If) 20 mA", "when": {"tr": "220 Ω ile 5 V'ta (5 − 1,1) ÷ 220 = 18 mA, 120 Ω ile 3,3 V'ta yaklaşık 18 mA geçer.", "en": "With 220 Ω at 5 V (5 − 1.1) ÷ 220 = 18 mA flow, with 120 Ω at 3.3 V about 18 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kartın pini → 220 Ω → S, − → GND. 3,3 V'luk kartta 120 Ω kullan.", "en": "Board pin → 220 Ω → S, − → GND. On a 3.3 V board use 120 Ω."}, "pins": ["S", "GND"]},
+    {"text": {"tr": "Arduino Uno'da S'yi dirençle birlikte 3 numaralı pine bağla; IRremote kütüphanesi çoğunlukla bu pinden gönderir.", "en": "On an Arduino Uno connect S, with its resistor, to pin 3; the IRremote library mostly sends from this pin."}, "pins": ["S"]},
+    {"text": {"tr": "Kumanda sinyali saniyede 38.000 kez yanıp sönen ışıktır. Yalnız digitalWrite ile yakarsan alıcı bunu kumanda saymaz.", "en": "A remote control signal is light that flashes 38,000 times a second. If you just switch it on with digitalWrite, a receiver does not take it for a remote."}},
+    {"text": {"tr": "Çalıştığını telefonun kamerasıyla görebilirsin: ekranda LED soluk mor yanar.", "en": "You can check it with the camera of a phone: on the screen the LED glows pale purple."}}
+  ],
+  "sources": [
+    {"id": "joyit", "title": "KY-005 Infrared transmitter, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-005", "accessed": "2027-01-01"},
+    {"id": "shop", "title": "IR Emitter Module, ProtoSupplies", "url": "https://protosupplies.com/product/ir-emitter-module/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Order of the pins and values: Joy-IT page. Places of the holes, the empty place R1 and the LED from the photo on the ProtoSupplies page, measured against the pins 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The size of the board is measured in a photo, not stated. The ProtoSupplies page names 850 nm, Joy-IT 940 nm. It also says that some modules have a 10 kΩ resistor between S and the middle pin. The light does not reach a receiver in the app."
+  }
+}

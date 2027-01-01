@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "generic/i2c-level-converter-regulator",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "I2C logic level converter with regulator",
+  "title": {"tr": "I2C seviye çevirici, kendi 3,3 V'unu yapar", "en": "I2C level converter with its own 3.3 V"},
+  "category": "module",
+  "summary": {"tr": "Uno ile 3,3 V'luk bir I2C sensörü ya da ekranı arasına girer: hem SDA ve SCL'yi çevirir hem de parçayı besleyecek 3,3 V'u üretir. 3,3 V pini olmayan 5 V'luk küçük kartlarda çok işe yarar. Pin adları yalnız arka yüzdedir; A tarafı 5 V, B tarafı 3,3 V'tur, ikisini karıştırma.", "en": "Sits between an Uno and an I2C sensor or display that wants 3.3 V: it converts SDA and SCL and also makes the 3.3 V for the part. Very handy with small 5 V boards that have no 3.3 V pin. The names of the pins are only on the back; side A is 5 V and side B is 3.3 V, so do not swap them."},
+  "chip": ["BSS138", "XC6204"],
+  "aliases": ["level shifter", "seviye çevirici", "I2C level converter", "logic level converter", "lojik seviye dönüştürücü", "5V 3.3V", "IIC level", "BSS138", "voltaj çevirici"],
+  "size": [16, 11],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "AVCC", "at": [1.65, 1.69], "kind": "supply", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Modülün tek güç girişi. 3,3 V'u kendisi üretir.", "en": "The only power input. The module makes its own 3.3 V."}, "source": "shop"}]},
+    {"id": "ASCL", "at": [1.65, 4.23], "kind": "io", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "5 V'luk kartın SCL pini buraya gelir.", "en": "SCL of the 5 V board comes here."}, "source": "shop"}]},
+    {"id": "ASDA", "at": [1.65, 6.77], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "5 V'luk kartın SDA pini buraya gelir.", "en": "SDA of the 5 V board comes here."}, "source": "shop"}]},
+    {"id": "AGND", "at": [1.65, 9.31], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "İki GND pini kartın içinde birleşiktir.", "en": "The two GND pins are joined on the board."}, "source": "sch"}]},
+    {"id": "BVCC", "optional": true, "at": [14.35, 1.69], "kind": "rail", "side": "right", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır: 3,3 V'luk parçayı besler. Buraya kartının 3,3 V pinini bağlama.", "en": "This is an output: it feeds the 3.3 V part. Do not connect the 3.3 V pin of your board here."}, "source": "shop"}], "volts": 3.3, "limits": {"railMilliampsMax": {"value": 100, "source": "shop", "where": "How it works: the regulator is rated for 150 mA, keep the current under about 100 mA", "when": {"tr": "En çok. Regülatörün kendisi 150 mA verir ama ısınır.", "en": "At most. The regulator itself gives 150 mA but gets hot."}}}},
+    {"id": "BSCL", "at": [14.35, 4.23], "kind": "io", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "3,3 V'luk parçanın SCL pinine gider.", "en": "Goes to SCL of the 3.3 V part."}, "source": "shop"}], "limits": {"logicVolts": {"value": 3.3, "source": "sch", "where": "The pull-up resistor of 10 kOhm on side B goes to 3.3 V", "when": {"tr": "B tarafındaki hat 3,3 V'a bir dirençle bağlıdır.", "en": "On side B a resistor joins the line with 3.3 V."}}}},
+    {"id": "BSDA", "at": [14.35, 6.77], "kind": "io", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "3,3 V'luk parçanın SDA pinine gider.", "en": "Goes to SDA of the 3.3 V part."}, "source": "shop"}], "limits": {"logicVolts": {"value": 3.3, "source": "sch", "where": "The pull-up resistor of 10 kOhm on side B goes to 3.3 V", "when": {"tr": "B tarafındaki hat 3,3 V'a bir dirençle bağlıdır.", "en": "On side B a resistor joins the line with 3.3 V."}}}},
+    {"id": "BGND", "optional": true, "at": [14.35, 9.31], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "3,3 V'luk parçanın GND pini için ikinci bir yer.", "en": "A second place for GND, for the 3.3 V part."}, "source": "shop"}]}
+  ],
+  "joined": [["AGND", "BGND"]],
+  "drawing": [
+    {"use": "passive", "at": [3.85, 1.85], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [12.05, 1.85], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [9.6, 0.95], "kind": "c", "size": "0805", "rot": 0},
+    {"use": "block", "at": [6.35, 0.95], "w": 2.6, "h": 1.1, "tone": "#c9cdd1", "r": 0.1, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [6.35, 0.95], "w": 1.8, "h": 1.15, "tone": "#1d2023", "r": 0.1, "height": 1, "id": "diode", "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Gücü ters bağlarsan akımın geçmesini önler. Bu yüzden içerideki gerilim 5 V'un biraz altında kalır.", "en": "Blocks the current when the power is connected the wrong way round. That is why the voltage inside stays a little below 5 V."}},
+    {"use": "passive", "at": [3.85, 5.35], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [3.85, 8.95], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [12.05, 5.35], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [12.05, 8.95], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "sot23", "at": [7.4, 3.0], "id": "regulator", "pins": 5, "title": {"tr": "Regülatör, 3,3 V (XC6204)", "en": "Regulator, 3.3 V (XC6204)"}, "info": {"tr": "5 V'tan 3,3 V yapar. Küçük bir ekranı ya da bir sensörü rahatça besler.", "en": "Makes 3.3 V from 5 V. Enough for a small display or a sensor."}},
+    {"use": "sot23", "at": [7.6, 6.15], "id": "q1", "rot": 180, "pins": 3, "title": {"tr": "SCL için MOSFET (BSS138)", "en": "MOSFET for SCL (BSS138)"}, "info": {"tr": "Bir taraf 0 olunca iletir ve öteki tarafı da 0 yapar.", "en": "Conducts when one side becomes 0 and takes the other side to 0 as well."}},
+    {"use": "sot23", "at": [7.6, 9.3], "id": "q2", "rot": 180, "pins": 3, "title": {"tr": "SDA için MOSFET (BSS138)", "en": "MOSFET for SDA (BSS138)"}, "info": {"tr": "SCL için olanın aynısı.", "en": "The same as the one for SCL."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Module Connections: AVCC = 5V input", "when": {"tr": "AVCC pini. Modül 5 V için yapılmıştır.", "en": "The AVCC pin. The module is made for 5 V."}}
+  },
+  "works": {
+    "as": "level-shifter",
+    "pins": {"high": ["ASCL", "ASDA"], "low": ["BSCL", "BSDA"], "above": "AVCC", "below": "BVCC"},
+    "source": "sch",
+    "where": "One BSS138 and two pull-up resistors of 10 kΩ for each of the two channels, gates at 3.3 V"
+  },
+  "guide": [
+    {"text": {"tr": "AVCC'yi kartının 5 V pinine, AGND'yi GND'ye bağla.", "en": "Connect AVCC to 5 V of your board and AGND to GND."}, "pins": ["AVCC", "AGND"]},
+    {"text": {"tr": "Kartın SCL ve SDA pinlerini ASCL ve ASDA'ya bağla. Uno'da bunlar A5 ve A4'tür.", "en": "Connect SCL and SDA of the board to ASCL and ASDA. On an Uno they are A5 and A4."}, "pins": ["ASCL", "ASDA"]},
+    {"text": {"tr": "3,3 V'luk parçayı B tarafına bağla: gücü BVCC'den, GND'yi BGND'den alır.", "en": "Connect the 3.3 V part to side B: it takes its power from BVCC and its ground from BGND."}, "pins": ["BVCC", "BSCL", "BSDA", "BGND"]},
+    {"text": {"tr": "Parça bulunamazsa önce SCL ile SDA yer değiştirmiş mi diye bak. Uzun kabloda Wire.setClock(100000); ile hızı düşük tut.", "en": "If the part is not found, look first whether SCL and SDA are swapped. With long wires keep the speed low with Wire.setClock(100000);."}, "pins": ["ASCL", "ASDA"]}
+  ],
+  "sources": [
+    {"id": "shop", "title": "I2C Logic Level Converter with Regulator Module, ProtoSupplies", "url": "https://protosupplies.com/product/i2c-logic-level-converter-with-regulator-module/", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "I2C Logic Level Converter with Regulator, circuit diagram, ProtoSupplies", "url": "https://protosupplies.com/wp-content/uploads/2020/10/I2C-Logic-Level-Converter-with-Regulator-1.jpg", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "I2C Logic Level Converter with Regulator, connections, ProtoSupplies", "url": "https://protosupplies.com/wp-content/uploads/2020/10/I2C-Logic-Level-Converter-with-Regulator-Connections.jpg", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 16 x 11 mm with the two rows 12.7 mm apart, places of the parts from the photo of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The diode at the input is in the circuit diagram; its small loss of voltage is not calculated. The output of the regulator is taken as 3.3 V up to 100 mA."
+  }
+}

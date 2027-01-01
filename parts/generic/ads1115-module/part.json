@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/ads1115-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "ADS1115",
+  "title": {"tr": "Gerilim ölçer, 4 giriş, 16 bit (ADS1115)", "en": "Voltage meter with 4 inputs, 16 bit (ADS1115)"},
+  "category": "module",
+  "summary": {"tr": "Dört gerilimi çok ince adımlarla ölçer: en küçük ayarda bir adım 0,008 mV'tur. Bir ısı çiftinin ya da yük hücresinin küçük gerilimini görebilmek için kullanılır. Saniyede en çok 860 ölçüm yapar, ses kaydına yetmez.", "en": "Measures four voltages in very fine steps: in the smallest range one step is 0.008 mV. It is used to see the small voltage of a thermocouple or a load cell. It takes 860 measurements per second at most, which is too slow for sound."},
+  "aliases": ["ADS1115", "HW-198", "ADC", "16 bit", "analog giriş", "gerilim ölçer", "voltmetre", "analog input", "analog to digital", "voltmeter", "PGA", "I2C"],
+  "size": [28, 17.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.6}, "color": "blue", "pinText": {"size": 1.15, "gap": 1.1, "max": 2.4}},
+  "pins": [
+    {"id": "VDD", "at": [2.35, 15.2], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "shop"}]},
+    {"id": "GND", "at": [4.89, 15.2], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [7.43, 15.2], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Section 5.5, digital input/output, high-level input voltage VIH min 0.7 VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VDD at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "SCL hattını VDD pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from SCL to VDD is already on the module, so you do not need to add one."}, "source": "shop"}]},
+    {"id": "SDA", "at": [9.97, 15.2], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Section 5.5, digital input/output, high-level input voltage VIH min 0.7 VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VDD at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "SDA hattını VDD pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from SDA to VDD is already on the module, so you do not need to add one."}, "source": "shop"}]},
+    {"id": "ADDR", "optional": true, "at": [12.51, 15.2], "kind": "input", "side": "bottom", "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Adresi seçer: boş ya da GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B. Modüldeki 10 kΩ direnç onu boşken GND'de tutar.", "en": "Picks the address: open or GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B. A 10 kΩ resistor on the module holds it at GND while it is open."}, "source": "shop"}]},
+    {"id": "ALRT", "optional": true, "at": [15.05, 15.2], "kind": "output", "side": "bottom", "functions": ["Alert"], "notes": [{"level": "info", "text": {"tr": "Ölçüm bitince ya da sınır aşılınca 0 olur. Modüldeki 10 kΩ direnç onu boşta 1'de tutar. Çoğu projede boş kalır.", "en": "Becomes 0 when a measurement is ready or a limit is passed. A 10 kΩ resistor on the module holds it at 1 in between. Most projects leave it open."}, "source": "shop"}]},
+    {"id": "A0", "at": [17.59, 15.2], "kind": "input", "side": "bottom", "functions": ["Analog input"], "limits": {"ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, absolute input voltage GND to VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen sınır 3,3 V olur.", "en": "With VDD at 5 V. With a 3.3 V supply the limit is 3.3 V."}}}, "notes": [{"level": "info", "text": {"tr": "Ölçeceğin gerilimi buraya bağla. 0 V ile VDD arasında kalmalı, fazlası çipi bozabilir.", "en": "Connect the voltage that you want to measure here. It has to stay between 0 V and VDD; more can damage the chip."}, "source": "datasheet"}]},
+    {"id": "A1", "optional": true, "at": [20.13, 15.2], "kind": "input", "side": "bottom", "functions": ["Analog input"], "limits": {"ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, absolute input voltage GND to VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen sınır 3,3 V olur.", "en": "With VDD at 5 V. With a 3.3 V supply the limit is 3.3 V."}}}, "notes": [{"level": "info", "text": {"tr": "İkinci bir gerilim için. A0 ile arasındaki farkı da ölçebilirsin.", "en": "For a second voltage. You can also measure the difference between it and A0."}, "source": "datasheet"}]},
+    {"id": "A2", "optional": true, "at": [22.67, 15.2], "kind": "input", "side": "bottom", "functions": ["Analog input"], "limits": {"ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, absolute input voltage GND to VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen sınır 3,3 V olur.", "en": "With VDD at 5 V. With a 3.3 V supply the limit is 3.3 V."}}}, "notes": [{"level": "info", "text": {"tr": "Üçüncü bir gerilim için.", "en": "For a third voltage."}, "source": "datasheet"}]},
+    {"id": "A3", "optional": true, "at": [25.21, 15.2], "kind": "input", "side": "bottom", "functions": ["Analog input"], "limits": {"ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, absolute input voltage GND to VDD", "when": {"tr": "VDD 5 V iken. 3,3 V ile beslersen sınır 3,3 V olur.", "en": "With VDD at 5 V. With a 3.3 V supply the limit is 3.3 V."}}}, "notes": [{"level": "info", "text": {"tr": "Dördüncü bir gerilim için. A2 ile arasındaki farkı da ölçebilirsin.", "en": "For a fourth voltage. You can also measure the difference between it and A2."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.6, 2.6], "d": 3, "ring": true},
+    {"use": "mounting-hole", "at": [25.4, 2.6], "d": 3, "ring": true},
+    {"use": "silk-text", "at": [14, 1.9], "text": "16Bit I2C ADC+PGA", "size": 1.05},
+    {"use": "silk-text", "at": [14, 3.9], "text": "ADS1115", "size": 1.5},
+    {"use": "passive", "at": [2.35, 6.65], "rot": 90, "kind": "l", "size": "0805"},
+    {"use": "passive", "at": [4.89, 6.65], "rot": 90, "kind": "l", "size": "0805"},
+    {"use": "passive", "at": [7.43, 6.65], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [9.97, 6.65], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [12.51, 6.65], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [15.05, 6.65], "rot": 90, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [21.6, 5.5], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.6, 10.2], "kind": "c", "size": "0805"},
+    {"use": "chip", "at": [21.7, 8.3], "id": "chip", "w": 3, "h": 3, "text": ["BOGI"], "sides": [5, 0], "pitch": 0.5, "lead": "gull", "height": 1, "textSize": 0.8, "title": {"tr": "ADS1115", "en": "ADS1115"}, "info": {"tr": "Girişlerdeki gerilimi 16 bitlik sayıya çevirir. Üstünde adı değil, kısa işareti BOGI yazar.", "en": "Turns the voltage at the inputs into a 16 bit number. Its print is the short mark BOGI, not its name."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, power supply VDD min 2 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 5.3, recommended operating conditions, power supply VDD max 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Section 5.5, electrical characteristics, supply current operating typ 150 µA", "when": {"tr": "Yalnız çip, ölçüm sürerken.", "en": "The chip alone, while it measures."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "datasheet"},
+  "works": {
+    "as": "ads1115",
+    "pins": {"in": ["A0", "A1", "A2", "A3"], "alert": "ALRT"},
+    "source": "datasheet",
+    "where": "Registers: conversion, config, Lo_thresh and Hi_thresh; digital comparator"
+  },
+  "guide": [
+    {"text": {"tr": "VDD pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VDD to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Ölçeceğin gerilimi A0 pinine, o devrenin GND ucunu modülün GND pinine bağla.", "en": "Connect the voltage that you want to measure to A0 and GND of that circuit to GND of the module."}, "pins": ["A0", "GND"]},
+    {"text": {"tr": "Adafruit ADS1X15 kütüphanesinde Adafruit_ADS1115 ads; ve ads.begin(); yaz. ads.computeVolts(ads.readADC_SingleEnded(0)) gerilimi verir.", "en": "With the library Adafruit ADS1X15 write Adafruit_ADS1115 ads; and ads.begin();. ads.computeVolts(ads.readADC_SingleEnded(0)) gives the voltage."}},
+    {"text": {"tr": "Başta ayar 6,144 V'tur. 1 V'tan küçük gerilimler için ads.setGain(GAIN_FOUR); yaz, adımlar altı kat incelir.", "en": "The range starts at 6.144 V. For voltages below 1 V write ads.setGain(GAIN_FOUR);, which makes the steps six times finer."}, "pins": ["A0"]},
+    {"text": {"tr": "Pilin gerilimi VDD'den yüksekse araya iki dirençli bir gerilim bölücü koy.", "en": "If a battery has more volts than VDD, put a divider of two resistors in between."}, "pins": ["A0", "VDD"]}
+  ],
+  "sources": [
+    {"id": "shop", "title": "ADS1115 4-Channel 16-Bit ADC Module, ProtoSupplies (shop page with photos, parts and tests)", "url": "https://protosupplies.com/product/ads1115-4-channel-16-bit-adc-module/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "ADS111x 16-Bit ADC, SBAS444E, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Shop page: 27 x 17 mm; the photo gives 28 x 17.7 mm when the pin spacing is 2.54 mm, which is used here. Order of the pins, holes, parts and print: the photos of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The size differs by about 1 mm between shops. Some sellers use the same board with the chip ADS1015, which has 12 bits."
+  },
+  "resistors": [["ALRT", "VDD", 10000]]
+}

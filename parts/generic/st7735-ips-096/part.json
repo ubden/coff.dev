@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "generic/st7735-ips-096",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "0.96 inch ST7735S IPS 80x160 (MSP0961)",
+  "title": {"tr": "Mini renkli ekran (0,96 inç, 80x160)", "en": "Mini colour display (0.96 inch, 80x160)"},
+  "category": "display",
+  "summary": {"tr": "Pul kadar küçük ama renkli bir ekran, 160 x 80 nokta. Az nokta olduğu için yavaş kartlarda bile çabuk dolar; cepte taşınan bir ölçü aletine çok yakışır. 3,3 V ile çalışır, 5 V verme.", "en": "A colour display as small as a stamp, with 160 x 80 dots. So few dots are filled quickly even by a slow board, which suits a measuring device for the pocket. It runs on 3.3 V, not on 5 V."},
+  "chip": "ST7735S",
+  "aliases": ["ST7735", "ST7735S", "IPS", "TFT", "LCD", "renkli ekran", "SPI ekran", "colour display", "color display", "screen", "0.96 inch", "0,96 inç", "80x160", "160x80", "MSP0961"],
+  "size": [30, 24.04],
+  "pcb": {"outline": {"shape": "path", "d": "M0.9 0H29.1L30 0.9V23.14L29.1 24.04H0.9L0 23.14V19.7L0.92 18.8V4.96L0 3.9V0.9Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [6.11, 1.44], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "VCC", "at": [8.65, 1.44], "kind": "supply", "side": "top", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. Bu modülde regülatör yok, VCC doğrudan ekrana gider; 5 V ekranı bozabilir.", "en": "Give it 3.3 V only. This module has no regulator, VCC goes straight to the display; 5 V can break it."}, "source": "sch"}]},
+    {"id": "SCL", "at": [11.19, 1.44], "kind": "input", "side": "top", "functions": ["SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Adı SCL olsa da bu I2C değildir. Kartın SPI saat pinine (SCK) gider.", "en": "This is not I2C although it is called SCL. It goes to the SPI clock pin (SCK) of the board."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "SDA", "at": [13.73, 1.44], "kind": "input", "side": "top", "functions": ["SPI MOSI"], "notes": [{"level": "caution", "text": {"tr": "Adı SDA olsa da bu I2C değildir. Kartın SPI veri çıkışına (MOSI) gider.", "en": "This is not I2C although it is called SDA. It goes to the SPI data output (MOSI) of the board."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "RES", "at": [16.27, 1.44], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "DC", "at": [18.81, 1.44], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "CS", "at": [21.35, 1.44], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekran yalnız bu pin 0 iken dinler. Aynı SPI hattında SD kart gibi başka bir parça da varsa sırayı bu pin belirler.", "en": "The display only listens while this is 0. With another part such as an SD card on the same SPI lines, this pin decides whose turn it is."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "BLK", "optional": true, "at": [23.89, 1.44], "kind": "input", "side": "top", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır: 1 olunca yanar, 0 olunca söner. Boş bırakırsan modüldeki bir direnç ışığı açık tutar.", "en": "The switch of the backlight: on while this is 1, off while it is 0. If you leave it open, a resistor on the module keeps the light on."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.6, 2.67], "d": 2, "ring": 0.75},
+    {"use": "mounting-hole", "at": [2.6, 21.47], "d": 2, "ring": 0.75},
+    {"use": "mounting-hole", "at": [27.4, 2.67], "d": 2, "ring": 0.75},
+    {"use": "mounting-hole", "at": [27.4, 21.47], "d": 2, "ring": 0.75},
+    {"use": "silk-frame", "at": [15, 1.45], "w": 20.6, "h": 2.6, "width": 0.15},
+    {"use": "silk-text", "at": [6.11, 3.75], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.65, 3.75], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.19, 3.75], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.73, 3.75], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.27, 3.75], "text": "RES", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [18.81, 3.75], "text": "DC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [21.35, 3.75], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [23.89, 3.75], "text": "BLK", "size": 0.95, "weight": 700},
+    {"use": "block", "at": [14.92, 12], "w": 27.95, "h": 13.5, "tone": "#c6cace", "r": 0.3, "height": 1.5},
+    {"use": "screen", "at": [16.39, 12], "rot": 90, "id": "screen", "w": 10.8, "h": 21.7, "frame": [1.15, 1.45, 1.15, 1.6], "kind": "tft", "pixels": [80, 160], "height": 1.7, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "80 x 160 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler. IPS, yandan bakınca da renklerin bozulmadığı ekran türüdür.", "en": "80 x 160 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them. IPS is a kind of screen whose colours stay right when seen from the side."}},
+    {"use": "block", "at": [2.5, 12], "w": 2.4, "h": 11, "tone": "#1f3a5a", "r": 0.2, "height": 1.55},
+    {"use": "block", "at": [1.5, 12], "w": 1.1, "h": 7.6, "tone": "#5d6b35", "r": 0.2, "height": 1.6},
+    {"use": "silk-text", "at": [13.5, 21.5], "text": "0.96 80x160(RGB)IPS", "size": 1.45, "weight": 500}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V", "when": {"tr": "Modülün VCC pini. Üretici tek değer yazar.", "en": "VCC pin of the module. The maker states a single value."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V", "when": {"tr": "Modülün VCC pini. Üretici tek değer yazar.", "en": "VCC pin of the module. The maker states a single value."}},
+    "supplyMilliamps": {"value": 39, "source": "wiki", "where": "Product parameters, power consumption 0.13w; divided by 3.3 V", "when": {"tr": "Arka ışık açıkken. 0,13 W değerinden 3,3 V için hesaplandı.", "en": "With the backlight on. Worked out from 0.13 W at 3.3 V."}},
+    "inputHighVoltsMin": {"value": 2.31, "source": "chip", "where": "Section 7.2, logic high input voltage, min 0.7 x VDDI; calculated for VDDI = 3.3 V", "when": {"tr": "Modül 3,3 V ile çalışırken.", "en": "While the module runs on 3.3 V."}},
+    "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Section 7.1, Table 1, absolute operation range, logic input voltage up to VDDI + 0.3 V; calculated for VDDI = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {
+    "as": "st7735",
+    "pins": {"command": "DC", "select": "CS", "reset": "RES", "light": "BLK"},
+    "open": ["BLK"],
+    "source": "sch",
+    "where": "Circuit diagram: connector with SCL, SDA, RES, DC, CS and BLK; R3 to 3.3 V keeps the backlight on while BLK is open"
+  },
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini 3,3 V pinine bağla. BLK boş kalabilir, arka ışık yine yanar.", "en": "Connect GND to GND and VCC to 3.3 V. BLK can stay open, the backlight is on anyway."}, "pins": ["GND", "VCC", "BLK"]},
+    {"text": {"tr": "SCL pinini kartın SCK pinine, SDA pinini MOSI pinine bağla: ESP32'de 18 ve 23. CS, DC ve RES için üç boş dijital pin seç.", "en": "Connect SCL to SCK and SDA to MOSI of the board: 18 and 23 on an ESP32. Choose three free digital pins for CS, DC and RES."}, "pins": ["SCL", "SDA", "CS", "DC", "RES"]},
+    {"text": {"tr": "Programda Adafruit ST7735 kütüphanesini kullan: tft.initR(INITR_MINI160x80); ile başlat, yazı uzun kenar boyunca, pinler yukarıdayken düz dursun diye tft.setRotation(3); ekle.", "en": "Use the library Adafruit ST7735: start with tft.initR(INITR_MINI160x80); and add tft.setRotation(3); so that the text runs along the long side and stands upright with the pins at the top."}},
+    {"text": {"tr": "Bu boyda iki çeşit cam satılır. Gerçek ekranında renkler ters çıkar ya da resim bir iki nokta kayarsa INITR_MINI160x80_PLUGIN seçeneğini dene.", "en": "Two kinds of glass are sold in this size. If your real display shows reversed colours or a picture shifted by a dot or two, try the option INITR_MINI160x80_PLUGIN."}},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta bütün sinyal hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on all signal lines. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["SCL", "SDA", "RES", "DC", "CS"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "0.96inch IPS Module MSP0961, LCD wiki (maker page)", "url": "https://www.lcdwiki.com/0.96inch_IPS_Module", "accessed": "2027-01-01"},
+    {"id": "size", "title": "MSP0961 size drawing, LCD wiki", "url": "https://www.lcdwiki.com/images/8/8d/0.96-IPS-size.png", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "MSP0961 circuit diagram, LCD wiki", "url": "https://www.lcdwiki.com/res/MSP0961/0.96inch_IPS_Schematic.pdf", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "ST7735S datasheet V1.1, Sitronix (copy at LCD wiki)", "url": "https://www.lcdwiki.com/res/MSP1803/ST7735S_V1.1_20111121.pdf", "accessed": "2027-01-01"},
+    {"id": "lib", "title": "Adafruit ST7735 and ST7789 library, options of initR", "url": "https://github.com/adafruit/Adafruit-ST7735-Library", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 30 x 24.04 mm, holes, pins and glass: size drawing of the maker. That drawing shows the lit area at the left of the glass, the photo on the same page shows it at the right, with the flexible strip at the left; the photo was followed. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Whether this glass needs INITR_MINI160x80 or the PLUGIN option is not written on the maker page; the simulated one wants INITR_MINI160x80. The current is worked out from the power, not measured."
+  }
+}

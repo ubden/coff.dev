@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "weact/epaper-module-29",
+  "kind": "part",
+  "brand": "WeAct Studio",
+  "name": "Epaper Module 2.9\"",
+  "title": {"tr": "E-kâğıt modül (2,9 inç, WeAct)", "en": "E-paper module (2.9 inch, WeAct)"},
+  "category": "display",
+  "summary": {"tr": "296 x 128 noktalı geniş e-kâğıt: bir satır büyük yazının altına birkaç satır küçük yazı sığar. Günün hava durumu ya da kapıdaki ders programı için yer vardır. Bütün resim 4.736 bayt tutar; Uno gibi belleği küçük kartta resim parça parça çizilir.", "en": "Wide e-paper with 296 x 128 dots: one line of large text and several small lines fit below each other. There is room for the weather of the day or a timetable on a door. A whole picture takes 4,736 bytes, so a board with little memory such as an Uno draws it in parts."},
+  "chip": "SSD1680",
+  "aliases": ["WeAct", "e-Paper", "E-Ink", "e-kâğıt", "e-kağıt", "elektronik kağıt", "epaper", "2.9 inch", "2,9 inç", "296x128", "SSD1680", "GxEPD2", "SPI ekran", "hava durumu", "weather"],
+  "size": [91.8, 37.5],
+  "pcb": {"outline": {"shape": "path", "d": "M2.8 0H89.0A2.8 2.8 0 0 1 91.8 2.8V34.7A2.8 2.8 0 0 1 89.0 37.5H2.8A2.8 2.8 0 0 1 0 34.7V29.55L3.4 26.2V11.3L0 7.95V2.8A2.8 2.8 0 0 1 2.8 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "BUSY", "at": [89.87, 14.94], "kind": "output", "side": "right", "functions": ["Busy"], "notes": [{"level": "info", "text": {"tr": "1 iken ekran resmi değiştiriyordur. Program yeni komut göndermeden önce bunun 0 olmasını bekler.", "en": "While this is 1 the display is changing the picture. The program waits for a 0 before it sends the next command."}, "source": "panel"}]},
+    {"id": "RES", "at": [87.33, 14.94], "kind": "input", "side": "right", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar; uykudaki ekran da bununla uyanır. Boş bir dijital pine bağla.", "en": "The display restarts when this is 0; it also wakes a display that is asleep. Connect it to a free digital pin."}, "source": "panel"}, {"level": "caution", "text": {"tr": "Sinyali 3,3 V olmalı. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Its signal has to be 3.3 V. On a 5 V board such as an Uno put a level shifter in between."}, "source": "size"}]},
+    {"id": "DC", "label": "D/C", "at": [89.87, 17.48], "kind": "input", "side": "right", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gelen verinin ne olduğunu söyler: 1 resim, 0 komut.", "en": "Tells what the incoming data is: 1 is picture, 0 is command."}, "source": "panel"}]},
+    {"id": "CS", "at": [87.33, 17.48], "kind": "input", "side": "right", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekran yalnız bu pin 0 iken dinler.", "en": "The display only listens while this is 0."}, "source": "panel"}]},
+    {"id": "SCL", "at": [89.87, 20.02], "kind": "input", "side": "right", "functions": ["SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Adı SCL olsa da bu I2C değildir. Kartının SPI saat pinine (SCK) gider.", "en": "This is not I2C although it is called SCL. It goes to the SPI clock pin (SCK) of your board."}, "source": "sch"}, {"level": "caution", "text": {"tr": "Sinyali 3,3 V olmalı. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Its signal has to be 3.3 V. On a 5 V board such as an Uno put a level shifter in between."}, "source": "size"}]},
+    {"id": "SDA", "at": [87.33, 20.02], "kind": "input", "side": "right", "functions": ["SPI MOSI"], "notes": [{"level": "caution", "text": {"tr": "Adı SDA olsa da bu I2C değildir. Kartının SPI veri çıkışına (MOSI) gider.", "en": "This is not I2C although it is called SDA. It goes to the SPI data output (MOSI) of your board."}, "source": "sch"}]},
+    {"id": "GND", "at": [89.87, 22.56], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "at": [87.33, 22.56], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "3,3 V ile de 5 V ile de çalışır; karttaki regülatör ekrana 3,3 V verir. Ama sinyaller yine 3,3 V kalmalıdır.", "en": "It runs on 3.3 V or 5 V; a regulator on the board gives the display 3.3 V. The signals still have to stay at 3.3 V."}, "source": "size"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.8, 2.8], "d": 3},
+    {"use": "mounting-hole", "at": [2.8, 34.7], "d": 3},
+    {"use": "mounting-hole", "at": [89.0, 2.8], "d": 3},
+    {"use": "mounting-hole", "at": [89.0, 34.7], "d": 3},
+    {"use": "block", "at": [5, 18.75], "w": 2.9, "h": 12.5, "tone": "#b9812c", "r": 0.2, "height": 0.3},
+    {"use": "screen", "at": [49.05, 18.75], "id": "screen", "w": 66.9, "h": 29.06, "frame": [9.2, 3.82, 2.9, 3.82], "kind": "epaper", "pixels": [296, 128], "height": 1.05, "title": {"tr": "E-kâğıt ekran", "en": "E-paper screen"}, "info": {"tr": "Her nokta içinde minik siyah ve beyaz taneler vardır; elektrik onları öne ya da arkaya iter ve orada kalırlar. Resim bu yüzden elektriksiz de durur. Kendi ışığı yoktur, karanlıkta okunmaz.", "en": "Every dot holds tiny black and white grains. Electricity pushes them to the front or the back and there they stay, so the picture remains without power. It makes no light, so you cannot read it in the dark."}},
+    {"use": "silk-path", "at": [49.05, 18.75], "w": 70.9, "h": 33.06, "width": 1.3, "color": "#c3c9c4", "d": "M-34.45 -15.53H34.45V15.53H-34.45z"},
+    {"use": "block", "at": [9.8, 18.75], "w": 6.6, "h": 36.1, "tone": "#f6f7f5", "r": 0.2, "height": 1.1, "material": "plastic-white"},
+    {"use": "silk-text", "at": [89.87, 13.66], "text": "BUSY", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [87.33, 13.66], "text": "RES", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [89.87, 16.2], "text": "D/C", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [87.33, 16.2], "text": "CS", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [89.87, 18.74], "text": "SCL", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [87.33, 18.74], "text": "SDA", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [89.87, 21.28], "text": "GND", "size": 0.68, "weight": 700},
+    {"use": "silk-text", "at": [87.33, 21.28], "text": "VCC", "size": 0.68, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "size", "where": "Print on the back: VCC 3.3-5V", "when": {"tr": "Modülün VCC pini.", "en": "VCC pin of the module."}},
+    "supplyVoltsMax": {"value": 5, "source": "size", "where": "Print on the back: VCC 3.3-5V", "when": {"tr": "Modülün VCC pini. Ekranın kendisi regülatörden 3,3 V alır.", "en": "VCC pin of the module. The display itself gets 3.3 V from the regulator."}},
+    "supplyMilliamps": {"value": 5.5, "source": "panel", "where": "page 9, Panel DC Characteristics, typical operating current", "when": {"tr": "Yalnız resim değişirken. Resim dururken neredeyse hiç akım çekmez.", "en": "Only while the picture changes. A picture that stays needs almost no current."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "panel", "where": "page 9, Panel DC Characteristics, typical peak current", "when": {"tr": "Resim değişirken çok kısa süren en yüksek akım.", "en": "The highest current for a very short time while the picture changes."}},
+    "inputHighVoltsMin": {"value": 2.64, "source": "panel", "where": "page 9, section 6.2 Panel DC Characteristics, high level input voltage at least 0.8 times the supply of the panel; calculated for 3.3 V", "when": {"tr": "Ekran modüldeki 3,3 V ile çalışırken.", "en": "While the display runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.3, "source": "size", "where": "Print on the back: I/O 3.3V", "when": {"tr": "VCC'ye 5 V versen de geçerlidir.", "en": "Also true when VCC gets 5 V."}}
+  },
+  "works": {
+    "as": "ssd1680",
+    "pins": {"command": "DC", "select": "CS", "reset": "RES", "busy": "BUSY"},
+    "source": "panel",
+    "where": "Mechanical drawing, page 6: driver SSD1680; terminal table of section 5, note 5-4: BUSY is high while the picture changes"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 3,3 V'a, GND'yi GND'ye bağla.", "en": "Connect VCC to 3.3 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL'yi kartın SPI saat pinine, SDA'yı SPI veri çıkışına bağla: ESP32'de 18 ve 23.", "en": "Connect SCL to the SPI clock pin and SDA to the SPI data output of your board: 18 and 23 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "CS, D/C, RES ve BUSY için dört boş dijital pin seç. ESP32'de 5, 17, 16 ve 4 uygundur.", "en": "Choose four free digital pins for CS, D/C, RES and BUSY. On an ESP32 5, 17, 16 and 4 will do."}, "pins": ["CS", "DC", "RES", "BUSY"]},
+    {"text": {"tr": "GxEPD2 kütüphanesinde GxEPD2_290_BS sınıfını kullan. Pinler sağdayken yatay yazı için setRotation(3) yaz. Yazı baş aşağı çıkarsa 1 yaz.", "en": "In the GxEPD2 library use the class GxEPD2_290_BS. For text along the long side with the pins on the right write setRotation(3). If the text is upside down, write 1."}},
+    {"text": {"tr": "Kaldırmadan önce ekranı beyaza boya ve yüzü yukarı sakla. Panelin üreticisi böyle ister.", "en": "Before you put it away, paint the screen white and store it face up. The maker of the panel asks for this."}},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta RES, D/C, CS, SCL ve SDA için seviye çevirici koy.", "en": "On a 5 V board such as an Uno use a level shifter for RES, D/C, CS, SCL and SDA."}, "pins": ["RES", "DC", "CS", "SCL", "SDA"]}
+  ],
+  "sources": [
+    {"id": "size", "title": "WeAct-EpaperModule-2.9, drawing of the board with pin names, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.EpaperModule/blob/master/Hardware/WeAct-EpaperModule-2.9%20Board%20Shape%20%E5%A4%96%E5%BD%A2.pdf", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "WeAct-EpaperModule, circuit diagram, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.EpaperModule/blob/master/Hardware/WeAct-EpaperModule-2.13_2.9%20SchDoc.pdf", "accessed": "2027-01-01"},
+    {"id": "panel", "title": "YRD0290BBS800F6 panel, 2.9 inch, 296 x 128, data sheet as published by WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.EpaperModule/blob/master/Doc/2.9%20Inch%20Black%26Write/%E8%8B%B1%E7%91%9E%E8%BE%BEYRD0290BBS800F6HP-M7.pdf", "accessed": "2027-01-01"},
+    {"id": "example", "title": "EpaperModuleTest_Arduino_ESP32, example program for the e-paper modules, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.EpaperModule/blob/master/Example/EpaperModuleTest_Arduino_ESP32/EpaperModuleTest_Arduino_ESP32.ino", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 91.8 x 37.5 mm, holes, notch, pins and the place of the glass: drawing of the maker, turned to show the front. Glass and dot area: drawing of the panel. The names of the pins are printed on the back; they are drawn on the front here. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Only SPI with four lines works here; the maker calls it the default. Library class: example program of the maker. Which setRotation is upright on the real glass is not stated by the maker; 3 is upright in the program. The dot area sits 2.9 mm from the far edge, measured in the drawing of the panel."
+  }
+}

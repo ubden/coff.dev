@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "generic/collision-switch-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Collision switch module YL-99",
+  "title": {"tr": "Çarpma anahtarı modülü (YL-99)", "en": "Collision switch module (YL-99)"},
+  "category": "switch",
+  "summary": {"tr": "Robotun önüne takılan uzun kollu anahtar: araç duvara değince kol içeri girer ve OUT 0 olur. Uzaklık sensörünün göremediği cam ve kumaş gibi engelleri de yakalar. Ama ancak değince haber verir; hızlı giden bir araç o anda durmuş olmaz, bu yüzden yavaş sür.", "en": "A switch with a long lever for the front of a robot: when the car touches a wall the lever goes in and OUT becomes 0. It also catches things that a distance sensor misses, such as glass and cloth. But it tells you only at the touch, and a fast car does not stop at once, so drive slowly."},
+  "aliases": ["YL-99", "crash sensor", "collision switch", "çarpma sensörü", "çarpışma anahtarı", "limit switch", "sınır anahtarı", "mikro switch", "bumper", "tampon", "microswitch"],
+  "size": [28.6, 14],
+  "pcb": {"outline": {"shape": "path", "d": "M9.6 0H28.6V14H9.6Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "OUT", "at": [26.25, 4.46], "kind": "output", "side": "right", "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Serbestken 10 kΩ dirençle 1'dir, kol bastırılınca 0 olur.", "en": "At rest a 10 kΩ resistor keeps it at 1; it becomes 0 when the lever is pushed."}, "source": "shop"}]},
+    {"id": "GND", "at": [26.25, 7.0], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "GND ortadaki pindir, VCC ise kenarda. Birçok modülde sıra başkadır; teli takmadan yazıyı oku.", "en": "GND is the middle pin and VCC is at the edge. Many modules have another order; read the print before you plug in."}, "source": "shop"}]},
+    {"id": "VCC", "at": [26.25, 9.54], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"]}
+  ],
+  "contacts": [["OUT", "GND"]],
+  "resistors": [["VCC", "OUT", 10000], ["VCC", ".l", 1000]],
+  "leds": [[".l", "OUT"]],
+  "drawing": [
+    {"use": "leg", "at": [26.25, 4.46], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [26.25, 7.0], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [26.25, 9.54], "to": [6, 0], "width": 0.64},
+    {"use": "block", "at": [26.25, 7.0], "w": 2.5, "h": 7.62, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "mounting-hole", "at": [21.1, 11.0], "d": 3.2},
+    {"use": "silk-text", "at": [23.9, 4.0], "text": "OUT", "size": 0.95, "weight": 600, "rot": 90},
+    {"use": "silk-text", "at": [23.9, 7.0], "text": "GND", "size": 0.95, "weight": 600, "rot": 90},
+    {"use": "silk-text", "at": [23.9, 10.1], "text": "VCC", "size": 0.95, "weight": 600, "rot": 90},
+    {"use": "silk-frame", "at": [16.5, 3.6], "w": 2.2, "h": 4.6, "width": 0.15},
+    {"use": "passive", "at": [16.5, 3.6], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "silk-frame", "at": [19.9, 3.6], "w": 2.2, "h": 4.6, "width": 0.15},
+    {"use": "passive", "at": [19.9, 3.6], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "silk-frame", "at": [16.5, 8.7], "w": 2.2, "h": 4.6, "width": 0.15},
+    {"use": "led-chip", "at": [16.5, 8.7], "id": "light", "rot": 90, "color": "green", "size": "0805", "light": "pin-low:OUT", "title": {"tr": "Işık", "en": "Light"}, "info": {"tr": "Kol bastırılınca yanar.", "en": "Lit while the lever is pushed."}},
+    {"use": "silk-text", "at": [16.9, 12.6], "text": "YL-99", "size": 1.1, "weight": 600},
+    {"use": "disc", "at": [10.6, 9.9], "d": 0.9, "tone": "#eef1f3", "height": 0.05},
+    {"use": "block", "at": [10.9, 1.9], "w": 5.4, "h": 1.2, "tone": "#c9cdd1", "r": 0.5, "height": 1, "material": "metal"},
+    {"use": "block", "at": [10.9, 7.3], "w": 5.4, "h": 1.2, "tone": "#c9cdd1", "r": 0.5, "height": 1, "material": "metal"},
+    {"use": "block", "at": [10.9, 12.3], "w": 5.4, "h": 1.2, "tone": "#c9cdd1", "r": 0.5, "height": 1, "material": "metal"},
+    {"use": "block", "at": [2.2, 4.4], "w": 0.9, "h": 1.1, "tone": "#c0392b", "r": 0.1, "height": 5.4},
+    {"use": "block", "at": [4.6, 7.3], "w": 4.2, "h": 12.9, "tone": "#3a3e43", "r": 0.2, "height": 6, "id": "body", "title": {"tr": "Anahtar", "en": "Switch"}, "info": {"tr": "Üstündeki 2A 125V AC yazısı anahtarın kendisi içindir. Bu modül yalnız kartının sinyali içindir; hiçbir zaman prizle kullanma.", "en": "The print 2A 125V AC belongs to the bare switch. This module is only for the signal of your board; never use it with the mains."}},
+    {"use": "block", "at": [7.5, 7.3], "w": 2.6, "h": 13.0, "tone": "#e9e7df", "r": 0.3, "height": 6.1, "material": "plastic-white"},
+    {"use": "disc", "at": [7.5, 4.1], "d": 2.0, "tone": "#5c564b", "height": 6.15},
+    {"use": "disc", "at": [7.5, 10.5], "d": 2.0, "tone": "#5c564b", "height": 6.15},
+    {"use": "silk-text", "at": [4.6, 7.3], "text": "2A 125V AC", "size": 1.05, "weight": 600, "rot": -90, "color": "#a5abb1"},
+    {"use": "cable", "at": [1.6, 7.5], "color": "#cfd4d8", "width": 0.9, "z": 4, "points": [[0.8, -5.2], [0.6, -4.9], [-1.1, 6.0]], "id": "lever", "hand": "press:0", "moves": [1.3, 0], "title": {"tr": "Metal kol", "en": "Metal lever"}, "info": {"tr": "Bir yere çarpınca içeri girer ve anahtarı kapatır. Yaklaşık 2,5 mm gitmesi yeter.", "en": "Goes in when it hits something and closes the switch. About 2.5 mm of travel is enough."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Operating Ratings, Vcc range 3.3 to 5 V (typical)"},
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Operating Ratings, Vcc range 3.3 to 5 V (typical)", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver, çünkü OUT da bu gerilime çıkar.", "en": "Only with a 5 V board. With a 3.3 V board give it 3.3 V, because OUT rises to this voltage as well."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi kartının sinyal gerilimine (Uno'da 5 V, ESP32'de 3,3 V), ortadaki GND'yi GND'ye, OUT'u bir dijital pine bağla.", "en": "Connect VCC to the signal voltage of your board (5 V on an Uno, 3.3 V on an ESP32), the middle pin GND to GND and OUT to a digital pin."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "digitalRead kol bastırılınca 0 verir. Robotta 0 görünce önce motorları durdur, sonra biraz geri git ve dön.", "en": "digitalRead gives 0 while the lever is pushed. In a robot stop the motors first when you see 0, then go back a little and turn."}, "pins": ["OUT"]},
+    {"text": {"tr": "Kartı tek vida tutar, çarpınca dönebilir. Dönmesin diye yanına küçük bir dayanak koy.", "en": "One screw holds the board and a hit may turn it. Put a small stop next to it."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Collision Switch Module, ProtoSupplies", "url": "https://protosupplies.com/product/collision-switch-module/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 19 x 14 mm, 25 mm long with the switch, print and order of the pins from the photos and the measures of the shop. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The resistor of the light is read from a photo (102, 1 kΩ). The colour of the light is not named by the shop and is our choice. The place of the hole is measured from a photo."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "joy-it/sbc-oled01v2",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "SBC-OLED01V2",
+  "title": {"tr": "Yedi pinli OLED ekran 0,96 inç (SBC-OLED01V2)", "en": "OLED display 0.96 inch with seven pins (SBC-OLED01V2)"},
+  "category": "display",
+  "summary": {"tr": "Yedi pini olan 128 x 64 noktalı ekran. Kutudan I2C ayarıyla çıkar, yani dört tel yeter: GND, VCC, SCL ve SDA. Ölçüm değerlerini ya da küçük bir çizgi grafiği göstermek için uygundur. Öteki üç pin, arkadaki direnci SPI'ye taşıyanlar içindir; onları bağlayınca ekran kendiliğinden SPI olmaz.", "en": "A display with 128 x 64 dots and seven pins. It comes set to I2C, so four wires are enough: GND, VCC, SCL and SDA. It suits readings or a small line chart. The other three pins are for people who move the resistor on the back to SPI; wiring them does not turn the display into an SPI one."},
+  "chip": "SSD1306",
+  "aliases": ["SSD1306", "OLED 7 pin", "7 pinli OLED", "0.96", "0,96 inç", "128x64", "SPI OLED", "I2C OLED", "OLED ekran", "RES DC CS", "SBC-OLED01"],
+  "size": [27, 28],
+  "pcb": {"outline": {"shape": "path", "d": "M0.3 0H26.7A0.3 0.3 0 0 1 27 0.3V27.7A0.3 0.3 0 0 1 26.7 28H20.7V26.3H6.75V28H0.3A0.3 0.3 0 0 1 0 27.7V0.3A0.3 0.3 0 0 1 0.3 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [5.88, 1.95], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "VCC", "at": [8.42, 1.95], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "GND en kenarda, VCC ikinci sıradadır. Başka bir ekranın yerine takarken teli takmadan önce yazıyı oku.", "en": "GND is at the edge and VCC comes second. If it takes the place of another display, read the print before you connect the wires."}, "source": "manual"}]},
+    {"id": "SCL", "at": [10.96, 1.95], "kind": "input", "side": "top", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Saat hattı. Arkadaki direnci SPI'ye taşırsan SPI saati olur.", "en": "The clock line. It becomes the SPI clock if you move the resistor on the back to SPI."}, "source": "manual"}]},
+    {"id": "SDA", "at": [13.5, 1.95], "kind": "io", "side": "top", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Veri hattı. SPI'de de veri buradan girer.", "en": "The data line. With SPI the data goes in here too."}, "source": "manual"}]},
+    {"id": "RES", "optional": true, "at": [16.04, 1.95], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 yapınca çip baştan başlar. Üretici I2C'de bu pini Raspberry Pi örneğinde boş bırakır. Arduino örneğinde RST pinine bağlar; o teli program yüklerken çıkarman gerekir.", "en": "A 0 starts the chip again. With I2C the maker leaves it open in the example for the Raspberry Pi. In the one for the Arduino it goes to RST, and that wire has to come off while you upload."}, "source": "manual"}]},
+    {"id": "DC", "optional": true, "at": [18.58, 1.95], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile kullanılır: 1 iken gelen veri resimdir, 0 iken komuttur. I2C'de boş bırak.", "en": "Only used with SPI: at 1 the bytes are picture, at 0 they are commands. Leave it open with I2C."}, "source": "manual"}]},
+    {"id": "CS", "optional": true, "at": [21.12, 1.95], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile kullanılır, 0 iken ekran dinler. I2C'de boş bırak.", "en": "Only used with SPI; the display listens while it is 0. Leave it open with I2C."}, "source": "manual"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.15, 2.25], "d": 2.0},
+    {"use": "mounting-hole", "at": [24.85, 2.25], "d": 2.0},
+    {"use": "mounting-hole", "at": [2.15, 25.9], "d": 2.0},
+    {"use": "mounting-hole", "at": [24.85, 25.9], "d": 2.0},
+    {"use": "silk-text", "at": [5.88, 4.15], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [8.42, 4.15], "text": "VCC", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [10.96, 4.15], "text": "SCL", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [13.5, 4.15], "text": "SDA", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [16.04, 4.15], "text": "RES", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [18.58, 4.15], "text": "DC", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [21.12, 4.15], "text": "CS", "size": 1.05, "weight": 700},
+    {"use": "block", "at": [13.5, 25.6], "w": 12, "h": 2.9, "tone": "#a9762a", "r": 0.2, "height": 0.4},
+    {"use": "block", "at": [13.55, 25.5], "w": 10.2, "h": 3.2, "tone": "#26282b", "r": 0.2, "height": 0.45},
+    {"use": "block", "at": [13.5, 22.95], "w": 14.9, "h": 2.6, "tone": "#26282b", "r": 0.2, "height": 0.45},
+    {"use": "screen", "at": [13.5, 12.75], "id": "screen", "w": 21.74, "h": 10.86, "frame": [2.48, 2.1, 2.48, 3.6], "kind": "oled", "pixels": [128, 64], "colors": [["#5cb8ff", 64]], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, bu ekranda noktalar mavidir. Hep aynı yazıyı günlerce gösterirsen o noktalar yaşlanır ve soluk kalır.", "en": "Every dot makes its own light; on this display the dots are blue. If the same text stays on for days, those dots grow old and stay pale."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "sheet", "where": "Technical data, operating voltage 3.3 - 5 V"},
+    "supplyVoltsMax": {"value": 5, "source": "sheet", "where": "Technical data, operating voltage 3.3 - 5 V", "when": {"tr": "VCC pini, çalışma aralığının üst ucu.", "en": "The VCC pin, upper end of the working range."}},
+    "ioVoltsMax": {"value": 3.3, "source": "sheet", "where": "Technical data, logic level 3.3 V", "when": {"tr": "Üretici, Uno gibi 5 V ile çalışan kartlarda SCL ve SDA için araya seviye çevirici koymanı ister.", "en": "With boards that work at 5 V, such as an Uno, the maker wants a level shifter for SCL and SDA."}}
+  },
+  "i2c": {"addresses": ["0x3c", "0x3d"], "source": "sheet"},
+  "works": {
+    "as": "ssd1306",
+    "source": "datasheet",
+    "where": "Command table and graphic display data RAM"
+  },
+  "guide": [
+    {"text": {"tr": "GND'yi GND'ye, VCC'yi 3,3 V pinine bağla.", "en": "Connect GND to GND and VCC to 3.3 V."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "SDA ve SCL'yi kartın aynı adlı pinlerine bağla: ESP32'de 21 ve 22, Pico'da 4 ve 5. Uno'da (A4 ve A5) araya seviye çevirici koy.", "en": "Connect SDA and SCL to the pins with the same names: 21 and 22 on an ESP32, 4 and 5 on a Pico. On an Uno (A4 and A5) put a level shifter in between."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit SSD1306 kütüphanesinde Adafruit_SSD1306 display(128, 64, &Wire, -1); yaz ve display.begin(SSD1306_SWITCHCAPVCC, 0x3C); ile başlat.", "en": "With the library Adafruit SSD1306 write Adafruit_SSD1306 display(128, 64, &Wire, -1); and start it with display.begin(SSD1306_SWITCHCAPVCC, 0x3C);."}},
+    {"text": {"tr": "Ekran siyah kalırsa önce display.display(); satırının olup olmadığına, sonra adrese bak. Arkadaki direnç öteki yuvadaysa adres 0x3D olur.", "en": "If the display stays black, look first for the line display.display(); and then at the address. With the resistor on the back in the other place it is 0x3D."}}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "0.96 inch OLED display SBC-OLED01V2, datasheet, Joy-IT", "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01V2/SBC-OLED01V2_Datasheet-EN_2026-12-30.pdf", "accessed": "2027-01-01"},
+    {"id": "manual", "title": "0.96\" OLED Display SBC-OLED01V2, manual (German), Joy-IT", "url": "https://joy-it.net/files/files/Produkte/SBC-OLED01V2/SBC-OLED01V2_Anleitung.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SSD1306 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver datasheet, Solomon Systech", "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 27 x 28 mm from the datasheet; print, holes, pins and glass from the front picture in the manual, lit area as in the SSD1306 displays of 0.96 inch. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Use over SPI, after moving the resistor, is not calculated; RES, DC and CS have no effect. The manual gives 3 to 5 V for VCC, the datasheet 3.3 to 5 V; we took the datasheet. The place of the lit area is that of other 0.96 inch displays with this chip."
+  }
+}

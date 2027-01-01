@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "bourns/pec11r-4220f-s0024",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "PEC11R-4220F-S0024",
+  "title": {"tr": "Döner kodlayıcı, kartsız (PEC11R)", "en": "Rotary encoder without a board (PEC11R)"},
+  "category": "switch",
+  "summary": {"tr": "Sonsuza kadar dönen ve her tıkta haber veren düğme; basınca ayrı bir düğme gibi de çalışır. Kendi kutunu yaparken ses ya da menü ayarı için kutunun yüzüne somunla takılır. KY-040 modülünden farkı, üstünde hiç direnç olmamasıdır: INPUT_PULLUP yazmazsan rastgele sayar.", "en": "A knob that turns without end and reports every click; pressed, it works as a button too. It is bolted to the front of a case of your own for volume or menus. Unlike the KY-040 module it carries no resistors at all: without INPUT_PULLUP it counts at random."},
+  "aliases": ["PEC11R", "PEC11R-4220F-S0024", "PEC11", "EC11", "rotary encoder", "encoder", "enkoder", "döner düğme", "ses düğmesi", "volume knob", "24 detent", "24 pulse"],
+  "size": [14, 16.6],
+  "pins": [
+    {"id": "A", "at": [4.5, 16.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Pulse A"], "notes": [{"level": "info", "text": {"tr": "Mili bir tık çevirince bir kez C'ye bağlanır ve ayrılır. Saat yönünde çevirirken B'den önce değişir.", "en": "With every click of the shaft it is joined to C and let go once. When you turn clockwise it changes before B."}, "source": "datasheet"}]},
+    {"id": "C", "at": [7, 16.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "İki kontağın ortak ucu. GND'ye gider.", "en": "The common end of both contacts. It goes to GND."}, "source": "datasheet"}]},
+    {"id": "B", "at": [9.5, 16.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Pulse B"], "notes": [{"level": "caution", "text": {"tr": "Direnci yoktur. Programda INPUT_PULLUP yaz ya da 10 kΩ ile 5 V'a bağla, yoksa pin havada kalır.", "en": "It has no resistor. Write INPUT_PULLUP in the program or connect it to 5 V through 10 kΩ, or the pin floats."}, "source": "datasheet"}]},
+    {"id": "1", "optional": true, "at": [4.5, 0.3], "kind": "passive", "style": "lead", "side": "top", "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Mile basınca 2 ile birleşir. Birini bir dijital pine, öbürünü GND'ye bağla.", "en": "Joined with 2 while you press the shaft. Connect one to a digital pin and the other to GND."}, "source": "datasheet"}]},
+    {"id": "2", "optional": true, "at": [9.5, 0.3], "kind": "passive", "style": "lead", "side": "top", "functions": ["Button"]}
+  ],
+  "contacts": [["A", "C"], ["B", "C"], ["1", "2"]],
+  "drawing": [
+    {"use": "leg", "at": [4.5, 14.8], "to": [0, 1.5], "width": 0.8},
+    {"use": "leg", "at": [7, 14.8], "to": [0, 1.5], "width": 0.8},
+    {"use": "leg", "at": [9.5, 14.8], "to": [0, 1.5], "width": 0.8},
+    {"use": "leg", "at": [4.5, 1.8], "to": [0, -1.5], "width": 0.8},
+    {"use": "leg", "at": [9.5, 1.8], "to": [0, -1.5], "width": 0.8},
+    {"use": "block", "at": [0.9, 8.3], "w": 1.4, "h": 2.5, "tone": "#b9bec4", "r": 0.2, "height": 2, "material": "metal"},
+    {"use": "block", "at": [13.1, 8.3], "w": 1.4, "h": 2.5, "tone": "#b9bec4", "r": 0.2, "height": 2, "material": "metal"},
+    {"use": "block", "at": [7, 8.3], "w": 12.5, "h": 13.4, "tone": "#2f8f6b", "r": 0.3, "height": 4.5},
+    {"use": "block", "at": [7, 8.3], "w": 12.5, "h": 11.6, "tone": "#c6cacc", "r": 0.5, "height": 6.5, "material": "metal", "id": "encoder", "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "İçinde mille dönen bir disk ve iki kontak vardır. Bir turda 24 tık hissedersin. Milin sonu yoktur: konumu değil, yalnız kaç tık döndüğünü bildirir.", "en": "Inside are a disc that turns with the shaft and two contacts. You feel 24 clicks in a turn. The shaft has no end stop: it reports the number of clicks, not a position."}},
+    {"use": "disc", "at": [2.4, 3.7], "d": 1.1, "tone": "#9aa1a7", "height": 6.6, "material": "metal"},
+    {"use": "disc", "at": [2.4, 12.9], "d": 1.1, "tone": "#9aa1a7", "height": 6.6, "material": "metal"},
+    {"use": "disc", "at": [11.6, 3.7], "d": 1.1, "tone": "#9aa1a7", "height": 6.6, "material": "metal"},
+    {"use": "disc", "at": [11.6, 12.9], "d": 1.1, "tone": "#9aa1a7", "height": 6.6, "material": "metal"},
+    {"use": "disc", "at": [7, 8.3], "d": 7, "tone": "#9aa1a7", "height": 13.5, "material": "metal", "id": "thread", "title": {"tr": "Dişli boyun", "en": "Threaded neck"}, "info": {"tr": "M7 vida dişi vardır. Kutunun deliğinden geçirip somunla sıkarsın, karta yük binmez.", "en": "It has an M7 thread. Put it through the hole of a case and tighten the nut, so the circuit board carries no load."}},
+    {"use": "shaft", "at": [7, 8.3], "d": 6, "tone": "#d3d7d9", "height": 26.5, "cut": 1.5, "from": 13.5, "id": "shaft", "hand": "turn:notches", "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "Çevirmek ve basmak içindir. Düz yüzü, takılan düğme başlığının kaymasını önler.", "en": "For turning and pressing. Its flat side keeps a knob cap from slipping."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Electrical Characteristics, contact rating 10 mA at 5 VDC; Switch Characteristics, power rating 10 mA at 5 VDC", "when": {"tr": "Kontaklar ve basma düğmesi için.", "en": "For the contacts and for the push button."}},
+    "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 1, Electrical Characteristics, contact rating 10 mA at 5 VDC; Switch Characteristics, power rating 10 mA at 5 VDC", "when": {"tr": "Kartın pinini okumak için bol bol yeter. LED ya da röleyi doğrudan bununla açma.", "en": "Plenty for reading it with a pin of a board. Do not switch an LED strip or a relay with it directly."}}
+  },
+  "senses": [
+    {"id": "notches"}
+  ],
+  "works": {
+    "as": "encoder",
+    "pins": {"a": "A", "b": "B"},
+    "source": "datasheet",
+    "where": "page 3, Quadrature Output Table: turned clockwise, A changes before B; 24 detents and 24 pulses in a turn from How To Order"
+  },
+  "guide": [
+    {"text": {"tr": "C'yi GND'ye, A ile B'yi iki dijital pine bağla. Uno'da 2 ve 3 en iyisidir, çünkü değişimi kaçırmadan haber verirler.", "en": "Connect C to GND and A and B to two digital pins. On an Uno 2 and 3 are best, because they report a change without missing it."}, "pins": ["A", "B", "C"]},
+    {"text": {"tr": "Basma düğmesi için 1'i bir dijital pine, 2'yi GND'ye bağla.", "en": "For the push button connect 1 to a digital pin and 2 to GND."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programda bütün bu pinler için INPUT_PULLUP yaz. Basılınca ve kontak kapanınca 0 okursun.", "en": "Write INPUT_PULLUP for all these pins in the program. You read 0 while it is pressed and while a contact is closed."}},
+    {"text": {"tr": "Encoder kütüphanesini kullanırsan sayı bir tıkta 4 artar; tık sayısı için 4'e böl.", "en": "With the Encoder library the count goes up by 4 for one click; divide by 4 to get the clicks."}},
+    {"text": {"tr": "Kontaklar 2 ms kadar titreyebilir. Sayı atlarsa A ve B ile GND arasına üreticinin çizdiği gibi 10 nF koy.", "en": "The contacts can bounce for up to 2 ms. If counts get lost, put 10 nF between A or B and GND as the maker draws it."}, "pins": ["A", "B"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "PEC11R Series, 12 mm incremental encoder, data sheet REV. 04/26, Bourns", "url": "https://www.bourns.com/docs/product-datasheets/pec11r.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Body 12.5 x 13.4 mm, legs 2.5 mm apart, 7.5 and 7 mm from the middle, M7 thread, shaft 6 mm: drawings on pages 2 and 3 of the data sheet, seen from the side of the shaft. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-02",
+    "open": "The filter of the maker also has a 10 kΩ resistor in front of each capacitor. Encoders sold as EC11 look alike, but many have 20 clicks; the middle leg is the common one there too, which was not checked. Each leg is drawn a little longer than the sheet shows."
+  }
+}
