@@ -12,6 +12,8 @@ export interface Scenario {
   file: string;
   name: string;
   checks: Check[];
+  /** The steps of the file that each check comes from, such as "3-5": one check does the work of several. */
+  places: string[];
   /** Steps that have no match here, or why the whole file could not be read. */
   notes: Text[];
 }
@@ -55,7 +57,7 @@ function controlled(type: string, control: string, value: unknown, now: Hands, b
 
 /** Turns the steps of a scenario into checks of ours. `itemOf` finds the item of a part by its uid. */
 export function stepsOf(file: ProgramFile, d: WokwiDiagram, brought: Pick<Brought, 'names' | 'things' | 'end' | 'hands'>, itemOf: (uid: string) => Item | undefined): Scenario {
-  const out: Scenario = { file: file.name, name: file.name.slice(file.name.lastIndexOf('/') + 1).replace(/(\.test|\.scenario)?\.ya?ml$/i, ''), checks: [], notes: [] };
+  const out: Scenario = { file: file.name, name: file.name.slice(file.name.lastIndexOf('/') + 1).replace(/(\.test|\.scenario)?\.ya?ml$/i, ''), checks: [], places: [], notes: [] };
   let data: unknown;
   try {
     data = readYaml(file.text);
@@ -79,8 +81,14 @@ export function stepsOf(file: ProgramFile, d: WokwiDiagram, brought: Pick<Brough
   const checks: Check[] = [];
   // The world as the attributes of the parts describe it, before the power comes.
   let now: Check = { run: 0, ...(hands.size && { hold: Object.fromEntries(hands) }) };
+  /** The first and the last step that are in `now`. */
+  let [first, last] = [1, 0];
   const next = (): void => {
-    if (now.run || now.hold || now.send !== undefined || now.until || now.volts) checks.push(now);
+    if (now.run || now.hold || now.send !== undefined || now.until || now.volts) {
+      checks.push(now);
+      out.places.push(last > first ? `${first}-${last}` : `${first}`);
+      first = last + 1;
+    }
     now = { run: 0 };
   };
   const looked = () => now.volts !== undefined;
@@ -93,6 +101,7 @@ export function stepsOf(file: ProgramFile, d: WokwiDiagram, brought: Pick<Brough
   const text = (v: unknown): string => (Array.isArray(v) ? String.fromCharCode(...v.map(Number).filter((c) => Number.isInteger(c) && c >= 0 && c < 256)) : typeof v === 'object' && v !== null ? text((v as Record<string, unknown>).text ?? (v as Record<string, unknown>).value ?? '') : String(v ?? ''));
 
   steps.slice(0, MOST_STEPS).forEach((raw: unknown, i) => {
+    last = i;
     const [[step, value] = ['', null]] = Object.entries((typeof raw === 'object' && raw) || { [String(raw)]: null }).filter(([k]) => k !== 'name') as [string, unknown][];
     const all = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>;
     const id = String(all['part-id'] ?? '');
@@ -106,6 +115,7 @@ export function stepsOf(file: ProgramFile, d: WokwiDiagram, brought: Pick<Brough
         // One check runs for a minute at most.
         for (let rest = seconds + now.run; ; next()) {
           now.run = Math.min(60, rest);
+          last = i + 1;
           if ((rest -= 60) <= 0 || checks.length > MOST_STEPS) return;
         }
       }
@@ -172,16 +182,19 @@ export function stepsOf(file: ProgramFile, d: WokwiDiagram, brought: Pick<Brough
         hold(uid, { ...without, finger: [round(x), round(y)] });
         if (step !== 'touch') return;
         now.run = secondsOf(all.duration) ?? 0.05;
+        last = i + 1;
         return hold(uid, without);
       }
       case 'take-screenshot':
-        return skip(i, 'ekran resmi karşılaştırılmadı, çünkü buradaki ekranlar başka boyda çizilir. "coff test --update" kendi resimlerini yazar.', 'the picture was not compared, because displays are drawn in another size here. "coff test --update" writes pictures of its own.');
+        return skip(i, 'ekran resmi karşılaştırılmadı, çünkü buradaki ekranlar başka boyda çizilir. Resim karşılaştırmak için bir .check.json dosyasında "looks" kullan.', 'the picture was not compared, because displays are drawn in another size here. To compare pictures use "looks" in a .check.json file.');
       default:
         return skip(i, `"${step.slice(0, 40)}" adımının burada karşılığı yok.`, `there is no match for the step "${step.slice(0, 40)}" here.`);
     }
   });
   if (steps.length > MOST_STEPS) out.notes.push({ tr: `${file.name}: ilk ${MOST_STEPS} adım alındı.`, en: `${file.name}: the first ${MOST_STEPS} steps were taken.` });
+  last = Math.min(steps.length, MOST_STEPS);
   next();
+  if (!checks.length) out.places.push('1');
   out.checks = checks.length ? checks : [{ run: 1 }];
   out.notes.push(...left.values());
   return out;

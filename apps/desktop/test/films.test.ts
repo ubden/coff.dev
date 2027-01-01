@@ -94,8 +94,11 @@ describe('the list of recordings', () => {
     for (let i = 1; i <= FILMS_KEPT.project + 2; i++) await keepFilm('desk', film(i));
     await keepFilm('other', film(1));
     expect((await filmsOf('desk')).map((f) => f.made)).toEqual([10, 9, 8, 7, 6, 5, 4, 3]);
-    await dropFilm('desk/10');
+    const undo = await dropFilm('desk/10');
     expect(await filmsOf('desk')).toHaveLength(7);
+    undo();
+    await vi.waitFor(async () => expect((await filmsOf('desk')).map((f) => f.made)[0]).toBe(10));
+    await dropFilm('desk/10');
     const back = forgetFilms('desk');
     expect(await filmsOf('desk')).toHaveLength(0);
     back();

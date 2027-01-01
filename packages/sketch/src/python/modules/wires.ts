@@ -1,5 +1,6 @@
 import { dallas } from '../../devices/climate-onewire.ts';
 import { Dht } from '../../devices/climate-dht.ts';
+import { unheard } from '../../devices/own.ts';
 import { OneWire } from '../../libraries/climate-onewire.ts';
 import { data, field, int, kind, register, room, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
@@ -167,6 +168,8 @@ class Climate extends Instance {
     const here = nameOf(m, pin.n);
     if (!sensor) {
       m.pause(1000);
+      const own = unheard(world.bus.at(pin.n), 'DHT');
+      if (own) failed(m, 'ETIMEDOUT', own.tr, own.en);
       const other = [...world.chip.pins].find(([n]) => n !== pin.n && sensors(n).length);
       if (other) failed(m, 'ETIMEDOUT', `DHT sensörü ${other[1].id} pinine bağlı, program ise ${here} pinini kullanıyor.`, `The DHT sensor is connected to pin ${other[1].id}, but the program uses pin ${here}.`);
       failed(m, 'ETIMEDOUT', `${here} pininde cevap veren DHT sensörü yok. DATA ucunu bu pine, VDD ucunu + hattına, GND ucunu GND pinine bağla.`, `No DHT sensor answers on pin ${here}. Connect DATA to this pin, VDD to plus and GND to GND.`);

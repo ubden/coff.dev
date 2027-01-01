@@ -1,5 +1,6 @@
 import { mode, takes, write } from '../core.ts';
 import { Hx711 } from '../devices/measure-weight.ts';
+import { unheard } from '../devices/own.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 
@@ -33,6 +34,8 @@ class Scale {
     if (this.data < 0) return m.world.note('hx711 begin', 'Tartı okunamıyor, çünkü setup içinde scale.begin(DT pini, SCK pini) yok.', 'The scale cannot be read because scale.begin(DT pin, SCK pin) is missing in setup.');
     const swapped = bus.at(this.data).some((c) => c.device instanceof Hx711 && c.pin === c.device.clock);
     if (swapped) return m.world.note('hx711 wires', `HX711 ters bağlı: ${this.data} numaralı pinde SCK, ${this.clock} numaralı pinde DT var. scale.begin(DT, SCK) içindeki sırayı ya da kabloları değiştir.`, `The HX711 is the wrong way round: SCK is on pin ${this.data} and DT on pin ${this.clock}. Change the order in scale.begin(DT, SCK) or swap the wires.`);
+    const own = unheard([...bus.at(this.data), ...bus.at(this.clock)], 'HX711');
+    if (own) return m.world.note('hx711 wires', own.tr, own.en);
     m.world.note('hx711 wires', `HX711 cevap vermiyor. DT ${this.data}, SCK ${this.clock} numaralı pine bağlı olmalı, modülün de elektriği olmalı.`, `The HX711 does not answer. DT belongs to pin ${this.data} and SCK to pin ${this.clock}, and the module needs power.`);
   }
 

@@ -2,7 +2,7 @@ import type { SenseKind } from './senses.ts';
 import type { Item, Text } from './types.ts';
 
 /** Something that can be set on a chip of one's own while the power is on. Its number goes to the program of the chip. */
-export type Control = { id: string; label: Text; start: number } & (
+export type Control = { id: string; label: Text; start: number; /** The description names no start, so the program does, with the second value of `attr_init`. */ open?: true } & (
   | { type: 'range'; min: number; max: number; step: number; unit: string }
   | { type: 'switch' }
   | { type: 'choice'; options: { value: number; label: Text }[] }
@@ -14,6 +14,8 @@ export interface OwnChip {
   name: string;
   /** Another word for every other content, so that drawings and programs of an older one are not used again. */
   stamp: string;
+  /** What is printed on it, when that is not the same in both languages. */
+  printed?: string;
   /** Its program, and what is wrong with it. */
   code: string;
   controls: Control[];
@@ -28,7 +30,7 @@ export const OWN = 'own/';
 export const isOwn = (id: string): boolean => id.startsWith(OWN);
 
 /** Tells drawings of one item from those of another. */
-export const lookOf = (item: Item): string => (item.own ? `${item.id}#${item.own.stamp}` : item.id);
+export const lookOf = (item: Item): string => (item.own ? `${item.id}#${item.own.stamp}${item.own.printed ?? ''}` : item.id);
 
 /** A control in the words of a sense, for everything that changes what is around a part. */
 export const controlSense = (c: Control): SenseKind & { id: string } => {

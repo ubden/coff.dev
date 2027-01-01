@@ -1331,7 +1331,8 @@ class Compiler {
       const lib = this.sees(e.name) ? this.libNames.get(e.name)?.value : undefined;
       return typeof lib === 'number' ? lib : undefined;
     }
-    if (e.k === 'size') return sizeOf(e.type ?? this.measured(e.of!), this.sizes);
+    // A text in quotes is a list of letters with a zero at its end, and no pointer yet.
+    if (e.k === 'size') return e.of?.k === 'text' ? e.of.bytes.length + 1 : sizeOf(e.type ?? this.measured(e.of!), this.sizes);
     if (e.k === 'unary' && (e.op === '-' || e.op === '~' || e.op === '+') && !this.meant(e)) {
       const v = this.known(e.of);
       const t = v === undefined ? undefined : this.typeOf(e);
@@ -2951,7 +2952,9 @@ class Compiler {
       const t = this.typeOf(of);
       return t.k === 'fn' ? { k: 'value', type: this.meet(t, args) } : (called(t) ?? fail(of.at, 'Bu bir fonksiyon değil.', 'This is not a function.'));
     }
-    const v = this.find(of.name);
+    // Inside of a class its own function comes before a variable outside that has the same name.
+    const hidden = this.home && (methodsOf(this.home, of.name).length || this.drawnOf(this.home, of.name).length) && !this.near(of.name);
+    const v = hidden ? undefined : this.find(of.name);
     const vt = v && (v.type.k === 'ref' ? v.type.to : v.type);
     if (vt) return vt.k === 'fn' ? { k: 'value', type: this.meet(vt, args) } : (called(vt) ?? fail(of.at, `"${of.name}" bir değişken, fonksiyon gibi çağrılamaz.`, `"${of.name}" is a variable and cannot be called like a function.`));
     const { home } = this;

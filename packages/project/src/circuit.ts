@@ -165,7 +165,7 @@ export class Circuit {
     return upper && lower ? Math.round(set.volts * (1 + upper / lower) * 100) / 100 : undefined;
   }
 
-  /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. */
+  /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. Undefined where nobody knows it. */
   addressOf(p: Placed, item: Item): string | undefined {
     const { addresses, legs, leg } = item.i2c ?? {};
     // A leg that hangs loose counts as ground; most chips pull it down.
@@ -176,6 +176,8 @@ export class Circuit {
       const chosen = joined.rails.length ? leg.plus : joined.grounds.length ? leg.ground : on('I2C SDA') ? leg.sda : on('I2C SCL') ? leg.scl : undefined;
       if (chosen) return chosen;
     }
+    // The program of a chip of one's own chooses. With another setting nobody knows what it does.
+    if (item.own) return Object.entries(p.props ?? {}).some(([id, v]) => /addr/i.test(id) && Number(v) !== item.own!.controls.find((c) => c.id === id)?.start) ? undefined : addresses?.[0];
     return addresses && String(propOf(item, p.props, 'address') ?? addresses[0]);
   }
 

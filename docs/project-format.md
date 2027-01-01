@@ -61,6 +61,6 @@ chips/counter/chip.json   chips of one's own, with chip.c
 
 So a change in a program is a change in one file, and `git diff` shows it. The app writes and reads such a folder; in a browser it is a `.zip` file with the same contents. `coff run <folder>` runs it, see [command-line.md](command-line.md).
 
-Folders are called after the name of the board on the desk, or after its model. Files that somebody adds to them belong to the program when the folder is opened again.
+Folders are called after the name of the board on the desk, or after its model, with a number when a further file of the program has that name already. Files that somebody adds to them belong to the program when the folder is opened again.
 
 `circuit.coff` also has `saved`, the list of the files that were written with it. When the project is saved into the same folder again, those of them that it no longer has are deleted. Nothing else in the folder is touched.

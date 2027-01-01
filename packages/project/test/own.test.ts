@@ -1,4 +1,4 @@
-import { drawItem, toSvg } from '@coff/catalog';
+import { drawItem, lookOf, toSvg } from '@coff/catalog';
 import { deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { BrokenChip, bringChips, changedChip, checkProject, chipSides, writeJson, chipFiles, chipItem, chipName, cleanSvg, crc32, openChips, readChip, readDrawing, readProject, settingsOf, withChip, withoutChip, writeChip, writeProject, zip, zipChip, type ChipFiles, type Project } from '../src/index.ts';
@@ -145,6 +145,11 @@ describe('the files of a chip', () => {
     const all = { name: 'light', chip: { ...chip, picture: png(4, 4) } };
     expect(await openChips(new TextEncoder().encode(writeChip(all)))).toEqual([all]);
     expect([...chipFiles(all).keys()]).toEqual(['light.chip.json', 'light.chip.c', 'light.png']);
+    // A picture that is too big is not left out without a word.
+    for (const length of [320_000, 500_000]) {
+      const why = await openChips(zip(chipFiles(all).set('light.png', new Uint8Array(length)))).catch((e: unknown) => (e instanceof BrokenChip ? e.words().en : 'other'));
+      expect(why).toBe('The chip "light": The picture is too big. It can have 300 KB at most.');
+    }
     expect(await openChips(zipChip(all))).toEqual([all]);
   });
 
@@ -175,6 +180,17 @@ describe('the files of a chip', () => {
   });
 });
 
+describe('the words on a chip', () => {
+  it('stand there in the language of the person, and move no pin', () => {
+    const [en, tr] = (['en', 'tr'] as const).map((lang) => chipItem('x', { description: '{ "name": "A", "pins": ["GND", "OUT"], "look": { "text": { "tr": "Yağmur sensörü", "en": "Rain" } } }', program: '' }, lang).item!);
+    const words = (item: typeof en) => item!.drawing.flatMap((s) => ('text' in s ? [s.text] : []));
+    expect([words(en), words(tr)]).toEqual([['Rain'], ['Yağmur sensörü']]);
+    expect([tr!.size, tr!.pins]).toEqual([en!.size, en!.pins]);
+    // Each is drawn for itself.
+    expect(lookOf(tr!)).not.toBe(lookOf(en!));
+  });
+});
+
 describe('chips on their way into a project', () => {
   const a: ChipFiles = { description: '{ "pins": ["GND", "A"] }', program: PROGRAM };
   const b: ChipFiles = { ...a, program: `${PROGRAM}// another\n` };
@@ -186,6 +202,8 @@ describe('chips on their way into a project', () => {
     expect(withChip(one.project, { name: 'x', chip: a })).toEqual({ project: one.project, name: 'x' });
     const two = withChip(one.project, { name: 'x', chip: b })!;
     expect([two.name, two.project.chips]).toEqual(['x-2', { x: a, 'x-2': b }]);
+    // Pasted once more it is the chip that is there, and not a third one.
+    expect(withChip(two.project, { name: 'x', chip: b })).toEqual({ project: two.project, name: 'x-2' });
     expect(withChip(desk(Object.fromEntries(Array.from({ length: 50 }, (_, i) => [`c${i}`, a]))), { name: 'x', chip: a })).toBeUndefined();
   });
 

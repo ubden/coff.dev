@@ -17,7 +17,7 @@ const SHAPES = 4000;
 const DEEP = 40;
 
 const wrong = (tr: string, en: string): { wrong: Text } => ({ wrong: { tr, en } });
-const TOO_BIG = wrong('Resim çok büyük. En çok 300 KB olabilir.', 'The picture is too big. It can have 300 KB at most.');
+export const TOO_BIG = wrong('Resim çok büyük. En çok 300 KB olabilir.', 'The picture is too big. It can have 300 KB at most.');
 
 /** Looks at a picture of a project. Gives it back safe to show, or says what is wrong with it. */
 export function readDrawing(href: string): Drawing | { wrong: Text } {

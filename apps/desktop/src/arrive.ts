@@ -1,6 +1,6 @@
 import { filmInPage, projectInPage } from '@coff/canvas';
 import type { Text } from '@coff/catalog';
-import { fromFolder, isProjectFolder, isWokwiFile, isZip, limited, readProject, readWokwiFolder, textOf, unzip, withoutFolder, type Loose, type Project, type WokwiFolder } from '@coff/project';
+import { BrokenChip, fromFolder, isProjectFolder, isWokwiFile, isZip, limited, readProject, readWokwiFolder, textOf, unzip, withoutFolder, type Loose, type Project, type WokwiFolder } from '@coff/project';
 import { SHARE } from './texts-share.ts';
 
 /** What may come in: no circuit is bigger, and a damaged or hostile file does not fill the memory. */
@@ -156,7 +156,7 @@ export async function fetchArrival(address: Address, stopped: AbortSignal, get: 
     return await readArrival(new Blob([data]), address.name);
   } catch (e) {
     if (e instanceof NoArrival || stopped.aborted) throw e;
-    throw new NoArrival((e as Error).message === 'too big' ? SHARE.tooBig : SHARE.noProject);
+    throw new NoArrival(e instanceof BrokenChip ? e.words() : (e as Error).message === 'too big' ? SHARE.tooBig : SHARE.noProject);
   }
 }
 

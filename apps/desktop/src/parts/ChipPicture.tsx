@@ -1,15 +1,15 @@
-import { BLEED, paintItem, readPicture, titleOf, type Item, type Pin } from '@coff/catalog';
+import { BLEED, lookOf, paintItem, readPicture, titleOf, type Item, type Pin } from '@coff/catalog';
 import type { NamedChip } from '@coff/project';
 import { ownItem } from '@coff/sketch';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { pictureOf, pinWords } from '../chip-items.ts';
-import { useText } from '../store.ts';
+import { useApp, useText } from '../store.ts';
 import { CHIPS } from '../texts-chips.ts';
 
 /** Draws an item into a box, with a picture of one's own once the browser has read it. */
 function usePainted(item: Item | undefined, scale: (item: Item) => number) {
   const box = useRef<HTMLDivElement>(null);
-  const stamp = item?.own?.stamp;
+  const look = item && lookOf(item);
   useEffect(() => {
     if (!item) return void box.current?.replaceChildren();
     let gone = false;
@@ -25,13 +25,13 @@ function usePainted(item: Item | undefined, scale: (item: Item) => number) {
     return () => {
       gone = true;
     };
-  }, [stamp]);
+  }, [look]);
   return box;
 }
 
 /** Small picture of a chip that does not have to be in the project. */
 export function ChipThumb({ named, width, height }: { named: NamedChip; width: number; height: number }) {
-  const { item } = ownItem(named.name, named.chip);
+  const { item } = ownItem(named.name, named.chip, useApp((s) => s.lang));
   const box = usePainted(item, ({ size: [w, h] }) => Math.min(width / (w + 2 * BLEED), height / (h + 2 * BLEED), 7));
   return <div ref={box} className="thumb" style={{ width, height }} aria-hidden="true" />;
 }

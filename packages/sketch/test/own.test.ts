@@ -139,6 +139,22 @@ describe('what a person sets', () => {
     expect(d.volts('c', 'OUT')).toBeCloseTo(1000 / 1040, 4);
   });
 
+  it('begins where its program says when the description names no start', () => {
+    const code = `
+      void chip_init() {
+        uint32_t cold = attr_init("cold", -5), free = attr_init("free", 300);
+        uint32_t warm = attr_init_float("warm", 21.5), set = attr_init("set", 7);
+        printf("%d %d %g %d\\n", (int)attr_read(cold), (int)attr_read(free), attr_read_float(warm), (int)attr_read(set));
+      }`;
+    const range = (id: string, more: object = {}) => ({ id, label: id, type: 'range', min: -40, max: 125, step: 0.5, ...more });
+    const controls = { controls: [range('cold'), range('free'), range('warm'), range('set', { start: 3 })] };
+    const d = alone(['VCC', 'GND'], code, controls).run(0.001);
+    // The slider stands there too, and never outside of its ends.
+    expect(d.items.get('own/t')!.own!.controls.map((c) => c.start)).toEqual([-5, 125, 21.5, 3]);
+    expect(d.log()).toEqual(['-5 125 21.5 3']);
+    expect(alone(['VCC', 'GND'], code, controls, { cold: 8 }).run(0.001).log()).toEqual(['8 125 21.5 3']);
+  });
+
   it('reads words', () => {
     const d = alone(['VCC', 'GND'], `
       void chip_init() {
@@ -153,6 +169,20 @@ describe('what a person sets', () => {
     d.run(0.001);
     expect(d.wrong()).toBeUndefined();
     expect(d.log()).toEqual(['5 hello 3 hel']);
+  });
+
+  it('knows letters outside of ASCII in the names of pins, in texts and in its log', () => {
+    const d = alone(['VCC', 'GND', 'ÇIKIŞ'], `
+      void chip_init() {
+        pin_init("ÇIKIŞ", OUTPUT_HIGH);
+        string_t s = attr_string_init("words");
+        char buf[32];
+        string_read(s, buf, 32);
+        printf("Yazı %s: %u\\n", buf, string_get_length(s));
+        printf("ışık");
+      }`, {}, { words: 'Göl' }).run(0.001);
+    expect(d.wrong()).toBeUndefined();
+    expect(d.log()).toEqual(['Yazı Göl: 4', 'ışık']);
   });
 });
 
@@ -308,9 +338,13 @@ describe('a chip that changes', () => {
     expect(d.log()).toEqual(['old 1', 'old 2']);
     d.change((p) => ({ ...p, wires: [...p.wires, { id: 'x', from: ['r', '1'], to: ['b', '+'], color: 'red' }] })).run(0.001);
     expect(d.log()).toEqual(['old 1', 'old 2', 'old 3']);
+    // Somebody reads the other language now.
+    d.lang = 'tr';
+    d.change((p) => p).run(0.001);
+    expect(d.log()).toEqual(['old 1', 'old 2', 'old 3', 'old 4']);
     d.change((p) => ({ ...p, chips: { t: chip(['VCC', 'GND'], code('new')) } })).run(0.0015);
     expect(d.log()).toEqual(['new 1']);
-    expect(d.chip().log[0]!.at).toBeCloseTo(0.0045, 6);
+    expect(d.chip().log[0]!.at).toBeCloseTo(0.0055, 6);
     d.change((p) => ({ ...p, wires: p.wires.filter((w) => w.id !== 'w1') })).run(0.001);
     expect(d.chip().runner.on).toBe(false);
     d.change((p) => ({ ...p, wires: [...p.wires, { id: 'w1', from: ['b', '-'], to: ['c', 'GND'], color: 'black' }] })).run(0.0015);

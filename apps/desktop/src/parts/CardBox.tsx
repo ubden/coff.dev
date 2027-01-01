@@ -1,12 +1,11 @@
 import '../style-share.css';
 import { CARD_ROOM, fitCard, readImage, writeImage, type CardFile, type Loose } from '@coff/project';
-import { fromBytes } from '@coff/sketch';
+import { CardDisk as Disk, fromBytes, lay } from '@coff/sketch';
 import { useRef, useState } from 'react';
-// The package gives these out together with everything else once its list knows them.
-import { Disk, lay } from '../../../../packages/sketch/src/devices/store-files.ts';
 import { handOver } from '../save.ts';
 import { app, edit, useApp, useText } from '../store.ts';
 import { CARD } from '../texts-card.ts';
+import { counted } from '../texts-share.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 
@@ -34,7 +33,7 @@ export function CardBox({ uid, disk, act }: { uid: string; disk: Disk; act: (wha
   const keepNow = () => {
     const { files, over } = fitCard(taken(disk));
     keep(files);
-    setTold(over ? { words: text(CARD.over).replace('{}', String(over)).replace('{}', String(CARD_ROOM.files)).replace('{}', String(CARD_ROOM.bytes / 1000)), wrong: true } : null);
+    setTold(over ? { words: text(counted(over, CARD.over)).replace('{}', String(CARD_ROOM.files)).replace('{}', String(CARD_ROOM.bytes / 1000)), wrong: true } : null);
   };
   const fill = (files: readonly Loose[]) => {
     let lost: string[] = [];
@@ -50,7 +49,7 @@ export function CardBox({ uid, disk, act }: { uid: string; disk: Disk; act: (wha
       const image = await readImage(file);
       const back = taken(disk);
       const lost = fill(image.files).length + image.over;
-      setTold({ words: `${text(CARD.opened).replace('{}', String(image.files.length)).replace('{}', image.kind)}${lost ? ` ${text(CARD.lost).replace('{}', String(lost))}` : ''}`, back });
+      setTold({ words: `${text(CARD.opened).replace('{}', String(image.files.length)).replace('{}', image.kind)}${lost ? ` ${text(counted(lost, CARD.lost))}` : ''}`, back });
     } catch {
       setTold({ words: text(CARD.noImage), wrong: true });
     }
@@ -68,7 +67,7 @@ export function CardBox({ uid, disk, act }: { uid: string; disk: Disk; act: (wha
       <header>
         <strong>{text(CARD.withProject)}</strong>
       </header>
-      <p className="quiet">{stored ? text(same(stored, now!) ? CARD.kept : CARD.changed).replace('{}', String(stored.length)) : text(CARD.notKept)}</p>
+      <p className="quiet">{stored ? text(counted(stored.length, same(stored, now!) ? CARD.kept : CARD.changed)) : text(CARD.notKept)}</p>
       <div className="actions">
         {(!stored || !same(stored, now!)) && <Button icon="save" label={text(stored ? CARD.again : CARD.keep)} disabled={!count && !stored} onClick={keepNow} />}
         {stored && <Button icon="trash" label={text(CARD.forget)} onClick={() => (keep(undefined), setTold(null))} />}

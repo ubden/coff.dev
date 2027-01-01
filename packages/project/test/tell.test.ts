@@ -21,6 +21,24 @@ describe('a circuit in words', () => {
     expect(tellCircuit(project, catalogue, 'en')).not.toContain('- Danger');
   });
 
+  it('shows the program of a Raspberry Pi as Python, also when the project does not say so', () => {
+    const items = new Map([['pi', { ...catalogue.get('uno')!, id: 'pi', chip: 'BCM2711' }]]);
+    const words = tellCircuit({ ...project, items: [{ uid: 'p', item: 'pi', at: [0, 0], rot: 0, code: 'print(1)' }], wires: [] }, items, 'en');
+    expect(words).toContain('```python\nprint(1)');
+  });
+
+  it('names the libraries of the project by what a program writes to get them, without their texts', () => {
+    const libraries = [
+      { name: 'Knob', files: [{ name: 'Knob.h', text: '// SECRET' }, { name: 'Knob.cpp', text: '' }] },
+      { name: 'Many', files: Array.from({ length: 30 }, (_, n) => ({ name: `m${n + 10}.h`, text: '' })) },
+    ];
+    const words = tellCircuit({ ...project, libraries }, catalogue, 'en');
+    expect(words).toContain('## Libraries in the project\n- Knob: Knob.h\n- Many: m10.h, ');
+    expect(words).toContain('m21.h, …');
+    expect(words).not.toMatch(/SECRET|m22\.h/);
+    expect(tellCircuit(project, catalogue, 'tr')).not.toContain('kütüphaneler');
+  });
+
   it('manages an empty desk and a part it does not know', () => {
     expect(tellCircuit(build({}), catalogue, 'en')).toContain('Nothing is connected yet.');
     const strange = build({ u: 'uno' });

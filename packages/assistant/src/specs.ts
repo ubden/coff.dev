@@ -1,3 +1,4 @@
+import { CHIP_WISH } from './chip.ts';
 import type { Schema } from './schema.ts';
 
 /** A tool as a model sees it. */
@@ -10,7 +11,7 @@ export interface Spec<Name extends string = string> {
 }
 
 /** Tools that exist twice: for circuits in files (the server for Claude Code and Codex) and for the circuit on the desk (the chat). */
-export type SharedName = 'find_parts' | 'describe_part' | 'read_circuit' | 'write_circuit' | 'check_circuit' | 'run_circuit' | 'find_examples' | 'explain_error' | 'list_libraries';
+export type SharedName = 'find_parts' | 'describe_part' | 'read_circuit' | 'write_circuit' | 'write_chip' | 'check_circuit' | 'run_circuit' | 'find_examples' | 'explain_error' | 'list_libraries';
 
 export const LOOKS = { readOnlyHint: true, openWorldHint: false } as const;
 export const WRITES = { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false } as const;
@@ -92,6 +93,14 @@ export function specsFor(place: 'files' | 'desk'): { [Name in SharedName]: Spec<
         : `Changes the circuit on the desk in front of the person, and checks the connections. ${HOW_TO_WRITE} If something is wrong with the request, nothing is changed.`,
       { ...(files && { file: { type: 'string', description: 'A .coff file inside the folder of the server' } }), ...WISH },
       needed,
+      WRITES,
+    ),
+    write_chip: tool(
+      'write_chip',
+      'Make or change a chip',
+      `${files ? 'Puts a chip that is not in the catalogue into a .coff file, or changes one there' : 'Gives the project a chip that is not in the catalogue, or changes one that it has'}: its pins, its look and a program in C that says how it behaves. After that write_circuit takes it as the part "own/<name>". If something is wrong, nothing is ${files ? 'written' : 'changed'} and the answer names the line.`,
+      { ...(files && { file: { type: 'string', description: 'A .coff file inside the folder of the server' } }), ...CHIP_WISH },
+      [...needed, 'name'],
       WRITES,
     ),
     check_circuit: tool('check_circuit', 'Check the connections', 'Looks for wiring mistakes without running anything: missing resistors, wrong voltage, shorted supplies, pins that cannot do what is asked of them.', circuit, needed),

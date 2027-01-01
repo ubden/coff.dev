@@ -1,4 +1,4 @@
-import type { Project } from '@coff/project';
+import type { ProgramFile, Project } from '@coff/project';
 
 /** What went wrong inside of the page since it was opened, the last of it. Goes nowhere by itself. */
 const troubles: string[] = [];
@@ -17,11 +17,17 @@ const TEXT = String.raw`"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'`;
 /** Stars in place of what looks like a password: a text that is given to such a name, and the second one a network is joined with. */
 export const hideSecrets = (code: string): string =>
   code
-    .replace(new RegExp(String.raw`([\p{L}_][\p{L}\d_]*)(\s*(?:\[\s*\d*\s*\])?\s*(?:=|:)\s*)(${TEXT})`, 'gu'), (all, name: string, between: string) => (SECRET.test(name) ? `${name}${between}"***"` : all))
+    .replace(new RegExp(String.raw`([\p{L}_][\p{L}\d_]*)(["']?\s*(?:\[\s*\d*\s*\])?\s*(?:=|:)\s*)(${TEXT})`, 'gu'), (all, name: string, between: string) => (SECRET.test(name) ? `${name}${between}"***"` : all))
     .replace(new RegExp(String.raw`(#define\s+)(\S+)(\s+)(${TEXT})`, 'gu'), (all, define: string, name: string, between: string) => (SECRET.test(name) ? `${define}${name}${between}"***"` : all))
     .replace(new RegExp(String.raw`(\.(?:begin|connect|softAP|addAP|config)\s*\(\s*(?:[\p{L}\d_.]+|${TEXT})\s*,\s*)(${TEXT})`, 'gu'), '$1"***"');
 
-export const forReport = (project: Project): Project => ({ ...project, items: project.items.map((i) => (i.code === undefined ? i : { ...i, code: hideSecrets(i.code) })) });
+/** Passwords often stand in a file of their own, such as secrets.h. */
+const hidden = <T extends { files?: ProgramFile[] }>(of: T): T => (of.files ? { ...of, files: of.files.map((f) => ({ ...f, text: hideSecrets(f.text) })) } : of);
+export const forReport = (project: Project): Project => ({
+  ...project,
+  items: project.items.map((i) => hidden(i.code === undefined ? i : { ...i, code: hideSecrets(i.code) })),
+  ...(project.libraries && { libraries: project.libraries.map(hidden) }),
+});
 
 /** A new report on GitHub with the version, the system and the last troubles written in. The person sees all of it before it is sent. */
 export function reportAddress(version: string, system: string): string {

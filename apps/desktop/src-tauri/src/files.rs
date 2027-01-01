@@ -22,8 +22,23 @@ const CIRCUIT: &str = "circuit.coff";
 #[serde(default)]
 struct Before {
     name: String,
+    items: Vec<Part>,
     /// The files that it wrote next to the circuit.
     saved: Vec<String>,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Part {
+    /// Where the program of a board lies.
+    folder: String,
+}
+
+impl Before {
+    /// A list from somebody else may name files that were never a part of the project.
+    fn owns(&self, name: &str) -> bool {
+        name.split_once('/').is_some_and(|(top, _)| top == "libraries" || top == "chips" || self.items.iter().any(|p| p.folder == top))
+    }
 }
 
 /// The place of a file in the folder. Neither its name nor a link in the folder leads out of it.
@@ -60,7 +75,7 @@ pub fn save_folder(app: tauri::AppHandle, name: String, project: String, files: 
     // Nothing is written until every place is known to be good.
     let now = files.iter().map(|(name, text)| inside(&root, name).map(|to| (to, text))).collect::<Result<Vec<_>, String>>()?;
     // Many disks take Lamp.h and lamp.h for the same file.
-    let gone = before.saved.iter().filter(|old| old.contains('/') && !files.iter().any(|(name, _)| name.eq_ignore_ascii_case(old)));
+    let gone = before.saved.iter().filter(|old| before.owns(old) && !files.iter().any(|(name, _)| name.eq_ignore_ascii_case(old)));
     let gone = gone.map(|old| inside(&root, old)).collect::<Result<Vec<_>, String>>()?;
     for (to, text) in now {
         std::fs::create_dir_all(to.parent().unwrap_or(&root)).map_err(|e| e.to_string())?;

@@ -68,6 +68,7 @@ describe('a chip of one\'s own without a window', { timeout: 60_000 }, () => {
     expect(use('write_chip', { file: 'a.coff', name: '../x', ...SENSOR }).bad).toBe(true);
     expect(use('write_chip', { file: 'a.coff', name: 'new', program: '' }).bad).toBe(true);
     expect(use('write_circuit', { file: 'a.coff', parts: { x: 'own/dark' } }).text).toContain('the catalogue has no "own/dark"');
+    expect(use('describe_part', { id: 'own/light' })).toMatchObject({ bad: true, text: expect.stringContaining('read_circuit') });
     expect(readFileSync(join(folder, 'a.coff'), 'utf8')).toBe(before);
   });
 
@@ -93,9 +94,14 @@ describe('a chip of one\'s own without a window', { timeout: 60_000 }, () => {
     const ran = await coff('run', join(folder, 'b.coff'), '--for', '0.3', '--expect=-1');
     expect(ran.code).toBe(1);
     expect(ran.said).toMatch(/eye: its program stopped\. Line 3: /);
+    // The log has the words of the chip alone, whatever language the person reads.
+    expect(ran.said).not.toContain('Log of the chip');
     data.chips.light.description = '{ "name": "x" }';
     writeFileSync(join(folder, 'c.coff'), JSON.stringify(data));
     expect(await coff('run', join(folder, 'c.coff'))).toMatchObject({ code: 2, said: expect.stringContaining('The description of the chip "light", line 1') });
+    delete data.chips;
+    writeFileSync(join(folder, 'd.coff'), JSON.stringify(data));
+    expect(await coff('check', join(folder, 'd.coff'))).toMatchObject({ code: 2, said: expect.stringContaining('uses chips that are not in the file: light') });
   });
 
   it('is taken out again', () => {

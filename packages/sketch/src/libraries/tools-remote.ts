@@ -1,4 +1,5 @@
 import { SerialLine, digital, mode, pulse, takes } from '../core.ts';
+import { unheard } from '../devices/own.ts';
 import { IrReceiver } from '../devices/tools-remote.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
@@ -65,6 +66,8 @@ class Receiver {
     const at = (n: number): IrReceiver | undefined => m.world.bus.at(n).find((c): c is { device: IrReceiver; pin: string } => c.device instanceof IrReceiver && c.pin === c.device.out)?.device;
     const part = at(pin);
     if (part) return part;
+    const own = unheard(m.world.bus.at(pin), 'IRremote');
+    if (own) return void m.world.note('ir pin', own.tr, own.en);
     const other = [...m.world.chip.pins.keys()].find((n) => at(n));
     m.world.note('ir pin', other === undefined ? `${pin} numaralı pinde elektriği olan bir kızılötesi alıcı yok. OUT bacağı bu pine, diğerleri GND ve + hattına bağlanır.` : `Kızılötesi alıcı ${other} numaralı pine bağlı, program ise ${pin} numaralı pini dinliyor.`, other === undefined ? `There is no infrared receiver with power at pin ${pin}. Its OUT belongs to this pin, the other legs to GND and plus.` : `The infrared receiver is connected to pin ${other}, but the program listens to pin ${pin}.`);
     return undefined;

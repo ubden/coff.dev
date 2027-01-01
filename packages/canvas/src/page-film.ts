@@ -97,12 +97,12 @@ export const FILM_STYLE = `
 @media print{.film,.said-box,#run{display:none}}
 `;
 
-/** The button, the time bar and what the boards print. */
-export function filmBar(film: Film, names: ReadonlyMap<string, string>, lang: 'tr' | 'en', esc: (s: string) => string): { bar: string; said: string } {
+/** The button, the time bar and what the boards print. `linux`: those that print into a terminal. */
+export function filmBar(film: Film, names: ReadonlyMap<string, string>, linux: ReadonlySet<string>, lang: 'tr' | 'en', esc: (s: string) => string): { bar: string; said: string } {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   return {
     bar: `<div class="film" role="group" aria-label="${t('Kayıt', 'Recording')}" hidden><button type="button" id="play">${t('Oynat', 'Play')}</button><input type="range" id="time" min="0" max="${film.frames}" value="0" step="1" aria-label="${t('Kayıttaki an', 'Moment of the recording')}"><output id="clock"></output></div>`,
-    said: film.said.map(([uid]) => `<div class="said-box" hidden><h2>${t('Seri port', 'Serial port')}${film.said.length > 1 ? ` · ${esc(names.get(uid) ?? '')}` : ''}</h2><pre class="said" data-said="${esc(uid)}" tabindex="0"></pre></div>`).join(''),
+    said: film.said.map(([uid]) => `<div class="said-box" hidden><h2>${linux.has(uid) ? 'Terminal' : t('Seri port', 'Serial port')}${film.said.length > 1 ? ` · ${esc(names.get(uid) ?? '')}` : ''}</h2><pre class="said" data-said="${esc(uid)}" tabindex="0"></pre></div>`).join(''),
   };
 }
 
@@ -133,7 +133,7 @@ export const FILM_SCRIPT = `
       const [w, h] = data.shots[shot];
       if (at < 0 || !screen.dots) screen.dots = new ImageData(w, h);
       const { data: dots } = screen.dots;
-      for (const i of way) { const c = numbers(data.shots[i][3]); let d = 0; for (let k = 0; k < c.length; k += 3) { d += c[k]; const color = data.colors[c[k + 2]]; for (const end = d + c[k + 1]; d < end; d++) dots.set([color >>> 24, (color >>> 16) & 255, (color >>> 8) & 255, color & 255], d * 4); } }
+      for (const i of way) { const c = numbers(data.shots[i][3]); let d = 0; for (let k = 0; k < c.length; k += 3) { d += c[k]; const color = data.colors[c[k + 2]]; for (const end = Math.min(d + c[k + 1], w * h); d < end; d++) dots.set([color >>> 24, (color >>> 16) & 255, (color >>> 8) & 255, color & 255], d * 4); } }
       screen.shot = shot;
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;

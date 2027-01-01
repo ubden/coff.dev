@@ -1,4 +1,4 @@
-import { OWN, type Control, type Item, type Pin, type PinKind, type Point, type Prop, type Shape, type Side, type Text } from '@coff/catalog';
+import { OWN, type Control, type Item, type Lang, type Pin, type PinKind, type Point, type Prop, type Shape, type Side, type Text } from '@coff/catalog';
 import { readJson, type Mistake, type Read } from './own-json.ts';
 import { PICTURE_ROOM, readDrawing, type Drawing } from './own-picture.ts';
 
@@ -63,7 +63,7 @@ interface Described {
   sides: Record<Side, string[]>;
   controls: Control[];
   display?: [number, number];
-  look: { kind: (typeof LOOKS)[number]; color: (typeof COLORS)[number]; text: string; width?: number; places: Map<string, Point>; screen?: [number, number, number] };
+  look: { kind: (typeof LOOKS)[number]; color: (typeof COLORS)[number]; text: Text; width?: number; places: Map<string, Point>; screen?: [number, number, number] };
   electric: { supply: [number, number]; draws: number; input: number; ohms: number; most: number; pull: number };
 }
 
@@ -84,15 +84,15 @@ export function stampOf(chip: ChipFiles): string {
   return (a >>> 0).toString(36) + (b >>> 0).toString(36) + text.length.toString(36);
 }
 
-/** The item of a chip, or what is wrong with its description. */
-export function chipItem(name: string, chip: ChipFiles): MadeChip {
+/** The item of a chip, or what is wrong with its description. `lang`: what is printed on it can be there in two languages. */
+export function chipItem(name: string, chip: ChipFiles, lang: Lang = 'en'): MadeChip {
   const read = readJson(chip.description);
   if (!('at' in read)) return { mistakes: [read] };
   const mistakes: Mistake[] = [];
   const drawing = chip.picture === undefined ? undefined : readDrawing(chip.picture);
   const said = describe(read, mistakes, name, drawing);
   if (!said || mistakes.some((m) => !m.note)) return { mistakes };
-  return { item: build(name, chip, said, drawing as Drawing | undefined), mistakes };
+  return { item: build(name, chip, said, drawing as Drawing | undefined, lang), mistakes };
 }
 
 /** Reads the description. Everything that is wrong goes into `mistakes`, each at its place. */
@@ -167,7 +167,7 @@ function describe(read: Read, mistakes: Mistake[], fallback: string, drawing: Dr
         bad(`${at}.id`, `"${c.id}" adında bir ayar zaten var.`, `There is a control "${c.id}" already.`);
         continue;
       }
-      const own = { id: c.id, label: words(c.label, `${at}.label`, c.id, 40) };
+      const own = { id: c.id, label: words(c.label, `${at}.label`, c.id, 40), ...(c.start === undefined && { open: true as const }) };
       const type = c.type ?? 'range';
       if (type === 'range') {
         known(c, at, ['id', 'label', 'type', 'min', 'max', 'step', 'start', 'unit']);
@@ -177,7 +177,7 @@ function describe(read: Read, mistakes: Mistake[], fallback: string, drawing: Dr
           bad(`${at}.max`, '"max" değeri "min" değerinden büyük olmalı.', '"max" has to be larger than "min".');
           continue;
         }
-        const step = number(c, at, 'step', 1, (max - min) / 1e6, max - min);
+        const step = number(c, at, 'step', max - min < 2 ? (max - min) / 100 : 1, (max - min) / 1e9, max - min);
         controls.push({ ...own, type, min, max, step, start: number(c, at, 'start', min, min, max), unit: c.unit === undefined ? '' : words(c.unit, `${at}.unit`, '', 8).en });
       } else if (type === 'switch') {
         known(c, at, ['id', 'label', 'type', 'start']);
@@ -210,7 +210,7 @@ function describe(read: Read, mistakes: Mistake[], fallback: string, drawing: Dr
     }
   }
 
-  const look: Described['look'] = { kind: drawing ? 'picture' : 'board', color: 'blue', text: name.en, places: new Map() };
+  const look: Described['look'] = { kind: drawing ? 'picture' : 'board', color: 'blue', text: name, places: new Map() };
   if (d.look !== undefined && !isObject(d.look)) bad('look', 'Görünüş şöyle yazılır: "look": { "kind": "board", "color": "blue" }', 'The look is written like this: "look": { "kind": "board", "color": "blue" }');
   else if (d.look) {
     const l = d.look;
@@ -222,7 +222,7 @@ function describe(read: Read, mistakes: Mistake[], fallback: string, drawing: Dr
     };
     look.kind = one('kind', LOOKS, look.kind);
     look.color = one('color', COLORS, look.color);
-    look.text = l.text === '' ? '' : words(l.text, 'look.text', name.en, 40).en;
+    if (l.text !== undefined) look.text = l.text === '' ? { tr: '', en: '' } : words(l.text, 'look.text', name.en, 40);
     if (l.width !== undefined) look.width = number(l, 'look', 'width', 25, 5, 200);
     if (l.places !== undefined) {
       if (!isObject(l.places)) bad('look.places', 'Pinlerin yeri milimetre olarak yazılır: "places": { "OUT": [2.54, 5.08] }', 'The places of pins are written in millimetres: "places": { "OUT": [2.54, 5.08] }');
@@ -272,9 +272,9 @@ const cents = (v: number): number => Math.round(v * 100) / 100;
 /** Kind of a pin after its name. What the program does with it is found out later, see packages/sketch/src/own/item.ts. */
 const kindOf = (name: string): PinKind => (GROUND.test(name) ? 'ground' : SUPPLY.test(name) ? 'supply' : 'io');
 
-function build(name: string, chip: ChipFiles, d: Described, drawing: Drawing | undefined): Item {
+function build(name: string, chip: ChipFiles, d: Described, drawing: Drawing | undefined, lang: Lang): Item {
   const { sides, look, display, electric } = d;
-  const { size, places, shapes, pcb } = look.kind === 'dip' ? asDip(d) : look.kind === 'picture' ? asPicture(d, drawing!) : asBoard(d);
+  const { size, places, shapes, pcb } = look.kind === 'dip' ? asDip(d, lang) : look.kind === 'picture' ? asPicture(d, drawing!) : asBoard(d, lang);
   const style = look.kind === 'dip' ? { style: 'lead' as const } : {};
   const pins = SIDES.flatMap((side) =>
     sides[side].flatMap((id, i): Pin[] => {
@@ -310,12 +310,15 @@ function build(name: string, chip: ChipFiles, d: Described, drawing: Drawing | u
       ioMilliampsSafe: limit(cents(electric.most / 2)),
     },
     works: { as: 'own', source: 'own' },
-    own: { name, stamp: stampOf(chip), code: chip.program, controls: d.controls, ...(display && { display }), ohms: { out: electric.ohms, pull: electric.pull } },
+    own: { name, stamp: stampOf(chip), ...(look.text.tr !== look.text.en && { printed: look.text[lang] }), code: chip.program, controls: d.controls, ...(display && { display }), ohms: { out: electric.ohms, pull: electric.pull } },
     sources: [],
     drawingSource: 'own',
     review: { state: 'draft', date: '' },
   };
 }
+
+/** The item when its controls begin somewhere else. */
+export const startsAt = (item: Item, controls: Control[]): Item => ({ ...item, props: { ...item.props, ...Object.fromEntries(controls.map((c): [string, Prop] => [c.id, propOf(c)])) }, own: { ...item.own!, controls } });
 
 /** What a control stands at when the power comes on. */
 const propOf = (c: Control): Prop =>
@@ -331,7 +334,8 @@ interface Layout {
 }
 
 /** A black package with two rows of legs. */
-function asDip({ sides, look }: Described): Layout {
+function asDip({ sides, look }: Described, lang: Lang): Layout {
+  const title = look.text[lang];
   const n = Math.max(sides.left.length, sides.right.length);
   for (const side of [sides.left, sides.right]) while (side.length < n) side.push('');
   const rows = n > 10 ? 15.24 : 7.62;
@@ -339,7 +343,7 @@ function asDip({ sides, look }: Described): Layout {
   return {
     size,
     places: (side, i) => [side === 'left' ? 0.4 : cents(rows + 0.4), cents(GRID * (i + 0.5))],
-    shapes: [{ use: 'dip', at: [cents(size[0] / 2), cents(size[1] / 2)], pins: n * 2, ...(rows > 8 && { rows }), ...(look.text && { text: [look.text.slice(0, Math.max(6, n * 3))] }) } as Shape],
+    shapes: [{ use: 'dip', at: [cents(size[0] / 2), cents(size[1] / 2)], pins: n * 2, ...(rows > 8 && { rows }), ...(title && { text: [title.slice(0, Math.max(6, n * 3))] }) } as Shape],
   };
 }
 
@@ -347,7 +351,10 @@ const LETTER = 0.68;
 const textRoom = (names: readonly string[]): number => Math.max(0, ...names.map((s) => s.length * LETTER * (s.length > 3 ? 1.28 : 1.6)));
 
 /** A small circuit board with its pins at the edges. Two rows of pins stand as far apart as the holes of a breadboard allow. */
-function asBoard({ sides, look, display }: Described): Layout {
+function asBoard({ sides, look, display }: Described, lang: Lang): Layout {
+  const title = look.text[lang];
+  // The pins stay where they are when the language changes, so there is room for the longer words.
+  const letters = Math.max(look.text.tr.length, look.text.en.length);
   const { left, right, top, bottom } = sides;
   const [l, r] = [textRoom(left), textRoom(right)];
   const [up, down] = [top.length ? textRoom(top) + 3 : 0, bottom.length ? textRoom(bottom) + 3 : 0];
@@ -355,20 +362,19 @@ function asBoard({ sides, look, display }: Described): Layout {
   const asked = look.width && Math.max(3, Math.round((look.width - 2.54) / GRID));
   const dots = display && (asked ? Math.max(5 / display[0], Math.min((asked * GRID - l - r - 8.1) / display[0], 100 / display[1])) : Math.min(0.5, Math.max(0.12, 12 / Math.max(...display)), 60 / display[0], 45 / display[1]));
   const screen = display && ([cents(display[0] * dots!), cents(display[1] * dots!)] as const);
-  const title = look.text ? Math.min(look.text.length * 1.15, 24) : 0;
   const middle = Math.max(screen ? screen[0] + 5 : 1.5, 0);
   // From one row of pins to the other.
-  const across = Math.max(asked ?? 3, Math.ceil(Math.max(l + r + 3 + middle, title - 1, (Math.max(top.length, bottom.length) + 1) * GRID) / GRID));
+  const across = Math.max(asked ?? 3, Math.ceil(Math.max(l + r + 3 + middle, Math.min(letters * 1.15, 24) - 1, (Math.max(top.length, bottom.length) + 1) * GRID) / GRID));
   const w = cents(across * GRID + 2.54);
-  const head = up || (look.text ? 0 : 0.6);
-  const start = head + (look.text ? 4.4 : 1.9);
+  const head = up || (title ? 0 : 0.6);
+  const start = head + (title ? 4.4 : 1.9);
   const long = Math.max(left.length, right.length);
   const body = Math.max((long - 1) * GRID + 1.9, screen ? screen[1] + 3.2 : 0, 2);
   const h = cents(start + body + down + (down ? 0 : 0.2));
   const along = (count: number) => cents(w / 2 - ((count - 1) * GRID) / 2);
   const size: [number, number] = [w, h];
   const shapes: Shape[] = [];
-  if (look.text) shapes.push({ use: 'silk-text', at: [cents(w / 2), cents(head + 2)], text: look.text, size: cents(Math.min(1.9, (w - 2) / (look.text.length * 0.62))), weight: 700, ...(look.color === 'white' && { color: '#22262a' }) } as Shape);
+  if (title) shapes.push({ use: 'silk-text', at: [cents(w / 2), cents(head + 2)], text: title, size: cents(Math.min(1.9, (w - 2) / (title.length * 0.62))), weight: 700, ...(look.color === 'white' && { color: '#22262a' }) } as Shape);
   if (screen) shapes.push({ use: 'screen', id: 'screen', at: [cents(w / 2 + (l - r) / 2), cents(start + body / 2 - 0.6)], w: screen[0], h: screen[1], frame: [0.9, 0.9, 0.9, 0.9], kind: 'tft', pixels: display, title: { tr: 'Ekran', en: 'Display' }, info: { tr: 'Çipin programı buraya çizer.', en: 'The program of the chip draws here.' } } as Shape);
   return {
     size,
@@ -412,6 +418,8 @@ export class BrokenChip extends Error {
   }
   words(): Text {
     const { line, text } = this.mistake;
+    // A file that is not there has no lines.
+    if (!line) return { tr: `"${this.chip}" çipi: ${text.tr}`, en: `The chip "${this.chip}": ${text.en}` };
     return { tr: `"${this.chip}" çipinin açıklaması, satır ${line}: ${text.tr}`, en: `The description of the chip "${this.chip}", line ${line}: ${text.en}` };
   }
 }

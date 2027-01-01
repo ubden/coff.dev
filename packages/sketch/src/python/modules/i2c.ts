@@ -1,6 +1,7 @@
 import { titleOf, type Text } from '@coff/catalog';
 import { mode } from '../../core.ts';
 import { pinWith, type Contact, type Device } from '../../devices/device.ts';
+import { without } from '../../devices/own.ts';
 import { addressOf } from '../../wiring.ts';
 import { int, kind, room, data, type Table } from '../native.ts';
 import { wait, type Steps } from '../later.ts';
@@ -127,6 +128,8 @@ export class I2c extends Instance {
     if (both(has(bus.at(this.sda.n), 'I2C SCL'), has(bus.at(this.scl.n), 'I2C SDA'))) return say('SDA ve SCL kablolarının yerini değiştir.', 'Swap the wires of SDA and SCL.');
     const loose = [this.sda, this.scl].filter((p) => !bus.wired(p.n)).map((p) => nameOf(m, p.n));
     if (loose.length) return say(`${loose.join(' ve ')} pinine bağlı bir şey yok. Program SDA için ${sda}, SCL için ${scl} kullanıyor.`, `Nothing is connected to ${loose.join(' and ')}. The program uses ${sda} for SDA and ${scl} for SCL.`);
+    const own = without(bus.at(this.sda.n), bus.at(this.scl.n));
+    if (own) return say(own.tr, own.en);
     say(`Parçanın SDA ucu ${sda}, SCL ucu ${scl} pinine bağlı olmalı, + ve GND kabloları da takılı olmalı.`, `SDA of the part belongs to ${sda} and SCL to ${scl}, and it needs its wires to plus and GND.`);
   }
 

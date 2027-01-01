@@ -264,6 +264,8 @@ export class Module {
   readonly name: string;
   readonly cells = new Map<string, Cell>();
   private readonly links = new Map<Code, Cell[]>();
+  /** True until its file has been read to the end. It stays so when a mistake stops it. */
+  busy = false;
   constructor(name: string, attrs: Record<string, Value> = {}) {
     this.name = name;
     this.set('__name__', name);
@@ -365,6 +367,10 @@ export interface Place {
   file: string;
   spot: Spot;
   name: string;
+  /** Who was there: the module with its names, the names of the variables of the function, and the object of a method. */
+  module?: Module;
+  locals?: readonly string[];
+  self?: Value;
 }
 
 export class Exc extends Instance {

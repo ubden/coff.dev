@@ -1,4 +1,4 @@
-import { CHIP_FILE, writeChip, zipChip } from '@coff/project';
+import { CHIP_FILE, chipFiles, writeChip, zip, zipChip } from '@coff/project';
 import { chipWords } from '@coff/sketch';
 import { expect, it } from 'vitest';
 import { chipArrival, chipsIn } from '../src/chip-file.ts';
@@ -19,7 +19,17 @@ it('opens each chip that was saved as one file, on the desk or in a list', async
 
 it('opens a .zip with the files that other tools know', async () => {
   const one = named.find((n) => n.name === 'i2c-sensor')!;
-  expect(await chipsIn(new File([zipChip(one)], 'sensor.zip'))).toEqual([one]);
+  const file = new File([zipChip(one)], 'sensor.zip');
+  expect(await chipsIn(file)).toEqual([one]);
+  // The same file opened like a circuit, and two chips in one file.
+  expect((await chipArrival(file))?.project?.chips).toEqual({ [one.name]: one.chip });
+  // The circuit is called like its chip, in the language of the person.
+  const both = new File([writeChip({ name: 'rain', chip: { description: '{ "name": { "tr": "Yağmur sensörü", "en": "Rain sensor" }, "pins": ["GND", "OUT"] }', program: '' } })], 'rain.coffchip');
+  expect([(await chipArrival(both, 'tr'))?.name, (await chipArrival(both, 'en'))?.name]).toEqual(['Yağmur sensörü', 'Rain sensor']);
+  const two = await chipArrival(new File([zip(new Map(named.slice(0, 2).flatMap((n) => [...chipFiles(n)])))], 'two.zip'));
+  expect([two?.project?.items.length, Object.keys(two?.project?.chips ?? {})]).toEqual([2, named.slice(0, 2).map((n) => n.name)]);
+  // A circuit that brings chips along is a circuit.
+  expect(await chipArrival(new File([zip(new Map<string, string | Uint8Array>([...chipFiles(one), ['diagram.json', '{}']]))], 'circuit.zip'))).toBeUndefined();
 });
 
 it('says what is wrong with a file, and leaves other files to others', async () => {

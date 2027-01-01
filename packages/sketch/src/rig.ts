@@ -14,7 +14,7 @@ import type { Library } from './library.ts';
 import { FnRef, Machine, type Chip, type World } from './machine.ts';
 import { second, SMALL_TASKS } from './tasks.ts';
 import { Net } from './net.ts';
-import { readPython } from './python/index.ts';
+import { readPython, speaksPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
 import type { Talk } from './talk.ts';
 import { PLAIN, through } from './uart.ts';
@@ -30,6 +30,8 @@ export type Built = { program: Program; problem?: undefined } | { program?: unde
 export function build(source: string, item: Item, language: Language = 'arduino', more: More = {}): Built {
   const board = boardOf(item, language);
   if (!board) throw new Error(`${item.id} runs no sketches`);
+  if (language === 'python' && !speaksPython(item))
+    return { problem: { line: 1, col: 1, length: 1, text: { tr: `${item.name} MicroPython çalıştırmaz. Programı Arduino diliyle yaz ya da ESP32 veya Raspberry Pi Pico gibi MicroPython çalıştıran bir kart seç.`, en: `${item.name} does not run MicroPython. Write the program in the Arduino language, or take a board that runs MicroPython, such as an ESP32 or a Raspberry Pi Pico.` } } };
   try {
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
     const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints }, more);

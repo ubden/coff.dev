@@ -232,7 +232,7 @@
   },
   {
    "run": 2,
-   "said": "Times so far: 1"
+   "said": "Times so far: 1", "noted": "The watchdog (WDT) started the board again"
   },
   {
    "hold": {

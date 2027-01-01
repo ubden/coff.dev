@@ -1,7 +1,8 @@
 import type { End, Items, Placed, Project } from '@coff/project';
 import { Called } from '@coff/project';
-import type { Lang } from '@coff/catalog';
+import { OWN, type Lang } from '@coff/catalog';
 import type { Change } from './build.ts';
+import type { ChipWish } from './chip.ts';
 import { Wrong } from './wrong.ts';
 
 /** Where one more wire does no harm. */
@@ -14,6 +15,9 @@ const wiresAt = (project: Project, uid: string, pin?: string): string =>
     .map((w) => [w.from.join('.'), w.to.join('.')].sort().join('-'))
     .sort()
     .join();
+
+/** What a chip of the project is made of, to see whether it is still the same. */
+export const chipText = (project: Project, name: string): string | undefined => (project.chips && Object.hasOwn(project.chips, name) ? JSON.stringify(project.chips[name]) : undefined);
 
 /** The program of a board with all its files, to see whether it is still the same. */
 export const programOf = ({ code = '', files = [] }: Pick<Placed, 'code' | 'files'>): string => (files.length ? JSON.stringify([code, ...files.map((f) => [f.name, f.text])]) : code);
@@ -61,4 +65,13 @@ export function guard(wish: Change, seen: Project | undefined, now: Project, pro
   const line = { tr: 'Sen bu arada masayı değiştirdin, yeniden bakıyor', en: 'You changed the desk meanwhile, so it looks again' };
   if (other.size) throw new Wrong(`Nothing was done. The person changed the desk since you last looked: ${[...other].join(', ')}. Read the circuit again, then work out a change that keeps what the person did.`, line);
   if (unread.size) throw new Wrong(`Nothing was done. The program of ${[...unread].join(', ')} is not the one you know. Read the circuit first, then keep what the person wrote.`, { tr: 'Önce masadaki programı okuyacak', en: 'It has to read the program on the desk first' });
+}
+
+/** The same for a chip of the project: its files can be the work of the person, and so can the wires at its parts. */
+export function guardChip({ name, description, remove }: ChipWish, seen: Project | undefined, now: Project, programs: ReadonlyMap<string, string>, items: Items, lang: Lang): void {
+  const is = chipText(now, name);
+  if (is === undefined) return;
+  // Other pins take wires off, as taking the parts away does.
+  if (remove || description !== undefined) guard({ remove: now.items.filter((p) => p.item === OWN + name).map((p) => p.uid) }, seen, now, programs, items, lang);
+  if (programs.get(OWN + name) !== is) throw new Wrong(`Nothing was done. The chip ${name} is not the one you know. Read the circuit first, then keep what the person wrote.`, { tr: 'Önce çipin dosyalarını okuyacak', en: 'It has to read the files of the chip first' });
 }

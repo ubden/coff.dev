@@ -1,5 +1,5 @@
 import '../style-chips.css';
-import { controlSense, type Item } from '@coff/catalog';
+import { controlSense, controlValue, type Item } from '@coff/catalog';
 import type { AllHands, Placed } from '@coff/project';
 import { OwnChip } from '@coff/sketch';
 import { withHands } from '../power.ts';
@@ -13,7 +13,7 @@ export function ChipControls({ hands, setHands, placed, item }: { hands: AllHand
   const comma = useApp((s) => s.lang) === 'tr';
   const now = hands.get(placed.uid)?.sense;
   return item.own?.controls.map((c) => {
-    const value = now?.[c.id] ?? c.start;
+    const value = now?.[c.id] ?? controlValue(c, placed.props?.[c.id]);
     const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...now, [c.id]: v } }));
     if (c.type === 'switch')
       return (

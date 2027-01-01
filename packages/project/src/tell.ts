@@ -1,5 +1,6 @@
 import { limitOf, LIMITS, type LimitName } from '@coff/catalog';
 import { Circuit, isBreadboard } from './circuit.ts';
+import { headsOf, languageOf } from './files.ts';
 import { namesOf, seatList, standsIn } from './list.ts';
 import { pinKey } from './nets.ts';
 import type { Items, Project } from './project.ts';
@@ -31,6 +32,7 @@ const WORDS = {
     draws: (now: string, peak: string | undefined, max: string | undefined) => `bağlı parçalar ${now} mA çeker${peak ? `, kısa süreliğine ${peak} mA` : ''}${max ? `; en çok ${max} mA verir` : ''}`,
     unknown: (n: number) => `${n} parçanın akımı bilinmiyor`,
     program: 'Program',
+    libraries: 'Projedeki kütüphaneler',
     chip: 'Kendi yaptığım çip',
     question: 'Sorum',
   },
@@ -54,6 +56,7 @@ const WORDS = {
     draws: (now: string, peak: string | undefined, max: string | undefined) => `the parts draw ${now} mA${peak ? `, ${peak} mA for a moment` : ''}${max ? `; it gives ${max} mA at most` : ''}`,
     unknown: (n: number) => `the current of ${n} ${n === 1 ? 'part is' : 'parts is'} not known`,
     program: 'Program',
+    libraries: 'Libraries in the project',
     chip: 'A chip I made',
     question: 'My question',
   },
@@ -114,10 +117,12 @@ export function tellCircuit(project: Project, items: Items, lang: Lang, measured
     );
   if (measured) lines.push('', measured);
   for (const p of project.items) {
-    const mark = p.language === 'python' ? '```python' : '```cpp';
+    const mark = languageOf(items.get(p.item), p.language) === 'python' ? '```python' : '```cpp';
     if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, mark, p.code.trim(), '```');
     for (const f of p.files ?? []) lines.push('', `### ${f.name}`, mark, f.text.trim(), '```');
   }
+  // Only what a program writes to get them. The texts of a library can be longer than all the rest.
+  if (project.libraries?.length) lines.push('', `## ${w.libraries}`, ...project.libraries.map((l) => `- ${l.name}: ${[...headsOf(l).slice(0, 12), ...(headsOf(l).length > 12 ? ['…'] : [])].join(', ')}`));
   for (const [name, { description, program }] of Object.entries(project.chips ?? {})) lines.push('', `## ${w.chip}: ${name}`, '```json', description.trim(), '```', '```c', program.trim(), '```');
   return [...lines, '', `## ${w.question}`, ''].join('\n');
 }

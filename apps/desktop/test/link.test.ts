@@ -328,6 +328,8 @@ describe('a port of the browser', () => {
   it('takes the speed of the program on the desk', () => {
     const desk = (code?: string) => ({ format: 1, name: '', wires: [], items: [{ uid: 'a', item: 'arduino/uno-r3', at: [0, 0], rot: 0, ...(code && { code }) }] }) as never;
     expect([desk(), desk('void setup() { Serial.begin(9600); }'), desk('Serial.begin( 57600 )'), desk('Serial.begin(12345);')].map(speedIn)).toEqual([115200, 9600, 57600, 115200]);
+    // The program can begin to talk in another of its files.
+    expect(speedIn({ format: 1, name: '', wires: [], items: [{ uid: 'a', item: 'arduino/uno-r3', at: [0, 0], rot: 0, code: '#include "talk.h"', files: [{ name: 'talk.cpp', text: 'void talk() { Serial.begin(19200); }' }] }] })).toBe(19200);
   });
 
   it('tells a closed list from a port in use', async () => {

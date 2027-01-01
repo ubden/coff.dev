@@ -142,7 +142,7 @@ export class Twi implements I2cPeer {
     const { talk, m } = this;
     if (talk!.way === 'write') {
       talk!.bytes.push(this.data);
-      return this.say(0x28);
+      return this.say(m.world.bus.put?.(this.data) === false ? 0x30 : 0x28);
     }
     // The program did not look at the state. The bus says why nobody listens.
     m.world.bus.send(...this.lines, talk!.address, [this.data], this.hertz);

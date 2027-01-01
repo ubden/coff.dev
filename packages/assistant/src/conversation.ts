@@ -259,7 +259,7 @@ export class Conversation {
     if (broken !== undefined) throw new Wrong(JSON.stringify({ INVALID_JSON: broken }));
     const wrong = misfit(input, tool.inputSchema);
     if (wrong) throw new Wrong(`${wrong}. Nothing was done.`);
-    if (name === 'write_circuit' && !this.planned) throw new Wrong('Nothing was changed. The person has not said yes to a plan yet: show one with show_plan and wait for the answer.');
+    if ((name === 'write_circuit' || name === 'write_chip') && !this.planned) throw new Wrong('Nothing was changed. The person has not said yes to a plan yet: show one with show_plan and wait for the answer.');
     const show = (card: Card) =>
       new Promise<Answer>((yes, no) => {
         if (signal.aborted) return no(new Trouble('stopped'));

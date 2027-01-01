@@ -11,11 +11,19 @@ interface File {
   time: number;
 }
 
-/** Where `import name` finds something in a folder. A folder comes before a file with the same name. */
-export function moduleIn(name: string, folder: string, isFile: (path: string) => boolean, isFolder: (path: string) => boolean): { path: string; folder?: string } | undefined {
+/** Modules that are in Python itself. A file with such a name is never read: MicroPython, and Python 3 with those that it has open before the program starts. */
+const INSIDE = [new Set(['sys', 'gc', 'micropython', 'builtins', 'math', 'errno']), new Set('_thread abc array atexit binascii builtins codecs errno fcntl gc io itertools math os select stat sys time zlib'.split(' '))] as const;
+export const isInside = (name: string, three: boolean): boolean => INSIDE[three ? 1 : 0].has(name.split('.')[0]!);
+
+/**
+ * Where `import name` finds something in a folder. In MicroPython a folder comes before a file with the same name,
+ * in Python 3 (`three`) only one with an `__init__.py` does.
+ */
+export function moduleIn(name: string, folder: string, isFile: (path: string) => boolean, isFolder: (path: string) => boolean, three = false): { path: string; folder?: string } | undefined {
   const path = (folder && `${folder}/`) + name.replaceAll('.', '/');
-  if (isFolder(path)) return { path: `${path}/__init__.py`, folder: path };
-  return isFile(`${path}.py`) ? { path: `${path}.py` } : undefined;
+  const file = isFile(`${path}.py`) ? { path: `${path}.py` } : undefined;
+  if (file && three && !isFile(`${path}/__init__.py`)) return file;
+  return isFolder(path) ? { path: `${path}/__init__.py`, folder: path } : file;
 }
 
 /** What `..tones` means in a module. Undefined when it leads out of the package. `isPackage`: the module is the `__init__.py` of a folder. */
@@ -139,10 +147,10 @@ export class Disk {
     });
   }
 
-  /** A file that `import name` finds in this folder: `name.py`, or a folder with this name. It may have no `__init__.py`. */
-  module(name: string, folder = this.home.slice(0, -1)): { path: string; source: string; folder?: string } | undefined {
-    const there = moduleIn(name, folder, (p) => this.files.has(p), (p) => this.folders.has(p));
-    return there && { ...there, source: new TextDecoder().decode(this.read(there.path)) };
+  /** A file that `import name` finds in this folder: `name.py`, or a folder with this name. That may have no `__init__.py`, and is `bare` then. */
+  module(name: string, folder = this.home.slice(0, -1)): { path: string; source: string; folder?: string; bare?: boolean } | undefined {
+    const there = moduleIn(name, folder, (p) => this.files.has(p), (p) => this.folders.has(p), !!this.home);
+    return there && { ...there, source: new TextDecoder().decode(this.read(there.path)), ...(!this.files.has(there.path) && { bare: true }) };
   }
 }
 

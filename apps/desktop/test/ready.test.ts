@@ -84,6 +84,18 @@ describe('what was measured', () => {
     expect(measuredOf(written, made.items, 'en')).toBeUndefined();
   });
 
+  it('is old as soon as another file of the program changes, and names the file with the mistake', () => {
+    const made = lamp('#include "say.h"\nvoid setup() {\n  Serial.begin(9600);\n  say();\n}\nvoid loop() {}\n');
+    const withFile = (text: string): Project => ({ ...made.project, items: made.project.items.map((p) => (p.uid === 'u' ? { ...p, files: [{ name: 'say.h', text }] } : p)) });
+    const project = withFile('void say() {\n  Serial.println("one");\n}\n');
+    remember(after({ project, items: made.items }));
+    expect(measuredOf(project, made.items, 'en')).toContain('one');
+    expect(measuredOf(withFile('void say() {\n  Serial.println("two");\n}\n'), made.items, 'en')).toBeUndefined();
+    const wrong = withFile('void say() {\n  Serial.printn("one");\n}\n');
+    expect(tellMeasured(after({ project: wrong, items: made.items }), made.items, 'en')).toMatch(/did not start at line 2 of say\.h: /);
+    expect(tellMeasured(after({ project: wrong, items: made.items }), made.items, 'tr')).toMatch(/programı say\.h dosyasının 2\. satırında hatalı, başlamadı: /);
+  });
+
   it('tells where a program has a mistake', () => {
     const told = tellMeasured(after(lamp('void setup() {\n  digitalWrit(13, HIGH);\n}\nvoid loop() {}\n')), lamp('').items, 'en');
     expect(told).toMatch(/The program of Arduino Uno R3 has a mistake and did not start at line 2: /);

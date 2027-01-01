@@ -88,6 +88,22 @@ describe('the way back to Wokwi', () => {
     expect(again.lost).toBe(0);
   });
 
+  it('takes the program of a board along that does not exist there, and says so', () => {
+    const project: Project = { ...alone('arduino/uno-r3'), items: [{ uid: 'p', item: 'raspberry-pi/4-model-b', at: [0, 0], rot: 0, code: 'import helper\n', files: [{ name: 'helper.py', text: 'x = 1\n' }] }, { uid: 'u', item: 'arduino/uno-r3', at: [200, 0], rot: 0, code: 'void setup() {}\nvoid loop() {}\n' }] };
+    const { files, notes } = toWokwi(project, items, runsSketches);
+    expect([...files.keys()]).toEqual(['diagram.json', 'sketch.ino', 'other-boards/4-model-b/main.py', 'other-boards/4-model-b/helper.py']);
+    expect(notes.map((n) => n.en).join('\n')).toContain('in the folder other-boards');
+    const folder = readWokwiFolder([...files].map(([name, text]) => ({ name, data: new TextEncoder().encode(text as string) })))!;
+    expect(fromWokwiFolder(folder, items, 'x', { runs: runsSketches }).project.items.map((i) => [i.item, i.code?.slice(0, 10), i.files])).toEqual([['arduino/uno-r3', 'void setup', undefined]]);
+  });
+
+  it('gives a file another name when theirs is called like that', () => {
+    const project: Project = { ...alone('arduino/uno-r3'), items: [{ uid: 'u', item: 'arduino/uno-r3', at: [0, 0], rot: 0, code: '// main\n', files: [{ name: 'libraries.txt', text: 'mine' }, { name: 'sketch.ino', text: '// a tab\n' }] }] };
+    const { files, notes } = toWokwi(project, items, runsSketches);
+    expect([files.get('sketch.ino'), files.get('sketch-2.ino'), files.get('libraries-2.txt')]).toEqual(['// main\n', '// a tab\n', 'mine']);
+    expect(notes.map((n) => n.en).join('\n')).toContain('Your file went along as sketch-2.ino');
+  });
+
   it('keeps parts in the holes of a breadboard', () => {
     const d = { parts: [{ id: 'bb', type: 'wokwi-breadboard-half' }, { id: 'l', type: 'wokwi-led' }, { id: 'r', type: 'wokwi-resistor' }], connections: [['l:A', 'bb:10t.d', '', ['$bb']], ['l:C', 'bb:9t.d', '', ['$bb']], ['bb:10t.a', 'bb:tp.3', 'red', []]] } as unknown as Parameters<typeof fromWokwi>[0];
     const project = fromWokwi(d, items).project;

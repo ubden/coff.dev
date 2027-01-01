@@ -6,7 +6,7 @@ import { binary, equal, truncate } from '../operate.ts';
 import type { Runner } from '../runner.ts';
 import { repr, str, writing } from '../show.ts';
 import * as V from '../value.ts';
-import { BUILTINS, BUILTINS_3, Bytes, Class, Dict, DONE, era, Instance, isInt, ListIter, MadeIter, type Native, raise, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Value } from '../value.ts';
+import { BUILTINS, BUILTINS_3, Bytes, Class, Dict, DONE, era, Instance, isInt, ListIter, MadeIter, Module, type Native, raise, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Value } from '../value.ts';
 import { decoded, encode } from './types.ts';
 import { exact } from './dialect.ts';
 import { Terminal } from './system.ts';
@@ -94,7 +94,7 @@ const table: Table = {
   'dir(object=..., /)': (m: Runner, v: Value) => {
     if (v === MISSING) return m.locals ? m.locals.keys().map(str).sort() : names(m, m.here).sort();
     const own = v instanceof Instance ? m.method(v, '__dir__') : undefined;
-    return own === undefined ? [...new Set([...names(m, v), ...(v instanceof Class ? v : typeOf(v)).order.flatMap((c) => [...(c.more?.keys() ?? [])])])].sort() : new Later(call(own));
+    return v instanceof Module ? names(m, v).sort() : own === undefined ? [...new Set([...names(m, v), ...(v instanceof Class ? v : typeOf(v)).order.flatMap((c) => [...(c.more?.keys() ?? [])])])].sort() : new Later(call(own));
   },
   'ascii(object, /)': (_: Runner, v: Value) => repr(v).replace(/[^\0-\x7f]/gu, (c) => ((n) => (n < 256 ? `\\x${n.toString(16)}` : n < 65536 ? `\\u${n.toString(16).padStart(4, '0')}` : `\\U${n.toString(16).padStart(8, '0')}`))(c.codePointAt(0)!)),
   'exit(code=None, /)': (_: Runner, code: Value) => (code === null ? raise(V.SYSTEM_EXIT) : raise(V.SYSTEM_EXIT, code)),

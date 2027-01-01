@@ -1,14 +1,13 @@
 import { drawSheet, sheetSvg } from '../../canvas/src/sheet.ts';
 import { sheetPage } from '../../canvas/src/page.ts';
-import { change, enlarge, FILE, findExamples, noPart, PROMISED, runCircuit, specsFor, tellExamples, tellFaults, tellFound, tellItem, tellLibraries, tellProject, triesPromises, verdict, Wrong, WRITES, type Change, type ListedExample, type SharedName, type Spec } from '@coff/assistant';
+import { change, changeChip, enlarge, FILE, findExamples, noPart, PROMISED, runCircuit, specsFor, tellExamples, tellFaults, tellFound, tellItem, tellLibraries, tellProject, triesPromises, verdict, Wrong, WRITES, type Change, type ChipWish, type ListedExample, type SharedName, type Spec } from '@coff/assistant';
 import type { Fault, Item, Lang } from '@coff/catalog';
 import { emptyProject, type Lesson } from '@coff/project';
 import { withChips } from '@coff/sketch';
 import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, isAbsolute, join, parse, relative, resolve } from 'node:path';
-import { CHIP_WISH, changeChip, type ChipWish } from './chip-tool.ts';
-import { keep } from './folder.ts';
-import { open, read, type Opened } from './open.ts';
+import { basename, dirname, extname, isAbsolute, join, parse, relative, resolve, sep } from 'node:path';
+import { isFolder, keep } from './folder.ts';
+import { IN_FOLDER, open, read, type Opened } from './open.ts';
 import { toPng } from './png.ts';
 import type { Shelf } from './shelf.ts';
 
@@ -55,6 +54,8 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
     const outside = () => new Wrong(`${path} is outside of the folder ${root}`);
     // Another drive or another computer. Even to look whether something is there would call that computer and introduce the person to it.
     if (parse(full).root.toLowerCase() !== parse(root).root.toLowerCase()) throw outside();
+    // Windows keeps a second text behind such a name: `start.bat:x.html` would make a start.bat.
+    if (full.includes('\0') || (sep === '\\' && full.slice(parse(full).root.length).includes(':'))) throw new Wrong(`${JSON.stringify(path)} is no name for a file`);
     let real = full;
     let rest = '';
     while (!isThere(real)) {
@@ -73,7 +74,11 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
   };
   const get = (file: unknown, words = lang): Opened => {
     const path = text(file, 'file');
-    return open(path.startsWith('example:') ? path : inside(path), shelf, lang, words);
+    if (path.startsWith('example:')) return open(path, shelf, lang, words);
+    const full = inside(path);
+    // The circuit in a folder can be a link that leads out too.
+    if (isFolder(full)) for (const name of IN_FOLDER) inside(join(full, name));
+    return open(full, shelf, lang, words);
   };
   const text = (v: unknown, name: string): string => {
     if (typeof v !== 'string' || !v) throw new Wrong(`"${name}" has to be a text`);
@@ -101,22 +106,15 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
       const path = inside(text(file, 'file'), /\.coff$/i);
       const before = existsSync(path) ? open(path, shelf, lang).project : emptyProject(basename(path, extname(path)));
       const project = change(before, wish as Change, shelf, lang);
-      keep(path, project);
+      keep(path, project, (id) => shelf.get(id));
       return say(`${relative(root, path)}: ${project.items.length} parts, ${project.wires.length} wires.`, verdict(project, withChips(shelf.take(project.items.map((p) => p.item)), project), lang));
     }),
-    {
-      name: 'write_chip',
-      title: 'Make or change a chip',
-      description: 'Puts a chip that is not in the catalogue into a .coff file, or changes one there: its pins, its look and a program in C that says how it behaves. After that write_circuit takes it as the part "own/<name>". If something is wrong, nothing is written and the answer names the line.',
-      inputSchema: { type: 'object', properties: { file: { type: 'string', description: 'A .coff file inside the folder of the server' }, ...CHIP_WISH }, required: ['file', 'name'], additionalProperties: false },
-      annotations: WRITES,
-      run({ file, ...wish }) {
-        const path = inside(text(file, 'file'), /\.coff$/i);
-        const { project, told } = changeChip(existsSync(path) ? open(path, shelf, lang).project : emptyProject(basename(path, extname(path))), wish as unknown as ChipWish, lang);
-        keep(path, project);
-        return say(...told);
-      },
-    },
+    shared('write_chip', ({ file, ...wish }) => {
+      const path = inside(text(file, 'file'), /\.coff$/i);
+      const { project, told } = changeChip(existsSync(path) ? open(path, shelf, lang).project : emptyProject(basename(path, extname(path))), wish as unknown as ChipWish, lang);
+      keep(path, project, (id) => shelf.get(id));
+      return say(...told);
+    }),
     shared('check_circuit', ({ file }) => {
       const { project, items } = get(file);
       return say(verdict(project, items, lang));

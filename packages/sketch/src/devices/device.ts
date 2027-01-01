@@ -57,6 +57,8 @@ export interface Port {
   speaks?: string | undefined;
   /** Low while the part is meant. Without it the part always listens. */
   select?: string | undefined;
+  /** How it expects the clock to run, 0 to 3, where its program says so. */
+  mode?: number;
 }
 
 /** A pair of I2C wires that goes on behind a part. */
@@ -132,6 +134,11 @@ export abstract class Device {
   request(count: number): number[] {
     return new Array<number>(count).fill(255);
   }
+  /** For parts that do something at each single byte over I2C: the next byte for it, which it may refuse, and the next one that it gives. */
+  byteIn?(byte: number): boolean;
+  byteOut?(): number;
+  /** The message over I2C has ended. */
+  ended?(): void;
   /** Bytes over a serial line at one of its pins. The first one starts at the second `at`. */
   hear(_pin: string, _bytes: string, _baud: number, _at: number): void {}
   /** What a phone can say to it, for parts that talk to one. */

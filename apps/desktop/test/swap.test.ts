@@ -129,11 +129,15 @@ describe('the plan', () => {
   });
   it('keeps the program from one Raspberry Pi to another', () => {
     const code = 'from gpiozero import LED\nLED(17).on()';
-    const project: Project = { format: 1, name: '', items: [{ uid: 'u', item: 'raspberry-pi/4-model-b', at: [0, 0], rot: 0, code, language: 'python' }], wires: [] };
+    const project: Project = { format: 1, name: '', items: [{ uid: 'u', item: 'raspberry-pi/4-model-b', at: [0, 0], rot: 0, code, language: 'python', files: [{ name: 'lamp.py', text: 'PIN = 17\n' }] }], wires: [] };
     load('raspberry-pi/4-model-b');
     const plan = planSwap(project, items, 'u', load('raspberry-pi/zero-2-w'), 'en', RESISTOR);
     expect([plan.silent, plan.problem, plan.project.items[0]!.code]).toEqual([undefined, undefined, code]);
-    expect(planSwap(project, items, 'u', load('raspberry-pi/pico'), 'en', RESISTOR)).toMatchObject({ silent: 'linux', project: { items: [{ item: 'raspberry-pi/pico' }] } });
+    expect(plan.project.items[0]!.files).toEqual([{ name: 'lamp.py', text: 'PIN = 17\n' }]);
+    const pico = planSwap(project, items, 'u', load('raspberry-pi/pico'), 'en', RESISTOR);
+    expect(pico).toMatchObject({ silent: 'linux', project: { items: [{ item: 'raspberry-pi/pico' }] } });
+    // No file of the program stays behind where nobody sees it.
+    expect(Object.keys(pico.project.items[0]!)).not.toContain('files');
   });
   it('names the part at the other end of a wire', () => {
     const { uid, project } = lessons.find((l) => l.id === 'servo')!;

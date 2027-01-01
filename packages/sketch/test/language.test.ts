@@ -13,9 +13,18 @@ describe('ways to write C++ that tutorials use', () => {
     expect(out).toEqual(['14', 'Bouncing Ball', '3', '0']);
   });
 
+  it('measures a text in quotes with the zero at its end', () => {
+    expect(says('Serial.println(sizeof("abc")); Serial.println(sizeof(NAME) - 1); Serial.println(sizeof(room)); Serial.println(sizeof(p));', '#define NAME "Lamp"\nchar room[sizeof("ab") + sizeof(NAME)];\nconst char *p = "abcd";')).toEqual(['4', '4', '8', '2']);
+  });
+
   it('lets a variable have the name of a type such as byte', () => {
     expect(says('uint8_t byte = 0; byte = 7; byte++; Serial.println(byte); Serial.println(count(7));', 'int count(uint8_t byte) { int n = 0; while (byte) { n += byte & 1; byte >>= 1; } return n; }')).toEqual(['8', '3']);
     expect(says('for (byte i = 0; i < 2; i++) f(i, 2); byte x(5); Serial.println(byte(260) + x);', 'void f(byte a, byte b) { byte c = a + b; Serial.println(c); }')).toEqual(['2', '3', '9']);
+  });
+
+  it('calls the own function of a class, also when an object outside has its name', () => {
+    const head = 'struct Sonar { int n; Sonar(int n) : n(n) {} int ping() { return n; } int twice() { return ping() * 2; } int near() { int ping = 1; return ping; } }; Sonar ping(4);';
+    expect(says('Serial.println(ping.twice()); Serial.println(ping.ping()); Serial.println(ping.near());', head)).toEqual(['8', '4', '1']);
   });
 
   it('ties a reference with round brackets', () => {

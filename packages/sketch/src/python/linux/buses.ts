@@ -1,4 +1,5 @@
 import { pinWith } from '../../devices/device.ts';
+import { without } from '../../devices/own.ts';
 import { shift } from '../../libraries/spi.ts';
 import { addressOf } from '../../wiring.ts';
 import { core } from '../modules/board.ts';
@@ -87,10 +88,14 @@ export class I2cPort {
     const has = (n: number, what: string) => bus.at(n).filter((c) => c.device.site.item.i2c && pinWith(c.device.site.item, what)?.id === c.pin).map((c) => c.device);
     const [right, swapped] = [has(sda.n, 'I2C SDA').filter((d) => has(scl.n, 'I2C SCL').includes(d)), has(sda.n, 'I2C SCL').some((d) => has(scl.n, 'I2C SDA').includes(d))];
     if (swapped) return say('SDA ve SCL kablolarının yerini değiştir.', 'Swap the wires of SDA and SCL.');
-    const others = [...new Set(right.map((d) => hex(addressOf(d))))];
+    const quiet = right.find((d) => d.advice)?.advice;
+    if (quiet) return say(quiet.tr, quiet.en);
+    const others = [...new Set(right.flatMap((d) => (addressOf(d) < 0 ? [] : hex(addressOf(d)))))];
     if (others.length) return say(`Bu kablolardaki parçanın adresi ${others.join(', ')}. Programa onu yaz.`, `The part on these wires has the address ${others.join(', ')}. Write that one.`);
     const loose = [sda, scl].filter((l) => !bus.wired(l.n)).map(spot);
     if (loose.length) return say(`${loose.join(' ve ')} pinine bağlı bir şey yok. Parçanın SDA ucu ${spot(sda)}, SCL ucu ${spot(scl)} pinine bağlanır.`, `Nothing is connected to ${loose.join(' and ')}. SDA of the part belongs to ${spot(sda)} and SCL to ${spot(scl)}.`);
+    const own = without(bus.at(sda.n), bus.at(scl.n));
+    if (own) return say(own.tr, own.en);
     return say('Parçanın + ve GND kablolarını da denetle.', 'Look at the wires for plus and GND of the part as well.');
   }
 }

@@ -252,12 +252,16 @@ export function withLanguage(placed: Placed, language: 'arduino' | 'python'): Pl
   return language === 'python' ? { ...rest, language } : rest;
 }
 
+/** More than anybody puts on a desk. A hostile file with more would hold the page for minutes, and a part further away, in millimetres, would never be found. */
+const ROOM = { items: 10_000, wires: 50_000, away: 1e6 } as const;
+
 /** Reads a .coff file. Throws an Error whose message names the problem. */
 export function readProject(text: string): Project {
   const data = JSON.parse(text) as Project;
   if (typeof data !== 'object' || data === null || data.format !== 1) throw new Error('format');
   if (typeof data.name !== 'string' || !Array.isArray(data.items) || !Array.isArray(data.wires)) throw new Error('structure');
-  const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  if (data.items.length > ROOM.items || data.wires.length > ROOM.wires) throw new Error('too big');
+  const number = (v: unknown) => typeof v === 'number' && Math.abs(v) <= ROOM.away;
   const uids = new Set<string>();
   for (const i of data.items) {
     if (typeof i.uid !== 'string' || typeof i.item !== 'string' || !Array.isArray(i.at) || !number(i.at[0]) || !number(i.at[1])) throw new Error('structure');
@@ -272,15 +276,21 @@ export function readProject(text: string): Project {
     uids.add(i.uid);
   }
   const wires = data.wires.filter((w) => {
-    if (!Array.isArray(w.from) || !Array.isArray(w.to)) throw new Error('structure');
+    if (![w?.from, w?.to].every((end) => Array.isArray(end) && typeof end[1] === 'string')) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
   const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.drive !== undefined && { drive: readDrive(data.drive) }), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }) };
   const ids = new Set(uids);
+  const given = new Set<unknown>(wires.map((w) => w.id));
+  let n = 0;
+  const fresh = (): string => {
+    while (ids.has(`w${++n}`) || given.has(`w${n}`));
+    return `w${n}`;
+  };
   for (const w of wires) {
     // Every wire needs an id of its own, or the desk would draw only one of them.
     const own = typeof w.id === 'string' && !ids.has(w.id);
-    const id = own ? w.id : freshId({ ...project, wires: [...project.wires, ...wires.filter((o) => typeof o.id === 'string')] }, 'w');
+    const id = own ? w.id : fresh();
     ids.add(id);
     project.wires.push({ id, from: w.from, to: w.to, color: WIRE_COLORS.includes(w.color) ? w.color : 'green' });
   }

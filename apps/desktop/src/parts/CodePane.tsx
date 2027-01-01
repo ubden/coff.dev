@@ -1,6 +1,6 @@
 import '../style-code.css';
 import type { Item, Text } from '@coff/catalog';
-import { nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
+import { kindOf, mainOf, nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
 import { build, languageOf, lineOf, placed as placeOf, runsLinux, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { aboutProgram } from '../assistant/asks.ts';
@@ -231,14 +231,16 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     if (halted && at && at.file !== file && (at.file === undefined || textOf(at.file, more) !== undefined)) show(at.file);
   }, [halted, at?.line, at?.file]);
   /** `Line 3`, and the file it is in when that is another one than the program itself. */
-  const lineWords = (words: string, line: number | '', f: OpenFile) => words.replace('{}', String(line)) + (f === undefined || line === '' ? '' : ` (${f.replace('libraries/', '')})`);
+  /** The file is named when it is not the one that everybody thinks of: a further one, or the program itself while another is open. */
+  const lineWords = (words: string, line: number | '', f: OpenFile) => words.replace('{}', String(line)) + (line === '' || (f === undefined && (file === undefined || !words.includes('{}'))) ? '' : ` (${f?.replace('libraries/', '') ?? mainOf(language)})`);
   return (
     <>
       <header>
         {children}
         <Button look="plain" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(uid)} />
         {linux && <span className="quiet">Python 3</span>}
-        {speaksPython(item) && !linux && (
+        {/* A circuit from elsewhere can have MicroPython on a board that does not know it. */}
+        {(speaksPython(item) || python) && !linux && (
           <select
             className="code-language"
             aria-label={text(T.programLanguage)}
@@ -280,6 +282,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
       <FileTabs
         placed={placed}
         python={python}
+        linux={linux}
         code={main}
         more={more}
         open={file}
@@ -359,7 +362,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
                 {text(CODE.blink)}
               </button>
             )}
-            <p>{text(CODE.hint)}</p>
+            <p>{file === undefined ? text(CODE.hint) : kindOf(file) === 'other' ? text(CODE.hintText) : text(CODE.hintFile).replace('{}', mainOf(language))}</p>
           </>
         )}
       </div>
@@ -381,6 +384,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         project={project}
         items={items}
         variables={fresh ? loaded : undefined}
+        halted={halted}
         language={language}
         terminal={linux}
         dock={{
@@ -423,12 +427,13 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
 
 function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; line: number; onGo: () => void; onFix: (edit: Finding['fixes'][number]['edit']) => void; onShow: (ends: readonly End[]) => void }) {
   const text = useText();
+  const lang = useApp((s) => s.lang);
   const { level, fixes, shows = [] } = finding;
   return (
     <li className={level} onPointerEnter={() => shows.length && onShow(shows)} onPointerLeave={() => shows.length && onShow([])}>
       <button type="button" title={text(CODE.toLine)} onClick={onGo}>
         <Icon name={level === 'wrong' ? 'danger' : 'warn'} size={17} />
-        <b>{(finding.file ? `${finding.file.replace('libraries/', '')}, ` : '') + text(T.programLine).replace('{}', String(line))}</b>
+        <b>{(finding.file ? `${finding.file.replace('libraries/', '')}, ${text(T.programLine).toLocaleLowerCase(lang)}` : text(T.programLine)).replace('{}', String(line))}</b>
         <span>{text(finding.text)}</span>
       </button>
       {fixes.map((f) => (
@@ -436,7 +441,7 @@ function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; lin
           {text(f.label)}
         </button>
       ))}
-      {level === 'wrong' && <ChatAsk about={aboutProgram({ line, text: finding.text })} />}
+      {level === 'wrong' && <ChatAsk about={aboutProgram({ file: finding.file, line, text: finding.text })} />}
     </li>
   );
 }
@@ -452,7 +457,7 @@ interface Dock {
 }
 
 /** What the program writes, what it is told, and the values of its variables. */
-export function Monitor({ controller, project, items, variables, language = 'arduino', terminal = runsLinux(controller?.item), dock }: { controller: Controller | undefined; project: Project; items: Items; variables?: Loaded | undefined; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
+export function Monitor({ controller, project, items, variables, halted = false, language = 'arduino', terminal = runsLinux(controller?.item), dock }: { controller: Controller | undefined; project: Project; items: Items; variables?: Loaded | undefined; halted?: boolean; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
   const text = useText();
   const room = useRoom();
   const folded = !!dock && room.folded;
@@ -472,7 +477,7 @@ export function Monitor({ controller, project, items, variables, language = 'ard
   const line = lines.find((l) => l.pin === pin);
   const words = line ? asText(line.bytes) : (controller?.text ?? '');
   const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
-  const list = variables?.program?.values(controller?.machine) ?? [];
+  const list = variables?.program?.values(controller?.machine, halted) ?? [];
   useEffect(() => {
     const p = paper.current;
     if (p && low.current) p.scrollTop = p.scrollHeight;

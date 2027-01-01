@@ -1,6 +1,7 @@
 import type { Item, Text } from '@coff/catalog';
 import type { Brain, OwnPins, OwnState } from '@coff/project';
 import { Canvas } from '../devices/device.ts';
+import { fromBytes } from '../lex.ts';
 import { FnRef, Machine, Ref, type Code } from '../machine.ts';
 import { SketchError, type Problem } from '../problem.ts';
 import { Ear } from '../uart.ts';
@@ -31,6 +32,8 @@ export interface Host {
   value(name: string): number | string | undefined;
   /** Sends bytes over a serial line, beginning at the second `at`. */
   say(pin: string, bytes: string, baud: number, at: number): void;
+  /** SDA or SCL moved. */
+  wire?(data: boolean, high: boolean): void;
 }
 
 /** One of its pins. The supply and GND are there too, but they do not listen. */
@@ -70,6 +73,8 @@ export interface SpiSeat {
   done: unknown;
   /** The memory for the bytes that come now. */
   busy: { buffer: Ref; count: number; got: number; bits: number; byte: number } | undefined;
+  /** The last bit of a byte stays on the wire until the clock turns, because many programs read it only now. */
+  holds?: boolean;
 }
 interface UartSeat {
   user: unknown;
@@ -175,7 +180,6 @@ export class Runner implements Brain {
     } catch (e) {
       if (!(e instanceof SketchError)) throw e;
       this.problem = e.problem;
-      this.log(e.problem.text.en);
       this.machine = undefined;
       this.host.pins?.reset();
       this.version++;
@@ -249,7 +253,7 @@ export class Runner implements Brain {
   /** Looks at a pin when the program wants to hear about it, or when bits come over it. */
   listen(n: number): void {
     const p = this.pins[n];
-    if (p?.kind === 'signal') this.host.pins?.look(p.id, !!p.watch || this.spi.some((s) => s.busy && s.sck === n));
+    if (p?.kind === 'signal') this.host.pins?.look(p.id, !!p.watch || this.i2c.some((s) => s.sda === n || s.scl === n) || this.spi.some((s) => (s.busy || s.holds) && s.sck === n));
   }
 
   turned(id: string, high: boolean): void {
@@ -260,7 +264,9 @@ export class Runner implements Brain {
   }
 
   private edge(n: number, high: boolean): void {
-    for (const s of this.spi) if (s.busy && s.sck === n) this.shift(s, high);
+    for (const s of this.spi) if ((s.busy || s.holds) && s.sck === n) this.shift(s, high);
+    const bus = this.i2c[0];
+    if (bus && (bus.sda === n || bus.scl === n)) this.host.wire?.(bus.sda === n, high);
     const w = this.pins[n]?.watch;
     if (w && w.edge & (high ? EDGE.RISING : EDGE.FALLING)) this.call(w.call, w.user, n, Number(high));
   }
@@ -341,6 +347,7 @@ export class Runner implements Brain {
 
   stopSpi(s: SpiSeat): void {
     const { busy } = s;
+    if (s.holds) this.letGo(s);
     if (!busy) return;
     this.endSpi(s);
     this.call(s.done, s.user, busy.buffer, busy.got);
@@ -349,7 +356,13 @@ export class Runner implements Brain {
   private endSpi(s: SpiSeat): void {
     s.busy = undefined;
     this.listen(s.sck);
-    this.show(s.miso);
+    if (!s.holds) this.show(s.miso);
+  }
+  /** The time of the last bit is over. */
+  private letGo(s: SpiSeat): void {
+    s.holds = false;
+    this.listen(s.sck);
+    if (!s.busy) this.show(s.miso);
   }
 
   /** A whole byte. Gives the one that goes back. */
@@ -371,7 +384,9 @@ export class Runner implements Brain {
 
   /** The clock moved by hand, as shiftOut does it. */
   private shift(s: SpiSeat, high: boolean): void {
-    const busy = s.busy!;
+    if (s.holds) this.letGo(s);
+    const { busy } = s;
+    if (!busy) return;
     const first = high !== !!(s.mode & 2);
     if (first === !(s.mode & 1)) {
       const p = this.pins[s.mosi];
@@ -379,14 +394,15 @@ export class Runner implements Brain {
       if (++busy.bits < 8) return;
       const { byte } = busy;
       busy.bits = busy.byte = 0;
+      s.holds = true;
       this.take(s, byte);
-    } else if (s.busy) this.answer(s);
+    } else this.answer(s);
   }
 
   /** Puts the bit on the wire that goes back next. */
   private answer(s: SpiSeat): void {
     const p = this.pins[s.miso];
-    if (!p || !s.busy) return;
+    if (!p || !s.busy || s.holds) return;
     const { buffer, got, bits } = s.busy;
     this.host.pins?.set(p.id, (Number(buffer.at[buffer.i + got] ?? 0) >> (7 - bits)) & 1 ? 'high' : 'low');
   }
@@ -422,7 +438,7 @@ export class Runner implements Brain {
   print(text: string): void {
     const parts = (this.line + text).split('\n');
     this.line = parts.pop()!.slice(-ROOM.letters);
-    for (const p of parts) this.log(p.replace(/\r$/, ''));
+    for (const p of parts) this.log(fromBytes(p.replace(/\r$/, '')));
     this.version++;
   }
   private log(text: string): void {
@@ -430,7 +446,7 @@ export class Runner implements Brain {
     if (this.lines.length > ROOM.lines) this.lines.splice(0, this.lines.length - ROOM.lines);
   }
   get words(): readonly LogLine[] {
-    return this.line ? [...this.lines, { at: this.host.now(), text: this.line }] : this.lines;
+    return this.line ? [...this.lines, { at: this.host.now(), text: fromBytes(this.line) }] : this.lines;
   }
 
   /** Something the person should know, once for each start. */

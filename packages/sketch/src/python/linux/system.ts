@@ -287,7 +287,7 @@ computer('sys', (m) => {
     platform: 'linux', byteorder: 'little', maxsize: 9223372036854775807n, maxunicode: 0x10ffff, executable: '/usr/bin/python3', prefix: '/usr',
     path: ['/home/pi', '/usr/lib/python313.zip', '/usr/lib/python3.13', '/usr/lib/python3/dist-packages'],
     argv: ['main.py'],
-    modules: m ? new Dict([...m.modules]) : new Dict(),
+    modules: m?.listed ?? new Dict(),
     stdin, stdout, stderr, __stdin__: stdin, __stdout__: stdout, __stderr__: stderr,
     'exit(status=None, /)': (_: Runner, v: Value) => (v === null ? raise(SYSTEM_EXIT) : raise(SYSTEM_EXIT, v)),
     'exc_info()': (m: Runner) => ((e) => (e ? new Tuple([e.cls, e, new Trace(TRACE, e)]) : new Tuple([null, null, null])))(m.handled),

@@ -1,4 +1,4 @@
-import { isRead, OWN, readPicture, type Item } from '@coff/catalog';
+import { isRead, OWN, readPicture, type Item, type Lang } from '@coff/catalog';
 import type { Items, Project } from '@coff/project';
 import { withChips } from '@coff/sketch';
 
@@ -27,8 +27,8 @@ export const picturesRead = (items: Items, project: Pick<Project, 'chips'>): Pro
 const without = new WeakMap<Items, Items>();
 
 /** Everything that can lie in this project. Chips whose picture is still being read come a moment later, then `again` is called. */
-export function itemsFor(items: Items, project: Pick<Project, 'chips'>, again: () => void): Items {
-  const all = withChips(items, project);
+export function itemsFor(items: Items, project: Pick<Project, 'chips'>, lang: Lang, again: () => void): Items {
+  const all = withChips(items, project, lang);
   const late = project.chips ? waiting(all, project) : [];
   if (!late.length) return all;
   let some = without.get(all);

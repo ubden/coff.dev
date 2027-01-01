@@ -1,5 +1,6 @@
 import type { Lang } from '@coff/catalog';
-import { namesOf, overloadText, type Items, type Project } from '@coff/project';
+import { languageOf, namesOf, overloadText, type Items, type Project } from '@coff/project';
+import { moreOf, sameMore } from '../program.ts';
 import type { Run } from '../run.ts';
 
 /** The last run of the desk. It stays readable after the power is off. */
@@ -10,13 +11,21 @@ export const remember = (run: Run | null): void => {
   if (run) last = run;
 };
 
-/** What decides how a circuit behaves. Its places on the desk and the names do not. */
-const nature = ({ items, wires }: Project, codeOf: (uid: string, code: string) => string): string =>
-  JSON.stringify([items.map(({ uid, item, props, feed, code }) => [uid, item, props, feed, code?.trim() ? codeOf(uid, code) : '']), wires.map((w) => [w.from, w.to])]);
+/** What decides how a circuit behaves beside its programs. Its places on the desk and the names do not. */
+const nature = ({ items, wires, chips }: Project): string => JSON.stringify([items.map(({ uid, item, props, feed }) => [uid, item, props, feed]), wires.map((w) => [w.from, w.to]), chips]);
+const plain = (code = ''): string => code.replace(/\r\n?/g, '\n').trim();
+
+/** Does every board run what stands on the desk now, with all of its files? */
+const sameProgram = (project: Project, run: Run, items: Items): boolean =>
+  project.items.every((p) => {
+    const ran = run.programs.get(p.uid);
+    if (!ran) return plain(p.code) === plain(run.project.items.find((i) => i.uid === p.uid)?.code);
+    return plain(p.code) === plain(ran.source) && languageOf(items.get(p.item), p.language) === ran.language && sameMore(moreOf(project, p), ran.more, p);
+  });
 
 /** What the last run showed, if it was a run of this very circuit with these programs. */
 export function measuredOf(project: Project, items: Items, lang: Lang): string | undefined {
-  if (!last || nature(project, (_, code) => code) !== nature(last.project, (uid, code) => last!.programs.get(uid)?.source ?? code)) return undefined;
+  if (!last || nature(project) !== nature(last.project) || !sameProgram(project, last, items)) return undefined;
   return tellMeasured(last, items, lang);
 }
 
@@ -69,7 +78,7 @@ export function tellMeasured(run: Run, items: Items, lang: Lang): string {
   for (const [uid, { problem: unread }] of run.programs) {
     const board = run.controller(uid);
     const problem = unread ?? board?.problem;
-    if (problem) lines.push(`- ${t(`${names.get(uid)} programı ${problem.line}. satırda ${unread ? 'hatalı, başlamadı' : 'durdu'}`, `The program of ${names.get(uid)} ${unread ? 'has a mistake and did not start' : 'stopped'} at line ${problem.line}`)}: ${problem.text[lang]}`);
+    if (problem) lines.push(`- ${t(`${names.get(uid)} programı ${problem.file ? `${problem.file} dosyasının ` : ''}${problem.line}. satırında ${unread ? 'hatalı, başlamadı' : 'durdu'}`, `The program of ${names.get(uid)} ${unread ? 'has a mistake and did not start' : 'stopped'} at line ${problem.line}${problem.file ? ` of ${problem.file}` : ''}`)}: ${problem.text[lang]}`);
     const printed = board?.text.trim();
     if (printed) lines.push('', `${t('Seri ekranda', 'In the serial window')}, ${names.get(uid)}:`, '```', printed.length > PRINTED ? `…${printed.slice(-PRINTED)}` : printed, '```');
   }

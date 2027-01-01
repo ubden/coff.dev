@@ -18,13 +18,15 @@ export const toggleChat = (): void => chat.show(!chat.now.open);
 const SMALL = 900;
 
 /** What the desk does when the chat opens or closes: there is less or more room for the drawing, and on a small screen for one thing below it. `side`: what else is open. */
-export function useChatRoom(chatting: boolean, side: string | null, onCloseSide: () => void, onRoom: () => void): void {
+export function useChatRoom(width: number, chatting: boolean, side: string | null, onCloseSide: () => void, onRoom: () => void): void {
   const was = useRef(chatting);
+  // A tablet that is turned can lose the room for both.
+  const small = width < SMALL;
   useEffect(() => {
     if (was.current !== chatting) onRoom();
     was.current = chatting;
-    if (chatting && side && window.innerWidth < SMALL) onCloseSide();
-  }, [chatting]);
+    if (chatting && side && small) onCloseSide();
+  }, [chatting, small]);
   const before = useRef(side);
   useEffect(() => {
     if (before.current === side) return;

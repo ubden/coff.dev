@@ -19,17 +19,17 @@ Once the assistant is on, with a key or a model of your own, the head of the des
 | Role | Typed in front of a question | What it does |
 |---|---|---|
 | Find the fault | `/fault`, `/hata` | Looks for the cause and shows the repair as a card. Nothing changes before you press "Apply" |
-| Build a circuit | `/build`, `/kur` | Builds what you describe and tries it. With `/plan` it shows the plan first |
+| Build a circuit | `/build`, `/kur` | Builds what you describe and tries it. It can write a [chip of your own](custom-chips.md) where the catalogue has none. With `/plan` it shows the plan first |
 | Teach me | `/teach`, `/öğret` | Gives exercises and checks them. It does not do them for you |
 | Ask a question | `/ask`, `/sor` | Answers and changes nothing |
 
 Another role begins a new conversation, and what was said before is not known to the model any more.
 
 - **Taking back.** Every change is one step of undo. "Take this answer back" takes back all that one answer changed. If you changed something afterwards, it asks first, because that goes too.
-- **Going on while it builds.** You can keep working on the desk. A change that would overwrite something you just changed is refused, and the model has to look at the desk again.
+- **Going on while it builds.** You can keep working on the desk. A change that would overwrite something you just changed is refused, and the model has to look at the desk again. That counts for each file of a program and for your chips too.
 - **Pictures.** Add, paste or drop up to four for one question. The page draws each of them anew and smaller, so the place and the camera that a photo names are gone.
-- **From a mistake to the question.** "Ask the assistant" stands at each problem of the wiring and at a program that does not start. It puts the question into the field and sends nothing.
-- **What it did** stands as short lines between the words. Each opens to the parts, the wires, the program or the values that were measured.
+- **From a mistake to the question.** "Ask the assistant" stands at each problem of the wiring and at a program that does not start. It puts the question into the field, with the line and the file of the mistake, and sends nothing.
+- **What it did** stands as short lines between the words. Each opens to the parts, the wires, the files of the program or the values that were measured.
 
 The conversation is in the memory of the window only. It is gone when the page is closed; the button at the top copies it. Below the last answer stands how many tokens the conversation took, and it opens to what they are.
 
@@ -37,7 +37,7 @@ How long the model may think is a setting for Claude and OpenAI only. Programs o
 
 ## What leaves the computer
 
-With a key: your question, the circuit on the desk, the programs in it, what the serial window shows, and the pictures you attach. They go when you ask something, straight from your computer to the service. Coff.dev has no server in between.
+With a key: your question, the circuit on the desk, the programs in it with all of their files, your own chips, what the serial window shows, and the pictures you attach. Programs go as they are, so a WiFi password in one of them goes too. They go when you ask something, straight from your computer to the service. Coff.dev has no server in between.
 
 With a model that runs on your computer nothing leaves it. **Ollama also offers models that run on its own servers**: once you signed in there, they answer at the same address as the others, and everything above goes to Ollama. Their names end in `cloud`, for example `gemma4:cloud`. The page says so when you choose one, and never chooses one by itself while there is another. `OLLAMA_NO_CLOUD=1` switches them off in Ollama.
 
@@ -63,7 +63,7 @@ The names, notes and programs in a circuit go to the model, and so does what the
 
 - The tools reach the circuit on the desk and nothing else. None of them opens a page, reads a file, sends something to a real board or sees a key.
 - Only the builder changes the desk without asking. Each of its changes is one undo step, and "Take back" returns to the desk as it was before the answer. The fault finder proposes and waits for your yes.
-- One change adds 200 parts and 1,000 wires at most, and a desk grows to 1,000 parts at most.
+- One change adds 200 parts and 1,000 wires at most, and a desk grows to 1,000 parts at most. The files of a program and the chips of a project have the same limits as in the app.
 - An answer is shown as text. Pictures and pages in it are never loaded. A link opens only when you click it, only with `https`, and the page shows the name of the computer behind it when the words of the link say something else.
 
 What is left: an answer can be wrong, and a link can carry words of your circuit in its address. Do not click a link that you did not ask for.
@@ -144,6 +144,7 @@ Everything that talks to a model is in `packages/assistant`. It has no window an
 | `desk.ts` | The tools for the circuit on the desk |
 | `roles.ts` | What each role is told, and which tools it has |
 | `clash.ts` | `guard`: refuses a change that would overwrite what the person changed after the model last saw it |
+| `chip.ts` | Writes, changes and removes a chip of the project |
 | `specs.ts`, `tell.ts`, `find.ts`, `build.ts`, `steps.ts`, `work.ts` | What the chat and `coff mcp` share: names and descriptions of the tools, search, building, running |
 
 A conversation looks like this:
@@ -174,7 +175,7 @@ The chat of the page is `apps/desktop/src/assistant/chat.ts`. `Chat` holds what 
 | Role | May | May not |
 |---|---|---|
 | `find` | Read, check, run and measure; propose a repair | Change anything before the person says yes to the repair |
-| `build` | All of that and build; show a plan | Build before the yes, when a plan was asked for or refused |
+| `build` | All of that and build; write a chip of your own; show a plan | Build before the yes, when a plan was asked for or refused |
 | `teach` | Read, check and run | Change anything: it has no tool for it |
 | `ask` | Read, check and run | Change anything |
 

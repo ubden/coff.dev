@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { toFolder } from '@coff/project';
 import { answerer } from '../src/mcp.ts';
@@ -116,6 +116,25 @@ describe('the tools of an assistant', { timeout: 60_000 }, () => {
     }
   };
 
+  it('take no example and no second text of a file for a way out', () => {
+    writeFileSync(join(outer, 'secret.coff'), JSON.stringify({ format: 1, name: 'secret', items: [], wires: [] }));
+    for (const file of ['example:a/../../secret.coff', 'example:a/../secret.coff', `example:${join(outer, 'secret.coff')}`]) expect(use('read_circuit', { file }), file).toMatchObject({ bad: true, text: expect.stringContaining('there is no example') });
+    expect(use('read_circuit', { file: 'a\0.coff' })).toMatchObject({ bad: true, text: expect.stringContaining('no name') });
+    if (process.platform !== 'win32') return;
+    expect(use('draw_circuit', { file: 'example:alarm', to: 'start.bat:x.html' }).bad).toBe(true);
+    expect(use('write_circuit', { file: 'start.bat:x.coff', name: 'x' }).bad).toBe(true);
+    expect(existsSync(join(folder, 'start.bat'))).toBe(false);
+  });
+
+  it('delete nothing that was never a part of the project', () => {
+    const project = join(folder, 'foreign');
+    mkdirSync(join(project, 'src'), { recursive: true });
+    writeFileSync(join(project, 'src/mine.c'), 'int mine;');
+    writeFileSync(join(project, 'circuit.coff'), JSON.stringify({ format: 1, name: 'x', items: [{ uid: 'uno', item: 'arduino/uno-r3', at: [0, 0], rot: 0, folder: 'uno' }], wires: [], saved: ['src/mine.c', 'uno/uno.ino'] }));
+    expect(use('write_circuit', { file: 'foreign/circuit.coff', parts: { uno: { program: 'void setup() {}\nvoid loop() {}' } } }).bad).toBe(false);
+    expect(readFileSync(join(project, 'src/mine.c'), 'utf8')).toBe('int mine;');
+  });
+
   it('do not follow a link that leads to nothing yet', () => {
     // To a folder that is not there any more, which everybody may make.
     symlinkSync(join(outer, 'gone'), join(folder, 'to-gone'), 'junction');
@@ -145,6 +164,12 @@ describe('the tools of an assistant', { timeout: 60_000 }, () => {
     const { text } = use('read_circuit', { file: 'from-somebody/diagram.json' });
     expect(text).toContain('void setup()');
     if (planted) expect(text).not.toContain('private');
+    // The circuit itself can be such a link.
+    for (const name of ['diagram.json', 'circuit.coff']) {
+      const to = mkdtempSync(join(folder, 'linked-'));
+      writeFileSync(join(outer, name), name === 'circuit.coff' ? JSON.stringify({ format: 1, name: 'private', items: [], wires: [] }) : readFileSync(join(from, 'diagram.json')));
+      if (link(join(outer, name), join(to, name))) expect(use('read_circuit', { file: basename(to) }), name).toMatchObject({ bad: true, text: expect.stringContaining('outside') });
+    }
   });
 
   it('never write a file that cannot be read again', () => {

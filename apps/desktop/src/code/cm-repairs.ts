@@ -186,10 +186,12 @@ export function repair(source: string, problem: Problem, python: boolean): Guess
   const better = leftOver(source, says, at) ?? (python ? undefined : unfinished(source, says, at) ?? betterWords(source, says, at, end, instead));
   if (better) return better;
   const module = named(/^No module called (\S+) is known/);
-  const near = named(/(?:Did you mean|The file is called) "?([\w.]+)"?[?.]/);
+  const near = named(/(?:Did you mean|The file is called) "?([\w./-]+)"?[?.]/);
   const quoted = named(/^A file of your own is included with quotes: #include ("[^"]+")/);
+  const way = named(/Write it like this: #include ("[^"]+")$/);
   let found: Fix | undefined;
-  if (quoted) found = instead(quoted, `<${quoted.slice(1, -1)}>`);
+  if (way) found = instead(way, `"${named(/^"([^"]+)"/)}"`);
+  else if (quoted) found = instead(quoted, `<${quoted.slice(1, -1)}>`);
   else if (near && module) {
     // Of `from machin import Pin` only the first word is marked.
     const from = marked === module ? at : source.indexOf(module, at + marked.length);
@@ -446,14 +448,16 @@ function bring(source: string, line: string): Fix {
   return fix(put(line), { from: top, to: top, insert: last && !last[0].endsWith('\n') ? `\n${line}` : `${line}\n` });
 }
 
-/** Names behind a dot, and names of an import, that this library does not have. Python itself only notices when it gets there. */
-export function strangers(source: string, item: Item, more?: More): (Guess & Required<Pick<Guess, 'says' | 'range'>>)[] {
+/** Names behind a dot, and names of an import, that this library does not have. Python itself only notices when it gets there. `main`: the program itself when `source` is another file of it. */
+export function strangers(source: string, item: Item, more?: More, main = ''): (Guess & Required<Pick<Guess, 'says' | 'range'>>)[] {
   const out: ReturnType<typeof strangers> = [];
   const bare = bareOf(source, true);
-  const { members } = wordsForPython(source, item, more);
+  const { members, inside, loose } = wordsForPython(source, item, more);
+  /** What one file of a program puts into a module, another one may read: `state.count = 0`. */
+  const put = new Set([source, main, ...(more?.files ?? []).filter((f) => f.name.endsWith('.py')).map((f) => f.text)].flatMap((t) => [...bareOf(t, true).matchAll(/\.([\p{L}_][\p{L}\p{N}_]*)[ \t]*=(?!=)/gu)].map((m) => m[1]!)));
   const own = new Set([...bare.matchAll(/^[ \t]*import[ \t]+([\w, \t]+)/gm)].flatMap((m) => m[1]!.split(/[, \t]+/)));
   const look = (owner: string, name: string, at: number, known: ReadonlyMap<string, unknown> | undefined, sure: boolean): void => {
-    if (!known?.size || known.has(name) || name.startsWith('_')) return;
+    if (!known?.size || known.has(name) || name.startsWith('_') || loose?.has(owner) || (sure && put.has(name))) return;
     const near = closest(name, known.keys());
     if (!near && !sure) return;
     const range: [number, number] = [at, at + name.length];
@@ -466,7 +470,7 @@ export function strangers(source: string, item: Item, more?: More): (Guess & Req
   // What the program puts there itself is known to it: `led.count = 5`.
   for (const m of bare.matchAll(/(?<![\p{L}\p{N}_.)\]])([\p{L}_][\p{L}\p{N}_]*)\.([\p{L}_][\p{L}\p{N}_]*)(?![\p{L}\p{N}_]|[ \t]*=(?!=))/gu)) look(m[1]!, m[2]!, m.index + m[1]!.length + 1, members.get(m[1]!), own.has(m[1]!));
   for (const m of bare.matchAll(/^[ \t]*from[ \t]+(\w+)[ \t]+import[ \t]+/gm)) {
-    const known = wordsForPython(`import ${m[1]}\n`, item, more).members.get(m[1]!);
+    const known = inside?.(m[1]!);
     const line = bare.slice(m.index + m[0].length, endOfLine(bare, m.index));
     for (const n of line.matchAll(/(?<=^|,[ \t]*)[\p{L}_][\p{L}\p{N}_]*/gu)) look(m[1]!, n[0], m.index + m[0].length + n.index, known, true);
   }

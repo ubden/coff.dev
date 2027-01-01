@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { chipsIn } from '../chip-file.ts';
 import { pinWords } from '../chip-items.ts';
 import { CHIP_TEMPLATES, chipFrom } from '../chip-templates.ts';
-import { dropChip, keepChip, saveChip, useChips } from '../own-chips.ts';
+import { dropChip, keepChip, keepNew, saveChip, useChips } from '../own-chips.ts';
 import { app, useApp, useText } from '../store.ts';
 import { CHIPS } from '../texts-chips.ts';
 import { T } from '../texts.ts';
@@ -37,7 +37,7 @@ export function ChipDialog({ onTake, onClose }: { onTake: (pick: Chosen) => void
     const all = await chipsIn(from);
     if (!Array.isArray(all)) return setSaid({ words: all });
     if (all.length === 1) return take(all[0]!, true);
-    if (!all.every(keepChip)) return setSaid({ words: CHIPS.notKept });
+    if (!keepNew(all)) return setSaid({ words: CHIPS.notKept });
     setSide('mine');
     setSaid({ good: true, words: { tr: CHIPS.opened.tr.replace('{}', String(all.length)), en: CHIPS.opened.en.replace('{}', String(all.length)) } });
   };

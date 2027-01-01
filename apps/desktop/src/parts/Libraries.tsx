@@ -1,7 +1,7 @@
 import '../style-files.css';
-import type { Item, Text } from '@coff/catalog';
+import { fold, type Item, type Text } from '@coff/catalog';
 import { examplesOf, factsOf, headsOf, layoutOf, withFiles, type LibraryExample, type OwnLibrary, type Placed, type Project } from '@coff/project';
-import { boardsWith, BUILT_IN, covered, LIBRARY_FOLDER, LIBRARY_KINDS, runsLinux, searchBuiltIn, type BuiltIn, type Language } from '@coff/sketch';
+import { boardOf, boardsWith, BUILT_IN, covered, LIBRARY_FOLDER, LIBRARY_KINDS, runsLinux, searchBuiltIn, type BuiltIn, type Language } from '@coff/sketch';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { Block, Edit } from '../code/types.ts';
 import { useBlocks } from '../content.ts';
@@ -51,7 +51,7 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
   const kind = runsLinux(item) ? 'linux' : language;
   const found = useMemo(() => searchBuiltIn(wanted, BUILT_IN.filter((l) => l.language === kind)), [wanted, kind]);
   const mine = [...here, ...kept.filter((k) => !here.some((l) => l.name.toLowerCase() === k.name.toLowerCase()))]
-    .filter((l) => !wanted.trim() || [l.name, factsOf(l).about, ...headsOf(l)].join(' ').toLowerCase().includes(wanted.trim().toLowerCase()))
+    .filter((l) => !wanted.trim() || fold([l.name, factsOf(l).about, ...headsOf(l)].join(' ')).includes(fold(wanted.trim())))
     .sort((a, b) => a.name.localeCompare(b.name, lang));
 
   const write = (head: string) => {
@@ -178,15 +178,26 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
 
 function Heads({ heads, language, onWrite }: { heads: readonly string[]; language: Language; onWrite: (head: string) => void }) {
   const text = useText();
-  return (
+  const list = (some: readonly string[]) => (
     <ul className="library-heads">
-      {heads.map((h) => (
+      {some.map((h) => (
         <li key={h}>
           <code>{lineFor(h, language)}</code>
           <Button label={text(FILES.writeInclude)} title={text(FILES.writeIncludeHint).replace('{}', lineFor(h, language))} onClick={() => onWrite(h)} />
         </li>
       ))}
     </ul>
+  );
+  // The usual ones come first. Some libraries have twenty of them.
+  if (heads.length <= FEW + 1) return list(heads);
+  return (
+    <>
+      {list(heads.slice(0, FEW))}
+      <details>
+        <summary>{text(FILES.moreHeads).replace('{}', String(heads.length - FEW))}</summary>
+        {list(heads.slice(FEW))}
+      </details>
+    </>
   );
 }
 
@@ -197,13 +208,17 @@ function Ready({ library, item, language, onWrite, onBlock }: { library: BuiltIn
   const blocks = useBlocks();
   const boards = boardsWith(library);
   const no = useMemo(() => hindrance(library.heads.slice(0, 1), item, language), [library, item, language]);
+  const family = boardOf(item)?.chip.family;
+  const here = !no && (!library.chips || !family || library.chips.includes(family));
   const names = new Set(library.heads.map((h) => (language === 'python' ? h.split('.')[0]! : h)));
-  const circuits = (examples ?? []).filter((e) => (e.language === 'python') === (language === 'python') && e.libraries.some((l) => names.has(l))).sort((a, b) => a.parts.length - b.parts.length || a.order - b.order).slice(0, FEW);
-  const ready = blocks.filter((b) => b[language]?.en.include?.some((h) => names.has(language === 'python' ? h.split('.')[0]! : h))).slice(0, FEW);
+  const linux = runsLinux(item);
+  const circuits = (examples ?? []).filter((e) => (e.language === 'python') === (language === 'python') && (e.brain === 'pi') === linux && e.libraries.some((l) => names.has(l))).sort((a, b) => a.parts.length - b.parts.length || a.order - b.order).slice(0, FEW);
+  // The ready blocks are for small boards.
+  const ready = linux ? [] : blocks.filter((b) => b[language]?.en.include?.some((h) => names.has(language === 'python' ? h.split('.')[0]! : h))).slice(0, FEW);
   return (
     <div className="library-more">
-      {no ? <p className="library-no">{`${text(FILES.notHere)} ${text(no.text)}`}</p> : <Heads heads={library.heads} language={language} onWrite={onWrite} />}
-      <p>{boards ? text(FILES.forBoards).replace('{}', text(boards)) : text(FILES.all)}</p>
+      {!here ? <p className="library-no">{`${text(FILES.notHere)}${no ? ` ${text(no.text)}` : ''}`}</p> : <Heads heads={library.heads} language={language} onWrite={onWrite} />}
+      <p>{boards ? text(FILES.forBoards).replace('{}', text(boards)) : text(language === 'python' ? FILES.allPython : FILES.all)}</p>
       {ready.length > 0 && (
         <div className="library-seen">
           <h5>{text(FILES.blocks)}</h5>

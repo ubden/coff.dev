@@ -1,5 +1,6 @@
-import { byFileName, FILE_ROOM, isPath, kindOf, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
-import type { ChipFiles } from './own-form.ts';
+import type { Item } from '@coff/catalog';
+import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
+import { BrokenChip, isChipName, type ChipFiles } from './own-form.ts';
 import { readProject, writeProject, type Placed, type Project } from './project.ts';
 import { textOf, withoutFolder, type Loose } from './zip.ts';
 
@@ -20,7 +21,7 @@ type InFolder = Omit<Placed, 'code' | 'files'> & { folder?: string };
 type CircuitFile = Omit<Project, 'items'> & { items: InFolder[]; saved?: string[] };
 
 /** `Kontrol kartı` becomes `Kontrol-karti`: a name that the Arduino IDE takes for a sketch too. */
-const plain = (name: string): string =>
+export const plain = (name: string): string =>
   name.replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^A-Za-z0-9_]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
 
 /** Names of the folders for the programs of the boards, by uid. */
@@ -31,15 +32,16 @@ export function programFolders(project: Project): Map<string, string> {
     if (p.code === undefined && !p.files?.length) continue;
     const name = plain(p.name ?? '') || plain(p.item.split('/').at(-1)!) || plain(p.uid) || 'board';
     let free = name;
-    for (let n = 2; taken.has(free.toLowerCase()); n++) free = `${name}-${n}`;
+    // The program gets the name of the folder, so no other file in it may have that.
+    for (let n = 2; taken.has(free.toLowerCase()) || p.files?.some((f) => f.name.toLowerCase() === `${free}.ino`.toLowerCase()); n++) free = `${name}-${n}`;
     taken.add(free.toLowerCase());
     out.set(p.uid, free);
   }
   return out;
 }
 
-/** All files of the folder, by their names. */
-export function toFolder(project: Project): Map<string, string> {
+/** All files of the folder, by their names. `itemOf` finds the items: a Raspberry Pi takes Python without saying so. */
+export function toFolder(project: Project, itemOf: (id: string) => Item | undefined = () => undefined): Map<string, string> {
   const files = new Map<string, string>();
   const folders = programFolders(project);
   const { libraries = [], chips, ...rest } = project;
@@ -53,7 +55,7 @@ export function toFolder(project: Project): Map<string, string> {
   for (const p of project.items) {
     const folder = folders.get(p.uid);
     if (folder === undefined) continue;
-    files.set(`${folder}/${p.language === 'python' ? mainOf('python') : `${folder}.ino`}`, p.code ?? '');
+    files.set(`${folder}/${languageOf(itemOf(p.item), p.language) === 'python' ? mainOf('python') : `${folder}.ino`}`, p.code ?? '');
     for (const f of p.files ?? []) files.set(`${folder}/${f.name}`, f.text);
   }
   for (const l of libraries) for (const f of l.files) files.set(`${LIBRARIES}/${l.name}/${f.name}`, f.text);
@@ -69,10 +71,12 @@ export function toFolder(project: Project): Map<string, string> {
 /** Files that an earlier save put into the folder and that do not belong to the project any more. `before`: the text of the circuit that lies there. */
 export function goneFiles(before: string, now: ReadonlyMap<string, string>): string[] {
   try {
-    const { saved } = JSON.parse(before) as { saved?: unknown };
+    const { saved, items } = JSON.parse(before) as { saved?: unknown; items?: { folder?: unknown }[] };
     // Many disks take Lamp.h and lamp.h for the same file.
     const kept = new Set([...now.keys()].map((f) => f.toLowerCase()));
-    return Array.isArray(saved) ? saved.filter((f): f is string => isPath(f) && f.includes('/') && !kept.has(f.toLowerCase())) : [];
+    // A list from somebody else may name files that were never a part of the project.
+    const ours = new Set<unknown>([LIBRARIES, CHIPS, ...(items ?? []).map((p) => p?.folder)]);
+    return Array.isArray(saved) ? saved.filter((f): f is string => isPath(f) && f.includes('/') && ours.has(f.split('/')[0]) && !kept.has(f.toLowerCase())) : [];
   } catch {
     return [];
   }
@@ -87,7 +91,7 @@ export const belongsToProject = (name: string): boolean => isPath(name) && !/(^|
 /** Those of the files that are text, and no longer than a program can be. */
 export const textsOf = (files: readonly Loose[]): ProgramFile[] =>
   files.flatMap((f) => {
-    const text = f.data.length <= FILE_ROOM.file * 3 ? textOf(f.data) : undefined;
+    const text = f.data.length <= FILE_ROOM.file * 3 ? textOf(f.data, kindOf(f.name) !== 'other' || f.name.endsWith('library.properties')) : undefined;
     return text === undefined || text.length > FILE_ROOM.file ? [] : [{ name: f.name, text: text.replace(/^\uFEFF/, '') }];
   });
 
@@ -99,13 +103,18 @@ export function fromFolder(loose: readonly Loose[]): Project {
   if (!Array.isArray(data?.items)) throw new Error('structure');
   const below = (folder: string): ProgramFile[] => files.filter((f) => f.name.startsWith(`${folder}/`)).map((f) => ({ name: f.name.slice(folder.length + 1), text: f.text }));
   const items = data.items.map((p): Placed => {
-    if (typeof p !== 'object' || p === null || p.folder === undefined) return p as Placed;
+    if (typeof p !== 'object' || p === null) return p;
+    if (p.folder === undefined) {
+      // `coff init` once put each program next to the circuit, under the name of the board.
+      const beside = 'code' in p ? undefined : files.find((f) => f.name === `${p.uid}.ino` || f.name === `${p.uid}.py`);
+      return beside ? { ...p, code: beside.text, ...(kindOf(beside.name) === 'python' && { language: 'python' as const }) } : p;
+    }
     const { folder, ...placed } = p;
     if (!isPath(folder) || folder.includes('/')) throw new Error('structure');
     const all = below(folder);
     const sketches = all.filter((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/')).sort(byFileName);
     // Somebody may have given the folder or its program another name since then.
-    const main = p.language === 'python' ? all.find((f) => f.name === mainOf('python')) : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0]);
+    const main = (p.language === 'python' ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf('python'));
     return withFiles({ ...placed, code: main?.text ?? '' }, all.filter((f) => f !== main));
   });
   const names = [...new Set(files.flatMap((f) => (f.name.startsWith(`${LIBRARIES}/`) && f.name.split('/').length > 2 ? [f.name.split('/')[1]!] : [])))].sort();
@@ -113,7 +122,18 @@ export function fromFolder(loose: readonly Loose[]): Project {
     const own = below(`${LIBRARIES}/${name}`);
     return { name, ...(!own.some((f) => ['header', 'source'].includes(kindOf(f.name))) && own.some((f) => kindOf(f.name) === 'python') && { language: 'python' as const }), files: own.sort(byFileName) };
   });
-  const chips = Object.fromEntries(Object.entries(data.chips ?? {}).map(([name, chip]) => [name, { ...chip, description: texts.get(`${CHIPS}/${name}/chip.json`) ?? chip?.description, program: texts.get(`${CHIPS}/${name}/chip.c`) ?? chip?.program }]));
+  // A chip that somebody put into the folder by hand is one too.
+  const chipNames = new Set([...Object.keys(data.chips ?? {}), ...files.flatMap((f) => (f.name.startsWith(`${CHIPS}/`) && f.name.split('/').length === 3 && /\/chip\.(json|c)$/.test(f.name) ? [f.name.split('/')[1]!] : []))]);
+  const chips = Object.fromEntries(
+    [...chipNames].map((name) => {
+      const chip = data.chips?.[name];
+      const [description, program] = [texts.get(`${CHIPS}/${name}/chip.json`) ?? chip?.description, texts.get(`${CHIPS}/${name}/chip.c`) ?? chip?.program];
+      const broken = (tr: string, en: string) => new BrokenChip(name, { line: 0, col: 1, length: 1, text: { tr, en } });
+      if (!isChipName(name)) throw broken('Klasörün adında yalnız küçük harf (a-z), rakam ve - olabilir.', 'The name of its folder can only have small letters, digits and -.');
+      for (const [file, text] of [['chip.json', description], ['chip.c', program]] as const) if (text === undefined) throw broken(`${CHIPS}/${name}/${file} dosyası eksik.`, `The file ${CHIPS}/${name}/${file} is missing.`);
+      return [name, { ...chip, description, program }];
+    }),
+  );
   const { libraries: _, chips: __, saved: ___, ...rest } = data;
   // Whatever stands in there goes through the same gate as any other file.
   return readProject(JSON.stringify({ ...rest, items, ...(libraries.length && { libraries }), ...(Object.keys(chips).length && { chips }) }));

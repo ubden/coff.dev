@@ -145,6 +145,28 @@ describe('a folder of Wokwi', () => {
     expect(readProject(writeProject(project))).toEqual(project);
   });
 
+  it('keeps what the diagram says to a chip, with a slider or without one', () => {
+    const { project } = open({
+      'diagram.json': diagram([UNO, { id: 'c', type: 'chip-gps', attrs: { lat: '41.0082', greeting: 'hi', rate: '5', unknown: '1', long: 'x'.repeat(2000) } }]),
+      'sketch.ino': '//',
+      'gps.chip.json': JSON.stringify({ name: 'GPS', pins: ['VCC', 'GND', 'TX'], controls: [{ id: 'lat', label: 'Latitude', type: 'range', min: -90, max: 90, step: 0.0001 }] }),
+      'gps.chip.c': '#include "wokwi-api.h"\nvoid chip_init() { attr_init_float("lat", 1); attr_init("rate", 1); attr_string_init("greeting"); attr_string_init("long"); }\n',
+    });
+    expect(project.items[1]!.props).toEqual({ lat: 41.0082, greeting: 'hi', rate: '5' });
+    expect(readProject(writeProject(project))).toEqual(project);
+  });
+
+  it('says why a chip stays away', () => {
+    const files = (json: string) => ({ 'diagram.json': diagram([UNO, { id: 'c', type: 'chip-gps' }]), 'sketch.ino': '//', 'gps.chip.c': 'void chip_init() {}', ...(json && { 'gps.chip.json': json }) });
+    const notes = (json: string) => open(files(json)).notes.map((n) => n.en).join();
+    expect(notes('{\n  "name": "GPS",\n  "pins": ["VCC", "VCC"]\n}')).toMatch(/There is a mistake in gps\.chip\.json, so the chip did not come along\. Line 3: /);
+    expect(notes('')).toContain('It needs its files .chip.json and .chip.c too');
+    const many = Array.from({ length: 51 }, (_, i) => `c${i}`);
+    const brought = open({ 'diagram.json': diagram(many.map((name) => ({ id: name, type: `chip-${name}` }))), ...Object.fromEntries(many.flatMap((name) => [[`${name}.chip.json`, '{ "name": "C", "pins": ["VCC", "GND"] }'], [`${name}.chip.c`, 'void chip_init() {}']])) });
+    expect(Object.keys(brought.project.chips!)).toHaveLength(50);
+    expect(brought.notes.map((n) => n.en).join()).toContain('A project can have 50 different chips at most, so c50 did not come along.');
+  });
+
   it('is nothing without a diagram', () => {
     expect(readWokwiFolder(pack({ 'sketch.ino': '//' }))).toBeUndefined();
     expect(readWokwiFolder(pack({ 'diagram.json': '{ "parts": 3 }' }))).toBeUndefined();
@@ -251,6 +273,7 @@ steps:
     const { scenarios } = open({ 'diagram.json': diagram([UNO]), 'sketch.ino': '//', 'a.yaml': 'name: a\nsteps:\n  - dance: 3\n  - expect-pin: { part-id: nobody, pin: 1, value: 1 }\n  - delay: 90s\n', 'b.yaml': 'steps:\n  - delay: 1\n   - x: "\n' });
     expect(scenarios[0]!.notes.map((n) => n.en)).toEqual(['a.yaml, step 1: there is no match for the step "dance" here.', 'a.yaml, step 2: the circuit has no part "nobody".']);
     expect(scenarios[0]!.checks).toEqual([{ run: 60 }, { run: 30 }]);
+    expect(scenarios[0]!.places).toEqual(['1-3', '4']);
     expect(scenarios[1]!.notes[0]!.en).toBe('b.yaml, line 3: this line stands too far to the right');
   });
 });

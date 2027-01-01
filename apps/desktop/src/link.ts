@@ -535,7 +535,7 @@ export interface SerialLike {
 
 /** The speed that a program on the desk asks for. */
 export function speedIn(project: Project): number {
-  const said = Number(project.items.map(({ code }) => /\bSerial\.begin\(\s*(\d+)/.exec(code ?? '')?.[1]).find(Boolean));
+  const said = Number(project.items.flatMap(({ code = '', files = [] }) => [code, ...files.map((f) => f.text)]).map((text) => /\bSerial\.begin\(\s*(\d+)/.exec(text)?.[1]).find(Boolean));
   return SPEEDS.some((s) => s === said) ? said : BAUD;
 }
 

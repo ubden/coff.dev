@@ -1,4 +1,4 @@
-import type { Text } from '@coff/catalog';
+import type { Item, Text } from '@coff/catalog';
 import type { Placed } from './project.ts';
 
 /** A file next to the program of a board, or one of a library. */
@@ -24,6 +24,11 @@ export const FILE_ROOM = { files: 120, parts: 400, libraries: 40, file: 1_500_00
 export const MAIN_FILE = { arduino: 'program.ino', python: 'main.py' } as const;
 export const mainOf = (language: string | undefined): string => (language === 'python' ? MAIN_FILE.python : MAIN_FILE.arduino);
 
+/** Whether it is a computer with Linux: a Raspberry Pi. It runs Python 3 and no Arduino sketches. */
+export const runsLinux = (item: Pick<Item, 'kind' | 'chip'> | undefined): boolean => item?.kind === 'board' && /^(BCM|RP3A0)/.test(item.chip ?? '');
+/** The language of the program on a board. A Raspberry Pi knows Python only, so a project does not have to say it. */
+export const languageOf = (item: Pick<Item, 'kind' | 'chip'> | undefined, language: 'arduino' | 'python' | undefined): 'arduino' | 'python' => (runsLinux(item) ? 'python' : (language ?? 'arduino'));
+
 /** Names that Windows keeps for itself, whatever stands behind the point. */
 const TAKEN = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 const PART = /^[\p{L}\p{N}_][\p{L}\p{M}\p{N}_.+()@ -]*$/u;
@@ -41,8 +46,15 @@ export const byFileName = (a: { name: string }, b: { name: string }): number => 
 /** What is wrong with the name of a new file, or nothing. `others`: the names that are there. */
 export function wrongName(name: string, language: string | undefined, others: readonly string[]): Text | undefined {
   if (!name) return { tr: 'Dosyanın bir adı olmalı.', en: 'The file needs a name.' };
+  if (name.split('/').some((p) => TAKEN.test(p))) return { tr: 'Windows bu adı kendine ayırır. Başka bir ad seç.', en: 'Windows keeps this name for itself. Choose another one.' };
   if (!isPath(name)) return { tr: 'Bu ad olmaz. Harf, rakam, nokta, alt çizgi ve kısa çizgi kullan. Ad harf, rakam ya da alt çizgiyle başlar.', en: 'This name does not work. Use letters, digits, points, underscores and dashes. It starts with a letter, a digit or an underscore.' };
   const low = name.toLowerCase();
+  // Such a file would lie beside the program and nothing would ever read it.
+  const kind = kindOf(name);
+  if (language === 'python' ? kind === 'sketch' || kind === 'source' || kind === 'header' : kind === 'python') {
+    const [tr, en] = language === 'python' ? ['Bu kartın programı Python. Dosyanın adı .py ile bitmeli.', 'The program of this board is in Python. The name of the file has to end in .py.'] : ['Bu kartın programı Arduino dilinde. Bir .py dosyası ona eklenemez. .h, .cpp ya da .ino kullan.', 'The program of this board is in the Arduino language. A .py file cannot be a part of it. Use .h, .cpp or .ino.'];
+    return { tr, en };
+  }
   if (low.startsWith('libraries/')) return { tr: '"libraries" klasörü kütüphanelerin yeridir. Başka bir klasör adı seç.', en: 'The folder "libraries" is the place of the libraries. Choose another name for the folder.' };
   // On most computers these two would be the same file.
   const twin = [mainOf(language), ...others].find((o) => o.toLowerCase() === low);
@@ -170,6 +182,8 @@ export function librariesFor(items: readonly Placed[], libraries: readonly OwnLi
 
 /** Files that a library keeps in a project. Pictures, tests and papers stay outside. */
 const KEPT = /^(library\.properties|keywords\.txt|(LICEN[CS]E|COPYING|NOTICE)[^/]*)$/i;
+/** Which files of a folder or an archive are worth reading for a library. Some have thousands of pages and pictures around it. */
+export const belongsToLibrary = (name: string): boolean => isPath(name) && (kindOf(name) !== 'other' || KEPT.test(name.split('/').at(-1)!)) && !/(^|\/)(node_modules|build|__pycache__)\//i.test(name);
 const TESTS = /^(setup|conftest|main|boot|manifest|test\w*|\w+_test)\.py$/i;
 
 /** Finds the libraries in the files of an archive or a folder. `called`: the name of that archive. */
@@ -178,8 +192,11 @@ export function findLibraries(files: readonly ProgramFile[], called: string): Ow
   const least = (list: string[]) => list.filter((f) => f.split('/').length === Math.min(...list.map((x) => x.split('/').length)));
   const plain = files.filter((f) => !/(^|\/)(examples?|tests?|extras|docs?)\//i.test(f.name));
   const marked = least(plain.filter((f) => f.name.split('/').at(-1) === 'library.properties').map((f) => folderOf(f.name)));
-  // Old libraries have no such file. Their headers lie in the folder itself or in `src`.
-  const headers = marked.length ? [] : least(plain.filter((f) => kindOf(f.name) === 'header').map((f) => folderOf(f.name))).map((f) => f.replace(/(^|\/)src\/$/, '$1'));
+  // Old libraries have no such file. Their headers lie in the folder itself.
+  const headers = marked.length ? [] : least(plain.filter((f) => kindOf(f.name) === 'header').map((f) => folderOf(f.name)));
+  // Without that file the Arduino IDE does not look into `src`: https://arduino.github.io/arduino-cli/latest/library-specification/
+  const inside = headers.length ? /(?:^|\/)(src|include)\/$/.exec(headers[0]!)?.[1] : undefined;
+  if (inside) return { tr: `Bu kütüphanenin kodu ${inside} klasöründe ama library.properties dosyası yok. Arduino IDE de onu böyle açmaz. Klasörün içine, içinde name=${called} satırı olan bir library.properties dosyası koy${inside === 'src' ? '' : ' ve bütün kodu src klasörüne taşı'}.`, en: `The code of this library is in the folder ${inside}, but it has no library.properties. The Arduino IDE does not take it like this either. Put a file library.properties with the line name=${called} into its folder${inside === 'src' ? '' : ' and move all of its code to the folder src'}.` };
   const roots = marked.length ? marked : [...new Set(headers)].slice(0, 1);
   const cut = (root: string) => files.filter((f) => f.name.startsWith(root)).map((f) => ({ name: f.name.slice(root.length), text: f.text }));
   const clean = (name: string): string => name.replace(/-(main|master)$/i, '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_.+()@ -]+/gu, ' ').replace(/^[^\p{L}\p{N}_]+|[. ]+$/gu, '').slice(0, FILE_ROOM.letters).trim();

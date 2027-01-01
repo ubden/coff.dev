@@ -8,7 +8,7 @@ import { said, type Finding } from '../code/cm-findings.ts';
 import { setRoom, useRoom } from '../code/cm-kept.ts';
 import { dockAt, USUAL } from '../code/cm-room.ts';
 import { MOD } from '../files.ts';
-import { drafts, keepChip, keptAs, openChip, saveChip, saveZip, takeAway, useChips } from '../own-chips.ts';
+import { draftOf, keepChip, keepDraft, keptAs, openChip, saveChip, saveZip, takeAway, useChips } from '../own-chips.ts';
 import type { Run } from '../run.ts';
 import { app, edit, say, useApp, useText } from '../store.ts';
 import { CHIP_HELP, CHIPS } from '../texts-chips.ts';
@@ -59,7 +59,7 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
   const [side, setSide] = useState<Side>('program');
   const key = `${id}/${name}`;
   /** A description with a mistake stays here, and the chip on the desk as it was. */
-  const [draft, setDraft] = useState(() => drafts.get(key));
+  const [draft, setDraft] = useState(() => draftOf(key));
   const description = draft ?? plain(chip.description);
   const program = plain(chip.program);
   const [off, setOff] = useState<readonly Wire[]>([]);
@@ -72,8 +72,7 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
   const paper = useRef<HTMLPreElement>(null);
 
   const setBroken = (to: string | undefined) => {
-    if (to === undefined) drafts.delete(key);
-    else drafts.set(key, to);
+    keepDraft(key, to);
     setDraft(to);
   };
   // An undo step of the desk brings an older description, and the broken one is over.
@@ -147,7 +146,12 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
   }, [log.length, showing]);
 
   const kept = keptAs(mine, { name, chip });
-  const named = { name, chip };
+  /** The chip as it is now. Of a description with a mistake nothing can be kept. */
+  const whole = () => {
+    editor.current?.flush();
+    if (draftOf(key) !== undefined) say(CHIPS.lastGood);
+    return { name, chip: app().history.now.chips?.[name] ?? chip };
+  };
   const boards = project.items.filter((i) => items.get(i.item)?.kind === 'board');
   const names = Object.keys(project.chips!);
   const title = (n: string): string => {
@@ -241,8 +245,8 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
             <Button look="plain" icon="search" label={`${text(CODE.search)} (${MOD}F)`} onClick={() => editor.current?.search()} />
           </>
         )}
-        <Button look="plain" icon="save" label={text(CHIPS.asFile)} onClick={() => (editor.current?.flush(), saveChip(named))} />
-        <Button look="plain" icon="box" label={text(CHIPS.asZip)} onClick={() => (editor.current?.flush(), saveZip(named))} />
+        <Button look="plain" icon="save" label={text(CHIPS.asFile)} onClick={() => saveChip(whole())} />
+        <Button look="plain" icon="box" label={text(CHIPS.asZip)} onClick={() => saveZip(whole())} />
         <Button look="plain" icon="trash" label={text(CHIPS.away)} onClick={() => (takeAway(name), onClose())} />
         <Button look="plain" icon="close" label={text(T.close)} onClick={() => onClose()} />
       </header>
@@ -252,7 +256,7 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
           {tab('look', text(CHIPS.look))}
           {tab('description', text(CHIPS.description))}
         </div>
-        <button type="button" className="chip-keep" disabled={kept === 'same'} onClick={() => (editor.current?.flush(), keepChip({ name, chip: app().history.now.chips?.[name] ?? chip }) || say(CHIPS.notKept))}>
+        <button type="button" className="chip-keep" disabled={kept === 'same'} onClick={() => keepChip(whole()) || say(CHIPS.notKept)}>
           <Icon name={kept === 'same' ? 'good' : 'plus'} size={16} />
           {text(kept === 'same' ? CHIPS.kept : kept ? CHIPS.renew : CHIPS.keep)}
         </button>

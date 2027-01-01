@@ -1,7 +1,7 @@
 import { change, PROMISED, Wrong } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
 import { testFolder, toWokwi, zip, type Check, type NamedChecks, type Project, type TakenBack } from '@coff/project';
-import { languageOf, runsLinux, runsSketches } from '@coff/sketch';
+import { runsLinux, runsSketches } from '@coff/sketch';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { open, type Opened } from './open.ts';
@@ -66,13 +66,14 @@ function blink(id: string, shelf: Shelf, lang: Lang): { project: Project; check:
 }
 
 /** Makes a folder for git: the circuit, each program in a file of its own, a first test and the workflow that runs it. */
-export function init(folder: string, { from, board = 'arduino/uno-r3' }: { from?: string | undefined; board?: string | undefined }, shelf: Shelf, lang: Lang): string[] {
-  const { project, check, tests, hands }: Pick<Opened, 'project' | 'check' | 'tests' | 'hands'> = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang, PROMISED);
+export function init(folder: string, { from, board = 'arduino/uno-r3' }: { from?: string | undefined; board?: string | undefined }, shelf: Shelf, lang: Lang): { files: string[]; notes: string[] } {
+  const { project, check, tests, hands, notes = [] }: Pick<Opened, 'project' | 'check' | 'tests' | 'hands'> & { notes?: string[] } = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang, PROMISED);
   const first: Check = { run: 1, ...(hands && Object.keys(hands).length && { hold: hands }) };
-  const plan: NamedChecks[] = tests ?? [{ name: '', checks: check ?? [first] }];
-  const files = testFolder(project, (id) => shelf.get(id), { runs: runsSketches, languageOf }, plan);
+  const readable = tests?.filter((s) => s.checks.length);
+  const plan: NamedChecks[] = readable?.length ? readable : [{ name: '', checks: check ?? [first] }];
+  const files = testFolder(project, (id) => shelf.get(id), plan);
   put(files, folder, lang);
-  return [...files.keys()];
+  return { files: [...files.keys()], notes: [...notes, ...(tests ?? []).flatMap((s) => s.notes)] };
 }
 
 /** The circuit as Wokwi has it. */

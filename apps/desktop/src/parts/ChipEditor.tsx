@@ -2,7 +2,8 @@ import type { ChipWord } from '@coff/sketch';
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react';
 import { openChipEditor, type ChipPen } from '../code/cm-chip.ts';
 import type { Finding } from '../code/cm-findings.ts';
-import { useApp } from '../store.ts';
+import { say, useApp } from '../store.ts';
+import { CHIPS } from '../texts-chips.ts';
 
 export interface ChipEditorHandle {
   go: (line: number, col: number) => void;
@@ -48,6 +49,7 @@ export default function ChipEditor(props: Props) {
       changed: (text) => now().name === name && now().onChange(text),
       help: (word) => now().onHelp(word),
       steps: (undo, redo) => now().onSteps(undo, redo),
+      full: (letters) => say({ tr: CHIPS.tooLong.tr.replace('{}', letters.toLocaleString('tr')), en: CHIPS.tooLong.en.replace('{}', letters.toLocaleString('en')) }),
     });
     pen.current = made;
     return () => {

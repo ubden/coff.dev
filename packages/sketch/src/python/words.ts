@@ -56,6 +56,8 @@ interface Contents {
   makes(name: string): Members | undefined;
   /** What stands behind the dot of the name itself. */
   behind(name: string): Members | undefined;
+  /** It makes up names while it runs. */
+  loose?: boolean;
 }
 const contentsOf = (values: ReadonlyMap<string, Value>, three: boolean): Contents => {
   const cls = (name: string): Class | undefined => {
@@ -77,7 +79,8 @@ function contentsOfProgram(source: string): Contents {
   if (!there) {
     const { all, makes, members } = read(source);
     const open = <T>(map: ReadonlyMap<string, T>): Map<string, T> => new Map([...map].filter(([k]) => !k.startsWith('_')));
-    programs.set(source, (there = { words: open(all), makes: (name) => makes.has(name) ? open(makes.get(name)!) : undefined, behind: (name) => members.has(name) ? open(members.get(name)!) : undefined }));
+    const words: Members = new Map(given(source).map((name) => [name, { name, kind: 'constant', ways: [] }]));
+    programs.set(source, (there = { words: open(new Map([...words, ...all])), makes: (name) => makes.has(name) ? open(makes.get(name)!) : undefined, behind: (name) => members.has(name) ? open(members.get(name)!) : undefined }));
   }
   return there;
 }
@@ -96,9 +99,39 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
   const files = more && filesOf('', more);
   /** Modules of the person, by the names that an import gives them. */
   const mine = new Map(files?.paths.flatMap((p, i) => (i && p.endsWith('.py') && p !== 'boot.py' ? [[p.replace(/^lib\//, '').replace(/\/__init__\.py$|\.py$/, '').replaceAll('/', '.'), files.texts[i]!] as const] : [])));
+  const folders = new Set(files?.paths.flatMap((p) => (p.endsWith('/__init__.py') ? [p.replace(/^lib\//, '').slice(0, -12).replaceAll('/', '.')] : [])));
+  const opened = new Map<string, Contents>();
+  /** What a module of the person brings, also what it takes over from others: `from .lamp import Lamp`. */
+  const openMine = (name: string, source: string): Contents => {
+    const there = opened.get(name);
+    if (there) return there;
+    const bare = bareOf(source);
+    const own = contentsOfProgram(bare);
+    // Modules may ask for each other.
+    opened.set(name, own);
+    const words: Members = new Map();
+    const makes = new Map<string, Members | undefined>();
+    const behind = new Map<string, Members | undefined>();
+    for (const [, dots, path, many, line] of bare.matchAll(/^[ \t]*from[ \t]+(\.*)[ \t]*([\w.]*)[ \t]+import[ \t]+(?:\(([^)]*)\)|([^\n;]+))/gm)) {
+      const at = dots ? name.split('.').slice(0, (folders.has(name) ? 1 : 0) - dots.length || undefined) : [];
+      const from = open([...at, ...(path ? [path] : [])].join('.'));
+      if (!from) continue;
+      for (const part of line?.trim() === '*' ? from.words.keys() : (many ?? line!).split(',')) {
+        const [old = '', , as = old] = part.trim().split(/\s+/);
+        const w = from.words.get(old);
+        if (!w) continue;
+        words.set(as, { ...w, name: as, ways: w.ways.map((way) => as + way.slice(old.length)) });
+        makes.set(as, from.makes(old));
+        behind.set(as, from.behind(old));
+      }
+    }
+    const all: Contents = { words: new Map([...own.words, ...words]), makes: (n) => own.makes(n) ?? makes.get(n), behind: (n) => own.behind(n) ?? behind.get(n), loose: /^def[ \t]+__getattr__\b|\b(?:globals|setattr|exec)[ \t]*\(/m.test(bare) };
+    opened.set(name, all);
+    return all;
+  };
   const open = (name: string): Contents | undefined => {
     const own = mine.get(name);
-    if (own !== undefined) return contentsOfProgram(bareOf(own));
+    if (own !== undefined) return openMine(name, own);
     const lib = known.find(([n]) => n === name)?.[1];
     if (lib?.source && !three) return contentsOfProgram(lib.source);
     try {
@@ -109,6 +142,12 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
       return undefined;
     }
   };
+  /** What `from name import` can bring: also the modules in a folder, such as Image in PIL. */
+  const inside = (name: string): Members | undefined => {
+    const lib = open(name);
+    const below = [...mine.keys(), ...known.map(([n]) => n)].flatMap((n) => (n.startsWith(`${name}.`) ? [n.slice(name.length + 1).split('.')[0]!] : []));
+    return lib || below.length ? new Map([...below.map((n): [string, Word] => [n, { name: n, kind: 'object', ways: [] }]), ...(lib?.words ?? [])]) : undefined;
+  };
   const all = new Map<string, Word>();
   const members: Words['members'] = new Map();
   for (const [name, v] of builtin) if (!name.startsWith('_')) all.set(name, word(name, v));
@@ -117,6 +156,7 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
   const bare = bareOf(source);
   const classes = new Map<string, () => Members | undefined>();
   const libraries = new Map<string, Contents>();
+  const loose = new Set<string>();
   for (const [name, v] of builtin) if (v instanceof Class) classes.set(name, () => membersOf(v, three));
   for (const m of bare.matchAll(/^[ \t]*import[ \t]+([^\n;]+)/gm)) {
     for (const part of m[1]!.split(',')) {
@@ -125,25 +165,34 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
       if (!lib) continue;
       const name = as ?? path.split('.')[0]!;
       all.set(name, { name, kind: 'object', ways: [] });
-      members.set(name, lib.words);
-      libraries.set(name, lib);
+      // `import urllib.request` brings the name urllib, and request stands behind its dot.
+      const below = !as && path.includes('.');
+      const top = below ? open(name) : lib;
+      if (below) members.set(path.split('.').at(-1)!, lib.words);
+      members.set(name, (below && inside(name)) || lib.words);
+      if (top) libraries.set(name, top);
+      if (lib.loose || top?.loose) loose.add(name);
       for (const k of lib.words.keys()) {
         const more = members.has(k) ? undefined : lib.behind(k);
         if (more) members.set(k, more);
       }
     }
   }
-  for (const m of bare.matchAll(/^[ \t]*from[ \t]+([\w.]+)[ \t]+import[ \t]+\(?([^\n;)]+)/gm)) {
+  for (const m of bare.matchAll(/^[ \t]*from[ \t]+([\w.]+)[ \t]+import[ \t]+(\([^)]*|[^\n;]+)/gm)) {
     const lib = open(m[1]!);
-    if (!lib) continue;
-    const parts = m[2]!.trim() === '*' ? [...lib.words.keys()] : m[2]!.split(',');
+    const words = inside(m[1]!);
+    if (!words) continue;
+    if (lib?.loose) loose.add(m[1]!);
+    const parts = m[2]!.trim() === '*' ? [...(lib?.words.keys() ?? [])] : m[2]!.replace('(', '').split(',');
     for (const part of parts) {
       const [name, , as] = part.trim().split(/\s+/) as [string, string?, string?];
-      const w = lib.words.get(name);
+      const w = words.get(name);
       if (!w) continue;
       all.set(as ?? name, as ? { ...w, name: as, ways: w.ways.map((way) => as + way.slice(name.length)) } : w);
-      classes.set(as ?? name, () => lib.makes(name));
-      const more = lib.behind(name);
+      const module = lib?.words.has(name) ? undefined : open(`${m[1]}.${name}`);
+      if (module) libraries.set(as ?? name, module);
+      classes.set(as ?? name, () => lib?.makes(name));
+      const more = module?.words ?? lib?.behind(name);
       if (more) members.set(as ?? name, more);
     }
   }
@@ -166,7 +215,7 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
   if (own.classes.length === 1) members.set('self', own.makes.get(own.classes[0]!)!);
   for (const [name] of [...mine, ...known]) if (!all.has(name)) all.set(name, { name, kind: 'object', ways: [`import ${name}`] });
   for (const [name] of bare.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)) if (!all.has(name) && !KEYWORDS.has(name)) all.set(name, { name, kind: 'own', ways: [] });
-  return { all, members, inside: (module) => open(module)?.words };
+  return { all, members, inside, loose };
 }
 
 /** Without comments, and with every text empty. */
@@ -180,6 +229,33 @@ function brackets(line: string, from: number): string {
     else if (')]}'.includes(line[i]!) && --deep === 0) return line.slice(from, i + 1);
   }
   return `${line.slice(from)})`;
+}
+
+/** Names that a file has besides its functions and classes: `RED, GREEN = 1, 2`, and what it imports itself. */
+function given(bare: string): string[] {
+  const out: string[] = [];
+  /** How far the function or the class is indented whose lines are being read. */
+  let hidden = Infinity;
+  // What stands in brackets is one line for Python too.
+  for (const line of bare.replace(/\([^()]*\)/g, (t) => t.replaceAll('\n', ' ')).split('\n')) {
+    if (!line.trim()) continue;
+    const indent = line.length - line.trimStart().length;
+    const [, shared] = /^\s*global\s+(.+)/.exec(line) ?? [];
+    if (shared) out.push(...shared.split(','));
+    if (indent > hidden) continue;
+    hidden = /^\s*(?:async\s+)?(?:def|class)\b/.test(line) ? indent : Infinity;
+    const [, brought] = /^\s*(?:from\s+[\w.]+\s+)?import\s+(.+)/.exec(line) ?? [];
+    if (brought) out.push(...brought.replace(/[()]/g, '').split(',').map((part) => part.trim().split(/\s+as\s+/).at(-1)!.split('.')[0]!));
+    else {
+      // `for a, b in`, `with open() as a`, `if (a := 1)`
+      for (const [, many, one, two] of line.matchAll(/\bfor\s+([^:]+?)\s+in\b|\bas\s+([\p{L}_][\p{L}\p{N}_]*)|(?<=\()\s*([\p{L}_][\p{L}\p{N}_]*)\s*:=/gu)) out.push(...(many ?? one ?? two!).replace(/[()]/g, '').split(','));
+      // `a = b = 1`, `a, b = 1, 2`, `a: int = 1`, `else: a = 1`, `a = 1; b = 2`
+      for (const step of line.replace(/^\s*(?:if|elif|else|try|except|finally|for|while|with)\b[^:]*:/, '').split(';')) {
+        for (const target of step.split(/(?<![=!<>+\-*/%&|^@:])=(?!=)/).slice(0, -1)) out.push(...target.replace(/:.*/, '').split(','));
+      }
+    }
+  }
+  return out.map((name) => name.trim()).filter((name) => /^[\p{L}_][\p{L}\p{N}_]*$/u.test(name));
 }
 
 /**

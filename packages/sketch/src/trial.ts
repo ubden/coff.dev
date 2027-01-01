@@ -186,7 +186,7 @@ export class Trial {
     const passed = left > 0 ? this.rig.run(seconds, left) : 0;
     if (passed > seconds - 1e-9 || performance.now() < this.until || this.late) return;
     this.late = true;
-    this.problems.push(this.say(`Bu devrenin hesabı çok uzun sürdü ve ${this.rig.bench.time.toFixed(2)}. saniyede durduruldu`, `Working out this circuit took too long and was stopped at second ${this.rig.bench.time.toFixed(2)}`));
+    this.problems.push(this.say(`Bu devrenin hesabı çok uzun sürdü ve ${this.rig.bench.time.toFixed(2).replace('.', ',')}. saniyede durduruldu`, `Working out this circuit took too long and was stopped at second ${this.rig.bench.time.toFixed(2)}`));
   }
 
   private complain(seen: Solved): void {
@@ -352,7 +352,10 @@ export class Trial {
     const within = (what: string, value: number | undefined, [least, most]: Range, unit: string) => {
       if (value === undefined || !(value >= least && value <= most)) {
         const is = value === undefined ? undefined : Number(value.toPrecision(4));
-        bad(t(`${what} ${is === undefined ? 'ölçülemiyor' : `${is}${unit}`}, ${least} ile ${most}${unit} arasında olmalı`, `${what} is ${is ?? 'nothing'}${unit}, not from ${least} to ${most}${unit}`));
+        const tr = (n: number) => `${n}`.replace('.', ',');
+        // A number that stands for a part says nothing to a person.
+        what = what.replace(/^i\d+(?=\.|$)/, (uid) => this.called.name(uid));
+        bad(t(`${what} ${is === undefined ? 'ölçülemiyor' : `${tr(is)}${unit}`}, ${tr(least)} ile ${tr(most)}${unit} arasında olmalı`, `${what} is ${is ?? 'nothing'}${unit}, not from ${least} to ${most}${unit}`));
       }
     };
     for (const [name, want] of Object.entries(check.lit ?? {})) this.light(name, want, seen, bad);

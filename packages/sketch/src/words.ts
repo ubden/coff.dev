@@ -19,6 +19,8 @@ export interface Words {
   members: Map<string, Map<string, Word>>;
   /** What a module of Python brings, also one that the program does not import yet. */
   inside?: (module: string) => ReadonlyMap<string, Word> | undefined;
+  /** Modules that make up names while the program runs, so that nobody can say that one is missing. */
+  loose?: ReadonlySet<string>;
 }
 
 const functions = (list: Functions | undefined, into: Map<string, Word>): Map<string, Word> => {

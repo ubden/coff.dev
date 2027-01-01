@@ -145,7 +145,7 @@ export function ChipLook({ description, picture, item, onChange, onFile }: { des
         </fieldset>
       )}
       {kind !== 'dip' && <NumberField label={text(CHIPS.wide)} unit="mm" value={numberOf(look.width, item?.size[0] ?? 25)} min={5} max={200} onChange={(width) => setLook({ width })} />}
-      {kind !== 'picture' && <Words label={text(CHIPS.words)} value={typeof look.text === 'string' ? look.text : said(look.text)} placeholder={said(d.name)} onChange={(v) => setLook({ text: v })} />}
+      {kind !== 'picture' && <Words label={text(CHIPS.words)} value={said(look.text)} placeholder={look.text === '' ? '' : said(d.name)} onChange={(v) => setLook({ text: v && saying(look.text, v) })} />}
 
       <h3>{text(CHIPS.pins)}</h3>
       <p className="quiet">{text(CHIPS.pinsText)}</p>

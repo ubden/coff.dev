@@ -71,6 +71,33 @@ describe('programs of several files on the command line', { timeout: 60_000 }, (
     writeFileSync(join(root, 'use.check.json'), JSON.stringify({ circuit: 'uno.coff', program: 'Use', libraries: ['Knob.zip'], check: [{ run: 0.2, said: '77' }] }));
     expect(await coff('test', join(root, 'use.check.json'))).toMatchObject({ code: 0 });
   });
+  it('says why an archive or a folder is not taken', async () => {
+    const library = async (name: string, files: [string, string][]) => {
+      writeFileSync(join(root, name), zip(new Map(files)));
+      return coff('run', uno, '--library', join(root, name));
+    };
+    const many = Array.from({ length: 2001 }, (_, i): [string, string] => [`Many/m${i}.h`, '']);
+    expect(await library('many.zip', many)).toMatchObject({ code: 2, out: expect.stringContaining('many.zip is too big. It can have up to 400 files, 6 MB in all and 1.5 MB for each file') });
+    expect(await library('wide.zip', [['Wide/Wide.h', ' '.repeat(8_000_001)]])).toMatchObject({ code: 2, out: expect.stringContaining('is too big') });
+    const locked = zip(new Map([['Knob/Knob.h', KNOB['src/Knob.h']]]));
+    for (let at = 0; at < locked.length - 4; at++) if (locked[at] === 0x50 && locked[at + 1] === 0x4b && locked[at + 2] === 1 && locked[at + 3] === 2) locked[at + 8]! |= 1;
+    writeFileSync(join(root, 'locked.zip'), locked);
+    expect(await coff('run', uno, '--library', join(root, 'locked.zip'))).toMatchObject({ code: 2, out: expect.stringContaining('has a password') });
+    expect(await library('some.zip', many.slice(0, 401))).toMatchObject({ code: 2, out: expect.stringContaining('up to 400 files') });
+    const big = folder('big', Object.fromEntries(many));
+    expect(await coff('run', uno, '--library', big)).toMatchObject({ code: 2, out: expect.stringContaining('big is too big') });
+  });
+  it('says when a program has too many files, and when it is in the wrong language', async () => {
+    const many = folder('many', { 'many.ino': 'void setup() {}\nvoid loop() {}\n', ...Object.fromEntries(Array.from({ length: 125 }, (_, i) => [`t${i}.h`, ''])) });
+    expect(await coff('run', uno, '--program', many)).toMatchObject({ code: 2, out: expect.stringContaining('up to 120') });
+    expect(await coff('run', uno, '--program', folder('wrong', { 'main.py': 'print(1)\n' }))).toMatchObject({ code: 1, out: expect.stringContaining('does not run MicroPython') });
+  });
+  it('reads a program from the time before UTF-8, and nothing that is no text', async () => {
+    writeFileSync(join(root, 'old.ino'), Buffer.from([...'void setup() { Serial.begin(9600); Serial.println(strlen("'].map((c) => c.charCodeAt(0)).concat(0xfd, 0xfe).concat([...'")); }\nvoid loop() {}\n'].map((c) => c.charCodeAt(0)))));
+    expect(await coff('run', uno, '--program', join(root, 'old.ino'), '--expect', '4')).toMatchObject({ code: 0 });
+    writeFileSync(join(root, 'photo.ino'), Buffer.from([0xff, 0xd8, 0, 0, 1, 2]));
+    expect(await coff('run', uno, '--program', join(root, 'photo.ino'))).toMatchObject({ code: 2, out: expect.stringContaining('is no text file') });
+  });
   it('opens the folder of a project', async () => {
     const project = circuit('arduino/uno-r3');
     project.items[0] = { ...project.items[0]!, code: LAMP['Lamp.ino'], files: Object.entries(LAMP).slice(1, 4).map(([name, text]) => ({ name, text })) };
@@ -88,6 +115,6 @@ describe('programs of several files on the command line', { timeout: 60_000 }, (
     } catch {
       // Not every computer lets a program make one.
     }
-    expect(filesIn(path).map((f) => f.name)).toEqual(['a.h']);
+    expect(filesIn(path, 'en').map((f) => f.name)).toEqual(['a.h']);
   });
 });

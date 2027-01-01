@@ -1,11 +1,11 @@
 import { byFileName, kindOf } from '@coff/project';
 import { FILE, fileOf, MOST_FILES } from '../files.ts';
-import { SketchError, type Problem } from '../problem.ts';
+import { SketchError, type Problem, type Spot } from '../problem.ts';
 import { LIBRARY_FOLDER, type More } from '../units.ts';
 import { check, every } from './check.ts';
 import type { Code } from './code.ts';
 import { compileProgram } from './compile.ts';
-import { absolute, moduleIn } from './disk.ts';
+import { absolute, isInside, moduleIn } from './disk.ts';
 import { libraries as librariesFor } from './native.ts';
 import { parse } from './parse.ts';
 import type { Stat } from './tree.ts';
@@ -44,10 +44,17 @@ export function readAll(files: Files, family: string): { body: Stat[]; warnings:
   const number = new Map(paths.map((p, i) => [p, i]));
   const folders = new Set(paths.flatMap((p) => p.split('/').slice(0, -1).map((_, i, all) => all.slice(0, i + 1).join('/'))));
   const library = librariesFor(family);
+  const three = family === 'linux';
+  /** A program that changes `sys.path` may find its modules in any folder. */
+  const places = ['lib', ...(texts.slice(0, files.foreign).some((t) => t.includes('sys.path')) ? folders : [])];
   const find = (name: string): { path: string; folder?: string } | undefined => {
-    const at = (folder: string) => moduleIn(name, folder, (p) => number.has(p), (p) => folders.has(p));
+    if (isInside(name, three)) return undefined;
+    const at = (folder: string) => moduleIn(name, folder, (p) => number.has(p), (p) => folders.has(p), three);
     const lib = library.get(name);
-    return at('') ?? (lib && (!lib.families || lib.families.includes(family)) ? undefined : at('lib'));
+    const builtIn = lib && (!lib.families || lib.families.includes(family));
+    const first = at('');
+    if (builtIn) return three && first && !number.has(first.path) ? undefined : first;
+    return first ?? places.map(at).find((f) => f);
   };
   const lines = new Set<number>();
   const warnings: Problem[] = [];
@@ -82,8 +89,13 @@ export function readAll(files: Files, family: string): { body: Stat[]; warnings:
       if (found) for (const name of names) if (find(`${full}.${name}`)) after.push([`${full}.${name}`, find(`${full}.${name}`)!, unsure]);
       return found;
     };
+    const unread = (path: string, at: Spot): void => {
+      if (i >= files.foreign || !isInside(path, three) || !number.has(`${path}.py`)) return;
+      warnings.push({ line: at.line, col: at.col, length: at.length, text: { tr: `${path}.py dosyan hiç okunmaz. ${path} modülü Python'ın kendi içindedir ve her zaman o açılır. Kendi dosyana başka bir ad ver.`, en: `Your file ${path}.py is never read. The module ${path} is a part of Python itself and always comes first. Give your file another name.` } });
+    };
     every(body, (s) => {
-      if (s.k === 'import') for (const { path } of s.names) known(path, [], maybe.has(s));
+      if (s.k === 'import') for (const { path, at } of s.names) (known(path, [], maybe.has(s)), unread(path, at));
+      if (s.k === 'from') unread(s.path, s.at);
       if (s.k === 'from') known(s.path, s.names === '*' ? [] : s.names.map((n) => n.name), maybe.has(s));
     });
     if (i < files.foreign) {

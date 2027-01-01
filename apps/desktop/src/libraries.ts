@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import { belongsToProject, FILE_ROOM, findLibraries, isZip, readLibraries, textsOf, unzip, type OwnLibrary, type Project } from '@coff/project';
+import { belongsToLibrary, FILE_ROOM, findLibraries, isZip, readLibraries, textsOf, unzip, type OwnLibrary, type Project } from '@coff/project';
 import { build, type Language, type Problem } from '@coff/sketch';
 import type { Edit } from './code/types.ts';
 import { folderName, looseIn } from './folder.ts';
@@ -10,10 +10,10 @@ export async function pickedLibraries(files: ArrayLike<File>): Promise<OwnLibrar
   const all: OwnLibrary[] = [];
   try {
     const folder = folderName(files);
-    const packs = folder ? [{ called: folder, loose: await looseIn(Array.from(files), belongsToProject) }] : await Promise.all(Array.from(files).slice(0, FILE_ROOM.libraries).map(async (f) => {
+    const packs = folder ? [{ called: folder, loose: await looseIn(Array.from(files), belongsToLibrary) }] : await Promise.all(Array.from(files).slice(0, FILE_ROOM.libraries).map(async (f) => {
       if (f.size > FILE_ROOM.all * 4) throw new Error('too big');
       const data = new Uint8Array(await f.arrayBuffer());
-      return { called: f.name.replace(/\.(zip|py)$/i, ''), loose: isZip(data) ? await unzip(data, belongsToProject) : [{ name: f.name.normalize('NFC'), data }] };
+      return { called: f.name.replace(/\.(zip|py)$/i, ''), loose: isZip(data) ? await unzip(data, belongsToLibrary) : [{ name: f.name.normalize('NFC'), data }] };
     }));
     for (const { called, loose } of packs) {
       const found = findLibraries(textsOf(loose), called);
@@ -49,7 +49,9 @@ const alone = (head: string, language: Language): string => (language === 'pytho
 export function hindrance(heads: readonly string[], item: Item, language: Language, libraries?: readonly OwnLibrary[]): (Problem & { partly?: true }) | undefined {
   for (const whole of libraries?.length ? [false, true] : [false])
     for (const head of heads) {
-      const { problem } = build(alone(head, language), item, language, { libraries, whole });
+      const built = build(alone(head, language), item, language, { libraries, whole });
+      // A Python program starts all the same, and stops at a module that the board does not have.
+      const problem = built.problem ?? (language === 'python' && !libraries ? built.program?.warnings[0] : undefined);
       if (problem) return whole ? { ...problem, partly: true } : problem;
     }
   return undefined;

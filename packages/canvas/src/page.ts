@@ -1,5 +1,5 @@
 import { toSvg, type Point } from '@coff/catalog';
-import { buildNets, namesOf, partsList, toDesk, wireList, writeProject, type Items, type Project } from '@coff/project';
+import { buildNets, namesOf, partsList, runsLinux, toDesk, wireList, writeProject, type Items, type Project } from '@coff/project';
 import type { Look } from './desk.ts';
 import { CODE_SCRIPT, CODE_STYLE, pagePrograms } from './page-code.ts';
 import { FILM_SCRIPT, FILM_STYLE, filmBar, filmLayer, moversOf, type PageFilm } from './page-film.ts';
@@ -76,7 +76,7 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
   // For the keyboard, and for joints without a wire: the drawing itself only answers to a pointer.
   const pinList = pins.map((p, i) => `<li><button type="button" aria-pressed="false" data-pin="${i}"><b></b><span>${esc(p.pin)}</span><span>${esc(p.of)}</span></button></li>`).join('');
   const words = { start: t('Bir pine ya da kabloya tıkla, nereye gittiğini gör.', 'Click a pin or a wire to see where it goes.'), joined: t('Bağlı olduğu yerler', 'Connected to'), free: t('Hiçbir yere bağlı değil.', 'Not connected to anything.'), wire: t('Kablo', 'Wire'), copied: t('Kopyalandı', 'Copied'), play: t('Oynat', 'Play'), pause: t('Duraklat', 'Pause'), old: t('Bu tarayıcı kaydı açamıyor. Daha yeni bir tarayıcıda dene.', 'This browser cannot open the recording. Try a newer one.') };
-  const run = film && filmBar(film.film, names, lang, esc);
+  const run = film && filmBar(film.film, names, new Set(project.items.flatMap((p) => (runsLinux(items.get(p.item)) ? [p.uid] : []))), lang, esc);
 
   return `<!doctype html>
 <html lang="${lang}" data-look="${look}">
@@ -147,7 +147,7 @@ td i{display:block;font-style:normal;color:var(--soft);font-size:13.5px}
 .wires b{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #0004}
 footer{margin-top:26px;color:var(--soft);font-size:13px}
 @media (max-width:760px){body{display:block;overflow:auto}main{display:block}.view{height:62vh}aside{border-left:0;border-top:1px solid var(--edge)}}
-@media print{:root[data-look]{color-scheme:light;--text:#13232a;--soft:#4a606a;--edge:#d3dee2}body{display:block;background:none}main{display:block}.view{height:auto}svg{height:auto;max-height:150mm}svg text[fill="${INK.dark}"]{fill:${INK.light}}.wires b{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,li{break-inside:avoid}.zoom,#card,#marks,footer,details{display:none}aside{border:0;padding:0;background:none}}
+@media print{:root[data-look]{color-scheme:light;--text:#13232a;--soft:#4a606a;--edge:#d3dee2}html,body{height:auto}body{display:flex;flex-direction:column;background:none}main{display:contents}.view{height:auto}.view,aside,.programs{flex:none;overflow:visible}svg{height:auto;max-height:150mm}svg text[fill="${INK.dark}"]{fill:${INK.light}}.wires b{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,li{break-inside:avoid}.zoom,#card,#marks,footer,aside details{display:none}aside{border:0;padding:0;background:none}}
 `;
 
 /** Runs in the saved page, so it is plain JavaScript without any help from outside. */

@@ -298,6 +298,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     if (e.k === 'num') return e.value;
     if (e.k === 'name') return seek(program.names, e.name)?.value ?? known(e.name)?.value;
     if (e.k === 'size') {
+      if (e.of?.k === 'text') return e.of.bytes.length + 1;
       const t = e.type ?? (e.of && typeOf(e.of));
       return t && sizeOf(t, sizes);
     }

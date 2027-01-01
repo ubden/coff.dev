@@ -98,7 +98,7 @@ export function PropFields({ props, values, onChange }: { props: Record<string, 
         <label key={name}>
           <span>
             {text(p.label)}
-            {p.type === 'number' && ` (${p.unit})`}
+            {p.type === 'number' && p.unit && ` (${p.unit})`}
           </span>
           {p.type === 'choice' ? (
             <select value={String(values[name] ?? p.default)} onChange={(e) => onChange(name, e.target.value)}>

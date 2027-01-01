@@ -59,7 +59,7 @@ function Did({ part }: { part: ToolPart }) {
   const [open, setOpen] = useState(false);
   const { state, line } = part;
   const details = state === 'runs' ? [] : detailsOf(part, items, lang);
-  const icon = state === 'runs' ? 'pulse' : state === 'bad' ? 'warn' : part.name === 'write_circuit' || part.name === 'propose_repair' ? (details.some((d) => d.lines) || !details.length ? 'wire' : 'code') : part.name === 'run_circuit' ? 'bolt' : 'good';
+  const icon = state === 'runs' ? 'pulse' : state === 'bad' ? 'warn' : part.name === 'write_circuit' || part.name === 'propose_repair' ? (details.some((d) => d.lines) || !details.length ? 'wire' : 'code') : part.name === 'write_chip' ? 'chip' : part.name === 'run_circuit' ? 'bolt' : 'good';
   const show = (yes: boolean) => {
     const there = new Set(app().history.now.items.map((p) => p.uid));
     const uids = touchedBy(part).filter((uid) => there.has(uid));

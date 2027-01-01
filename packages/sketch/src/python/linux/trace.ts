@@ -1,11 +1,12 @@
 import { lineIn } from '../../files.ts';
 import { closest } from '../../problem.ts';
 import { names } from '../builtins.ts';
+import { isOfSelf, nearby } from '../explain.ts';
 import { Call, wait, type Steps } from '../later.ts';
 import { computer } from '../native.ts';
 import { Gen, type Runner } from '../runner.ts';
 import { repr, str } from '../show.ts';
-import { ATTRIBUTE_ERROR, builtins, era, Exc, IMPORT_ERROR, Module, NAME_ERROR, Raised, SYNTAX_ERROR, SYSTEM_EXIT, type Value } from '../value.ts';
+import { ATTRIBUTE_ERROR, era, Exc, IMPORT_ERROR, Module, NAME_ERROR, Raised, SYNTAX_ERROR, SYSTEM_EXIT, type Value } from '../value.ts';
 import { Trace } from './classes.ts';
 import { fullName } from './dialect.ts';
 import { EXCEPTION_GROUP, groupOf, libraryFile } from './errors.ts';
@@ -32,7 +33,8 @@ function near(m: Runner, exc: Exc): string {
   if (exc.cls.is(NAME_ERROR)) {
     const name = /^name '(.*)' is not defined$/.exec(str(exc))?.[1];
     if (!name) return '';
-    const known = closest(name, [...m.main.cells].filter(([, c]) => c.v !== undefined).map(([k]) => k).concat(builtins()));
+    if (isOfSelf(name, exc.trace[0], m)) return `. Did you mean: 'self.${name}'?`;
+    const known = closest(name, nearby(exc.trace[0], m));
     if (known) return `. Did you mean: '${known}'?`;
     return m.libraries.has(name) ? `. Did you forget to import '${name}'?` : '';
   }

@@ -11,7 +11,7 @@
 .share-found p { margin: 4px 0 0; font-size: 14px; }
 .share-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
 .share-names code, .share-list code { padding: 1px 6px; border-radius: 6px; background: var(--raised); font-size: 13.5px; }
-.share-notes { margin: 0; padding-left: 18px; }
+.share-notes { margin: 0; padding-left: 18px; list-style: disc; }
 .share-notes li { margin: 0 0 6px; line-height: 1.45; }
 .share-list { margin: 0; }
 .share-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--edge); }

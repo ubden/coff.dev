@@ -2,6 +2,7 @@ import { charsText } from '../compile.ts';
 import { C } from '../core-c.ts';
 import { CORE, format, putChars, takes } from '../core.ts';
 import { Canvas } from '../devices/device.ts';
+import { fromBytes, toBytes } from '../lex.ts';
 import { bytesInto, bytesOf } from '../libraries/radio-bytes.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
@@ -53,7 +54,8 @@ function startTimer(m: Machine, n: number, seconds: number, repeat: number): voi
   of(m).startTimer(n, seconds, !!repeat);
 }
 
-const named = (m: Machine, name: unknown): string => charsText(m, name);
+/** A name as the description has it. In the memory of the chip a letter like Ş has two bytes. */
+const named = (m: Machine, name: unknown): string => fromBytes(charsText(m, name));
 
 /** An attribute with this name, a new one or the one that is there. */
 function attribute(m: Machine, name: string, usual: number, float: boolean): number {
@@ -68,6 +70,9 @@ function attributeValue(m: Machine, n: number): number {
   const v = Number(of(m).value(name) ?? usual);
   return Number.isFinite(v) ? v : usual;
 }
+
+/** A text among the settings, byte by byte. */
+const stringOf = (m: Machine, n: number): string => toBytes(String(of(m).value(of(m).strings[n - 1] ?? '') ?? ''));
 
 /** Two pins that belong to a bus, and what to say when they do not fit. */
 function wirePins(m: Machine, pins: Record<string, number>, may: readonly string[] = []): void {
@@ -144,10 +149,10 @@ const FUNCTIONS: Functions = {
     run.room('attributes', run.strings.length);
     return run.strings.push(named(m, name));
   },
-  'uint32_t string_get_length(string_t string)': (m: Machine, n: number) => String(of(m).value(of(m).strings[n - 1] ?? '') ?? '').length,
+  'uint32_t string_get_length(string_t string)': (m: Machine, n: number) => stringOf(m, n).length,
   'uint32_t string_read(string_t string, char* buffer, uint32_t size)': (m: Machine, n: number, to: unknown, size: number) => {
     if (size < 1) return 0;
-    const words = String(of(m).value(of(m).strings[n - 1] ?? '') ?? '').slice(0, size - 1);
+    const words = stringOf(m, n).slice(0, size - 1);
     putChars(m, to as Ref, words);
     return words.length;
   },
@@ -174,7 +179,9 @@ const FUNCTIONS: Functions = {
     wirePins(m, { scl, sda });
     if (address > 127) m.stop(`I2C adresi 0x01 ile 0x7F arasında olur, bu ise 0x${address.toString(16).toUpperCase()}. Belgelerde bazen iki katı yazılır.`, `An I2C address lies between 0x01 and 0x7F, but this is 0x${address.toString(16).toUpperCase()}. Some documents write it doubled.`);
     if (run.i2c.some((s) => s.sda !== sda || s.scl !== scl)) m.stop('Bir çipin I2C için yalnız bir SDA ve bir SCL pini olabilir. İkinci hattı ayrı bir çip yap.', 'A chip can have only one pin SDA and one pin SCL for I2C. Make a second chip for the other line.');
-    return run.i2c.push({ user, address, scl, sda, connect, read, write, disconnect }) - 1;
+    run.i2c.push({ user, address, scl, sda, connect, read, write, disconnect });
+    for (const n of [scl, sda]) run.listen(n);
+    return run.i2c.length - 1;
   },
   'spi_dev_t spi_init(const spi_config_t* config)': (m: Machine, config: unknown) => {
     const run = setting(m, 'spi_init');

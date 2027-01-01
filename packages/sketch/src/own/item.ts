@@ -1,5 +1,5 @@
-import { isOwn, type Item, type Pin, type PinKind } from '@coff/catalog';
-import { chipItem, stampOf, type ChipFiles, type Mistake, type Project } from '@coff/project';
+import { controlValue, isOwn, type Control, type Item, type Lang, type Pin, type PinKind } from '@coff/catalog';
+import { chipItem, stampOf, startsAt, type ChipFiles, type Mistake, type Project } from '@coff/project';
 import type { Problem } from '../problem.ts';
 import { readProgram } from './chip.ts';
 import { MODE, Runner } from './run.ts';
@@ -18,27 +18,37 @@ export interface OwnItem {
 const known = new Map<string, OwnItem>();
 
 /** Reads the files of a chip. The same files give the same item, so that nothing starts again without a reason. */
-export function ownItem(name: string, chip: ChipFiles): OwnItem {
-  const key = `${name} ${stampOf(chip)}`;
+export function ownItem(name: string, chip: ChipFiles, lang: Lang = 'en'): OwnItem {
+  const key = `${name} ${stampOf(chip)} ${lang}`;
   let made = known.get(key);
   if (!made) {
-    made = make(name, chip);
+    made = make(name, chip, lang);
     if (known.size > 200) known.delete(known.keys().next().value!);
     known.set(key, made);
   }
   return made;
 }
 
-function make(name: string, chip: ChipFiles): OwnItem {
-  const { item, mistakes } = chipItem(name, chip);
+function make(name: string, chip: ChipFiles, lang: Lang): OwnItem {
+  const { item, mistakes } = chipItem(name, chip, lang);
   const { code, problem, warnings } = readProgram(chip.program);
   if (!item) return { mistakes, warnings, ...(problem && { problem }) };
   if (!code) return { item, mistakes, warnings, problem };
   // The program itself says what its pins do. It is started once without a circuit around it.
-  const run = new Runner(code, { item, pins: undefined, now: () => 0, value: (id) => item.own!.controls.find((c) => c.id === id)?.start, say: () => undefined });
+  const run = new Runner(code, { item, pins: undefined, now: () => 0, value: (id) => item.own!.controls.find((c) => c.id === id && !c.open)?.start, say: () => undefined });
   run.start();
   const first = run.problem;
-  return { item: first ? item : learned(item, run, chip.program), mistakes, warnings, ...(first && { problem: first }) };
+  const controls = item.own!.controls.map((c) => began(c, run));
+  return { item: first ? item : learned(controls.length ? startsAt(item, controls) : item, run, chip.program), mistakes, warnings, ...(first && { problem: first }) };
+}
+
+/** A control begins where the description says, and otherwise at the value that the program gives to attr_init. */
+function began(c: Control, run: Runner): Control {
+  const said = c.open && run.attributes.find((a) => a.name === c.id);
+  if (!said) return c;
+  // attr_init takes numbers without a sign, so -5 arrives as a very large one.
+  const usual = !said.float && said.usual >= 2 ** 31 ? said.usual - 2 ** 32 : said.usual;
+  return { ...c, start: controlValue(c, usual) };
 }
 
 /** The item with what its program told about the pins. */
@@ -75,22 +85,24 @@ function learned(item: Item, run: Runner, program: string): Item {
   const addresses = run.i2c.filter((s) => s.address).map((s) => `0x${s.address.toString(16).toUpperCase().padStart(2, '0')}`);
   // Ready made boards bring the two resistors along that I2C needs. A chip with legs does not.
   const legs = item.pins.some((p) => p.style === 'lead');
-  return { ...item, pins, ...(bus && addresses.length && { i2c: { addresses, ...(legs && !pulled(run.pins[bus.sda]!.id) && { bare: true as const }), source: 'own' } }) };
+  // A chip that hears every address (0) is on the bus too, but nobody knows at which one it will answer.
+  return { ...item, pins, ...(bus && { i2c: { addresses, ...(legs && !pulled(run.pins[bus.sda]!.id) && { bare: true as const }), source: 'own' } }) };
 }
 
-const grown = new WeakMap<ReadonlyMap<string, Item>, WeakMap<object, ReadonlyMap<string, Item>>>();
+type Grown = WeakMap<ReadonlyMap<string, Item>, WeakMap<object, ReadonlyMap<string, Item>>>;
+const grown: Record<Lang, Grown> = { tr: new WeakMap(), en: new WeakMap() };
 
 /** Everything that can lie in this project: the items of the catalogue and the chips that the project brings along. */
-export function withChips(items: ReadonlyMap<string, Item>, { chips }: Pick<Project, 'chips'>): ReadonlyMap<string, Item> {
+export function withChips(items: ReadonlyMap<string, Item>, { chips }: Pick<Project, 'chips'>, lang: Lang = 'en'): ReadonlyMap<string, Item> {
   if (!chips) return items;
-  let made = grown.get(items);
-  if (!made) grown.set(items, (made = new WeakMap()));
+  let made = grown[lang].get(items);
+  if (!made) grown[lang].set(items, (made = new WeakMap()));
   let all = made.get(chips);
   if (!all) {
     const next = new Map(items);
     for (const id of next.keys()) if (isOwn(id)) next.delete(id);
     for (const [name, chip] of Object.entries(chips)) {
-      const { item } = ownItem(name, chip);
+      const { item } = ownItem(name, chip, lang);
       if (item) next.set(item.id, item);
     }
     made.set(chips, (all = next));

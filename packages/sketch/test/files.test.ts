@@ -197,6 +197,9 @@ describe('mistakes in further files', () => {
     expect(wrong('#include "lamp.h"\nvoid setup() {}\nvoid loop() {}', { 'Lamp.h': LAMP_H })).toEqual(['main:1', '"lamp.h" was not found. The file is called "Lamp.h". Upper and lower case have to match too.', expect.any(String)]);
     expect(wrong('#include <Lamp.h>\nvoid setup() {}\nvoid loop() {}', { 'Lamp.h': LAMP_H })[1]).toContain('with quotes');
     expect(wrong('#include "Nothing.h"\nvoid setup() {}\nvoid loop() {}')[1]).toContain('There is no file "Nothing.h"');
+    // A file in a folder does not see those beside the program, as in the Arduino IDE.
+    expect(wrong('#include "src/a.h"\nvoid setup() {}\nvoid loop() {}', { 'src/a.h': '#include "pins.h"\n', 'pins.h': '' })).toEqual(['src/a.h:1', '"pins.h" does not lie in the folder of this file, but in another folder. Write it like this: #include "../pins.h"', expect.any(String)]);
+    expect(wrong('#include "a.h"\nvoid setup() {}\nvoid loop() {}', { 'src/a.h': '' })[1]).toContain('beside the program, but in another folder. Write it like this: #include "src/a.h"');
     expect(wrong('#include "a.h"\nvoid setup() {}\nvoid loop() {}', { 'a.h': '#include "a.h"\nint x;\n' })[0]).toMatch(/^a\.h:/);
   });
   it('names the file when the program stops, and in its notes', () => {
@@ -327,6 +330,60 @@ describe('a program in MicroPython with modules', () => {
     rig.run(0.1);
     expect(engine.halted).toBe(true);
     expect(engine.line).toBe(line);
+  });
+});
+
+describe('a program in Python 3 with files', () => {
+  const PI: Options = { board: 'raspberry-pi/4-model-b', language: 'python' };
+  const py = (main: string, texts: Texts = {}) => says(main, texts, PI);
+  const bad = (main: string, texts: Texts = {}) => wrong(main, texts, PI);
+  const warned = (main: string, texts: Texts = {}, options = PI) => read(main, texts, options).built.program!.warnings.map((w) => `${w.file ?? 'main'}:${w.line} ${w.text.en}`);
+
+  it('takes names over as Python does', () => {
+    const texts = { 'robot/__init__.py': '__all__ = ["Arm", "grip"]\nfrom .arm import Arm\nhidden = 1\n', 'robot/arm.py': 'from ..shared import SIDE\nclass Arm:\n    side = SIDE\n', 'robot/grip.py': 'from . import arm\nfrom .arm import Arm as Base\nforce = 3\n', 'plain/one.py': 'N = 1\n', 'late.py': 'def __getattr__(name):\n    return name.upper()\n' };
+    expect(py('import sys\nfrom robot import *\nprint(grip.force, "hidden" in globals(), grip.Base.__module__, sys.modules["robot.grip"] is grip)', { ...texts, 'robot/arm.py': 'class Arm:\n    pass\n' })).toEqual(['3 False robot.arm True']);
+    expect(bad('import robot', texts)[1]).toContain('point');
+    // A folder without __init__.py is a package as well, and a module may make up its names.
+    expect(py('import plain.one, late\nprint(plain.one.N, late.hello)', texts)).toEqual(['1 HELLO']);
+    expect(py('import sys\nsys.path.append("parts")\nimport gear\nprint(gear.N, gear.__file__)', { 'parts/gear.py': 'N = 8\n' })).toEqual(['8 /home/pi/parts/gear.py']);
+  });
+  it('opens an own file before a module of Python, but never in place of one that is built in', () => {
+    const own = { 'random.py': 'mine = 1\n', 'time.py': 'mine = 1\n' };
+    expect(py('import random, time\nprint(random.mine, hasattr(time, "mine"))', own)).toEqual(['1 False']);
+    expect(bad('import random\nprint(random.randint(1, 6))', own)[1]).toContain('opened your own file random.py');
+    expect(warned('import random, time', own)).toEqual([expect.stringMatching(/^main:1 Your file time\.py is never read/)]);
+  });
+  it('explains imports that go round in a circle, and points that are too many', () => {
+    const [place, en, tr] = bad('import a', { 'a.py': 'from b import y\nx = 1\n', 'b.py': 'from a import x\ny = 2\n' });
+    expect([place, en, tr]).toEqual(['b.py:1', expect.stringContaining('the files import each other'), expect.stringContaining('dosyalar birbirini import ediyor')]);
+    expect(warned('import a', { 'a.py': 'from .b import y\n', 'b.py': 'y = 2\n' })).toEqual([expect.stringMatching(/^a\.py:1 .*Write it without the point here: from b import y$/)]);
+  });
+  it('offers the names of the file and the function with the mistake', () => {
+    const lamp = 'brightness = 3\nclass Lamp:\n    def __init__(self):\n        self.pin = 4\n    def show(self):\n        distance = 1\n        return WHAT\n';
+    const says = (what: string) => bad('distant = 1\nimport lamp\nlamp.Lamp().show()', { 'lamp.py': lamp.replace('WHAT', what) });
+    expect(says('distanc')).toEqual(['lamp.py:7', expect.stringContaining('distance'), expect.any(String)]);
+    expect(says('brightnes')[1]).toContain('brightness');
+    expect(says('pin')[1]).toContain('self.pin');
+  });
+  it('shows the variables of the function in which it stands', () => {
+    const { built, start } = read('import lamp\nfrom pathlib import Path\nn = 1\nlog = Path("a.txt")\nclass Own:\n    def __repr__(self):\n        print("seen")\n        return "x"\nown = Own()\nlamp.show(5)\nwhile True:\n    pass', { 'lamp.py': 'count = 2\ndef show(n):\n    double = n * 2\n    return double\n' }, PI);
+    const rig = start();
+    const [board] = rig.controllers;
+    board!.machine.stops = new Set([lineOf(built.program!.files, 'lamp.py', 4)!]);
+    rig.run(0.5);
+    const values = (halted: boolean) => Object.fromEntries(built.program!.values(board!.machine, halted).map((v) => [v.name, v.value]));
+    expect(board!.machine.halted).toBe(true);
+    expect(values(true)).toMatchObject({ n: '5', double: '10', count: '2', log: "PosixPath('a.txt')", own: expect.stringMatching(/^<__main__\.Own object/) });
+    expect(values(false)).toMatchObject({ n: '1' });
+    expect(values(false)).not.toHaveProperty('double');
+    // Looking at them changes nothing.
+    expect([board!.machine.halted, board!.text]).toEqual([true, '']);
+    expect(py('a = [1]\na.append(a)\nd = {}\nd["x"] = d\nprint(a, d)')).toEqual(["[1, [...]] {'x': {...}}"]);
+  });
+  it('knows modules in a package of MicroPython', () => {
+    const on = { ...PI, board: PICO };
+    expect(warned('import umqtt.simple', {}, on)).toEqual([]);
+    expect(warned('import umqtt', {}, on)).toEqual([expect.stringContaining('umqtt.simple')]);
   });
 });
 

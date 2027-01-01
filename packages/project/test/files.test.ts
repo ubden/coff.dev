@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { build } from './desk.ts';
-import { belongsToProject, emptyProject, examplesOf, factsOf, findLibraries, fromFolder, goneFiles, headsOf, isProjectFolder, isPath, layoutOf, librariesFor, onlyItems, readProject, toFolder, unzip, withCopy, withFiles, writeProject, wrongName, zip, type OwnLibrary, type Project, type ProgramFile } from '../src/index.ts';
+import { belongsToLibrary, belongsToProject, BrokenChip, emptyProject, examplesOf, factsOf, findLibraries, fromFolder, goneFiles, headsOf, isPath, isProjectFolder, layoutOf, librariesFor, onlyItems, readProject, testFolder, textsOf, toFolder, unzip, withCopy, withFiles, writeProject, wrongName, zip, type OwnLibrary, type ProgramFile, type Project } from '../src/index.ts';
 
 const files = (texts: Record<string, string>): ProgramFile[] => Object.entries(texts).map(([name, text]) => ({ name, text }));
 const KNOB: OwnLibrary = { name: 'Knob', files: files({ 'library.properties': 'name=Knob\nversion=1.2.0\nsentence=Reads a knob.\nincludes=Knob.h\narchitectures=avr, esp32\n', 'src/Knob.h': '#pragma once\n#include <Tools.h>\n', 'src/KnobInside.h': '', 'src/Knob.cpp': '', 'src/deep/a.cpp': '', 'examples/Read/Read.ino': 'void setup() {}\nvoid loop() {}\n', 'examples/Read/pins.h': '#define A 1' }) };
@@ -46,6 +46,10 @@ describe('the files of a program in a project', () => {
     expect(wrongName('main.py', 'python', [])!.en).toContain('already');
     expect(wrongName('src', undefined, ['src/a.h'])!.en).toContain('already');
     expect(wrongName('Lamp.h', undefined, ['a.h'])).toBeUndefined();
+    expect(wrongName('con.h', undefined, [])!.en).toContain('Windows');
+    // Nothing would ever read them.
+    expect([wrongName('lamp.py', undefined, []), wrongName('Lamp.h', 'python', []), wrongName('lamp.ino', 'python', [])].every((t) => t?.en.startsWith('The program of this board is in'))).toBe(true);
+    expect([wrongName('lamp.py', 'python', []), wrongName('words.txt', 'python', []), wrongName('words.txt', undefined, [])]).toEqual([undefined, undefined, undefined]);
   });
   it('go along when a board is copied, with the libraries that it uses', () => {
     const p = project();
@@ -83,7 +87,20 @@ describe('libraries', () => {
     // Several of them in one archive.
     expect((findLibraries(files({ 'libraries/A/library.properties': 'name=A', 'libraries/A/A.h': '', 'libraries/B/library.properties': 'name=B', 'libraries/B/src/B.h': '' }), 'x') as OwnLibrary[]).map((l) => l.name)).toEqual(['A', 'B']);
   });
+  it('may be older than UTF-8', async () => {
+    const old = new Uint8Array([...'// '].map((c) => c.charCodeAt(0)).concat(0xfd, 0xfe, 0xf0, 10));
+    const [library] = findLibraries(textsOf(await unzip(zip(new Map<string, string | Uint8Array>([['Beep/Beep.h', old], ['Beep/Beep.cpp', '// ışık\n']])), belongsToLibrary)), 'x') as OwnLibrary[];
+    expect(library!.files.map((f) => f.text)).toEqual(['// ışık\n', '// ışğ\n']);
+  });
+  it('may lie in an archive full of other things', async () => {
+    const pages = Array.from({ length: 2500 }, (_, i): [string, string] => [`Beep/docs/p${i}.html`, '']);
+    const archive = zip(new Map([...pages, ['Beep/Beep.h', 'int a;']]));
+    expect((await unzip(archive, belongsToLibrary)).map((f) => f.name)).toEqual(['Beep/Beep.h']);
+    await expect(unzip(archive)).rejects.toThrow('too big');
+  });
   it('says why there is none', () => {
+    const inside = { 'src/Knob.h': '', 'src/Knob.cpp': '' };
+    expect(findLibraries(files(inside), 'x')).toMatchObject({ en: expect.stringContaining('library.properties') });
     expect(findLibraries(files({ 'blink/blink.ino': '' }), 'x')).toMatchObject({ en: expect.stringContaining('program and no library') });
     expect(findLibraries(files({ 'a.txt': '' }), 'x')).toMatchObject({ en: expect.stringContaining('no library in here') });
   });
@@ -104,7 +121,7 @@ describe('a project as a folder', () => {
     expect(folder.get('circuit.coff')).not.toContain('#include');
     const { files: _, ...one } = p.items[0]!;
     expect(goneFiles(folder.get('circuit.coff')!, toFolder({ ...p, items: [one, ...p.items.slice(1)] }))).toEqual(['Kontrol-karti/a.cpp', 'Kontrol-karti/b.h']);
-    expect(goneFiles('{"saved": ["../a.h", "x/../../b", "mine.txt", 5, "uno/c.h"]}', folder)).toEqual(['uno/c.h']);
+    expect(goneFiles('{"items": [{"folder": "uno"}, null], "saved": ["../a.h", "x/../../b", "mine.txt", 5, "uno/c.h", "src/mine.c", "uno/../src/mine.c"]}', folder)).toEqual(['uno/c.h']);
     expect(folder.has('libraries/Knob/src/deep/a.cpp')).toBe(true);
     const back = fromFolder(loose(folder));
     expect({ ...back, libraries: [...back.libraries!].sort((a, b) => a.name.localeCompare(b.name)).map((l) => l.name) }).toEqual({ ...p, libraries: ['grove', 'Knob', 'Tools'] });
@@ -121,6 +138,14 @@ describe('a project as a folder', () => {
     const twins = toFolder({ ...p, items: p.items.map((i) => ({ ...i, name: 'Libraries' })) });
     expect([...twins.keys()].filter((n) => /\.ino$|main\.py$/.test(n) && !n.includes('examples/'))).toEqual(['Libraries-2/Libraries-2.ino', 'Libraries-3/main.py']);
   });
+  it('loses nothing when a file is called like the program in the folder', () => {
+    const p = project();
+    p.items[0] = { ...p.items[0]!, name: 'Lamp', files: files({ 'Lamp.ino': '// a tab', 'lamp-2.ino': '// another one' }) };
+    const folder = toFolder(p);
+    expect([...folder.keys()].filter((n) => n.startsWith('Lamp'))).toEqual(['Lamp-3/Lamp-3.ino', 'Lamp-3/Lamp.ino', 'Lamp-3/lamp-2.ino']);
+    const back = fromFolder([...folder].map(([name, text]) => ({ name, data: new TextEncoder().encode(text) })));
+    expect(back.items[0]).toMatchObject({ code: p.items[0]!.code, files: p.items[0]!.files });
+  });
   it('takes what somebody changed in it, and refuses what is broken', () => {
     const folder = toFolder(project());
     folder.set('Kontrol-karti/new.h', 'int n;');
@@ -129,5 +154,47 @@ describe('a project as a folder', () => {
     expect(() => fromFolder(loose(new Map([['a.ino', '']])))).toThrow();
     folder.set('circuit.coff', folder.get('circuit.coff')!.replace('"Kontrol-karti"', '"../x"'));
     expect(() => fromFolder(loose(folder))).toThrow('structure');
+  });
+  it('takes a chip that was put into it by hand, and names a file of a chip that is missing', () => {
+    const folder = toFolder({ ...emptyProject('x'), items: [{ uid: 'c', item: 'own/gate', at: [0, 0], rot: 0 }] });
+    const chip = { description: '{ "name": "Gate", "pins": ["GND", "OUT"] }', program: 'void chip_init(void) {}' };
+    folder.set('chips/gate/chip.json', chip.description).set('chips/gate/chip.c', chip.program);
+    expect(fromFolder(loose(folder)).chips).toEqual({ gate: chip });
+    folder.delete('chips/gate/chip.c');
+    const wrong = (): string => {
+      try {
+        return String(fromFolder(loose(folder)));
+      } catch (e) {
+        return e instanceof BrokenChip ? e.words().en : 'other';
+      }
+    };
+    expect(wrong()).toBe('The chip "gate": The file chips/gate/chip.c is missing.');
+    folder.delete('chips/gate/chip.json');
+    folder.set('chips/My Gate/chip.c', '');
+    expect(wrong()).toContain('small letters');
+  });
+  it('comes out of an archive whatever its folder is called', async () => {
+    const project: Project = { ...emptyProject('x'), items: [{ uid: 'u', item: UNO, at: [0, 0], rot: 0, code: '// main' }] };
+    for (const name of ["Ali'nin lambası, yeni!", '(2026) Lambalar/Bas yak, bas söndür', 'A very long name, longer than the name of any file may be in a project']) {
+      const back = await unzip(zip(new Map([...toFolder(project)].map(([n, t]) => [`${name}/${n}`, t]))), belongsToProject);
+      expect(fromFolder(back).items[0]!.code, name).toBe('// main');
+    }
+    expect(await unzip(zip(new Map(['../a.h', 'x/../../a.h', '/a.h', '.git/a.h', 'x/,.h'].map((n) => [n, ''])))).then((f) => f.map((g) => g.name))).toEqual([]);
+  });
+  it('takes the program of a Raspberry Pi for Python, whether it says so or not', () => {
+    const { project, items } = build({ pi: 'raspberry-pi/4-model-b', u: UNO }, []);
+    for (const p of project.items) p.code = '# mine';
+    const folder = toFolder(project, (id) => items.get(id));
+    expect([...folder.keys()]).toEqual(['circuit.coff', '4-model-b/main.py', 'uno-r3/uno-r3.ino']);
+    expect(fromFolder(loose(folder)).items).toEqual(project.items);
+  });
+  it('for git has a test, opens again with its programs, and so does an older one', () => {
+    const { project, items } = build({ u: UNO, p: PICO }, []);
+    const whole = { ...project, items: project.items.map((p) => (p.uid === 'u' ? { ...p, code: '// uno' } : { ...p, code: '# pico', language: 'python' as const })) };
+    const folder = testFolder(whole, (id) => items.get(id), [{ name: '', checks: [{ run: 2 }] }, { name: 'Gece ışığı', checks: [{ run: 1 }] }]);
+    expect([...folder.keys()]).toEqual(['circuit.coff', 'uno-r3/uno-r3.ino', 'pico/main.py', 'circuit.check.json', 'gece-isigi.check.json', '.github/workflows/circuit.yml']);
+    expect(fromFolder(loose(folder))).toEqual(whole);
+    const old = new Map([['circuit.coff', writeProject(project)], ['u.ino', '// uno'], ['p.py', '# pico']]);
+    expect(fromFolder(loose(old))).toEqual(whole);
   });
 });

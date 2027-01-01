@@ -42,6 +42,8 @@
   .films-said pre { max-height: 110px; }
   .films-list li { flex-wrap: wrap; gap: 2px 8px; }
 }
+/* The red point says it alone when the button to close would not fit in the row. */
+@container (max-width: 430px) { .films header:has(.rec) strong { display: none; } }
 /* The row of buttons is wider than a phone, a finger moves it. */
 @media (max-width: 560px) {
   .toolbar { overflow-x: auto; scrollbar-width: none; }

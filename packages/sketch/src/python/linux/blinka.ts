@@ -1,5 +1,6 @@
 import { trimOf, type Trim } from '../../devices/climate-bosch.ts';
 import { Dht } from '../../devices/climate-dht.ts';
+import { unheard } from '../../devices/own.ts';
 import { shine } from '../../libraries/lights-neopixel.ts';
 import { core } from '../modules/board.ts';
 import { andThen, Later, wait, type Steps } from '../later.ts';
@@ -392,6 +393,8 @@ class Climate extends Instance {
     const bytes = sensor?.request() ?? [];
     yield* wait(m.time + 250_000);
     if (!sensor) {
+      const own = unheard(world.bus.at(line.n), 'DHT');
+      if (own) failed('DHT sensor not found, check wiring', own.tr, own.en);
       const other = [...world.chip.pins].find(([n]) => n !== line.n && sensors(n).length)?.[1].id;
       failed('DHT sensor not found, check wiring', other ? `DHT sensörü ${other} pinine bağlı, program ise ${line.name} pinini kullanıyor. board.D${other.slice(4)} yaz.` : `${line.name} pininde DHT sensörü yok. DATA ucunu bu pine, VDD ucunu 3V3 pinine, GND ucunu GND pinine bağla.`, other ? `The DHT sensor is connected to ${other}, but the program uses ${line.name}. Write board.D${other.slice(4)}.` : `No DHT sensor on ${line.name}. Connect DATA to this pin, VDD to 3V3 and GND to GND.`);
     }

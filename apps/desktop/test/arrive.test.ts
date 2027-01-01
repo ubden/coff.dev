@@ -1,7 +1,7 @@
 import { zip } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { fetchArrival, NoArrival, readAddress, readArrival, readLoose, type Address } from '../src/arrive.ts';
-import { SHARE } from '../src/texts-share.ts';
+import { counted, SHARE } from '../src/texts-share.ts';
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 const DIAGRAM = JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }], connections: [] });
@@ -93,6 +93,11 @@ describe('a project from an address', () => {
     await expect(fetchArrival(good(at), never, gone)).rejects.toMatchObject({ text: SHARE.noAnswer });
     await expect(fetchArrival(good(at), AbortSignal.abort(), gone)).rejects.toThrow('stopped');
   });
+});
+
+it('counts one thing as one', () => {
+  expect([0, 1, 2].map((n) => counted(n, SHARE.wiresIn).en)).toEqual(['0 wires', '1 wire', '2 wires']);
+  expect(counted(1, SHARE.lost).tr).toMatch(/^1 kablo bağlanamadı/);
 });
 
 describe('a project folder', () => {

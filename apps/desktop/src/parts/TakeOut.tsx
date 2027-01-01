@@ -1,7 +1,7 @@
 import '../style-share.css';
 import type { PageFilm } from '@coff/canvas';
 import { testFolder, toWokwi, unpackFilm, zip, type Items, type Project } from '@coff/project';
-import { languageOf, runsSketches } from '@coff/sketch';
+import { runsSketches } from '@coff/sketch';
 import { useMemo, useState, type ReactNode } from 'react';
 import { fileName } from '../files.ts';
 import { handOver } from '../save.ts';
@@ -18,7 +18,7 @@ export function TakeOut({ project, items, title }: { project: Project; items: It
   const text = useText();
   const name = fileName(title);
   const back = useMemo(() => toWokwi(project, items, runsSketches), [project, items]);
-  const tests = () => pack(testFolder(project, (id) => items.get(id), { runs: runsSketches, languageOf }, []), `${name} - test`);
+  const tests = () => pack(testFolder(project, (id) => items.get(id)), `${name} - test`);
   return (
     <>
       <section>

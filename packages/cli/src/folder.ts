@@ -1,24 +1,30 @@
 import { Wrong } from '@coff/assistant';
-import type { Lang } from '@coff/catalog';
-import { belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
+import type { Item, Lang } from '@coff/catalog';
+import { belongsToLibrary, belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, readLibraries, textOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 
 export const isFolder = (path: string): boolean => !!statSync(path, { throwIfNoEntry: false })?.isDirectory();
 
+const mb = (bytes: number, lang: Lang): string => `${bytes / 1e6} MB`.replace('.', lang === 'tr' ? ',' : '.');
+const tooBig = (path: string, lang: Lang, [files, all, file]: readonly number[] = [ZIP_ROOM.entries, ZIP_ROOM.all, ZIP_ROOM.file]): Wrong =>
+  new Wrong(lang === 'tr' ? `${path} çok büyük. İçinde en çok ${files} dosya olabilir, toplam ${mb(all!, lang)} ve dosya başına ${mb(file!, lang)}` : `${path} is too big. It can have up to ${files} files, ${mb(all!, lang)} in all and ${mb(file!, lang)} for each file`);
+/** What a library may have. */
+const SHELF = [FILE_ROOM.parts, FILE_ROOM.all, FILE_ROOM.file];
+
 /** The files of a folder and all below it. Links are left out: they may lead anywhere. So are folders of tools, whose names begin with a point. */
-export function filesIn(folder: string, wanted: (name: string) => boolean = belongsToProject): Loose[] {
+export function filesIn(folder: string, lang: Lang, wanted: (name: string) => boolean = belongsToProject): Loose[] {
   const out: Loose[] = [];
   let all = 0;
   const go = (inside: string): void => {
     for (const e of readdirSync(join(folder, inside), { withFileTypes: true }).sort(byFileName)) {
       const name = inside ? `${inside}/${e.name}` : e.name;
-      if (out.length >= ZIP_ROOM.entries || all > ZIP_ROOM.all) return;
       if (e.isDirectory()) {
         if (belongsToProject(`${name}/x`)) go(name);
       } else if (e.isFile() && wanted(name) && statSync(join(folder, name)).size <= ZIP_ROOM.file) {
         const data = readFileSync(join(folder, name));
-        all += data.length;
+        // Half of a folder would run with mistakes that nobody understands.
+        if (out.length === ZIP_ROOM.entries || (all += data.length) > ZIP_ROOM.all) throw tooBig(folder, lang);
         out.push({ name, data });
       }
     }
@@ -42,15 +48,20 @@ export function readSource(path: string, lang: Lang): Source {
   const [name, called] = [basename(full), extname(full)];
   const python = called.toLowerCase() === '.py';
   // Any other file stands for itself.
-  if (!folder && name !== 'main.py' && basename(dirname(full)) !== basename(full, called)) return { code: readFileSync(full, 'utf8').replace(/^\uFEFF/, ''), files: [], python };
+  if (!folder && name !== 'main.py' && basename(dirname(full)) !== basename(full, called)) {
+    const code = textOf(readFileSync(full), true);
+    if (code === undefined) throw new Wrong(t(`${path} bir metin dosyası değil`, `${path} is no text file`));
+    return { code: code.replace(/^\uFEFF/, ''), files: [], python };
+  }
   const root = folder ? full : dirname(full);
-  const all = textsOf(filesIn(root));
+  const all = textsOf(filesIn(root, lang));
   const top = all.filter((f) => !f.name.includes('/'));
   const main = folder ? (top.find((f) => f.name === `${basename(root)}.ino`) ?? top.find((f) => kindOf(f.name) === 'sketch') ?? top.find((f) => f.name === 'main.py')) : top.find((f) => f.name === name);
   if (!main) throw new Wrong(t(`${path} klasöründe .ino ya da main.py dosyası yok`, `the folder ${path} has no .ino file and no main.py`));
   const inPython = kindOf(main.name) === 'python';
   // The documents and pictures around a sketch are no part of it. MicroPython can open any file, so there they are.
-  const files = all.filter((f) => f !== main && (inPython ? !['sketch', 'source', 'header'].includes(kindOf(f.name)) : !['python', 'other'].includes(kindOf(f.name)))).slice(0, FILE_ROOM.files);
+  const files = all.filter((f) => f !== main && (inPython ? !['sketch', 'source', 'header'].includes(kindOf(f.name)) : !['python', 'other'].includes(kindOf(f.name))));
+  if (files.length > FILE_ROOM.files) throw new Wrong(t(`${path} klasöründe ${files.length + 1} dosya var. Bir programda en çok ${FILE_ROOM.files} dosya olabilir`, `the folder ${path} has ${files.length + 1} files. A program can have up to ${FILE_ROOM.files}`));
   return { code: main.text, files, python: inPython };
 }
 
@@ -60,26 +71,33 @@ export async function readLibrary(path: string, lang: Lang): Promise<OwnLibrary[
   const called = basename(path).replace(/\.(zip|py)$/i, '');
   let files: Loose[];
   try {
-    if (isFolder(path)) files = filesIn(path);
+    if (isFolder(path)) files = filesIn(path, lang, belongsToLibrary);
     else {
       const data = readFileSync(path);
-      files = isZip(data) ? await unzip(data, belongsToProject) : [{ name: basename(path), data }];
+      files = isZip(data) ? await unzip(data, belongsToLibrary) : [{ name: basename(path), data }];
     }
-  } catch {
+  } catch (e) {
+    const why = (e as Error).message;
+    if (e instanceof Wrong || why === 'too big') throw tooBig(path, lang, SHELF);
+    if (why === 'method') throw new Wrong(t(`${path} parolalı ya da alışılmadık bir yolla sıkıştırılmış. Klasörünü ver ya da yeniden ziple`, `${path} has a password or is packed in a rare way. Give its folder, or zip it again`));
     throw new Wrong(t(`${path} okunamıyor`, `cannot read ${path}`));
   }
   const found = findLibraries(textsOf(files), called);
   if (!Array.isArray(found)) throw new Wrong(`${path}: ${found[lang]}`);
-  return found;
+  try {
+    return readLibraries(found);
+  } catch {
+    throw tooBig(path, lang, SHELF);
+  }
 }
 
-/** Writes a circuit. In the folder of a project each program goes back into its own files. */
-export function keep(path: string, project: Project): void {
+/** Writes a circuit. In the folder of a project each program goes back into its own files. `itemOf` finds the items. */
+export function keep(path: string, project: Project, itemOf: (id: string) => Item | undefined): void {
   mkdirSync(dirname(path), { recursive: true });
   const before = basename(path) === CIRCUIT_FILE && existsSync(path) ? readFileSync(path, 'utf8') : '';
   const inFolder = /"folder"\s*:/.test(before);
   if (!inFolder) return writeFileSync(path, writeProject(project));
-  const files = toFolder(project);
+  const files = toFolder(project, itemOf);
   const root = realpathSync(dirname(path));
   const place = (name: string): string => {
     const to = join(root, name);

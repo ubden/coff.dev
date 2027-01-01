@@ -89,6 +89,7 @@ describe('the command line', { timeout: 60_000 }, () => {
     const { code, err } = await coff('test', file('wrong.check.json', { circuit: 'lamp.coff', check: [{ run: 'long', lamp: 1, lit: { lamp: true }, volts: { 'uno.99': [0, 1], 'uno.8': 5 }, hold: { led: true, button: 7 } }] }));
     expect(code).toBe(2);
     for (const words of ['"run" has to be', '"lamp" is not known', 'no "lamp". There is: uno, r, led, button', 'no "uno.99"', '"volts: uno.8" has to be [least, most]', 'led: there is nothing to press', 'button: there is nothing to turn']) expect(err).toContain(words);
+    for (const wrong of [{ program: 5 }, { program: null }, { program: ['a.ino'] }, { program: { uno: 5 } }, { libraries: 'Knob.zip' }, { libraries: [5] }]) expect(await coff('test', file('wrong.check.json', { circuit: 'lamp.coff', ...wrong }))).toMatchObject({ code: 2, err: expect.stringContaining(`"${Object.keys(wrong)[0]}" has to be`) });
     rmSync(file('wrong.check.json'));
   });
 
@@ -132,6 +133,44 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect((await coff('part', 'raspberry-pi/4-model-b')).out).toContain('Languages: Python 3.');
   });
 
+  it('takes a folder with a program in Python, and refuses it on a board that runs none', async () => {
+    const to = join(folder, 'modules');
+    mkdirSync(to, { recursive: true });
+    writeFileSync(join(to, 'main.py'), 'import words\nprint(words.hello())\n');
+    writeFileSync(join(to, 'words.py'), 'def hello():\n    return "from a module"\n');
+    const board = (part: string) => file('board.coff', change({ ...EMPTY, items: [], wires: [] }, { parts: { board: { part } } }, shelf, 'en'));
+    for (const part of ['raspberry-pi/4-model-b', 'raspberry-pi/pico']) expect(await coff('run', board(part), '--program', to, '--for', '0.2'), part).toMatchObject({ code: 0, out: expect.stringContaining('from a module') });
+    for (const lang of ['en', 'tr']) expect(await coff('run', board('arduino/uno-r3'), '--program', to, '--lang', lang)).toMatchObject({ code: 1, out: expect.stringMatching(/does not run MicroPython|MicroPython çalıştırmaz/) });
+  });
+
+  it('speaks Turkish with a comma, also where a word is missing', async () => {
+    expect((await coff('test', 'example:lcd-uptime', '--lang', 'tr')).out).toMatch(/\(devrede \d+(,\d+)? s, \d+(,\d+)? s sürdü\)/);
+    expect(await coff('tell', '--lang', 'tr')).toMatchObject({ code: 2, err: 'coff tell <devre>' });
+    expect(await coff('export', file('lamp.coff', lamp()), '--lang', 'tr')).toMatchObject({ code: 2, err: 'coff export <devre> <klasör ya da dosya.zip>' });
+  });
+
+  it('says that a folder has no circuit, and that there is no such example', async () => {
+    const to = mkdtempSync(join(folder, 'nothing-'));
+    expect(await coff('check', to)).toMatchObject({ code: 2, err: expect.stringContaining('no circuit in the folder') });
+    for (const odd of ['example:none', 'example:', 'example:Alarm', 'example:a/../lamp.coff']) expect(await coff('check', odd), odd).toMatchObject({ code: 2, err: expect.stringContaining('there is no example') });
+  });
+
+  it('gives its notes and its files to other programs too', async () => {
+    const to = mkdtempSync(join(folder, 'notes-'));
+    writeFileSync(join(to, 'diagram.json'), JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }, { type: 'wokwi-odd-thing', id: 'x' }], connections: [] }));
+    const odd = { notes: expect.arrayContaining([expect.stringContaining('wokwi-odd-thing')]) };
+    const json = async (...words: string[]) => JSON.parse((await coff(...words, '--json')).out) as unknown;
+    writeFileSync(join(to, 'odd.check.json'), JSON.stringify({ circuit: 'diagram.json', check: [{ run: 0.1 }] }));
+    expect(await json('run', to, '--for', '0.1')).toMatchObject(odd);
+    expect(await json('check', to)).toMatchObject([odd]);
+    expect(await json('test', join(to, 'odd.check.json'))).toMatchObject([odd]);
+    expect((await coff('test', join(to, 'odd.check.json'))).err).toContain('wokwi-odd-thing');
+    expect(await json('tell', to)).toMatchObject({ ...odd, text: expect.stringContaining('Arduino') });
+    expect(await json('draw', to, join(to, 'x.svg'))).toMatchObject({ ...odd, files: [join(to, 'x.svg')] });
+    expect(await json('export', file('lamp.coff', lamp()), join(to, 'out'))).toMatchObject({ files: expect.arrayContaining([join(to, 'out', 'diagram.json')]) });
+    expect(await json('init', join(to, 'new'))).toMatchObject({ files: expect.arrayContaining([join(to, 'new', 'circuit.coff')]) });
+  });
+
   it('opens a diagram of Wokwi with the program next to it', async () => {
     const to = mkdtempSync(join(folder, 'wokwi-'));
     writeFileSync(join(to, 'sketch.ino'), 'void setup() { pinMode(13, OUTPUT); digitalWrite(13, HIGH); }\nvoid loop() {}');
@@ -157,6 +196,29 @@ describe('the command line', { timeout: 60_000 }, () => {
     put('nano/nano.ino', 'void setup() {}\nvoid loop() {}');
     expect(await coff('test', join(to, 'press.test.yaml'))).toMatchObject({ code: 1 });
     expect(await coff('test', join(to, 'none.test.yaml'))).toMatchObject({ code: 2 });
+    // What is wrong is told with the steps of the file and with the name of the part.
+    expect((await coff('test', join(to, 'press.test.yaml'))).out).toContain('step 2-4: "nano saw it" was not printed');
+    put('pin.test.yaml', "steps:\n  - wait-serial: 'ready'\n  - expect-pin: { part-id: uno, pin: 8, value: 1 }\n");
+    expect((await coff('test', join(to, 'pin.test.yaml'), '--lang', 'tr')).out).toContain('adım 1-2: Arduino Uno R3.D8 0 V, 2,5 ile 5,5 V arasında olmalı');
+  });
+
+  it('keeps what is wrong with one scenario of Wokwi to that one, and never lets one pass that it cannot read', async () => {
+    const to = mkdtempSync(join(folder, 'wokwi-'));
+    const put = (name: string, text: string) => writeFileSync(join(to, name), text);
+    put('diagram.json', JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }, { type: 'wokwi-odd-thing', id: 'x' }], connections: [] }));
+    put('sketch.ino', 'void setup() { Serial.begin(9600); Serial.println("ready"); }\nvoid loop() {}');
+    put('good.test.yaml', "steps:\n  - wait-serial: 'ready'\n");
+    put('odd.test.yaml', "steps:\n  - wait-serial: 'ready'\n  - dance: 5\n");
+    const good = await coff('test', join(to, 'good.test.yaml'));
+    expect(good).toMatchObject({ code: 0, err: expect.stringContaining('wokwi-odd-thing') });
+    expect(good.err + (await coff('run', to)).err).not.toContain('dance');
+    expect(await coff('test', join(to, 'odd.test.yaml'))).toMatchObject({ code: 0, err: expect.stringContaining('"dance"') });
+    put('torn.test.yaml', 'steps:\n  - wait-serial: "ready\n   - x: 1\n');
+    expect(await coff('test', join(to, 'torn.test.yaml'))).toMatchObject({ code: 2, err: expect.stringContaining('torn.test.yaml, line ') });
+    // A folder for git says what it left out, and takes only the tests that can be read.
+    const made = await coff('init', join(to, 'made'), '--from', to);
+    expect(made).toMatchObject({ code: 0, err: expect.stringMatching(/wokwi-odd-thing[^]*dance[^]*torn\.test\.yaml/) });
+    expect(made.out.split('\n').filter((l) => l.includes('.check.json'))).toHaveLength(2);
   });
 
   it('starts a circuit of Wokwi with the world that its attributes describe', async () => {

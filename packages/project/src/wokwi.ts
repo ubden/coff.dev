@@ -106,8 +106,8 @@ interface There {
   unit?: Record<string, string>;
 }
 
-/** Turns a diagram into a project. `known` holds the items of `wokwiItems` that exist, `chips` those that the project itself describes, by their type. */
-export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: ReadonlyMap<string, Item> = new Map()): Brought {
+/** Turns a diagram into a project. `known` holds the items of `wokwiItems` that exist, `chips` those that the project itself describes, by their type, and `broken` why others of them cannot be used. */
+export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: ReadonlyMap<string, Item> = new Map(), broken: ReadonlyMap<string, Text> = new Map()): Brought {
   const items: Items = chips.size ? new Map([...known, ...[...chips.values()].map((i) => [i.id, i] as const)]) : known;
   const unknown = new Set<string>();
   const notes = new Map<string, Text>();
@@ -135,7 +135,7 @@ export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: Reado
       if (Object.hasOwn(HELPERS, p.type)) tell(HELPERS[p.type]);
       else {
         unknown.add(p.type);
-        const instead = wokwiInstead(p.type);
+        const instead = broken.get(p.type) ?? wokwiInstead(p.type);
         if (instead) tell({ tr: `${plainName(p.type)}: ${instead.tr}`, en: `${plainName(p.type)}: ${instead.en}` });
       }
       continue;
@@ -283,7 +283,14 @@ function usual(ends: End[], byUid: ReadonlyMap<string, Placed>, items: Items): W
 
 /** A chip of the project itself. Its attributes have the names of the controls. */
 function ownOf(item: Item, attrs: Record<string, unknown>): Ours {
-  const props = Object.fromEntries(Object.keys(item.props ?? {}).flatMap((k) => (Object.hasOwn(attrs, k) && Number.isFinite(Number(attrs[k])) && attrs[k] !== '' ? [[k, Number(attrs[k])]] : [])));
+  const controls = Object.keys(item.props ?? {});
+  const props = Object.fromEntries(
+    Object.entries(attrs).flatMap(([k, v]): [string, number | string][] => {
+      if (controls.includes(k)) return v !== '' && Number.isFinite(Number(v)) ? [[k, Number(v)]] : [];
+      // A program may also ask for settings that have no slider.
+      return ['string', 'number', 'boolean'].includes(typeof v) && String(v).length <= 1000 && item.own!.code.includes(`"${k}"`) ? [[k, typeof v === 'boolean' ? Number(v) : (v as string | number)]] : [];
+    }),
+  );
   return { item: item.id, ...(Object.keys(props).length && { props }) };
 }
 

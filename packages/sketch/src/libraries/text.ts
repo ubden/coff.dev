@@ -1,4 +1,5 @@
 import { after, listed, mode, printing, takes, write } from '../core.ts';
+import { OwnChip } from '../devices/own.ts';
 import { Hd44780, TextDisplay } from '../devices/text.ts';
 import { fromBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
@@ -198,6 +199,8 @@ class Pins extends Lcd {
     const { world } = m;
     const { bus, chip } = world;
     const d = this.find(m);
+    // A chip of one's own hears everything here, because the pins move as they do on a desk.
+    if (!d && bus.at(this.enable).some((c) => c.device instanceof OwnChip)) return;
     if (!d) return world.note('lcd nobody', 'Programda yazan pinlerde elektriği olan bir ekran yok. Ekranın VSS ucu GND, VDD ucu 5 V olmalı; RS, E ve D4 ile D7 arası programda yazan pinlere gider.', 'There is no display with power on the pins that the program names. VSS of the display belongs to GND and VDD to 5 V; RS, E and D4 to D7 go to the pins that the program names.');
     const on = (n: number, id: string) => bus.at(n).some((c) => c.device === d && c.pin === id);
     const name = (n: number) => chip.pins.get(n)?.id ?? String(n);

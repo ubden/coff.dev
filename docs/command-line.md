@@ -30,9 +30,9 @@ A circuit is a `.coff` file, the folder of a project (see [project-format.md](pr
 
 `coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino, file.py or folder>`, `--library <zip or folder>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open.
 
-A program of several files is a folder, as the Arduino IDE has it: `coff run circuit.coff --program Lamp` takes `Lamp/Lamp.ino` with its other `.ino`, `.h` and `.cpp` files. A folder with a `main.py` is a MicroPython program with its modules and the files it opens. `--library` adds a library that does not come with Coff.dev, from the `.zip` file or the folder that the Arduino IDE would take, or from a `.py` file. When a header is built in as well, the built-in library is used and the command says so. It works for `coff test` too.
+A program of several files is a folder, as the Arduino IDE has it: `coff run circuit.coff --program Lamp` takes `Lamp/Lamp.ino` with its other `.ino`, `.h` and `.cpp` files. A folder with a `main.py` is a program in MicroPython, or in Python 3 for a Raspberry Pi, with its modules and the files it opens. `--library` adds a library that does not come with Coff.dev, from the `.zip` file or the folder that the Arduino IDE would take, or from a `.py` file. It can have up to 400 files. When a header is built in as well, the built-in library is used and the command says so. It works for `coff test` too.
 
-Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it).
+Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it). What was left out while a circuit was opened stands under `notes` in the JSON; without `--json` it goes to the error output.
 
 | Exit code | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ A test is a file that ends in `.check.json`:
 }
 ```
 
-`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Each of them may be a folder with a program of several files. `"libraries": ["Knob.zip"]` adds libraries that do not come with Coff.dev. Paths start at the folder of the test.
+`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Each of them may be a folder with a program of several files; for Python it has a `main.py`. `"libraries": ["Knob.zip"]` adds libraries that do not come with Coff.dev. Paths start at the folder of the test.
 
 The steps follow each other, and the circuit goes on running between them:
 
@@ -90,9 +90,9 @@ Parts are called by their name in the circuit file, by their name on the desk, o
 
 `coff check`, `run`, `test` and `draw` take a `diagram.json` or its folder. What lies next to it comes along: `sketch.ino` with its tabs, `main.py` with its modules, `libraries.txt`, `wokwi.toml`, chips of your own (`*.chip.json` with `*.chip.c`) and the files for a memory card. With several boards each one gets its own program: from the folder or the file with the name of the board, or from the `[[mcu]]` entries of `wokwi.toml`. Parts that are missing here are named, with what one could take instead, and so are libraries that are not built in.
 
-A scenario such as `blink.test.yaml` next to the diagram runs as a test: `coff test blink.test.yaml`, or `coff test` for all of them. The steps `delay`, `set-control`, `wait-serial`, `write-serial`, `expect-pin` and `touch` have a match here. Pictures of the screen are left out, and the report says so.
+A scenario such as `blink.test.yaml` next to the diagram runs as a test: `coff test blink.test.yaml`, or `coff test` for all of them. The steps `delay`, `set-control`, `wait-serial`, `write-serial`, `expect-pin` and `touch` have a match here. Pictures of the screen are left out, and the report says so. What fails is told with the numbers of the steps in the file.
 
-`coff export circuit.coff lamp.zip` goes the other way.
+`coff export circuit.coff lamp.zip` goes the other way and names what does not exist there. Programs of boards that Wokwi does not have are in the folder `other-boards`.
 
 ## On GitHub
 

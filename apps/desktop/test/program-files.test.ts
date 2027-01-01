@@ -14,6 +14,7 @@ import { allFiles, asFiles, findAll, firstLines, fullName, linesOf, moreOf, rena
 
 const board = (id: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, `../../../boards/${id}/board.json`), 'utf8')) as Item;
 const uno = board('arduino/uno-r3');
+const pi = board('raspberry-pi/4-model-b');
 const files = (texts: Record<string, string>): ProgramFile[] => Object.entries(texts).map(([name, text]) => ({ name, text }));
 
 const CODE = '#include "Lamp.h"\nLamp lamp(8);\nvoid setup() { lamp.begin(); }\nvoid loop() { lamp.blink(200); report(lamp.count()); }\n';
@@ -46,6 +47,12 @@ describe('the files of a program', () => {
     expect(sameMore(more, { files: LAMP }, project.items[0]!)).toBe(true);
     expect(sameMore(more, { libraries: project.libraries }, user)).toBe(false);
   });
+  it('are still included after a new name, also from the files of a folder', () => {
+    const board = { ...project.items[0]!, code: '#include "src/Lamp.h"\n#include <Lamp.h>\n', files: files({ 'pins.h': '', 'src/Lamp.h': '#include "../pins.h"\n', 'src/Lamp.cpp': '#include "Lamp.h"\n#include "../src/Lamp.h"\n' }) };
+    const texts = (from: string, to: string) => renamed({ ...project, items: [board] }, 'uno', from, to).items.flatMap((i) => [i.code, ...i.files!.map((f) => `${f.name}: ${f.text}`)]);
+    expect(texts('src/Lamp.h', 'src/Light.h')).toEqual(['#include "src/Light.h"\n#include <Lamp.h>\n', 'pins.h: ', 'src/Lamp.cpp: #include "Light.h"\n#include "Light.h"\n', 'src/Light.h: #include "../pins.h"\n']);
+    expect(texts('pins.h', 'legs.h')).toContain('src/Lamp.h: #include "../legs.h"\n');
+  });
   it('start with what every one of them needs', () => {
     expect(fullName('Motor', false)).toBe('Motor.ino');
     expect(fullName(' notes ', true)).toBe('notes.py');
@@ -75,6 +82,9 @@ describe('the files of a program', () => {
     expect(go('Lamp.h')).toBe('Lamp.h:1');
     expect(go('_pin(pin)', 'Lamp.cpp')).toBe('Lamp.h:10');
     expect(go('digitalWrite', 'Lamp.cpp')).toBeUndefined();
+    // Two headers with one name: the one beside the file is meant.
+    const twins = { files: files({ 'a.h': '', 'src/a.h': '', 'src/b.cpp': '#include "a.h"\n#include "../a.h"\n' }) };
+    expect([12, 27].map((at) => whereIs(twins.files[2]!.text, at, 'src/b.cpp', CODE, twins, false)?.file)).toEqual(['src/a.h', 'a.h']);
   });
   it('name the file of a mistake, and put it right there', () => {
     const broken = LAMP.map((f) => (f.name === 'Lamp.cpp' ? { ...f, text: f.text.replace('delay(ms);', 'delay(ms)') } : f));
@@ -85,6 +95,28 @@ describe('the files of a program', () => {
     const text = broken[0]!.text;
     const [change] = fix!.edit.changes;
     expect(text.slice(0, change!.from) + change!.insert + text.slice(change!.to)).toContain('delay(ms);');
+  });
+  it('get a button for the right way to a header', () => {
+    const mended = (main: string, texts: Record<string, string>) => {
+      const [f] = findingsIn(main, uno, 'arduino', undefined, Infinity, { code: main, more: { files: files(texts) }, file: undefined });
+      return [f!.file ?? 'main', f!.fixes[0]?.edit.changes[0]!.insert];
+    };
+    const rest = 'void setup() {}\nvoid loop() {}\n';
+    expect(mended(`#include "pins.h"\n${rest}`, { 'src/pins.h': '' })).toEqual(['main', '"src/pins.h"']);
+    expect(mended(`#include "src/a.h"\n${rest}`, { 'src/a.h': '#include "pins.h"\n', 'pins.h': '' })).toEqual(['src/a.h', '"../pins.h"']);
+    expect(mended(`#include "src/Pins.h"\n${rest}`, { 'src/pins.h': '' })).toEqual(['main', 'src/pins.h']);
+  });
+  it('know what a module in Python has, wherever it comes from', () => {
+    const marks = (main: string, texts: Record<string, string>) => {
+      const around = { code: main, more: { files: files(texts) }, file: undefined };
+      return findingsIn(main, pi, 'python', undefined, Infinity, around).map((f) => `${f.file ?? 'main'}: ${f.text.en}`);
+    };
+    const robot = { 'robot/__init__.py': 'from .lamp import (Lamp,\n  SIDE as Side)\nfrom .more.motor import *\n', 'robot/lamp.py': 'SIDE = 1\nclass Lamp:\n    def light(self): pass\n', 'robot/more/motor.py': 'from ..lamp import Lamp\nclass Motor(Lamp):\n    def stop(self): pass\n' };
+    expect(marks('import robot\nprint(robot.Side)\nm = robot.Motor()\nm.stop()\nl = robot.Lamp()\nl.ligth()\nrobot.Lamb()\n', robot)).toEqual(['main: "l" has no "ligth" here. Did you mean "light"?', 'main: "robot" has no "Lamb" here. Did you mean "Lamp"?']);
+    expect(marks('import m\nprint(m.A, m.B, m.C, m.D, m.E, m.F)\n', { 'm.py': 'if 1: A = 1\nelse: A = 2\nB = 1; C = 2\nfor D in range(3): pass\nwith open(__file__) as E: pass\nif (F := 2) > 1: pass\n' })).toEqual([]);
+    // What one file puts into a module, another one may read.
+    expect(marks('import state, show\nstate.count = 0\nshow.go()\n', { 'state.py': 'a = 1\n', 'show.py': 'import state\ndef go():\n    print(state.count, state.coutn)\n' })).toEqual(['show.py: "state" has no "coutn" here.']);
+    expect(marks('import m\nprint(m.anything)\n', { 'm.py': 'a = 1\ndef __getattr__(name):\n    return name\n' })).toEqual([]);
   });
   it('say nothing of warnings in a library, but name its mistakes', () => {
     const bad = { ...KNOB, files: KNOB.files.map((f) => (f.name.endsWith('.cpp') ? { ...f, text: f.text.replace('/ 4;', '/ 4') } : f)) };

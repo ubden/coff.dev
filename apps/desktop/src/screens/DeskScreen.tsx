@@ -150,7 +150,7 @@ export function DeskScreen() {
     if (project.items.some((i) => i.code)) setSide('program');
   }, [id]);
 
-  useChatRoom(chatting, side, () => setSide(null), () => fitSoon());
+  useChatRoom(width, chatting, side, () => setSide(null), () => fitSoon());
   /** The chip of one's own whose program is open in the left column. */
   const chips = useChips();
   const chip = chips.open !== null && project.chips && Object.hasOwn(project.chips, chips.open) ? chips.open : undefined;
@@ -555,7 +555,7 @@ export function DeskScreen() {
             <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
           </div>
           {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
-          {filming && !metering && !linked.open && <Films id={id} project={project} items={items} run={run} picked={current && 'uid' in current ? current.uid : undefined} onPower={() => (switchOn(true), hasSource(project, items))} />}
+          {filming && !metering && !linked.open && <Films key={id} id={id} project={project} items={items} run={run} picked={current && 'uid' in current ? current.uid : undefined} onPower={() => (switchOn(true), hasSource(project, items))} />}
           {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
           {tip && view === 'flat' && !wiring && !pinWords && (
             <div className="tip" style={{ left: tip.x, top: tip.y }}>

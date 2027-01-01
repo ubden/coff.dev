@@ -1,4 +1,4 @@
-import { isPath } from './files.ts';
+import { FILE_ROOM, isPath } from './files.ts';
 
 /** A file, however it came here. */
 export interface Loose {
@@ -69,6 +69,10 @@ export function zip(files: ReadonlyMap<string, string | Uint8Array>, when = new 
 
 export const isZip = (data: Uint8Array): boolean => data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4;
 
+/** People pack a folder that they called `Ali's lamps, new`, and its files are good ones all the same. What begins with a point stays: it leads out of the archive or belongs to a tool. So does the letter of a drive. */
+const tame = (path: string): string =>
+  path.replace(/[^/]+(?=\/)/g, (folder) => (folder.startsWith('.') || /^[a-z]:$/i.test(folder) ? folder : folder.replace(/^[^\p{L}\p{N}_]|[^\p{L}\p{M}\p{N}_.+()@ -]+/gu, '_').slice(0, FILE_ROOM.letters).replace(/[. ]+$/, '')));
+
 /**
  * Takes the files with a good name out of a ZIP file. `wanted` says which ones are of use, so that a big archive with a
  * small project in it opens too. Throws an Error when the archive is broken or its contents are too big.
@@ -83,14 +87,15 @@ export async function unzip(data: Uint8Array, wanted: (name: string) => boolean 
   const out: Loose[] = [];
   const seen = new Set<string>();
   let [at, all] = [view.getUint32(end + 16, true), 0];
-  for (let left = Math.min(view.getUint16(end + 10, true), ZIP_ROOM.entries); left > 0; left--) {
+  for (let left = view.getUint16(end + 10, true); left > 0; left--) {
     if (view.getUint32(at, true) !== 0x02014b50) throw new Error('structure');
     const [flags, method, sum, size, name, extra, comment, start] = [view.getUint16(at + 8, true), view.getUint16(at + 10, true), view.getUint32(at + 16, true), view.getUint32(at + 20, true), view.getUint16(at + 28, true), view.getUint16(at + 30, true), view.getUint16(at + 32, true), view.getUint32(at + 42, true)];
-    const path = new TextDecoder().decode(data.subarray(at + 46, at + 46 + name)).replaceAll('\\', '/');
+    const path = tame(new TextDecoder().decode(data.subarray(at + 46, at + 46 + name)).replaceAll('\\', '/'));
     at += 46 + name + extra + comment;
     // No path that leads out of the archive, no folders, and nothing with a password.
     if (!isPath(path) || seen.has(path.toLowerCase()) || !wanted(path)) continue;
     if (flags & 1 || (method !== 0 && method !== 8)) throw new Error('method');
+    if (out.length === ZIP_ROOM.entries) throw new Error('too big');
     seen.add(path.toLowerCase());
     const from = start + 30 + view.getUint16(start + 26, true) + view.getUint16(start + 28, true);
     if (from + size > data.length) throw new Error('structure');
@@ -129,12 +134,14 @@ export function withoutFolder(files: readonly Loose[], mark: RegExp): Loose[] {
   return files.flatMap((f) => (f.name.startsWith(root) ? [{ ...f, name: f.name.slice(root.length) }] : []));
 }
 
-/** The text of a file, or undefined when it is none. */
-export function textOf(data: Uint8Array): string | undefined {
+/** The text of a file, or undefined when it is none. `old`: it may come from an editor of the time before UTF-8, as many libraries with a ° or an é in a comment do. */
+export function textOf(data: Uint8Array, old = false): string | undefined {
   try {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(data);
     return /[\0-\x08\x0e-\x1a\x1c-\x1f]/.test(text) ? undefined : text;
   } catch {
-    return undefined;
+    // The letters of Western Europe and of Turkey. Only ð, þ and ý of Iceland would be others.
+    const text = old ? new TextDecoder('windows-1254').decode(data) : '\0';
+    return /[\0-\x08\x0e-\x1a\x1c-\x1f]/.test(text) ? undefined : text;
   }
 }

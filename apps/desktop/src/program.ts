@@ -1,5 +1,5 @@
 import { byFileName, isPath, kindOf, librariesFor, withFiles, type OwnLibrary, type Placed, type ProgramFile, type Project } from '@coff/project';
-import { LIBRARY_FOLDER, lineOf, outline, outlineOfPython, type More, type Named, type Program } from '@coff/sketch';
+import { LIBRARY_FOLDER, lineOf, outline, outlineOfPython, reach, wayFrom, type More, type Named, type Program } from '@coff/sketch';
 
 // A program of several files, as the code window works with it.
 
@@ -59,8 +59,9 @@ export const withoutFile = (project: Project, uid: string, name: string): Projec
 
 /** A file under another name. Lines that include it follow. */
 export function renamed(project: Project, uid: string, from: string, to: string): Project {
-  const follow = (text: string): string => (kindOf(from) === 'header' ? text.replace(/^([ \t]*#[ \t]*include[ \t]*")([^"\n]+)(")/gm, (line, a: string, name: string, b: string) => (name === from ? a + to + b : line)) : text);
-  return changed(project, uid, (p) => withFiles({ ...p, ...(p.code !== undefined && { code: follow(p.code) }) }, (p.files ?? []).map((f) => ({ name: f.name === from ? to : f.name, text: follow(f.text) }))));
+  // A file in a folder looks beside itself first: in src/Lamp.cpp "Lamp.h" means src/Lamp.h.
+  const follow = (text: string, file = ''): string => (kindOf(from) === 'header' ? text.replace(/^([ \t]*#[ \t]*include[ \t]*")([^"\n]+)(")/gm, (line, a: string, name: string, b: string) => (reach(file, name) === from ? a + wayFrom(file, to) + b : line)) : text);
+  return changed(project, uid, (p) => withFiles({ ...p, ...(p.code !== undefined && { code: follow(p.code) }) }, (p.files ?? []).map((f) => ({ name: f.name === from ? to : f.name, text: follow(f.text, f.name) }))));
 }
 
 /** `Motor` becomes `Motor.ino`, as the Arduino IDE does it, and in MicroPython `Motor.py`. */
@@ -123,7 +124,8 @@ export function whereIs(source: string, at: number, file: OpenFile, code: string
   const top = (f: OpenFile): Spot => ({ file: f, at: 0, length: 0 });
   if (found.path) {
     const { path } = found;
-    const near = files.find((f) => f.file === path) ?? files.find((f) => f.file?.endsWith(`/${path}`));
+    const beside = reach(file ?? '', path);
+    const near = files.find((f) => f.file === beside) ?? files.find((f) => f.file === path) ?? files.find((f) => f.file?.endsWith(`/${path}`));
     return near && top(near.file);
   }
   const { word, owner } = found;

@@ -1,5 +1,5 @@
-import { chipName, isChipName, readChip, type ChipFiles } from './own-form.ts';
-import { PICTURE_ROOM, type Drawing } from './own-picture.ts';
+import { BrokenChip, chipName, isChipName, readChip, type ChipFiles } from './own-form.ts';
+import { PICTURE_ROOM, TOO_BIG, type Drawing } from './own-picture.ts';
 import { fullChip, plainChip } from './own-plain.ts';
 import { isZip, textOf, unzip, zip, type Loose } from './zip.ts';
 
@@ -62,6 +62,7 @@ export function chipsAmong(files: readonly Loose[]): NamedChip[] {
     const picture = Object.keys(KINDS).map((end) => same(`${stem || 'chip'}.${end}`) ?? same(`${base}.${end}`)).find((p) => p);
     const href = picture && pictureHref(picture.name, picture.data);
     const name = isChipName(word) ? word : chipName(word);
+    if (picture && (!href || href.length > PICTURE_ROOM)) throw new BrokenChip(name, { line: 0, col: 1, length: 1, text: TOO_BIG.wrong });
     found.push({ name: chipName(name, found.map((o) => o.name)), chip: readChip(name, { description: fullChip(text(f.data)), program: text(program.data), ...(href && { picture: href }) }) });
   }
   return found;

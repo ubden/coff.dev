@@ -1,5 +1,6 @@
 import { titleOf } from '@coff/catalog';
 import type { Device } from '../devices/device.ts';
+import { unheard } from '../devices/own.ts';
 import type { Machine } from '../machine.ts';
 
 /** A pin of the part and the number that the program has for it. */
@@ -28,6 +29,8 @@ export function explain<T extends Device>(m: Machine, kind: Kind<T>, name: strin
   const right = (pins: Map<string, number>, device: T) => asked.filter(([n, pin]) => pins.get(pin(device)) === n).length;
   const [best] = [...found].sort((a, b) => right(b[1], b[0]) - right(a[1], a[0]));
   if (!best) {
+    const own = unheard(asked.flatMap(([n]) => m.world.bus.at(n)), name);
+    if (own) return m.world.note(key, own.tr, own.en);
     const tr = ids.map((id, i) => `${id} ucu ${called(asked[i]![0])} pinine`).join(', ');
     const en = ids.map((id, i) => `${id} to pin ${called(asked[i]![0])}`).join(', ');
     return m.world.note(key, `${name} cevap vermiyor: ${tr} bağlı olmalı. + ve GND kablolarına da bak.`, `${name} does not answer: connect ${en}. Also look at its wires to plus and GND.`);

@@ -14,6 +14,7 @@ export const FILM = {
   name: t('Kayıt {}', 'Recording {}'),
   watch: t('İzle', 'Watch'),
   remove: t('Kaydı sil', 'Delete the recording'),
+  removed: t('Kayıt silindi.', 'The recording was deleted.'),
   back: t('Bütün kayıtlar', 'All recordings'),
   play: t('Oynat', 'Play'),
   pause: t('Duraklat', 'Pause'),

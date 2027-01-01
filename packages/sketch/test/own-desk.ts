@@ -1,4 +1,4 @@
-import { OWN, type Item } from '@coff/catalog';
+import { OWN, type Item, type Lang } from '@coff/catalog';
 import { Bench, type ChipFiles, type Hands, type Placed, type Project, type Solved } from '@coff/project';
 import { load } from '../../project/test/desk.ts';
 import { build, Rig, withChips, type Language, type OwnChip } from '../src/index.ts';
@@ -8,14 +8,15 @@ export const chip = (pins: string[] | Record<string, string[]>, program: string,
 
 type Parts = Record<string, string | [string, Placed['props']]>;
 
-/** A circuit with chips of one's own. `code`: the program of the board, which is called "u". */
+/** A circuit with chips of one's own. `code`: the program of the board, which is called "u". `others`: programs of more boards. */
 export class OwnDesk {
   readonly rig: Rig;
   project: Project;
   items: ReadonlyMap<string, Item>;
+  lang: Lang = 'en';
   private readonly known: ReadonlyMap<string, Item>;
   private hands = new Map<string, Hands>();
-  constructor(chips: Record<string, ChipFiles>, parts: Parts, wires: string[], code?: string, language?: Language) {
+  constructor(chips: Record<string, ChipFiles>, parts: Parts, wires: string[], code?: string, language?: Language, others: Record<string, string> = {}) {
     const list = Object.entries(parts).map(([uid, p], i): Placed => ({ uid, item: typeof p === 'string' ? p : p[0], at: [i * 200, 0], rot: 0, ...(typeof p !== 'string' && p[1] && { props: p[1] }) }));
     this.known = new Map(list.filter((p) => !p.item.startsWith(OWN)).map((p) => [p.item, load(p.item)]));
     this.project = {
@@ -30,14 +31,17 @@ export class OwnDesk {
     };
     this.items = withChips(this.known, this.project);
     for (const { from, to } of this.project.wires) for (const [uid, pin] of [from, to]) if (!this.items.get(list.find((p) => p.uid === uid)!.item)?.pins.some((p) => p.id === pin)) throw new Error(`no pin ${uid}:${pin}`);
-    const built = code === undefined ? undefined : build(code, this.items.get(list.find((p) => p.uid === 'u')!.item)!, language);
-    if (built?.problem) throw new Error(`${built.problem.line}: ${built.problem.text.en}`);
-    this.rig = new Rig(new Bench(this.project, this.items), new Map(built ? [['u', built.program]] : []));
+    const programs = Object.entries(code === undefined ? others : { u: code, ...others }).map(([uid, source]) => {
+      const built = build(source, this.items.get(list.find((p) => p.uid === uid)!.item)!, language);
+      if (built.problem) throw new Error(`${uid} ${built.problem.line}: ${built.problem.text.en}`);
+      return [uid, built.program] as const;
+    });
+    this.rig = new Rig(new Bench(this.project, this.items), new Map(programs));
   }
   /** The circuit or a chip is changed while everything goes on. */
   change(how: (project: Project) => Project): this {
     this.project = how(this.project);
-    this.items = withChips(this.known, this.project);
+    this.items = withChips(this.known, this.project, this.lang);
     this.rig.move(new Bench(this.project, this.items, this.hands, this.rig.bench));
     return this;
   }

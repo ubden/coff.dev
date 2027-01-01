@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, buildNets, chipItem, deskBox, lessonChips, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, chipItem, deskBox, lessonChips, readProject, solveCircuit, validateKit, validateLesson, waveOf, writeProject, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -24,6 +24,10 @@ describe('every lesson', () => {
       expect(validateLesson(lesson, itemsOf(lesson))).toEqual([]);
     });
   }
+
+  it('can be opened again after it was saved', () => {
+    for (const { lesson } of lessons) expect(readProject(writeProject(lesson.project)).items, lesson.id).toHaveLength(lesson.project.items.length);
+  });
 
   it('keeps every limit with power on, whatever its pins and buttons do', () => {
     for (const { lesson } of lessons) {

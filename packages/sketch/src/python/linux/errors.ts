@@ -1,3 +1,4 @@
+import { COMPUTER } from '../native.ts';
 import { ERRNO } from '../show.ts';
 import { ATTRIBUTE_ERROR, BUILTINS_3, Class, Exc, EXCEPTION, IMPORT_ERROR, INDEX_ERROR, KEY_ERROR, Module, NAME_ERROR, OS_ERROR, OVERFLOW_ERROR, RUNTIME_ERROR, Tuple, TYPE_ERROR, UNICODE_ERROR, VALUE_ERROR, ZERO_DIVISION_ERROR, type Value } from '../value.ts';
 
@@ -80,6 +81,15 @@ export const strerror = (n: number): string => SYSTEM[n]?.[0] ?? `Unknown error 
 /** The class that `OSError(2, '...')` really makes. */
 export const systemClass = (n: Value): Class => (typeof n === 'number' ? SYSTEM[n]?.[1] : undefined) ?? OS_ERROR;
 
+/** Python 3.13 sees when a file of the person has the name of a module: https://docs.python.org/3.13/whatsnew/3.13.html#improved-error-messages */
+function renaming(of: Module): string {
+  const file = fileOf(of);
+  // Only files beside the program can stand in the way of others.
+  if (!/^\/home\/pi\/[^/]+(\/__init__)?\.py$/.test(file) || of.name.includes('.')) return '';
+  if (COMPUTER.has(of.name) && !ADDED.test(of.name)) return ` (consider renaming '${file}' since it has the same name as the standard library module named '${of.name}' and prevents importing that standard library module)`;
+  return of.busy ? ` (consider renaming '${file}' if it has the same name as a library you intended to import)` : '';
+}
+
 const SIGNS: Record<string, string> = { add: '+', sub: '-', mul: '*', truediv: '/', floordiv: '//', mod: '%', pow: '** or pow()', matmul: '@', and: '&', or: '|', xor: '^', lshift: '<<', rshift: '>>', lt: '<', gt: '>', le: '<=', ge: '>=' };
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 /** What MicroPython calls some kinds, and what Python 3 calls them. */
@@ -88,8 +98,8 @@ const kind = (name: string): string => ({ bound_method: 'method', dict_view: 'di
 type Words = string | [cls: Class, words: string];
 /** From the words of MicroPython to those of Python 3.13. `how`: what stands in `about`, for example how a function is called. */
 const WORDS: readonly [Class, RegExp, (m: RegExpExecArray, how: string | undefined, exc: Exc) => Words][] = [
-  [IMPORT_ERROR, /^can't import name (.*)$/, (m, _, { of }) => `cannot import name '${m[1]}' from '${of instanceof Module ? of.name : ''}' (${(of instanceof Module && fileOf(of)) || 'unknown location'})`],
-  [ATTRIBUTE_ERROR, /^'module' object has no attribute '(.*)'$/, (m, _, { of }) => `module '${of instanceof Module ? of.name : ''}' has no attribute '${m[1]}'`],
+  [IMPORT_ERROR, /^can't import name (.*)$/, (m, _, { of }) => `cannot import name '${m[1]}' from ${of instanceof Module && of.busy ? 'partially initialized module ' : ''}'${of instanceof Module ? of.name : ''}'${of instanceof Module && of.busy ? ' (most likely due to a circular import)' : ''} (${(of instanceof Module && fileOf(of)) || 'unknown location'})`],
+  [ATTRIBUTE_ERROR, /^'module' object has no attribute '(.*)'$/, (m, _, { of }) => `module '${of instanceof Module ? of.name : ''}' has no attribute '${m[1]}'${of instanceof Module ? renaming(of) : ''}`],
   [ATTRIBUTE_ERROR, /^'(bound_method|function)' object has no attribute '(.*)'$/, (m) => `'${kind(m[1]!)}' object has no attribute '${m[2]}'`],
   [ATTRIBUTE_ERROR, /^unreadable attribute$/, () => 'property has no getter'],
   [NAME_ERROR, /^name '(.*)' isn't defined$/, (m) => `name '${m[1]}' is not defined`],
@@ -176,7 +186,7 @@ export const libraryFile = (name: string): string => `/usr/lib/${ADDED.test(name
 /** What is in the program python3 itself and has no file. */
 const INSIDE = /^(_thread|array|atexit|binascii|builtins|errno|gc|itertools|math|select|sys|time|zlib)$/;
 /** Where the file of a module is, or nothing. A program of the person has its whole path. */
-export const fileOf = (of: Module): string => ((path) => (path.startsWith('/') ? path : INSIDE.test(of.name) ? '' : libraryFile(of.name)))(String(of.get('__file__')));
+export const fileOf = (of: Module): string => ((path) => (path.startsWith('/') ? path : path === 'null' || INSIDE.test(of.name) ? '' : libraryFile(of.name)))(String(of.get('__file__')));
 
 const called = (how: string | undefined): string => `${/^\.?([^(]*)/.exec(how ?? 'function')?.[1] || 'function'}()`;
 const names = (how: string | undefined): string[] => /\((.*)\)/s.exec(how ?? '')?.[1]?.split(', ').filter(Boolean) ?? [];

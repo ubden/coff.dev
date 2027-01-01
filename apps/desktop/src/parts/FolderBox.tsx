@@ -1,4 +1,4 @@
-import { toFolder, zip, type Project } from '@coff/project';
+import { BrokenChip, toFolder, zip, type Items, type Project } from '@coff/project';
 import { useRef } from 'react';
 import { readLoose } from '../arrive.ts';
 import { fileName } from '../files.ts';
@@ -7,16 +7,18 @@ import { handOver } from '../save.ts';
 import { ask, installed } from '../shell.ts';
 import { openArrival, say, useText } from '../store.ts';
 import { FILES } from '../texts-files.ts';
+import { SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 
 /** The project as a folder of plain files: for git, and for other programs. */
-export function FolderBox({ project, title }: { project: Project; title: string }) {
+export function FolderBox({ project, items, title }: { project: Project; items: Items; title: string }) {
   const text = useText();
   const name = fileName(title).replace(/^\.+/, '') || 'coff';
-  const pack = () => handOver(new Blob([zip(new Map([...toFolder(project)].map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`);
+  const files = () => [...toFolder(project, (id) => items.get(id))];
+  const pack = () => handOver(new Blob([zip(new Map(files().map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`);
   const save = () =>
-    void ask<boolean>('save_folder', { name, project: project.name, files: [...toFolder(project)] })
+    void ask<boolean>('save_folder', { name, project: project.name, files: files() })
       .then((done) => done && say(FILES.folderSaved))
       .catch((e: unknown) => say(e === 'busy' ? FILES.folderBusy : T.notWritten));
   return (
@@ -41,7 +43,8 @@ export function OpenFolder() {
     try {
       await openArrival(readLoose(await looseIn(files), folderName(files)));
     } catch (e) {
-      say((e as Error).message === 'structure' ? FILES.noFolder : T.badFile);
+      const why = (e as Error).message;
+      say(e instanceof BrokenChip ? e.words() : why === 'structure' ? FILES.noFolder : why === 'too big' ? SHARE.tooBig : T.badFile);
     }
   };
   return (

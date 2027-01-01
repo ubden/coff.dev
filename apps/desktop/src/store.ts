@@ -1,5 +1,5 @@
 import type { Look } from '@coff/canvas';
-import { isOwn, type Item, type Lang, type Text } from '@coff/catalog';
+import { isOwn, OWN, type Item, type Lang, type Text } from '@coff/catalog';
 import { BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, readProject, readWokwi, record, redo, startHistory, undo, wokwiFolderItems, wokwiItems, writeProject, type History, type Items, type Project, type WokwiFolder } from '@coff/project';
 import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
@@ -12,6 +12,7 @@ import { bringFilm, forgetFilms } from './films.ts';
 import { packed, unpacked } from './pack.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { dressWindow } from './shell.ts';
+import { CHIPS } from './texts-chips.ts';
 import { SHARE } from './texts-share.ts';
 import { T } from './texts.ts';
 
@@ -119,7 +120,7 @@ const listeners = new Set<() => void>();
 let loaded: Items = new Map();
 function set(next: Partial<State>): void {
   state = { ...state, ...next };
-  state.items = itemsFor(loaded, state.history.now, () => set({}));
+  state.items = itemsFor(loaded, state.history.now, state.lang, () => set({}));
   for (const l of listeners) l();
 }
 
@@ -241,7 +242,7 @@ export const redoStep = (): void => {
 };
 
 let timer = 0;
-function saveSoon(): void {
+export function saveSoon(): void {
   dirty = true;
   clearTimeout(timer);
   timer = window.setTimeout(saveNow, 400);
@@ -264,7 +265,11 @@ function saveNow(): void {
   else say(T.notSaved);
   set({ recent });
 }
-window.addEventListener('pagehide', saveNow);
+// The editors hand over their last letters first. Listeners of a window run in the order in which they came, also those with `capture`.
+window.addEventListener('pagehide', () => {
+  window.dispatchEvent(new Event('coff:leaving'));
+  saveNow();
+});
 
 /** Puts the work away before the program closes for an update. The next start opens it again. Throws when there is no room for it. */
 export function keepForRestart(): void {
@@ -302,10 +307,12 @@ export async function openProject(project: Project, id = newId(), note?: Text): 
   const wanted = [...new Set(project.items.map((i) => i.item))];
   const found = await Promise.all(wanted.map((i) => (isOwn(i) ? withChips(loaded, project).get(i) : loadItem(i))));
   const missing = wanted.filter((_, i) => !found[i]);
-  set({ id, history: startHistory(project) });
+  set({ id, history: startHistory(project), notice: null });
   dirty = false;
   go({ screen: 'desk' });
-  if (missing.length) note = { tr: `${T.missingItems.tr}: ${missing.join(', ')}`, en: `${T.missingItems.en}: ${missing.join(', ')}` };
+  const chips = missing.filter(isOwn).map((i) => i.slice(OWN.length)).join(', ');
+  if (chips) note = { tr: CHIPS.gone.tr.replace('{}', chips), en: CHIPS.gone.en.replace('{}', chips) };
+  else if (missing.length) note = { tr: `${T.missingItems.tr}: ${missing.join(', ')}`, en: `${T.missingItems.en}: ${missing.join(', ')}` };
   if (note) setTimeout(say, 50, note);
 }
 
@@ -337,10 +344,11 @@ export async function circuitIn(text: string): Promise<Project> {
 
 export async function openFile(file: File): Promise<boolean> {
   try {
-    await openArrival((await chipArrival(file)) ?? (await readArrival(file, file.name)));
+    await openArrival((await chipArrival(file, state.lang)) ?? (await readArrival(file, file.name)));
     return true;
   } catch (e) {
     if (e instanceof BrokenChip) return say(e.words()), true;
+    if ((e as Error).message === 'too big') return say(SHARE.tooBig), true;
     return false;
   }
 }
@@ -360,7 +368,7 @@ export async function openArrival({ project, folder, name, apart, film }: Arriva
 async function openWokwi(folder: WokwiFolder, name: string): Promise<void> {
   await Promise.all(wokwiFolderItems(folder).map(loadItem));
   const brought = fromWokwiFolder(folder, state.items, name === 'diagram' ? 'Wokwi' : name, { runs: runsSketches, speaks: speaksPython, headers: Object.keys(LIBRARIES) });
-  if (!brought.project.items.length) return say(T.wokwiNothing);
+  if (!brought.project.items.length) return say(brought.unknown.length ? T.wokwiNothing : SHARE.empty);
   const id = newId();
   keepHands(id, new Map(Object.entries(brought.hands)));
   const told = brought.unknown.length || brought.lost || brought.notes.length || brought.scenarios.length || brought.libraries.some((l) => l.state !== 'built');

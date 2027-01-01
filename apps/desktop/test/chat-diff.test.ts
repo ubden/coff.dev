@@ -1,6 +1,7 @@
 import type { Placed, Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { Shelf } from '../../../packages/cli/src/shelf.ts';
+import { aboutProgram } from '../src/assistant/asks.ts';
 import { detailsOf, touchedBy } from '../src/assistant/details.ts';
 import { changesOf, codeDiff } from '../src/assistant/diff.ts';
 import { picturesIn, sizeFor } from '../src/assistant/photo.ts';
@@ -31,6 +32,31 @@ describe('a change in words', () => {
     // Wires that go with their part are no lines of their own.
     expect(changesOf(before, { ...before, items: [before.items[0]!], wires: [] }, items, 'en').lines).toEqual([{ sign: '-', words: expect.stringMatching(/^Take away: LED 5 mm/) }]);
     expect(changesOf(before, before, items, 'tr')).toEqual({ lines: [], programs: [] });
+  });
+
+  it('names the files of a program', () => {
+    const uno = before.items[0]!;
+    const files = (...list: [string, string][]): Project => ({ ...before, items: [{ ...uno, files: list.map(([name, text]) => ({ name, text })) }, before.items[1]!] });
+    const changes = changesOf(files(['Lamp.h', 'int pin = 8;\n'], ['Old.h', '']), files(['Lamp.h', 'int pin = 9;\n'], ['New.h', '// new\n']), items, 'tr');
+    expect(changes).toEqual({
+      lines: [
+        { sign: '-', words: 'Silinecek dosya: Old.h (Arduino Uno R3)' },
+        { sign: '+', words: 'Yeni dosya: New.h (Arduino Uno R3)' },
+      ],
+      programs: [
+        { name: 'Arduino Uno R3, Lamp.h', lines: [['-', 'int pin = 8;'], ['+', 'int pin = 9;']] },
+        { name: 'Arduino Uno R3, New.h', lines: [['+', '// new']] },
+      ],
+    });
+    const python: Project = { ...before, items: [{ ...uno, language: 'python' }, before.items[1]!] };
+    expect(changesOf(python, before, items, 'en').lines).toEqual([{ sign: '~', words: 'Arduino Uno R3: the program will be in Arduino C++' }]);
+  });
+
+  it('a question names the file of the mistake', () => {
+    const text = { tr: 'Noktalı virgül eksik.', en: 'A semicolon is missing.' };
+    expect(aboutProgram({ line: 3, text }).tr).toContain('Satır 3: Noktalı');
+    expect(aboutProgram({ file: 'Lamp.h', line: 3, text }).tr).toContain('Lamp.h, satır 3: Noktalı');
+    expect(aboutProgram({ file: 'libraries/Knob/src/$&.h', line: 3, text }).en).toContain('Knob/src/$&.h, line 3: A semicolon');
   });
 
   it('shows a new program whole and one that is gone', () => {
@@ -64,12 +90,19 @@ describe('what a line of the assistant opens to', () => {
     expect(touchedBy(part)).toEqual(['uno', 'r1', 'x']);
   });
 
+  it('shows the files of a program and of a chip', () => {
+    const part = tool('write_circuit', { parts: { uno: { files: { 'Lamp.h': '#pragma once\n', 'notes.py': 'x = 1\n', 'Old.h': null, odd: 5 } } } });
+    expect(detailsOf(part, items, 'en').map((d) => d.lines ?? [d.title!.en, d.code, d.text])).toEqual([['uno: Old.h'], ['File: uno, Lamp.h', 'arduino', '#pragma once\n'], ['File: uno, notes.py', 'python', 'x = 1\n']]);
+    expect(detailsOf(tool('write_chip', { name: 'echo', description: { name: 'Echo' }, program: 'void chip_init(void) {}' }, 'long'), items, 'en').map((d) => d.text)).toEqual(['{\n  "name": "Echo"\n}', 'void chip_init(void) {}']);
+    expect(detailsOf(tool('write_chip', { name: 'echo', remove: true }), items, 'en').map((d) => d.lines)).toEqual([['own/echo']]);
+  });
+
   // A tool refuses such an input, and the line about it is drawn all the same.
   it('does not break on what makes no sense', () => {
-    const odd = [null, 5, 'x', [], {}, { parts: null, wires: null, cut: null, remove: null }, { parts: [], wires: {}, cut: 'x', remove: 7 }, { parts: { a: null, b: 5, c: [] }, wires: [null, 'uno.1', ['a'], [1, 2], [{}, {}]], cut: [null], remove: [null, {}] }, { parts: { a: { part: {}, name: [], props: 'x', program: {}, language: 5 }, b: { part: 'generic/resistor', props: { ohms: null } } } }, { steps: [null, 5, [], { hold: null, run: {}, said: [null] }], measure: [null, {}], send: {}, seconds: 'x' }, { steps: 'x', measure: 'x' }, JSON.parse('{"parts":{"__proto__":{"part":"x"}},"steps":[{"__proto__":{"a":1}}]}')];
+    const odd = [null, 5, 'x', [], {}, { parts: null, wires: null, cut: null, remove: null }, { parts: [], wires: {}, cut: 'x', remove: 7 }, { parts: { a: null, b: 5, c: [] }, wires: [null, 'uno.1', ['a'], [1, 2], [{}, {}]], cut: [null], remove: [null, {}] }, { parts: { a: { part: {}, name: [], props: 'x', program: {}, language: 5 }, b: { part: 'generic/resistor', props: { ohms: null } }, c: { files: 'x' }, d: { files: { a: {} } } } }, { name: {}, description: [], program: null, remove: 'x' }, { steps: [null, 5, [], { hold: null, run: {}, said: [null] }], measure: [null, {}], send: {}, seconds: 'x' }, { steps: 'x', measure: 'x' }, JSON.parse('{"parts":{"__proto__":{"part":"x"}},"steps":[{"__proto__":{"a":1}}]}')];
     const deep = JSON.parse(`{"steps":[{"hold":${'['.repeat(3000)}${']'.repeat(3000)}}]}`) as unknown;
     for (const input of [...odd, deep])
-      for (const name of ['write_circuit', 'propose_repair', 'run_circuit', 'check_circuit', 'find_parts', 'nobody'])
+      for (const name of ['write_circuit', 'write_chip', 'propose_repair', 'run_circuit', 'check_circuit', 'find_parts', 'nobody'])
         for (const state of ['done', 'bad'] as const) {
           const part = tool(name, input, 'told', state);
           for (const d of detailsOf(part, items, 'tr')) expect([...(d.lines ?? []), d.text ?? ''].every((x) => typeof x === 'string')).toBe(true);

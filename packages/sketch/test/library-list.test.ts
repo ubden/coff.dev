@@ -39,6 +39,20 @@ it('says on which boards a library can be used', () => {
   expect(wrong).toEqual([]);
 }, 90_000);
 
+it('says which boards have a module', () => {
+  const wrong: string[] = [];
+  for (const item of [...BOARDS.slice(1, 4), board('raspberry-pi/4-model-b')]) {
+    const { family } = boardOf(item)!.chip;
+    for (const l of BUILT_IN.filter((l) => l.language === (family === 'linux' ? 'linux' : 'python'))) {
+      const there = !build(`import ${l.heads[0]}\n`, item, 'python').program!.warnings.length;
+      // rotary has one module for each chip, and Bluetooth says more when the program runs.
+      if (there !== (l.chips?.includes(family) ?? true) && !/^(rotary|aioble|bluetooth)$/.test(l.name)) wrong.push(`${family}: ${l.name}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+  expect(boardsWith(builtIn('gpiozero', 'linux')!)?.en).toBe('Raspberry Pi');
+});
+
 it('finds the library behind a header', () => {
   expect(builtIn('MultiStepper.h')?.name).toBe('AccelStepper');
   expect(builtIn('utime', 'python')?.name).toBe('time');

@@ -45,7 +45,7 @@ function shown(v: Value): string | undefined {
   if (v instanceof Fn) return `<function ${nameOf(v)} at ${at(v)}>`;
   if (v instanceof Native) return `<built-in function ${v.way.name}>`;
   if (v instanceof Bound) return v.fn instanceof Native ? `<built-in method ${v.fn.way.name} of ${className(v.self)} object at ${at(v)}>` : `<bound method ${nameOf(v.fn)} of ${repr(v.self)}>`;
-  if (v instanceof Module) return `<module '${v.name}'${((file) => (file ? ` from '${file}'` : ' (built-in)'))(fileOf(v))}>`;
+  if (v instanceof Module) return `<module '${v.name}'${((file) => (file ? ` from '${file}'` : v.get('__file__') === null ? ' (namespace)' : ' (built-in)'))(fileOf(v))}>`;
   if (v instanceof MemoryView) return `<memory at ${at(v)}>`;
   if (v instanceof NumberList && (v.code === 'f' || v.code === 'd')) return `array('${v.code}'${v.data.length ? `, [${Array.from(v.data as Float64Array, floatText).join(', ')}]` : ''})`;
   if (v instanceof Iter) return `<iterator object at ${at(v)}>`;

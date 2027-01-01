@@ -1,14 +1,14 @@
 import '../style-share.css';
 import type { Lang, Text } from '@coff/catalog';
 import { BrokenChip, nameOf, testFolder, zip, type Project, type Scenario } from '@coff/project';
-import { languageOf, runsSketches, Trial } from '@coff/sketch';
+import { Trial } from '@coff/sketch';
 import { useEffect, useRef, useState } from 'react';
 import { closeAddress, showReport, useArrivals, type Report } from '../arrivals.ts';
 import { fetchArrival, NoArrival, readAddress, type Address, type Arrival } from '../arrive.ts';
 import { fileName } from '../files.ts';
 import { handOver } from '../save.ts';
 import { app, openArrival, say, useApp, useText } from '../store.ts';
-import { SHARE } from '../texts-share.ts';
+import { counted, SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
@@ -22,8 +22,6 @@ export function Arrivals() {
   // Somebody may have opened another project in the meantime.
   return report && report.id === id && route.screen === 'desk' ? <ReportDialog key={report.id} {...report} /> : null;
 }
-
-const count = (words: string, n: number): string => words.replace('{}', String(n));
 
 /** Asks for an address, says what is there, and opens it only when the person wants that. */
 function AddressDialog({ words, asked }: { words: string; asked: boolean }) {
@@ -97,7 +95,7 @@ function AddressDialog({ words, asked }: { words: string; asked: boolean }) {
         {found && size && (
           <div className="share-found" role="status">
             <strong>{found.arrival.project?.name || found.arrival.name || text(T.untitled)}</strong>
-            <span>{[count(text(SHARE.partsIn), size.parts), count(text(SHARE.wiresIn), size.wires), count(text(SHARE.programsIn), size.programs)].join(' · ')}</span>
+            <span>{[counted(size.parts, SHARE.partsIn), counted(size.wires, SHARE.wiresIn), counted(size.programs, SHARE.programsIn)].map(text).join(' · ')}</span>
             <p className="quiet">{text(SHARE.safe)}</p>
           </div>
         )}
@@ -134,9 +132,9 @@ function ReportDialog({ brought }: Report) {
         </header>
         {(unknown.length > 0 || lost > 0) && (
           <section>
-            <h3>{text(SHARE.unknown)}</h3>
+            <h3>{text(unknown.length ? SHARE.unknown : SHARE.leftOut)}</h3>
             {unknown.length > 0 && <p className="share-names">{unknown.map((u) => <code key={u}>{u.replace(/^(wokwi|board)-/, '')}</code>)}</p>}
-            {lost > 0 && <p className="quiet">{count(text(SHARE.lost), lost)}</p>}
+            {lost > 0 && <p className="quiet">{text(counted(lost, unknown.length ? SHARE.lost : SHARE.lostPin))}</p>}
           </section>
         )}
         {notes.length > 0 && (
@@ -217,7 +215,7 @@ function Scenarios({ project, scenarios }: { project: Project; scenarios: readon
     const trial = new Trial({ project }, app().items, lang, { patience: PATIENCE });
     for (const [i, check] of s.checks.entries()) {
       if (gone.current) return;
-      trial.check(check, String(i + 1));
+      trial.check(check, text({ tr: `adım ${s.places[i]}`, en: `step ${s.places[i]}` }));
       if (trial.late) return tell([SHARE.late[lang]]);
       await breath();
     }
@@ -225,7 +223,7 @@ function Scenarios({ project, scenarios }: { project: Project; scenarios: readon
   };
   const save = () => {
     const { items, history } = app();
-    const files = testFolder(history.now, (id) => items.get(id), { runs: runsSketches, languageOf }, scenarios);
+    const files = testFolder(history.now, (id) => items.get(id), scenarios.filter((s) => s.checks.length));
     handOver(new Blob([zip(files)], { type: 'application/zip' }), `${fileName(history.now.name || text(T.untitled))}.zip`);
   };
   return (
@@ -238,7 +236,7 @@ function Scenarios({ project, scenarios }: { project: Project; scenarios: readon
           return (
             <li key={s.file}>
               <strong>{s.name || s.file}</strong>
-              {result === undefined || result === 'working' ? (
+              {!s.checks.length ? null : result === undefined || result === 'working' ? (
                 <Button icon="play" label={text(result ? SHARE.trying : SHARE.tryIt)} disabled={!!result} onClick={() => void go(s)} />
               ) : (
                 <span className={result.length ? 'share-bad' : 'share-good'} role="status">

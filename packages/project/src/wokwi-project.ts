@@ -111,19 +111,28 @@ export function fromWokwiFolder(folder: WokwiFolder, items: Items, name: string,
   // Chips that somebody wrote for this project.
   const chips: Record<string, ChipFiles> = {};
   const own = new Map<string, Item>();
+  const broken = new Map<string, Text>();
   for (const type of new Set(diagram.parts.map((p) => p.type).filter((t) => t.startsWith('chip-')))) {
     const called = type.slice(5);
     const [plain, program] = ['json', 'c'].map((end) => texts.find((f) => f.name.toLowerCase().endsWith(`${called.toLowerCase()}.chip.${end}`) && baseOf(f.name).toLowerCase() === `${called.toLowerCase()}.chip`)?.text);
-    if (plain === undefined || program === undefined || Object.keys(chips).length >= CHIP_ROOM.chips) continue;
+    if (plain === undefined || program === undefined) continue;
+    if (Object.keys(chips).length >= CHIP_ROOM.chips) {
+      broken.set(type, { tr: `Bir projede en çok ${CHIP_ROOM.chips} ayrı çip olabilir, bu yüzden ${called} gelmedi.`, en: `A project can have ${CHIP_ROOM.chips} different chips at most, so ${called} did not come along.` });
+      continue;
+    }
     const description = fullChip(plain);
     const short = chipName(called, Object.keys(chips));
-    const { item } = chipItem(short, { description, program });
-    if (!item) continue;
+    const { item, mistakes } = chipItem(short, { description, program });
+    if (!item) {
+      const { line, text } = mistakes.find((m) => !m.note)!;
+      broken.set(type, { tr: `${called}.chip.json dosyasında bir yanlış var, bu yüzden çip gelmedi. Satır ${line}: ${text.tr}`, en: `There is a mistake in ${called}.chip.json, so the chip did not come along. Line ${line}: ${text.en}` });
+      continue;
+    }
     chips[short] = { description, program };
     own.set(type, item);
   }
 
-  const brought = fromWokwi(diagram, items, name, own);
+  const brought = fromWokwi(diagram, items, name, own, broken);
   const { project } = brought;
   if (own.size) project.chips = chips;
 

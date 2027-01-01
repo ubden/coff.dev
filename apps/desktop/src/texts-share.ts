@@ -1,4 +1,12 @@
+import type { Text } from '@coff/catalog';
 import { t } from './texts.ts';
+
+/** A sentence with a number in it. Only English has another form for one. */
+export const counted = (n: number, [one, many]: readonly [Text, Text]): Text => {
+  const words = n === 1 ? one : many;
+  return t(words.tr.replace('{}', String(n)), words.en.replace('{}', String(n)));
+};
+export const forms = (tr: string, one: string, many: string): readonly [Text, Text] => [t(tr, one), t(tr, many)];
 
 /** Words for projects that come in from other places and go out to them. */
 export const SHARE = {
@@ -15,9 +23,9 @@ export const SHARE = {
   safe: t('Programlar yalnız buradaki benzetimde çalışır, bilgisayarındaki dosyalara ulaşamaz.', 'Its programs run only in the simulation here. They cannot reach the files on your computer.'),
   openIt: t('Masada aç', 'Open on the desk'),
   leave: t('Vazgeç', 'Cancel'),
-  partsIn: t('{} parça', '{} parts'),
-  wiresIn: t('{} kablo', '{} wires'),
-  programsIn: t('{} program', '{} programs'),
+  partsIn: forms('{} parça', '{} part', '{} parts'),
+  wiresIn: forms('{} kablo', '{} wire', '{} wires'),
+  programsIn: forms('{} program', '{} program', '{} programs'),
   noAddress: t('Bu bir adres değil. Örnek: https://github.com/…/lamba.coff', 'This is no address. An example: https://github.com/…/lamp.coff'),
   onlyHttps: t('Yalnız https ile başlayan adresler açılır.', 'Only addresses that begin with https can be opened.'),
   notPublic: t('Bu adres internette değil, bir ev ya da okul ağının içinde. Dosyayı indirip "Dosya aç" ile açabilirsin.', 'This address is not on the internet but inside of a network at home or at school. Save the file and open it with "Open a file".'),
@@ -28,7 +36,8 @@ export const SHARE = {
   notThere: t('Bu adreste dosya yok. Adres yanlış ya da dosya herkese açık değil.', 'There is no file at this address. It is wrong, or the file is not public.'),
   refused: t('Site dosyayı şimdi vermiyor. Biraz sonra yeniden dene ya da dosyayı indirip aç.', 'The site does not give the file out right now. Try again later, or save the file and open it.'),
   tooSlow: t('Dosya 20 saniyede gelmedi, beklemeyi bıraktım.', 'The file did not arrive within 20 seconds, so the waiting is over.'),
-  tooBig: t('Bu dosya çok büyük. En çok 24 MB olabilir, içindeki her dosya da 8 MB.', 'This file is too big. It can have up to 24 MB, and each file in it up to 8 MB.'),
+  empty: t('Bu Wokwi projesinde hiç parça yok. Önce Wokwi sayfasında parça ekle, sonra yeniden aç.', 'There are no parts in this Wokwi project. Add some at Wokwi first, then open it again.'),
+  tooBig: t('Bu proje çok büyük. En çok 24 MB olabilir, içindeki her dosya 8 MB, devre de 10.000 parça.', 'This project is too big. It can have up to 24 MB, each file in it up to 8 MB, and the circuit up to 10,000 parts.'),
   noProject: t('Bu adresteki dosya bir Coff.dev ya da Wokwi projesi değil ya da bozuk.', 'The file at this address is no project of Coff.dev or Wokwi, or it is damaged.'),
   apart: t('Bu devrenin programları kendi dosyalarında duruyor ve gelmedi. Bütün klasörü .zip yapıp aç.', 'The programs of this circuit are in files of their own and did not come along. Pack the whole folder into a .zip file and open that.'),
 
@@ -36,7 +45,10 @@ export const SHARE = {
   broughtTitle: t('Wokwi projesi açıldı', 'The Wokwi project is open'),
   opened: t('Wokwi devresi açıldı, her şey geldi.', 'The Wokwi circuit is open, and all of it came along.'),
   unknown: t('Burada olmayan parçalar', 'Parts that do not exist here'),
-  lost: t('{} kablo bağlanamadı, çünkü bir ucu böyle bir parçada ya da pinde.', '{} wires were left out, because one end is on such a part or pin.'),
+  /** When every part is there, and only a pin is not. */
+  leftOut: t('Bağlanamayan kablolar', 'Wires that were left out'),
+  lostPin: forms('{} kablonun ucundaki pin burada yok, o yüzden bağlanamadı.', '{} wire goes to a pin that does not exist here.', '{} wires go to pins that do not exist here.'),
+  lost: forms('{} kablo bağlanamadı, çünkü bir ucu böyle bir parçada ya da pinde.', '{} wire was left out, because one end is on such a part or pin.', '{} wires were left out, because one end is on such a part or pin.'),
   know: t('Bilmen gerekenler', 'Good to know'),
   programs: t('Programlar', 'Programs'),
   libraries: t('Kütüphaneler', 'Libraries'),

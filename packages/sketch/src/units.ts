@@ -1,5 +1,5 @@
 import { byFileName, kindOf, layoutOf, type OwnLibrary, type ProgramFile } from '@coff/project';
-import { fileOf, MOST_FILES } from './files.ts';
+import { fileOf, MOST_FILES, reach, wayFrom } from './files.ts';
 import { lex, type Lexed, type Shelf, type Token } from './lex.ts';
 import { closest, fail, type Spot } from './problem.ts';
 
@@ -41,18 +41,6 @@ interface Shelved {
 
 /** What the files of a library are called in a program. */
 export const LIBRARY_FOLDER = 'libraries/';
-
-/** `src/tones/../Tones.h` seen from the folder of a file. Undefined when it leads out of everything. */
-function reach(from: string, name: string): string | undefined {
-  const out = from.split('/').slice(0, -1);
-  for (const p of name.split('/')) {
-    if (p === '..') {
-      if (!out.length) return undefined;
-      out.pop();
-    } else if (p && p !== '.') out.push(p);
-  }
-  return out.join('/');
-}
 
 /** Where a word stands, as one number. */
 const spotOf = (t: Spot): number => t.line * 65536 + Math.min(65535, t.col);
@@ -111,8 +99,11 @@ export function join(code: string, more: More, macros: Record<string, string>, b
       if (library) return undefined;
       // It is not there. Often only a small thing is wrong with its name.
       if (!quoted && place.has(name)) fail(at, `Kendi dosyan tırnakla eklenir: #include "${name}"`, `A file of your own is included with quotes: #include "${name}"`);
-      const twin = near === undefined ? undefined : own.find((f) => f.name.toLowerCase() === near.toLowerCase()) ?? own.find((f) => f.name.toLowerCase().endsWith(`/${name.toLowerCase()}`));
+      const twin = near === undefined ? undefined : own.find((f) => f.name.toLowerCase() === near.toLowerCase());
       if (twin) fail(at, `"${name}" bulunamadı. Dosyanın adı "${twin.name}". Büyük ve küçük harf de aynı olmalı.`, `"${name}" was not found. The file is called "${twin.name}". Upper and lower case have to match too.`);
+      const end = `/${name.toLowerCase().replace(/^(\.\.?\/)+/, '')}`;
+      const other = quoted ? own.find((f) => `/${f.name.toLowerCase()}`.endsWith(end)) : undefined;
+      if (other) fail(at, `"${name}" ${here.includes('/') ? 'bu dosyanın klasöründe' : 'programın yanında'} yok, başka bir klasörde var. Şöyle yaz: #include "${wayFrom(here, other.name)}"`, `"${name}" does not lie ${here.includes('/') ? 'in the folder of this file' : 'beside the program'}, but in another folder. Write it like this: #include "${wayFrom(here, other.name)}"`);
       const close = quoted ? closest(name, own.map((f) => f.name)) : undefined;
       if (close) fail(at, `"${name}" bulunamadı. "${close}" mi demek istedin?`, `"${name}" was not found. Did you mean "${close}"?`);
       return undefined;

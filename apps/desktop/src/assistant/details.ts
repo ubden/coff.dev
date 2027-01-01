@@ -24,6 +24,8 @@ interface PartIn {
   name?: string | undefined;
   program?: string | undefined;
   language?: string | undefined;
+  /** A file without a text goes away. */
+  files: (readonly [name: string, text: string | undefined])[];
   props?: PropValues;
 }
 
@@ -33,10 +35,11 @@ function changeIn(input: unknown) {
   const ends = (list: unknown) => (Array.isArray(list) ? list.flatMap((w) => (Array.isArray(w) && typeof w[0] === 'string' && typeof w[1] === 'string' ? [[w[0], w[1]] as const] : [])) : []);
   return {
     parts: Object.entries(isObject(parts) ? parts : {}).flatMap(([uid, p]): PartIn[] => {
-      if (typeof p === 'string') return [{ uid, part: p }];
+      if (typeof p === 'string') return [{ uid, part: p, files: [] }];
       if (!isObject(p)) return [];
       const props = Object.fromEntries(Object.entries(isObject(p.props) ? p.props : {}).filter((x): x is [string, PropValues[string]] => typeof x[1] === 'number' || typeof x[1] === 'string'));
-      return [{ uid, part: word(p.part), name: word(p.name), program: word(p.program), language: word(p.language), ...(Object.keys(props).length && { props }) }];
+      const files = Object.entries(isObject(p.files) ? p.files : {}).flatMap(([name, text]): PartIn['files'] => (typeof text === 'string' ? [[name, text]] : text === null ? [[name, undefined]] : []));
+      return [{ uid, files, part: word(p.part), name: word(p.name), program: word(p.program), language: word(p.language), ...(Object.keys(props).length && { props }) }];
     }),
     wires: ends(wires),
     cut: ends(cut),
@@ -57,8 +60,20 @@ export function detailsOf({ name, input, told = '', state }: Extract<Part, { kin
     });
     if (list.length) out.push({ title: C.didParts, lines: list });
     if (wires.length) out.push({ title: C.didWires, lines: wires.map(([a, b]) => `${a} – ${b}`) });
-    if (remove.length || cut.length) out.push({ title: C.didGone, lines: [...remove, ...cut.map(([a, b]) => `${a} – ${b}`)] });
-    for (const { uid, program, language } of parts) if (program !== undefined) out.push({ title: { tr: `Program: ${uid}`, en: `Program: ${uid}` }, text: program, code: language === 'python' || (language === undefined && /^[ \t]*(?:from|import)\s/m.test(program) && !/#include/.test(program)) ? 'python' : 'arduino' });
+    const away = [...remove, ...parts.flatMap((p) => p.files.flatMap(([file, text]) => (text === undefined ? [`${p.uid}: ${file}`] : []))), ...cut.map(([a, b]) => `${a} – ${b}`)];
+    if (away.length) out.push({ title: C.didGone, lines: away });
+    for (const { uid, program, language, files } of parts) {
+      if (program !== undefined) out.push({ title: { tr: `Program: ${uid}`, en: `Program: ${uid}` }, text: program, code: language === 'python' || (language === undefined && /^[ \t]*(?:from|import)\s/m.test(program) && !/#include/.test(program)) ? 'python' : 'arduino' });
+      for (const [file, text] of files) if (text !== undefined) out.push({ title: { tr: `Dosya: ${uid}, ${file}`, en: `File: ${uid}, ${file}` }, text, code: file.endsWith('.py') ? 'python' : 'arduino' });
+    }
+    if (state === 'bad' && told) out.push({ title: C.didFound, text: told });
+    return out;
+  }
+  if (name === 'write_chip') {
+    const { name: called, description, program, remove } = given;
+    if (remove === true && typeof called === 'string') out.push({ title: C.didGone, lines: [`own/${called}`] });
+    if (typeof description === 'string' || isObject(description)) out.push({ title: { tr: 'chip.json', en: 'chip.json' }, text: typeof description === 'string' ? description : JSON.stringify(description, null, 2) });
+    if (typeof program === 'string') out.push({ title: { tr: 'chip.c', en: 'chip.c' }, text: program, code: 'arduino' });
     if (state === 'bad' && told) out.push({ title: C.didFound, text: told });
     return out;
   }

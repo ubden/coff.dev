@@ -1,5 +1,6 @@
 import { listed, mode, takes } from '../core.ts';
 import { dallas, Ds18b20 } from '../devices/climate-onewire.ts';
+import { unheard } from '../devices/own.ts';
 import { signature, type Functions, type Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { AVR, basicTypes } from '../types.ts';
@@ -64,6 +65,8 @@ export class OneWire {
     const { chip, note } = { chip: m.world.chip, note: m.world.note.bind(m.world) };
     const name = chip.pins.get(this.pin)?.id ?? this.pin;
     if (there && !held) return note('onewire pull', 'DS18B20 cevap veremiyor: DQ ucu ile + arasında direnç yok. Araya 4,7 kΩ direnç tak.', 'The DS18B20 cannot answer: there is no resistor between DQ and plus. Put 4.7 kΩ there.');
+    const own = unheard(m.world.bus.at(this.pin), 'OneWire');
+    if (own) return note('onewire pin', own.tr, own.en);
     const other = [...chip.pins].find(([n]) => n !== this.pin && this.sensors(m, n).length);
     if (other) return note('onewire pin', `DS18B20 ${other[1].id} pinine bağlı, program ise ${name} pinini kullanıyor.`, `The DS18B20 is connected to pin ${other[1].id}, but the program uses pin ${name}.`);
     note('onewire pin', `${name} pininde cevap veren DS18B20 yok. DQ ucunu bu pine, VDD ucunu + hattına, GND ucunu GND pinine bağla. DQ ile + arasına 4,7 kΩ direnç tak.`, `No DS18B20 answers on pin ${name}. Connect DQ to this pin, VDD to plus and GND to GND. Put 4.7 kΩ between DQ and plus.`);

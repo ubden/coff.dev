@@ -115,7 +115,7 @@ export function findingsIn(source: string, item: Item, language: Language, first
   }
   if (python && built.program) for (const f of [undefined, ...(program.more.files ?? []).filter((x) => x.name.endsWith('.py')).map((x) => x.name)]) {
     look(f);
-    for (const { says, range, fix } of strangers(text, item, program.more)) add('odd', says, range, fix);
+    for (const { says, range, fix } of strangers(text, item, program.more, program.code)) add('odd', says, range, fix);
   }
   return out.sort(inOrder);
 }

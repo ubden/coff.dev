@@ -1,6 +1,6 @@
 import { Bound, Bytes, Class, Dict, DictView, digits, ELLIPSIS, era, Exc, Float, Fn, idOf, INDEX_ERROR, Instance, isInt, Iter, KEY_ERROR, MemoryView, Module, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OS_ERROR, PySet, raise, Range, RUNTIME_ERROR, Slice, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
 
-/** Calls a function of the program from inside of another job. Not there while nothing runs: then `machine` is the one whose values are looked at. */
+/** Calls a function of the program from inside of another job. Without an answer the object is shown in the plain way. Not there while nothing runs: then `machine` is the one whose values are looked at. */
 export const caller: { call?: ((fn: Value, args: Value[]) => Value) | undefined; family?: string | undefined; machine?: unknown } = {};
 
 /** Names of the errors of the system, as `OSError` shows them. */
@@ -69,6 +69,20 @@ function inside(work: () => string): string {
 }
 const list = (items: Iterable<Value>): string => inside(() => Array.from(items, repr).join(', '));
 
+/** What is being shown right now. */
+const begun: Value[] = [];
+/** Python 3 writes `[...]` where a list comes up inside of itself. MicroPython goes round and round until it gives up. */
+function once(v: Value, dots: string, work: () => string): string {
+  if (!era.three) return work();
+  if (begun.includes(v)) return dots;
+  begun.push(v);
+  try {
+    return work();
+  } finally {
+    begun.pop();
+  }
+}
+
 /** The words of an exception, without its name. */
 export function excText(e: Exc): string {
   if (era.three) return era.words(e);
@@ -87,7 +101,11 @@ function shown(v: Instance, names: string[]): string | undefined {
   for (const name of names) {
     const f = v.cls.find(name);
     if (f === undefined) continue;
-    if (caller.call) return text(caller.call(f, [v]));
+    if (caller.call) {
+      const words = caller.call(f, [v]);
+      if (words === undefined) continue;
+      return text(words);
+    }
     if (f instanceof Native) return text(f.run(caller.machine as never, v as never));
   }
   return undefined;
@@ -120,14 +138,14 @@ export function repr(v: Value): string {
     if (text !== undefined) return text;
   }
   if (v instanceof Float) return floatText(v.v);
-  if (Array.isArray(v)) return `[${list(v)}]`;
+  if (Array.isArray(v)) return once(v, '[...]', () => `[${list(v)}]`);
   if (v instanceof Tuple) {
     const { fields, name } = v.cls ?? {};
     if (fields) return inside(() => `${name}(${v.items.map((x, i) => `${fields[i]}=${repr(x)}`).join(', ')})`);
     return `(${list(v.items)}${v.items.length === 1 ? ',' : ''})`;
   }
   if (v instanceof Dict) {
-    const pairs = inside(() => Array.from(v.map.values(), ([k, x]) => `${repr(k)}: ${repr(x)}`).join(', '));
+    const pairs = once(v, '...', () => inside(() => Array.from(v.map.values(), ([k, x]) => `${repr(k)}: ${repr(x)}`).join(', ')));
     return v.ordered ? `OrderedDict({${pairs}})` : `{${pairs}}`;
   }
   if (v instanceof PySet) {

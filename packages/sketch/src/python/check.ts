@@ -51,10 +51,18 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
     for (const { path, at } of paths) {
       const mine = own(path);
       if (mine) continue;
-      if (mine === false || path.startsWith('.')) {
+      if (path.startsWith('.') && mine === undefined) {
+        const names = n.k === 'from' && n.names !== '*' ? n.names.map((x) => x.name).join(', ') : '*';
+        const flat = path.replace(/^\.+/, '');
+        const line = flat ? `from ${flat} import ${names}` : `import ${names}`;
+        warn(at, `Başı nokta olan import yalnız bir paketin, yani içinde __init__.py olan bir klasörün dosyalarında çalışır. Burada noktasız yaz: ${line}`, `An import that starts with a point only works in the files of a package, which is a folder with an __init__.py. Write it without the point here: ${line}`);
+        continue;
+      }
+      if (mine === false) {
         warn(at, `${path} modülü bu dosyaların arasında yok.`, `The module ${path} is not among these files.`);
         continue;
       }
+      if (libraries(family).has(path) && !missing(path, family)) continue;
       const [name] = path.split('.') as [string];
       const why = missing(name, family);
       if (why) warn(at, why.tr, why.en);
@@ -67,7 +75,7 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
 
   if (!hidden) {
     const all = [...codes(code)];
-    const known = new Set([...builtins(), '__name__', '__file__', '__doc__', '__annotations__']);
+    const known = new Set([...builtins(), '__name__', '__file__', '__doc__', '__annotations__', '__package__', '__path__']);
     for (const c of [...all, ...(besideCode ? codes(besideCode) : [])]) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
     const told = new Set<string>();
     for (const c of all) {
@@ -80,7 +88,7 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
         const name = c.globals[arg]!;
         if (known.has(name) || own.has(name) || told.has(name)) continue;
         told.add(name);
-        const { tr, en } = unknown(name, known);
+        const { tr, en } = unknown(name, [...c.locals, ...known]);
         warn(c.spots[i / 2]!, tr, en);
       }
     }

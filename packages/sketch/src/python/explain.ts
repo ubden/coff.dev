@@ -1,6 +1,7 @@
 import type { Text } from '@coff/catalog';
 import { closest } from '../problem.ts';
 import { names } from './builtins.ts';
+import { Disk } from './disk.ts';
 import { arduino, forgotten, leftOut, missing } from './known.ts';
 import { explain3 } from './linux/explain.ts';
 import { libraries } from './native.ts';
@@ -8,7 +9,7 @@ import type { Runner } from './runner.ts';
 import { errorName, excText, repr } from './show.ts';
 import { elsewhere } from './ports.ts';
 import * as V from './value.ts';
-import { builtins, Class, era, Module, type Exc } from './value.ts';
+import { builtins, Class, era, Instance, Module, type Exc, type Place } from './value.ts';
 
 /** What a kind of value is called: `a list`. */
 const KINDS: Record<string, [tr: string, en: string]> = {
@@ -51,10 +52,21 @@ export function explain(exc: Exc, m: Runner): Text {
   const words = excText(exc);
   const { cls } = exc;
   // Python 3 has more exceptions and other words. Behind most of them stand the same mistakes.
-  const own = era.three ? (explain3(exc) ?? cls.order.map((c) => findFor(c, exc.words ?? words, exc, m)).find((t) => t)) : findFor(cls, words, exc, m);
+  const own = ownFile(exc, m) ?? (era.three ? (explain3(exc) ?? cls.order.map((c) => findFor(c, exc.words ?? words, exc, m)).find((t) => t)) : findFor(cls, words, exc, m));
   if (own) return own;
   const end = words ? `: ${words}` : '.';
   return { tr: `Program bir hata yüzünden durdu. ${cls.name}${end}`, en: `An error stopped the program. ${cls.name}${end}` };
+}
+
+/** A name that a file of the person does not have, when the reason is not its spelling. */
+function ownFile({ about, of }: Exc, m: Runner): Text | undefined {
+  if (!about || !(of instanceof Module)) return undefined;
+  const path = of.get('__file__');
+  if (typeof path !== 'string' || !m.disk.read(Disk.path(path))) return undefined;
+  const file = path.replace(/^\/(home\/pi\/)?/, '');
+  const library = m.libraries.get(of.name);
+  if (library && (!library.families || library.families.includes(m.world.chip.family))) return { tr: `import ${of.name} senin ${file} dosyanı açtı, asıl ${of.name} modülünü değil. Senin dosyanda ${about} yok. Asıl modül gerekiyorsa kendi dosyana başka bir ad ver.`, en: `import ${of.name} opened your own file ${file} and not the real module ${of.name}. Your file has no ${about}. If you need the real one, give your file another name.` };
+  return of.busy ? { tr: `${file} henüz sonuna kadar okunmadı ve ${about} satırına gelinmedi, çünkü dosyalar birbirini import ediyor. İkisinin de kullandığı şeyleri üçüncü bir dosyaya koy.`, en: `${file} has not been read to its end, so there is no ${about} yet: the files import each other. Put what both of them use into a third file.` } : undefined;
 }
 
 function findFor(cls: Class, words: string, exc: Exc, m: Runner): Text | undefined {
@@ -94,8 +106,14 @@ function nameError(words: string, exc: Exc, m: Runner): Text | undefined {
       : { tr: `${about} değişkeninin burada henüz bir değeri yok.`, en: `The variable ${about} has no value here yet.` };
   }
   const name = /^name '(.*)' isn't defined$/.exec(words)?.[1];
-  return name === undefined ? undefined : unknown(name, [...m.here.cells].filter(([, c]) => c.v !== undefined).map(([k]) => k).concat(...builtins()));
+  if (name === undefined) return undefined;
+  const [place] = exc.trace;
+  if (isOfSelf(name, place, m)) return { tr: `${name} adında bir değişken yok ama nesnede var. Başına self yaz: self.${name}`, en: `There is no variable ${name}, but the object has one. Write self in front of it: self.${name}` };
+  return unknown(name, nearby(place, m));
 }
+/** The names that a line of the program can use. Every file has its own. */
+export const nearby = (place: Place | undefined, m: Runner): string[] => [...(place?.locals ?? []), ...[...(place?.module ?? m.here).cells].filter(([, c]) => c.v !== undefined).map(([k]) => k), ...builtins()];
+export const isOfSelf = (name: string, place: Place | undefined, m: Runner): boolean => place?.self instanceof Instance && m.look(place.self, name) !== undefined;
 
 /** What other languages call it. */
 const OTHERS: Record<string, string> = { push: 'x.append(5)', length: 'len(x)', size: 'len(x)', toString: 'str(x)', charAt: 'x[0]', indexOf: 'x.index("a")', contains: '"a" in x', toUpperCase: 'x.upper()', toLowerCase: 'x.lower()', trim: 'x.strip()', substring: 'x[1:3]' };

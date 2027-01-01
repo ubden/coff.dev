@@ -11,7 +11,7 @@ import './linux/index.ts';
 import { variables } from './check.ts';
 import { clean, filesOf, readAll } from './files.ts';
 import { Runner } from './runner.ts';
-import { caller, repr } from './show.ts';
+import { caller, repr, str } from './show.ts';
 import { Bound, Class, era, Fn, Module, Native, type Value } from './value.ts';
 
 export { Disk, diskAt } from './disk.ts';
@@ -60,14 +60,20 @@ function read(source: string, chip: Chip, more: More): Program {
     lines,
     files: files.names,
     start: (world) => as(chip, () => new Runner(code, source, world, files)),
-    values: (engine) => {
+    values: (engine, halted) => {
       if (!(engine instanceof Runner)) return names.map((name) => ({ name, value: '–' }));
       // A bus or a timer needs its board to say what it is.
-      Object.assign(caller, { machine: engine, family: chip.family });
+      Object.assign(caller, { machine: engine, family: chip.family, call: (fn: Value, args: Value[]) => engine.glance(fn, args) });
       try {
-        return as(chip, () => [...engine.main.cells].filter(([k, c]) => c.v !== undefined && !k.startsWith('__') && !isTool(c.v)).map(([name, c]) => ({ name, value: shown(c.v) })));
+        return as(chip, () => {
+          const seen = new Map<string, Value>();
+          // The nearest variable with a name is the one that the program means: that of the function, then that of its file.
+          if (halted) for (const [k, v] of engine.locals?.pairs().map((p) => p.items) ?? []) seen.set(str(k), v);
+          for (const m of new Set([halted ? engine.here : engine.main, engine.main])) for (const [k, c] of m.cells) if (!seen.has(k)) seen.set(k, c.v);
+          return [...seen].filter(([k, v]) => v !== undefined && !k.startsWith('__') && !isTool(v)).map(([name, v]) => ({ name, value: shown(v) }));
+        });
       } finally {
-        Object.assign(caller, { machine: undefined, family: undefined });
+        Object.assign(caller, { machine: undefined, family: undefined, call: undefined });
       }
     },
   };
@@ -77,6 +83,11 @@ function read(source: string, chip: Chip, more: More): Program {
 const isTool = (v: Value): boolean => v instanceof Fn || v instanceof Native || v instanceof Bound || v instanceof Class || v instanceof Module;
 
 function shown(v: Value): string {
-  const words = repr(v);
+  let words = '...';
+  try {
+    words = repr(v);
+  } catch {
+    // A list that holds itself has no end.
+  }
   return words.length > LONG ? `${words.slice(0, LONG)}…` : words;
 }

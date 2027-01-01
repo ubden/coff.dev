@@ -1,5 +1,7 @@
 import type { Item, PropValues, Text } from '@coff/catalog';
 import { cardBytes } from './card.ts';
+import { languageOf, mainOf } from './files.ts';
+import { programFolders } from './folder.ts';
 import { chipFiles } from './own-files.ts';
 import { pluggedHoles, round, type End, type Items, type Placed, type Project } from './project.ts';
 import { oursFor, MM, type Attrs, type Ours } from './wokwi-parts.ts';
@@ -197,9 +199,23 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
   boards.forEach((p, i) => {
     const folder = i ? `${ids.get(p.uid)!}/` : '';
     files.set(`${folder}${p.language === 'python' ? 'main.py' : i ? `${ids.get(p.uid)!}.ino` : 'sketch.ino'}`, p.code ?? '');
-    for (const f of p.files ?? []) if (!files.has(folder + f.name)) files.set(folder + f.name, f.text);
+    for (const f of p.files ?? []) {
+      let name = folder + f.name;
+      for (let n = 2; files.has(name) || name === 'libraries.txt'; n++) name = folder + f.name.replace(/(\.\w+)?$/, `-${n}$1`);
+      files.set(name, f.text);
+      if (name !== folder + f.name) tell(`${f.name} adı orada başka bir dosyanın. Dosyan ${name} adıyla gitti.`, `The name ${f.name} belongs to another file there. Your file went along as ${name}.`);
+    }
   });
   if (boards.length > 1) tell('O sayfada yalnız ilk kartın programı çalışır. Ötekilerin programları kendi adlarını taşıyan klasörlerde.', 'On that page only the program of the first board runs. Those of the others are in folders with their names.');
+
+  const others = project.items.filter((p) => p.code?.trim() && !ids.has(p.uid));
+  const folders = programFolders(project);
+  for (const p of others) {
+    const folder = folders.get(p.uid)!;
+    files.set(`other-boards/${folder}/${languageOf(items.get(p.item), p.language) === 'python' ? mainOf('python') : `${folder}.ino`}`, p.code!);
+    for (const f of p.files ?? []) files.set(`other-boards/${folder}/${f.name}`, f.text);
+  }
+  if (others.length) tell('Orada olmayan kartların programları other-boards klasöründe. O sayfa onları çalıştırmaz.', 'The programs of boards that do not exist there are in the folder other-boards. That page does not run them.');
 
   const names = libraryNames(boards.filter((p) => p.language !== 'python').flatMap((p) => [p.code ?? '', ...(p.files ?? []).map((f) => f.text)]));
   if (names.length) files.set('libraries.txt', `${names.join('\n')}\n`);

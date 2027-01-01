@@ -242,11 +242,18 @@ export class Run {
     if (other || elsewhere) this.settle(project, items);
     if (other) {
       for (const [uid, { item }] of this.burnt) if (project.items.find((i) => i.uid === uid)?.item !== item) this.burnt.delete(uid);
-      const known = new Set(this.project.items.map((i) => i.uid));
+      const known = new Map(this.project.items.map((i) => [i.uid, i.item]));
+      const now = new Map(project.items.map((i) => [i.uid, i.item]));
+      // Another board in the place of one has nothing of the old program in it.
+      for (const uid of [...this.programs.keys()]) {
+        if (now.get(uid) === known.get(uid)) continue;
+        this.programs.delete(uid);
+        this.awake.delete(uid);
+        this.rig.load(uid, undefined);
+      }
       this.rebuild(project, items);
-      for (const uid of this.programs.keys()) if (!project.items.some((i) => i.uid === uid)) this.programs.delete(uid);
       // A board that comes with a program, for example out of the clipboard, starts it.
-      for (const placed of project.items) if (placed.code?.trim() && !known.has(placed.uid)) this.put(placed.uid);
+      for (const placed of project.items) if (placed.code?.trim() && known.get(placed.uid) !== placed.item) this.put(placed.uid);
     } else this.bench.setHands(this.held);
     this.jolt();
   }

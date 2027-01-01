@@ -19,3 +19,23 @@ export function lineOf(files: readonly string[], file: string | undefined, line:
   const n = file === undefined ? 0 : files.indexOf(file, 1);
   return n < 0 ? undefined : n * FILE + line;
 }
+
+/** `src/tones/../Tones.h` seen from the folder of a file. Undefined when it leads out of everything. */
+export function reach(from: string, name: string): string | undefined {
+  const out = from.split('/').slice(0, -1);
+  for (const p of name.split('/')) {
+    if (p === '..') {
+      if (!out.length) return undefined;
+      out.pop();
+    } else if (p && p !== '.') out.push(p);
+  }
+  return out.join('/');
+}
+
+/** The other way round: what one file has to write to get another one. From src/Lamp.cpp to pins.h it is `../pins.h`. */
+export function wayFrom(from: string, to: string): string {
+  const [here, there] = [from.split('/').slice(0, -1), to.split('/')];
+  let same = 0;
+  while (same < here.length && same < there.length - 1 && here[same] === there[same]) same++;
+  return [...here.slice(same).map(() => '..'), ...there.slice(same)].join('/');
+}

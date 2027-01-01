@@ -5,7 +5,7 @@ import type { World } from '../machine.ts';
 import { SketchError, type Problem, type Spot } from '../problem.ts';
 import { COSTS, Op, type Code } from './code.ts';
 import { compileProgram } from './compile.ts';
-import { absolute, Disk, diskOf } from './disk.ts';
+import { absolute, Disk, diskOf, isInside } from './disk.ts';
 import { explain } from './explain.ts';
 import type { Files } from './files.ts';
 import { andThen as then, call, Call, got, Later, Resume, Wait, type Steps } from './later.ts';
@@ -303,7 +303,11 @@ export class Runner implements Engine {
     this.costs = COSTS.map((c) => c * this.slow);
     this.base = this.used = 4864 + Math.round(source.length * 0.6);
     this.main.set('__file__', this.three ? '/home/pi/main.py' : 'main.py');
-    if (this.three) this.main.set('__doc__', code.doc ?? null);
+    if (this.three) {
+      this.main.set('__doc__', code.doc ?? null);
+      this.main.set('__package__', null);
+      this.listed.set('__main__', this.main);
+    }
     const task = new Task(this.life(source));
     this.frames.push(task);
     // The first step of its life waits for the first call of `run`.
@@ -817,6 +821,23 @@ export class Runner implements Engine {
 
   // ---- calling
 
+  /**
+   * What a `__repr__` says while somebody looks at the variables. The time does not go on, and what the program
+   * wrote itself is not run: it may print, count or wait.
+   */
+  glance(fn: Value, args: Value[]): Value {
+    if (fn instanceof Fn && (this.own.has(fn.code.file) || this.files?.paths.includes(fn.code.file))) return undefined;
+    const { time, halted, problem } = this;
+    this.halted = false;
+    try {
+      return this.now(fn, ...args);
+    } catch {
+      return undefined;
+    } finally {
+      Object.assign(this, { time, halted, problem });
+    }
+  }
+
   /** Takes a value that comes later, but is needed at once. */
   soon(v: Value): Value {
     return v instanceof Later ? this.now(func('soon()', () => v)) : v;
@@ -1138,7 +1159,10 @@ export class Runner implements Engine {
       if (top instanceof Frame) {
         const { code } = top;
         if (exc.again) exc.again = false;
-        else exc.trace.push({ file: code.file, spot: top.spot, name: code.name });
+        else {
+          const self = code.locals[0] === 'self' ? top.regs[0] : undefined;
+          exc.trace.push({ file: code.file, spot: top.spot, name: code.name, module: top.fn.module, locals: code.locals, self: self instanceof Cell ? self.v : (self as Value | undefined) });
+        }
         const at = top.pc - 2;
         if (this.three && exc.context === undefined) {
           const h = code.handlers.find((x) => at >= x.from && at < x.to);
@@ -1219,7 +1243,13 @@ export class Runner implements Engine {
       const more = o instanceof Module || o instanceof V.Super ? undefined : era.look(this, o, name);
       if (more !== undefined) return more;
     }
-    if (o instanceof Module) return name === '__dict__' ? new Dict([...o.cells].flatMap(([k, c]) => (c.v === undefined ? [] : [[k, c.v] as const]))) : o.get(name);
+    if (o instanceof Module) {
+      if (name === '__dict__') return new Dict([...o.cells].flatMap(([k, c]) => (c.v === undefined ? [] : [[k, c.v] as const])));
+      const v = o.get(name);
+      // A module may have a function that answers for names it does not have.
+      const answers = v === undefined && !name.startsWith('__') ? o.get('__getattr__') : undefined;
+      return answers instanceof Fn ? new Later(call(answers, name)) : v;
+    }
     if (o instanceof Class) {
       const v = o.find(name);
       if (v === INIT && o.native) return func('__init__(self, *args, **named)', (m, self: Instance, args: Value[], named: Named) => m.under(self, o.native!, args, named));
@@ -1432,7 +1462,7 @@ export class Runner implements Engine {
   private *load(path: string, last: boolean): Steps {
     const { here } = this;
     // A module that starts with a point is looked for next to the one that asks for it.
-    path = absolute(path, String(here.get('__name__')), here.get('__path__') !== undefined) ?? raise(V.IMPORT_ERROR, "can't perform relative import");
+    path = absolute(path, String(here.get('__name__')), here.get('__path__') !== undefined) ?? raise(V.IMPORT_ERROR, !this.three ? "can't perform relative import" : here.get('__path__') !== undefined || String(here.get('__name__')).includes('.') ? 'attempted relative import beyond top-level package' : 'attempted relative import with no known parent package');
     let first: Module | undefined;
     let above: Module | undefined;
     let name = '';
@@ -1452,12 +1482,19 @@ export class Runner implements Engine {
           this.listed.set(name, there);
           const root = own && (this.three || (own.path.startsWith('lib/') && !/^lib(\.|$)/.test(name))) ? '/' : '';
           if (root && !this.three) this.fromLib.add(program.path);
-          there.set('__file__', root + program.path);
-          if (own?.folder) there.set('__path__', root + own.folder);
+          there.set('__file__', own?.bare && this.three ? null : root + program.path);
+          if (own?.folder) there.set('__path__', this.three ? [root + own.folder] : root + own.folder);
+          there.busy = true;
           try {
             this.took(program.source.length * 5);
             if (own) this.loaded(own);
-            yield* call(new Fn(this.read(program.source, program.path), there));
+            const code = this.read(program.source, program.path);
+            if (this.three) {
+              there.set('__doc__', code.doc ?? null);
+              there.set('__package__', own?.folder ? name : name.slice(0, Math.max(0, name.lastIndexOf('.'))));
+            }
+            yield* call(new Fn(code, there));
+            there.busy = false;
           } catch (e) {
             this.modules.delete(name);
             this.listed.delete(name);
@@ -1465,6 +1502,7 @@ export class Runner implements Engine {
           }
         } else if (!fits && !this.folder(name)) raise(V.IMPORT_ERROR, this.three ? `no module named '${name}'${above && (above.name === 'os' || !this.folder(above.name)) ? `; '${above.name}' is not a package` : ''}` : `no module named '${path}'`);
         this.modules.set(name, there);
+        if (this.three) this.listed.set(name, there);
         above?.set(part, there);
       }
       above = there;
@@ -1474,13 +1512,15 @@ export class Runner implements Engine {
   }
   /** The file on the board that `import` takes. `builtIn`: there is a library with this name. */
   private file(name: string, builtIn: boolean): ReturnType<Disk['module']> {
-    if (FIXED.has(name)) return undefined;
+    if (isInside(name, this.three)) return undefined;
     const found = this.disk.module(name);
+    // For Python 3 a folder without `__init__.py` is a module only when there is no other.
+    if (found?.bare && builtIn && this.three) return undefined;
     if (found || builtIn) return found;
     // Programs may add folders of their own: `sys.path.append('/modules')`.
     const paths = this.modules.get('sys')?.get('path');
     for (const p of Array.isArray(paths) ? paths : ['/lib']) {
-      const there = typeof p === 'string' && p !== '.frozen' ? this.disk.module(name, Disk.path(p)) : undefined;
+      const there = typeof p === 'string' && p !== '.frozen' ? this.disk.module(name, Disk.path(p, this.disk.home)) : undefined;
       if (there) return there;
     }
     return undefined;
@@ -1502,10 +1542,19 @@ export class Runner implements Engine {
     return new Later(this.load(path, true));
   }
   private *from(o: Module, name: string): Steps {
-    const v = o.get(name);
-    if (v !== undefined) return v;
+    const v = this.look(o, name);
+    if (v !== undefined) return yield* got(v);
     if (this.libraries.has(`${o.name}.${name}`) || this.file(`${o.name}.${name}`, false)) return yield* this.load(`${o.name}.${name}`, true);
     throw new Raised(V.made(V.IMPORT_ERROR, [`can't import name ${name}`], { about: name, of: o }));
+  }
+
+  /** `from o import *` of Python 3, when the module says in `__all__` which names it gives away. */
+  private *star(o: Module, names: Value, to: Module): Steps {
+    for (const name of this.items(names) ?? []) {
+      const path = `${o.name}.${String(name)}`;
+      to.set(String(name), yield* got(this.look(o, String(name)) ?? (this.libraries.has(path) || this.file(path, false) ? yield* this.load(path, true) : this.attr(o, String(name)))));
+    }
+    return NOTHING;
   }
 
   // ---- the machine
@@ -2086,9 +2135,18 @@ export class Runner implements Engine {
             r = o.get(names[arg]!) ?? new Later(this.from(o, names[arg]!));
             break;
           }
-          case 88 /* STAR */:
-            for (const [k, c] of (regs[--sp] as Module).cells) if (!k.startsWith('_') && c.v !== undefined) f.fn.module.set(k, c.v);
-            continue;
+          case 88 /* STAR */: {
+            const o = regs[--sp] as Module;
+            const list = this.three ? o.get('__all__') : undefined;
+            if (list === undefined) {
+              for (const [k, c] of o.cells) if (!k.startsWith('_') && c.v !== undefined) f.fn.module.set(k, c.v);
+              continue;
+            }
+            f.pc = pc;
+            this.time = time;
+            r = new Later(this.star(o, list, f.fn.module));
+            break;
+          }
           case 89 /* FORMAT */: {
             const how = regs[--sp] as string;
             const v = regs[--sp];
@@ -2292,6 +2350,5 @@ function* raising(v: Value, cause?: Value): Steps {
 /** Classes that every program knows. Nothing can be added to them. */
 const KNOWN = new Set<Class>(Object.values(V).filter((v) => v instanceof Class));
 /** Libraries that a file with the same name does not replace. */
-const FIXED = new Set(['sys', 'gc', 'micropython', 'builtins', 'math', 'errno']);
 /** Libraries that are programs in Python on a real board, with settings that programs change: `ntptime.host = ...`. */
 const LOOSE = new Set(['ntptime']);

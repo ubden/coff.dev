@@ -67,7 +67,7 @@ export function planSwap(project: Project, items: Items, uid: string, to: Item, 
   };
 }
 
-const without = ({ code: _, language: __, ...rest }: Placed): Placed => rest;
+const without = ({ code: _, language: __, files: ___, ...rest }: Placed): Placed => rest;
 
 /** The same trouble at the same part counts as one, whatever the pin of the board is called. */
 const key = (f: Finding, board: string): string => [f.rule, ...(f.pins.some(([uid]) => uid !== board) ? f.pins.filter(([uid]) => uid !== board).flat() : [f.text.en])].join('|');

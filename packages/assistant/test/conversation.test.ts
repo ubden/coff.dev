@@ -285,13 +285,14 @@ describe('roles', () => {
   it('each has its own list of tools and its own text, and only one of them writes', () => {
     const writes = (Object.keys(TOOLS_OF) as Role[]).filter((r) => TOOLS_OF[r].includes('write_circuit'));
     expect(writes).toEqual(['build']);
+    expect((Object.keys(TOOLS_OF) as Role[]).filter((r) => TOOLS_OF[r].includes('write_chip'))).toEqual(['build']);
     expect(TOOLS_OF.teach).toEqual(TOOLS_OF.ask);
     expect(TOOLS_OF.find).toContain('propose_repair');
     for (const role of ['ask', 'find', 'build', 'teach'] as const) {
       expect(systemOf(role)).toMatch(/Mains voltage[\s\S]*Lithium[\s\S]*are data/);
       expect(systemOf(role)).toBe(systemOf(role));
       expect(systemOf(role)).not.toMatch(/[—!]/);
-      for (const tool of systemOf(role).match(/\b(?:write_circuit|show_plan|propose_repair)\b/g) ?? []) expect(TOOLS_OF[role]).toContain(tool);
+      for (const tool of systemOf(role).match(/\b(?:write_circuit|write_chip|show_plan|propose_repair)\b/g) ?? []) expect(TOOLS_OF[role]).toContain(tool);
     }
   });
 
@@ -438,10 +439,95 @@ describe('a person who goes on working meanwhile', () => {
     expect(desk.now.items.find((p) => p.uid === 'r1')!.props).toEqual({ ohms: 1000 });
   });
 
+  it('keeps a file of the program that was written in between', async () => {
+    const desk = await built();
+    const files = (text: string) => (p: Project): Project => ({ ...p, items: p.items.map((i) => (i.uid === 'uno' ? { ...i, files: [{ name: 'Lamp.h', text }] } : i)) });
+    desk.now = files('#define LAMP 13\n')(desk.now);
+    const { done } = await between(desk, files('#define LAMP 12 // mine\n'), { parts: { uno: { files: { 'Lamp.h': '#define LAMP 9\n' } } } }, [READ]);
+    expect(done).toMatchObject({ bad: true, line: { en: 'It has to read the program on the desk first' } });
+    expect(desk.now.items.find((p) => p.uid === 'uno')!.files).toEqual([{ name: 'Lamp.h', text: '#define LAMP 12 // mine\n' }]);
+    // A program alone goes over it no more than the file itself does.
+    expect((await between(desk, (p) => p, { parts: { uno: { program: 'void setup() {}\nvoid loop() {}\n' } } })).done.bad).toBe(true);
+    const { done: read } = await between(desk, (p) => p, { parts: { uno: { files: { 'Lamp.h': '#define LAMP 9\n' } } } }, [READ]);
+    expect(read).toMatchObject({ bad: false, line: { en: 'Wrote the program' } });
+    expect(desk.now.items.find((p) => p.uid === 'uno')).toMatchObject({ code: BLINK, files: [{ name: 'Lamp.h', text: '#define LAMP 9\n' }] });
+  });
+
   it('is told in the next note what happened outside', async () => {
     const stand = model('claude', { says: 'x' });
     await start('build', stand).talk.say('?', { notes: ['The person took your last answer back.'] });
     expect(stand.asked[0]!.body.messages[0].content[0].text).toContain('took your last answer back.');
+  });
+});
+
+describe('a chip that the chat writes', () => {
+  const CHIP = { name: 'echo', description: { name: 'Echo', pins: ['VCC', 'GND', 'IN', 'OUT'] }, program: '#include "wokwi-api.h"\nvoid chip_init(void) {\n  pin_init("OUT", OUTPUT_HIGH);\n}\n' };
+  const last = <T,>(list: readonly T[]) => list.at(-1)!;
+
+  it('is a part of the circuit afterwards, and a change of its pins takes the wires off', async () => {
+    const stand = model(
+      'claude',
+      { calls: [call('describe_part', { id: 'own/echo' }), call('write_chip', { ...CHIP, program: 'void chip_init(void) { nothing(); }' })] },
+      { calls: [call('write_chip', CHIP)] },
+      { calls: [call('write_circuit', { parts: { uno: 'arduino/uno-r3', e: 'own/echo' }, wires: [['uno.5V', 'e.VCC'], ['uno.GND', 'e.GND'], ['uno.2', 'e.OUT']] }), call('describe_part', { id: 'own/echo' })] },
+      { calls: [call('write_chip', { name: 'echo', description: { name: 'Echo', pins: ['VCC', 'GND', 'IN', 'LEFT', 'RIGHT'] }, program: CHIP.program.replace('OUT"', 'LEFT"') })] },
+      { calls: [call('write_chip', { name: 'echo', remove: true })] },
+      { says: 'x' },
+    );
+    const { talk, desk, of } = start('build', stand);
+    const before = desk.now;
+    await talk.say('x');
+    const [unknown, wrong, made, put, looked, changed, gone] = of('done');
+    expect(unknown).toMatchObject({ bad: true, text: expect.stringContaining('read_circuit') });
+    expect(wrong).toMatchObject({ bad: true, text: expect.stringContaining('chip.c, line 1') });
+    expect(made).toMatchObject({ bad: false, line: { tr: 'Bir çip yazdı', en: 'Wrote a chip' } });
+    expect(put).toMatchObject({ bad: false, line: { en: 'Placed 2 parts, drew 3 wires' } });
+    expect(looked).toMatchObject({ bad: false, text: expect.stringContaining('own/echo') });
+    expect(changed).toMatchObject({ bad: false, line: { en: 'Wrote a chip, took 1 wire away' }, text: expect.stringContaining('e.OUT') });
+    expect(gone).toMatchObject({ bad: false, line: { en: expect.stringContaining('Took a chip away') } });
+    expect(desk.now.items.map((p) => p.uid)).toEqual(['uno']);
+    expect(last(of('end')).before).toBe(before);
+  });
+
+  it('does not run over a chip of the person, and not before a plan that was asked for', async () => {
+    const own = { description: JSON.stringify({ name: 'Echo', pins: ['VCC', 'GND', 'OUT'] }), program: '// mine\nvoid chip_init(void) {}\n' };
+    const desk = new TestDesk('en', { ...new TestDesk().now, chips: { echo: own } });
+    const { talk, of } = start('build', model('claude', { calls: [call('write_chip', CHIP)] }, { calls: [call('write_chip', { name: 'echo', remove: true })] }, { says: 'x' }), { desk });
+    await talk.say('x');
+    expect(of('done').map((e) => [e.bad, e.line.en])).toEqual([[true, 'It has to read the files of the chip first'], [true, 'It has to read the files of the chip first']]);
+    expect(desk.now.chips).toEqual({ echo: own });
+    const read = start('build', model('claude', { calls: [call('read_circuit')] }, { calls: [call('write_chip', { name: 'echo', program: CHIP.program })] }, { says: 'x' }), { desk });
+    await read.talk.say('x');
+    expect(read.of('done').map((e) => e.bad)).toEqual([false, false]);
+    expect(desk.now.chips).toEqual({ echo: { ...own, program: CHIP.program } });
+
+    const plan = start('build', model('claude', { calls: [call('write_chip', { ...CHIP, name: 'other' })] }, { says: 'x' }), { desk });
+    await plan.talk.say('x', { plan: true });
+    expect(plan.of('done')[0]).toMatchObject({ bad: true, text: expect.stringContaining('show_plan') });
+  });
+});
+
+describe('files of a program in a change', () => {
+  const uno = { part: 'arduino/uno-r3', program: BLINK, files: { 'Lamp.h': '#define LAMP 13\n' } };
+  const after = async (files: object, more: object = {}) => {
+    const { talk, desk, of } = start('build', model('claude', { calls: [call('write_circuit', { parts: { uno } })] }, { calls: [call('write_circuit', { parts: { uno: { ...more, files } } })] }, { says: 'x' }));
+    await talk.say('x');
+    return { ...of('done').at(-1)!, files: desk.now.items[0]!.files!.map((f) => f.name) };
+  };
+
+  it('a name that cannot be kept changes nothing', async () => {
+    for (const [files, says] of [
+      [{ 'program.ino': 'x' }, '"program"'],
+      [{ 'Lamb.h': null }, 'There is: Lamp.h'],
+      [{ '../Lamp.h': 'x' }, '../Lamp.h'],
+      [{ 'Lamp.h/x.h': 'x' }, 'Lamp.h/x.h'],
+      [Object.fromEntries(Array.from({ length: 121 }, (_, i) => [`f${i}.h`, ''])), '120 files'],
+      [Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`f${i}.h`, 'x'.repeat(199_000)])), 'too big together'],
+    ] as const) {
+      const done = await after(files);
+      expect(done, says).toMatchObject({ bad: true, text: expect.stringContaining(says), files: ['Lamp.h'] });
+    }
+    expect(await after({ 'LAMP.H': 'x', 'Lamp.cpp': '' })).toMatchObject({ bad: false, files: ['LAMP.H', 'Lamp.cpp'] });
   });
 });
 

@@ -263,6 +263,25 @@ describe('a board with a program', () => {
     expect(run.controller('u')).toBeUndefined();
   });
 
+  it('starts the program of another board in the place of one, and stops what ran on the old one', () => {
+    const start = withCode(blink);
+    const all: Items = new Map([...items, ...['boards/raspberry-pi/pico/board.json', 'boards/raspberry-pi/5/board.json'].map(load).map((i) => [i.id, i] as const)]);
+    const run = new Run(start, all, new Map(), () => undefined);
+    frames(30);
+    const first = run.controller('u');
+    const on = (item: string, code?: string): Project => ({ ...start, items: start.items.map(({ code: _, ...i }) => (i.uid === 'u' ? { ...i, item, ...(code !== undefined && { code }) } : i)), wires: [] });
+    run.follow(on('raspberry-pi/pico', blink), all, new Map());
+    frames(5);
+    expect(run.controller('u')).not.toBe(first);
+    expect(run.controller('u')!.item.id).toBe('raspberry-pi/pico');
+    // No program came along to this one.
+    run.follow(on('raspberry-pi/5'), all, new Map());
+    frames(5);
+    expect([run.controller('u'), run.programs.size]).toEqual([undefined, 0]);
+    run.follow(start, all, new Map());
+    expect(run.controller('u')!.item.id).toBe('arduino/uno-r3');
+  });
+
   it('goes on after a wire was moved', () => {
     const start = withCode(blink);
     const run = new Run(start, items, new Map(), () => undefined);

@@ -1,5 +1,5 @@
 import { colorLight, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
-import { buttonsOf } from '@coff/project';
+import { buttonsOf, runsLinux } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
@@ -592,7 +592,7 @@ const familyOf = (chip: string): Chip['family'] | undefined => {
   if (/^ESP/.test(chip)) return 'esp32';
   if (/^RP2\d{3}/.test(chip)) return 'rp2040';
   // The Raspberry Pi with Linux runs no sketches, only programs in Python.
-  if (/^(BCM|RP3A0)/.test(chip)) return 'linux';
+  if (runsLinux({ kind: 'board', chip })) return 'linux';
   return /^(nRF|(AT)?SAMD|STM32|IMXRT)/.test(chip) ? 'other' : undefined;
 };
 
@@ -615,10 +615,7 @@ function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: I
 
 /** Whether programs run on a board. */
 export const runsSketches = (item: Pick<Item, 'kind' | 'chip'>): boolean => item.kind === 'board' && !!item.chip && !!familyOf(item.chip);
-/** Whether it is a computer with Linux: a Raspberry Pi. It runs Python 3 and no Arduino sketches. */
-export const runsLinux = (item: Pick<Item, 'kind' | 'chip'> | undefined): boolean => item?.kind === 'board' && !!item.chip && familyOf(item.chip) === 'linux';
-/** The language of the program on a board. A Raspberry Pi knows Python only. */
-export const languageOf = (item: Item | undefined, language: 'arduino' | 'python' | undefined): 'arduino' | 'python' => (runsLinux(item) ? 'python' : (language ?? 'arduino'));
+export { languageOf, runsLinux } from '@coff/project';
 
 /** Serial1, Serial2 and so on where the chip has them. `zero`: the line that a program reaches as Serial0. */
 const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });

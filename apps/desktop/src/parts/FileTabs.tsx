@@ -15,6 +15,8 @@ import { Icon } from './Icon.tsx';
 interface Props {
   placed: Placed;
   python: boolean;
+  /** A Raspberry Pi. It has no boot.py. */
+  linux: boolean;
   code: string;
   more: More;
   /** The file that is open. */
@@ -32,7 +34,7 @@ const filled = (t: Text, word: string): Text => ({ tr: t.tr.replace('{}', word),
 const belongs = (name: string, python: boolean): boolean => (python ? !['sketch', 'source', 'header'].includes(kindOf(name)) : kindOf(name) !== 'python');
 
 /** The files of a program in the order of the Arduino IDE, with what can be done to them. */
-export function FileTabs({ placed, python, code, more, open, bad, onOpen, onBring, onLibraries }: Props) {
+export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen, onBring, onLibraries }: Props) {
   const text = useText();
   const { uid } = placed;
   const [asking, setAsking] = useState<'add' | 'rename'>();
@@ -48,6 +50,8 @@ export function FileTabs({ placed, python, code, more, open, bad, onOpen, onBrin
     const file = placed.files?.find((f) => f.name === name);
     if (!file) return;
     onOpen(undefined);
+    // The button goes away with the file.
+    box.current?.querySelector<HTMLElement>('.file-tab')?.focus();
     edit(withoutFile(app().history.now, uid, name));
     const { id } = app();
     say(filled(FILES.removed, name), {
@@ -89,11 +93,13 @@ export function FileTabs({ placed, python, code, more, open, bad, onOpen, onBrin
           key={asking}
           start={asking === 'rename' ? own! : ''}
           python={python}
+          linux={linux}
           others={(placed.files ?? []).map((f) => f.name).filter((n) => asking === 'add' || n !== own)}
-          language={placed.language}
+          language={python ? 'python' : 'arduino'}
           onBring={asking === 'add' ? onBring : undefined}
           onClose={() => (back('.file-row'), setAsking(undefined))}
           onName={(name) => {
+            back('.file-row');
             setAsking(undefined);
             if (asking === 'rename') {
               if (name !== own) edit(renamed(app().history.now, uid, own!, name));
@@ -111,7 +117,7 @@ export function FileTabs({ placed, python, code, more, open, bad, onOpen, onBrin
   );
 }
 
-function NameForm({ start, others, language, python, onName, onBring, onClose }: { start: string; others: readonly string[]; language: string | undefined; python: boolean; onName: (name: string) => void; onBring: ((files: ProgramFile[]) => void) | undefined; onClose: () => void }) {
+function NameForm({ start, others, language, python, linux, onName, onBring, onClose }: { start: string; others: readonly string[]; language: string | undefined; python: boolean; linux: boolean; onName: (name: string) => void; onBring: ((files: ProgramFile[]) => void) | undefined; onClose: () => void }) {
   const text = useText();
   const [typed, setTyped] = useState(start);
   const [wrong, setWrong] = useState<Text>();
@@ -136,7 +142,7 @@ function NameForm({ start, others, language, python, onName, onBring, onClose }:
       }}
     >
       <div>
-        <input autoFocus value={typed} aria-label={text(FILES.name)} aria-invalid={!!wrong} placeholder={python ? 'notes.py' : 'Lamp.h'} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={(e) => (setTyped(e.target.value), setWrong(undefined))} />
+        <input autoFocus value={typed} aria-label={text(FILES.name)} aria-invalid={!!wrong} placeholder={python ? text(FILES.sample) : 'Lamp.h'} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={(e) => (setTyped(e.target.value), setWrong(undefined))} />
         <button type="submit" className="button main">
           <span>{text(start ? FILES.save : FILES.create)}</span>
         </button>
@@ -149,7 +155,7 @@ function NameForm({ start, others, language, python, onName, onBring, onClose }:
           {text(wrong)}
         </p>
       ) : (
-        <p>{start ? kindOf(start) === 'header' && text(FILES.renameHint) : `${text(python ? FILES.addHintPython : FILES.addHint)} ${text(FILES.jumpHint).replace('{}', MOD.replace('+', ''))}`}</p>
+        <p>{start ? kindOf(start) === 'header' && text(FILES.renameHint) : `${text(linux ? FILES.addHintLinux : python ? FILES.addHintPython : FILES.addHint)} ${text(FILES.jumpHint).replace('{}', MOD.replace('+', ''))}`}</p>
       )}
     </form>
   );
@@ -166,7 +172,7 @@ export async function readPicked(files: readonly File[]): Promise<{ found: Progr
       // An archive of a sketch has its folder around it.
       const loose = isZip(data) ? withoutFolder(await unzip(data, (n) => kindOf(n) !== 'other'), /\.(ino|py|h|cpp)$/i) : [{ name: f.name.normalize('NFC'), data }];
       for (const l of loose) {
-        const text = l.data.length <= FILE_ROOM.file * 3 ? readText(l.data) : undefined;
+        const text = l.data.length <= FILE_ROOM.file * 3 ? readText(l.data, kindOf(l.name) !== 'other') : undefined;
         if (text === undefined || text.length > FILE_ROOM.file) lost.push(l.name);
         else found.push({ name: l.name, text });
       }

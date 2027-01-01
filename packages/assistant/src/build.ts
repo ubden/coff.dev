@@ -1,5 +1,5 @@
 import type { Item, Lang, PropValues } from '@coff/catalog';
-import { Called, deskBox, FILE_ROOM, GRID, round, toDesk, WIRE_COLORS, withFiles, withoutItems, wrongName, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
+import { Called, deskBox, FILE_ROOM, GRID, mainOf, round, toDesk, WIRE_COLORS, withFiles, withoutItems, wrongName, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
 import { languageOf, runsLinux, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { Wrong } from './wrong.ts';
 
@@ -132,10 +132,22 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     }
     if (program !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
     if (files !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
-    if (files !== undefined) for (const [file, text] of Object.entries(files)) {
-      const no = typeof text === 'string' && text.length > FILE_ROOM.file ? { tr: 'Çok büyük.', en: 'It is too big.' } : text === null || typeof text === 'string' ? wrongName(file, language ?? old?.language, []) : { tr: 'Bir metin ya da null olmalı.', en: 'It has to be a text or null.' };
+    const main = mainOf(languageOf(item, language ?? old?.language));
+    const low = Object.keys(files ?? {}).map((n) => n.toLowerCase());
+    const more = [...(old?.files ?? []).filter((f) => !low.includes(f.name.toLowerCase())), ...Object.entries(files ?? {}).flatMap(([name, text]) => (typeof text === 'string' ? [{ name, text }] : []))];
+    for (const [file, text] of Object.entries(files ?? {})) {
+      const there = old?.files?.some((f) => f.name.toLowerCase() === file.toLowerCase());
+      const no =
+        file.toLowerCase() === main ? { tr: 'Bu, programın kendisidir. Onu "program" alanına yaz.', en: 'This is the program itself. Write it into "program".' }
+        : text === null ? (there ? undefined : { tr: `Böyle bir dosya yok. Olanlar: ${old?.files?.map((f) => f.name).join(', ') || 'yok'}`, en: `There is no such file. There is: ${old?.files?.map((f) => f.name).join(', ') || 'none'}` })
+        : typeof text !== 'string' ? { tr: 'Bir metin ya da null olmalı.', en: 'It has to be a text or null.' }
+        : text.length > FILE_ROOM.file ? { tr: 'Çok büyük.', en: 'It is too big.' }
+        : wrongName(file, languageOf(item, language ?? old?.language), more.map((f) => f.name).filter((n) => n !== file));
       if (no) bad(`${file}: ${no[lang]}`);
     }
+    // More than that and the circuit could not be opened again.
+    if (files && more.length > FILE_ROOM.files) bad(t(`bir programın en çok ${FILE_ROOM.files} dosyası olur`, `a program has ${FILE_ROOM.files} files at most`));
+    if (files && more.reduce((sum, f) => sum + f.text.length, 0) > FILE_ROOM.all) bad(t('dosyaların toplamı çok büyük', 'the files are too big together'));
     if (language === 'python' && !speaksPython(item)) bad(t(`${item.name} MicroPython çalıştırmaz`, `${item.name} does not run MicroPython`));
     if (language === 'arduino' && runsLinux(item)) bad(t(`${item.name} Arduino programı çalıştırmaz, Python 3 ile programlanır`, `${item.name} runs no Arduino programs, it is programmed in Python 3`));
     if (rot !== undefined && ![0, 90, 180, 270].includes(rot)) bad(t('"rot" 0, 90, 180 ya da 270 olmalı', '"rot" has to be 0, 90, 180 or 270'));
@@ -144,7 +156,7 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     const { language: _, ...rest } = old ?? { uid: word, item: item.id, at: [0, 0] as [number, number], rot: 0 as Turn };
     const speaks = (program ?? old?.code) === undefined ? (language ?? old?.language) : languageOf(item, language ?? old?.language);
     let placed: Placed = { ...rest, ...(name !== undefined && { name }), ...(props && { props: { ...old?.props, ...props } }), ...(program !== undefined && { code: program }), ...(speaks === 'python' && { language: 'python' as const }), ...(rot !== undefined && { rot }) };
-    if (files) placed = withFiles(placed, [...(placed.files ?? []).filter((f) => !Object.keys(files).some((n) => n.toLowerCase() === f.name.toLowerCase())), ...Object.entries(files).flatMap(([name, text]) => (text === null ? [] : [{ name, text }]))]);
+    if (files) placed = withFiles(placed, more);
     if (at) placed = { ...placed, at };
     else if (seat !== undefined) {
       seats ??= new Called({ ...project }, itemsOf(), lang);

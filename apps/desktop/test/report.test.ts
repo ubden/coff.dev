@@ -24,6 +24,17 @@ describe('a circuit for a report', () => {
     expect(forReport(project).items).toEqual([{ uid: 'a', code: 'String token = "***";' }, { uid: 'b' }]);
     expect(project.items[0]!.code).toContain('"x"');
   });
+
+  it('hides them in the other files of a program and in the libraries too', () => {
+    const project = {
+      items: [{ uid: 'a', code: '#include "secrets.h"', files: [{ name: 'secrets.h', text: '#define WIFI_PASS "x"' }, { name: 'wifi.json', text: '{ "ssid": "Home", "password": "x" }' }] }],
+      libraries: [{ name: 'Mine', files: [{ name: 'Mine.h', text: 'const char *token = "x";' }] }],
+    } as unknown as Project;
+    const { items, libraries } = forReport(project);
+    expect(items[0]!.files!.map((f) => f.text)).toEqual(['#define WIFI_PASS "***"', '{ "ssid": "Home", "password": "***" }']);
+    expect(libraries![0]!.files[0]!.text).toBe('const char *token = "***";');
+    expect(project.items[0]!.files![0]!.text).toContain('"x"');
+  });
 });
 
 describe('the address of a new report', () => {

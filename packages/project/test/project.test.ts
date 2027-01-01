@@ -72,8 +72,20 @@ describe('files', () => {
     };
     const p = { ...emptyProject('car'), drive };
     expect(readProject(writeProject(p))).toEqual(p);
-    for (const bad of [5, {}, { place: 1 }, { place: 'line', start: [1] }, { place: 'line', things: {} }, { place: 'line', things: { walls: [{ at: [1, 2] }], stripes: [], lamps: [] } }, { place: 'line', seats: { a: { at: ['x', 1] } } }])
+    for (const bad of [5, {}, { place: 1 }, { place: 'line', start: [1] }, { place: 'line', things: [] }, { place: 'line', things: { walls: 5 } }, { place: 'line', things: { walls: [{ at: [1, 2] }], stripes: [], lamps: [] } }, { place: 'line', seats: { a: { at: ['x', 1] } } }])
       expect(() => readProject(JSON.stringify({ ...p, drive: bad })), JSON.stringify(bad)).toThrow();
+    // Who writes a file by hand names only what stands on the floor.
+    const cubes = [{ at: [1, 2], size: 30, look: 'red' }];
+    expect(readProject(JSON.stringify({ ...p, drive: { place: 'belt', things: { cubes } } })).drive!.things).toEqual({ walls: [], stripes: [], lamps: [], cubes });
+  });
+  it('is refused when it would hold the page for minutes or hide its parts', () => {
+    const many = (items: number, wires: number, at = 0) => JSON.stringify({ format: 1, name: '', items: Array.from({ length: items }, (_, i) => ({ uid: `u${i}`, item: 'uno', at: [at, 0], rot: 0 })), wires: Array.from({ length: wires }, () => ({ from: ['u0', '1'], to: ['u1', '1'] })) });
+    expect(() => readProject(many(10_001, 0))).toThrow('too big');
+    expect(() => readProject(many(2, 50_001))).toThrow('too big');
+    expect(() => readProject(many(1, 0, 1e300))).toThrow('structure');
+    for (const end of [['u0'], ['u0', {}], 'u0', null]) expect(() => readProject(many(2, 1).replace('["u0","1"]', JSON.stringify(end)))).toThrow();
+    const { wires } = readProject(many(2, 20_000));
+    expect(new Set(wires.map((w) => w.id)).size).toBe(20_000);
   });
   it('gives every wire an id of its own', () => {
     const wire = (id?: unknown) => ({ id, from: ['u', 'D2'], to: ['u', 'D3'], color: 'red' });

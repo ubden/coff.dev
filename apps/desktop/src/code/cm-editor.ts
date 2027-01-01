@@ -269,7 +269,7 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
     requestAnimationFrame(() => (view.scrollDOM.scrollTop = before.top));
   }
   // The project is saved when the window closes, so it has to know the last letters before that.
-  window.addEventListener('pagehide', flush, true);
+  window.addEventListener('coff:leaving', flush);
 
   return {
     view,
@@ -308,7 +308,7 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
       flush();
       w.busy(undefined);
       clearTimeout(glance);
-      window.removeEventListener('pagehide', flush, true);
+      window.removeEventListener('coff:leaving', flush);
       keep(w.key, { text: view.state.doc.toString(), state: view.state.toJSON(FIELDS), stops: stopLines(view.state), top: view.scrollDOM.scrollTop });
       view.destroy();
     },

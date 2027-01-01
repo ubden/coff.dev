@@ -1,5 +1,5 @@
 import { OWN } from '@coff/catalog';
-import { CHIP_FILE, readChip, sameChip, stampOf, withChip, withoutChip, writeChip, zipChip, type ChipFiles, type Items, type NamedChip, type Project } from '@coff/project';
+import { CHIP_FILE, chipName, nameAmong, readChip, sameChip, stampOf, withChip, withoutChip, writeChip, zipChip, type ChipFiles, type Items, type NamedChip, type Project } from '@coff/project';
 import { useReducer, useSyncExternalStore } from 'react';
 import { itemsFor } from './chip-items.ts';
 import { handOver } from './save.ts';
@@ -58,8 +58,9 @@ export const askChip = (asking: boolean): void => set({ asking });
 /** The items with the chips of a project that is not on the desk. */
 export function useItemsFor(project: Project | undefined): Items {
   const items = useApp((s) => s.items);
+  const lang = useApp((s) => s.lang);
   const [, again] = useReducer((n: number) => n + 1, 0);
-  return project?.chips ? itemsFor(items, project, again) : items;
+  return project?.chips ? itemsFor(items, project, lang, again) : items;
 }
 
 /** False when there is no room for them. */
@@ -76,6 +77,17 @@ function keepAll(mine: readonly NamedChip[]): boolean {
 
 /** Puts a chip into "My chips", over the one with the same name. */
 export const keepChip = (named: NamedChip): boolean => keepAll([named, ...stored().filter((c) => c.name !== named.name)]);
+
+/** Puts chips from a file into "My chips". Another one with the same name stays there, and the new one gets its own. */
+export function keepNew(list: readonly NamedChip[]): boolean {
+  const mine = stored();
+  const fresh: NamedChip[] = [];
+  for (const { name, chip } of list) {
+    const all = [...fresh, ...mine];
+    if (nameAmong(all, { name, chip }) === undefined) fresh.push({ name: all.some((c) => c.name === name) ? chipName(name, all.map((c) => c.name)) : name, chip });
+  }
+  return keepAll([...fresh, ...mine]);
+}
 
 export const dropChip = (name: string): boolean => keepAll(stored().filter((c) => c.name !== name));
 
@@ -104,8 +116,30 @@ export function takeAway(name: string): void {
 export const saveChip = (named: NamedChip): void => handOver(new Blob([writeChip(named)], { type: 'application/json' }), named.name + CHIP_FILE);
 export const saveZip = (named: NamedChip): void => handOver(new Blob([zipChip(named)], { type: 'application/zip' }), `${named.name}.zip`);
 
-/** Descriptions with a mistake, by project and chip. They are kept while the window shows something else. */
-export const drafts = new Map<string, string>();
+const DRAFTS = 'coff.chip-drafts';
+function storedDrafts(): [string, string][] {
+  try {
+    const list = JSON.parse(localStorage.getItem(DRAFTS) ?? '[]') as unknown;
+    return Array.isArray(list) ? list.filter((d): d is [string, string] => Array.isArray(d) && d.length === 2 && d.every((x) => typeof x === 'string')) : [];
+  } catch {
+    return [];
+  }
+}
+const drafts = new Map(storedDrafts());
+/** A description with a mistake, by project and chip. A project cannot hold it, so it waits here until it is right, also over a new start. */
+export const draftOf = (key: string): string | undefined => drafts.get(key);
+export function keepDraft(key: string, text: string | undefined): void {
+  if (text === drafts.get(key)) return;
+  // Another window may have kept one in the meantime.
+  const others = storedDrafts().filter(([k]) => k !== key);
+  if (text === undefined) drafts.delete(key);
+  else drafts.set(key, text);
+  try {
+    localStorage.setItem(DRAFTS, JSON.stringify([...others, ...(text === undefined ? [] : [[key, text]])].slice(-20)));
+  } catch {
+    // There is no room. It stays until the window is closed.
+  }
+}
 
 /** Another word for every other content of a chip. */
 export const chipKey = ({ name, chip }: { name: string; chip: ChipFiles }): string => `${name}.${stampOf(chip)}`;

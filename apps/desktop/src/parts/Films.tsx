@@ -1,11 +1,12 @@
 import '../style-films.css';
 import { itemLights } from '@coff/catalog';
-import { FILM_ROOM, namesOf, type Items, type Project } from '@coff/project';
+import { FILM_ROOM, namesOf, runsLinux, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { closeFilm, dropFilm, filmsOf, finishFilm, openFilms, startFilm, useFilms, watchFilm, type FilmPlay, type KeptFilm } from '../films.ts';
 import type { Run } from '../run.ts';
-import { say, useApp, useText } from '../store.ts';
+import { saveSoon, say, useApp, useText } from '../store.ts';
 import { FILM } from '../texts-films.ts';
+import { S } from '../texts-serial.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
@@ -69,7 +70,11 @@ export function Films({ id, project, items, run, picked, onPower }: Props) {
   const facts = useFilmFacts();
   /** Somebody asked for a recording, and the power comes on first. */
   const [wanted, setWanted] = useState(false);
-  const start = (now: Run) => startFilm(id, now, project, items, text(FILM.name).replace('{}', String(Math.max(0, ...list.map((f) => Number(/\d+$/.exec(f.name)?.[0] ?? 0))) + 1)));
+  const start = (now: Run) => {
+    startFilm(id, now, project, items, text(FILM.name).replace('{}', String(Math.max(0, ...list.map((f) => Number(/\d+$/.exec(f.name)?.[0] ?? 0))) + 1)));
+    // An example that nobody changed is not among the projects yet, and nobody would find its recording again.
+    saveSoon();
+  };
 
   useEffect(() => {
     if (run && wanted) (setWanted(false), start(run));
@@ -109,7 +114,7 @@ export function Films({ id, project, items, run, picked, onPower }: Props) {
                 <b>{f.name}</b>
                 <span>{facts(f)}</span>
                 <Button icon="play" label={text(FILM.watch)} disabled={!!camera} onClick={() => void watchFilm(f).then((done) => done || say(FILM.broken))} />
-                <Button look="plain" icon="trash" label={`${text(FILM.remove)}: ${f.name}`} onClick={() => void dropFilm(f.key)} />
+                <Button look="plain" icon="trash" label={`${text(FILM.remove)}: ${f.name}`} onClick={() => void dropFilm(f.key).then((back) => say(FILM.removed, { label: T.undo, run: () => (say(null), back()) }))} />
               </li>
             ))}
           </ul>
@@ -183,7 +188,7 @@ function Watching({ play, project, items, picked }: { play: FilmPlay; project: P
             {film.said.map(([uid]) => (
               <section key={uid}>
                 <h3>
-                  {text(FILM.serial)}
+                  {text(runsLinux(items.get(project.items.find((p) => p.uid === uid)?.item ?? '')) ? S.terminal : FILM.serial)}
                   {film.said.length > 1 && ` · ${names.get(uid) ?? ''}`}
                 </h3>
                 <Said words={reader.said(uid)} />

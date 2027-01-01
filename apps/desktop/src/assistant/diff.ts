@@ -1,5 +1,5 @@
 import type { Lang } from '@coff/catalog';
-import { nameOf, namesOf, settingsOf, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
+import { languageOf, nameOf, namesOf, settingsOf, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 
 /** A line of a program: it stays, it goes or it is new. */
 export type CodeLine = [sign: ' ' | '-' | '+', words: string];
@@ -76,8 +76,16 @@ export function changesOf(before: Project, after: Project, items: Items, lang: L
       if (was.name !== p.name && p.name) lines.push({ sign: '~', words: t(`Yeni adı: ${p.name}`, `New name: ${p.name}`) });
       if (was.at.join() !== p.at.join() || was.rot !== p.rot) lines.push({ sign: '~', words: t(`Yeri değişecek: ${name(p)}`, `Moves: ${name(p)}`) });
     }
+    if (was && languageOf(item, was.language) !== languageOf(item, p.language)) lines.push({ sign: '~', words: t(`${name(p)}: programın dili ${p.language === 'python' ? 'MicroPython' : 'Arduino'} olacak`, `${name(p)}: the program will be in ${p.language === 'python' ? 'MicroPython' : 'Arduino C++'}`) });
     const code = codeDiff(was?.code ?? '', p.code ?? '');
     if (code.length) programs.push({ name: name(p), lines: code });
+    for (const f of was?.files ?? []) if (!p.files?.some((n) => n.name === f.name)) lines.push({ sign: '-', words: `${t('Silinecek dosya', 'File taken away')}: ${f.name} (${name(p)})` });
+    for (const f of p.files ?? []) {
+      const old = was?.files?.find((o) => o.name === f.name);
+      if (!old) lines.push({ sign: '+', words: `${t('Yeni dosya', 'New file')}: ${f.name} (${name(p)})` });
+      const text = codeDiff(old?.text ?? '', f.text);
+      if (text.length) programs.push({ name: `${name(p)}, ${f.name}`, lines: text });
+    }
   }
   // Wires of a part that goes away go with it.
   for (const w of before.wires) if (now.has(w.from[0]) && now.has(w.to[0]) && !joins(after, w)) lines.push({ sign: '-', words: `${t('Sökülecek kablo', 'Wire taken away')}: ${end(w.from)} – ${end(w.to)}` });

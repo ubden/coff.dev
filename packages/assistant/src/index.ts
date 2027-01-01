@@ -10,6 +10,7 @@ export { misfit, type Schema } from './schema.ts';
 // The laboratory without a window: what the chat, the command line and its server share.
 export * from './wrong.ts';
 export * from './build.ts';
+export * from './chip.ts';
 export { guard } from './clash.ts';
 export * from './hands.ts';
 export * from './steps.ts';

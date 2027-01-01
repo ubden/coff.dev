@@ -1,4 +1,4 @@
-import { highlight, MAIN_FILE, namesOf, type Items, type Project } from '@coff/project';
+import { highlight, languageOf, mainOf, namesOf, type Items, type Project } from '@coff/project';
 
 type Say = (tr: string, en: string) => string;
 
@@ -12,8 +12,8 @@ export function pagePrograms(project: Project, items: Items, lang: 'tr' | 'en', 
   const one = (name: string, code: string, python: boolean) =>
     `<div class="file"><h3>${esc(name)}</h3><button type="button" data-copy hidden aria-label="${esc(t(`${name} dosyasını kopyala`, `Copy ${name}`))}">${t('Kopyala', 'Copy')}</button><pre tabindex="0" aria-label="${esc(name)}"><code>${inks(code.replace(/\r\n?/g, '\n'), python)}</code></pre></div>`;
   const list = boards.map((p, i) => {
-    const python = p.language === 'python';
-    const files = [one(python ? MAIN_FILE.python : MAIN_FILE.arduino, p.code!, python), ...(p.files ?? []).map((f) => one(f.name, f.text, /\.py$/i.test(f.name)))];
+    const language = languageOf(items.get(p.item), p.language);
+    const files = [one(mainOf(language), p.code!, language === 'python'), ...(p.files ?? []).map((f) => one(f.name, f.text, /\.py$/i.test(f.name)))];
     return `<details${i ? '' : ' open'}><summary>${esc(names.get(p.uid) ?? p.item)}</summary>${files.join('')}</details>`;
   });
   return `<section class="programs" aria-label="${t('Programlar', 'Programs')}"><h2>${boards.length > 1 ? t('Programlar', 'Programs') : t('Program', 'Program')}</h2>${list.join('')}</section>`;
@@ -33,7 +33,7 @@ pre i{font-style:normal}
 ${['note', 'text', 'number', 'word', 'type', 'command', 'fixed', 'head'].map((ink) => `.${ink}{color:var(--ink-${ink})}`).join('')}
 .own{font-weight:600}
 @media (max-width:760px){.programs{max-height:none}}
-@media print{.programs{max-height:none;padding:0;border:0;background:none}.programs pre{white-space:pre-wrap;background:none;padding:0}.file button{display:none}:root[data-look]{--ink-note:#63777f;--ink-text:#2f6b1f;--ink-number:#8a4b00;--ink-word:#00539c;--ink-type:#00665b;--ink-command:#6a4c00;--ink-fixed:#6b35ad;--ink-head:#7a5808}}
+@media print{.programs{order:1;max-height:none;padding:26px 0 0;border:0;background:none}.programs details::details-content{content-visibility:visible;block-size:auto}.programs pre{white-space:pre-wrap;background:none;padding:0}.file button{display:none}:root[data-look]{--ink-note:#63777f;--ink-text:#2f6b1f;--ink-number:#8a4b00;--ink-word:#00539c;--ink-type:#00665b;--ink-command:#6a4c00;--ink-fixed:#6b35ad;--ink-head:#7a5808}}
 `;
 
 /** Part of the program of a saved page. */

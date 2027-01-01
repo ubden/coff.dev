@@ -7,13 +7,17 @@ import type { End, Project, Wire } from './project.ts';
 
 export const sameChip = (a: ChipFiles, b: ChipFiles): boolean => a.description === b.description && a.program === b.program && a.picture === b.picture;
 
+/** The name under which this very chip is there already: its own, or the one with a number that it got beside another chip. */
+export const nameAmong = (all: readonly NamedChip[], { name, chip }: NamedChip): string | undefined =>
+  all.find((c) => (c.name === name || (c.name.startsWith(`${name}-`) && /^\d+$/.test(c.name.slice(name.length + 1)))) && sameChip(c.chip, chip))?.name;
+
 /** The project with a chip in it, and the name that the chip has there. Undefined: there is no room for one more. */
 export function withChip(project: Project, { name, chip }: NamedChip): { project: Project; name: string } | undefined {
   const chips = project.chips ?? {};
-  const known = Object.hasOwn(chips, name) ? chips[name] : undefined;
-  if (known && sameChip(known, chip)) return { project, name };
+  const known = nameAmong(Object.entries(chips).map(([name, chip]) => ({ name, chip })), { name, chip });
+  if (known) return { project, name: known };
   if (Object.keys(chips).length >= CHIP_ROOM.chips) return undefined;
-  const free = known ? chipName(name, Object.keys(chips)) : name;
+  const free = Object.hasOwn(chips, name) ? chipName(name, Object.keys(chips)) : name;
   return { project: { ...project, chips: { ...chips, [free]: chip } }, name: free };
 }
 

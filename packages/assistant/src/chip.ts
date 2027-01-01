@@ -1,7 +1,9 @@
-import { CHIP_ROOM, isChipName, type ChipFiles, type Mistake, type Project } from '@coff/project';
-import { ownItem } from '@coff/sketch';
 import type { Lang } from '@coff/catalog';
-import { tellItem, Wrong, type Schema } from '@coff/assistant';
+import { changedChip, CHIP_ROOM, isChipName, withoutChip, type ChipFiles, type Mistake, type Project } from '@coff/project';
+import { ownItem } from '@coff/sketch';
+import type { Schema } from './schema.ts';
+import { tellItem } from './tell.ts';
+import { Wrong } from './wrong.ts';
 
 /** What the tool `write_chip` takes. */
 export interface ChipWish {
@@ -14,7 +16,7 @@ export interface ChipWish {
 }
 
 export const CHIP_WISH: Record<string, Schema> = {
-  name: { type: 'string', description: 'Small letters, digits and "-", such as "light-sensor". The part is then "own/light-sensor".' },
+  name: { type: 'string', maxLength: 200, description: 'Small letters, digits and "-", such as "light-sensor". The part is then "own/light-sensor".' },
   description: {
     description:
       'chip.json, whole: {"name": "Light sensor", "pins": ["VCC", "GND", "SCL", "SDA"], "controls": [{"id": "lux", "label": "Light", "type": "range", "min": 0, "max": 1000, "step": 1, "start": 200, "unit": "lx"}], "display": {"width": 64, "height": 32}, "look": {"kind": "board", "color": "blue"}, "electric": {"supplyVolts": [3, 5.5], "inputVoltsMax": 5.5}}. "pins" go down the left side and then up the right one, or {"left": [], "right": [], "top": [], "bottom": []}. A GND pin is needed, and without power the chip does nothing. Types of controls: "range", "switch", "choice" with "options"; the program reads them with attr_init and attr_read. "kind": "board" or "dip". Only name and pins have to be there.',
@@ -36,11 +38,7 @@ export function changeChip(project: Project, { name, description, program, remov
   const old = project.chips && Object.hasOwn(project.chips, name) ? project.chips[name] : undefined;
   if (remove) {
     if (!old) throw new Wrong(t(`projede "${name}" adında bir çip yok`, `the project has no chip "${name}"`));
-    const { [name]: _, ...chips } = project.chips!;
-    const items = project.items.filter((p) => p.item !== `own/${name}`);
-    const uids = new Set(items.map((p) => p.uid));
-    const { chips: __, ...rest } = project;
-    return { project: { ...rest, items, wires: project.wires.filter((w) => uids.has(w.from[0]) && uids.has(w.to[0])), ...(Object.keys(chips).length && { chips }) }, told: [t(`own/${name} kaldırıldı`, `own/${name} is gone`)] };
+    return { project: withoutChip(project, name), told: [t(`own/${name} kaldırıldı`, `own/${name} is gone`)] };
   }
   if (typeof name !== 'string' || !isChipName(name)) throw new Wrong(t('çipin adı küçük harf, rakam ve "-" işaretinden oluşur', 'the name of a chip has small letters, digits and "-"'));
   const chip: ChipFiles = {
@@ -54,6 +52,8 @@ export function changeChip(project: Project, { name, description, program, remov
   const { item, mistakes, problem, warnings } = ownItem(name, chip);
   const wrong = [...list(mistakes.filter((m) => !m.note), 'chip.json', lang), ...(problem ? list([problem], 'chip.c', lang) : [])];
   if (wrong.length || !item) throw new Wrong(wrong.join('\n'));
-  return { project: { ...project, chips: { ...project.chips, [name]: chip } }, told: [tellItem(item, lang), ...list(mistakes, 'chip.json', lang), ...list(warnings, 'chip.c', lang)] };
+  // A wire cannot stay at a pin that the chip does not have any more.
+  const { project: after, off } = old ? changedChip(project, name, chip) : { project: { ...project, chips: { ...project.chips, [name]: chip } }, off: [] };
+  const loose = off.map((w) => `${w.from.join('.')} – ${w.to.join('.')}`).join(', ');
+  return { project: after, told: [tellItem(item, lang), ...list(mistakes, 'chip.json', lang), ...list(warnings, 'chip.c', lang), ...(loose ? [t(`Pini artık olmadığı için sökülen kablolar: ${loose}`, `Wires that came off because their pin is gone: ${loose}`)] : [])] };
 }
-

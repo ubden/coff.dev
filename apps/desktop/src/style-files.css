@@ -71,6 +71,8 @@
 .library-heads { display: grid; gap: 6px; }
 .library-heads li, .library-examples li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .library-heads code { min-width: 0; padding: 6px 9px; overflow-x: auto; border-radius: 7px; background: var(--deep); font: 400 13px/1.5 var(--mono); white-space: nowrap; }
+.library-more summary { width: fit-content; padding: 4px 0; color: var(--soft); font-size: 13px; cursor: pointer; }
+.library-more details[open] > summary { margin-bottom: 4px; }
 .library-seen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .library-seen h5, .library-examples h5 { width: 100%; margin: 4px 0 0; font-size: 13px; font-weight: 500; color: var(--soft); }
 .library-seen .chip { text-decoration: none; }

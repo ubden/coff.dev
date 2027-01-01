@@ -1,5 +1,5 @@
-import { OWN, titleOf, type Text } from '@coff/catalog';
-import { BrokenChip, CHIP_FILE, chipItem, emptyProject, openChips, withChip, type NamedChip } from '@coff/project';
+import { OWN, titleOf, type Lang, type Text } from '@coff/catalog';
+import { BrokenChip, CHIP_FILE, chipItem, emptyProject, isZip, openChips, unzip, withChip, type NamedChip } from '@coff/project';
 import type { Arrival } from './arrive.ts';
 import { CHIPS } from './texts-chips.ts';
 
@@ -20,13 +20,26 @@ export async function chipsIn(file: File): Promise<NamedChip[] | Text> {
   }
 }
 
-/** A project with the chip of a .coffchip file on the desk, for somebody who opens it like a circuit. Undefined for other files. */
-export async function chipArrival(file: File): Promise<Arrival | undefined> {
-  if (!file.name.toLowerCase().endsWith(CHIP_FILE)) return undefined;
-  const [named] = await read(file);
-  if (!named) throw new Error('structure');
-  const { item } = chipItem(named.name, named.chip);
-  const name = item ? titleOf(item).en : named.name;
-  const { project } = withChip(emptyProject(name), named)!;
-  return { name, project: { ...project, items: [{ uid: 'i1', item: OWN + named.name, at: [0, 0], rot: 0 }] } };
+const CIRCUIT = /(^|\/)[^/]*\.coff$|(^|\/)diagram\.json$|\.html?$/i;
+/** A .zip with the files of chips and without a circuit. */
+async function onlyChips(file: File): Promise<boolean> {
+  const data = new Uint8Array(await file.slice(0, FILE_ROOM).arrayBuffer());
+  if (file.size > FILE_ROOM || !isZip(data)) return false;
+  const files = await unzip(data, (name) => CIRCUIT.test(name) || /(^|[./])chip\.json$/i.test(name));
+  return files.length > 0 && !files.some((f) => CIRCUIT.test(f.name));
+}
+
+/** A project with the chips of a file on the desk, for somebody who opens it like a circuit. Undefined for other files. */
+export async function chipArrival(file: File, lang: Lang = 'en'): Promise<Arrival | undefined> {
+  if (!file.name.toLowerCase().endsWith(CHIP_FILE) && !(await onlyChips(file).catch(() => false))) return undefined;
+  let project = emptyProject('');
+  let x = 0;
+  for (const named of await read(file)) {
+    const made = withChip(project, named);
+    const { item } = chipItem(named.name, named.chip);
+    if (!made || !item) continue;
+    project = { ...made.project, name: project.name || titleOf(item)[lang], items: [...made.project.items, { uid: `i${project.items.length + 1}`, item: OWN + made.name, at: [x, 0], rot: 0 }] };
+    x += item.size[0] + 15;
+  }
+  return { name: project.name, project };
 }

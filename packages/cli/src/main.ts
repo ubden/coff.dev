@@ -125,9 +125,9 @@ function withPrograms(opened: Opened, files: readonly [board: string | undefined
   const all = new Map(files.map(([word, path]) => {
     const board = word === undefined ? (boards.length === 1 ? boards[0] : undefined) : boards.find((p) => p.uid === word || p.name === word || p.item === word);
     if (!board) throw new Wrong(t(`program hangi karta? Kartlar: ${boards.map((b) => b.uid).join(', ') || 'yok'}`, `which board is the program for? Boards: ${boards.map((b) => b.uid).join(', ') || 'none'}`));
-    if (runsLinux(opened.items.get(board.item)) && !/\.py$/i.test(path)) throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3`));
     const { language: _, ...rest } = board;
     const { code, files, python } = readSource(path, lang);
+    if (runsLinux(opened.items.get(board.item)) && !python) throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ya da içinde main.py olan bir klasör ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3, or a folder with a main.py`));
     return [board, withFiles({ ...rest, code, ...(python && { language: 'python' as const }) }, files)];
   }));
   const ready = libraries.flatMap(covered);
@@ -141,6 +141,9 @@ const mark = (file: string, words: string[]): string[] => (process.env.GITHUB_AC
 
 /** Without the live objects that only the program itself needs. */
 const plain = ({ trial: _, called: __, vcd: ___, ...report }: ReturnType<typeof work>): Report => report;
+
+/** What was left out while reading, where there is something. */
+const told = ({ notes }: { notes: readonly string[] }): { notes?: readonly string[] } => (notes.length ? { notes } : {});
 
 export async function main(words: string[], say: (text: string) => void = (text) => void process.stdout.write(`${text}\n`), complain: (text: string) => void = (text) => void process.stderr.write(`${text}\n`)): Promise<number> {
   let lang: Lang = /^tr\b/i.test(process.env.LC_ALL ?? process.env.LANG ?? Intl.DateTimeFormat().resolvedOptions().locale) ? 'tr' : 'en';
@@ -165,22 +168,28 @@ export async function main(words: string[], say: (text: string) => void = (text)
       return n;
     };
     const patience = (seconds(v.limit, '--limit') ?? 60) * 1000;
-    const need = (what: string): string => rest[0] ?? (() => { throw new Wrong(`coff ${task} ${what}`); })();
+    const need = (tr: string, en: string): string => rest[0] ?? (() => { throw new Wrong(`coff ${task} ${t(tr, en)}`); })();
+    /** The files that were written. */
+    const wrote = (files: readonly string[], notes: readonly string[] = []) => {
+      if (v.json) return say(JSON.stringify({ files, ...told({ notes }) }, null, 1));
+      for (const note of notes) complain(note);
+      for (const file of files) say(file);
+    };
     const added = async (paths: readonly string[] = []): Promise<OwnLibrary[]> => (await Promise.all(paths.map((p) => readLibrary(p, lang)))).flat();
     const items = (list: Item[]) => (v.json ? say(JSON.stringify(list.map(({ id, kind, brand, name, title, category, summary, chip }) => ({ id, kind, brand, name, title, category, summary, chip })), null, 1)) : list.forEach((i) => say(lineOf(i, lang))));
 
     switch (task) {
       case 'check': {
-        need('<circuit...>');
+        need('<devre...>', '<circuit...>');
         let code: number = EXIT.good;
-        const all: { file: string; findings: Finding[] }[] = [];
+        const all: { file: string; findings: Finding[]; notes?: readonly string[] }[] = [];
         for (const file of rest) {
           const opened = open(file, shelf, lang);
           const findings = checkProject(opened.project, opened.items);
           // A note does not stop anything from working.
           const bad = findings.filter((f) => f.level !== 'info');
           if (bad.length) code = EXIT.wrong;
-          all.push({ file, findings });
+          all.push({ file, findings, ...told(opened) });
           if (v.json) continue;
           for (const note of opened.notes) complain(note);
           say(`${bad.length ? '✗' : '✓'} ${file}`);
@@ -191,7 +200,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
         return code;
       }
       case 'run': {
-        const file = need('<circuit>');
+        const file = need('<devre>', '<circuit>');
         const opened = withPrograms(open(file, shelf, lang), (v.program ?? []).map((p) => (/^([^=]+)=(.+)$/.exec(p)?.slice(1) as [string, string] | undefined) ?? [undefined, p]), lang, await added(v.library));
         const done = work(opened, { lang, seconds: seconds(v.for, '--for') ?? 1, steps: [], send: v.send, measure: v.measure, vcd: v.vcd, patience });
         const printed = done.printed.map((p) => p.text).join('');
@@ -199,7 +208,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
         for (const w of v.reject ?? []) if (printed.includes(w)) done.problems.push(t(`"${w}" yazıldı`, `"${w}" was printed`));
         done.good &&= !done.problems.length;
         if (!v.json) for (const note of opened.notes) complain(note);
-        say(v.json ? JSON.stringify(plain(done), null, 1) : tellReport(done, lang));
+        say(v.json ? JSON.stringify({ ...plain(done), ...told(opened) }, null, 1) : tellReport(done, lang));
         if (!v.json) for (const line of mark(file, done.problems)) say(line);
         return done.late ? EXIT.late : done.good ? EXIT.good : EXIT.wrong;
       }
@@ -207,7 +216,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
         const files = (rest.length ? rest : ['.']).flatMap((path) => (!path.startsWith('example:') && statSync(path, { throwIfNoEntry: false })?.isDirectory() ? testsIn(path) : [path]));
         if (!files.length) throw new Wrong(t('*.check.json dosyası yok', 'there is no *.check.json file'));
         let code: number = EXIT.good;
-        const all: ({ file: string } & Report)[] = [];
+        const all: ({ file: string; notes?: readonly string[] } & Report)[] = [];
         for (const file of files) {
           let opened: Opened;
           let steps: unknown;
@@ -221,15 +230,18 @@ export async function main(words: string[], say: (text: string) => void = (text)
             }
             if (typeof data?.circuit !== 'string') throw new Wrong(t(`${file}: "circuit" devre dosyasının adı olmalı`, `${file}: "circuit" has to be the name of a circuit file`));
             const near = (path: string) => resolve(dirname(file), path);
+            const words = (v: unknown): v is string[] => Array.isArray(v) && v.every((w) => typeof w === 'string');
+            if (data.program !== undefined && typeof data.program !== 'string' && (typeof data.program !== 'object' || Array.isArray(data.program) || !words(Object.values(data.program ?? [0])))) throw new Wrong(t(`${file}: "program" bir dosyanın adı ya da { "kart": "dosya" } olmalı`, `${file}: "program" has to be the name of a file or { "board": "file" }`));
+            if (data.libraries !== undefined && !words(data.libraries)) throw new Wrong(t(`${file}: "libraries" dosya adlarının listesi olmalı`, `${file}: "libraries" has to be a list of file names`));
             const programs = typeof data.program === 'string' ? [[undefined, near(data.program)] as [undefined, string]] : Object.entries((data.program ?? {}) as Record<string, string>).map(([board, path]): [string, string] => [board, near(path)]);
-            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang, await added([...(v.library ?? []), ...(Array.isArray(data.libraries) ? data.libraries.map((l) => near(String(l))) : [])]));
+            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang, await added([...(v.library ?? []), ...(data.libraries ?? []).map(near)]));
             steps = data.check ?? opened.check ?? [{ run: 1 }];
             after = typeof data.seconds === 'number' ? data.seconds : undefined;
           } else {
             opened = isScenario(file) ? openScenario(file, shelf, lang) : open(file, shelf, lang, PROMISED);
             steps = opened.check ?? [{ run: 1 }];
-            if (!v.json) for (const note of opened.notes) complain(note);
           }
+          if (!v.json) for (const note of opened.notes) complain(note);
           const findings = checkProject(opened.project, opened.items).filter((f) => f.level !== 'info');
           let done: ReturnType<typeof work>;
           try {
@@ -242,9 +254,9 @@ export async function main(words: string[], say: (text: string) => void = (text)
           if (done.late) code = EXIT.late;
           else if (!done.good && code === EXIT.good) code = EXIT.wrong;
           const shown = relative('.', file) || file;
-          all.push({ file: shown, ...plain(done) });
+          all.push({ file: shown, ...plain(done), ...told(opened) });
           if (v.json) continue;
-          say(`${done.good ? '✓' : '✗'} ${file.startsWith('example:') ? file : shown} (${t(`devrede ${done.seconds} s, ${done.took} s sürdü`, `${done.seconds} s in the circuit, took ${done.took} s`)})`);
+          say(`${done.good ? '✓' : '✗'} ${file.startsWith('example:') ? file : shown} (${t(`devrede ${done.seconds} s, ${done.took} s sürdü`.replaceAll('.', ','), `${done.seconds} s in the circuit, took ${done.took} s`)})`);
           if (done.good) continue;
           const lines = [...done.problems, ...done.steps.flatMap((s) => s.problems.map((p) => `${s.name}: ${p}`))];
           for (const line of lines) say(`    ${line}`);
@@ -255,26 +267,29 @@ export async function main(words: string[], say: (text: string) => void = (text)
         return code;
       }
       case 'tell': {
-        const { project, items: known, notes } = open(need('<circuit>'), shelf, lang);
-        for (const note of notes) complain(note);
-        say(tellCircuit(project, known, lang).replace(/\n## [^\n]*\n$/, ''));
+        const { project, items: known, notes } = open(need('<devre>', '<circuit>'), shelf, lang);
+        const words = tellCircuit(project, known, lang).replace(/\n## [^\n]*\n$/, '');
+        if (!v.json) for (const note of notes) complain(note);
+        say(v.json ? JSON.stringify({ text: words, ...told({ notes }) }, null, 1) : words);
         return EXIT.good;
       }
       case 'draw': {
-        const [circuit, to] = [need('<circuit> <file>'), rest[1]];
-        if (!to || !/\.(svg|html?)$/i.test(to)) throw new Wrong(t('coff draw <devre> <dosya.svg ya da dosya.html>', 'coff draw <circuit> <file.svg or file.html>'));
-        draw(open(circuit, shelf, lang), to, lang, !v.light);
-        say(to);
+        const usage = ['<devre> <dosya.svg ya da dosya.html>', '<circuit> <file.svg or file.html>'] as const;
+        const [circuit, to] = [need(...usage), rest[1]];
+        if (!to || !/\.(svg|html?)$/i.test(to)) throw new Wrong(`coff draw ${t(...usage)}`);
+        const opened = open(circuit, shelf, lang);
+        draw(opened, to, lang, !v.light);
+        wrote([to], opened.notes);
         return EXIT.good;
       }
       case 'find': {
-        const { found, instead } = shelf.search([need('<words>'), ...rest.slice(1)].join(' '), { lang });
+        const { found, instead } = shelf.search([need('<sözcükler>', '<words>'), ...rest.slice(1)].join(' '), { lang });
         if (instead && !v.json) complain(t(`yazdığın bulunamadı, "${instead}" için bulunanlar:`, `what you typed was not found, results for "${instead}":`));
         items(found);
         return found.length ? EXIT.good : EXIT.wrong;
       }
       case 'part': {
-        const id = need('<id>');
+        const id = need('<ad>', '<id>');
         const item = shelf.get(id);
         const near = item ? [] : shelf.near(id, lang);
         if (!item) throw new Wrong(t(`katalogda "${id}" yok${near.length ? `. Benzerleri: ${near.join(', ')}` : ''}`, `the catalogue has no "${id}"${near.length ? `. Like it: ${near.join(', ')}` : ''}`));
@@ -296,15 +311,18 @@ export async function main(words: string[], say: (text: string) => void = (text)
         else say(tellExamples({ found: list }, lang));
         return EXIT.good;
       }
-      case 'init':
-        for (const file of init(need('<folder>'), { from: v.from, board: v.board }, shelf, lang)) say(join(rest[0]!, file));
+      case 'init': {
+        const { files, notes } = init(need('<klasör>', '<folder>'), { from: v.from, board: v.board }, shelf, lang);
+        wrote(files.map((file) => join(rest[0]!, file)), notes);
         return EXIT.good;
+      }
       case 'export': {
-        const [circuit, to] = [need('<circuit> <folder or file.zip>'), rest[1]];
-        if (!to) throw new Wrong(t('coff export <devre> <klasör ya da dosya.zip>', 'coff export <circuit> <folder or file.zip>'));
-        const { files, notes } = sendBack(open(circuit, shelf, lang));
-        for (const note of notes) complain(note[lang]);
-        for (const file of put(files, to, lang)) say(file);
+        const usage = ['<devre> <klasör ya da dosya.zip>', '<circuit> <folder or file.zip>'] as const;
+        const [circuit, to] = [need(...usage), rest[1]];
+        if (!to) throw new Wrong(`coff export ${t(...usage)}`);
+        const opened = open(circuit, shelf, lang);
+        const { files, notes } = sendBack(opened);
+        wrote(put(files, to, lang), [...opened.notes, ...notes.map((n) => n[lang])]);
         return EXIT.good;
       }
       case 'mcp':
@@ -314,8 +332,9 @@ export async function main(words: string[], say: (text: string) => void = (text)
         throw new Wrong(t(`"${task}" diye bir komut yok. "coff help" hepsini gösterir`, `there is no command "${task}". "coff help" shows all of them`));
     }
   } catch (e) {
-    if (!(e instanceof Wrong)) throw e;
-    complain(e.message);
+    // A disk that is full, a folder in which nobody may write: no mistake of this program.
+    if (!(e instanceof Wrong) && !(e as NodeJS.ErrnoException).syscall) throw e;
+    complain((e as Error).message);
     return EXIT.misuse;
   }
 }

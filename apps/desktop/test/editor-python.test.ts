@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
 import { PYTHON_KEYWORDS, wordsForPython } from '../../../packages/sketch/src/python/index.ts';
+import { strangers } from '../src/code/cm-repairs.ts';
 import { PI } from '../src/commands-pi.ts';
 import { COMMANDS, pythonCommand } from '../src/commands.ts';
 import { highlight } from '../src/highlight.ts';
@@ -12,6 +13,7 @@ const load = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirna
 const pico = load('boards/raspberry-pi/pico/board.json');
 const picoW = load('boards/raspberry-pi/pico-w/board.json');
 const esp32 = load('boards/doit/esp32-devkit-v1/board.json');
+const pi = load('boards/raspberry-pi/4-model-b/board.json');
 
 /** What the editor offers at the sign | in a program. */
 const offers = (marked: string, item = pico): string[] => {
@@ -73,6 +75,18 @@ describe('words of Python', () => {
     expect(offers('from machine import ADC\na = ADC(26)\na.att|')).toEqual([]);
     expect(offers('import network\nw = network.WLAN(network.STA_|)', picoW)).toEqual(['STA_IF']);
     expect(offers('import network\nw = network.WLAN(network.STA_|)')).toEqual([]);
+  });
+  it('knows the modules inside of another and all that a file of the person brings', () => {
+    const strange = (source: string, board = pi) => strangers(source, board, { files: [{ name: 'config.py', text: 'from machine import Pin\nNAME = "lab"\nlow, high = 1, 9\nRED: int = 3\ndef go():\n    global late\n    late = hidden = 2\n' }] }).map((s) => source.slice(...s.range));
+    expect(strange('from PIL import Image, ImageDraw, ImageFont, UnidentifiedImageError\nfrom flask import Flask, request\n')).toEqual([]);
+    expect(strange('import urllib.request\nurllib.request.urlopen("x")\nimport PIL.ImageDraw\nPIL.ImageDraw.Draw(a)\n')).toEqual([]);
+    expect(strange('from PIL import Imag\nimport os.path\nos.listdirr("/")\n')).toEqual(['listdirr', 'Imag']);
+    for (const board of [pi, pico]) {
+      expect(strange('import config\nprint(config.NAME, config.low, config.high, config.RED, config.late, config.Pin)\n', board)).toEqual([]);
+      expect(strange('from config import NAME, high, go, hidden\n', board)).toEqual(['hidden']);
+    }
+    expect(offers('from PIL import ImageD|', pi)).toEqual(['ImageDraw']);
+    expect(offers('from PIL import Image\nImage.op|', pi)).toEqual(['open']);
   });
   it('explains the word at the cursor in the sense of Python', () => {
     expect(help('from machine import Pin\nled = Pin(15, Pin.OUT)\nled.val|ue(1)')).toMatchObject({ name: 'py Pin.value', way: 'value(x)' });

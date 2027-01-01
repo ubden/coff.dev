@@ -6,6 +6,7 @@ import { highlightSelectionMatches, openSearchPanel, searchKeymap } from '@codem
 import { EditorSelection, EditorState, Prec, type Extension } from '@codemirror/state';
 import { drawSelection, EditorView, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, type Command } from '@codemirror/view';
 import type { Lang, Text } from '@coff/catalog';
+import { CHIP_ROOM } from '@coff/project';
 import { chipWords, type ChipWord } from '@coff/sketch';
 import { PHRASES } from '../texts-code.ts';
 import { CHIP_HELP } from '../texts-chips.ts';
@@ -35,6 +36,8 @@ export interface ChipWants {
   /** The word that the cursor stands on. */
   help: (word: ChipWord | undefined) => void;
   steps: (undo: boolean, redo: boolean) => void;
+  /** The text would be longer than a project can hold. */
+  full: (letters: number) => void;
 }
 
 export interface ChipPen {
@@ -129,6 +132,12 @@ function extensions(w: ChipWants): Extension {
     ...(w.program ? [letters, autocompletion({ override: [offers(text)], icons: false, activateOnTypingDelay: 60, tooltipClass: () => 'cm-offers', optionClass: (c) => `is-${c.type}` })] : []),
     indentUnit.of('  '),
     EditorState.tabSize.of(2),
+    EditorState.changeFilter.of((t) => {
+      const letters = w.program ? CHIP_ROOM.program : CHIP_ROOM.description;
+      if (t.newDoc.length <= letters || t.newDoc.length <= t.startState.doc.length) return true;
+      w.full(letters);
+      return false;
+    }),
     EditorState.phrases.of(Object.fromEntries(Object.entries(PHRASES).map(([k, v]) => [k, v[w.lang]]))),
     EditorView.contentAttributes.of({ 'aria-label': w.label, autocapitalize: 'off', autocorrect: 'off' }),
     EditorView.cursorScrollMargin.of({ x: 24, y: 44 }),
@@ -197,7 +206,7 @@ export function openChipEditor(parent: HTMLElement, w: ChipWants): ChipPen {
   adopt(told);
   if (before) requestAnimationFrame(() => (view.scrollDOM.scrollTop = before.top));
   // The project is saved when the window closes, so it has to know the last letters before that.
-  window.addEventListener('pagehide', flush, true);
+  window.addEventListener('coff:leaving', flush);
   return {
     set: (value) => {
       const next = plain(value);
@@ -219,7 +228,7 @@ export function openChipEditor(parent: HTMLElement, w: ChipWants): ChipPen {
     search: () => void openSearchPanel(view),
     close: () => {
       flush();
-      window.removeEventListener('pagehide', flush, true);
+      window.removeEventListener('coff:leaving', flush);
       keep(w.key, { text: view.state.doc.toString(), state: view.state.toJSON(FIELDS), stops: [], top: view.scrollDOM.scrollTop });
       view.destroy();
     },

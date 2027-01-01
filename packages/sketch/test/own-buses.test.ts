@@ -61,7 +61,7 @@ void chip_init() {
   it('does not answer while its program says no', () => {
     const d = desk('Wire.beginTransmission(0x42); Wire.write(1); Serial.println(Wire.endTransmission()); Serial.println(Wire.requestFrom(0x42, 2));', MEMORY.replace('return true; }', 'return false; }')).run(0.1);
     expect(d.text.split('\n')).toEqual(['2', '0']);
-    expect(d.notes).toEqual(['The chip "t" heard the address 0x42 but did not answer: connect in its program gave false.']);
+    expect(d.notes).toEqual(['The chip "Test" heard the address 0x42 but did not answer: connect in its program gave false.']);
   });
 
   it('listens at every address with the address 0, and at several', () => {

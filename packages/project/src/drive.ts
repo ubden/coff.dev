@@ -127,16 +127,17 @@ export function readDrive(data: unknown): Drive {
   }
   if (things !== undefined) {
     const t = record(things);
+    // Who writes a file by hand names only what stands there.
     drive.things = {
-      walls: list(t.walls).map((w) => {
+      walls: list(t.walls ?? []).map((w) => {
         const { at, size, turned, tall, look } = record(w);
         return { at: point(at), size: point(size), tall: number(tall), look: WALL_LOOKS.find((l) => l === look) ?? 'wall', ...(turned !== undefined && { turned: number(turned) }) };
       }),
-      stripes: list(t.stripes).map((s) => {
+      stripes: list(t.stripes ?? []).map((s) => {
         const { points, closed, width, look } = record(s);
         return { points: list(points).map(point), width: number(width), ...(closed === true && { closed }), ...paint(look) };
       }),
-      lamps: list(t.lamps).map((l) => {
+      lamps: list(t.lamps ?? []).map((l) => {
         const { at, candela, flame } = record(l);
         return { at: point(at), candela: number(candela), ...(flame === true && { flame }) };
       }),

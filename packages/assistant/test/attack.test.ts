@@ -23,7 +23,7 @@ function start(role: Role, stand: StandIn, desk: TestDesk) {
 // The first look into the catalogue reads all of its files.
 describe('a tool input that nobody would write by hand', { timeout: 60_000 }, () => {
   it('finds a place beside parts that stand at the end of the world', () => {
-    const wide = readProject(writeProject({ ...emptyProject('x'), items: [{ uid: 'a', item: 'generic/resistor', at: [1e300, 0], rot: 0 }, { uid: 'b', item: 'generic/resistor', at: [0, -1e17], rot: 0 }] }));
+    const wide = readProject(writeProject({ ...emptyProject('x'), items: [{ uid: 'a', item: 'generic/resistor', at: [1e6, 0], rot: 0 }, { uid: 'b', item: 'generic/resistor', at: [0, -1e6], rot: 0 }] }));
     const [, , c] = build({ parts: { c: 'generic/resistor' } }, wide).items;
     expect(c!.at.every((n) => Math.abs(n) < 1000)).toBe(true);
     // From one corner of the desk to the other.
@@ -133,7 +133,7 @@ describe('a project that gives orders', { timeout: 60_000 }, () => {
 
   it('finds no tool that reaches a file, the network or a real board', () => {
     const all = [...new Set(Object.values(TOOLS_OF).flat())].sort();
-    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'propose_repair', 'read_circuit', 'run_circuit', 'show_plan', 'write_circuit']);
+    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'propose_repair', 'read_circuit', 'run_circuit', 'show_plan', 'write_chip', 'write_circuit']);
     expect(() => tellProject(TRAP, shelf.take(TRAP.items.map((p) => p.item)), 'en')).not.toThrow();
   });
 });

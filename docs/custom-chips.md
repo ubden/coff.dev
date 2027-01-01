@@ -98,6 +98,8 @@ A control stands beside the chip on the desk. The program reads it by its `id` w
 ]
 ```
 
+`start` is where the control stands at first. Without it the second value of `attr_init` holds, as it does for a setting without a control. `step` is 1 when you leave it out, or a hundredth of the way when the control goes over less than 2.
+
 A switch is 0 or 1. A choice is the number of its option from 0 on, or the number you give it: `{ "value": 9600, "label": "9600 baud" }`. A chip has up to 16 controls, a choice up to 24 options.
 
 ### `look`
@@ -106,7 +108,7 @@ A switch is 0 or 1. A choice is the number of its option from 0 on, or the numbe
 |---|---|
 | `kind` | `board`, a small circuit board; `dip`, a black package with legs that fits into a breadboard; `picture`, a picture of your own |
 | `color` | Of a board: `blue`, `green`, `red`, `black`, `white`, `purple` or `teal` |
-| `text` | What is printed on it |
+| `text` | What is printed on it, a text or one for each language. Left out it is the name, and `""` prints nothing |
 | `width` | Width of a board or a picture in millimetres, 5 to 200. A display on the board grows with it |
 | `places` | Pins on a picture, in millimetres from the top left corner: `{ "OUT": [2.54, 5.08] }` |
 | `screen` | The display on a picture: from the left, from the top, and its width |
@@ -143,7 +145,7 @@ C with structs, pointers, function pointers, `malloc`, arrays and bit operations
 | `timer_init`, `timer_start` (microseconds), `timer_start_ns`, `timer_start_ns_d`, `timer_stop` | Calls a function later, once or again and again |
 | `get_sim_nanos`, `get_sim_nanos_d` | The time since the circuit was switched on |
 | `i2c_init` | A chip on I2C that a board calls by its address. `address` 0 hears every address, and `connect` decides |
-| `spi_init`, `spi_start`, `spi_stop` | A chip on SPI. It takes and gives bytes while its select pin is low |
+| `spi_init`, `spi_start`, `spi_stop` | A chip on SPI. It takes and gives bytes while its select pin is low. When its `mode` does not fit the program of the board, a note says so |
 | `uart_init`, `uart_write` | A serial line |
 | `framebuffer_init`, `buffer_write`, `buffer_read` | The display: 4 bytes for a dot, red, green, blue and how solid it is |
 
@@ -167,19 +169,22 @@ No time goes by while a function of the chip works. To wait, start a timer and g
 - A display has up to 800 dots along a side and 384,000 in all. A chip can ask for 4 MB of memory.
 - A timer comes after 50 ns at the earliest.
 - The bytes of a WS2812 strip come to a chip as pulses with their real times, so it can read them. A chip that sends such pulses to a strip, or that makes the bits of a serial line for a board by hand, is not understood on the other side yet. Use `uart_write` for the serial line.
+- A chip hears I2C and SPI from every library of a board, from its registers, and from programs that move the pins themselves. A few libraries talk to their part directly and not over the pins: those for the DHT sensors, OneWire, TM1637, TM1638, HX711 and infrared receivers. A chip that takes the place of such a part hears nothing from them, and a note says so. A program that makes these signals itself reaches it.
+- Numbers of 64 bits are exact up to 2^53. `qsort` and `goto` are not there, and the editor says so.
 - The functions that look into the memory of the board (`_mcu_read_memory` and the like) are not there. The program says so. Get the data over a pin, I2C, SPI or a serial line.
 - Only C runs here. Chips written in Rust, Zig, AssemblyScript or Verilog, or given as a `.wasm` file, do not.
 
 ## Files
 
 - In a project the chips stand under `chips`: `{ "counter": { "description": "…", "program": "…", "picture": "data:…" } }`. A part on the desk names its chip as `own/counter`. The name has small letters, digits and `-`, 40 at most.
-- In the folder of a project each chip has a folder: `chips/counter/chip.json` and `chips/counter/chip.c`. See [project-format.md](project-format.md).
-- **Save as a file** in the editor writes one file, `counter.coffchip`. **Save as .zip** writes `counter.chip.json` and `counter.chip.c`, the form of the documented interface. The app opens both again.
+- In the folder of a project each chip has a folder: `chips/counter/chip.json` and `chips/counter/chip.c`. A folder that you put there yourself is read too. See [project-format.md](project-format.md).
+- **Save as a file** in the editor writes one file, `counter.coffchip`. **Save as .zip** writes `counter.chip.json` and `counter.chip.c`, the form of the documented interface. The app opens both again, with **Make your own chip** and on the start page.
 - The documented form has names in one language, one list of pins, and sliders as the only controls. In the `.zip` these fields are written that way, and what they were stands beside them under `coff`, so nothing is lost on the way back.
 - **My chips** keeps chips on this computer, for other projects. They are not sent anywhere.
+- A circuit whose file does not bring its chips says which are missing. Open their files with **Make your own chip**, and they take their places with their wires.
 
 ## Without a window
 
-`coff check`, `run` and `test` run circuits with own chips, and `hold` moves their controls: `{ "hold": { "tank": { "water": 12 } } }`. The server for assistants has the tool `write_chip`. See [command-line.md](command-line.md).
+`coff check`, `run` and `test` run circuits with own chips, and `hold` moves their controls: `{ "hold": { "tank": { "water": 12 } } }`. The server for assistants has the tool `write_chip`, and so has the [assistant](assistant.md) beside the desk when it builds. See [command-line.md](command-line.md).
 
 In a lesson the program of a chip stands twice: in the `project` with English comments, and under `chips` with Turkish ones. See [lesson-format.md](lesson-format.md).

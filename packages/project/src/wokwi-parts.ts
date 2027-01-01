@@ -412,7 +412,7 @@ const INSTEAD: Record<string, Text> = {
   'board-m5stack-core-s3': other('Yerine ESP32-S3-DevKitC-1 ve ILI9341 ekran koy.', 'Take the ESP32-S3-DevKitC-1 and an ILI9341 display.'),
   'board-mch2022-badge': other('Yerine ESP32 DevKit ve ILI9341 ekran koy.', 'Take an ESP32 DevKit and an ILI9341 display.'),
 };
-const CHIP = other('Projenin kendi çipi: programı başka bir düzende yazıldığı için gelmedi.', 'A chip of the project itself: it did not come along because its program is written for another system.');
+const CHIP = other('Projenin kendi çipi. Onun .chip.json ve .chip.c dosyaları da gerekir: projenin tamamını klasör ya da .zip olarak aç. Başka dillerde yazılmış çipler burada çalışmaz.', 'A chip of the project itself. It needs its files .chip.json and .chip.c too: open the whole project as a folder or a .zip. Chips written in other languages do not run here.');
 
 export const wokwiInstead = (type: string): Text | undefined => (Object.hasOwn(INSTEAD, type) ? INSTEAD[type] : type.startsWith('chip-') ? CHIP : undefined);
 

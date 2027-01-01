@@ -87,10 +87,21 @@ export async function keepFilm(id: string, film: Film): Promise<KeptFilm> {
   return kept;
 }
 
-export async function dropFilm(key: string): Promise<void> {
-  (await all()).delete(key);
+/** Returns what puts it back. */
+export async function dropFilm(key: string): Promise<() => void> {
+  const films = await all();
+  const gone = films.get(key);
+  films.delete(key);
   if (state.playing?.key === key) closeFilm();
   await write((place) => place.delete(key));
+  tell();
+  return () => void (gone && bringBack([gone]));
+}
+
+async function bringBack(gone: readonly KeptFilm[]): Promise<void> {
+  const films = await all();
+  for (const f of gone) films.set(f.key, f);
+  await write((place) => gone.forEach((f) => place.put(f)));
   tell();
 }
 
@@ -102,13 +113,7 @@ export function forgetFilms(id: string): () => void {
     if (own.length) await write((place) => own.forEach(({ key }) => place.delete(key)));
     return own;
   });
-  return () =>
-    void gone.then(async (own) => {
-      const films = await all();
-      for (const f of own) films.set(f.key, f);
-      await write((place) => own.forEach((f) => place.put(f)));
-      tell();
-    });
+  return () => void gone.then(bringBack);
 }
 
 /** The newest first. */

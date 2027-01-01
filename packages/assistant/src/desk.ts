@@ -1,8 +1,9 @@
-import { titleOf, type Fault, type Item, type Lang, type Text } from '@coff/catalog';
+import { isOwn, OWN, titleOf, type Fault, type Item, type Lang, type Text } from '@coff/catalog';
 import { checkProject, type End, type Finding, type Lesson, type Placed, type Project } from '@coff/project';
 import { runsSketches, withChips } from '@coff/sketch';
 import { change, type Change, type Stock } from './build.ts';
-import { guard, programOf } from './clash.ts';
+import { changeChip, type ChipWish } from './chip.ts';
+import { chipText, guard, guardChip, programOf } from './clash.ts';
 import { circuitOf, findExamples, findParts, nearParts, PROMISED, tellExamples, tellFaults, tellLibraries, type Listed, type ListedExample } from './find.ts';
 import type { Photo } from './messages.ts';
 import { pngOf } from './png.ts';
@@ -90,10 +91,14 @@ export function tellChange(before: Project, after: Project): Text {
   const bare = ({ code: _, files: __, ...rest }: Placed) => JSON.stringify(rest);
   const other = after.items.filter((p) => old.has(p.uid) && bare(p) !== bare(old.get(p.uid)!)).length;
   const has = (project: Project, w: Project['wires'][number]) => project.wires.some((x) => (same(x.from, w.from) && same(x.to, w.to)) || (same(x.from, w.to) && same(x.to, w.from)));
+  const chips = Object.keys(after.chips ?? {}).filter((n) => chipText(after, n) !== chipText(before, n)).length;
+  const less = Object.keys(before.chips ?? {}).filter((n) => chipText(after, n) === undefined).length;
   const drawn = after.wires.filter((w) => !has(before, w)).length;
   const cut = before.wires.filter((w) => !has(after, w)).length;
   const many = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
   const said = [
+    chips && [chips === 1 ? 'bir çip yazdı' : `${chips} çip yazdı`, chips === 1 ? 'wrote a chip' : `wrote ${chips} chips`],
+    less && [less === 1 ? 'bir çipi kaldırdı' : `${less} çipi kaldırdı`, less === 1 ? 'took a chip away' : `took ${less} chips away`],
     put.length && [`${put.length} parça koydu`, `placed ${many(put.length, 'part')}`],
     drawn && [`${drawn} kablo çekti`, `drew ${many(drawn, 'wire')}`],
     wrote && [wrote === 1 ? 'programı yazdı' : `${wrote} program yazdı`, wrote === 1 ? 'wrote the program' : `wrote ${wrote} programs`],
@@ -137,22 +142,28 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
     const project = circuitOf(lesson, (p) => runsSketches(known.get(p.item) ?? { kind: 'part' }), words);
     return { project, items: withChips(await load(project.items.map((p) => p.item)), project), check: lesson.check };
   };
-  /** Programs on the desk that the model read or wrote itself. */
+  /** Programs on the desk that the model read or wrote itself, and the chips of the project as `own/<name>`. */
   const programs = new Map<string, string>();
   const learn = (project: Project, uids: Iterable<string> = project.items.map((p) => p.uid)) => {
     for (const uid of uids) programs.set(uid, programOf(project.items.find((p) => p.uid === uid) ?? {}));
   };
-  /** The circuit on the desk as it would be after a change. The person may move things while the parts are loading, so it begins anew until nothing did. */
-  const afterwards = async (wish: Change, seen: Project | undefined) => {
-    const named = Object.values(wish.parts ?? {}).flatMap((p) => (typeof p === 'string' ? p : (p.part ?? [])));
+  const learnChips = (project: Project, names: Iterable<string> = Object.keys(project.chips ?? {})) => {
+    for (const name of names) programs.set(OWN + name, chipText(project, name) ?? '');
+  };
+  /** The circuit on the desk with its items and those with these ids. The person may move things while they are loading, so it begins anew until nothing did. */
+  const still = async (named: readonly string[] = []) => {
     for (let tries = 0; ; tries++) {
       const before = desk.project();
       const items = withChips(await load([...before.items.map((p) => p.item), ...named]), before);
-      if (desk.project() !== before && tries < 9) continue;
-      const stock: Stock = { get: (id) => items.get(id), take: (ids) => new Map([...new Set(ids)].flatMap((id) => (items.has(id) ? [[id, items.get(id)!] as const] : []))), near: (id, lang) => nearParts(desk.parts, id, lang) };
-      guard(wish, seen, before, programs, items, desk.lang);
-      return { before, after: change(before, wish, stock, desk.lang), items };
+      if (desk.project() === before || tries > 8) return { before, items };
     }
+  };
+  /** The circuit on the desk as it would be after a change. */
+  const afterwards = async (wish: Change, seen: Project | undefined) => {
+    const { before, items } = await still(Object.values(wish.parts ?? {}).flatMap((p) => (typeof p === 'string' ? p : (p.part ?? []))));
+    const stock: Stock = { get: (id) => items.get(id), take: (ids) => new Map([...new Set(ids)].flatMap((id) => (items.has(id) ? [[id, items.get(id)!] as const] : []))), near: (id, lang) => nearParts(desk.parts, id, lang) };
+    guard(wish, seen, before, programs, items, desk.lang);
+    return { before, after: change(before, wish, stock, desk.lang), items };
   };
   const put = async (wish: Change, seen: Project | undefined) => {
     const { before, after, items } = await afterwards(wish, seen);
@@ -169,7 +180,7 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
       return { text: tellFound(some, Number(limit ?? 15), desk.lang), line: { tr: `“${words as string}” aradı, ${some.found.length} sonuç`, en: `Searched for “${words as string}”, ${some.found.length} found` } };
     }),
     describe_part: tool('describe_part', 'Bir parçaya bakıyor', 'Looking at a part', async ({ id }) => {
-      const item = await desk.item(id as string);
+      const item = isOwn(id as string) ? withChips(new Map(), desk.project()).get(id as string) : await desk.item(id as string);
       if (!item) throw new Wrong(noPart(id as string, nearParts(desk.parts, id as string, desk.lang)));
       const { tr, en } = titleOf(item);
       return { text: tellItem(item, desk.lang), line: { tr: `Pinlerine ve sınırlarına baktı: ${tr}`, en: `Looked at the pins and limits: ${en}` } };
@@ -178,10 +189,22 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
       const { project, items } = await get(file);
       if (file !== undefined) return { text: tellProject(project, items, desk.lang), line: { tr: 'Bir örneği okudu', en: 'Read an example' } };
       learn(project);
-      if (!project.items.length) return { text: 'The desk is empty.', line: { tr: 'Masaya baktı, boş', en: 'Looked at the desk, it is empty' }, saw: project };
+      learnChips(project);
+      if (!project.items.length && !project.chips) return { text: 'The desk is empty.', line: { tr: 'Masaya baktı, boş', en: 'Looked at the desk, it is empty' }, saw: project };
       return { text: tellProject(project, items, desk.lang), line: { tr: 'Devreyi okudu', en: 'Read the circuit' }, saw: project };
     }),
     write_circuit: tool('write_circuit', 'Devreyi kuruyor', 'Building the circuit', (wish, { seen }) => put(wish as Change, seen)),
+    write_chip: tool('write_chip', 'Bir çip yazıyor', 'Writing a chip', async (given, { seen }) => {
+      const wish = given as unknown as ChipWish;
+      const { before, items } = await still();
+      guardChip(wish, seen, before, programs, items, desk.lang);
+      const { project: after, told } = changeChip(before, wish, desk.lang);
+      const line = tellChange(before, after);
+      const changed = JSON.stringify(before) !== JSON.stringify(after);
+      if (changed) desk.change(after, line);
+      learnChips(after, [wish.name]);
+      return { line, changed, saw: after, text: told.join('\n') };
+    }),
     check_circuit: tool('check_circuit', 'Bağlantılara bakıyor', 'Checking the connections', async ({ file }) => {
       const { project, items } = await get(file);
       const found = checkProject(project, items).filter((f) => f.level !== 'info').length;

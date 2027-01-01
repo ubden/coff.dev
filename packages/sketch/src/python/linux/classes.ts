@@ -82,7 +82,7 @@ function look(m: Runner, o: Value, name: string): Value | undefined {
     }
     if (o.cls.is(EXCEPTION_GROUP) && (name === 'message' || name === 'exceptions')) return name === 'message' ? (o.args[0] ?? null) : new Tuple(groupOf(o));
     if (o.cls.is(SYSTEM_EXIT) && name === 'code') return o.args.length > 1 ? new Tuple(o.args) : (o.args[0] ?? null);
-    if (o.cls.is(V.IMPORT_ERROR) && (name === 'msg' || name === 'name')) return name === 'msg' ? (o.args[0] ?? null) : (/'(.*)'/.exec(str(o.args[0]))?.[1] ?? null);
+    if (o.cls.is(V.IMPORT_ERROR) && (name === 'msg' || name === 'name')) return name === 'msg' ? (o.args[0] ?? null) : (o.of instanceof Module ? o.of.name : /^No module named '([^']*)'/.exec(str(o.args[0]))?.[1] ?? null);
   }
   if (name === '__dict__' && o instanceof Instance) return new Attributes(o);
   if (name === '__doc__') return null;

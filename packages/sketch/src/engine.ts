@@ -39,6 +39,6 @@ export interface Program {
   /** Names of the files it is made of. The first one is `source` and has none. */
   readonly files: readonly string[];
   start(world: World): Engine;
-  /** Its variables and what is in them now. Without an engine only their names. */
-  values(engine?: Engine): { name: string; value: string }[];
+  /** Its variables and what is in them now. Without an engine only their names. `halted`: the time stands still, so those of the function at work can be looked at too. */
+  values(engine?: Engine, halted?: boolean): { name: string; value: string }[];
 }

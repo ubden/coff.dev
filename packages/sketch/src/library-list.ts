@@ -309,8 +309,8 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
   memory: [['os', 'os uos', 'Karttaki dosyalar ve klasörler', 'Files and folders on the board']],
   pins: [
     ['machine', 'machine umachine', 'Kartın pinleri, analog giriş, PWM, I2C, SPI ve seri hat', 'Pins of the board, analog inputs, PWM, I2C, SPI and serial lines'],
-    ['rp2', 'rp2 _rp2', 'Raspberry Pi Pico çipine özel işler', 'What only the chip of the Raspberry Pi Pico can do'],
-    ['picozero', 'picozero', 'Pico için kısa ve kolay komutlar: LED, düğme, buzzer', 'Short and easy commands for a Pico: LED, button, buzzer'],
+    ['rp2', 'rp2 _rp2', 'Raspberry Pi Pico çipine özel işler', 'What only the chip of the Raspberry Pi Pico can do', ['rp2040']],
+    ['picozero', 'picozero', 'Pico için kısa ve kolay komutlar: LED, düğme, buzzer', 'Short and easy commands for a Pico: LED, button, buzzer', ['rp2040']],
   ],
   radio: [
     ['aioble', 'aioble', 'Bluetooth LE: telefonla ve öteki kartlarla konuşur', 'Bluetooth LE, to a phone and to other boards', ['esp32', 'rp2040']],
@@ -326,14 +326,15 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
   ],
   core: [
     ['asyncio', 'asyncio uasyncio', 'Aynı anda yürüyen işler', 'Several jobs side by side'],
-    ['_thread', '_thread', 'İkinci çekirdekte ya da yan yana çalışan işler', 'Work on the second core or side by side'],
+    ['_thread', '_thread', 'İkinci çekirdekte ya da yan yana çalışan işler', 'Work on the second core or side by side', ['esp32', 'rp2040']],
     ['random', 'random urandom', 'Rastgele sayılar', 'Random numbers'],
     ['math', 'math', 'Kök, sinüs ve benzeri işlemler', 'Roots, sines and the like'],
     ['struct', 'struct ustruct', 'Sayılar ile baytlar arasında çevirme', 'Turns numbers into bytes and back'],
     ['re', 're ure', 'Metinde kalıp arama', 'Finds patterns in text'],
     ['collections', 'collections ucollections heapq uheapq array uarray', 'Sıralar ve sıkı listeler', 'Queues and compact lists'],
     ['sys', 'sys gc micropython errno uerrno io uio select uselect binascii ubinascii', 'Dilin ve belleğin ayarları', 'Settings of the language and its memory'],
-    ['esp32', 'esp32 esp', 'ESP çiplerine özel işler', 'What only ESP chips can do'],
+    ['esp32', 'esp32', 'ESP32 çipine özel işler', 'What only the ESP32 chip can do', ['esp32']],
+    ['esp', 'esp', 'ESP çiplerinin belleği ve ayarları', 'Memory and settings of ESP chips', ['esp32', 'esp8266']],
   ],
 };
 
@@ -400,7 +401,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
 const read = (table: Partial<Record<LibraryKind, Row[]>>, language: BuiltIn['language']): BuiltIn[] =>
   LIBRARY_KINDS.flatMap((kind) => (table[kind] ?? []).map(([name, heads, tr, en, chips]): BuiltIn => ({ name, kind, heads: heads.split(' '), about: { tr, en }, language, ...(chips && { chips }) })));
 
-export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux')];
+export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const }))];
 
 /** Those that have all of these words in their name, their headers or what they are for. */
 export const searchBuiltIn = (words: string, from: readonly BuiltIn[] = BUILT_IN): BuiltIn[] => {

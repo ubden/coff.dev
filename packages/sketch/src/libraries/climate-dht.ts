@@ -1,5 +1,6 @@
 import { mode, takes, write } from '../core.ts';
 import { Dht } from '../devices/climate-dht.ts';
+import { unheard } from '../devices/own.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { giveEvent, OneSensor } from './climate-sensor.ts';
@@ -52,7 +53,9 @@ function exchange(m: Machine, pin: number, type: number): number[] | undefined {
   if (!sensor) {
     const other = [...world.chip.pins].find(([n]) => n !== pin && sensors(n).length);
     const name = world.chip.pins.get(pin)?.id ?? pin;
-    if (other) world.note('dht pin', `DHT sensörü ${other[1].id} pinine bağlı, program ise ${name} pinini kullanıyor. Bu yüzden sonuç "nan" oluyor.`, `The DHT sensor is connected to pin ${other[1].id}, but the program uses pin ${name}. That is why the result is "nan".`);
+    const own = unheard(world.bus.at(pin), 'DHT');
+    if (own) world.note('dht pin', own.tr, own.en);
+    else if (other) world.note('dht pin', `DHT sensörü ${other[1].id} pinine bağlı, program ise ${name} pinini kullanıyor. Bu yüzden sonuç "nan" oluyor.`, `The DHT sensor is connected to pin ${other[1].id}, but the program uses pin ${name}. That is why the result is "nan".`);
     else world.note('dht pin', `${name} pininde cevap veren DHT sensörü yok, bu yüzden sonuç "nan" oluyor. DATA ucunu bu pine, VDD ucunu + hattına, GND ucunu GND pinine bağla.`, `No DHT sensor answers on pin ${name}, that is why the result is "nan". Connect DATA to this pin, VDD to plus and GND to GND.`);
   }
   if (bytes.length !== 5) {
