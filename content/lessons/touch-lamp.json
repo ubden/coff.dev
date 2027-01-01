@@ -269,5 +269,48 @@
     "en": "Use a shorter wire and keep it away from the others. If that is not enough, write idle / 3 instead of idle / 4; the program then waits for a bigger change."
    }
   }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "touched": [
+      "GPIO4"
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "touched": [
+      "GPIO4"
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "led": false
+   }
+  }
  ]
 }

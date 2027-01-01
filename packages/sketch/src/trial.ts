@@ -30,6 +30,8 @@ export interface TrialOptions {
   patience?: number;
   /** What hands do before the power comes, by the uid of the part. */
   hands?: Readonly<Record<string, Hands>> | undefined;
+  /** The time in the world when the power comes, "2026-10-25T06:59:50Z". The programs are built at that moment. */
+  clock?: string | undefined;
 }
 
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
@@ -60,9 +62,10 @@ export class Trial {
   /** What was printed and no check has looked at. */
   private heard = '';
 
-  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {} }: TrialOptions = {}) {
+  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
     this.lesson = lesson;
     this.hands = new Map(Object.entries(hands));
+    if (clock !== undefined) this.starts = Date.parse(clock) / 1000;
     this.lang = lang;
     this.until = performance.now() + patience;
     const { project } = lesson;
@@ -77,7 +80,7 @@ export class Trial {
       const code = placed.code ?? lesson.code?.[lang];
       if (item?.kind !== 'board' || !code) continue;
       const files = placed.code === undefined ? lesson.files?.[lang] : placed.files;
-      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries });
+      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries, now: this.starts });
       const name = this.called.name(placed.uid);
       if (problem) this.problems.push(t(`${name} programı kabul etmiyor. ${problem.file ? `${problem.file}, satır` : 'Satır'} ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. ${problem.file ? `${problem.file}, line` : 'Line'} ${problem.line}: ${problem.text.en}`));
       else this.programs.set(placed.uid, program);
@@ -309,7 +312,9 @@ export class Trial {
     const partOf = (name: string) => this.partOf(name);
     const uidOf = (name: string) => partOf(name)[0];
     if (check.clock !== undefined) this.starts = Date.parse(check.clock) / 1000 - this.rig.bench.time;
-    if (check.hold) this.hold(Object.fromEntries(Object.entries(check.hold).map(([name, hands]) => [uidOf(name), hands])));
+    // A finger goes to a pin by any of its names, `esp.GPIO4` or `esp.D4`.
+    const touch = (uid: string, pins: string[]) => pins.map((name) => this.called.pin(uid, name)?.id ?? (bad(t(`${uid} üzerinde ${name} pini yok`, `${uid} has no pin ${name}`)), name));
+    if (check.hold) this.hold(Object.fromEntries(Object.entries(check.hold).map(([name, hands]) => [uidOf(name), hands.touched ? { ...hands, touched: touch(uidOf(name), hands.touched) } : hands])));
     this.begin();
     if (check.send !== undefined) for (const c of this.rig.controllers) c.send(check.send);
     const { bench, wiring } = this.rig;
@@ -469,7 +474,7 @@ function printOf(picture: Picture | undefined): string | undefined {
 
 /** Runs the finished circuit of a lesson through everything it promises. Empty: it does all of it, and nothing on the way was wrong. */
 export function tryLesson(lesson: Pick<Lesson, 'project' | 'code' | 'language' | 'check'>, items: Items, lang?: 'tr' | 'en'): string[] {
-  const trial = new Trial(lesson, items, lang);
+  const trial = new Trial(lesson, items, lang, { clock: lesson.check?.[0]?.clock });
   if (!trial.problems.length) (lesson.check ?? [{ run: 0.4 }]).forEach((c, i) => trial.check(c, `check ${i + 1}`));
   return trial.problems;
 }

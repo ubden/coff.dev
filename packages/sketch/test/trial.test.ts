@@ -182,6 +182,7 @@ describe('a finger on a pin', () => {
     const check = [{ run: 0.3, said: 'nobody', unsaid: 'finger' }, { hold: { u: { touched: ['GPIO4'] } }, run: 0.3, said: ['finger', 'finger'] }, { hold: { u: {} }, run: 0.2 }, { run: 0.2, unsaid: 'finger' }];
     expect(wrong({ u: ESP }, [], check, code)).toEqual([]);
     expect(wrong({ u: ESP }, [], [{ hold: { u: { touched: ['GPIO5'] } }, run: 0.3, said: 'finger' }], code).join()).toMatch(/was not printed/);
+    expect(wrong({ u: ESP }, [], [{ hold: { u: { touched: ['GPIO99'] } }, run: 0.3 }], code).join()).toContain('u has no pin GPIO99');
   });
 });
 
@@ -196,6 +197,12 @@ describe('the time in the world', () => {
     expect(wrong(sky, wires, [{ run: 6, until: ['GPRMC,093004.00,A'] }], code)).toEqual([]);
     expect(wrong({ u: { item: 'raspberry-pi/4-model-b', code: 'from datetime import datetime, timezone\nprint(datetime.now(timezone.utc))', language: 'python' } }, [], [{ run: 5, until: ['2027-03-14 09:30'] }])).toEqual([]);
   });
+  it('builds its programs when the power comes, and not on the day of the test', () => {
+    const code = 'void setup() { Serial.begin(9600); Serial.print(__DATE__); Serial.print(" "); Serial.println(__TIME__); } void loop() {}';
+    expect(wrong({ u: 'arduino/uno-r3' }, [], [{ run: 0.2, said: 'Mar 14 2027 09:30:00' }], code)).toEqual([]);
+    expect(wrong({ u: 'arduino/uno-r3' }, [], [{ clock: '2026-10-05T00:04:30Z', run: 0.2, said: 'Oct  5 2026 00:04:30' }], code)).toEqual([]);
+  });
+
   it('is what the first check says', () => {
     const clock = '2026-10-25T06:59:50Z';
     expect(wrong({ u: 'espressif/esp32-devkitc-v4' }, [], [{ clock, run: 20, noted: 'clock of your computer', until: ['2026-10-25 0'] }], net)).toEqual([]);

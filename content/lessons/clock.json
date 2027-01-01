@@ -345,5 +345,75 @@
     "en": "The program sets the time only if the module has forgotten it. Upload it once with the rtc.adjust line outside the if, then upload the normal version again. In countries with daylight saving time a button that moves the clock one hour ahead with every press is handier."
    }
   }
+ ],
+ "check": [
+  {
+   "clock": "2027-05-01T14:04:30Z",
+   "run": 2,
+   "unsaid": "No clock module",
+   "lit": {
+    "tm.0a": false,
+    "tm.0b": true,
+    "tm.0c": true,
+    "tm.0d": false,
+    "tm.0e": false,
+    "tm.0f": false,
+    "tm.0g": false,
+    "tm.1a": false,
+    "tm.1b": true,
+    "tm.1c": true,
+    "tm.1d": false,
+    "tm.1e": false,
+    "tm.1f": true,
+    "tm.1g": true,
+    "tm.2a": true,
+    "tm.2b": true,
+    "tm.2c": true,
+    "tm.2d": true,
+    "tm.2e": true,
+    "tm.2f": true,
+    "tm.2g": false,
+    "tm.3a": false,
+    "tm.3b": true,
+    "tm.3c": true,
+    "tm.3d": false,
+    "tm.3e": false,
+    "tm.3f": true,
+    "tm.3g": true
+   }
+  },
+  {
+   "run": 30,
+   "lit": {
+    "tm.0a": false,
+    "tm.0b": true,
+    "tm.0c": true,
+    "tm.0d": false,
+    "tm.0e": false,
+    "tm.0f": false,
+    "tm.0g": false,
+    "tm.1a": false,
+    "tm.1b": true,
+    "tm.1c": true,
+    "tm.1d": false,
+    "tm.1e": false,
+    "tm.1f": true,
+    "tm.1g": true,
+    "tm.2a": true,
+    "tm.2b": true,
+    "tm.2c": true,
+    "tm.2d": true,
+    "tm.2e": true,
+    "tm.2f": true,
+    "tm.2g": false,
+    "tm.3a": true,
+    "tm.3b": false,
+    "tm.3c": true,
+    "tm.3d": true,
+    "tm.3e": false,
+    "tm.3f": true,
+    "tm.3g": true
+   }
+  }
  ]
 }

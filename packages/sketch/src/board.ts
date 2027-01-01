@@ -674,6 +674,12 @@ const WAKES: Record<string, readonly number[]> = {
 /** Boards whose Arduino core counts the pins by what is printed next to them. MicroPython counts every pin by the number of the chip. */
 const PRINTED = /^arduino\/nano-(esp32|rp2040-connect)$/;
 
+/** Day and hour of building as a compiler writes them, on the clock of this place or of another one. */
+export function stampOf(at: Date, timeZone?: string): { __DATE__: string; __TIME__: string } {
+  const part = (options: Intl.DateTimeFormatOptions) => at.toLocaleString('en-US', { ...options, ...(timeZone && { timeZone }) });
+  return { __DATE__: `"${part({ month: 'short' })} ${part({ day: 'numeric' }).padStart(2)} ${part({ year: 'numeric' })}"`, __TIME__: `"${part({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })}"` };
+}
+
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
 export function boardOf(item: Item, language?: Language): Board | undefined {
   const python = language === 'python' && PRINTED.test(item.id);
@@ -829,11 +835,10 @@ function read(item: Item, python: boolean): Board | undefined {
     ...MACROS,
     // As every compiler writes them, each time it runs: a day below 10 has a space in front.
     get __DATE__() {
-      const now = new Date();
-      return `"${now.toLocaleDateString('en-US', { month: 'short' })} ${String(now.getDate()).padStart(2)} ${now.getFullYear()}"`;
+      return stampOf(new Date()).__DATE__;
     },
     get __TIME__() {
-      return `"${new Date().toTimeString().slice(0, 8)}"`;
+      return stampOf(new Date()).__TIME__;
     },
     __FILE__: '"sketch.ino"',
   };

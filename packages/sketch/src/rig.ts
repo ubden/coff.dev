@@ -2,7 +2,7 @@ import type { Item } from '@coff/catalog';
 import { isFlat, isPulse, resetsOf, type Bench, type ChipState, type PinHand } from '@coff/project';
 import { wakeUp } from './avr.ts';
 import type { Beside } from './beside.ts';
-import { boardOf, type Board } from './board.ts';
+import { boardOf, stampOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
 import { isStrip } from './devices/lights.ts';
@@ -34,7 +34,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
     return { problem: { line: 1, col: 1, length: 1, text: { tr: `${item.name} MicroPython çalıştırmaz. Programı Arduino diliyle yaz ya da ESP32 veya Raspberry Pi Pico gibi MicroPython çalıştıran bir kart seç.`, en: `${item.name} does not run MicroPython. Write the program in the Arduino language, or take a board that runs MicroPython, such as an ESP32 or a Raspberry Pi Pico.` } } };
   try {
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
-    const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints }, more);
+    const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: more.now === undefined ? board.macros : { ...board.macros, ...stampOf(new Date(more.now * 1000), 'UTC') }, always: board.always, hints: board.hints }, more);
     return {
       program: {
         language,

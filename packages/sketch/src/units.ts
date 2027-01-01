@@ -11,6 +11,8 @@ export interface More {
   libraries?: readonly OwnLibrary[] | undefined;
   /** Reads the functions of libraries as well that nobody calls, to find out what in them does not work here. */
   whole?: boolean;
+  /** When the program is built, in seconds since 1970, for a run that has to go the same way every day. Its day and hour are those of Greenwich. */
+  now?: number | undefined;
 }
 
 /** A part of the program that the compiler reads on its own: the sketch with all its tabs, or one .cpp file. It only knows what is written in it and in the headers it includes. */
