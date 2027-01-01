@@ -1080,7 +1080,7 @@ export class Bench {
     }
     // What a servo takes depends on what it does.
     // The heater of a gas sensor takes the same all the time. Where its maker only gives the most, that is the number.
-    const needs = item.works?.as === 'servo' ? undefined : (limit('supplyMilliamps') ?? (item.works?.as === 'sensor' ? limit('supplyMilliampsPeak') : undefined));
+    const needs = item.works?.as.startsWith('servo') ? undefined : (limit('supplyMilliamps') ?? (item.works?.as === 'sensor' ? limit('supplyMilliampsPeak') : undefined));
     if (item.works?.draws) return;
     if (item.category === 'motor' && item.pins.length === 2) {
       const top = limit('supplyVoltsMax');

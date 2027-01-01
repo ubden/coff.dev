@@ -121,9 +121,11 @@ export interface Gives {
 }
 
 export interface Turns {
-  /** Servo: microseconds of the pulse at both ends. */
+  /** Servo: microseconds of the pulse at both ends. For one without an end those of full speed one way and the other. */
   pulse?: [from: number, to: number];
-  /** Servo: degrees between both ends. Stepper: degrees of one full step at the shaft. */
+  /** Servo without an end: how many microseconds around the middle of `pulse` leave it standing still. */
+  still?: number;
+  /** Servo: degrees between both ends, 360 without an end. Stepper: degrees of one full step at the shaft. */
   degrees: number;
   /** Degrees in a second when it goes as fast as it can. */
   speed: number;
@@ -230,6 +232,8 @@ export const WORKS = {
   ranger: { trigger: 'one', echo: 'one' },
   /** Goes to the place that the length of the pulses says, see `turns`. */
   servo: { signal: 'one' },
+  /** Turns without end, as fast as the length of the pulses says, see `turns` and `draws`. */
+  'servo-endless': { signal: 'one' },
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
@@ -491,17 +495,19 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     if (g.snaps && (g.at?.length !== 2 || g.holds || g.swings)) bad(`"snaps" at "${out}" needs two pairs and stands alone`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
   }
-  if (['servo', 'stepper'].includes(works.as) !== !!works.turns) bad('"turns" belongs to a servo or a stepper');
+  const endless = works.as === 'servo-endless';
+  if (['servo', 'servo-endless', 'stepper'].includes(works.as) !== !!works.turns) bad('"turns" belongs to a servo or a stepper');
   if (works.turns) {
-    const { pulse, degrees, speed } = works.turns;
-    if (!(degrees > 0) || !(speed > 0) || (works.as === 'servo') !== !!pulse || (pulse && !(pulse[0] < pulse[1]))) bad('"turns" needs "degrees", "speed" and for a servo a rising "pulse"');
+    const { pulse, still, degrees, speed } = works.turns;
+    if (endless ? !works.draws || !(still! >= 0) || !pulse || still! >= pulse[1] - pulse[0] : still !== undefined) bad('"still" and "draws" belong to a servo without an end, and the dead band is smaller than the range of the pulse');
+    if (!(degrees > 0) || !(speed > 0) || works.as.startsWith('servo') !== !!pulse || (pulse && !(pulse[0] < pulse[1]))) bad('"turns" needs "degrees", "speed" and for a servo a rising "pulse"');
   }
   if ((works.as === 'motor') !== !!works.spins) bad('"spins" belongs to the behaviour "motor"');
   if (works.spins && (works.spins.length < 2 || works.spins[0]![1] !== 0 || !rises(works.spins))) bad('"spins" needs two rising pairs or more, and the first one has 0 turns');
   if (works.steps !== undefined ? !works.draws || !(works.steps > 0) || !jobOf(works, 'a').length || !jobOf(works, 'b').length : works.as === 'motor' && jobOf(works, 'a').length + jobOf(works, 'b').length) bad('"steps" belongs to a "motor" with "draws" and with pins for "a" and "b"');
   if (works.draws) {
     const { at, free, held, torque = 1 } = works.draws;
-    if (!works.spins || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "motor" without a transistor in front of it, and needs "load" in "senses"');
+    if ((!works.spins && !endless) || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "servo-endless" or a "motor" without a transistor in front of it, and needs "load" in "senses"');
     if (!(at > 0) || !(free > 0) || !(held > free) || !(torque > 0)) bad('"draws" needs a voltage "at", and "held" above "free"');
   }
   if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');

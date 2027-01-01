@@ -1,5 +1,6 @@
 import { senseOf, type Works } from '@coff/catalog';
 import type { Kit } from './chips.ts';
+import { buildEndless } from './endless.ts';
 import { Block, Curve, junction, Line, Reader } from './flow.ts';
 import { above, clamp } from './math.ts';
 
@@ -324,6 +325,9 @@ export function buildMover(kit: Kit): boolean {
       chip.turn = () => ({ turn: degrees / 2 - place(), shows: place() });
       return true;
     }
+    case 'servo-endless':
+      buildEndless(kit);
+      return true;
     case 'stepper': {
       const coils = list('coils');
       const common = list('common')[0];

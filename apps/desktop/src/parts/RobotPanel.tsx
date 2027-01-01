@@ -67,8 +67,9 @@ export function RobotPanel(props: Props) {
   };
   const looks = ['red', 'blue', 'green', 'wood'] as const;
   const placedOf = (uid: string) => project.items.find((p) => p.uid === uid)!;
-  const flip = (uid: string, flipped: boolean) => {
-    const { flipped: _, ...rest } = drive?.seats?.[uid] ?? {};
+  /** What the seat says counts here: some motors already turn the other way on one side. */
+  const flip = (uid: string) => {
+    const { flipped, ...rest } = drive?.seats?.[uid] ?? {};
     setDrive({ seats: { ...drive?.seats, [uid]: { ...rest, ...(!flipped && { flipped: true as const }) } } });
   };
   /** The usual robot needs no word. Its place goes with it when the new one cannot use it. */
@@ -155,7 +156,7 @@ export function RobotPanel(props: Props) {
                     {belt || fit.body === 'car' ? '' : `${plotter ? 'XY'[i] : text(fit.body === 'drone' ? (x > 0 ? (side === 'left' ? R.leftFront : R.rightFront) : side === 'left' ? R.leftBack : R.rightBack) : side === 'left' ? R.leftWheel : R.rightWheel)}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
                   </button>
                   {speed !== undefined && <b>{text(R.perMinute).replace('{}', number(Math.round((flipped ? -1 : 1) * speed) || 0))}</b>}
-                  <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
+                  <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid)}>
                     {text(R.flip)}
                   </button>
                 </li>
@@ -175,7 +176,7 @@ export function RobotPanel(props: Props) {
                 </button>
                 {run?.life && <b>{number(Math.round(run.life.bearing(uid)))}°</b>}
                 {flipped !== undefined && (
-                  <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
+                  <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid)}>
                     {text(R.flip)}
                   </button>
                 )}

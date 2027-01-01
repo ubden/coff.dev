@@ -214,6 +214,64 @@ describe('small stepper 28BYJ-48', () => {
   });
 });
 
+describe('servo FS90R, which turns without end', () => {
+  const desk = () => wire({ u: uno, s: 'feetech/fs90r', p: 'generic/battery-aa-4' }, ['p:+ s:VCC', 'p:- s:GND', 'u:GND1 p:-', 'u:D9 s:Signal']);
+  const go = (b: Bench, us: number, seconds: number, load = 0) => {
+    b.setHands(hands({ u: { pins: { D9: { hertz: 50, duty: us / 20_000 } } }, s: { sense: { load } } }));
+    b.run(seconds);
+    return b.turn('s')!.perMinute!;
+  };
+  const milliamps = (b: Bench) => Math.abs(b.look().amps('s', 'VCC')!) * 1000;
+
+  it('takes its speed and its way round from the pulse', () => {
+    const b = desk();
+    expect(go(b, 1500, 0.5)).toBe(0);
+    // Four cells give 6 V, so it is quicker than the 80 turns a minute at 4.8 V.
+    const fast = go(b, 2300, 1);
+    expect(fast).toBeGreaterThan(90);
+    expect(fast).toBeLessThan(105);
+    expect(go(b, 700, 1)).toBeCloseTo(-fast, 0);
+    const slow = go(b, 1700, 1);
+    expect(slow).toBeGreaterThan(0.1 * fast);
+    expect(slow).toBeLessThan(0.4 * fast);
+  });
+
+  it('stands still within its dead band, where write(90) of the library is', () => {
+    const b = desk();
+    expect(go(b, 1472, 0.5)).toBe(0);
+    expect(go(b, 1540, 0.5)).toBe(0);
+    expect(go(b, 1560, 0.5)).toBeGreaterThan(0);
+  });
+
+  it('keeps turning past a full turn, and stops when the pulses end', () => {
+    const b = desk();
+    go(b, 2300, 0.5);
+    const seen = new Set<number>();
+    for (let i = 0; i < 40; i++) {
+      b.run(0.05);
+      seen.add(Math.floor(b.turn('s')!.shows / 90));
+    }
+    expect([...seen].sort()).toEqual([0, 1, 2, 3]);
+    b.setHands(hands({ u: { pins: { D9: 'low' } } }));
+    b.run(1.5);
+    expect(b.turn('s')!.perMinute).toBe(0);
+  });
+
+  it('takes little when it stands, more when it turns and the most when it is held', () => {
+    const b = desk();
+    go(b, 1500, 0.5);
+    expect(milliamps(b)).toBeCloseTo(6, 0);
+    go(b, 2300, 0.02);
+    b.run(0.02);
+    expect(milliamps(b)).toBeGreaterThan(400);
+    go(b, 2300, 1);
+    expect(milliamps(b)).toBeGreaterThan(110);
+    expect(milliamps(b)).toBeLessThan(170);
+    expect(go(b, 2300, 1, 100)).toBeCloseTo(0, 0);
+    expect(milliamps(b)).toBeGreaterThan(650);
+  });
+});
+
 describe('big servo MG996R', () => {
   it('has its own pulses and its own speed', () => {
     const b = wire({ u: uno, s: 'towerpro/mg996r', p: 'generic/battery-aa-4' }, ['p:+ s:VCC', 'p:- s:GND', 'u:GND1 p:-', 'u:D9 s:Signal']);

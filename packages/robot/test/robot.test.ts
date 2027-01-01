@@ -21,6 +21,8 @@ const LIGHT = load('parts/generic/ldr-5mm/part.json');
 const CELL = load('parts/generic/battery-holder-18650/part.json');
 const BREADBOARD = load('parts/generic/breadboard-400/part.json');
 const RESISTOR = load('parts/generic/resistor/part.json');
+const ENDLESS = load('parts/feetech/fs90r/part.json');
+const CELLS = load('parts/generic/battery-aa-4/part.json');
 
 const put = (uid: string, item: string, x: number, y = 0, rot: Placed['rot'] = 0): Placed => ({ uid, item, at: [x, y], rot });
 const project = (placed: Placed[], wires: [End, End][] = [], drive?: Drive): Project => ({ format: 1, name: 't', items: placed, wires: wires.map(([from, to], i) => ({ id: `w${i}`, from, to, color: 'red' })), ...(drive && { drive }) });
@@ -236,5 +238,26 @@ describe('Life', () => {
     expect(Math.abs(degrees(life.robot.pose.a))).toBeLessThan(1);
     expect(news).toBeGreaterThan(10);
     expect(bench.sense('s', 'centimetres')).toBeLessThan(before - 5);
+  });
+
+  it('drives on two servos without an end, which look outwards and so get opposite pulses', () => {
+    const placed = [put('l', ENDLESS, 0, 0), put('r', ENDLESS, 200, 0), put('u', UNO, 0, 100), put('b', CELLS, 100, 200)];
+    const wires: [End, End][] = [...['l', 'r'].flatMap((uid): [End, End][] => [[[uid, 'VCC'], ['b', '+']], [[uid, 'GND'], ['b', '-']]]), [['u', 'GND1'], ['b', '-']], [['u', 'D9'], ['l', 'Signal']], [['u', 'D10'], ['r', 'Signal']]];
+    const p = project(placed, wires, { place: 'room' });
+    const fit = fitOf(p);
+    expect([fit.body, fit.wheels.map((w) => [w.uid, w.side, w.flipped])]).toEqual(['wheels', [['l', 'left', false], ['r', 'right', true]]]);
+    const drives = (left: number, right: number) => {
+      const pulse = (us: number) => ({ hertz: 50, duty: us / 20_000 });
+      const hands: AllHands = new Map([['u', { pins: { D9: pulse(left), D10: pulse(right) } }]]);
+      const life = new Life(fit, placeFor(p.drive));
+      const bench = new Bench(p, items, life.hands(hands));
+      const from = life.robot.pose.a;
+      for (let i = 0; i < 200; i++) (bench.run(0.005), life.follow(bench, 0.005));
+      return [life.robot.pace, degrees(life.robot.pose.a - from)];
+    };
+    const [pace, turned] = drives(2300, 700) as [number, number];
+    expect(pace).toBeGreaterThan(50);
+    expect(Math.abs(turned)).toBeLessThan(1);
+    expect(Math.abs(drives(2300, 2300)[1]!)).toBeGreaterThan(40);
   });
 });

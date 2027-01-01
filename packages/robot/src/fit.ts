@@ -129,7 +129,7 @@ export interface Fit {
   fans?: string[];
 }
 
-export const isWheelMotor = (item: Item): boolean => item.works?.as === 'stepper' || (item.works?.as === 'motor' && (item.works.spins?.at(-1)?.[1] ?? Infinity) <= QUICKEST);
+export const isWheelMotor = (item: Item): boolean => item.works?.as === 'stepper' || item.works?.as === 'servo-endless' || (item.works?.as === 'motor' && (item.works.spins?.at(-1)?.[1] ?? Infinity) <= QUICKEST);
 
 function eyeOf(item: Item): EyeKind | undefined {
   const has = (id: string) => item.senses?.some((s) => s.id === id);
@@ -290,6 +290,8 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
     .sort((a, b) => a.placed.at[0] - b.placed.at[0] || a.placed.at[1] - b.placed.at[1]);
   const seats = project.drive?.seats ?? {};
   const motors = parts.filter((p) => isWheelMotor(p.item)).slice(0, 4);
+  // Both servos of a pair look outwards, so the same pulse turns their wheels against each other.
+  const against = (side: Wheel['side'], item: Item): boolean => side === 'right' && item.works?.as === 'servo-endless';
   const servos = parts.filter((p) => p.item.works?.as === 'servo').map((p) => p.placed);
   const quick = parts.filter((p) => p.item.works?.as === 'motor' && !isWheelMotor(p.item));
   const builds = buildsOf(motors.length, servos.length, motors.filter((p) => p.item.works?.as === 'stepper').length);
@@ -315,7 +317,10 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
   const plate = PLATES[body];
   const pairs = joints.length ? 0 : Math.floor(motors.length / 2);
   // The motor of a car turns its back wheels, and the first servo its front wheels.
-  const wheels = body === 'car' ? [{ uid: motors[0]!.placed.uid, side: 'left' as const, x: -AXLES / 2, flipped: !!seats[motors[0]!.placed.uid]?.flipped }] : motors.slice(0, pairs * 2).map(({ placed: { uid } }, i): Wheel => ({ uid, side: i < pairs ? 'left' : 'right', x: pairs === 1 ? 0 : i % 2 ? -58 : 58, flipped: !!seats[uid]?.flipped }));
+  const wheels = body === 'car' ? [{ uid: motors[0]!.placed.uid, side: 'left' as const, x: -AXLES / 2, flipped: !!seats[motors[0]!.placed.uid]?.flipped }] : motors.slice(0, pairs * 2).map(({ placed: { uid }, item }, i): Wheel => {
+    const side = i < pairs ? 'left' : 'right';
+    return { uid, side, x: pairs === 1 ? 0 : i % 2 ? -58 : 58, flipped: !!seats[uid]?.flipped !== against(side, item) };
+  });
   if (body === 'car') joints.push({ uid: servos[0]!.uid, role: 'steer', flipped: !!seats[servos[0]!.uid]?.flipped });
   const servo = servos.find((p) => !joints.some((j) => j.uid === p.uid))?.uid;
   const counts = new Map<EyeKind, number>();

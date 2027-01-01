@@ -947,7 +947,7 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
     const running = (u: PowerUse) => u.milliamps ?? u.peak ?? 0;
     const more = (u: PowerUse) => (u.peak ?? running(u)) - running(u);
     const motors = list.filter((u) => ['motor', 'driver'].includes(items.get(u.uid)!.category));
-    const servos = motors.filter((u) => items.get(u.uid)!.works?.as === 'servo');
+    const servos = motors.filter((u) => items.get(u.uid)!.works?.as.startsWith('servo'));
     const sum = (of: PowerUse[], what: (u: PowerUse) => number, most = of.length) => of.map(what).sort((a, b) => b - a).slice(0, most).reduce((s, n) => s + n, 0);
     const round = (n: number) => Math.round(n * 100) / 100;
     const steady = sum(list, running);
