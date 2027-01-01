@@ -207,8 +207,8 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
   const grounds = inUse.filter((p) => p.kind === 'ground');
   let best: { placed: Placed; pins: Map<string, string>; missing: string[]; cost: number } | undefined;
   for (const [rot, extra] of [[0, 0], [90, 0.12], [270, 0.12], [180, 0.25]] as [Turn, number][]) {
-    const { name, code, language } = old;
-    const placed: Placed = { uid, item: to.id, at: old.at, rot, ...(name !== undefined && { name }), ...(code !== undefined && { code }), ...(language && { language }) };
+    const { name, code, files, language } = old;
+    const placed: Placed = { uid, item: to.id, at: old.at, rot, ...(name !== undefined && { name }), ...(code !== undefined && { code }), ...(files && { files }), ...(language && { language }) };
     placed.at = place(placed, to, deskBox(old, from), taken);
     const at = new Map(to.pins.map((p) => [p.id, toDesk(placed, to, p.at)]));
     const seats = seat(wants, to, at, new Set(fixed.values()));

@@ -21,13 +21,16 @@ The examples below write `coff` for `node coff.dev/packages/cli/coff.mjs`.
 | `coff tell <circuit>` | The circuit in words |
 | `coff draw <circuit> <file>` | A drawing as `.svg`, or as an `.html` page that shows where each pin goes |
 | `coff find <words>`, `coff part <id>` | Searches the catalogue, tells the pins and limits of a part |
-| `coff boards`, `coff libraries`, `coff examples` | What there is |
+| `coff boards`, `coff libraries [words]`, `coff examples` | What there is. `coff libraries stepper` finds the built-in libraries for stepper motors |
 | `coff init <folder>` | A folder for git: a circuit, its program, a test and a workflow |
+| `coff export <circuit> <folder or .zip>` | The circuit as a project of Wokwi, and a note of what does not exist there |
 | `coff mcp [folder]` | A server for assistants, see below |
 
-A circuit is a `.coff` file, a page saved by Coff.dev, a `diagram.json` of Wokwi with its program next to it, or `example:<name>`.
+A circuit is a `.coff` file, the folder of a project (see [project-format.md](project-format.md)), a page saved by Coff.dev, a `diagram.json` of Wokwi with its program next to it, or `example:<name>`.
 
-`coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino or file.py>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open.
+`coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino, file.py or folder>`, `--library <zip or folder>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open.
+
+A program of several files is a folder, as the Arduino IDE has it: `coff run circuit.coff --program Lamp` takes `Lamp/Lamp.ino` with its other `.ino`, `.h` and `.cpp` files. A folder with a `main.py` is a MicroPython program with its modules and the files it opens. `--library` adds a library that does not come with Coff.dev, from the `.zip` file or the folder that the Arduino IDE would take, or from a `.py` file. When a header is built in as well, the built-in library is used and the command says so. It works for `coff test` too.
 
 Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it).
 
@@ -54,16 +57,17 @@ A test is a file that ends in `.check.json`:
 }
 ```
 
-`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Paths start at the folder of the test.
+`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Each of them may be a folder with a program of several files. `"libraries": ["Knob.zip"]` adds libraries that do not come with Coff.dev. Paths start at the folder of the test.
 
 The steps follow each other, and the circuit goes on running between them:
 
 | Field | Meaning |
 |---|---|
 | `name` | What the step is called in the report |
-| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor, `{ "pressed": ["RESET"] }` holds a button of a board |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board |
 | `send` | Typed into the serial window |
 | `run` | Seconds that go by, 60 at most in a step |
+| `until` | `["Ready"]`: the step ends as soon as the program has printed these texts in this order. `run` is then the longest time to wait |
 | `said`, `unsaid` | Texts the program printed, or did not print, since the last step |
 | `lit` | `{ "led": true, "strip.0": "#ff0000" }` |
 | `volts`, `milliamps`, `hertz` | `{ "uno.D9": [least, most] }` |
@@ -79,6 +83,14 @@ The steps follow each other, and the circuit goes on running between them:
 A test also fails without any promise when the wiring check warns, a part carries too much, the supply is shorted or the program has a mistake.
 
 Parts are called by their name in the circuit file, by their name on the desk, or by their model as long as there is only one of it. A name that does not exist is answered with the names that do.
+
+## Projects of Wokwi
+
+`coff check`, `run`, `test` and `draw` take a `diagram.json` or its folder. What lies next to it comes along: `sketch.ino` with its tabs, `main.py` with its modules, `libraries.txt`, `wokwi.toml`, chips of your own (`*.chip.json` with `*.chip.c`) and the files for a memory card. With several boards each one gets its own program: from the folder or the file with the name of the board, or from the `[[mcu]]` entries of `wokwi.toml`. Parts that are missing here are named, with what one could take instead, and so are libraries that are not built in.
+
+A scenario such as `blink.test.yaml` next to the diagram runs as a test: `coff test blink.test.yaml`, or `coff test` for all of them. The steps `delay`, `set-control`, `wait-serial`, `write-serial`, `expect-pin` and `touch` have a match here. Pictures of the screen are left out, and the report says so.
+
+`coff export circuit.coff lamp.zip` goes the other way.
 
 ## On GitHub
 
@@ -129,8 +141,9 @@ Then ask for something like: "Build a night light with an Arduino Uno and an LDR
 | Tool | What it does |
 |---|---|
 | `find_parts`, `describe_part` | Search the catalogue; pins, limits and wiring of a part |
-| `find_examples`, `list_libraries` | Finished circuits; headers that programs can include |
+| `find_examples`, `list_libraries` | Finished circuits; the libraries that are built in |
 | `write_circuit` | Builds or changes a circuit. A wish with a mistake in it changes nothing |
+| `write_chip` | Makes or changes a [chip of your own](custom-chips.md) in a circuit: its description and its program in C |
 | `read_circuit`, `check_circuit` | The circuit in words; mistakes in the wiring |
 | `run_circuit` | Runs it, presses buttons, warms sensors up, measures, and gives displays as pictures |
 | `draw_circuit` | A drawing for people |

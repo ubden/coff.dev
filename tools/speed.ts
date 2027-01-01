@@ -11,7 +11,7 @@ import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import type { Item } from '../packages/catalog/src/index.ts';
+import { isOwn, type Item } from '../packages/catalog/src/index.ts';
 import type { Lesson, Placed, Project, Wire } from '../packages/project/src/index.ts';
 import { boardOf, Trial } from '../packages/sketch/src/index.ts';
 
@@ -28,9 +28,12 @@ function load(id: string): Item {
   return known.get(id)!;
 }
 
+/** Those of the catalogue. The run itself adds the chips that a circuit brings along. */
+const listed = (project: Project): Item[] => project.items.filter((i) => !isOwn(i.item)).map((i) => load(i.item));
+
 const GROUPS: Record<string, string> = { avr: 'Arduino (AVR)', esp32: 'ESP32', esp8266: 'ESP8266', rp2040: 'Raspberry Pi Pico', none: 'No board' };
 const groupOf = (project: Project, python: boolean): string => {
-  const boards = project.items.map((i) => load(i.item)).filter((i) => i.kind === 'board');
+  const boards = listed(project).filter((i) => i.kind === 'board');
   if (boards.length > 1) return 'Several boards';
   const family = boards[0] ? (boardOf(boards[0])?.chip.family ?? 'other') : 'none';
   return `${GROUPS[family] ?? 'Other boards'}${python ? ', MicroPython' : ''}`;
@@ -44,7 +47,7 @@ interface Run {
 }
 
 function measure(id: string, lesson: Pick<Lesson, 'project' | 'code' | 'language'>, seconds: number): Run {
-  const trial = new Trial(lesson, new Map(lesson.project.items.map((i) => [i.item, load(i.item)])), 'en', { patience: PATIENCE });
+  const trial = new Trial(lesson, new Map(listed(lesson.project).map((i) => [i.id, i])), 'en', { patience: PATIENCE });
   // The start is not counted: the programs are translated once, not all the time.
   trial.run(0.05);
   const [from, start] = [trial.rig.bench.time, performance.now()];

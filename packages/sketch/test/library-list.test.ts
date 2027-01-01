@@ -1,0 +1,49 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import type { Item } from '@coff/catalog';
+import { boardOf, boardsWith, BUILT_IN, build, builtIn, LIBRARIES, PIECES, searchBuiltIn } from '../src/index.ts';
+import { COMPUTER, LIBRARY } from '../src/python/native.ts';
+
+const board = (id: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, `../../../boards/${id}/board.json`), 'utf8')) as Item;
+/** One board of every family, with WiFi where the family has it. */
+const BOARDS = ['arduino/uno-r3', 'espressif/esp32-devkitc-v4', 'wemos/d1-mini', 'raspberry-pi/pico-w', 'arduino/uno-r4-wifi'].map(board);
+const arduino = BUILT_IN.filter((l) => l.language === 'arduino');
+const pythons = [['python', LIBRARY], ['linux', COMPUTER]] as const;
+
+it('names every header and module that is built in once', () => {
+  const heads = arduino.flatMap((l) => l.heads);
+  expect(heads.filter((h, i) => heads.indexOf(h) !== i)).toEqual([]);
+  expect(heads.filter((h) => !(h in LIBRARIES))).toEqual([]);
+  expect(Object.keys(LIBRARIES).filter((h) => h && !heads.includes(h) && !PIECES.test(h))).toEqual([]);
+  for (const [language, there] of pythons) {
+    const modules = BUILT_IN.filter((l) => l.language === language).flatMap((l) => l.heads);
+    expect(modules.filter((h, i) => modules.indexOf(h) !== i)).toEqual([]);
+    expect([...there.keys()].filter((m) => !modules.includes(m))).toEqual([]);
+    expect(modules.filter((m) => !there.has(m))).toEqual([]);
+  }
+  expect(new Set(BUILT_IN.map((l) => l.language + l.name)).size).toBe(BUILT_IN.length);
+});
+
+it('says on which boards a library can be used', () => {
+  const wrong: string[] = [];
+  for (const item of BOARDS) {
+    const { family } = boardOf(item)!.chip;
+    for (const l of arduino) {
+      // WiFiNINA belongs to other boards of this family.
+      if (l.name === 'WiFiNINA' || (l.chips && !l.chips.includes(family))) continue;
+      const head = l.heads.find((h) => !build(`#include <${h}>\nvoid setup() {}\nvoid loop() {}\n`, item, 'arduino').problem);
+      if (head !== l.heads[0]) wrong.push(`${family}: ${l.name}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
+it('finds the library behind a header', () => {
+  expect(builtIn('MultiStepper.h')?.name).toBe('AccelStepper');
+  expect(builtIn('utime', 'python')?.name).toBe('time');
+  expect(builtIn('smbus', 'linux')?.name).toBe('smbus2');
+  expect(builtIn('Knob.h')).toBeUndefined();
+  expect(searchBuiltIn('sıcaklık basınç bme280').map((l) => l.name)).toEqual(['Adafruit BME280 Library', 'bme280', 'Adafruit BME280']);
+  expect(boardsWith(builtIn('Preferences.h')!)?.tr).toBe('ESP32');
+});

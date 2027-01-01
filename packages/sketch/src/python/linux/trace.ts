@@ -1,3 +1,4 @@
+import { lineIn } from '../../files.ts';
 import { closest } from '../../problem.ts';
 import { names } from '../builtins.ts';
 import { Call, wait, type Steps } from '../later.ts';
@@ -13,13 +14,13 @@ import { EXCEPTION_GROUP, groupOf, libraryFile } from './errors.ts';
 
 /** Where the files of the libraries are on Raspberry Pi OS. */
 const HOME = '/home/pi/';
-const placeOf = (m: Runner, file: string): string => (file.startsWith('<') ? file : file === 'main.py' || m.disk.read(file) ? `${HOME}${file.replace(m.disk.home, '')}` : libraryFile(file.replace(/\.py$/, '')));
+const placeOf = (m: Runner, file: string): string => (file.startsWith('<') ? file : file === 'main.py' || m.disk.read(m.disk.home + file) ? `${HOME}${file}` : libraryFile(file.replace(/\.py$/, '')));
 /** One line of a file. */
 const lineOf = (m: Runner, file: string, line: number): string | undefined => {
-  const data = file === 'main.py' ? undefined : m.disk.read(file);
+  const data = file === 'main.py' ? undefined : m.disk.read(m.disk.home + file);
   const words = file === 'main.py' ? m.source : data ? new TextDecoder().decode(data) : m.libraries.get(file.replace(/\.py$/, ''))?.source;
   // What our libraries add for the person is no part of what Python shows.
-  return words?.split('\n')[line - 1]?.trim().replace(/_hint\((\w+\((?:f?(['"]).*?\2)?\)), .*$/, '$1') || undefined;
+  return words?.split('\n')[lineIn(line) - 1]?.trim().replace(/_hint\((\w+\((?:f?(['"]).*?\2)?\)), .*$/, '$1') || undefined;
 };
 /** Where these lines are in the threading.py of Python 3.13. Every mistake in a thread shows them. */
 const LINES: Record<string, number> = { 'threading.py _bootstrap_inner': 1041, 'threading.py run': 992 };
@@ -56,7 +57,7 @@ export function trace(m: Runner, exc: Exc, seen = new Set<Exc>()): string {
   const before = cause && !seen.has(cause) ? `${trace(m, cause, seen)}\nThe above exception was the direct cause of the following exception:\n\n` : cause === undefined && context && !seen.has(context) ? `${trace(m, context, seen)}\nDuring handling of the above exception, another exception occurred:\n\n` : '';
   const places = exc.trace.map((p) => {
     const line = lineOf(m, p.file, p.spot.line);
-    return `  File "${placeOf(m, p.file)}", line ${LINES[`${p.file} ${p.name}`] ?? p.spot.line}${p.name || !exc.cls.is(SYNTAX_ERROR) ? `, in ${p.name || '<module>'}` : ''}\n${line === undefined ? '' : `    ${line}\n`}`;
+    return `  File "${placeOf(m, p.file)}", line ${LINES[`${p.file} ${p.name}`] ?? lineIn(p.spot.line)}${p.name || !exc.cls.is(SYNTAX_ERROR) ? `, in ${p.name || '<module>'}` : ''}\n${line === undefined ? '' : `    ${line}\n`}`;
   }).reverse();
   // A function that calls itself without end would fill pages.
   const all = places.length > 60 ? [...places.slice(0, 3), `  [Previous line repeated ${places.length - 6} more times]\n`, ...places.slice(-3)] : places;
@@ -117,8 +118,8 @@ function lost(m: Runner, v: Value): void {
   if (!(v instanceof Gen) || !v.async || v.started) return;
   const { file, line } = m.place;
   const words = lineOf(m, file, line);
-  m.print(`${placeOf(m, file)}:${line}: RuntimeWarning: coroutine '${v.name}' was never awaited\n${words ? `  ${words}\n` : ''}RuntimeWarning: Enable tracemalloc to get the object allocation traceback\n`);
-  const own = v.frame?.code.file === 'main.py';
+  m.print(`${placeOf(m, file)}:${lineIn(line)}: RuntimeWarning: coroutine '${v.name}' was never awaited\n${words ? `  ${words}\n` : ''}RuntimeWarning: Enable tracemalloc to get the object allocation traceback\n`);
+  const own = v.frame && m.own.has(v.frame.code.file);
   m.world.note(`awaited ${v.name}`, `${v.name}(...) bir async fonksiyonu, böyle çağırınca hiç çalışmaz. Önüne await yaz.${own ? ` async def ile başlamayan bir yerde şöyle olur: asyncio.run(${v.name}(...))` : ''}`, `${v.name}(...) is an async function, and a call like this never runs it. Write await in front of it.${own ? ` Outside of an async def it is: asyncio.run(${v.name}(...))` : ''}`);
 }
 

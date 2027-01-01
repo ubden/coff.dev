@@ -1,14 +1,18 @@
 import type { Text } from '@coff/catalog';
+import { isPrint, noStream, printTo, withBases } from './bases.ts';
+import { fileOf, placed } from './files.ts';
 import { fromBytes, lex, toBytes, type Lexed } from './lex.ts';
 import { seenAs, united } from './libraries/radio-bytes.ts';
 import { HOMES, STD } from './libraries/std.ts';
 import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
+import { shape } from './memory.ts';
 import { copy, FnRef, Kind, Op, Ref, wrap, type Chip, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
-import { parse, takings, type Program, type Taking } from './parse.ts';
-import { closest, fail, SketchError, type Problem, type Spot } from './problem.ts';
+import { missing, parse, takings, type Home, type Program, type Taking } from './parse.ts';
+import { closest, fail, SketchError, written, type Problem, type Spot } from './problem.ts';
 import { stay } from './sleep.ts';
 import { facing, serves } from './stream.ts';
 import { ANY, BOOL, isA, isChars, isNum, isText, isWhole, line, methodsOf, route, ownName, sameType, sizeOf, spaceOf, spacesOf, STRING, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Num, type Route, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import { join, type More } from './units.ts';
 
 export interface Setting {
   sizes: Sizes;
@@ -24,6 +28,8 @@ export interface Setting {
   macros?: Record<string, string>;
   /** What to say about names that this board does not have. */
   hints?: Record<string, Text>;
+  /** The function that such a program begins with, and ends with. Without it that is setup, and loop again and again. */
+  entry?: string;
 }
 
 export interface Compiled {
@@ -35,6 +41,8 @@ export interface Compiled {
   variables: Variable[];
   /** Lines at which a statement starts, where the program can stop. */
   lines: ReadonlySet<number>;
+  /** Names of its files. The first one is the program itself and has none. */
+  files: readonly string[];
 }
 
 export interface Variable {
@@ -234,15 +242,31 @@ function library(code: string, macros: Record<string, string> = {}): Lexed {
   return words;
 }
 
-export function compile(source: string, setting: Setting): Compiled {
+/** What the Arduino core brings, apart from the names that C itself has. */
+const PLAIN_C = /^(INT_M|UINT_M|mem|str|is[a-z]|to(upper|lower)$|a(bs|cos|sin|tan2?|to[fil])$|(sin|cos|tan|exp|log|log10|pow|sqrt|sq|floor|ceil|trunc|fabs|fmod|l?round|hypot|cbrt)f?$|s?n?printf|sscanf|rand$|srand$|malloc|calloc|free$|realloc|qsort|NAN$|INFINITY$|M_PI$|size_t|u?int\d)/;
+
+/** Reads a program with all that belongs to it. A mistake says in which file it stands. */
+export function compile(source: string, setting: Setting, more: More = {}): Compiled {
+  const files: string[] = [];
+  try {
+    const all = compiled(source, setting, more, files);
+    return { ...all, warnings: all.warnings.map((w) => placed({ ...w, text: { tr: written(w.text.tr), en: written(w.text.en) } }, files)) };
+  } catch (e) {
+    if (e instanceof SketchError && files.length) throw new SketchError(placed(e.problem, files), e.problem.text.tr, e.problem.text.en);
+    throw e;
+  }
+}
+
+function compiled(source: string, setting: Setting, more: More, files: string[]): Compiled {
   const { sizes, libraries } = setting;
-  const lexed = lex(source, setting.macros);
+  const standard = { avr: '201103L', esp32: '202100L' }[setting.family as string] ?? '201703L';
+  const lexed = join(source, more, { __cplusplus: standard, ...setting.macros }, (name) => name in libraries, files);
 
   // The libraries
   const used: Library[] = [libraries['']!, ...(setting.always ?? [])];
   const seen = new Set(['']);
   const hints: Problem[] = [];
-  const include = (name: string, at: Spot | undefined): void => {
+  const include = (name: string, at: Spot | undefined, quoted = false): void => {
     if (seen.has(name)) return;
     seen.add(name);
     const lib = libraries[name];
@@ -251,7 +275,8 @@ export function compile(source: string, setting: Setting): Compiled {
       if (/\.pio\.h$/.test(name)) return fail(at, `"${name}" dosyasını pioasm üretir. İçindekileri kopyala ve bu satırın yerine yapıştır.`, `pioasm makes the file "${name}". Copy what is in it and put it in place of this line.`);
       const near = OTHERS.has(name) ? undefined : closest(name, Object.keys(libraries));
       if (near) fail(at, `"${name}" bulunamadı. "${near}" mi demek istedin?`, `"${name}" was not found. Did you mean "${near}"?`);
-      return fail(at, `"${name}" kütüphanesi burada henüz yok. Program gerçek kartta çalışır.`, `The library "${name}" is not here yet. The program works on a real board.`);
+      if (quoted && !OTHERS.has(name)) fail(at, `"${name}" adında bir dosya yok. Adını kontrol et, dosyayı ekle ya da bir kütüphaneyse onu projeye ekle.`, `There is no file "${name}". Check the name, add the file, or if it is a library, add it to the project.`);
+      return fail(at, `"${name}" kütüphanesi burada henüz yok. Dosyaları sende varsa projeye kütüphane olarak ekle.`, `The library "${name}" is not here yet. If you have its files, add it to the project as a library.`);
     }
     const why = at && lib.lacks?.(setting.macros ?? {});
     if (why) fail(at, why.tr, why.en);
@@ -269,7 +294,7 @@ export function compile(source: string, setting: Setting): Compiled {
     for (const n of lib.needs ?? []) include(n, undefined);
     used.push(lib);
   };
-  for (const { name, at } of lexed.includes) include(name, at);
+  for (const { name, at, quoted } of lexed.includes) include(name, at, quoted);
   for (const { homes } of setting.always ?? []) if (homes) for (const t of lexed.tokens) if (t.kind === 'name' && Object.hasOwn(homes, t.text)) include(homes[t.text]!, undefined);
   if (libraries['vector']) {
     // Other headers often bring them along, so the program may work without this line.
@@ -288,17 +313,45 @@ export function compile(source: string, setting: Setting): Compiled {
       if (!wrote && !/^(algorithm|functional|utility|initializer_list)$/.test(home)) hints.push({ line: t.line, col: t.col, length: t.length, text: { tr: `En üste #include <${home}> yaz: "${t.text}" oradan gelir.`, en: `Write #include <${home}> at the top: "${t.text}" comes from there.` } });
     });
   }
+  // Every unit only knows the libraries that it includes itself.
+  const homes = new Map<string, Home[]>();
+  if (lexed.units.length > 1) {
+    const place = new Map(used.map((lib, i) => [lib, -1 - i]));
+    const brings = (name: string, into: Set<number>): void => {
+      const lib = libraries[(setting.family && libraries[name]?.instead?.[setting.family]) || name] ?? {};
+      const number = place.get(lib);
+      if (number !== undefined && into.has(number)) return;
+      if (number !== undefined) into.add(number);
+      for (const n of lib.needs ?? []) brings(n, into);
+    };
+    for (const [i, unit] of lexed.units.entries()) {
+      const all = new Set(unit.files);
+      for (const { name } of unit.includes) brings(name, all);
+      // The IDE puts Arduino.h into the sketch by itself. Most libraries bring it along too.
+      if (!i || unit.includes.some(({ name }) => !C_HEADERS.has(name) && !(name in STD))) for (const lib of [libraries['']!, ...(setting.always ?? [])]) all.add(place.get(lib)!);
+      unit.files = all;
+    }
+    for (const lib of used) {
+      const core = lib === libraries[''] || setting.always?.includes(lib);
+      const names = [...Object.keys(lib.functions ?? {}).map((t) => /([\w:]+)\(/.exec(t)?.[1] ?? ''), ...[lib.classes, lib.objects, lib.constants, lib.registers?.types].flatMap((o) => Object.keys(o ?? {})), ...(core ? ['byte', 'word', 'boolean', 'String'] : [])];
+      for (const name of core ? [...names, ...Object.keys(setting.names ?? {})] : names) if (name && !(core && PLAIN_C.test(name))) homes.set(name, [...(homes.get(name) ?? []), { file: place.get(lib)!, unit: -1, n: 0, line: 0 }]);
+    }
+  }
   const classes = new Map<string, LibClass>();
   for (const lib of used) for (const [name, c] of Object.entries(lib.classes ?? {})) classes.set(name, c);
 
-  const code = used.map((lib) => lib.code ?? '').join('\n').trim();
   // A type from an older version of a library. Without it nothing that follows can be read.
   for (const t of lexed.tokens) if (t.kind === 'name' && t.text.endsWith('_t') && Object.hasOwn(setting.hints ?? {}, t.text)) fail(t, setting.hints![t.text]!.tr, setting.hints![t.text]!.en);
+  const bases = withBases(lexed.tokens);
+  const code = [...used.map((lib) => lib.code ?? ''), bases.code].join('\n').trim();
   // A String is a type of the language here; the library only brings its methods.
-  const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? library(code, setting.macros) : undefined);
+  const program = parse(bases.code ? { ...lexed, tokens: bases.tokens } : lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? library(code, setting.macros) : undefined, homes);
   program.warnings.push(...hints);
-  return new Compiler(program, setting, used, classes).all();
+  return { ...new Compiler(program, setting, used, classes, more.whole ? lexed.names.length : lexed.foreign).all(), files: lexed.names };
 }
+
+/** Headers of C, which bring nothing of Arduino. */
+const C_HEADERS = new Set(['math.h', 'string.h', 'stdio.h', 'stdlib.h', 'stdint.h', 'stdbool.h', 'limits.h', 'float.h', 'stddef.h', 'inttypes.h', 'ctype.h', 'avr/pgmspace.h', 'avr/io.h', 'avr/interrupt.h']);
 
 /** An object of a library that is made when the program first asks for it. */
 const once = (type: Type, make: () => unknown): { type: Type; value: unknown } => {
@@ -310,6 +363,9 @@ const once = (type: Type, make: () => unknown): { type: Type; value: unknown } =
     },
   };
 };
+
+/** Has this library something with such a name? */
+const brings = (l: Library, name: string): boolean => !!(l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`))) || [l.classes, l.objects, l.constants].some((o) => o && name in o);
 
 const canShow = (t: Type): boolean => isNum(t) || t.k === 'string' || (t.k === 'array' && canShow(t.of));
 
@@ -383,9 +439,16 @@ class Compiler {
   private readonly later: [Decl, Var][] = [];
   private declared = 0;
   private at: Spot = { line: 1, col: 1, length: 1 };
+  /** The variable outside of all functions whose value is being written. */
+  private by: Decl | undefined;
+  /** From this file on they belong to libraries of the person. */
+  private readonly foreign: number;
+  private readonly split: boolean;
 
-  constructor(program: Program, setting: Setting, used: Library[], classes: Map<string, LibClass>) {
+  constructor(program: Program, setting: Setting, used: Library[], classes: Map<string, LibClass>, foreign: number) {
     this.program = program;
+    this.foreign = foreign;
+    this.split = program.units.length > 1;
     this.setting = setting;
     this.used = used;
     this.sizes = setting.sizes;
@@ -417,13 +480,15 @@ class Compiler {
   }
 
   /** The main part: starting values, setup once, loop for ever. */
-  all(): Compiled {
+  all(): Omit<Compiled, 'files'> {
     const { program } = this;
+    const { entry } = this.setting;
+    const parts = entry ? [entry] : ['setup', 'loop'];
     // Books about the registers of the small chips write the main function themselves. It takes the place of the one that calls setup() and loop().
-    const main = program.functions.find((f) => f.name === 'main' && f.body);
+    const main = entry ? undefined : program.functions.find((f) => f.name === 'main' && f.body);
     const [bare, over] = main ? ['coff_bare_', 'coff_over_'].map((name) => this.libFunctions.get(name)?.[0]?.native) : [];
     if (main && !bare && !program.functions.some((f) => f.name === 'setup')) fail(main.at, 'Bu kartta main() fonksiyonunu kart paketi yazar. Başta bir kez çalışacakları "void setup()", hep tekrarlanacakları "void loop()" içine koy.', 'On this board the board package brings the main() function. Put what runs once at the start into "void setup()" and what repeats into "void loop()".');
-    for (const need of bare ? [] : ['setup', 'loop']) {
+    for (const need of bare ? [] : parts) {
       if (program.functions.some((f) => f.name === need && !f.params.length)) continue;
       const near = program.functions.find((f) => f.name.toLowerCase() === need || closest(f.name, [need]));
       const at: Spot = near?.at ?? { line: 1, col: 1, length: 1 };
@@ -433,9 +498,11 @@ class Compiler {
     // What only templates bring starts first, and is written last.
     const first = this.jump(Op.JMP);
     this.land(first);
-    for (const f of program.functions) if (f.body || !f.lacks) this.number(f);
+    // A library may have parts that cannot be read here. That only matters to those who use them.
+    const mine = (f: Fn): boolean => fileOf(f.at.line) < this.foreign;
+    for (const f of program.functions) if (mine(f) && (f.body || !f.lacks)) this.number(f);
     // Functions of classes are looked at even if nobody calls them. Those of templates only wait for their types.
-    for (const c of program.structs) if (!c.made && !c.outer?.made) for (const f of [...c.methods, ...c.makers, ...(c.ender ? [c.ender] : [])]) if (f.body && !f.lacks) this.number(f);
+    for (const c of program.structs) if (!c.made && !c.outer?.made) for (const f of [...c.methods, ...c.makers, ...(c.ender ? [c.ender] : [])]) if (f.body && !f.lacks && mine(f)) this.number(f);
     this.late();
     let done = 0;
     const start = () => {
@@ -443,9 +510,11 @@ class Compiler {
         const [d, v] = this.later[done]!;
         this.at = d.at;
         this.spaceOf = d.space ?? '';
+        this.by = d;
         this.scopes = [this.scopes[0]!];
         this.full(() => this.begin(d, v));
         this.spaceOf = '';
+        this.by = undefined;
         if (d.stays) {
           this.push(v.slot);
           this.native(stay, 1, true);
@@ -460,7 +529,7 @@ class Compiler {
       const end = this.ops.length;
       this.native(over, 0, true);
       this.emit(Op.JMP, end);
-    } else for (const name of ['setup', 'loop']) {
+    } else for (const name of parts) {
       const again = this.ops.length;
       const id = this.number(program.functions.find((f) => f.name === name && !f.params.length)!);
       this.emit(Op.CALL, id);
@@ -482,6 +551,7 @@ class Compiler {
       }
       this.emit(Op.JMP, again);
     }
+    if (entry) this.emit(Op.END);
     let locals = this.most;
     // Functions of classes and lambdas join the list while others are written.
     const writeAll = () => {
@@ -497,12 +567,13 @@ class Compiler {
       locals = this.most;
       writeAll();
     }
+    if (entry) this.emit(Op.END);
     return {
-      code: { ops: Int32Array.from(this.ops), spots: Int32Array.from(this.spots), consts: this.consts, functions: this.functions, natives: this.natives, globals: this.globals, locals },
+      code: { ops: Int32Array.from(this.ops), spots: Float64Array.from(this.spots), consts: this.consts, functions: this.functions, natives: this.natives, globals: this.globals, locals },
       warnings: this.warnings.sort((a, b) => a.line - b.line),
       bytes: this.bytes,
       lines: this.lines,
-      variables: this.later.flatMap(([d, v]) => (v.isConst || !canShow(v.type) ? [] : [{ name: d.name, slot: v.slot, type: v.type }])),
+      variables: this.later.flatMap(([d, v]) => (v.isConst || !canShow(v.type) ? [] : [{ name: written(d.name), slot: v.slot, type: v.type }])),
     };
   }
 
@@ -577,11 +648,38 @@ class Compiler {
   /** The full names that a name can stand for, the nearest first. */
   private *ways(name: string): Iterable<string> {
     const { opened, brought } = this.program;
-    for (let s = this.space; s; s = s.slice(0, Math.max(0, s.lastIndexOf('::')))) yield `${s}::${name}`;
+    const { unit } = this;
+    const own = unit === undefined ? '' : `@${unit}::`;
+    const files = unit === undefined ? undefined : this.program.units[unit]?.files;
+    const heads = (long: string): string[] => (files && this.program.headers.get(long)?.filter((f) => files.has(f)).map((f) => `@h${f}::${long}`)) || [];
+    for (let s = this.space.replace(/^@h?\d+(::|$)/, ''); s; s = s.slice(0, Math.max(0, s.lastIndexOf('::')))) {
+      if (own) yield `${own}${s}::${name}`;
+      yield* heads(`${s}::${name}`);
+      yield `${s}::${name}`;
+    }
+    if (own) yield own + name;
+    yield* heads(name);
     yield name;
-    for (const s of opened) yield `${s}::${name}`;
-    const far = brought.get(name);
+    for (const s of opened) if (this.sees(`using ${s}`)) yield `${s}::${name}`;
+    const far = this.sees(`using ${name}`) ? brought.get(name) : undefined;
     if (far) yield far;
+  }
+  /** Where the function or the value that is being written stands. */
+  private get here(): Fn['at'] | undefined {
+    const at = this.fn?.at ?? this.by?.at;
+    return at?.line ? at : undefined;
+  }
+  /** The unit that is being written, when there are several of them. */
+  private get unit(): number | undefined {
+    return this.split && this.here ? (this.here.unit ?? 0) : undefined;
+  }
+  /** Is this name known here? It has to stand in this unit before it is used, or in a header that the unit includes. */
+  private sees(name: string): boolean {
+    const { here } = this;
+    const list = here && this.program.homes.get(name);
+    if (!list) return true;
+    const unit = here.unit ?? 0;
+    return list.some((h) => (h.unit === unit ? h.always || h.n <= (here.n ?? Infinity) : !!this.program.units[unit]?.files.has(h.file)));
   }
   private get space(): string {
     return this.fn ? (this.fn.space ?? '') : this.spaceOf;
@@ -589,7 +687,7 @@ class Compiler {
   private seek<T>(name: string, get: (full: string) => T | undefined): T | undefined {
     for (const n of this.ways(name)) {
       const v = get(n);
-      if (v !== undefined) return v;
+      if (v !== undefined && this.sees(n)) return v;
     }
     return undefined;
   }
@@ -807,11 +905,24 @@ class Compiler {
     const cls = this.home ? undefined : this.kin;
     if (this.around && cls && (route(cls, name) || methodsOf(cls, name).length)) fail(at, `"${name}" bu sınıfa ait. İşlevin köşeli parantezine this yaz: [this]`, `"${name}" belongs to this class. Write this into the square brackets: [this]`);
     const { family } = this.setting;
-    const lib = Object.entries(this.setting.libraries).find(([header, l]) => header && !this.used.includes(l) && !(family && l.instead?.[family] !== undefined) && (l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`)) || (l.classes && name in l.classes) || (l.objects && name in l.objects) || (l.constants && name in l.constants)));
+    const announced = this.program.externs.get(name) ?? (isCall ? [...this.program.promised.values()].find((f) => f.name === name)?.at : undefined);
+    if (announced && this.sees(name)) {
+      const extra = isCall ? { tr: '', en: '' } : { tr: ' Başında static ya da const varsa öteki dosyalar onu göremez.', en: ' With static or const in front the other files cannot see it.' };
+      fail(at, `"${name}" tanıtılmış ama hiçbir dosyada yazılmamış.${extra.tr}`, `"${name}" is announced, but no file defines it.${extra.en}`);
+    }
+    const far = missing(this.program, name, { ...at, unit: this.here?.unit ?? 0, n: this.here?.n ?? -1 }, [...new Set([...this.ways(name)])]);
+    if (far) fail(at, far.tr, far.en);
+    const core = this.split && !this.sees(name) && (this.libFunctions.has(name) || this.libNames.has(name));
+    if (core) {
+      const where = this.program.fileNames[this.program.units[this.here?.unit ?? 0]!.file] || 'program';
+      const [header] = Object.entries(this.setting.libraries).find(([h, l]) => h && this.used.includes(l) && l !== this.setting.libraries[''] && brings(l, name)) ?? ['Arduino.h'];
+      fail(at, `"${name}" için ${where} dosyasının en üstüne #include <${header}> yaz.`, `Write #include <${header}> at the top of ${where} to use "${name}".`);
+    }
+    const lib = Object.entries(this.setting.libraries).find(([header, l]) => header && !this.used.includes(l) && !(family && l.instead?.[family] !== undefined) && brings(l, name));
     if (lib) fail(at, `"${name}" için programın en üstüne #include <${lib[0]}> yaz.`, `Write #include <${lib[0]}> at the top of the program to use "${name}".`);
     const names = function* (this: Compiler) {
       for (const s of this.scopes) yield* s.keys();
-      yield* this.program.functions.map((f) => f.name);
+      yield* this.program.functions.map((f) => f.name).filter((n) => !n.startsWith('@'));
       yield* this.libFunctions.keys();
       yield* this.libNames.keys();
       yield* this.registers.keys();
@@ -895,9 +1006,9 @@ class Compiler {
         if (own) return own.type;
         const fn = this.fnOf(e);
         if (fn) return { k: 'fn', ret: fn.ret, params: fn.params.map((p) => p.type), ...(fn.of && { self: fn.of }) };
-        const lib = this.libNames.get(e.name) ?? this.registers.get(e.name);
+        const lib = this.sees(e.name) ? (this.libNames.get(e.name) ?? this.registers.get(e.name)) : undefined;
         if (lib) return lib.type;
-        if (this.libFunctions.has(e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
+        if (this.libFunctions.has(e.name) && this.sees(e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
         return this.unknown(e.name, e.at, false);
       }
       case 'unary': {
@@ -1189,6 +1300,21 @@ class Compiler {
 
   // Values
 
+  /** What `sizeof` looks at. In `Lamp *lamp = malloc(sizeof *lamp);` the name on the left counts already, because only its type is needed. */
+  private measured(e: Expr): Type {
+    const { born } = this;
+    if (!born || this.near(born.name)) return this.typeOf(e);
+    const scope = this.scopes.at(-1)!;
+    scope.set(born.name, born.v);
+    try {
+      return this.typeOf(e);
+    } finally {
+      scope.delete(born.name);
+    }
+  }
+  /** The variable whose starting value is being worked out. */
+  private born: { name: string; v: Var } | undefined;
+
   /** A number that is known before the program runs. */
   private known(e: Expr): number | undefined {
     if (e.k === 'num') return e.value;
@@ -1198,10 +1324,10 @@ class Compiler {
       if (this.field(e.name)) return undefined;
       const own = this.named(e.name)?.value;
       if (own !== undefined) return own;
-      const lib = this.libNames.get(e.name)?.value;
+      const lib = this.sees(e.name) ? this.libNames.get(e.name)?.value : undefined;
       return typeof lib === 'number' ? lib : undefined;
     }
-    if (e.k === 'size') return sizeOf(e.type ?? this.typeOf(e.of!), this.sizes);
+    if (e.k === 'size') return sizeOf(e.type ?? this.measured(e.of!), this.sizes);
     if (e.k === 'unary' && (e.op === '-' || e.op === '~' || e.op === '+') && !this.meant(e)) {
       const v = this.known(e.of);
       const t = v === undefined ? undefined : this.typeOf(e);
@@ -1722,6 +1848,12 @@ class Compiler {
       this.step(e.of, e.op === '++' ? 1 : -1, 'none', e.at);
       return this.tryPlace(e.of);
     }
+    if (e.k === 'cast' && e.literal) {
+      this.cast(e, e.to);
+      this.native((_m, made: unknown) => new Ref([made], 0), 1);
+      this.emit(Op.OPEN);
+      return { k: 'at', type: e.to };
+    }
     if (isGone(e) || (e.k === 'cast' && e.to.k === 'ref')) {
       const p = this.tryPlace((e as Extract<Expr, { k: 'cast' }>).args[0]!);
       return p && { ...p, type: this.typeOf(e) };
@@ -1769,6 +1901,7 @@ class Compiler {
     if (e.k === 'member') return !this.libField(e);
     if (e.k === 'index') return this.indexed(e) ? this.hasPlace(this.indexed(e)!) : this.typeOf(e.of).k !== 'string';
     if (e.k === 'unary') return e.op === '*' ? this.typeOf(e.of).k !== 'fn' : e.op === '++' || e.op === '--';
+    if (e.k === 'cast' && e.literal) return true;
     if (isGone(e) || (e.k === 'cast' && e.to.k === 'ref')) return this.hasPlace((e as Extract<Expr, { k: 'cast' }>).args[0]!);
     if (e.k === 'choose') return this.eitherPlace(e);
     return e.k === 'call' && this.callRet(e).k === 'ref';
@@ -1839,6 +1972,7 @@ class Compiler {
     if (way) return this.turnBy(way, t, e);
     if (isNum(t) || t.k === 'ptr' || t.k === 'fn') return;
     if (t.k === 'array') return;
+    if (t.k === 'string' && t.flash) return this.native((_m, words: unknown) => Number(words !== 0), 1);
     fail(e.at, `Koşul için sayı ya da true/false gerekir, bu ${named(t).tr}.${t.k === 'string' ? ' Uzunluğuna bakmak için .length() yaz.' : ''}`, `A condition needs a number or true/false, but this is ${named(t).en}.${t.k === 'string' ? ' Write .length() to look at its length.' : ''}`);
   }
 
@@ -1896,11 +2030,12 @@ class Compiler {
   }
 
   private serving(from: Type, to: Type): boolean {
+    if (from.k === 'struct') return to.k === 'lib' && to.name === 'Print' && isPrint(from);
     return from.k === 'lib' && to.k === 'lib' && from.name !== to.name && takesAll(to) && serves(this.methods.get(from.name), to.name);
   }
   /** Makes what lies on the stack fit for a function that wants a Print or a Stream. */
   private face(from: Type, to: Type): void {
-    const native = this.serving(from, to) && from.k === 'lib' ? facing(this.methods.get(from.name)!) : undefined;
+    const native = !this.serving(from, to) ? undefined : from.k === 'lib' ? facing(this.methods.get(from.name)!) : from.k === 'struct' ? printTo(from) : undefined;
     if (native) this.native(native, 1);
   }
 
@@ -1922,6 +2057,8 @@ class Compiler {
     }
     if (to.k === 'string') {
       if (from.k === 'string') return;
+      if (to.flash && (e.k === 'null' || (isNum(from) && this.known(e) === 0))) return;
+      if (to.flash) fail(e.at, 'Burada flash bellekteki bir metin gerekiyor. Metni F("...") içine yaz.', 'A text in flash memory is needed here. Put it into F("...").');
       if (isChars(from)) {
         if (from.k === 'array') this.decay();
         return this.native(charsText, 1);
@@ -1937,6 +2074,7 @@ class Compiler {
       }
       if (from.k === 'array' && (sameType(from.of, to.to) || to.to.k === 'void' || alike(from.of, to.to))) return this.decay();
       if (from.k === 'ptr' && this.serving(from.to, to.to)) return this.face(from.to, to.to);
+      if (from.k === 'ptr' && from.to.k === 'void' && to.to.k === 'struct') return this.shaped(to.to, e.at);
       if (from.k === 'ptr' && (sameType(from.to, to.to) || isA(from.to, to.to) || to.to.k === 'void' || from.to.k === 'void' || alike(from.to, to.to))) return;
       if (from.k === 'string' && isChars(to)) fail(e.at, 'Burada char* gerekiyor. String için sonuna .c_str() yaz.', 'A char* is needed here. Write .c_str() behind the String.');
       if (isNum(from) && this.known(e) === 0) return;
@@ -1961,8 +2099,9 @@ class Compiler {
       if (second && this.hasPlace(e)) this.native(second.native, 1);
       return;
     }
+    if (to.k === 'lib' && this.serving(from, to)) return this.face(from, to);
     if (to.k === 'fn' && from.k === 'fn') return;
-    if (to.k === 'fn' && from.k === 'ptr' && e.k === 'null') return;
+    if (to.k === 'fn' && (from.k === 'ptr' ? e.k === 'null' : isNum(from) && this.known(e) === 0)) return;
     if (to.k === 'array' && from.k === 'array' && sameType(from.of, to.of)) fail(e.at, 'Bir liste "=" ile kopyalanmaz. Öğeleri bir döngüyle tek tek kopyala.', 'A list is not copied with "=". Copy its items one by one in a loop.');
     if (isNum(to) && to.name === 'bool' && (from.k === 'ptr' || from.k === 'fn')) return this.emit(Op.BOOL);
     if (isNum(to) && to.name === 'bool' && from.k === 'lib') return this.flag(from.name);
@@ -1971,6 +2110,8 @@ class Compiler {
       if (maker) return this.makeFrom(to, maker, from, e);
     }
     if (from.k === 'void') fail(e.at, 'Bu fonksiyon değer vermiyor (void), burada değer gerekiyor.', 'This function gives nothing back (void), but a value is needed here.');
+    const no = noStream(from, typeName(to));
+    if (no) fail(e.at, no.tr, no.en);
     fail(e.at, `Burada ${named(to).tr} gerekiyor, bu ${named(from).tr}.${from.k === 'string' && isNum(to) ? ' Sayıya çevirmek için .toInt() ya da .toFloat() yaz.' : ''}`, `This should be ${named(to).en}, but it is ${named(from).en}.${from.k === 'string' && isNum(to) ? ' Write .toInt() or .toFloat() to get a number.' : ''}`);
   }
 
@@ -2126,6 +2267,12 @@ class Compiler {
     }
     const [a, b] = [this.typeOf(e.a), this.typeOf(e.b)];
     const compares: Record<string, number> = { '==': Op.EQ, '!=': Op.NE, '<': Op.LT, '>': Op.GT, '<=': Op.LE, '>=': Op.GE };
+    const flash = a.k === 'string' && a.flash && e.b.k === 'null' ? e.a : b.k === 'string' && b.flash && e.a.k === 'null' ? e.b : undefined;
+    if (flash && (op === '==' || op === '!=')) {
+      this.truth(flash);
+      if (op === '==') this.emit(Op.NOT);
+      return type;
+    }
     if (a.k === 'string' || b.k === 'string') {
       if (!(op in compares) && op !== '+') this.binaryType(e);
       if (op !== '+' && !(isText(a) && isText(b))) fail(e.at, `Metin ile sayı karşılaştırılamaz. Metni .toInt() ile sayıya çevir.`, 'A text cannot be compared with a number. Turn the text into a number with .toInt().');
@@ -2293,6 +2440,10 @@ class Compiler {
   }
 
   private cast(e: Extract<Expr, { k: 'cast' }>, to: Type): void {
+    if (e.literal) {
+      const [init] = e.args;
+      return init!.k === 'text' && to.k === 'array' ? this.chars(to, init!) : this.into(init!, to);
+    }
     if (to.k === 'struct' || to.k === 'lib') {
       const from = e.args.length === 1 && e.args[0]!.k !== 'list' ? this.typeOf(e.args[0]!) : undefined;
       if (from && sameType(from, to)) return to.k === 'struct' && (this.dies(to) || this.copies(to)) ? this.into(e.args[0]!, to) : void this.value(e.args[0]!);
@@ -2325,6 +2476,8 @@ class Compiler {
     if (!a) return this.push(0);
     if (rest.length && isNum(to)) fail(rest[0]!.at, 'Burada tek değer olur.', 'Only one value fits here.');
     const t = this.typeOf(a);
+    // `(PGM_P)text`: its letters, one after the other.
+    if (t.k === 'string' && t.flash && isChars(to)) return void (this.value(a), this.native((_m, words: string | 0) => (words === 0 ? 0 : new Ref([...Array.from(words, (c) => c.charCodeAt(0)), 0], 0)), 1));
     if (isNum(to) && isNum(t)) return this.into(a, to);
     if (to.k === 'void') return this.drop(a);
     if (to.k === 'ptr' && (t.k === 'ptr' || t.k === 'array')) {
@@ -2334,7 +2487,9 @@ class Compiler {
         // Lists hold whole items here, so the bytes of a longer number are taken apart when somebody looks at them.
         return this.native((m: Machine, ref: unknown) => (ref instanceof Ref ? seenAs(m, ref, inner.to, to.to) : ref), 1);
       }
-      return this.into(a, this.decayed(t));
+      this.into(a, this.decayed(t));
+      if (inner.to.k === 'void' && to.to.k === 'struct') this.shaped(to.to, e.at);
+      return;
     }
     if (to.k === 'ref' || to.k === 'auto') return this.into(a, to.k === 'ref' ? to.to : t);
     // A number that travels as an address: `(void *)3` for a task, `(uint8_t *)10` in the EEPROM.
@@ -2348,6 +2503,14 @@ class Compiler {
   }
 
   // Making things
+
+  /** Fresh memory becomes what its address stands for: `(State *)malloc(sizeof(State))`. */
+  private shaped(t: Struct, at: Spot): void {
+    // Nobody makes an object of a class with an unwritten function, so this address leads to one of its kind already.
+    if (!t.fields.length || t.union || [...this.promisesOf(t).values()].some((f) => f.lacks === 'pure')) return;
+    const [make, size] = [this.factory(t, at), sizeOf(t, this.sizes)];
+    this.native((m, ref: unknown) => shape(m, ref, size, make), 1);
+  }
 
   /** A value that nobody has set yet. */
   private factory(t: Type, at: Spot): (m: Machine) => unknown {
@@ -2677,17 +2840,17 @@ class Compiler {
       if (sameType(grown, to)) return 1;
       return from.size <= to.size ? (from.signed === to.signed ? 1.5 : 2) : 3;
     }
-    if (to.k === 'string') return from.k === 'string' ? 0 : isChars(from) ? 1 : undefined;
+    if (to.k === 'string') return from.k === 'string' ? (from.flash === to.flash ? 0 : 1) : e.k === 'null' ? (to.flash ? 1 : undefined) : isChars(from) && !to.flash ? 1 : undefined;
     if (to.k === 'ptr') {
       if (e.k === 'null') return 1;
       const x = this.decayed(from);
       if (x.k !== 'ptr') return isNum(from) && this.known(e) === 0 ? 5 : undefined;
       return sameType(x.to, to.to) ? 0 : isA(x.to, to.to) ? 0.5 : to.to.k === 'void' || x.to.k === 'void' ? 3 : alike(x.to, to.to) || this.serving(x.to, to.to) ? 2 : undefined;
     }
-    if (to.k === 'fn') return from.k === 'fn' ? 0 : e.k === 'null' ? 1 : undefined;
+    if (to.k === 'fn') return from.k === 'fn' ? 0 : e.k === 'null' ? 1 : isNum(from) && this.known(e) === 0 ? 5 : undefined;
     if (to.k === 'lib') {
       const x = from.k === 'ptr' ? from.to : from;
-      return x.k !== 'lib' ? undefined : x.name === to.name ? 0 : this.serving(x, to) ? 1 : undefined;
+      return x.k === 'lib' && x.name === to.name ? 0 : this.serving(x, to) ? 1 : undefined;
     }
     if (sameType(from, to)) return 0;
     if (to.k !== 'struct') return undefined;
@@ -2802,11 +2965,11 @@ class Compiler {
     const [list, drawn] = [this.mine(of.name), this.drawn(of.name)];
     if (list.length || drawn.length) {
       // The libraries may have one with this name for other values.
-      const lib = this.libFunctions.get(of.name);
+      const lib = this.sees(of.name) ? this.libFunctions.get(of.name) : undefined;
       const s = lib && !this.suits(list, drawn, args) ? this.pick(lib, args) : undefined;
       return s ? { k: 'lib', s } : own(list, drawn);
     }
-    const libs = this.libFunctions.get(of.name);
+    const libs = this.sees(of.name) ? this.libFunctions.get(of.name) : undefined;
     if (!libs) return this.unknown(of.name, of.at, true);
     const s = this.pick(libs, args);
     return s ? { k: 'lib', s } : this.wrongArgs(of.at, of.name, libs.map((x) => x.params.map((p) => p.name)), args);
@@ -2815,6 +2978,10 @@ class Compiler {
   private wrongArgs(at: Spot, name: string, lists: string[][], args: Expr[]): never {
     // A mistake inside of a value is the better message.
     for (const a of args) if (a.k !== 'list' && this.open(this.typeOf(a))) this.saySo(a.at);
+    args.forEach((a, i) => {
+      const no = a.k !== 'list' && lists.map((l) => noStream(this.typeOf(a), l[i] ?? '')).find(Boolean);
+      if (no) fail(a.at, no.tr, no.en);
+    });
     const ways = [...new Set(lists.map((l) => `${name}(${l.join(', ')})`))].slice(0, 3);
     const count = lists.every((l) => l.length !== args.length);
     const tr = `${ways.length > 1 ? 'Şöyle yazılır' : 'Doğrusu'}: ${ways.join(' ya da ')}`;
@@ -2848,7 +3015,7 @@ class Compiler {
     fn.params.forEach((p, i) => {
       if (i < from) return;
       if (args[i]) this.give(args[i], p.type);
-      else this.among(fn.of ?? fn.within, fn.space, () => this.give(p.init!, p.type));
+      else this.among(fn.of ?? fn.within, fn.space, () => this.give(p.init!, p.type), fn.at);
     });
   }
   private give(e: Expr, to: Type): void {
@@ -2858,10 +3025,10 @@ class Compiler {
   }
 
   /** Works something out with the names that count in a class, not with those of the function that is being written. */
-  private among(cls: Struct | undefined, space: string | undefined, work: () => void): void {
+  private among(cls: Struct | undefined, space: string | undefined, work: () => void, from?: Fn['at']): void {
     if (!cls && !space) return work();
     const { fn, scopes, around, taken } = this;
-    this.fn = { name: '', at: this.at as Fn['at'], ret: VOID, params: [], ...(cls && { within: cls }), space: space ?? (cls ? spaceOf(cls) : '') };
+    this.fn = { name: '', at: from ?? (this.at as Fn['at']), ret: VOID, params: [], ...(cls && { within: cls }), space: space ?? (cls ? spaceOf(cls) : '') };
     this.scopes = [scopes[0]!];
     this.around = this.taken = undefined;
     work();
@@ -3010,12 +3177,20 @@ class Compiler {
   // Functions and statements
 
   private number(fn: Fn): number {
+    // The names of functions are kept in another way in C than in C++, so that the two do not find each other.
+    if (this.split && fn.at.line && this.unit !== undefined && !this.program.plain.has(fn.name) && !fn.name.startsWith('@')) {
+      const [there, here] = [this.program.units[fn.at.unit ?? 0]!, this.program.units[this.unit]!];
+      const file = this.program.fileNames[there.file] || 'program';
+      const cpp = file.replace(/\.c$/i, '.cpp');
+      if (there.c && !here.c && fileOf(fn.at.line) === there.file) fail(this.at, `"${fn.name}" bir C dosyasında (${file}) yazılmış. Ön bildiriminin başına extern "C" yaz ya da dosyanın adını ${cpp} yap.`, `"${fn.name}" is written in a file in C (${file}). Write extern "C" in front of its announcement, or call the file ${cpp}.`);
+      if (here.c && !there.c) fail(this.at, `"${fn.name}" C++ ile yazılmış, C dosyası (${this.program.fileNames[here.file]}) onu bulamaz. O dosyanın adını .cpp ile bitir.`, `"${fn.name}" is written in C++, and the file in C (${this.program.fileNames[here.file]}) cannot find it. Let the name of that file end with .cpp.`);
+    }
     let id = this.numbers.get(fn);
     if (id === undefined) {
       if (!fn.at.line) this.wanted.set(fn, this.at.line ? this.at : (this.wanted.get(this.fn!) ?? this.at));
       if (fn.lacks === 'none') return fail(this.at, `"${fn.name}" burada kullanılamaz: "= delete" ile yasaklanmış.`, `"${fn.name}" cannot be used here: it is forbidden with "= delete".`);
       if (!fn.body) return fail(fn.at, `"${fn.name}" fonksiyonunun içi yazılmamış.`, `The function "${fn.name}" has no body.`);
-      id = this.functions.push({ name: fn.name.startsWith('[') ? 'işlev' : fn.name, start: 0, params: fn.params.length + (fn.of ? 1 : 0), locals: 0, gives: fn.ret.k !== 'void' && fn.ret.k !== 'auto' }) - 1;
+      id = this.functions.push({ name: fn.name.startsWith('[') ? 'işlev' : written(fn.name), start: 0, params: fn.params.length + (fn.of ? 1 : 0), locals: 0, gives: fn.ret.k !== 'void' && fn.ret.k !== 'auto' }) - 1;
       this.numbers.set(fn, id);
       paramsOf.set(this.functions[id]!, fn.params.map((p) => p.type));
       this.waiting.push(fn);
@@ -3113,6 +3288,7 @@ class Compiler {
   private write(fn: Fn): void {
     if (this.written.has(fn)) return;
     this.written.add(fn);
+    if (fn.broken) throw fn.broken;
     const from = this.wanted.get(fn);
     if (!from) return this.writing(fn);
     try {
@@ -3280,7 +3456,8 @@ class Compiler {
 
   private statement(s: Stmt): void {
     this.at = s.at;
-    if (s.k !== 'block' && s.k !== 'empty' && s.at.line) {
+    // Inside of a library nobody stops: it is not there to be looked at line by line.
+    if (s.k !== 'block' && s.k !== 'empty' && s.at.line && fileOf(s.at.line) < this.foreign) {
       this.emit(Op.LINE, s.at.line);
       this.lines.add(s.at.line);
     }
@@ -3416,7 +3593,10 @@ class Compiler {
       if (d.type.k === 'array' && sizeOf(v.type, this.sizes) > 60_000) fail(d.at, 'Bu liste kartın belleğine sığmaz.', 'This list does not fit into the memory of the board.');
       // The name counts only after its own starting value: `int x = x;` means the outer one here.
       const hidden = d.init || d.args ? undefined : scope.set(d.name, v);
+      const { born } = this;
+      this.born = { name: d.name, v };
       this.full(() => this.begin(d, v));
+      this.born = born;
       if (!hidden) scope.set(d.name, v);
       if (this.dies(v.type)) this.mortals.push({ slot: v.slot, type: v.type });
     });

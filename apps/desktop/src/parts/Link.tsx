@@ -1,8 +1,8 @@
 import type { Text } from '@coff/catalog';
-import type { Items, PinSource, Project } from '@coff/project';
+import { zip, type Items, type PinSource, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
-import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, zip, type Match } from '../link.ts';
+import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, type Match } from '../link.ts';
 import { listPorts, portName, PortTransport, usualPort, type Port } from '../ports.ts';
 import { handOver } from '../save.ts';
 import { installed } from '../shell.ts';

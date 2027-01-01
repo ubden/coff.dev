@@ -1,6 +1,8 @@
 import { toSvg, type Point } from '@coff/catalog';
 import { buildNets, namesOf, partsList, toDesk, wireList, writeProject, type Items, type Project } from '@coff/project';
 import type { Look } from './desk.ts';
+import { CODE_SCRIPT, CODE_STYLE, pagePrograms } from './page-code.ts';
+import { FILM_SCRIPT, FILM_STYLE, filmBar, filmLayer, moversOf, type PageFilm } from './page-film.ts';
 import { drawSheet, INK } from './sheet.ts';
 import { WIRE_TONES } from './wire.ts';
 
@@ -10,6 +12,8 @@ export interface PageOptions {
   title: string;
   /** Name of the program, for the line at the end. */
   brand: string;
+  /** A recording that can be played in the page. */
+  film?: PageFilm | undefined;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -19,16 +23,24 @@ const json = (value: unknown): string => JSON.stringify(value).replace(/[<\u2028
 
 const PROJECT = '<script type="application/json" id="coff-project">';
 
+const FILM = '<script type="text/plain" id="film-data">';
+
 /** The project inside a saved page, or nothing if it is another kind of file. */
 export function projectInPage(text: string): string | undefined {
   const at = text.indexOf(PROJECT);
   return at < 0 ? undefined : text.slice(at + PROJECT.length, text.indexOf('</script>', at));
 }
 
+/** The recording inside a saved page, packed as `packFilm` does it. */
+export function filmInPage(text: string): string | undefined {
+  const at = text.indexOf(FILM);
+  return at < 0 ? undefined : text.slice(at + FILM.length, text.indexOf('</script>', at));
+}
+
 /** The circuit as a page of its own. It opens in every browser, without the internet, and shows where each pin goes. */
-export function sheetPage(project: Project, items: Items, { lang, look, title, brand }: PageOptions): string {
+export function sheetPage(project: Project, items: Items, { lang, look, title, brand, film }: PageOptions): string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const sheet = drawSheet(project, items, { lang, ground: 'none', dark: look === 'dark' });
+  const sheet = drawSheet(project, items, { lang, ground: 'none', dark: look === 'dark', ...(film && { still: moversOf(film.film, project, items) }) });
   const nets = buildNets(project, items);
   const names = namesOf(project, items, lang);
   const lines = wireList(project, items, lang);
@@ -40,7 +52,7 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
     if (!item || item.category === 'breadboard') return [];
     return item.pins.map((pin) => {
       const [x, y] = toDesk(p, item, pin.at);
-      return { x: mm(x), y: mm(y), pin: pin.label ?? pin.id, of: names.get(p.uid) ?? p.item, use: (pin.functions ?? []).join(', '), net: nets.of(p.uid, pin.id)?.id ?? -1 };
+      return { ...(film && { uid: p.uid, id: pin.id }), x: mm(x), y: mm(y), pin: pin.label ?? pin.id, of: names.get(p.uid) ?? p.item, use: (pin.functions ?? []).join(', '), net: nets.of(p.uid, pin.id)?.id ?? -1 };
     });
   });
   const way = (points: readonly Point[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${mm(x)} ${mm(y)}`).join('');
@@ -50,6 +62,7 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
   });
 
   const hits =
+    (film ? filmLayer(project, items, film.film, sheet.wires, esc) : '') +
     `<g id="marks" fill="none" stroke-linecap="round" stroke-linejoin="round"></g><g id="hits" fill="transparent">` +
     wires.map((w, i) => `<path d="${w.d}" fill="none" stroke="transparent" stroke-width="2.6" data-wire="${i}"/>`).join('') +
     pins.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="1.25" data-pin="${i}"/>`).join('') +
@@ -62,22 +75,27 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
   const list = wires.map((w, i) => `<li><button type="button" aria-pressed="false" data-wire="${i}"><b style="background:${w.tone}"></b><span>${esc(w.from)}</span><span>${esc(w.to)}</span></button></li>`).join('');
   // For the keyboard, and for joints without a wire: the drawing itself only answers to a pointer.
   const pinList = pins.map((p, i) => `<li><button type="button" aria-pressed="false" data-pin="${i}"><b></b><span>${esc(p.pin)}</span><span>${esc(p.of)}</span></button></li>`).join('');
-  const words = { start: t('Bir pine ya da kabloya tıkla, nereye gittiğini gör.', 'Click a pin or a wire to see where it goes.'), joined: t('Bağlı olduğu yerler', 'Connected to'), free: t('Hiçbir yere bağlı değil.', 'Not connected to anything.'), wire: t('Kablo', 'Wire') };
+  const words = { start: t('Bir pine ya da kabloya tıkla, nereye gittiğini gör.', 'Click a pin or a wire to see where it goes.'), joined: t('Bağlı olduğu yerler', 'Connected to'), free: t('Hiçbir yere bağlı değil.', 'Not connected to anything.'), wire: t('Kablo', 'Wire'), copied: t('Kopyalandı', 'Copied'), play: t('Oynat', 'Play'), pause: t('Duraklat', 'Pause'), old: t('Bu tarayıcı kaydı açamıyor. Daha yeni bir tarayıcıda dene.', 'This browser cannot open the recording. Try a newer one.') };
+  const run = film && filmBar(film.film, names, lang, esc);
 
   return `<!doctype html>
 <html lang="${lang}" data-look="${look}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>${esc(title)}</title>
-<style>${STYLE}</style>
+<style>${STYLE}${CODE_STYLE}${film ? FILM_STYLE : ''}</style>
 </head>
 <body>
-<main>${svg}<div class="zoom"><button type="button" data-zoom="1.4" aria-label="${t('Yakınlaştır', 'Zoom in')}">+</button><button type="button" data-zoom="0.714" aria-label="${t('Uzaklaştır', 'Zoom out')}">−</button><button type="button" data-zoom="0" aria-label="${t('Hepsini göster', 'Show everything')}">⤢</button></div></main>
+<main>
+<div class="view">${svg}<div class="zoom"><button type="button" data-zoom="1.4" aria-label="${t('Yakınlaştır', 'Zoom in')}">+</button><button type="button" data-zoom="0.714" aria-label="${t('Uzaklaştır', 'Zoom out')}">−</button><button type="button" data-zoom="0" aria-label="${t('Hepsini göster', 'Show everything')}">⤢</button></div></div>
+${run?.bar ?? ''}${pagePrograms(project, items, lang, esc)}
+</main>
 <aside>
 <h1>${esc(title)}</h1>
 <div id="card" aria-live="polite"><p>${words.start}</p></div>
+${run?.said ?? ''}
 <h2>${t('Malzemeler', 'Parts')}</h2>
 <table>${parts}</table>
 ${list && `<h2>${t('Bağlantılar', 'Connections')}</h2>\n<ul class="wires">${list}</ul>`}
@@ -86,7 +104,7 @@ ${pinList && `<details><summary>${t('Bütün pinler', 'All pins')}</summary>\n<u
 </aside>
 ${PROJECT}${writeProject(project).replaceAll('<', '\\u003c')}</script>
 <script type="application/json" id="data">${json({ pins, wires: wires.map(({ tone: _, ...w }) => w), words, box: sheet.box.map(mm) })}</script>
-<script>${SCRIPT}</script>
+${film ? `${FILM}${film.packed}</script>\n` : ''}<script>${SCRIPT.replace('/* more */', () => CODE_SCRIPT + (film ? FILM_SCRIPT : ''))}</script>
 </body>
 </html>
 `;
@@ -98,7 +116,9 @@ const STYLE = `
 *{box-sizing:border-box;scrollbar-width:thin}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-columns:minmax(0,1fr) 340px;font:400 15px/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif;color:var(--text);background:linear-gradient(170deg,var(--sky),var(--page) 70%) fixed}
-main{position:relative;min-height:0;overflow:hidden}
+[hidden]{display:none!important}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);min-height:0}
+.view{position:relative;min-height:0;overflow:hidden}
 svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 svg.moving{cursor:grabbing}
 #hits *{cursor:pointer}
@@ -126,8 +146,8 @@ td i{display:block;font-style:normal;color:var(--soft);font-size:13.5px}
 .wires button[aria-pressed=true]{background:var(--card)}
 .wires b{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #0004}
 footer{margin-top:26px;color:var(--soft);font-size:13px}
-@media (max-width:760px){body{display:block;overflow:auto}main{height:62vh}aside{border-left:0;border-top:1px solid var(--edge)}}
-@media print{:root[data-look]{color-scheme:light;--text:#13232a;--soft:#4a606a;--edge:#d3dee2}body{display:block;background:none}main{height:auto}svg{height:auto;max-height:150mm}svg text[fill="${INK.dark}"]{fill:${INK.light}}.wires b{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,li{break-inside:avoid}.zoom,#card,#marks,footer,details{display:none}aside{border:0;padding:0;background:none}}
+@media (max-width:760px){body{display:block;overflow:auto}main{display:block}.view{height:62vh}aside{border-left:0;border-top:1px solid var(--edge)}}
+@media print{:root[data-look]{color-scheme:light;--text:#13232a;--soft:#4a606a;--edge:#d3dee2}body{display:block;background:none}main{display:block}.view{height:auto}svg{height:auto;max-height:150mm}svg text[fill="${INK.dark}"]{fill:${INK.light}}.wires b{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,li{break-inside:avoid}.zoom,#card,#marks,footer,details{display:none}aside{border:0;padding:0;background:none}}
 `;
 
 /** Runs in the saved page, so it is plain JavaScript without any help from outside. */
@@ -138,7 +158,7 @@ const SCRIPT = `
   const make = (name, given, into) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const k in given) e.setAttribute(k, given[k]); return into.appendChild(e); };
   const say = (name, text, into, kind) => { const e = document.createElement(name); e.textContent = text; if (kind) e.className = kind; return into.appendChild(e); };
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name);
-  let picked = '';
+  let picked = '', volts = () => '';
 
   const mark = (what, i) => {
     marks.replaceChildren();
@@ -159,6 +179,7 @@ const SCRIPT = `
     const p = pins[i];
     say('strong', p.pin, card); say('p', p.of, card);
     if (p.use) say('p', p.use, card, 'soft');
+    if (volts(p)) say('p', volts(p), card, 'now').setAttribute('aria-live', 'off');
     const others = p.net < 0 ? [] : pins.filter((q) => q !== p && q.net === p.net);
     if (!others.length) return say('p', words.free, card, 'soft');
     say('h3', words.joined, card);
@@ -211,5 +232,5 @@ const SCRIPT = `
     if (+b.dataset.zoom) zoom(+b.dataset.zoom, r.left + r.width / 2, r.top + r.height / 2); else { [x, y, w, h] = box; show(); }
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') pick('', 0); });
-})();
+/* more */})();
 `;

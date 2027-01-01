@@ -1,6 +1,6 @@
 import { findFaults, fold, mended, titleOf, vocabularyOf, type Fault, type Item, type Lang } from '@coff/catalog';
 import type { Lesson, Placed, Project } from '@coff/project';
-import { LIBRARIES, runsSketches } from '@coff/sketch';
+import { boardsWith, runsSketches, searchBuiltIn, type BuiltIn } from '@coff/sketch';
 
 /** What a search has to know of a board or part. The list of the whole catalogue holds no more. */
 export type Listed = Pick<Item, 'id' | 'kind' | 'brand' | 'name' | 'title' | 'category' | 'summary' | 'chip' | 'aliases'>;
@@ -105,10 +105,11 @@ export function findExamples(all: readonly ListedExample[], words: string): Foun
 export const PROMISED: Lang = 'en';
 
 /** An example keeps its circuit, its program in two languages and what it promises side by side. Here the program is on its board. */
-export function circuitOf({ project, code, language }: Pick<Lesson, 'project' | 'code' | 'language'>, runs: (p: Placed) => boolean, lang: Lang): Project {
+export function circuitOf({ project, code, files, language }: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, runs: (p: Placed) => boolean, lang: Lang): Project {
   const program = code?.[lang];
   if (!program) return project;
-  return { ...project, items: project.items.map((p) => (p.code === undefined && runs(p) ? { ...p, code: program, ...(language && { language }) } : p)) };
+  const more = files?.[lang];
+  return { ...project, items: project.items.map((p) => (p.code === undefined && runs(p) ? { ...p, code: program, ...(more && { files: more }), ...(language && { language }) } : p)) };
 }
 
 // What the tools answer. The line for each part is in tell.ts.
@@ -121,6 +122,12 @@ export function tellFaults(all: Fault[], message: string, lang: Lang): string {
   return (found.length ? found.flatMap((f) => [`# ${f.title[lang]}`, f.meaning[lang], ...f.fix.map((x, i) => `${i + 1}. ${x[lang]}`), '']) : ['Nothing found.']).join('\n');
 }
 
-export const libraries = (): string[] => Object.keys(LIBRARIES).filter(Boolean).sort((a, b) => a.localeCompare(b));
+const IN = { arduino: '', python: ' [MicroPython]', linux: ' [Python 3, Raspberry Pi]' } as const;
+/** One line for each built in library: `Servo  Servo.h  Servo motors`. */
+export const libraryLines = (list: readonly BuiltIn[], lang: Lang): string[] =>
+  list.map((l) => `${l.name}  ${l.heads.join(' ')}  ${l.about[lang]}${IN[l.language]}${l.chips ? ` [${boardsWith(l)![lang]}]` : ''}`);
 
-export const tellLibraries = (all: readonly Listed[]): string => ['# Headers', libraries().join(', '), '', '# Boards that run programs', all.filter(runsSketches).map((i) => i.id).join(', ')].join('\n');
+export function tellLibraries(all: readonly Listed[], lang: Lang, words = ''): string {
+  const found = libraryLines(searchBuiltIn(words), lang);
+  return ['# Libraries: name, headers or modules, use, boards if not all have it', ...(found.length ? found : ['Nothing found.']), ...(words ? [] : ['', '# Boards that run programs', all.filter(runsSketches).map((i) => i.id).join(', ')])].join('\n');
+}

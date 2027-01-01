@@ -108,11 +108,11 @@ export function SwapDialog({ project, items, uid, onSwap, onClose }: { project: 
                   <>
                     <h3>{text(SWAP.look)}</h3>
                     <ul className="findings">
-                      {plan.problem && <Row level="danger" title={text(SWAP.line).replace('{}', String(plan.problem.line))} words={text(plan.problem.text)} />}
+                      {plan.problem && <Row level="danger" title={text(SWAP.line).replace('{}', String(plan.problem.line)) + (plan.problem.file ? ` (${plan.problem.file})` : '')} words={text(plan.problem.text)} />}
                       {plan.left
-                        .filter((l) => l.line !== plan.problem?.line)
+                        .filter((l) => l.line !== plan.problem?.line || l.file !== plan.problem.file)
                         .map((l) => (
-                          <Row key={`${l.line}${l.text.en}`} level="caution" title={text(SWAP.line).replace('{}', String(l.line))} words={text(l.text)} />
+                          <Row key={`${l.file}${l.line}${l.text.en}`} level="caution" title={text(SWAP.line).replace('{}', String(l.line)) + (l.file ? ` (${l.file})` : '')} words={text(l.text)} />
                         ))}
                       {plan.lost.map((l) => (
                         <Row key={l.pin} level="caution" title={l.pin} words={fill(l.why === 'supply' ? SWAP.lostSupply : SWAP.lostPin, { pin: l.pin, volts: number(l.volts ?? 0) })} />

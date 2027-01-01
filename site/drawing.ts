@@ -118,6 +118,8 @@ export function compact(drawings: Op[][], prefix = 'd'): { defs: string; bodies:
         };
         return [{ x: o.at[0], y: o.at[1], key: `g${turn}[${children.map((c) => `${short(c.x)} ${short(c.y)}${c.key}`).join('|')}]`, children, write }];
       }
+      // No item of the catalogue has one.
+      if (o.op === 'picture') return [];
       const seen = o.opacity === undefined || o.opacity === 1 ? '' : ` opacity="${short(o.opacity)}"`;
       if (o.op === 'text') {
         const turn = o.rot ? short(o.rot) : '';

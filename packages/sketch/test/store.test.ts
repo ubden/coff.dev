@@ -1,6 +1,6 @@
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import type { Bench, Project } from '@coff/project';
+import { Bench, type CardFile, type Project } from '@coff/project';
 import { load } from '../../project/test/desk.ts';
 import type { Memory24lc256 } from '../src/devices/store-eeprom.ts';
 import { flashOf, keepStored, storedIn, type Files } from '../src/devices/store-files.ts';
@@ -608,4 +608,42 @@ r.close();
 if (error) { Serial.println(error.c_str()); return; }
 Serial.print(in["ssid"].as<const char*>()); Serial.println(in["minutes"].as<int>() + 1);`)).run(0.5);
   expect(t.text).toBe('home16');
+});
+
+describe('a card that a project keeps files for', () => {
+  const project = (stored?: CardFile[]): Project => ({
+    format: 1,
+    name: '',
+    items: [{ uid: 'u', item: UNO, at: [0, 0], rot: 0 }, { uid: 's', item: CARD, at: [100, 0], rot: 0, ...(stored && { stored }) }],
+    wires: ['u:5V s:VCC', 'u:GND1 s:GND', 'u:D13 s:SCK', 'u:D11 s:MOSI', 'u:D12 s:MISO', 'u:D10 s:CS'].map((w, i) => {
+      const [from, to] = w.split(' ').map((e) => e.split(':') as [string, string]);
+      return { id: `w${i}`, from: from!, to: to!, color: 'green' };
+    }),
+  });
+  const items = new Map([UNO, CARD].map((id) => [id, load(id) as Item]));
+  const READ = once('#include <SPI.h>\n#include <SD.h>\nFile f;', 'SD.begin(10); f = SD.open("logs/day1.csv"); while (f.available()) Serial.write(f.read()); f.close(); f = SD.open("logs/day1.csv", FILE_WRITE); f.print("more"); f.close();');
+  const run = (stored?: CardFile[]): Rig => {
+    const rig = new Rig(new Bench(project(stored), items, new Map()));
+    rig.load('u', build(READ, items.get(UNO)!).program);
+    rig.run(0.5);
+    return rig;
+  };
+  const words = (rig: Rig): string => new TextDecoder().decode(storedIn(rig.wiring.device('s')!)!.files!.read('/logs/day1.csv'));
+
+  it('starts with them, in their folders, and writes only on the card', () => {
+    const stored: CardFile[] = [{ name: 'logs/day1.csv', text: 'time,çay\n1,20\n' }, { name: 'a.bin', data: 'AAH/' }];
+    const rig = run(stored);
+    expect(rig.controllers[0]!.text).toBe('time,çay\n1,20\n');
+    expect(words(rig)).toBe('time,çay\n1,20\nmore');
+    expect(storedIn(rig.wiring.device('s')!)!.files!.list().map((f) => f.path)).toEqual(['/logs/day1.csv', '/a.bin']);
+    expect(stored[0]!.text).toBe('time,çay\n1,20\n');
+    // What the program added is still there when the power comes back.
+    const again = new Rig(new Bench(project(stored), items, new Map()));
+    keepStored(rig, again);
+    expect(words(again)).toBe('time,çay\n1,20\nmore');
+  });
+
+  it('is empty without them', () => {
+    expect(run().controllers[0]!.text).toBe('');
+  });
 });

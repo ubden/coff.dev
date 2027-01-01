@@ -1,0 +1,533 @@
+{
+ "id": "card-light-show",
+ "order": 804,
+ "minutes": 25,
+ "topic": "light",
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Karttan ışık gösterisi",
+  "en": "A light show from a card"
+ },
+ "summary": {
+  "tr": "Dört LED, karttaki yazı dosyasında ne yazıyorsa onu yapar.",
+  "en": "Four LEDs do what a text file on the memory card says."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light show from a card",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "card",
+    "item": "generic/microsd-module",
+    "at": [
+     22.365,
+     -56.75
+    ],
+    "rot": 90,
+    "stored": [
+     {
+      "name": "SHOW.TXT",
+      "text": "1000 300\n0100 300\n0010 300\n0001 300\n1111 600\n0000 600\n"
+     }
+    ]
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     101.7,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     116.94,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     132.18,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     147.42,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "card",
+     "CS"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "card",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "card",
+     "MOSI"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "card",
+     "MISO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "card",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "card",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı bağla",
+    "en": "Connect the card"
+   },
+   "text": {
+    "tr": "Uno'da SPI pinleri D11 (MOSI), D12 (MISO) ve D13'tür (SCK). CS için D10'u seçtik. Modül 5 V ile çalışır.",
+    "en": "On the Uno the SPI pins are D11 (MOSI), D12 (MISO) and D13 (SCK). For CS we picked D10. The module runs on 5 V."
+   },
+   "pins": [
+    [
+     "card",
+     "CS"
+    ],
+    [
+     "card",
+     "SCK"
+    ],
+    [
+     "card",
+     "MOSI"
+    ],
+    [
+     "card",
+     "MISO"
+    ],
+    [
+     "card",
+     "VCC"
+    ],
+    [
+     "card",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört LED'i diz",
+    "en": "Line up four LEDs"
+   },
+   "text": {
+    "tr": "D2, D3, D4 ve D5 birer LED'e gider. 220 Ω direnç her LED'in akımını yaklaşık 14 mA'de tutar.",
+    "en": "D2, D3, D4 and D5 go to one LED each. A 220 Ω resistor keeps each LED at about 14 mA."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosyayı oku",
+    "en": "Read the file"
+   },
+   "text": {
+    "tr": "Masadaki kartta SHOW.TXT hazır. 1000 300 satırı \"yalnız ilk LED yansın, 300 ms bekle\" demektir. Program satırları sırayla okur, dosya bitince başa döner.",
+    "en": "SHOW.TXT is already on the card on the desk. The line 1000 300 means \"only the first LED is on, wait 300 ms\". The program reads line by line and goes back to the start at the end of the file."
+   },
+   "pins": [
+    [
+     "card",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gösteriyi değiştir",
+    "en": "Change the show"
+   },
+   "text": {
+    "tr": "Karta tıkla, SHOW.TXT dosyasını kaydet, düzenle ve yeniden karta koy. Programı değiştirmene gerek kalmaz. Gerçek kartta aynı dosyayı bilgisayarında yaz, kartı FAT32 olarak biçimlendir.",
+    "en": "Click the card, save SHOW.TXT, edit it and put it on the card again. The program stays as it is. For a real card, write the same file on your computer and format the card as FAT32."
+   },
+   "pins": [
+    [
+     "card",
+     "CS"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <SD.h>\n\nconst int CARD_PIN = 10;\nconst int LEDS[] = {2, 3, 4, 5};\nFile show;\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin : LEDS) pinMode(pin, OUTPUT);\n  if (SD.begin(CARD_PIN)) show = SD.open(\"SHOW.TXT\");\n  if (!show) {\n    Serial.println(\"Karttaki SHOW.TXT okunamadı\");\n    while (true) {}\n  }\n}\n\nvoid loop() {\n  if (!show.available()) {\n    show.seek(0);  // dosyanın başına dön\n    Serial.println(\"Baştan\");\n  }\n  String line = show.readStringUntil('\\n');  // örnek: 1000 300\n  if (line.length() < 6) return;\n  for (int i = 0; i < 4; i++) digitalWrite(LEDS[i], line[i] == '1');\n  delay(line.substring(5).toInt());\n}\n",
+  "en": "#include <SPI.h>\n#include <SD.h>\n\nconst int CARD_PIN = 10;\nconst int LEDS[] = {2, 3, 4, 5};\nFile show;\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin : LEDS) pinMode(pin, OUTPUT);\n  if (SD.begin(CARD_PIN)) show = SD.open(\"SHOW.TXT\");\n  if (!show) {\n    Serial.println(\"Cannot read SHOW.TXT on the card\");\n    while (true) {}\n  }\n}\n\nvoid loop() {\n  if (!show.available()) {\n    show.seek(0);  // back to the start of the file\n    Serial.println(\"From the start\");\n  }\n  String line = show.readStringUntil('\\n');  // for example 1000 300\n  if (line.length() < 6) return;\n  for (int i = 0; i < 4; i++) digitalWrite(LEDS[i], line[i] == '1');\n  delay(line.substring(5).toInt());\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gösteriyi neden programa yazmak yerine karta koyduk?",
+    "en": "Why is the show on a card and not in the program?"
+   },
+   "answer": {
+    "tr": "Kartı değiştiren herkes gösteriyi değiştirebilir, programı yeniden yüklemek gerekmez. Dosya da Uno'nun hafızasından çok daha uzun olabilir.",
+    "en": "Anybody can change the show by changing the card, with no upload. And the file can be far longer than the memory of the Uno."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "unsaid": "Cannot",
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "led1": false,
+    "led2": true,
+    "led3": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 0.9,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": true
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 0.5,
+   "said": "From the start",
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 1.1,
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "lit": {
+    "led1": false,
+    "led4": false
+   }
+  },
+  {
+   "run": 0.2,
+   "hold": {
+    "uno": {}
+   },
+   "unsaid": "Cannot",
+   "lit": {
+    "led1": true,
+    "led2": false
+   }
+  }
+ ]
+}

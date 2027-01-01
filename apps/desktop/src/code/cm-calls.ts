@@ -133,7 +133,7 @@ const place = (words: string): string => `\${${words.replace(/[{}\\]/g, '\\$&')}
  * Undefined: only its name.
  */
 export function patternOf(word: Word, source: string, from: number, to: number, python: boolean): string | undefined {
-  if (word.kind !== 'function' && !(python && word.kind === 'class')) return undefined;
+  if (word.kind !== 'function' && !(python && word.kind === 'class') && !(word.kind === 'own' && word.ways[0]?.includes('('))) return undefined;
   if (source[to] === '(' || (python && IMPORTS.test(source.slice(0, from)))) return undefined;
   // Behind @ and in front of a colon only the name is wanted, and a class of Python is often named without being made.
   if (python && word.kind === 'class' && !word.ways.length) return undefined;
@@ -163,15 +163,15 @@ const EVERYDAY = new Set('Servo Wire SPI SoftwareSerial LiquidCrystal LiquidCrys
 const byUse = (a: string, b: string): number => Number(EVERYDAY.has(b)) - Number(EVERYDAY.has(a)) || a.localeCompare(b);
 
 /** Names of libraries behind `#include`, and where they go. Behind a `#` alone each brings its `lead` along. */
-export function headersAt(source: string, at: number): { from: number; to: number; names: string[]; lead: string } | undefined {
+export function headersAt(source: string, at: number, own: readonly string[] = []): { from: number; to: number; names: string[]; lead: string } | undefined {
   const line = source.slice(startOfLine(source, at), at);
   const m = /^\s*#\s*include\s*([<"]?)([\w./]*)$/.exec(line);
   if (!m) {
     const sign = /^\s*(#(\w*))$/.exec(line);
-    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: HEADERS.toSorted(byUse), lead: '#include ' } : undefined;
+    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: [...own, ...HEADERS.toSorted(byUse)], lead: '#include ' } : undefined;
   }
   const typed = m[2]!.toLowerCase();
   const rest = /^[\w./]*[>"]?/.exec(source.slice(at))![0];
-  const names = HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || byUse(a, b));
+  const names = [...own.filter((n) => n.toLowerCase().includes(typed)), ...HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || byUse(a, b))];
   return { from: at - m[2]!.length - m[1]!.length, to: at + rest.length, names, lead: '' };
 }

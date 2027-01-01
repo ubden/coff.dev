@@ -1,4 +1,5 @@
-import { readable } from '../lex.ts';
+import { cardBytes, type CardFile } from '@coff/project';
+import { readable, toBytes } from '../lex.ts';
 import { handOver, Lasting } from '../lasting.ts';
 import type { World } from '../machine.ts';
 import type { Rig } from '../rig.ts';
@@ -234,6 +235,22 @@ function shortName(entry: Entry, folder: Map<string, Entry> | undefined): string
   const [first, last] = parts(entry.name);
   const alike = [...(folder?.values() ?? [])].filter((e) => !isShort(e.name) && parts(e.name).join('.') === `${first}.${last}`);
   return `${first}~${Math.max(0, alike.indexOf(entry)) + 1}${last && `.${last}`}`;
+}
+
+/** Puts files with their folders on a card. Gives the names of those that found no place. */
+export function lay(disk: Disk, files: readonly { name: string; data: Uint8Array }[]): string[] {
+  return files.flatMap(({ name, data }) => {
+    // A program writes a name with the letters of its own text, and those are bytes.
+    const words = toBytes(name.normalize('NFC')).split('/');
+    for (let i = 1; i < words.length; i++) disk.make(`/${words.slice(0, i).join('/')}`, true);
+    return disk.write(`/${words.join('/')}`, data) ? [] : [name];
+  });
+}
+
+/** A card comes with the files that the project keeps for it. */
+export function stock(device: Device, stored: readonly CardFile[] | undefined): void {
+  const { files } = device as Device & { files?: unknown };
+  if (stored && files instanceof Disk) lay(files, stored.map((f) => ({ name: f.name, data: cardBytes(f) })));
 }
 
 /** A value that the ESP32 keeps in the part of its flash that is called NVS. */

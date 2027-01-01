@@ -1,13 +1,16 @@
 import { projectInPage } from '../../canvas/src/page.ts';
 import { circuitOf, Wrong, type Opened as Circuit } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
-import { fromWokwi, readProject, readWokwi, wokwiItems, type Check, type Lesson, type Placed, type Project } from '@coff/project';
-import { runsSketches } from '@coff/sketch';
-import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { BrokenChip, CIRCUIT_FILE, fromFolder, fromWokwiFolder, isWokwiFile, readProject, readWokwi, readWokwiFolder, wokwiFolderItems, type Check, type Lesson, type Placed, type Project } from '@coff/project';
+import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { filesIn, isFolder } from './folder.ts';
 import type { Shelf } from './shelf.ts';
 
 export interface Opened extends Circuit {
+  /** Tests that came with a project of Wokwi, each with the name of its file. */
+  tests?: { name: string; file: string; checks: Check[] }[] | undefined;
   /** What was left out while reading. */
   notes: string[];
 }
@@ -22,29 +25,34 @@ export const read = (path: string, lang: Lang): string => {
 
 const EXAMPLE = /^example:([a-z0-9-]+)$/;
 
-/** Opens a circuit: a .coff file, a page saved by the app, a diagram.json of Wokwi, or an example of ours as `example:alarm`. `words`: which of its two programs an example gets. */
+/** Opens a circuit: a .coff file, the folder of a project, a page saved by the app, a diagram.json of Wokwi, or an example of ours as `example:alarm`. `words`: which of its two programs an example gets. */
 export function open(path: string, shelf: Shelf, lang: Lang, words = lang): Opened {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const example = EXAMPLE.exec(path)?.[1];
   if (example !== undefined && !existsSync(shelf.file('content/lessons', `${example}.json`))) throw new Wrong(t(`"${example}" adında bir örnek yok`, `there is no example "${example}"`));
-  const file = example === undefined ? path : shelf.file('content/lessons', `${example}.json`);
+  // A folder is opened by its name or by that of the circuit in it.
+  const folder = example === undefined && isFolder(path);
+  const file = example !== undefined ? shelf.file('content/lessons', `${example}.json`) : folder ? join(path, existsSync(join(path, CIRCUIT_FILE)) || !existsSync(join(path, 'diagram.json')) ? CIRCUIT_FILE : 'diagram.json') : path;
   const text = read(file, lang);
 
   const diagram = readWokwi(text);
-  if (diagram) return fromDiagram(diagram, file, shelf, lang);
+  if (diagram) return fromDiagram(file, shelf, lang);
   const inPage = projectInPage(text);
   let project: Project;
   let check: Check[] | undefined;
   try {
     const data = JSON.parse(inPage ?? text) as Partial<Lesson>;
+    // An example keeps its circuit, its program in two languages and what it promises side by side.
     if (data?.project && data.steps) {
       project = circuitOf({ ...(data as Lesson), project: readProject(JSON.stringify(data.project)) }, (p) => runs(p, shelf), words);
       check = data.check;
-    } else project = readProject(inPage ?? text);
-  } catch {
+    } else if (basename(file) === CIRCUIT_FILE && !inPage && (folder || (data as { items?: { folder?: unknown }[] }).items?.some((p) => p?.folder !== undefined))) project = fromFolder(filesIn(dirname(file)));
+    else project = readProject(inPage ?? text);
+  } catch (e) {
+    if (e instanceof BrokenChip) throw new Wrong(`${path}: ${e.words()[lang]}`);
     throw new Wrong(t(`${path} bir devre dosyası değil`, `${path} is no circuit`));
   }
-  const items = shelf.take(project.items.map((p) => p.item));
+  const items = withChips(shelf.take(project.items.map((p) => p.item)), project);
   const missing = [...new Set(project.items.map((p) => p.item).filter((id) => !items.has(id)))];
   if (missing.length) throw new Wrong(t(`katalogda olmayan parçalar: ${missing.join(', ')}`, `parts that are not in the catalogue: ${missing.join(', ')}`));
   return { project, items, check, notes: [] };
@@ -55,25 +63,38 @@ const runs = (p: Placed, shelf: Shelf): boolean => {
   return !!item && runsSketches(item);
 };
 
-function fromDiagram(diagram: NonNullable<ReturnType<typeof readWokwi>>, file: string, shelf: Shelf, lang: Lang): Opened {
+/** A project of Wokwi: everything in the folder of its diagram.json. */
+function fromDiagram(file: string, shelf: Shelf, lang: Lang): Opened {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const items = shelf.take(wokwiItems(diagram));
-  const { project, unknown, lost } = fromWokwi(diagram, items, '');
-  const notes: string[] = [];
-  if (unknown.length) notes.push(t(`tanınmayan parçalar atlandı: ${unknown.join(', ')}`, `left out, not known here: ${unknown.join(', ')}`));
-  if (lost) notes.push(t(`${lost} bağlantı kayboldu`, `${lost} connections were lost`));
-  const board = project.items.find((p) => runs(p, shelf));
-  const folder = dirname(file);
-  // A folder from somebody else may hold a link to a file that is none of its business.
-  const own = (name: string): boolean => {
-    try {
-      return dirname(realpathSync(join(folder, name))) === realpathSync(folder);
-    } catch {
-      return false;
-    }
-  };
-  const names = readdirSync(folder).filter((name) => (extname(name) === '.ino' || name === 'main.py') && own(name));
-  const program = names.find((name) => extname(name) === '.ino') ?? names[0];
-  if (board && program) Object.assign(board, { code: read(join(folder, program), lang), ...(program.endsWith('.py') && { language: 'python' }) });
-  return { project, items, notes };
+  const around = filesIn(dirname(file), isWokwiFile).filter((f) => f.name !== 'diagram.json');
+  const folder = readWokwiFolder([{ name: 'diagram.json', data: readFileSync(file) }, ...around])!;
+  const known = shelf.take(wokwiFolderItems(folder));
+  const { project, unknown, lost, notes: told, hands, libraries, scenarios } = fromWokwiFolder(folder, known, '', { runs: runsSketches, speaks: speaksPython, headers: Object.keys(LIBRARIES) });
+  const items = withChips(known, project);
+  const missing = libraries.filter((l) => l.state === 'missing');
+  const notes = [
+    ...(unknown.length ? [t(`tanınmayan parçalar atlandı: ${unknown.join(', ')}`, `left out, not known here: ${unknown.join(', ')}`)] : []),
+    ...(lost ? [t(`${lost} bağlantı kayboldu`, lost === 1 ? '1 connection was lost' : `${lost} connections were lost`)] : []),
+    ...(missing.length ? [t(`burada olmayan kütüphaneler: ${missing.map((l) => l.name).join(', ')}. "--library" ile ekleyebilirsin`, `libraries that are not here: ${missing.map((l) => l.name).join(', ')}. Add them with "--library"`)] : []),
+    ...missing.flatMap((l) => (l.instead ? [`${l.name}: ${l.instead[lang]}`] : [])),
+    ...told.map((n) => n[lang]),
+    ...scenarios.flatMap((s) => s.notes.map((n) => n[lang])),
+  ];
+  const tests = scenarios.map((s) => ({ name: s.name, file: s.file, checks: s.checks }));
+  return { project, items, notes, hands, ...(tests.length && { check: tests[0]!.checks, tests }) };
 }
+
+const SCENARIO = /\.ya?ml$/i;
+
+/** A scenario of Wokwi as a test: the diagram lies in the same folder. */
+export function openScenario(path: string, shelf: Shelf, lang: Lang): Opened {
+  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+  const diagram = join(dirname(path), 'diagram.json');
+  if (!existsSync(diagram)) throw new Wrong(t(`${path} yanında diagram.json yok`, `there is no diagram.json next to ${path}`));
+  read(path, lang);
+  const opened = fromDiagram(diagram, shelf, lang);
+  const mine = opened.tests?.find((s) => s.file === basename(path));
+  if (!mine) throw new Wrong(t(`${path} içinde "steps" yok`, `there are no "steps" in ${path}`));
+  return { ...opened, check: mine.checks };
+}
+export const isScenario = (path: string): boolean => SCENARIO.test(path);

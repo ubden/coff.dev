@@ -1,8 +1,10 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { toFolder } from '@coff/project';
 import { answerer } from '../src/mcp.ts';
+import { open } from '../src/open.ts';
 import { Shelf } from '../src/shelf.ts';
 import { toolsOf } from '../src/tools.ts';
 
@@ -67,11 +69,30 @@ describe('the tools of an assistant', { timeout: 60_000 }, () => {
     expect(use('read_circuit', { file: 'night/lamp.coff' }).text).toContain('- uno.D9 – r2.1');
   });
 
+  it('writes programs of several files, also into the folder of a project', () => {
+    const uno = { part: 'arduino/uno-r3', program: '#include "Lamp.h"\nvoid setup() { Serial.begin(9600); Serial.println(twice(21)); }\nvoid loop() {}', files: { 'Lamp.h': 'int twice(int n);', 'Lamp.cpp': '#include "Lamp.h"\nint twice(int n) { return n * 2; }' } };
+    expect(use('write_circuit', { file: 'two/two.coff', parts: { uno } }).bad).toBe(false);
+    expect(use('run_circuit', { file: 'two/two.coff', seconds: 0.2 }).text).toContain('42');
+    expect(use('write_circuit', { file: 'two/two.coff', parts: { uno: { files: { '../x.h': '' } } } })).toMatchObject({ bad: true, text: expect.stringContaining('../x.h') });
+
+    const project = join(folder, 'robot');
+    for (const [name, text] of toFolder(open(join(folder, 'two/two.coff'), new Shelf(), 'en').project)) (mkdirSync(dirname(join(project, name)), { recursive: true }), writeFileSync(join(project, name), text));
+    const all = () => readdirSync(join(project, 'uno-r3')).sort();
+    expect(all()).toEqual(['Lamp.cpp', 'Lamp.h', 'uno-r3.ino']);
+    writeFileSync(join(project, 'uno-r3/mine.txt'), 'notes of the person');
+    use('write_circuit', { file: 'robot/circuit.coff', parts: { uno: { program: 'void setup() { Serial.begin(9600); Serial.println("alone"); }\nvoid loop() {}', files: { 'Lamp.h': null, 'Lamp.cpp': null } } } });
+    // What was saved here before and is gone goes, what somebody else put there stays.
+    expect(all()).toEqual(['mine.txt', 'uno-r3.ino']);
+    expect(readFileSync(join(project, 'circuit.coff'), 'utf8')).not.toContain('alone');
+    expect(use('run_circuit', { file: 'robot/circuit.coff', seconds: 0.2 }).text).toContain('alone');
+  });
+
   it('shows displays as pictures and opens examples', () => {
     expect(use('run_circuit', { file: 'example:lcd-uptime', seconds: 1.2 })).toMatchObject({ bad: false, pictures: 1, text: expect.stringContaining('Hello!') });
     expect(use('find_examples', { words: 'doorbell' }).text).toContain('example:doorbell-melody');
     expect(use('explain_error', { message: 'fatal error: Foo.h: No such file or directory' }).text).toContain('Library not found');
     expect(use('list_libraries', {}).text).toContain('Servo.h');
+    expect(use('list_libraries', { words: 'load cell' }).text).toMatch(/^HX711  HX711\.h/m);
   });
 
   it('stay in their folder and write only their own kinds of files', () => {

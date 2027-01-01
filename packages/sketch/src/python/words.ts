@@ -1,9 +1,11 @@
 import type { Item } from '@coff/catalog';
 import { boardOf } from '../board.ts';
+import type { More } from '../units.ts';
 import type { Word, Words } from '../words.ts';
 import './builtins.ts';
 import './linux/index.ts';
 import './modules/index.ts';
+import { filesOf } from './files.ts';
 import { KEYWORDS } from './lex.ts';
 import { libraries as librariesOf } from './native.ts';
 import type { Runner } from './runner.ts';
@@ -82,16 +84,21 @@ function contentsOfProgram(source: string): Contents {
 
 /**
  * Names for a Python program that is being written. It does not have to be complete.
- * `item`: the board, because not every chip has the same modules and constants.
+ * `item`: the board, because not every chip has the same modules and constants. `more`: the other files of the program.
  */
-export function wordsForPython(source: string, item?: Item): Words {
+export function wordsForPython(source: string, item?: Item, more?: More): Words {
   const chip = item && boardOf(item)?.chip;
   // To know what to offer, a module needs nothing of the program but its chip.
   const board = chip && ({ world: { chip, item } } as unknown as Runner);
   const three = chip?.family === 'linux';
   const builtin: ReadonlyMap<string, Value> = three ? new Map([...new Map([...BUILTINS, ...BUILTINS_3])].filter(([, v]) => v !== undefined)) : BUILTINS;
   const known = [...librariesOf(chip?.family)].filter(([, lib]) => !chip || !lib.families || lib.families.includes(chip.family));
+  const files = more && filesOf('', more);
+  /** Modules of the person, by the names that an import gives them. */
+  const mine = new Map(files?.paths.flatMap((p, i) => (i && p.endsWith('.py') && p !== 'boot.py' ? [[p.replace(/^lib\//, '').replace(/\/__init__\.py$|\.py$/, '').replaceAll('/', '.'), files.texts[i]!] as const] : [])));
   const open = (name: string): Contents | undefined => {
+    const own = mine.get(name);
+    if (own !== undefined) return contentsOfProgram(bareOf(own));
     const lib = known.find(([n]) => n === name)?.[1];
     if (lib?.source && !three) return contentsOfProgram(lib.source);
     try {
@@ -107,7 +114,7 @@ export function wordsForPython(source: string, item?: Item): Words {
   for (const [name, v] of builtin) if (!name.startsWith('_')) all.set(name, word(name, v));
 
   // What stands in quotes and behind a # is no name.
-  const bare = source.replace(/("""|''')[\s\S]*?(?:\1|$)|#[^\n]*|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, (t) => (t[0] === '#' ? '' : t[0]! + t[0]!));
+  const bare = bareOf(source);
   const classes = new Map<string, () => Members | undefined>();
   const libraries = new Map<string, Contents>();
   for (const [name, v] of builtin) if (v instanceof Class) classes.set(name, () => membersOf(v, three));
@@ -157,10 +164,13 @@ export function wordsForPython(source: string, item?: Item): Words {
   for (const [name, w] of own.all) all.set(name, w);
   for (const [name, list] of own.members) members.set(name, list);
   if (own.classes.length === 1) members.set('self', own.makes.get(own.classes[0]!)!);
-  for (const [name] of known) if (!all.has(name)) all.set(name, { name, kind: 'object', ways: [`import ${name}`] });
+  for (const [name] of [...mine, ...known]) if (!all.has(name)) all.set(name, { name, kind: 'object', ways: [`import ${name}`] });
   for (const [name] of bare.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)) if (!all.has(name) && !KEYWORDS.has(name)) all.set(name, { name, kind: 'own', ways: [] });
-  return { all, members };
+  return { all, members, inside: (module) => open(module)?.words };
 }
+
+/** Without comments, and with every text empty. */
+const bareOf = (source: string): string => source.replace(/("""|''')[\s\S]*?(?:\1|$)|#[^\n]*|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, (t) => (t[0] === '#' ? '' : t[0]! + t[0]!));
 
 /** From the bracket that opens the parameters up to the one that closes them, or up to the end of the line. */
 function brackets(line: string, from: number): string {

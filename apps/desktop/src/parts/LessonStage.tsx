@@ -1,10 +1,11 @@
 import type { Target } from '@coff/canvas';
-import { hasContacts, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
+import { hasContacts, lessonChips, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
 import { fitRobot, type Fit } from '@coff/robot';
 import { speaksPython } from '@coff/sketch';
 import type { Floor, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { holdWith } from '../grasp.ts';
+import { useItemsFor } from '../own-chips.ts';
 import { loadItem, useApp, useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { T } from '../texts.ts';
@@ -16,11 +17,10 @@ import { PowerPanel } from './Power.tsx';
 import { changed, RobotView } from './RobotView.tsx';
 import { SoundSwitch } from './SoundSwitch.tsx';
 
-function withProgram(lesson: Lesson, lang: 'tr' | 'en', items: Items): Project {
-  const { project, code, language } = lesson;
+function withProgram({ code, files, language }: Lesson, project: Project, lang: 'tr' | 'en', items: Items): Project {
   const board = project.items.find((i) => items.get(i.item)?.kind === 'board');
   if (!code || (language && !(board && speaksPython(items.get(board.item)!)))) return project;
-  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(language && { language }) } : i)) };
+  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(files && { files: files[lang] }), ...(language && { language }) } : i)) };
 }
 
 const NONE: readonly Target[] = [];
@@ -37,12 +37,17 @@ interface LessonProject {
 /** The circuit of a lesson, once its parts are loaded. */
 export function useLessonProject(lesson: Lesson): LessonProject {
   const lang = useApp((s) => s.lang);
-  const items = useApp((s) => s.items);
+  // Its own chips have their words in the language of the app too.
+  const plain = useMemo(() => {
+    const chips = lessonChips(lesson, lang);
+    return chips ? { ...lesson.project, chips } : lesson.project;
+  }, [lesson, lang]);
+  const items = useItemsFor(plain);
   const wanted = [...new Set(lesson.project.items.map((i) => i.item))];
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
   const ready = wanted.every((i) => items.has(i));
   const [drive, setDrive] = useState<Drive>();
-  const project = useMemo(() => ({ ...withProgram(lesson, lang, items), ...(drive && { drive }) }), [lesson, lang, ready, drive]);
+  const project = useMemo(() => ({ ...withProgram(lesson, plain, lang, items), ...(drive && { drive }) }), [lesson, lang, ready, drive]);
   const fit = useMemo(() => (ready && project.drive ? fitRobot(project, items) : undefined), [ready, project, items]);
   return { items, ready, project, fit, setDrive };
 }

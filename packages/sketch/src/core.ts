@@ -1,6 +1,7 @@
 import { charsText, decimals } from './compile.ts';
 import { C } from './core-c.ts';
 import { Ws2812 } from './devices/lights.ts';
+import { pulsesTo } from './devices/own.ts';
 import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
 import { analogPin, FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
@@ -58,7 +59,10 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
     if (kind === 's') {
       if (t.k !== 'string' && !isChars(t)) m.stop('"%s" bir metin ister. Sayılar için %d yaz.', '"%s" needs a text. Write %d for numbers.');
       if (t.k === 'string') m.world.note('%s', '"%s" ile String yazdırılmaz: sonuna .c_str() ekle. Burada çalışır, gerçek kartta bozuk harfler çıkar.', 'A String does not go with "%s": add .c_str() behind it. It works here but prints rubbish on a real board.');
-      out = show(m, v, t);
+      // `%.*s` takes so many letters and needs no zero behind them.
+      const letters = digits === undefined || !(v instanceof Ref) ? undefined : (v.at.slice(v.i, v.i + digits) as number[]);
+      if (letters && !letters.includes(0)) out = String.fromCharCode(...letters.map((c) => c & 255));
+      else out = show(m, v, t);
       if (digits !== undefined) out = out.slice(0, digits);
     } else if (typeof v !== 'number') return m.stop(`"%${kind}" bir sayı ister.`, `"%${kind}" needs a number.`);
     else if (kind === 'c') out = String.fromCharCode(v & 255);
@@ -366,7 +370,7 @@ export function sendColor(m: Machine, n: number, r: number, g: number, b: number
   takes(m, 60, 32);
   const lights = m.world.bus.at(n).flatMap(({ device, pin }) => (device instanceof Ws2812 && device.data === pin ? [device] : []));
   for (const light of new Set(lights)) light.receive(m.world.chip.rgb?.order === 'RGB' ? [r, g, b] : [g, r, b]);
-  return lights.length > 0;
+  return pulsesTo(m.world.bus.at(n), [g, r, b]) || lights.length > 0;
 }
 
 export function mode(m: Machine, n: number, to: PinWay): void {
@@ -785,6 +789,7 @@ export const CORE: Library = {
     'uint8_t highByte(unsigned long value)': (_m: Machine, v: number) => (v >>> 8) & 255,
     'unsigned int makeWord(uint8_t high, uint8_t low)': (_m: Machine, h: number, l: number) => h * 256 + l,
     'text F(text value)': (_m: Machine, s: string) => s,
+    'text FPSTR(text value)': (_m: Machine, s: string) => s,
     'text PSTR(text value)': (_m: Machine, s: string) => s,
     'unsigned int strlen(const char* text)': (m: Machine, r: unknown) => charsText(m, r).length,
     'int strcmp(const char* a, const char* b)': (m: Machine, a: unknown, b: unknown) => compare(charsText(m, a), charsText(m, b)),

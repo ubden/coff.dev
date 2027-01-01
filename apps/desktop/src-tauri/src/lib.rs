@@ -61,6 +61,7 @@ pub fn run() {
             about,
             assistant_locked,
             files::save_file,
+            files::save_folder,
             files::open_link,
             follow::follow_open,
             follow::follow_new,

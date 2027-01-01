@@ -1,6 +1,9 @@
 import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
 import { readDrive, type Drive } from './drive.ts';
 import { FEEDS, type Feed } from './feed.ts';
+import { readChips, type ChipFiles } from './own-form.ts';
+import { readCard, type CardFile } from './card.ts';
+import { readFiles, readLibraries, type OwnLibrary, type ProgramFile } from './files.ts';
 
 export type Turn = 0 | 90 | 180 | 270;
 
@@ -17,6 +20,10 @@ export interface Placed {
   props?: PropValues;
   /** Program of a board. */
   code?: string;
+  /** Further files of the program, in the order of their names. */
+  files?: ProgramFile[];
+  /** Files that lie on this memory card when the power comes on. */
+  stored?: CardFile[];
   /** Language of the program. Without it, it is an Arduino sketch. */
   language?: 'python';
   /** What the USB socket of a board is plugged into. Without it the circuit decides: a board with a battery on its input has no cable. */
@@ -45,6 +52,10 @@ export interface Project {
   wires: Wire[];
   /** The circuit is a robot, and this is where it drives. */
   drive?: Drive;
+  /** Chips of one's own, by the name that stands behind `own/` in the items. */
+  chips?: Record<string, ChipFiles>;
+  /** Libraries that are not built in. The programs of all boards can use them. */
+  libraries?: OwnLibrary[];
 }
 
 /** Items by catalogue id. */
@@ -163,7 +174,7 @@ export function snap(p: Placed, item: Item, project: Project, items: Items): Poi
   return [round(Math.round(p.at[0] / step) * step), round(Math.round(p.at[1] / step) * step)];
 }
 
-export const round = (v: number): number => Math.round(v * 1000) / 1000;
+export const round = (v: number): number => Math.round(v * 1000) / 1000 + 0;
 
 /** Ends a new wire on another one: a joint cuts that one in two at this place, and all three meet there. */
 export function joinWires(project: Project, joint: Item, from: End, onto: string, at: Point): Project {
@@ -204,6 +215,8 @@ export function readProject(text: string): Project {
     if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
     for (const words of [i.name, i.code]) if (words !== undefined && typeof words !== 'string') throw new Error('structure');
     if (i.language !== undefined && i.language !== 'python') throw new Error('structure');
+    if (i.files !== undefined) i.files = readFiles(i.files);
+    if (i.stored !== undefined) i.stored = readCard(i.stored);
     if (i.feed !== undefined && !FEEDS.includes(i.feed)) throw new Error('structure');
     if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
     if (i.keys !== undefined && (typeof i.keys !== 'object' || i.keys === null || Object.values(i.keys).some((k) => typeof k !== 'string'))) throw new Error('structure');
@@ -213,7 +226,7 @@ export function readProject(text: string): Project {
     if (!Array.isArray(w.from) || !Array.isArray(w.to)) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
-  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.drive !== undefined && { drive: readDrive(data.drive) }) };
+  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.drive !== undefined && { drive: readDrive(data.drive) }), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }) };
   const ids = new Set(uids);
   for (const w of wires) {
     // Every wire needs an id of its own, or the desk would draw only one of them.

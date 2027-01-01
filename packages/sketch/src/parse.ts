@@ -1,7 +1,23 @@
+import { kindOf } from '@coff/project';
+import { fileOf, lineIn } from './files.ts';
 import type { Lexed, Token } from './lex.ts';
 import { spread, type Pack } from './packs.ts';
-import { fail, type Problem } from './problem.ts';
+import { fail, SketchError, type Problem, type Spot } from './problem.ts';
 import { BOOL, basicTypes, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import type { Joined, Unit } from './units.ts';
+
+/** A place where a name is written down for the first time in a file. */
+export interface Home {
+  /** Less than nothing: a library that is built in. */
+  file: number;
+  unit: number;
+  /** Its place among the words. What stands before it does not know the name yet. */
+  n: number;
+  /** The Arduino IDE names the functions of a sketch at its top by itself. */
+  always?: boolean;
+  what?: 'function' | 'variable' | 'type';
+  line: number;
+}
 
 export interface Program {
   functions: Fn[];
@@ -20,6 +36,26 @@ export interface Program {
   brought: Map<string, string>;
   /** Signs that got a meaning of their own: `operator+`. */
   operators: Set<string>;
+  /** Where the names outside of all functions come from. */
+  homes: Map<string, Home[]>;
+  /** The parts of the program that are read each on their own, and the names of its files. */
+  units: Unit[];
+  fileNames: readonly string[];
+  /** `extern int speed;`: variables that some file has. */
+  externs: Map<string, Token>;
+  /** Functions that are only named, with what they take. */
+  promised: Map<string, Fn>;
+  /** Functions named inside of `extern "C"`. */
+  plain: Set<string>;
+  /** Constants that stand in headers, by their full names: the files that have them. Each unit has its own, but one is enough here, called `@h3::LED`. */
+  headers: Map<string, number[]>;
+}
+
+/** A line as a sentence names it, with its file when that is another one. */
+export function nth(at: { line: number }, first: { line: number }, names: readonly string[]): { tr: string; en: string } {
+  const [line, file] = [lineIn(first.line), names[fileOf(first.line)]];
+  if (fileOf(first.line) === fileOf(at.line)) return { tr: `${line}. satırda`, en: `in line ${line}` };
+  return file ? { tr: `${file} dosyasında, ${line}. satırda`, en: `in ${file}, line ${line}` } : { tr: `programın ${line}. satırında`, en: `in line ${line} of the program` };
 }
 
 /** A class that is made for each type on its own. */
@@ -27,6 +63,7 @@ interface Shape {
   /** As it is written, and with its namespaces. */
   own: string;
   name: string;
+  at?: Token;
   params: Hole[];
   words: Token[];
   there: There;
@@ -54,6 +91,8 @@ interface There {
 
 /** Words that change nothing here. */
 const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'WORD_ALIGNED_ATTR', 'DMA_ATTR', 'ISR_ATTR', 'EEMEM', 'explicit', 'noexcept', 'override', 'final', 'typename']);
+/** The name of the function it stands in, for messages. */
+const OWN_NAME = /^__(func__|FUNCTION__|PRETTY_FUNCTION__)$/;
 const NOT_YET = new Set(['try', 'throw', 'goto', 'decltype', 'concept', 'co_await']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
@@ -82,13 +121,17 @@ const BUILT_IN = new Set(['void', 'bool', 'char', 'short', 'int', 'long', 'float
 /** Classes made from one template. More of them mean that it makes itself again and again. */
 const MOST = 500;
 
-/** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++. */
-export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before?: Lexed): Program {
+/** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++, `homes` says which library has which name. */
+export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string>, before?: Lexed, homes: Map<string, Home[]> = new Map()): Program {
+  const { units, names: fileNames, foreign } = 'units' in lexed ? lexed : { units: [], names: [''], foreign: Infinity };
+  /** Several units: what one of them has for itself gets its number in front, `@1::speed`. */
+  const split = units.length > 1;
   let tokens = before ? [...before.tokens.slice(0, -1).map((t) => ({ ...t, line: 0 })), ...lexed.tokens] : lexed.tokens;
   const types = basicTypes(sizes);
   for (const name of libs) types.set(name, { k: 'lib', name } satisfies Lib);
+  const all = tokens;
   const INT = types.get('int') as Num;
-  const program: Program = { functions: [], structs: [], globals: [], names: new Map(), types, warnings: [], templates: new Map(), opened: [], brought: new Map(), operators: new Set() };
+  const program: Program = { functions: [], structs: [], globals: [], names: new Map(), types, warnings: [], templates: new Map(), opened: [], brought: new Map(), operators: new Set(), homes, units, fileNames, externs: new Map(), promised: new Map(), plain: new Set(), headers: new Map() };
   /** What is known about the variables so far, for sizes of lists. */
   /** `room`: the length of a list whose length is only known when the program is there. */
   const scopes: Map<string, { type: Type; value?: number; room?: Expr }>[] = [new Map()];
@@ -111,24 +154,75 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   let gaps: ReadonlySet<string> = new Set();
   const shapes = new Map<string, Shape>();
   /** Functions named in advance, for their default values. */
-  const promised = new Map<string, Fn>();
+  const { promised } = program;
+  /** So deep in a namespace without a name, whose things are only for this unit, and in `extern "C"`. */
+  let [closed, plainC] = [0, 0];
+  /** What is there only once in the whole program. In a header that two units include, it is there twice. */
+  const strong: { at: Token; name: string; what: 'function' | 'variable' }[] = [];
+  /** Where the classes are described. */
+  const described = new Map<Struct, Token>();
 
   /** The full names that a name can stand for, the nearest first. */
   const ways = function* (name: string): Iterable<string> {
+    const t = cur();
+    const own = split && t.line ? `@${t.unit ?? 0}::` : '';
+    const open = around();
     for (let k = owners.length; k > 0; k--) for (const c of line(owners[k - 1]!)) yield `${c.name}::${name}`;
-    for (let k = spaces.length; k > 0; k--) yield `${spaces.slice(0, k).join('::')}::${name}`;
-    yield name;
-    for (const s of program.opened) yield `${s}::${name}`;
-    const far = program.brought.get(name);
+    for (let k = open.length; k >= 0; k--) {
+      const long = [...open.slice(0, k), name].join('::');
+      if (own) yield own + long;
+      if (own && program.headers.size) for (const f of program.headers.get(long) ?? []) if (units[t.unit ?? 0]!.files.has(f)) yield `@h${f}::${long}`;
+      yield long;
+    }
+    for (const s of program.opened) if (sees(`using ${s}`)) yield `${s}::${name}`;
+    const far = sees(`using ${name}`) ? program.brought.get(name) : undefined;
     if (far) yield far;
   };
+  /** The namespaces around, without the number of the unit. */
+  const around = (): string[] => (spaces[0]?.startsWith('@') ? spaces.slice(1) : spaces);
+  /** Does the unit that is being read know this name? It has to be written in it, or in a header it includes. */
+  const sees = (name: string): boolean => {
+    const t = cur();
+    const list = split && t.line ? homes.get(name) : undefined;
+    return !list || list.some((h) => units[t.unit ?? 0]!.files.has(h.file));
+  };
+  const say = (name: string, at: Token, what: Home['what'], always = false): void => {
+    if (!at.line) return;
+    const one: Home = { file: fileOf(at.line), unit: at.unit ?? 0, n: at.n ?? 0, line: at.line, ...(what && { what }), ...(always && { always }) };
+    const list = homes.get(name);
+    if (list) list.push(one);
+    else homes.set(name, [one]);
+  };
+  /** The name of something that only its unit knows. `one`: the same for every unit that includes it. */
+  const inner = (name: string, at: Token, yes: boolean, one = true): string => {
+    if (!yes || !split || !at.line) return name;
+    const file = fileOf(at.line);
+    if (!one || !file || ['source', 'sketch'].includes(kindOf(fileNames[file]!))) return `@${at.unit ?? 0}::${name}`;
+    const list = program.headers.get(name);
+    if (!list) program.headers.set(name, [file]);
+    else if (!list.includes(file)) list.push(file);
+    return `@h${file}::${name}`;
+  };
+  /** Types in a .cpp file are for this file alone, whatever others call theirs. */
+  const apart_ = (at: Token): boolean => closed > 0 || ((at.unit ?? 0) > 0 && units[at.unit!]!.file === fileOf(at.line));
   const seek = <T>(map: ReadonlyMap<string, T>, name: string): T | undefined => {
-    if (!owners.length && !spaces.length && !program.opened.length && !program.brought.size) return map.get(name);
+    if (!split && !owners.length && !spaces.length && !program.opened.length && !program.brought.size) return map.get(name);
     for (const n of ways(name)) {
       const v = map.get(n);
-      if (v !== undefined) return v;
+      if (v !== undefined && sees(n)) return v;
     }
     return undefined;
+  };
+  /** The same thing is there a second time. */
+  const twice = (at: Token, first: Token, name: string, tr: string, en: string): never => {
+    const file = fileNames[fileOf(at.line)];
+    if (at.line === first.line && at.col === first.col && file) {
+      if (kindOf(file) === 'header') return fail(at, `"${file}" iki kez eklendi, bu yüzden "${name}" iki kez var. Dosyanın en üstüne #pragma once yaz.`, `"${file}" was included twice, so "${name}" is there twice. Write #pragma once at the top of the file.`);
+      return fail(at, `"${file}" zaten programın bir parçası. #include ile bir kez daha ekleme, onun yerine başlığını (.h) ekle.`, `"${file}" is a part of the program already. Do not #include it once more, include its header (.h).`);
+    }
+    const where = nth(at, first, fileNames);
+    const other = (at.unit ?? 0) !== (first.unit ?? 0);
+    return fail(at, `${tr} İlki ${where.tr}.${other ? ' Yalnız bu dosyada kullanılacaksa başına static yaz, değilse birini sil.' : ''}`, `${en} The first one is ${where.en}.${other ? ' Write static in front if only this file uses it, or delete one of them.' : ''}`);
   };
   const look = (name: string): Type | undefined => {
     const own = bound.get(name) ?? seek(types, name);
@@ -136,16 +230,16 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (cut < 0) return own;
     // `Lamp::Mode` may come from a class that Lamp is built on.
     const of = look(name.slice(0, cut));
-    return of?.k === 'struct' ? inner(of, name.slice(cut + 2)) : undefined;
+    return of?.k === 'struct' ? within(of, name.slice(cut + 2)) : undefined;
   };
   /** A type that stands in a class. */
-  const inner = (of: Struct, name: string): Type | undefined => {
+  const within = (of: Struct, name: string): Type | undefined => {
     for (const c of line(of)) if (types.has(`${c.name}::${name}`)) return types.get(`${c.name}::${name}`);
     return undefined;
   };
-  const full = (name: string): string => [...spaces, name].join('::');
+  const full = (name: string): string => [...around(), name].join('::');
   /** The name of a type that is described here. */
-  const typeFull = (name: string): string => (owners.length ? `${owners.at(-1)!.name}::${name}` : full(name));
+  const typeFull = (name: string, at = cur()): string => (owners.length ? `${owners.at(-1)!.name}::${name}` : inner(full(name), at, apart_(at)));
   /** Where a function that is written here looks for names. */
   const space = (of?: Struct): { space?: string } => {
     const name = of ? spaceOf(of) : spaces.join('::');
@@ -310,7 +404,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     while (!is('<')) take();
     let type = instance(found.shape, angles(found.shape.params));
     // `Ring<int>::Node`
-    for (let next: Type | undefined; type.k === 'struct' && is('::') && (next = inner(type, peek().text)); type = next) i += 2;
+    for (let next: Type | undefined; type.k === 'struct' && is('::') && (next = within(type, peek().text)); type = next) i += 2;
     return type;
   };
 
@@ -488,7 +582,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       want('=');
       const from = i;
       while (!is(';')) if (take().kind === 'end') semicolon();
-      shapes.set(full(own), { own, name: full(own), params, words: cut(from, i), there: here(), made: new Map(), later: [], alias: true });
+      const name = typeFull(own, start);
+      say(name, start, 'type');
+      shapes.set(name, { own, name, params, words: cut(from, i), there: here(), made: new Map(), later: [], alias: true });
       return void semicolon();
     }
     if (is('struct') || is('class') || is('union')) return classTemplate(params);
@@ -497,8 +593,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const classTemplate = (params: Hole[]): void => {
     const begin = i;
     take();
-    const own = nameToken(['bir sınıf', 'class']).text;
-    const name = full(own);
+    const at = nameToken(['bir sınıf', 'class']);
+    const own = at.text;
+    const name = typeFull(own, at);
     let shape = shapes.get(name);
     if (!params.length && shape && is('<')) {
       // `template <> class Box<bool> { … }`: what this one looks like.
@@ -516,7 +613,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       return void semicolon();
     }
     if (is('<')) return fail(cur(), 'Bir şablonun yalnız bazı türler için başka yazılması burada henüz çalışmıyor.', 'Writing a template anew for some of its types only does not work here yet.');
+    say(name, at, 'type');
+    if (shape?.words.length) twice(at, shape.at!, own, `"${own}" şablonu iki kez yazılmış.`, `The template "${own}" is written twice.`);
     if (!shape) shapes.set(name, (shape = { own, name, params, words: [], there: here(), made: new Map(), later: [] }));
+    shape.at = at;
     if (eat(';')) return;
     shape.params = params.map((p, n) => (p.init || !shape.params[n]?.init ? p : { ...p, init: shape.params[n].init }));
     while (!is('{')) if (take().kind === 'end') return fail(tokens[begin]!, 'Bu sınıfın "{" işareti eksik.', 'The "{" of this class is missing.');
@@ -591,8 +691,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       const dots = words[k - 1]!.kind === 'name' ? k - 2 : k - 1;
       return !!rest && words[dots]!.text === '...' && !['(', ','].includes(words[dots - 1]!.text);
     };
+    const long = of ? own : inner(full(own), words[at]!, apart_(words[at]!));
+    if (!of) say(long, words[at]!, 'function');
     const one: Template = {
-      name: of ? own : full(own),
+      name: long,
       ...(maker && { maker }),
       params: params.map((p) => ({ name: p.name, value: !!p.value, ...(p.pack && { pack: true }) })),
       shape: () =>
@@ -702,7 +804,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
 
   const stars = (type: Type): Type => {
     for (;;) {
-      if (eat('*')) type = { k: 'ptr', to: type };
+      if (eat('*')) type = type.k === 'string' && type.flash ? type : { k: 'ptr', to: type };
       else if (eat('&')) type = { k: 'ref', to: type };
       else if (eat('&&')) type = { k: 'ref', to: type, gone: true };
       else if (is('const') || (IGNORED.has(cur().text) && !named())) take();
@@ -831,7 +933,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
 
   const unknownType = (t: Token): never => {
     if (seek(shapes, t.text)) return fail(t, `"${t.text}" bir şablon, türü eksik: ${t.text}<int>`, `"${t.text}" is a template and lacks its type: ${t.text}<int>`);
-    const near = [...types.keys()].find((k) => k.toLowerCase() === t.text.toLowerCase() || k.endsWith(`::${t.text}`));
+    const away = types.has(t.text) || shapes.has(t.text) ? missing(program, t.text, t) : undefined;
+    if (away) return fail(t, away.tr, away.en);
+    const near = [...types.keys()].find((k) => !k.startsWith('@') && (k.toLowerCase() === t.text.toLowerCase() || k.endsWith(`::${t.text}`)));
     if (near) return fail(t, `"${t.text}" bilinmiyor. "${near}" mi demek istedin?`, `"${t.text}" is unknown. Did you mean "${near}"?`);
     return fail(t, `"${t.text}" adında bir tür bilinmiyor. Kütüphanesi en üste #include ile eklenmemiş olabilir.`, `There is no type named "${t.text}". Its library may be missing: add it at the top with #include.`);
   };
@@ -839,8 +943,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const enumeration = (): Type => {
     take();
     const strict = eat('class') || eat('struct');
-    const own = cur().kind === 'name' ? take().text : `enum ${++nameless}`;
-    const name = own.includes(' ') ? own : typeFull(own);
+    const at = cur();
+    const own = at.kind === 'name' ? take().text : `enum ${++nameless}`;
+    const name = own.includes(' ') ? own : typeFull(own, at);
     if (eat(':')) base();
     if (!is('{')) {
       const old = look(own);
@@ -849,6 +954,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     take();
     const type: Num = { ...INT, own: name };
     if (!own.includes(' ')) types.set(name, type);
+    if (!own.includes(' ') && !owners.length && scopes.length === 1) say(name, at, 'type');
     let next = 0;
     while (!is('}')) {
       const t = nameToken(['bir değer', 'value']);
@@ -860,7 +966,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       }
       const one = { value: next, type };
       program.names.set(`${name}::${t.text}`, one);
-      if (!strict) program.names.set(typeFull(t.text), one);
+      if (!strict) program.names.set(typeFull(t.text, t), one);
+      if (!strict && !owners.length && scopes.length === 1) say(typeFull(t.text, t), t, 'variable');
       next++;
       if (!is('}')) want(',');
     }
@@ -881,25 +988,40 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const outer = far?.type?.k === 'struct' ? far.type : undefined;
     if (outer) i += far!.count;
     const own = outer ? ownName(outer) : at.kind === 'name' ? take().text : '';
-    const name = made?.name ?? outer?.name ?? (own ? typeFull(own) : `struct ${++nameless}`);
+    /** It stands outside of everything, where others can see it. */
+    const free = !made && !outer && !!own && !owners.length && scopes.length === 1;
+    const said = free ? look(own) : undefined;
+    // `class Lamp;` in a header, and the class itself in a .cpp file
+    const name = made?.name ?? outer?.name ?? (said?.k === 'struct' && !program.structs.includes(said) ? said.name : own ? typeFull(own, at) : `struct ${++nameless}`);
     if (is('final')) take();
     const old = outer ?? (own && !made ? look(own) : undefined);
     const around = owners.length ? { outer: owners.at(-1)! } : {};
     if (!is('{') && !is(':')) {
       if (old) return old;
-      if (is(';')) {
+      // `typedef struct lamp lamp_t;` gives it a second name before it is described, as programs in C do.
+      if (is(';') || tokens[i - 3]?.text === 'typedef') {
         // Announced now, described later.
         const early: Struct = { k: 'struct', name, fields: [], methods: [], makers: [], ...around };
         types.set(name, early);
+        if (free) say(name, at, 'type');
+        return early;
+      }
+      // `struct lamp *next;`: the address of something that is described later. It stands outside, even when a struct names it first.
+      if (own && is('*')) {
+        const early: Struct = { k: 'struct', name: full(own), fields: [], methods: [], makers: [] };
+        types.set(early.name, early);
         return early;
       }
       return unknownType(at);
     }
     const early = outer ?? types.get(name);
     const me: Struct = made ?? (early?.k === 'struct' && !program.structs.includes(early) ? early : { k: 'struct', name, fields: [], methods: [], makers: [], ...around });
+    if (free && early?.k === 'struct' && early !== me && described.get(early)?.line) twice(at, described.get(early)!, own, `"${own}" iki kez yazılmış.`, `"${own}" is written twice.`);
+    described.set(me, at);
     if (union) me.union = true;
     if (packed) me.packed = true;
     if (!made) types.set(name, me);
+    if (free) say(name, at, 'type');
     if (eat(':')) below(me);
     program.structs.push(me);
     const brace = want('{');
@@ -935,8 +1057,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     do {
       while (['public', 'private', 'protected', 'virtual'].includes(cur().text)) take();
       const at = cur();
-      const { type } = base();
-      if (type.k === 'lib') fail(at, `Bir sınıfı kütüphanenin "${type.name}" sınıfından türetmek burada henüz çalışmıyor.`, `Building a class on "${type.name}" of a library does not work here yet.`);
+      const known = at.kind !== 'name' || is('::', 1) || !!typeAt();
+      const type = known ? base().type : undefined;
+      if (!type) return fail(at, `"${at.text}" adında bir sınıf burada yok. Kendi sınıflarını, Print ve Stream sınıflarını temel alabilirsin; kütüphanelerin öteki sınıfları henüz olmuyor.`, `There is no class "${at.text}" here. You can build on classes of your own, on Print and on Stream; other classes of the libraries do not work for that yet.`);
+      if (type.k === 'lib') fail(at, `Bir sınıfı kütüphanenin "${type.name}" sınıfı üzerine kurmak burada henüz çalışmıyor. Print ve Stream olur.`, `Building a class on "${type.name}" of a library does not work here yet. Print and Stream do.`);
       if (type.k !== 'struct') return fail(at, `"${at.text}" bir sınıf değil.`, `"${at.text}" is not a class.`);
       if (!program.structs.includes(type)) fail(at, `"${type.name}" henüz tanımlanmadı.`, `"${type.name}" is not described yet.`);
       all.push(type);
@@ -1011,6 +1135,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       me.ender = fn;
       return;
     }
+    if (own && is('constexpr') && is(own, 1) && is('(', 2)) take();
     if (own && is(own) && is('(', 1)) {
       const t = take();
       const fn = functionRest(me.name, t, VOID, me);
@@ -1161,6 +1286,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (eat(':')) {
       fn.starts = [];
       do {
+        // `Lamp::Lamp(5)` in the list of Lamp is the same as `Lamp(5)`.
+        if (of && is('::', 1) && cur().text === ownName(of) && peek(2).text === ownName(of)) i += 2;
         const t = cur();
         const below_ = of && !of.fields.some((f) => f.name === t.text) ? typeAt() : undefined;
         const kin = below_ ? typeHere(below_) : undefined;
@@ -1195,14 +1322,44 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const outer = inside;
     inside = fn;
     scopes.push(new Map(fn.params.map((p) => [p.name, { type: p.type }])));
-    fn.body = block();
+    if (fileOf(cur().line) >= foreign) loosely(fn);
+    else fn.body = block();
     scopes.pop();
     inside = outer;
     return fn;
   };
+  /** Reads the body of a function of a library. When that fails, only those who call it get to know. */
+  const loosely = (fn: Fn): void => {
+    const kept = { tokens, i, open, spaces, owners, veil, bound, given, gaps, closed, plainC };
+    const [depth, around] = [scopes.length, inside];
+    try {
+      fn.body = block();
+    } catch (e) {
+      if (!(e instanceof SketchError)) throw e;
+      ({ tokens, i, open, spaces, owners, veil, bound, given, gaps, closed, plainC } = kept);
+      scopes.length = depth;
+      inside = around;
+      fn.body = { k: 'empty', at: cur() };
+      fn.broken = e;
+      skipBlock();
+    }
+  };
 
   // Expressions
 
+  /** `['A'] = 0x77` in a list, as C knows it: the place that the value goes to. A lambda begins in the same way. */
+  const slot = (): number | undefined => {
+    let k = 1;
+    while (!is(']', k) && !is(',', k) && peek(k).kind !== 'end') k++;
+    if (!is('=', k + 1)) return undefined;
+    take();
+    const e = expression();
+    const n = fold(e);
+    if (n === undefined || n < 0 || n > 65535 || !Number.isInteger(n)) return fail(e.at, 'Listedeki yer önceden belli olan bir sayı olmalı.', 'The place in the list has to be a number that is known in advance.');
+    want(']');
+    want('=');
+    return n;
+  };
   const list = (): Expr => {
     const at = want('{');
     const items: Expr[] = [];
@@ -1215,7 +1372,13 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         names[items.length] = peek().text;
         i += 3;
       }
-      items.push(value());
+      const place = is('[') ? slot() : undefined;
+      if (place === undefined || place === items.length) items.push(value());
+      else {
+        // Places that nobody names are 0.
+        while (items.length < place) items.push({ k: 'list', items: [], at });
+        items[place] = value();
+      }
     }
     take();
     return { k: 'list', items, at, ...(names.length && { names }) };
@@ -1279,8 +1442,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       }
       if (t.text === '(' && castAhead()) {
         take();
-        const type = stars(base().type);
+        const type = dimension(stars(base().type));
         want(')');
+        if (is('{')) {
+          const init = plain(type, list());
+          return postfix({ k: 'cast', to: sized(type, init, t), args: [init!], literal: true, at: t });
+        }
         return { k: 'cast', to: type, args: [unary()], at: t };
       }
     }
@@ -1463,6 +1630,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const e = expression();
         want(')');
         return { k: 'cast', to: type, args: [e], at: t, ...(t.text === 'dynamic_cast' && { tried: true }) };
+      }
+      if (inside && OWN_NAME.test(t.text)) {
+        take();
+        const name = inside.name.split('::').at(-1)!;
+        const whole = `${typeName(inside.ret)} ${inside.of ? `${ownName(inside.of)}::` : ''}${name}(${inside.params.map((p) => typeName(p.type)).join(', ')})`;
+        return { k: 'text', bytes: t.text === '__PRETTY_FUNCTION__' ? whole : name, at: t };
       }
       const number = given.get(t.text);
       if (number && !is('::', 1)) {
@@ -1759,6 +1932,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         semicolon();
         return { k: 'decl', list, at };
       }
+      // `again:` is only there for a goto.
+      if (peek().text === ':' && !WORDS.has(at.text)) notYet({ ...at, text: 'goto' });
       // Two names in a row: the first one was meant to be a type.
       if (peek().kind === 'name' && !WORDS.has(at.text) && peek().line === at.line) unknownType(at);
     }
@@ -1855,13 +2030,19 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
 
   const alias = (): void => {
-    const name_ = (name: string, type: Type): void => void types.set(typeFull(name), type);
+    const name_ = (at: Token, type: Type): void => {
+      const name = typeFull(at.text, at);
+      types.set(name, type);
+      if (!owners.length && scopes.length === 1) say(name, at, 'type');
+    };
+    const start = cur();
     if (take().text === 'using') {
       if (eat('namespace')) {
         let name = take().text;
         while (eat('::')) name += `::${take().text}`;
         const whole = [...ways(name)].find((n) => allSpaces.has(n)) ?? name;
         if (!program.opened.includes(whole)) program.opened.push(whole);
+        say(`using ${whole}`, start, undefined);
         return void semicolon();
       }
       if (is('::', 1)) {
@@ -1869,6 +2050,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         let name = take().text;
         while (eat('::')) name += `::${take().text}`;
         const type = look(name);
+        if (!type) say(`using ${name.split('::').at(-1)!}`, start, undefined);
         if (type) types.set(typeFull(name.split('::').at(-1)!), type);
         else program.brought.set(name.split('::').at(-1)!, [...ways(name)].find((n) => program.functions.some((f) => f.name === n) || program.globals.some((g) => g.name === n) || program.templates.has(n) || program.names.has(n)) ?? name);
         return void semicolon();
@@ -1876,15 +2058,15 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       const name = nameToken(['bir tür', 'type']);
       want('=');
       const type = stars(base().type);
-      name_(name.text, is('(') ? (is('*', 1) ? param(type).type : { k: 'fn', ret: type, params: paramList().map((p) => p.type) }) : dimension(type));
+      name_(name, is('(') ? (is('*', 1) ? param(type).type : { k: 'fn', ret: type, params: paramList().map((p) => p.type) }) : dimension(type));
     } else {
       const { type } = base();
       // `typedef struct Data { … } Data;` only says its name once more.
       if (type.k === 'struct' && cur().text === type.name && is(';', 1)) take();
       else {
         const d = declarator(stars(type));
-        name_(d.at.text, d.type);
-        if (type.k === 'struct' && type.name.startsWith('struct ')) type.name = full(d.at.text);
+        name_(d.at, d.type);
+        if (type.k === 'struct' && type.name.startsWith('struct ')) type.name = typeFull(d.at.text, d.at);
       }
     }
     semicolon();
@@ -1915,6 +2097,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
     want('{');
     const before = spaces;
+    if (!parts.length) closed++;
     for (const p of parts) {
       spaces = [...spaces, p];
       allSpaces.add(spaces.join('::'));
@@ -1924,12 +2107,17 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       outside();
     }
     take();
+    if (!parts.length) closed--;
     spaces = before;
   };
 
   /** One thing outside of all functions. `friend`: the class that names it as a friend. */
   function outside(friend?: Struct): void {
     const at = cur();
+    const from = i;
+    /** `inline`: every unit may have one of its own. */
+    const loose_ = () => tokens.slice(from, i).some((t) => t.kind === 'name' && (t.text === 'inline' || t.text === 'constexpr' || t.text === 'static'));
+    const once = (at: Token, name: string, what: 'function' | 'variable') => void (at.line && tokens === all && strong.push({ at, name, what }));
     if (eat(';')) return;
     if (at.kind === 'name' && NOT_YET.has(at.text)) notYet(at);
     if (at.kind === 'name' && (at.text === 'typedef' || at.text === 'using')) return alias();
@@ -1942,12 +2130,15 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (is('extern') && peek().kind === 'text') {
       // `extern "C" { … }`
       i += 2;
-      if (!eat('{')) return outside();
-      while (!is('}')) {
-        if (cur().kind === 'end') fail(at, 'Bu "{" kapanmıyor.', 'This "{" is never closed.');
-        outside();
-      }
-      return void take();
+      plainC++;
+      if (eat('{')) {
+        while (!is('}')) {
+          if (cur().kind === 'end') fail(at, 'Bu "{" kapanmıyor.', 'This "{" is never closed.');
+          outside();
+        }
+        take();
+      } else outside();
+      return void plainC--;
     }
     while (is('inline') || is('constexpr')) if (ownerAt(1)) take();
     else break;
@@ -1961,6 +2152,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const back = into_(cls);
         if (isEnder) take();
         const word = take();
+        if (!loose_()) once(word, `${ownName(cls)}::${word.text}`, 'function');
         if (turns) {
           const to = stars(base().type);
           define(cls, cls.methods, functionRest(`operator ${typeName(to)}`, word, to, cls)).turns = true;
@@ -1988,7 +2180,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const begin = i;
     const { type, isStatic, isConst, isExtern } = base();
     // The next thing starts in a new line right after a class.
-    if (type.k === 'struct' && tokens[i - 1]!.text === '}' && cur().line > tokens[i - 1]!.line && typeStart()) semicolon();
+    if (type.k === 'struct' && tokens[i - 1]!.text === '}' && cur().line !== tokens[i - 1]!.line && typeStart()) semicolon();
     const stays = tokens.slice(begin, i).some((t) => /^RTC_\w+_ATTR$/.test(t.text));
     if (eat(';')) return;
     do {
@@ -2002,7 +2194,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const long = `${cls.name}::${name.text}`;
         // `int Counter::total = 0;`
         const shared = program.globals.find((g) => g.name === long);
+        const only = !loose_();
         if (shared && !is('(')) {
+          if (only) once(name, `${ownName(cls)}::${name.text}`, 'variable');
           const long_ = dimension(whole);
           const init = eat('=') ? value() : is('{') ? list() : undefined;
           if (init) shared.init = init;
@@ -2012,6 +2206,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         }
         const fn = functionRest(name.text, name, whole, cls);
         back();
+        if (only) once(name, `${ownName(cls)}::${name.text}`, 'function');
         const fixed = program.functions.findIndex((f) => f.name === long && sameParams(f, fn));
         const loose = fixed >= 0 ? fixed : program.functions.findIndex((f) => f.name === long && !f.body && f.params.length === fn.params.length);
         if (loose < 0) return void define(cls, cls.methods, fn);
@@ -2027,8 +2222,16 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         take();
       }
       const d = is('operator') ? { at: operatorName(), type: whole } : declarator(whole);
-      const name = full(d.at.text);
+      const long = full(d.at.text);
+      /** Only this unit knows it. */
+      const hidden = isStatic || closed > 0;
+      let name = inner(long, d.at, hidden, !isStatic || tokens.slice(begin, i).some((t) => t.text === 'const' || t.text === 'constexpr'));
       if (is('(') && d.type === whole && (is(')', 1) || typeStart(1) || (is('void', 1) && is(')', 2)))) {
+        const only = !friend && !loose_() && !hidden;
+        // The Arduino IDE names the functions of a sketch at its top, so they may be used before they are written.
+        const { file } = units[d.at.unit ?? 0] ?? { file: 0 };
+        say(name, d.at, 'function', !!d.at.line && (d.at.unit ?? 0) === 0 && (fileOf(d.at.line) === file || kindOf(fileNames[fileOf(d.at.line)]!) === 'sketch'));
+        if (plainC) program.plain.add(name);
         const fn = functionRest(name, d.at, whole);
         spaces = kept;
         if (friend) fn.within = friend;
@@ -2040,13 +2243,18 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const early = promised.get(key);
         if (early) inherit(early, fn);
         const twin = program.functions.find((f) => f.name === fn.name && f.body && sameParams(f, fn));
-        if (twin) fail(fn.at, `"${fn.name}" fonksiyonu iki kez yazılmış. İlki ${twin.at.line}. satırda.`, `The function "${fn.name}" is written twice. The first one is in line ${twin.at.line}.`);
+        if (twin) twice(fn.at, twin.at, fn.name, `"${fn.name}" fonksiyonu iki kez yazılmış.`, `The function "${fn.name}" is written twice.`);
+        if (only) once(d.at, name, 'function');
         program.functions.push(fn);
         return;
       }
       if (is('(') && peek(1).kind === 'name' && peek(2).kind === 'name') unknownType(peek(1));
       let decl: Decl;
       const more = { isStatic, isConst, stays, ...space() };
+      // A constant is for its own unit too, unless a header says that all may use it. `const char* name` is no constant: it can point at another text.
+      const fixed = isConst && (d.type.k !== 'ptr' && !(d.type.k === 'array' && d.type.of.k === 'ptr') || tokens[tokens.indexOf(d.at) - 1]?.text === 'const');
+      if (!hidden && fixed && !isExtern && !(program.externs.has(long) && sees(long))) name = inner(long, d.at, true);
+      const only = !hidden && !fixed && !loose_();
       if (is('(')) decl = { name, type: d.type, at: d.at, args: callArgs(), ...more };
       else {
         let init: Expr | undefined;
@@ -2054,13 +2262,20 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         else if (is('{')) init = list();
         init = plain(d.type, init);
         spaces = kept;
-        if (isExtern && !init) continue;
+        if (isExtern && !init) {
+          say(name, d.at, 'variable');
+          program.externs.set(name, d.at);
+          if (!scopes[0]!.has(name)) scopes[0]!.set(name, { type: d.type });
+          continue;
+        }
         decl = { name, type: sized(d.type, init, d.at), at: d.at, ...(init && { init }), ...more };
       }
       spaces = kept;
       if (decl.type.k === 'void') fail(d.at, `"${d.at.text}" değişkeninin türü "void" olamaz.`, `The variable "${d.at.text}" cannot have the type "void".`);
       const twin = program.globals.find((g) => g.name === decl.name);
-      if (twin) fail(d.at, `"${decl.name}" iki kez tanımlanmış. İlki ${twin.at.line}. satırda.`, `"${decl.name}" is declared twice. The first one is in line ${twin.at.line}.`);
+      if (twin) twice(d.at, twin.at, decl.name, `"${decl.name}" iki kez tanımlanmış.`, `"${decl.name}" is declared twice.`);
+      if (only) once(d.at, name, 'variable');
+      say(name, d.at, 'variable');
       note(decl);
       program.globals.push(decl);
     } while (eat(','));
@@ -2068,6 +2283,15 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   }
 
   while (cur().kind !== 'end') outside();
+  for (const { at, name, what } of split ? strong : []) {
+    const file = fileOf(at.line);
+    const both = kindOf(fileNames[file] ?? '') === 'header' ? units.filter((u) => u.files.has(file)) : [];
+    if (both.length < 2) continue;
+    const [own, one, two] = [fileNames[file]!, ...both.map((u) => fileNames[u.file] || 'program')] as [string, string, string];
+    const source = own.replace(/\.\w+$/, '.cpp');
+    if (what === 'variable') fail(at, `"${name}" bir başlık dosyasında tanımlanmış ve bu dosyayı hem ${one} hem ${two} ekliyor. Böylece iki tane olur ve kart programı kabul etmez. Burada yalnız "extern" ile tanıt, tanımını (değeriyle birlikte) ${source} dosyasına yaz.`, `"${name}" is defined in a header that both ${one} and ${two} include. That makes two of them, and the board does not take the program. Only announce it here with "extern", and define it with its value in ${source}.`);
+    fail(at, `"${name}" fonksiyonu bir başlık dosyasında yazılmış ve bu dosyayı hem ${one} hem ${two} ekliyor. Böylece iki tane olur ve kart programı kabul etmez. Başına "inline" yaz ya da içini ${source} dosyasına taşı.`, `The function "${name}" is written in a header that both ${one} and ${two} include. That makes two of them, and the board does not take the program. Write "inline" in front of it, or move its body to ${source}.`);
+  }
   return program;
 
   /** Default values stand only where a function is named first. */
@@ -2091,4 +2315,28 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     among[n] = fn;
     return fn;
   }
+}
+
+/** Why a name that some file has is unknown here, and what helps. Undefined when no file has it. */
+export function missing({ homes, fileNames, units }: Pick<Program, 'homes' | 'fileNames' | 'units'>, name: string, at: Spot & { unit?: number; n?: number }, long: readonly string[] = [name]): { tr: string; en: string } | undefined {
+  const [found, list] = long.map((n) => [n, homes.get(n)] as const).find(([, l]) => l?.some((h) => h.file >= 0)) ?? [];
+  if (!list || found === undefined) return undefined;
+  const unit = at.unit ?? 0;
+  const n = ('n' in at && at.n) || -1;
+  const own = fileNames[units[unit]?.file ?? 0] || 'program';
+  const later = list.find((h) => h.unit === unit && h.n > n && (unit === 0 || h.file === units[unit]?.file));
+  if (later) {
+    const where = nth(at, later, fileNames);
+    const isFn = later.what === 'function';
+    return {
+      tr: `"${name}" burada henüz bilinmiyor: ${where.tr} yazılmış. ${isFn ? `Onu yukarı taşı ya da en üste ön bildirimini yaz: void ${name}();` : 'Tanımını bu yerden yukarı taşı.'}`,
+      en: `"${name}" is not known here yet: it is written ${where.en}. ${isFn ? `Move it up, or announce it at the top: void ${name}();` : 'Move it above this place.'}`,
+    };
+  }
+  const header = list.find((h) => h.file >= 0 && kindOf(fileNames[h.file] ?? '') === 'header');
+  if (header) return { tr: `"${name}" için ${own} dosyasının en üstüne #include "${fileNames[header.file]}" yaz.`, en: `Write #include "${fileNames[header.file]}" at the top of ${own} to use "${name}".` };
+  const there = list.find((h) => h.file >= 0)!;
+  const place = fileNames[there.file] || 'program';
+  const how = there.what === 'type' ? { tr: 'Tanımını bir başlık dosyasına (.h) taşı ve iki dosyada da #include ile ekle.', en: 'Move it into a header (.h) and #include that in both files.' } : there.what === 'function' ? { tr: `Bu dosyanın en üstüne ön bildirimini yaz, örneğin: void ${name}();`, en: `Announce it at the top of this file, for example: void ${name}();` } : { tr: `Bu dosyanın en üstüne tanıtımını yaz, örneğin: extern int ${name};`, en: `Announce it at the top of this file, for example: extern int ${name};` };
+  return { tr: `"${name}" ${place} dosyasında yazılmış, ${own} dosyası onu bilmiyor. ${how.tr}`, en: `"${name}" is written in ${place}, and ${own} does not know it. ${how.en}` };
 }

@@ -1,9 +1,11 @@
 import { colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import { isFlat, isPulse, nameOf, type Bench, type End, type Picture, type PinHand, type Swing } from '@coff/project';
+import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Picture, type PinHand, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
+import { OwnChip } from './devices/own.ts';
+import { stock } from './devices/store-files.ts';
 import type { Engine, Program } from './engine.ts';
 import { mixed, type I2cPeer, type Open, type Seat, type SpiPeer, type SpiSeat } from './peers.ts';
 import { Tap, type Message } from './tap.ts';
@@ -153,12 +155,23 @@ class Place implements Site {
     this.wiring.say(this.uid, pin, bytes, baud, at);
   }
 
+  own = (): OwnPins | undefined => this.wiring.bench.own(this.uid);
+  catchUp(): void {
+    const more = this.wiring.now - this.wiring.bench.time;
+    if (more > 1e-9) this.wiring.bench.run(more);
+  }
+
   near<T extends Device>(kind: abstract new (...values: never[]) => T): T[] {
     return [...this.wiring.all()].flatMap(({ device, on }) => (on && device instanceof kind ? [device] : []));
   }
 
   /** Whether the supply is high enough to work. */
   get fed(): boolean {
+    // The circuit itself switches a chip on that a person wrote.
+    if (this.item.own) {
+      this.own()?.settle();
+      return this.own()?.on ?? false;
+    }
     if (!this.ground || this.volts(this.ground) === undefined) return false;
     const least = limitOf(this.item, 'supplyVoltsMin')?.value ?? 2.5;
     return this.item.pins.some((p) => (p.kind === 'supply' || p.kind === 'rail') && (this.volts(p.id) ?? 0) >= 0.88 * Math.min(least, p.volts ?? least));
@@ -221,7 +234,7 @@ export class Wiring {
     this.bench = bench;
     const old = new Map(this.places);
     this.places.clear();
-    for (const { uid, item: id, props } of bench.project.items) {
+    for (const { uid, item: id, props, stored } of bench.project.items) {
       const found = bench.items.get(id);
       const own = found && ownOf(found);
       const item = own?.item ?? found;
@@ -234,9 +247,19 @@ export class Wiring {
         const { device } = before;
         (device as { site: Site }).site = place;
         this.places.set(uid, { place, device });
-      } else this.places.set(uid, { place, device: new Kind(place) });
+      } else {
+        const device = new Kind(place);
+        stock(device, stored);
+        this.places.set(uid, { place, device });
+      }
     }
     this.version = -1;
+    for (const { device } of this.places.values()) device.relaid?.();
+  }
+
+  /** Chips that a person wrote. They also work in a circuit without any board. */
+  *chips(): Generator<OwnChip, void> {
+    for (const { device } of this.places.values()) if (device instanceof OwnChip) yield device;
   }
 
   /** The part, as long as it has power. */
@@ -630,13 +653,14 @@ export class Lines implements Bus {
     return [...all];
   }
 
-  private find(data: number, clock: number, address: number): Device | undefined {
+  private find(data: number, clock: number, address: number, asks = false): Device | undefined {
     this.wiring.now = this.now();
     this.carries.set(data, 'I2C SDA').set(clock, 'I2C SCL');
     const on = this.i2c(data, clock).filter((d) => this.wiring.device(d.site.uid));
     const same = on.filter((d) => addressOf(d) === address);
     if (same.length > 1) this.twins(same, address);
-    return same[0] ?? on.map((d) => d.beside(address)).find((d) => d !== undefined);
+    const met = same[0] ?? on.map((d) => d.beside(address)).find((d) => d !== undefined);
+    return met?.admits?.(asks) === false ? undefined : met;
   }
 
   /** On real wires both answer at the same moment, and what arrives is mixed up. */
@@ -727,7 +751,7 @@ export class Lines implements Bus {
     this.held = 0;
     this.late = undefined;
     this.together(data);
-    const device = this.find(data, clock, address);
+    const device = this.find(data, clock, address, true);
     const boards = this.boards(data, clock).filter((s) => s.peer.address === address);
     if (boards.length) {
       this.sameBoards(boards, device, address);

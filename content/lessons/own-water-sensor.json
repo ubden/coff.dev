@@ -1,0 +1,254 @@
+{
+ "id": "own-water-sensor",
+ "order": 808,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi su sensörün",
+  "en": "Your own water sensor"
+ },
+ "summary": {
+  "tr": "Yazdığın sensör depodaki suyu ölçer, Uno onu I2C ile okur ve su azalınca haber verir.",
+  "en": "A sensor that you wrote measures the water in a tank. The Uno reads it over I2C and warns when there is little left."
+ },
+ "project": {
+  "format": 1,
+  "name": "Your own water sensor",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tank",
+    "item": "own/water-tank",
+    "at": [
+     104.93,
+     20.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "tank",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "tank",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "tank",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "tank",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ],
+  "chips": {
+   "water-tank": {
+    "description": "{\n  \"name\": { \"tr\": \"Su deposu sensörü\", \"en\": \"Water tank sensor\" },\n  \"pins\": { \"bottom\": [\"VCC\", \"GND\", \"SCL\", \"SDA\"] },\n  \"controls\": [\n    { \"id\": \"water\", \"label\": { \"tr\": \"Su seviyesi\", \"en\": \"Water level\" }, \"type\": \"range\", \"min\": 0, \"max\": 100, \"step\": 1, \"start\": 60, \"unit\": \"%\" }\n  ],\n  \"look\": { \"kind\": \"board\", \"color\": \"blue\", \"text\": { \"tr\": \"Su\", \"en\": \"Water\" } }\n}\n",
+    "program": "// The board first sends the number of the place to read, then it reads from there.\n//   0: who I am, always 0x57\n//   1: the water level, 0 to 100\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define ADDRESS 0x3C\n#define WHO_AM_I 0x57\n\ntypedef struct {\n  uint32_t water;\n  uint8_t place;\n} Chip;\n\n// The board called this address. true: here I am.\nstatic bool on_connect(void *user_data, uint32_t address, bool read) {\n  return true;\n}\n\n// A byte came from the board: the place to read.\nstatic bool on_write(void *user_data, uint8_t data) {\n  Chip *chip = user_data;\n  chip->place = data;\n  return true;\n}\n\n// The board wants a byte.\nstatic uint8_t on_read(void *user_data) {\n  Chip *chip = user_data;\n  switch (chip->place++) {\n    case 0: return WHO_AM_I;\n    case 1: return attr_read(chip->water);\n    default: return 0;\n  }\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->water = attr_init(\"water\", 60);\n  chip->place = 0;\n\n  const i2c_config_t config = {\n    .address = ADDRESS,\n    .scl = pin_init(\"SCL\", INPUT_PULLUP),\n    .sda = pin_init(\"SDA\", INPUT_PULLUP),\n    .connect = on_connect,\n    .write = on_write,\n    .read = on_read,\n    .user_data = chip,\n  };\n  i2c_init(&config);\n}\n"
+   }
+  }
+ },
+ "chips": {
+  "water-tank": "// Kart önce okumak istediği yerin numarasını gönderir, sonra oradan okur.\n//   0: sensörün kimliği, hep 0x57\n//   1: su seviyesi, 0 ile 100 arası\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define ADDRESS 0x3C\n#define WHO_AM_I 0x57\n\ntypedef struct {\n  uint32_t water;\n  uint8_t place;\n} Chip;\n\n// Kart bu adresi çağırdı. true: buradayım.\nstatic bool on_connect(void *user_data, uint32_t address, bool read) {\n  return true;\n}\n\n// Karttan bir bayt geldi: okunacak yer.\nstatic bool on_write(void *user_data, uint8_t data) {\n  Chip *chip = user_data;\n  chip->place = data;\n  return true;\n}\n\n// Kart bir bayt istiyor.\nstatic uint8_t on_read(void *user_data) {\n  Chip *chip = user_data;\n  switch (chip->place++) {\n    case 0: return WHO_AM_I;\n    case 1: return attr_read(chip->water);\n    default: return 0;\n  }\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->water = attr_init(\"water\", 60);\n  chip->place = 0;\n\n  const i2c_config_t config = {\n    .address = ADDRESS,\n    .scl = pin_init(\"SCL\", INPUT_PULLUP),\n    .sda = pin_init(\"SDA\", INPUT_PULLUP),\n    .connect = on_connect,\n    .write = on_write,\n    .read = on_read,\n    .user_data = chip,\n  };\n  i2c_init(&config);\n}\n"
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensöre güç ver",
+    "en": "Power the sensor"
+   },
+   "text": {
+    "tr": "Kendi sensörünün VCC pini 5V'a, GND pini GND'ye gider. Güç gelmezse çipin programı hiç başlamaz.",
+    "en": "VCC of your sensor goes to 5V and GND to GND. Without power the program of the chip does not even start."
+   },
+   "pins": [
+    [
+     "tank",
+     "VCC"
+    ],
+    [
+     "tank",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki veri kablosu",
+    "en": "Two wires for data"
+   },
+   "text": {
+    "tr": "SCL saattir, SDA bitleri taşır. Uno'da bunlar A5 ve A4 pinleridir. Aynı iki kabloya başka I2C parçaları da bağlanabilir, çünkü her birinin adresi vardır. Bu sensörünki 0x3C.",
+    "en": "SCL is the clock, SDA carries the bits. On the Uno they are the pins A5 and A4. Other I2C parts can share these two wires, because each one has an address. This sensor has 0x3C."
+   },
+   "pins": [
+    [
+     "tank",
+     "SCL"
+    ],
+    [
+     "tank",
+     "SDA"
+    ],
+    [
+     "uno",
+     "A5"
+    ],
+    [
+     "uno",
+     "A4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensör ne biliyor?",
+    "en": "What does the sensor know?"
+   },
+   "text": {
+    "tr": "Uno önce bir yer numarası gönderir, sonra o yeri okur. 0 numarada kimlik, 1 numarada su seviyesi durur. Hangi numarada ne olduğunu çipin programı belirler.",
+    "en": "The Uno sends the number of a place, then it reads that place. Number 0 holds who the sensor is, number 1 the water level. The program of the chip decides which number means what."
+   }
+  },
+  {
+   "title": {
+    "tr": "Suyu azalt",
+    "en": "Let the water go down"
+   },
+   "text": {
+    "tr": "Devreyi çalıştır, sensöre tıkla ve sürgüyü 20'nin altına çek. Karttaki L ışığı yanar, seri ekranda uyarı görünür.",
+    "en": "Switch the circuit on, click the sensor and pull its slider below 20. The light L on the board comes on, and a warning stands in the serial window."
+   },
+   "pins": [
+    [
+     "uno",
+     "D13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü değiştir",
+    "en": "Change the sensor"
+   },
+   "text": {
+    "tr": "\"Çipi düzenle\" ile programını aç. Örneğin 2 numaralı yere yeni bir bilgi koy. Gerçek sensörlerin kılavuzlarındaki \"register\" tabloları da böyle numaralı yerlerdir.",
+    "en": "Open its program with \"Edit the chip\". Put something new into place number 2, for example. The \"register\" tables in the papers of real sensors are just such numbered places."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n\nconst int SENSOR = 0x3C;\nconst int LOW_WATER = 20;  // yüzde\n\n// Sensörün bir yerini okur, cevap yoksa -1 verir.\nint readPlace(byte place) {\n  Wire.beginTransmission(SENSOR);\n  Wire.write(place);\n  if (Wire.endTransmission() != 0) return -1;\n  Wire.requestFrom(SENSOR, 1);\n  return Wire.read();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n  Wire.begin();\n  if (readPlace(0) == 0x57) Serial.println(\"Sensör bulundu\");\n  else Serial.println(\"Sensör cevap vermiyor\");\n}\n\nvoid loop() {\n  int water = readPlace(1);\n  bool low = water < LOW_WATER;\n  digitalWrite(LED_BUILTIN, low);\n  Serial.print(\"Su: %\");\n  Serial.print(water);\n  Serial.println(low ? \"  depoyu doldur\" : \"\");\n  delay(500);\n}\n",
+  "en": "#include <Wire.h>\n\nconst int SENSOR = 0x3C;\nconst int LOW_WATER = 20;  // percent\n\n// Reads one place of the sensor, and gives -1 without an answer.\nint readPlace(byte place) {\n  Wire.beginTransmission(SENSOR);\n  Wire.write(place);\n  if (Wire.endTransmission() != 0) return -1;\n  Wire.requestFrom(SENSOR, 1);\n  return Wire.read();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n  Wire.begin();\n  if (readPlace(0) == 0x57) Serial.println(\"Sensor found\");\n  else Serial.println(\"The sensor does not answer\");\n}\n\nvoid loop() {\n  int water = readPlace(1);\n  bool low = water < LOW_WATER;\n  digitalWrite(LED_BUILTIN, low);\n  Serial.print(\"Water: %\");\n  Serial.print(water);\n  Serial.println(low ? \"  fill the tank\" : \"\");\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno'nun programında SENSOR 0x3D olsaydı ne görürdün?",
+    "en": "What would you see if SENSOR were 0x3D in the program of the Uno?"
+   },
+   "answer": {
+    "tr": "\"Sensör cevap vermiyor\" yazardı. Kimse 0x3D adresini üstüne almaz, çünkü çip 0x3C adresinde bekliyor.",
+    "en": "\"The sensor does not answer\". Nobody takes the address 0x3D, because the chip waits at 0x3C."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "Sensor found",
+    "Water: %60"
+   ],
+   "unsaid": "fill the tank",
+   "volts": {
+    "uno.D13": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tank": {
+     "sense": {
+      "water": 12
+     }
+    }
+   },
+   "run": 0.8,
+   "said": [
+    "Water: %12",
+    "fill the tank"
+   ],
+   "volts": {
+    "uno.D13": [
+     4.5,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tank": {
+     "sense": {
+      "water": 85
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Water: %85",
+   "volts": {
+    "uno.D13": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

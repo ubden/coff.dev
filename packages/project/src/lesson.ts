@@ -1,6 +1,8 @@
 import type { Text } from '@coff/catalog';
 import { buildNets } from './nets.ts';
 import type { Hands } from './bench.ts';
+import { byFileName, kindOf, type ProgramFile } from './files.ts';
+import type { ChipFiles } from './own-form.ts';
 import { WIRE_COLORS, type End, type Items, type Project } from './project.ts';
 import { checkProject } from './rules.ts';
 
@@ -25,6 +27,8 @@ export interface Check {
   send?: string;
   /** Seconds that go by before anybody looks. */
   run: number;
+  /** Looks as soon as the program has printed these texts, in this order. `run` is then the longest time to wait. */
+  until?: string[];
   /** The program printed these texts since the last check, in this order. */
   said?: string | string[];
   /** It printed none of these. */
@@ -114,11 +118,19 @@ export interface Lesson {
   language?: 'python';
   /** The program with comments in both languages. Left out where there is no board to run it. */
   code?: Record<'tr' | 'en', string>;
+  /** Further files of the program, the same ones in both languages. Libraries of its own stand in the project. */
+  files?: Record<'tr' | 'en', ProgramFile[]>;
+  /** The programs of its own chips with Turkish comments, by the name of the chip. Those in the project have English ones. */
+  chips?: Record<string, string>;
   /** Questions to think about, with the answer. */
   questions: { ask: Text; answer: Text }[];
   /** What the finished circuit does, for the tests. One after the other, without switching off in between. */
   check?: Check[];
 }
+
+/** The chips of a lesson with comments in one of the languages. */
+export const lessonChips = ({ project, chips }: Pick<Lesson, 'project' | 'chips'>, lang: 'tr' | 'en'): Record<string, ChipFiles> | undefined =>
+  lang === 'en' || !chips ? project.chips : project.chips && Object.fromEntries(Object.entries(project.chips).map(([name, chip]) => [name, { ...chip, program: chips[name] ?? chip.program }]));
 
 const isDay = (day: string): boolean => /^\d{4}-\d\d-\d\d$/.test(day) && new Date(`${day}T00:00:00Z`).toJSON()?.slice(0, 10) === day;
 
@@ -161,8 +173,11 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     for (const uuid of [c.bluetooth?.hear ?? [], Object.keys(c.bluetooth?.write ?? {}), Object.keys(c.values ?? {})].flat()) if (!isUuid(uuid)) bad(`check ${i + 1} names the value "${uuid}", which is no UUID such as "2a19"`);
     for (const name of named) if (!uids.has(name.split('.')[0]!)) bad(`check ${i + 1} looks at "${name}", which is not on the desk`);
   });
-  if (lesson.code) checkCode(lesson.code, lesson.language, bad);
+  if (lesson.code) checkCode(lesson.code, lesson.language, bad, lesson.files);
   else if (lesson.language || lesson.project.items.some((i) => items.get(i.item)?.kind === 'board')) bad('has a board and needs a program for it');
+  const own = lesson.project.chips ?? {};
+  for (const name of new Set([...Object.keys(own), ...Object.keys(lesson.chips ?? {})]))
+    if (!own[name] || strip(own[name].program) !== strip(lesson.chips?.[name] ?? '')) bad(`the chip "${name}" needs the same program in the project and, with Turkish comments, in "chips"`);
   if (problems.length) return problems;
 
   // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone.
@@ -172,17 +187,24 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   return problems;
 }
 
-function checkCode(program: Record<'tr' | 'en', string>, language: string | undefined, bad: (what: string) => void): void {
+/** A program without its texts and comments. */
+const strip = (code: string, python = false): string =>
+  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment, as // in an address is none in C++.
+  python
+    ? code.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
+    : code.replace(/R"(\w*)\([\s\S]*?\)\1"|"(?:[^"\\]|\\.)*"|\/\/.*$/gm, (s) => (s[0] === '/' ? '' : '""')).replace(/\s+/g, ' ').trim();
+
+function checkCode(program: Record<'tr' | 'en', string>, language: string | undefined, bad: (what: string) => void, files?: Lesson['files']): void {
   if (language && language !== 'python') bad(`has the unknown language "${language}"`);
   const python = language === 'python';
   for (const lang of ['tr', 'en'] as const) {
     const code = program[lang] ?? '';
     if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
   }
-  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment, as // in an address is none in C++.
-  const strip = (code: string) =>
-    python
-      ? code.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
-      : code.replace(/R"(\w*)\([\s\S]*?\)\1"|"(?:[^"\\]|\\.)*"|\/\/.*$/gm, (s) => (s[0] === '/' ? '' : '""')).replace(/\s+/g, ' ').trim();
-  if (strip(program.tr) !== strip(program.en)) bad('the two programs differ in more than comments and texts');
+  const bare = (code: string) => strip(code, python);
+  if (bare(program.tr) !== bare(program.en)) bad('the two programs differ in more than comments and texts');
+  if (!files) return;
+  const [tr, en] = [files.tr, files.en].map((list) => [...(list ?? [])].sort(byFileName)) as [ProgramFile[], ProgramFile[]];
+  if (tr.map((f) => f.name).join('|') !== en.map((f) => f.name).join('|')) return bad('has other files in Turkish than in English');
+  for (const [i, f] of tr.entries()) if (kindOf(f.name) !== 'other' && bare(f.text) !== bare(en[i]!.text)) bad(`${f.name} differs in more than comments and texts`);
 }

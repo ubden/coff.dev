@@ -45,6 +45,8 @@ export interface Wants {
   pinAt: (source: string, at: number) => readonly End[];
   /** The program after a pause, or at once when somebody needs it. */
   changed: (code: string) => void;
+  /** Goes to where a name is written, also in another file. */
+  jump: (source: string, at: number) => boolean;
   /** The line where a breakpoint can be, from this one on. */
   settle: (line: number) => number | undefined;
   stops: (lines: readonly number[]) => void;
@@ -155,7 +157,19 @@ function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Ext
     completion(helper),
     tips(helper),
     searching(text),
+    Prec.high(
+      EditorView.domEventHandlers({
+        mousedown: (e, view) => {
+          if (e.button || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return false;
+          const at = view.posAtCoords({ x: e.clientX, y: e.clientY });
+          if (at === null || !w.jump(view.state.doc.toString(), at)) return false;
+          e.preventDefault();
+          return true;
+        },
+      }),
+    ),
     keymap.of([
+      { key: 'F12', run: (view) => w.jump(view.state.doc.toString(), view.state.selection.main.head) },
       { key: 'Enter', run: strokes((source, from, to) => enter(source, from, to, python), 'input'), shift: strokes((source, from, to) => enter(source, from, to, python), 'input') },
       { key: 'Tab', run: indent, shift: indentLess },
       ...(python ? [{ key: 'Backspace', run: strokes((source, from, to) => (from === to ? back(source, from) : undefined), 'delete.backward') }] : []),

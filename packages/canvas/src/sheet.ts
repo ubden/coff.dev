@@ -11,6 +11,8 @@ export interface SheetOptions {
   dark?: boolean;
   /** Names below the items; a small picture does without. */
   named?: boolean;
+  /** Items whose moving pieces something else draws. */
+  still?: ReadonlySet<string>;
 }
 
 export interface Sheet {
@@ -26,7 +28,7 @@ const MARGIN = 9;
 export const INK = { dark: '#e8eef0', light: '#1c2a30' };
 
 /** The whole desk as a still picture: items, wires and the names of what stands alone. */
-export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', dark = ground === 'dark', named = true }: SheetOptions): Sheet {
+export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', dark = ground === 'dark', named = true, still }: SheetOptions): Sheet {
   const boxes = project.items.flatMap((p) => {
     const item = items.get(p.item);
     return item ? [deskBox(p, item)] : [];
@@ -42,7 +44,7 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
     const item = items.get(p.item);
     if (!item) continue;
     const [w, h] = item.size;
-    ops.push({ op: 'group', at: [p.at[0] + w / 2, p.at[1] + h / 2], rot: p.rot, ops: [{ op: 'group', at: [-w / 2, -h / 2], rot: 0, ops: drawItem(item, allProps(item, p.props)) }] });
+    ops.push({ op: 'group', at: [p.at[0] + w / 2, p.at[1] + h / 2], rot: p.rot, ops: [{ op: 'group', at: [-w / 2, -h / 2], rot: 0, ops: drawItem(item, allProps(item, p.props), still?.has(p.uid)) }] });
   }
 
   const spot = ([uid, pinId]: End): { at: Point; out: number | undefined } | undefined => {

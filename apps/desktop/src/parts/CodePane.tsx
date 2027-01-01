@@ -1,24 +1,25 @@
 import '../style-code.css';
 import type { Item, Text } from '@coff/catalog';
 import { nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
-import { build, languageOf, runsLinux, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
+import { build, languageOf, lineOf, placed as placeOf, runsLinux, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { aboutProgram } from '../assistant/asks.ts';
 import { COMMANDS } from '../commands.ts';
 import { lineAt, startOfLine } from '../code/cm-edit.ts';
 import type { Finding } from '../code/cm-findings.ts';
-import { setRoom, useRoom } from '../code/cm-kept.ts';
+import { keptAs, setRoom, useRoom } from '../code/cm-kept.ts';
 import { dockAt, LETTERS, USUAL } from '../code/cm-room.ts';
 import { Ink } from '../code/Ink.tsx';
 import { blinkFor } from '../code/start.ts';
-import type { Place } from '../code/types.ts';
+import type { Edit, Place } from '../code/types.ts';
 import { useCheck } from '../code/use-check.ts';
 import { MOD } from '../files.ts';
 import { piecesOf } from '../highlight.ts';
 import { readPlot } from '../plot.ts';
+import { linesOf, moreOf, sameMore, textOf, whereIs, withText, type OpenFile } from '../program.ts';
 import type { Loaded, Run } from '../run.ts';
 import { namesOf } from '../names.ts';
-import { useApp, useText } from '../store.ts';
+import { app, edit, useApp, useText } from '../store.ts';
 import { CODE } from '../texts-code.ts';
 import { FEED } from '../texts-feed.ts';
 import { S } from '../texts-serial.ts';
@@ -29,13 +30,16 @@ import { Button, CopyButton } from './Button.tsx';
 import { ChatAsk } from './ChatAsk.tsx';
 import { Divider } from './Divider.tsx';
 import type { EditorHandle } from './Editor.tsx';
+import { bringFiles } from './bring.ts';
+import { FileTabs } from './FileTabs.tsx';
 import { Icon } from './Icon.tsx';
 import { Plotter } from './Plotter.tsx';
-import { asText, LineChoice, linesOf, LineWords, SerialSend } from './SerialSend.tsx';
+import { asText, LineChoice, LineWords, sentLines, SerialSend } from './SerialSend.tsx';
 import { plugIn, useWhyOff } from './why-off.ts';
 
 // Both are loaded when somebody opens the code, so that the program opens as fast as before.
 const Editor = lazy(() => import('./Editor.tsx'));
+const Libraries = lazy(() => import('./Libraries.tsx').then((m) => ({ default: m.Libraries })));
 const Blocks = lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.Blocks })));
 
 export interface CodeHandle {
@@ -127,10 +131,18 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const starter = (l: Language) => (linux ? STARTER_LINUX : l === 'python' ? STARTER_PYTHON : STARTER)[lang];
   // The language goes into the project too, so that everybody who reads it knows.
   const write = (code: string) => (linux && !placed.language ? onLanguage(uid, language, code) : onCode(uid, code));
+  const more = useMemo(() => moreOf(project, placed), [project.libraries, placed.files]);
   // The editor knows only one kind of line end, and whoever changes the text counts in it.
-  const value = (placed.code ?? starter(language)).replace(/\r\n?/g, '\n');
+  const main = (placed.code ?? starter(language)).replace(/\r\n?/g, '\n');
+  /** The file that is open. It may be gone, for example after an undo step. */
+  const [wanted, setFile] = useState<OpenFile>();
+  const file = wanted !== undefined && textOf(wanted, more) === undefined ? undefined : wanted;
+  const value = file === undefined ? main : textOf(file, more)!.replace(/\r\n?/g, '\n');
   /** Offered as long as nothing was written. */
-  const blink = !linux && value === starter(language) ? blinkFor(item, language)?.[lang] : undefined;
+  const blink = file === undefined && !linux && value === starter(language) ? blinkFor(item, language)?.[lang] : undefined;
+  const [shelf, setShelf] = useState(false);
+  /** Words for the search among the ready blocks. */
+  const [sought, setSought] = useState('');
   /** What was written in the other language, for the way back. */
   const other = useRef<string>(undefined);
   const editor = useRef<EditorHandle>(null);
@@ -142,36 +154,84 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const [busy, setBusy] = useState<number>();
   const loaded = run?.programs.get(uid);
   const controller = run?.controller(uid);
-  const fresh = loaded?.source === value && loaded.language === language;
-  const place = useMemo((): Place => ({ project, items, board: placed, item, language }), [project, items, placed, item, language]);
+  const fresh = loaded?.source === main && loaded.language === language && sameMore(loaded.more, more, placed);
+  const place = useMemo((): Place => ({ project, items, board: placed, item, language, file }), [project, items, placed, item, language, file]);
   const hurry = useRef(false);
   const checked = useCheck(value, place, fresh ? loaded : undefined, controller, hurry);
-  const list = checked.findings.filter((f) => lineAt(checked.source, f.from) !== busy);
+  const list = [...checked.findings.filter((f) => lineAt(checked.source, f.from) !== busy), ...checked.others];
+  const textIn = (f: OpenFile): string => (f === file ? checked.source : f === undefined ? main : (textOf(f, more) ?? ''));
   const wrong = checked.source === value ? list.find((f) => f.level === 'wrong') : undefined;
   const crashed = fresh && !!controller?.problem;
+  const id = useApp((s) => s.id);
+  /** Under this name the editor keeps the undo steps and stops of each file. */
+  const keyOf = (f: OpenFile) => `${id}.${uid}${f === undefined ? '' : `/${f}`}`;
+  const stopsIn = (f: OpenFile) => (f === file ? stops : (keptAs(`${keyOf(f)}.${language}`)?.stops ?? NO_STOPS));
   // Line numbers belong to the program they were set in. The board may still run the one before.
-  useEffect(() => (fresh ? controller?.stopAt(new Set(stops)) : undefined), [controller, stops, fresh]);
+  useEffect(() => {
+    if (!fresh || !controller) return;
+    const files = loaded.program?.files ?? [''];
+    controller.stopAt(new Set(files.flatMap((f, i) => stopsIn(i ? f : undefined).flatMap((l) => lineOf(files, i ? f : undefined, l) ?? []))));
+  }, [controller, stops, fresh, file]);
 
-  const go = (f: Finding) => editor.current?.go(lineAt(checked.source, f.from), f.from - startOfLine(checked.source, f.from) + 1);
+  /** What the editor does as soon as it shows another file. */
+  const then = useRef<(e: EditorHandle) => void>(undefined);
+  /** A button of a notice may be pressed long after it was made. */
+  const shown = useRef(file);
+  shown.current = file;
+  const show = (to: OpenFile, line?: number, col = 1) => {
+    editor.current?.flush();
+    if (to !== shown.current) {
+      then.current = line === undefined ? undefined : (e) => e.go(line, col);
+      setStops(stopsIn(to));
+      setBusy(undefined);
+      setFile(to);
+    } else if (line !== undefined) editor.current?.go(line, col);
+  };
+  useEffect(() => {
+    if (editor.current) then.current?.(editor.current);
+    then.current = undefined;
+  }, [file]);
+  const put = (to: OpenFile, change: Edit, source: string) => {
+    if (to === file) return editor.current?.put(change, source);
+    show(to);
+    then.current = (e) => e.put(change, source);
+  };
+  const go = (f: Finding) => show(f.file, lineAt(textIn(f.file), f.from), f.from - startOfLine(textIn(f.file), f.from) + 1);
+  /** The program with the last letters, which the desk hears about a moment later. */
+  const latest = () => {
+    editor.current?.flush();
+    const now = app().history.now;
+    const board = now.items.find((i) => i.uid === uid) ?? placed;
+    return { code: board.code?.replace(/\r\n?/g, '\n') ?? main, more: moreOf(now, board) };
+  };
   const start = () => {
-    const code = editor.current?.flush() ?? value;
-    if (placed.code === undefined) write(code);
-    const { problem } = build(code, item, language);
-    if (problem) editor.current?.go(problem.line, problem.col);
+    const { code, more } = latest();
+    if (placed.code === undefined && code === main) write(code);
+    const { problem } = build(code, item, language, more);
+    if (problem) show(problem.file, problem.line, problem.col);
     setSide((now) => (problem ? 'problems' : now === 'problems' ? 'serial' : now));
-    if (run) run.start(uid, code, language);
+    if (run) run.start(uid, code, language, more);
     else onPower(true);
   };
   useImperativeHandle(handle, () => ({
     pinsFor: ([owner, pin]) => (owner === uid ? [pin] : (editor.current?.leads([owner, pin]) ?? [])).flatMap((id) => writtenPin(item, id, python ? 'python' : undefined) ?? []),
     write: (words) => editor.current?.write(words),
   }));
+  const says = help && !help.own && COMMANDS[help.name] ? text(COMMANDS[help.name]!) : '';
   const running = !!controller && !controller.problem;
   const same = running && fresh;
   const halted = same && run!.paused;
   const over = same && controller.machine.over;
   /** The program waits, because its board is off. */
   const dark = useWhyOff(project, items, run, placed);
+  /** The line that the program stands in front of, in its own file. */
+  const at = same && loaded.program ? placeOf({ line: controller.machine.line, col: 1, length: 1 }, loaded.program.files) : undefined;
+  // Step by step the program is followed into its other files.
+  useEffect(() => {
+    if (halted && at && at.file !== file && (at.file === undefined || textOf(at.file, more) !== undefined)) show(at.file);
+  }, [halted, at?.line, at?.file]);
+  /** `Line 3`, and the file it is in when that is another one than the program itself. */
+  const lineWords = (words: string, line: number | '', f: OpenFile) => words.replace('{}', String(line)) + (f === undefined || line === '' ? '' : ` (${f.replace('libraries/', '')})`);
   return (
     <>
       <header>
@@ -185,9 +245,10 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             value={language}
             onChange={(e) => {
               const wanted = e.target.value as Language;
-              const now = editor.current?.flush() ?? value;
+              const now = latest().code;
               const written = other.current ?? starter(wanted);
               other.current = now;
+              setFile(undefined);
               onLanguage(uid, wanted, written);
             }}
           >
@@ -216,6 +277,17 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         {onOnly && <Button look="plain" icon={only ? 'narrow' : 'wide'} label={text(only ? CODE.narrow : CODE.wide)} aria-pressed={only} onClick={() => onOnly(!only)} />}
         <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
       </header>
+      <FileTabs
+        placed={placed}
+        python={python}
+        code={main}
+        more={more}
+        open={file}
+        bad={new Set(list.map((f) => f.file))}
+        onOpen={show}
+        onBring={(files) => show(bringFiles(uid, files, placed.code === undefined || main === starter(language), python))}
+        onLibraries={() => (editor.current?.flush(), setShelf(true))}
+      />
       <div
         className="code-body"
         onKeyDown={(e) => {
@@ -233,17 +305,25 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         >
           <Editor
             handle={editor}
-            name={`${useApp((s) => s.id)}.${uid}`}
+            name={keyOf(file)}
             value={value}
             place={place}
             letters={room.letters}
-            onChange={write}
+            onChange={(code) => (file === undefined ? write(code) : app().id === id && edit(withText(app().history.now, uid, file, code), `code.${uid}.${file}`))}
+            onJump={(source, at) => {
+              const spot = whereIs(source, at, file, main, more, python);
+              if (!spot) return false;
+              const there = spot.file === file ? source : spot.file === undefined ? main : textOf(spot.file, more)!.replace(/\r\n?/g, '\n');
+              show(spot.file, lineAt(there, spot.at), spot.at - startOfLine(there, spot.at) + 1);
+              return true;
+            }}
             checked={checked}
-            here={same && run && (run.paused || run.pace < 0.2) ? controller.machine.line : undefined}
+            here={at && at.file === file && run && (run.paused || run.pace < 0.2) ? at.line : undefined}
             settle={(line) => {
               // An empty line or a brace does nothing: the next line that does something is meant.
-              const lines = build(editor.current?.flush() ?? value, item, language).program?.lines;
-              const at = lines ? Math.min(...[...lines].filter((l) => l >= line)) : line;
+              const { code, more } = latest();
+              const { program } = build(code, item, language, more);
+              const at = program ? Math.min(...linesOf(program, file).filter((l) => l >= line)) : line;
               return Number.isFinite(at) ? at : undefined;
             }}
             onStops={setStops}
@@ -256,7 +336,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         </Suspense>
         {blocks && !linux && (
           <Suspense fallback={null}>
-            <Blocks place={place} source={value} onEdit={(edit) => editor.current?.put(edit, value)} onShow={onShow} onClose={() => (onBlocks(false), onShow([]))} />
+            <Blocks key={sought} start={sought} place={file === undefined ? place : { ...place, file: undefined }} source={main} onEdit={(change) => put(undefined, change, main)} onShow={onShow} onClose={() => (onBlocks(false), setSought(''), onShow([]))} />
           </Suspense>
         )}
       </div>
@@ -269,8 +349,8 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             <p>{dark}</p>
           </>
         ) : help ? (
-          <p title={COMMANDS[help.name] && text(COMMANDS[help.name]!)}>
-            <code>{help.way ?? help.name}</code> {COMMANDS[help.name] && text(COMMANDS[help.name]!)}
+          <p title={says}>
+            <code>{help.way ?? help.name}</code> {says}
           </p>
         ) : (
           <>
@@ -293,7 +373,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           </>
         )}
         <span className={`code-state ${wrong || dark ? 'wrong' : same && !over ? 'on' : ''}`} role="status">
-          {text(crashed ? T.programStopped : wrong ? T.programWrong : dark ? CODE.noPower : over ? T.programOver : halted ? T.timeStopped : same ? T.programOn : running && !controller.machine.over ? T.programChanged : T.programReady).replace('{}', String(wrong ? lineAt(checked.source, wrong.from) : (controller?.machine.line ?? '')))}
+          {lineWords(text(crashed ? T.programStopped : wrong ? T.programWrong : dark ? CODE.noPower : over ? T.programOver : halted ? T.timeStopped : same ? T.programOn : running && !controller.machine.over ? T.programChanged : T.programReady), wrong ? lineAt(textIn(wrong.file), wrong.from) : (at?.line ?? controller?.machine.line ?? ''), crashed ? controller.problem!.file : wrong ? wrong.file : halted ? at?.file : undefined)}
         </span>
       </div>
       <Monitor
@@ -311,7 +391,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           problems: list.length ? (
             <ul className="problems">
               {list.map((f) => (
-                <Problem key={`${f.from}.${f.text.en}`} finding={f} line={lineAt(checked.source, f.from)} onGo={() => go(f)} onFix={(edit) => editor.current?.put(edit, checked.source)} onShow={onShow} />
+                <Problem key={`${f.file}${f.from}.${f.text.en}`} finding={f} line={lineAt(textIn(f.file), f.from)} onGo={() => go(f)} onFix={(change) => put(f.file, change, textIn(f.file).replace(/\r\n?/g, '\n'))} onShow={onShow} />
               ))}
             </ul>
           ) : (
@@ -322,6 +402,21 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           ),
         }}
       />
+      {shelf && (
+        <Suspense fallback={null}>
+          <Libraries
+            project={project}
+            placed={placed}
+            item={item}
+            language={language}
+            source={main}
+            onClose={() => setShelf(false)}
+            onWrite={(change) => (put(undefined, change, main), editor.current?.flush())}
+            onOpen={(f, line, col) => (setShelf(false), show(f, line, col))}
+            onBlock={(words) => (setShelf(false), setSought(words), onBlocks(true))}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -333,7 +428,7 @@ function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; lin
     <li className={level} onPointerEnter={() => shows.length && onShow(shows)} onPointerLeave={() => shows.length && onShow([])}>
       <button type="button" title={text(CODE.toLine)} onClick={onGo}>
         <Icon name={level === 'wrong' ? 'danger' : 'warn'} size={17} />
-        <b>{text(T.programLine).replace('{}', String(line))}</b>
+        <b>{(finding.file ? `${finding.file.replace('libraries/', '')}, ` : '') + text(T.programLine).replace('{}', String(line))}</b>
         <span>{text(finding.text)}</span>
       </button>
       {fixes.map((f) => (
@@ -373,7 +468,7 @@ export function Monitor({ controller, project, items, variables, language = 'ard
   const [pin, setPin] = useState('');
   const paper = useRef<HTMLPreElement>(null);
   const low = useRef(true);
-  const lines = linesOf(controller);
+  const lines = sentLines(controller);
   const line = lines.find((l) => l.pin === pin);
   const words = line ? asText(line.bytes) : (controller?.text ?? '');
   const names = useMemo(() => namesOf(project, items, text), [project, items, text]);

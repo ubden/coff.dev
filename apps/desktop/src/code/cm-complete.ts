@@ -2,7 +2,7 @@ import { acceptCompletion, autocompletion, closeCompletion, completionStatus, ha
 import { Prec, type ChangeSet, type EditorState, type Extension } from '@codemirror/state';
 import { EditorView, keymap } from '@codemirror/view';
 import type { Text } from '@coff/catalog';
-import type { End } from '@coff/project';
+import { headsOf, kindOf, type End } from '@coff/project';
 import type { Word, Words } from '@coff/sketch';
 import { COMMANDS, pythonCommand } from '../commands.ts';
 import { plainWay } from '../highlight.ts';
@@ -78,6 +78,15 @@ export function explain(word: Word, source: string, owner: string | undefined, p
   return el('div', 'cm-explain', ...ways.slice(0, 3).map((w) => el('code', '', w)), ...(says ? [el('p', '', text(says))] : []));
 }
 
+/** `<Servo.h>`, and `"Lamp.h"` for a file of one's own. */
+const inSigns = (name: string): string => (name.startsWith('"') ? name : `<${name}>`);
+
+/** Headers beside the open file, and those of the libraries in the project. */
+const ownHeaders = ({ project, board, file }: Place): string[] => [
+  ...(board.files ?? []).filter((f) => kindOf(f.name) === 'header' && f.name !== file).map((f) => `"${f.name}"`),
+  ...(project.libraries ?? []).filter((l) => l.language !== 'python').flatMap(headsOf),
+];
+
 const shortWay = (w: Word, python: boolean): string => {
   const way = w.ways[0];
   if (!way) return '';
@@ -110,11 +119,11 @@ export function completion(helper: Helper): Extension {
       const pattern = patternOf(w, source, start, at, python);
       return {
         label: w.name,
-        detail: w.kind === 'own' ? text(T.yourName) : shortWay(w, python),
+        detail: w.kind === 'own' && !w.ways[0] ? text(T.yourName) : shortWay(w, python),
         type: w.kind,
         word: w,
         pattern,
-        ...(w.kind !== 'own' && { info: () => explain(w, source, owner, python, text) }),
+        ...((w.kind !== 'own' || w.ways[0]) && { info: () => explain(w, source, owner, python, text) }),
         apply: (view: EditorView, c: Completion, from: number, to: number) => {
           if (pattern) snippet(pattern)(view, c, from, to);
           else view.dispatch({ changes: { from, to, insert: w.name }, selection: { anchor: from + w.name.length }, userEvent: 'input.complete', annotations: pickedCompletion.of(c) });
@@ -127,10 +136,10 @@ export function completion(helper: Helper): Extension {
   /** Lists for a place in the program: names behind @ and #, pins, values, libraries. Without them only words are left. */
   const forPlace = (source: string, at: number, all: boolean): CompletionResult | null => {
     const python = place().language === 'python';
-    const headers = python ? undefined : headersAt(source, at);
+    const headers = python ? undefined : headersAt(source, at, ownHeaders(place()));
     if (headers) {
       const { lead, names } = headers;
-      const options = names.map((name): Item => ({ label: lead ? `${lead}<${name}>` : name, apply: (view, _, from, to) => put(view, from, to, `${lead}<${name}>`) }));
+      const options = names.map((name): Item => ({ label: lead ? lead + inSigns(name) : name, apply: (view, _, from, to) => put(view, from, to, lead + inSigns(name)) }));
       return options.length ? { from: headers.from, to: headers.to, options, filter: false } : null;
     }
     const found = helper.offers(source, at);

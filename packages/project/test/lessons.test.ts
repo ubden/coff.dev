@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, buildNets, deskBox, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, chipItem, deskBox, lessonChips, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -14,18 +14,21 @@ for (const id of new Set(lessons.flatMap((l) => l.lesson.project.items.map((i) =
   const file = [join(root, 'boards', id, 'board.json'), join(root, 'parts', id, 'part.json')].find(existsSync);
   if (file) items.set(id, read<Item>(file));
 }
+/** With the chips that the lesson describes itself. */
+const itemsOf = ({ project }: Lesson): ReadonlyMap<string, Item> => new Map([...items, ...Object.entries(project.chips ?? {}).map(([name, chip]) => [`own/${name}`, chipItem(name, chip).item!] as const)]);
 
 describe('every lesson', () => {
   for (const { file, lesson } of lessons) {
     it(`${lesson.id} has a circuit without warnings and both languages`, () => {
       expect(file).toBe(`${lesson.id}.json`);
-      expect(validateLesson(lesson, items)).toEqual([]);
+      expect(validateLesson(lesson, itemsOf(lesson))).toEqual([]);
     });
   }
 
   it('keeps every limit with power on, whatever its pins and buttons do', () => {
     for (const { lesson } of lessons) {
       const { project } = lesson;
+      const items = itemsOf(lesson);
       const nets = buildNets(project, items);
       for (const state of [undefined, 'high', 'low'] as const) {
         for (const pressed of [false, true]) {
@@ -51,6 +54,7 @@ describe('every lesson', () => {
 
   it('has no two parts on the same place of the desk', () => {
     for (const { lesson } of lessons) {
+      const items = itemsOf(lesson);
       const boxes = lesson.project.items.flatMap((p) => (items.get(p.item)!.category === 'breadboard' ? [] : [{ uid: p.uid, box: deskBox(p, items.get(p.item)!) }]));
       for (const [i, { uid, box: [x, y, w, h] }] of boxes.entries())
         for (const other of boxes.slice(0, i)) {
@@ -82,6 +86,15 @@ describe('every lesson', () => {
     expect(check(tr, tr.replace('    go()', '        go()')).join()).toMatch(/differ/);
     expect(check('while True:\n    print("#", n)\n', 'while True:\n    print("#", led)\n').join()).toMatch(/differ/);
     expect(check("while True:\n    print('Merhaba')  # selam\n", "while True:\n    print('Hello')\n")).toEqual([]);
+  });
+  it('wants the program of an own chip with comments in both languages', () => {
+    const { lesson } = lessons.find((l) => l.lesson.id === 'own-dice-chip')!;
+    const check = (chips: Lesson['chips']) => validateLesson({ ...lesson, ...(chips ? { chips } : {}) }, itemsOf(lesson)).join();
+    const { chips, ...without } = lesson;
+    expect(check({ dice: chips!.dice!.replace('% 6 + 1', '% 6 + 2') })).toMatch(/the chip "dice" needs the same program/);
+    expect(check({ ...chips, other: 'x' })).toMatch(/the chip "other"/);
+    expect(validateLesson(without, itemsOf(lesson)).join()).toMatch(/the chip "dice"/);
+    expect([lessonChips(lesson, 'tr')!.dice!.program, lessonChips(lesson, 'en')]).toEqual([chips!.dice, lesson.project.chips]);
   });
   it('needs a program only where there is a board', () => {
     const lesson = lessons.find((l) => l.lesson.id === 'first-light')!.lesson;

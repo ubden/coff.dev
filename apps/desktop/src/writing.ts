@@ -14,6 +14,8 @@ const BEHIND = /^[\p{L}\p{N}_]*/u;
 export interface Help {
   name: string;
   way?: string | undefined;
+  /** The program has made it itself, so nothing is known about it but how it is written. */
+  own?: true;
 }
 
 /** A line of Python that brings names in. */
@@ -66,7 +68,7 @@ export function suggest(words: Words, value: string, start: number, at: number, 
   // Behind `from machine import` only the names of that module make sense.
   const module = python && !owner ? IMPORTS.exec(value.slice(0, start))?.[1] : undefined;
   const modules = python && !owner && !module && /(?:^|\n)[ \t]*(?:from|import)[ \t]+[\w., \t]*$/.test(value.slice(0, start));
-  const from = owner ? words.members.get(owner)?.values() : module ? wordsForPython(`import ${module}`, item).members.get(module.split('.')[0]!)?.values() : words.all.values();
+  const from = owner ? words.members.get(owner)?.values() : module ? (words.inside?.(module) ?? wordsForPython(`import ${module}`, item).members.get(module.split('.')[0]!))?.values() : words.all.values();
   if (!from || (!owner && !typed)) return [];
   const low = typed.toLowerCase();
   // The word that is being typed is no suggestion, unless it stands somewhere else too.
@@ -103,6 +105,7 @@ export function helpAt(words: Words, value: string, caret: number, python: boole
     }
     const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
     const full = owner ? `${owner}.${name}` : name;
+    if (word?.kind === 'own' && word.ways[0]) return { name: full, way: plainWay(word.ways[0]), own: true };
     if (!word || (word.kind === 'own' && !(name in COMMANDS))) return !owner && Object.hasOwn(COMMANDS, name) ? { name } : null;
     const known = owner && !Object.hasOwn(COMMANDS, full) ? name : full;
     // A bare name explains nothing.

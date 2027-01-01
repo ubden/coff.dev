@@ -8,9 +8,10 @@ import { builtins } from './value.ts';
 
 /**
  * Looks for things that are surely wrong but that Python only notices when it gets there, perhaps after an hour.
- * The program starts all the same.
+ * The program starts all the same. `own`: whether a module of the person is there, undefined when it is none of theirs.
+ * `beside`: another file that shares its variables, as boot.py and main.py do.
  */
-export function check(body: readonly Stat[], code: Code, family: string): Problem[] {
+export function check(body: readonly Stat[], code: Code, family: string, own: (path: string) => boolean | undefined = () => undefined, beside: readonly Stat[] = [], besideCode?: Code): Problem[] {
   const out: Problem[] = [];
   const warn = (at: Spot, tr: string, en: string) => out.push({ line: at.line, col: at.col, length: at.length, text: { tr, en } });
 
@@ -20,6 +21,9 @@ export function check(body: readonly Stat[], code: Code, family: string): Proble
   /** Functions that give something back, perhaps another function. */
   const giving = new Set<string>();
   let hidden = false;
+  every(beside, (n) => {
+    if ((n.k === 'from' && n.names === '*') || (n.k === 'name' && n.name === 'exec')) hidden = true;
+  });
   every(body, (n) => {
     if (n.k === 'def') every(n.body, (s) => s.k === 'return' && s.value && giving.add(n.name));
     if (n.k === 'def' && n.async) later.add(n.name);
@@ -45,12 +49,18 @@ export function check(body: readonly Stat[], code: Code, family: string): Proble
     }
     const paths = n.k === 'import' ? n.names : n.k === 'from' ? [{ path: n.path, at: n.at }] : [];
     for (const { path, at } of paths) {
+      const mine = own(path);
+      if (mine) continue;
+      if (mine === false || path.startsWith('.')) {
+        warn(at, `${path} modülü bu dosyaların arasında yok.`, `The module ${path} is not among these files.`);
+        continue;
+      }
       const [name] = path.split('.') as [string];
       const why = missing(name, family);
       if (why) warn(at, why.tr, why.en);
       else if (!libraries(family).has(name)) {
         const near = meant(name, libraries(family).keys());
-        warn(at, `${name} adında bir modül bilinmiyor.${near.tr} Kartta ${name}.py adında bir dosya varsa sorun yok.`, `No module called ${name} is known.${near.en} That is fine if there is a file ${name}.py on the board.`);
+        warn(at, `${name} adında bir modül bilinmiyor.${near.tr} Kendi modülünse ${name}.py adında bir dosya ekle.`, `No module called ${name} is known.${near.en} If it is a module of your own, add a file called ${name}.py.`);
       }
     }
   });
@@ -58,7 +68,7 @@ export function check(body: readonly Stat[], code: Code, family: string): Proble
   if (!hidden) {
     const all = [...codes(code)];
     const known = new Set([...builtins(), '__name__', '__file__', '__doc__', '__annotations__']);
-    for (const c of all) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
+    for (const c of [...all, ...(besideCode ? codes(besideCode) : [])]) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
     const told = new Set<string>();
     for (const c of all) {
       if (small.has(c.name)) continue;
@@ -124,7 +134,7 @@ export function variables(body: readonly Stat[]): string[] {
 }
 
 /** Everything in a program, from the outside in. */
-function every(node: unknown, see: (n: Stat | Expr) => void): void {
+export function every(node: unknown, see: (n: Stat | Expr) => void): void {
   if (Array.isArray(node)) {
     for (const n of node) every(n, see);
     return;

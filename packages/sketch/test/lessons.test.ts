@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Item } from '@coff/catalog';
+import { isOwn, type Item } from '@coff/catalog';
 import { Bench, type Hands, type Lesson } from '@coff/project';
 import { describe, expect, it } from 'vitest';
-import { build, Rig, type Controller } from '../src/index.ts';
+import { build, Rig, withChips, type Controller } from '../src/index.ts';
 
 const root = join(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -21,13 +21,13 @@ class Desk {
   private readonly hands = new Map<string, Hands>();
   constructor(lesson: Lesson, lang: 'tr' | 'en' = 'en') {
     const { project } = lesson;
-    for (const p of project.items) load(p.item);
-    const board = project.items.find((p) => load(p.item).kind === 'board')!;
-    const { program, problem } = build(lesson.code![lang], load(board.item), lesson.language);
+    const known = withChips(new Map(project.items.filter((p) => !isOwn(p.item)).map((p) => [p.item, load(p.item)])), project);
+    const board = project.items.find((p) => known.get(p.item)!.kind === 'board')!;
+    const { program, problem } = build(lesson.code![lang], load(board.item), lesson.language, { files: lesson.files?.[lang], libraries: project.libraries });
     expect(problem).toBeUndefined();
     // Boards that this one talks to have a program of their own.
-    const others = project.items.flatMap((p) => (p.code ? [[p.uid, build(p.code, load(p.item), p.language).program!] as const] : []));
-    this.rig = new Rig(new Bench(project, items, this.hands), new Map([[board.uid, program!], ...others]));
+    const others = project.items.flatMap((p) => (p.code ? [[p.uid, build(p.code, load(p.item), p.language, { files: p.files, libraries: project.libraries }).program!] as const] : []));
+    this.rig = new Rig(new Bench(project, known, this.hands), new Map([[board.uid, program!], ...others]));
     this.board = this.rig.controllers.find((c) => c.uid === board.uid)!;
   }
   hold(uid: string, hands: Hands): this {

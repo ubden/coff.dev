@@ -31,6 +31,7 @@ const WORDS = {
     draws: (now: string, peak: string | undefined, max: string | undefined) => `bağlı parçalar ${now} mA çeker${peak ? `, kısa süreliğine ${peak} mA` : ''}${max ? `; en çok ${max} mA verir` : ''}`,
     unknown: (n: number) => `${n} parçanın akımı bilinmiyor`,
     program: 'Program',
+    chip: 'Kendi yaptığım çip',
     question: 'Sorum',
   },
   en: {
@@ -53,6 +54,7 @@ const WORDS = {
     draws: (now: string, peak: string | undefined, max: string | undefined) => `the parts draw ${now} mA${peak ? `, ${peak} mA for a moment` : ''}${max ? `; it gives ${max} mA at most` : ''}`,
     unknown: (n: number) => `the current of ${n} ${n === 1 ? 'part is' : 'parts is'} not known`,
     program: 'Program',
+    chip: 'A chip I made',
     question: 'My question',
   },
 } as const;
@@ -111,6 +113,11 @@ export function tellCircuit(project: Project, items: Items, lang: Lang, measured
       }),
     );
   if (measured) lines.push('', measured);
-  for (const p of project.items) if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, p.language === 'python' ? '```python' : '```cpp', p.code.trim(), '```');
+  for (const p of project.items) {
+    const mark = p.language === 'python' ? '```python' : '```cpp';
+    if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, mark, p.code.trim(), '```');
+    for (const f of p.files ?? []) lines.push('', `### ${f.name}`, mark, f.text.trim(), '```');
+  }
+  for (const [name, { description, program }] of Object.entries(project.chips ?? {})) lines.push('', `## ${w.chip}: ${name}`, '```json', description.trim(), '```', '```c', program.trim(), '```');
   return [...lines, '', `## ${w.question}`, ''].join('\n');
 }

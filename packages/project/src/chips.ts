@@ -22,6 +22,14 @@ export interface Socket {
   sense(id: string): number;
   /** Calls back when the hands of the person moved, and once at the start. */
   follow(moved: () => void): void;
+  /** Volts of a node at this moment. */
+  at(node: number): number;
+  /** Something conducting holds this node at a voltage. */
+  holds(node: number): boolean;
+  /** Something was switched by a chip that nobody asked. */
+  touch(): void;
+  /** Works out what follows from that. */
+  settle(): void;
 }
 
 /** A chip that switches: it watches voltages and changes its outputs when one of them crosses a line. */

@@ -34,6 +34,7 @@ export function toSvg(ops: Op[], box: [x: number, y: number, w: number, h: numbe
           const turn = o.rot ? ` rotate(${n(o.rot)})` : '';
           return `<g transform="translate(${n(o.at[0])} ${n(o.at[1])})${turn}">${draw(o.ops)}</g>`;
         }
+        if (o.op === 'picture') return `<image x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" preserveAspectRatio="none" href="${escape(o.href)}"/>`;
         const opacity = o.opacity !== undefined && o.opacity !== 1 ? ` opacity="${n(o.opacity)}"` : '';
         if (o.op === 'text') {
           const anchor = { left: 'start', center: 'middle', right: 'end' }[o.align];
@@ -58,6 +59,22 @@ export function toSvg(ops: Op[], box: [x: number, y: number, w: number, h: numbe
   );
 }
 
+/** Pictures that a browser has read. A canvas can only draw those at once. */
+const read = new Map<string, HTMLImageElement>();
+const reading = new Map<string, Promise<boolean>>();
+
+/** Reads a picture, so that a canvas can draw it. Gives false when it is broken. */
+export function readPicture(href: string): Promise<boolean> {
+  let p = reading.get(href);
+  if (!p) {
+    const image = new Image();
+    image.src = href;
+    reading.set(href, (p = image.decode().then(() => (read.set(href, image), true), () => false)));
+  }
+  return p;
+}
+export const isRead = (href: string): boolean => read.has(href);
+
 type Canvas2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 /** Draws the same operations on a canvas whose transform already maps millimetres to pixels. */
@@ -78,6 +95,13 @@ export function toCanvas(ops: Op[], ctx: Canvas2D): void {
       ctx.translate(o.at[0], o.at[1]);
       if (o.rot) ctx.rotate((o.rot * Math.PI) / 180);
       toCanvas(o.ops, ctx);
+    } else if (o.op === 'picture') {
+      const image = read.get(o.href);
+      if (image) ctx.drawImage(image, o.x, o.y, o.w, o.h);
+      else {
+        ctx.fillStyle = '#5b6570';
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+      }
     } else {
       if (o.opacity !== undefined) ctx.globalAlpha *= o.opacity;
       if (o.op === 'text') {

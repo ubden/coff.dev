@@ -35,6 +35,7 @@ type Names = 'none' | 'part' | 'pin' | 'light';
 const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [tr: string, en: string] }> = {
   name: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
   run: { fits: (v) => number(v) && v >= 0, names: 'none', as: ['saniye olarak bir sayı', 'a number of seconds'] },
+  until: { fits: (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string'), names: 'none', as: ['yazı listesi', 'a list of texts'] },
   send: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
   said: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   unsaid: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },

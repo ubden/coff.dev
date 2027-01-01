@@ -12,7 +12,7 @@ export interface Engine {
   readonly problem?: Problem | undefined;
   /** It stands in front of a line until somebody lets it go on. */
   readonly halted: boolean;
-  /** The line it works on. */
+  /** The line it works on. Those of further files are counted on, see `placed()`. */
   readonly line: number;
   /** Lines in front of which it stops. */
   stops: ReadonlySet<number>;
@@ -36,6 +36,8 @@ export interface Program {
   readonly warnings: readonly Problem[];
   /** Lines at which it can stop. */
   readonly lines: ReadonlySet<number>;
+  /** Names of the files it is made of. The first one is `source` and has none. */
+  readonly files: readonly string[];
   start(world: World): Engine;
   /** Its variables and what is in them now. Without an engine only their names. */
   values(engine?: Engine): { name: string; value: string }[];

@@ -531,7 +531,7 @@ describe('mistakes that are found while reading', () => {
   });
 
   it('knows the drivers that a real board needs as a file', () => {
-    expect(board('from mfrc522 import MFRC522').program.warnings[0]!.text.en).toBe('The module mfrc522 does not work in Coff yet. On a real board it has to be put there first as well.');
+    expect(board('from mfrc522 import MFRC522').program.warnings[0]!.text.en).toBe('The module mfrc522 does not come with Coff. On a real board it has to be put there first as well. If you have its file, add it to the libraries.');
   });
 });
 

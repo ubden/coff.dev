@@ -10,6 +10,7 @@ import { LIGHTS } from './lights.ts';
 import { MEASURE } from './measure.ts';
 import { MOTION } from './motion.ts';
 import { Oled } from './oled.ts';
+import { OwnChip } from './own.ts';
 import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { STORE } from './store.ts';
@@ -19,6 +20,6 @@ import { TFT } from './tft.ts';
 import { TOOLS } from './tools.ts';
 
 /** Those without a class stay silent. */
-export const KINDS: Kinds = { ssd1306: Oled, sh1106: Oled, ...LIGHTS, ...TEXT, ...TFT, ...CLIMATE, ...MEASURE, ...TOOLS, ...STORE, ...TALK, ...RADIO, ...AIR, ...HEAT, ...MOTION, ...GLOW, ...PANELS, ...BUS };
+export const KINDS: Kinds = { ssd1306: Oled, sh1106: Oled, ...LIGHTS, ...TEXT, ...TFT, ...CLIMATE, ...MEASURE, ...TOOLS, ...STORE, ...TALK, ...RADIO, ...AIR, ...HEAT, ...MOTION, ...GLOW, ...PANELS, ...BUS, own: OwnChip };
 
 export const kindOf = (item: Item): (new (site: Site) => Device) | undefined => (item.works && isDevice(item.works) ? KINDS[item.works.as] : undefined);

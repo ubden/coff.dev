@@ -4,6 +4,7 @@ import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
 import * as feeds from './feeds.ts';
 import * as loose from './loose.ts';
+import * as own from './own.ts';
 import * as sockets from './sockets.ts';
 import * as through from './through.ts';
 
@@ -80,6 +81,7 @@ export const SYMBOLS = {
   laptop: feeds.laptop,
   'wall-charger': feeds.wallCharger,
   'power-bank': feeds.powerBank,
+  picture: own.picture,
 } as const;
 
 export type SymbolName = keyof typeof SYMBOLS;

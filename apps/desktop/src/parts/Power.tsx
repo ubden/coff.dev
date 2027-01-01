@@ -7,6 +7,7 @@ import { fedVolts, isFed, pinInProgram, pinsToSet, pulseHertz, withContact, with
 import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
 import { BURNT, T } from '../texts.ts';
+import { ChipControls, ChipTroubles } from './ChipControls.tsx';
 import { Files } from './Files.tsx';
 import { FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
@@ -165,7 +166,7 @@ const Fact = ({ name, value }: { name: string; value: string }) => (
 type Handed = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'> & { run?: Run };
 
 /** Can a person do something with this part while the power is on? */
-const isMovable = (item: Item): boolean => hasContacts(item) || (item.kind === 'board' && itemGrips(item).some((g) => g.pin !== undefined)) || isKnob(item) || !!item.varies || !!item.senses?.length;
+const isMovable = (item: Item): boolean => hasContacts(item) || (item.kind === 'board' && itemGrips(item).some((g) => g.pin !== undefined)) || isKnob(item) || !!item.varies || !!item.senses?.length || !!item.own?.controls.length;
 
 /** Button, switch, knob, light or the warmth around a sensor: what a hand does to a part. */
 export function ItemHands(props: Handed) {
@@ -173,6 +174,7 @@ export function ItemHands(props: Handed) {
     <>
       <Turned {...props} />
       {props.item.senses?.map((sense) => <Around key={sense.id} {...props} sense={sense} />)}
+      {props.item.own && <ChipControls {...props} />}
       <Contacts {...props} />
     </>
   );
@@ -372,6 +374,7 @@ export function ItemNow(props: Place) {
       <h3>{text(T.powerNow)}</h3>
       {item.kind === 'board' && <FeedNow run={run} uid={placed.uid} />}
       <ItemHands {...props} />
+      {item.own && <ChipTroubles run={run} uid={placed.uid} />}
       <Phone run={props.run} uid={placed.uid} />
       <Files run={props.run} uid={placed.uid} />
       <Overloads {...props} uid={placed.uid} />

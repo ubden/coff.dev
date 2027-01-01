@@ -1,24 +1,11 @@
 import { change, PROMISED, Wrong } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
-import { writeProject, type Check, type Project } from '@coff/project';
+import { testFolder, toWokwi, zip, type Check, type NamedChecks, type Project, type TakenBack } from '@coff/project';
 import { languageOf, runsLinux, runsSketches } from '@coff/sketch';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { open } from './open.ts';
+import { dirname, join } from 'node:path';
+import { open, type Opened } from './open.ts';
 import type { Shelf } from './shelf.ts';
-
-const WORKFLOW = `# Checks the circuit and runs its program after every change, without a board.
-name: circuit
-on: [push, pull_request]
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ubden/coff.dev@main
-`;
 
 const BLINK = {
   arduino: (pin: string) => `const int LED = ${pin};
@@ -80,27 +67,27 @@ function blink(id: string, shelf: Shelf, lang: Lang): { project: Project; check:
 
 /** Makes a folder for git: the circuit, each program in a file of its own, a first test and the workflow that runs it. */
 export function init(folder: string, { from, board = 'arduino/uno-r3' }: { from?: string | undefined; board?: string | undefined }, shelf: Shelf, lang: Lang): string[] {
-  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const { project, check } = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang, PROMISED);
-  const files = new Map<string, string>();
-  const programs: Record<string, string> = {};
-  const items = project.items.map((p) => {
-    const { code, language, ...rest } = p;
-    if (!code?.trim() || !runsSketches(shelf.get(p.item)!)) return p;
-    const file = `${p.uid}.${languageOf(shelf.get(p.item), language) === 'python' ? 'py' : 'ino'}`;
-    programs[p.uid] = file;
-    files.set(file, code.endsWith('\n') ? code : `${code}\n`);
-    return rest;
-  });
-  files.set('circuit.coff', writeProject({ ...project, items }));
-  files.set('circuit.check.json', `${JSON.stringify({ circuit: 'circuit.coff', ...(Object.keys(programs).length && { program: programs }), check: check ?? [{ run: 1 }] }, null, 2)}\n`);
-  files.set('.github/workflows/circuit.yml', WORKFLOW);
-  const there = [...files.keys()].filter((f) => existsSync(join(folder, f)));
-  if (there.length) throw new Wrong(t(`şu dosyalar zaten var: ${there.join(', ')}`, `these files are there already: ${there.join(', ')}`));
-  for (const [file, text] of files) {
-    const path = join(folder, file);
-    mkdirSync(join(path, '..'), { recursive: true });
-    writeFileSync(path, text);
-  }
+  const { project, check, tests, hands }: Pick<Opened, 'project' | 'check' | 'tests' | 'hands'> = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang, PROMISED);
+  const first: Check = { run: 1, ...(hands && Object.keys(hands).length && { hold: hands }) };
+  const plan: NamedChecks[] = tests ?? [{ name: '', checks: check ?? [first] }];
+  const files = testFolder(project, (id) => shelf.get(id), { runs: runsSketches, languageOf }, plan);
+  put(files, folder, lang);
   return [...files.keys()];
+}
+
+/** The circuit as Wokwi has it. */
+export const sendBack = ({ project, items }: Opened): TakenBack => toWokwi(project, items, runsSketches);
+
+/** Writes files into a folder or a .zip file, but never over what is there. Tells the paths. */
+export function put(files: ReadonlyMap<string, string | Uint8Array>, to: string, lang: Lang): string[] {
+  const packed = /\.zip$/i.test(to);
+  const there = packed ? (existsSync(to) ? [to] : []) : [...files.keys()].filter((f) => existsSync(join(to, f)));
+  if (there.length) throw new Wrong(lang === 'tr' ? `şu dosyalar zaten var: ${there.join(', ')}` : `these files are there already: ${there.join(', ')}`);
+  if (packed) return writeFileSync(to, zip(files, new Date())), [to];
+  return [...files].map(([file, text]) => {
+    const path = join(to, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+    return path;
+  });
 }

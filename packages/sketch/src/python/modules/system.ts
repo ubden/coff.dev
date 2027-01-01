@@ -93,7 +93,7 @@ register('sys', (m) => ({
   maxsize: 2147483647,
   path: ['', '.frozen', '/lib'],
   argv: [],
-  modules: new Dict(),
+  modules: m?.listed ?? new Dict(),
   stdin: serial(false),
   stdout: serial(false),
   stderr: serial(false),

@@ -1,0 +1,403 @@
+{
+ "id": "own-library",
+ "order": 802,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi kütüphaneni yaz",
+  "en": "Write your own library"
+ },
+ "summary": {
+  "tr": "İki düğme iki lambayı açıp kapatır; ikisi de küçük bir kütüphaneyi kullanır ve kütüphane projenin içindedir.",
+  "en": "Two buttons switch two lamps on and off. Both use one small library, and the library is part of the project."
+ },
+ "project": {
+  "format": 1,
+  "name": "Write your own library",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     112.89,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     122.02,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ],
+  "libraries": [
+   {
+    "name": "Toggle",
+    "files": [
+     {
+      "name": "examples/OneLamp/OneLamp.ino",
+      "text": "#include <Toggle.h>\n\nToggle button(2);\n\nvoid setup() {\n  button.begin();\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, button.on());\n}\n"
+     },
+     {
+      "name": "library.properties",
+      "text": "name=Toggle\nversion=1.0.0\nauthor=Coff.dev\nmaintainer=Coff.dev\nsentence=A button that switches something on, and off again at the next press.\nparagraph=Connect the button between a pin and GND.\ncategory=Signal Input/Output\nurl=https://coff.dev\narchitectures=*\nincludes=Toggle.h\n"
+     },
+     {
+      "name": "src/Toggle.cpp",
+      "text": "#include \"Toggle.h\"\n\nToggle::Toggle(int pin) : _pin(pin) {}\n\nvoid Toggle::begin() {\n  pinMode(_pin, INPUT_PULLUP);\n}\n\nbool Toggle::on() {\n  bool pressed = digitalRead(_pin) == LOW;\n  if (pressed != _pressed && millis() - _changed > 30) {\n    _changed = millis();\n    _pressed = pressed;\n    if (pressed) _on = !_on;\n  }\n  return _on;\n}\n"
+     },
+     {
+      "name": "src/Toggle.h",
+      "text": "#pragma once\n#include <Arduino.h>\n\nclass Toggle {\n public:\n  Toggle(int pin);\n  void begin();\n  bool on();  // call it all the time\n\n private:\n  int _pin;\n  bool _on = false;\n  bool _pressed = false;\n  unsigned long _changed = 0;\n};\n"
+     }
+    ]
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki düğme",
+    "en": "Two buttons"
+   },
+   "text": {
+    "tr": "Düğmeler ortadaki yarığın üstüne oturur. Birinin bir yanı D2'ye, ötekininki D3'e gider; karşı yanları GND'dedir. Basınca pin 0 okur.",
+    "en": "The buttons sit across the gap in the middle. One side goes to D2 and D3, the other side to GND. While you press, the pin reads 0."
+   },
+   "pins": [
+    [
+     "button1",
+     "2"
+    ],
+    [
+     "button2",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki lamba",
+    "en": "Two lamps"
+   },
+   "text": {
+    "tr": "Beyaz LED D8'e, mavi LED D9'a 220 Ω dirençle bağlanır.",
+    "en": "The white LED is connected to D8 and the blue one to D9, each through 220 Ω."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphane bir klasördür",
+    "en": "A library is a folder"
+   },
+   "text": {
+    "tr": "Toggle klasöründe adını ve sürümünü yazan library.properties durur. Kod src içindeki Toggle.h ve Toggle.cpp dosyalarındadır. Kod penceresinde Kütüphaneler'i açınca hepsini görürsün.",
+    "en": "The folder Toggle has a file library.properties with its name and version. The code is in src, in Toggle.h and Toggle.cpp. Open Libraries in the code window to see them."
+   }
+  },
+  {
+   "title": {
+    "tr": "Titreyen düğme",
+    "en": "A button that bounces"
+   },
+   "text": {
+    "tr": "Düğmenin metalleri birbirine değerken birkaç milisaniye titrer. on() her değişmeden sonra 30 ms yeni bir değişmeye inanmaz, bu yüzden tek basış tek basış sayılır.",
+    "en": "The metal in a button bounces for a few milliseconds when it closes. After each change, on() does not believe another one for 30 ms, so one press counts as one."
+   }
+  },
+  {
+   "title": {
+    "tr": "Başka projede de kullan",
+    "en": "Use it in other projects"
+   },
+   "text": {
+    "tr": "Programda yalnız #include <Toggle.h> ve düğme başına bir nesne vardır. Kütüphaneler penceresinde \"Listemde sakla\" düğmesine basarsan bir sonraki projene tek tıkla eklersin.",
+    "en": "The program only has #include <Toggle.h> and one object for each button. Press \"Keep it in my list\" in the Libraries window, and one click adds it to your next project."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Toggle.h>\n\nToggle desk(2);  // masa lambasının düğmesi\nToggle bed(3);   // yatak lambasının düğmesi\n\nvoid setup() {\n  desk.begin();\n  bed.begin();\n  pinMode(8, OUTPUT);\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(8, desk.on());\n  digitalWrite(9, bed.on());\n}\n",
+  "en": "#include <Toggle.h>\n\nToggle desk(2);  // the button of the desk lamp\nToggle bed(3);   // the button of the bed lamp\n\nvoid setup() {\n  desk.begin();\n  bed.begin();\n  pinMode(8, OUTPUT);\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(8, desk.on());\n  digitalWrite(9, bed.on());\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba, düğmeyi bırakınca değil de basınca yanıyor. Bunu hangi satır söyler?",
+    "en": "The lamp comes on when you press, not when you let go. Which line says so?"
+   },
+   "answer": {
+    "tr": "if (pressed) _on = !_on; satırı. Başına ! koyup if (!pressed) yazarsan lamba düğme bırakılınca değişir.",
+    "en": "The line if (pressed) _on = !_on;. Write if (!pressed) and the lamp changes when the button is let go."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led1": false,
+    "led2": false
+   }
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": false
+   }
+  },
+  {
+   "hold": {
+    "button1": {},
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true
+   }
+  },
+  {
+   "hold": {
+    "button2": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true
+   }
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": false,
+    "led2": true
+   }
+  }
+ ]
+}

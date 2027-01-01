@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { Controller, Problem } from '@coff/sketch';
 import type { Checked } from '../parts/Editor.tsx';
+import { moreOf, textOf, type OpenFile } from '../program.ts';
 import type { Loaded } from '../run.ts';
-import { findingsIn, fromMismatch, noted, said } from './cm-findings.ts';
+import { findingsIn, fromMismatch, inOrder, noted, said, type Finding } from './cm-findings.ts';
 import type { Place } from './types.ts';
+import { wholeOf } from './whole.ts';
 
 /** Milliseconds without a change until a program is read again. */
 const PAUSE = 180;
-const NOTHING: Checked = { source: '', findings: [], labels: [] };
+const NOTHING: Checked = { source: '', findings: [], labels: [], others: [] };
 
 /** What the program is compared with the wires by. It is large, so it comes when the first program is shown. */
 let links: typeof import('./links.ts') | undefined;
@@ -34,10 +36,20 @@ export function useCheck(source: string, place: Place, loaded: Loaded | undefine
   useEffect(() => {
     let drop = (): void => undefined;
     const check = () => {
-      const findings = findingsIn(source, item, language, loaded);
-      for (const m of wires?.mismatches(source, place) ?? []) if (!findings.some((f) => f.from < m.to && m.from < f.to)) findings.push(fromMismatch(m));
-      findings.sort((a, b) => a.from - b.from);
-      setRead({ source, findings, labels: wires?.labels(source, place) ?? [] });
+      const { board, file, project } = place;
+      const findings = findingsIn(source, item, language, loaded, undefined, { code: board.code ?? source, more: moreOf(project, board), file });
+      const whole = wholeOf(source, place);
+      for (const m of wires?.mismatches(whole.text, place) ?? []) {
+        const [a, b] = [whole.split(m.from), whole.split(m.to)];
+        if (a.file !== b.file || findings.some((f) => f.file === a.file && f.from < b.at && a.at < f.to)) continue;
+        const f = fromMismatch({ ...m, from: a.at, to: b.at });
+        findings.push({ ...f, fixes: f.fixes.flatMap((x) => {
+          const own = whole.editOf(x.edit);
+          return own && own.file === a.file ? [{ ...x, edit: own.edit }] : [];
+        }), ...(a.file !== undefined && { file: a.file }) });
+      }
+      const labels = (wires?.labels(whole.text, place) ?? []).flatMap((l) => (whole.split(l.at).file === file ? [{ ...l, at: whole.split(l.at).at }] : []));
+      setRead({ source, labels, ...parted(findings, file) });
     };
     const quick = first.current || hurry.current;
     first.current = false;
@@ -54,7 +66,13 @@ export function useCheck(source: string, place: Place, loaded: Loaded | undefine
   const notes = loaded ? (controller?.notes.size ?? 0) : 0;
   return useMemo(() => {
     if (read.source !== source || (!crash && !notes)) return read;
-    const more = [...(crash ? [said(source, crash, 'wrong')] : []), ...noted(source, controller!.notes, read.findings, item, uid)];
-    return more.length ? { ...read, findings: [...read.findings, ...more].sort((a, b) => a.from - b.from) } : read;
-  }, [read, source, crash, notes, controller, item, uid]);
+    const { board, file, project } = place;
+    const textIn = (f: OpenFile): string => (f === file ? source : f === undefined ? (board.code ?? '') : (textOf(f, moreOf(project, board)) ?? ''));
+    const known = [...read.findings, ...read.others];
+    const more = [...(crash ? [said(textIn(crash.file), crash, 'wrong')] : []), ...noted(source, controller!.notes, known, item, uid, textIn)];
+    return more.length ? { ...read, ...parted([...known, ...more], file) } : read;
+  }, [read, source, crash, notes, controller, item, uid, place]);
 }
+
+/** Those of the open file are marked in it, the others only stand in the list. */
+const parted = (all: Finding[], file: OpenFile): Pick<Checked, 'findings' | 'others'> => ({ findings: all.filter((f) => f.file === file).sort((a, b) => a.from - b.from), others: all.filter((f) => f.file !== file).sort(inOrder) });

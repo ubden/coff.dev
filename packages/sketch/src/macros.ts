@@ -1,6 +1,9 @@
 /** Things that have to be written out in place, because they change the variable they are given. */
 export const MACROS: Record<string, string> = {
   ARDUINO: '10819',
+  // Types of avr/pgmspace.h, which other boards know too.
+  PGM_P: 'const char *',
+  PGM_VOID_P: 'const void *',
   'bitSet(v, n)': '((v) |= (1UL << (n)))',
   'bitClear(v, n)': '((v) &= ~(1UL << (n)))',
   'bitToggle(v, n)': '((v) ^= (1UL << (n)))',

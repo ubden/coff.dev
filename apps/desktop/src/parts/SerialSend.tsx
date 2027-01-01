@@ -18,7 +18,7 @@ const BREAK = '\x03';
 let usual: EndName = 'LF';
 
 /** Serial lines on which this board has written to other boards. */
-export const linesOf = (controller: Controller | undefined): Sent[] => (controller?.bus instanceof Lines ? controller.bus.sent : []);
+export const sentLines = (controller: Controller | undefined): Sent[] => (controller?.bus instanceof Lines ? controller.bus.sent : []);
 
 /** Bytes as words, or as numbers when they are no words. */
 export function asText(bytes: string): string {

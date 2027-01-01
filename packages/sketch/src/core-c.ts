@@ -3,6 +3,7 @@ import { format, putChars, takes } from './core.ts';
 import { bytesInto, bytesOf, copyBytes } from './libraries/radio-bytes.ts';
 import type { Functions } from './library.ts';
 import { Ref, type Machine } from './machine.ts';
+import { memory, resized } from './memory.ts';
 import { isNum, type Type } from './types.ts';
 
 // What the language C brings by itself: texts as lists of letters, numbers out of texts, mathematics.
@@ -257,8 +258,9 @@ export const C: Functions = {
   'char* strdup(const char* text)': (m: Machine, r: unknown) => new Ref([...Array.from(charsText(m, r), (c) => c.charCodeAt(0)), 0], 0),
 
   // The bytes become letters or numbers with the type in front of it: `(char*)malloc(20)`.
-  'void* malloc(size_t bytes)': (m: Machine, n: number) => (n > (m.world.chip.kind === 'avr' ? 8_192 : 300_000) ? 0 : new Ref(new Array<number>(n).fill(0), 0)),
-  'void* calloc(size_t count, size_t bytes)': (_m: Machine, count: number, n: number) => new Ref(new Array<number>(count * n).fill(0), 0),
+  'void* malloc(size_t bytes)': (m: Machine, n: number) => (n > (m.world.chip.kind === 'avr' ? 8_192 : 300_000) ? 0 : memory(n)),
+  'void* calloc(size_t count, size_t bytes)': (m: Machine, count: number, n: number) => (count * n > (m.world.chip.kind === 'avr' ? 8_192 : 300_000) ? 0 : memory(count * n)),
+  'void* realloc(any place, size_t bytes)': (m: Machine, place: unknown, _type: Type, n: number) => (n > (m.world.chip.kind === 'avr' ? 8_192 : 300_000) || !n ? 0 : place instanceof Ref ? resized(place, n) : memory(n)),
   // What nobody uses any more goes by itself here.
   'void free(any place)': () => 0,
 

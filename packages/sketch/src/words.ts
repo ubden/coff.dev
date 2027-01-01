@@ -2,6 +2,7 @@ import type { Item } from '@coff/catalog';
 import { boardOf } from './board.ts';
 import type { Functions, Library } from './library.ts';
 import { MACROS } from './macros.ts';
+import { outline } from './outline.ts';
 import { LIBRARIES } from './rig.ts';
 
 /** A name a program can use, for suggestions and help. */
@@ -16,6 +17,8 @@ export interface Words {
   all: Map<string, Word>;
   /** What can stand behind the dot of an object. */
   members: Map<string, Map<string, Word>>;
+  /** What a module of Python brings, also one that the program does not import yet. */
+  inside?: (module: string) => ReadonlyMap<string, Word> | undefined;
 }
 
 const functions = (list: Functions | undefined, into: Map<string, Word>): Map<string, Word> => {
@@ -57,8 +60,29 @@ function written(code: string): Written {
   return all;
 }
 
-/** Names for a program that is being written. It does not have to be complete. */
-export function wordsFor(item: Item, source: string): Words {
+/** What the program names itself: how its functions are called and what its classes can do. */
+function ownWords(sources: readonly string[], all: Map<string, Word>, methods: Map<string, Map<string, Word>>): void {
+  // Each on its own: a bracket that is still missing in one of them must not swallow the others.
+  const found = sources.flatMap(outline);
+  for (const { name, way, kind, of, from } of found) {
+    if (of || (kind !== 'function' && kind !== 'class')) continue;
+    const known = all.get(name);
+    if (known && known.kind !== 'own' && !(kind === 'class' && known.kind === 'class' && !known.ways.length)) continue;
+    const ways = kind === 'class' ? found.filter((f) => f.of === name && f.name === name && !f.closed).map((f) => f.way) : [...(known?.ways ?? []).filter((w) => w !== way), way];
+    all.set(name, { name, kind: kind === 'class' ? 'class' : 'own', ways: [...new Set(ways)] });
+    if (kind === 'class' && !methods.has(name)) methods.set(name, new Map(from ? methods.get(from) : []));
+  }
+  for (const { name, way, kind, of, closed } of found) {
+    const list = of === undefined || closed || name === of || /^~|^operator/.test(name) ? undefined : methods.get(of);
+    if (!list || (list.has(name) && list.get(name)!.kind !== 'own')) continue;
+    const ways = kind === 'function' ? [...new Set([...(list.get(name)?.ways ?? []), way])] : [];
+    list.set(name, { name, kind: 'own', ways });
+  }
+}
+
+/** Names for a program that is being written. It does not have to be complete. `others`: the texts of its other files. */
+export function wordsFor(item: Item, program: string, others: readonly string[] = []): Words {
+  const source = [program, ...others].join('\n');
   const board = boardOf(item);
   const used: Library[] = [LIBRARIES['']!, ...(board?.always ?? [])];
   const seen = new Set(['']);
@@ -110,6 +134,7 @@ export function wordsFor(item: Item, source: string): Words {
   }
   // The names of the program itself, without its comments and texts.
   const bare = source.replace(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, ' ').replace(/^\s*#\s*include[^\n]*/gm, '');
+  ownWords([...others, program], all, methods);
   for (const [name] of bare.matchAll(/[A-Za-z_]\w*/g)) if (!all.has(name)) all.set(name, { name, kind: 'own', ways: [] });
   for (const m of bare.matchAll(/\b([A-Za-z_]\w*)(?:\s*[&*]\s*|\s+)([A-Za-z_]\w*)\s*[;({=,[)]/g)) {
     const list = methods.get(m[1]!);

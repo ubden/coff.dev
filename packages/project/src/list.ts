@@ -25,6 +25,8 @@ export const ohmText = (ohms: number, lang: Lang): string => (ohms < 1000 ? `${f
 
 /** Value of a part as it is written on a bag: "10 kΩ", "red". */
 export function settingsOf(item: Item, props: Placed['props'], lang: Lang): string[] {
+  // Where the sliders of an own chip start says nothing about which chip it is.
+  if (item.own) return [];
   return Object.entries(item.props ?? {}).flatMap(([name, p]) => {
     const value = propOf(item, props, name);
     // Bridges for the address matter only where somebody changed them, and there the number says it all.

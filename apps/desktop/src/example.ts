@@ -1,4 +1,4 @@
-import type { Text } from '@coff/catalog';
+import { isOwn, type Text } from '@coff/catalog';
 import type { Lesson, Level, Topic } from '@coff/project';
 
 /** What the list has to know of a lesson. A thousand of these are there at once, a thousand whole lessons are not. */
@@ -25,10 +25,12 @@ export interface Example {
 }
 
 /** Runs while the program is built, so that nobody has to load all lessons to see their names. */
-export function exampleOf({ id, order, title, summary, minutes, topic, level, added, language, code, project }: Lesson): Example {
-  const program = code?.en ?? '';
+export function exampleOf({ id, order, title, summary, minutes, topic, level, added, language, code, files, project }: Lesson): Example {
+  const program = [code?.en ?? '', ...(files?.en ?? []).map((f) => f.text)].join('\n');
   const python = language === 'python';
   const lines = program.split('\n').filter((l) => /\w/.test(l) && !(python ? /^\s*#/ : /^\s*\/\//).test(l)).length;
+  // What it brings along itself is no library that anybody knows.
+  const own = new Set([...(files?.en ?? []), ...(project.libraries ?? []).flatMap((l) => l.files)].map((f) => f.name.split('/').at(-1)!.replace(/\.py$/, '')));
   const libraries = [...program.matchAll(/^\s*(?:#include\s*[<"]([^>"]+)|(?:import|from)\s+(\w+))/gm)].map((m) => (m[1] ?? m[2])!);
   return {
     id,
@@ -41,9 +43,9 @@ export function exampleOf({ id, order, title, summary, minutes, topic, level, ad
     ...(added && { added }),
     ...(code && { language: python ? 'python' : 'arduino' }),
     ...(project.drive && { place: project.drive.place }),
-    parts: [...new Set(project.items.map((i) => i.item))],
+    parts: [...new Set(project.items.map((i) => i.item).filter((i) => !isOwn(i)))],
     wires: project.wires.length,
     lines,
-    libraries: [...new Set(libraries)],
+    libraries: [...new Set(libraries)].filter((l) => !own.has(l)),
   };
 }

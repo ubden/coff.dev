@@ -1,4 +1,4 @@
-import { senseOf, type Item, type Lang } from '@coff/catalog';
+import { controlSense, senseOf, type Item, type Lang } from '@coff/catalog';
 import { isKnob, isTwoWay, type Hands } from '@coff/project';
 import { shareAt } from '@coff/robot';
 
@@ -20,7 +20,7 @@ const LONG: Record<string, (v: unknown) => boolean> = {
  */
 export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const senses = new Map((item.senses ?? []).map((s) => [s.id as string, senseOf(s)]));
+  const senses = new Map([...(item.senses ?? []).map(senseOf), ...(item.own?.controls ?? []).map(controlSense)].map((s) => [s.id as string, s]));
   const steps = item.varies?.steps ?? [];
   const light = steps.filter((s) => s.lux).length > 1;
   const only = item.varies ? t(`; 0 (${steps[0]!.label.tr}) ile 1 (${steps.at(-1)!.label.tr}) arasında bir sayı${light ? ' ya da {"lux": …}' : ''} ister`, `, it takes a number from 0 (${steps[0]!.label.en}) to 1 (${steps.at(-1)!.label.en})${light ? ' or {"lux": …}' : ''}`) : senses.size ? t(`; yalnız şunları: ${[...senses.keys()].join(', ')}`, `, only ${[...senses.keys()].join(', ')}`) : '';

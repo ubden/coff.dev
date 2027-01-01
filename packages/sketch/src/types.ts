@@ -124,7 +124,8 @@ export type Type =
   | Struct
   | Lib
   | { k: 'void' }
-  | { k: 'string' }
+  /** `flash`: `const __FlashStringHelper*`, what F("...") gives. A text like any other here, but functions can tell the two apart. */
+  | { k: 'string'; flash?: true }
   | { k: 'ptr'; to: Type }
   /** `hole`: a template leaves the number open. */
   | { k: 'array'; of: Type; n: number; hole?: string }
@@ -165,6 +166,8 @@ export interface Fn {
   role?: 'maker' | 'ender';
   /** A virtual function shares this with all that take its place in other classes. */
   slot?: object;
+  /** What cannot be read in the body of this function of a library. It only matters to those who call it. */
+  broken?: Error;
   /** `= 0`: other classes have to bring it. `none`: `= delete`, nobody may use it. `usual`: `= default`. */
   lacks?: 'pure' | 'none' | 'usual';
   /** `operator float()`: turns an object into something else. */
@@ -194,7 +197,7 @@ export type Expr = { at: Token } & (
   | { k: 'member'; of: Expr; name: string; arrow: boolean; given?: Arg[] }
   | { k: 'index'; of: Expr; i: Expr }
   /** `tried`: dynamic_cast, which looks whether the object is one. `gone`: `std::move(x)`. */
-  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean; braces?: boolean }
+  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean; braces?: boolean; /** `(Point){ .x = 1 }`: a nameless variable, the way C writes it. Its list is the only one of `args`. */ literal?: boolean }
   | { k: 'size'; type?: Type; of?: Expr }
   /** `names`: `{.x = 5}`. */
   | { k: 'list'; items: Expr[]; names?: (string | undefined)[] }
@@ -256,6 +259,7 @@ const whole = (name: string, size: Num['size'], signed: boolean): Num => ({ k: '
 
 export const VOID: Type = { k: 'void' };
 export const STRING: Type = { k: 'string' };
+export const FLASH: Type = { k: 'string', flash: true };
 export const ANY: Type = { k: 'any' };
 export const BOOL = whole('bool', 1, false);
 export const FLOAT: Num = { k: 'num', name: 'float', size: 4, signed: true, float: true };
@@ -300,6 +304,7 @@ export function basicTypes(s: Sizes): Map<string, Type> {
     ['float', FLOAT],
     ['double', double],
     ['String', STRING],
+    ['__FlashStringHelper', FLASH],
     ['auto', { k: 'auto' }],
   ]);
 }
@@ -325,7 +330,7 @@ export function sizeOf(t: Type, s: Sizes): number {
   if (t.k === 'num') return t.size;
   if (t.k === 'array') return t.n * sizeOf(t.of, s);
   if (t.k === 'struct') return placed(t, s).size;
-  if (t.k === 'string') return s.int === 2 ? 6 : 16;
+  if (t.k === 'string') return t.flash ? s.int : s.int === 2 ? 6 : 16;
   if (t.k === 'void') return 1;
   return s.int;
 }
@@ -376,7 +381,7 @@ function numberOf(fn: Fn): number {
 export function typeName(t: Type): string {
   if (t.k === 'num') return t.own ?? t.name;
   if (t.k === 'struct' || t.k === 'lib') return t.name;
-  if (t.k === 'string') return 'String';
+  if (t.k === 'string') return t.flash ? '__FlashStringHelper*' : 'String';
   if (t.k === 'ptr') return `${typeName(t.to)}*`;
   if (t.k === 'ref') return `${typeName(t.to)}&`;
   if (t.k === 'array') return `${typeName(t.of)}[${t.n}]`;

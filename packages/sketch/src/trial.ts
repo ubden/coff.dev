@@ -6,6 +6,7 @@ import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
 import type { Exchange } from './net-ask.ts';
 import { HOME_NAME, HOME_PASSWORD } from './net.ts';
+import { withChips } from './own/item.ts';
 import { build, Rig } from './rig.ts';
 
 /** The mean of this many seconds is what somebody sees and what a meter shows. */
@@ -16,12 +17,16 @@ const JOINING = 0.5;
 const COMES_IN = 0.01;
 /** Seconds in which a device has to show up on the phone, and an answer has to come. */
 const SHOWS_UP = 5;
+/** Seconds between two looks at what the program prints. */
+const LISTENS = 0.01;
 
 const list = <T>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
 export interface TrialOptions {
   /** Milliseconds of real time after which it gives up. */
   patience?: number;
+  /** What hands do before the power comes, by the uid of the part. */
+  hands?: Readonly<Record<string, Hands>> | undefined;
 }
 
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
@@ -34,7 +39,7 @@ export class Trial {
   private readonly called: Called;
   private readonly lang: 'tr' | 'en';
   private readonly until: number;
-  private readonly lesson: Pick<Lesson, 'project' | 'code' | 'language'>;
+  private readonly lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>;
   private readonly items: Items;
   private hands = new Map<string, Hands>();
   private supply: Supply;
@@ -47,13 +52,16 @@ export class Trial {
   private pictures = new Map<string, string>();
   private readonly told = new Set<string>();
   private begun = false;
+  /** What was printed and no check has looked at. */
+  private heard = '';
 
-  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity }: TrialOptions = {}) {
+  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {} }: TrialOptions = {}) {
     this.lesson = lesson;
+    this.hands = new Map(Object.entries(hands));
     this.lang = lang;
     this.until = performance.now() + patience;
-    this.items = items;
     const { project } = lesson;
+    this.items = items = withChips(items, project);
     this.called = new Called(project, items, lang);
     const t = this.say;
     this.supply = new Supply(project, items);
@@ -62,9 +70,10 @@ export class Trial {
       const item = items.get(placed.item);
       const code = placed.code ?? lesson.code?.[lang];
       if (item?.kind !== 'board' || !code) continue;
-      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language);
+      const files = placed.code === undefined ? lesson.files?.[lang] : placed.files;
+      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries });
       const name = this.called.name(placed.uid);
-      if (problem) this.problems.push(t(`${name} programı kabul etmiyor. Satır ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. Line ${problem.line}: ${problem.text.en}`));
+      if (problem) this.problems.push(t(`${name} programı kabul etmiyor. ${problem.file ? `${problem.file}, satır` : 'Satır'} ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. ${problem.file ? `${problem.file}, line` : 'Line'} ${problem.line}: ${problem.text.en}`));
       else this.programs.set(placed.uid, program);
     }
   }
@@ -122,6 +131,37 @@ export class Trial {
     return seen;
   }
 
+  /** Waits until the program has printed these texts. What comes behind them is for the next check. */
+  private listen(words: readonly string[], most: number): { seen: Solved; said: string } {
+    this.begin();
+    const { bench } = this.rig;
+    const end = bench.time + most;
+    const reach = (): number => {
+      let at = 0;
+      for (const w of words) {
+        const found = this.heard.indexOf(w, at);
+        if (found < 0) return -1;
+        at = found + w.length;
+      }
+      return at;
+    };
+    let at = -1;
+    for (;;) {
+      for (const c of this.rig.controllers) this.heard += c.news();
+      at = reach();
+      if (at >= 0 || this.late || bench.time >= end - 1e-9) break;
+      this.pass(Math.min(LISTENS, end - bench.time));
+    }
+    const said = at < 0 ? this.heard : this.heard.slice(0, at);
+    this.heard = at < 0 ? '' : this.heard.slice(at);
+    // What the meters show is from this moment, not from the whole time.
+    bench.look();
+    this.pass(0.001);
+    const seen = bench.look();
+    this.complain(seen);
+    return { seen, said };
+  }
+
   private pass(seconds: number): void {
     if (this.until === Infinity) return void this.rig.run(seconds);
     const left = this.until - performance.now();
@@ -145,9 +185,10 @@ export class Trial {
     for (const o of seen.overloads) once(`${name(o.uid)}: ${overloadText(o, 'tr')}`, `${name(o.uid)}: ${overloadText(o, 'en')}`, `${o.uid} ${o.kind} ${o.pin}`);
     for (const uid of this.programs.keys()) if (!this.awake.has(uid)) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
     for (const c of this.rig.controllers) {
-      if (c.problem) once(`${name(c.uid)} durdu. Satır ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. Line ${c.problem.line}: ${c.problem.text.en}`);
-      for (const n of c.notes.values()) once(`${name(c.uid)}, satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, line ${n.line}: ${n.text.en}`);
+      if (c.problem) once(`${name(c.uid)} durdu. ${c.problem.file ? `${c.problem.file}, satır` : 'Satır'} ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. ${c.problem.file ? `${c.problem.file}, line` : 'Line'} ${c.problem.line}: ${c.problem.text.en}`);
+      for (const n of c.notes.values()) once(`${name(c.uid)}, ${n.file ? `${n.file} ` : ''}satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, ${n.file ? `${n.file} ` : ''}line ${n.line}: ${n.text.en}`);
     }
+    for (const chip of this.rig.wiring.chips()) for (const { tr, en } of chip.troubles) once(`${name(chip.site.uid)}: ${tr}`, `${name(chip.site.uid)}: ${en}`);
     for (const { uid } of this.lesson.project.items) {
       const { advice } = this.rig.wiring.device(uid) ?? {};
       if (advice) once(`${name(uid)}: ${advice.tr}`, `${name(uid)}: ${advice.en}`);
@@ -259,7 +300,8 @@ export class Trial {
     this.came.clear();
     const page = check.visit && this.visit(check.visit);
     if (check.bluetooth) this.bluetooth(check.bluetooth, bad);
-    const seen = this.run(check.run);
+    const waited = check.until && this.listen(check.until, check.run);
+    const seen = waited?.seen ?? this.run(check.run);
     bench.stopRecording();
     for (const words of this.expected) if (!this.came.has(words)) bad(t(`"${words}" uyarısı gelmedi`, `there was no note with "${words}"`));
     this.expected = [];
@@ -271,8 +313,16 @@ export class Trial {
 
     for (const [uuid, want] of Object.entries(check.values ?? {})) this.value(uuid, want, bad);
 
-    const said = this.rig.controllers.map((c) => c.news()).join('');
+    const said = waited?.said ?? this.heard + this.rig.controllers.map((c) => c.news()).join('');
+    if (!waited) this.heard = '';
     let at = 0;
+    const missing = waited && check.until!.find((words) => {
+      const found = said.indexOf(words, at);
+      if (found >= 0) at = found + words.length;
+      return found < 0;
+    });
+    if (missing !== undefined) bad(t(`"${missing}" ${check.run} saniye içinde yazılmadı. Yazdıkları: ${JSON.stringify(said.slice(-300))}`, `"${missing}" was not printed within ${check.run} seconds. It printed: ${JSON.stringify(said.slice(-300))}`));
+    at = 0;
     for (const words of list(check.said)) {
       const found = said.indexOf(words, at);
       if (found < 0) bad(t(`"${words}" ${said.includes(words) ? 'bu sırada ' : ''}yazılmadı. Yazdıkları: ${JSON.stringify(said.slice(-300))}`, `"${words}" was not printed${said.includes(words) ? ' in this place' : ''}. It printed: ${JSON.stringify(said.slice(-300))}`));

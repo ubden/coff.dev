@@ -39,7 +39,7 @@ describe('the program of a Raspberry Pi in the app', () => {
   it('is said to have ended when it came to its last line', () => {
     const state = (source: string) => {
       const { board } = new Trial({ u: 'raspberry-pi/4-model-b' }, [], source).run(0.3);
-      const run = { programs: new Map([['u', { source, language: 'python' }]]), controller: () => board, paused: false, hasPower: () => true };
+      const run = { programs: new Map([['u', { source, more: {}, language: 'python' }]]), controller: () => board, paused: false, hasPower: () => true };
       return /code-state[^>]*>([^<]*)/.exec(shown('raspberry-pi/4-model-b', run, source))![1];
     };
     expect(state('print("hi")')).toBe('Ended');

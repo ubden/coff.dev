@@ -1,5 +1,6 @@
-import { isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
-import { buildChip, type Chip, type Turn } from './chips.ts';
+import { controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
+import { buildChip, type Chip, type Socket, type Turn } from './chips.ts';
+import { OwnPins } from './own.ts';
 import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import type { Fed } from './feed.ts';
@@ -325,6 +326,8 @@ export class Bench {
   /** Parts that make a sound, with the nodes of their two ends. */
   private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
   private readonly relays = new Map<string, () => readonly number[]>();
+  /** Chips that a person wrote. */
+  private readonly owns = new Map<string, OwnPins>();
   private readonly pulses = new Map<Line, Pulse & { on: boolean; begin: number; next: number; volts: number }>();
   /** Where an island of the circuit can have its zero, the first ones first. */
   private readonly zeros: number[] = [];
@@ -407,7 +410,7 @@ export class Bench {
       const item = items.get(placed.item);
       return item && item.category !== 'breadboard' ? [{ placed, item }] : [];
     });
-    this.usual = new Map(this.present.map(({ placed, item }) => [placed.uid, new Map((item.senses ?? []).map((s) => [s.id, senseOf(s).start]))]));
+    this.usual = new Map(this.present.map(({ placed, item }) => [placed.uid, new Map([...(item.senses ?? []).map((s) => [s.id, senseOf(s).start] as const), ...(item.own?.controls ?? []).map((c) => [c.id, controlValue(c, placed.props?.[c.id])] as const)])]));
     this.hands = hands;
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
     for (const { placed, item } of this.present) if (!broken.has(placed.uid)) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
@@ -743,6 +746,9 @@ export class Bench {
     return this.chips.find((c) => c.uid === uid && c.turn)?.turn!();
   }
 
+  /** The pins of a chip that a person wrote. Undefined: it is broken, or its GND leads nowhere. */
+  own = (uid: string): OwnPins | undefined => this.owns.get(uid);
+
   /** What there is around a sensor. */
   sense(uid: string, id: string): number {
     return this.hands.get(uid)?.sense?.[id] ?? this.usual.get(uid)?.get(id) ?? 0;
@@ -960,7 +966,7 @@ export class Bench {
     if (item.works && isDevice(item.works) && ground && !this.dead) {
       const out = jobOf(item.works, 'out');
       // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.
-      for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
+      if (!item.own) for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
     }
     if (item.works?.as === 'signal') {
       for (const set of signalsOf(item, placed)) {
@@ -970,7 +976,7 @@ export class Bench {
       return;
     }
     if (item.works && !(this.dead && item.works.as !== 'stepper' && item.works.as !== 'relays')) {
-      const chip = buildChip(item.works, {
+      const socket: Socket = {
         uid,
         item,
         node: (pin) => this.nodeOf(uid, pin),
@@ -982,7 +988,17 @@ export class Bench {
         now: () => this.time,
         sense: (id) => this.sense(uid, id),
         follow: (moved) => void this.follow.push(moved),
-      });
+        at: (node) => this.v[node]!,
+        holds: (node) => this.mask()[node] === 1,
+        touch: () => {
+          this.ground();
+          this.sudden = true;
+          this.still = false;
+        },
+        settle: () => void (this.sudden && !this.short && !this.lost && this.jump()),
+      };
+      let chip = buildChip(item.works, socket);
+      if (item.own && ground) this.owns.set(uid, (chip = new OwnPins(socket, item.pins.find((p) => p.kind === 'supply' && wired(p.id))?.id, ground.id)));
       if (chip) this.chips.push(chip);
       if (chip?.links) this.links.push(chip);
       if (chip?.share) this.shares.set(uid, () => chip.share!());

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
-import { Bench, type Lesson, type Project } from '@coff/project';
+import { Bench, chipItem, type Lesson, type Project } from '@coff/project';
 import { build, Rig, runsLinux } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { planSwap } from '../src/swap.ts';
@@ -16,10 +16,12 @@ const RESISTOR = load('generic/resistor');
 const ESP32 = load('espressif/esp32-devkitc-v4');
 const lessons = readdirSync(resolve(root, 'content/lessons')).flatMap((file) => {
   const lesson = JSON.parse(readFileSync(resolve(root, 'content/lessons', file), 'utf8')) as Lesson;
+  // Chips that a lesson describes itself are in no catalogue.
+  for (const [name, chip] of Object.entries(lesson.project.chips ?? {})) items.set(`own/${name}`, chipItem(name, chip).item!);
   for (const { item } of lesson.project.items) load(item);
   const board = lesson.project.items.find((i) => load(i.item).kind === 'board');
   if (!board || !lesson.code) return [];
-  const project: Project = { ...lesson.project, items: lesson.project.items.map((i) => (i === board ? { ...i, code: lesson.code!.en, ...(lesson.language && { language: lesson.language }) } : i)) };
+  const project: Project = { ...lesson.project, items: lesson.project.items.map((i) => (i === board ? { ...i, code: lesson.code!.en, ...(lesson.files && { files: lesson.files.en }), ...(lesson.language && { language: lesson.language }) } : i)) };
   return [{ id: lesson.id, uid: board.uid, project, board: board.item }];
 });
 
@@ -60,6 +62,8 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'pico-guitar-tuner': { problem: 'hardware/clocks.h', left: [1, 2] },
   'swap-a-byte': { fresh: ['too-many-volts', 'too-many-volts', 'too-many-volts', 'too-many-volts'] },
   'three-boards-one-line': { fresh: ['bus-volts'] },
+  'own-library': { fresh: ['led-dim'] },
+  'card-light-show': { fresh: ['led-dim'] },
 };
 
 describe('the lessons on an ESP32', () => {

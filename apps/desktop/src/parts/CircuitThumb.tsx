@@ -2,7 +2,8 @@ import { drawSheet, sheetCanvas } from '@coff/canvas';
 import type { Items, Project } from '@coff/project';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { closeUp } from '../close-up.ts';
-import { loadItem, useApp } from '../store.ts';
+import { useItemsFor } from '../own-chips.ts';
+import { loadItem } from '../store.ts';
 
 /** One picture after the other, so that a page full of circuits stays quick. */
 let queue: Promise<unknown> = Promise.resolve();
@@ -29,7 +30,7 @@ export function useNear(box: RefObject<HTMLElement | null>): boolean {
 
 /** The parts of a circuit, once all of them are loaded. */
 export function useParts(project: Project | undefined): Items | undefined {
-  const items = useApp((s) => s.items);
+  const items = useItemsFor(project);
   const wanted = [...new Set(project?.items.map((i) => i.item))];
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [wanted.join()]);
   return project && wanted.every((i) => items.has(i)) ? items : undefined;

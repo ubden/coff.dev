@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
+import { Arrivals } from './parts/Arrivals.tsx';
 import { Button } from './parts/Button.tsx';
 import { Icon } from './parts/Icon.tsx';
 import { Report } from './parts/Report.tsx';
@@ -104,6 +105,7 @@ export function App() {
       <main key={route.screen} className={route.screen === 'desk' ? 'screen still' : 'screen'}>
         <Guard key={route.screen === 'compare' || (route.screen === 'lessons' && !route.id) ? route.screen : routeHash(route)}>{screen}</Guard>
       </main>
+      <Arrivals />
     </>
   );
 }

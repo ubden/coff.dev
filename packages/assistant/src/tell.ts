@@ -1,4 +1,4 @@
-import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName, type Text } from '@coff/catalog';
+import { controlSense, LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName, type Text } from '@coff/catalog';
 import { checkProject, isKnob, tellCircuit, type Finding, type Items, type Project } from '@coff/project';
 import { boardOf, doesHere, isIdle, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { tellInstead, type Found, type Listed } from './find.ts';
@@ -56,7 +56,7 @@ export function tellItem(item: Item, lang: Lang): string {
 
   const props = Object.entries(item.props ?? {}).map(([key, p]) => `- ${key}: ${p.label[lang]}, ${p.type === 'choice' ? p.options.map((o) => o.value).join(' | ') : `${figure(p.min, lang)}–${figure(p.max, lang)} ${p.unit}`}; ${t('başta', 'at first')} ${p.default}`);
   if (props.length) lines.push('', `## ${t('Ayarlar', 'Settings')} (props)`, ...props);
-  const senses = (item.senses ?? []).map(senseOf).map((s) => `- ${s.id}: ${s.title[lang]}, ${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
+  const senses = [...(item.senses ?? []).map(senseOf), ...(item.own?.controls ?? []).map(controlSense)].map((s) => `- ${s.id}: ${s.title[lang]}, ${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
   if (item.varies) senses.push(`- ${t('0 ile 1 arasında bir sayı', 'a number from 0 to 1')} (${item.varies.what[lang]}): ${item.varies.steps.map((s, i, all) => `${figure(i / (all.length - 1), lang)} = ${s.label[lang]}, ${figure(s.ohms, lang)} Ω`).join('; ')}${item.varies.steps.some((s) => s.lux) ? t('. {"lux": 100} de olur', '. {"lux": 100} works too') : ''}`);
   else if (item.contacts && !item.pins.some((p) => p.kind === 'supply')) senses.push(isKnob(item) ? t('- 0 ile 1 arasında bir sayı çevirir', '- a number from 0 to 1 turns it') : t('- true basar ya da öbür yana alır, false bırakır', '- true presses or flips it, false lets go'));
   if (senses.length) lines.push('', `## ${t('Elle değiştirilebilenler', 'What hands can change')} (hold)`, ...senses);
@@ -99,7 +99,7 @@ export function tellReport(r: Report, lang: Lang): string {
   const lines: string[] = [];
   for (const s of r.steps) lines.push(`${s.problems.length ? '✗' : '✓'} ${s.name}`, ...s.problems.map((p) => `    ${p}`));
   for (const p of r.problems) lines.push(`✗ ${p}`);
-  for (const p of r.printed) if (p.text) lines.push('', `${t('Seri port', 'Serial port')}, ${p.board}:`, ...(p.text.length > 4000 ? ['…', p.text.slice(-4000)] : [p.text]).map((x) => x.trimEnd()));
+  for (const p of r.printed) if (p.text) lines.push('', `${p.chip ? t('Çipin günlüğü', 'Log of the chip') : t('Seri port', 'Serial port')}, ${p.board}:`, ...(p.text.length > 4000 ? ['…', p.text.slice(-4000)] : [p.text]).map((x) => x.trimEnd()));
   const sees = tellSight(r.sight, lang);
   if (sees.length) lines.push('', ...sees);
   if (r.measured.length) {

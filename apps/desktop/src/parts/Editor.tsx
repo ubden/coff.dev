@@ -7,7 +7,9 @@ import type { Finding } from '../code/cm-findings.ts';
 import type { Label } from '../code/cm-labels.ts';
 import { offersAt, pinAt } from '../code/links.ts';
 import type { Block, Edit, Place } from '../code/types.ts';
+import { wholeOf } from '../code/whole.ts';
 import { useBlocks } from '../content.ts';
+import { allFiles, moreOf } from '../program.ts';
 import { say, useApp } from '../store.ts';
 import type { Help } from '../writing.ts';
 
@@ -32,6 +34,8 @@ export interface Checked {
   source: string;
   findings: readonly Finding[];
   labels: readonly Label[];
+  /** What was found in the other files of the program. */
+  others: readonly Finding[];
 }
 
 interface Props {
@@ -39,6 +43,8 @@ interface Props {
   name: string;
   value: string;
   onChange: (value: string) => void;
+  /** Goes to where the name at this place is written. False: nobody knows. */
+  onJump: (source: string, at: number) => boolean;
   place: Place;
   /** Pixels of the letters. */
   letters: number;
@@ -73,7 +79,7 @@ export default function Editor(props: Props) {
 
   // Another program gets its own editor before the text below is set, or its text would land in the one that is leaving.
   useLayoutEffect(() => {
-    let last: { source: string; words: Words } | undefined;
+    let last: { source: string; project: Place['project']; words: Words } | undefined;
     const now = () => latest.current;
     const wants: Wants = {
       key: `${name}.${language}`,
@@ -82,13 +88,21 @@ export default function Editor(props: Props) {
       lang,
       place: () => now().place,
       words: (source) => {
-        if (last?.source !== source) last = { source, words: python ? wordsForPython(source, now().place.item) : wordsFor(now().place.item, source) };
+        const { item, project, board, file } = now().place;
+        if (last?.source !== source || last.project !== project) {
+          const more = moreOf(project, board);
+          last = { source, project, words: python ? wordsForPython(source, item, more) : wordsFor(item, source, allFiles(board.code ?? '', more, false).flatMap((f) => (f.file === file ? [] : [f.text]))) };
+        }
         return last.words;
       },
       offers: (source, at) => offersAt(source, at, now().place, lang, ready.current),
-      pinAt: (source, at) => pinAt(source, at, now().place),
+      pinAt: (source, at) => {
+        const { text, start } = wholeOf(source, now().place);
+        return pinAt(text, start + at, now().place);
+      },
       // The other language has its own editor. What this one still had to say is too late then.
       changed: (code) => now().name === name && now().place.language === language && now().onChange(code),
+      jump: (source, at) => now().onJump(source, at),
       settle: (line) => now().settle(line),
       stops: (lines) => now().onStops(lines),
       help: (h) => now().onHelp(h),

@@ -1,0 +1,91 @@
+/* Chips of one's own: the entry on the shelf */
+.own-shelf { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 6px; }
+.own-shelf h3 { grid-column: 1 / -1; margin: 6px 4px 0; color: var(--soft); font-weight: 500; }
+.own-shelf .shelf-item:last-child { margin-bottom: 6px; }
+.own-make { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 11px; border: 1px dashed var(--edge-strong); border-radius: var(--radius); font-size: 14px; }
+.own-make:hover { background: var(--raised); }
+.own-make .icon { color: var(--gold); }
+
+/* The window for a new chip */
+.chip-dialog .lead { margin-top: 4px; font-size: 15px; }
+.chip-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 14px; }
+.chip-ways .switch { margin: 0 auto 0 0; }
+.chip-said { margin: 0 0 14px; }
+.chip-said button { margin-left: auto; color: var(--pick); font-weight: 500; }
+.chip-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.chip-choices li { position: relative; display: grid; }
+.chip-choices li > button { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: 3px; padding: 0 14px 12px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); overflow: hidden; }
+.chip-choices li > button:hover { border-color: var(--edge-strong); }
+.chip-choices .thumb { justify-self: stretch; width: auto !important; box-sizing: content-box; margin: 0 -14px 8px; padding: 10px; background: var(--mat); }
+.chip-choices strong { font-weight: 600; }
+.chip-choices span { color: var(--soft); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.chip-choices li > div { position: absolute; top: 4px; right: 4px; display: flex; }
+.chip-choices li > div .button { width: 32px; min-height: 32px; background: color-mix(in srgb, var(--panel) 75%, transparent); }
+.chip-choices.mine { margin-top: 10px; }
+.chip-none { padding: 30px 0; text-align: center; }
+
+/* A chip that is being written */
+.code-pane.chip-pane { grid-template-rows: auto auto minmax(0, 1fr) auto auto var(--dock); }
+.code-pane.chip-pane:has(> .monitor.folded) { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+.chip-tabs { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 8px; }
+.chip-tabs .switch { margin: 0; }
+.chip-tabs .switch button { padding: 4px 12px; font-size: 14px; }
+.chip-keep { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 6px; border-radius: 7px; color: var(--soft); font-size: 14px; white-space: nowrap; }
+.chip-keep:hover:not(:disabled) { color: var(--text); background: var(--edge); }
+.chip-keep:disabled { opacity: 1; }
+.chip-keep:disabled .icon { color: var(--ok); }
+.chip-pane .code-body > .chip-picture { position: absolute; z-index: 5; right: 14px; bottom: 12px; padding: 4px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); zoom: .62; pointer-events: none; }
+.chip-pane .code-body > .chip-look { grid-column: 1 / -1; }
+.chip-picture { display: grid; place-items: center; margin: 0; }
+.chip-picture > div { position: relative; }
+.chip-picture > div > div { position: absolute; }
+.chip-picture svg { position: absolute; inset: 0; overflow: visible; }
+.chip-picture line { stroke: var(--hint); stroke-width: 1; }
+.chip-picture text { fill: var(--soft); font: 500 12px var(--mono); }
+.chip-picture .supply text { fill: var(--danger); }
+
+/* Its look as a form */
+.chip-look { min-height: 0; overflow: hidden auto; padding: 12px 16px 24px; }
+.chip-look > .chip-picture { margin: -12px -16px 4px; padding: 14px 0; background: var(--mat); }
+.chip-look > .chip-picture text { fill: var(--text); }
+.chip-look .quiet { font-size: 14px; }
+.chip-look > .quiet + .button { margin-top: 10px; }
+.chip-look fieldset { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; }
+.chip-look legend { padding: 0 0 4px; color: var(--soft); font-size: 14px; }
+.chip-look .switch { width: max-content; max-width: 100%; margin: 0; }
+.chip-look .switch button { padding: 4px 11px; font-size: 14px; }
+.chip-two, .chip-three { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.chip-three { grid-template-columns: repeat(3, 1fr); align-items: end; }
+.chip-look .field { min-width: 0; }
+.chip-look .number { min-width: 0; }
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.chip-look .chip-control { position: relative; margin-top: 12px; padding: 8px 12px 12px; border: 1px solid var(--edge); border-radius: 10px; }
+.chip-look .chip-control legend { float: left; padding: 0; line-height: 28px; font-weight: 600; color: var(--text); }
+.chip-look .chip-control > .button { float: right; width: 28px; min-height: 28px; }
+.chip-look .chip-control > div { clear: both; }
+.chip-colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-colors button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--edge-strong); }
+.chip-colors button[aria-pressed='true'] { outline: 2px solid var(--pick); outline-offset: 2px; }
+/* The colours of the boards in compose.ts. */
+.chip-colors .blue { background: #14549c; }
+.chip-colors .green { background: #1c6b45; }
+.chip-colors .black { background: #17191b; }
+.chip-colors .red { background: #a32531; }
+.chip-colors .white { background: #e9ebec; }
+.chip-colors .purple { background: #4b2a73; }
+.chip-colors .teal { background: #00808a; }
+.chip-check { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.chip-look details { margin-top: 18px; }
+
+/* On the desk */
+.chip-press { justify-self: start; margin-top: 8px; }
+.now .field select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--edge); background: var(--deep); width: 100%; }
+
+@media (max-width: 480px) {
+  .chip-choices { grid-template-columns: 1fr 1fr; }
+  .chip-choices li > button { padding: 0 10px 10px; }
+  .chip-choices .thumb { margin: 0 -10px 8px; }
+  .chip-choices .thumb canvas { max-width: 100%; height: auto !important; }
+  .chip-tabs { gap: 4px; padding: 0 8px 8px; }
+  .chip-tabs .switch button { padding: 4px 8px; }
+}

@@ -1,0 +1,140 @@
+import { isPath } from './files.ts';
+
+/** A file, however it came here. */
+export interface Loose {
+  /** With the folders it lies in. */
+  name: string;
+  data: Uint8Array;
+}
+
+/** So much is taken out of an archive that may come from anywhere. */
+export const ZIP_ROOM = { entries: 2000, file: 8_000_000, all: 24_000_000 } as const;
+
+let table: Uint32Array | undefined;
+/** CRC-32 as ZIP files and PNG pictures have it. */
+export function crc32(bytes: Uint8Array): number {
+  table ??= Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0);
+    return n >>> 0;
+  });
+  let sum = -1;
+  for (const b of bytes) sum = (sum >>> 8) ^ table[(sum ^ b) & 255]!;
+  return ~sum >>> 0;
+}
+
+/** A ZIP file whose contents are not made smaller. */
+export function zip(files: ReadonlyMap<string, string | Uint8Array>, when = new Date()): Uint8Array<ArrayBuffer> {
+  const encoder = new TextEncoder();
+  const time = (when.getHours() << 11) | (when.getMinutes() << 5) | (when.getSeconds() >> 1);
+  const date = (Math.max(0, when.getFullYear() - 1980) << 9) | ((when.getMonth() + 1) << 5) | when.getDate();
+  const pieces: Uint8Array[] = [];
+  const list: Uint8Array[] = [];
+  let at = 0;
+  /** Numbers of 2 or 4 bytes, the small end first. */
+  const record = (...fields: [value: number, size: 2 | 4][]): Uint8Array => {
+    const bytes = new Uint8Array(fields.reduce((sum, [, size]) => sum + size, 0));
+    const view = new DataView(bytes.buffer);
+    let place = 0;
+    for (const [value, size] of fields) {
+      if (size === 2) view.setUint16(place, value, true);
+      else view.setUint32(place, value, true);
+      place += size;
+    }
+    return bytes;
+  };
+  const put = (...some: Uint8Array[]) => {
+    for (const piece of some) {
+      pieces.push(piece);
+      at += piece.length;
+    }
+  };
+  for (const [path, words] of files) {
+    const [name, bytes] = [encoder.encode(path), typeof words === 'string' ? encoder.encode(words) : words];
+    // Version 2.0, names in UTF-8, stored as it is.
+    const about: [number, 2 | 4][] = [[20, 2], [0x800, 2], [0, 2], [time, 2], [date, 2], [crc32(bytes), 4], [bytes.length, 4], [bytes.length, 4], [name.length, 2], [0, 2]];
+    list.push(record([0x02014b50, 4], [20, 2], ...about, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), name);
+    put(record([0x04034b50, 4], ...about), name, bytes);
+  }
+  const start = at;
+  put(...list);
+  put(record([0x06054b50, 4], [0, 2], [0, 2], [files.size, 2], [files.size, 2], [at - start, 4], [start, 4], [0, 2]));
+  const all = new Uint8Array(at);
+  let place = 0;
+  for (const piece of pieces) {
+    all.set(piece, place);
+    place += piece.length;
+  }
+  return all;
+}
+
+export const isZip = (data: Uint8Array): boolean => data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4;
+
+/**
+ * Takes the files with a good name out of a ZIP file. `wanted` says which ones are of use, so that a big archive with a
+ * small project in it opens too. Throws an Error when the archive is broken or its contents are too big.
+ */
+export async function unzip(data: Uint8Array, wanted: (name: string) => boolean = () => true): Promise<Loose[]> {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  // The list of files is at the end, behind a comment of up to 64 KB.
+  let end = data.length - 22;
+  const first = Math.max(0, end - 0xffff);
+  while (end >= first && view.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < first) throw new Error('structure');
+  const out: Loose[] = [];
+  const seen = new Set<string>();
+  let [at, all] = [view.getUint32(end + 16, true), 0];
+  for (let left = Math.min(view.getUint16(end + 10, true), ZIP_ROOM.entries); left > 0; left--) {
+    if (view.getUint32(at, true) !== 0x02014b50) throw new Error('structure');
+    const [flags, method, sum, size, name, extra, comment, start] = [view.getUint16(at + 8, true), view.getUint16(at + 10, true), view.getUint32(at + 16, true), view.getUint32(at + 20, true), view.getUint16(at + 28, true), view.getUint16(at + 30, true), view.getUint16(at + 32, true), view.getUint32(at + 42, true)];
+    const path = new TextDecoder().decode(data.subarray(at + 46, at + 46 + name)).replaceAll('\\', '/');
+    at += 46 + name + extra + comment;
+    // No path that leads out of the archive, no folders, and nothing with a password.
+    if (!isPath(path) || seen.has(path.toLowerCase()) || !wanted(path)) continue;
+    if (flags & 1 || (method !== 0 && method !== 8)) throw new Error('method');
+    seen.add(path.toLowerCase());
+    const from = start + 30 + view.getUint16(start + 26, true) + view.getUint16(start + 28, true);
+    if (from + size > data.length) throw new Error('structure');
+    const packed = data.slice(from, from + size);
+    const bytes = method === 8 ? await limited(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw')), Math.min(ZIP_ROOM.file, ZIP_ROOM.all - all)) : packed;
+    if ((all += bytes.length) > ZIP_ROOM.all || bytes.length > ZIP_ROOM.file) throw new Error('too big');
+    if (sum && crc32(bytes) !== sum) throw new Error('structure');
+    out.push({ name: path, data: bytes });
+  }
+  return out;
+}
+
+/** Everything that comes, as long as it is not more than `most` bytes. */
+export async function limited(stream: ReadableStream<Uint8Array>, most: number): Promise<Uint8Array<ArrayBuffer>> {
+  const reader = stream.getReader();
+  const pieces: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    pieces.push(value);
+    if ((total += value.length) <= most) continue;
+    await reader.cancel().catch(() => undefined);
+    throw new Error('too big');
+  }
+  const all = new Uint8Array(total);
+  let at = 0;
+  for (const p of pieces) (all.set(p, at), (at += p.length));
+  return all;
+}
+
+/** The files of a project mostly lie in one folder of the archive. This one is not part of their names. */
+export function withoutFolder(files: readonly Loose[], mark: RegExp): Loose[] {
+  const folders = files.filter((f) => mark.test(f.name.split('/').at(-1)!)).map((f) => f.name.slice(0, f.name.lastIndexOf('/') + 1));
+  const root = folders.sort((a, b) => a.split('/').length - b.split('/').length)[0] ?? '';
+  return files.flatMap((f) => (f.name.startsWith(root) ? [{ ...f, name: f.name.slice(root.length) }] : []));
+}
+
+/** The text of a file, or undefined when it is none. */
+export function textOf(data: Uint8Array): string | undefined {
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(data);
+    return /[\0-\x08\x0e-\x1a\x1c-\x1f]/.test(text) ? undefined : text;
+  } catch {
+    return undefined;
+  }
+}

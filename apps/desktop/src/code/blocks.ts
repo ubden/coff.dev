@@ -1,8 +1,10 @@
 import { fold, itemLights, itemScreens, propOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildNets, Circuit, type Contact, type End, type Net, type Placed } from '@coff/project';
 import { boardOf, build, INTERRUPTS, LIBRARIES, pinsUsed, speaksPython, writtenPin, type Board, type Problem } from '@coff/sketch';
+import { moreOf } from '../program.ts';
 import type { Block, Edit, Kind, Pieces, Place, Slot } from './types.ts';
 import { mask, soundsLikePin, unreachable, weave, type Put, type Way } from './weave.ts';
+import { wholeOf } from './whole.ts';
 
 /** Ready pieces of program: which of them fit the desk, which pins they need, and how they get into a program. */
 
@@ -95,7 +97,7 @@ function ofKind({ kind, slots }: { kind: Kind; slots: Asked[] }, place: Place, u
 function spoken(place: Place): Set<string> {
   const python = place.language === 'python';
   const board = boardOf(place.item);
-  const code = place.board.code ?? '';
+  const code = wholeOf(place.board.code ?? '', { ...place, file: undefined }).text;
   const out = new Set(pinsUsed(code, place.item, python ? 'python' : undefined).keys());
   for (const [, value] of mask(code, python).matchAll(/\w*pins?\d*(?:\s*\[\w*\])?\s*=(?!=)([^;\n]+)/gi))
     for (const [word] of value!.matchAll(/(?<![\w.])[A-Z]*\d+(?![\w.])/g)) for (const id of board?.ids.get(/^\d/.test(word) ? Number(word) : (board.names[word] ?? -1)) ?? []) out.add(id);
@@ -238,7 +240,7 @@ function onBus(place: Place, id: string, can: Slot['can'], used: ReadonlySet<str
   const others = net?.contacts.filter((c) => c.placed.uid !== place.board.uid && c.item.category !== 'breadboard' && !c.item.props?.['ohms']) ?? [];
   if (others.length) return others.some((c) => c.pin.functions?.includes(`I2C ${can.toUpperCase()}`));
   const board = boardOf(place.item)!;
-  const code = place.board.code ?? '';
+  const code = wholeOf(place.board.code ?? '', { ...place, file: undefined }).text;
   const named = new RegExp(`\\b${can}\\s*=\\s*(?:Pin\\()?\\s*(\\w+)`).exec(code)?.[1];
   if (named) return named === writtenPin(place.item, id, 'python');
   return used.has(id) && board.numbers.get(id) === board.chip.lines[can] && /\bWire\b|\bI2C\(/.test(code);
@@ -619,7 +621,8 @@ export function planBlock(source: string, block: Block, pins: Record<string, str
   const { include, ...lines } = { ...named, ...(named.setup && !python && { setup: onWire(named.setup, block, chosen, place) }) };
   const filled: Pieces = { ...(include && { include: include.map(put) }), ...Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, put(v)])) };
 
-  const before = source.trim() ? build(source, place.item, place.language) : undefined;
+  const more = moreOf(place.project, place.board);
+  const before = source.trim() ? build(source, place.item, place.language, more) : undefined;
   const way = (code: string): Way => ({
     python,
     pins: written,
@@ -635,14 +638,14 @@ export function planBlock(source: string, block: Block, pins: Record<string, str
   // The lines are shown all the same: somebody has to put them there by hand.
   if (never) return { ...no(never), puts: weave('', filled, way('')).puts };
   const woven = weave(source, filled, way(source));
-  const { problem } = build(woven.code, place.item, place.language);
+  const { problem } = build(woven.code, place.item, place.language, more);
   if (problem && !(before?.problem && before.problem.text.en === problem.text.en)) {
     if (before?.problem) return no(firstRight(before.problem));
     return no(t(`Eklenince program çalışmaz: ${problem.text.tr}`, `The program would not run with it: ${problem.text.en}`));
   }
   const wait = woven.waits >= 200 && filled.loop?.trim() ? t(`Programının döngüsü her turda ${secondsOf(woven.waits, 'tr')} bekliyor. Yeni satırlar da o kadar bekler.`, `The loop of your program waits ${secondsOf(woven.waits, 'en')} in each round. The new lines wait as long.`) : undefined;
   // The mistake was there before; the block neither made it nor went near it. The new lines push it down.
-  const old = (line: number) => problem && t(`Programında bir hata var (${line}. satır): ${problem.text.tr}`, `Your program has a mistake (line ${line}): ${problem.text.en}`);
+  const old = (line: number) => problem && t(`Programında bir hata var (${problem.file ? `${problem.file}, ` : ''}${line}. satır): ${problem.text.tr}`, `Your program has a mistake (${problem.file ? `${problem.file}, ` : ''}line ${line}): ${problem.text.en}`);
   const hint = (before?.problem && old(before.problem.line)) ?? wait;
   const after = (problem && old(problem.line)) ?? wait;
   const say = t(`“${block.title.tr}” eklendi.${after ? ` ${after.tr}` : ''}`, `“${block.title.en}” is in your program.${after ? ` ${after.en}` : ''}`);

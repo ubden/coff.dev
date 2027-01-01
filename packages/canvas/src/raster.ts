@@ -1,4 +1,4 @@
-import { BLEED, paintItem, paintTurning, type Item, type PropValues, type Turning } from '@coff/catalog';
+import { BLEED, lookOf, paintItem, paintTurning, type Item, type PropValues, type Turning } from '@coff/catalog';
 import type { Picture as ScreenDots } from '@coff/project';
 import { CanvasSource, Sprite, Texture } from 'pixi.js';
 
@@ -14,7 +14,7 @@ interface Picture {
   used: number;
 }
 
-export const pictureKey = (item: Item, props: PropValues | undefined): string => (props ? `${item.id} ${JSON.stringify(props)}` : item.id);
+export const pictureKey = (item: Item, props: PropValues | undefined): string => (props ? `${lookOf(item)} ${JSON.stringify(props)}` : lookOf(item));
 
 /** Keeps drawings as pictures in a few sizes, so moving and zooming only move finished pictures. */
 export class Pictures {

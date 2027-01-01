@@ -1,9 +1,12 @@
 import { fold, mended, titleOf, vocabularyOf, type Category, type Lang, type Vocabulary } from '@coff/catalog';
+import type { NamedChip } from '@coff/project';
 import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { useApp, useText } from '../store.ts';
 import { CATEGORY, T } from '../texts.ts';
+import { ChipThumb } from './ChipPicture.tsx';
 import { Icon } from './Icon.tsx';
+import { OwnShelf } from './OwnShelf.tsx';
 import { Thumb } from './Thumb.tsx';
 
 const ORDER = Object.keys(CATEGORY) as Category[];
@@ -76,14 +79,22 @@ export function CategoryRow({ used, value, onChange }: { used: Category[]; value
   );
 }
 
+/** What goes onto the desk: an entry of the catalogue, or a chip of one's own that the project may not have yet. */
+export interface Chosen {
+  id: string;
+  own?: NamedChip;
+  /** Its program is shown at once. */
+  open?: boolean;
+}
+
 /** Narrow catalogue beside the desk. Entries are dragged out or clicked. */
-export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: number } | null) => void }) {
+export function Shelf({ onTake }: { onTake: (entry: Chosen, at: { x: number; y: number } | null) => void }) {
   const text = useText();
   const { query, setQuery, category, setCategory, found, instead, used } = useSearch();
-  const [ghost, setGhost] = useState<{ entry: Entry; x: number; y: number } | null>(null);
+  const [ghost, setGhost] = useState<{ entry: Chosen; x: number; y: number } | null>(null);
   const dragged = useRef(false);
 
-  const drag = (entry: Entry) => (down: PointerEvent<HTMLButtonElement>) => {
+  const drag = (entry: Chosen) => (down: PointerEvent<HTMLButtonElement>) => {
     if (down.button !== 0 || down.pointerType === 'touch') return;
     const start = { x: down.clientX, y: down.clientY };
     let moved = false;
@@ -120,6 +131,7 @@ export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: n
       </select>
       <Instead word={instead} />
       <div className="shelf-list">
+        <OwnShelf query={query} shown={!category || category === 'chip' || category === 'sensor'} drag={drag} onPick={(e) => !dragged.current && onTake(e, null)} />
         {found.map((e) => (
           <button key={e.id} type="button" className="shelf-item" title={text(e.summary)} onPointerDown={drag(e)} onClick={() => !dragged.current && onTake(e, null)}>
             <Thumb id={e.id} width={96} height={84} />
@@ -131,7 +143,7 @@ export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: n
       <p className="shelf-hint">{text(T.dragHint)}</p>
       {ghost && (
         <div className="ghost" style={{ left: ghost.x, top: ghost.y }}>
-          <Thumb id={ghost.entry.id} width={150} height={150} />
+          {ghost.entry.own ? <ChipThumb named={ghost.entry.own} width={150} height={150} /> : <Thumb id={ghost.entry.id} width={150} height={150} />}
         </div>
       )}
     </aside>

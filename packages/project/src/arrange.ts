@@ -1,4 +1,5 @@
 import { place, type Point } from '@coff/catalog';
+import { librariesFor } from './files.ts';
 import { deskBox, freshId, GRID, pluggedHoles, round, snap, toDesk, type Items, type Placed, type Project, type Turn } from './project.ts';
 
 /** Items and everything that stands in the holes of a breadboard among them: they move and turn as one. */
@@ -71,12 +72,13 @@ export const withoutItems = (project: Project, uids: readonly string[]): Project
   wires: project.wires.filter((w) => !uids.includes(w.from[0]) && !uids.includes(w.to[0])),
 });
 
-/** Only these items and the wires between them. */
-export const onlyItems = (project: Project, uids: readonly string[]): Project => ({
-  ...project,
-  items: project.items.filter((i) => uids.includes(i.uid)),
-  wires: project.wires.filter((w) => uids.includes(w.from[0]) && uids.includes(w.to[0])),
-});
+/** Only these items and the wires between them, with the libraries that their programs use. */
+export function onlyItems(project: Project, uids: readonly string[]): Project {
+  const { libraries, ...rest } = project;
+  const items = project.items.filter((i) => uids.includes(i.uid));
+  const used = librariesFor(items, libraries);
+  return { ...rest, items, wires: project.wires.filter((w) => uids.includes(w.from[0]) && uids.includes(w.to[0])), ...(used.length && { libraries: used }) };
+}
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 
@@ -105,7 +107,9 @@ export function withCopy(project: Project, copy: Project, items: Items): { proje
   const [dx, dy] = ([[0, 0], [step(w), 0], [0, step(h)], [-step(w), 0], [0, -step(h)]] as Point[]).find(free) ?? [step(all![0] + all![2] - x), 0];
   const names = new Set(project.items.map((i) => i.name));
   const uids = new Map<string, string>();
-  let made = project;
+  // Its programs may need libraries that are not here yet.
+  const fresh = (copy.libraries ?? []).filter((l) => !project.libraries?.some((o) => o.name.toLowerCase() === l.name.toLowerCase()));
+  let made: Project = fresh.length ? { ...project, libraries: [...(project.libraries ?? []), ...fresh] } : project;
   for (const i of copy.items) {
     if (!items.has(i.item)) continue;
     const uid = freshId(made, 'i');

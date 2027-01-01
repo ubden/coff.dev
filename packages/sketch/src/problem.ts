@@ -10,21 +10,24 @@ export interface Spot {
 /** Something that keeps the program from running, or that stopped it. */
 export interface Problem extends Spot {
   text: Text;
+  /** The file it stands in, when that is not the program itself. */
+  file?: string;
 }
 
 export class SketchError extends Error {
   readonly problem: Problem;
-  constructor(at: Spot, tr: string, en: string) {
-    super(`${at.line}:${at.col} ${en}`);
-    this.problem = { line: at.line, col: at.col, length: at.length, text: { tr, en } };
+  constructor(at: Spot & { file?: string }, tr: string, en: string) {
+    super(`${at.file ? `${at.file}:` : ''}${at.line}:${at.col} ${en}`);
+    this.problem = { line: at.line, col: at.col, length: at.length, text: { tr, en }, ...(at.file && { file: at.file }) };
   }
 }
 
 export function fail(at: Spot, tr: string, en: string): never {
-  // What a template makes for the second of many values is `args#2`.
-  const written = (text: string) => text.replace(/(\w)#\d+/g, '$1');
   throw new SketchError(at, written(tr), written(en));
 }
+
+/** A sentence with the names as they stand in the program: what a template makes for the second of many values is `args#2`, what only the third file knows is `@2::speed`, and the Print that a class is built on is `__Print`. */
+export const written = (text: string): string => text.replace(/(\w)#\d+/g, '$1').replace(/@h?\d+::/g, '').replace(/\b__(Print|Stream)\b/g, '$1');
 
 /** The known name that is closest to a misspelled one. */
 export function closest(name: string, known: Iterable<string>): string | undefined {

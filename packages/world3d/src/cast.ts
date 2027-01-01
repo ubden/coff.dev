@@ -1,4 +1,4 @@
-import { itemLights, type Item, type Light, type Point } from '@coff/catalog';
+import { itemLights, lookOf, type Item, type Light, type Point } from '@coff/catalog';
 import { itemGrips, type PinSource, type Placed } from '@coff/project';
 import * as THREE from 'three';
 import { heightAt, itemHeight, makeBody, pinTop, type Body, type Materials } from './body.ts';
@@ -21,7 +21,7 @@ interface Kind {
   lights: { light: Light; height: number }[];
 }
 
-const keyOf = ({ item, placed }: Role): string => `${item.id} ${JSON.stringify(placed.props ?? {})}`;
+const keyOf = ({ item, placed }: Role): string => `${lookOf(item)} ${JSON.stringify(placed.props ?? {})}`;
 const lightsOf = ({ item, placed: { props } }: Role): Kind['lights'] => itemLights(item, props).map((light) => ({ light, height: heightAt(item, props, light.at) + 0.5 }));
 
 /** The items of a scene as bodies, with their lights, displays and pieces that turn. */

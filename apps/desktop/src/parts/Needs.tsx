@@ -1,12 +1,13 @@
 import { titleOf } from '@coff/catalog';
-import { settingsOf, type Need } from '@coff/project';
+import { settingsOf, type Items, type Need } from '@coff/project';
 import { useCallback } from 'react';
 import { useApp } from '../store.ts';
 
-/** Name to look for in a shop or a drawer, for example "Resistor, 220 Ω". */
-export function useNeedName(): (n: Need) => string {
+/** Name to look for in a shop or a drawer, for example "Resistor, 220 Ω". `known`: items with the chips of a lesson. */
+export function useNeedName(known?: Items): (n: Need) => string {
   const lang = useApp((s) => s.lang);
-  const items = useApp((s) => s.items);
+  const all = useApp((s) => s.items);
+  const items = known ?? all;
   return useCallback(
     (n) => {
       const item = items.get(n.item);

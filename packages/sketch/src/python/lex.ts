@@ -1,3 +1,4 @@
+import { lineIn } from '../files.ts';
 import { fail, type Spot } from '../problem.ts';
 import { toBytes } from '../lex.ts';
 import { Bytes, era, Float, small, type Value } from './value.ts';
@@ -34,7 +35,7 @@ export function tokens(source: string, line = 1, col = 1): Token[] {
   let start = 1 - col;
   const spot = (from: number, length: number): Spot => ({ line, col: from - start + 1, length: Math.max(1, length) });
   const add = (kind: Token['kind'], text: string, from: number, length: number, more: Partial<Token> = {}): void => void out.push({ kind, text, ...spot(from, length), ...more });
-  const inside = col > 1 || line > 1;
+  const inside = col > 1 || lineIn(line) > 1;
 
   /** Reads the blank space at the start of a line. */
   const margin = (): void => {

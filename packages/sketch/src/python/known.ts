@@ -28,7 +28,7 @@ export function missing(name: string, family: string): Text | undefined {
     const boards = (lib.families ?? []).map((f) => ({ esp32: 'ESP32', esp8266: 'ESP8266', rp2040: 'Raspberry Pi Pico' })[f] ?? f).join(', ');
     return family && lib.families && !lib.families.includes(family) ? { tr: `${name} modülü bu kartta yok. Yalnız şunlarda var: ${boards}.`, en: `This board has no module ${name}. Only these have it: ${boards}.` } : undefined;
   }
-  if (PUT.has(name) || DRIVERS.has(name)) return { tr: `${name} modülü Coff'ta henüz çalışmıyor. Gerçek karta da ayrıca yüklenir.`, en: `The module ${name} does not work in Coff yet. On a real board it has to be put there first as well.` };
+  if (PUT.has(name) || DRIVERS.has(name)) return { tr: `${name} modülü Coff'ta hazır gelmiyor. Gerçek karta da ayrıca yüklenir. Dosyan varsa kütüphanelere ekle.`, en: `The module ${name} does not come with Coff. On a real board it has to be put there first as well. If you have its file, add it to the libraries.` };
   if (HARDWARE.has(name)) return { tr: `${name} modülü Coff'ta henüz çalışmıyor. Gerçek kartta var.`, en: `The module ${name} does not work in Coff yet. A real board has it.` };
   if (LATER.has(name)) return { tr: `${name} modülü Coff'ta yok. Gerçek kartta vardır ya da karta ayrıca yüklenebilir.`, en: `Coff has no module ${name}. A real board has it, or it can be put on the board.` };
   if (COMPUTER.has(name)) return { tr: `${name} bilgisayardaki Python'un modülüdür. Kartlarda çalışan MicroPython'da yoktur.`, en: `${name} is a module for Python on a computer. MicroPython, which runs on boards, does not have it.` };

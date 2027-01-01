@@ -1,5 +1,6 @@
 import { darkLight, mode, takes } from '../core.ts';
 import { Ws2812 } from '../devices/lights.ts';
+import { pulsesTo } from '../devices/own.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { explain, partsAt, type Asked } from './lights-find.ts';
@@ -9,8 +10,9 @@ export function shine(m: Machine, pin: number, bytes: readonly number[]): boolea
   const asked: Asked<Ws2812> = [pin, (d) => d.data];
   const parts = partsAt(m, Ws2812, asked);
   for (const d of parts) d.receive(bytes);
-  if (!parts.length && !darkLight(m, pin)) explain(m, Ws2812, 'NeoPixel', ['DIN'], asked);
-  return parts.length > 0;
+  const own = pulsesTo(m.world.bus.at(pin), bytes);
+  if (!parts.length && !own && !darkLight(m, pin)) explain(m, Ws2812, 'NeoPixel', ['DIN'], asked);
+  return parts.length > 0 || own;
 }
 
 /** The color of an angle: 0 is red, a third of the way green, two thirds blue. All three numbers are 0 to 255. */

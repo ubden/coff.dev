@@ -1,10 +1,10 @@
-import { Bench, type Hands } from '@coff/project';
+import { Bench, crc32, zip, type Hands } from '@coff/project';
 import { boardOf, build as compile, LIBRARIES, Rig, type Controller } from '@coff/sketch';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { build, load } from '../../../packages/project/test/desk.ts';
 import { LINK } from '../../../packages/sketch/src/libraries/link.ts';
-import { readSketch, readText } from '../src/files.ts';
-import { checksum, CORE_NAMES, crc32, FrameReader, libraryFiles, Link, LinkSource, matches, pinsBehind, PlayedTransport, RealBoard, speedIn, sureMatch, UsbTransport, zip, type Hello, type SerialPortLike } from '../src/link.ts';
+import { readArrival } from '../src/arrive.ts';
+import { checksum, CORE_NAMES, FrameReader, libraryFiles, Link, LinkSource, matches, pinsBehind, PlayedTransport, RealBoard, speedIn, sureMatch, UsbTransport, type Hello, type SerialPortLike } from '../src/link.ts';
 import { powerSource } from '../src/power.ts';
 
 LIBRARIES['CoffLink.h'] ??= LINK;
@@ -545,9 +545,8 @@ describe('the library as a file', () => {
 
   it('is a ZIP file that others can open', async () => {
     expect(crc32(bytes('123456789'))).toBe(0xcbf43926);
-    const file = new Blob([zip(new Map([['a/ış.txt', 'ğ'], ['b/diagram.json', '{"version":1}'], ['b/sketch.ino', 'void setup() {}\n']]), new Date(2026, 11, 30, 14, 5, 8))]);
-    expect(await readText(file)).toBe('{"version":1}');
-    expect(await readSketch(file)).toBe('void setup() {}\n');
+    const file = new Blob([zip(new Map([['a/ış.txt', 'ğ'], ['b/diagram.json', '{"parts":[],"connections":[]}'], ['b/sketch.ino', 'void setup() {}\n']]), new Date(2026, 11, 30, 14, 5, 8))]);
+    expect((await readArrival(file, 'b.zip')).folder?.texts.map((f) => [f.name, f.text])).toEqual([['diagram.json', '{"parts":[],"connections":[]}'], ['sketch.ino', 'void setup() {}\n']]);
     const view = new DataView(await file.arrayBuffer());
     expect(view.getUint32(0, true)).toBe(0x04034b50);
     expect(view.getUint32(file.size - 22, true)).toBe(0x06054b50);

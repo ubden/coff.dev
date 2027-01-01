@@ -1,11 +1,13 @@
 import type { Engine } from '../engine.ts';
+import { FILE, lineIn } from '../files.ts';
 import { toBytes } from '../lex.ts';
 import type { World } from '../machine.ts';
 import { SketchError, type Problem, type Spot } from '../problem.ts';
 import { COSTS, Op, type Code } from './code.ts';
 import { compileProgram } from './compile.ts';
-import { diskOf, type Disk } from './disk.ts';
+import { absolute, Disk, diskOf } from './disk.ts';
 import { explain } from './explain.ts';
+import type { Files } from './files.ts';
 import { andThen as then, call, Call, got, Later, Resume, Wait, type Steps } from './later.ts';
 import { measure, reach, textsOf } from './memory.ts';
 import { func, libraries, ordered, type Library } from './native.ts';
@@ -231,12 +233,16 @@ export class Runner implements Engine {
   /** The global names of the program. */
   readonly main = new Module('__main__');
   readonly modules = new Map<string, Module>([['__main__', this.main]]);
+  /** `sys.modules`: those that came out of a file. A program can take one away, and the next import reads its file again. */
+  readonly listed = new V.Dict();
+  /** Files that import found by way of `/lib` in sys.path. The board writes them with this stroke in front. */
+  private readonly fromLib = new Set<string>();
   /** What a generator that has ended gave back. */
   result: Value = null;
   /** Bytes in use, those counted in that nobody needs any more. */
   used: number;
   /** Bytes a program has at the start. */
-  readonly base: number;
+  base: number;
   /** While true no interrupt gets through. */
   masked = false;
   /** Looks at pins, about every 20 microseconds. */
@@ -271,13 +277,19 @@ export class Runner implements Engine {
   readonly open = new Set<unknown>();
   /** What does not count as holding something: lists that a library keeps for itself, and the numbers of its threads. */
   readonly weak = new Set<unknown>();
-  private texts: ReadonlySet<string> | undefined;
+  private texts: Set<string> | undefined;
   private spare = 0;
   /** Moment at which the last letter has left the serial line. */
   private sent = 0;
   private last: Spot = { line: 1, col: 1, length: 1 };
 
-  constructor(code: Code, source: string, world: World) {
+  /** The files of the person that belong to the program, and all that came with it. */
+  readonly own: ReadonlySet<string>;
+  private readonly files: Files | undefined;
+
+  constructor(code: Code, source: string, world: World, files?: Files) {
+    this.files = files;
+    this.own = new Set([code.file, ...(files?.paths.slice(0, files.foreign) ?? [])]);
     this.code = code;
     this.world = world;
     this.source = source;
@@ -300,8 +312,19 @@ export class Runner implements Engine {
 
   /** From the first line to the prompt behind the last one. */
   private *life(source: string): Steps {
-    this.disk.program(source);
+    const { paths = [], texts = [] } = this.files ?? {};
+    if (!this.disk.program(source, new Map(paths.slice(1).map((p, i) => [p, texts[i + 1]!])))) {
+      this.problem = { line: 1, col: 1, length: 1, text: { tr: `Programın dosyaları karta sığmıyor. Kartta ${Math.round(this.disk.room / 1024)} KB yer var.`, en: `The files of the program do not fit on the board. It has room for ${Math.round(this.disk.room / 1024)} KB.` } };
+      return yield new Wait(Infinity);
+    }
     try {
+      // The board starts with boot.py. Both see the same variables.
+      const boot = this.three ? -1 : paths.indexOf('boot.py');
+      if (boot > 0) {
+        this.main.set('__file__', 'boot.py');
+        yield* call(new Fn(this.read(texts[boot]!, 'boot.py'), this.main));
+        this.main.set('__file__', 'main.py');
+      }
       yield* call(new Fn(this.code, this.main));
     } catch (e) {
       if (!(e instanceof Raised)) throw e;
@@ -391,7 +414,13 @@ export class Runner implements Engine {
 
   /** Reads another file of the program. */
   read(source: string, file: string, show = false): Code {
-    return this.reading(file, () => compileProgram(parse(source), file, show));
+    // The files of the project are known by their names beside the program.
+    if (this.disk.home && file.startsWith(this.disk.home)) file = file.slice(this.disk.home.length);
+    const i = this.files?.paths.indexOf(file) ?? -1;
+    const code = this.files?.codes.get(i);
+    // It may have changed since then: a program can write its own modules.
+    if (code && this.files!.texts[i] === source) return code;
+    return this.reading(file, () => compileProgram(parse(source, i > 0 ? i * FILE + 1 : 1), file, show));
   }
   /** Mistakes in what is read become a SyntaxError of the program. */
   reading<T>(file: string, work: () => T): T {
@@ -401,7 +430,7 @@ export class Runner implements Engine {
       if (!(e instanceof SketchError)) throw e;
       const exc = new Exc(V.SYNTAX_ERROR, [era.three && file !== '<stdin>' ? e.problem.text.en : 'invalid syntax']);
       exc.trace.push({ file, spot: e.problem, name: '' });
-      exc.hint = { tr: `${file}, ${e.problem.line}. satır: ${e.problem.text.tr}`, en: `${file}, line ${e.problem.line}: ${e.problem.text.en}` };
+      exc.hint = { tr: `${file}, ${lineIn(e.problem.line)}. satır: ${e.problem.text.tr}`, en: `${file}, line ${lineIn(e.problem.line)}: ${e.problem.text.en}` };
       throw new Raised(exc);
     }
   }
@@ -409,13 +438,13 @@ export class Runner implements Engine {
   /** The text that MicroPython shows for an exception nobody caught. */
   traceback(exc: Exc): string {
     if (era.three) return era.trace(this, exc);
-    const places = exc.trace.map((p) => `  File "${p.file}", line ${p.spot.line}${p.name ? `, in ${p.name}` : ''}\n`).reverse().join('');
+    const places = exc.trace.map((p) => `  File "${this.fromLib.has(p.file) ? '/' : ''}${p.file}", line ${lineIn(p.spot.line)}${p.name ? `, in ${p.name}` : ''}\n`).reverse().join('');
     return `Traceback (most recent call last):\n${places}${exc.cls.name}: ${str(exc)}\n`;
   }
 
   private crash(exc: Exc, show = true): void {
     if (show) this.print(this.traceback(exc));
-    const place = exc.trace.find((p) => p.file === this.code.file);
+    const place = exc.trace.find((p) => this.own.has(p.file));
     this.problem = { ...(place?.spot ?? this.last), text: explain(exc, this) };
   }
 
@@ -434,7 +463,7 @@ export class Runner implements Engine {
   spot(): Spot {
     for (let i = this.frames.length - 1; i >= 0; i--) {
       const f = this.frames[i];
-      if (f instanceof Frame && f.code.file === this.code.file) return f.spot;
+      if (f instanceof Frame && this.own.has(f.code.file)) return f.spot;
     }
     return this.last;
   }
@@ -1124,7 +1153,7 @@ export class Runner implements Engine {
           if (made) this.part();
           return;
         }
-        if (code.file === this.code.file) this.last = top.spot;
+        if (this.own.has(code.file)) this.last = top.spot;
         this.leave();
         made ||= top.made;
         if (top.gen) {
@@ -1401,29 +1430,37 @@ export class Runner implements Engine {
   }
   /** `import a.b`. `last`: gives b, else a. */
   private *load(path: string, last: boolean): Steps {
+    const { here } = this;
+    // A module that starts with a point is looked for next to the one that asks for it.
+    path = absolute(path, String(here.get('__name__')), here.get('__path__') !== undefined) ?? raise(V.IMPORT_ERROR, "can't perform relative import");
     let first: Module | undefined;
     let above: Module | undefined;
     let name = '';
     for (const part of path.split('.')) {
       name = name ? `${name}.${part}` : part;
       let there = this.modules.get(name);
-      if (!there) {
-        const file = this.disk.module(name);
+      if (!there || (there.get('__file__') !== undefined && !this.listed.has(name))) {
         const library = this.libraries.get(name);
         const fits = library && (!library.families || library.families.includes(this.world.chip.family));
         there = new Module(name);
-        // A file on the board comes first.
-        const own = FIXED.has(name) ? undefined : file;
+        // A file on the board comes first, and one in `lib` last: MicroPython looks for them in the order of sys.path.
+        const own = this.file(name, !!fits);
         const program = own ?? (fits && library.source ? { path: `${name}.py`, source: library.source } : undefined);
         if (fits && !own) for (const [k, v] of library.open(this)) there.set(k, v);
         if (program) {
           this.modules.set(name, there);
-          there.set('__file__', program.path);
+          this.listed.set(name, there);
+          const root = own && (this.three || (own.path.startsWith('lib/') && !/^lib(\.|$)/.test(name))) ? '/' : '';
+          if (root && !this.three) this.fromLib.add(program.path);
+          there.set('__file__', root + program.path);
+          if (own?.folder) there.set('__path__', root + own.folder);
           try {
             this.took(program.source.length * 5);
+            if (own) this.loaded(own);
             yield* call(new Fn(this.read(program.source, program.path), there));
           } catch (e) {
             this.modules.delete(name);
+            this.listed.delete(name);
             throw e;
           }
         } else if (!fits && !this.folder(name)) raise(V.IMPORT_ERROR, this.three ? `no module named '${name}'${above && (above.name === 'os' || !this.folder(above.name)) ? `; '${above.name}' is not a package` : ''}` : `no module named '${path}'`);
@@ -1435,10 +1472,30 @@ export class Runner implements Engine {
     }
     return last ? above : first;
   }
+  /** The file on the board that `import` takes. `builtIn`: there is a library with this name. */
+  private file(name: string, builtIn: boolean): ReturnType<Disk['module']> {
+    if (FIXED.has(name)) return undefined;
+    const found = this.disk.module(name);
+    if (found || builtIn) return found;
+    // Programs may add folders of their own: `sys.path.append('/modules')`.
+    const paths = this.modules.get('sys')?.get('path');
+    for (const p of Array.isArray(paths) ? paths : ['/lib']) {
+      const there = typeof p === 'string' && p !== '.frozen' ? this.disk.module(name, Disk.path(p)) : undefined;
+      if (there) return there;
+    }
+    return undefined;
+  }
+  /** A module takes its place in the memory, like the program itself. */
+  private loaded({ path, source }: { path: string; source: string }): void {
+    const size = Math.round(source.length * 0.6);
+    this.base += size;
+    this.used += size;
+    textsOf(this.read(source, path), (this.texts ??= textsOf(this.code)));
+  }
   /** Whether the program of the person itself is at work, and not a library in between. */
   get mine(): boolean {
     const top = this.frames[this.frames.length - 1];
-    return !(top instanceof Frame) || top.code.file === this.code.file;
+    return !(top instanceof Frame) || this.own.has(top.code.file);
   }
   /** For functions written in TypeScript that need another module. */
   import(path: string): Value {
@@ -1447,7 +1504,7 @@ export class Runner implements Engine {
   private *from(o: Module, name: string): Steps {
     const v = o.get(name);
     if (v !== undefined) return v;
-    if (this.libraries.has(`${o.name}.${name}`) || this.disk.module(`${o.name}.${name}`)) return yield* this.load(`${o.name}.${name}`, true);
+    if (this.libraries.has(`${o.name}.${name}`) || this.file(`${o.name}.${name}`, false)) return yield* this.load(`${o.name}.${name}`, true);
     throw new Raised(V.made(V.IMPORT_ERROR, [`can't import name ${name}`], { about: name, of: o }));
   }
 
@@ -1489,7 +1546,7 @@ export class Runner implements Engine {
         // The numbers of Op stand here as they are: only then the computer jumps straight to the right one.
         switch (op) {
           case 0 /* LINE */:
-            if ((this.stepping || stops?.has(arg)) && this.floor === 0 && code.file === this.code.file) {
+            if ((this.stepping || stops?.has(arg)) && this.floor === 0 && this.own.has(code.file)) {
               this.halted = true;
               f.pc = pc;
               f.sp = sp;

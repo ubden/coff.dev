@@ -9,6 +9,7 @@ import type { Run } from '../run.ts';
 import { useText } from '../store.ts';
 import { STORE } from '../texts-store.ts';
 import { Button } from './Button.tsx';
+import { CardBox, isCard } from './CardBox.tsx';
 import { Icon } from './Icon.tsx';
 import { useNumber } from './numbers.ts';
 
@@ -33,6 +34,7 @@ export function Files({ run, uid }: { run: Run; uid: string }) {
   return (
     <>
       {files && <FileList files={files} act={(what) => run.act(what)} />}
+      {run.device(uid) && isCard(files) && <CardBox uid={uid} disk={files} act={(what) => run.act(what)} />}
       {cells && (
         <div className="stored">
           <header>

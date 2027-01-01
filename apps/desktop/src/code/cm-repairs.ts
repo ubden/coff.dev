@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import { closest, LIBRARIES, wordsForPython, type Problem } from '@coff/sketch';
+import { closest, LIBRARIES, wordsForPython, type More, type Problem } from '@coff/sketch';
 import { COMMANDS } from '../commands.ts';
 import { piecesOf } from '../highlight.ts';
 import { indentOfPartner } from '../writing.ts';
@@ -186,9 +186,11 @@ export function repair(source: string, problem: Problem, python: boolean): Guess
   const better = leftOver(source, says, at) ?? (python ? undefined : unfinished(source, says, at) ?? betterWords(source, says, at, end, instead));
   if (better) return better;
   const module = named(/^No module called (\S+) is known/);
-  const near = named(/Did you mean "?([\w.]+)"?\?/);
+  const near = named(/(?:Did you mean|The file is called) "?([\w.]+)"?[?.]/);
+  const quoted = named(/^A file of your own is included with quotes: #include ("[^"]+")/);
   let found: Fix | undefined;
-  if (near && module) {
+  if (quoted) found = instead(quoted, `<${quoted.slice(1, -1)}>`);
+  else if (near && module) {
     // Of `from machin import Pin` only the first word is marked.
     const from = marked === module ? at : source.indexOf(module, at + marked.length);
     if (from >= 0 && from < endOfLine(source, at)) found = fix(make(near), { from, to: from + module.length, insert: near });
@@ -445,10 +447,10 @@ function bring(source: string, line: string): Fix {
 }
 
 /** Names behind a dot, and names of an import, that this library does not have. Python itself only notices when it gets there. */
-export function strangers(source: string, item: Item): (Guess & Required<Pick<Guess, 'says' | 'range'>>)[] {
+export function strangers(source: string, item: Item, more?: More): (Guess & Required<Pick<Guess, 'says' | 'range'>>)[] {
   const out: ReturnType<typeof strangers> = [];
   const bare = bareOf(source, true);
-  const { members } = wordsForPython(source, item);
+  const { members } = wordsForPython(source, item, more);
   const own = new Set([...bare.matchAll(/^[ \t]*import[ \t]+([\w, \t]+)/gm)].flatMap((m) => m[1]!.split(/[, \t]+/)));
   const look = (owner: string, name: string, at: number, known: ReadonlyMap<string, unknown> | undefined, sure: boolean): void => {
     if (!known?.size || known.has(name) || name.startsWith('_')) return;
@@ -464,7 +466,7 @@ export function strangers(source: string, item: Item): (Guess & Required<Pick<Gu
   // What the program puts there itself is known to it: `led.count = 5`.
   for (const m of bare.matchAll(/(?<![\p{L}\p{N}_.)\]])([\p{L}_][\p{L}\p{N}_]*)\.([\p{L}_][\p{L}\p{N}_]*)(?![\p{L}\p{N}_]|[ \t]*=(?!=))/gu)) look(m[1]!, m[2]!, m.index + m[1]!.length + 1, members.get(m[1]!), own.has(m[1]!));
   for (const m of bare.matchAll(/^[ \t]*from[ \t]+(\w+)[ \t]+import[ \t]+/gm)) {
-    const known = wordsForPython(`import ${m[1]}\n`, item).members.get(m[1]!);
+    const known = wordsForPython(`import ${m[1]}\n`, item, more).members.get(m[1]!);
     const line = bare.slice(m.index + m[0].length, endOfLine(bare, m.index));
     for (const n of line.matchAll(/(?<=^|,[ \t]*)[\p{L}_][\p{L}\p{N}_]*/gu)) look(m[1]!, n[0], m.index + m[0].length + n.index, known, true);
   }

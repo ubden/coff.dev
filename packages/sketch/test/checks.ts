@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Item } from '@coff/catalog';
+import { isOwn, type Item } from '@coff/catalog';
 import type { Lesson } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { tryLesson } from '../src/index.ts';
@@ -8,9 +8,9 @@ import { tryLesson } from '../src/index.ts';
 const root = join(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
 
-/** Reads the parts of these lessons from the catalogue. */
+/** Reads the parts of these lessons from the catalogue. Chips that a lesson describes itself come from there. */
 export function itemsOf(lessons: readonly Pick<Lesson, 'project'>[]): Map<string, Item> {
-  const ids = new Set(lessons.flatMap((l) => l.project.items.map((i) => i.item)));
+  const ids = new Set(lessons.flatMap((l) => l.project.items.map((i) => i.item)).filter((id) => !isOwn(id)));
   return new Map([...ids].map((id) => [id, JSON.parse(readFileSync([`boards/${id}/board.json`, `parts/${id}/part.json`].map((f) => join(root, f)).find(existsSync)!, 'utf8')) as Item]));
 }
 

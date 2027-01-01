@@ -1,10 +1,11 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
+import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type More, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
+import { moreOf } from './program.ts';
 import { canBurn, Wear } from './wear.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
@@ -16,7 +17,7 @@ const NUMBERS = 6;
 const HOLD = 2500;
 
 /** The program on a board, as it was when it was put there. */
-export type Loaded = Built & { source: string; language: Language };
+export type Loaded = Built & { source: string; language: Language; more: More };
 
 /**
  * A circuit whose time goes on with the clock on the wall. The drawing follows about 30 times a second,
@@ -95,6 +96,13 @@ export class Run {
     };
     for (const placed of project.items) if (placed.code?.trim()) this.put(placed.uid);
     this.jolt();
+  }
+
+  /** The values of the last picture alone, without the mean that makes numbers quiet. For a recording, where one stops at a moment. */
+  get moment(): PinSource {
+    const now = powerSource(this.bench.project, this.bench.items, this.allHands, this.looks.at(-1)!, undefined, (uid) => this.hasPower(uid));
+    const wire = (id: string) => (id === boardOfCable(id) ? now.wire!(id) : this.source.wire!(id));
+    return { ...this.source, wire, read: (uid, pin) => (pin === 'sound' ? this.source.read(uid, pin) : (this.glow(uid, pin) ?? now.read(uid, pin))) };
   }
 
   /** What people still see when the power is gone: the picture on e-paper. Undefined: nothing. */
@@ -307,8 +315,8 @@ export class Run {
   }
 
   /** Puts the program on its board and starts it. */
-  start(uid: string, source: string, language: Language = 'arduino'): void {
-    this.put(uid, source, language);
+  start(uid: string, source: string, language: Language = 'arduino', more?: More): void {
+    this.put(uid, source, language, more);
     this.paused = false;
     this.jolt();
     this.numbers();
@@ -342,14 +350,15 @@ export class Run {
     this.numbers();
   }
 
-  private put(uid: string, source?: string, language?: Language): void {
+  private put(uid: string, source?: string, language?: Language, more?: More): void {
     const placed = this.project.items.find((p) => p.uid === uid);
     const item = this.itemOf(uid);
     if (!item || !runsSketches(item)) return;
     source ??= placed?.code ?? '';
     language ??= languageOf(item, placed?.language);
-    const built = build(source, item, language);
-    this.programs.set(uid, { ...built, source, language });
+    more ??= moreOf(this.project, placed);
+    const built = build(source, item, language, more);
+    this.programs.set(uid, { ...built, source, language, more });
     this.awake.delete(uid);
     this.rig.load(uid, undefined);
     this.wake();

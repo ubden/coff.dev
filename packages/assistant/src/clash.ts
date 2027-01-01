@@ -15,6 +15,9 @@ const wiresAt = (project: Project, uid: string, pin?: string): string =>
     .sort()
     .join();
 
+/** The program of a board with all its files, to see whether it is still the same. */
+export const programOf = ({ code = '', files = [] }: Pick<Placed, 'code' | 'files'>): string => (files.length ? JSON.stringify([code, ...files.map((f) => [f.name, f.text])]) : code);
+
 const settings = ({ at: _, rot: __, ...rest }: Placed): string => JSON.stringify(rest);
 
 /**
@@ -31,8 +34,8 @@ export function guard(wish: Change, seen: Project | undefined, now: Project, pro
     const uid = called.part(word);
     const is = uid === undefined ? undefined : place(now, uid);
     if (!is) continue;
-    const { name, props, program, language, at, rot, seat } = typeof given === 'string' ? ({} as Exclude<typeof given, string>) : given;
-    if ((program !== undefined || language !== undefined) && is.code?.trim() && programs.get(is.uid) !== is.code) unread.add(is.uid);
+    const { name, props, program, files, language, at, rot, seat } = typeof given === 'string' ? ({} as Exclude<typeof given, string>) : given;
+    if ((program !== undefined || files !== undefined || language !== undefined) && (is.code?.trim() || is.files?.length) && programs.get(is.uid) !== programOf(is)) unread.add(is.uid);
     if (!seen) continue;
     const was = place(seen, is.uid);
     if (!was) other.add(`${is.uid} is new`);

@@ -1,6 +1,6 @@
 import type { Item, Lang, PropValues } from '@coff/catalog';
-import { Called, deskBox, GRID, round, toDesk, WIRE_COLORS, withoutItems, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
-import { languageOf, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
+import { Called, deskBox, FILE_ROOM, GRID, round, toDesk, WIRE_COLORS, withFiles, withoutItems, wrongName, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
+import { languageOf, runsLinux, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { Wrong } from './wrong.ts';
 
 /** What a change needs from the catalogue. The items it names have to be there already. */
@@ -18,6 +18,8 @@ export interface PartWish {
   name?: string;
   props?: PropValues;
   program?: string;
+  /** Further files of the program by their names. Null takes one away. */
+  files?: Record<string, string | null>;
   language?: 'arduino' | 'python';
   /** Millimetres on the desk. Without it a free place is found. */
   at?: [number, number];
@@ -77,7 +79,7 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
   const given = { parts: Object.keys(wish.parts ?? {}).length, wires: (wish.wires ?? []).length + (wish.cut ?? []).length };
   if (given.parts > MOST.parts || given.wires > MOST.wires) throw new Wrong(t(`bir seferde en çok ${MOST.parts} parça ve ${MOST.wires} kablo olur`, `one change can hold ${MOST.parts} parts and ${MOST.wires} wires at most`));
   let project: Project = { ...before, items: [...before.items], wires: [...before.wires], ...(wish.name !== undefined && { name: wish.name }) };
-  const itemsOf = () => stock.take(project.items.map((p) => p.item));
+  const itemsOf = () => withChips(stock.take(project.items.map((p) => p.item)), project);
   let called = new Called(project, itemsOf(), lang);
   const nobody = (name: string) => wrong.push(t(`devrede "${name}" yok. Olanlar: ${called.others(name)}`, `the circuit has no "${name}". There is: ${called.others(name)}`));
   const end = (name: string): End | undefined => {
@@ -103,10 +105,10 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
   /** With the breadboards that came with this change. */
   let seats: Called | undefined;
   for (const [word, given] of Object.entries(wish.parts ?? {})) {
-    const { part, name, props, program, language, at, rot, seat }: PartWish = typeof given === 'string' ? { part: given } : given;
+    const { part, name, props, program, files, language, at, rot, seat }: PartWish = typeof given === 'string' ? { part: given } : given;
     const uid = called.part(word);
     const old = project.items.find((p) => p.uid === uid);
-    const item = stock.get(part ?? old?.item ?? '');
+    const item = stock.get(part ?? old?.item ?? '') ?? itemsOf().get(part ?? old?.item ?? '');
     const bad = (what: string) => wrong.push(`${word}: ${what}`);
     if (!item) {
       // A few are enough to see what an id looks like, and each one is a search.
@@ -129,6 +131,11 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
       else if (known.type === 'choice' ? !known.options.some((o) => o.value === value) : typeof value !== 'number' || !(value >= known.min && value <= known.max)) bad(t(`"${key}" şunlardan olmalı: ${says}`, `"${key}" has to be one of ${says}`));
     }
     if (program !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
+    if (files !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
+    if (files !== undefined) for (const [file, text] of Object.entries(files)) {
+      const no = typeof text === 'string' && text.length > FILE_ROOM.file ? { tr: 'Çok büyük.', en: 'It is too big.' } : text === null || typeof text === 'string' ? wrongName(file, language ?? old?.language, []) : { tr: 'Bir metin ya da null olmalı.', en: 'It has to be a text or null.' };
+      if (no) bad(`${file}: ${no[lang]}`);
+    }
     if (language === 'python' && !speaksPython(item)) bad(t(`${item.name} MicroPython çalıştırmaz`, `${item.name} does not run MicroPython`));
     if (language === 'arduino' && runsLinux(item)) bad(t(`${item.name} Arduino programı çalıştırmaz, Python 3 ile programlanır`, `${item.name} runs no Arduino programs, it is programmed in Python 3`));
     if (rot !== undefined && ![0, 90, 180, 270].includes(rot)) bad(t('"rot" 0, 90, 180 ya da 270 olmalı', '"rot" has to be 0, 90, 180 or 270'));
@@ -137,12 +144,13 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     const { language: _, ...rest } = old ?? { uid: word, item: item.id, at: [0, 0] as [number, number], rot: 0 as Turn };
     const speaks = (program ?? old?.code) === undefined ? (language ?? old?.language) : languageOf(item, language ?? old?.language);
     let placed: Placed = { ...rest, ...(name !== undefined && { name }), ...(props && { props: { ...old?.props, ...props } }), ...(program !== undefined && { code: program }), ...(speaks === 'python' && { language: 'python' as const }), ...(rot !== undefined && { rot }) };
+    if (files) placed = withFiles(placed, [...(placed.files ?? []).filter((f) => !Object.keys(files).some((n) => n.toLowerCase() === f.name.toLowerCase())), ...Object.entries(files).flatMap(([name, text]) => (text === null ? [] : [{ name, text }]))]);
     if (at) placed = { ...placed, at };
     else if (seat !== undefined) {
       seats ??= new Called({ ...project }, itemsOf(), lang);
       const hole = seats.end(seat);
       const board = hole && project.items.find((p) => p.uid === hole[0])!;
-      const boardItem = board && stock.get(board.item)!;
+      const boardItem = board && itemsOf().get(board.item)!;
       if (!hole || boardItem!.category !== 'breadboard') bad(t(`"${seat}" bir breadboard deliği değil`, `"${seat}" is no hole of a breadboard`));
       else {
         const goal = toDesk(board!, boardItem!, boardItem!.pins.find((p) => p.id === hole[1])!.at);

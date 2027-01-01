@@ -1,5 +1,5 @@
 import { itemLights, type Item, type Lang, type Text } from '@coff/catalog';
-import { Called, checkProject, isPulse, ledsOf, legsOf, toVcd, waveOf, type Check, type End, type Items, type Picture, type Project, type Solved } from '@coff/project';
+import { Called, checkProject, isPulse, ledsOf, legsOf, toVcd, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
 import { Trial } from '@coff/sketch';
 import type { Dots } from './png.ts';
 import { readSteps } from './steps.ts';
@@ -15,6 +15,8 @@ export interface Opened {
   items: Items;
   /** What the circuit has to do, if somebody wrote it down. */
   check?: Check[] | undefined;
+  /** What the attributes of a project of Wokwi say about the world around the parts, by uid. */
+  hands?: Readonly<Record<string, Hands>> | undefined;
 }
 
 export interface Measured {
@@ -47,7 +49,8 @@ export interface Report {
   /** What went wrong outside of the steps. */
   problems: string[];
   steps: { name: string; problems: string[] }[];
-  printed: { board: string; text: string }[];
+  /** `chip`: the log of a chip that somebody wrote, not the serial port of a board. */
+  printed: { board: string; text: string; chip?: true }[];
   sight: Sight;
   measured: Measured[];
 }
@@ -79,7 +82,7 @@ const round = (n: number, places = 4): number => Number(n.toPrecision(places));
 const fine = (n: number): number => Math.round(n * 1000) / 1000 + 0;
 
 /** Lets a circuit work and tells what happened. */
-export function work({ project, items, check }: Opened, { lang, seconds, steps: raw = check, send, measure = [], patience = 60_000, looks }: Work): Done {
+export function work({ project, items, check, hands }: Opened, { lang, seconds, steps: raw = check, send, measure = [], patience = 60_000, looks }: Work): Done {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const called = new Called(project, items, lang);
   const { steps, wrong } = raw === undefined ? { steps: [], wrong: [] } : readSteps(raw, called, lang);
@@ -92,7 +95,7 @@ export function work({ project, items, check }: Opened, { lang, seconds, steps: 
   if (wrong.length) throw new Wrong(wrong.join('\n'));
 
   const began = performance.now();
-  const trial = new Trial({ project }, items, lang, { patience });
+  const trial = new Trial({ project }, items, lang, { patience, hands });
   const { rig } = trial;
   if (send !== undefined) {
     // The boards have no program before the power is on, and nobody would read it.
@@ -139,7 +142,7 @@ export function work({ project, items, check }: Opened, { lang, seconds, steps: 
     took: round((performance.now() - began) / 1000, 3),
     problems,
     steps: told,
-    printed: rig.controllers.map((c) => ({ board: called.name(c.uid), text: c.text })),
+    printed: [...rig.controllers.map((c) => ({ board: called.name(c.uid), text: c.text })), ...[...rig.wiring.chips()].flatMap((c) => (c.log.length ? [{ board: called.name(c.site.uid), text: c.log.map((l) => `${l.text}\n`).join(''), chip: true as const }] : []))],
     sight: look(trial, called, seen, project, items),
     measured,
     trial,
@@ -222,10 +225,10 @@ const LONGEST = 120;
 export const triesPromises = ({ seconds, steps }: Pick<RunJob, 'seconds' | 'steps'>): boolean => seconds === undefined && steps === undefined;
 
 /** Runs a circuit for an assistant. Plain data goes in and comes out. */
-export function runCircuit({ project, items: list, check, lang, seconds, steps, send, measure, patience }: RunJob): RunDone {
+export function runCircuit({ project, items: list, check, hands, lang, seconds, steps, send, measure, patience }: RunJob): RunDone {
   if (seconds !== undefined && !(typeof seconds === 'number' && seconds >= 0 && seconds <= LONGEST)) throw new Wrong(`"seconds" goes from 0 to ${LONGEST}`);
   const items = new Map(list.map((i) => [i.id, i]));
-  const done = work({ project, items, check }, { lang, seconds, steps: steps ?? (seconds === undefined ? check : []), send: send as string | undefined, measure: measure as string[] | undefined, ...(patience !== undefined && { patience }) });
+  const done = work({ project, items, check, hands }, { lang, seconds, steps: steps ?? (seconds === undefined ? check : []), send: send as string | undefined, measure: measure as string[] | undefined, ...(patience !== undefined && { patience }) });
   const wrong = tellFindings(checkProject(project, items).filter((f) => f.level !== 'info'), lang);
   const displays = project.items.flatMap((p) => done.trial.rig.wiring.picture(p.uid) ?? []).slice(0, 4);
   return {

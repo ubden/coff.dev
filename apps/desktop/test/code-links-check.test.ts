@@ -268,7 +268,7 @@ describe('any number that is off by one', () => {
   it('is found in the lessons, and one tap puts it right', () => {
     let [all, found, healed] = [0, 0, 0];
     for (const id of LESSONS) {
-      const { place, code } = lesson(id);
+      const { place, code, more } = lesson(id);
       if (!code) continue;
       const good = code.en;
       const written = new Map(readPins(good, place.item, place.language === 'python' ? 'python' : undefined)!.asks.flatMap((a) => a.pins).filter((p) => !p.loop).map((p) => [p.at, p.length]));
@@ -281,7 +281,7 @@ describe('any number that is off by one', () => {
         const fixes = mismatches(source, place).flatMap((m) => m.fixes ?? []).map((f) => apply(source, f.edit));
         if (mismatches(source, place).length) found++;
         if (fixes.includes(good)) healed++;
-        for (const next of fixes) expect(build(next, place.item, place.language).problem, id).toBeUndefined();
+        for (const next of fixes) expect(build(next, place.item, place.language, more).problem, id).toBeUndefined();
       }
     }
     expect(all).toBeGreaterThan(400);

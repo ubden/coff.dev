@@ -42,7 +42,17 @@ export interface GroupOp {
   ops: Op[];
 }
 
-export type Op = PathOp | TextOp | GroupOp;
+/** A picture of its own, as a data address. */
+export interface PictureOp {
+  op: 'picture';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  href: string;
+}
+
+export type Op = PathOp | TextOp | GroupOp | PictureOp;
 
 /** Materials of the 3D body. */
 export type Material =
@@ -174,6 +184,11 @@ export class Pen {
       rot: style.rot ?? 0,
       opacity: style.opacity ?? 1,
     });
+    return this;
+  }
+
+  picture(x: number, y: number, w: number, h: number, href: string): this {
+    this.ops.push({ op: 'picture', x, y, w, h, href });
     return this;
   }
 

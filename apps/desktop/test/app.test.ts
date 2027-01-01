@@ -4,7 +4,7 @@ import { deflateRawSync } from 'node:zlib';
 import type { Item } from '@coff/catalog';
 import { solveCircuit, type AllHands, type Items, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
-import { readSketch, readText } from '../src/files.ts';
+import { readArrival } from '../src/arrive.ts';
 import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
 import { pinsToSet, powerSource, withContact, withPin } from '../src/power.ts';
@@ -145,21 +145,23 @@ describe('files from outside', () => {
     return new Blob([local, bytes, data as Uint8Array<ArrayBuffer>, central, bytes, end]);
   };
 
-  it('are read as text, also out of an archive', async () => {
-    const text = '{"parts":[],"connections":[]} ğ';
-    expect(await readText(new Blob([text]))).toBe(text);
-    expect(await readText(zip('demo/diagram.json', new TextEncoder().encode(text), 0))).toBe(text);
-    expect(await readText(zip('diagram.json', deflateRawSync(text), 8))).toBe(text);
-    expect(await readText(new Blob(['<!doctype html><script type="application/json" id="coff-project">{"a":1}</script><script>go()</script>']))).toBe('{"a":1}');
+  const diagram = '{"version":1,"parts":[{"type":"wokwi-led","id":"ığ"}],"connections":[]}';
+  const ours = '{"format":1,"name":"Işık","items":[],"wires":[]}';
+
+  it('are read as they are, and out of an archive', async () => {
+    const parts = async (file: Blob) => (await readArrival(file, 'demo.zip')).folder?.diagram.parts.map((p) => p.id);
+    expect(await parts(new Blob([diagram]))).toEqual(['ığ']);
+    expect(await parts(zip('demo/diagram.json', new TextEncoder().encode(diagram), 0))).toEqual(['ığ']);
+    expect(await parts(zip('diagram.json', deflateRawSync(diagram), 8))).toEqual(['ığ']);
+    expect((await readArrival(new Blob([`<!doctype html><script type="application/json" id="coff-project">${ours}</script><script>go()</script>`]), 'a.html')).project?.name).toBe('Işık');
+    expect((await readArrival(zip('some/lamp.coff', deflateRawSync(ours), 8), 'a.zip')).project?.name).toBe('Işık');
   });
 
   it('are refused when nothing useful or far too much is inside', async () => {
-    await expect(readText(zip('sketch.ino', new Uint8Array(3), 0))).rejects.toThrow();
-    expect(await readSketch(zip('demo/sketch.ino', deflateRawSync('void setup() {}'), 8))).toBe('void setup() {}');
-    expect(await readSketch(zip('diagram.json', new Uint8Array(3), 0))).toBeUndefined();
-    expect(await readSketch(new Blob(['{}']))).toBeUndefined();
-    await expect(readText(new Blob(['PK\u0003\u0004 broken']))).rejects.toThrow();
-    await expect(readText(zip('diagram.json', deflateRawSync(new Uint8Array(20_000_000)), 8))).rejects.toThrow('too big');
+    await expect(readArrival(zip('sketch.ino', new Uint8Array(3), 0), 'a.zip')).rejects.toThrow();
+    await expect(readArrival(new Blob(['PK\u0003\u0004 broken']), 'a.zip')).rejects.toThrow();
+    await expect(readArrival(new Blob(['{}']), 'a.json')).rejects.toThrow();
+    await expect(readArrival(zip('diagram.json', deflateRawSync(new Uint8Array(20_000_000)), 8), 'a.zip')).rejects.toThrow('too big');
   });
 });
 

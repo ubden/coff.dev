@@ -47,14 +47,14 @@ describe('circuits from Wokwi', () => {
 
   it('brings parts, values, names and wire colours along', () => {
     const { project, unknown, lost } = open(
-      [part('uno', 'wokwi-arduino-uno'), part('led1', 'wokwi-led', { left: 400, attrs: { color: '#00ff00', label: 'Status' } }), part('r1', 'wokwi-resistor', { left: 400, top: 200, attrs: { value: '4.7k' } }), part('x', 'wokwi-ds1307')],
+      [part('uno', 'wokwi-arduino-uno'), part('led1', 'wokwi-led', { left: 400, attrs: { color: '#00ff00', label: 'Status' } }), part('r1', 'wokwi-resistor', { left: 400, top: 200, attrs: { value: '4.7k' } }), part('x', 'board-bmp180')],
       [['uno:13', 'r1:1', 'green', ['v10']], ['r1:2', 'led1:A', '#8f4814', []], ['led1:C', 'uno:GND.1', '', []], ['x:SDA', 'uno:A4', 'blue', []], ['uno:TX', '$serialMonitor:RX', '', []]],
     );
     expect(project.items.map((i) => i.item)).toEqual(['arduino/uno-r3', 'generic/led-5mm', 'generic/resistor']);
     expect(project.items[1]).toMatchObject({ name: 'Status', props: { color: 'green' } });
     expect(project.items[2]!.props).toEqual({ ohms: 4700 });
     expect(project.wires.map((w) => [w.from[1], w.to[1], w.color])).toEqual([['D13', '1', 'green'], ['2', 'A', 'orange'], ['K', 'GND1', 'black']]);
-    expect(unknown).toEqual(['wokwi-ds1307']);
+    expect(unknown).toEqual(['board-bmp180']);
     expect(lost).toBe(1);
   });
 
@@ -119,8 +119,8 @@ describe('circuits from Wokwi', () => {
   });
 
   it('names items that are in the catalogue, or are left out as unknown', () => {
-    const d: WokwiDiagram = { parts: [part('a', 'wokwi-lcd1602'), part('b', 'constructor')], connections: [] };
+    const d: WokwiDiagram = { parts: [part('a', 'wokwi-lcd2004'), part('b', 'constructor')], connections: [] };
     expect(wokwiItems(d)).toEqual([]);
-    expect(fromWokwi(d, items).unknown).toEqual(['wokwi-lcd1602', 'constructor']);
+    expect(fromWokwi(d, items).unknown).toEqual(['wokwi-lcd2004', 'constructor']);
   });
 });

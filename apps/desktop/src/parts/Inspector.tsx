@@ -5,7 +5,9 @@ import { useMemo, type ReactNode } from 'react';
 import { aboutFinding } from '../assistant/asks.ts';
 import { useChatReady } from '../assistant/chat-desk.ts';
 import { MOD } from '../files.ts';
+import { openChip } from '../own-chips.ts';
 import { edit, go, useText } from '../store.ts';
+import { CHIPS } from '../texts-chips.ts';
 import { FEED } from '../texts-feed.ts';
 import { C } from '../texts-chat.ts';
 import { SWAP } from '../texts-swap.ts';
@@ -300,6 +302,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       </p>
       <div className="actions">
         {item.kind === 'board' && <Button look="main" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(placed.uid)} />}
+        {item.own && <Button look="main" icon="pen" label={text(CHIPS.edit)} onClick={() => openChip(item.own!.name)} />}
         <ItemButtons {...props} uids={[placed.uid]} />
       </div>
       {item.kind === 'part' && item.category !== 'breadboard' && <AutoWire project={project} items={items} placed={placed} item={item} />}
@@ -351,9 +354,11 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
         </label>
         <LimitTable item={item} props={placed.props} />
       </details>
-      <div className="actions">
-        <Button icon="book" label={text(T.open)} onClick={() => go({ screen: 'item', id: item.id })} />
-      </div>
+      {!item.own && (
+        <div className="actions">
+          <Button icon="book" label={text(T.open)} onClick={() => go({ screen: 'item', id: item.id })} />
+        </div>
+      )}
     </>
   );
 }

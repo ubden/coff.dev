@@ -1,0 +1,352 @@
+{
+ "id": "own-gauge-display",
+ "order": 810,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi ibreli ekranın",
+  "en": "Your own needle display"
+ },
+ "summary": {
+  "tr": "Pico düğmenin ne kadar döndüğünü gönderir, yazdığın ekran onu bir ibreyle gösterir.",
+  "en": "The Pico sends how far a knob is turned, and a display that you wrote shows it with a needle."
+ },
+ "project": {
+  "format": 1,
+  "name": "Your own needle display",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     97.17,
+     20.65
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "gauge",
+    "item": "own/gauge",
+    "at": [
+     34.77,
+     68.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "gauge",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "gauge",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "gauge",
+     "SCL"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "gauge",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ],
+  "chips": {
+   "gauge": {
+    "description": "{\n  \"name\": { \"tr\": \"İbreli ekran\", \"en\": \"Needle display\" },\n  \"pins\": { \"top\": [\"VCC\", \"GND\", \"SCL\", \"SDA\"] },\n  \"display\": { \"width\": 96, \"height\": 60 },\n  \"look\": { \"kind\": \"board\", \"color\": \"black\", \"text\": \"\", \"width\": 36 }\n}\n",
+    "program": "// Gets a number from 0 to 100 over I2C and shows it with a needle.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\n#define ADDRESS 0x42\n#define WIDTH 96\n#define HEIGHT 60\n\n// A colour: 0xFF, then blue, green and red.\n#define BLACK 0xFF180C08\n#define WHITE 0xFFE8E8E8\n#define GREEN 0xFF50D040\n#define RED 0xFF4040F0\n\ntypedef struct {\n  buffer_t screen;\n  uint32_t dots[WIDTH * HEIGHT];\n} Chip;\n\n// Paints the dot that is r away from the foot of the needle. 0 is on the left, 100 on the right.\nstatic void dot(Chip *chip, float value, float r, uint32_t color) {\n  float angle = 3.14159 * (1 - value / 100);\n  int x = round(48 + cos(angle) * r);\n  int y = round(54 - sin(angle) * r);\n  chip->dots[y * WIDTH + x] = color;\n}\n\nstatic void draw(Chip *chip, int value) {\n  for (int i = 0; i < WIDTH * HEIGHT; i++) chip->dots[i] = BLACK;\n  // The arc: red from 80 on.\n  for (int v = 0; v <= 200; v++) {\n    dot(chip, v / 2.0, 44, v < 160 ? GREEN : RED);\n    dot(chip, v / 2.0, 43, v < 160 ? GREEN : RED);\n  }\n  for (int r = 0; r < 38; r++) dot(chip, value, r, WHITE);\n  buffer_write(chip->screen, 0, (uint8_t *)chip->dots, sizeof(chip->dots));\n}\n\nstatic bool on_connect(void *user_data, uint32_t address, bool read) {\n  return true;\n}\n\n// A new number came.\nstatic bool on_write(void *user_data, uint8_t data) {\n  if (data > 100) return false;  // there is no such number, and the board should know\n  draw(user_data, data);\n  return true;\n}\n\nstatic uint8_t on_read(void *user_data) {\n  return 0;\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  uint32_t width, height;\n  chip->screen = framebuffer_init(&width, &height);\n  draw(chip, 0);\n\n  const i2c_config_t config = {\n    .address = ADDRESS,\n    .scl = pin_init(\"SCL\", INPUT_PULLUP),\n    .sda = pin_init(\"SDA\", INPUT_PULLUP),\n    .connect = on_connect,\n    .write = on_write,\n    .read = on_read,\n    .user_data = chip,\n  };\n  i2c_init(&config);\n}\n"
+   }
+  }
+ },
+ "chips": {
+  "gauge": "// I2C ile 0 ile 100 arasında bir sayı alır ve bir ibreyle gösterir.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\n#define ADDRESS 0x42\n#define WIDTH 96\n#define HEIGHT 60\n\n// Renk: 0xFF, sonra mavi, yeşil ve kırmızı.\n#define BLACK 0xFF180C08\n#define WHITE 0xFFE8E8E8\n#define GREEN 0xFF50D040\n#define RED 0xFF4040F0\n\ntypedef struct {\n  buffer_t screen;\n  uint32_t dots[WIDTH * HEIGHT];\n} Chip;\n\n// İbrenin ucundan r nokta uzaktaki yeri boyar. 0 solda, 100 sağda.\nstatic void dot(Chip *chip, float value, float r, uint32_t color) {\n  float angle = 3.14159 * (1 - value / 100);\n  int x = round(48 + cos(angle) * r);\n  int y = round(54 - sin(angle) * r);\n  chip->dots[y * WIDTH + x] = color;\n}\n\nstatic void draw(Chip *chip, int value) {\n  for (int i = 0; i < WIDTH * HEIGHT; i++) chip->dots[i] = BLACK;\n  // Yay: 80'den sonrası kırmızı.\n  for (int v = 0; v <= 200; v++) {\n    dot(chip, v / 2.0, 44, v < 160 ? GREEN : RED);\n    dot(chip, v / 2.0, 43, v < 160 ? GREEN : RED);\n  }\n  for (int r = 0; r < 38; r++) dot(chip, value, r, WHITE);\n  buffer_write(chip->screen, 0, (uint8_t *)chip->dots, sizeof(chip->dots));\n}\n\nstatic bool on_connect(void *user_data, uint32_t address, bool read) {\n  return true;\n}\n\n// Yeni bir sayı geldi.\nstatic bool on_write(void *user_data, uint8_t data) {\n  if (data > 100) return false;  // böyle bir sayı yok, kart bunu anlasın\n  draw(user_data, data);\n  return true;\n}\n\nstatic uint8_t on_read(void *user_data) {\n  return 0;\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  uint32_t width, height;\n  chip->screen = framebuffer_init(&width, &height);\n  draw(chip, 0);\n\n  const i2c_config_t config = {\n    .address = ADDRESS,\n    .scl = pin_init(\"SCL\", INPUT_PULLUP),\n    .sda = pin_init(\"SDA\", INPUT_PULLUP),\n    .connect = on_connect,\n    .write = on_write,\n    .read = on_read,\n    .user_data = chip,\n  };\n  i2c_init(&config);\n}\n"
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rayları besle",
+    "en": "Feed the rails"
+   },
+   "text": {
+    "tr": "Pico'nun 3V3 pini artı raya, GND pini eksi raya gider. Sağdaki kırmızı kablo üst ve alt artı rayı birleştirir.",
+    "en": "3V3 of the Pico goes to the plus rail, GND to the minus rail. The red wire on the right joins the plus rails at the top and at the bottom."
+   },
+   "pins": [
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "pico",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin dış bacakları raylara, orta bacağı GP26'ya gider. Pico orada 0 ile 3,3 V arasını ölçer.",
+    "en": "The outer legs of the potentiometer go to the rails, the middle one to GP26. There the Pico measures between 0 and 3.3 V."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Bu ekranı katalogdan almadık, programını yazdık. SDA GP4'e, SCL GP5'e gider, adresi 0x42.",
+    "en": "This display does not come from the catalogue, its program was written for this example. SDA goes to GP4 and SCL to GP5, and its address is 0x42."
+   },
+   "pins": [
+    [
+     "gauge",
+     "SDA"
+    ],
+    [
+     "gauge",
+     "SCL"
+    ],
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek bayt yeter",
+    "en": "One byte is enough"
+   },
+   "text": {
+    "tr": "Hazır ekranlara binlerce nokta gönderilir. Bu ekran resmini kendi çizer, Pico yalnız 0 ile 100 arasında bir sayı gönderir.",
+    "en": "A usual display wants thousands of dots. This one draws its picture itself, and the Pico only sends a number from 0 to 100."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi çevir",
+    "en": "Turn the knob"
+   },
+   "text": {
+    "tr": "Devreyi çalıştır ve düğmeyi çevir, ibre onunla gider. Rengini ya da yayını değiştirmek için \"Çipi düzenle\" ile programını aç.",
+    "en": "Switch the circuit on and turn the knob, and the needle follows. To change its colours or its arc, open its program with \"Edit the chip\"."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, I2C, Pin\nimport time\n\nGAUGE = 0x42\nknob = ADC(26)\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100000)\nlast = -1\n\nprint(\"Ekran burada:\", GAUGE in i2c.scan())\n\nwhile True:\n    value = round(knob.read_u16() * 100 / 65535)\n    if value != last:  # aynı sayıyı iki kere gönderme\n        i2c.writeto(GAUGE, bytes([value]))\n        print(\"İbre:\", value)\n        last = value\n    time.sleep(0.05)\n",
+  "en": "from machine import ADC, I2C, Pin\nimport time\n\nGAUGE = 0x42\nknob = ADC(26)\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100000)\nlast = -1\n\nprint(\"The display is here:\", GAUGE in i2c.scan())\n\nwhile True:\n    value = round(knob.read_u16() * 100 / 65535)\n    if value != last:  # do not send the same number twice\n        i2c.writeto(GAUGE, bytes([value]))\n        print(\"Needle:\", value)\n        last = value\n    time.sleep(0.05)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekran neden 100'den büyük bir sayıya false der?",
+    "en": "Why does the display answer false to a number above 100?"
+   },
+   "answer": {
+    "tr": "O zaman Pico \"aldım\" yanıtını görmez ve yazma hata verir. Yanlış bir sayı sessizce kaybolmaz.",
+    "en": "Then the Pico gets no \"received\", and the write ends in an error. A wrong number does not get lost in silence."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.25
+    }
+   },
+   "run": 0.6,
+   "said": [
+    "The display is here: True",
+    "Needle: 25"
+   ],
+   "drawn": {
+    "gauge": [
+     4,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.6,
+   "said": "Needle: 90",
+   "changed": [
+    "gauge"
+   ],
+   "drawn": {
+    "gauge": [
+     4,
+     12
+    ]
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { change, handsOf } from '@coff/assistant';
 import { main } from '../src/main.ts';
@@ -139,6 +139,48 @@ describe('the command line', { timeout: 60_000 }, () => {
     const run = await coff('run', join(to, 'diagram.json'));
     expect(run).toMatchObject({ code: 0, err: expect.stringContaining('wokwi-odd-thing') });
     expect(run.out).toMatch(/LED 5 mm, green \d/);
+  });
+
+  it('runs a whole folder of Wokwi: two boards, a library that is missing, and a scenario', async () => {
+    const to = mkdtempSync(join(folder, 'wokwi-'));
+    const put = (name: string, text: string) => (mkdirSync(dirname(join(to, name)), { recursive: true }), writeFileSync(join(to, name), text));
+    put('diagram.json', JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }, { type: 'wokwi-arduino-nano', id: 'nano', top: 300 }, { type: 'wokwi-pushbutton', id: 'btn', left: 400 }], connections: [['btn:1.l', 'uno:2', 'green', []], ['btn:2.l', 'uno:GND.1', 'black', []], ['uno:GND.2', 'nano:GND.1', 'black', []], ['uno:8', 'nano:8', 'blue', []]] }));
+    put('sketch.ino', 'void setup() { Serial.begin(9600); pinMode(2, INPUT_PULLUP); pinMode(8, OUTPUT); Serial.println("ready"); }\nvoid loop() { digitalWrite(8, !digitalRead(2)); }');
+    put('nano/nano.ino', 'void setup() { Serial.begin(9600); pinMode(8, INPUT); }\nvoid loop() { static int was = 0; int is = digitalRead(8); if (is && !was) Serial.println("nano saw it"); was = is; }');
+    put('libraries.txt', 'Servo\nNo Such Library@1.0.0\n');
+    put('press.test.yaml', "name: Press\nversion: 1\nsteps:\n  - wait-serial: 'ready'\n  - set-control:\n      part-id: btn\n      control: pressed\n      value: 1\n  - wait-serial: 'nano saw it'\n  - expect-pin:\n      part-id: uno\n      pin: 8\n      value: 1\n");
+    const good = await coff('test', to);
+    expect(good).toMatchObject({ code: 0, err: expect.stringContaining('No Such Library') });
+    expect(good.err).not.toContain('Servo');
+    expect(good.out).toContain('press.test.yaml');
+    // The same scenario fails when the second board has another program.
+    put('nano/nano.ino', 'void setup() {}\nvoid loop() {}');
+    expect(await coff('test', join(to, 'press.test.yaml'))).toMatchObject({ code: 1 });
+    expect(await coff('test', join(to, 'none.test.yaml'))).toMatchObject({ code: 2 });
+  });
+
+  it('starts a circuit of Wokwi with the world that its attributes describe', async () => {
+    const to = mkdtempSync(join(folder, 'warm-'));
+    writeFileSync(join(to, 'diagram.json'), JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }, { type: 'wokwi-potentiometer', id: 'pot', left: 400, attrs: { value: '1023' } }], connections: [['pot:SIG', 'uno:A0', 'green', []], ['pot:VCC', 'uno:5V', 'red', []], ['pot:GND', 'uno:GND.1', 'black', []]] }));
+    writeFileSync(join(to, 'sketch.ino'), 'void setup() { Serial.begin(9600); Serial.println(analogRead(A0) > 1000 ? "high" : "low"); }\nvoid loop() {}');
+    expect((await coff('run', to, '--expect', 'high')).code).toBe(0);
+    const made = join(to, 'made');
+    expect((await coff('init', made, '--from', to)).code).toBe(0);
+    expect(JSON.parse(readFileSync(join(made, 'circuit.check.json'), 'utf8')).check).toEqual([{ run: 1, hold: { i2: { turned: 1 } } }]);
+    expect((await coff('test', made)).code).toBe(0);
+  });
+
+  it('writes a circuit as a project of Wokwi and never over what is there', async () => {
+    const zip = join(folder, 'back.zip');
+    expect(await coff('export', file('lamp.coff', lamp()), zip)).toMatchObject({ code: 0, out: expect.stringContaining('back.zip') });
+    expect((await coff('export', file('lamp.coff'), zip)).code).toBe(2);
+    const to = join(folder, 'back');
+    expect((await coff('export', file('lamp.coff'), to)).code).toBe(0);
+    const [ours, theirs] = [await coff('run', file('lamp.coff')), await coff('run', to)];
+    expect([ours.code, theirs.code]).toEqual([0, 0]);
+    expect(ours.out).toContain('Dark: led');
+    expect(theirs.out).toContain('Dark: LED');
+    expect((await coff('export', file('lamp.coff'), to)).code).toBe(2);
   });
 
   it('finds parts, tells about them and draws', async () => {

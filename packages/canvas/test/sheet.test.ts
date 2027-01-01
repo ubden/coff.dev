@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
-import type { Lesson } from '@coff/project';
+import { chipItem, type Lesson } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { build, catalogue } from '../../project/test/fixtures.ts';
 import { drawSheet, sheetSvg } from '../src/sheet.ts';
@@ -32,6 +32,7 @@ describe('the picture of a circuit', () => {
     const over: string[] = [];
     for (const file of readdirSync(resolve(root, 'content/lessons'))) {
       const { id, project: desk } = read<Lesson>(`content/lessons/${file}`);
+      for (const [name, chip] of Object.entries(desk.chips ?? {})) items.set(`own/${name}`, chipItem(name, chip).item!);
       for (const { item } of desk.items) if (!items.has(item)) items.set(item, read<Item>([`boards/${item}/board.json`, `parts/${item}/part.json`].find((f) => existsSync(resolve(root, f)))!));
       for (const lang of ['tr', 'en'] as const) {
         const names = drawSheet(desk, items, { lang }).ops.flatMap((o) => (o.op === 'text' ? [{ ...o, half: (o.text.length * o.size * 0.56) / 2 }] : []));

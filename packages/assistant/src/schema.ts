@@ -1,6 +1,6 @@
 /** The part of JSON Schema that our tools use. */
 export interface Schema {
-  type?: 'object' | 'array' | 'string' | 'number' | 'integer' | 'boolean';
+  type?: 'object' | 'array' | 'string' | 'number' | 'integer' | 'boolean' | 'null';
   description?: string;
   properties?: Record<string, Schema>;
   required?: readonly string[];
@@ -25,6 +25,7 @@ const IS: Record<NonNullable<Schema['type']>, (v: unknown) => boolean> = {
   number: (v) => typeof v === 'number' && Number.isFinite(v),
   integer: Number.isInteger,
   boolean: (v) => typeof v === 'boolean',
+  null: (v) => v === null,
 };
 
 /** What is wrong with a value, in words that the model can act on. Undefined: it fits. */

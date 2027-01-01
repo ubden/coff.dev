@@ -1,6 +1,6 @@
 import type { DeviceName, Item, Pin, PropValues, SenseName, Text } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
-import type { Picture, PinHand, Swing } from '@coff/project';
+import type { OwnPins, Picture, PinHand, Swing } from '@coff/project';
 import type { Talk } from '../talk.ts';
 
 /** A pin of a part that understands messages. */
@@ -38,6 +38,10 @@ export interface Site {
   others(pin: string): readonly Contact[];
   /** Sends bytes over a serial line. They leave one after the other, starting now or at the second `at`. */
   say(pin: string, bytes: string, baud: number, at?: number): void;
+  /** The pins of a chip that a person wrote, in the circuit. */
+  own?(): OwnPins | undefined;
+  /** The circuit comes up to the moment of the program that talks. */
+  catchUp?(): void;
   /** Every part of this kind on the desk that has power, wherever it lies. For parts that talk by radio. */
   near<T extends Device>(kind: abstract new (...values: never[]) => T): T[];
 }
@@ -104,6 +108,10 @@ export abstract class Device {
 
   /** The power was off for a while, on a desk that is not there any more. Takes over what stays in it all the same. */
   resume(_before: Device): void {}
+  /** It lies in a new circuit now, or in the first one. */
+  relaid?(): void;
+  /** Its address comes over I2C, and whether somebody wants to read. False: it does not answer. */
+  admits?(asks: boolean): boolean;
   /** The power came on. What it knew is gone. */
   start(): void {}
   /** The person changed something around it or in the circuit. Also called after `start`. For parts that act on their own. */

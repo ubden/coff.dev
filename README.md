@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>309 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>317 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -83,9 +83,11 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 
 **Run**
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words.
+- **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is added as a `.zip` or a folder.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **Real numbers.** Voltages and currents of the whole circuit are worked out. Slow the time down a thousand times and watch a capacitor fill.
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
+- **Chips of your own.** Write a sensor or a chip that is not in the catalogue: its pins, its sliders and a small program in C. It is wired and checked like every other part and travels with the project. [Custom chips](docs/custom-chips.md) written for Wokwi open too.
 - **Robots** on wheels, tracks, two, four, six and eight legs, a car that is steered, one that goes sideways, an arm, a hand, a conveyor belt, turrets, a drawing machine and a drone, in rooms with walls, lines, lamps, dust and hills.
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
 - **Boards talk to each other** over I2C, SPI and serial lines, with Arduino, MicroPython or registers. The list of messages shows who said what to whom, and different speeds give broken letters and a hint that names both.
@@ -105,7 +107,10 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Fault dictionary.** Paste the message you got and read what to do.
 - **Bench tools:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, pictures for displays.
 - **An assistant, if you want one.** Say what you would like and it builds the circuit on your desk, finds a fault and proposes the repair, or gives you exercises. It needs your own key for Claude or OpenAI, or a model on your computer. What an answer did can be taken back with one press. It is off until you switch it on, and a school can [lock it](docs/assistant.md).
-- **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table. Circuits from Wokwi open as well.
+- **Record the running circuit** for up to 30 seconds. Play it back, stop anywhere and read the voltages of that moment.
+- **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with the programs, a parts list and a wiring table. With a recording in it, the lights, displays and motors move in the page too.
+- **To and from other places.** Projects of Wokwi open with their programs, libraries and tests, and yours can be saved as one. A project on GitHub opens by its address. The files of a memory card stay with the project, or come and go as a card image (`.img`).
+- **A folder for git.** Save a project as [plain files](docs/project-format.md): the circuit, each program and each library for itself.
 - **Without a window.** [Run and test circuits in a terminal or on GitHub](docs/command-line.md), or let Claude Code or Codex build and run them for you.
 
 <img src="docs/images/boards.webp" alt="40 of the boards in the catalogue">
@@ -121,7 +126,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, the drivers of ESP-IDF such as `driver/rmt_tx.h` and `driver/mcpwm.h` do not.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
 - 840 of the 1285 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
-- The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
+- The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
 - Camera pictures are not there yet.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
@@ -156,7 +161,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [version](docs/releasing.md) is released, how the [assistant](docs/assistant.md) is set up or locked |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how the [assistant](docs/assistant.md) is set up or locked, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

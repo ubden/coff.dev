@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { needsOf, type Lesson } from '@coff/project';
+import { filesOf, kindOf, lessonChips, mainOf, needsOf, type Lesson } from '@coff/project';
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLesson } from '../content.ts';
@@ -18,10 +18,12 @@ import { useNeedName } from '../parts/Needs.tsx';
 import { Pager } from '../parts/Pager.tsx';
 import { Instead, SearchField } from '../parts/Shelf.tsx';
 import { openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
+import { CHIPS } from '../texts-chips.ts';
 import { EX, FACET, LEVEL, SORT, TOPIC } from '../texts-examples.ts';
 import { SWAP } from '../texts-swap.ts';
 import { T } from '../texts.ts';
 import '../style-examples.css';
+import '../style-files.css';
 
 /** The list as it was left, so that the way back from an example leads to the same place in it. */
 const left = { search: '', top: 0, id: '', back: false };
@@ -151,18 +153,36 @@ function ExampleList({ examples, search }: { examples: Listed[]; search: string 
   );
 }
 
+function Program({ name, many, words, python }: { name: string; many: boolean; words: string; python: boolean }) {
+  const text = useText();
+  return (
+    <>
+      {many && <h3 className="file-name">{name}</h3>}
+      <pre className="code">
+        <code>
+          <Ink pieces={highlight(words, python)} />
+        </code>
+      </pre>
+      <CopyButton label={text(T.copyCode)} words={() => words} />
+    </>
+  );
+}
+
 function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undefined }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const [step, setStep] = useState(0);
   const [flashed, setFlashed] = useState<Target[]>([]);
   const { items, ready, project, fit, setDrive } = useLessonProject(lesson);
-  const nameOfNeed = useNeedName();
+  const nameOfNeed = useNeedName(items);
   const { code } = lesson;
   /** Boards with a program of their own beside the one that the lesson is about. */
   const others = lesson.project.items.filter((i) => i.code);
   const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const main = others.length ? project.items.find((i) => items.get(i.item)?.kind === 'board') : undefined;
+  // Its own files and those of the libraries that it brings along.
+  const further = [...(lesson.files?.[lang] ?? []), ...filesOf(lesson.project.libraries)];
+  const chips = Object.entries(lessonChips(lesson, lang) ?? {});
   useLayoutEffect(() => {
     const box = scroller();
     if (box) box.scrollTop = 0;
@@ -231,12 +251,19 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
                 {main && `: ${names.get(main.uid)}`}
               </h2>
               <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
-              <pre className="code">
-                <code>
-                  <Ink pieces={highlight(code[lang], lesson.language === 'python')} />
-                </code>
-              </pre>
-              <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
+              <Program name={mainOf(lesson.language)} many={further.length > 0} words={code[lang]} python={lesson.language === 'python'} />
+              {further.map((f) => (
+                <Program key={f.name} name={f.name} many words={f.text} python={kindOf(f.name) === 'python'} />
+              ))}
+            </>
+          )}
+          {chips.length > 0 && (
+            <>
+              <h2>{text(CHIPS.ofChip)}</h2>
+              <p className="quiet">{text(CHIPS.ofChipText)}</p>
+              {chips.map(([name, chip]) => (
+                <Program key={name} name={`${name}.chip.c`} many words={chip.program} python={false} />
+              ))}
             </>
           )}
           {others.map((i) => (

@@ -115,10 +115,11 @@ function attributeError(name: string, exc: Exc, m: Runner): Text {
 
 function importError(words: string, exc: Exc, m: Runner): Text | undefined {
   const name = /^no module named '([^']*)'/.exec(words)?.[1];
+  if (/relative import/.test(words)) return { tr: 'Başı nokta olan import yalnız bir paketin içindeki dosyalarda çalışır. Burada noktasız yaz: from robot import Wheel', en: 'An import that starts with a point only works in the files of a package. Write it without the point here: from robot import Wheel' };
   if (name === undefined) return exc.about && exc.of instanceof Module ? attributeError(exc.about, exc, m) : undefined;
   const why = missing(name.split('.')[0]!, m.world.chip.family);
   if (why) return why;
-  const near = meant(name, libraries(m.world.chip.family).keys());
+  const near = meant(name, [...libraries(m.world.chip.family).keys(), ...m.disk.list().map((f) => f.name.replace(m.disk.home, '')).flatMap((file) => (/^(lib\/)?[^/]+\.py$/.test(file) ? [file.replace(/^lib\/|\.py$/g, '')] : []))]);
   return { tr: `${name} adında bir modül yok.${near.tr}`, en: `There is no module called ${name}.${near.en}` };
 }
 

@@ -1,23 +1,28 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
-import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
+import { beside, bringChips, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
-import { runsLinux } from '@coff/sketch';
+import { runsLinux, withChips } from '@coff/sketch';
 import type { Floor, Taken, World } from '@coff/world3d';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import type { Entry } from 'virtual:catalogue';
+import { firstHands } from '../arrivals.ts';
 import { chatReady } from '../assistant/chat-desk.ts';
 import { remember } from '../assistant/measured.ts';
+import { openFilms, useFilms } from '../films.ts';
 import { fileName, MOD } from '../files.ts';
 import { handOver } from '../save.ts';
 import { setRoom, useRoom } from '../code/cm-kept.ts';
 import { planOf, shareAt, USUAL } from '../code/cm-room.ts';
+import { askChip, bringToDesk, openChip, useChips } from '../own-chips.ts';
 import { Button } from '../parts/Button.tsx';
 import { ChatToggle, toggleChat, useChatRoom, useChatting } from '../parts/ChatToggle.tsx';
+import { ChipDialog } from '../parts/ChipDialog.tsx';
+import { ChipPane } from '../parts/ChipPane.tsx';
 import { CodePane, type CodeHandle } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Divider } from '../parts/Divider.tsx';
 import { hasSource, NoSource, SourceName } from '../parts/Feed.tsx';
+import { Films, FilmToggle } from '../parts/Films.tsx';
 import { FollowMark } from '../parts/FollowMark.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
@@ -27,7 +32,7 @@ import { LEADS, Meter } from '../parts/Meter.tsx';
 import { RobotPanel } from '../parts/RobotPanel.tsx';
 import { changed, RobotView, type RobotState } from '../parts/RobotView.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
-import { Shelf } from '../parts/Shelf.tsx';
+import { Shelf, type Chosen } from '../parts/Shelf.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
 import { SwapDialog } from '../parts/SwapDialog.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
@@ -133,7 +138,7 @@ export function DeskScreen() {
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
   useEffect(() => setFlashed([]), [current]);
-  useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setClamps([]), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
+  useEffect(() => (setPicked(null), setOn(false), setMetering(false), openFilms(false), setLeads(NO_LEADS), setClamps([]), setHands(firstHands(id)), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
   useEffect(() => {
     const board = takeSwap() && project.items.find((i) => items.get(i.item)?.kind === 'board');
     if (board) setSwapping(board.uid);
@@ -146,14 +151,22 @@ export function DeskScreen() {
   }, [id]);
 
   useChatRoom(chatting, side, () => setSide(null), () => fitSoon());
+  /** The chip of one's own whose program is open in the left column. */
+  const chips = useChips();
+  const chip = chips.open !== null && project.chips && Object.hasOwn(project.chips, chips.open) ? chips.open : undefined;
+  useEffect(() => openChip(null), [id]);
+  useEffect(() => (chip === undefined ? undefined : setCoding(true)), [chip]);
+  useEffect(() => (coding ? undefined : openChip(null)), [coding]);
 
   const linked = useLink(id, project, items, () => setLinking(true));
   // A real board and a simulated one never feed the drawing at the same time.
   const { run, rest } = useRun(id, on && !linked.open, project, items, hands);
   useEffect(() => remember(run), [run]);
-  const live = linked.open ? linked.source : (run?.source ?? rest);
+  /** A recording that is shown in the place of the circuit. */
+  const { open: filming, playing: film } = useFilms();
+  const live = film ?? (linked.open ? linked.source : (run?.source ?? rest));
   useEffect(() => {
-    if (linked.open) (setOn(false), setMetering(false));
+    if (linked.open) (setOn(false), setMetering(false), openFilms(false));
   }, [linked.open]);
   const fit = useMemo(() => fitRobot(project, items), [project.items, project.drive, items]);
   const driving = view === 'robot' && !!fit && !linked.open;
@@ -190,8 +203,8 @@ export function DeskScreen() {
     known.current = shape;
     refit();
   }, [shape, id]);
-  const solved = run?.solved;
-  const power = run && { hands, setHands, solved: run.solved, run, metering };
+  const solved = film ? undefined : run?.solved;
+  const power = film ? null : run && { hands, setHands, solved: run.solved, run, metering };
   const placedLeads = useMemo(() => onDesk(leads, project), [leads, project]);
   useEffect(() => run?.measure(metering ? endsOf(placedLeads) : []), [run, metering, placedLeads]);
   const look = useApp((s) => s.look);
@@ -221,16 +234,22 @@ export function DeskScreen() {
     setMetering(to);
     setBlackNext(false);
     if (to) {
+      openFilms(false);
       // A meter for resistance needs no power on the desk.
       setOn(true);
       setView('flat');
     }
   };
 
-  const take = async (entry: Entry, at: { x: number; y: number } | null) => {
-    const item = await loadItem(entry.id);
+  const take = async (entry: Chosen, at: { x: number; y: number } | null) => {
+    const misses = () => at && !document.elementFromPoint(at.x, at.y)?.closest('.drawing');
+    if (entry.own && misses()) return;
+    const own = entry.own && bringToDesk(entry.own);
+    if (entry.own && !own) return;
+    const id = own?.id ?? entry.id;
+    const item = await loadItem(id);
     if (!item) return;
-    if (at && !document.elementFromPoint(at.x, at.y)?.closest('.drawing')) return;
+    if (!own && misses()) return;
     const d = desk.current;
     // In 3D there is no place under the pointer, so the item goes next to the others.
     if (!d) at = null;
@@ -238,11 +257,12 @@ export function DeskScreen() {
     const now = history.now;
     const middle = at && d ? d.toWorld(at.x, at.y) : (d?.middle ?? [0, 0]);
     const uid = freshId(now, 'i');
-    let placed: Placed = { uid, item: entry.id, at: [middle[0] - item.size[0] / 2, middle[1] - item.size[1] / 2], rot: 0 };
+    let placed: Placed = { uid, item: id, at: [middle[0] - item.size[0] / 2, middle[1] - item.size[1] / 2], rot: 0 };
     if (!at) placed = beside(placed, now, items);
     placed = { ...placed, at: snap(placed, item, now, items) };
-    edit({ ...now, items: [...now.items, placed] });
+    edit({ ...now, items: [...now.items, placed] }, own?.group);
     setPicked({ type: 'item', uid });
+    if (own && entry.open) openChip(own.name);
     if (!at || !now.items.length) fitSoon();
   };
 
@@ -280,6 +300,8 @@ export function DeskScreen() {
   /** A hand on a button, a knob or a display while the power is on. */
   const hold: typeof holding = (uid, grip, at, keep) => {
     setTip(null);
+    // Nothing can be changed in what is over. The part is picked, so that its values can be read.
+    if (film) return setPicked({ type: 'item', uid }), { move: () => undefined, up: () => undefined };
     if (!metering && window.innerWidth > 820) setPicked({ type: 'item', uid });
     return holding(uid, grip, at, keep);
   };
@@ -306,7 +328,7 @@ export function DeskScreen() {
       if ((e.target as HTMLElement).closest(TYPED)) return;
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
-      const own = run && keyOf(e);
+      const own = run && !film && keyOf(e);
       if (own && fingers.current.press(own, () => pressedBy(own, project, items).map(({ uid, grip }) => holding(uid, grip, grip.at, false)))) return e.preventDefault();
       if (e.key === 'Escape') return act(() => (setPinWords(null), desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => stage()?.fit());
@@ -346,7 +368,8 @@ export function DeskScreen() {
         e.preventDefault();
         void circuitIn(words).then(
           (copy) => {
-            const { project, uids } = withCopy(app().history.now, copy, app().items);
+            const { project: all, copy: named } = bringChips(app().history.now, copy);
+            const { project, uids } = withCopy(all, named, withChips(app().items, all));
             if (!uids.length) return;
             edit(project);
             setPicked(itemsTarget(uids));
@@ -433,6 +456,7 @@ export function DeskScreen() {
             <Icon name="probe" />
             {text(T.meter)}
           </button>
+          {!linked.open && <FilmToggle />}
           <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
           <ChatToggle />
         </div>
@@ -459,7 +483,23 @@ export function DeskScreen() {
             onDone={refit}
           />
         )}
-        {met.current && (
+        {met.current && chip !== undefined && (
+          <ChipPane
+            key={`${id}/${chip}`}
+            project={project}
+            items={items}
+            run={run}
+            name={chip}
+            picked={current && 'uid' in current ? current.uid : undefined}
+            onPower={switchOn}
+            onClose={(board) => {
+              openChip(null);
+              if (board) setPicked({ type: 'item', uid: board });
+              else if (!project.items.some((i) => i.code)) setCoding(false);
+            }}
+          />
+        )}
+        {met.current && chip === undefined && (
           <CodePane
             handle={code}
             project={project}
@@ -485,7 +525,7 @@ export function DeskScreen() {
             onBlocks={setBlocks}
           />
         )}
-        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}
+        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : filming ? 'filming' : ''}`} onPointerLeave={() => setTip(null)}
           onPointerDownCapture={(e) => {
             if ((e.target as Element).closest('.pin-words')) return;
             const box = e.currentTarget.getBoundingClientRect();
@@ -515,6 +555,7 @@ export function DeskScreen() {
             <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
           </div>
           {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
+          {filming && !metering && !linked.open && <Films id={id} project={project} items={items} run={run} picked={current && 'uid' in current ? current.uid : undefined} onPower={() => (switchOn(true), hasSource(project, items))} />}
           {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
           {tip && view === 'flat' && !wiring && !pinWords && (
             <div className="tip" style={{ left: tip.x, top: tip.y }}>
@@ -534,6 +575,7 @@ export function DeskScreen() {
           )}
         </div>
         {without && <NoSource project={project} items={items} onAdd={(e) => void take(e, null)} onReady={() => (setOn(true), fitSoon())} onClose={() => setWithout(false)} />}
+        {chips.asking && <ChipDialog onTake={(e) => void take(e, null)} onClose={() => askChip(false)} />}
         {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
         {swapping && project.items.some((i) => i.uid === swapping) && (
           <SwapDialog

@@ -16,6 +16,8 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
+| `files` | Further files of the program, once in Turkish and once in English like `code`: `{ "tr": [{ "name": "Lamp.h", "text": "..." }], "en": [...] }`. Libraries of its own stand in the `project`, under `libraries` |
+| `chips` | The programs of its own chips with Turkish comments, by the name of the chip: `{ "dice": "..." }`. The chips themselves stand in the `project` with English ones, see [custom-chips.md](custom-chips.md) |
 | `language` | Left out for an Arduino sketch, `python` for MicroPython and for the Python 3 of a Raspberry Pi |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 | `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |
@@ -57,6 +59,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`. `{}` lets go |
 | `send` | Text for the serial window, with `\n` where Enter is pressed |
 | `run` | Seconds until the look, 60 at most |
+| `until` | Texts that end the wait as soon as the program has printed them in this order. `run` is then the longest time to wait |
 | `said`, `unsaid` | The program printed these texts since the last look, in this order; it printed none of those. Texts are the English ones |
 | `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0` |
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |

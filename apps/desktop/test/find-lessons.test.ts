@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Item } from '@coff/catalog';
+import { isOwn, type Item } from '@coff/catalog';
 import type { Lesson } from '@coff/project';
 import { PLACES } from '@coff/robot';
 import { describe, expect, it } from 'vitest';
@@ -13,7 +13,8 @@ const root = resolve(import.meta.dirname, '../../..');
 const lessons = readdirSync(resolve(root, 'content/lessons')).map((f) => JSON.parse(readFileSync(resolve(root, 'content/lessons', f), 'utf8')) as Lesson);
 const entries = new Map<string, Entry>();
 const know = (item: string) => {
-  if (entries.has(item)) return;
+  // A chip that somebody described is in no catalogue.
+  if (entries.has(item) || isOwn(item)) return;
   const file = [`boards/${item}/board.json`, `parts/${item}/part.json`].map((f) => resolve(root, f)).find(existsSync)!;
   entries.set(item, { state: 'checked', ...(JSON.parse(readFileSync(file, 'utf8')) as Item) } as unknown as Entry);
 };

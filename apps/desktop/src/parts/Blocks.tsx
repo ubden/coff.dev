@@ -24,6 +24,8 @@ interface Props {
   /** Pins to light up in the drawing. */
   onShow: (ends: End[]) => void;
   onClose: () => void;
+  /** Words that stand in the search at first. */
+  start?: string;
 }
 
 const known = new Map(entries.map((e) => [e.id, e]));
@@ -39,11 +41,11 @@ const partWords = (block: Block): string =>
     .join(' ');
 
 /** Ready pieces of program beside the editor. One click puts them where they belong. */
-export function Blocks({ place, source, onEdit, onShow, onClose }: Props) {
+export function Blocks({ place, source, onEdit, onShow, onClose, start = '' }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const all = useBlocks();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(start);
   const [topic, setTopic] = useState<Block['topic'] | ''>('');
   const [open, setOpen] = useState<string>();
   /** What the last block says, as long as nobody has changed the program since. */

@@ -61,7 +61,7 @@ export type Native = (m: Machine, ...values: never[]) => unknown;
 export interface Code {
   ops: Int32Array;
   /** Line and column of each instruction, 65536 × line + column. */
-  spots: Int32Array;
+  spots: Float64Array;
   consts: unknown[];
   functions: FnInfo[];
   natives: Native[];
@@ -414,9 +414,31 @@ export class Machine {
     return { stack, frames, pc, sp, fp, fn, wait };
   }
   /** Starts a function here. `end`: what happens after its last word. */
-  begin(f: FnRef, values: unknown[], end: () => void): void {
+  begin(f: FnRef, values: unknown[], end: (value?: unknown) => void): void {
     this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, end });
     this.open(f.fn, values);
+  }
+  /** Does the main part up to its end, for a program that has one. False: it was not over at this microsecond. */
+  finish(until: number): boolean {
+    this.steps(until);
+    return this.code.ops[this.pc] === Op.END && !this.frames.length;
+  }
+  /**
+   * Calls one of its functions at once, also in the middle of another one, and says what it gives. For a program whose main
+   * part is over and that only answers from then on. False: the function was not over at this microsecond.
+   */
+  ask(f: FnRef, values: unknown[], until: number): { value: unknown } | false {
+    const { pc } = this;
+    let given: { value: unknown } | undefined;
+    // Such a program ends with an instruction that only stops.
+    this.pc = this.code.ops.length - 1;
+    let over = this.time;
+    this.begin(f, values, (value) => ((given = { value }), (over = this.time)));
+    while (!given && this.time < until) this.steps(until);
+    if (!given) return false;
+    this.time = over;
+    this.pc = pc;
+    return given;
   }
   /** Two cores are at work. */
   set both(yes: boolean) {
@@ -433,8 +455,8 @@ export class Machine {
   spot(pc = this.pc): { line: number; col: number; length: number } {
     const of = (at: number): number => this.code.spots[Math.max(0, at - 1)] ?? 0;
     let s = of(pc);
-    for (let i = this.frames.length - 1; !(s >>> 16) && i >= 0; i--) s = of(this.frames[i]!.pc);
-    return { line: s >>> 16, col: s & 65535, length: 1 };
+    for (let i = this.frames.length - 1; s < 65536 && i >= 0; i--) s = of(this.frames[i]!.pc);
+    return { line: Math.floor(s / 65536), col: s % 65536, length: 1 };
   }
 
   /** Stops the program with a message. */

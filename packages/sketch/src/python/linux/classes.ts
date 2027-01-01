@@ -1,3 +1,4 @@
+import { lineIn } from '../../files.ts';
 import { hash } from '../builtins.ts';
 import { Op } from '../code.ts';
 import { andThen as then, call, Call, got, Later, type Steps } from '../later.ts';
@@ -99,7 +100,7 @@ export class Trace extends Instance {
     this.exc = exc;
   }
 }
-export const TRACE = kind('traceback', undefined, { tb_lineno: new V.Field((_, self: Trace) => self.exc.trace.at(-1)?.spot.line ?? 1), tb_next: null });
+export const TRACE = kind('traceback', undefined, { tb_lineno: new V.Field((_, self: Trace) => lineIn(self.exc.trace.at(-1)?.spot.line ?? 1)), tb_next: null });
 
 // ---- object and type
 

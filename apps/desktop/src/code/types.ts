@@ -11,6 +11,8 @@ export interface Place {
   board: Placed;
   item: Item;
   language: Language;
+  /** The file that is open, when it is not the program itself. */
+  file?: string | undefined;
 }
 
 /** Letters that take the place of others. An insertion has `from === to`. */

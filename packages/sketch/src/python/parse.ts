@@ -18,8 +18,8 @@ const FOREIGN: Record<string, [tr: string, en: string]> = {
 for (const type of ['int', 'float', 'bool', 'long', 'const', 'byte', 'char', 'String', 'var', 'let', 'unsigned']) FOREIGN[type] = [`Python'da değişkenin türü yazılmaz. "${type}" sözünü sil: ad = değer`, `Python does not write the kind of a variable. Take "${type}" away: name = value`];
 
 /** Reads a whole program. */
-export function parse(source: string): Stat[] {
-  return new Parser(tokens(source)).program();
+export function parse(source: string, line = 1): Stat[] {
+  return new Parser(tokens(source, line)).program();
 }
 
 /** Reads one value, for `eval`. */
@@ -613,8 +613,10 @@ class Parser {
 
   private from(): Stat {
     const at = this.list[this.at++]!;
-    while (this.is('.')) this.at++;
-    const path = this.path().text;
+    // Each point leads one folder up, starting at that of the module itself.
+    let path = '';
+    for (; this.is('.') || this.is('...'); this.at++) path += this.now.text;
+    if (!path || !this.is('import')) path += this.path().text;
     this.need('import', 'Burada "import" eksik: from machine import Pin', 'The word "import" is missing here: from machine import Pin');
     if (this.take('*')) return { k: 'from', at, path, names: '*' };
     const brackets = this.take('(');

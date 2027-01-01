@@ -7,6 +7,7 @@ import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
 import { isStrip } from './devices/lights.ts';
 import type { Engine, Language, Program } from './engine.ts';
+import { placed } from './files.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
@@ -17,6 +18,7 @@ import { readPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
 import type { Talk } from './talk.ts';
 import { PLAIN, through } from './uart.ts';
+import type { More } from './units.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
@@ -24,19 +26,20 @@ export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Ardui
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
-/** Reads a program for a board. */
-export function build(source: string, item: Item, language: Language = 'arduino'): Built {
+/** Reads a program for a board. `more`: its other files, and the libraries of the project. */
+export function build(source: string, item: Item, language: Language = 'arduino', more: More = {}): Built {
   const board = boardOf(item);
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
-    if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip) };
-    const { code, warnings, lines, variables } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints });
+    if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
+    const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints }, more);
     return {
       program: {
         language,
         source,
         warnings,
         lines,
+        files,
         start: (world) => {
           const machine = new Machine(code, world, board.chip.kind);
           wakeUp(machine);
@@ -161,7 +164,8 @@ export class Controller implements World {
   }
 
   get problem(): Problem | undefined {
-    return this.machine.problem;
+    const { problem } = this.machine;
+    return problem && placed(problem, this.program.files);
   }
 
   stopAt(lines: ReadonlySet<number>): void {
@@ -361,7 +365,7 @@ export class Controller implements World {
   }
 
   note(key: string, tr: string, en: string): void {
-    if (!this.notes.has(key)) this.notes.set(key, { ...this.machine.spot(), text: { tr: readable(tr), en: readable(en) } });
+    if (!this.notes.has(key)) this.notes.set(key, { ...placed(this.machine.spot(), this.program.files), text: { tr: readable(tr), en: readable(en) } });
   }
   unsay(key: string): void {
     this.notes.delete(key);
@@ -433,7 +437,8 @@ export class Rig {
   run(seconds: number, work = Infinity): number {
     const { bench, controllers } = this;
     this.wiring.tend();
-    if (!controllers.length) return bench.run(seconds, work);
+    // Chips that a person wrote send their messages between two slices.
+    if (!controllers.length && this.wiring.chips().next().done) return bench.run(seconds, work);
     const begin = bench.time;
     const end = begin + seconds;
     const stop = work === Infinity ? Infinity : performance.now() + work;

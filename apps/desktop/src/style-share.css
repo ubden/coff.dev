@@ -1,0 +1,31 @@
+/* Projects from other places and for other places, recordings, and images of memory cards */
+.sheet.share { width: min(620px, 100% - 32px); }
+.share h2 { margin: 0; }
+.share h3 { margin: 0 0 6px; font-size: 16px; }
+.share .actions { margin: 18px 0 0; align-items: center; }
+.share-field { display: grid; gap: 6px; margin: 14px 0 6px; }
+.share-field span { color: var(--soft); font-size: 14px; }
+.share-field input { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--edge-strong); border-radius: 8px; background: var(--deep); }
+.share-from { margin: 12px 0 0; overflow-wrap: anywhere; }
+.share-found { display: grid; gap: 4px; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--raised); }
+.share-found p { margin: 4px 0 0; font-size: 14px; }
+.share-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.share-names code, .share-list code { padding: 1px 6px; border-radius: 6px; background: var(--raised); font-size: 13.5px; }
+.share-notes { margin: 0; padding-left: 18px; }
+.share-notes li { margin: 0 0 6px; line-height: 1.45; }
+.share-list { margin: 0; }
+.share-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--edge); }
+.share-list dd { margin: 0; }
+.share-list dd .quiet { display: block; font-size: 13.5px; }
+.share-list .caution dd { color: var(--caution); }
+.share-tests { margin: 8px 0 12px; padding: 0; list-style: none; }
+.share-tests li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.share-tests p { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; }
+.share-good, .share-bad { display: flex; align-items: center; gap: 6px; }
+.share-good .icon { color: var(--ok); }
+.share-bad .icon { color: var(--caution); }
+.home .recent header { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+.home .recent header h2:not(:empty) { margin-right: auto; }
+.card-box .actions { margin: 0; gap: 8px; align-items: center; }
+.card-box header + .quiet { margin-top: -4px; }
+.card-box .actions + header { margin-top: 8px; }

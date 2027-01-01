@@ -1,5 +1,5 @@
 import type { Chip, Native } from './machine.ts';
-import { ANY, STRING, type Type } from './types.ts';
+import { ANY, FLASH, STRING, type Type } from './types.ts';
 
 /** Functions by how they are written: `int analogRead(uint8_t pin)`. */
 export type Functions = Record<string, Native>;
@@ -63,7 +63,7 @@ export function signature(text: string, native: Native, types: ReadonlyMap<strin
     if (Number.isNaN(init)) throw new Error(`a library has the unknown default value in "${text}"`);
     params.push({ name: p[2]!, type: typeOf(p[1]!, types), ...(init !== undefined && { init }) });
   }
-  return { name: m[2] ?? '', ret: m[1]?.trim() ? typeOf(m[1].trim(), types) : { k: 'void' }, params, ...(open && { open }), native, text };
+  return { name: m[2] ?? '', ret: /^F(PSTR)?$/.test(m[2] ?? '') ? FLASH : m[1]?.trim() ? typeOf(m[1].trim(), types) : { k: 'void' }, params, ...(open && { open }), native, text };
 }
 
 /** The type with this name, for example `const uint8_t*`. */

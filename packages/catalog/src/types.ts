@@ -1,4 +1,5 @@
 import type { FeatureName } from './features.ts';
+import type { OwnChip } from './own.ts';
 import type { Sense } from './senses.ts';
 import type { Shape } from './symbols/index.ts';
 import type { Works } from './works.ts';
@@ -245,6 +246,8 @@ export interface Item {
   i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; source: string };
   /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
   works?: Works;
+  /** For a chip that a person wrote. Items of the catalogue never have it. */
+  own?: OwnChip;
   /** Short wiring instructions. */
   guide?: GuideStep[];
   sources: Source[];

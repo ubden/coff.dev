@@ -1,12 +1,18 @@
 import type { Look } from '@coff/canvas';
-import type { Item, Lang, Text } from '@coff/catalog';
-import { emptyProject, fromWokwi, readProject, readWokwi, record, redo, startHistory, undo, wokwiItems, writeProject, type History, type Items, type Project, type WokwiDiagram } from '@coff/project';
-import { runsSketches } from '@coff/sketch';
+import { isOwn, type Item, type Lang, type Text } from '@coff/catalog';
+import { BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, readProject, readWokwi, record, redo, startHistory, undo, wokwiFolderItems, wokwiItems, writeProject, type History, type Items, type Project, type WokwiFolder } from '@coff/project';
+import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
-import { readSketch, readText } from './files.ts';
+import { keepHands, showReport } from './arrivals.ts';
+import { readArrival, type Arrival } from './arrive.ts';
+import { chipArrival } from './chip-file.ts';
+import { itemsFor, picturesRead } from './chip-items.ts';
+import { bringFilm, forgetFilms } from './films.ts';
+import { packed, unpacked } from './pack.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { dressWindow } from './shell.ts';
+import { SHARE } from './texts-share.ts';
 import { T } from './texts.ts';
 
 export { routeHash, type Route };
@@ -61,7 +67,7 @@ function keep(key: string, value: unknown): boolean {
 }
 
 /** Read again each time, because a second window may have saved something meanwhile. */
-const storedProjects = (): SavedProject[] => stored<SavedProject[]>(KEY.recent, []).filter((p) => Array.isArray(p?.project?.items));
+const storedProjects = (): SavedProject[] => unpacked(stored<SavedProject[]>(KEY.recent, [])).filter((p) => Array.isArray(p?.project?.items));
 
 const storedOwned = (): ReadonlySet<string> => {
   const list = stored<unknown>(KEY.owned, []);
@@ -109,8 +115,11 @@ let state: State = {
 };
 const listeners = new Set<() => void>();
 
+/** Items of the catalogue that were loaded. The chips of the project on the desk come on top of them in `state.items`. */
+let loaded: Items = new Map();
 function set(next: Partial<State>): void {
   state = { ...state, ...next };
+  state.items = itemsFor(loaded, state.history.now, () => set({}));
   for (const l of listeners) l();
 }
 
@@ -165,11 +174,13 @@ export const say = (text: Text | null, act?: Notice['act']): void => set({ notic
 const loading = new Map<string, Promise<Item | undefined>>();
 
 export function loadItem(id: string): Promise<Item | undefined> {
+  if (isOwn(id)) return picturesRead(loaded, state.history.now).then(() => state.items.get(id));
   let p = loading.get(id);
   if (!p) {
     // A file can name anything, also something that every object has, such as "constructor".
     p = (Object.hasOwn(load, id) ? load[id] : undefined)?.().then((m) => {
-      set({ items: new Map(state.items).set(id, m.default) });
+      loaded = new Map(loaded).set(id, m.default);
+      set({});
       return m.default;
     }) ?? Promise.resolve(undefined);
     loading.set(id, p);
@@ -249,7 +260,7 @@ function saveNow(): void {
   const known = storedProjects();
   if (!dirty || (!project.items.length && !known.some((r) => r.id === state.id))) return;
   const recent = [{ id: state.id, changed: Date.now(), project }, ...known.filter((r) => r.id !== state.id)];
-  if (keep(KEY.recent, recent)) dirty = false;
+  if (keep(KEY.recent, packed(recent))) dirty = false;
   else say(T.notSaved);
   set({ recent });
 }
@@ -289,7 +300,7 @@ export async function openProject(project: Project, id = newId(), note?: Text): 
   saveNow();
   lastGroup = '';
   const wanted = [...new Set(project.items.map((i) => i.item))];
-  const found = await Promise.all(wanted.map(loadItem));
+  const found = await Promise.all(wanted.map((i) => (isOwn(i) ? withChips(loaded, project).get(i) : loadItem(i))));
   const missing = wanted.filter((_, i) => !found[i]);
   set({ id, history: startHistory(project) });
   dirty = false;
@@ -325,43 +336,45 @@ export async function circuitIn(text: string): Promise<Project> {
 }
 
 export async function openFile(file: File): Promise<boolean> {
-  let project: Project;
   try {
-    const text = await readText(file);
-    const diagram = readWokwi(text);
-    if (diagram) {
-      await openWokwi(diagram, file.name.replace(/\.[^.]*$/, ''), await readSketch(file));
-      return true;
-    }
-    project = readProject(text);
-  } catch {
+    await openArrival((await chipArrival(file)) ?? (await readArrival(file, file.name)));
+    return true;
+  } catch (e) {
+    if (e instanceof BrokenChip) return say(e.words()), true;
     return false;
   }
+}
+
+/** Puts something that came from outside onto the desk. */
+export async function openArrival({ project, folder, name, apart, film }: Arrival): Promise<void> {
+  if (folder) return openWokwi(folder, name);
+  if (!project) return;
   // The same file opened again is the same project.
   const text = writeProject(project);
   const same = storedProjects().find((r) => writeProject(r.project) === text);
-  await openProject(project, same?.id);
+  await openProject(project, same?.id, apart ? SHARE.apart : undefined);
   if (!same) saveSoon();
-  return true;
+  if (film) void bringFilm(state.id, film);
 }
 
-async function openWokwi(diagram: WokwiDiagram, name: string, sketch?: string): Promise<void> {
-  await Promise.all(wokwiItems(diagram).map(loadItem));
-  const { project, unknown, lost } = fromWokwi(diagram, state.items, name === 'diagram' ? 'Wokwi' : name);
-  if (!project.items.length) return say(T.wokwiNothing);
-  const board = sketch?.trim() ? project.items.find((p) => runsSketches(state.items.get(p.item)!)) : undefined;
-  if (board) board.code = sketch!;
-  const names = unknown.map((type) => type.replace(/^(wokwi|board|chip)-/, '')).join(', ');
-  const parts = (lang: Lang) => [T.wokwiOpened[lang], ...(names ? [`${T.wokwiUnknown[lang]}: ${names}.`] : []), ...(lost ? [`${T.wokwiLost[lang]}: ${lost}.`] : []), ...(board ? [] : [T.wokwiProgram[lang]])].join(' ');
-  await openProject(project, newId(), { tr: parts('tr'), en: parts('en') });
+async function openWokwi(folder: WokwiFolder, name: string): Promise<void> {
+  await Promise.all(wokwiFolderItems(folder).map(loadItem));
+  const brought = fromWokwiFolder(folder, state.items, name === 'diagram' ? 'Wokwi' : name, { runs: runsSketches, speaks: speaksPython, headers: Object.keys(LIBRARIES) });
+  if (!brought.project.items.length) return say(T.wokwiNothing);
+  const id = newId();
+  keepHands(id, new Map(Object.entries(brought.hands)));
+  const told = brought.unknown.length || brought.lost || brought.notes.length || brought.scenarios.length || brought.libraries.some((l) => l.state !== 'built');
+  await openProject(brought.project, id, told ? undefined : SHARE.opened);
+  if (told) showReport({ id, brought });
   saveSoon();
 }
 
 export function forget(id: string): void {
+  const films = forgetFilms(id);
   const known = storedProjects();
   const gone = known.find((r) => r.id === id);
   const recent = known.filter((r) => r.id !== id);
-  keep(KEY.recent, recent);
+  keep(KEY.recent, packed(recent));
   if (id === state.id) {
     clearTimeout(timer);
     dirty = false;
@@ -373,8 +386,9 @@ export function forget(id: string): void {
       label: T.undo,
       run: () => {
         const back = [...storedProjects(), gone].sort((a, b) => b.changed - a.changed);
-        keep(KEY.recent, back);
+        keep(KEY.recent, packed(back));
         set({ recent: back, notice: null });
+        films();
       },
     });
 }

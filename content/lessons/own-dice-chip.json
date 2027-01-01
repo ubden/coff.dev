@@ -1,0 +1,221 @@
+{
+ "id": "own-dice-chip",
+ "order": 809,
+ "minutes": 30,
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Zar atan çip",
+  "en": "A chip that rolls dice"
+ },
+ "summary": {
+  "tr": "ESP32 seri hattan \"zar at\" der, yazdığın çip 1 ile 6 arasında bir sayı gönderir.",
+  "en": "The ESP32 asks for a roll over a serial line, and a chip that you wrote sends a number from 1 to 6."
+ },
+ "project": {
+  "format": 1,
+  "name": "A chip that rolls dice",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dice",
+    "item": "own/dice",
+    "at": [
+     -42.7,
+     22.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "dice",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "dice",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO25"
+    ],
+    "to": [
+     "dice",
+     "TX"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO26"
+    ],
+    "to": [
+     "dice",
+     "RX"
+    ],
+    "color": "yellow"
+   }
+  ],
+  "chips": {
+   "dice": {
+    "description": "{\n  \"name\": { \"tr\": \"Zar çipi\", \"en\": \"Dice chip\" },\n  \"pins\": { \"right\": [\"VCC\", \"TX\", \"RX\", \"GND\"] },\n  \"controls\": [\n    { \"id\": \"trick\", \"label\": { \"tr\": \"Hileli zar\", \"en\": \"Loaded dice\" }, \"type\": \"switch\" }\n  ],\n  \"look\": { \"kind\": \"board\", \"color\": \"purple\", \"text\": { \"tr\": \"Zar\", \"en\": \"Dice\" } }\n}\n",
+    "program": "// When the letter 'R' comes over the serial line it rolls the dice and sends the number as one line.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  uart_dev_t uart;\n  uint32_t trick;\n  uint8_t answer[2];\n} Chip;\n\nstatic void on_data(void *user_data, uint8_t byte) {\n  Chip *chip = user_data;\n  if (byte != 'R') {\n    printf(\"I do not know this letter: %c\\n\", byte);\n    return;\n  }\n  // The dice turns by one side each microsecond. Nobody can choose that fast.\n  int roll = get_sim_nanos() / 1000 % 6 + 1;\n  if (attr_read(chip->trick)) roll = 6;\n  chip->answer[0] = '0' + roll;\n  chip->answer[1] = '\\n';\n  uart_write(chip->uart, chip->answer, 2);\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->trick = attr_init(\"trick\", 0);\n\n  const uart_config_t config = {\n    .tx = pin_init(\"TX\", INPUT_PULLUP),\n    .rx = pin_init(\"RX\", INPUT),\n    .baud_rate = 9600,\n    .rx_data = on_data,\n    .user_data = chip,\n  };\n  chip->uart = uart_init(&config);\n}\n"
+   }
+  }
+ },
+ "chips": {
+  "dice": "// Seri hattan 'R' harfi gelince bir zar atar ve sonucu bir satır olarak gönderir.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  uart_dev_t uart;\n  uint32_t trick;\n  uint8_t answer[2];\n} Chip;\n\nstatic void on_data(void *user_data, uint8_t byte) {\n  Chip *chip = user_data;\n  if (byte != 'R') {\n    printf(\"bilmediğim bir harf: %c\\n\", byte);\n    return;\n  }\n  // Zar her mikrosaniyede bir yüz döner. Kimse o kadar hızlı seçemez.\n  int roll = get_sim_nanos() / 1000 % 6 + 1;\n  if (attr_read(chip->trick)) roll = 6;\n  chip->answer[0] = '0' + roll;\n  chip->answer[1] = '\\n';\n  uart_write(chip->uart, chip->answer, 2);\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->trick = attr_init(\"trick\", 0);\n\n  const uart_config_t config = {\n    .tx = pin_init(\"TX\", INPUT_PULLUP),\n    .rx = pin_init(\"RX\", INPUT),\n    .baud_rate = 9600,\n    .rx_data = on_data,\n    .user_data = chip,\n  };\n  chip->uart = uart_init(&config);\n}\n"
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipe güç ver",
+    "en": "Power the chip"
+   },
+   "text": {
+    "tr": "ESP32 pinleri 3,3 V ile konuşur, çip de aynı gerilimle beslenir: VCC 3V3 pinine, GND GND'ye.",
+    "en": "The pins of an ESP32 speak with 3.3 V, so the chip gets the same: VCC to 3V3 and GND to GND."
+   },
+   "pins": [
+    [
+     "dice",
+     "VCC"
+    ],
+    [
+     "dice",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çapraz bağla",
+    "en": "Cross the two wires"
+   },
+   "text": {
+    "tr": "Birinin söylediğini öbürü dinler: kartın TX pini (26) çipin RX pinine, çipin TX pini kartın RX pinine (25) gider.",
+    "en": "What one of them says the other one hears: TX of the board (26) goes to RX of the chip, and TX of the chip goes to RX of the board (25)."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO26"
+    ],
+    [
+     "dice",
+     "RX"
+    ],
+    [
+     "esp",
+     "GPIO25"
+    ],
+    [
+     "dice",
+     "TX"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı hızda konuş",
+    "en": "Speak at the same speed"
+   },
+   "text": {
+    "tr": "Çipin programında baud_rate 9600, kartın programında da Serial2.begin(9600). İkisi farklı olursa harfler bozuk gelir.",
+    "en": "The program of the chip says baud_rate 9600, and the program of the board Serial2.begin(9600). With two different speeds the letters come out wrong."
+   }
+  },
+  {
+   "title": {
+    "tr": "Zar at",
+    "en": "Roll the dice"
+   },
+   "text": {
+    "tr": "Devreyi çalıştır, seri ekrana bir şey yazıp Enter'a bas. ESP32 çipe R harfini gönderir, çip zarı atar.",
+    "en": "Switch the circuit on, type anything into the serial window and press Enter. The ESP32 sends the letter R to the chip, and the chip rolls."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hile yap",
+    "en": "Cheat"
+   },
+   "text": {
+    "tr": "Çipe tıkla ve \"Hileli zar\" anahtarını aç: artık hep 6 gelir. Böyle anahtarları ve sürgüleri çipin açıklamasına sen eklersin.",
+    "en": "Click the chip and turn on \"Loaded dice\": from now on it is always a 6. You add such switches and sliders to the description of a chip yourself."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int RX_PIN = 25;\nconst int TX_PIN = 26;\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, RX_PIN, TX_PIN);  // zar çipi bu hatta\n  Serial.println(\"Zar atmak için Enter'a bas\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    // Satırın sonuna kadar gelen her şey tek bir atış sayılır.\n    Serial.readStringUntil('\\n');\n    Serial2.print('R');\n  }\n  if (Serial2.available()) {\n    int roll = Serial2.readStringUntil('\\n').toInt();\n    Serial.print(\"Zar: \");\n    Serial.println(roll);\n    if (roll == 6) Serial.println(\"Altı geldi, bir daha at\");\n  }\n}\n",
+  "en": "const int RX_PIN = 25;\nconst int TX_PIN = 26;\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, RX_PIN, TX_PIN);  // the dice chip is on this line\n  Serial.println(\"Press Enter to roll the dice\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    // Everything up to the end of the line counts as one roll.\n    Serial.readStringUntil('\\n');\n    Serial2.print('R');\n  }\n  if (Serial2.available()) {\n    int roll = Serial2.readStringUntil('\\n').toInt();\n    Serial.print(\"Dice: \");\n    Serial.println(roll);\n    if (roll == 6) Serial.println(\"A six, roll again\");\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bilgisayar gerçekten rastgele bir sayı bulabilir mi?",
+    "en": "Can a computer really find a random number?"
+   },
+   "answer": {
+    "tr": "Tek başına bulamaz, hep aynı hesabı yapar. Bu çip senin Enter'a bastığın anı kullanır: bunu mikrosaniyesine kadar kimse bilemez.",
+    "en": "Not by itself, because it always does the same sums. This chip uses the moment at which you press Enter, and nobody knows that to a microsecond."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Press Enter to roll the dice",
+   "unsaid": "Dice:"
+  },
+  {
+   "send": "\n",
+   "run": 0.3,
+   "said": "Dice: "
+  },
+  {
+   "hold": {
+    "dice": {
+     "sense": {
+      "trick": 1
+     }
+    }
+   },
+   "send": "\n",
+   "run": 0.3,
+   "said": [
+    "Dice: 6",
+    "A six, roll again"
+   ]
+  }
+ ]
+}

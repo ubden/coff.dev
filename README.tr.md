@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 309 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 317 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -83,9 +83,11 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 
 **Çalıştır**
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır.
+- **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır. Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
+- **Kendi çiplerin.** Katalogda olmayan bir sensörü ya da çipi yaz: pinleri, sürgüleri ve C ile kısa bir program. Öteki parçalar gibi bağlanır ve denetlenir, projeyle birlikte gider. Wokwi için yazılmış [çipler](docs/custom-chips.md) de açılır.
 - **Robotlar:** tekerlekli, paletli, direksiyonlu ve yana da giden arabalar, iki, dört, altı ve sekiz bacaklılar, robot kolu, el, konveyör bandı, taretler, çizim makinesi ve dron; duvarlı, çizgili, lambalı, tozlu ve tepeli yerlerde.
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
 - **Kartlar birbiriyle konuşur:** I2C, SPI ve seri hattan; Arduino, MicroPython ya da yazmaçlarla. Mesaj listesi kimin kime ne dediğini gösterir. Hızlar farklıysa harfler bozulur ve bir ipucu iki hızı da yazar.
@@ -105,7 +107,10 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu, ekran için resim.
 - **İstersen bir yapay zekâ.** Ne istediğini yaz: devreyi masana kurar, hatayı bulup onarımı önerir ya da sana alıştırma verir. Claude ya da OpenAI için kendi anahtarın veya bilgisayarındaki bir model gerekir. Bir yanıtın yaptıklarını tek tuşla geri alırsın. Sen açana kadar kapalıdır, okullar [kilitleyebilir](docs/assistant.md) (İngilizce).
-- **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; malzeme listesi ve bağlantı tablosuyla. Wokwi devreleri de açılır.
+- **Çalışan devreyi kaydet:** en çok 30 saniye. Sonra oynat, istediğin yerde dur, o andaki voltajları oku.
+- **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; programlar, malzeme listesi ve bağlantı tablosuyla. İçine kayıt koyarsan ışıklar, ekranlar ve motorlar sayfada da oynar.
+- **Başka yerlerden ve başka yerlere:** Wokwi projeleri programları, kütüphaneleri ve denemeleriyle açılır, seninki de Wokwi projesi olarak kaydedilir. GitHub'daki bir proje adresiyle açılır. Hafıza kartındaki dosyalar projeyle birlikte saklanır ya da kart görüntüsü (`.img`) olarak girip çıkar.
+- **git için klasör.** Projeyi [düz dosyalar](docs/project-format.md) olarak kaydet: devre, her program ve her kütüphane ayrı ayrı durur.
 - **Penceresiz.** Devreleri [terminalde ya da GitHub'da çalıştırıp sına](docs/command-line.md), ya da Claude Code veya Codex senin için kurup çalıştırsın.
 
 <img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 40'ı">
@@ -121,7 +126,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır; ESP-IDF'nin `driver/rmt_tx.h` ve `driver/mcpwm.h` gibi sürücüleri çalışmaz.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
 - 1285 parçanın 840 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
-- Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
+- Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
 - Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Kart henüz Bluetooth klavye ya da fare olamaz; öteki üreticilerin nRF52 kartlarında ve micro:bit'te de henüz yok.
 - Kamera görüntüsü henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
@@ -156,7 +161,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir (İngilizce) |
+| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |

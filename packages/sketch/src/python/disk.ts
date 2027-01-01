@@ -11,6 +11,23 @@ interface File {
   time: number;
 }
 
+/** Where `import name` finds something in a folder. A folder comes before a file with the same name. */
+export function moduleIn(name: string, folder: string, isFile: (path: string) => boolean, isFolder: (path: string) => boolean): { path: string; folder?: string } | undefined {
+  const path = (folder && `${folder}/`) + name.replaceAll('.', '/');
+  if (isFolder(path)) return { path: `${path}/__init__.py`, folder: path };
+  return isFile(`${path}.py`) ? { path: `${path}.py` } : undefined;
+}
+
+/** What `..tones` means in a module. Undefined when it leads out of the package. `isPackage`: the module is the `__init__.py` of a folder. */
+export function absolute(path: string, module: string, isPackage: boolean): string | undefined {
+  const dots = /^\.*/.exec(path)![0].length;
+  if (!dots) return path;
+  const parts = module.split('.');
+  parts.splice(parts.length - (dots - 1) - (isPackage ? 0 : 1));
+  if (!parts.length || dots - (isPackage ? 1 : 0) > module.split('.').length) return undefined;
+  return [...parts, ...(path.length > dots ? [path.slice(dots)] : [])].join('.');
+}
+
 /** The files of a board. They stay when the program starts again. */
 export class Disk {
   /** Full names without the first stroke: `data/log.csv`. */
@@ -97,21 +114,35 @@ export class Disk {
     return n;
   }
 
-  /** Puts the program on it, as `main.py`. */
-  program(source: string): void {
-    const data = new TextEncoder().encode(source);
-    const there = this.files.get(`${this.home}main.py`);
-    if (!there || there.data.length !== data.length || there.data.some((b, i) => b !== data[i])) this.write(`${this.home}main.py`, data);
+  /** The files of the project that lie on it, as they were when they were put there. */
+  private readonly put = new Map<string, string>();
+  /**
+   * Puts the program on it, as `main.py`, and the files that belong to it. A list or a log that the program has written
+   * into since then stays as it is, until somebody changes it in the project. False when they do not fit.
+   */
+  program(source: string, more: ReadonlyMap<string, string> = new Map()): boolean {
+    const all = [['main.py', source] as const, ...more].map(([path, text]) => [this.home + path, text] as const);
+    const names = new Set(all.map(([path]) => path));
+    for (const path of this.put.keys()) if (!names.has(path)) {
+      this.put.delete(path);
+      this.remove(path);
+    }
+    return all.every(([path, text]) => {
+      if (this.put.get(path) === text && !path.endsWith('.py')) return true;
+      const data = new TextEncoder().encode(text);
+      const there = this.files.get(path);
+      this.put.set(path, text);
+      if (there?.data.length === data.length && there.data.every((b, i) => b === data[i])) return true;
+      const parts = path.split('/');
+      for (let i = 1; i < parts.length; i++) this.folders.add(parts.slice(0, i).join('/'));
+      return this.write(path, data);
+    });
   }
 
-  /** A file that `import name` finds: `name.py`, or the folder of a library. */
-  module(name: string): { path: string; source: string } | undefined {
-    const file = this.home + name.replaceAll('.', '/');
-    for (const path of [`${file}.py`, `${file}/__init__.py`, `lib/${file}.py`, `lib/${file}/__init__.py`]) {
-      const data = this.read(path);
-      if (data) return { path, source: new TextDecoder().decode(data) };
-    }
-    return undefined;
+  /** A file that `import name` finds in this folder: `name.py`, or a folder with this name. It may have no `__init__.py`. */
+  module(name: string, folder = this.home.slice(0, -1)): { path: string; source: string; folder?: string } | undefined {
+    const there = moduleIn(name, folder, (p) => this.files.has(p), (p) => this.folders.has(p));
+    return there && { ...there, source: new TextDecoder().decode(this.read(there.path)) };
   }
 }
 

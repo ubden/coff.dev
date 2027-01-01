@@ -12,3 +12,4 @@ export * from './faults.ts';
 export * from './search.ts';
 export * from './senses.ts';
 export * from './works.ts';
+export * from './own.ts';

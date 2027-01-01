@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Item } from '@coff/catalog';
-import type { End, Lesson, Placed, Project } from '@coff/project';
+import { isOwn, type Item } from '@coff/catalog';
+import { chipItem, type End, type Lesson, type Placed, type Project } from '@coff/project';
+import type { More } from '@coff/sketch';
 import type { Edit, Place } from '../src/code/types.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -15,10 +16,10 @@ export function itemOf(id: string): Item {
 export const LESSONS = readdirSync(resolve(root, 'content/lessons')).map((f) => f.replace('.json', ''));
 
 /** The desk of a lesson with its program, once for each board that runs it. A board can bring a program of its own instead. */
-export function lesson(id: string): { places: Place[]; place: Place; code: { tr: string; en: string } | undefined } {
-  const { project, code, language } = read(`content/lessons/${id}.json`) as Lesson;
+export function lesson(id: string): { places: Place[]; place: Place; code: { tr: string; en: string } | undefined; more: More } {
+  const { project, code, language, files } = read(`content/lessons/${id}.json`) as Lesson;
   const places = placesOf(project, language).filter((p) => p.board.code === undefined);
-  return { places, place: places[0]!, code };
+  return { places, place: places[0]!, code, more: { files: files?.en, libraries: project.libraries } };
 }
 
 /** The boards of a lesson that bring a program of their own. */
@@ -28,7 +29,7 @@ export function ownPlaces(id: string): Place[] {
 }
 
 export function placesOf(project: Project, language: Place['language'] = 'arduino'): Place[] {
-  const items = new Map<string, Item>(project.items.map(({ item }) => [item, itemOf(item)]));
+  const items = new Map<string, Item>(project.items.map(({ item }) => [item, isOwn(item) ? chipItem(item.slice(4), project.chips![item.slice(4)]!).item! : itemOf(item)]));
   return project.items.filter((i) => items.get(i.item)!.kind === 'board').map((board) => ({ project, items, board, item: items.get(board.item)!, language }));
 }
 

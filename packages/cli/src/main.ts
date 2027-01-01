@@ -1,13 +1,14 @@
-import { libraries, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
+import { libraryLines, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
-import { checkProject, tellCircuit, type Finding } from '@coff/project';
-import { boardOf, runsLinux, runsSketches, speaksPython } from '@coff/sketch';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { checkProject, tellCircuit, withFiles, type Finding, type OwnLibrary } from '@coff/project';
+import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, speaksPython } from '@coff/sketch';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { init } from './init.ts';
+import { readLibrary, readSource, withLibraries } from './folder.ts';
+import { init, put, sendBack } from './init.ts';
 import { serve } from './mcp.ts';
-import { open, read, type Opened } from './open.ts';
+import { isScenario, open, openScenario, read, type Opened } from './open.ts';
 import { Shelf } from './shelf.ts';
 import { draw, examples } from './tools.ts';
 import { work } from './work.ts';
@@ -21,13 +22,15 @@ const HELP = {
   coff check <circuit...>          looks for mistakes in the wiring
   coff run <circuit>               switches the power on and tells what happens
       --for <seconds>              how long it runs (1)
-      --program [board=]<file>     takes the program from an .ino or .py file
+      --program [board=]<file>     takes the program from an .ino or .py file, or from a folder with all its files
+      --library <zip or folder>    adds a library that is not built in (more than once is fine)
       --send <text>                types this into the serial window
       --expect <text>              fails unless the program prints this (more than once is fine)
       --reject <text>              fails if the program prints this
       --measure <part.pin>         measures volts, current and frequency
       --vcd <file>                 records the measured pins for a logic analyser
   coff test [file or folder...]    runs tests from *.check.json files, or the promises of an example
+                                   (a *.test.yaml of Wokwi next to its diagram.json works too)
       --update                     writes the pictures of displays anew
   coff tell <circuit>              the circuit in words
   coff draw <circuit> <file>       a drawing as .svg, or as an .html page that shows where each pin goes
@@ -36,9 +39,10 @@ const HELP = {
   coff boards | libraries | examples
   coff init <folder>               a folder for git with a circuit, a program, a test and a workflow
       --board <id> | --from <circuit>
+  coff export <circuit> <to>       the circuit as a project of Wokwi, in a folder or a .zip file
   coff mcp [folder]                lets an assistant build and run circuits in this folder (Model Context Protocol)
 
-A circuit is a .coff file, a page saved by Coff.dev, a diagram.json of Wokwi or example:<name>.
+A circuit is a .coff file, the folder of a project, a page saved by Coff.dev, a diagram.json of Wokwi or example:<name>.
 Everywhere: --lang tr|en, --json, --limit <seconds of real time> (60)
 Exit codes: 0 all right, 1 something is wrong with the circuit, 2 wrong use, 3 it took too long
 `,
@@ -47,13 +51,15 @@ Exit codes: 0 all right, 1 something is wrong with the circuit, 2 wrong use, 3 i
   coff check <devre...>            bağlantı hatalarını arar
   coff run <devre>                 güç verir ve ne olduğunu anlatır
       --for <saniye>               ne kadar çalışsın (1)
-      --program [kart=]<dosya>     programı bir .ino ya da .py dosyasından alır
+      --program [kart=]<dosya>     programı bir .ino ya da .py dosyasından ya da bütün dosyalarıyla bir klasörden alır
+      --library <zip ya da klasör> hazır gelmeyen bir kütüphaneyi ekler (birden çok olabilir)
       --send <yazı>                seri porta bunu yazar
       --expect <yazı>              program bunu yazmazsa hata verir (birden çok olabilir)
       --reject <yazı>              program bunu yazarsa hata verir
       --measure <parça.pin>        gerilimi, akımı ve sıklığı ölçer
       --vcd <dosya>                ölçülen pinleri mantık analizörü için kaydeder
   coff test [dosya ya da klasör...]  *.check.json dosyalarındaki sınamaları ya da bir örneğin sözlerini dener
+                                   (diagram.json yanındaki Wokwi *.test.yaml dosyaları da olur)
       --update                     ekran resimlerini yeniden yazar
   coff tell <devre>                devreyi yazıyla anlatır
   coff draw <devre> <dosya>        .svg çizim ya da pinlerin nereye gittiğini gösteren .html sayfa
@@ -62,9 +68,10 @@ Exit codes: 0 all right, 1 something is wrong with the circuit, 2 wrong use, 3 i
   coff boards | libraries | examples
   coff init <klasör>               git için devre, program, sınama ve iş akışı olan bir klasör
       --board <kart> | --from <devre>
+  coff export <devre> <yer>        devreyi Wokwi projesi olarak bir klasöre ya da .zip dosyasına yazar
   coff mcp [klasör]                bir yapay zekâ yardımcısının bu klasörde devre kurup çalıştırmasını sağlar (MCP)
 
-Devre: .coff dosyası, Coff.dev'in kaydettiği sayfa, Wokwi'nin diagram.json dosyası ya da example:<ad>.
+Devre: .coff dosyası, bir projenin klasörü, Coff.dev'in kaydettiği sayfa, Wokwi'nin diagram.json dosyası ya da example:<ad>.
 Her yerde: --lang tr|en, --json, --limit <gerçek saniye> (60)
 Çıkış kodları: 0 sorun yok, 1 devrede sorun var, 2 yanlış kullanım, 3 çok uzun sürdü
 `,
@@ -78,6 +85,7 @@ const OPTIONS = {
   limit: { type: 'string' },
   for: { type: 'string' },
   program: { type: 'string', multiple: true },
+  library: { type: 'string', multiple: true },
   send: { type: 'string' },
   expect: { type: 'string', multiple: true },
   reject: { type: 'string', multiple: true },
@@ -93,6 +101,8 @@ const OPTIONS = {
 interface TestFile {
   circuit?: unknown;
   program?: unknown;
+  /** Archives or folders. */
+  libraries?: unknown;
   check?: unknown;
   seconds?: unknown;
 }
@@ -100,14 +110,16 @@ interface TestFile {
 const shelf = new Shelf();
 
 const TEST = /\.check\.json$/;
+/** Other files that end in .yaml have nothing to do with circuits, so in a folder only these count, and only next to a diagram. */
+const THEIRS = /\.test\.ya?ml$/;
 /** Folders in which nobody keeps tests of their own. */
 const SKIPPED = new Set(['node_modules', '.git', 'dist', 'build']);
 
 const testsIn = (path: string): string[] =>
-  readdirSync(path, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (SKIPPED.has(e.name) ? [] : testsIn(join(path, e.name))) : TEST.test(e.name) ? [join(path, e.name)] : [])).sort();
+  readdirSync(path, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (SKIPPED.has(e.name) ? [] : testsIn(join(path, e.name))) : TEST.test(e.name) || (THEIRS.test(e.name) && existsSync(join(path, 'diagram.json'))) ? [join(path, e.name)] : [])).sort();
 
 /** Puts programs from files onto the boards of a circuit: `blink.ino` where there is one board, `uno=blink.ino` for more. */
-function withPrograms(opened: Opened, files: readonly [board: string | undefined, path: string][], lang: Lang): Opened {
+function withPrograms(opened: Opened, files: readonly [board: string | undefined, path: string][], lang: Lang, libraries: readonly OwnLibrary[] = []): Opened {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const boards = opened.project.items.filter((p) => runsSketches(opened.items.get(p.item)!));
   const all = new Map(files.map(([word, path]) => {
@@ -115,9 +127,12 @@ function withPrograms(opened: Opened, files: readonly [board: string | undefined
     if (!board) throw new Wrong(t(`program hangi karta? Kartlar: ${boards.map((b) => b.uid).join(', ') || 'yok'}`, `which board is the program for? Boards: ${boards.map((b) => b.uid).join(', ') || 'none'}`));
     if (runsLinux(opened.items.get(board.item)) && !/\.py$/i.test(path)) throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3`));
     const { language: _, ...rest } = board;
-    return [board, { ...rest, code: read(path, lang), ...(/\.py$/i.test(path) && { language: 'python' as const }) }];
+    const { code, files, python } = readSource(path, lang);
+    return [board, withFiles({ ...rest, code, ...(python && { language: 'python' as const }) }, files)];
   }));
-  return { ...opened, project: { ...opened.project, items: opened.project.items.map((p) => all.get(p) ?? p) } };
+  const ready = libraries.flatMap(covered);
+  const notes = ready.length ? [...opened.notes, t(`hazır geldiği için hazır olanı kullanıldı: ${ready.join(', ')}`, `built in already, so the built-in one is used: ${ready.join(', ')}`)] : opened.notes;
+  return { ...opened, notes, project: withLibraries({ ...opened.project, items: opened.project.items.map((p) => all.get(p) ?? p) }, libraries) };
 }
 
 /** Marks in the list of changes on GitHub, where the log is easily missed. */
@@ -151,6 +166,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
     };
     const patience = (seconds(v.limit, '--limit') ?? 60) * 1000;
     const need = (what: string): string => rest[0] ?? (() => { throw new Wrong(`coff ${task} ${what}`); })();
+    const added = async (paths: readonly string[] = []): Promise<OwnLibrary[]> => (await Promise.all(paths.map((p) => readLibrary(p, lang)))).flat();
     const items = (list: Item[]) => (v.json ? say(JSON.stringify(list.map(({ id, kind, brand, name, title, category, summary, chip }) => ({ id, kind, brand, name, title, category, summary, chip })), null, 1)) : list.forEach((i) => say(lineOf(i, lang))));
 
     switch (task) {
@@ -176,7 +192,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
       }
       case 'run': {
         const file = need('<circuit>');
-        const opened = withPrograms(open(file, shelf, lang), (v.program ?? []).map((p) => (/^([^=]+)=(.+)$/.exec(p)?.slice(1) as [string, string] | undefined) ?? [undefined, p]), lang);
+        const opened = withPrograms(open(file, shelf, lang), (v.program ?? []).map((p) => (/^([^=]+)=(.+)$/.exec(p)?.slice(1) as [string, string] | undefined) ?? [undefined, p]), lang, await added(v.library));
         const done = work(opened, { lang, seconds: seconds(v.for, '--for') ?? 1, steps: [], send: v.send, measure: v.measure, vcd: v.vcd, patience });
         const printed = done.printed.map((p) => p.text).join('');
         for (const w of v.expect ?? []) if (!printed.includes(w)) done.problems.push(t(`"${w}" yazılmadı`, `"${w}" was not printed`));
@@ -206,12 +222,13 @@ export async function main(words: string[], say: (text: string) => void = (text)
             if (typeof data?.circuit !== 'string') throw new Wrong(t(`${file}: "circuit" devre dosyasının adı olmalı`, `${file}: "circuit" has to be the name of a circuit file`));
             const near = (path: string) => resolve(dirname(file), path);
             const programs = typeof data.program === 'string' ? [[undefined, near(data.program)] as [undefined, string]] : Object.entries((data.program ?? {}) as Record<string, string>).map(([board, path]): [string, string] => [board, near(path)]);
-            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang);
+            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang, await added([...(v.library ?? []), ...(Array.isArray(data.libraries) ? data.libraries.map((l) => near(String(l))) : [])]));
             steps = data.check ?? opened.check ?? [{ run: 1 }];
             after = typeof data.seconds === 'number' ? data.seconds : undefined;
           } else {
-            opened = open(file, shelf, lang, PROMISED);
+            opened = isScenario(file) ? openScenario(file, shelf, lang) : open(file, shelf, lang, PROMISED);
             steps = opened.check ?? [{ run: 1 }];
+            if (!v.json) for (const note of opened.notes) complain(note);
           }
           const findings = checkProject(opened.project, opened.items).filter((f) => f.level !== 'info');
           let done: ReturnType<typeof work>;
@@ -271,7 +288,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
         return EXIT.good;
       }
       case 'libraries':
-        say(v.json ? JSON.stringify(libraries(), null, 1) : libraries().join('\n'));
+        say(v.json ? JSON.stringify(searchBuiltIn(rest.join(' ')).map(({ name, heads, about, language, chips }) => ({ name, heads, about: about[lang], language, ...(chips && { chips }) })), null, 1) : libraryLines(searchBuiltIn(rest.join(' ')), lang).join('\n') || t('Böyle bir kütüphane hazır gelmiyor. Kendininkini "--library" ile ekleyebilirsin.', 'No such library is built in. You can add your own with "--library".'));
         return EXIT.good;
       case 'examples': {
         const list = examples(shelf, lang);
@@ -282,6 +299,14 @@ export async function main(words: string[], say: (text: string) => void = (text)
       case 'init':
         for (const file of init(need('<folder>'), { from: v.from, board: v.board }, shelf, lang)) say(join(rest[0]!, file));
         return EXIT.good;
+      case 'export': {
+        const [circuit, to] = [need('<circuit> <folder or file.zip>'), rest[1]];
+        if (!to) throw new Wrong(t('coff export <devre> <klasör ya da dosya.zip>', 'coff export <circuit> <folder or file.zip>'));
+        const { files, notes } = sendBack(open(circuit, shelf, lang));
+        for (const note of notes) complain(note[lang]);
+        for (const file of put(files, to, lang)) say(file);
+        return EXIT.good;
+      }
       case 'mcp':
         await serve(shelf, rest[0] ?? '.', lang, version);
         return EXIT.good;

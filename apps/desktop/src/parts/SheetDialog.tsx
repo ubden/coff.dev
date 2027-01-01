@@ -7,6 +7,8 @@ import { handOver } from '../save.ts';
 import { app, useApp, useText } from '../store.ts';
 import { T, WIRE_COLOR } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
+import { FolderBox } from './FolderBox.tsx';
+import { TakeOut, usePageFilm } from './TakeOut.tsx';
 
 const GROUNDS = [
   ['dark', T.groundDark],
@@ -49,7 +51,8 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
 
   const png = () => sheetCanvas(sheet).toBlob((blob) => blob && handOver(blob, `${name}.png`), 'image/png');
   const svg = () => handOver(new Blob([sheetSvg(sheet)], { type: 'image/svg+xml' }), `${name}.svg`);
-  const page = () => handOver(new Blob([sheetPage(project, items, { lang, look: ground === 'dark' ? 'dark' : 'light', title, brand: 'Coff.dev' })], { type: 'text/html' }), `${name}.html`);
+  const { choice, film } = usePageFilm();
+  const page = async () => handOver(new Blob([sheetPage(project, items, { lang, look: ground === 'dark' ? 'dark' : 'light', title, brand: 'Coff.dev', film: await film() })], { type: 'text/html' }), `${name}.html`);
   const csv = (what: string, rows: (string | number)[][]) => handOver(new Blob([toCsv(rows, lang)], { type: 'text/csv' }), `${name} - ${what}.csv`);
   const partsFile = () =>
     csv(text(T.partsListWord), [
@@ -85,10 +88,11 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
           </div>
           <Button look="main" icon="save" label={text(T.savePng)} onClick={png} />
           <Button icon="save" label={text(T.saveSvg)} onClick={svg} />
-          <Button icon="save" label={text(T.savePage)} onClick={page} />
+          <Button icon="save" label={text(T.savePage)} onClick={() => void page()} />
           <Button icon="print" label={text(T.print)} onClick={() => setPaper(sheetCanvas(drawSheet(project, items, { lang, ground: 'white' }), 4000).toDataURL())} />
         </div>
         <p className="quiet sheet-note">{text(T.savePageText)}</p>
+        {choice}
         <section>
           <div className="sheet-title">
             <h3>{text(T.partsListWord)}</h3>
@@ -156,6 +160,8 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
             </table>
           </section>
         )}
+        <FolderBox project={project} title={title} />
+        <TakeOut project={project} items={items} title={title} />
         <section className="sheet-ask">
           <div className="sheet-title">
             <h3>{text(T.askWithCircuit)}</h3>

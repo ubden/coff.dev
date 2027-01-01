@@ -1,0 +1,83 @@
+/* The files of a program, in a row above the editor */
+.code-pane:has(> .code-files) { grid-template-rows: auto auto minmax(0, 1fr) auto auto var(--dock); }
+.code-pane:has(> .code-files):has(> .monitor.folded) { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+.code-files { min-width: 0; border-bottom: 1px solid var(--edge); }
+.code-files nav { display: flex; align-items: flex-start; gap: 2px; min-height: 36px; padding: 0 6px 5px 10px; }
+/* All names are in sight; only a program of very many files has to be scrolled. */
+.file-row { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-width: 0; max-height: 126px; overflow: hidden auto; scrollbar-width: thin; }
+.code-files .button.plain { flex: none; width: 30px; min-height: 30px; }
+.code-files .button.plain .icon { width: 17px; height: 17px; }
+.file-tab { flex: none; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 7px; font: 400 13px/1 var(--mono); color: var(--soft); white-space: nowrap; }
+.file-tab:hover { color: var(--text); background: var(--raised); }
+.file-tab[aria-current] { color: var(--text); background: var(--edge); }
+.file-tab:focus-visible { outline-offset: -2px; }
+.file-bad { width: 6px; height: 6px; border-radius: 50%; background: var(--caution); }
+.file-libraries { flex: none; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 7px; font-size: 14px; color: var(--soft); }
+.file-libraries:hover { color: var(--text); background: var(--raised); }
+.file-libraries .icon { width: 17px; height: 17px; }
+.file-form { display: grid; gap: 6px; padding: 6px 12px 10px; }
+.file-form > div, .file-find > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.file-form input:not([type='file']), .file-find input { flex: 1 1 140px; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--edge-strong); border-radius: 8px; background: var(--deep); font: 400 13.5px/1 var(--mono); }
+.file-form input[aria-invalid='true'] { border-color: var(--danger); }
+.file-form .button:not(.plain) { min-height: 34px; font-size: 14px; }
+.file-form p { font-size: 13px; line-height: 1.45; color: var(--soft); }
+.file-form .file-wrong { color: var(--danger); }
+.file-find { padding: 6px 12px 8px; }
+.file-find > div > span { font-size: 13px; color: var(--soft); }
+.file-find [aria-pressed] { width: 34px; height: 34px; border: 1px solid var(--edge); border-radius: 8px; font-size: 13.5px; color: var(--soft); }
+.file-find [aria-pressed='true'] { background: var(--edge); color: var(--text); }
+.file-find ul { max-height: min(220px, 30vh); margin-top: 6px; overflow: hidden auto; }
+.file-find li button { display: flex; gap: 10px; width: 100%; padding: 4px 6px; border-radius: 6px; font-size: 13px; text-align: start; }
+.file-find li button:hover { background: var(--raised); }
+.file-find li b { flex: none; font-weight: 500; color: var(--soft); }
+.file-find li code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; font-family: var(--mono); }
+.file-find mark { border-radius: 3px; background: color-mix(in srgb, var(--caution) 34%, transparent); color: inherit; }
+
+@container code-files (max-width: 430px) {
+  .file-libraries span { display: none; }
+  .file-libraries { padding: 0 7px; }
+}
+
+/* The files of an example */
+.item-text .file-name { margin-top: 18px; font: 500 14px/1.4 var(--mono); overflow-wrap: anywhere; }
+.item-text .file-name + .code { margin-top: 6px; }
+.code-files { container: code-files / inline-size; }
+
+/* The window of the libraries */
+.libraries { width: min(860px, 100% - 32px); height: calc(100% - 32px); }
+.libraries .search { margin-top: 12px; }
+.folder-ways { display: flex; flex-wrap: wrap; gap: 8px; }
+.library-told:not(:empty) { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--raised); font-size: 14px; line-height: 1.45; }
+.library-told .icon { flex: none; margin-top: 1px; color: var(--ok); }
+.library-told.wrong .icon { color: var(--caution); }
+.libraries .sheet-title + .quiet { margin-top: 6px; }
+.library-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 6px; }
+.libraries .library-kind { margin-top: 14px; }
+.library-kind h4 { font-size: 13.5px; font-weight: 600; color: var(--soft); }
+.library-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; width: 100%; padding: 7px 10px; border-radius: 8px; font-size: 14px; line-height: 1.4; text-align: start; }
+.library-row:hover { background: var(--raised); }
+.library-row b { font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
+.library-row em { grid-column: 2; font-style: normal; font-size: 13px; color: var(--ok); }
+.library-row code { grid-column: 2; grid-row: 1; font: 400 13px/1.5 var(--mono); color: var(--soft); text-align: end; }
+.library-row em + code { grid-row: 2; }
+.library-row span { grid-column: 1 / -1; color: var(--soft); }
+.library-row em ~ span { grid-column: 1; }
+.library-row[aria-expanded='true'] { border-radius: 8px 8px 0 0; background: var(--raised); }
+.library-more { display: grid; gap: 10px; margin-bottom: 8px; padding: 4px 10px 12px; border-radius: 0 0 8px 8px; background: var(--raised); font-size: 14px; }
+.library-more p { font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+.library-more .button { min-height: 32px; font-size: 14px; }
+.library-no .button { color: var(--text); }
+.library-more .library-no { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--caution); }
+.library-heads { display: grid; gap: 6px; }
+.library-heads li, .library-examples li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.library-heads code { min-width: 0; padding: 6px 9px; overflow-x: auto; border-radius: 7px; background: var(--deep); font: 400 13px/1.5 var(--mono); white-space: nowrap; }
+.library-seen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.library-seen h5, .library-examples h5 { width: 100%; margin: 4px 0 0; font-size: 13px; font-weight: 500; color: var(--soft); }
+.library-seen .chip { text-decoration: none; }
+.library-examples li { padding: 2px 0; }
+
+@media (max-width: 560px) {
+  .library-row { grid-template-columns: minmax(0, 1fr); }
+  .library-row code, .library-row em, .library-row em + code { grid-column: 1; grid-row: auto; text-align: start; overflow-wrap: anywhere; }
+  .library-heads li { flex-wrap: wrap; }
+}

@@ -1,6 +1,6 @@
 import type { Item, Text } from './types.ts';
 
-interface SenseKind {
+export interface SenseKind {
   title: Text;
   unit: string;
   min: number;

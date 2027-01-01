@@ -2,13 +2,16 @@ import { brandOf } from '@coff/catalog';
 import type { Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
+import { askAddress } from '../arrivals.ts';
 import { hasFaults, hasKits, hasLessons } from '../content.ts';
 import { CircuitThumb } from '../parts/CircuitThumb.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { OpenFolder } from '../parts/FolderBox.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { Button } from '../parts/Button.tsx';
 import { SampleSource } from '../sample.ts';
 import { forget, go, newProject, openFile, openProject, say, useApp, useItem, useText } from '../store.ts';
+import { SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
 
 const SHOWN = 'espressif/esp32-devkitc-v4';
@@ -55,10 +58,12 @@ export function HomeScreen() {
           <header>
             <h2>{recent.length ? text(T.recent) : ''}</h2>
             <Button look="soft" icon="open" label={text(T.doorOpen)} onClick={() => file.current?.click()} />
+            <OpenFolder />
+            <Button look="soft" icon="link" label={text(SHARE.fromAddress)} onClick={askAddress} />
             <input
               ref={file}
               type="file"
-              accept=".coff,.json,.zip,.html"
+              accept=".coff,.json,.zip,.html,.coffchip"
               hidden
               onChange={async (e) => {
                 const [f] = e.target.files ?? [];

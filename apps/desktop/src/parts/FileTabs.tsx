@@ -1,0 +1,222 @@
+import '../style-files.css';
+import { FILE_ROOM, isZip, kindOf, mainOf, textOf as readText, unzip, withoutFolder, wrongName, type Placed, type ProgramFile } from '@coff/project';
+import { LIBRARY_FOLDER, type More } from '@coff/sketch';
+import type { Text } from '@coff/catalog';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { allFiles, asFiles, findAll, firstLines, fullName, renamed, withMore, withoutFile, type OpenFile } from '../program.ts';
+import { MOD } from '../files.ts';
+import { app, edit, say, useText } from '../store.ts';
+import { CODE } from '../texts-code.ts';
+import { FILES } from '../texts-files.ts';
+import { T } from '../texts.ts';
+import { Button } from './Button.tsx';
+import { Icon } from './Icon.tsx';
+
+interface Props {
+  placed: Placed;
+  python: boolean;
+  code: string;
+  more: More;
+  /** The file that is open. */
+  open: OpenFile;
+  /** Files with something wrong in them. */
+  bad: ReadonlySet<OpenFile>;
+  onOpen: (file: OpenFile, line?: number, col?: number) => void;
+  /** Files from the computer. While nothing was written, one of them becomes the program. */
+  onBring: (files: ProgramFile[]) => void;
+  onLibraries: () => void;
+}
+
+const filled = (t: Text, word: string): Text => ({ tr: t.tr.replace('{}', word), en: t.en.replace('{}', word) });
+/** Files of the other language stay with the board, but would only be in the way here. */
+const belongs = (name: string, python: boolean): boolean => (python ? !['sketch', 'source', 'header'].includes(kindOf(name)) : kindOf(name) !== 'python');
+
+/** The files of a program in the order of the Arduino IDE, with what can be done to them. */
+export function FileTabs({ placed, python, code, more, open, bad, onOpen, onBring, onLibraries }: Props) {
+  const text = useText();
+  const { uid } = placed;
+  const [asking, setAsking] = useState<'add' | 'rename'>();
+  const [seeking, setSeeking] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  /** Whoever works with the keyboard goes on at the button that opened the form. */
+  const back = (row: string) => box.current?.querySelector<HTMLElement>(`${row} > [aria-expanded="true"]`)?.focus();
+  const names = (placed.files ?? []).map((f) => f.name).filter((n) => belongs(n, python));
+  const foreign = open?.startsWith(LIBRARY_FOLDER) ? open : undefined;
+  const own = open !== undefined && !foreign ? open : undefined;
+
+  const remove = (name: string) => {
+    const file = placed.files?.find((f) => f.name === name);
+    if (!file) return;
+    onOpen(undefined);
+    edit(withoutFile(app().history.now, uid, name));
+    const { id } = app();
+    say(filled(FILES.removed, name), {
+      label: T.undo,
+      run: () => {
+        say(null);
+        if (app().id !== id) return;
+        edit(withMore(app().history.now, uid, [file]));
+        onOpen(name);
+      },
+    });
+  };
+  const tab = (name: OpenFile, label: string, title?: string) => (
+    <button key={label} type="button" className="file-tab" aria-current={name === open ? 'true' : undefined} title={title} onClick={() => (setAsking(undefined), onOpen(name))} onKeyDown={(e) => e.key === 'F2' && name === own && name !== undefined && setAsking('rename')} onDoubleClick={() => name !== undefined && name === own && setAsking('rename')}>
+      {label}
+      {bad.has(name) && <i className="file-bad" title={text(CODE.problems)} />}
+    </button>
+  );
+  return (
+    <div className="code-files" ref={box}>
+      <nav aria-label={text(FILES.files)}>
+        <div className="file-row">
+          {tab(undefined, mainOf(python ? 'python' : undefined), text(FILES.main))}
+          {names.map((n) => tab(n, n))}
+          {foreign && tab(foreign, foreign.slice(LIBRARY_FOLDER.length), text(FILES.library))}
+          {foreign && <Button look="plain" icon="close" label={text(filled(FILES.closeFile, foreign.split('/').at(-1)!))} onClick={() => onOpen(undefined)} />}
+          {own && <Button look="plain" icon="pen" label={`${text(FILES.rename)} (F2)`} aria-expanded={asking === 'rename'} onClick={() => setAsking(asking === 'rename' ? undefined : 'rename')} />}
+          {own && <Button look="plain" icon="trash" label={text(filled(FILES.remove, own))} onClick={() => remove(own)} />}
+          <Button look="plain" icon="plus" label={text(FILES.add)} aria-expanded={asking === 'add'} onClick={() => setAsking(asking === 'add' ? undefined : 'add')} />
+        </div>
+        {names.length > 0 && <Button look="plain" icon="search" label={text(FILES.findAll)} aria-expanded={seeking} onClick={() => setSeeking(!seeking)} />}
+        <button type="button" className="file-libraries" title={text(FILES.librariesHint)} onClick={onLibraries}>
+          <Icon name="book" />
+          <span>{text(FILES.libraries)}</span>
+        </button>
+      </nav>
+      {asking && (asking === 'add' || own) && (
+        <NameForm
+          key={asking}
+          start={asking === 'rename' ? own! : ''}
+          python={python}
+          others={(placed.files ?? []).map((f) => f.name).filter((n) => asking === 'add' || n !== own)}
+          language={placed.language}
+          onBring={asking === 'add' ? onBring : undefined}
+          onClose={() => (back('.file-row'), setAsking(undefined))}
+          onName={(name) => {
+            setAsking(undefined);
+            if (asking === 'rename') {
+              if (name !== own) edit(renamed(app().history.now, uid, own!, name));
+              return onOpen(name);
+            }
+            if ((placed.files?.length ?? 0) >= FILE_ROOM.files) return say(FILES.tooMany);
+            const first = firstLines(name, placed.files);
+            edit(withMore(app().history.now, uid, [{ name, text: first }]));
+            onOpen(name, first.split('\n').length);
+          }}
+        />
+      )}
+      {seeking && <FindFiles code={code} more={more} python={python} onOpen={onOpen} onClose={() => (back('nav'), setSeeking(false))} />}
+    </div>
+  );
+}
+
+function NameForm({ start, others, language, python, onName, onBring, onClose }: { start: string; others: readonly string[]; language: string | undefined; python: boolean; onName: (name: string) => void; onBring: ((files: ProgramFile[]) => void) | undefined; onClose: () => void }) {
+  const text = useText();
+  const [typed, setTyped] = useState(start);
+  const [wrong, setWrong] = useState<Text>();
+  const input = useRef<HTMLInputElement>(null);
+  const take = async (files: readonly File[]) => {
+    const { found, lost } = await readPicked(files);
+    if (lost.length) say(filled(FILES.notText, lost.slice(0, 5).join(', ')));
+    if (!found.length) return;
+    onClose();
+    onBring!(found);
+  };
+  return (
+    <form
+      className="file-form"
+      onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const name = fullName(typed, python);
+        const bad = wrongName(name, language, others);
+        setWrong(bad);
+        if (!bad) onName(name);
+      }}
+    >
+      <div>
+        <input autoFocus value={typed} aria-label={text(FILES.name)} aria-invalid={!!wrong} placeholder={python ? 'notes.py' : 'Lamp.h'} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={(e) => (setTyped(e.target.value), setWrong(undefined))} />
+        <button type="submit" className="button main">
+          <span>{text(start ? FILES.save : FILES.create)}</span>
+        </button>
+        {onBring && <Button icon="open" label={text(FILES.fromComputer)} onClick={() => input.current?.click()} />}
+        <Button look="plain" icon="close" label={text(FILES.cancel)} onClick={onClose} />
+        {onBring && <input ref={input} type="file" multiple hidden onChange={(e) => (void take([...(e.target.files ?? [])]), (e.target.value = ''))} />}
+      </div>
+      {wrong ? (
+        <p role="alert" className="file-wrong">
+          {text(wrong)}
+        </p>
+      ) : (
+        <p>{start ? kindOf(start) === 'header' && text(FILES.renameHint) : `${text(python ? FILES.addHintPython : FILES.addHint)} ${text(FILES.jumpHint).replace('{}', MOD.replace('+', ''))}`}</p>
+      )}
+    </form>
+  );
+}
+
+/** Texts out of files and archives that a person picked. */
+export async function readPicked(files: readonly File[]): Promise<{ found: ProgramFile[]; lost: string[] }> {
+  const found: { name: string; text: string }[] = [];
+  const lost: string[] = [];
+  for (const f of files.slice(0, FILE_ROOM.files)) {
+    try {
+      if (f.size > FILE_ROOM.all) throw new Error('too big');
+      const data = new Uint8Array(await f.arrayBuffer());
+      // An archive of a sketch has its folder around it.
+      const loose = isZip(data) ? withoutFolder(await unzip(data, (n) => kindOf(n) !== 'other'), /\.(ino|py|h|cpp)$/i) : [{ name: f.name.normalize('NFC'), data }];
+      for (const l of loose) {
+        const text = l.data.length <= FILE_ROOM.file * 3 ? readText(l.data) : undefined;
+        if (text === undefined || text.length > FILE_ROOM.file) lost.push(l.name);
+        else found.push({ name: l.name, text });
+      }
+    } catch {
+      lost.push(f.name);
+    }
+  }
+  const good = asFiles(found);
+  return { found: good, lost: [...lost, ...found.filter((f) => !good.some((g) => g.name === f.name)).map((f) => f.name)] };
+}
+
+const MOST = 200;
+
+/** Searches all files of the program at once. */
+function FindFiles({ code, more, python, onOpen, onClose }: { code: string; more: More; python: boolean; onOpen: Props['onOpen']; onClose: () => void }) {
+  const text = useText();
+  const [typed, setTyped] = useState(() => getSelection()?.toString().split('\n')[0]!.slice(0, 80) ?? '');
+  const [exact, setExact] = useState(false);
+  const words = useDeferredValue(typed);
+  const files = useMemo(() => allFiles(code, more, python).filter((f) => f.file === undefined || belongs(f.file, python)), [code, more.files, more.libraries, python]);
+  const hits = useMemo(() => findAll(files, words, exact, MOST), [files, words, exact]);
+  const name = (file: OpenFile) => file?.replace(LIBRARY_FOLDER, '') ?? mainOf(python ? 'python' : undefined);
+  return (
+    <div className="file-find" role="search" onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}>
+      <div>
+        <input autoFocus value={typed} type="search" aria-label={text(FILES.findAll)} placeholder={text(FILES.findAll)} spellCheck={false} onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && hits[0] && onOpen(hits[0].file, hits[0].line, hits[0].from + 1)} />
+        <button type="button" aria-pressed={exact} title={text(CODE.exact)} aria-label={text(CODE.exact)} onClick={() => setExact(!exact)}>
+          Aa
+        </button>
+        <span role="status">{!words ? '' : !hits.length ? text(FILES.foundNone) : hits.length === 1 ? text(FILES.foundOne) : text(hits.length === MOST ? FILES.foundMost : FILES.found).replace('{}', String(hits.length))}</span>
+        <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
+      </div>
+      {hits.length > 0 && (
+        <ul>
+          {hits.map((h, i) => (
+            <li key={i}>
+              <button type="button" onClick={() => onOpen(h.file, h.line, h.from + 1)}>
+                <b>
+                  {name(h.file)}:{h.line}
+                </b>
+                <code>
+                  {h.text.slice(Math.max(0, h.from - 40), h.from).trimStart()}
+                  <mark>{h.text.slice(h.from, h.from + h.length)}</mark>
+                  {h.text.slice(h.from + h.length, h.from + h.length + 80)}
+                </code>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

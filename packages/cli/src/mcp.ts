@@ -14,7 +14,7 @@ const [PARSE, REQUEST, METHOD, PARAMS, VERSION] = [-32700, -32600, -32601, -3260
 const DAY = 86_400_000;
 
 const INSTRUCTIONS =
-  'Coff.dev is an electronics laboratory. Look up parts with find_parts and describe_part instead of guessing pins and limits, build with write_circuit, then run_circuit to see whether the circuit and its program really do what they should. Only tell a person that something works after a run was all right. The simulation is not the real thing: for mains voltage, batteries and heat it gives no all-clear.';
+  'Coff.dev is an electronics laboratory. Look up parts with find_parts and describe_part instead of guessing pins and limits, build with write_circuit (and write_chip for a chip that is not in the catalogue), then run_circuit to see whether the circuit and its program really do what they should. Only tell a person that something works after a run was all right. The simulation is not the real thing: for mains voltage, batteries and heat it gives no all-clear.';
 
 interface Request {
   jsonrpc?: unknown;

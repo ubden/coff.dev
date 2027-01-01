@@ -1,0 +1,568 @@
+{
+ "id": "pico-light-bar",
+ "order": 801,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi modülün: ışık çubuğu",
+  "en": "Your own module: a light bar"
+ },
+ "summary": {
+  "tr": "Beş LED, düğmeyi ne kadar çevirdiğini gösterir; çubuğu yakan kod ayrı bir dosyada durur.",
+  "en": "Five LEDs show how far the knob is turned, and the code for the bar lives in a file of its own."
+ },
+ "project": {
+  "format": 1,
+  "name": "Your own module: a light bar",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.09,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     68.22,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     83.46,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     89.57,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     98.7,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     104.81,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     113.94,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     120.05,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led5",
+    "item": "generic/led-5mm",
+    "at": [
+     129.18,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     145.43,
+     23.19
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b35"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "b41"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j58"
+    ],
+    "to": [
+     "bb",
+     "R+47"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j60"
+    ],
+    "to": [
+     "bb",
+     "R-49"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j59"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Beş LED, beş direnç",
+    "en": "Five LEDs, five resistors"
+   },
+   "text": {
+    "tr": "LED'lerin uzun bacakları 27, 33, 39, 45 ve 51. sütunlara gelir. 470 Ω dirençle her birinden yaklaşık 3 mA geçer; bu, Pico'nun bir pini için rahattır.",
+    "en": "The long legs of the LEDs go to columns 27, 33, 39, 45 and 51. With 470 Ω about 3 mA flows through each, which is easy for a pin of the Pico."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ],
+    [
+     "led4",
+     "A"
+    ],
+    [
+     "led5",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pinleri sırayla bağla",
+    "en": "Connect the pins in order"
+   },
+   "text": {
+    "tr": "GP15 birinci, GP14 ikinci, GP13 üçüncü, GP12 dördüncü, GP11 beşinci LED'e gider. Programdaki liste de bu sıradadır.",
+    "en": "GP15 goes to the first LED, GP14 to the second, GP13 to the third, GP12 to the fourth and GP11 to the fifth. The list in the program has the same order."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ],
+    [
+     "pico",
+     "GP13"
+    ],
+    [
+     "pico",
+     "GP12"
+    ],
+    [
+     "pico",
+     "GP11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Potansiyometreyi tak",
+    "en": "Put in the potentiometer"
+   },
+   "text": {
+    "tr": "Kenar bacakları 3,3V ile GND'ye, orta bacağı GP26'ya gider. Çevirdikçe orta bacağın gerilimi 0 ile 3,3V arasında değişir.",
+    "en": "Its outer legs go to 3.3V and GND, the middle one to GP26. As you turn it, the voltage of the middle leg moves between 0 and 3.3V."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "bar.py bir modüldür",
+    "en": "bar.py is a module"
+   },
+   "text": {
+    "tr": "Bar sınıfı bar.py dosyasındadır. show(0.6) çubuğun yüzde 60'ını, yani beş LED'in üçünü yakar. Gerçek kartta bu dosyayı main.py'nin yanına kaydedersin.",
+    "en": "The class Bar is in the file bar.py. show(0.6) lights 60 percent of the bar, which is three of five LEDs. On a real board you save this file next to main.py."
+   }
+  },
+  {
+   "title": {
+    "tr": "main.py onu içeri alır",
+    "en": "main.py brings it in"
+   },
+   "text": {
+    "tr": "from bar import Bar satırı modülü okur. Isı, ses ya da pil göstergesi yaparken bar.py'yi hiç değiştirmeden yeniden kullanabilirsin.",
+    "en": "The line from bar import Bar reads the module. For a gauge of heat, sound or a battery you can use bar.py again without changing it."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, Pin\nfrom time import sleep_ms\nfrom bar import Bar\n\nknob = ADC(Pin(26))\nbar = Bar([15, 14, 13, 12, 11])\n\nwhile True:\n    bar.show(knob.read_u16() / 65535)\n    sleep_ms(20)\n",
+  "en": "from machine import ADC, Pin\nfrom time import sleep_ms\nfrom bar import Bar\n\nknob = ADC(Pin(26))\nbar = Bar([15, 14, 13, 12, 11])\n\nwhile True:\n    bar.show(knob.read_u16() / 65535)\n    sleep_ms(20)\n"
+ },
+ "files": {
+  "tr": [
+   {
+    "name": "bar.py",
+    "text": "# LED'lerden yapılmış bir gösterge çubuğu\nfrom machine import Pin\n\n\nclass Bar:\n    def __init__(self, pins):\n        self.lamps = [Pin(n, Pin.OUT) for n in pins]\n\n    def show(self, share):\n        # share: 0 ile 1 arası\n        lit = round(share * len(self.lamps))\n        for i, lamp in enumerate(self.lamps):\n            lamp.value(i < lit)\n"
+   }
+  ],
+  "en": [
+   {
+    "name": "bar.py",
+    "text": "# A bar of LEDs that shows how much\nfrom machine import Pin\n\n\nclass Bar:\n    def __init__(self, pins):\n        self.lamps = [Pin(n, Pin.OUT) for n in pins]\n\n    def show(self, share):\n        # share: from 0 to 1\n        lit = round(share * len(self.lamps))\n        for i, lamp in enumerate(self.lamps):\n            lamp.value(i < lit)\n"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çubuğa üç LED daha eklersen bar.py'de ne değişir?",
+    "en": "What changes in bar.py if you add three more LEDs?"
+   },
+   "answer": {
+    "tr": "Hiçbir şey. Çubuğun uzunluğunu listeden sayar; yalnız main.py'deki pin listesi uzar.",
+    "en": "Nothing. It counts how long the list is; only the list of pins in main.py gets longer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.42
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": false,
+    "led4": false,
+    "led5": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": true,
+    "led5": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.64
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": false,
+    "led5": false
+   }
+  }
+ ]
+}

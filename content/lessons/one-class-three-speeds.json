@@ -1,0 +1,352 @@
+{
+ "id": "one-class-three-speeds",
+ "order": 800,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bir sınıf, üç ayrı hız",
+  "en": "One class, three speeds"
+ },
+ "summary": {
+  "tr": "Üç LED kendi hızında yanıp söner; hepsi aynı sınıftan gelir ve sınıf kendi dosyalarında durur.",
+  "en": "Three LEDs blink at their own speed. All of them come from one class, and the class lives in files of its own."
+ },
+ "project": {
+  "format": 1,
+  "name": "One class, three speeds",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     124.56,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     144.88,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç LED, üç direnç",
+    "en": "Three LEDs, three resistors"
+   },
+   "text": {
+    "tr": "LED'lerin uzun bacakları 6, 14 ve 22. sütunlara, kısa bacakları hemen sağlarına gelir. 220 Ω direnç her LED'den yaklaşık 14 mA geçirir.",
+    "en": "The long legs of the LEDs go to columns 6, 14 and 22, the short legs right next to them. The 220 Ω resistors let about 14 mA through each LED."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pinleri bağla",
+    "en": "Connect the pins"
+   },
+   "text": {
+    "tr": "D2 kırmızıya, D3 sarıya, D4 yeşile gider. Kısa bacaklar eksi rayda buluşur, ray da GND'ye bağlanır.",
+    "en": "D2 goes to red, D3 to yellow and D4 to green. The short legs meet on the minus rail, and the rail goes to GND."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Blinker.h ne yaptığını söyler",
+    "en": "Blinker.h says what it does"
+   },
+   "text": {
+    "tr": "Program üç dosyadan oluşur. Blinker.h sınıfın fonksiyonlarını ve sakladığı bilgileri sayar: pini, süresi, son değiştiği an. #pragma once dosyanın iki kez okunmasını önler.",
+    "en": "The program has three files. Blinker.h lists the functions of the class and what it remembers: its pin, its time and when it changed last. #pragma once keeps the file from being read twice."
+   }
+  },
+  {
+   "title": {
+    "tr": "Blinker.cpp nasıl yaptığını",
+    "en": "Blinker.cpp says how"
+   },
+   "text": {
+    "tr": "update() delay kullanmaz, yalnız saate bakar: süre dolduysa LED'i değiştirir, dolmadıysa hemen döner. Bu yüzden üç LED birbirini bekletmez.",
+    "en": "update() does not use delay, it only looks at the clock: if the time is over it switches the LED, if not it returns at once. That is why no LED has to wait for another."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ana dosya kısa kalır",
+    "en": "The main file stays short"
+   },
+   "text": {
+    "tr": "Ana dosya sınıfı #include \"Blinker.h\" ile alır ve ondan üç nesne yapar. Kod penceresinde dosya adına tıklayıp öteki dosyaları aç, + ile yenisini ekle.",
+    "en": "The main file gets the class with #include \"Blinker.h\" and makes three objects from it. In the code window, click the name of a file to open it, and add a new one with +."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include \"Blinker.h\"\n\nBlinker red(2, 250);\nBlinker yellow(3, 400);\nBlinker green(4, 700);\n\nvoid setup() {\n  red.begin();\n  yellow.begin();\n  green.begin();\n}\n\nvoid loop() {\n  red.update();\n  yellow.update();\n  green.update();\n}\n",
+  "en": "#include \"Blinker.h\"\n\nBlinker red(2, 250);\nBlinker yellow(3, 400);\nBlinker green(4, 700);\n\nvoid setup() {\n  red.begin();\n  yellow.begin();\n  green.begin();\n}\n\nvoid loop() {\n  red.update();\n  yellow.update();\n  green.update();\n}\n"
+ },
+ "files": {
+  "tr": [
+   {
+    "name": "Blinker.h",
+    "text": "#pragma once\n#include <Arduino.h>\n\n// Beklemeden yanıp sönen bir LED\nclass Blinker {\n public:\n  Blinker(int pin, unsigned long time);\n  void begin();\n  void update();  // loop() içinde hep çağır\n\n private:\n  int _pin;\n  unsigned long _time;         // iki değişme arası (ms)\n  unsigned long _changed = 0;  // son değiştiği an\n  bool _on = false;\n};\n"
+   },
+   {
+    "name": "Blinker.cpp",
+    "text": "#include \"Blinker.h\"\n\nBlinker::Blinker(int pin, unsigned long time) : _pin(pin), _time(time) {}\n\nvoid Blinker::begin() {\n  pinMode(_pin, OUTPUT);\n}\n\nvoid Blinker::update() {\n  if (millis() - _changed < _time) return;\n  _changed += _time;\n  _on = !_on;\n  digitalWrite(_pin, _on);\n}\n"
+   }
+  ],
+  "en": [
+   {
+    "name": "Blinker.h",
+    "text": "#pragma once\n#include <Arduino.h>\n\n// An LED that blinks without waiting\nclass Blinker {\n public:\n  Blinker(int pin, unsigned long time);\n  void begin();\n  void update();  // call it in loop() all the time\n\n private:\n  int _pin;\n  unsigned long _time;         // between two changes (ms)\n  unsigned long _changed = 0;  // when it changed last\n  bool _on = false;\n};\n"
+   },
+   {
+    "name": "Blinker.cpp",
+    "text": "#include \"Blinker.h\"\n\nBlinker::Blinker(int pin, unsigned long time) : _pin(pin), _time(time) {}\n\nvoid Blinker::begin() {\n  pinMode(_pin, OUTPUT);\n}\n\nvoid Blinker::update() {\n  if (millis() - _changed < _time) return;\n  _changed += _time;\n  _on = !_on;\n  digitalWrite(_pin, _on);\n}\n"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dördüncü bir LED için hangi dosyayı değiştirirsin?",
+    "en": "Which file do you change for a fourth LED?"
+   },
+   "answer": {
+    "tr": "Yalnız ana dosyayı. Bir nesne, bir begin() ve bir update() satırı eklersin; sınıf olduğu gibi kalır.",
+    "en": "Only the main file. You add one object, one begin() and one update(); the class stays as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "led1": false,
+    "led2": true,
+    "led3": false
+   }
+  },
+  {
+   "run": 0.75,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true
+   }
+  },
+  {
+   "run": 0.6,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false
+   }
+  }
+ ]
+}

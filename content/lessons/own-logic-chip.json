@@ -1,0 +1,357 @@
+{
+ "id": "own-logic-chip",
+ "order": 807,
+ "minutes": 25,
+ "topic": "light",
+ "level": "middle",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi mantık çipin",
+  "en": "Your own logic chip"
+ },
+ "summary": {
+  "tr": "Çipi sen yazdın: düğmeye bir basınca LED yanar, bir daha basınca söner.",
+  "en": "You wrote this chip: one press of the button turns the LED on, the next one turns it off."
+ },
+ "project": {
+  "format": 1,
+  "name": "Your own logic chip",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-holder-18650",
+    "at": [
+     -19.85,
+     -50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "own/on-off",
+    "at": [
+     35.25,
+     22.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     14.73,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     42.67,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     51.8,
+     1.48
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ],
+  "chips": {
+   "on-off": {
+    "description": "{\n  \"name\": { \"tr\": \"Aç kapa çipi\", \"en\": \"On and off chip\" },\n  \"pins\": [\"BUTTON\", \"\", \"\", \"GND\", \"OUT\", \"\", \"\", \"VCC\"],\n  \"look\": { \"kind\": \"dip\", \"text\": \"ON/OFF\" }\n}\n",
+    "program": "// One press switches on, the next one off. Its real name is T flip-flop.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define SHAKE 50000000  // 50 ms in nanoseconds\n\ntypedef struct {\n  pin_t out;\n  bool on;\n  uint64_t last;\n} Chip;\n\n// Runs each time the button pin goes from 1 to 0.\nstatic void on_press(void *user_data, pin_t pin, uint32_t value) {\n  Chip *chip = user_data;\n  uint64_t now = get_sim_nanos();\n  // The metal in a button shakes. What comes right after a press is still the same press.\n  if (now - chip->last < SHAKE) return;\n  chip->last = now;\n  chip->on = !chip->on;\n  pin_write(chip->out, chip->on);\n  printf(\"%s\\n\", chip->on ? \"on\" : \"off\");\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->on = false;\n  chip->last = 0;\n  chip->out = pin_init(\"OUT\", OUTPUT);\n  pin_t button = pin_init(\"BUTTON\", INPUT_PULLUP);\n\n  const pin_watch_config_t watch = {\n    .edge = FALLING,\n    .pin_change = on_press,\n    .user_data = chip,\n  };\n  pin_watch(button, &watch);\n}\n"
+   }
+  }
+ },
+ "chips": {
+  "on-off": "// Bir basış açar, sonraki basış kapatır. Gerçek adı: T tipi flip-flop.\n#include \"wokwi-api.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define SHAKE 50000000  // 50 ms, nanosaniye olarak\n\ntypedef struct {\n  pin_t out;\n  bool on;\n  uint64_t last;\n} Chip;\n\n// Düğme pini 1'den 0'a her indiğinde çalışır.\nstatic void on_press(void *user_data, pin_t pin, uint32_t value) {\n  Chip *chip = user_data;\n  uint64_t now = get_sim_nanos();\n  // Düğmenin içindeki metal titrer. Hemen ardından gelenler aynı basıştır.\n  if (now - chip->last < SHAKE) return;\n  chip->last = now;\n  chip->on = !chip->on;\n  pin_write(chip->out, chip->on);\n  printf(\"%s\\n\", chip->on ? \"açık\" : \"kapalı\");\n}\n\nvoid chip_init(void) {\n  Chip *chip = malloc(sizeof(Chip));\n  chip->on = false;\n  chip->last = 0;\n  chip->out = pin_init(\"OUT\", OUTPUT);\n  pin_t button = pin_init(\"BUTTON\", INPUT_PULLUP);\n\n  const pin_watch_config_t watch = {\n    .edge = FALLING,\n    .pin_change = on_press,\n    .user_data = chip,\n  };\n  pin_watch(button, &watch);\n}\n"
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Put the chip in"
+   },
+   "text": {
+    "tr": "Bu çip katalogda yok, onu bu örnek için yazdık. Çentiğin yanındaki bacak 1 numaradır, düğme oraya gelir. Pinlerini ve programını masada \"Çipi düzenle\" ile görürsün.",
+    "en": "This chip is not in the catalogue, it was written for this example. The leg beside the notch is number 1, the button goes there. \"Edit the chip\" on the desk shows its pins and its program."
+   },
+   "pins": [
+    [
+     "chip",
+     "BUTTON"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pili bağla",
+    "en": "Connect the battery"
+   },
+   "text": {
+    "tr": "Çip de elektrik ister: VCC artıya, GND eksiye gider. Çipler 1,8 ile 5,5 V arasında çalışır, tek lityum pil 3,7 V verir. Pilin iki ucunu birbirine değdirme.",
+    "en": "The chip needs power too: VCC goes to plus, GND to minus. The chip works from 1.8 to 5.5 V, and one lithium cell gives 3.7 V. Never let the two ends of the cell touch."
+   },
+   "pins": [
+    [
+     "chip",
+     "VCC"
+    ],
+    [
+     "chip",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğmenin bir ucu BUTTON pinine, öbürü GND'ye gider. Direnç gerekmez: çip bu pini içeriden artıya çeker, düğme basılınca 0 yapar.",
+    "en": "One side of the button goes to BUTTON, the other one to GND. No resistor is needed: the chip pulls this pin up by itself, and the button makes it 0."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "chip",
+     "BUTTON"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i bağla",
+    "en": "Connect the LED"
+   },
+   "text": {
+    "tr": "OUT pini 220 Ω dirençle LED'i yakar. Akım 7 mA kadardır, çipin pini 20 mA'ye dayanır.",
+    "en": "OUT lights the LED through 220 Ω. That makes about 7 mA, and a pin of the chip can take 20 mA."
+   },
+   "pins": [
+    [
+     "chip",
+     "OUT"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çalıştır ve bas",
+    "en": "Run it and press"
+   },
+   "text": {
+    "tr": "Düğmeye bas, bırak: LED yanık kalır. Sonraki basış söndürür. Çip düğmenin son halini hatırlar, bunu yapan \"on\" adlı değişkendir.",
+    "en": "Press the button and let go: the LED stays on. The next press turns it off. The chip remembers, and what remembers is the variable called \"on\"."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programdaki \"if (now - chip->last < SHAKE) return;\" satırını silersen gerçek bir düğmede ne olur?",
+    "en": "What happens with a real button if you delete the line \"if (now - chip->last < SHAKE) return;\"?"
+   },
+   "answer": {
+    "tr": "Metal titrediği için tek basış birkaç basış sayılır. LED bazen yanar, bazen yanmaz.",
+    "en": "The metal shakes, so one press counts as several. Sometimes the LED comes on, sometimes not."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "chip.BUTTON": [
+     3.6,
+     3.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     5,
+     9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

@@ -256,6 +256,8 @@ export const WORKS = {
  * bytes is written in packages/sketch/src/devices. Pins of I2C and SPI are found by their functions.
  */
 export const DEVICES = {
+  /** A chip that a person wrote, see own.ts. No item of the catalogue works like this. */
+  own: {},
   // Displays and lights
   ssd1306: {},
   sh1106: {},
