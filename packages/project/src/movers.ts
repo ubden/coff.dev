@@ -444,7 +444,7 @@ export function buildMover(kit: Kit): boolean {
       // The current of a coil goes through one switch on its way in and through another on its way out.
       const lost = [works.drive![0]!.high, works.drive![0]!.low].reduce((sum, pairs) => sum + (pairs ? (pairs.at(-1)![0] / pairs.at(-1)![1]) * 1000 : 0), 0);
       // Resistors on the board hold these while no signal does.
-      for (const id of [...list('size'), ...list('off')]) add(new Line(uid, [id, minus], [node(id), gnd], 1 / 100_000));
+      for (const id of [...list('size'), ...list('off')]) if (!works.lights?.[id]) add(new Line(uid, [id, minus], [node(id), gnd], 1 / 100_000));
       const [fault, wakes] = [list('fault')[0], list('sleep')[0]];
       if (fault && wakes) add(new Line(uid, [fault, wakes], [node(fault), node(wakes)], 1 / 10_000));
       const runs = () => bit(0) && !bit(off) && bit(sleep, true) && bit(reset, true);

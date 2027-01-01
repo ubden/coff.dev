@@ -95,17 +95,66 @@ export const pinDirection = (p: Placed, pin: Pin): number | undefined => (pin.si
 /** Half holes count too: such boards are used with pins soldered on. */
 const plugs = (pin: Pin): boolean => pin.style === undefined || pin.style === 'header' || pin.style === 'lead' || pin.style === 'castellated';
 
+const legs = new WeakMap<Item, readonly Pin[]>();
+
+/** Pins that go into a breadboard. A board stands on its two long rows: nobody solders legs to the pins along its short side, because they would be joined with others. */
+function legsInto(item: Item): readonly Pin[] {
+  const known = legs.get(item);
+  if (known) return known;
+  let all: readonly Pin[] = item.pins.filter(plugs);
+  if (item.kind === 'board')
+    for (const way of [0, 1] as const) {
+      const rows = new Map<number, Pin[]>();
+      for (const pin of all) rows.set(Math.round(pin.at[way] * 10), [...(rows.get(Math.round(pin.at[way] * 10)) ?? []), pin]);
+      const [one, two] = [...rows].sort((a, b) => b[1].length - a[1].length);
+      const gap = one && two ? Math.abs(one[0] - two[0]) / 10 : 0;
+      if (one && two && two[1].length >= 6 && gap > 7 && gap < 28) {
+        const both = new Set([...one[1], ...two[1]]);
+        all = all.filter((pin) => both.has(pin));
+        break;
+      }
+    }
+  legs.set(item, all);
+  return all;
+}
+
 /** Breadboard holes under the pins of an item: [pin of the item, hole]. */
 export function pluggedHoles(p: Placed, item: Item, board: Placed, boardItem: Item): [string, string][] {
   const holes = holeIndex(boardItem);
   if (!holes || p.uid === board.uid) return [];
   const out: [string, string][] = [];
-  for (const pin of item.pins) {
-    if (!plugs(pin)) continue;
+  for (const pin of legsInto(item)) {
     const hole = holes.near(toItem(board, boardItem, toDesk(p, item, pin.at)));
     if (hole) out.push([pin.id, hole]);
   }
   return out;
+}
+
+/** The holes of this breadboard that something is in, each with who came first and how many more came. */
+export function usedHoles(project: Project, items: Items, board: Placed, boardItem: Item): Map<string, End[]> {
+  const used = new Map<string, End[]>();
+  const put = (hole: string, who: End) => used.set(hole, [...(used.get(hole) ?? []), who]);
+  for (const p of project.items) {
+    const item = items.get(p.item);
+    if (item && item.category !== 'breadboard') for (const [pin, hole] of pluggedHoles(p, item, board, boardItem)) put(hole, [p.uid, pin]);
+  }
+  for (const { from, to } of project.wires)
+    for (const [one, other] of [[from, to], [to, from]] as const) if (one[0] === board.uid) put(one[1], other);
+  return used;
+}
+
+/** A hole takes one wire or one leg. This is the end itself, or the closest free hole that is joined with it when something is in there already. */
+export function freeHole(project: Project, items: Items, end: End): End {
+  const board = project.items.find((p) => p.uid === end[0]);
+  const item = board && items.get(board.item);
+  if (!board || item?.category !== 'breadboard') return end;
+  const used = usedHoles(project, items, board, item);
+  const at = new Map(item.pins.map((p) => [p.id, p.at]));
+  const here = at.get(end[1]);
+  if (!here || !used.has(end[1])) return end;
+  const far = (id: string) => Math.hypot(at.get(id)![0] - here[0], at.get(id)![1] - here[1]);
+  const free = (item.joined?.find((g) => g.includes(end[1])) ?? []).filter((id) => !used.has(id) && at.has(id)).sort((a, b) => far(a) - far(b))[0];
+  return free === undefined ? end : [end[0], free];
 }
 
 interface HoleIndex {
@@ -157,7 +206,7 @@ function holeIndex(item: Item): HoleIndex | null {
  * to some, otherwise on the half grid.
  */
 export function snap(p: Placed, item: Item, project: Project, items: Items): Point {
-  const lead = item.pins.filter(plugs);
+  const lead = legsInto(item);
   for (const other of project.items) {
     const board = items.get(other.item);
     const holes = board && holeIndex(board);

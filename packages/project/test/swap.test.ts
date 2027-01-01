@@ -44,6 +44,12 @@ describe('another board in the place of one', () => {
     expect(wired.at('b', '1')).toHaveLength(1);
   });
 
+  it('puts the two lines of a bus on the pair for it, also when they sat on other pins', () => {
+    const s = swap({ u: PICO, d: 'generic/ssd1306-128x64-i2c' }, ['u:3V3 d:VCC', 'u:GND1 d:GND', 'u:GP26 d:SDA', 'u:GP27 d:SCL'], ESP32, { GP26: { drives: true }, GP27: { drives: true } });
+    expect([s.at('d', 'SDA'), s.at('d', 'SCL')]).toEqual([['GPIO21'], ['GPIO22']]);
+    expect(rules(s)).toEqual([]);
+  });
+
   it('finds a pin that can do the same work', () => {
     const wires = ['u:A0 p:2', 'u:D9 r:1', 'r:2 l:A', 'l:K u:GND1', 'u:D2 b:1', 'b:2 u:GND2'];
     const uses = { A0: { reads: true }, D9: { pulses: true, drives: true }, D2: { wakes: true } };

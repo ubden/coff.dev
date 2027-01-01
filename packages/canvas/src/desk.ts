@@ -3,6 +3,7 @@ import {
   buildNets,
   cablesOf,
   deskBox,
+  freeHole,
   freshId,
   GRID,
   gripAt,
@@ -1363,8 +1364,10 @@ export class Desk {
     this.invalidate();
   }
 
-  private connect(from: End, to: End): void {
-    if (from[0] === to[0] && from[1] === to[1]) return;
+  private connect(one: End, other: End): void {
+    if (one[0] === other[0] && one[1] === other[1]) return;
+    // A hole that is taken has free neighbours in the same row.
+    const [from, to] = [freeHole(this.project, this.items, one), freeHole(this.project, this.items, other)];
     const same = (a: End, b: End) => a[0] === b[0] && a[1] === b[1];
     if (this.project.wires.some((w) => (same(w.from, from) && same(w.to, to)) || (same(w.from, to) && same(w.to, from)))) return;
     const wire: Wire = { id: freshId(this.project, 'w'), from, to, color: this.wireColor(from, to) };

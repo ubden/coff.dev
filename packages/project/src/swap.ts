@@ -131,6 +131,10 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
     ];
   });
 
+  // A program that names its two I2C pins may sit on any pair of them. On the new board they go to the pair made for it.
+  const pair = (['I2C SDA', 'I2C SCL'] as const).map((b) => [b, wants.filter((w) => !w.bus && around(w.pin.id).some((c) => c.item.i2c && does(c.pin, b)))] as const);
+  if (!wants.some((w) => w.bus?.startsWith('I2C')) && pair.every(([b, found]) => found.length === 1 && to.pins.some((p) => does(p, b)))) for (const [b, [want]] of pair) want!.bus = b;
+
   // A chip select alone makes no bus: then the program sends every bit itself, on any pin.
   if (!wants.some((w) => w.bus === 'SPI SCK')) for (const w of wants) if (w.bus === 'SPI CS') delete w.bus;
 

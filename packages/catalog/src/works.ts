@@ -80,6 +80,11 @@ export interface Works {
   light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
   sizes?: number[];
+  /**
+   * Inputs that are the small light of an optocoupler, each with the pin at which its current comes out again and the
+   * ohms in front of the light. They are measured against that pin and touch nothing else in the part.
+   */
+  lights?: Record<string, [back: string, ohms: number]>;
   /** For "step-driver": the amperes to which the small knob on the board sets the current of a coil. */
   amps?: number;
   /** Id of an entry in sources. */
@@ -448,7 +453,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'trips', 'pulls', 'steps', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'trips', 'pulls', 'steps', 'light', 'sizes', 'amps', 'lights', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -533,6 +538,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if (works.pulls && !(works.pulls.holds > 0 && works.pulls.at > works.pulls.holds)) bad('"pulls" needs the volts "at" which the rod moves, and fewer that "holds" it');
   if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
+  for (const [pin, light] of Object.entries(works.lights ?? {})) if (!pins.has(pin) || !Array.isArray(light) || !pins.has(light[0]) || light[0] === pin || !(light[1] > 0)) bad(`"lights" needs two pins and ohms at "${pin}"`);
   if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');
   const outputs = new Set([...OUTPUTS.flatMap((job) => jobOf(works, job)), ...Object.keys(works.gates ?? {})]);
   if (works.drive?.length && works.drive.every((d) => d.pins)) bad('"drive" needs an entry without "pins" for the other outputs');

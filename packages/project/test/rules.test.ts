@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkProject, fitPart, powerBudget } from '../src/index.ts';
+import { checkProject, fitPart, freeHole, powerBudget } from '../src/index.ts';
 import { build as desk, load } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
@@ -352,10 +352,70 @@ describe('checkProject', () => {
     expect(at(1.27, 101.27 + 2.54 * 3).filter((f) => f.rule === 'same-row')).toEqual([]);
   });
 
+  it('lets only one end into a hole of a breadboard', () => {
+    const two = build({ u: 'uno', b: { item: 'board', at: [0, 100] }, d: { item: 'led', at: [2.54 - 1.23, 100 + 2.54 * 2 - 8] } }, 'u.D2-b.e1 u.GND1-b.e1');
+    expect(checkProject(two, catalogue).filter((f) => f.rule === 'full-hole').map((f) => f.pins)).toEqual([[['b', 'e1']]]);
+    // A new wire goes into the closest hole of the row that is free, and into the meant one when it is free itself.
+    const next = freeHole(two, catalogue, ['b', 'e1']);
+    expect(next[1]).toMatch(/^[a-d]1$/);
+    expect(freeHole(two, catalogue, next)).toBe(next);
+    expect(freeHole(two, catalogue, ['u', 'D2'])).toEqual(['u', 'D2']);
+  });
+
   it('writes numbers the way each language does', () => {
     const [f] = checkProject(build({ e: 'esp', s: 'sonar' }, 'e.5V-s.VCC e.GND-s.GND e.IO4-s.ECHO'), catalogue);
     expect(f?.text.tr).toContain('3,6 V');
     expect(f?.text.en).toContain('3.6 V');
+  });
+});
+
+describe('circuits that are fine', () => {
+  const UNO = 'arduino/uno-r3';
+  const ADAPTER = 'mean-well/gst25a12-p1j';
+  const rules = (parts: Record<string, string>, wires: string[]) => {
+    const { project, items } = desk(parts, wires);
+    return checkProject(project, items).map((f) => f.rule);
+  };
+
+  it.each(['sparkfun/tb6612fng-driver', 'adafruit/tb6612-breakout'])('counts the signals of %s by the supply of its chip, not by that of the motors', (driver) => {
+    const wires = ['b:+ d:VM', 'b:- d:GND', 'u:5V d:VCC', 'u:GND1 d:GND2', 'u:D3 d:PWMA', 'u:D4 d:AIN1', 'u:D5 d:AIN2', 'u:D6 d:STBY', 'm:M1 d:AO1', 'm:M2 d:AO2'];
+    expect(rules({ u: UNO, b: 'generic/battery-aa-4', d: driver, m: 'generic/dc-motor-130' }, wires)).not.toContain('weak-signal');
+    expect(rules({ u: 'raspberry-pi/pico', b: 'generic/battery-aa-4', d: driver, m: 'generic/dc-motor-130' }, ['b:+ d:VM', 'b:- d:GND', 'u:VBUS d:VCC', 'u:GND1 d:GND2', 'u:GP3 d:PWMA', 'm:M1 d:AO1', 'm:M2 d:AO2'])).toContain('weak-signal');
+  });
+
+  it('lets a driver feed a part, and looks at the volts it passes on', () => {
+    const fan = (supply: string) => rules({ u: UNO, b: supply, s: 'seeed/grove-mosfet', f: 'sunon/mf40100v1-1000u-a99' }, ['b:+ s:VIN', 'b:- s:GND2', 'u:D3 s:SIG', 'u:5V s:VCC', 'u:GND1 s:GND', 'f:+ s:OUT', 'f:- s:GND3']);
+    expect(fan('generic/battery-aa-4')).not.toContain('no-supply');
+    expect(fan(ADAPTER)).toContain('supply-high');
+  });
+
+  it('knows that a pin on ground stays there when a button joins it with another one', () => {
+    const wires = ['u:5V a:VS', 'u:GND1 a:GND', 'u:GND1 a:-INPUT', 'u:D2 k:1', 'k:3 u:GND2'];
+    expect(rules({ u: UNO, a: 'texas-instruments/lm386n', k: 'generic/push-button-6mm' }, wires)).not.toContain('too-many-volts');
+    expect(rules({ u: UNO, a: 'texas-instruments/lm386n', k: 'generic/push-button-6mm' }, ['u:5V a:VS', 'u:GND1 a:GND', 'a:-INPUT k:3', 'u:5V k:1'])).toContain('too-many-volts');
+  });
+
+  it.each([
+    ['m5stack/unit-color', ['SDA', 'SCL'], []],
+    ['m5stack/unit-dual-button', ['RED', 'BLUE'], []],
+    ['m5stack/unit-limit', ['OUT'], []],
+    ['m5stack/unit-tof', ['SDA', 'SCL'], ['bus-volts']],
+    ['generic/hc-sr04', ['Echo'], ['too-many-volts']],
+  ])('knows how many volts the signals of %s have when it gets 5 V', (part, pins, expected) => {
+    const supply = load(part).pins.find((p) => p.kind === 'supply')!.id;
+    const ground = load(part).pins.find((p) => p.kind === 'ground')!.id;
+    const found = rules({ u: 'espressif/esp32-devkitc-v4', p: part }, [`u:5V p:${supply}`, `u:GND1 p:${ground}`, ...pins.map((pin, i) => `u:${['GPIO21', 'GPIO22'][i]} p:${pin}`)]);
+    expect(found.filter((rule) => rule === 'bus-volts' || rule === 'too-many-volts')).toEqual(expected);
+  });
+
+  it('asks for no common ground where a contact or a light keeps two circuits apart', () => {
+    const reed = ['u:5V s:VCC', 'u:GND1 s:GND', 'u:D3 s:SIG', 'b:+ s:SW1', 's:SW2 r:1', 'r:2 d:A', 'd:K b:-'];
+    expect(rules({ u: UNO, s: 'seeed/grove-dry-reed-relay', b: 'generic/battery-aa-4', r: 'generic/resistor', d: 'generic/led-5mm' }, reed)).not.toContain('no-common-ground');
+    const steps = ['b:+ s:VCC', 'b:- s:GND', 'u:D3 s:PUL+', 'u:D4 s:DIR+', 'u:GND1 s:PUL-', 'u:GND1 s:DIR-', 'm:A+ s:A+', 'm:A- s:A-', 'm:B+ s:B+', 'm:B- s:B-'];
+    expect(rules({ u: UNO, b: ADAPTER, s: 'dfrobot/tb6600-driver', m: 'stepperonline/17hs13-0404s1' }, steps)).not.toContain('no-common-ground');
+    // The switches of a chip have one ground with it.
+    const chip = ['u:5V s:VDD', 'u:GND1 s:VSS', 'u:D3 s:CONTROL A', 'b:+ s:SIG A IN/OUT', 's:SIG A OUT/IN r:1', 'r:2 b:-'];
+    expect(rules({ u: UNO, s: 'texas-instruments/cd4066be', b: 'generic/battery-aa-4', r: 'generic/resistor' }, chip)).toContain('no-common-ground');
   });
 });
 

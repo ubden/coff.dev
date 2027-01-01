@@ -75,6 +75,13 @@ export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax
 /** Pins of a relay or an optocoupler that touch nothing else in the part, so the two sides are two circuits. */
 export function sideOf(c: Contact): string {
   const { works, pins } = c.item;
+  const light = Object.entries(works?.lights ?? {}).find(([pin, [back]]) => pin === c.pin.id || back === c.pin.id);
+  if (light) return `${c.placed.uid} ${light[0]}`;
+  // A chip with switches inside has one ground for all of them. A module with a relay keeps its contact apart.
+  if (works?.as === 'switches' && c.item.category !== 'chip') {
+    const contact = jobOf(works, 'one').findIndex((pin, i) => pin === c.pin.id || jobOf(works, 'other')[i] === c.pin.id);
+    return contact < 0 ? c.placed.uid : `${c.placed.uid} ${contact}`;
+  }
   const [common, rest, way] = works?.as === 'relays' ? (['common', 'rest', 'way'] as const).map((job) => jobOf(works, job)) : [];
   const own = c.item.contacts ?? common?.flatMap((pin, i) => [rest?.[i], way?.[i]].flatMap((end) => (end ? [[pin, end]] : []))) ?? [];
   const all = own.flat();

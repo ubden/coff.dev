@@ -3,7 +3,7 @@ import { isLimitName, type LimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
-import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
+import { BUS_FUNCTIONS, PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 import { checkWorks, jobOf } from './works.ts';
 
 const KINDS = ['board', 'part'];
@@ -146,6 +146,10 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     }
     if (p.converts !== undefined && (p.kind !== 'rail' || !['down', 'up'].includes(p.converts) || !item.pins.some((o) => o.kind === 'supply'))) bad(where, '"converts" is "down" or "up" and belongs to a rail of an item with a supply pin');
     if (p.enable !== undefined && (p.kind !== 'rail' || !item.pins.some((o) => o.id === p.enable && o.kind === 'control'))) bad(where, '"enable" belongs to a rail and names a control pin');
+    for (const f of p.functions ?? []) {
+      const word = BUS_FUNCTIONS.find((w) => w.toLowerCase() === f.toLowerCase());
+      if (word && word !== f) bad(where, `write the function "${word}" in this way, the rules do not know "${f}"`);
+    }
     if (p.ownSupply && p.kind !== 'supply') bad(where, '"ownSupply" only makes sense for a supply pin');
     if (point(where, p.at)) {
       const [x, y] = p.at;

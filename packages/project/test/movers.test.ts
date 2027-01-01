@@ -514,6 +514,17 @@ describe('step motor 17HS13 with a driver', () => {
     expect(Math.abs(walk(off, 5))).toBeGreaterThan(5);
   });
 
+  it('TB6600 hears its signals through small lights, with no ground in common', () => {
+    const wires = ['b:+ d:VCC', 'b:- d:GND', 'u:D3 d:PUL+', 'u:GND1 d:PUL-', 'u:D4 d:DIR+', 'u:GND1 d:DIR-', 'm:A+ d:A+', 'm:A- d:A-', 'm:B+ d:B+', 'm:B- d:B-'];
+    const d = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', d: 'dfrobot/tb6600-driver', m: 'stepperonline/17hs13-0404s1' }, wires));
+    d.set({ D3: 'low', D4: 'high' }, 0.02);
+    expect(Math.abs(walk(d, 50))).toBeCloseTo(90, 0);
+    // Without the way back nothing shines.
+    const open = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', d: 'dfrobot/tb6600-driver', m: 'stepperonline/17hs13-0404s1' }, wires.filter((w) => !w.includes('PUL-'))));
+    open.set({ D3: 'low', D4: 'high' }, 0.02);
+    expect(walk(open, 5)).toBeCloseTo(0, 5);
+  });
+
   it('starts beside the large capacitor that belongs to its supply', () => {
     const d = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', c: 'generic/capacitor-electrolytic', d: 'pololu/a4988-carrier', m: 'stepperonline/17hs13-0404s1' }, ['b:+ d:VMOT', 'b:- d:GND1', 'c:+ d:VMOT', 'c:- d:GND1', 'u:GND1 d:GND2', 'u:D3 d:STEP', 'u:D4 d:DIR', ...boards.a4988.wires]));
     d.set({ D3: 'low', D4: 'high' }, 0.02);

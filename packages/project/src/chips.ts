@@ -285,6 +285,12 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       hold(pin);
     }
     const at = node(pin);
+    const light = works.lights?.[pin];
+    if (light) {
+      const [back, ohms] = [node(light[0]), light[1]];
+      add(new Block(uid, [pin, light[0]], [at, back], ([a, b]) => [above(a! - b! - 1.2, 0.05) / ohms, -above(a! - b! - 1.2, 0.05) / ohms]));
+      return watch((v, now) => sign * ((socket.meets(at, back) ? v[at]! - v[back]! : 0) - ((sign > 0 ? now : !now) ? levels.down : levels.up)));
+    }
     const line = (v: Float64Array, now: boolean) => (now ? levels.down : levels.up) * (levels.of === 'volts' ? 1 : v[vcc]! - v[gnd]!);
     return watch((v, now) => sign * ((socket.meets(at, gnd) ? v[at]! - v[gnd]! : 0) - line(v, sign > 0 ? now : !now)));
   };

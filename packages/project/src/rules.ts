@@ -1,8 +1,8 @@
-import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
+import { jobOf, limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
 import { Circuit, currentLimit, givesPower, diodesOf, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import { shopOhms } from './calc.ts';
 import { buildPieces, type Contact } from './nets.ts';
-import type { End, Items, Placed, Project } from './project.ts';
+import { usedHoles, type End, type Items, type Placed, type Project } from './project.ts';
 import { signalsOf } from './signal.ts';
 
 export interface Finding {
@@ -94,24 +94,44 @@ export function checkProject(project: Project, items: Items): Finding[] {
   };
   /** What the supply pin of a part gets. */
   const fedWith = (c: Contact): number | undefined => {
-    const supply = c.item.pins.find((p) => p.kind === 'supply');
+    // A driver counts its signals by the supply of the chip, not by that of the motors.
+    const supplies = c.item.pins.filter((p) => p.kind === 'supply');
+    const supply = supplies.find((p) => !p.ownSupply && !(c.item.works && jobOf(c.item.works, 'power').includes(p.id))) ?? supplies[0];
     return supply && feed(c.placed, supply.id)?.volts;
+  };
+  /** The supply that a driver passes on at this output. */
+  const passedOn = (c: Contact): Rail | undefined => {
+    const power = c.pin.kind === 'output' && c.item.works && ['pull-ups', 'half-bridges', 'h-bridges'].includes(c.item.works.as) && jobOf(c.item.works, 'out').includes(c.pin.id) ? jobOf(c.item.works, 'power')[0] : undefined;
+    return power === undefined ? undefined : feed(c.placed, power);
   };
   /** Limit of a pin, for the supply the part really has. */
   const limitAt = (c: Contact, which: LimitName): number | undefined => limitOf(c.item, which, { ...c, volts: fedWith(c) })?.value;
+  /** Two resistors in the part that let only a share of the supply out at the pin. */
+  const divided = (c: Contact, fed: number | undefined): number | undefined => {
+    const ends = (c.item.resistors ?? []).flatMap(([a, b, ohms]) => (a === c.pin.id ? [[b, ohms] as const] : b === c.pin.id ? [[a, ohms] as const] : []));
+    const through = (kind: Pin['kind']) => ends.filter(([id]) => c.item.pins.find((p) => p.id === id)?.kind === kind).reduce((sum, [, ohms]) => sum + 1 / ohms, 0);
+    const [up, down] = [through('supply'), through('ground')];
+    return fed !== undefined && up && down ? (fed * up) / (up + down) : fed;
+  };
   /** Voltage at which an item drives its signals. */
   const level = (c: Contact): number | undefined => {
     const signal = signalsOf(c.item, c.placed).find((s) => s.pin === c.pin.id);
     if (signal) return signal.middle + signal.reach;
     const own = limitOf(c.item, 'outputVoltsMax', c) ?? limitOf(c.item, 'logicVolts', c);
     if (own) return own.value;
-    return c.item.kind === 'board' ? undefined : fedWith(c);
+    if (c.item.kind === 'board') return undefined;
+    const fed = fedWith(c);
+    // A sensor never shows more than its highest value.
+    const shows = c.item.works?.gives?.[c.pin.id];
+    if (shows && !shows.share && fed !== undefined) return Math.min(fed, Math.max(...shows.at.map(([, volts]) => volts)) + (shows.swings ? Math.abs(shows.at.at(-1)![1] - shows.at[0]![1]) : 0));
+    return divided(c, fed);
   };
   /** Everything on a net that can put a voltage on the pin. A board cannot hurt itself with its own signals, but with its 5 V pin it can. */
   const driversOf = (k: Known, to: Contact): { c: Contact; volts: number }[] =>
     [
       ...k.rails.map((c) => ({ c: c as Contact, volts: c.volts })),
-      ...k.real.flatMap((c) => {
+      // Nothing lifts a net that lies on ground.
+      ...(k.grounds.length ? [] : k.real).flatMap((c) => {
         const volts = isSignal(c) && c.pin.kind !== 'input' && !has(c, 'SINK') && c.placed.uid !== to.placed.uid ? level(c) : undefined;
         return volts === undefined ? [] : [{ c, volts }];
       }),
@@ -229,7 +249,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const max = limitAt(to, 'ioVoltsMax');
       const drivers = driversOf(k, to);
       const worst = drivers[0];
-      if (max !== undefined && !(worst && worst.volts > max + 0.001) && k.ways.length && !seen.has(to.placed.uid + to.pin.id)) hidden(k, to, max);
+      if (max !== undefined && !(worst && worst.volts > max + 0.001) && k.ways.length && !k.grounds.length && !seen.has(to.placed.uid + to.pin.id)) hidden(k, to, max);
       if (!worst || seen.has(to.placed.uid)) continue;
       const fromSignal = isSignal(worst.c);
       if (max !== undefined && worst.volts > max + 0.001) {
@@ -421,7 +441,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const max = limitOf(item, 'supplyVoltsMax', { pin: p })?.value;
       const k = netOf(placed, p.id);
       const near = k ? circuit.near(k) : [];
-      const rail = near.find((s) => s.k.rails.length)?.k.rails[0];
+      const rail = near.find((s) => s.k.rails.length)?.k.rails[0] ?? near.flatMap((s) => s.k.real).flatMap((c) => (c.placed.uid === placed.uid ? [] : (passedOn(c) ?? [])))[0];
       const volts = rail?.volts;
       // A board can live on its USB cable, so only a wrong voltage matters there.
       if (swapped.has(placed.uid) || (item.kind === 'board' && !rail)) continue;
@@ -876,6 +896,23 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const under = nets.find((k) => !k.grounds.length)?.rails[0];
     return under ? groundOf(under) : [s.placed.uid, ...nets.flatMap((k) => circuit.near(k).map((n) => n.k))];
   };
+  // On the desk two ends fit into one hole of a breadboard, on the table they do not.
+  for (const placed of project.items) {
+    const item = items.get(placed.item);
+    if (item?.category !== 'breadboard') continue;
+    const used = usedHoles(project, items, placed, item);
+    for (const [hole, ends] of used)
+      if (ends.length > 1) {
+        const whole = !item.joined?.find((g) => g.includes(hole))?.some((id) => !used.has(id));
+        add(
+          'full-hole',
+          'caution',
+          t('Bir delikte iki uç var', 'Two ends in one hole'),
+          t(`Breadboard'un ${hole} deliğine yalnız bir uç sığar. ${whole ? 'Bu sırada boş delik kalmadı: bir kabloyla boş bir sıraya geç, ötekini oraya tak.' : 'Kablolardan birini aynı sıradaki boş bir deliğe al; bağlantı aynı kalır.'}`, `Hole ${hole} of the breadboard only takes one end. ${whole ? 'This row has no free hole left: lead a wire to an empty row and put the other end there.' : 'Move one of the wires to a free hole in the same row; the connection stays the same.'}`),
+          [[placed.uid, hole]],
+        );
+      }
+  }
   const sources = all.filter(({ placed, item }) => givesPower(item) && item.pins.some((p) => nets.of(placed.uid, p.id)));
   // A short circuit has to go first; until then this would only confuse.
   for (const [i, s] of (found.some((f) => f.rule === 'short') ? [] : sources).entries()) {
