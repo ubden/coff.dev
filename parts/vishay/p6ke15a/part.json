@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "vishay/p6ke15a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "P6KE15A",
+  "title": {"tr": "Ani gerilim koruma diyodu (P6KE15A, 12 V hat)", "en": "Surge protection diode (P6KE15A, 12 V line)"},
+  "category": "semiconductor",
+  "summary": {"tr": "12 V hattındaki çok kısa gerilim vuruşlarını yutan koruma diyodu (TVS). Motor, röle ya da solenoid ile aynı 12 V kaynağı paylaşan kartları korur. Hat 12 V’tayken neredeyse hiç akım geçirmez, 15 V dolayında açılır.", "en": "A protection diode (TVS) that swallows very short voltage hits on a 12 V line. It protects boards that share a 12 V supply with a motor, a relay or a solenoid. At 12 V it lets almost no current pass, at around 15 V it opens."},
+  "aliases": ["diyot", "diode", "TVS", "P6KE15CA", "P6KE", "transil", "suppressor", "aşırı gerilim koruması", "surge protection", "12 V", "P6KE15", "DC motor", "röle koruması", "DO-15"],
+  "size": [13.9, 3.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. GND’ye bağlanır.", "en": "The anode. It connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [13.3, 1.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Korunan 12 V hattına bağlanır.", "en": "The cathode. The light line on the body marks this leg. It connects to the 12 V line you protect."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu hattın normal gerilimi 12,8 V’u geçmemeli. Şarj edilen 12 V’luk bir kurşun akü 13,65 V’a çıkar; onun hattında daha yüksek gerilimli bir model kullan.", "en": "The normal voltage of this line must stay below 12.8 V. A 12 V lead battery that is being charged rises to 13.65 V; use a model for a higher voltage on its line."}, "source": "yuasa"}, {"level": "info", "text": {"tr": "Büyük vuruşta gerilim yine de 21,2 V’a kadar çıkabilir. A4988 sürücü 35 V’a kadar dayandığı için bununla korunur.", "en": "During a big hit the voltage can still rise to 21.2 V. An A4988 driver stands up to 35 V, so this diode can protect it."}, "source": "a4988"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 1.8], "to": [3.48, 0], "width": 0.8},
+    {"use": "leg", "at": [13.3, 1.8], "to": [-3.48, 0], "width": 0.8},
+    {"use": "block", "at": [6.95, 1.8], "w": 6.35, "h": 3.4, "tone": "#24272b", "r": 0.45, "height": 3.4, "id": "body", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Açık renkli çizgi katodu (K) gösterir. Dıştan bütün P6KE diyotları aynıdır; gerilimi yalnız üstündeki yazıdan anlarsın. Sonu CA olan türler iki yönlüdür ve çizgileri yoktur.", "en": "The light line marks the cathode (K). All P6KE diodes look the same; only the print tells you the voltage. Types that end in CA work both ways and have no line."}},
+    {"use": "block", "at": [9.2, 1.8], "w": 0.8, "h": 3.4, "tone": "#c9ccd0", "r": 0.08, "height": 3.42}
+  ],
+  "limits": {
+    "zenerVolts": {"value": 15, "source": "datasheet", "where": "page 2, Electrical Characteristics, P6KE15A: breakdown voltage 14.3 to 15.8 V at IT = 1 mA; about the middle, and the number in the name", "when": {"tr": "1 mA geçerken; diyottan diyoda 14,3 ile 15,8 V arasında değişir. Büyük vuruşta 21,2 V’a kadar çıkar.", "en": "At 1 mA; it is between 14.3 and 15.8 V from one diode to the next. During a big hit it rises to 21.2 V."}},
+    "powerWattsMax": {"value": 5, "source": "datasheet", "where": "page 1, Maximum Ratings, power dissipation on infinite heatsink at TL = 75 °C", "when": {"tr": "Sürekli ısı için kesin üst sınır: bacakları 75 °C’yi geçmezse. Havada duran parçada 2 W dolayındadır.", "en": "The absolute upper edge for steady heat: while its legs stay below 75 °C. For a part standing in the air it is around 2 W."}},
+    "zenerMilliamps": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IT, P6KE15A"},
+    "zenerOhms": {"value": 530, "source": "datasheet", "where": "page 2, Electrical Characteristics, P6KE15A, worked out: at most 15.8 V at 1 mA and at most 21.2 V at 28.3 A; the usual curve of a diode through both points", "when": {"tr": "1 mA geçerken, hesapla bulundu. Akım arttıkça çok küçülür: 1 A geçerken bunun binde biridir.", "en": "At 1 mA, worked out. It gets much smaller as the current grows: at 1 A it is a thousandth of this."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K’dir ve 12 V’a bağlanır, A ise GND’ye. Motor sürücüsünün ya da kartın güç girişinin hemen yanına koy.", "en": "The end with the line is K and connects to 12 V, A connects to GND. Put it right next to the power input of the motor driver or board."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Koruduğun parçaların kısa süre 21,2 V’a dayanması gerekir. Aynı hatta 16 V’luk kondansatör yerine 25 V ya da 35 V’luk olanını kullan.", "en": "The parts you protect must stand 21.2 V for a moment. On this line use a capacitor for 25 V or 35 V instead of one for 16 V."}, "pins": ["K"]},
+    {"text": {"tr": "Röle ve solenoid bobinine ayrıca 1N4007 koy. TVS hattı korur, bobinin kendi vuruşunu kaynağında kesen parça 1N4007’dir.", "en": "Put a 1N4007 on the coil of a relay or solenoid as well. The TVS protects the line, the 1N4007 stops the hit of the coil where it starts."}},
+    {"text": {"tr": "Regülatör yerine kullanma. Hatta sürekli 19 V varsa, örneğin dizüstü bilgisayar adaptörüyle, diyot hızla aşırı ısınır ve bozulabilir.", "en": "Do not use it instead of a regulator. With a steady 19 V on the line, for example from a laptop adapter, the diode quickly overheats and can be destroyed."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Ters takma. A artıya gelirse diyot normal bir diyot gibi iletir ve 12 V’u GND’ye bağlar.", "en": "Do not put it in the wrong way round. With A at plus it conducts like a normal diode and joins 12 V with GND."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "P6KE6.8A thru P6KE540A TransZorb transient voltage suppressors datasheet, Vishay (document 88369, 27-Sep-2021)", "url": "https://www.vishay.com/docs/88369/p6ke.pdf", "accessed": "2027-01-01"},
+    {"id": "yuasa", "title": "Yuasa Technical Data Sheet NP7-12, NP series, GS Yuasa (German issue, copy at RS)", "url": "https://docs.rs-online.com/c9be/A700000015871462.pdf", "accessed": "2027-01-01"},
+    {"id": "a4988", "title": "A4988 DMOS Microstepping Driver datasheet, Allegro MicroSystems (copy at Pololu)", "url": "https://www.pololu.com/file/0J450/A4988.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-15, band at the cathode for one-way types) and page 5 (body 6.15 to 6.55 mm long and 3.3 to 3.5 mm thick, wire 0.71 to 0.86 mm). The legs are drawn 12.7 mm apart (five breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The 600 W for 10/1000 µs hits (page 1) and the 21.2 V at 28.3 A (page 2) have no limit name; the app only knows 5 W. The 2 W in the air are worked out from 75 °C/W (page 3). The resistance follows from two points of the table; below its voltage some µA too much pass."
+  }
+}

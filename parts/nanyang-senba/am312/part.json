@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "nanyang-senba/am312",
+  "kind": "part",
+  "brand": "Nanyang Senba",
+  "name": "AM312 (movement sensor in a metal can)",
+  "title": {"tr": "Hareket sensörü (AM312, metal kutuda)", "en": "Movement sensor (AM312, metal can)"},
+  "category": "sensor",
+  "summary": {"tr": "Mini hareket modüllerinin kalbi: içinde hem ısı algılayıcısı hem de çipi olan küçük metal kutu. Pille çalışan gece lambası için iyidir, yalnız 15 µA alır. Kendi başına merceği yoktur, uzağı görmesi için önüne Fresnel mercek gerekir. 5 V onu bozabilir.", "en": "The heart of the mini movement modules: a small metal can with both the heat sensor and its chip inside. Good for a night light on a battery, because it takes only 15 µA. It has no lens of its own and needs a Fresnel lens in front to see far. 5 V can destroy it."},
+  "aliases": ["AM312", "PIR", "mini PIR", "hareket sensörü", "motion sensor", "movement", "pyroelectric", "pil", "battery", "gece lambası"],
+  "size": [9.2, 21],
+  "pins": [
+    {"id": "VDD", "label": "1", "at": [2.06, 20.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3 V"], "notes": [{"level": "danger", "text": {"tr": "En çok 3,3 V ver. 3,6 V'un üstü kesin sınırı aşar ve sensörü bozabilir.", "en": "Give it 3.3 V at most. More than 3.6 V is above the absolute limit and can destroy the sensor."}, "source": "senba"}, {"level": "info", "text": {"tr": "AM312 adıyla satılan mercekli küçük kart başka bir üründür: onun için 2,7 ile 12 V arası yazılır.", "en": "The small board with a lens that is sold as AM312 is another product: 2.7 to 12 V is given for that one."}, "source": "atomic"}]},
+    {"id": "REL", "label": "2", "at": [4.6, 20.6], "kind": "output", "style": "lead", "side": "bottom", "functions": ["OUT"], "notes": [{"level": "info", "text": {"tr": "Hareket olunca yaklaşık 2,3 saniye 1 olur, sonra 2,3 saniye hiçbir şeye bakmaz.", "en": "Goes to 1 for about 2.3 seconds when something moves, then it looks at nothing for 2.3 seconds."}, "source": "senba"}]},
+    {"id": "VSS", "label": "3", "at": [7.14, 20.6], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "Gövdedeki çıkıntı sol üstteyken, pencere sana bakarken, bacaklar soldan sağa VDD, REL, VSS olur.", "en": "With the tab at the upper left and the window towards you the legs are VDD, REL, VSS from left to right."}, "source": "senba"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.06, 7.3], "to": [0, 3.2], "width": 0.45},
+    {"use": "leg", "at": [2.06, 10.2], "to": [0, 10.4], "width": 0.45},
+    {"use": "leg", "at": [4.6, 7.3], "to": [0, 3.2], "width": 0.45},
+    {"use": "leg", "at": [4.6, 10.2], "to": [0, 10.4], "width": 0.45},
+    {"use": "leg", "at": [7.14, 7.3], "to": [0, 3.2], "width": 0.45},
+    {"use": "leg", "at": [7.14, 10.2], "to": [0, 10.4], "width": 0.45},
+    {"use": "silk-path", "at": [4.6, 4.6], "w": 9.7, "h": 9.7, "d": "M-3.27 -2.67L-3.79 -3.2L-3.2 -3.79L-2.67 -3.27z", "fill": true, "color": "#a9afb5"},
+    {"use": "disc", "at": [4.6, 4.6], "d": 9.1, "tone": "#a9afb5", "height": 0.5, "material": "metal"},
+    {"use": "disc", "at": [4.6, 4.6], "d": 8.2, "tone": "#c3c8cd", "height": 4.2, "material": "metal"},
+    {"use": "block", "id": "window", "at": [4.6, 4.6], "hand": "feel:motion", "w": 5.2, "h": 4.2, "tone": "#4b4f58", "r": 0.2, "height": 4.3, "title": {"tr": "Pencere", "en": "Window"}, "info": {"tr": "Yalnız ısı ışınlarını geçiren koyu bir süzgeçtir. Parmakla dokunma, yağ izi ölçümü bozar.", "en": "A dark filter that lets only heat rays through. Do not touch it with a finger, grease spoils the measurement."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "senba", "where": "Page 2, table of working conditions (T = 25 °C, VDD = 3 V), supply voltage min", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "senba", "where": "Page 2, table of working conditions (T = 25 °C, VDD = 3 V), supply voltage max", "when": {"tr": "Çalışma aralığının üst ucu. Kesin sınır 3,6 V.", "en": "Upper end of the working range. The absolute limit is 3.6 V."}},
+    "supplyMilliamps": {"value": 0.015, "source": "senba", "where": "Page 2, table of working conditions (T = 25 °C, VDD = 3 V), working current, typical", "when": {"tr": "3 V'ta, tipik. En çok 0,02 mA.", "en": "At 3 V, typical. 0.02 mA at most."}}
+  },
+  "senses": [
+    {"id": "motion"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"REL": {"of": "motion", "at": [[0, 0], [1, 1]], "share": true, "ohms": 100, "holds": 2.3, "rests": 2.3}},
+    "source": "senba",
+    "where": "Page 2, table of working conditions (T = 25 °C, VDD = 3 V): high level delay time 2.3 s, low level blockade time 2.3 s; 10 mA with at most 1 V lost make 100 Ω at most"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın 3,3 V pinine, VSS'yi GND'ye bağla. 5 V pinine takma.", "en": "Connect VDD to the 3.3 V pin of the board and VSS to GND. Do not use the 5 V pin."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "REL bacağını bir giriş pinine bağla ve digitalRead() ile oku.", "en": "Connect REL to an input pin and read it with digitalRead()."}, "pins": ["REL"]},
+    {"text": {"tr": "Önüne Fresnel mercek koy. Üretici kendi merceğiyle 12 m'ye kadar görebildiğini çizer; merceksiz yalnız yakındaki büyük hareketleri görür.", "en": "Put a Fresnel lens in front. The maker draws up to 12 m with its own lens; without a lens it only sees large movements close by."}},
+    {"text": {"tr": "Lehim yaparken havya 350 °C'yi, süre 3 saniyeyi geçmesin. Pencereyi temiz tut ve önüne cam koyma: cam bu ısıyı pek geçirmez.", "en": "When you solder, keep the iron at 350 °C or less and stay no longer than 3 seconds. Keep the window clean and put no glass in front of it: glass lets hardly any of this heat through."}}
+  ],
+  "sources": [
+    {"id": "senba", "title": "Digital intelligent pyroelectric infrared sensor AM312, sensor manual in Chinese, Nanyang Senba Optical and Electronic (copy at mikrocontroller.net)", "url": "https://mikrocontroller.net/attachment/451086/AM312_PIR_Sensor_Senba.pdf", "accessed": "2027-01-01"},
+    {"id": "atomic", "title": "AM312 mini PIR, atomic14: supply of the small board with a lens", "url": "https://www.atomic14.com/esp32/sensors/am312/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Dimension drawing on page 6 of the manual: can 8.2 mm, flange 9.1 mm, 4.2 mm high, legs 13.5 mm. Legs 1 and 3 are 5.08 mm apart with leg 2 beside them; here they are bent into one row of 2.54 mm. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The manual does not write that its pin drawing shows the can from below; the place of the tab in its two drawings says so. What it sees without a lens is not in the manual. A real one may want two movements within 4 seconds before it answers; here one is enough."
+  }
+}

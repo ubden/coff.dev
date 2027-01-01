@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "generic/sw-520d-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "SW-520D tilt sensor module with LM393 (3 pins)",
+  "title": {"tr": "Eğim sensörü modülü (SW-520D)", "en": "Tilt sensor module (SW-520D)"},
+  "category": "sensor",
+  "summary": {"tr": "Dik mi duruyor, devrildi mi? Bunu 0 ya da 1 ile söyler. Devrilince kendini kapatan bir maket ya da ters çevrilince yanan bir kum saati lambası için uygundur. Kaç derece eğildiğini söylemez. İçindeki bilye sallanınca da oynar, bu yüzden kısa süren değişimleri programda sayma.", "en": "Does it stand up or has it fallen over? It tells you with a 0 or a 1. Good for a model that switches off when it tips over, or an hourglass lamp that lights up when you turn it over. It does not tell the angle. The ball inside also moves when it is shaken, so ignore short changes in your program."},
+  "chip": "LM393",
+  "aliases": ["SW-520D", "SW520D", "tilt sensor", "eğim sensörü", "tilt module", "devrilme", "ball switch", "bilyeli anahtar", "açı sensörü", "angle sensor", "LM393"],
+  "size": [14, 43],
+  "pcb": {"outline": {"shape": "path", "d": "M0 12H14V43H0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "DO", "at": [4.46, 41.4], "kind": "output", "side": "bottom", "functions": ["Tilt"], "notes": [{"level": "info", "text": {"tr": "Silindir yukarı bakarken 0, modül yan yatınca 1 olur.", "en": "It is 0 while the cylinder points up and 1 when the module lies on its side."}, "source": "osoyoo"}, {"level": "caution", "text": {"tr": "Bazı satıcılar tam tersini yazar. Önce modülü dik tut ve DO'yu bir kez oku.", "en": "Some sellers write the opposite. Hold the module upright first and read DO once."}, "source": "ags"}]},
+    {"id": "GND", "at": [7, 41.4], "kind": "ground", "side": "bottom"},
+    {"id": "VCC", "at": [9.54, 41.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico ile 5 V verirsen çıkış da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the output also reaches 5 V and can damage the pin of the board."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [5.75, 11.5], "to": [0, 3], "width": 0.5},
+    {"use": "leg", "at": [8.25, 11.5], "to": [0, 3], "width": 0.5},
+    {"use": "block", "at": [7, 12.1], "w": 4.8, "h": 1, "tone": "#23272b", "r": 0.2, "height": 5},
+    {"use": "barrel", "id": "switch", "at": [7, 5.9], "d": 5.2, "length": 11.6, "tone": "#d9c27a", "material": "metal", "title": {"tr": "Eğim anahtarı (SW-520D)", "en": "Tilt switch (SW-520D)"}, "info": {"tr": "Metal kapta iki bilye vardır. Kap yukarı bakınca bilyeler iki bacağın üstüne oturur ve akım geçer, yatınca uzaklaşırlar.", "en": "Two balls lie in the metal can. When it points up they rest on the two legs and current flows, when it lies down they roll away."}},
+    {"use": "silk-frame", "at": [7, 14.1], "w": 5.4, "h": 2.5, "width": 0.17},
+    {"use": "disc", "at": [5.75, 14.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "disc", "at": [8.25, 14.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "mounting-hole", "at": [1.7, 13.9], "d": 1},
+    {"use": "mounting-hole", "at": [12.3, 13.9], "d": 1},
+    {"use": "leg", "at": [4.46, 42.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [7, 42.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [9.54, 42.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "passive", "at": [2.5, 19], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [5.1, 19], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [8.4, 19], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [11.2, 19], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "chip", "id": "comparator", "at": [3.7, 26.4], "w": 3.9, "h": 4.9, "text": ["LM393"], "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "rot": 90, "title": {"tr": "Karşılaştırıcı çip (LM393)", "en": "Comparator chip (LM393)"}, "info": {"tr": "Anahtarın gerilimini ayar düğmesinin gerilimiyle karşılaştırır ve DO pinini 0 ya da 1 yapar.", "en": "Compares the voltage at the switch with that of the adjuster and makes DO 0 or 1."}},
+    {"use": "trimmer", "id": "adjuster", "at": [10.2, 26.4], "w": 6.7, "h": 6.7, "title": {"tr": "Ayar düğmesi", "en": "Adjuster"}, "info": {"tr": "Ortada bırak. Anahtar yalnız açık ya da kapalı olduğundan düğme eğim açısını değiştirmez.", "en": "Leave it in the middle. The switch is only open or closed, so the adjuster does not change the angle."}},
+    {"use": "passive", "at": [4, 31.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "passive", "at": [10.3, 31.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "mounting-hole", "at": [7, 35.4], "d": 3},
+    {"use": "led-chip", "id": "seen", "at": [2.9, 35.4], "color": "green", "size": "0805", "light": "pin-low:DO", "rot": 90, "title": {"tr": "DO ışığı", "en": "DO light"}, "info": {"tr": "Modül dikken yanar, devrilince söner.", "en": "Is on while the module stands up and goes out when it falls over."}},
+    {"use": "led-chip", "id": "power", "at": [11.1, 35.4], "color": "red", "size": "0805", "light": "power", "rot": 90, "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "VCC'ye gerilim gelince yanar.", "en": "Is on while VCC has a voltage."}},
+    {"use": "silk-text", "at": [1, 35.4], "text": "DO-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [13, 35.4], "text": "PWR-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [4.2, 38.9], "text": "DO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [7.0, 38.9], "text": "GND", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [9.8, 38.9], "text": "VCC", "size": 0.95, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "handson", "where": "Description, supply voltage: 3.3 V to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Description, supply voltage: 3.3 V to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "roll"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DO": {"of": "roll", "at": [[-45, 1], [-44, 0], [44, 0], [45, 1]], "share": true, "ohms": 10000, "sinks": 38}},
+    "source": "osoyoo",
+    "where": "LOW below the threshold angle, HIGH above it, threshold from 45 to 130 degrees; the lower end is used here. 0 degrees is the module with its can pointing up. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, 3,3 V'luk kartta 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DO'yu bir dijital pine bağla. Modülü silindir yukarı bakacak biçimde, dik tak.", "en": "Connect DO to a digital pin. Mount the module upright, with the cylinder pointing up."}, "pins": ["DO"]},
+    {"text": {"tr": "Değer değişince 50 milisaniye bekleyip bir daha oku. İkisi aynıysa gerçekten devrilmiştir.", "en": "When the value changes, wait 50 milliseconds and read again. If both are the same, it has really tipped over."}},
+    {"text": {"tr": "Burada eğimi 45 dereceye getir, DO 1 olur. Gerçek anahtarın açısı 45 ile 130 derece arasında bir yerdedir.", "en": "Here move the tilt to 45 degrees and DO becomes 1. The angle of a real switch lies somewhere between 45 and 130 degrees."}, "pins": ["DO"]}
+  ],
+  "sources": [
+    {"id": "handson", "title": "SW520D Tilt/Vibration Sensor Module data specs, Handson Technology (SSR1050)", "url": "https://www.handsontec.com/dataspecs/sensor/Tilt%20Sensor-SW520.pdf", "accessed": "2027-01-01"},
+    {"id": "osoyoo", "title": "SW-520D tilt switch sensor module, Osoyoo", "url": "https://osoyoo.com/2017/07/18/sw-520d-tilt-switch-sensor-module", "accessed": "2027-01-01"},
+    {"id": "ags", "title": "Arduino - SW520D tilt sensor, ArduinoGetStarted", "url": "https://arduinogetstarted.com/tutorials/arduino-sw520d-tilt-sensor", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board size 31 x 14 mm, can 5.2 mm thick and 12 mm long with legs 2.5 mm apart from the data specs of Handson Technology; places of the parts measured in its photos. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Osoyoo says LOW below the angle; ArduinoGetStarted writes HIGH when upright, but its light, which needs LOW, is on then. So LOW was used. The 15 mA of Handson are left out, because Osoyoo calls them what the output can drive. Which light has which colour is not named."
+  }
+}

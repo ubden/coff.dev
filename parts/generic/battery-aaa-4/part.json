@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "generic/battery-aaa-4",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 4 x AAA",
+  "title": {"tr": "4 x AAA pil yuvası (6 V)", "en": "4 x AAA battery holder (6 V)"},
+  "category": "power",
+  "summary": {"tr": "Dört ince (AAA) pil için yuva, yaklaşık 6 V verir. 4 x AA yuvasının küçük kardeşidir: küçük bir robota ya da uzaktan kumanda kutusuna sığar. Motorlar çok akım çekiyorsa piller çabuk biter.", "en": "A holder for four thin (AAA) cells that gives about 6 V. It is the small brother of the 4 x AA holder and fits into a little robot or the box of a remote control. If the motors draw much current the cells are soon empty."},
+  "aliases": ["pil", "ince pil", "ince kalem pil", "pil yuvası", "4xAAA", "AAA", "LR03", "6V", "6 V", "battery", "battery holder"],
+  "size": [70.9, 47.52],
+  "pins": [
+    {"id": "+", "at": [70.6, 37.98], "kind": "rail", "style": "lead", "side": "right", "volts": 6, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Bu kısa devredir; pil çok ısınabilir ya da içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and the black wire touch. That is a short circuit; the cells can get very hot or leak."}, "source": "care"}, {"level": "danger", "text": {"tr": "6 V verir. Kartın 3,3 V ya da 5 V pinine bağlama, kart bozulabilir. Kartının 6 V kabul eden girişini kullan.", "en": "It gives 6 V. Do not connect it to the 3.3 V or 5 V pin of a board, it can damage the board. Use the input of your board that accepts 6 V."}, "source": "cell"}]},
+    {"id": "-", "label": "−", "at": [70.6, 32.9], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pillerin eksisi. Kartın GND pinine bağlanır.", "en": "The black wire, the minus of the cells. It goes to GND of the board."}, "source": "holder"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [48.5, 33.6], "to": [22.1, -0.7], "width": 0.6},
+    {"use": "leg", "at": [48.5, 37.0], "to": [22.1, 0.98], "width": 0.6},
+    {"use": "cable", "at": [57.05, 33.25], "color": "#1f2326", "width": 1.5, "points": [[-8.55, 0.35], [-5.55, 0.35], [-4.55, 0.34], [-3.55, 0.32], [-2.55, 0.28], [-1.56, 0.22], [-0.56, 0.15], [0.44, 0.06], [2.56, -0.15], [3.22, -0.21], [3.89, -0.26], [4.55, -0.3], [5.22, -0.33], [5.88, -0.34], [6.55, -0.35], [8.55, -0.35]]},
+    {"use": "cable", "at": [57.05, 37.49], "color": "#d0332a", "width": 1.5, "points": [[-8.55, -0.49], [-5.55, -0.49], [-4.55, -0.48], [-3.55, -0.44], [-2.56, -0.39], [-1.56, -0.31], [-0.57, -0.21], [0.42, -0.08], [2.57, 0.22], [3.23, 0.3], [3.89, 0.37], [4.55, 0.42], [5.22, 0.46], [5.88, 0.48], [6.55, 0.49], [8.55, 0.49]]},
+    {"use": "block", "at": [25.25, 23.76], "w": 50.5, "h": 47.52, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [2.57, 6.06], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [47.93, 6.06], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 17.86], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [47.93, 17.86], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 29.66], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [47.93, 29.66], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 41.46], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [47.93, 41.46], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "cell", "at": [25.25, 6.06], "length": 44.5, "d": 10.5, "id": "cells", "title": {"tr": "Dört AAA pil", "en": "Four AAA cells"}, "info": {"tr": "Her pil 1,5 V ekler: 4 × 1,5 V = 6 V. Komşu pillerin yönü birbirine terstir.", "en": "Each cell adds 1.5 V: 4 × 1.5 V = 6 V. Neighbouring cells point in opposite directions."}, "rot": 180},
+    {"use": "silk-text", "at": [28.15, 6.06], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [9.5, 6.06], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [44.75, 6.06], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [25.25, 17.86], "length": 44.5, "d": 10.5},
+    {"use": "silk-text", "at": [22.35, 17.86], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [41.0, 17.86], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [5.75, 17.86], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [25.25, 29.66], "length": 44.5, "d": 10.5, "rot": 180},
+    {"use": "silk-text", "at": [28.15, 29.66], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [9.5, 29.66], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [44.75, 29.66], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [25.25, 41.46], "length": 44.5, "d": 10.5},
+    {"use": "silk-text", "at": [22.35, 41.46], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [41.0, 41.46], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [5.75, 41.46], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [1.1, 23.76], "w": 2.2, "h": 47.52, "tone": "#2b2f33", "r": 0.6, "height": 12.19},
+    {"use": "block", "at": [49.4, 23.76], "w": 2.2, "h": 47.52, "tone": "#2b2f33", "r": 0.6, "height": 12.19}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 1142, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 0.9 V: 1142 mAh", "when": {"tr": "Yeni alkalin pille, 50 mA çekerken.", "en": "Fresh alkaline cells at 50 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Dört pili işaretlere göre tak. Hepsi aynı tür ve aynı yaşta olsun; eski ile yeniyi karıştırma, pillerden sıvı sızabilir.", "en": "Insert the four cells as the signs show. Use the same type and age for all; do not mix old and new ones, they can leak."}},
+    {"text": {"tr": "Siyah kabloyu GND’ye, kırmızı kabloyu kartın ya da motor sürücünün 6 V kabul eden girişine bağla.", "en": "Connect the black wire to GND and the red one to the input of the board or of the motor driver that accepts 6 V."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Dört AAA pil ile küçük bir robotta önce akımı ölç. 250 mA çeken bir araba bu pilleri birkaç saatte bitirir.", "en": "In a small robot with four AAA cells measure the current first. A car that draws 250 mA empties them in a few hours."}, "pins": ["+"]},
+    {"text": {"tr": "Şarjlı NiMH pil kullanırsan her biri 1,2 V verir, toplam 4,8 V olur. Bu, 6 V bekleyen bir motoru yavaşlatır.", "en": "If you use rechargeable NiMH cells each gives 1.2 V, 4.8 V together. A motor made for 6 V then turns more slowly."}},
+    {"text": {"tr": "İşin bitince kabloları çıkar ve uçlarını birbirine değmeyecek biçimde bırak.", "en": "When you are done, unplug the wires and leave their ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BC4AAAW, four AAA cell holder with wire leads, drawing, Memory Protection Devices", "url": "https://www.memoryprotectiondevices.com/datasheets/BC4AAAW/BC4AAAW-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "Industrial PRO 4003 (LR03, AAA) datasheet, 2019-01-14, Varta (copy at bto.pl)", "url": "https://www.bto.pl/pdf/10833/Varta%20Industrial%20Pro%20AAA%204003%20Spec%20Sheet.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 47.52 x 50.5 x 12.19 mm, cell directions and wire exit: MPD drawing BC4AAAW. Cells 10.5 x 44.5 mm: Varta datasheet. The wires are 150 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "6 V is the nominal voltage, four times 1.5 V; it falls while the cells empty. This laboratory keeps it at 6 V. The 1.2 V of NiMH cells is general knowledge without a source here. A limit for the largest current is missing because the cell datasheet gives none."
+  }
+}

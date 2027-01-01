@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "generic/mt3608-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MT3608 step-up module",
+  "title": {"tr": "Gerilim yükseltici modül (MT3608)", "en": "Step-up voltage module (MT3608)"},
+  "category": "power",
+  "summary": {"tr": "Düşük gerilimden yüksek gerilim yapar: tek lityum pilden 5 V, 5 V’tan 12 V. Pilli projelerde 5 V’luk parçaları çalıştırmak için uygundur. Çıkış, girişten düşük olamaz.", "en": "It makes a high voltage from a low one: 5 V from a single lithium cell, 12 V from 5 V. It suits battery projects with 5 V parts. The output cannot be lower than the input."},
+  "aliases": ["MT3608", "boost", "step up", "step-up", "gerilim yükseltici", "voltaj yükseltici", "DC-DC", "booster", "3.7V to 5V", "5V to 12V", "2A boost", "power module"],
+  "size": [37, 17.2],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.6}, "color": "blue", "pinText": null},
+  "props": {"volts": {"type": "number", "label": {"tr": "Vidayla ayarladığın çıkış", "en": "Output you set with the screw"}, "unit": "V", "default": 5, "min": 5, "max": 28}},
+  "pins": [
+    {"id": "VIN+", "at": [33.4, 5.1], "kind": "supply", "style": "hole", "side": "right", "volts": 3.7, "ownSupply": true, "functions": ["Input 2.5-24 V"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısı. Artı ile eksiyi ters bağlarsan çip yanabilir; güç vermeden önce iki kez bak.", "en": "The plus of the source. If plus and minus are swapped the chip can burn out; look twice before you switch on."}, "source": "module"}, {"level": "caution", "text": {"tr": "En az 2,5 V gerekir. Tek bir AA pil (1,5 V) yetmez; iki yeni pil yeter ama boşaldıkça 2,5 V’un altına iner.", "en": "It needs at least 2.5 V. A single AA cell (1.5 V) is not enough; two fresh ones are, but they fall below 2.5 V as they empty."}, "source": "module"}]},
+    {"id": "VIN-", "label": "VIN−", "at": [33.4, 11.4], "kind": "ground", "style": "hole", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi. OUT− ile modülün içinde birleşiktir.", "en": "The minus of the source. It is joined with OUT− on the module."}, "source": "module"}]},
+    {"id": "OUT+", "at": [2.6, 5.1], "kind": "rail", "style": "hole", "side": "left", "converts": "up", "adjustable": {"prop": "volts"}, "optional": true, "functions": ["Output 5-28 V"], "notes": [{"level": "danger", "text": {"tr": "Hiçbir şey bağlamadan önce buradaki gerilimi ölç ve vidayla ayarla. Yeni modülün kaça ayarlı olduğu bilinmez, 28 V’a kadar çıkabilir; yüksek gerilim kartını bozar.", "en": "Measure the voltage here and set it with the screw before you connect anything. Nobody knows what a new module is set to, it can be up to 28 V; a high voltage destroys your board."}, "source": "module"}]},
+    {"id": "OUT-", "label": "OUT−", "at": [2.6, 11.4], "kind": "ground", "style": "hole", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi. Kartının GND pinine bağlanır.", "en": "The minus of the output. It goes to GND of your board."}, "source": "module"}]}
+  ],
+  "joined": [["VIN-", "OUT-"]],
+  "drawing": [
+    {"use": "pads", "at": [2.6, 5.1], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [4.4, 2.8], "tone": "tin"},
+    {"use": "pads", "at": [2.6, 11.4], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [4.4, 2.8], "tone": "tin"},
+    {"use": "pads", "at": [33.4, 5.1], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [4.4, 2.8], "tone": "tin"},
+    {"use": "pads", "at": [33.4, 11.4], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [4.4, 2.8], "tone": "tin"},
+    {"use": "passive", "at": [7.4, 2.7], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "diode-smd", "at": [13.3, 2.4], "id": "diode", "w": 5, "h": 2.7, "text": "SS34", "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Bobinin biriktirdiği enerjiyi yalnız çıkışa bırakır. Modül kapalıyken bile girişin gerilimi bunun içinden çıkışa ulaşır.", "en": "It lets the energy of the coil out to the output only. Even when the module does nothing, the input voltage reaches the output through it."}},
+    {"use": "block", "at": [11.8, 9.8], "w": 9.7, "h": 10.2, "tone": "#2f6be0", "r": 0.2, "height": 10, "id": "adjuster", "title": {"tr": "Gerilim ayarı", "en": "Voltage adjuster"}, "info": {"tr": "Çok turluk ayar. Küçük pirinç vida kenardadır. Saat yönünde çevirince gerilim düşer, ters yönde yükselir. İlk turlarda hiç değişmeyebilir; çevirmeye devam et.", "en": "An adjuster with many turns. The small brass screw is at its edge. Clockwise lowers the voltage, the other way raises it. At first nothing may change for some turns; keep turning."}},
+    {"use": "disc", "at": [8.3, 15.6], "d": 1.9, "tone": "#d6a94a", "height": 11, "material": "metal"},
+    {"use": "silk-path", "at": [8.3, 15.6], "w": 2, "h": 0.5, "d": "M-0.8 0H0.8", "width": 0.45, "color": "#6d4f14"},
+    {"use": "silk-text", "at": [12.4, 9.6], "text": "W104", "size": 1.5, "weight": 700, "color": "#17408f"},
+    {"use": "block", "at": [23.6, 6], "w": 10.4, "h": 10, "tone": "#3b3e42", "r": 2, "height": 5, "id": "coil", "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "22 µH. Çip açıkken enerji biriktirir; çip kapanınca bu enerji girişin üstüne eklenir ve gerilim yükselir.", "en": "22 µH. While the chip is on it stores energy; when the chip switches off this energy is added to the input and the voltage rises."}},
+    {"use": "disc", "at": [23.6, 6], "d": 8, "tone": "#54585d", "height": 5.1},
+    {"use": "silk-text", "at": [23.6, 6], "text": "220", "size": 2.2, "weight": 700, "color": "#1d2023"},
+    {"use": "chip", "at": [23.1, 13.6], "id": "chip", "w": 1.7, "h": 3, "text": [], "sides": [0, 3], "pitch": 0.95, "lead": "gull", "height": 1.3, "rot": 90, "dot": true, "title": {"tr": "MT3608 çipi", "en": "MT3608 chip"}, "info": {"tr": "Bobini saniyede 1,2 milyon kez açıp kapatır. Çok ısınınca kendini korur.", "en": "It switches the coil on and off 1.2 million times a second. It protects itself when it gets too hot."}},
+    {"use": "passive", "at": [18.6, 13.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [28.2, 13.6], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "silk-text", "at": [3.3, 2.5], "text": "VOUT+", "size": 1.45, "weight": 700},
+    {"use": "silk-text", "at": [3.3, 14.4], "text": "VOUT−", "size": 1.45, "weight": 700},
+    {"use": "silk-text", "at": [33.2, 2.5], "text": "VIN+", "size": 1.45, "weight": 700},
+    {"use": "silk-text", "at": [33.2, 14.4], "text": "VIN−", "size": 1.45, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "module", "where": "Technical Specifications, input voltage 2.5 – 24V", "when": {"tr": "Modül için yazılan en düşük değer. Çip tek başına 2 V’tan başlar.", "en": "The lowest value named for the module. The chip alone starts at 2 V."}},
+    "supplyVoltsMax": {"value": 24, "source": "chip", "where": "page 1, Features: 2V to 24V input voltage; page 2, absolute maximum 26 V", "when": {"tr": "Üst sınır. Çip 26 V’ta bozulabilir.", "en": "The upper edge. At 26 V the chip can break."}},
+    "railMilliampsMax": {"value": 1000, "source": "module", "where": "Technical Specifications, output current (max continuous) 1.0 A recommended", "when": {"tr": "En iyi koşulda. En rahat çalıştığı akım 500 mA ve altıdır; gerilimi çok yükseltirsen daha az verir.", "en": "At best. It works most calmly with 500 mA or less; the more it has to raise the voltage the less it gives."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını VIN+, eksisini VIN− deliğine lehimle. OUT tarafı boş kalsın.", "en": "Solder the plus of the source to VIN+ and its minus to VIN−. Leave the OUT side empty."}, "pins": ["VIN+", "VIN-"]},
+    {"text": {"tr": "Multimetreyi OUT+ ile OUT− arasına tut ve vidayı ters saat yönünde çevirerek istediğin değere, örneğin 5,0 V’a getir.", "en": "Hold the multimeter between OUT+ and OUT− and turn the screw until it shows the value you want, for example 5.0 V. Counter-clockwise raises the voltage."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Gücü kes, yükü OUT+ ve OUT− uçlarına bağla, sonra yeniden ver.", "en": "Switch off, connect the load to OUT+ and OUT−, and switch on again."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Bedava güç yoktur: 3,7 V’tan 5 V’a 500 mA vermek için pilden yaklaşık 750 mA çeker. Pilin bu akımı verebildiğini denetle.", "en": "Nothing is free: to give 500 mA at 5 V from 3.7 V it draws about 750 mA from the battery. Check that your battery can give that much."}, "pins": ["VIN+"]},
+    {"text": {"tr": "Modül boşta da yaklaşık 1 mA çeker. Uzun süre kullanmayacaksan pili çıkar.", "en": "Even with no load the module draws about 1 mA. Take the battery out if you do not use it for long."}}
+  ],
+  "sources": [
+    {"id": "module", "title": "MT3608 Mini Adjustable DC-DC Boost Module, ProtoSupplies", "url": "https://protosupplies.com/product/mt3608-mini-adjustable-dc-dc-boost-module/", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "MT3608 High Efficiency 1.2MHz 2A Step Up Converter, datasheet, Aerosemi (copy at Olimex)", "url": "https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 37 x 17 mm, places of the pads and parts, print: pictures and text of the ProtoSupplies page, measured in the picture. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The laboratory reckons with an efficiency of 90 percent at every load; the chip sheet shows more or less by the load. The ripple of about 0.5 V and the falling voltage above 500 mA are not calculated. Some copies carry a micro USB socket as input."
+  }
+}

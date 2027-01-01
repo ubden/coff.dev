@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "adafruit/1578-lipo-500mah",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Lithium Ion Polymer Battery 3.7 V 500 mAh",
+  "title": {"tr": "LiPo pil, 3,7 V 500 mAh (Adafruit 1578)", "en": "LiPo battery, 3.7 V 500 mAh (Adafruit 1578)"},
+  "category": "power",
+  "summary": {"tr": "Fişli, ince ve hafif bir lityum pil. Koruma devresi üstündedir. Bilekliğe, rozete ya da küçük bir uzaktan kumandaya sığar. Küçük olduğu için yavaş şarj edilmelidir.", "en": "A thin and light lithium cell with a plug and a protection circuit on it. It fits into a bracelet, a badge or a small remote control. Because it is small it must be charged slowly."},
+  "aliases": ["LiPo", "lipo pil", "lityum polimer", "Li-Po", "3.7V", "3,7 V", "500mAh", "500 mAh", "JST", "JST-PH", "1578", "LP503035", "şarjlı pil", "rechargeable battery"],
+  "size": [67, 29],
+  "pins": [
+    {"id": "-", "label": "−", "at": [65.8, 13.5], "kind": "ground", "style": "flat", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pilin eksisi. Kartın GND pinine ya da pil yuvasının − ucuna gider.", "en": "The black wire, the minus of the cell. It goes to GND of the board or to the − contact of its battery socket."}, "source": "sheet"}]},
+    {"id": "+", "at": [65.8, 15.5], "kind": "rail", "style": "flat", "side": "right", "volts": 3.7, "notes": [{"level": "danger", "text": {"tr": "Pili ezme, bükme, delme ve kısa devre yapma. Kullanırken ve şarj ederken yanından ayrılma. Her seferinde önce pile ve kablolarına bak; zarar görmüş pili kullanma.", "en": "Do not crush, bend, pierce or short the cell. Do not leave it alone while you use or charge it. Look at the cell and its wires first every time; do not use a damaged one."}, "source": "product"}, {"level": "danger", "text": {"tr": "Fişi aynı görünen başka kartlarda artı ile eksi yer değiştirmiş olabilir. Takmadan önce kablo renklerini kartın + ve − işaretleriyle karşılaştır; ters bağlanan pil kartı ve kendini bozabilir.", "en": "On other boards with the same plug plus and minus may be swapped. Before you plug it in compare the colours of the wires with the signs + and − on the board; a reversed cell can destroy the board and itself."}, "source": "product"}, {"level": "caution", "text": {"tr": "Dolu pil 4,2 V verir. Kartın 3,3 V pinine bağlama; kartının pil girişini kullan ya da araya gerilim çeviren bir modül koy.", "en": "A full cell gives 4.2 V. Do not connect it to the 3.3 V pin of a board; use the battery input of your board or put a converter in between."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [47.5, 12.53], "color": "#1f2326", "width": 1.4, "z": 1.5, "points": [[-12.5, -1.03], [-8.5, -1.03], [-7.17, -1.0], [-5.85, -0.92], [-4.53, -0.78], [-3.22, -0.58], [-1.92, -0.32], [-0.63, -0.01], [-0.37, 0.05], [0.92, 0.36], [2.22, 0.61], [3.53, 0.8], [4.85, 0.94], [6.17, 1.01], [7.5, 1.03], [12.5, 0.97]]},
+    {"use": "cable", "at": [47.5, 16.47], "color": "#d0332a", "width": 1.4, "z": 1.5, "points": [[-12.5, 1.03], [-8.5, 1.03], [-7.17, 1.0], [-5.85, 0.92], [-4.53, 0.78], [-3.22, 0.58], [-1.92, 0.32], [-0.63, 0.01], [-0.37, -0.05], [0.92, -0.36], [2.22, -0.61], [3.53, -0.8], [4.85, -0.94], [6.17, -1.01], [7.5, -1.03], [12.5, -0.97]]},
+    {"use": "block", "at": [16.0, 14.5], "w": 32, "h": 29, "tone": "#c9cdd1", "r": 0.8, "height": 4.75, "id": "cell", "material": "metal", "title": {"tr": "Lityum polimer pil", "en": "Lithium polymer cell"}, "info": {"tr": "Yassı ve hafif bir torba pil, yalnız 10,5 g. 36 mm uzun, 29 mm geniş ve 4,75 mm kalındır.", "en": "A flat and light pouch cell of only 10.5 g. It is 36 mm long, 29 mm wide and 4.75 mm thick."}},
+    {"use": "silk-path", "at": [16.0, 0.9], "w": 31, "h": 1, "d": "M-15.5 -0.5H15.5V0.5H-15.5Z", "fill": true, "color": "#dfe2e5"},
+    {"use": "silk-path", "at": [16.0, 28.1], "w": 31, "h": 1, "d": "M-15.5 -0.5H15.5V0.5H-15.5Z", "fill": true, "color": "#a9aeb3"},
+    {"use": "block", "at": [33, 14.5], "w": 6, "h": 28, "tone": "#d08a2c", "r": 0.4, "height": 4.95, "id": "guard", "title": {"tr": "Koruma devresi", "en": "Protection circuit"}, "info": {"tr": "Sarı bandın altında küçük bir kart vardır. Pil aşırı dolarsa, 3 V’a kadar boşalırsa ya da çıkış kısa devre olursa pili ayırır. Bandı açma.", "en": "A small board sits under the yellow tape. It cuts the cell off if it gets too full, falls to 3 V or if the output is shorted. Do not open the tape."}},
+    {"use": "block", "at": [33, 7.25], "w": 3, "h": 5.8, "tone": "#2f7d4a", "r": 0.1, "height": 5.05},
+    {"use": "block", "at": [33, 21.75], "w": 3, "h": 5.8, "tone": "#2f7d4a", "r": 0.1, "height": 5.05},
+    {"use": "silk-text", "at": [14.5, 11.3], "text": "Li-Po 503035", "size": 3.1, "weight": 700, "color": "#3a3f44"},
+    {"use": "silk-text", "at": [14.5, 17.1], "text": "3.7 V  500 mAh", "size": 3.1, "weight": 700, "color": "#3a3f44"},
+    {"use": "plug", "at": [63, 14.5], "id": "plug", "rot": -90, "w": 6.6, "h": 7.4, "ways": 2, "tone": "#eceae2", "height": 4.8, "title": {"tr": "JST-PH fiş", "en": "JST-PH plug"}, "info": {"tr": "İki uçlu, 2 mm aralıklı küçük fiş. Kartın pil yuvasına tek yönde girer. Kabloları değil, fişin gövdesini tutarak çek.", "en": "A small plug with two ways, 2 mm apart. It fits the battery socket of a board in one direction only. Pull at the body of the plug, not at the wires."}}
+  ],
+  "limits": {
+    "railMilliampsMax": {"value": 500, "source": "sheet", "where": "Form 1, no. 8: maximum continuous discharge current 1 C5A", "when": {"tr": "Sürekli çekilebilecek en büyük akım.", "en": "The largest steady current."}},
+    "capacityMilliampHours": {"value": 500, "source": "sheet", "where": "Form 1, no. 1: nominal capacity 500 mAh, discharge at 0.2 C5A to 3.0 V", "when": {"tr": "100 mA çekerken, 3,0 V’a kadar.", "en": "At 100 mA, down to 3.0 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kartında JST-PH pil yuvası varsa önce yuvadaki + işaretine bak, sonra fişi tak. Yuva yoksa siyah kabloyu GND’ye, kırmızı kabloyu kartın pil girişine bağla.", "en": "If your board has a JST-PH battery socket, first look at the + sign beside it and then plug in. Without a socket connect the black wire to GND and the red one to the battery input of the board."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Yalnız tek hücreli lityum pil için yapılmış bir şarj devresi kullan. Akım en çok 500 mA olsun; 100 ile 500 mA arası uygundur. Satın aldığın TP4056 modülü genelde 1 A’e ayarlıdır; bu pil için çoktur.", "en": "Use only a charger made for a single lithium cell. Not more than 500 mA; 100 to 500 mA are fine. A TP4056 module as it is sold is mostly set to 1 A; that is too much for this cell."}},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. Devren 50 mA çekiyorsa 500 ÷ 50 = yaklaşık 10 saat. Servo ya da motor bu küçük pili zorlar.", "en": "How long it lasts: capacity ÷ current. If your circuit draws 50 mA it is 500 ÷ 50 = about 10 hours. A servo or a motor is hard work for this small cell."}},
+    {"text": {"tr": "İşin bitince fişi çek. Pili metal parçaların yanında değil, kendi kutusunda sakla.", "en": "Unplug it when you are done. Keep the cell in a box of its own, not beside metal things."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Lithium Ion Polymer Battery 3.7v 500mAh, product 1578, Adafruit", "url": "https://www.adafruit.com/product/1578", "accessed": "2027-01-01"},
+    {"id": "sheet", "title": "Li-Polymer 503035 500mAh 3.7V with PCM, technical specification, 2014-08-21, PKCELL (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/1578/Datasheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Body 36 x 29 x 4.75 mm: product page. Place of the protection circuit and of the wires, black and red: last page of the PKCELL sheet. The plug is judged from the photos. The wires are 102 mm long in reality and are drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "3.7 V is the nominal voltage; a full cell has 4.2 V and the circuit cuts off at 3.0 V. This laboratory keeps it at 3.7 V and does not let it empty. The PKCELL sheet names the size 30 x 35 mm, the product page 29 x 36 mm."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "semitec/103at-2",
+  "kind": "part",
+  "brand": "Semitec",
+  "name": "103AT-2",
+  "title": {"tr": "Pil ve buzdolabı sıcaklık sensörü (103AT-2)", "en": "Battery and fridge temperature sensor (103AT-2)"},
+  "category": "sensor",
+  "summary": {"tr": "25 °C'de parçadan parçaya en çok %1 oynayan 10 kΩ NTC. Pil paketlerinde, buzdolaplarında ve şarj çiplerinin sıcaklık girişinde bu tip kullanılır. B değeri 3435'tir; çoğu programda yazan 3950 ile 50 °C yerine 46 °C okursun.", "en": "A 10 kΩ NTC that differs by 1 % at most from part to part at 25 °C. This type is used in battery packs, in fridges and at the temperature input of charger chips. Its B value is 3435; with the 3950 that many programs contain you read 46 °C instead of 50 °C."},
+  "aliases": ["103AT", "103AT2", "AT-2", "Semitec", "ATC", "B3435", "3435", "pil sıcaklığı", "battery temperature", "NTC", "termistör", "thermistor", "10K", "10 kΩ", "sıcaklık sensörü", "ısı sensörü", "temperature sensor"],
+  "size": [3.8, 12],
+  "pins": [
+    {"id": "1", "at": [0.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Sıcaklık", "en": "Temperature"}, "steps": [{"label": {"tr": "−20 °C", "en": "−20 °C"}, "ohms": 67770}, {"label": {"tr": "0 °C", "en": "0 °C"}, "ohms": 27280}, {"label": {"tr": "25 °C", "en": "25 °C"}, "ohms": 10000}, {"label": {"tr": "50 °C", "en": "50 °C"}, "ohms": 4160}, {"label": {"tr": "80 °C", "en": "80 °C"}, "ohms": 1668}], "source": "datasheet"},
+  "drawing": [
+    {"use": "leg", "at": [0.63, 4.4], "to": [0, 7.3], "width": 0.6},
+    {"use": "leg", "at": [3.17, 4.4], "to": [0, 7.3], "width": 0.6},
+    {"use": "block", "at": [0.8, 3.9], "w": 1.2, "h": 1.9, "tone": "#1f5fb8", "r": 0.55, "height": 1.9},
+    {"use": "block", "at": [3, 3.9], "w": 1.2, "h": 1.9, "tone": "#1f5fb8", "r": 0.55, "height": 1.9},
+    {"use": "block", "id": "bead", "at": [1.9, 2.1], "w": 2.7, "h": 3.9, "tone": "#2b78d6", "r": 1.3, "height": 2.4, "title": {"tr": "Sıcaklığı ölçen uç", "en": "Tip that measures the temperature"}, "info": {"tr": "Ölçmek istediğin yere bu uç değmeli. Sıcaklık değişince farkın üçte ikisini durgun havada yaklaşık 15 saniyede yakalar. Bacakları başın hemen dibinden bükme; başa yakın yeri pense ile tut, ötesini bük.", "en": "This tip has to touch what you want to measure. When the temperature changes it makes up two thirds of the difference in about 15 seconds in still air. Do not bend the legs right at the head: hold them there with pliers and bend the part behind."}},
+    {"use": "block", "at": [1.9, 0.75], "w": 1.7, "h": 1.1, "tone": "#173a78", "r": 0.55, "height": 2.45}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.01, "source": "datasheet", "where": "page 1, table, rated power at 25 °C: 10 mW", "when": {"tr": "Kesin üst sınır gibi davran, 25 °C'de. Her 2 mW sensörü yaklaşık 1 °C ısıtır; 10 kΩ ile 5 V'ta 0,6 mW olur.", "en": "Treat it as the upper edge, at 25 °C. Every 2 mW warm the sensor by about 1 °C; with 10 kΩ at 5 V it is 0.6 mW."}},
+    "tolerancePercent": {"value": 1, "source": "datasheet", "where": "page 1, table, tolerance at 25 °C ±1 %, B value ±1 %"}
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur, iki bacağı aynıdır. Kart direnci doğrudan ölçemez; yanına bir direnç gerekir. 10 kΩ uygundur.", "en": "It has no direction, both legs are the same. A board cannot measure resistance directly, so it needs a resistor next to it. 10 kΩ is right."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir bacağı 3,3 V'a (5 V'luk kartta 5 V'a), öbürünü analog bir pine bağla. 10 kΩ direnci bu pinle GND arasına koy.", "en": "Connect one leg to 3.3 V (5 V on a 5 V board) and the other one to an analog pin. Put the 10 kΩ resistor between this pin and GND."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programdaki B değerine 3435 yaz. 25 °C'de tam beslemenin yarısını ölçersin, ısınınca değer büyür.", "en": "Write 3435 as the B value in your program. At 25 °C you measure half of the supply, more warmth gives a bigger reading."}},
+    {"text": {"tr": "Lityum pilin sıcaklığını ölçeceksen sensörü pile bantla. Pil alışılmadık biçimde ısınırsa şarjı durdur.", "en": "To watch a lithium battery tape the sensor to the cell. Stop charging when the cell gets unusually warm."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Semitec AT Series NTC Thermistor data sheet, ATC Semitec (copy at Rapid Electronics)", "url": "https://static.rapidonline.com/pdf/30167_v2.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Semitec data sheet, page 1: head at most 3.7 mm wide and 3.0 to 4.5 mm high, legs 2.54 mm apart, 17 mm long (drawn shorter); blue head after the photo there. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The values come from the table on page 2; away from 25 °C the tolerance grows to about 4 % (graph of the sheet). The dark tip is the colour code in the drawing. That charger chips use this type is common knowledge, the sheet names battery packs and refrigerated displays."
+  }
+}

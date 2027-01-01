@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "kingbright/wp7113sec-j3",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP7113SEC/J3",
+  "title": {"tr": "Çok parlak kırmızı LED (WP7113SEC/J3)", "en": "Very bright red LED (WP7113SEC/J3)"},
+  "category": "led",
+  "summary": {"tr": "5 mm'lik sıradan LED gibi görünür ama 20 mA'de yaklaşık 15.000 mcd verir; sıradan kırmızı LED WP7113ID 10 mA'de 50 mcd verir. Bisiklet arka lambası, güneşte de görünecek bir uyarı ışığı ya da ışık bariyeri için iyidir. Işığı 20 derecelik dar bir konidedir, yandan bakan göremez.", "en": "It looks like a common 5 mm LED but gives about 15,000 mcd at 20 mA; the common red LED WP7113ID gives 50 mcd at 10 mA. It is good for a rear light of a bicycle, a warning light that is seen in sunshine or a light barrier. Its light comes in a narrow cone of 20 degrees, someone at the side does not see it."},
+  "aliases": ["5 mm LED", "süper parlak LED", "super bright LED", "high brightness LED", "WP7113SEC/J3", "WP7113SEC", "kırmızı LED", "red LED", "T-1 3/4", "bisiklet lambası", "bicycle light", "ışık bariyeri", "light barrier"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Daha parlak olması daha çok akım istediği anlamına gelmez; sınır yine 30 mA'dir.", "en": "Never connect the LED without a resistor. Being brighter does not mean it wants more current; the limit is still 30 mA."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur.", "en": "The minus leg. On a new LED it is the shorter one."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "led", "id": "lens", "at": [2.9, 2.9], "color": "red", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Işığını 20 derecelik çok dar bir koni içinde toplar. Gövde saydamdır, ışığı dağıtmaz.", "en": "It gathers its light in a very narrow cone of 20 degrees. The body is clear and does not scatter the light."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 2.2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.8 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, forward voltage measured at IF = 20 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür.", "en": "The LED voltage was measured at this current."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Gösterge ışığı için 2-5 mA yeter.", "en": "The absolute upper edge at 25 °C. For a status light 2 to 5 mA is enough."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Halkanın küçük düz kenarı da eksi tarafını gösterir. Bacaklar kesilmişse iki kalem pil (3 V) ve 330 Ω ile dene: yalnız doğru yönde yanar.", "en": "The long leg is plus, the short leg is minus. The small flat edge of the ring marks the minus side too. If the legs have been cut try it with two AA cells (3 V) and 330 Ω: it lights up in the right direction only."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Tam güç için 5 V → 150 Ω → uzun bacak, kısa bacak → GND: (5 − 2,2) ÷ 150 = yaklaşık 19 mA. Bir Uno pini için bu sınıra yakındır, transistörle yak.", "en": "For full light 5 V → 150 Ω → long leg, short leg → GND: (5 − 2.2) ÷ 150 = about 19 mA. That is near the limit of a pin of an Uno, so switch it with a transistor."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Panelde gösterge olacaksa 1 kΩ tak. Yaklaşık 3 mA ile bile parlak görünür.", "en": "As a status light on a panel use 1 kΩ. Even with about 3 mA it looks bright."}, "pins": ["A"]},
+    {"text": {"tr": "Yakından içine bakma ve kimsenin gözüne tutma.", "en": "Do not look into it from near and do not point it at anyone's eyes."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP7113SEC/J3 T-1 3/4 (5 mm) solid state lamp datasheet, Kingbright (DSAI9664, Rev. V.12A, 11 July 2023)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SEC-J3.pdf", "accessed": "2027-01-01"},
+    {"id": "common", "title": "WP7113ID T-1 3/4 (5 mm) solid state lamp datasheet, Kingbright (DSAF0012, Rev. V.14A, 8 January 2026)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), legs 2.54 mm apart, shorter leg at the cathode. The ring has a small flat edge on the side of the cathode. The legs are drawn shorter than they are (27 mm or more); the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The body of the real LED is clear like water; the picture shows it in the colour of its light. The sheet names 15,000 mcd typical and 9,000 mcd by the newer CIE127-2007 method. The 50 mcd of the common red LED are from page 1 of the sheet of the WP7113ID."
+  }
+}

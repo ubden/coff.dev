@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "generic/ams1117-33-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "AMS1117-3.3 regulator module",
+  "title": {"tr": "3,3 V regülatör modülü (AMS1117-3.3)", "en": "3.3 V regulator module (AMS1117-3.3)"},
+  "category": "power",
+  "summary": {"tr": "5 V’tan temiz 3,3 V yapan, tırnak kadar bir modül. Yalnız 5 V veren bir kartla 3,3 V’luk bir sensörü ya da radyo modülünü beslemek için kullanılır.", "en": "A module the size of a fingernail that makes clean 3.3 V from 5 V. Use it to feed a 3.3 V sensor or radio module from a board that only gives 5 V."},
+  "aliases": ["AMS1117", "AMS1117-3.3", "3.3V regülatör", "5V to 3.3V", "3,3 V", "LDO", "voltaj regülatörü", "gerilim düşürücü", "voltage regulator", "step down", "NRF24L01 beslemesi"],
+  "size": [9, 13],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.96, 11.4], "kind": "supply", "side": "bottom", "volts": 5, "functions": ["5V"], "notes": [{"level": "caution", "text": {"tr": "5 V bağlamak için yapılmıştır. Modül en çok 12 V’a dayanır ama o zaman yalnız 75 mA verebilir, gerisi ısı olur.", "en": "It is made for 5 V. The module stands 12 V at most, but then it can give only 75 mA; the rest becomes heat."}, "source": "module"}]},
+    {"id": "OUT", "at": [4.5, 11.4], "kind": "rail", "side": "bottom", "volts": 3.3, "functions": ["3.3V"], "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. Sensörün VCC pinine gider.", "en": "The 3.3 V output. It goes to VCC of the sensor."}, "source": "module"}, {"level": "caution", "text": {"tr": "Girişe en az 4,6 V gerekir. 3,7 V’luk lityum pille çıkış 2,6 V’a iner.", "en": "The input needs at least 4.6 V. With a lithium cell of 3.7 V the output drops to 2.6 V."}, "source": "chip"}]},
+    {"id": "GND", "at": [7.04, 11.4], "kind": "ground", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Pin sırası VIN, OUT, GND’dir ve GND ortada değildir. VIN ile GND’yi karıştırırsan çip yanabilir.", "en": "The order is VIN, OUT, GND and GND is not in the middle. If you swap VIN and GND the chip can burn out."}, "source": "module"}]}
+  ],
+  "drawing": [
+    {"use": "header", "at": [4.5, 11.4], "cols": 3, "rows": 1, "kind": "male"},
+    {"use": "passive", "at": [2.2, 1.8], "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [1.1, 3.9], "text": "R1", "size": 1.1, "weight": 700},
+    {"use": "led-chip", "at": [6, 1.8], "id": "power-led", "color": "red", "size": "0805", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Modüle gerilim geldiğinde kırmızı yanar.", "en": "Red while the module gets its supply."}},
+    {"use": "silk-text", "at": [8, 3.9], "text": "D1", "size": 1.1, "weight": 700},
+    {"use": "passive", "at": [1.3, 7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [3.3, 7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [5.1, 7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [7, 7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "silk-text", "at": [1.3, 5], "text": "C4", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.3, 5], "text": "C3", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [5.1, 5], "text": "C2", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7, 5], "text": "C1", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [1.75, 9.1], "text": "VIN", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4.5, 9.1], "text": "OUT", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [7.25, 9.1], "text": "GND", "size": 1.1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.6, "source": "chip", "where": "page 3, dropout voltage of the AMS1117-3.3, 1.3 V maximum at 0.8 A, added to 3.3 V", "when": {"tr": "Tam 3,3 V çıkması için.", "en": "For the full 3.3 V at the output."}},
+    "supplyVoltsMax": {"value": 12, "source": "module", "where": "Technical Specifications, maximum input voltage 12 V (5 V typical)", "when": {"tr": "Modülün üst sınırı. Çip 15 V’ta bozulabilir.", "en": "The upper edge of the module. At 15 V the chip can break."}},
+    "dropoutVolts": {"value": 1.1, "source": "chip", "where": "page 3, dropout voltage, typical 1.1 V at 0.8 A"},
+    "railMilliampsMax": {"value": 600, "source": "module", "where": "Technical Specifications: recommended max output current 600 mA, maximum 700 mA with 5 V input; text for 9 V and 12 V", "when": {"tr": "5 V girişte. 9 V ile en çok 200 mA, 12 V ile 75 mA.", "en": "With 5 V at the input. With 9 V 200 mA at most, with 12 V 75 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini kartın 5 V pinine, GND pinini GND’ye bağla. Kırmızı ışık yanar.", "en": "Connect VIN to the 5 V pin of the board and GND to GND. The red light comes on."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "3,3 V’luk parçayı bağlamadan önce OUT pinini multimetreyle ölç: 3,2 V ile 3,4 V arası görmelisin.", "en": "Measure OUT with a multimeter before you connect the 3.3 V part: it must show between 3.2 V and 3.4 V."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "OUT pinini parçanın VCC pinine bağla. Kartın sinyal pinleri 5 V ise araya gerilim dönüştürücü koy; bu modül yalnız beslemeyi düşürür, sinyali düşürmez.", "en": "Connect OUT to VCC of the part. If the signal pins of your board are at 5 V put a level shifter in between; this module lowers only the supply, not the signals."}, "pins": ["OUT"]},
+    {"text": {"tr": "Fazla gerilim ısıya döner: 5 V’tan 3,3 V’a inerken 300 mA yaklaşık 0,5 W ısı yapar. Pil ömrü önemliyse anahtarlamalı bir modül seç.", "en": "The extra voltage becomes heat: from 5 V down to 3.3 V, 300 mA make about 0.5 W of heat. If battery life matters choose a switching module."}}
+  ],
+  "sources": [
+    {"id": "module", "title": "AMS1117 5V to 3.3V Step-Down Regulator Module, ProtoSupplies", "url": "https://protosupplies.com/product/ams1117-5v-to-3-3v-step-down-regulator-module/", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "AMS1117 1A Low Dropout Voltage Regulator, datasheet, Advanced Monolithic Systems (copy at shotech)", "url": "https://shotech.de/Datasheet/AMS-LDO/ds1117.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 13 x 9 mm, parts, print and pin order: pictures and text of the ProtoSupplies page. The chip sits on the back; the pins are bent to the side in reality and are drawn straight. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The module draws a few mA for itself and its light; this is not calculated. Other makers sell modules with another pin order, so read the print. Heat is not calculated."
+  }
+}

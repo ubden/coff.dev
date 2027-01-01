@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lmt85lp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LMT85LP",
+  "title": {"tr": "1,8 V'luk sıcaklık sensörü (LMT85)", "en": "Temperature sensor for 1.8 V (LMT85)"},
+  "category": "sensor",
+  "summary": {"tr": "1,8 V'tan başlayan sıcaklık sensörü: iki AA pil neredeyse bitene dek ölçer. Çıkışı ısındıkça düşer, 1 °C için 8,2 mV. 0 °C ile 25 °C arası 1,57 V'tan 1,37 V'a iner; bu, ESP32'nin iyi ölçtüğü orta bölgededir.", "en": "A temperature sensor that starts at 1.8 V: it measures until two AA cells are almost empty. Its output falls when it gets warmer, 8.2 mV for 1 °C. Between 0 °C and 25 °C it goes from 1.57 V down to 1.37 V, in the middle range that an ESP32 measures well."},
+  "aliases": ["LMT85", "LMT85LP", "LMT85LPM", "sıcaklık sensörü", "temperature sensor", "termometre", "thermometer", "analog", "düşük güç", "low power", "TO-92", "1.8 V", "iki pil", "two cells"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VDD", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "1,8 V ile 5,5 V arası. 6 V'un üstü sensörü bozabilir.", "en": "1.8 V to 5.5 V. More than 6 V can destroy the sensor."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [2.85, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 1.96, "source": "datasheet", "where": "pages 9 and 10, Table 3, output at −50 °C: 1955 mV", "when": {"tr": "En soğukta, −50 °C'de. Isındıkça düşer.", "en": "In the greatest cold, at −50 °C. It falls when it gets warmer."}}, "ioMilliampsMax": {"value": 0.05, "source": "datasheet", "where": "page 6, section 7.6, output drive ±50 µA", "when": {"tr": "Çıkışın en çok verebileceği akım.", "en": "The most the output can give."}}}, "notes": [{"level": "info", "text": {"tr": "Sıcaklık çıkışı: 0 °C'de 1,57 V, 25 °C'de 1,37 V. Analog bir pine gider.", "en": "The temperature output: 1.57 V at 0 °C, 1.37 V at 25 °C. It goes to an analog pin."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "En çok 0,05 mA verir. LED ya da başka bir yük bağlama.", "en": "It gives 0.05 mA at most. Do not connect an LED or another load."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "LMT85LPG başka sıradadır: soldan sağa OUT, GND, VDD. Gövdedeki yazı ikisinde de aynıdır, torbanın etiketine bak.", "en": "The LMT85LPG has another order: OUT, GND, VDD from left to right. Both carry the same print, so look at the label of the bag."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LMT", "85"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Dört kardeşin ikincisi: LMT84'ten daha büyük adım verir, LMT86'dan daha az gerilim ister. 0 °C'nin altını ölçeceksen en az 2,3 V ver.", "en": "The second of four brothers: it gives larger steps than the LMT84 and wants fewer volts than the LMT86. Give it at least 2.3 V if you want to measure below 0 °C."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "datasheet", "where": "page 5, section 7.3, supply voltage, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 5, section 7.3, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 6 V kesin üst sınırdır.", "en": "The top end of the working range. 6 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.009, "source": "datasheet", "where": "page 6, section 7.6, supply current, −50 °C to 150 °C, max 9 µA (5.4 µA typical)", "when": {"tr": "En çok; tipik olarak 5,4 µA.", "en": "At most; 5.4 µA are typical."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -50, "max": 150, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "celsius", "at": [[-50, 1.955], [-10, 1.648], [0, 1.567], [30, 1.324], [70, 0.991], [110, 0.651], [150, 0.301]], "ohms": 4.4}},
+    "source": "datasheet",
+    "where": "Pages 9 and 10, table 3; page 6, section 7.6: the output falls by 0.22 mV with 50 µA, which is 4.4 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, OUT, GND.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VDD, OUT, GND."}, "pins": ["VDD", "OUT", "GND"]},
+    {"text": {"tr": "VDD'yi kartının sinyal gerilimine, GND'yi GND'ye bağla. Aralarına sensöre yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of your board and GND to GND. Put 100 nF between them close to the sensor."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "OUT'u analog bir pine bağla. Oda için yeterli hesap: sıcaklık = (1,57 − ölçülen gerilim) ÷ 0,0082. Örneğin 1,39 V → 22 °C.", "en": "Connect OUT to an analog pin. A sum that is good enough for a room: temperature = (1.57 − measured voltage) ÷ 0.0082. For example 1.39 V → 22 °C."}, "pins": ["OUT"]},
+    {"text": {"tr": "Çok sıcak ya da çok soğuk yerlerde çizgi biraz eğridir. Orada üreticinin tablosundan en yakın iki değeri al ve arasını hesapla.", "en": "Where it is very hot or very cold the line bends a little. Take the two nearest values from the table of the maker there and work out what lies between."}},
+    {"text": {"tr": "Sonuç ters gidiyorsa (ısıtınca düşüyorsa) formüldeki işareti unutmuşsundur; bu sensörde bu normaldir.", "en": "If your result runs the wrong way (falls when you warm it) you have forgotten the sign in the sum; for this sensor that is normal."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LMT85 analog temperature sensor datasheet, Texas Instruments (SNIS168E, revised October 2017)", "url": "https://www.ti.com/lit/ds/symlink/lmt85.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "TI datasheet, page 4: LP package TO-92 with 1 VDD, 2 OUT, 3 GND, pin 1 on the left when the flat side faces you. The body is 4.30 x 3.50 mm; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Revision D of June 2017 still named leg 1 of the TO-92 as GND and leg 3 as VDD; revision E of October 2017 turned them round. Typical values are used; one sensor may be 2.7 °C off (page 6, section 7.5). The sum with a straight line is about 1 °C off at most between 0 and 50 °C."
+  }
+}

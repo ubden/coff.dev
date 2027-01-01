@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "sharp/gp2y0a41sk0f",
+  "kind": "part",
+  "brand": "Sharp",
+  "name": "GP2Y0A41SK0F distance measuring sensor",
+  "title": {"tr": "Kızılötesi mesafe sensörü, 4-30 cm (GP2Y0A41SK0F)", "en": "Infrared distance sensor, 4-30 cm (GP2Y0A41SK0F)"},
+  "category": "sensor",
+  "summary": {"tr": "Yakını ölçen kızılötesi sensör: 4 cm ile 30 cm arası. Masadan düşmeyen robotta kenarı görmek, bir bardağın ya da çöp kutusunun doluluğunu ölçmek için uygundur. GP2Y0A21YK0F ile aynı kalıptadır; üstündeki yazıya bakmadan ikisini karıştırma.", "en": "An infrared sensor for near things: from 4 cm to 30 cm. Good for seeing the edge on a robot that must not fall off a table, or for measuring how full a glass or a bin is. It has the same case as the GP2Y0A21YK0F, so read the print before you mix them up."},
+  "aliases": ["GP2Y0A41", "GP2Y0A41SK", "0A41SK", "Sharp", "mesafe sensörü", "uzaklık sensörü", "distance sensor", "IR distance", "kızılötesi", "infrared", "analog mesafe", "ranging", "kısa menzil", "short range", "30 cm", "masa kenarı", "cliff sensor"],
+  "size": [44.5, 18.9],
+  "pins": [
+    {"id": "VO", "label": "Vo", "at": [20.25, 18.5], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 3.04, "source": "datasheet", "where": "page 4, Example of output distance characteristics, the highest point of the curve", "when": {"tr": "Eğrinin en yüksek yeri, 3 cm'de. Tek tek sensörler biraz farklı olabilir.", "en": "The highest point of the curve, at 3 cm. Single sensors can differ a little."}}}, "notes": [{"level": "info", "text": {"tr": "Kartın analog pinine bağla. 4 cm'de yaklaşık 2,7 V, 10 cm'de 1,3 V, 30 cm'de 0,4 V verir.", "en": "Connect it to an analog pin of the board. It gives about 2.7 V at 4 cm, 1.3 V at 10 cm and 0.4 V at 30 cm."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Cisim 3 cm'den yakına gelince gerilim yeniden düşer; 2 cm'deki bir el 5 cm uzaktaymış gibi görünür.", "en": "When a thing comes closer than 3 cm the voltage falls again; a hand at 2 cm looks as if it were about 5 cm away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [22.25, 18.5], "kind": "ground", "style": "lead", "side": "bottom"},
+    {"id": "VCC", "label": "VCC", "at": [24.25, 18.5], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "4,5 V ile 5,5 V arası ister, 3,3 V yetmez. Vo ise en çok 3,1 V civarına çıkar, bu yüzden 3,3 V'luk kartın pinine bağlayabilirsin.", "en": "It wants 4.5 V to 5.5 V, 3.3 V is not enough. Vo only reaches about 3.1 V, so you can connect it to a pin of a 3.3 V board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VCC ile GND arasına, sensöre yakın, 10 µF ya da daha büyük bir kondansatör koy. Beslemeyi sakin tutar.", "en": "Put a capacitor of 10 µF or more between VCC and GND, close to the sensor. It keeps the supply steady."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "disc", "at": [3.75, 6.5], "d": 7.5, "tone": "#24272b", "height": 2},
+    {"use": "disc", "at": [40.75, 6.5], "d": 7.5, "tone": "#24272b", "height": 2},
+    {"use": "block", "at": [5.8, 6.5], "w": 4.1, "h": 7.5, "tone": "#24272b", "r": 0.1, "height": 2},
+    {"use": "block", "at": [38.7, 6.5], "w": 4.1, "h": 7.5, "tone": "#24272b", "r": 0.1, "height": 2},
+    {"use": "mounting-hole", "at": [3.75, 6.5], "d": 3.2},
+    {"use": "mounting-hole", "at": [40.75, 6.5], "d": 3.2},
+    {"use": "leg", "at": [20.25, 17.4], "to": [0, 1.2], "width": 0.5},
+    {"use": "leg", "at": [22.25, 17.4], "to": [0, 1.2], "width": 0.5},
+    {"use": "leg", "at": [24.25, 17.4], "to": [0, 1.2], "width": 0.5},
+    {"use": "block", "id": "connector", "at": [22.25, 14.8], "w": 10.1, "h": 5.6, "tone": "#e9e6dc", "r": 0.3, "height": 6, "material": "plastic-white", "title": {"tr": "Bağlantı yuvası (3 yollu)", "en": "Connector (3 ways)"}, "info": {"tr": "Jumper kablo buraya girmez, 3 telli uygun kablo gerekir. Soldan sağa Vo, GND ve VCC'dir. Kablonun renklerine güvenme, tellerin yerine bak.", "en": "Jumper wires do not fit here, you need the fitting 3-wire cable. From left to right it is Vo, GND and VCC. Do not trust the colours of the cable, look at the places of the wires."}},
+    {"use": "block", "at": [22.25, 15.6], "w": 7.6, "h": 3.2, "tone": "#d6d2c6", "r": 0.2, "height": 6.05, "material": "plastic-white"},
+    {"use": "block", "at": [22.25, 6.5], "w": 29.5, "h": 13, "tone": "#24272b", "r": 0.5, "height": 9},
+    {"use": "silk-text", "at": [22.25, 12.1], "text": "0A41SK", "size": 1.15, "weight": 500, "color": "#aab0b5"},
+    {"use": "block", "id": "emitter", "at": [12, 6.1], "w": 7.5, "h": 8.4, "tone": "#1a1c1f", "r": 0.3, "height": 13.5, "title": {"tr": "Işık veren göz", "en": "Sending eye"}, "info": {"tr": "Buradan ince bir kızılötesi ışın çıkar. Üstünü parmağınla kirletme, leke ışığı dağıtır.", "en": "A narrow infrared beam leaves here. Keep your fingers off it, a smear scatters the light."}},
+    {"use": "disc", "at": [12, 6.1], "d": 5.6, "tone": "#4a1f28", "height": 13.9},
+    {"use": "block", "id": "receiver", "at": [28.05, 6.1], "w": 16.3, "h": 8.4, "tone": "#1a1c1f", "r": 0.3, "height": 13.5, "title": {"tr": "Alıcı göz", "en": "Receiving eye"}, "info": {"tr": "Işığın hangi açıyla geri geldiğine bakar. Cisim ne kadar yakınsa ışık o kadar yandan gelir; uzaklık bundan bulunur.", "en": "It looks at the angle at which the light comes back. The nearer the thing, the more the light comes from the side; the distance is found from that."}},
+    {"use": "block", "at": [27.6, 6.1], "w": 14.6, "h": 7.2, "tone": "#3a1a22", "r": 0.4, "height": 13.6},
+    {"use": "disc", "at": [31.7, 6.1], "d": 6.6, "tone": "#4a1f28", "height": 13.9},
+    {"use": "silk-path", "at": [10.8, 4.7], "w": 1.5, "h": 1.5, "fill": true, "color": "#8a4a56", "d": "M-0.75 0A0.75 0.75 0 1 1 0.75 0A0.75 0.75 0 1 1 -0.75 0Z"},
+    {"use": "silk-path", "at": [30.5, 4.7], "w": 1.5, "h": 1.5, "fill": true, "color": "#8a4a56", "d": "M-0.75 0A0.75 0.75 0 1 1 0.75 0A0.75 0.75 0 1 1 -0.75 0Z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 3, Operating supply voltage, 4.5 to 5.5 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 3, Operating supply voltage, 4.5 to 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır.", "en": "Upper end of the working range. 7 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 3, average supply current 12 mA typical, 22 mA maximum", "when": {"tr": "Ortalama, tipik. En çok 22 mA.", "en": "On average, typical. 22 mA at most."}}
+  },
+  "senses": [
+    {"id": "centimetres", "max": 30, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"VO": {"of": "centimetres", "at": [[2, 2.22], [2.5, 2.74], [3, 3.04], [3.5, 3.0], [4, 2.72], [5, 2.34], [6, 2.02], [7, 1.77], [8, 1.56], [9, 1.4], [10, 1.26], [12, 1.06], [14, 0.93], [16, 0.81], [18, 0.74], [20, 0.66], [25, 0.53], [30, 0.43]], "ohms": 1}},
+    "source": "datasheet",
+    "where": "page 4, Example of output distance characteristics, white paper with 90 % reflectance, read from the curve"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'a, GND'yi GND'ye bağla ve ikisinin arasına 10 µF ya da daha büyük bir kondansatör koy.", "en": "Connect VCC to 5 V and GND to GND and put a capacitor of 10 µF or more between the two."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Vo'yu kartın bir analog pinine bağla.", "en": "Connect Vo to an analog pin of the board."}, "pins": ["VO"]},
+    {"text": {"tr": "Sensörü, cismin 4 cm'den yakına gelemeyeceği bir yere tak. Kenar gören robotta yere dik baktır ve tekerlekten önce koy.", "en": "Mount the sensor where nothing can come closer than 4 cm. To see an edge let it look straight down and put it ahead of the wheel."}},
+    {"text": {"tr": "Gerilimle uzaklık doğru orantılı değildir. 4, 8, 15 ve 30 cm'de okuduğun sayıları yaz ve programda aradakileri bunlardan bul.", "en": "Voltage and distance are not in proportion. Write down the numbers you read at 4, 8, 15 and 30 cm and let the program work out the ones in between."}},
+    {"text": {"tr": "Yeni bir ölçüm yaklaşık 17 ms sürer. Daha sık okursan aynı sayıyı görürsün.", "en": "A new measurement takes about 17 ms. If you read more often you see the same number."}, "pins": ["VO"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "GP2Y0A41SK0F Distance Measuring Sensor Unit data sheet, Sharp (sheet OP13008EN)", "url": "https://global.sharp/products/device/lineup/data/pdf/datasheet/gp2y0a41sk_e.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Sharp data sheet, page 2: body 29.5 x 13 mm and 13.5 mm high, holes of 3.2 mm 37 mm apart, windows 7.5 and 16.3 mm wide, lenses 19.7 mm apart, connector 10.1 mm wide, order of the three contacts. The number is on the back edge of the real part. Colour of the lenses: judged by eye. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The curve is read off the figure on page 4 and is an example of the maker: at 30 cm single parts give 0.25 to 0.55 V (page 3). The sheet promises no highest voltage for Vo; 3.1 V is the top of this curve. The output is counted as having almost no resistance, the sheet gives none."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "advanced-photonix/pdv-p8103",
+  "kind": "part",
+  "brand": "Advanced Photonix",
+  "name": "PDV-P8103",
+  "title": {"tr": "Işığa duyarlı direnç, 16-33 kΩ (PDV-P8103)", "en": "Light dependent resistor, 16-33 kΩ (PDV-P8103)"},
+  "category": "sensor",
+  "summary": {"tr": "Küçük LDR. Loş ışıkta (10 lüks) direnci GL5528'inkinin yaklaşık iki katıdır; yanındaki 10 kΩ aynı kalırsa akşamı daha erken, hava tam kararmadan fark eder. Gece lambası için uygundur. Yavaştır: yeni ışığa alışması yaklaşık 60 ms sürer, hızlı titreşen ışığı göremez.", "en": "A small LDR. In dim light (10 lux) it has about twice the resistance of a GL5528; with the same 10 kΩ next to it, it notices the evening earlier, before it is fully dark. Good for a night light. It is slow: it takes about 60 ms to get used to a new light and cannot see a fast flicker."},
+  "aliases": ["PDV-P8103", "P8103", "SEN-09088", "LDR", "fotosel", "photocell", "fotodirenç", "photoresistor", "ışık sensörü", "light sensor", "CdS", "gece lambası", "night light"],
+  "size": [5.1, 11],
+  "pins": [
+    {"id": "1", "at": [1.28, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.82, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Işık", "en": "Light"}, "steps": [{"label": {"tr": "Karanlık", "en": "Dark"}, "ohms": 500000}, {"label": {"tr": "Loş oda, 10 lüks", "en": "Dim room, 10 lux"}, "ohms": 24500, "lux": 10}, {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 4360, "lux": 100}], "source": "datasheet"},
+  "drawing": [
+    {"use": "leg", "at": [0.85, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [0.85, 6.2], "to": [0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [1.28, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "leg", "at": [4.25, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [4.25, 6.2], "to": [-0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [3.82, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "ldr", "id": "face", "at": [2.55, 2.2], "d": 5.1, "title": {"tr": "Işığı gören yüz", "en": "Face that sees the light"}, "info": {"tr": "Kıvrımlı çizginin olduğu yüzü ışığa çevir. En çok 400 ile 700 nm arasını, yani gözün gördüğü ışığı görür; uzaktan kumandanın ışığına güvenme.", "en": "Turn the face with the winding line towards the light. It sees mainly 400 to 700 nm, which is the light that your eye sees; do not count on it for a remote control."}}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.09, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, power dissipation 90 mW", "when": {"tr": "Kesin üst sınırdır, çevredeki hava 25 °C iken.", "en": "The absolute upper edge, with the air around it at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur, iki bacağı aynıdır. Kart direnci doğrudan ölçemez; yanına bir direnç gerekir. 10 kΩ ile başla.", "en": "It has no direction, both legs are the same. A board cannot measure resistance directly, so it needs a resistor next to it. Start with 10 kΩ."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir bacağı 3,3 V'a (5 V'luk kartta 5 V'a), öbürünü analog bir pine bağla. 10 kΩ direnci bu pinle GND arasına koy.", "en": "Connect one leg to 3.3 V (5 V on a 5 V board) and the other one to an analog pin. Put the 10 kΩ resistor between this pin and GND."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Işık arttıkça okunan değer büyür. Loş ışıkta farkı büyütmek için 10 kΩ yerine 22 kΩ ya da 47 kΩ dene.", "en": "More light gives a bigger reading. To see more of a difference in dim light try 22 kΩ or 47 kΩ instead of 10 kΩ."}, "pins": ["2"]},
+    {"text": {"tr": "Gece lambasında LED'in ışığı LDR'ye düşmesin, yoksa lamba sürekli yanıp söner.", "en": "In a night light keep the light of the LED away from the LDR, or the lamp keeps going on and off."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "PDV-P8103 CdS photocell data sheet, Advanced Photonix (Rev. B)", "url": "https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8103.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Advanced Photonix data sheet, page 2: body 5.1 x 4.3 mm, legs 0.5 mm thick and 3.4 mm apart, 30 mm long or more. They are bent to 2.54 mm for the breadboard and drawn shorter. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "At 10 lux the sheet gives 16 to 33 kΩ, the middle is used; the value at 100 lux follows from the sensitivity 0.75, above that the sheet gives nothing. In the dark 0.5 MΩ is the least after 10 seconds. The highest voltage of 150 V has no fitting limit name. The GL5528 is compared with its own sheet."
+  }
+}

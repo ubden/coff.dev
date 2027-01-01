@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "generic/gy-9960",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-9960-3.3",
+  "title": {"tr": "El hareketi sensörü modülü (GY-9960, APDS-9960)", "en": "Gesture sensor module (GY-9960, APDS-9960)"},
+  "category": "sensor",
+  "summary": {"tr": "Elini önünden geçirince yukarı, aşağı, sağa ya da sola gittiğini anlayan mor kart. Aynı çip yakınlığı, ışığı ve rengi de ölçer. Dokunmadan sayfa çeviren ya da lamba yakan projeler için; 5 V ile bozulur.", "en": "A purple board that tells whether your hand passed up, down, left or right in front of it. The same chip also measures nearness, light and colour. For projects that turn a page or switch a lamp without touching; 5 V breaks it."},
+  "chip": "APDS-9960",
+  "aliases": ["GY-APDS9960", "APDS9960", "APDS-9960", "GY-9960-3.3", "el hareketi", "gesture", "yakınlık", "proximity", "renk", "colour", "color", "I2C", "0x39"],
+  "size": [15.24, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VL", "at": [1.27, 18.55], "kind": "supply", "side": "bottom", "optional": true, "functions": ["3.0-4.5 V"], "notes": [{"level": "caution", "text": {"tr": "Boş bırak. Sensörün kızılötesi ışığını besler ve PS lehim noktasıyla zaten VCC'ye bağlıdır.", "en": "Leave it open. It feeds the infrared light of the sensor, and the solder pad PS already connects it to VCC."}, "source": "shop"}]},
+    {"id": "GND", "at": [3.81, 18.55], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [6.35, 18.55], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. Kartta regülatör yoktur; 5 V sensörü yakar.", "en": "Give it 3.3 V only. The board has no regulator; 5 V destroys the sensor."}, "source": "shop"}]},
+    {"id": "SDA", "at": [8.89, 18.55], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "shop"}]},
+    {"id": "SCL", "at": [11.43, 18.55], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 10 kΩ direnci kartın üstündedir; I2C PU lehim noktası onu bağlı tutar.", "en": "The 10 kΩ resistor of this line is on the board; the solder pad I2C PU keeps it connected."}, "source": "shop"}]},
+    {"id": "INT", "at": [13.97, 18.55], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Yeni bir hareket görünce 0 olur. Kendi başına 1 veremez: kartının pinini INPUT_PULLUP yap. Programın sürekli sormak yerine bu pini bekleyebilir.", "en": "Goes to 0 when it sees a new movement. It cannot give a 1 on its own: set the pin of your board to INPUT_PULLUP. Your program can wait for this pin instead of asking all the time."}, "source": "shop"}]}
+  ],
+  "joined": [["VL", "VCC"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.45, 2.45], "d": 3.2, "ring": 0.2},
+    {"use": "mounting-hole", "at": [12.5, 2.45], "d": 3.2, "ring": 0.2},
+    {"use": "chip", "id": "sensor", "at": [7.5, 4.7], "w": 2.4, "h": 3.95, "sides": [4, 0], "pitch": 0.95, "lead": "none", "height": 1.35, "tone": "#1b1c1f", "mark": "none", "title": {"tr": "APDS-9960 çipi", "en": "APDS-9960 chip"}, "info": {"tr": "Bir penceresinden kızılötesi ışık çıkar, ötekinde dört küçük göz vardır. Elin hangi gözü önce kapatırsa hareketin yönü odur.", "en": "Infrared light leaves one window; behind the other sit four small eyes. The eye your hand covers first gives the direction."}},
+    {"use": "disc", "at": [7.5, 3.75], "d": 1.35, "tone": "#8a6a3a", "height": 1.37},
+    {"use": "disc", "at": [7.5, 6.05], "d": 0.85, "tone": "#8a6a3a", "height": 1.37},
+    {"use": "passive", "at": [3.65, 6.55], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.65, 9.1], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [6.1, 9.1], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [11.1, 6.5], "kind": "r", "size": "0805", "text": "103"},
+    {"use": "passive", "at": [8.75, 9.1], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [11.25, 9.1], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "pads", "id": "ps", "at": [1.25, 9.1], "cols": 1, "rows": 2, "pitch": [0.9, 0.9], "size": [1.1, 0.75], "tone": "tin", "title": {"tr": "PS lehim noktası", "en": "Solder pad PS"}, "info": {"tr": "Lehimli geldiği için VL ile VCC birdir ve yalnız VCC'yi bağlaman yeter.", "en": "It comes with solder on it, so VL and VCC are one and you only connect VCC."}},
+    {"use": "pads", "id": "pu", "at": [13.85, 9.1], "cols": 1, "rows": 3, "pitch": [0.8, 0.8], "size": [1.2, 0.65], "tone": "tin", "title": {"tr": "I2C PU lehim noktası", "en": "Solder pad I2C PU"}, "info": {"tr": "SDA ve SCL'nin dirençlerini bağlar. Aynı hatta çok kart varsa bu lehim sökülebilir.", "en": "Connects the resistors of SDA and SCL. With many boards on the same lines this solder can be removed."}},
+    {"use": "silk-text", "at": [1.25, 11.6], "text": "PS", "size": 1.1, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [13.1, 12.2], "text": "I2C", "size": 1.0, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [14.25, 12.2], "text": "PU", "size": 1.0, "weight": 700, "rot": 90},
+    {"use": "passive", "at": [7.5, 12.5], "kind": "c", "size": "1206", "black": true},
+    {"use": "passive", "at": [7.5, 14.9], "kind": "c", "size": "1206"},
+    {"use": "silk-text", "at": [1.27, 16.5], "text": "VL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 16.5], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 16.5], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 16.5], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 16.5], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 16.5], "text": "INT", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "shop", "where": "Setting the jumpers: VL needs 3.0 - 4.5 V, and the closed jumper PS joins it to VCC", "when": {"tr": "VCC pini, PS kapalıyken (geldiği gibi). Çipin kendisi 2,4 V ile başlar ama kızılötesi ışığı 3 V ister.", "en": "The pin VCC with PS closed, as delivered. The chip itself starts at 2.4 V, but its infrared light needs 3 V."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "shop", "where": "Powering the module: 2.4 - 3.6V range", "when": {"tr": "Çalışma aralığının üst ucu. 3,3 V ver.", "en": "Upper end of the working range. Give it 3.3 V."}},
+    "supplyMilliamps": {"value": 0.79, "source": "datasheet", "where": "Operating characteristics, IDD supply current, gesture, typical 790 µA", "when": {"tr": "Yalnız çip, el hareketi ararken; tipik değer. Kızılötesi ışığın kısa akım vuruşları bunun içinde değildir.", "en": "The chip alone while it looks for gestures; a typical value. The short current pulses of the infrared light are not included."}},
+    "inputHighVoltsMin": {"value": 1.26, "source": "datasheet", "where": "Operating characteristics, SCL, SDA input high voltage VIH, min", "when": {"tr": "SDA ve SCL pinleri.", "en": "SDA and SCL."}},
+    "ioVoltsMax": {"value": 3.8, "source": "datasheet", "where": "Absolute maximum ratings, input voltage range, max", "when": {"tr": "Çipin bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives. Normally give it 3.3 V signals."}}
+  },
+  "i2c": {"addresses": ["0x39"], "source": "shop"},
+  "senses": [
+    {"id": "centimetres", "max": 15, "start": 10, "source": "datasheet"},
+    {"id": "lux"},
+    {"id": "red"},
+    {"id": "green"},
+    {"id": "blue"}
+  ],
+  "works": {
+    "as": "apds9960",
+    "source": "datasheet",
+    "where": "Register set and proximity characteristics"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini 3,3 V pinine, GND pinini GND pinine bağla. VL boş kalsın.", "en": "Connect VCC to 3.3 V and GND to GND. Leave VL open."}, "pins": ["VCC", "GND", "VL"]},
+    {"text": {"tr": "SCL ve SDA pinlerini ESP32'de 22 ve 21 numaralı pinlere bağla. Uno gibi 5 V sinyal veren kartta araya seviye çevirici koy.", "en": "Connect SCL and SDA to pins 22 and 21 of an ESP32. On a board with 5 V signals such as an Uno, put a level shifter in between."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Önce yakınlığı dene: Adafruit_APDS9960 kütüphanesinde enableProximity(true) yaz ve readProximity() değerini yazdır. Elin yaklaştıkça sayı büyür, en çok 255 olur.", "en": "Try nearness first: with the Adafruit_APDS9960 library write enableProximity(true) and print readProximity(). The number grows as your hand comes closer, up to 255."}},
+    {"text": {"tr": "El hareketi için ayrıca enableGesture(true) yaz, sonra readGesture() ile yönü oku. Gerçek kartta elini 3 ile 5 cm önünden bir kenardan ötekine geçir. Bu programda el hareketi oynatılamaz, yalnız yakınlık, ışık ve renk denenir.", "en": "For gestures add enableGesture(true) and read the direction with readGesture(). With the real board pass your hand from one side to the other, 3 to 5 cm in front of it. In this program gestures cannot be played; you can try nearness, light and colour."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "GY-9960-3.3 APDS-9960 Gesture Sensor Module, ProtoSupplies (photos, pins, jumpers)", "url": "https://protosupplies.com/product/gy-9960-3-3-apds-9960-gesture-sensor-module/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "APDS-9960 digital proximity, ambient light, RGB and gesture sensor data sheet, Broadcom", "url": "https://docs.broadcom.com/doc/AV02-4191EN", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Close-up photo at ProtoSupplies. Size and parts measured in it with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop gives 21 x 15.5 mm; the photo measures 20.3 x 15.2 mm by the pitch of the pins, which was drawn. Gestures cannot be played here, so that sense was left out. 3 to 5 cm for the hand is the shop's 1 to 2 inches; 15 cm is where the curve of the sheet ends."
+  }
+}

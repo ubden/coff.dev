@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "interlink/fsr-402",
+  "kind": "part",
+  "brand": "Interlink Electronics",
+  "name": "FSR 402",
+  "title": {"tr": "Basınç pedi, kuvvete duyarlı direnç (FSR 402)", "en": "Pressure pad, force sensing resistor (FSR 402)"},
+  "category": "sensor",
+  "summary": {"tr": "Kâğıt gibi ince, yuvarlak bir ped. Bastıkça direnci düşer: boşken 10 MΩ'dan büyük, bir parmak bastırınca birkaç kΩ. Robot parmağında tutuşu hissetmek ya da vurunca çalan davul yapmak için uygundur. Ne kadar sert bastığını gösterir, terazi olarak kullanılamaz.", "en": "A round pad as thin as paper. The harder you press, the lower its resistance: more than 10 MΩ at rest, a few kΩ under a pressing finger. Good for feeling the grip in the finger of a robot or for a drum pad. It shows how hard you press, but it is not a scale."},
+  "aliases": ["FSR402", "FSR", "30-81794", "34-00001", "Interlink", "force sensor", "kuvvet sensörü", "basınç sensörü", "pressure sensor", "force sensitive resistor", "baskı", "davul", "drum pad"],
+  "size": [18.3, 60],
+  "pins": [
+    {"id": "1", "at": [7.88, 59.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [10.42, 59.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Basma kuvveti", "en": "Pressing force"}, "steps": [{"label": {"tr": "Dokunulmuyor", "en": "Not touched"}, "ohms": 10000000}, {"label": {"tr": "Hafif dokunuş, 50 g", "en": "Light touch, 50 g"}, "ohms": 37000}, {"label": {"tr": "Parmak, 100 g", "en": "Finger, 100 g"}, "ohms": 15000}, {"label": {"tr": "Sıkı basış, 300 g", "en": "Firm press, 300 g"}, "ohms": 6400}, {"label": {"tr": "Çok sert, 1.000 g", "en": "Very hard, 1,000 g"}, "ohms": 2600}], "source": "datasheet"},
+  "drawing": [
+    {"use": "leg", "at": [7.88, 55.8], "to": [0, 3.9], "width": 0.6},
+    {"use": "leg", "at": [10.42, 55.8], "to": [0, 3.9], "width": 0.6},
+    {"use": "block", "at": [9.15, 37], "w": 7.62, "h": 38.7, "tone": "#cfc9b4", "r": 0.3, "height": 0.4},
+    {"use": "block", "at": [7.55, 37.2], "w": 2.2, "h": 38, "tone": "#b9bdc1", "r": 0.1, "height": 0.45},
+    {"use": "block", "at": [10.75, 37.2], "w": 2.2, "h": 38, "tone": "#b9bdc1", "r": 0.1, "height": 0.45},
+    {"use": "disc", "at": [9.15, 9.15], "d": 18.3, "tone": "#cfc9b4", "height": 0.5},
+    {"use": "disc", "id": "pad", "at": [9.15, 9.15], "d": 14.68, "tone": "#1d1f22", "height": 0.6, "title": {"tr": "Basılan yer", "en": "Place to press"}, "info": {"tr": "Yalnız bu koyu daire duyar. Kuvvet her yerine eşit gelsin diye üstüne aynı boyda ince bir sünger ya da lastik yapıştır.", "en": "Only this dark circle feels anything. Stick a thin piece of foam or rubber of the same size on it, so that the force spreads evenly."}},
+    {"use": "silk-path", "at": [9.15, 9.15], "w": 13.8, "h": 13.8, "width": 0.32, "color": "#8d9297", "d": "M-5.90 -3.58V3.58M-4.95 -4.81V4.81M-4.00 -5.62V5.62M-3.05 -6.19V6.19M-2.10 -6.57V6.57M-1.15 -6.80V6.80M-0.20 -6.90V6.90M0.75 -6.86V6.86M1.70 -6.69V6.69M2.65 -6.37V6.37M3.60 -5.89V5.89M4.55 -5.19V5.19M5.50 -4.17V4.17"}
+  ],
+  "limits": {
+
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur, iki ucu aynıdır. Kart direnci doğrudan ölçemez; yanına bir direnç gerekir. 10 kΩ uygundur.", "en": "It has no direction, both ends are the same. A board cannot measure resistance directly, so it needs a resistor next to it. 10 kΩ is right."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir ucu 3,3 V'a (5 V'luk kartta 5 V'a), öbürünü analog bir pine bağla. 10 kΩ direnci bu pinle GND arasına koy.", "en": "Connect one end to 3.3 V (5 V on a 5 V board) and the other one to an analog pin. Put the 10 kΩ resistor between this pin and GND."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Uçlara kablo lehimleme: havyanın ısısı filmi eritir. Klemens ya da krokodil kablo kullan. Lehim uçlu türü (30-81794) breadboard'a doğrudan takılır.", "en": "Do not solder wires to the ends: the heat of the iron melts the film. Use a screw terminal or crocodile clips. The type with solder tabs (30-81794) goes straight into a breadboard."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programda sayı yerine aralık kullan: dokunulmuyor, hafif, sıkı. Aynı seriden iki parça bile aynı kuvvette %6 kadar farklı okur.", "en": "Use ranges in your program instead of numbers: not touched, light, firm. Even two parts of one batch read about 6 % differently under the same force."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FSR 400 Series data sheet, PDS-10004-C, Interlink Electronics (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Round_Force_Sensor_FSR402/res/FSR402.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Interlink data sheet, page 6: 56.34 mm long, head 18.3 mm, active area 14.68 mm, tail 7.62 mm wide; version with solder tabs (page 3). Distance of the tabs (2.54 mm) and the silver pattern: judged by eye from the pictures. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The steps are read off the graph of force and resistance on page 3, which the maker calls reference only; the second graph there gives about twice the resistance at 1000 g. The sheet names no highest current or power. That soldering melts the film and that solder tabs fit a breadboard is general experience."
+  }
+}

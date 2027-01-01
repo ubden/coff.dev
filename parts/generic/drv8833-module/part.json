@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "generic/drv8833-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DRV8833 dual motor driver module, mini",
+  "title": {"tr": "İki motorlu mini sürücü (DRV8833)", "en": "Mini driver for two motors (DRV8833)"},
+  "category": "driver",
+  "summary": {"tr": "Pille çalışan küçük robotlar için iki motoru ileri geri süren, başparmak tırnağı kadar kart. 2,7 V’tan başlar ve L298N’nin tersine neredeyse hiç gerilim yutmaz. En sık takılınan yeri EEP pinidir: o bağlanmadan motor dönmez.", "en": "A board the size of a thumbnail that drives two motors forwards and backwards in small robots with batteries. It starts at 2.7 V and, unlike an L298N, loses almost no voltage. People get stuck most at the EEP pin: without it the motors do not turn."},
+  "aliases": ["DRV8833", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "mini motor sürücü", "robot araba", "robot car", "N20", "EEP", "ULT", "DRV-8833", "pilli robot"],
+  "size": [19, 15.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "EEP", "at": [1.88, 1.4], "kind": "control", "side": "left", "functions": ["Sleep"], "notes": [{"level": "caution", "text": {"tr": "Uyku pini. Boşken 0 sayılır ve sürücü uyur. Kartının 3,3 V ya da 5 V pinine bağla. Arkadaki J1 lehimle birleştirilmiş kartlarda sürücü kendiliğinden uyanıktır.", "en": "The sleep pin. Open it counts as 0 and the driver sleeps. Connect it to the 3.3 V or 5 V pin of your board. On boards whose J1 on the back is joined with solder the driver is awake by itself."}, "source": "guide"}]},
+    {"id": "OUT1", "at": [1.88, 3.94], "kind": "output", "side": "left", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "A motoru burası ile OUT2 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and OUT2. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "guide"}]},
+    {"id": "OUT2", "at": [1.88, 6.48], "kind": "output", "side": "left", "optional": true, "functions": ["Motor A"], "notes": [{"level": "caution", "text": {"tr": "A motoru burası ile OUT1 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor A goes between this pin and OUT1. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "guide"}]},
+    {"id": "OUT3", "at": [1.88, 9.02], "kind": "output", "side": "left", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "B motoru burası ile OUT4 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and OUT4. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "guide"}]},
+    {"id": "OUT4", "at": [1.88, 11.56], "kind": "output", "side": "left", "optional": true, "functions": ["Motor B"], "notes": [{"level": "caution", "text": {"tr": "B motoru burası ile OUT3 arasına bağlanır. Kartının bir pinine bağlama, motor kaynağının gerilimi çıkar.", "en": "Motor B goes between this pin and OUT3. Do not connect it to a pin of your board, it carries the voltage of the motor supply."}, "source": "guide"}]},
+    {"id": "ULT", "at": [1.88, 14.1], "kind": "output", "side": "left", "optional": true, "functions": ["Fault", "SINK"], "notes": [{"level": "info", "text": {"tr": "Arıza pini (FAULT’un son harfleri). Akım çok yükselince ya da çip aşırı ısınınca 0 olur. Okuyacaksan pini INPUT_PULLUP yap, yoksa boş bırak.", "en": "The fault pin (the last letters of FAULT). It goes to 0 when the current is far too high or the chip too hot. To read it set the pin to INPUT_PULLUP, otherwise leave it open."}, "source": "pinout"}]},
+    {"id": "IN4", "at": [17.12, 1.4], "kind": "input", "side": "right", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "B motorunun yön ve hız pini. IN4 1, IN3 0 iken motor öteki yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta yavaşlar. Hız için 1 olan pine PWM ver.", "en": "Direction and speed of motor B. With IN4 at 1 and IN3 at 0 the motor turns the other way. Both at 1 brake it, both at 0 let it run out. For the speed give PWM to the pin that is at 1."}, "source": "datasheet"}]},
+    {"id": "IN3", "at": [17.12, 3.94], "kind": "input", "side": "right", "optional": true, "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "B motorunun yön ve hız pini. IN3 1, IN4 0 iken motor bir yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta yavaşlar. Hız için 1 olan pine PWM ver.", "en": "Direction and speed of motor B. With IN3 at 1 and IN4 at 0 the motor turns one way. Both at 1 brake it, both at 0 let it run out. For the speed give PWM to the pin that is at 1."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [17.12, 6.48], "kind": "ground", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Pilin eksisi ve kartının GND pini ikisi de buraya gelir.", "en": "The minus of the battery and GND of your board both go here."}, "source": "guide"}]},
+    {"id": "VCC", "at": [17.12, 9.02], "kind": "supply", "side": "right", "ownSupply": true, "functions": ["Motor supply 2.7-10.8 V"], "notes": [{"level": "caution", "text": {"tr": "Motor pilinin artısı, 2,7–10,8 V. Adı VCC olsa da kartının 5 V pini değildir: motor pili buraya gelir. 12 V adaptör bağlama.", "en": "The plus of the motor battery, 2.7 to 10.8 V. In spite of its name it is not for the 5 V pin of your board: the motor battery goes here. Do not connect a 12 V adapter."}, "source": "guide"}]},
+    {"id": "IN2", "at": [17.12, 11.56], "kind": "input", "side": "right", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "A motorunun yön ve hız pini. IN2 1, IN1 0 iken motor öteki yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta yavaşlar. Hız için 1 olan pine PWM ver.", "en": "Direction and speed of motor A. With IN2 at 1 and IN1 at 0 the motor turns the other way. Both at 1 brake it, both at 0 let it run out. For the speed give PWM to the pin that is at 1."}, "source": "datasheet"}]},
+    {"id": "IN1", "at": [17.12, 14.1], "kind": "input", "side": "right", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "A motorunun yön ve hız pini. IN1 1, IN2 0 iken motor bir yöne döner. İkisi 1 ise fren yapar, ikisi 0 ise boşta yavaşlar. Hız için 1 olan pine PWM ver.", "en": "Direction and speed of motor A. With IN1 at 1 and IN2 at 0 the motor turns one way. Both at 1 brake it, both at 0 let it run out. For the speed give PWM to the pin that is at 1."}, "source": "datasheet"}]}
+  ],
+  "works": {
+    "as": "h-bridges",
+    "pins": {"in": ["IN1", "IN2", "IN3", "IN4"], "out": ["OUT1", "OUT2", "OUT3", "OUT4"], "on": "EEP", "power": "VCC"},
+    "levels": {"up": 2, "down": 0.7, "of": "volts"},
+    "drive": [{"supply": 2.7, "high": [[0.125, 500]], "low": [[0.1, 500]]}, {"supply": 5, "high": [[0.1, 500]], "low": [[0.08, 500]]}],
+    "source": "datasheet",
+    "where": "Section 6.5, FET on resistance at 500 mA and 25 °C, typical: 200 and 160 mΩ at 5 V, 250 and 200 mΩ at 2.7 V; H-bridge logic table"
+  },
+  "drawing": [
+    {"use": "passive", "at": [4.7, 2.7], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "silk-text", "at": [4.7, 2.7], "text": "472", "size": 0.62, "weight": 700, "color": "#e6e9eb", "rot": 90, "z": 0.7},
+    {"use": "led-chip", "at": [9, 2.1], "id": "power-led", "color": "red", "size": "1206", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Motor pili bağlıyken yanar. Yanması sürücünün uyanık olduğunu göstermez; ona EEP karar verir.", "en": "Lit while the motor battery is connected. It does not show that the driver is awake; EEP decides that."}},
+    {"use": "passive", "at": [13.9, 2.9], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [14, 8.8], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "chip", "at": [8.1, 7.5], "id": "driver", "w": 4.4, "h": 5, "sides": [8, 0], "pitch": 0.65, "rot": 180, "height": 1.1, "text": ["DRV8833"], "textSize": 0.9, "title": {"tr": "Sürücü çip DRV8833", "en": "Driver chip DRV8833"}, "info": {"tr": "İçinde iki H köprüsü var. Her motora sürekli yaklaşık 1,2 A, kısa süre 2 A verir. Motor sıkışıp daha çok çekerse kendini kapatıp yeniden dener.", "en": "It holds two H-bridges. It gives each motor about 1.2 A all the time and 2 A for a short while. When a blocked motor draws more it switches off and tries again."}},
+    {"use": "passive", "at": [11.6, 12.4], "kind": "r", "size": "0805"},
+    {"use": "silk-text", "at": [11.6, 12.4], "text": "473", "size": 0.62, "weight": 700, "color": "#e6e9eb", "z": 0.7},
+    {"use": "block", "at": [6.9, 13.3], "w": 3.5, "h": 2, "tone": "#d78a25", "r": 0.15, "height": 1.8, "id": "capacitor", "title": {"tr": "Kondansatör", "en": "Capacitor"}, "info": {"tr": "10 µF. Motor kalkarken pilin gerilimini biraz tutar.", "en": "10 µF. It helps to hold the battery voltage while a motor starts."}},
+    {"use": "block", "at": [8.2, 13.3], "w": 0.4, "h": 2, "tone": "#8c4a12", "r": 0.05, "height": 1.82}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "guide", "where": "page 1, Brief Data, operating voltage 2.7–10.8 V", "when": {"tr": "VCC için. İki AA pil doluyken yeter, 5 V altında akım sınırı biraz düşer.", "en": "For VCC. Two full AA cells are enough; below 5 V it can give a little less current."}},
+    "supplyVoltsMax": {"value": 10.8, "source": "guide", "where": "page 1, Brief Data, operating voltage 2.7–10.8 V", "when": {"tr": "VCC için üst sınır. Dolu iki lityum pil (8,4 V) olur, 12 V fazladır.", "en": "The upper edge for VCC. Two full lithium cells (8.4 V) are fine, 12 V is too much."}},
+    "supplyMilliamps": {"value": 3, "source": "datasheet", "where": "Section 6.5, VM operating supply current at 5 V, max", "when": {"tr": "Çipin kendisi için. Motorların akımı ve ışık bunun içinde değildir.", "en": "For the chip itself. The current of the motors and of the light is not included."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Section 6.5, input high voltage VIH, min 2 V for all pins except nSLEEP", "when": {"tr": "IN pinleri için. EEP en az 2,5 V ister. 3,3 V’luk kart ikisine de yeter.", "en": "For the IN pins. EEP needs 2.5 V at least. A 3.3 V board is enough for both."}},
+    "ioVoltsMax": {"value": 5.75, "source": "datasheet", "where": "Section 6.3, Recommended operating conditions, digital input pin voltage range, max", "when": {"tr": "IN pinleri ve EEP için üst sınır. EEP’yi motor piline bağlama.", "en": "The upper edge for the IN pins and EEP. Do not connect EEP to the motor battery."}},
+    "switchMilliampsMax": {"value": 1200, "source": "guide", "where": "page 1, Brief Data, 1.2 A continuous, 2 A peak per motor", "when": {"tr": "Bir motor için, sürekli. Kalkışta kısa süre 2 A.", "en": "For one motor, continuous. 2 A for a short time at the start."}},
+    "switchVoltsMax": {"value": 10.8, "source": "guide", "where": "page 1, Brief Data, operating voltage 2.7–10.8 V"}
+  },
+  "guide": [
+    {"text": {"tr": "Motor pilinin artısını VCC’ye, eksisini GND’ye bağla. Üç ya da dört AA pil küçük motorlara uygundur.", "en": "Connect the plus of the motor battery to VCC and its minus to GND. Three or four AA cells suit small motors."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kartının GND pinini de aynı GND’ye, 3,3 V ya da 5 V pinini EEP’ye bağla. Motor dönmüyorsa önce EEP’ye bak.", "en": "Connect GND of your board to the same GND and its 3.3 V or 5 V pin to EEP. If the motor does not turn, look at EEP first."}, "pins": ["GND", "EEP"]},
+    {"text": {"tr": "Birinci motoru OUT1 ve OUT2’ye bağla. Ters dönerse iki ucunu değiştir.", "en": "Connect the first motor to OUT1 and OUT2. If it turns the wrong way swap its two ends."}, "pins": ["OUT1", "OUT2"]},
+    {"text": {"tr": "IN1 ve IN2’yi PWM verebilen iki pine bağla. IN2’yi 0 yap, IN1’e PWM ver: motor döner. Yerlerini değiştir: ters döner.", "en": "Connect IN1 and IN2 to two pins that can do PWM. Set IN2 to 0 and give PWM to IN1: the motor turns. Swap them: it turns back."}, "pins": ["IN1", "IN2"]},
+    {"text": {"tr": "İkinci motor için IN3, IN4, OUT3 ve OUT4’ü aynı şekilde kullan.", "en": "For a second motor use IN3, IN4, OUT3 and OUT4 in the same way."}, "pins": ["IN3", "IN4", "OUT3", "OUT4"]}
+  ],
+  "sources": [
+    {"id": "guide", "title": "1.2A DRV8833 Dual H-Bridge Motor Driver, user guide, Handson Technology", "url": "https://www.handsontec.com/dataspecs/module/DRV8833.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "DRV8833 Dual H-Bridge Motor Driver datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf", "accessed": "2027-01-01"},
+    {"id": "pinout", "title": "DRV8833 Dual H-Bridge Motor Driver Module, pinout, Components101", "url": "https://components101.com/modules/drv8833-dual-h-bridge-motor-driver-module", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 19 x 15.5 mm, names and the jumper J1: page 2 of the Handson guide, where the names stand on the back; front view and places of the parts: picture of the Components101 page. The two rows are drawn 15.24 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The Handson picture shows J1 open; boards with J1 joined exist, and the calculation takes it as open. The chip package with a cooling pad may give 1.5 A; the smaller figure of the guide is used. ULT never goes to 0 by heat or overcurrent here."
+  }
+}

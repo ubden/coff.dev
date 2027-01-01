@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "generic/mq-135-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MQ-135 gas sensor module",
+  "title": {"tr": "Hava kalitesi sensörü modülü (MQ-135)", "en": "Air quality sensor module (MQ-135)"},
+  "category": "sensor",
+  "summary": {"tr": "Kirli havayı fark eden modül: amonyak, tolüen gibi çözücü buharları, hidrojen ve duman değeri yükseltir. Odanın ne zaman havalandırılacağını gösteren bir projeye uygundur. Hangi gaz olduğunu söylemez ve CO₂ ölçer sayılmaz.", "en": "A module that notices bad air: ammonia, vapours of solvents such as toluene, hydrogen and smoke raise its value. It suits a project that shows when a room needs fresh air. It does not say which gas it is and does not count as a CO₂ meter."},
+  "chip": "MQ-135, LM393",
+  "aliases": ["MQ-135", "MQ135", "FC-22", "gas sensor", "gaz sensörü", "air quality", "hava kalitesi", "ammonia", "amonyak", "NH3", "benzene", "benzen", "duman", "smoke", "CO2", "LM393"],
+  "size": [32, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [3.7, 6.19], "kind": "supply", "side": "left", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Modül yaklaşık 150 mA çeker. Bunu kartın bir giriş çıkış pininden değil, 5 V pininden al.", "en": "The module draws about 150 mA. Take it from the 5 V pin of the board, not from an input or output pin."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "3,3 V ısıtıcıya yetmez. Bazı satıcılar 3,3 V da yazar, ama üretici ısıtıcı için 5 V ister.", "en": "3.3 V is not enough for the heater. Some sellers write 3.3 V too, but the maker asks for 5 V at the heater."}, "source": "manual"}]},
+    {"id": "GND", "at": [3.7, 8.73], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "DO", "at": [3.7, 11.27], "kind": "output", "side": "left", "optional": true, "functions": ["Alarm"], "notes": [{"level": "info", "text": {"tr": "Gaz, ayar düğmesiyle seçtiğin sınırı aşınca bu pin 0 olur. Temiz havada 1'dir.", "en": "This pin goes to 0 when the gas passes the limit you set with the adjuster. In clean air it is 1."}, "source": "handson"}, {"level": "danger", "text": {"tr": "Boştayken 5 V verir, çünkü kartta VCC'ye giden 10 kΩ direnç vardır. 3,3 V ile çalışan karta (ESP32, Pico) doğrudan bağlama.", "en": "At rest it gives 5 V, because the board has a 10 kΩ resistor to VCC. Do not connect it directly to a 3.3 V board (ESP32, Pico)."}, "source": "handson"}]},
+    {"id": "AO", "at": [3.7, 13.81], "kind": "output", "side": "left", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Gaz arttıkça buradaki gerilim yükselir. Temiz havada yaklaşık 0,1 V gibi küçük bir değerdir.", "en": "The more gas, the higher the voltage here. In clean air it is small, about 0.1 V."}, "source": "manual"}, {"level": "danger", "text": {"tr": "Kartta bu gerilimi 3,3 V'un altında tutan bir parça yoktur. ESP32 ya da Pico kullanıyorsan araya gerilim bölücü koy: AO ile kartın pini arasına 10 kΩ, pin ile GND arasına 20 kΩ.", "en": "Nothing on the board keeps this voltage below 3.3 V. With an ESP32 or a Pico use a voltage divider: 10 kΩ between AO and the pin of the board, 20 kΩ between that pin and GND."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0, 6.19], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 8.73], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 11.27], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 13.81], "to": [-3.8, 0], "width": 0.64},
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 3},
+    {"use": "mounting-hole", "at": [29.5, 2.5], "d": 3},
+    {"use": "mounting-hole", "at": [2.5, 17.5], "d": 3},
+    {"use": "mounting-hole", "at": [29.5, 17.5], "d": 3},
+    {"use": "disc", "id": "adjuster", "at": [6.9, 4.2], "d": 1.5, "tone": "#c3c8cc", "height": 0.8, "material": "metal", "title": {"tr": "Ayar düğmesinin lehim noktaları", "en": "Solder joints of the adjuster"}, "info": {"tr": "Mavi ayar düğmesi kartın öteki yüzündedir. DO pininin hangi gaz seviyesinde 0 olacağını onunla seçersin. Burada yaklaşık 100 ppm seçilmiştir. Güç ve alarm ışıkları da o yüzdedir.", "en": "The blue adjuster is on the other side of the board. With it you choose at which gas level DO goes to 0. Here it is set to about 100 ppm. The power light and the alarm light are on that side too."}},
+    {"use": "disc", "at": [9.6, 6.7], "d": 1.5, "tone": "#c3c8cc", "height": 0.8, "material": "metal"},
+    {"use": "disc", "at": [11.6, 3.6], "d": 1.5, "tone": "#c3c8cc", "height": 0.8, "material": "metal"},
+    {"use": "disc", "at": [20.2, 10], "d": 19, "tone": "#c9cdd0", "height": 7, "material": "metal"},
+    {"use": "disc", "at": [20.2, 10], "d": 17.2, "tone": "#e2e5e7", "height": 8, "material": "metal"},
+    {"use": "can", "id": "sensor", "at": [20.2, 10], "d": 14.6, "height": 17, "mesh": true, "title": {"tr": "MQ-135 algılayıcı", "en": "MQ-135 sensor"}, "info": {"tr": "Çelik kafesin içinde ısıtılan kalay oksit vardır. Kirli hava gelince direnci düşer. Çalışırken ısınması normaldir, dokunma.", "en": "Inside the steel mesh there is heated tin oxide. Its resistance falls when bad air arrives. It is normal that it gets warm while working; do not touch it."}},
+    {"use": "disc", "at": [20.2, 10], "d": 12.7, "tone": "#7f858b", "height": 17.05, "material": "steel"},
+    {"use": "silk-path", "at": [20.2, 10], "w": 12.4, "h": 12.4, "width": 0.2, "color": "#c6cbcf", "d": "M-6.00 -1.35V1.35M-1.35 -6.00H1.35M-5.40 -2.94V2.94M-2.94 -5.40H2.94M-4.80 -3.84V3.84M-3.84 -4.80H3.84M-4.20 -4.49V4.49M-4.49 -4.20H4.49M-3.60 -4.99V4.99M-4.99 -3.60H4.99M-3.00 -5.37V5.37M-5.37 -3.00H5.37M-2.40 -5.66V5.66M-5.66 -2.40H5.66M-1.80 -5.88V5.88M-5.88 -1.80H5.88M-1.20 -6.03V6.03M-6.03 -1.20H6.03M-0.60 -6.12V6.12M-6.12 -0.60H6.12M0 -6.15V6.15M-6.15 0H6.15M0.60 -6.12V6.12M-6.12 0.60H6.12M1.20 -6.03V6.03M-6.03 1.20H6.03M1.80 -5.88V5.88M-5.88 1.80H5.88M2.40 -5.66V5.66M-5.66 2.40H5.66M3.00 -5.37V5.37M-5.37 3.00H5.37M3.60 -4.99V4.99M-4.99 3.60H4.99M4.20 -4.49V4.49M-4.49 4.20H4.49M4.80 -3.84V3.84M-3.84 4.80H3.84M5.40 -2.94V2.94M-2.94 5.40H2.94M6.00 -1.35V1.35M-1.35 6.00H1.35"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.9, "source": "manual", "where": "Page 1, Key specifications, heater voltage VH 5.0 V ± 0.1 V", "when": {"tr": "Isıtıcının istediği aralığın alt ucu. Modülün üstünde regülatör yoktur.", "en": "Lower end of the range the heater asks for. There is no regulator on the module."}},
+    "supplyVoltsMax": {"value": 5.1, "source": "manual", "where": "Page 1, Key specifications, heater voltage VH 5.0 V ± 0.1 V", "when": {"tr": "Isıtıcının istediği aralığın üst ucu.", "en": "Upper end of the range the heater asks for."}},
+    "supplyMilliamps": {"value": 150, "source": "wiki", "where": "Specifications, operating current 150 mA", "when": {"tr": "5 V ile, bütün modül. Neredeyse hepsi ısıtıcıya gider.", "en": "At 5 V, the whole module. Almost all of it goes to the heater."}},
+    "supplyMilliampsPeak": {"value": 190, "source": "manual", "where": "Page 1, Key specifications, heater consumption up to 950 mW, divided by 5 V", "when": {"tr": "Üreticinin ısıtıcı için verdiği en yüksek güçten hesaplandı. Kartta ısıtıcıdan önce duran 5,1 Ω'luk direnç bunu biraz azaltır.", "en": "Worked out from the highest heater power the maker gives. The 5.1 Ω resistor in line with the heater on the board makes it a little less."}}
+  },
+  "senses": [
+    {"id": "gas", "start": 10}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DO": {"of": "gas", "at": [[99, 1], [100, 0]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "gas", "at": [[10, 0.026], [100, 0.064], [200, 0.089], [500, 0.129], [1000, 0.171]], "share": true, "ohms": 1000}},
+    "source": "manual",
+    "where": "Sensor characteristic curves on page 3: Rs/R0 in ammonia 0.7 at 10 ppm, 0.27 at 100, 0.19 at 200, 0.125 at 500, 0.09 at 1000 ppm; R0 from 0.4 V in clean air over 4.7 kΩ. Worked over to the 1 kΩ load of the module (marked 102, circuit in the Handson document). DO has 10 kΩ to plus; its 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla. Pin adları kartın öteki yüzünde yazar.", "en": "Connect VCC to the 5 V pin of the board and GND to GND. The names of the pins are printed on the other side."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "AO pinini kartın bir analog pinine bağla. ESP32 ya da Pico kullanıyorsan araya 10 kΩ ve 20 kΩ dirençten bir gerilim bölücü koy.", "en": "Connect AO to an analog pin of the board. With an ESP32 or a Pico put a voltage divider of a 10 kΩ and a 20 kΩ resistor in between."}, "pins": ["AO"]},
+    {"text": {"tr": "Güç verdikten sonra birkaç dakika bekle ve temiz havadaki sayıyı bir yere yaz. Yeni ya da uzun süre rafta durmuş sensör, belgeye göre en az 48 saat açık kalmalıdır.", "en": "Wait a few minutes after switching on and write down the number in clean air. A new sensor, or one that lay on the shelf for long, should stay on for at least 48 hours according to the sheet."}, "pins": ["AO"]},
+    {"text": {"tr": "Gerilim az değişir: modüldeki yük direnci 1 kΩ'dur, sensörün eski belgesi ise 10 ile 47 kΩ arası önerir. Uno'da okuduğun sayı 100 ppm amonyakta yalnız yaklaşık 26'dan 65'e çıkar. Bu yüzden ölçümlerin ortalamasını al.", "en": "The voltage changes only a little: the load resistor of the module is 1 kΩ, while the older sheet of the sensor suggests 10 to 47 kΩ. On an Uno the number only goes from about 26 to 65 in 100 ppm of ammonia. So take the average of several readings."}, "pins": ["AO"]},
+    {"text": {"tr": "İnternetteki bazı programlar bu sensörün değerini CO₂ ppm diye yazar. Belgedeki gaz listesinde CO₂ yoktur; CO₂ için SCD40 ya da MH-Z19 gibi bir sensör al.", "en": "Some programs on the internet print the value of this sensor as ppm of CO₂. CO₂ is not in the gas list of the sheet; for CO₂ take a sensor such as an SCD40 or MH-Z19."}}
+  ],
+  "sources": [
+    {"id": "manual", "title": "MQ-135 Air Quality Gas Sensor Module, datasheet with the table and curves of the sensor manual, Universal-Solder", "url": "https://www.universal-solder.ca/datasheets/26166_MQ-135_Air_Quality_Gas_Sensor.pdf", "accessed": "2027-01-01"},
+    {"id": "handson", "title": "MQ-3 Alcohol Sensor Module, user guide with the circuit and the measures of the FC-22 board, Handson Technology", "url": "https://www.handsontec.com/dataspecs/sensor/MQ3-Alcohol%20sensor.pdf", "accessed": "2027-01-01"},
+    {"id": "wiki", "title": "MQ-135 Air Quality Sensor, LCKFB module manual", "url": "https://wiki.lckfb.com/en/coloreasyduino/module/sensor/mq-135-sensor.html", "accessed": "2027-01-01"},
+    {"id": "hanwei", "title": "MQ-135 Gas Sensor, technical data, Hanwei Electronics (older sheet, copy)", "url": "https://cdn.shopify.com/s/files/1/2132/9029/files/MQ-135.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 32 x 20 mm, hole distances 27 x 15 mm and the order of the pins: drawing in the Handson document. Diameter of the sensor 19 mm: figure 1 in the manual of the sensor. All modules of this series use the same FC-22 board, so places of the pins and the solder joints are those of the finished MQ-2 module. Drawn from the side of the sensor, so left and right are swapped compared with the side that carries the names, the adjuster and the lights. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The older Hanwei sheet names CO₂ and shows a curve for it, the newer one does not. Points for ammonia come from Fig. 3 and the clean air voltage, so they are rougher than those of the other MQ modules. Modules with another load resistor give other voltages."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "mean-well/gst60a24-p1j",
+  "kind": "part",
+  "brand": "MEAN WELL",
+  "name": "GST60A24-P1J 24 V 2.5 A desk adapter with screw terminal plug",
+  "title": {"tr": "24 V 2,5 A adaptör, vidalı uçla (GST60A24)", "en": "24 V 2.5 A adapter with screw ends (GST60A24)"},
+  "category": "power",
+  "summary": {"tr": "Adım motorlarının sevdiği 24 V. Aynı motor 24 V ile 12 V’takinden daha hızlı dönebilir, çünkü akım sargıya daha çabuk dolar. Çizim makineleri, küçük CNC’ler ve 24 V selenoidler için uygundur.", "en": "The 24 V that stepper motors like. The same motor can turn faster with 24 V than with 12 V, because the current fills its coil sooner. It suits plotters, small CNC machines and solenoids for 24 V."},
+  "aliases": ["24V", "24 V 2.5 A", "24V adaptör", "60W", "adaptör", "adapter", "güç kaynağı", "power supply", "DC jack", "DC jak", "barrel jack", "5.5x2.1", "GST60A24", "GST60A24-P1J", "CNC", "stepper supply"],
+  "size": [190, 50],
+  "pins": [
+    {"id": "+", "at": [188.4, 20.5], "kind": "rail", "style": "socket", "side": "right", "volts": 24, "functions": ["Plus 24 V"], "notes": [{"level": "danger", "text": {"tr": "Burada 24 V vardır. Kartın hiçbir pinine bağlama: VIN pini de çoğu kartta bu kadarına dayanmaz. Araya LM2596 gibi bir gerilim düşürücü koy.", "en": "There are 24 V here. Do not connect it to any pin of a board: on most boards not even VIN stands this much. Put a step-down module such as the LM2596 in between."}, "source": "psu"}, {"level": "caution", "text": {"tr": "Yuvarlak fişin ortası artıdır. Başka bir adaptör kullanacaksan etiketteki işarete bak ve multimetreyle ölç.", "en": "The middle of the round plug is plus. With another adapter check the sign on its label and measure with a multimeter."}, "source": "psu"}, {"level": "caution", "text": {"tr": "Küçük motor sürücülerin çoğu 24 V’a dayanmaz. Bağlamadan önce sürücünün en yüksek motor gerilimine bak.", "en": "Many small motor drivers do not stand 24 V. Look up the highest motor voltage of your driver before you connect it."}, "source": "psu"}]},
+    {"id": "-", "label": "−", "at": [188.4, 25.5], "kind": "ground", "style": "socket", "side": "right", "functions": ["Minus"], "notes": [{"level": "info", "text": {"tr": "24 V’un eksisi. Motor sürücünün GND’sine ve kartın GND pinine gider.", "en": "The minus of the 24 V. It goes to GND of the motor driver and to GND of the board."}, "source": "plug"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [137.0, 25.64], "color": "#2b2e33", "width": 3.4, "z": 2, "points": [[-15.0, -0.64], [-9.36, -0.64], [-8.27, -0.58], [-7.22, -0.39], [-6.22, -0.08], [-5.26, 0.36], [-4.36, 0.92], [-3.5, 1.61], [-3.5, 1.61], [-2.68, 2.22], [-1.88, 2.56], [-1.11, 2.63], [-0.37, 2.43], [0.35, 1.95], [1.05, 1.19], [1.5, 0.61], [2.38, -0.38], [3.34, -1.2], [4.4, -1.83], [5.54, -2.28], [6.78, -2.55], [8.1, -2.64], [15.0, -2.64]]},
+    {"use": "block", "at": [62.5, 25.0], "w": 125, "h": 50, "tone": "#1e2124", "r": 5, "height": 31.5, "id": "box", "title": {"tr": "Güç kaynağı", "en": "Power supply"}, "info": {"tr": "Kapalı kutu, 125 × 50 × 31,5 mm. Yük 60 W’ı belirgin biçimde aşarsa (yüzde 5 ile 50 arası) kendini keser, yük kalkınca yeniden çalışır. Kutuyu hiçbir zaman açma.", "en": "A closed box of 125 × 50 × 31.5 mm. If the load goes clearly above 60 W (by 5 to 50 percent) it cuts off and works again once the load is gone. Never open the box."}},
+    {"use": "silk-frame", "at": [62.5, 25.0], "w": 92.5, "h": 34.0, "r": 1.5, "width": 0.3, "color": "#8b9299"},
+    {"use": "silk-text", "at": [62.5, 15.5], "text": "AC/DC ADAPTOR", "size": 3.4, "weight": 700},
+    {"use": "silk-text", "at": [62.5, 22.0], "text": "GST60A24-P1J", "size": 4.4, "weight": 700},
+    {"use": "silk-text", "at": [62.5, 28.8], "text": "OUTPUT 24 V DC  2.5 A", "size": 3.2, "weight": 700},
+    {"use": "silk-text", "at": [54.5, 34.6], "text": "60 W", "size": 3.2, "weight": 700},
+    {"use": "silk-path", "at": [74.5, 34.6], "w": 11, "h": 4, "d": "M-3.6 0H-1.7M1.2 -1.2A1.7 1.7 0 1 0 1.2 1.2M0 0H3.6M-0.35 0A0.35 0.35 0 1 0 0.35 0A0.35 0.35 0 1 0 -0.35 0", "width": 0.45, "color": "#ffffff"},
+    {"use": "silk-text", "at": [69.5, 34.6], "text": "−", "size": 2.4, "weight": 700},
+    {"use": "silk-text", "at": [79.6, 34.6], "text": "+", "size": 2.4, "weight": 700},
+    {"use": "led-chip", "at": [118, 14.0], "id": "power-led", "color": "green", "size": "1206", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Çıkışta 24 V varken yanar.", "en": "Lit while there are 24 V at the output."}},
+    {"use": "block", "at": [159, 23.0], "w": 16, "h": 10, "tone": "#1b1d20", "r": 2, "height": 11, "id": "plug", "title": {"tr": "Yuvarlak fiş", "en": "Round plug"}, "info": {"tr": "Dış çapı 5,5 mm, içindeki delik 2,1 mm. Ortası artı, dışı eksidir.", "en": "5.5 mm outside with a hole of 2.1 mm. The middle is plus, the outside minus."}},
+    {"use": "block", "at": [170.4, 23.0], "w": 9, "h": 5.5, "tone": "#c5cad0", "r": 0.2, "height": 8, "material": "metal"},
+    {"use": "block", "at": [177.5, 23.0], "w": 12, "h": 14, "tone": "#23262a", "r": 1, "height": 12, "id": "adapter", "title": {"tr": "Vidalı uç", "en": "Screw adapter"}, "info": {"tr": "Adaptörle birlikte gelmez, ayrıca alınır. Fişi iki vidaya çevirir; artı ve eksi işareti üstündedir.", "en": "It does not come with the supply; you buy it separately. It turns the plug into two screws; plus and minus are marked on it."}},
+    {"use": "terminal", "at": [185.9, 23.0], "ways": 2, "pitch": 5, "rot": -90, "tone": "#3f9b46"},
+    {"use": "silk-text", "at": [179.6, 20.5], "text": "+", "size": 3.4, "weight": 700},
+    {"use": "silk-text", "at": [179.6, 25.5], "text": "−", "size": 3.4, "weight": 700}
+  ],
+  "limits": {
+    "railMilliampsMax": {"value": 2500, "source": "psu", "where": "page 2, specification GST60A24: rated current 2.5 A", "when": {"tr": "Bütün yüklerin toplamı, 50 °C ortam sıcaklığına kadar.", "en": "All loads together, up to 50 °C around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce telleri vidalı uca bağla ve bağlantıyı denetle. Yuvarlak fişi vidalı uca en son tak.", "en": "First connect the wires to the screw adapter and check the wiring. Push the round plug in last."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yükü bağlamadan önce multimetreyle ölç: + vidasında 23,3 V ile 24,7 V arası görmelisin. Eksi değer çıkarsa uçlar terstir.", "en": "Before you connect the load measure with a multimeter: the + screw must show between 23.3 V and 24.7 V. A minus sign means that the ends are swapped."}, "pins": ["+", "-"]},
+    {"text": {"tr": "+ vidasını adım motoru sürücüsünün VMOT pinine, − vidasını yanındaki GND pinine bağla. Sürücünün hemen yanına 100 µF, en az 35 V’luk bir kondansatör koy.", "en": "Connect the + screw to VMOT of a stepper driver and the − screw to the GND pin beside it. Put a capacitor of 100 µF for at least 35 V right next to the driver."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Motoru, adaptör fişe takılıyken sökme ya da takma. Kopan akım sürücünün çipini bozabilir.", "en": "Do not connect or disconnect the motor while the adapter is plugged in. The interrupted current can destroy the chip of the driver."}},
+    {"text": {"tr": "Bağlantıyı değiştirmeden önce yuvarlak fişi vidalı uçtan çek. Adaptörün açma kapama düğmesi yoktur.", "en": "Before you change the wiring pull the round plug out of the screw adapter. The supply has no switch of its own."}}
+  ],
+  "sources": [
+    {"id": "psu", "title": "GST60A series, 60W AC-DC Reliable Green Industrial Adaptor, specification 2026-04-03, MEAN WELL", "url": "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF", "accessed": "2027-01-01"},
+    {"id": "plug", "title": "Female DC Power adapter, 2.1mm jack to screw terminal block, product 368, Adafruit", "url": "https://www.adafruit.com/product/368", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Box 125 x 50 x 31.5 mm, light, plug 5.5 x 2.1 mm with plus in the middle: page 3 of the MEAN WELL specification. Screw adapter: photo at Adafruit, size judged. The cable is drawn much shorter than it is. The label is simplified and carries no logo. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Only the 24 V side is described. The size of the screw adapter is judged. The cable is 1.8 m long in reality. The advice on the capacitor and on unplugging the motor comes from common use of stepper drivers, not from this sheet."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "tdk/b57164k0103j",
+  "kind": "part",
+  "brand": "TDK",
+  "name": "B57164K0103J000",
+  "title": {"tr": "Ucuz disk termistör 10 kΩ (TDK K164)", "en": "Cheap disc thermistor 10 kΩ (TDK K164)"},
+  "category": "sensor",
+  "summary": {"tr": "Lake kaplı disk biçiminde, 5 mm bacaklı NTC. Sıcaklıkla direnci çok hızlı değişir: 50 °C'de 3,3 kΩ, 100 °C'de 550 Ω. Kutu içinin ya da bir soğutucunun fazla ısındığını anlamak için yeter. %5 payı yüzünden hassas termometre için uygun değildir.", "en": "An NTC in the form of a lacquered disc with legs 5 mm apart. Its resistance changes very quickly with the temperature: 3.3 kΩ at 50 °C, 550 Ω at 100 °C. Good enough to notice that a box or a heat sink gets too hot. With its tolerance of 5 % it is not for a precise thermometer."},
+  "aliases": ["B57164K0103", "B57164K0103J", "B57164K", "K164", "EPCOS", "TDK", "B4300", "4300", "disk termistör", "disc thermistor", "NTC", "termistör", "thermistor", "10K", "10 kΩ", "sıcaklık sensörü", "ısı sensörü", "temperature sensor"],
+  "size": [5.9, 12],
+  "pins": [
+    {"id": "1", "at": [0.41, 11.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [5.49, 11.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Sıcaklık", "en": "Temperature"}, "steps": [{"label": {"tr": "−20 °C", "en": "−20 °C"}, "ohms": 114660}, {"label": {"tr": "0 °C", "en": "0 °C"}, "ohms": 35563}, {"label": {"tr": "25 °C", "en": "25 °C"}, "ohms": 10000}, {"label": {"tr": "50 °C", "en": "50 °C"}, "ohms": 3336}, {"label": {"tr": "80 °C", "en": "80 °C"}, "ohms": 1068}], "source": "datasheet"},
+  "drawing": [
+    {"use": "leg", "at": [0.41, 5.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "leg", "at": [5.49, 5.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "block", "at": [0.7, 5.2], "w": 1.2, "h": 2.2, "tone": "#3a3d42", "r": 0.55, "height": 1.8},
+    {"use": "block", "at": [5.2, 5.2], "w": 1.2, "h": 2.2, "tone": "#3a3d42", "r": 0.55, "height": 1.8},
+    {"use": "disc", "id": "bead", "at": [2.95, 2.95], "d": 5.5, "tone": "#3a3d42", "height": 3.4, "title": {"tr": "Disk", "en": "Disc"}, "info": {"tr": "Sıcaklığa duyarlı parça bu diskin içindedir. Farkın üçte ikisini durgun havada yaklaşık 20 saniyede yakalar.", "en": "The piece that reacts to temperature is inside this disc. It makes up two thirds of a difference in about 20 seconds in still air."}},
+    {"use": "silk-text", "at": [2.95, 2.45], "text": "10K", "size": 1.2, "weight": 600, "color": "#d6d9dc"},
+    {"use": "silk-text", "at": [2.95, 3.85], "text": "J", "size": 1, "weight": 600, "color": "#d6d9dc"}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.45, "source": "datasheet", "where": "page 2, General technical data, max. power at 25 °C: 450 mW", "when": {"tr": "Üst sınırdır, 25 °C'de. Ölçerken bunun çok altında kal: her 7,5 mW parçayı yaklaşık 1 °C ısıtır.", "en": "The upper edge, at 25 °C. Stay far below it when you measure: every 7.5 mW warm the part by about 1 °C."}},
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 3, ordering codes, J = ±5 %", "when": {"tr": "25 °C'de. K harfli olanlar %10 oynar.", "en": "At 25 °C. Parts with the letter K differ by 10 %."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur, iki bacağı aynıdır. Kart direnci doğrudan ölçemez; yanına bir direnç gerekir. 10 kΩ uygundur.", "en": "It has no direction, both legs are the same. A board cannot measure resistance directly, so it needs a resistor next to it. 10 kΩ is right."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir bacağı 3,3 V'a (5 V'luk kartta 5 V'a), öbürünü analog bir pine bağla. 10 kΩ direnci bu pinle GND arasına koy.", "en": "Connect one leg to 3.3 V (5 V on a 5 V board) and the other one to an analog pin. Put the 10 kΩ resistor between this pin and GND."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programdaki B değerine 4300 yaz. 3950 bırakırsan 50 °C yerine 52 °C okursun.", "en": "Write 4300 as the B value in your program. If you leave 3950 there you read 52 °C instead of 50 °C."}},
+    {"text": {"tr": "Oda sıcaklığını bilinen bir termometreyle karşılaştır ve aradaki farkı programda düzelt. Böylece %5'lik payın çoğunu silersin.", "en": "Compare the room temperature with a thermometer you trust and correct the difference in the program. This removes most of the 5 % tolerance."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NTC thermistors for temperature measurement, leaded, lead spacing 5 mm, series B57164K data sheet, TDK Electronics (January 2018)", "url": "https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_Leaded_disks_K164.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "TDK data sheet, page 2: disc at most 5.5 mm across, legs 0.6 mm thick and 5 mm apart (drawn 5.08 mm for the breadboard and shorter than the 36 mm of the real part). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The values are worked out from the R/T table no. 2904, which page 3 gives for 10 kΩ. The sheet says that resistance and tolerance are printed on the disc but not how, and names no colour; both are drawn by judgement."
+  }
+}

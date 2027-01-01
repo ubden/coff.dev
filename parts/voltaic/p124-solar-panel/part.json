@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "voltaic/p124-solar-panel",
+  "kind": "part",
+  "brand": "Voltaic Systems",
+  "name": "P124 solar panel, 1.2 W 6 V",
+  "title": {"tr": "Güneş paneli, 6 V 1,2 W (P124)", "en": "Solar panel, 6 V 1.2 W (P124)"},
+  "category": "power",
+  "summary": {"tr": "Telefon kadar bir panel. Güneşte 200 mA dolayında akım verir: küçük bir motoru döndürür ya da dışarıdaki bir hava istasyonunun lityum pilini dolu tutar.", "en": "A panel the size of a phone. In the sun it gives about 200 mA: it turns a small motor or keeps the lithium battery of a weather station outside full."},
+  "aliases": ["güneş paneli", "solar panel", "güneş pili", "solar cell", "P124", "6V", "1W", "1.2W", "güneş enerjisi", "weather station"],
+  "size": [66, 117.5],
+  "pins": [
+    {"id": "+", "label": "V+", "at": [30, 116.8], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Panelin artı ucu. Arkadaki V+ karesine lehimlenen kablodur; panel kablosuz satılır.", "en": "The plus end. It is the wire soldered to the square V+ on the back; the panel is sold without wires."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Boştayken 7 V’a yaklaşır. Kartın 5V, 3V3 ya da sinyal pinine doğrudan bağlama. Ölçmek için iki dirençle böl.", "en": "With nothing connected it comes close to 7 V. Do not connect it straight to a 5V, 3V3 or signal pin of the board. To measure it, divide the voltage with two resistors."}, "source": "sheet"}]},
+    {"id": "-", "label": "V−", "at": [36, 116.8], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Panelin eksi ucu, GND’ye bağlanır.", "en": "The minus end, it goes to GND."}, "source": "sheet"}]}
+  ],
+  "senses": [
+    {"id": "lux", "min": 1, "max": 120000, "source": "lux"}
+  ],
+  "works": {
+    "as": "solar",
+    "pins": {"plus": "+", "minus": "-"},
+    "light": [[0, 0], [120000, 216500]],
+    "volts": 7.05,
+    "source": "sheet",
+    "where": "page 2, measured curve at 1000 W/m2: 216.5 mA with its ends joined, 7.05 V with nothing connected, most power 1.11 W at about 5.9 V. 1000 W/m2 of sunlight are about 120,000 lux"
+  },
+  "drawing": [
+    {"use": "leg", "at": [30, 111.8], "to": [0, 5], "width": 0.9},
+    {"use": "leg", "at": [36, 111.8], "to": [0, 5], "width": 0.9},
+    {"use": "block", "at": [33.0, 56.5], "w": 66, "h": 113, "tone": "#23272b", "r": 1.2, "height": 2.6, "id": "body", "title": {"tr": "Panel", "en": "Panel"}, "info": {"tr": "66 × 113 mm, 2,6 mm kalın ve 31,6 g. Üstü mat bir plastikle kaplıdır, su geçirmez.", "en": "66 × 113 mm, 2.6 mm thick and 31.6 g. A matt plastic covers it and keeps water out."}},
+    {"use": "block", "at": [18.62, 15.62], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65, "id": "cells", "title": {"tr": "Güneş hücreleri", "en": "Solar cells"}, "info": {"tr": "On hücre art arda bağlıdır, her biri yaklaşık 0,7 V verir. En zayıf hücre hepsinin akımını belirler.", "en": "Ten cells in a row, each of them gives about 0.7 V. The weakest cell sets the current of all."}},
+    {"use": "silk-path", "at": [18.62, 15.62], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [47.38, 15.62], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [47.38, 15.62], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.62, 36.06], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [18.62, 36.06], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [47.38, 36.06], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [47.38, 36.06], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.62, 56.5], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [18.62, 56.5], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [47.38, 56.5], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [47.38, 56.5], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.62, 76.94], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [18.62, 76.94], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [47.38, 76.94], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [47.38, 76.94], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.62, 97.38], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [18.62, 97.38], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [47.38, 97.38], "w": 27.75, "h": 19.44, "tone": "#14203a", "r": 0.6, "height": 2.65},
+    {"use": "silk-path", "at": [47.38, 97.38], "w": 27.05, "h": 18.94, "d": "M-10.41 -9.42v18.84M-6.94 -9.42v18.84M-3.47 -9.42v18.84M0.0 -9.42v18.84M3.47 -9.42v18.84M6.94 -9.42v18.84M10.41 -9.42v18.84", "width": 0.08, "color": "#3a4c74"}
+  ],
+  "limits": {
+    "outputVoltsMax": {"value": 7.28, "source": "sheet", "where": "page 1, Electrical Characteristics, open-circuit voltage, nominal", "when": {"tr": "Tam güneşte, hiçbir şey bağlı değilken. Soğuk havada biraz daha yükselir.", "en": "In full sun with nothing connected. In cold weather it rises a little more."}}
+  },
+  "guide": [
+    {"text": {"tr": "İlk deneme: paneli güneşe tut ve uçlarına 3–6 V’luk küçük bir motor bağla. Elinle hücrelerin birini ört, motor hemen yavaşlar.", "en": "A first try: hold the panel in the sun with a small 3–6 V motor on its ends. Cover one of the cells with your hand and the motor slows down at once."}, "pins": ["+", "-"]},
+    {"text": {"tr": "5 V gerekiyorsa araya gerilim düşürücü koy. Bulut geçince gerilim düşer, kart kapanıp açılabilir; kesintisiz çalışma için pil gerekir.", "en": "If you need 5 V put a step-down module in between. When a cloud passes the voltage falls and a board may switch off and on; to run all the time it needs a battery."}, "pins": ["+"]},
+    {"text": {"tr": "Pil doldurmak için güneş paneline uygun bir lityum şarj modülü kullan. Pili panele doğrudan bağlama; aşırı dolan pil yanabilir.", "en": "To charge a battery use a lithium charger for solar panels. Never connect the battery straight to the panel; an overfull battery can burn."}, "pins": ["+"]},
+    {"text": {"tr": "Panel ile pil arasındaki modül pili geceleyin panele boşaltmamalı. Kendi devreni kuruyorsan artı kabloya bir Schottky diyot ekle.", "en": "The module between panel and battery must not let the battery run empty into the panel at night. If you build your own circuit add a Schottky diode in the plus wire."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "P124 Datasheet, 1.2W 6V, Voltaic Systems, August 2026", "url": "https://voltaicsystems.com/content/P124_ds.pdf", "accessed": "2027-01-01"},
+    {"id": "lux", "title": "Michael, Johnston, Moreno: A conversion guide: solar irradiance and lux illuminance, Journal of Measurements in Engineering 8 (2020)", "url": "https://doi.org/10.21595/jme.2020.21667", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Panel 66 x 113 x 2.6 mm, ten cells of 27.75 x 19.44 mm: technical drawing on page 3 of the data sheet. The bright lines on the cells are judged. The two wires come from the squares on the back and end below the lower edge here to be easy to reach. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The curve was read from the graph; the nominal values of the table are a little higher (0.23 A, 7.28 V). The current is taken to grow in step with the light. Heat, which lowers the voltage, is not taken into account."
+  }
+}

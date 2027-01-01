@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "microchip/mcp3204-ci-p",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP3204-CI/P",
+  "title": {"tr": "Hassas analog giriş çoğaltıcı, 4 kanal (MCP3204)", "en": "Fine analog input expander, 4 channels (MCP3204)"},
+  "category": "chip",
+  "summary": {"tr": "Dört gerilimi 4096 basamakla ölçen çip; 5 V'ta bir basamak 1,2 mV eder. Pil gerilimi gibi yavaş ve az değişen şeyleri izlemek için uygundur. MCP3004 ile bacakları aynıdır ama cevabı iki bit uzundur, onun programı yanlış sayı okur.", "en": "A chip that measures four voltages in 4096 steps; at 5 V one step is 1.2 mV. Good for watching things that change slowly and little, such as the voltage of a battery. It has the legs of an MCP3004 but its answer is two bits longer, so a program for that one reads wrong numbers."},
+  "aliases": ["MCP3204", "MCP3204-CI/P", "MCP3204-BI/P", "3204", "pil gerilimi", "battery voltage", "ADC", "analog giriş", "analog input", "gerilim ölçme", "potansiyometre okuma", "SPI", "12 bit", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "CH0", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "functions": ["Analog input 0"], "notes": [{"level": "info", "text": {"tr": "CH0 ile CH3 arasındaki dört bacak 0 V ile VREF arasındaki gerilimleri ölçer. Kullanmadığın girişi GND'ye bağla.", "en": "The four legs from CH0 to CH3 measure voltages between 0 V and VREF. Connect an input that you do not use to GND."}, "source": "datasheet"}]},
+    {"id": "CH1", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "functions": ["Analog input 1"], "optional": true},
+    {"id": "CH2", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "functions": ["Analog input 2"], "optional": true},
+    {"id": "CH3", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "functions": ["Analog input 3"], "optional": true},
+    {"id": "NC5", "label": "NC", "at": [0.4, 11.43], "kind": "nc", "style": "lead", "side": "left"},
+    {"id": "NC6", "label": "NC", "at": [0.4, 13.97], "kind": "nc", "style": "lead", "side": "left"},
+    {"id": "DGND", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Dijital bölümün GND'si. AGND ile birlikte GND'ye bağla.", "en": "GND of the digital part. Connect it to GND together with AGND."}, "source": "datasheet"}]},
+    {"id": "CS", "label": "CS/SHDN", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Çipi seçen pin. 0 olunca ölçüm başlar; iki ölçüm arasında 1 olmalı.", "en": "The pin that selects the chip. At 0 a measurement starts; between two measurements it must be 1."}, "source": "datasheet"}]},
+    {"id": "DIN", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Hangi kanalın ölçüleceği buradan söylenir. Kartın MOSI pinine gider.", "en": "It tells the chip which channel to measure. It goes to the MOSI pin of the board."}, "source": "datasheet"}]},
+    {"id": "DOUT", "at": [8.02, 11.43], "kind": "output", "style": "lead", "side": "right", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ölçüm sonucu buradan çıkar. Kartın MISO pinine gider.", "en": "The result comes out here. It goes to the MISO pin of the board."}, "source": "datasheet"}]},
+    {"id": "CLK", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Saat hızı sınırlıdır: 5 V'ta en çok 2 MHz, 2,7 V'ta 1 MHz. Programda 1 MHz seç.", "en": "The clock speed is limited: 2 MHz at most at 5 V, 1 MHz at 2.7 V. Choose 1 MHz in the program."}, "source": "datasheet"}]},
+    {"id": "AGND", "at": [8.02, 6.35], "kind": "ground", "style": "lead", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Analog bölümün GND'si. DGND ile birlikte GND'ye bağla.", "en": "GND of the analog part. Connect it to GND together with DGND."}, "source": "datasheet"}]},
+    {"id": "VREF", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["Upper end of the measurement"], "notes": [{"level": "caution", "text": {"tr": "Ölçümün üst ucunu belirler ve boşta kalamaz. En kolayı VDD'ye bağlamaktır.", "en": "It sets the top end of the measurement and must not be left open. The easiest way is to connect it to VDD."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["MCP3204"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. 5 ve 6 numaralı bacaklar boştur. VREF bir cetvelin boyu gibidir: VREF küçülürse aynı 4096 basamak daha kısa bir aralığa sığar ve adımlar incelir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Legs 5 and 6 are empty. VREF is like the length of a ruler: with a smaller VREF the same 4096 steps share a shorter range and get finer."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 3, operating voltage VDD, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 3, operating voltage VDD, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır.", "en": "The top end of the working range. 7 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.4, "source": "datasheet", "where": "page 3, operating current IDD, VDD = VREF = 5 V, max 400 µA", "when": {"tr": "5 V ile ölçüm yaparken en çok.", "en": "At most, while it measures at 5 V."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "page 3, high level input voltage 0.7 VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise 2,31 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V 2.31 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, inputs up to VDD + 0.6 V, taken without the 0.6 V", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}},
+    "adcVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, input voltage range in single-ended mode, VSS to VREF", "when": {"tr": "VREF 5 V'a bağlıyken. Ölçebildiği en yüksek gerilim VREF kadardır.", "en": "With VREF at 5 V. The highest voltage it can measure is always VREF."}}
+  },
+  "works": {
+    "as": "mcp3208",
+    "pins": {"in": ["CH0", "CH1", "CH2", "CH3"], "reference": "VREF"},
+    "source": "datasheet",
+    "where": "Section 5.0 Serial communications, table 5-1 and figure 5-1"
+  },
+  "guide": [
+    {"text": {"tr": "VDD ve VREF'i kartın sinyal gerilimine bağla: 3,3 V'luk kartta 3V3, 5 V'luk kartta 5V. AGND ve DGND'nin ikisini de GND'ye bağla.", "en": "Connect VDD and VREF to the signal voltage of the board: 3V3 on a 3.3 V board, 5V on a 5 V board. Connect both AGND and DGND to GND."}, "pins": ["VDD", "VREF", "AGND", "DGND"]},
+    {"text": {"tr": "SPI kablolarını bağla: CLK → SCK, DOUT → MISO, DIN → MOSI, CS → kartın seçtiğin bir dijital pini.", "en": "Connect the SPI wires: CLK → SCK, DOUT → MISO, DIN → MOSI, CS → a digital pin of your choice."}, "pins": ["CLK", "DOUT", "DIN", "CS"]},
+    {"text": {"tr": "Denemek için bir potansiyometre bağla: iki dış bacağı VREF ve GND'ye, orta bacağı CH0'a.", "en": "To try it connect a potentiometer: its two outer legs to VREF and GND, the middle leg to CH0."}, "pins": ["VREF", "AGND", "CH0"]},
+    {"text": {"tr": "MCP3208 için yazılmış kütüphaneyi kullan, kanal olarak 0 ile 3 arasını seç. Gerilim = sayı × VREF ÷ 4096. Son basamaklar oynuyorsa on ölçümün ortalamasını al.", "en": "Use a library written for the MCP3208 and choose a channel from 0 to 3. Voltage = number × VREF ÷ 4096. If the last steps jump take the average of ten measurements."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP3204/3208 2.7V 4-channel/8-channel 12-bit A/D converters with SPI serial interface datasheet, Microchip (DS21298E)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21298e.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "MCP3204/3208 2.7V 4-channel/8-channel 12-bit A/D converters with SPI serial interface datasheet, Microchip (DS21298E): page 1 (package types, PDIP with 14 legs) and page 15, table 3-1 (pin function table). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Grade B differs at most by 1 step from a straight line, grade C by 2 steps (page 2). The sheet gives the clock limit only at 5 V and at 2.7 V, nothing in between. Connecting unused inputs to GND is common practice, not from the sheet."
+  }
+}

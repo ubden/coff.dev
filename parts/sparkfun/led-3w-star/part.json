@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "sparkfun/led-3w-star",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "LED - 3W Aluminum PCB, Cool White (COM-13105)",
+  "title": {"tr": "3 W beyaz güç LED'i (yıldız soğutuculu)", "en": "3 W white power LED (on a star)"},
+  "category": "led",
+  "summary": {"tr": "Küçük bir odayı aydınlatan beyaz LED: 160-240 lümen. Bisiklet farı, akvaryum ya da çalışma lambası için kullanılır. 750 mA ister; bu, çoğu USB portunun 500 mA'inden fazladır. 2,6 W kadar gücün çoğu ısıya döner, bu yüzden yıldız tek başına yetmez, altına soğutucu gerekir.", "en": "A white LED that lights up a small room: 160 to 240 lumens. It is used for a bicycle lamp, an aquarium or a desk lamp. It wants 750 mA, more than the 500 mA of many USB ports. Most of its 2.6 W turns into heat, so the star alone is not enough, it needs a heat sink below it."},
+  "aliases": ["COM-13105", "13105", "SJ-3W-CW", "power LED", "güç LED'i", "3W LED", "3 watt", "high power LED", "yıldız LED", "star LED", "MCPCB", "beyaz LED", "white LED", "bisiklet farı", "bike light", "SparkFun"],
+  "size": [21.494, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M4.17 1.39A1.6 1.6 0 0 0 6.57 0.00L14.92 0.00A1.6 1.6 0 0 0 17.32 1.39L21.49 8.61A1.6 1.6 0 0 0 21.49 11.39L17.32 18.61A1.6 1.6 0 0 0 14.92 20.00L6.57 20.00A1.6 1.6 0 0 0 4.17 18.61L-0.00 11.39A1.6 1.6 0 0 0 -0.00 8.61Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "A", "label": "+", "at": [4.647, 13.6], "kind": "passive", "style": "flat", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı yeri. Kabloyu buraya lehimle; iki + yeri aynıdır.", "en": "The plus place. Solder the wire here; both + places are the same."}, "source": "product"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. 5 V'ta en az 2,7 Ω koy ve 2 W'lık direnç seç, küçük direnç yanar.", "en": "Never connect the LED without a resistor. At 5 V use at least 2.7 Ω and choose a 2 W type, a small resistor burns."}, "source": "datasheet"}]},
+    {"id": "A2", "label": "+", "at": [16.847, 13.6], "kind": "passive", "style": "flat", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Öbür + yeriyle aynıdır, birini lehimlemen yeter.", "en": "The same as the other + place, soldering one of them is enough."}, "source": "product"}]},
+    {"id": "K", "label": "−", "at": [4.647, 6.4], "kind": "passive", "style": "flat", "side": "top", "notes": [{"level": "info", "text": {"tr": "Eksi yeri. MOSFET'in D bacağına gider, MOSFET'in S bacağı GND'ye.", "en": "The minus place. It goes to leg D of a MOSFET, whose leg S goes to GND."}, "source": "product"}, {"level": "caution", "text": {"tr": "Soğutucusuz yakma: yıldız bir dakika içinde elini yakacak kadar ısınabilir.", "en": "Do not use it without a heat sink: the star can get hot enough to burn you within a minute."}, "source": "datasheet"}]},
+    {"id": "K2", "label": "−", "at": [16.847, 6.4], "kind": "passive", "style": "flat", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Öbür − yeriyle aynıdır, birini lehimlemen yeter.", "en": "The same as the other − place, soldering one of them is enough."}, "source": "product"}]}
+  ],
+  "joined": [["A", "A2"], ["K", "K2"]],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "silk-path", "at": [10.747, 10], "w": 21.4, "h": 20, "d": "M-7.55 -4.21L-5.90 -5.16L-4.65 -2.99L-6.30 -2.04ZM5.90 -5.16L7.55 -4.21L6.30 -2.04L4.65 -2.99ZM-6.30 2.04L-4.65 2.99L-5.90 5.16L-7.55 4.21ZM4.65 2.99L6.30 2.04L7.55 4.21L5.90 5.16Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10.747, 10], "w": 21.4, "h": 20, "d": "M-3.9 -6.6H-2.3M2.3 -6.6H3.9M-3.9 6.6H-2.3M-3.1 5.8V7.4M2.3 6.6H3.9M3.1 5.8V7.4", "width": 0.35, "color": "#e8ecef"},
+    {"use": "block", "at": [10.147, 5], "w": 1.5, "h": 3.6, "tone": "#c3c8cd", "r": 0.1, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [11.347, 15], "w": 1.5, "h": 3.6, "tone": "#c3c8cd", "r": 0.1, "height": 1.2, "material": "metal"},
+    {"use": "disc", "at": [10.747, 10], "d": 8, "tone": "#e9e8e2", "height": 2.8},
+    {"use": "led", "id": "lens", "at": [10.747, 10], "color": "white", "d": 5.2, "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Işığını 125 derecelik geniş bir koniye yayar. Yanarken içine bakma.", "en": "It spreads its light in a wide cone of 125 degrees. Do not look into it while it is on."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.5, "source": "datasheet", "where": "page 2, table, SJ-3W-CW, voltage 3.2-3.8 V at 750 mA; the middle of it", "when": {"tr": "3,2-3,8 V aralığının ortası, 750 mA'de.", "en": "The middle of 3.2 to 3.8 V, at 750 mA."}},
+    "forwardMilliamps": {"value": 750, "source": "datasheet", "where": "page 2, table, forward current 750 mA", "when": {"tr": "LED gerilimi bu akım içindir.", "en": "The LED voltage belongs to this current."}},
+    "forwardMilliampsMax": {"value": 750, "source": "datasheet", "where": "page 2, table, forward current 750 mA; only short pulses may be stronger", "when": {"tr": "Üreticinin verdiği en yüksek sürekli akım. Soğutucusuz bunun çok altında kal.", "en": "The highest steady current that the maker names. Without a heat sink stay far below it."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage, white, at least 5 V", "when": {"tr": "Üst sınırdır, 25 °C'de.", "en": "The upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yıldızı ısı macunuyla en az avuç içi kadar bir alüminyum soğutucuya vidala.", "en": "Screw the star to an aluminium heat sink at least as large as your palm, with thermal paste."}},
+    {"text": {"tr": "En az 1 A verebilen bir 5 V kaynak kullan. Kartın ve kaynağın GND'sini birleştir.", "en": "Use a 5 V supply that gives at least 1 A. Join GND of the board and of the supply."}, "pins": ["A", "K"]},
+    {"text": {"tr": "5 V → 2,7 Ω (2 W'lık) → +. (5 − 3,5) ÷ 2,7 = yaklaşık 560 mA geçer.", "en": "5 V → 2.7 Ω (a 2 W type) → +. About (5 − 3.5) ÷ 2.7 = 560 mA flows."}, "pins": ["A"]},
+    {"text": {"tr": "− yerini IRLZ44N gibi 5 V ile açılan bir MOSFET'in D bacağına, S bacağını GND'ye bağla. G bacağı kartın PWM pinine gider.", "en": "Connect − to leg D of a MOSFET that opens with 5 V, such as the IRLZ44N, and its leg S to GND. Its leg G goes to a PWM pin of the board."}, "pins": ["K"]},
+    {"text": {"tr": "Pille çalışan bir farda direnç yerine sabit akım sürücüsü daha iyidir: LED pil boşalırken de aynı parlar.", "en": "In a lamp with a battery a constant current driver is better than a resistor: the LED keeps its brightness while the battery runs down."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "3W LED star SJ-3W datasheet, iPixel LED (copy at SparkFun)", "url": "https://cdn.sparkfun.com/datasheets/Components/LED/3W%20LED.pdf", "accessed": "2027-01-01"},
+    {"id": "product", "title": "LED - 3W Aluminum PCB (5 Pack, Cool White), COM-13105, SparkFun", "url": "https://www.sparkfun.com/products/13105", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Datasheet page 1: star of 20 mm, LED 8 mm with two legs; notches and solder places follow the star of the same shape in the Betlux BL-HP20A sheet and the product photo. Black star with + and − in print: product photo. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet gives 3.2 to 3.8 V without a typical value, so the middle is used. It tells nothing about heat sinks; that advice and the one about the driver are general knowledge. 2.6 W is 3.5 V times 750 mA."
+  }
+}

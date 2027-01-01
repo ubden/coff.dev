@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "dfrobot/fit0471-usb-boost",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DC-DC Boost Module 0.9–5 V to 5 V USB (FIT0471)",
+  "title": {"tr": "USB çıkışlı 5 V yükseltici, tek pil için (FIT0471)", "en": "5 V step-up with USB socket for one cell (FIT0471)"},
+  "category": "power",
+  "summary": {"tr": "Tek bir AA pilden ya da lityum pilden 5 V yapar ve USB yuvasından verir. Küçük bir kartı USB kablosuyla pilden çalıştırmak için uygundur. Kendi yaptığın taşınabilir şarj kutusunun kalbidir.", "en": "It makes 5 V from a single AA cell or a lithium cell and gives it out at a USB socket. It suits a small board that runs from a battery over its USB cable, and it is the heart of a power bank you build yourself."},
+  "aliases": ["FIT0471", "USB boost", "boost", "step up", "gerilim yükseltici", "power bank", "powerbank modülü", "1.5V to 5V", "3.7V to 5V", "0.9V", "5V 600mA", "USB step-up", "CE8301"],
+  "size": [43, 33],
+  "pcb": {"outline": {"shape": "rect", "radius": 4}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN+", "label": "VIN +", "at": [1, 10.2], "kind": "supply", "style": "socket", "side": "left", "volts": 3.7, "ownSupply": true, "functions": ["Input 0.9-5 V"], "notes": [{"level": "caution", "text": {"tr": "0,9 ile 5 V arası. Dört AA pil (6 V) ya da 9 V pil bağlama; modül bozulabilir.", "en": "0.9 to 5 V. Do not connect four AA cells (6 V) or a 9 V battery; that can destroy the module."}, "source": "page"}, {"level": "info", "text": {"tr": "Kartın yerleşim çiziminde üstteki delik artıdır.", "en": "In the layout drawing of the board the upper hole is the plus."}, "source": "layout"}]},
+    {"id": "VIN-", "label": "VIN −", "at": [1, 14], "kind": "ground", "style": "socket", "side": "left", "notes": [{"level": "info", "text": {"tr": "Pilin eksisi. Yanındaki beyaz yuva da aynı iki uca bağlıdır; yalnız birini kullan.", "en": "The minus of the battery. The white socket beside it is joined with the same two lines; use only one of them."}, "source": "sch"}]},
+    {"id": "5V", "label": "VCC", "at": [42, 20.1], "kind": "rail", "style": "flat", "side": "right", "volts": 5, "converts": "up", "notes": [{"level": "info", "text": {"tr": "USB yuvasının artı ucu. Bir USB kablosu takınca 5 V buradan gider.", "en": "The plus contact of the USB socket. With a USB cable the 5 V leave here."}, "source": "sch"}, {"level": "caution", "text": {"tr": "Tek AA pille çok daha az akım verir, çünkü pilden birkaç katı çekilir. Kart açılıp kapanıyorsa iki pil ya da lityum pil kullan.", "en": "With a single AA cell it gives far less current, because it draws several times as much from the cell. If your board keeps restarting use two cells or a lithium cell."}, "source": "page"}]},
+    {"id": "GND", "at": [42, 13], "kind": "ground", "style": "flat", "side": "right", "notes": [{"level": "info", "text": {"tr": "USB yuvasının eksi ucu. Girişin eksisiyle birleşiktir.", "en": "The minus contact of the USB socket. It is joined with the minus of the input."}, "source": "sch"}]}
+  ],
+  "joined": [["VIN-", "GND"]],
+  "drawing": [
+    {"use": "silk-path", "at": [4, 4], "w": 5, "h": 5, "d": "M-2.5 0A2.5 2.5 0 1 0 2.5 0A2.5 2.5 0 1 0 -2.5 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [4, 4], "d": 3},
+    {"use": "silk-path", "at": [39, 4], "w": 5, "h": 5, "d": "M-2.5 0A2.5 2.5 0 1 0 2.5 0A2.5 2.5 0 1 0 -2.5 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [39, 4], "d": 3},
+    {"use": "silk-path", "at": [4, 29], "w": 5, "h": 5, "d": "M-2.5 0A2.5 2.5 0 1 0 2.5 0A2.5 2.5 0 1 0 -2.5 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [4, 29], "d": 3},
+    {"use": "silk-path", "at": [39, 29], "w": 5, "h": 5, "d": "M-2.5 0A2.5 2.5 0 1 0 2.5 0A2.5 2.5 0 1 0 -2.5 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [39, 29], "d": 3},
+    {"use": "block", "at": [6.9, 12.1], "w": 12.6, "h": 7.6, "tone": "#aeb3b6", "r": 0.4, "height": 10, "id": "terminal", "title": {"tr": "Yaylı kablo girişi", "en": "Spring terminal"}, "info": {"tr": "Kolu bastır, soyulmuş teli sok, kolu bırak. Tornavida gerekmez. Üstteki delik artı, alttaki eksidir.", "en": "Press the lever, push the bare wire in, let go. No screwdriver is needed. The upper hole is plus, the lower one minus."}},
+    {"use": "block", "at": [8.6, 10.2], "w": 7, "h": 2.6, "tone": "#8b9195", "r": 0.4, "height": 12},
+    {"use": "block", "at": [8.6, 14], "w": 7, "h": 2.6, "tone": "#8b9195", "r": 0.4, "height": 12},
+    {"use": "block", "at": [1.1, 10.2], "w": 1.2, "h": 1.8, "tone": "#14171a", "r": 0.3, "height": 10.2},
+    {"use": "block", "at": [1.1, 14], "w": 1.2, "h": 1.8, "tone": "#14171a", "r": 0.3, "height": 10.2},
+    {"use": "plug", "at": [4.6, 21.2], "rot": 90, "id": "battery-socket", "w": 7.9, "h": 8.2, "ways": 2, "tone": "#eceae2", "height": 6, "title": {"tr": "Pil yuvası (PH2.0)", "en": "Battery socket (PH2.0)"}, "info": {"tr": "Lityum pilin 2 mm aralıklı fişi için. Takmadan önce + ve − işaretlerini pilin kablo renkleriyle karşılaştır.", "en": "For the plug of a lithium cell with contacts 2 mm apart. Before you plug in compare the signs + and − with the colours of the wires."}},
+    {"use": "block", "at": [19.4, 12.1], "w": 8, "h": 7.4, "tone": "#33363a", "r": 1, "height": 4, "id": "coil", "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "47 µH. Pilden gelen enerjiyi kısa kısa biriktirir ve çıkışa 5 V olarak ekler.", "en": "47 µH. It stores energy from the battery in short bites and hands it on so that the output reaches 5 V."}},
+    {"use": "disc", "at": [19.4, 12.1], "d": 6, "tone": "#55595e", "height": 4.1},
+    {"use": "diode-smd", "at": [25.9, 12.1], "rot": 90, "id": "diode", "w": 6, "h": 2.6, "text": "SS14", "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Enerjinin yalnız çıkışa gitmesini sağlar.", "en": "It lets the energy go to the output only."}},
+    {"use": "cap-can", "at": [22.6, 20.9], "rot": 270, "id": "cap", "d": 6.3, "height": 6, "title": {"tr": "Kondansatör", "en": "Capacitor"}, "info": {"tr": "100 µF. Çıkıştaki 5 V’u düzgün tutar.", "en": "100 µF. It keeps the 5 V at the output smooth."}},
+    {"use": "block", "at": [13.9, 21.9], "w": 1.2, "h": 1.7, "tone": "#c3c8cd", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [16.9, 20.4], "w": 1.2, "h": 0.5, "tone": "#c3c8cd", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [16.9, 21.9], "w": 1.2, "h": 0.5, "tone": "#c3c8cd", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [16.9, 23.4], "w": 1.2, "h": 0.5, "tone": "#c3c8cd", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "chip", "at": [15.3, 21.9], "rot": 180, "id": "chip", "w": 2.5, "h": 4.5, "text": [], "lead": "none", "mark": "none", "height": 1.5, "title": {"tr": "CE8301 çipi", "en": "CE8301 chip"}, "info": {"tr": "0,9 V’tan başlayarak çalışan yükseltici çip.", "en": "A step-up chip that starts at 0.9 V."}},
+    {"use": "passive", "at": [15.2, 17.4], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "led-chip", "at": [17.8, 17.4], "id": "power-led", "color": "red", "size": "0603", "rot": 90, "title": {"tr": "Giriş ışığı", "en": "Input light"}, "info": {"tr": "Girişe bağlıdır. Lityum pille kırmızı yanar; tek AA pilin 1,5 V’u onu yakmaya yetmez, ama modül yine çalışır.", "en": "It is connected to the input. With a lithium cell it shines red; the 1.5 V of a single AA cell are not enough for it, but the module still works."}},
+    {"use": "port", "at": [35.6, 16.5], "rot": -90, "id": "usb", "type": "usb-a", "w": 14.9, "h": 14.3, "height": 7, "title": {"tr": "USB çıkışı", "en": "USB output"}, "info": {"tr": "Yalnız 5 V verir, veri taşımaz. Bazı telefonlar bu yüzden şarj olmayı reddeder.", "en": "It gives 5 V only and carries no data. Some phones refuse to charge because of that."}},
+    {"use": "silk-text", "at": [14.1, 10.1], "text": "+", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [14.1, 14.2], "text": "−", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [10.8, 20.2], "text": "+", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [10.8, 22.4], "text": "−", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [9.2, 4], "text": "VIN", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [9.2, 29], "text": "VIN", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [33.6, 29], "text": "VOUT", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [21.4, 27], "text": "VIN: 0.9V-5.0V", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [21.4, 29.8], "text": "VOUT: 5.0V", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [21.5, 4.2], "text": "DC-DC BOOST", "size": 2, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 0.9, "source": "page", "where": "Specification, input voltage 0.9 V to 5 V", "when": {"tr": "En az. Bu gerilimde çok az akım verebilir.", "en": "The least. At this voltage it can give very little current."}},
+    "supplyVoltsMax": {"value": 5, "source": "page", "where": "Specification, input voltage 0.9 V to 5 V", "when": {"tr": "Üst sınır.", "en": "The upper edge."}},
+    "railMilliampsMax": {"value": 500, "source": "page", "where": "Features, up to 500–600 mA output current", "when": {"tr": "En iyi koşulda, girişi 5 V’a yakınken. Pil zayıfladıkça azalır.", "en": "At best, with an input close to 5 V. It gets less as the battery gets weaker."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilin artısını VIN + deliğine, eksisini VIN − deliğine sok. Lityum pilin fişi varsa beyaz yuvayı kullan ve önce kutupları denetle.", "en": "Put the plus of the battery into VIN + and its minus into VIN −. If your lithium cell has a plug use the white socket, and check plus and minus first."}, "pins": ["VIN+", "VIN-"]},
+    {"text": {"tr": "USB yuvasına kartının kablosunu tak. Kart sanki bilgisayara bağlıymış gibi açılır.", "en": "Plug the cable of your board into the USB socket. The board starts as if it were connected to a computer."}, "pins": ["5V", "GND"]},
+    {"text": {"tr": "Pilden çekilen akımı hesapla: kart 5 V’ta 50 mA istiyorsa 1,5 V’luk pilden yaklaşık 190 mA çekilir. Bir AA pil bununla yaklaşık 10 saat dayanır.", "en": "Work out the current from the battery: if the board wants 50 mA at 5 V, about 190 mA are drawn from a 1.5 V cell. One AA cell lasts about 10 hours with that."}, "pins": ["VIN+"]},
+    {"text": {"tr": "Modül lityum pili korumaz. Kendi koruma devresi olan bir pil kullan, yoksa pil fazla boşalıp bozulur.", "en": "The module does not protect a lithium cell. Use one with a protection circuit of its own, or it gets too empty and is damaged."}, "pins": ["VIN+"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "DC-DC Boost Module (0.9-5V USB Output), FIT0471, DFRobot", "url": "https://www.dfrobot.com/product-1475.html", "accessed": "2027-01-01"},
+    {"id": "sch", "title": "FIT0471 DC-DC boost module V1.0, schematic, DFRobot", "url": "https://github.com/Arduinolibrary/DFRobot_DC_DC_Boost_Module/raw/master/FIT0471__DC-DC_boost_module(V1.0)_Sch.pdf", "accessed": "2027-01-01"},
+    {"id": "layout", "title": "FIT0471 DC-DC boost module V1.0, layout with measures, DFRobot", "url": "https://github.com/Arduinolibrary/DFRobot_DC_DC_Boost_Module/raw/master/FIT0471__DC-DC_boost_module(V1.0)_Layout.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 43 x 33 mm, holes 35 x 25 mm apart, places of the parts and print: layout with measures from DFRobot; colours from the photo on the product page. No logo. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The laboratory lets it give up to 500 mA at every input; really a single AA cell manages far less. It reckons with an efficiency of 90 percent, the page names 85. In the program you put wires straight onto the contacts of the USB socket; really you need a USB cable."
+  }
+}

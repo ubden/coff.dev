@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "microchip/mcp9701a-e-to",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP9701A-E/TO",
+  "title": {"tr": "5 V'luk kartlar için sıcaklık sensörü (MCP9701A)", "en": "Temperature sensor for 5 V boards (MCP9701A)"},
+  "category": "sensor",
+  "summary": {"tr": "MCP9700A'nın adımı iki kat büyük kardeşi: her 1 °C için 19,5 mV. 5 V'luk Arduino'da bir okuma adımı 0,25 °C eder, oda sıcaklığı ekranda zıplamaz. Dondurucu için uygun değildir: üretici ölçümün doğruluğunu yalnız −10 °C'ye kadar garanti eder.", "en": "The brother of the MCP9700A with steps twice as large: 19.5 mV for every 1 °C. On a 5 V Arduino one step of the reading is 0.25 °C, so a room temperature does not jump on the display. It is not for a freezer: the maker promises how exact it is only down to −10 °C."},
+  "aliases": ["MCP9701A", "MCP9701", "MCP9701-E/TO", "sıcaklık sensörü", "temperature sensor", "termometre", "thermometer", "analog", "düşük güç", "low power", "oda termometresi", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VDD", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "3,1 V ile 5,5 V arası. 6 V'un üstü sensörü bozabilir.", "en": "3.1 V to 5.5 V. More than 6 V can destroy the sensor."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 2.84, "source": "datasheet", "where": "page 2, 400 mV at 0 °C and 19.5 mV per °C, up to 125 °C", "when": {"tr": "125 °C'de.", "en": "At 125 °C."}}, "ioMilliampsMax": {"value": 0.1, "source": "datasheet", "where": "page 3, output current, max 100 µA", "when": {"tr": "Çıkışın verebileceği en çok akım.", "en": "The most the output can give."}}}, "notes": [{"level": "info", "text": {"tr": "Sıcaklık çıkışı: 0 °C'de 0,40 V, 25 °C'de 0,89 V. Kartın analog bir pinine gider.", "en": "The temperature output: 0.40 V at 0 °C, 0.89 V at 25 °C. It goes to an analog pin of the board."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "En çok 0,1 mA verir. LED ya da başka bir yük bağlama.", "en": "It gives 0.1 mA at most. Do not connect an LED or another load."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Düz yüz sana, bacaklar aşağı bakarken en sağdaki bacak.", "en": "The leg on the far right when the flat side faces you and the legs point down."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MCP", "9701A"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "TMP36 ve MCP9700A ile bacak sırası aynıdır ama hesabı başkadır. Onların programıyla 25 °C yerine 39 °C okursun.", "en": "Its leg order is that of a TMP36 and an MCP9700A, but the sum is another. With their program you would read 39 °C instead of 25 °C."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.1, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating voltage range, MCP9701/9701A, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating voltage range, max", "when": {"tr": "Çalışma aralığının üst ucu. 6 V kesin üst sınırdır.", "en": "The top end of the working range. 6 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.012, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating current, max 12 µA (6 µA typical)", "when": {"tr": "En çok; tipik olarak yarısı.", "en": "At most; half of it is typical."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -10, "max": 125, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"VOUT": {"of": "celsius", "at": [[-10, 0.205], [125, 2.8375]], "ohms": 20}},
+    "source": "datasheet",
+    "where": "Page 2: 400 mV at 0 °C and 19.5 mV for each °C; page 3: output impedance 20 Ω, typical"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, VOUT, GND.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VDD, VOUT, GND."}, "pins": ["VDD", "VOUT", "GND"]},
+    {"text": {"tr": "VDD'yi kartının sinyal gerilimine (5 V ya da 3,3 V), GND'yi GND'ye bağla. Aralarına sensöre yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of your board (5 V or 3.3 V) and GND to GND. Put 100 nF between them close to the sensor."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "VOUT'u analog bir pine bağla. Sıcaklık = (ölçülen gerilim − 0,4) ÷ 0,0195. Örneğin 0,83 V → 22 °C.", "en": "Connect VOUT to an analog pin. Temperature = (measured voltage − 0.4) ÷ 0.0195. For example 0.83 V → 22 °C."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Pille çalışan işte MCP9700A daha iyidir: o 2,3 V'a kadar ölçer, bu sensör 3,1 V'un altında yanılır.", "en": "For a job on batteries the MCP9700A is better: it measures down to 2.3 V, while this sensor goes wrong below 3.1 V."}, "pins": ["VDD"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP9700/9700A, MCP9701/9701A low-power linear active thermistor ICs datasheet, Microchip (DS20001942G)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001942G.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001942G, page 1 (TO-92 package: 1 VDD, 2 VOUT, 3 GND). The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Between 0 and 70 °C a reading is at most 2 °C off, up to 125 °C at most 4 °C (page 2). The maker tests this type with 5 V. The output has a resistance of 20 Ω (page 3), which the calculation uses."
+  }
+}

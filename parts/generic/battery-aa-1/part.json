@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "generic/battery-aa-1",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 1 x AA",
+  "title": {"tr": "Tek AA pil yuvası (1,5 V)", "en": "Single AA battery holder (1.5 V)"},
+  "category": "power",
+  "summary": {"tr": "Bir tane AA pil için yuva. 1,5 V küçük bir DC motoru yavaşça döndürür ve pilin gerilimini ölçmeyi öğrenmek için idealdir. Bir LED ya da kart için bu gerilim azdır.", "en": "A holder for one AA cell. Its 1.5 V turn a small DC motor slowly and are good for learning to measure a voltage. For an LED or a board it is too little."},
+  "aliases": ["pil", "kalem pil", "pil yuvası", "AA", "LR6", "1.5V", "1,5 V", "tek pil", "battery", "single cell", "battery holder"],
+  "size": [65.7, 31.3],
+  "pins": [
+    {"id": "-", "label": "−", "at": [30.31, 31.0], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pilin eksisi. Kartın GND pinine bağlanır.", "en": "The black wire, the minus of the cell. It goes to GND of the board."}, "source": "holder"}]},
+    {"id": "+", "at": [35.39, 31.0], "kind": "rail", "style": "lead", "side": "bottom", "volts": 1.5, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Bu kısa devredir; pil çok ısınabilir ya da içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and the black wire touch. That is a short circuit; the cell can get very hot or leak."}, "source": "care"}, {"level": "caution", "text": {"tr": "Yalnız 1,5 V verir. Çoğu LED bununla yanmaz, 3,3 V ya da 5 V isteyen kartlar da çalışmaz. Kart beslemek için daha çok pil ya da 1,5 V ile başlayabilen bir gerilim yükseltici kullan.", "en": "It gives only 1.5 V. Most LEDs do not light with that, and boards that need 3.3 V or 5 V do not run. To feed a board use more cells or a step-up module that can start at 1.5 V."}, "source": "cell"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [30.31, 25], "to": [0, 6.0], "width": 0.6},
+    {"use": "leg", "at": [35.39, 25], "to": [0, 6.0], "width": 0.6},
+    {"use": "cable", "at": [15.65, 17.3], "color": "#1f2326", "width": 1.5, "z": 2, "points": [[-10.65, -8.7], [-12.65, -8.7], [-13.26, -8.64], [-13.76, -8.48], [-14.15, -8.2], [-14.43, -7.81], [-14.59, -7.31], [-14.65, -6.7], [-14.65, -0.8], [-14.54, 0.42], [-14.21, 1.42], [-13.65, 2.2], [-12.87, 2.76], [-11.87, 3.09], [-10.65, 3.2], [11.91, 3.2], [12.75, 3.28], [13.44, 3.51], [13.97, 3.89], [14.35, 4.42], [14.58, 5.11], [14.66, 5.95], [14.66, 8.7]]},
+    {"use": "cable", "at": [50.05, 17.3], "color": "#d0332a", "width": 1.5, "z": 2, "points": [[10.65, -8.7], [12.65, -8.7], [13.26, -8.64], [13.76, -8.48], [14.15, -8.2], [14.43, -7.81], [14.59, -7.31], [14.65, -6.7], [14.65, -0.8], [14.54, 0.42], [14.21, 1.42], [13.65, 2.2], [12.87, 2.76], [11.87, 3.09], [10.65, 3.2], [-11.91, 3.2], [-12.75, 3.28], [-13.44, 3.51], [-13.97, 3.89], [-14.35, 4.42], [-14.58, 5.11], [-14.66, 5.95], [-14.66, 8.7]]},
+    {"use": "block", "at": [32.85, 8.0], "w": 59.7, "h": 16.0, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [5.57, 8], "w": 1.4, "h": 9, "tone": "#c8ccd1", "r": 0.1, "height": 11, "material": "metal"},
+    {"use": "block", "at": [60.13, 8], "w": 1.4, "h": 6, "tone": "#c8ccd1", "r": 0.1, "height": 11, "material": "metal"},
+    {"use": "cell", "at": [32.85, 8], "length": 50.5, "d": 14.5, "id": "cells", "title": {"tr": "AA pil", "en": "AA cell"}, "info": {"tr": "Tek bir alkalin pil 1,5 V verir. Çıkıntılı ucu artıdır. Yay olan tarafa düz ucu, yani eksi gelir.", "en": "One alkaline cell gives 1.5 V. The end that sticks out is plus. The flat end, the minus, goes to the side with the spring."}},
+    {"use": "silk-text", "at": [28.85, 8], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [51.6, 8], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [11.4, 8], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [4.1, 8.0], "w": 2.2, "h": 16.0, "tone": "#2b2f33", "r": 0.6, "height": 13.7},
+    {"use": "block", "at": [61.6, 8.0], "w": 2.2, "h": 16.0, "tone": "#2b2f33", "r": 0.6, "height": 13.7}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2610, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 1.0 V: 2.61 Ah", "when": {"tr": "Yeni alkalin pille, 50 mA çekerken. 250 mA çekersen 2340 mAh olur.", "en": "A fresh alkaline cell at 50 mA. If you draw 250 mA it is 2340 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pili yuvaya tak: düz ucu yaya, çıkıntılı ucu öteki tarafa gelir. Yuvadaki + ve − işaretleri de bunu gösterir.", "en": "Insert the cell: its flat end goes to the spring, the end that sticks out to the other side. The signs + and − in the holder show it too."}},
+    {"text": {"tr": "Multimetreyi DC gerilim konumuna al, kırmızı ucu kırmızı kabloya, siyah ucu siyah kabloya değdir. Yeni pilde 1,5 V ya da biraz fazlasını görürsün.", "en": "Set the multimeter to DC voltage and hold its red tip to the red wire and the black tip to the black wire. With a fresh cell it shows 1.5 V or a little more."}, "pins": ["+", "-"]},
+    {"text": {"tr": "İlk deneme için küçük bir DC motoru iki kabloya bağla. Kabloları değiştirince motor ters yöne döner.", "en": "For a first try connect a small DC motor to the two wires. Swap the wires and the motor turns the other way."}, "pins": ["+", "-"]},
+    {"text": {"tr": "İkinci bir tek pilli yuvan varsa birinin kırmızısını ötekinin siyahına bağla: iki pil arka arkaya 3 V verir.", "en": "If you have a second holder like this, join the red wire of one with the black wire of the other: two cells one after the other give 3 V."}, "pins": ["+", "-"]},
+    {"text": {"tr": "İşin bitince kabloları çıkar ve uçlarını birbirine değmeyecek biçimde bırak.", "en": "When you are done, unplug the wires and leave their ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BCAAW, one AA cell holder with wire leads, drawing, Memory Protection Devices", "url": "https://www.memoryprotectiondevices.com/datasheets/BCAAW/BCAAW-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "Industrial PRO 4006 (LR6, AA) datasheet, Varta", "url": "https://docs.rs-online.com/fb41/0900766b812c4101.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 59.7 x 16.0 x 13.7 mm with one wire at each end, minus at the spring: MPD drawing BCAAW. Cell 14.5 x 50.5 mm: Varta datasheet. The wires are 152 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The drawing of the holder names only the red wire; black for the other one is the usual colour. 1.5 V is the nominal voltage; it falls while the cell empties, here it stays. A limit for the largest current is missing because the cell datasheet gives none."
+  }
+}

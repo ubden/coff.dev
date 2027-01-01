@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "generic/ds18b20-probe",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DS18B20 thermometer probe in a steel tube with cable",
+  "title": {"tr": "Su geçirmez sıcaklık sondası (DS18B20)", "en": "Waterproof temperature probe (DS18B20)"},
+  "category": "sensor",
+  "summary": {"tr": "Ucu çelik boru içinde olan DS18B20. Akvaryuma, toprağa ya da buzdolabına sokulur, kart kuru yerde kalır. Aynı üç tele birkaç sonda bağlanabilir, çünkü her birinin kendi numarası vardır. Çelik uç 125 °C'a dayanır ama PVC kablo 100 °C'un altında kalmalı.", "en": "A DS18B20 inside a steel tube. Put it into a fish tank, the soil or the fridge while your board stays dry. Several probes can share the same three wires, because each one has its own number. The steel tip stands 125 °C, but the PVC cable has to stay below 100 °C."},
+  "chip": "DS18B20",
+  "aliases": ["DS18B20", "waterproof", "su geçirmez", "sıcaklık sensörü", "temperature probe", "sonda", "prob", "akvaryum", "aquarium", "1-Wire", "OneWire", "Dallas", "termometre", "çelik uç"],
+  "size": [18.16, 112],
+  "pins": [
+    {"id": "VDD", "at": [4, 111.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.0-5.5 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı tel. GND ile yer değiştirirse sensör çok ısınır ve bozulur.", "en": "The red wire. If it is swapped with GND the sensor gets very hot and breaks."}, "source": "solderhub"}, {"level": "caution", "text": {"tr": "Her satıcı aynı renkleri kullanmaz. Renkler başkaysa önce satıcının bağlantı çizimine bak.", "en": "Not every seller uses the same colours. If yours are different, look at the drawing of the seller first."}, "source": "handson"}]},
+    {"id": "DQ", "at": [9.08, 111.6], "kind": "io", "style": "lead", "side": "bottom", "functions": ["1-Wire"], "notes": [{"level": "caution", "text": {"tr": "Sarı tel. DQ ile VDD arasına 4,7 kΩ koy. Direnç yoksa program −127 gösterir.", "en": "The yellow wire. Put 4.7 kΩ between DQ and VDD. Without it the program shows −127."}, "source": "proto"}]},
+    {"id": "GND", "at": [14.16, 111.6], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "The black wire."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4, 106.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [6.04, 101.3], "color": "#cf3a30", "width": 1.3, "z": 3, "points": [[2.04, -5.3], [1.93, -3.95], [1.62, -2.85], [1.16, -1.94], [0.6, -1.14], [0.0, -0.38], [-0.6, 0.42], [-1.16, 1.31], [-1.62, 2.37], [-1.93, 3.68], [-2.04, 5.3]]},
+    {"use": "leg", "at": [9.08, 106.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [9.08, 101.3], "color": "#e0b62a", "width": 1.3, "z": 3, "points": [[0.0, -5.3], [0.0, -3.95], [0.0, -2.85], [-0.0, -1.94], [0.0, -1.14], [0.0, -0.38], [0.0, 0.42], [-0.0, 1.31], [0.0, 2.37], [0.0, 3.68], [0.0, 5.3]]},
+    {"use": "leg", "at": [14.16, 106.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [12.12, 101.3], "color": "#23272b", "width": 1.3, "z": 3, "points": [[-2.04, -5.3], [-1.93, -3.95], [-1.62, -2.85], [-1.16, -1.94], [-0.6, -1.14], [0.0, -0.38], [0.6, 0.42], [1.16, 1.31], [1.62, 2.37], [1.93, 3.68], [2.04, 5.3]]},
+    {"use": "cable", "at": [9.08, 79.5], "color": "#1d2023", "width": 4.4, "z": 3, "points": [[0.0, -17.5], [-0.52, -15.27], [-0.84, -13.08], [-0.97, -10.93], [-0.96, -8.8], [-0.82, -6.68], [-0.6, -4.58], [-0.31, -2.48], [0.0, -0.38], [0.31, 1.74], [0.6, 3.88], [0.82, 6.04], [0.96, 8.23], [0.97, 10.47], [0.84, 12.76], [0.52, 15.1], [0.0, 17.5]]},
+    {"use": "barrel", "at": [9.08, 56], "d": 5.2, "length": 26, "tone": "#17191c", "z": 3.2},
+    {"use": "barrel", "id": "tip", "at": [9.08, 23], "d": 6, "length": 45, "tone": "#c9ced2", "z": 3.2, "material": "metal", "title": {"tr": "Çelik uç", "en": "Steel tip"}, "info": {"tr": "Sensör borunun en ucundadır. Çelik kısmın tamamını ölçeceğin şeye sok ve sayı durulana kadar bekle.", "en": "The sensor sits at the very end of the tube. Put the whole steel part into what you measure and wait until the number settles."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "handson", "where": "Brief data, usable with 3.0V to 5.5V power/data", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "handson", "where": "Brief data, usable with 3.0V to 5.5V power/data", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "Page 19, DC Electrical Characteristics, active current IDD at VDD = 5 V, max (1 mA typical)", "when": {"tr": "Ölçüm yaparken en çok.", "en": "At most while it measures."}},
+    "inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "Page 19, DC Electrical Characteristics, input logic-high VIH, local power, min", "when": {"tr": "VDD telinden beslenirken.", "en": "When it is powered through the VDD wire."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -55, "max": 125, "source": "handson"}
+  ],
+  "works": {
+    "as": "ds18b20",
+    "pins": {"data": "DQ"},
+    "source": "handson",
+    "where": "Brief data: 1-Wire interface, 9 to 12 bits, a 64 bit number of its own, less than 750 ms for a reading"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 5 V'luk kartta 5 V'a, 3,3 V'luk kartta 3,3 V'a, siyah teli GND'ye bağla.", "en": "Connect the red wire to 5 V on a 5 V board and to 3.3 V on a 3.3 V board, and the black wire to GND."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla ve bu pinle kırmızı tel arasına 4,7 kΩ direnç tak. Birkaç sonda aynı hattaysa tek direnç yeter.", "en": "Connect the yellow wire to a digital pin and put 4.7 kΩ between that pin and the red wire. Several probes on one line need only one resistor."}, "pins": ["DQ", "VDD"]},
+    {"text": {"tr": "Programda OneWire ve DallasTemperature kütüphanelerini kullan: requestTemperatures(), sonra getTempCByIndex(0).", "en": "Use the OneWire and DallasTemperature libraries in the program: requestTemperatures(), then getTempCByIndex(0)."}},
+    {"text": {"tr": "Kabloyu kaynayan suya sokma ve fırına koyma. Yalnız çelik uç sıcağa dayanır.", "en": "Do not put the cable into boiling water or an oven. Only the steel tip stands the heat."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DS18B20 programmable resolution 1-Wire digital thermometer, data sheet, Maxim (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf", "accessed": "2027-01-01"},
+    {"id": "handson", "title": "DS18B20+ Digital Temperature Sensor, waterproof version, data specs, Handson Technology (SSR1001)", "url": "https://www.handsontec.com/dataspecs/sensor/DS18B20.pdf", "accessed": "2027-01-01"},
+    {"id": "proto", "title": "DS18B20 waterproof temperature sensor, ProtoSupplies: colours, resistor, −127", "url": "https://protosupplies.com/product/ds18b20-waterproof/", "accessed": "2027-01-01"},
+    {"id": "solderhub", "title": "DS18B20 guide, SolderHub: what happens when the supply is swapped", "url": "https://solderhub.com/en/sensors/ds18b20", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Tube 6.0 x 50 mm, collar 30 mm and wires of 30 mm from the drawing of Handson Technology. The cable of about 95 cm is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "\"95±1\" for the cable has no unit in the drawing; the shop page gives about 1 m. The shop promises the probe only up to 85 °C, the sheet of the chip goes to 125 °C."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "voltaic/p122-solar-panel",
+  "kind": "part",
+  "brand": "Voltaic Systems",
+  "name": "P122 solar panel, 0.3 W 6 V",
+  "title": {"tr": "Küçük güneş paneli, 6 V 0,3 W (P122)", "en": "Small solar panel, 6 V 0.3 W (P122)"},
+  "category": "power",
+  "summary": {"tr": "Kibrit kutusundan biraz büyük, kare bir panel. Güneşte en çok 57 mA verir: uyuyan bir sıcaklık ölçerin pilini yavaş yavaş doldurmaya yeter, motor döndürmeye yetmez.", "en": "A square panel, a little larger than a matchbox. In the sun it gives up to 57 mA: enough to refill the battery of a sleeping thermometer little by little, not enough to turn a motor."},
+  "aliases": ["güneş paneli", "solar panel", "güneş pili", "solar cell", "P122", "6V", "0.3W", "mini solar", "güneş enerjisi"],
+  "size": [52, 56.5],
+  "pins": [
+    {"id": "+", "label": "V+", "at": [21, 55.8], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Panelin artı ucu. Arkadaki V+ karesine lehimlenen kablodur; panel kablosuz satılır.", "en": "The plus end. It is the wire soldered to the square V+ on the back; the panel is sold without wires."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Boştayken 7 V’a yaklaşır. Kartın 5V, 3V3 ya da sinyal pinine doğrudan bağlama. Ölçmek için iki dirençle böl.", "en": "With nothing connected it comes close to 7 V. Do not connect it straight to a 5V, 3V3 or signal pin of the board. To measure it, divide the voltage with two resistors."}, "source": "sheet"}]},
+    {"id": "-", "label": "V−", "at": [31, 55.8], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Panelin eksi ucu, GND’ye bağlanır.", "en": "The minus end, it goes to GND."}, "source": "sheet"}]}
+  ],
+  "senses": [
+    {"id": "lux", "min": 1, "max": 120000, "source": "lux"}
+  ],
+  "works": {
+    "as": "solar",
+    "pins": {"plus": "+", "minus": "-"},
+    "light": [[0, 0], [120000, 57500]],
+    "volts": 6.55,
+    "source": "sheet",
+    "where": "page 2, measured curve at 1000 W/m2: 57.5 mA with its ends joined, 6.55 V with nothing connected, most power 0.265 W at about 5.2 V. 1000 W/m2 of sunlight are about 120,000 lux"
+  },
+  "drawing": [
+    {"use": "leg", "at": [21, 50.8], "to": [0, 5], "width": 0.9},
+    {"use": "leg", "at": [31, 50.8], "to": [0, 5], "width": 0.9},
+    {"use": "block", "at": [26.0, 26.0], "w": 52, "h": 52, "tone": "#23272b", "r": 1.2, "height": 3.1, "id": "body", "title": {"tr": "Panel", "en": "Panel"}, "info": {"tr": "52 × 52 mm, 3,1 mm kalın ve 8 g. Üstü dayanıklı, mat bir plastikle kaplıdır; yağmurda dışarıda kalabilir.", "en": "52 × 52 mm, 3.1 mm thick and 8 g. A matt, tough plastic covers it; it may stay outside in the rain."}},
+    {"use": "block", "at": [10.44, 15.4], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15, "id": "cells", "title": {"tr": "Güneş hücreleri", "en": "Solar cells"}, "info": {"tr": "On küçük hücre art arda bağlıdır, her biri yaklaşık 0,65 V verir. Tek birine düşen gölge hepsinin akımını keser.", "en": "Ten small cells in a row, each of them gives about 0.65 V. A shadow on a single one cuts the current of all."}},
+    {"use": "silk-path", "at": [10.44, 15.4], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.22, 15.4], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [18.22, 15.4], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [26.0, 15.4], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [26.0, 15.4], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [33.78, 15.4], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [33.78, 15.4], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [41.56, 15.4], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [41.56, 15.4], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [10.44, 36.6], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [10.44, 36.6], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [18.22, 36.6], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [18.22, 36.6], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [26.0, 36.6], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [26.0, 36.6], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [33.78, 36.6], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [33.78, 36.6], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"},
+    {"use": "block", "at": [41.56, 36.6], "w": 7.28, "h": 20.7, "tone": "#14203a", "r": 0.6, "height": 3.15},
+    {"use": "silk-path", "at": [41.56, 36.6], "w": 6.58, "h": 20.2, "d": "M0.0 -10.05v20.1", "width": 0.08, "color": "#3a4c74"}
+  ],
+  "limits": {
+    "outputVoltsMax": {"value": 7.28, "source": "sheet", "where": "page 1, Electrical Characteristics, open-circuit voltage, nominal", "when": {"tr": "Tam güneşte, hiçbir şey bağlı değilken. Soğuk havada biraz daha yükselir.", "en": "In full sun with nothing connected. In cold weather it rises a little more."}}
+  },
+  "guide": [
+    {"text": {"tr": "V+ ile bir analog pin arasına 220 kΩ, o pin ile GND arasına 100 kΩ koy. Pinde panel geriliminin yaklaşık üçte birini okursun; gölgede ve güneşte nasıl değiştiğine bak.", "en": "Put 220 kΩ between V+ and an analog pin and 100 kΩ from that pin to GND. The pin reads about a third of the voltage of the panel; see how it changes between shade and sun."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Pencere camının arkasına ve doğrudan güneşe koyup iki değeri karşılaştır. Cam ve eğik açı akımı azaltır.", "en": "Place it behind a window and then straight in the sun and compare the two values. Glass and a slanting angle take current away."}},
+    {"text": {"tr": "Pil doldurmak için arada güneş paneline uygun bir lityum şarj modülü olmalı. Pili panele doğrudan bağlama; aşırı dolan pil yanabilir.", "en": "To charge a battery there must be a lithium charger for solar panels in between. Never connect the battery straight to the panel; an overfull battery can burn."}, "pins": ["+"]},
+    {"text": {"tr": "Günlük kazancı hesapla: 5 saat iyi güneş × 50 mA = 250 mAh. Devren günde bundan az harcamalı.", "en": "Work out what you gain in a day: 5 hours of good sun × 50 mA = 250 mAh. Your circuit must use less than that in a day."}}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "P122 Datasheet, 0.3W 6V, Voltaic Systems, August 2026", "url": "https://voltaicsystems.com/content/P122_ds.pdf", "accessed": "2027-01-01"},
+    {"id": "lux", "title": "Michael, Johnston, Moreno: A conversion guide: solar irradiance and lux illuminance, Journal of Measurements in Engineering 8 (2020)", "url": "https://doi.org/10.21595/jme.2020.21667", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Panel 52 x 52 x 3.1 mm, ten cells of 7.28 x 20.7 mm: technical drawing on page 3 of the data sheet. The bright lines on the cells are judged. The two wires come from the squares on the back and end below the lower edge here to be easy to reach. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The curve was read from the graph; it lies below the nominal values of the table (69 mA, 7.28 V). The current is taken to grow in step with the light. Heat, which lowers the voltage, is not taken into account."
+  }
+}

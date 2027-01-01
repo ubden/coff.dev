@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "generic/gy-bmp280",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-BMP280",
+  "title": {"tr": "Basınç ve sıcaklık modülü (GY-BMP280, 6 pinli)", "en": "Pressure and temperature module (GY-BMP280, 6 pins)"},
+  "category": "sensor",
+  "summary": {"tr": "Hava basıncını ve sıcaklığı ölçen, mor renkli ve çok ucuz bir kart. Basınç yükseğe çıktıkça düştüğü için bir merdiveni çıktığını bile fark eder. Regülatörü yoktur: yalnız 3,3 V ister.", "en": "A purple and very cheap board that measures air pressure and temperature. Pressure drops as you go up, so it even notices that you climbed a flight of stairs. It has no regulator: it wants 3.3 V only."},
+  "chip": "BMP280",
+  "aliases": ["GY-BM E/P 280", "GY-BME/P280", "GYBMP280", "BMP280 3.3V", "HW-611", "altimetre", "altimeter", "barometre", "barometer", "basınç", "pressure", "I2C", "SPI", "0x76", "0x77"],
+  "size": [14.9, 11.45],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.25, 10.15], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "5 V verme. Çip doğrudan bu pinden beslenir ve en çok 3,6 V ile çalışır. Bazı satış sayfaları 5 V yazar; 6 pinli bu kartta regülatör yoktur.", "en": "Do not give it 5 V. The chip is fed straight from this pin and works with 3.6 V at most. Some shop pages say 5 V; this 6 pin board has no regulator."}, "source": "handson"}]},
+    {"id": "GND", "at": [3.79, 10.15], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Ön yüzde pin adı yazmaz. Delikler aşağıdayken soldan sağa sıra: VCC, GND, SCL, SDA, CSB, SDO.", "en": "The front has no pin names. With the holes at the bottom the order from left to right is VCC, GND, SCL, SDA, CSB, SDO."}, "source": "handson"}]},
+    {"id": "SCL", "at": [6.33, 10.15], "kind": "input", "side": "bottom", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 10 kΩ direnci kartın üstünde hazırdır ve VCC pinine bağlıdır.", "en": "The 10 kΩ resistor of this line is on the board and goes to VCC."}, "source": "handson"}]},
+    {"id": "SDA", "at": [8.87, 10.15], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Ölçülen değerler bu hattan gider. 10 kΩ direnci kartın üstündedir.", "en": "The measured values travel over this line. Its 10 kΩ resistor is on the board."}, "source": "handson"}]},
+    {"id": "CSB", "at": [11.41, 10.15], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "I2C ile kullanırken boş bırak. Karttaki direnç onu 3,3 V'ta tutar ve çip I2C ile konuşur.", "en": "Leave it open when you use I2C. A resistor on the board holds it at 3.3 V and the chip speaks I2C."}, "source": "handson"}]},
+    {"id": "SDO", "at": [13.95, 10.15], "kind": "io", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "I2C'de adresi seçer. Boşsa ya da GND'deyse 0x76, VCC'ye bağlıysa 0x77 olur.", "en": "With I2C it picks the address. Open or on GND it is 0x76, connected to VCC it is 0x77."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.45, 2.5], "d": 3.4, "ring": 0.3},
+    {"use": "mounting-hole", "at": [12.65, 2.5], "d": 3.4, "ring": 0.3},
+    {"use": "passive", "at": [7.5, 1.1], "kind": "c", "size": "0603"},
+    {"use": "chip", "id": "sensor", "at": [7.6, 3.75], "w": 2.5, "h": 2, "sides": [4, 0], "pitch": 0.65, "lead": "none", "height": 0.95, "tone": "#c9ccd0", "mark": "dot", "title": {"tr": "BMP280 çipi", "en": "BMP280 chip"}, "info": {"tr": "Üstündeki küçük delikten havayı hisseder. Deliği kapatma, su değdirme. Doğrudan güneş ve rüzgâr da değeri kaydırır.", "en": "It feels the air through the small hole on top. Do not cover the hole and keep water away. Direct sun and wind shift the value too."}},
+    {"use": "passive", "at": [4.0, 7.3], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [5.8, 7.3], "kind": "r", "size": "0603", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [7.6, 7.3], "kind": "r", "size": "0603", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [9.4, 7.3], "kind": "r", "size": "0603", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [11.25, 7.3], "kind": "r", "size": "0603", "rot": 90, "text": "103"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "handson", "where": "Page 1, brief data: operating voltage 1.8 to 3.3 V", "when": {"tr": "Çalışma aralığının alt ucu. Kartının sinyal gerilimi neyse onu ver: çoğu kartta 3,3 V.", "en": "Lower end of the working range. Give it the signal voltage of your board: 3.3 V on most boards."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 2, sensor supply voltage VDD, max 3.6 V; the schematic of the module shows no regulator", "when": {"tr": "Çalışma aralığının üst ucu. Normalde 3,3 V ver.", "en": "Upper end of the working range. Normally give it 3.3 V."}},
+    "supplyMilliamps": {"value": 1.12, "source": "datasheet", "where": "Table 2, peak current during pressure measurement, max 1120 µA", "when": {"tr": "Basınç ölçtüğü anda, en çok. Arada çok daha az harcar.", "en": "At the moment it measures pressure, at most. In between it uses far less."}},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 3, voltage at any interface pin, max VDDIO + 0.3 V", "when": {"tr": "VCC 3,3 V iken çipin bozulmadan dayandığı uç. Sinyal de 3,3 V olmalı.", "en": "The edge the chip survives with VCC at 3.3 V. Signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x76", "0x77"], "leg": {"pin": "SDO", "ground": "0x76", "plus": "0x77"}, "source": "handson"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "hectopascal"}
+  ],
+  "works": {
+    "as": "bmp280",
+    "source": "datasheet",
+    "where": "Section 4 Global memory map and register description, section 3.11.3 Compensation formula"
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini 3,3 V pinine, GND pinini GND pinine bağla. 5 V pinine takma.", "en": "Connect VCC to 3.3 V and GND to GND. Do not use the 5 V pin."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini ESP32'de 22 ve 21 numaralı pinlere bağla. Uno gibi 5 V sinyal veren kartta araya seviye çevirici koy.", "en": "Connect SCL and SDA to pins 22 and 21 of an ESP32. On a board with 5 V signals such as an Uno, put a level shifter in between."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "CSB ve SDO boş kalsın. Adafruit_BMP280 kütüphanesinde adresi elle yaz: bmp.begin(0x76). Kütüphane kendiliğinden 0x77 dener, bu kart ise 0x76 adresindedir.", "en": "Leave CSB and SDO open. Write the address into the program with the Adafruit_BMP280 library: bmp.begin(0x76). On its own the library tries 0x77, but this board is at 0x76."}, "pins": ["CSB", "SDO"]},
+    {"text": {"tr": "Yüksekliği bmp.readAltitude(1013.25) verir. Parantezdeki sayı o günkü deniz seviyesi basıncıdır; hava değişince sen yerinde dursan da yükseklik değişir.", "en": "bmp.readAltitude(1013.25) gives the height. The number in brackets is the pressure at sea level that day; when the weather changes, the height changes although you stand still."}},
+    {"text": {"tr": "Nem de istiyorsan BME280 çipli kartı al. Aynı mor kartla satılır; program çipe kimliğini sorunca BMP280 0x58 yanıtını verir.", "en": "If you want humidity too, take the board with a BME280 chip. It is sold on the same purple board; asked for its identity, a BMP280 answers 0x58."}}
+  ],
+  "sources": [
+    {"id": "handson", "title": "BMP280 Barometric Pressure and Temperature Sensor module, SKU SSR1043, Handson Technology (photo, pin order, schematic)", "url": "https://www.handsontec.com/dataspecs/sensor/BMP280.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "BMP280 digital pressure sensor data sheet, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Order of the pins, holes, chip and small parts: photo on page 2 of the Handson sheet. Size measured in that photo with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The Handson sheet gives 21 x 18 mm, but the photo of the same board measures about 14.9 x 11.5 mm by the pitch of its pins; the photo was used. The print on the back is not drawn."
+  }
+}

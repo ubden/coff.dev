@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "id": "generic/soil-moisture-yl-69",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Soil moisture sensor set (YL-69 fork with LM393 board)",
+  "title": {"tr": "Toprak nemi sensörü seti (YL-69)", "en": "Soil moisture sensor set (YL-69)"},
+  "category": "sensor",
+  "summary": {"tr": "Toprağa batan bir çatal ile küçük bir okuma kartı. Saksıda sulama zamanını haber vermek için en ucuz yoldur. Islak toprakta AO düşer, kuruda yükselir. Tuzağı çataldır: hep gerilim altında durursa bakırı paslanır ve ölçüm kayar. Uzun süre toprakta kalacaksa kapasitif sensör seç.", "en": "A fork that goes into the soil and a small board that reads it. It is the cheapest way to hear when a plant needs water. AO falls in wet soil and rises in dry soil. The trap is the fork: with a voltage on it all the time its copper corrodes and the readings drift. For long use in the soil take a capacitive sensor."},
+  "chip": "LM393",
+  "aliases": ["YL-69", "YL69", "YL-38", "FC-28", "HW-080", "HW-103", "toprak nem sensörü", "soil moisture", "hygrometer", "nem çatalı", "sulama", "watering", "saksı", "plant", "LM393"],
+  "size": [40, 64],
+  "pcb": {"outline": {"shape": "path", "d": "M0 33H14V64H0ZM20 4H40V51L37 64L34 51V27A4 4 0 0 0 26 27V51L23 64L20 51Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "AO", "at": [3.19, 62.4], "kind": "output", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Bir saksı için ölçülen örnek, Uno'nun okuduğu sayı olarak: 750'nin üstü sulama zamanı, 500'ün altı fazla ıslak.", "en": "An example measured in a flower pot, as numbers that an Uno reads: above 750 it is time to water, below 500 it is too wet."}, "source": "proto"}]},
+    {"id": "DO", "at": [5.73, 62.4], "kind": "output", "side": "bottom", "functions": ["Dry"], "notes": [{"level": "info", "text": {"tr": "Toprak ayardan kuruyken 1, ıslanınca 0 olur.", "en": "It is 1 while the soil is drier than the setting and 0 once it is wet."}, "source": "proto"}]},
+    {"id": "GND", "at": [8.27, 62.4], "kind": "ground", "side": "bottom"},
+    {"id": "VCC", "at": [10.81, 62.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico ile 5 V verirsen çıkış da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the output also reaches 5 V and can damage the pin of the board."}, "source": "proto"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [30, 11.5], "w": 20, "h": 15, "fill": true, "color": "#22262b", "d": "M-10 -7.5H10V7.5H-10Z"},
+    {"use": "silk-path", "at": [30, 41.5], "w": 20, "h": 45, "fill": true, "color": "#b9b48c", "d": "M-10 -22.5H10V9.5L7 22.5L4 9.5V-14.5A4 4 0 0 0 -4 -14.5V9.5L-7 22.5L-10 9.5Z"},
+    {"use": "silk-path", "id": "fork", "at": [30, 40.5], "w": 15, "h": 42, "width": 2.1, "color": "#dfe3e5", "d": "M-7 -20V17M7 -20V17", "title": {"tr": "Nem çatalı", "en": "Moisture fork"}, "info": {"tr": "İki metal yolun arasındaki toprağın direncini ölçersin. Islak toprakta direnç küçüktür. Yalnız bu bölüm toprağa girer, üstteki siyah bölüm kuru kalır.", "en": "You measure the resistance of the soil between the two metal lines. Wet soil has a small resistance. Only this part goes into the soil, the black part above stays dry."}},
+    {"use": "silk-path", "at": [30, 15.5], "w": 15, "h": 10, "width": 0.8, "color": "#8f979d", "d": "M-7 4V0L-1.27 -5M7 4V0L1.27 -5"},
+    {"use": "mounting-hole", "at": [22.4, 7], "d": 3},
+    {"use": "mounting-hole", "at": [37.6, 7], "d": 3},
+    {"use": "block", "at": [30, 6.6], "w": 5.1, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "silk-frame", "at": [7, 35.1], "w": 5.4, "h": 2.5, "width": 0.17},
+    {"use": "silk-text", "at": [3.5, 35.1], "text": "−", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [10.5, 35.1], "text": "+", "size": 1.3, "weight": 700},
+    {"use": "block", "at": [7, 35.1], "w": 5.1, "h": 2.5, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "mounting-hole", "at": [1.7, 34.9], "d": 1},
+    {"use": "mounting-hole", "at": [12.3, 34.9], "d": 1},
+    {"use": "cable", "at": [17.21, 18.47], "color": "#8a5fc0", "width": 1.4, "z": 3, "points": [[-11.48, 16.63], [-11.53, 10.74], [-11.26, 5.47], [-10.7, 0.8], [-9.87, -3.28], [-8.81, -6.78], [-7.53, -9.73], [-6.06, -12.13], [-4.43, -14.01], [-2.66, -15.37], [-0.77, -16.24], [1.2, -16.62], [3.24, -16.54], [5.32, -16.01], [7.4, -15.05], [9.48, -13.66], [11.52, -11.87]]},
+    {"use": "cable", "at": [19.77, 19.78], "color": "#2f86dc", "width": 1.4, "z": 4, "points": [[-11.5, 15.32], [-11.32, 10.46], [-10.85, 6.04], [-10.12, 2.06], [-9.15, -1.49], [-7.98, -4.63], [-6.61, -7.35], [-5.09, -9.66], [-3.43, -11.57], [-1.66, -13.08], [0.18, -14.21], [2.08, -14.95], [4.01, -15.32], [5.95, -15.32], [7.86, -14.96], [9.72, -14.25], [11.5, -13.18]]},
+    {"use": "leg", "at": [3.19, 63.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [5.73, 63.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [8.27, 63.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [10.81, 63.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "passive", "at": [2.5, 40], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [5.1, 40], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [8.4, 40], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [11.2, 40], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "chip", "id": "comparator", "at": [3.7, 47.4], "w": 3.9, "h": 4.9, "text": ["LM393"], "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "rot": 90, "title": {"tr": "Karşılaştırıcı çip (LM393)", "en": "Comparator chip (LM393)"}, "info": {"tr": "Çatalın gerilimini ayar düğmesinin gerilimiyle karşılaştırır ve DO pinini 0 ya da 1 yapar.", "en": "Compares the voltage of the fork with that of the adjuster and makes DO 0 or 1."}},
+    {"use": "trimmer", "id": "adjuster", "at": [10.2, 47.4], "w": 6.7, "h": 6.7, "title": {"tr": "Ayar düğmesi", "en": "Adjuster"}, "info": {"tr": "DO pininin hangi nemde 0 olacağını seçer. Burada ortada durur: sınır nem sürgüsünde 88, yani çok ıslak topraktır.", "en": "Chooses at which moisture DO becomes 0. Here it stands in the middle: the edge is at 88 on the moisture slider, very wet soil."}},
+    {"use": "passive", "at": [4, 52.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "passive", "at": [10.3, 52.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "mounting-hole", "at": [7, 56.4], "d": 3},
+    {"use": "led-chip", "id": "seen", "at": [2.9, 56.4], "color": "green", "size": "0805", "light": "pin-low:DO", "rot": 90, "title": {"tr": "DO ışığı", "en": "DO light"}, "info": {"tr": "DO 0 iken, yani toprak ayardan ıslakken yanar.", "en": "Is on while DO is 0, when the soil is wetter than the setting."}},
+    {"use": "led-chip", "id": "power", "at": [11.1, 56.4], "color": "red", "size": "0805", "light": "power", "rot": 90, "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "VCC'ye gerilim gelince yanar.", "en": "Is on while VCC has a voltage."}},
+    {"use": "silk-text", "at": [1, 56.4], "text": "DO-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [13, 56.4], "text": "PWR-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [3.19, 59.9], "text": "AO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [5.73, 59.9], "text": "DO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [8.27, 59.9], "text": "GND", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [10.81, 59.9], "text": "VCC", "size": 0.95, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "proto", "where": "Key features, 3.3 or 5V operation", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Key features, 3.3 or 5V operation", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 8, "source": "proto", "where": "Total power draw with both LEDs lit is about 8mA", "when": {"tr": "İki ışık da yanarken.", "en": "With both lights on."}}
+  },
+  "senses": [
+    {"id": "moisture"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"AO": {"of": "moisture", "at": [[0, 0.97], [100, 0.435]], "share": true, "ohms": 10000}, "DO": {"of": "moisture", "at": [[87, 1], [88, 0]], "share": true, "ohms": 10000, "sinks": 38, "snaps": true}},
+    "source": "proto",
+    "where": "Readings on a 5 V Uno: 985 to 1000 of 1023 in dry air, about 445 in a cup of clean water; straight in between. The comparator gives HIGH above the set level, here half the supply (adjuster in the middle, own calculation). The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "Çatalın iki ucunu kartın iki pinli ucuna bağla. Kabloların yeri değişse de çalışır.", "en": "Join the two ends of the fork with the two pins at the top of the board. It works either way round."}},
+    {"text": {"tr": "VCC pinini 5 V'a değil, boş bir dijital pine bağla. Ölçmeden önce o pini 1 yap, AO'yu oku, sonra 0 yap. Çatal böyle daha yavaş paslanır.", "en": "Connect VCC to a free digital pin instead of 5 V. Set that pin to 1 before you measure, read AO, then set it back to 0. The fork corrodes more slowly that way."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "AO'yu analog bir pine bağla: Uno'da A0. Kuru ve yeni sulanmış toprakta çıkan iki sayıyı not et, sınırını onların arasında seç.", "en": "Connect AO to an analog pin: A0 on an Uno. Write down the numbers for dry and for freshly watered soil and choose your limit between them."}, "pins": ["AO"]},
+    {"text": {"tr": "Yalnız bir uyarı istiyorsan DO'yu dijital bir pine bağla. Sulanması gereken saksıda düğmeyi yeşil ışık sönene kadar çevir.", "en": "If you only want a warning, connect DO to a digital pin. In a pot that needs water turn the adjuster until the green light goes out."}, "pins": ["DO"]},
+    {"text": {"tr": "Çatalı hep aynı derinliğe batır. Derinlik ve gübre de sayıyı değiştirir.", "en": "Always push the fork in to the same depth. Depth and fertiliser change the number too."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "Soil moisture sensor module, ProtoSupplies: measures, pins, readings in air, soil and water", "url": "https://protosupplies.com/product/soil-moisture-sensor-module/", "accessed": "2027-01-01"},
+    {"id": "c101", "title": "Soil moisture sensor module, Components101", "url": "https://components101.com/modules/soil-moisture-sensor-module", "accessed": "2027-01-01"},
+    {"id": "handson", "title": "Rain Drop Sensor Module user guide, Handson Technology: photo of the same board", "url": "https://www.handsontec.com/dataspecs/sensor/Raindrop%20sensor.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Fork 60 x 20 mm and its photo at ProtoSupplies. The board is the common blue one of 31 x 14 mm, measured in the photo of Handson Technology. The wires are drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop says a light comes on when DO goes HIGH; the circuit of this board family lights it at LOW, which was used. The board at the shop (HW-103) has its parts in other places but the same four pins."
+  }
+}

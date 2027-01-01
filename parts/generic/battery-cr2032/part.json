@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "generic/battery-cr2032",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "CR2032 coin cell in a holder",
+  "title": {"tr": "CR2032 düğme pil ve yuvası (3 V)", "en": "CR2032 coin cell in a holder (3 V)"},
+  "category": "power",
+  "summary": {"tr": "Madeni para gibi yassı bir 3 V lityum pil ve lehimlenen yuvası. Saat çipleri, sıcaklık etiketleri ve tek bir LED’lik rozetler için uygundur. Çok az akım verebilir: motor, röle ve Wi-Fi’lı kart çalıştıramaz.", "en": "A flat 3 V lithium cell like a coin, in a holder that is soldered. It suits clock chips, temperature tags and badges with a single LED. It can give very little current and cannot run a motor, a relay or a board with Wi-Fi."},
+  "aliases": ["CR2032", "düğme pil", "para pil", "saat pili", "lityum pil", "pil yuvası", "coin cell", "button cell", "3V", "3 V", "BH32T-C", "battery"],
+  "size": [30, 26.2],
+  "pins": [
+    {"id": "-", "label": "−", "at": [15.0, 3.94], "kind": "ground", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "Eksi bacak, pilin altına değen yaydan gelir. GND hattına bağlanır.", "en": "The minus leg; it comes from the spring under the cell. It goes to the GND line."}, "source": "holder"}]},
+    {"id": "+", "at": [15.0, 24.26], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3, "notes": [{"level": "danger", "text": {"tr": "Düğme pili küçük çocuklardan uzak tut. Yutulan bir pil kısa sürede ağır yaralar açar; yutulduysa hemen 112’yi ara ya da acile git.", "en": "Keep coin cells away from small children. A swallowed cell causes severe burns within a short time; call an ambulance or go to the emergency room at once."}, "source": "safe"}, {"level": "caution", "text": {"tr": "Sürekli en çok 4 mA, kısa süre 16 mA önerilir. Daha çok akım çekersen gerilim düşer ve pil çabuk biter.", "en": "Not more than 4 mA all the time and 16 mA for a moment are recommended. With more current the voltage drops and the cell is soon empty."}, "source": "cell"}, {"level": "caution", "text": {"tr": "Bu pil şarj edilmez. Şarj modülüne bağlama; sızabilir ya da yarılabilir.", "en": "This cell cannot be recharged. Do not connect it to a charger; it can leak or rupture."}, "source": "care"}]}
+  ],
+  "drawing": [
+    {"use": "disc", "at": [15.0, 12.4], "d": 24, "tone": "#202327", "height": 3.6},
+    {"use": "block", "at": [15.0, 22.4], "w": 6, "h": 7, "tone": "#202327", "r": 0.4, "height": 3.6},
+    {"use": "block", "at": [15.0, 3.94], "w": 1.6, "h": 2.2, "tone": "#c8ccd1", "r": 0.1, "height": 4.2, "material": "metal"},
+    {"use": "disc", "at": [15.0, 12.4], "id": "cell", "d": 20, "tone": "#cfd3d7", "height": 6.4, "material": "metal", "title": {"tr": "CR2032 pil", "en": "CR2032 cell"}, "info": {"tr": "Adı ölçüsüdür: 20 mm çap, 3,2 mm kalınlık. Yazılı yüzü ve kenarı artı, küçük yüzü eksidir. Bu yuvada artı yüz üste gelir.", "en": "The name is its size: 20 mm across and 3.2 mm thick. The printed face and the rim are plus, the small face is minus. In this holder the plus side is up."}},
+    {"use": "disc", "at": [15.0, 12.4], "d": 18.4, "tone": "#dde0e3", "height": 6.45, "material": "metal"},
+    {"use": "silk-text", "at": [9.8, 9.2], "text": "CR", "size": 2.4, "weight": 700, "color": "#4c5257"},
+    {"use": "silk-text", "at": [20.0, 9.2], "text": "2032", "size": 2.2, "weight": 700, "color": "#4c5257"},
+    {"use": "silk-text", "at": [9.6, 15.0], "text": "3 V", "size": 2.4, "weight": 700, "color": "#4c5257"},
+    {"use": "silk-text", "at": [20.4, 15.2], "text": "+", "size": 4.2, "weight": 700, "color": "#4c5257"},
+    {"use": "block", "at": [15.0, 15.6], "w": 3, "h": 16.4, "tone": "#b9bec3", "r": 0.6, "height": 6.8, "material": "metal"},
+    {"use": "block", "at": [15.0, 23.6], "w": 4.4, "h": 2.2, "tone": "#b9bec3", "r": 0.3, "height": 6.6, "material": "metal"},
+    {"use": "silk-text", "at": [4.2, 3.94], "text": "−", "size": 3, "weight": 700, "color": "#c9ced2"},
+    {"use": "silk-text", "at": [8.6, 23.86], "text": "+", "size": 3, "weight": 700, "color": "#c9ced2"}
+  ],
+  "limits": {
+    "railMilliampsMax": {"value": 4, "source": "cell", "where": "page 1, max. recommended current under continuous discharge: 4 mA", "when": {"tr": "Sürekli çekilen akım için öneri. Kısa darbelerde 16 mA.", "en": "Recommended for a steady current. For short pulses 16 mA."}},
+    "capacityMilliampHours": {"value": 220, "source": "cell", "where": "page 1, rated capacity 220 mAh, 10 kΩ load, end voltage 2.0 V", "when": {"tr": "Yaklaşık 0,3 mA çekerken, gerilim 2 V’a düşene kadar.", "en": "At about 0.3 mA, until the voltage has fallen to 2 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce boş yuvayı lehimle, pili sonra tak. Pili artı yüzü üste gelecek biçimde yuvaya kaydır. Artı işareti pilin yazılı yüzündedir.", "en": "Solder the empty holder first and put the cell in afterwards. Slide it in with its plus side up. The plus sign is on the printed face of the cell."}},
+    {"text": {"tr": "− bacağını GND’ye, + bacağını 3 V ile çalışan devrenin artısına bağla. 3,3 V’luk bir parça 2 V’a kadar çalışıyorsa pilin hepsini kullanabilir.", "en": "Connect the − leg to GND and the + leg to the plus of a circuit that runs on 3 V. A 3.3 V part that works down to 2 V can use up the whole cell."}, "pins": ["-", "+"]},
+    {"text": {"tr": "İlk deneme: kırmızı LED ve 470 Ω direnç. Yaklaşık 2 mA geçer; bu, pil için uygundur ve LED günlerce yanar.", "en": "A first try: a red LED and a 470 Ω resistor. About 2 mA flow; that is fine for the cell and the LED shines for days."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. 0,02 mA çeken bir saat çipi 220 ÷ 0,02 = 11000 saat, yani bir yıldan uzun çalışır.", "en": "How long it lasts: capacity ÷ current. A clock chip that draws 0.02 mA runs for 220 ÷ 0.02 = 11000 hours, more than a year."}},
+    {"text": {"tr": "Biten pili çöpe atma; iki yüzüne bant yapıştır ve pil toplama kutusuna götür.", "en": "Do not throw an empty cell into the bin; put tape over both faces and take it to a collection box."}}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BH32T-C, CR2032 or BR2032 battery holder, drawing, Memory Protection Devices", "url": "https://memoryprotectiondevices.com/datasheets/BH32T-C/BH32T-C-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "HyCell CR2032 lithium button cell, specification, 16.01.2020, Ansmann (copy at RS)", "url": "https://docs.rs-online.com/a9ac/A700000016253742.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"},
+    {"id": "safe", "title": "Button battery safety, fact sheet, The Royal Children's Hospital Melbourne", "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Button_battery_safety/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 24 mm across and 25.75 mm long, clip and legs: MPD drawing BH32T-C. Cell 20 x 3.2 mm: Ansmann sheet. The legs stand 20 mm apart in reality and are drawn 20.32 mm apart so that they fit a breadboard; the signs beside them are added. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "3 V is the nominal voltage; a fresh cell has up to 3.4 V. This laboratory keeps it at 3 V and does not let it empty. The largest current is a recommendation of one maker, others name lower values. Soldering without the cell is common advice, not from a source here."
+  }
+}

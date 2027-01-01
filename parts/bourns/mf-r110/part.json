@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "bourns/mf-r110",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "MF-R110",
+  "title": {"tr": "Kendini onaran sigorta (MF-R110, 1,1 A)", "en": "Resettable fuse (MF-R110, 1.1 A)"},
+  "category": "passive",
+  "summary": {"tr": "1,1 A’e kadar geçiren, kendini onaran sigorta. Direnci küçük olduğu için 5 V’luk LED şeritte ya da birkaç küçük servoda gerilimi az düşürür. En çok 30 V’luk devreler içindir, küçük modellerin 60 V’una dayanmaz.", "en": "A resettable fuse that lets up to 1.1 A pass. Its resistance is small, so it takes little voltage from a 5 V LED strip or a few small servos. It is made for circuits of 30 V at most; it does not stand the 60 V of the smaller models."},
+  "aliases": ["polyfuse", "PTC", "PPTC", "resettable fuse", "sigorta", "fuse", "kendini onaran sigorta", "sıfırlanabilir sigorta", "multifuse", "1A", "1.1A", "LED şerit sigortası", "servo", "MF-R110"],
+  "size": [9.0, 17.8],
+  "props": {"ohms": {"type": "number", "label": {"tr": "Soğukken direnci", "en": "Resistance when cold"}, "unit": "Ω", "default": 0.18, "min": 0.1, "max": 0.27}},
+  "pins": [
+    {"id": "1", "at": [1.96, 17.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Artı kablonun içine girer: kaynağın artısı ile devrenin artısı arasına.", "en": "It has no direction. It goes into the plus wire: between the plus of the supply and the plus of your circuit."}, "source": "datasheet"}]},
+    {"id": "2", "at": [7.04, 17.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Oda sıcaklığında 1,1 A’e kadar akımı geçirir, 2,2 A’de atar. İkisinin arasında atabilir de atmayabilir de.", "en": "At room temperature it lets up to 1.1 A pass and trips at 2.2 A. In between it may trip or not."}, "source": "datasheet"}]}
+  ],
+  "works": {
+    "as": "fuse",
+    "pins": {"one": "1", "other": "2"},
+    "trips": {"holds": 1.1, "at": 2.2, "fast": [5.5, 6.6], "watts": 0.7},
+    "source": "datasheet",
+    "where": "page 1, Electrical Characteristics, MF-R110 at 23 °C: Ihold 1.10 A, Itrip 2.20 A, at most 6.6 s at 5.5 A, tripped power dissipation 0.70 W. How far it has to cool down is not stated"
+  },
+  "drawing": [
+    {"use": "leg", "at": [1.96, 5], "to": [0, 7.0], "width": 0.51},
+    {"use": "leg", "at": [1.96, 12.0], "to": [0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [2.76, 12.45], "to": [0, 0.8], "width": 0.51},
+    {"use": "leg", "at": [2.76, 13.25], "to": [-0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [1.96, 13.7], "to": [0, 3.6], "width": 0.51},
+    {"use": "leg", "at": [7.04, 5], "to": [0, 7.0], "width": 0.51},
+    {"use": "leg", "at": [7.04, 12.0], "to": [-0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [6.24, 12.45], "to": [0, 0.8], "width": 0.51},
+    {"use": "leg", "at": [6.24, 13.25], "to": [0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [7.04, 13.7], "to": [0, 3.6], "width": 0.51},
+    {"use": "block", "at": [1.96, 7.7], "w": 1.05, "h": 3.0, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "block", "at": [7.04, 7.7], "w": 1.05, "h": 3.0, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "disc", "at": [4.5, 4.5], "d": 8.9, "tone": "#e8a917", "height": 3.0, "id": "body", "title": {"tr": "Sigortanın gövdesi", "en": "Body of the fuse"}, "info": {"tr": "Sarı kaplamanın içinde ısınınca direnci çok büyüyen bir plastik vardır. Atınca 0,7 W dolayında ısı verir ve sıcak kalır; güç kesilince soğur.", "en": "Under the yellow coat is a plastic whose resistance grows a lot when it gets warm. Tripped it gives off about 0.7 W of heat and stays warm; it cools down when the power is off."}},
+    {"use": "silk-text", "at": [4.5, 4.6], "text": "R110", "size": 2.1, "weight": 700, "color": "#4a3203"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Electrical Characteristics, Vmax, MF-R110: 30 V", "when": {"tr": "Kesin üst sınır: atmış haldeyken iki bacağı arasında bundan fazlası olmamalı.", "en": "The absolute upper edge: there must not be more than this between its legs while it is tripped."}}
+  },
+  "guide": [
+    {"text": {"tr": "5 V adaptörün artısını bir bacağa, LED şeridin artısını öbür bacağa bağla. Eksi kablo doğrudan gider.", "en": "Connect the plus of a 5 V adapter to one leg and the plus of the LED strip to the other. The minus wire goes straight."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kaynağın, sigortanın attığı akımı verebilmesi gerekir. 2,2 A veremeyen bir adaptörde sigorta atmayabilir; onun yerine adaptörün gerilimi düşer.", "en": "The supply must be able to give the current at which the fuse trips. With an adapter that cannot give 2.2 A the fuse may not trip; the voltage of the adapter drops instead."}},
+    {"text": {"tr": "1 A geçerken üstünde 0,1 ile 0,3 V arası kalır.", "en": "While 1 A flows it keeps 0.1 to 0.3 V for itself."}},
+    {"text": {"tr": "Kapalı bir kutunun içi ısınır: 40 °C’de 0,91 A, 50 °C’de 0,85 A hesapla.", "en": "It gets warm inside a closed box: count with 0.91 A at 40 °C and 0.85 A at 50 °C."}},
+    {"text": {"tr": "5,5 A geçerken atması 6,6 saniyeyi bulabilir. Bu sürede ince jumper kablo ısınır; kalın kablo kullan.", "en": "At 5.5 A it can take up to 6.6 seconds to trip. A thin jumper wire gets hot in that time; use thick wire."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MF-R series PTC resettable fuses datasheet, Bourns (Rev. AR, 09/26), model MF-R110", "url": "https://www.bourns.com/docs/Product-Datasheets/mfr.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Bourns datasheet MF-R, pages 3 and 4, MF-R110: round body of 8.9 mm at most and 3 mm thick at most, legs 0.51 mm wide and 5.1 mm apart (here 5.08 mm), with a small bend inwards that ends 14 mm at most below the top. Colour from the photo on page 1. The legs are drawn shorter than they are. The maker's mark is left out. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "In the simulator it trips between 1.1 and 2.2 A, after some minutes at the lower end, and as slowly as the maker allows at most; warm air around it is not counted. The voltage it keeps for itself is worked out from 0.1 to 0.27 Ω."
+  }
+}

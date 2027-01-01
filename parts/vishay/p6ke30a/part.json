@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "vishay/p6ke30a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "P6KE30A",
+  "title": {"tr": "Ani gerilim koruma diyodu (P6KE30A, 24 V hat)", "en": "Surge protection diode (P6KE30A, 24 V line)"},
+  "category": "semiconductor",
+  "summary": {"tr": "24 V hattı için koruma diyodu (TVS). Adım motoru sürücülerinin yanında işe yarar: motor elle hızlı çevrilince ya da birden durunca hatta geri akım verir ve gerilimi yükseltebilir. 30 V dolayında açılıp fazlasını GND’ye boşaltır.", "en": "A protection diode (TVS) for a 24 V line. It is useful next to stepper drivers: a motor that is turned fast by hand or stops suddenly feeds current back into the line and can raise the voltage. At around 30 V it opens and drains the extra to GND."},
+  "aliases": ["diyot", "diode", "TVS", "P6KE30CA", "P6KE", "transil", "suppressor", "aşırı gerilim koruması", "surge protection", "24 V", "P6KE30", "CNC", "3D printer", "step motor koruması", "DO-15"],
+  "size": [13.9, 3.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. GND’ye bağlanır.", "en": "The anode. It connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [13.3, 1.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Korunan 24 V hattına bağlanır.", "en": "The cathode. The light line on the body marks this leg. It connects to the 24 V line you protect."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu hattın normal gerilimi 25,6 V’u geçmemeli. Şarj edilen iki kurşun akü (27 V’tan fazla) bu sınırın üstündedir.", "en": "The normal voltage of this line must stay below 25.6 V. Two lead batteries being charged (more than 27 V) are above that edge."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Büyük vuruşta gerilim 41,4 V’a kadar çıkabilir. DRV8825 45 V’a kadar çalışır, yani bu diyot ona uyar.", "en": "During a big hit the voltage can rise to 41.4 V. A DRV8825 works up to 45 V, so this diode suits it."}, "source": "drv8825"}, {"level": "caution", "text": {"tr": "A4988 yalnız 35 V’a dayanır. 24 V’luk hatta bu diyot onu en büyük vuruşlardan koruyamaz.", "en": "An A4988 stands only 35 V. On a 24 V line this diode cannot save it from the largest hits."}, "source": "a4988"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 1.8], "to": [3.48, 0], "width": 0.8},
+    {"use": "leg", "at": [13.3, 1.8], "to": [-3.48, 0], "width": 0.8},
+    {"use": "block", "at": [6.95, 1.8], "w": 6.35, "h": 3.4, "tone": "#24272b", "r": 0.45, "height": 3.4, "id": "body", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Açık renkli çizgi katodu (K) gösterir. Dıştan bütün P6KE diyotları aynıdır; gerilimi yalnız üstündeki yazıdan anlarsın. Sonu CA olan türler iki yönlüdür ve çizgileri yoktur.", "en": "The light line marks the cathode (K). All P6KE diodes look the same; only the print tells you the voltage. Types that end in CA work both ways and have no line."}},
+    {"use": "block", "at": [9.2, 1.8], "w": 0.8, "h": 3.4, "tone": "#c9ccd0", "r": 0.08, "height": 3.42}
+  ],
+  "limits": {
+    "zenerVolts": {"value": 30, "source": "datasheet", "where": "page 2, Electrical Characteristics, P6KE30A: breakdown voltage 28.5 to 31.5 V at IT = 1 mA; about the middle, and the number in the name", "when": {"tr": "1 mA geçerken; diyottan diyoda 28,5 ile 31,5 V arasında değişir. Büyük vuruşta 41,4 V’a kadar çıkar.", "en": "At 1 mA; it is between 28.5 and 31.5 V from one diode to the next. During a big hit it rises to 41.4 V."}},
+    "powerWattsMax": {"value": 5, "source": "datasheet", "where": "page 1, Maximum Ratings, power dissipation on infinite heatsink at TL = 75 °C", "when": {"tr": "Sürekli ısı için kesin üst sınır: bacakları 75 °C’yi geçmezse. Havada duran parçada 2 W dolayındadır.", "en": "The absolute upper edge for steady heat: while its legs stay below 75 °C. For a part standing in the air it is around 2 W."}},
+    "zenerMilliamps": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IT, P6KE30A"},
+    "zenerOhms": {"value": 1030, "source": "datasheet", "where": "page 2, Electrical Characteristics, P6KE30A, worked out: at most 31.5 V at 1 mA and at most 41.4 V at 14.5 A; the usual curve of a diode through both points", "when": {"tr": "1 mA geçerken, hesapla bulundu. Akım arttıkça çok küçülür: 1 A geçerken bunun binde biridir.", "en": "At 1 mA, worked out. It gets much smaller as the current grows: at 1 A it is a thousandth of this."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K’dir ve 24 V’a, A ise GND’ye bağlanır. Sürücünün VMOT pininin hemen yanına, elektrolitik kondansatörle yan yana koy.", "en": "The end with the line is K and connects to 24 V, A connects to GND. Put it right next to the VMOT pin of the driver, side by side with the electrolytic capacitor."}, "pins": ["K", "A"]},
+    {"text": {"tr": "24 V ile çalışacaksan DRV8825 seç. A4988 kullanacaksan onu 12 V ile besle ve P6KE15A koy.", "en": "For 24 V choose a DRV8825. If you use an A4988 feed it with 12 V and take a P6KE15A."}, "pins": ["K"]},
+    {"text": {"tr": "Diyot kondansatörün yerine geçmez. Kondansatör küçük dalgaları toplar, diyot yalnız 30 V’un üstünü keser.", "en": "The diode does not replace the capacitor. The capacitor smooths the small waves, the diode only cuts what is above 30 V."}},
+    {"text": {"tr": "Güç kapalıyken multimetrenin diyot konumuyla denetle: bir yönde iletmeli, öbür yönde iletmemeli. İki yönde de iletiyorsa bozulmuştur, değiştir.", "en": "Check it with the diode setting of a multimeter while the power is off: it should conduct one way and not the other. If it conducts both ways it is broken, replace it."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "P6KE6.8A thru P6KE540A TransZorb transient voltage suppressors datasheet, Vishay (document 88369, 27-Sep-2021)", "url": "https://www.vishay.com/docs/88369/p6ke.pdf", "accessed": "2027-01-01"},
+    {"id": "a4988", "title": "A4988 DMOS Microstepping Driver datasheet, Allegro MicroSystems (copy at Pololu)", "url": "https://www.pololu.com/file/0J450/A4988.pdf", "accessed": "2027-01-01"},
+    {"id": "drv8825", "title": "DRV8825 Stepper Motor Controller IC datasheet, Texas Instruments (SLVSA73)", "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-15, band at the cathode for one-way types) and page 5 (body 6.15 to 6.55 mm long and 3.3 to 3.5 mm thick, wire 0.71 to 0.86 mm). The legs are drawn 12.7 mm apart (five breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The 600 W for 10/1000 µs hits (page 1) and the 41.4 V at 14.5 A (page 2) have no limit name; the app only knows 5 W. The 2 W in the air are worked out from 75 °C/W (page 3). The resistance follows from two points of the table; below its voltage some µA too much pass."
+  }
+}

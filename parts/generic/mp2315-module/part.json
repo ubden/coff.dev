@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "generic/mp2315-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MP2315 mini step-down module",
+  "title": {"tr": "Mini gerilim düşürücü modül (MP2315)", "en": "Mini step-down voltage module (MP2315)"},
+  "category": "power",
+  "summary": {"tr": "Breadboard’a takılan, 2 cm’lik gerilim düşürücü. 7,4 V ya da 12 V’tan 5 V yapar ve az ısınır. EN pini sayesinde kart, modülün beslediği parçaları uyurken kapatabilir.", "en": "A step-down converter of 2 cm that plugs into a breadboard. It makes 5 V from 7.4 V or 12 V and wastes little as heat. With its EN pin a board can switch off the parts it feeds while it sleeps."},
+  "aliases": ["MP2315", "mini 360", "mini360", "buck", "step down", "step-down", "gerilim düşürücü", "voltaj düşürücü", "DC-DC", "converter", "12V to 5V", "3A mini", "power module"],
+  "size": [20, 11],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "props": {"volts": {"type": "number", "label": {"tr": "Vidayla ayarladığın çıkış", "en": "Output you set with the screw"}, "unit": "V", "default": 5, "min": 0.8, "max": 22}},
+  "pins": [
+    {"id": "EN", "at": [1.33, 1.69], "kind": "control", "side": "left", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "Boşken modül çalışır. GND’ye bağlayınca çıkış kapanır. 3,3 V ve 5 V’luk kartlar bu pini sürebilir.", "en": "With nothing connected the module works. Connect it to GND and the output goes off. Boards with 3.3 V and 5 V can drive this pin."}, "source": "module"}]},
+    {"id": "IN+", "at": [1.33, 4.23], "kind": "supply", "side": "left", "volts": 7.4, "ownSupply": true, "functions": ["Input 4.5-24 V"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısı. Yanındaki GND ile karıştırma; ters bağlanan modül yanabilir.", "en": "The plus of the source. Do not mix it up with GND beside it; connected the wrong way round the module can burn out."}, "source": "module"}, {"level": "info", "text": {"tr": "Giriş, istediğin çıkıştan en az 0,6 V yüksek olmalı: 5 V için 5,6 V.", "en": "The input must be at least 0.6 V above the output you want: 5.6 V for 5 V."}, "source": "module"}]},
+    {"id": "GND", "at": [1.33, 6.77], "kind": "ground", "side": "left", "notes": [{"level": "info", "text": {"tr": "Girişin ve çıkışın ortak eksisi.", "en": "The common minus of input and output."}, "source": "module"}]},
+    {"id": "VO+", "at": [1.33, 9.31], "kind": "rail", "side": "left", "converts": "down", "adjustable": {"prop": "volts"}, "enable": "EN", "optional": true, "functions": ["Output 0.8-22 V"], "notes": [{"level": "danger", "text": {"tr": "Hiçbir şey bağlamadan önce buradaki gerilimi ölç ve küçük vidayla ayarla. Yeni modülün kaça ayarlı olduğu bilinmez; yüksek gerilim kartını bozar.", "en": "Measure the voltage here and set it with the small screw before you connect anything. Nobody knows what a new module is set to; a high voltage destroys your board."}, "source": "module"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [4.3, 2.9], "kind": "c", "size": "1206", "rot": 90},
+    {"use": "passive", "at": [4.3, 8.6], "kind": "c", "size": "1206", "rot": 90},
+    {"use": "block", "at": [9, 3.9], "w": 6.6, "h": 6.8, "tone": "#a9adb0", "r": 0.6, "height": 3, "id": "coil", "text": ["4R7"], "textColor": "#5c6166", "textSize": 2.2, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "4,7 µH. Çip kapalıyken akımı sürdürür, böylece çıkış düzgün kalır.", "en": "4.7 µH. It keeps the current going while the chip is off, so the output stays smooth."}},
+    {"use": "chip", "at": [14.7, 3.3], "id": "chip", "w": 1.7, "h": 3, "text": [], "sides": [0, 4], "pitch": 0.65, "lead": "gull", "height": 1, "dot": true, "title": {"tr": "MP2315 çipi", "en": "MP2315 chip"}, "info": {"tr": "Gerilimi çok hızlı açıp kapatarak düşürür. Çok akımda ve çok ısınınca kendini kapatır.", "en": "It lowers the voltage by switching it on and off very quickly. It shuts itself down with too much current or heat."}},
+    {"use": "passive", "at": [14, 0.9], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [18, 1.4], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [18, 3], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [18, 4.6], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14, 5.9], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [14, 7.4], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.1, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [7.5, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [8.9, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [10.3, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [11.7, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [13, 9.2], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "trimmer", "at": [17.2, 8.5], "id": "adjuster", "w": 3.6, "h": 3.6, "tone": "#d9dcde", "turn": 0.4, "title": {"tr": "Gerilim ayarı", "en": "Voltage adjuster"}, "info": {"tr": "Tek turluk küçük vida, çok hassastır. Saat yönünde çevirince gerilim yükselir. MP1584 modülünde yön tam tersidir.", "en": "A small screw with a single turn, very sensitive. Clockwise raises the voltage. On the MP1584 module it is the other way round."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "module", "where": "Key features, input voltage range 4.5 to 24V"},
+    "supplyVoltsMax": {"value": 24, "source": "module", "where": "Key features, input voltage range 4.5 to 24V", "when": {"tr": "Üst sınır. 24 V’luk motor beslemesinde kısa tepeler bunu aşabilir; orada LM2596 kullan.", "en": "The upper edge. On a 24 V motor supply short peaks can go beyond it; use an LM2596 there."}},
+    "dropoutVolts": {"value": 0.6, "source": "module", "where": "Voltage Adjustment: the upper limit is typically about 0.6V less than the input voltage"},
+    "railMilliampsMax": {"value": 1500, "source": "module", "where": "Output current 1.5A with peaks up to 2A", "when": {"tr": "Sürekli kullanım için. Satıcıların yazdığı 3 A çipin sınırıdır, bu küçük kart o ısıyı atamaz.", "en": "For continuous use. The 3 A of the shops is the limit of the chip; this small board cannot get rid of that heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Modüle birlikte gelen dört pini lehimle ve breadboard’a tak. Arkasındaki yazılardan pinleri denetle.", "en": "Solder the four pins that come with it and plug the module into a breadboard. Check the pins with the print on the back."}, "pins": ["IN+", "GND"]},
+    {"text": {"tr": "Kaynağın artısını IN+, eksisini GND pinine bağla. VO+ boş kalsın.", "en": "Connect the plus of the source to IN+ and its minus to GND. Leave VO+ empty."}, "pins": ["IN+", "GND"]},
+    {"text": {"tr": "VO+ ile GND arasını ölç ve vidayı çok az çevirerek 5 V’a getir. Tam 5,00 V tutturmak zordur; 4,9–5,1 V yeterlidir.", "en": "Measure between VO+ and GND and turn the screw very slightly until it shows 5 V. Exactly 5.00 V is hard to hit; 4.9–5.1 V is good enough."}, "pins": ["VO+", "GND"]},
+    {"text": {"tr": "Gücü kes, VO+ pinini yüke bağla ve yeniden ver.", "en": "Switch off, connect VO+ to the load and switch on again."}, "pins": ["VO+"]},
+    {"text": {"tr": "Parçaları kartla kapatmak istersen EN pinini bir çıkış pinine bağla: 0 kapatır, 1 açar.", "en": "If the board should switch the parts off, connect EN to an output pin: 0 switches off, 1 switches on."}, "pins": ["EN"]}
+  ],
+  "sources": [
+    {"id": "module", "title": "MP2315 Mini Adjustable DC-DC Step Down Module, ProtoSupplies", "url": "https://protosupplies.com/product/mp2315-mini-adjustable-dc-dc-step-down-module/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 20 x 11 mm, pin order, places of the parts: labelled picture and text of the ProtoSupplies page, measured in the picture. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Everything comes from the page of a shop that measured the module; the sheet of the chip could not be opened. The laboratory reckons with an efficiency of 90 percent. Shops sell several boards of this shape under the name mini 360, with other chips and other pin orders; read the print."
+  }
+}

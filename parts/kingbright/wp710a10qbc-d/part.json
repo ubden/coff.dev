@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "kingbright/wp710a10qbc-d",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP710A10QBC/D",
+  "title": {"tr": "3 mm mavi LED (WP710A10QBC/D)", "en": "3 mm blue LED (WP710A10QBC/D)"},
+  "category": "led",
+  "summary": {"tr": "Keskin mavi ışık veren 3 mm'lik LED. Maket polis arabasında tepe lambası, kasada \"çalışıyor\" ışığı olur. Kırmızı ve yeşilden fazla gerilim ister: 20 mA'de tipik olarak 3,3 V, bazen 4 V. Bu yüzden 3,3 V'luk kartta sönük kalabilir.", "en": "A 3 mm LED with a sharp blue light. It becomes the top light of a model police car or the \"running\" light of a case. It wants more voltage than red and green: typically 3.3 V at 20 mA, sometimes 4 V. So on a 3.3 V board it may stay dim."},
+  "aliases": ["3 mm LED", "LED 3mm", "küçük LED", "small LED", "T-1", "WP710A10QBC/D", "WP710A10QBC", "mavi LED", "blue LED", "polis lambası", "police light", "ışık", "light"],
+  "size": [4.4, 10.4],
+  "pins": [
+    {"id": "A", "label": "+", "at": [0.93, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Fazla akım ışığını kalıcı olarak zayıflatır ya da LED'i bozar.", "en": "Never connect the LED without a resistor. Too much current dims it for good or destroys it."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [3.47, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur.", "en": "The minus leg. On a new LED it is the shorter one."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.93, 2.897], "to": [-0.6, 1.872]},
+    {"use": "leg", "at": [0.33, 4.769], "to": [0, 2.73]},
+    {"use": "leg", "at": [0.33, 7.5], "to": [0.6, 0.9]},
+    {"use": "leg", "at": [0.93, 8.4], "to": [0, 1.7]},
+    {"use": "leg", "at": [3.47, 2.897], "to": [0, 3.601]},
+    {"use": "leg", "at": [3.47, 6.499], "to": [0, 3.601]},
+    {"use": "led", "id": "lens", "at": [2.2, 2.1], "color": "blue", "d": 2.9, "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Işığını 30 derecelik dar bir koni içinde yayar. Gövde saydamdır, ışığı dağıtmaz.", "en": "It sends its light out in a narrow cone of 30 degrees. The body is clear and does not scatter the light."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.3, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 4.0 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, forward voltage measured at IF = 20 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür.", "en": "The LED voltage was measured at this current."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. 5 mA bile çok parlaktır.", "en": "The absolute upper edge at 25 °C. Even 5 mA is very bright."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bu LED'in halkası tam yuvarlaktır, düz kenarı yoktur. Bacaklar kesilmişse 5 V ve 330 Ω ile dene: yalnız doğru yönde yanar.", "en": "The long leg is plus, the short leg is minus. The ring of this LED is fully round, it has no flat edge. If the legs have been cut try it with 5 V and 330 Ω: it lights up in the right direction only."}, "pins": ["A", "K"]},
+    {"text": {"tr": "5 V'luk kartta: pin → 220 Ω → uzun bacak, kısa bacak → GND. (5 − 3,3) ÷ 220 = yaklaşık 8 mA geçer.", "en": "On a 5 V board: pin → 220 Ω → long leg, short leg → GND. About (5 − 3.3) ÷ 220 = 8 mA flows."}, "pins": ["A", "K"]},
+    {"text": {"tr": "3,3 V'luk kartta aynı 220 Ω ile sönük yanar, çünkü dirence gerilim kalmaz. Tam parlaklık için LED'i 5 V'tan bir transistörle yak.", "en": "On a 3.3 V board it is dim with the same 220 Ω because no voltage is left for the resistor. For full light switch the LED from 5 V with a transistor."}, "pins": ["A"]},
+    {"text": {"tr": "Yakından doğrudan içine bakma; dar ve parlak ışık gözü yorar.", "en": "Do not look straight into it from near; the narrow bright light tires the eye."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP710A10QBC/D T-1 (3 mm) solid state lamp datasheet, Kingbright (DSAL0520, Rev. V.13B, 25 March 2025)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10QBC-D.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 2.9 mm, ring 3.2 mm (drawn a little wider), legs 2.54 mm apart, shorter leg at the cathode. The sheet shows a round ring; the small flat edge belongs to the drawing shared by all LEDs. The legs are drawn shorter than they are (27 mm or more); the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The real body is clear like water and its ring is round; the colour and the small flat edge belong to the drawing shared by all LEDs. Forward voltage is typical at 20 mA, up to 4.0 V; at 8 mA it is a little lower."
+  }
+}

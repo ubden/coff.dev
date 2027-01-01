@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "honeywell/ss495a",
+  "kind": "part",
+  "brand": "Honeywell",
+  "name": "SS495A",
+  "title": {"tr": "Ayarlı gelen mıknatıs ölçer, doğrusal hall (SS495A)", "en": "Factory-trimmed magnet meter, linear hall (SS495A)"},
+  "category": "sensor",
+  "summary": {"tr": "Fabrikada ayarlanmış doğrusal hall sensörü: 5 V'ta militesla başına 31 mV verir ve parçadan parçaya 25 °C'de en çok %4 oynar. Ayar yapmadan mıknatıs ölçmek için uygundur. En az 4,5 V ister, 3,3 V ile çalışmaz.", "en": "A linear Hall sensor trimmed in the factory: it gives 31 mV for each millitesla at 5 V and differs by 4 % at most from part to part at 25 °C. Good for measuring a magnet without comparing first. It wants at least 4.5 V and does not work at 3.3 V."},
+  "aliases": ["SS495", "SS495A", "SS490", "95A", "linear hall", "doğrusal hall", "ratiometric", "manyetik alan", "magnetic field", "gaussmeter", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "4,5 V ile 10,5 V arası ister, 3,3 V yetmez. Çıkış beslemeyle birlikte değişir; kartın ölçtüğü 5 V ile besle.", "en": "It wants 4.5 V to 10.5 V, 3.3 V is not enough. The output moves together with the supply; feed it with the 5 V that your board measures against."}, "source": "datasheet"}]},
+    {"id": "-", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "O", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"ioMilliampsMax": {"value": 1, "source": "datasheet", "where": "page 1, Table 1, output current, sourcing, supply above 4.5 V, min 1 mA (1.5 mA typical)", "when": {"tr": "Bu kadarını vereceği garanti edilir, fazlasına güvenme.", "en": "It is sure to give this much, do not rely on more."}}}, "notes": [{"level": "info", "text": {"tr": "Mıknatıs yokken 2,5 V (5 V beslemede). Güney kutbu yazılı yüze yaklaşınca artar, kuzey kutbu yaklaşınca azalır.", "en": "2.5 V without a magnet (with a 5 V supply). It rises when a south pole comes near the printed side and falls with a north pole."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "3,3 V'luk kartın pinine doğrudan bağlama, güçlü bir mıknatısla 4,8 V'a çıkabilir. Araya iki dirençli bölücü koy.", "en": "Do not connect it straight to a pin of a 3.3 V board, with a strong magnet it can go up to 4.8 V. Put a divider of two resistors in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["SS495A"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Küçük kardeşi SS49E'de sıfır noktası 2,25 V ile 2,75 V arasında gezer; burada 2,43 V ile 2,57 V arasındadır. Bu yüzden sıfır noktasını ölçmeden de az yanılırsın.", "en": "On its little brother, the SS49E, the zero point lies anywhere from 2.25 V to 2.75 V; here it is between 2.43 V and 2.57 V. So you are not far off even if you do not measure the zero point."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 1, Table 1, supply voltage, min"},
+    "supplyVoltsMax": {"value": 10.5, "source": "datasheet", "where": "page 1, Table 1, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 11 V kesin üst sınırdır.", "en": "The top end of the working range. 11 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 8.7, "source": "datasheet", "where": "page 1, Table 1, supply current at 25 °C, max (7 mA typical)", "when": {"tr": "25 °C'de en çok; tipik olarak 7 mA.", "en": "At most, at 25 °C; 7 mA are typical."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"O": {"of": "field", "at": [[-73.6, 0.04], [73.6, 0.96]], "share": true, "ohms": 1}},
+    "source": "datasheet",
+    "where": "Page 2, Table 4, SS495A at 5 V: 2.50 V without a field and 3.125 mV per gauss (31.25 mV per mT), typical; page 1: the output goes to 0.2 V from both ends"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +, −, O.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +, −, O."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "+ bacağını 5 V'a, − bacağını GND'ye, O bacağını 5 V'luk kartın analog bir pinine bağla.", "en": "Connect + to 5 V, − to GND and O to an analog pin of a 5 V board."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "Alan = (ölçülen gerilim − 2,5) ÷ 0,03125 militesla. 3,13 V okursan 20 militesla güney kutbu vardır.", "en": "Field = (measured voltage − 2.5) ÷ 0.03125 millitesla. If you read 3.13 V there are 20 millitesla of a south pole."}, "pins": ["O"]},
+    {"text": {"tr": "60 militeslanın üstünde sonuca güvenme, çıkış ucuna yaklaşır. Güçlü neodim mıknatısı birkaç santimetre uzakta tut.", "en": "Do not trust the result above 60 millitesla, the output comes close to its end. Keep a strong neodymium magnet a few centimetres away."}, "pins": ["O"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS490 Series linear Hall-effect sensor ICs, installation instructions, Honeywell (PK 88840, issue 7; copy at Farnell)", "url": "https://www.farnell.com/datasheets/3164750.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Honeywell sheet PK 88840, page 4, Figure 4 (seen from the printed side: +, −, O from left to right). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet promises a straight line up to 60 mT, typically 67 mT (page 2); above it the calculation goes on straight to the end of the output. The sheet gives no resistance of the output, 1 Ω is used. The output can give 1 mA for sure (page 1)."
+  }
+}

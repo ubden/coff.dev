@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "generic/line-sensor-tcrt5000-3-pin",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Line sensor with one TCRT5000 (IR_01, 3 pins)",
+  "title": {"tr": "Üç pinli çizgi sensörü (TCRT5000)", "en": "Line sensor with three pins (TCRT5000)"},
+  "category": "sensor",
+  "summary": {"tr": "Robotun burnuna vidalanan ince uzun çizgi sensörü. Beyaz zeminin üstünde 0, siyah çizginin üstünde 1 verir. Dört pinli modelden farkı, ışığın ne kadarının döndüğünü söyleyen analog çıkışının olmamasıdır. Zeminden 1 cm kadar yukarıda dursun, üstüne güneş vurmasın.", "en": "A long thin line sensor that is screwed to the nose of a robot. It gives 0 over a white floor and 1 over a black line. Unlike the model with four pins it has no analog output that tells how much light comes back. Keep it about 1 cm above the floor and out of the sun."},
+  "chip": "TCRT5000",
+  "aliases": ["TCRT5000", "IR_01", "line sensor", "line follower", "çizgi sensörü", "çizgi izleyen", "kızılötesi", "infrared", "tracking sensor", "robot", "3 pin"],
+  "size": [11, 40],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "G", "at": [2.96, 38.4], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "V+", "at": [5.5, 38.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gerilim görüş uzaklığını değiştirir: 5 V'ta yaklaşık 25 mm, 3,3 V'ta yaklaşık 15 mm.", "en": "The voltage changes how far it sees: about 25 mm on 5 V, about 15 mm on 3.3 V."}, "source": "proto"}, {"level": "caution", "text": {"tr": "Bazı benzer kartlarda sıra başkadır. Bağlamadan önce G, V+ ve S yazılarını oku.", "en": "Some similar boards have another order. Read the print G, V+ and S before you connect it."}, "source": "proto"}]},
+    {"id": "S", "at": [8.04, 38.4], "kind": "output", "side": "bottom", "functions": ["OUT"], "notes": [{"level": "info", "text": {"tr": "Beyazda 0 olur ve ışığı yanar, siyahta 1 kalır.", "en": "Goes to 0 over white and its light turns on, stays at 1 over black."}, "source": "proto"}, {"level": "caution", "text": {"tr": "1 iken besleme gerilimini verir. ESP32 ya da Pico'da V+ pinini 3,3 V'a bağla.", "en": "At 1 it gives the supply voltage. With an ESP32 or a Pico connect V+ to 3.3 V."}, "source": "proto"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.96, 39.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [5.5, 39.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [8.04, 39.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "silk-text", "at": [2.96, 35.6], "text": "G", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [5.5, 35.6], "text": "V+", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [8.04, 35.6], "text": "S", "size": 1.5, "weight": 700},
+    {"use": "chip", "id": "chip", "at": [3.6, 30.8], "rot": 90, "w": 3.9, "h": 4.9, "text": ["LM393"], "sides": [4, 0], "pitch": 1.27, "height": 1.5, "textSize": 0.85, "title": {"tr": "Karşılaştırıcı (LM393)", "en": "Comparator (LM393)"}, "info": {"tr": "Dönen ışığı ayar düğmesinin yeriyle karşılaştırır ve S'yi 0 ya da 1 yapar.", "en": "Compares the light that comes back with the position of the adjuster and sets S to 0 or 1."}},
+    {"use": "silk-text", "at": [1.2, 27], "text": "IC1", "size": 1, "weight": 500, "rot": -90},
+    {"use": "silk-frame", "at": [9, 32.1], "w": 2.3, "h": 4.4, "width": 0.17},
+    {"use": "led-chip", "id": "seen", "at": [9, 32.1], "rot": 90, "color": "red", "size": "1206", "light": "pin-low:S", "title": {"tr": "Gördü ışığı", "en": "Seen light"}, "info": {"tr": "Beyaz zemini gördüğünde, yani S 0 iken yanar.", "en": "Is on while it sees a white floor, that is while S is 0."}},
+    {"use": "silk-frame", "at": [9, 27.5], "w": 1.8, "h": 3.2, "width": 0.17},
+    {"use": "passive", "at": [9, 27.5], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "trimmer", "id": "knob", "at": [4.9, 20.8], "w": 7, "h": 7, "tone": "#1f6fd0", "title": {"tr": "Ayar düğmesi", "en": "Adjuster"}, "info": {"tr": "Beyaz ile siyahı nerede ayıracağını seçer. Sensörü beyazın üstünde tut ve ışık yeni yanana kadar çevir.", "en": "Chooses where it separates white from black. Hold the sensor over white and turn until the light just comes on."}},
+    {"use": "passive", "at": [1.2, 15.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [9.4, 22.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [9.4, 18.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "silk-text", "at": [9.6, 13.7], "text": "IR_01", "size": 1.2, "weight": 700, "rot": -90},
+    {"use": "mounting-hole", "at": [5, 13.8], "d": 3.1, "ring": 0.8},
+    {"use": "mounting-hole", "at": [5, 3.1], "d": 3.1, "ring": 0.8},
+    {"use": "block", "id": "sensor", "at": [4.9, 8.1], "hand": "feel:white", "w": 10.2, "h": 5.8, "tone": "#1b1d20", "r": 0.4, "height": 7, "title": {"tr": "TCRT5000 algılayıcı", "en": "TCRT5000 sensor"}, "info": {"tr": "Koyu göz ışığı alır, mavi göz kızılötesi ışık verir. Işığını gözünle göremezsin.", "en": "The dark eye takes in light, the blue eye gives infrared light. You cannot see this light."}},
+    {"use": "disc", "at": [2.7, 8.1], "d": 3.5, "tone": "#0b0c0e", "height": 7.6},
+    {"use": "disc", "at": [2.1, 7.5], "d": 0.8, "tone": "#4a4f55", "height": 7.62},
+    {"use": "disc", "at": [7.1, 8.1], "d": 3.5, "tone": "#2430a8", "height": 7.6},
+    {"use": "disc", "at": [6.5, 7.5], "d": 0.9, "tone": "#8f9cf0", "height": 7.62}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "proto", "where": "Technical specifications, operating ratings Vcc 3.0 to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Technical specifications, operating ratings Vcc 3.0 to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 15, "source": "proto", "where": "Technical specifications, current <15mA", "when": {"tr": "En çok.", "en": "At most."}}
+  },
+  "senses": [
+    {"id": "white"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"S": {"of": "white", "at": [[49, 1], [50, 0]], "share": true, "ohms": 10000, "sinks": 38, "snaps": true}},
+    "source": "proto",
+    "where": "Text: normally high, low and light on with a reflective surface. Adjuster in the middle. 10 kΩ from S to plus as on the module with four pins. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "V+ pinini 5 V ya da 3,3 V'a, G pinini GND'ye bağla.", "en": "Connect V+ to 5 V or 3.3 V and G to GND."}, "pins": ["V+", "G"]},
+    {"text": {"tr": "S pinini bir dijital giriş pinine bağla. 0 beyaz, 1 siyah demektir.", "en": "Connect S to a digital input pin. 0 means white, 1 means black."}, "pins": ["S"]},
+    {"text": {"tr": "Sensörü gözleri aşağı bakacak biçimde zeminden yaklaşık 1 cm yukarıya vidala, sonra düğmeyi ayarla.", "en": "Screw the sensor about 1 cm above the floor with its eyes down, then set the adjuster."}},
+    {"text": {"tr": "Çizgi izleyen robota en az iki tane tak: tek sensör çizgiden çıktığını bilir ama hangi yana çıktığını bilmez.", "en": "Use at least two on a line follower: one sensor knows that it left the line, but not to which side."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "Optical tracking sensor module, ProtoSupplies: measures, pins, behaviour, photo", "url": "https://protosupplies.com/product/optical-tracking-sensor-module/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 40 x 11 mm from ProtoSupplies; places measured in its photo, turned so that the pins point down. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No circuit diagram was found: the pull-up of 10 kΩ at S and the strength of the output are taken from sister modules. The print on the chip cannot be read in the photo, LM393 is what such boards carry."
+  }
+}

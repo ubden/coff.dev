@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "melexis/us1881lua",
+  "kind": "part",
+  "brand": "Melexis",
+  "name": "US1881LUA",
+  "title": {"tr": "Hafızalı hall sensörü, latch (US1881)", "en": "Hall sensor that remembers, a latch (US1881)"},
+  "category": "sensor",
+  "summary": {"tr": "Son gördüğü mıknatıs kutbunu aklında tutan hall sensörü. Güney kutbu çıkışı 0 yapar, kuzey kutbu yeniden 1 yapar; mıknatıs gidince son durum kalır. Bisiklet hız ölçer ya da motor konumu için kullanılır. 3,3 V ile beslenemez, en az 3,5 V ister.", "en": "A Hall sensor that remembers the last pole of a magnet it saw. A south pole makes the output 0, a north pole makes it 1 again; when the magnet is gone the last state stays. It is used for a bicycle speedometer or the position of a motor. It cannot run on 3.3 V, it wants at least 3.5 V."},
+  "aliases": ["US1881", "U18", "1881", "latch", "hall latch", "kilitli hall", "bipolar", "devir sayacı", "tachometer", "hız ölçer", "speedometer", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VDD", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "3,5 V ile 24 V arası ister, 3,3 V yetmez. 3,3 V'luk kartta da 5 V pininden besle.", "en": "It wants 3.5 V to 24 V, 3.3 V is not enough. Feed it from the 5 V pin on a 3.3 V board as well."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "caution", "text": {"tr": "Kendisi 1 veremez, yalnız GND'ye bağlar. Bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself, it only joins with GND. Put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Güney kutbundan sonra 0, kuzey kutbundan sonra 1 okursun.", "en": "After a south pole you read a 0, after a north pole a 1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["U18"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Üstünde U18 ya da U18C ve üretim tarihi yazar. Görünüşü aynı olan anahtar tipi hall sensörlerle karışır: mıknatıs uzaklaşınca OUT 1'e dönmüyorsa elindeki latch'tir, bozuk değildir.", "en": "Its print says U18 or U18C and a date. It is easily mixed up with Hall switches that look the same: if OUT does not go back to 1 when the magnet leaves you hold a latch, it is not broken."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "datasheet", "where": "page 6, Table 3, supply voltage, min"},
+    "supplyVoltsMax": {"value": 24, "source": "datasheet", "where": "page 6, Table 3, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 28 V kesin üst sınırdır.", "en": "The top end of the working range. 28 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "page 6, Table 3, supply current, max", "when": {"tr": "En çok.", "en": "At most."}},
+    "switchVoltsMax": {"value": 28, "source": "datasheet", "where": "page 5, Table 1, output voltage", "when": {"tr": "Kesin üst sınırdır. 24 V'un altında kal.", "en": "The absolute upper edge. Stay below 24 V."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 5, Table 1, output current", "when": {"tr": "Kesin üst sınırdır. Üretici 20 mA ile ölçer, ondan fazlasına güvenme.", "en": "The absolute upper edge. The maker measures with 20 mA, do not rely on more."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "field", "at": [[-4.8, 1], [5, 0]], "share": true, "ohms": 1000000000000, "sinks": 8, "snaps": true}},
+    "source": "datasheet",
+    "where": "Page 8, graphs 12.2 and 12.4: operate point about 5 mT, release point about −4.8 mT and 0.16 V at 20 mA (8 Ω), at 25 °C and 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, GND, OUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VDD, GND, OUT."}, "pins": ["VDD", "GND", "OUT"]},
+    {"text": {"tr": "VDD'yi 5 V'a, GND'yi GND'ye bağla. Aralarına 100 nF koy.", "en": "Connect VDD to 5 V and GND to GND. Put 100 nF between them."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "OUT'u dijital bir pine bağla. OUT ile kartın sinyal gerilimi arasına 10 kΩ koy; 3,3 V'luk kartta bu direnç 3,3 V'a gider.", "en": "Connect OUT to a digital pin. Put 10 kΩ between OUT and the signal voltage of the board; on a 3.3 V board this resistor goes to 3.3 V."}, "pins": ["OUT"]},
+    {"text": {"tr": "Tekerleğe iki mıknatıs tak: birinin güney, öbürünün kuzey yüzü sensöre baksın. OUT her turda bir kez 0 olur. Tek mıknatısla ilk turda 0 olur ve orada kalır.", "en": "Put two magnets on a wheel: one with its south, the other with its north face towards the sensor. OUT becomes 0 once in each turn. With a single magnet it becomes 0 in the first turn and stays there."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "US1881 Hall latch, high sensitivity, datasheet, Melexis (revision 020, March 2025)", "url": "https://media.melexis.com/-/media/files/documents/datasheets/US1881-datasheet-melexis.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Melexis datasheet, page 5 (UA package seen from the printed side: 1 VDD, 2 GND, 3 OUT). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The typical switching points are read from a graph; one part may need up to 9.5 mT (page 6). The sheet offers the same chip in a second body with another leg order, which is not for a breadboard."
+  }
+}

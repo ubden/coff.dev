@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "generic/lr7843-mosfet-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "LR7843 MOSFET switch module with optocoupler",
+  "title": {"tr": "Optokuplörlü MOSFET anahtar modülü (LR7843)", "en": "MOSFET switch module with optocoupler (LR7843)"},
+  "category": "driver",
+  "summary": {"tr": "3,3 V’luk bir pinle 6–28 V’luk yükleri açıp kapatır. Transistörü kartın pini değil yükün kendi kaynağı açar, bu yüzden ESP32 ile de Uno kadar güçlüdür. 6 V’un altındaki yüklerde, örneğin 5 V’luk LED şeritte işe yaramaz.", "en": "It switches loads of 6 to 28 V with a 3.3 V pin. The transistor is opened by the supply of the load, not by the pin of your board, so with an ESP32 it is as strong as with an Uno. It is of no use for loads below 6 V such as a 5 V LED strip."},
+  "aliases": ["LR7843", "IRLR7843", "MOSFET modül", "MOSFET module", "HW-532", "PC817", "optokuplör", "optocoupler", "PWM", "12V anahtar", "LED şerit", "LED strip", "3.3V", "motor anahtarı"],
+  "size": [35, 16],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "+", "at": [2.1, 2.9], "kind": "supply", "style": "hole", "side": "left", "volts": 12, "ownSupply": true, "functions": ["Load supply 6-28 V", "Load plus"], "notes": [{"level": "caution", "text": {"tr": "Hem kaynağın artısı hem yükün artısı buraya gelir: 6–28 V doğru akım. Karttan besleme.", "en": "The plus of the supply and the plus of the load both go here: 6 to 28 V direct current. Do not feed it from your board."}, "source": "page"}]},
+    {"id": "LOAD", "at": [2.1, 8], "kind": "passive", "style": "hole", "side": "left", "functions": ["SINK", "Load minus"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu. PWM 1 olunca transistör bunu − ucuna bağlar.", "en": "The minus end of the load. When PWM is 1 the transistor joins it with −."}, "source": "page"}, {"level": "info", "text": {"tr": "Açıkken 5 A’de yalnız 16 mV kadar gerilim düşer, yani yük neredeyse tam gerilimi alır.", "en": "While it is open only about 16 mV are lost at 5 A, so the load gets almost the full voltage."}, "source": "chip"}, {"level": "caution", "text": {"tr": "Kartta koruma diyodu yoktur. Motor, pompa ya da röle bobini için + ile LOAD arasına bir diyot koy, çizgili ucu + tarafına.", "en": "There is no protection diode on the board. For a motor, a pump or a relay coil put a diode between + and LOAD, its ring at +."}, "source": "page"}]},
+    {"id": "-", "label": "−", "at": [2.1, 13.1], "kind": "ground", "style": "hole", "side": "left", "functions": ["Load supply minus"], "notes": [{"level": "info", "text": {"tr": "Yük kaynağının eksisi.", "en": "The minus of the load supply."}, "source": "page"}]},
+    {"id": "PWM", "at": [32.9, 6.7], "kind": "input", "style": "hole", "side": "right", "functions": ["PWM", "GATE"], "notes": [{"level": "info", "text": {"tr": "1 olunca yük çalışır, 0 ya da boşta iken durur. 2,5 V ile 20 V arası her sinyal yeter.", "en": "At 1 the load runs, at 0 or open it stops. Any signal between 2.5 V and 20 V is enough."}, "source": "page"}]},
+    {"id": "GND", "at": [32.9, 9.24], "kind": "ground", "style": "hole", "side": "right", "notes": [{"level": "info", "text": {"tr": "Kartının GND pini. Gerçek modülde − ucuna bağlı değildir; sinyal ışıkla geçer, iki taraf ayrı kalır.", "en": "GND of your board. On the real module it is not joined with −; the signal crosses as light and the two sides stay apart."}, "source": "page"}]}
+  ],
+  "joined": [["-", "GND"]],
+  "works": {
+    "as": "pull-downs",
+    "pins": {"in": ["PWM"], "out": ["LOAD"]},
+    "levels": {"up": 2.5, "down": 1, "of": "volts"},
+    "drive": [{"supply": 12, "low": [[0.048, 15000]]}],
+    "source": "page",
+    "where": "Key features: 2.5–20 V control voltage; theory of operation: a high level joins the load with ground, an open input keeps it off. On resistance 3.2 mΩ typical at 4.5 V: page 2 of the IRLR7843 data sheet"
+  },
+  "drawing": [
+    {"use": "silk-path", "at": [2.1, 2.9], "w": 3.4, "h": 3.4, "d": "M-1.7 0A1.7 1.7 0 1 0 1.7 0A1.7 1.7 0 1 0 -1.7 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [2.1, 2.9], "d": 2},
+    {"use": "silk-path", "at": [2.1, 8], "w": 3.4, "h": 3.4, "d": "M-1.7 0A1.7 1.7 0 1 0 1.7 0A1.7 1.7 0 1 0 -1.7 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [2.1, 8], "d": 2},
+    {"use": "silk-path", "at": [2.1, 13.1], "w": 3.4, "h": 3.4, "d": "M-1.7 0A1.7 1.7 0 1 0 1.7 0A1.7 1.7 0 1 0 -1.7 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [2.1, 13.1], "d": 2},
+    {"use": "mounting-hole", "at": [32.4, 2], "d": 2},
+    {"use": "mounting-hole", "at": [32.4, 14], "d": 2},
+    {"use": "block", "at": [11.6, 3.6], "w": 5.6, "h": 2.2, "tone": "#d3d7da", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [9.3, 11.3], "w": 0.9, "h": 2.6, "tone": "#c8ccd1", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [13.9, 11.3], "w": 0.9, "h": 2.6, "tone": "#c8ccd1", "r": 0.1, "height": 0.4, "material": "metal"},
+    {"use": "block", "at": [11.6, 6.9], "w": 6.6, "h": 6, "tone": "#1d1f22", "r": 0.2, "height": 2.4, "id": "mosfet", "text": ["LR7843"], "textSize": 1.2, "textColor": "#9aa0a4", "title": {"tr": "Transistör (LR7843)", "en": "Transistor (LR7843)"}, "info": {"tr": "Açıkken direnci yaklaşık 0,003 Ω’dur. 5 A’de ılık kalır, 15 A’de 97 °C’ye ulaşır; o zaman soğutucu ya da fan gerekir.", "en": "While it is open its resistance is about 0.003 Ω. At 5 A it stays lukewarm, at 15 A it reaches 97 °C; then it needs a heat sink or a fan."}},
+    {"use": "led-chip", "at": [16.6, 4.6], "id": "load-led", "color": "red", "size": "0805", "rot": 90, "light": "pin:PWM", "title": {"tr": "Yük ışığı", "en": "Load light"}, "info": {"tr": "Transistör açıkken yanar.", "en": "Lit while the transistor is open."}},
+    {"use": "passive", "at": [18.8, 4.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.9, 4.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [16.6, 8.9], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [18.8, 8.9], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [20.9, 8.9], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "block", "at": [18.8, 12.8], "w": 2.6, "h": 1.5, "tone": "#c65a2e", "r": 0.6, "height": 1.5, "id": "zener", "title": {"tr": "Zener diyot", "en": "Zener diode"}, "info": {"tr": "Transistörün kapısını yüksek gerilimden korur.", "en": "It protects the gate of the transistor from high voltage."}},
+    {"use": "block", "at": [17.2, 12.8], "w": 0.7, "h": 1.6, "tone": "#c8ccd1", "r": 0.1, "height": 1.6, "material": "metal"},
+    {"use": "block", "at": [20.4, 12.8], "w": 0.7, "h": 1.6, "tone": "#c8ccd1", "r": 0.1, "height": 1.6, "material": "metal"},
+    {"use": "block", "at": [23.5, 3.2], "w": 1.1, "h": 1.9, "tone": "#c8ccd1", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [23.5, 12.2], "w": 1.1, "h": 1.9, "tone": "#c8ccd1", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [26.1, 3.2], "w": 1.1, "h": 1.9, "tone": "#c8ccd1", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [26.1, 12.2], "w": 1.1, "h": 1.9, "tone": "#c8ccd1", "r": 0.1, "height": 1, "material": "metal"},
+    {"use": "block", "at": [24.8, 7.7], "w": 5, "h": 6.6, "tone": "#1a1c1f", "r": 0.2, "height": 3.5, "id": "optocoupler", "text": ["PC817"], "textSize": 1.2, "textColor": "#8f969b", "title": {"tr": "Işıkla ayıran çip (optokuplör)", "en": "Optocoupler"}, "info": {"tr": "Kartının sinyali içinde küçük bir ışık yakar, öteki taraf bu ışığı görür. Yük tarafında bir arıza kartına kolayca ulaşmaz.", "en": "The signal of your board lights a tiny lamp inside and the other side sees this light. A fault on the load side does not easily reach your board."}},
+    {"use": "silk-text", "at": [28.9, 3.4], "text": "PWM", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [28.9, 12.7], "text": "GND", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [6, 1.1], "text": "HW-532", "size": 1, "weight": 400}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "page", "where": "Key features, 6–28 V output switching voltage; theory of operation", "when": {"tr": "Birkaç amperden fazlası için en az 9 V kullan.", "en": "For more than a few amperes use at least 9 V."}},
+    "supplyVoltsMax": {"value": 28, "source": "page", "where": "Technical Specifications, drain-source voltage 30 V max, 28 V recommended", "when": {"tr": "Önerilen üst sınır. 30 V’ta transistör bozulabilir.", "en": "The recommended upper edge. At 30 V the transistor can break."}},
+    "ioVoltsMax": {"value": 20, "source": "page", "where": "Key features, 2.5–20 V input control voltage", "when": {"tr": "PWM için üst sınır.", "en": "The upper edge for PWM."}},
+    "inputHighVoltsMin": {"value": 2.5, "source": "page", "where": "Key features, 2.5–20 V input control voltage", "when": {"tr": "PWM için. 3,3 V’luk kart yeter.", "en": "For PWM. A 3.3 V board is enough."}},
+    "switchVoltsMax": {"value": 28, "source": "page", "where": "Technical Specifications, 28 V recommended", "when": {"tr": "Yük kaynağı için üst sınır, doğru akım.", "en": "The upper edge for the load supply, direct current."}},
+    "switchMilliampsMax": {"value": 15000, "source": "page", "where": "Key features and temperature table, 15 A at 12 V: 97 °C", "when": {"tr": "Sürekli, 12 V’ta. Bu akımda çok ısınır, dokunma.", "en": "Continuous, at 12 V. At this current it gets very hot, do not touch it."}}
+  },
+  "guide": [
+    {"text": {"tr": "PWM’i kartının PWM verebilen bir pinine, sağdaki GND’yi kartının GND pinine bağla.", "en": "Connect PWM to a pin of your board that can do PWM and the right GND to GND of the board."}, "pins": ["PWM", "GND"]},
+    {"text": {"tr": "Yükün, örneğin 12 V’luk LED şeridin artısını + ucuna, eksisini LOAD ucuna bağla.", "en": "Connect the plus of the load, for example a 12 V LED strip, to + and its minus to LOAD."}, "pins": ["+", "LOAD"]},
+    {"text": {"tr": "12 V kaynağının artısını da + ucuna, eksisini − ucuna bağla. Bu programda − ile GND birleşik sayılır.", "en": "Connect the plus of the 12 V supply to + as well and its minus to −. In this program − and GND count as joined."}, "pins": ["+", "-"]},
+    {"text": {"tr": "analogWrite ile parlaklığı değiştir. 0 yazınca şerit tam söner.", "en": "Change the brightness with analogWrite. With 0 the strip goes fully dark."}, "pins": ["PWM"]},
+    {"text": {"tr": "Motor bağlıyorsan önce koruma diyodunu tak, sonra güç ver.", "en": "If you connect a motor put the protection diode in first, then switch on."}, "pins": ["+", "LOAD"]}
+  ],
+  "sources": [
+    {"id": "page", "title": "LR7843 MOSFET Control Module, ProtoSupplies", "url": "https://protosupplies.com/product/lr7843-mosfet-control-module/", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "IRLR7843PbF data sheet, International Rectifier (Infineon)", "url": "https://www.infineon.com/dgdl/irlr7843pbf.pdf?fileId=5546d462533600a4015356719c7e26ff", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 35 x 16 mm, mounting holes 2 mm and 12 mm apart, print HW-532, PWM and GND, places of the parts: measures and photos of the ProtoSupplies page. The names + LOAD − stand on the back of the real board. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The real module keeps the two minus sides apart; the laboratory joins them. What the input does between 1 V and 2.5 V is not in the sources. The page gives 3.3 mΩ as typical, the chip sheet 2.6 mΩ at 10 V and 3.2 mΩ at 4.5 V."
+  }
+}

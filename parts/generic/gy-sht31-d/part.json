@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "generic/gy-sht31-d",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-SHT31-D",
+  "title": {"tr": "Hassas nem ve sıcaklık modülü (GY-SHT31-D)", "en": "Precise humidity and temperature module (GY-SHT31-D)"},
+  "category": "sensor",
+  "summary": {"tr": "Nemi yaklaşık %2, sıcaklığı 0,3 °C yanılmayla ölçen küçük mor kart. DHT22 2 saniyede bir ölçebilirken bu saniyede birkaç kez yanıt verir. Sera, kuluçka ve saklama kutusu gibi nemin önemli olduğu işlerde işe yarar.", "en": "A small purple board that measures humidity to about 2 % and temperature to 0.3 °C. A DHT22 can measure every 2 seconds; this one answers several times a second. It helps where humidity matters: a greenhouse, an incubator, a storage box."},
+  "chip": "SHT31-DIS",
+  "aliases": ["GY-SHT31", "SHT31", "SHT31-D", "SHT3X", "SHT30", "SHT35", "Sensirion", "nem", "sıcaklık", "humidity", "temperature", "I2C", "0x44", "0x45"],
+  "size": [12.8, 10.4],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.25, 1.4], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "SDA ve SCL hatları bu gerilimde durur. ESP32 ve Pico ile 3,3 V ver, 5 V verme.", "en": "SDA and SCL rest at this voltage. With an ESP32 or a Pico give it 3.3 V, not 5 V."}, "source": "wiki"}]},
+    {"id": "GND", "at": [1.25, 3.94], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.25, 6.48], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartta SCL/T yazar. Aynı kart, sıcaklığı gerilim olarak veren bir çiple de satılır, T onun içindir. SHT31-D'de bu pin SCL'dir.", "en": "The print says SCL/T. The same board is made for a chip that gives temperature as a voltage, and the T is for that one. With an SHT31-D the pin is SCL."}, "source": "photo"}]},
+    {"id": "SDA", "at": [1.25, 9.02], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartta SDA/RH yazar; SHT31-D'de bu pin SDA'dır.", "en": "The print says SDA/RH; with an SHT31-D the pin is SDA."}, "source": "photo"}]},
+    {"id": "ADDR", "at": [11.25, 6.48], "kind": "input", "style": "hole", "side": "right", "optional": true, "functions": ["Address"], "notes": [{"level": "info", "text": {"tr": "Boşsa adres 0x44'tür. VIN'e bağlarsan 0x45 olur; böylece iki kart aynı hatta çalışır.", "en": "Open, the address is 0x44. Connected to VIN it is 0x45, so two boards can share the lines."}, "source": "wiki"}]},
+    {"id": "ALERT", "at": [11.25, 9.02], "kind": "output", "style": "hole", "side": "right", "optional": true, "functions": ["Alarm"], "notes": [{"level": "info", "text": {"tr": "Değer, programla verdiğin sınırı geçince 1 olur. Çoğu projede boş kalır.", "en": "Goes to 1 when the value crosses a limit your program has set. Most projects leave it open."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [9.95, 2.55], "d": 3.2, "ring": 0.35},
+    {"use": "silk-text", "at": [3.6, 1.4], "text": "VIN", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [3.7, 3.94], "text": "GND", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [4.35, 6.48], "text": "SCL/T", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [4.75, 9.02], "text": "SDA/RH", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [6.5, 2.9], "text": "SHT3X", "size": 1.1, "weight": 700, "rot": 90},
+    {"use": "chip", "id": "sensor", "at": [8.5, 7.45], "w": 2.5, "h": 2.5, "sides": [4, 0], "pitch": 0.5, "lead": "flat", "height": 0.9, "tone": "#26272b", "mark": "dot", "title": {"tr": "SHT31 çipi", "en": "SHT31 chip"}, "info": {"tr": "Ortasındaki küçük pencereden havayı hisseder. Pencereye parmak, yapıştırıcı ya da krem değerse nem değeri kalıcı olarak kayabilir.", "en": "It feels the air through the small window in the middle. Fingers, glue or cream on the window may shift the humidity for good."}},
+    {"use": "disc", "at": [8.5, 7.45], "d": 0.9, "tone": "#dcdcd6", "height": 0.92}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.4, "source": "datasheet", "where": "Table 3, supply voltage VDD, min 2.4 V", "when": {"tr": "Çipin çalışma aralığının alt ucu.", "en": "Lower end of the working range of the chip."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Table 3, supply voltage VDD, max 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu. 3,3 V ile çalışan kartın yanında 3,3 V ver.", "en": "Upper end of the working range of the chip. Next to a 3.3 V board give it 3.3 V."}},
+    "supplyMilliamps": {"value": 0.8, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 800 µA", "when": {"tr": "Ölçtüğü anda, tipik değer.", "en": "At the moment it measures, a typical value."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Table 5, absolute maximum ratings, voltage on the pins up to VDD + 0.3 V; the supply itself is used here", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. Kesin sınır beslemenin 0,3 V üstüdür: VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. The absolute edge is 0.3 V above the supply: if VIN gets 3.3 V, the signals have to be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x44", "0x45"], "leg": {"pin": "ADDR", "ground": "0x44", "plus": "0x45"}, "source": "wiki"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "sht3x",
+    "pins": {"out": "ALERT"},
+    "source": "datasheet",
+    "where": "Section 4, Tables 8 to 16: commands, section 4.12 checksum, section 4.13 conversion of the signal"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini GND'ye bağla.", "en": "Connect VIN to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL and SDA to the pins with the same names on your board: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda Adafruit_SHT31 kütüphanesini kullan ve sht31.begin(0x44) yaz.", "en": "Use the Adafruit_SHT31 library in the program and write sht31.begin(0x44)."}},
+    {"text": {"tr": "İki oda ölçmek istersen ikinci kartın ADDR deliğini VIN'e bağla ve ona 0x45 adresiyle seslen.", "en": "To measure two rooms connect the hole ADDR of the second board to VIN and call that one at 0x45."}, "pins": ["ADDR"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "ESP32 SHT31 temperature and humidity sensor pinout, espboards.dev", "url": "https://www.espboards.dev/sensors/sht31/", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Photo and pin drawing of the purple board marked SHT3X, espboards.dev", "url": "https://www.espboards.dev/sensors/sht31/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "SHT3x-DIS humidity and temperature sensor data sheet, Sensirion, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/2857/Sensirion_Humidity_SHT3x_Datasheet_digital-767294.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Pin drawing and photo of the board at espboards.dev. Size measured with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The board has no maker who publishes limits; supply and current are those of the chip. The wiki says ADDR is pulled to GND on the board; no schematic was found, so its pull-up resistors are not proven either. The chip sheet says 2.4 V at the lower end, the wiki 2.15 V. Size within about half a millimetre."
+  }
+}

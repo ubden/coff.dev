@@ -3,7 +3,7 @@
 ## Türkçe
 
 - İlk önizleme: Windows, macOS ve Linux’a kurulan program. Kurulduktan sonra internetsiz çalışır.
-- 213 gerçek kart ve 1491 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
+- 213 gerçek kart ve 1613 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
 - Raspberry Pi 1–5 ve Zero, Python 3 programı çalıştırır: `gpiozero`, `RPi.GPIO`, Flask ile küçük web sayfası. Gerçek Raspberry Pi’de henüz denenmedi.
 - Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
@@ -22,7 +22,7 @@
 ## English
 
 - The first preview: a program for Windows, macOS and Linux. Once installed, it works without the internet.
-- 213 real boards and 1491 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
+- 213 real boards and 1613 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
 - Raspberry Pi 1 to 5 and Zero run Python 3 programs: `gpiozero`, `RPi.GPIO`, a small web page with Flask. This has not been compared with a real Raspberry Pi yet.
 - Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.

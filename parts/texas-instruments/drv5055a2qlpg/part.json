@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "texas-instruments/drv5055a2qlpg",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "DRV5055A2QLPG",
+  "title": {"tr": "Hassas mıknatıs ölçer, doğrusal hall (DRV5055A2)", "en": "Sensitive magnet meter, linear hall (DRV5055A2)"},
+  "category": "sensor",
+  "summary": {"tr": "Küçük mıknatısları uzaktan ölçen doğrusal hall sensörü: 5 V'ta militesla başına 50 mV verir, SS49E'nin yaklaşık üç buçuk katı. Joystick, su sayacı ya da hafif hareket ölçmek için uygundur. Karşılığı dar aralıktır: yaklaşık 42 militeslaya kadar doğru ölçer.", "en": "A linear Hall sensor that measures small magnets from further away: 50 mV for each millitesla at 5 V, about three and a half times an SS49E. Good for a joystick, a water meter or small movements. The price is a narrow range: it measures correctly up to about 42 millitesla."},
+  "aliases": ["DRV5055", "DRV5055A2", "linear hall", "doğrusal hall", "ratiometric", "manyetik alan", "magnetic field", "joystick", "pedal", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VCC", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "3,0-3,6 V ya da 4,5-5,5 V ver. Arada kalan gerilimde, örneğin 4 V'ta, doğru ölçmez.", "en": "Give it 3.0 to 3.6 V or 4.5 to 5.5 V. With a voltage in between, for example 4 V, it does not measure right."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"ioMilliampsMax": {"value": 1, "source": "datasheet", "where": "page 4, section 5.3, output continuous current, max ±1 mA", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The top end of the working range."}}}, "notes": [{"level": "info", "text": {"tr": "Mıknatıs yokken beslemenin yarısı: 5 V'ta 2,5 V, 3,3 V'ta 1,65 V. Güney kutbu yazılı yüze yaklaşınca artar, kuzey kutbu yaklaşınca azalır.", "en": "Half of the supply without a magnet: 2.5 V at 5 V, 1.65 V at 3.3 V. It rises when a south pole comes near the printed side and falls with a north pole."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["DRV", "5055 A2"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "A harfinin yanındaki sayı duyarlılığı söyler: A1 en hassası, A4 en geniş aralıklısıdır. Aynı mıknatısla A2 çok erken uca dayanıyorsa A4 al.", "en": "The number after the letter A tells how sensitive it is: A1 is the most sensitive, A4 has the widest range. If the A2 reaches its end too early with your magnet take an A4."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 4, section 5.3, power supply voltage, first range, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 4, section 5.3, power supply voltage, second range, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır.", "en": "The top end of the working range. 7 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "page 5, section 5.5, operating supply current at 5 V, max (3 mA typical)", "when": {"tr": "5 V'ta en çok; tipik olarak 3 mA.", "en": "At most, at 5 V; 3 mA are typical."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "field", "at": [[-48, 0.044], [48, 0.956]], "share": true, "ohms": 1}},
+    "source": "datasheet",
+    "where": "Page 6, DRV5055A2: half of the supply without a field; 50 mV per mT at 5 V (47.5 to 52.5) and 30 mV per mT at 3.3 V (28.5 to 31.5). 0.0095 of the supply per mT lies within both"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VCC, GND, OUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VCC, GND, OUT."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "VCC'yi kartının sinyal gerilimine (3,3 V ya da 5 V), GND'yi GND'ye bağla. Aralarına 100 nF koy.", "en": "Connect VCC to the signal voltage of your board (3.3 V or 5 V) and GND to GND. Put 100 nF between them."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "OUT'u analog bir pine bağla. Önce mıknatıs yokken ölç ve bu değeri sakla.", "en": "Connect OUT to an analog pin. Measure without a magnet first and keep that value."}, "pins": ["OUT"]},
+    {"text": {"tr": "Alan = (ölçülen − sakladığın) ÷ 0,05 militesla, 5 V beslemede. 3,3 V'ta 0,03'e böl. Kesin sonuç için kendi sensörünü bilinen bir mıknatısla karşılaştır.", "en": "Field = (measured − kept value) ÷ 0.05 millitesla with a 5 V supply. At 3.3 V divide by 0.03. For an exact result compare your sensor with a known magnet."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DRV5055 ratiometric linear Hall effect sensor datasheet, Texas Instruments (SBAS640C, revised June 2026)", "url": "https://www.ti.com/lit/ds/symlink/drv5055.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "TI datasheet SBAS640C, page 3, Figure 4-2 (LPG package: 1 VCC, 2 GND, 3 OUT, seen from the marked side). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "One share of the supply is used for both voltages: 47.5 mV per mT at 5 V and 31 mV at 3.3 V, inside the limits of page 6 but not the typical 50 and 30 mV. The sheet promises a straight line to 42 mT at 5 V, the calculation goes to 48. The 1 Ω is a guess."
+  }
+}

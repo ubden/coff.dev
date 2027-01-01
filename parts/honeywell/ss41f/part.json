@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "honeywell/ss41f",
+  "kind": "part",
+  "brand": "Honeywell",
+  "name": "SS41F",
+  "title": {"tr": "Halka mıknatıs için hall sensörü (SS41F)", "en": "Hall sensor for ring magnets (SS41F)"},
+  "category": "sensor",
+  "summary": {"tr": "Güney ve kuzey kutbu sırayla geçen halka mıknatıslar için ucuz hall sensörü. Fırçasız motorlarda ve akış ölçerlerde kullanılır. Tipik bir parçada çıkışı değiştirmeye 4 militesla yeter. Tek mıknatıslı kapı için uygun değildir: tipik parça mıknatıs gidince de 0'da kalır.", "en": "A cheap Hall sensor for ring magnets whose south and north poles pass one after the other. It is used in brushless motors and flow meters. On a typical part 4 millitesla are enough to change the output. It is not for a door with one magnet: a typical part stays at 0 when the magnet leaves."},
+  "aliases": ["SS41", "SS41F", "41F", "bipolar", "hall latch", "halka mıknatıs", "ring magnet", "fırçasız motor", "brushless", "devir sayacı", "tachometer", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "4,5 V ile 24 V arası ister, 3,3 V yetmez. 5 V pininden besle.", "en": "It wants 4.5 V to 24 V, 3.3 V is not enough. Feed it from the 5 V pin."}, "source": "datasheet"}]},
+    {"id": "-", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "O", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "caution", "text": {"tr": "Kendisi 1 veremez, yalnız GND'ye bağlar. Bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself, it only joins with GND. Put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Güney kutbundan sonra 0, kuzey kutbundan sonra 1 okursun.", "en": "After a south pole you read a 0, after a north pole a 1."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["SS41F"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Üreticisi ona iki kutuplu der: çıkışın değiştiği nokta parçadan parçaya değişir, kimi parça mıknatıs gidince kendiliğinden 1'e dönebilir. Son durumu kesin tutmasını istiyorsan DRV5013 gibi bir latch seç.", "en": "Its maker calls it bipolar: the points where it switches differ from part to part, and some may go back to 1 by themselves once the magnet is gone. If it must surely keep its last state choose a latch such as the DRV5013."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 2, Table 1, supply voltage, min"},
+    "supplyVoltsMax": {"value": 24, "source": "datasheet", "where": "page 2, Table 1, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 28 V kesin üst sınırdır.", "en": "The top end of the working range. 28 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Table 1, supply current, max (6.8 mA typical)", "when": {"tr": "En çok; tipik olarak 6,8 mA.", "en": "At most; 6.8 mA are typical."}},
+    "switchVoltsMax": {"value": 28, "source": "datasheet", "where": "page 2, Table 3, applied output voltage, max", "when": {"tr": "Kesin üst sınırdır. 24 V'un altında kal.", "en": "The absolute upper edge. Stay below 24 V."}},
+    "switchMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 2, Table 1, output current, max 20 mA", "when": {"tr": "O bacağına giren akımın kesin üst sınırı.", "en": "The absolute upper edge for current into O."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"O": {"of": "field", "at": [[-4, 1], [4, 0]], "share": true, "ohms": 1000000000000, "sinks": 27, "snaps": true}},
+    "source": "datasheet",
+    "where": "Page 2, Table 1, 25 °C: operate 40 G, release −40 G, typical; at most 0.4 V at 15 mA, which is 27 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +, −, O.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +, −, O."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "+ bacağını 5 V'a, − bacağını GND'ye bağla.", "en": "Connect + to 5 V and − to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "O bacağını dijital bir pine bağla. O ile kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "Connect O to a digital pin. Put 10 kΩ between O and the signal voltage of the board."}, "pins": ["O"]},
+    {"text": {"tr": "Halka mıknatısı yazılı yüzün önünde döndür. Halkada kaç kutup çifti varsa her turda o kadar darbe sayarsın.", "en": "Turn the ring magnet in front of the printed side. You count as many pulses in each turn as the ring has pairs of poles."}, "pins": ["O"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS41F/SS41G Series low cost digital bipolar Hall-effect sensor ICs datasheet, Honeywell (copy at a shop)", "url": "https://www.rcscomponents.kiev.ua/datasheets/honeywell-ss41f-datasheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Honeywell datasheet, page 3, Figure 4 (seen from the printed side: VS on the left, GND in the middle, OUT on the right). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "One part may need up to 15 mT in either direction (page 2). 27 Ω is the worst case of the sheet. That some parts let go without a north pole follows from the word bipolar and the missing lower edge in the table, the sheet does not say it in words."
+  }
+}

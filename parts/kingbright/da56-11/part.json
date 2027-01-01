@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "kingbright/da56-11",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "DA56-11SRWA",
+  "title": {"tr": "İki haneli parlak gösterge, ortak artılı (DA56-11SRWA)", "en": "Bright two digit display with common plus (DA56-11SRWA)"},
+  "category": "display",
+  "summary": {"tr": "İki haneli sayı göstergesinin parlak kırmızı ve ortak artılı türü. TPIC6B595 ya da ULN2003A gibi yalnız GND'ye bağlayan çiplerle bu kullanılır; ortak eksili gösterge onlarla çalışmaz. Kartın pinine ya da 74HC595'e bağlarsan çubuk 0 ile yanar: sayı tablosunun bütün bitlerini ters çevir. Bu iki çiple çevirmen gerekmez, çubuğu 1 yakar.", "en": "The bright red kind of two digit display with a common plus. It is the one for chips that only connect to GND, such as the TPIC6B595 or the ULN2003A; a display with a common minus does not work with them. On a pin of the board or a 74HC595 a bar lights up with a 0: flip every bit of the number table. With those two chips flip nothing, a 1 lights the bar."},
+  "aliases": ["7 segment", "seven segment", "yedi parçalı gösterge", "iki haneli", "two digits", "2 digit", "dual digit", "ortak anot", "common anode", "DA56-11", "DA56-11SRWA", "0.56 inch", "14.2 mm", "super bright red", "skor", "score"],
+  "size": [25, 19.05],
+  "pins": [
+    {"id": "e1", "at": [2.34, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sol hane: sol alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → e1.", "en": "The left digit: the bar at the lower left. Connect it with its own resistor: pin → 330 Ω → e1."}, "source": "datasheet"}]},
+    {"id": "d1", "at": [4.88, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sol hane: alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → d1.", "en": "The left digit: the bar at the bottom. Connect it with its own resistor: pin → 330 Ω → d1."}, "source": "datasheet"}]},
+    {"id": "c1", "at": [7.42, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sol hane: sağ alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → c1.", "en": "The left digit: the bar at the lower right. Connect it with its own resistor: pin → 330 Ω → c1."}, "source": "datasheet"}]},
+    {"id": "DP1", "at": [9.96, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sol hanenin noktası. Kendi direnciyle bağla: pin → 330 Ω → DP1.", "en": "The dot of the left digit. Connect it with its own resistor: pin → 330 Ω → DP1."}, "source": "datasheet"}]},
+    {"id": "e2", "at": [12.5, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: sol alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → e2.", "en": "The right digit: the bar at the lower left. Connect it with its own resistor: pin → 330 Ω → e2."}, "source": "datasheet"}]},
+    {"id": "d2", "at": [15.04, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → d2.", "en": "The right digit: the bar at the bottom. Connect it with its own resistor: pin → 330 Ω → d2."}, "source": "datasheet"}]},
+    {"id": "g2", "at": [17.58, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: ortadaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → g2.", "en": "The right digit: the bar in the middle. Connect it with its own resistor: pin → 330 Ω → g2."}, "source": "datasheet"}]},
+    {"id": "c2", "at": [20.12, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: sağ alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → c2.", "en": "The right digit: the bar at the lower right. Connect it with its own resistor: pin → 330 Ω → c2."}, "source": "datasheet"}]},
+    {"id": "DP2", "at": [22.66, 17.145], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sağ hanenin noktası. Kendi direnciyle bağla: pin → 330 Ω → DP2.", "en": "The dot of the right digit. Connect it with its own resistor: pin → 330 Ω → DP2."}, "source": "datasheet"}]},
+    {"id": "f1", "at": [2.34, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sol hane: sol üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → f1.", "en": "The left digit: the bar at the upper left. Connect it with its own resistor: pin → 330 Ω → f1."}, "source": "datasheet"}]},
+    {"id": "g1", "at": [4.88, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sol hane: ortadaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → g1.", "en": "The left digit: the bar in the middle. Connect it with its own resistor: pin → 330 Ω → g1."}, "source": "datasheet"}]},
+    {"id": "a1", "at": [7.42, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sol hane: üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → a1.", "en": "The left digit: the bar at the top. Connect it with its own resistor: pin → 330 Ω → a1."}, "source": "datasheet"}]},
+    {"id": "b1", "at": [9.96, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sol hane: sağ üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → b1.", "en": "The left digit: the bar at the upper right. Connect it with its own resistor: pin → 330 Ω → b1."}, "source": "datasheet"}]},
+    {"id": "A1", "label": "+1", "at": [12.5, 1.905], "kind": "passive", "style": "lead", "side": "top", "functions": ["Common plus"], "notes": [{"level": "info", "text": {"tr": "Sol hanenin ortak artısı. Kartın sinyal gerilimine bağlanır: Uno'da 5 V.", "en": "The shared plus of the left digit. It goes to the signal voltage of the board: 5 V on an Uno."}, "source": "datasheet"}]},
+    {"id": "A2", "label": "+2", "at": [15.04, 1.905], "kind": "passive", "style": "lead", "side": "top", "functions": ["Common plus"], "notes": [{"level": "info", "text": {"tr": "Sağ hanenin ortak artısı. Kartın sinyal gerilimine bağlanır: Uno'da 5 V.", "en": "The shared plus of the right digit. It goes to the signal voltage of the board: 5 V on an Uno."}, "source": "datasheet"}]},
+    {"id": "f2", "at": [17.58, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: sol üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → f2.", "en": "The right digit: the bar at the upper left. Connect it with its own resistor: pin → 330 Ω → f2."}, "source": "datasheet"}]},
+    {"id": "a2", "at": [20.12, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → a2.", "en": "The right digit: the bar at the top. Connect it with its own resistor: pin → 330 Ω → a2."}, "source": "datasheet"}]},
+    {"id": "b2", "at": [22.66, 1.905], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "caution", "text": {"tr": "Sağ hane: sağ üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → b2.", "en": "The right digit: the bar at the upper right. Connect it with its own resistor: pin → 330 Ω → b2."}, "source": "datasheet"}]}
+  ],
+  "leds": [["A1", "a1"], ["A1", "b1"], ["A1", "c1"], ["A1", "d1"], ["A1", "e1"], ["A1", "f1"], ["A1", "g1"], ["A1", "DP1"], ["A2", "a2"], ["A2", "b2"], ["A2", "c2"], ["A2", "d2"], ["A2", "e2"], ["A2", "f2"], ["A2", "g2"], ["A2", "DP2"]],
+  "drawing": [
+    {"use": "block", "at": [6.928, 3.044], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:a1", "shines": "red"},
+    {"use": "block", "at": [9.61, 6.285], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:b1", "shines": "red"},
+    {"use": "block", "at": [8.832, 12.765], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:c1", "shines": "red"},
+    {"use": "block", "at": [5.372, 16.006], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:d1", "shines": "red"},
+    {"use": "block", "at": [2.69, 12.765], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:e1", "shines": "red"},
+    {"use": "block", "at": [3.468, 6.285], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:f1", "shines": "red"},
+    {"use": "block", "at": [6.15, 9.525], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:g1", "shines": "red"},
+    {"use": "block", "at": [10.605, 16.006], "w": 1.258, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:DP1", "shines": "red"},
+    {"use": "block", "at": [19.628, 3.044], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:a2", "shines": "red"},
+    {"use": "block", "at": [22.31, 6.285], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:b2", "shines": "red"},
+    {"use": "block", "at": [21.532, 12.765], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:c2", "shines": "red"},
+    {"use": "block", "at": [18.072, 16.006], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:d2", "shines": "red"},
+    {"use": "block", "at": [15.39, 12.765], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:e2", "shines": "red"},
+    {"use": "block", "at": [16.168, 6.285], "rot": 96.8, "w": 6.214, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:f2", "shines": "red"},
+    {"use": "block", "at": [18.85, 9.525], "w": 5.84, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:g2", "shines": "red"},
+    {"use": "block", "at": [23.305, 16.006], "w": 1.258, "h": 1.258, "tone": "#f1f2ee", "r": 0, "height": 7.9, "light": "pin:DP2", "shines": "red"},
+    {"use": "digits", "id": "display", "at": [12.5, 9.525], "count": 2, "w": 25, "h": 19.05, "digit": [7.4, 14.22], "pitch": 12.7, "tone": "#7d858c", "off": "#f1f2ee", "height": 8, "title": {"tr": "İki rakam", "en": "The two digits"}, "info": {"tr": "Çubukların harfleri üstten başlar ve saat yönünde gider: a üstte, b ve c sağda, d altta, e ve f solda, g ortada. Harfin yanındaki 1 sol haneyi, 2 sağ haneyi gösterir. 18 bacak gövdenin altındadır.", "en": "The letters of the bars start at the top and go clockwise: a at the top, b and c on the right, d at the bottom, e and f on the left, g in the middle. The 1 behind a letter means the left digit, the 2 the right one. The 18 legs are under the body."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.8, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 10 mA, typical (max 2.3 V)", "when": {"tr": "Her çubuk için tipik değer, 10 mA'de.", "en": "Typical value for each bar at 10 mA."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de. Çalışırken 5-10 mA yeter.", "en": "The absolute upper edge for one bar at 25 °C. For normal use 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge for one bar at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktalar altta kalacak biçimde tut. Alt sıra soldan sağa: e1, d1, c1, DP1, e2, d2, g2, c2, DP2. Üst sıra soldan sağa: f1, g1, a1, b1, +1, +2, f2, a2, b2.", "en": "Hold it with the dots at the bottom. Bottom row from left to right: e1, d1, c1, DP1, e2, d2, g2, c2, DP2. Top row from left to right: f1, g1, a1, b1, +1, +2, f2, a2, b2."}, "pins": ["e1", "DP2", "f1", "b2"]},
+    {"text": {"tr": "İki ortak artıyı da 5 V'a bağla.", "en": "Connect both common plus legs to 5 V."}, "pins": ["A1", "A2"]},
+    {"text": {"tr": "On dört çubuğun her birini kendi direnciyle bir pine bağla: 330 Ω. 5 V'ta her çubuktan (5 − 1,8) ÷ 330 = yaklaşık 10 mA geçer.", "en": "Connect each of the fourteen bars to a pin with its own resistor of 330 Ω. At 5 V about (5 − 1.8) ÷ 330 = 10 mA flows through each bar."}, "pins": ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "a2", "b2", "c2", "d2", "e2", "f2", "g2"]},
+    {"text": {"tr": "Pini 0 yapınca çubuk yanar, 1 yapınca söner. 74HC595 çıkışları da böyle kullanılır: yakmak istediğin çubuğun bitini 0 gönder. O çiple 560 Ω tak.", "en": "A bar lights up when its pin is 0 and goes out at 1. Use the outputs of a 74HC595 the same way: send a 0 for a bar that should be on. Use 560 Ω with that chip."}, "pins": ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "a2", "b2", "c2", "d2", "e2", "f2", "g2"]},
+    {"text": {"tr": "Her bacağı ayrı olduğu için iki hane aynı anda yanar; haneleri sırayla hızlı hızlı yakan program yazman gerekmez.", "en": "Every bar has its own leg, so both digits are on at the same time; you need no program that lights the digits quickly one after the other."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DA56-11SRWA dual digit numeric display datasheet, Kingbright (DSAP8275, Rev. V.1A, 27 February 2020)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/DA56-11SRWA.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: body 25 x 19.05 mm, 8 mm deep, digits 14.22 mm high and 12.7 mm apart, two rows of nine legs 15.24 mm apart, grid 2.54 mm, the last leg 2.34 mm from the edge, gray face with white bars; leg numbers from the circuit beside it. The legs sit under the body, the pins show where they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Only the SRWA version was checked; other colours have other voltages. The leg numbers are those of the DC56-11, only the diodes are turned round. The 560 Ω for the 74HC595 and how the TPIC6B595 and ULN2003A switch come from the files of those chips, not from this sheet."
+  }
+}

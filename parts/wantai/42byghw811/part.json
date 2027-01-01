@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "wantai/42byghw811",
+  "kind": "part",
+  "brand": "Wantai",
+  "name": "42BYGHW811",
+  "title": {"tr": "Adım motoru, NEMA 17, 2,5 A (42BYGHW811)", "en": "Stepper motor, NEMA 17, 2.5 A (42BYGHW811)"},
+  "category": "motor",
+  "summary": {"tr": "NEMA 17 boyunda, kalın telli ve kuvvetli bir adım motoru: dururken milini 0,47 Nm ile tutar. 3D yazıcılarda ve küçük CNC tezgâhlarında kullanılır. Tam kuvveti için bobin başına 2,5 A ister; A4988 ve DRV8825 kartları bunu veremez.", "en": "A strong stepper of the size NEMA 17 with thick wire in its coils: standing still it holds its shaft with 0.47 Nm. It is used in 3D printers and small CNC machines. For its full strength it wants 2.5 A in each coil; A4988 and DRV8825 boards cannot give that."},
+  "aliases": ["NEMA 17", "NEMA17", "step motor", "stepper motor", "adım motoru", "bipolar", "42 mm", "1.8 derece", "42BYGHW811", "2.5 A", "3D yazıcı motoru", "3D printer motor", "CNC", "4800 g.cm"],
+  "size": [42.3, 72],
+  "pins": [
+    {"id": "A+", "at": [17.34, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "1. bobinin bir ucu. Motorun 6 pinli fişinde 1 numaradır. Kablo renkleri satıcıya göre değişir, renge güvenme.", "en": "One end of coil 1. It is number 1 on the 6-pin connector of the motor. The wire colours differ between sellers, do not rely on them."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,5 A’e göre yapılmıştır. Araya akımı kendi ayarlayan bir adım motoru sürücüsü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil is made for 2.5 A. Put a stepper driver that sets the current itself in between."}, "source": "sheet"}]},
+    {"id": "A-", "label": "A−", "at": [19.88, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "1. bobinin bir ucu. Motorun 6 pinli fişinde 3 numaradır. Kablo renkleri satıcıya göre değişir, renge güvenme.", "en": "One end of coil 1. It is number 3 on the 6-pin connector of the motor. The wire colours differ between sellers, do not rely on them."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,5 A’e göre yapılmıştır. Araya akımı kendi ayarlayan bir adım motoru sürücüsü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil is made for 2.5 A. Put a stepper driver that sets the current itself in between."}, "source": "sheet"}]},
+    {"id": "B+", "at": [22.42, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "2. bobinin bir ucu. Motorun 6 pinli fişinde 4 numaradır. Kablo renkleri satıcıya göre değişir, renge güvenme.", "en": "One end of coil 2. It is number 4 on the 6-pin connector of the motor. The wire colours differ between sellers, do not rely on them."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,5 A’e göre yapılmıştır. Araya akımı kendi ayarlayan bir adım motoru sürücüsü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil is made for 2.5 A. Put a stepper driver that sets the current itself in between."}, "source": "sheet"}]},
+    {"id": "B-", "label": "B−", "at": [24.96, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "2. bobinin bir ucu. Motorun 6 pinli fişinde 6 numaradır. Kablo renkleri satıcıya göre değişir, renge güvenme.", "en": "One end of coil 2. It is number 6 on the 6-pin connector of the motor. The wire colours differ between sellers, do not rely on them."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,5 A’e göre yapılmıştır. Araya akımı kendi ayarlayan bir adım motoru sürücüsü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil is made for 2.5 A. Put a stepper driver that sets the current itself in between."}, "source": "sheet"}]}
+  ],
+  "works": {
+    "as": "stepper",
+    "pins": {"coils": ["A+", "A-", "B+", "B-"]},
+    "turns": {"degrees": 1.8, "speed": 5200},
+    "source": "sheet",
+    "where": "Electrical Specifications, step angle 1.8°. The speed is worked out from 4800 g·cm, 2.5 A and 12 V: at about 2900 steps in a second the motor itself makes as much voltage as the supply"
+  },
+  "drawing": [
+    {"use": "cable", "at": [18.44, 49.75], "color": "#d0332a", "width": 1.35, "z": 3, "points": [[1.11, -8.25], [1.11, -5.5], [1.08, -4.59], [1.0, -3.69], [0.87, -2.79], [0.69, -1.91], [0.45, -1.03], [0.16, -0.17], [-0.24, 0.9], [-0.5, 1.69], [-0.72, 2.49], [-0.88, 3.29], [-1.0, 4.1], [-1.08, 4.92], [-1.1, 5.75], [-1.1, 8.25]]},
+    {"use": "cable", "at": [20.25, 49.75], "color": "#2f5fd0", "width": 1.35, "z": 3, "points": [[0.37, -8.25], [0.37, -5.5], [0.36, -4.58], [0.33, -3.67], [0.28, -2.76], [0.22, -1.84], [0.13, -0.93], [0.03, -0.02], [-0.07, 0.77], [-0.16, 1.6], [-0.23, 2.42], [-0.29, 3.25], [-0.34, 4.09], [-0.36, 4.92], [-0.37, 5.75], [-0.37, 8.25]]},
+    {"use": "cable", "at": [22.05, 49.75], "color": "#2f9e4f", "width": 1.35, "z": 3, "points": [[-0.37, -8.25], [-0.37, -5.5], [-0.36, -4.58], [-0.33, -3.67], [-0.28, -2.76], [-0.22, -1.84], [-0.13, -0.93], [-0.03, -0.02], [0.07, 0.77], [0.16, 1.6], [0.23, 2.42], [0.29, 3.25], [0.34, 4.09], [0.36, 4.92], [0.37, 5.75], [0.37, 8.25]]},
+    {"use": "cable", "at": [23.86, 49.75], "color": "#23272b", "width": 1.35, "z": 3, "points": [[-1.11, -8.25], [-1.11, -5.5], [-1.08, -4.59], [-1.0, -3.69], [-0.87, -2.79], [-0.69, -1.91], [-0.45, -1.03], [-0.16, -0.17], [0.24, 0.9], [0.5, 1.69], [0.72, 2.49], [0.88, 3.29], [1.0, 4.1], [1.08, 4.92], [1.1, 5.75], [1.1, 8.25]]},
+    {"use": "block", "at": [21.15, 43], "w": 7, "h": 2.4, "tone": "#e9e6dc", "r": 0.4, "height": 6, "material": "plastic-white"},
+    {"use": "block", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "tone": "#aeb3b7", "r": 9, "height": 48, "material": "metal"},
+    {"use": "silk-path", "id": "body", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "fill": true, "color": "#c6cacd", "d": "M-15.9 -21.15H15.9L21.15 -15.9V15.9L15.9 21.15H-15.9L-21.15 15.9V-15.9Z", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Kare yüz 42,3 mm kenarlıdır, bu boya NEMA 17 denir. Gövde 48 mm uzunluğundadır. Motor ortamdan 80 °C’ye kadar daha sıcak olabilir, dokunma.", "en": "The square face is 42.3 mm wide; this size is called NEMA 17. The body is 48 mm long. The motor may get up to 80 °C warmer than the room, so do not touch it."}},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "width": 0.35, "color": "#7d8489", "d": "M-15.8 -20.95H15.8L20.95 -15.8V15.8L15.8 20.95H-15.8L-20.95 15.8V-15.8Z"},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 32, "h": 32, "width": 0.3, "color": "#959b9f", "d": "M-15.8 0A15.8 15.8 0 1 1 15.8 0A15.8 15.8 0 1 1 -15.8 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 22, "tone": "#d3d6d9", "height": 50, "material": "metal"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 9, "tone": "#8d9397", "height": 50.1, "material": "metal"},
+    {"use": "shaft", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "from": 50.1, "height": 72, "cut": 0.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 22 ile 24 mm arası uzunluktadır, bir yanı düz kesilmiştir. Kasnağın vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 22 to 24 mm long, with one flat side. The screw of a pulley is tightened onto this flat side."}},
+    {"use": "block", "at": [21.15, 62.4], "w": 10.6, "h": 13, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "id": "plug", "title": {"tr": "Motor fişi", "en": "Motor plug"}, "info": {"tr": "Motorla gelen kablonun ucundaki dört delikli dişi fiş. Kablo yaklaşık 1 m uzunluğundadır ve motordan çıkarılabilir.", "en": "The plug with four holes at the end of the cable that comes with the motor. The cable is about 1 m long and can be taken off the motor."}},
+    {"use": "header", "at": [21.15, 69.8], "cols": 4, "rows": 1, "kind": "female", "height": 2.5},
+    {"use": "silk-text", "at": [17.34, 66.6], "text": "A+", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [19.88, 66.6], "text": "A−", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [22.42, 66.6], "text": "B+", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [24.96, 66.6], "text": "B−", "size": 1.45, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "coilOhms": {"value": 1.25, "source": "sheet", "where": "Electrical Specifications, phase resistance 1.25 Ω"},
+    "supplyMilliamps": {"value": 2500, "source": "sheet", "where": "Electrical Specifications, rated current 2.5 A", "when": {"tr": "Her bobin için üst sınır. Sürücünün akım sınırını bu değere ya da altına ayarla.", "en": "The upper edge for each coil. Set the current limit of the driver to this value or lower."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce bobinleri bul: aynı bobinin iki ucu arasında 1,25 Ω dolayında bir direnç ölçersin, ayrı bobinler arasında bağlantı yoktur.", "en": "Find the coils first: between the two ends of one coil you measure about 1.25 Ω, and there is no connection between different coils."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Güç kapalıyken bağla. A4988’de bir bobin 1A ve 1B’ye, öteki 2A ve 2B’ye gider; DRV8825 kartlarında ise 1A ve 2A ile 1B ve 2B birer çifttir.", "en": "Connect it with the power off. On an A4988 one coil goes to 1A and 1B and the other to 2A and 2B; on DRV8825 boards 1A and 2A are one pair and 1B and 2B the other."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "DRV8825 kartında akım sınırını 1,2 A bırakabilirsin. Motor o zaman tam kuvvetinin yaklaşık yarısını verir ama serin kalır.", "en": "On a DRV8825 board you can leave the current limit at 1.2 A. The motor then gives about half of its full strength but stays cool."}},
+    {"text": {"tr": "Bobine 12 V’u doğrudan verme: 1,25 Ω’dan 9 A’den fazla akım geçmeye çalışır. L298N ve L293D gibi akımı ayarlamayan sürücüler bu motora uymaz.", "en": "Do not put 12 V straight across a coil: more than 9 A would try to flow through 1.25 Ω. Drivers that do not set the current, such as an L298N or L293D, do not suit this motor."}},
+    {"text": {"tr": "Ters dönüyorsa yalnız bir bobinin iki kablosunu değiştir.", "en": "If it turns the wrong way swap the two wires of one coil only."}, "pins": ["A+", "A-"]}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Stepper Motor NEMA-17 2.5A 42BYGHW811, ProtoSupplies", "url": "https://protosupplies.com/product/stepper-motor-nema-17-2-5a-42byghw811/", "accessed": "2027-01-01"},
+    {"id": "sheet", "title": "Wantai Mini Stepper Product Specifications 42BYGHW811-AG99.5 (the same motor with a gearbox), copy at Phidgets", "url": "https://phidgets.com/productfiles/3313/3313_0/Documentation/3313_0_Datasheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Wantai sheet: face 42.3 mm at most, holes 31 mm apart, ring 22 mm, shaft 5 mm wide and 24 mm long, body 48 mm. Colours, the flat side of the shaft and the four-way plug: judged by eye from the photos at ProtoSupplies. The cable is 1 m long in reality. The letters on the plug are only in this drawing. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet belongs to the model with a gearbox; the shop gives the same electrical numbers for the bare motor, but a shaft of 22 mm instead of 24 mm. Which wire of the cable goes to which of the six pins is not stated. Half the strength at 1.2 A is worked out."
+  }
+}

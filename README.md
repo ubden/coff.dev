@@ -77,7 +77,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 ## What it can do
 
 **Build**
-- **213 boards and 1491 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
+- **213 boards and 1613 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
@@ -125,7 +125,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, the drivers of ESP-IDF such as `driver/rmt_tx.h` and `driver/mcpwm.h` do not.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
-- 1024 of the 1491 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
+- 1100 of the 1613 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
 - Camera pictures are not there yet.

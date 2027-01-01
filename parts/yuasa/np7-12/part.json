@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "yuasa/np7-12",
+  "kind": "part",
+  "brand": "Yuasa",
+  "name": "NP7-12 12 V 7 Ah sealed lead battery",
+  "title": {"tr": "12 V 7 Ah kurşun akü (NP7-12)", "en": "12 V 7 Ah lead battery (NP7-12)"},
+  "category": "power",
+  "summary": {"tr": "Alarm santrallerinin ve kesintisiz güç kaynaklarının ağır ama sağlam aküsü. Güneş panelli projeler, büyük robotlar ve 12 V’luk pompalar için saatlerce enerji verir. 2 kilogramdan ağırdır.", "en": "The heavy but sturdy battery of alarm systems and backup supplies. It feeds solar projects, large robots and 12 V pumps for hours. It weighs more than 2 kilograms."},
+  "aliases": ["akü", "kuru akü", "kurşun akü", "bakımsız akü", "12V", "12 V", "7Ah", "7 Ah", "NP7-12", "lead acid battery", "SLA", "VRLA", "AGM", "UPS aküsü", "battery"],
+  "size": [151, 65],
+  "pins": [
+    {"id": "+", "at": [9, 13], "kind": "rail", "style": "flat", "side": "left", "volts": 12, "notes": [{"level": "danger", "text": {"tr": "Akünün uçlarına aynı anda metal değdirme: anahtar, tornavida, bileklik. Kısa devrede 500 A’e yakın akım geçebilir; metal bir anda kızar ve seni yakar.", "en": "Never touch both tabs with metal at the same time: a wrench, a screwdriver, a bracelet. In a short circuit close to 500 A can flow; the metal gets red hot at once and burns you."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "12 V verir. Kartın 5 V ya da 3,3 V pinine bağlama. Kart için LM2596 gibi bir modülle 5 V yap.", "en": "It gives 12 V. Do not connect it to the 5 V or 3.3 V pin of a board. Make 5 V for the board with a module such as the LM2596."}, "source": "sheet"}, {"level": "caution", "text": {"tr": "Akü şarj olurken hidrojen gazı çıkarabilir ve bu gaz patlayabilir. Kapalı, hava almayan bir kutuda şarj etme.", "en": "While charging the battery can give off hydrogen, which can explode. Do not charge it inside a sealed box."}, "source": "sheet"}]},
+    {"id": "-", "label": "−", "at": [9, 32], "kind": "ground", "style": "flat", "side": "left", "notes": [{"level": "info", "text": {"tr": "Siyah kutuplu düz bıçak uç, akünün eksisi. Bütün devrenin GND’si buraya gelir.", "en": "The flat tab at the black pole, the minus of the battery. GND of the whole circuit goes here."}, "source": "series"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [75.5, 32.5], "w": 151, "h": 65, "tone": "#8d9398", "r": 1.5, "height": 90.5, "id": "case", "title": {"tr": "Kapalı kurşun akü", "en": "Sealed lead battery"}, "info": {"tr": "151 × 65 mm, uçlarıyla birlikte 97,5 mm yüksek. İçinde altı hücre vardır, her biri 2 V. Sıvısı cam elyafa emdirilmiştir, akmaz. Biten akü çöpe atılmaz, akü satan yere geri verilir.", "en": "151 × 65 mm and 97.5 mm high with its tabs. It holds six cells of 2 V each. Its liquid is soaked up in glass fibre and does not run out. An old battery does not go into the bin; give it back to a shop that sells them."}},
+    {"use": "block", "at": [75.5, 32.5], "w": 148, "h": 62, "tone": "#2b2f34", "r": 1.2, "height": 92.5},
+    {"use": "silk-path", "at": [75.5, 32.5], "w": 139, "h": 57, "d": "M-69.5 -28.5H69.5V28.5H-69.5Z", "width": 0.35, "color": "#4d545b"},
+    {"use": "block", "at": [9, 13], "w": 11, "h": 10, "tone": "#b3261e", "r": 0.8, "height": 93.5},
+    {"use": "block", "at": [9, 13], "w": 4.75, "h": 2.2, "tone": "#cfd3d6", "r": 0.1, "height": 97.5, "material": "metal"},
+    {"use": "silk-text", "at": [18.5, 13], "text": "+", "size": 7, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [9, 32], "w": 11, "h": 10, "tone": "#16181b", "r": 0.8, "height": 93.5},
+    {"use": "block", "at": [9, 32], "w": 4.75, "h": 2.2, "tone": "#cfd3d6", "r": 0.1, "height": 97.5, "material": "metal"},
+    {"use": "silk-text", "at": [18.5, 32], "text": "−", "size": 7, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [88, 22], "text": "NP7-12", "size": 12, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [88, 38], "text": "12 V  7 Ah", "size": 8, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [88, 50], "text": "SEALED LEAD BATTERY", "size": 4.4, "weight": 700, "color": "#b9c0c6"}
+  ],
+  "limits": {
+    "railMilliampsMax": {"value": 48000, "source": "sheet", "where": "page 2, maximum discharge current 1m (A): 48", "when": {"tr": "Üst sınır, en çok bir dakika için. Uzun süre için üretici bir sınır yazmaz.", "en": "The upper edge, for one minute at most. For a long time the maker names no limit."}},
+    "capacityMilliampHours": {"value": 7000, "source": "sheet", "where": "page 1, 20-hour rate capacity to 1.75 V for each cell at 20 °C: 7 Ah", "when": {"tr": "20 saatte boşaltırken, yani yaklaşık 350 mA ile. 10 saatte boşaltınca 6400 mAh.", "en": "When it is emptied in 20 hours, at about 350 mA. Emptied in 10 hours it is 6400 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Artı kabloya, aküye yakın bir yerde sigorta koy. Küçük projelerde 5 A uygundur. Bu adımı atlama.", "en": "Put a fuse into the plus wire close to the battery. 5 A suits small projects. Do not skip this step."}, "pins": ["+"]},
+    {"text": {"tr": "Kabloları 4,75 mm’lik yassı dişi uçla (Faston) tak. Önce eksiyi, sonra artıyı bağla; sökerken tersini yap.", "en": "Plug the wires on with flat female connectors of 4.75 mm (Faston). Connect minus first and then plus; take them off the other way round."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. 350 mA çeken bir devre 7000 ÷ 350 = yaklaşık 20 saat çalışır. Akım büyüdükçe süre hesaptan da kısa olur.", "en": "How long it lasts: capacity ÷ current. A circuit that draws 350 mA runs for 7000 ÷ 350 = about 20 hours. With a larger current the time is even shorter than this."}},
+    {"text": {"tr": "Gerilim 10,5 V’a inince kullanmayı bırak. Boş bekleyen kurşun akü bozulur; kaldırmadan önce şarj et.", "en": "Stop when the voltage has fallen to 10.5 V. A lead battery that stands empty is damaged; charge it before you put it away."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yalnız 12 V kurşun akü için yapılmış bir şarj aletiyle, en çok 1,75 A ile şarj et.", "en": "Charge it only with a charger made for 12 V lead batteries, with 1.75 A at most."}}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "Yuasa Technical Data Sheet NP7-12, NP series, GS Yuasa (German issue, copy at RS)", "url": "https://docs.rs-online.com/c9be/A700000015871462.pdf", "accessed": "2027-01-01"},
+    {"id": "series", "title": "NP/NPX Series sealed rechargeable lead-acid batteries, 10-2020, GS Yuasa Energy Solutions (copy at a shop)", "url": "https://cdn.shopify.com/s/files/1/0011/4235/8052/files/Spec_Sheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 151 x 65 x 97.5 mm with the tabs: data sheet. Plus and minus both at the left end, layout 4: series sheet. The exact place of the tabs, the colours and the label are judged from the photo; no logo. Seen from above. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "12 V is the nominal voltage; this laboratory keeps it there and does not let the battery empty. Another version, NP7-12L with wider tabs, may give more current. The fuse of 5 A is our own advice. Distances of the tabs are judged."
+  }
+}

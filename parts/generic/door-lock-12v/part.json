@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "generic/door-lock-12v",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Solenoid door lock, 12 V",
+  "title": {"tr": "Elektrikli dolap kilidi, bobinli (12 V, 0,9 A)", "en": "Electric door lock with a coil (12 V, 0.9 A)"},
+  "category": "motor",
+  "summary": {"tr": "Akım verince dilini içeri çeken küçük elektrikli kilit. Şifreli ya da kartlı açılan bir dolap veya kutu için uygundur. Akım yokken kilitli kalır; dile yandan kuvvet binerse çekemeyebilir.", "en": "A small electric lock that pulls its latch in when current flows. It suits a cabinet or box that opens with a code or a card. Without current it stays locked; if a force presses on the latch from the side it may not be able to pull it in."},
+  "aliases": ["kapı kilidi", "elektrikli kilit", "dolap kilidi", "door lock", "solenoid lock", "solenoid kilit", "selenoid kilit", "electric lock", "elektromıknatıs", "electromagnet", "12 V", "RFID kilit", "RFID lock", "cabinet lock"],
+  "size": [42, 88],
+  "pins": [
+    {"id": "+", "at": [19.73, 86.2], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo, 12 V kaynağın artısına. Bobin iki yönde de çalışır; buradaki + yalnız diyodu doğru koyman içindir.", "en": "The red wire, to the plus of a 12 V supply. The coil works either way round; the + here only helps you to place the diode."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 12 V’ta 900 mA’e kadar çeker. Araya MOSFET ya da röle modülü koy.", "en": "Do not connect it straight to a pin of the board. The coil draws up to 900 mA at 12 V. Put a MOSFET or a relay module in between."}, "source": "shop"}]},
+    {"id": "-", "label": "−", "at": [22.27, 86.2], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil"], "notes": [{"level": "info", "text": {"tr": "Mavi kablo, MOSFET’in D bacağına ya da MOSFET modülünün çıkışına.", "en": "The blue wire, to D of a MOSFET or to the output of a MOSFET module."}, "source": "shop"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 12 V’ta 900 mA’e kadar çeker. Araya MOSFET ya da röle modülü koy.", "en": "Do not connect it straight to a pin of the board. The coil draws up to 900 mA at 12 V. Put a MOSFET or a relay module in between."}, "source": "shop"}, {"level": "caution", "text": {"tr": "En çok 20 saniye açık tut. Daha uzun sürerse bobin aşırı ısınabilir.", "en": "Keep it on for 20 seconds at most. After that the coil can overheat."}, "source": "shop"}]}
+  ],
+  "works": {
+    "as": "solenoid",
+    "pins": {"one": "+", "other": "-"},
+    "pulls": {"at": 9, "holds": 2.9},
+    "source": "shop",
+    "where": "Driving the Solenoid: it operates down to 9 V with less pull. The voltage at which it lets go is not stated; 32 % of the pull voltage is assumed, as worked out for the similar coil TAU0730TM-14"
+  },
+  "drawing": [
+    {"use": "cable", "at": [19.38, 70.5], "color": "#d0332a", "width": 1.3, "z": 4, "points": [[0.62, -10.5], [0.62, -3.65], [0.6, -2.94], [0.53, -2.24], [0.42, -1.54], [0.26, -0.85], [0.06, -0.17], [-0.18, 0.5], [-0.18, 0.5], [-0.41, 1.17], [-0.56, 1.84], [-0.63, 2.52], [-0.62, 3.2], [-0.53, 3.88], [-0.37, 4.57], [-0.15, 5.32], [0.01, 5.88], [0.13, 6.45], [0.23, 7.02], [0.29, 7.59], [0.34, 8.17], [0.35, 8.75], [0.35, 10.5]]},
+    {"use": "cable", "at": [22.55, 70.5], "color": "#2f5fd0", "width": 1.3, "z": 4, "points": [[-0.55, -10.5], [-0.55, -3.62], [-0.53, -2.92], [-0.47, -2.22], [-0.38, -1.53], [-0.24, -0.85], [-0.06, -0.17], [0.15, 0.5], [0.15, 0.5], [0.35, 1.17], [0.48, 1.84], [0.55, 2.51], [0.54, 3.19], [0.47, 3.87], [0.33, 4.56], [0.15, 5.3], [0.02, 5.87], [-0.09, 6.44], [-0.17, 7.01], [-0.23, 7.59], [-0.27, 8.17], [-0.28, 8.75], [-0.28, 10.5]]},
+    {"use": "block", "at": [21, 37.5], "w": 42, "h": 53, "tone": "#b9b6ae", "r": 1.5, "height": 1.4, "material": "metal"},
+    {"use": "silk-path", "at": [5, 23.5], "w": 3.6, "h": 7.2, "d": "M-1.8 -1.8A1.8 1.8 0 0 1 1.8 -1.8V1.8A1.8 1.8 0 0 1 -1.8 1.8Z", "fill": true, "color": "#1d2124"},
+    {"use": "silk-path", "at": [5, 53.9], "w": 3.6, "h": 7.2, "d": "M-1.8 -1.8A1.8 1.8 0 0 1 1.8 -1.8V1.8A1.8 1.8 0 0 1 -1.8 1.8Z", "fill": true, "color": "#1d2124"},
+    {"use": "silk-path", "at": [37, 23.5], "w": 3.6, "h": 7.2, "d": "M-1.8 -1.8A1.8 1.8 0 0 1 1.8 -1.8V1.8A1.8 1.8 0 0 1 -1.8 1.8Z", "fill": true, "color": "#1d2124"},
+    {"use": "silk-path", "at": [37, 53.9], "w": 3.6, "h": 7.2, "d": "M-1.8 -1.8A1.8 1.8 0 0 1 1.8 -1.8V1.8A1.8 1.8 0 0 1 -1.8 1.8Z", "fill": true, "color": "#1d2124"},
+    {"use": "block", "at": [21, 7.2], "w": 10, "h": 12.4, "tone": "#8d8880", "r": 0.4, "height": 18, "id": "latch", "material": "metal", "moves": [0, 9.6], "title": {"tr": "Kilit dili", "en": "Latch"}, "info": {"tr": "10 mm dışarı çıkan eğik uçlu metal dil. Akım gelince gövdenin içine girer, akım kesilince içindeki yay onu yeniden dışarı iter. Kapak ve siyah klips sökülünce dil dört yönden birine çevrilebilir.", "en": "A slanted metal latch that sticks out 10 mm. It goes into the body when current flows; when the current stops a spring inside pushes it out again. With the cover and the black clip removed the latch can be turned to any of four directions."}},
+    {"use": "silk-path", "at": [21, 4.6], "w": 9.4, "h": 6.4, "d": "M-4.7 -3.2H4.7V3.2H-4.7Z", "fill": true, "color": "#a9a49b", "moves": [0, 9.6]},
+    {"use": "barrel", "at": [21, 11.2], "d": 18, "length": 1, "tone": "#c79a3e", "z": 13, "material": "gold", "moves": [0, 0]},
+    {"use": "block", "at": [21, 38], "w": 24, "h": 52, "tone": "#c4c0b6", "r": 0.8, "height": 28, "material": "metal", "id": "cover", "moves": [0, 0], "title": {"tr": "Çelik gövde", "en": "Steel case"}, "info": {"tr": "İçinde bobin ve yay vardır. 20 saniyeden uzun açık kalırsa bobin aşırı ısınabilir.", "en": "Inside are the coil and the spring. The coil can overheat if it stays on for more than 20 seconds."}},
+    {"use": "disc", "at": [28, 54.3], "d": 4.6, "tone": "#dedbd2", "height": 28.8, "material": "metal", "moves": [0, 0]},
+    {"use": "silk-path", "at": [28, 54.3], "w": 3, "h": 0.6, "d": "M-1.5 0H1.5", "width": 0.6, "color": "#5d5a54", "rot": 40, "moves": [0, 0]},
+    {"use": "disc", "at": [14.4, 34.4], "d": 4.6, "tone": "#dedbd2", "height": 28.8, "material": "metal", "moves": [0, 0]},
+    {"use": "silk-path", "at": [14.4, 34.4], "w": 3, "h": 0.6, "d": "M-1.5 0H1.5", "width": 0.6, "color": "#5d5a54", "rot": 40, "moves": [0, 0]},
+    {"use": "block", "at": [21, 84], "w": 7.6, "h": 7, "tone": "#efefeb", "r": 0.3, "height": 5.5, "id": "plug", "material": "plastic-white", "title": {"tr": "İki telli beyaz fiş", "en": "White plug with two wires"}, "info": {"tr": "Kabloları 250 mm uzunluğundadır. Delikleri breadboard’a uymaz; fişi kesip telleri vidalı uca bağlamak en kolayıdır.", "en": "Its wires are 250 mm long. Its holes do not fit a breadboard; the easiest way is to cut it off and put the wires into a screw terminal."}},
+    {"use": "block", "at": [19.73, 86.2], "w": 1.2, "h": 1.2, "tone": "#33383c", "r": 0.1, "height": 5.55},
+    {"use": "block", "at": [22.27, 86.2], "w": 1.2, "h": 1.2, "tone": "#33383c", "r": 0.1, "height": 5.55}
+  ],
+  "limits": {
+    "coilOhms": {"value": 13.7, "source": "shop", "where": "Technical Specifications, current 850-900 mA measured at 12 V: 12 V / 0.875 A = 13.7 Ω"},
+    "supplyVoltsMin": {"value": 9, "source": "shop", "where": "Technical Specifications, operating voltage range 9 - 12 V DC", "when": {"tr": "Daha az kuvvetle çeker.", "en": "It pulls with less force."}},
+    "supplyVoltsMax": {"value": 12, "source": "shop", "where": "Technical Specifications, operating voltage range 9 - 12 V DC, 12 V typical", "when": {"tr": "Çalışma aralığının üst ucu, en çok 20 saniye açıkken.", "en": "Upper end of the working range, on for 20 seconds at most."}},
+    "supplyMilliamps": {"value": 900, "source": "shop", "where": "Technical Specifications, current energized 850-900 mA (measured)", "when": {"tr": "12 V ile, dil içerideyken de çeker. Aralığın üst ucu.", "en": "At 12 V, also while the latch is held in. Upper end of the range."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 1 A veren bir 12 V kaynağın artısına, mavi kabloyu bir MOSFET’in D bacağına (örneğin IRLZ44N) bağla. S bacağı GND’ye gider, kartın GND’si de oraya bağlanır.", "en": "Connect the red wire to the plus of a 12 V supply for at least 1 A and the blue wire to D of a MOSFET (for example an IRLZ44N). S goes to GND and GND of the board goes there too."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu + tarafına gelsin. Kapanırken oluşan gerilim vuruşunu bu diyot tutar.", "en": "Put a 1N4007 across the two ends of the coil, with its ring on the + side. This diode catches the voltage spike at switching off."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Programda kilidi 3 ile 5 saniye açık tut, sonra kapat. Beklemeyi ve kapatmayı, kilidi açan satırın hemen altına yaz; böylece kilit yanlışlıkla açık kalmaz.", "en": "In the program keep the lock open for 3 to 5 seconds, then switch it off. Write the waiting and the switching off right below the line that opens it, so that it does not stay on by mistake."}},
+    {"text": {"tr": "Kapı dile dayanıyorsa kilit açılmayabilir. Kapıyı elinle hafifçe itince dil serbest kalır.", "en": "If the door presses on the latch the lock may not open. Push the door a little with your hand and the latch is free."}},
+    {"text": {"tr": "Elektrik kesilince kilit kapalı kalır. İçinde biri kalabilecek yerde kullanma ve dolabı açacak ikinci bir yol bırak.", "en": "When the power fails the lock stays shut. Do not use it where somebody could be locked in, and leave a second way to open the cabinet."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Solenoid Electric Door Lock 12V 0.9A, ProtoSupplies (measures, photos and own measurement)", "url": "https://protosupplies.com/product/solenoid-electric-door-lock-12v-0-9a/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "ProtoSupplies page: drawing with case 53 mm long, 24 mm wide and 28 mm high, base plate 42 mm wide, slots 32 mm apart, latch 10 x 10 mm that starts 8 mm above the base and moves 10 mm. Places of the screws and slots measured in that drawing; colours, brass ring, screws and plug judged by eye from the photos. The wires are 250 mm long in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Sold by many makers under many names; current and measures are those of one shop, which measured the current itself. The voltage at which the coil lets go is an assumption. The kind of plug is not stated. The latch is drawn from the base upwards, in reality it starts 8 mm above it."
+  }
+}

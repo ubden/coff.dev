@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "microchip/tc4420cpa",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "TC4420CPA",
+  "title": {"tr": "Güçlü MOSFET sürücü, 6 A tepe (TC4420)", "en": "Strong MOSFET driver, 6 A peak (TC4420)"},
+  "category": "driver",
+  "summary": {"tr": "Tek kanallı, çok güçlü kapı sürücü. Bir anlığına 6 A verir, TC4427A'nın dört katı; büyük ya da birkaç MOSFET'i birlikte hızlı PWM ile açıp kapatırken işe yarar. 3,3 V'luk sinyali 12 V yapar. Her güç bacağından iki tane vardır, ikisi de bağlanmalıdır.", "en": "A very strong gate driver with a single channel. For an instant it gives 6 A, four times as much as a TC4427A; that helps when a large MOSFET or several of them are switched with fast PWM. It turns a 3.3 V signal into 12 V. Its power legs come in pairs and both of each pair must be connected."},
+  "aliases": ["TC4420", "TC4420CPA", "TC4420EPA", "4420", "gate driver", "MOSFET driver", "kapı sürücü", "MOSFET sürücü", "seviye dönüştürücü", "level shifter", "PWM", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "VDD1", "label": "VDD", "at": [0.4, 1.27], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "MOSFET'in kapısına verilecek gerilim budur: 4,5 V ile 18 V arası. 12 V uygundur. İki VDD bacağını da bağla.", "en": "This is the voltage the gate of the MOSFET gets: 4.5 V to 18 V. 12 V is fine. Connect both VDD legs."}, "source": "datasheet"}]},
+    {"id": "IN", "label": "INPUT", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Giriş. OUTPUT bunu aynen izler. 2,4 V'un üstü 1 sayılır, 3,3 V'luk kart yeter.", "en": "The input. OUTPUT follows it. More than 2.4 V count as a 1, so a 3.3 V board is enough."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left"},
+    {"id": "GND4", "label": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İki GND bacağını da kısa kablolarla GND'ye bağla.", "en": "Connect both GND legs to GND with short wires."}, "source": "datasheet"}]},
+    {"id": "GND5", "label": "GND", "at": [8.02, 8.89], "kind": "ground", "style": "lead", "side": "right"},
+    {"id": "OUT6", "label": "OUTPUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine bağlama: 1 iken VDD gerilimi çıkar, yani 12 V.", "en": "Do not connect it to a pin of the board: at 1 it carries the voltage of VDD, that is 12 V."}, "source": "datasheet"}]},
+    {"id": "OUT7", "label": "OUTPUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "6 numaralı bacakla içeride aynı çıkıştır. İkisini de kapıya bağla.", "en": "Inside it is the same output as leg 6. Connect both to the gate."}, "source": "datasheet"}]},
+    {"id": "VDD8", "label": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right"}
+  ],
+  "joined": [["VDD1", "VDD8"], ["GND4", "GND5"], ["OUT6", "OUT7"]],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TC4420"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. VDD, GND ve OUTPUT ikişer bacaktadır; akım ikiye bölününce bacaklar ve kablolar daha az zorlanır. Bir kovayı hortumla doldurmak gibidir: MOSFET'in kapısı kovadır, kalın hortum onu çabuk doldurur.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. VDD, GND and OUTPUT each have two legs; the current is shared, so legs and wires are strained less. It is like filling a bucket with a hose: the gate of the MOSFET is the bucket and a thick hose fills it quickly."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 3, DC Characteristics, VDD, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "page 3, DC Characteristics, VDD, max", "when": {"tr": "Çalışma aralığının üst ucu. 20 V kesin üst sınırdır.", "en": "The top end of the working range. 20 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "page 3, power supply current at VIN = 3 V and 25 °C, max (0.45 mA typical); page 4, over the whole temperature range, max 3 mA", "when": {"tr": "Durağan hâlde, giriş 3 V ve çevre 25 °C iken en çok; çok sıcakta 3 mA'ye çıkabilir. Hızlı PWM'de daha çok akım ister.", "en": "At rest, at most, with the input at 3 V and at 25 °C; in great heat it can be 3 mA. With fast PWM it needs more."}},
+    "inputHighVoltsMin": {"value": 2.4, "source": "datasheet", "where": "page 3, DC Characteristics, logic 1, high input voltage, min", "when": {"tr": "VDD kaç volt olursa olsun değişmez.", "en": "It stays the same whatever VDD is."}},
+    "ioVoltsMax": {"value": 18, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, input voltage up to VDD + 0.3 V", "when": {"tr": "Girişe VDD'den fazlasını verme.", "en": "Do not give the input more than VDD."}},
+    "ioMilliampsMax": {"value": 6000, "source": "datasheet", "where": "page 3, DC Characteristics, peak output current, 6 A typical at VDD = 18 V", "when": {"tr": "Yalnız bir anlık tepe, sürekli değer değildir. MOSFET'in kapısı akımı zaten yalnız açılıp kapanırken çeker.", "en": "Only a peak for an instant, not a steady value. The gate of a MOSFET draws current only while it switches anyway."}},
+    "powerWattsMax": {"value": 0.73, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, power dissipation, PDIP, up to 70 °C", "when": {"tr": "Bütün çip için kesin üst sınırdır.", "en": "The absolute upper edge for the whole chip."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"OUT6": ["copy", "IN"]},
+    "levels": {"up": 2.4, "down": 0.8, "of": "volts"},
+    "drive": [{"supply": 6.3, "high": [[0.444, 100]], "low": [[0.25, 100]]}, {"supply": 12, "high": [[0.29, 100]], "low": [[0.172, 100]]}, {"supply": 15, "high": [[0.233, 100]], "low": [[0.14, 100]]}],
+    "source": "datasheet",
+    "where": "Page 1 (TC4420 does not invert); page 6, Figures 2-10 and 2-12, resistance of the output at 100 mA, typical at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "İki VDD bacağını 12 V'un artısına, iki GND bacağını eksisine bağla. Kartın GND'si de buraya gelir. VDD ile GND arasına, çipe çok yakın 100 nF ve 4,7 µF koy.", "en": "Connect both VDD legs to the plus of 12 V and both GND legs to its minus. GND of the board goes here too. Put 100 nF and 4.7 µF between VDD and GND very close to the chip."}, "pins": ["VDD1", "VDD8", "GND4", "GND5"]},
+    {"text": {"tr": "INPUT'u kartın PWM verebilen bir pinine doğrudan bağla.", "en": "Connect INPUT straight to a pin of the board that can do PWM."}, "pins": ["IN"]},
+    {"text": {"tr": "İki OUTPUT bacağını birleştir ve MOSFET'in G bacağına götür. Kablo kısa olsun; uzun kabloda kapı gerilimi salınır.", "en": "Join both OUTPUT legs and lead them to leg G of the MOSFET. Keep the wire short; on a long one the gate voltage swings."}, "pins": ["OUT6", "OUT7"]},
+    {"text": {"tr": "MOSFET'in S bacağı GND'ye, D bacağı yükün eksisine gider. Yük motorsa iki ucuna bir diyot koy, çizgili ucu artı tarafa gelsin.", "en": "S of the MOSFET goes to GND, D to the minus of the load. If the load is a motor put a diode across it with its ring on the plus side."}},
+    {"text": {"tr": "Ters çalışan kardeşi TC4429'dur: görünüşü ve bacakları aynıdır, kart 0 verince MOSFET'i açar. Takmadan önce numarayı oku.", "en": "The relative that works the other way round is the TC4429: it looks the same and has the same legs, but switches the MOSFET on when the board gives 0. Read the number before you plug it in."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TC4420/TC4429 6A high-speed MOSFET drivers datasheet, Microchip (DS21419D)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21419D.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Microchip datasheet DS21419D, page 1 (package types, 8-pin PDIP, TC4420). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The resistance of the output is read from Figures 2-10 and 2-12; the second one ends at 6.3 V, so that value also serves at 5 V. The 100 nF and 4.7 µF are common practice. The calculation switches at 2.4 V and 0.8 V; the real threshold lies between them."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "generic/sw-520d",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "SW-520D tilt switch (ball switch)",
+  "title": {"tr": "Eğim anahtarı (SW-520D)", "en": "Tilt switch (SW-520D)"},
+  "category": "switch",
+  "summary": {"tr": "İçinde yuvarlanan bir bilye olan küçük tüp. Bacakları aşağı bakarken bilye iki bacağı birleştirir, yan yatınca ya da ters dönünce ayırır. Kapağı açılınca çalan kutu ya da devrilince duran oyuncak için yeter. Açı ölçmez, yalnız dik mi değil mi söyler.", "en": "A small tube with a ball that rolls inside. With its legs pointing down the ball joins the two legs, lying down or upside down it lets go. Enough for a box that beeps when it is opened or a toy that stops when it falls over. It does not measure an angle, it only tells upright or not."},
+  "aliases": ["SW-520D", "SW520D", "tilt switch", "ball switch", "eğim anahtarı", "eğim sensörü", "bilyeli anahtar", "tilt sensor", "devrilme", "titreşim"],
+  "size": [5.5, 24],
+  "pins": [
+    {"id": "1", "at": [1.48, 23.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki bacak aynıdır, hangisinin nereye gittiği fark etmez.", "en": "Both legs are the same, it does not matter which goes where."}, "source": "proto"}]},
+    {"id": "2", "at": [4.02, 23.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Bilye sallanırken sıçrar ve kontak çok kısa süre açılır. Satıcının ölçümünde sıçrama yaklaşık 66 ms sürmüş; programda 100 ms bekleyip yeniden oku.", "en": "The ball jumps when it is shaken and the contact opens for a very short time. In a measurement of the shop it bounced for about 66 ms; wait 100 ms in the program and read again."}, "source": "proto"}, {"level": "danger", "text": {"tr": "En çok 20 V ve 30 mA içindir. Prizdeki elektriği bununla açıp kapatma, bu program da prizle ilgili değildir.", "en": "It is made for 20 V and 30 mA at most. Never switch mains electricity with it; this program is not about the mains."}, "source": "proto"}]}
+  ],
+  "contacts": [["1", "2"]],
+  "drawing": [
+    {"use": "leg", "at": [1.48, 13], "to": [0, 10.7], "width": 0.5},
+    {"use": "leg", "at": [4.02, 13], "to": [0, 10.7], "width": 0.5},
+    {"use": "barrel", "id": "body", "at": [2.75, 6.75], "d": 5.5, "length": 13.5, "tone": "#17191c", "material": "plastic-black", "title": {"tr": "Bilyeli tüp", "en": "Tube with a ball"}, "info": {"tr": "İçinde serbestçe yuvarlanan metal bir bilye vardır. Bacaklar aşağı bakınca bilye dibe iner ve iki bacağa birden değer.", "en": "A metal ball rolls freely inside. When the legs point down the ball drops to the bottom and touches both legs."}},
+    {"use": "silk-text", "at": [2.75, 6.75], "text": "SW-520D", "size": 1.9, "weight": 600, "rot": -90, "color": "#dfe3e6"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 20, "source": "proto", "where": "Technical specifications, maximum ratings 20V", "when": {"tr": "Kesin üst sınırdır. Kartın 3,3 V ya da 5 V gerilimiyle kullan.", "en": "The absolute upper edge. Use it with the 3.3 V or 5 V of your board."}},
+    "switchMilliampsMax": {"value": 30, "source": "proto", "where": "Technical specifications, maximum ratings 30mA", "when": {"tr": "Kesin üst sınırdır. Bir LED olur, motor ya da röle olmaz.", "en": "The absolute upper edge. An LED is fine, a motor or a relay is not."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir bacağını GND'ye, öbürünü bir dijital pine bağla.", "en": "Connect one leg to GND and the other to a digital pin."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programda pini INPUT_PULLUP yap. Dikken 0, eğilince 1 okursun.", "en": "Set the pin to INPUT_PULLUP in the program. You read 0 while it stands upright and 1 when it is tilted."}},
+    {"text": {"tr": "Burada üstüne tıklamak onu dik tutmak demektir: kontak kapanır.", "en": "Here a click on it means holding it upright: the contact closes."}},
+    {"text": {"tr": "Yaklaşık 45 derecenin yakınında kararsızdır. Projede ya açıkça dik ya da açıkça yatık dursun.", "en": "Near about 45 degrees it cannot decide. In your project let it be clearly upright or clearly lying."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "SW-520D ball tilt switch sensor, ProtoSupplies: measures, ratings, photo", "url": "https://protosupplies.com/product/sw-520d-ball-tilt-switch-sensor-2-pack/", "accessed": "2027-01-01"},
+    {"id": "handson", "title": "Tilt sensor module, Handson Technology: drawing of the switch", "url": "https://www.handsontec.com/dataspecs/sensor/Tilt%20Sensor-SW520.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Body 13.5 x 5.5 mm and legs of 10 mm: ProtoSupplies. The legs are 2.5 mm apart in the drawing of Handson Technology; 2.54 mm is drawn so that it fits a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "Shops name different angles for this switch: about 45 degrees here, 15 degrees elsewhere. No sheet of the maker could be opened. The switch is opened and closed by a click, it does not follow the angle of the part."
+  }
+}

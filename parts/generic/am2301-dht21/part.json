@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "generic/am2301-dht21",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "AM2301 humidity and temperature sensor in a housing (DHT21)",
+  "title": {"tr": "Kutulu nem ve sıcaklık sensörü (AM2301)", "en": "Humidity and temperature sensor in a housing (AM2301)"},
+  "category": "sensor",
+  "summary": {"tr": "DHT22'nin siyah, delikli bir kutudaki kardeşi. Delikten vidalanır ve kablosu hazırdır; sera, kuluçka makinesi ya da akvaryum üstü için kart kutusunun dışına takılır. İçindeki direnç zayıftır, 5 kΩ dolayında bir direnç de sen ekle. DHT22 için yazılan program bununla da çalışır.", "en": "The brother of the DHT22 in a black box with holes. It has a hole for a screw and a cable, so it goes outside the box of your board: in a greenhouse, an incubator or above a fish tank. The resistor inside is weak, so add one of about 5 kΩ yourself. A program written for the DHT22 works with it too."},
+  "aliases": ["AM2301", "AM2301A", "DHT21", "DHT-21", "kutulu nem sensörü", "nem sensörü", "sıcaklık sensörü", "humidity", "temperature", "sera", "greenhouse", "kuluçka", "incubator"],
+  "size": [27, 88],
+  "pins": [
+    {"id": "VCC", "at": [8.42, 87.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel.", "en": "The red wire."}, "source": "esp"}, {"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico'nun yanında 5 V verirsen veri hattı da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the data line also rises to 5 V and can damage the pin of the board."}, "source": "esp"}]},
+    {"id": "DATA", "at": [13.5, 87.6], "kind": "io", "style": "lead", "side": "bottom", "functions": ["DHT data"], "notes": [{"level": "caution", "text": {"tr": "Sarı tel. DATA ile VCC arasına 5 kΩ ile 10 kΩ arasında bir direnç koy; yoksa program \"nan\" gösterebilir.", "en": "The yellow wire. Put a resistor of 5 to 10 kΩ between DATA and VCC; without it the program may show \"nan\"."}, "source": "esp"}]},
+    {"id": "GND", "at": [18.58, 87.6], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah tel.", "en": "The black wire."}, "source": "esp"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [8.42, 82.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [10.21, 70.3], "color": "#cf3a30", "width": 1.3, "z": 3, "points": [[1.79, -12.3], [1.69, -10.56], [1.42, -8.4], [1.02, -5.92], [0.53, -3.21], [-0.0, -0.38], [-0.53, 2.49], [-1.02, 5.29], [-1.42, 7.92], [-1.69, 10.29], [-1.79, 12.3]]},
+    {"use": "leg", "at": [13.5, 82.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [13.5, 70.3], "color": "#e0b62a", "width": 1.3, "z": 3, "points": [[0.0, -12.3], [0.0, -10.56], [0.0, -8.4], [-0.0, -5.92], [-0.0, -3.21], [0.0, -0.38], [0.0, 2.49], [-0.0, 5.29], [0.0, 7.92], [0.0, 10.29], [0.0, 12.3]]},
+    {"use": "leg", "at": [18.58, 82.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [16.79, 70.3], "color": "#23272b", "width": 1.3, "z": 3, "points": [[-1.79, -12.3], [-1.69, -10.56], [-1.42, -8.4], [-1.02, -5.92], [-0.53, -3.21], [0.0, -0.38], [0.53, 2.49], [1.02, 5.29], [1.42, 7.92], [1.69, 10.29], [1.79, 12.3]]},
+    {"use": "block", "at": [13.5, 55.5], "w": 8.6, "h": 7, "tone": "#1c1e21", "r": 0.6, "height": 8, "material": "plastic-black"},
+    {"use": "block", "at": [13.5, 4.5], "w": 17, "h": 9, "tone": "#1f2124", "r": 2.4, "height": 5, "material": "plastic-black"},
+    {"use": "mounting-hole", "at": [13.5, 3.6], "d": 3.6},
+    {"use": "block", "id": "housing", "at": [13.5, 30], "w": 27, "h": 45, "tone": "#25282b", "r": 2.4, "height": 13.5, "material": "plastic-black", "title": {"tr": "Delikli kutu", "en": "Housing with holes"}, "info": {"tr": "Hava deliklerden girer. Kutu su geçirmez değildir; damlamayan bir yere, delikler aşağı ya da yana bakacak biçimde as.", "en": "Air comes in through the holes. The box is not waterproof; hang it where no water drips, with the holes facing down or to the side."}},
+    {"use": "silk-path", "at": [13.5, 28], "w": 14, "h": 24, "fill": true, "color": "#08090a", "d": "M-6.9 -14A0.9 0.9 0 1 0 -5.1 -14A0.9 0.9 0 1 0 -6.9 -14ZM-2.9 -14A0.9 0.9 0 1 0 -1.1 -14A0.9 0.9 0 1 0 -2.9 -14ZM1.1 -14A0.9 0.9 0 1 0 2.9 -14A0.9 0.9 0 1 0 1.1 -14ZM5.1 -14A0.9 0.9 0 1 0 6.9 -14A0.9 0.9 0 1 0 5.1 -14ZM-6.9 -10A0.9 0.9 0 1 0 -5.1 -10A0.9 0.9 0 1 0 -6.9 -10ZM-2.9 -10A0.9 0.9 0 1 0 -1.1 -10A0.9 0.9 0 1 0 -2.9 -10ZM1.1 -10A0.9 0.9 0 1 0 2.9 -10A0.9 0.9 0 1 0 1.1 -10ZM5.1 -10A0.9 0.9 0 1 0 6.9 -10A0.9 0.9 0 1 0 5.1 -10ZM-6.9 -6A0.9 0.9 0 1 0 -5.1 -6A0.9 0.9 0 1 0 -6.9 -6ZM-2.9 -6A0.9 0.9 0 1 0 -1.1 -6A0.9 0.9 0 1 0 -2.9 -6ZM1.1 -6A0.9 0.9 0 1 0 2.9 -6A0.9 0.9 0 1 0 1.1 -6ZM5.1 -6A0.9 0.9 0 1 0 6.9 -6A0.9 0.9 0 1 0 5.1 -6ZM-6.9 -2A0.9 0.9 0 1 0 -5.1 -2A0.9 0.9 0 1 0 -6.9 -2ZM-2.9 -2A0.9 0.9 0 1 0 -1.1 -2A0.9 0.9 0 1 0 -2.9 -2ZM1.1 -2A0.9 0.9 0 1 0 2.9 -2A0.9 0.9 0 1 0 1.1 -2ZM5.1 -2A0.9 0.9 0 1 0 6.9 -2A0.9 0.9 0 1 0 5.1 -2ZM-6.9 2A0.9 0.9 0 1 0 -5.1 2A0.9 0.9 0 1 0 -6.9 2ZM-2.9 2A0.9 0.9 0 1 0 -1.1 2A0.9 0.9 0 1 0 -2.9 2ZM1.1 2A0.9 0.9 0 1 0 2.9 2A0.9 0.9 0 1 0 1.1 2ZM5.1 2A0.9 0.9 0 1 0 6.9 2A0.9 0.9 0 1 0 5.1 2ZM-6.9 6A0.9 0.9 0 1 0 -5.1 6A0.9 0.9 0 1 0 -6.9 6ZM-2.9 6A0.9 0.9 0 1 0 -1.1 6A0.9 0.9 0 1 0 -2.9 6ZM1.1 6A0.9 0.9 0 1 0 2.9 6A0.9 0.9 0 1 0 1.1 6ZM5.1 6A0.9 0.9 0 1 0 6.9 6A0.9 0.9 0 1 0 5.1 6Z"},
+    {"use": "silk-path", "at": [13.5, 25.5], "w": 26, "h": 24, "width": 1.1, "color": "#08090a", "d": "M-12.6 -13.0H-9.2M9.2 -13.0H12.6M-12.6 -8.8H-9.2M9.2 -8.8H12.6M-12.6 -4.6H-9.2M9.2 -4.6H12.6M-12.6 -0.4H-9.2M9.2 -0.4H12.6M-12.6 3.8H-9.2M9.2 3.8H12.6M-12.6 8.0H-9.2M9.2 8.0H12.6"},
+    {"use": "silk-text", "at": [13.5, 48.4], "text": "AM2301", "size": 2.2, "weight": 700, "color": "#8b9197"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "manual", "where": "Section 4.2 and Table 4, supply voltage 3.3 to 5.2 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.2, "source": "manual", "where": "Section 4.2 and Table 4, supply voltage 3.3 to 5.2 V, 5 V recommended", "when": {"tr": "Çalışma aralığının üst ucu. Üretici 5 V önerir.", "en": "Upper end of the working range. The maker recommends 5 V."}},
+    "supplyMilliamps": {"value": 0.5, "source": "manual", "where": "Table 4, power consumption while measuring 500 µA", "when": {"tr": "Ölçüm yaparken. Beklerken bunun çok altındadır.", "en": "While it measures. Far less while it waits."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 80, "source": "esp"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "dht",
+    "pins": {"data": "DATA"},
+    "source": "esp",
+    "where": "The same single-wire protocol as the DHT22; compatible with DHT22 libraries and code"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 5 V'luk kartta 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah teli GND'ye bağla.", "en": "Connect the red wire to 5 V on a 5 V board or to 3.3 V on an ESP32 or a Pico, and the black wire to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla ve bu pinle VCC arasına 4,7 kΩ ile 10 kΩ arasında bir direnç tak.", "en": "Connect the yellow wire to a digital pin and put a resistor of 4.7 to 10 kΩ between that pin and VCC."}, "pins": ["DATA", "VCC"]},
+    {"text": {"tr": "Programda DHT sensor library kütüphanesini kullan ve türü DHT21 yap. DHT22 yazsan da çalışır.", "en": "Use the DHT sensor library in the program and set the type to DHT21. DHT22 works as well."}},
+    {"text": {"tr": "İki okuma arasında en az 2 saniye bekle.", "en": "Wait at least 2 seconds between two readings."}}
+  ],
+  "sources": [
+    {"id": "manual", "title": "AM2301 temperature and humidity module, product manual, Aosong (copy at haoyuelectronics.com)", "url": "https://www.haoyuelectronics.com/Attachment/AM2301/AM2301.pdf", "accessed": "2027-01-01"},
+    {"id": "esp", "title": "DHT21 / AM2301A temperature and humidity sensor: pinout, measures, photo, espboards.dev", "url": "https://www.espboards.dev/sensors/dht21/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Housing 59 x 27 x 13.5 mm and photos at espboards.dev; holes and slots placed by eye from the photo. The cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "espboards.dev shows the AM2301A and allows 5.5 V; the lower 5.2 V of the manual is used. The weak resistor inside, about 45 kΩ in the manual, is not calculated here. The real housing carries the print of its maker, the drawing only the type."
+  }
+}

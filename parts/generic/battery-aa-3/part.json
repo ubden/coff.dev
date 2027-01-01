@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/battery-aa-3",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 3 x AA",
+  "title": {"tr": "3 x AA pil yuvası (4,5 V)", "en": "3 x AA battery holder (4.5 V)"},
+  "category": "power",
+  "summary": {"tr": "Üç AA pili arka arkaya bağlar ve yaklaşık 4,5 V verir. 5 V’luk kartların çoğuna az, 3,3 V’luk pinlere fazladır. En çok LED dizileri, küçük motorlar ve kendi regülatörü olan kartlar için kullanılır.", "en": "Connects three AA cells one after the other and gives about 4.5 V. That is a little low for many 5 V boards and too much for 3.3 V pins. It is mostly used for LEDs, small motors and boards with their own regulator."},
+  "aliases": ["pil", "kalem pil", "pil yuvası", "3xAA", "AA", "LR6", "4.5V", "4,5 V", "battery", "battery holder"],
+  "size": [77.5, 46.61],
+  "pins": [
+    {"id": "+", "at": [77.2, 31.04], "kind": "rail", "style": "lead", "side": "right", "volts": 4.5, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Bu kısa devredir; pil çok ısınabilir ya da içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and the black wire touch. That is a short circuit; the cells can get very hot or leak."}, "source": "care"}, {"level": "danger", "text": {"tr": "4,5 V verir. Kartın 3,3 V pinine bağlama, kart bozulabilir. Kartının bu gerilimi kabul eden girişini kullan; o girişin önünde regülatör olmalı.", "en": "It gives 4.5 V. Do not connect it to the 3.3 V pin of a board, it can damage the board. Use the input of your board that accepts this voltage; it must have a regulator behind it."}, "source": "cell"}]},
+    {"id": "-", "label": "−", "at": [77.2, 25.96], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pillerin eksisi. Kartın GND pinine bağlanır.", "en": "The black wire, the minus of the cells. It goes to GND of the board."}, "source": "holder"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [55.15, 27.0], "to": [22.05, -1.04], "width": 0.6},
+    {"use": "leg", "at": [55.15, 30.2], "to": [22.05, 0.84], "width": 0.6},
+    {"use": "cable", "at": [63.67, 26.48], "color": "#1f2326", "width": 1.5, "points": [[-8.52, 0.52], [-5.52, 0.52], [-4.52, 0.51], [-3.52, 0.47], [-2.53, 0.41], [-1.53, 0.33], [-0.54, 0.22], [0.45, 0.08], [2.55, -0.23], [3.21, -0.32], [3.87, -0.39], [4.54, -0.45], [5.2, -0.49], [5.86, -0.51], [6.53, -0.52], [8.53, -0.52]]},
+    {"use": "cable", "at": [63.67, 30.62], "color": "#d0332a", "width": 1.5, "points": [[-8.52, -0.42], [-5.52, -0.42], [-4.52, -0.41], [-3.52, -0.38], [-2.53, -0.33], [-1.53, -0.26], [-0.53, -0.17], [0.46, -0.07], [2.54, 0.18], [3.21, 0.26], [3.87, 0.31], [4.53, 0.36], [5.2, 0.39], [5.86, 0.41], [6.53, 0.42], [8.53, 0.42]]},
+    {"use": "block", "at": [28.57, 23.3], "w": 57.15, "h": 46.61, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [2.57, 8.18], "w": 1.4, "h": 9.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [54.58, 8.18], "w": 1.4, "h": 6.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 23.3], "w": 1.4, "h": 6.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [54.58, 23.3], "w": 1.4, "h": 9.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 38.43], "w": 1.4, "h": 9.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [54.58, 38.43], "w": 1.4, "h": 6.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "cell", "at": [28.57, 8.18], "length": 50.5, "d": 14.5, "id": "cells", "title": {"tr": "Üç AA pil", "en": "Three AA cells"}, "info": {"tr": "Piller arka arkaya bağlıdır: 3 × 1,5 V = 4,5 V. Tek bir pil ters takılırsa gerilim 1,5 V’a düşer ve o pil zorlanır.", "en": "The cells are connected one after the other: 3 × 1.5 V = 4.5 V. If a single cell is put in the wrong way round, only 1.5 V are left and that cell suffers."}},
+    {"use": "silk-text", "at": [24.57, 8.18], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [47.33, 8.18], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [7.12, 8.18], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [28.57, 23.3], "length": 50.5, "d": 14.5, "rot": 180},
+    {"use": "silk-text", "at": [32.58, 23.3], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [9.82, 23.3], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [50.02, 23.3], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [28.57, 38.43], "length": 50.5, "d": 14.5},
+    {"use": "silk-text", "at": [24.57, 38.43], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [47.33, 38.43], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [7.12, 38.43], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [1.1, 23.3], "w": 2.2, "h": 46.61, "tone": "#2b2f33", "r": 0.6, "height": 15.87},
+    {"use": "block", "at": [56.05, 23.3], "w": 2.2, "h": 46.61, "tone": "#2b2f33", "r": 0.6, "height": 15.87}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2610, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 1.0 V: 2.61 Ah", "when": {"tr": "Yeni alkalin pille, 50 mA çekerken. 250 mA çekersen 2340 mAh olur.", "en": "Fresh alkaline cells at 50 mA. If you draw 250 mA it is 2340 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilleri yaylara ve işaretlere bakarak tak. Ortadaki pilin yönü ötekilere terstir.", "en": "Insert the cells by the springs and the signs. The one in the middle points the other way."}},
+    {"text": {"tr": "Kabloları bağlamadan önce ölç: yeni pillerle 4,5 V ile 4,8 V arası görmelisin. Çok daha az çıkarsa bir pil terstir ya da bitmiştir.", "en": "Measure before you connect the wires: fresh cells show between 4.5 V and 4.8 V. If it is much less, one cell is the wrong way round or empty."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Siyah kabloyu kartın GND pinine, kırmızı kabloyu regülatörlü güç girişine bağla.", "en": "Connect the black wire to GND of the board and the red one to its power input with a regulator."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Tam 5 V gerekiyorsa üç pilin arkasına MT3608 gibi bir gerilim yükseltici koy: piller boşalırken de çıkışı 5 V kalır.", "en": "If you need exactly 5 V, take three cells and a step-up module such as the MT3608: its output stays at 5 V while the cells empty."}, "pins": ["+"]},
+    {"text": {"tr": "İşin bitince kabloları çıkar ve uçlarını birbirine değmeyecek biçimde bırak.", "en": "When you are done, unplug the wires and leave their ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BH3AAW, three AA battery holder with wire leads, drawing BH3AA-W, drawing, Memory Protection Devices", "url": "https://batteryholders.com/uploads/parts/BH3AAW/datasheets/BH3AAW-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "Industrial PRO 4006 (LR6, AA) datasheet, Varta", "url": "https://docs.rs-online.com/fb41/0900766b812c4101.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 46.61 x 57.15 x 15.87 mm, cell directions and wire exit: MPD drawing BH3AA-W. Cells 14.5 x 50.5 mm: Varta datasheet. The wires are 150 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "4.5 V is the nominal voltage, three times 1.5 V; it falls while the cells empty. This laboratory keeps it at 4.5 V. The 4.8 V of fresh cells in the guide is an estimate. A limit for the largest current is missing because the cell datasheet gives none."
+  }
+}

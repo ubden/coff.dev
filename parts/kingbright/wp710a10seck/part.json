@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "kingbright/wp710a10seck",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP710A10SECK",
+  "title": {"tr": "3 mm turuncu LED (WP710A10SECK)", "en": "3 mm orange LED (WP710A10SECK)"},
+  "category": "led",
+  "summary": {"tr": "Turuncu ışık veren 3 mm'lik LED. Maket şöminede ya da fenerde ateş ışığı yapmak için iyidir: PWM ile parlaklığını gelişigüzel değiştirince alev gibi titrer. Kırmızıya yakın bir turuncudur, sarı bekleme.", "en": "A 3 mm LED with an orange light. It is good for a fire in a model fireplace or a lantern: change its brightness at random with PWM and it flickers like a flame. It is an orange close to red, do not expect yellow."},
+  "aliases": ["3 mm LED", "LED 3mm", "küçük LED", "small LED", "T-1", "WP710A10SECK", "turuncu LED", "orange LED", "alev", "flame", "ateş ışığı", "ışık", "light"],
+  "size": [4.4, 10.4],
+  "pins": [
+    {"id": "A", "label": "+", "at": [0.93, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Fazla akım ışığını kalıcı olarak zayıflatır ya da LED'i bozar.", "en": "Never connect the LED without a resistor. Too much current dims it for good or destroys it."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [3.47, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur.", "en": "The minus leg. On a new LED it is the shorter one."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.93, 2.897], "to": [-0.6, 1.872]},
+    {"use": "leg", "at": [0.33, 4.769], "to": [0, 2.73]},
+    {"use": "leg", "at": [0.33, 7.5], "to": [0.6, 0.9]},
+    {"use": "leg", "at": [0.93, 8.4], "to": [0, 1.7]},
+    {"use": "leg", "at": [3.47, 2.897], "to": [0, 3.601]},
+    {"use": "leg", "at": [3.47, 6.499], "to": [0, 3.601]},
+    {"use": "led", "id": "lens", "at": [2.2, 2.1], "color": "orange", "d": 2.9, "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Işığını 30 derecelik dar bir koni içinde yayar. Gövde saydamdır, ışığı dağıtmaz.", "en": "It sends its light out in a narrow cone of 30 degrees. The body is clear and does not scatter the light."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 2.1, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.5 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, forward voltage measured at IF = 20 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür.", "en": "The LED voltage was measured at this current."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 5-10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bu LED'in halkası tam yuvarlaktır, düz kenarı yoktur. Bacaklar kesilmişse iki kalem pil (3 V) ve 330 Ω ile dene: yalnız doğru yönde yanar.", "en": "The long leg is plus, the short leg is minus. The ring of this LED is fully round, it has no flat edge. If the legs have been cut try it with two AA cells (3 V) and 330 Ω: it lights up in the right direction only."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın PWM verebilen bir pini → 330 Ω → uzun bacak, kısa bacak → GND. 5 V'ta (5 − 2,1) ÷ 330 = yaklaşık 9 mA geçer.", "en": "A board pin that can do PWM → 330 Ω → long leg, short leg → GND. At 5 V about (5 − 2.1) ÷ 330 = 9 mA flows."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Alev için programda analogWrite(pin, random(60, 255)); ve ardından delay(random(30, 120)); yaz.", "en": "For a flame write analogWrite(pin, random(60, 255)); and then delay(random(30, 120)); in the program."}, "pins": ["A"]},
+    {"text": {"tr": "İki ya da üç LED'i ayrı pinlerde farklı titretirsen ateş daha gerçek görünür. Her birine kendi direncini ver.", "en": "Two or three LEDs that flicker differently on pins of their own look more like a fire. Give each its own resistor."}, "pins": ["A"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP710A10SECK T-1 (3 mm) solid state lamp datasheet, Kingbright (DSAL5920, Rev. V.7A, 26 March 2025)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10SECK.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 2.9 mm, ring 3.2 mm (drawn a little wider), legs 2.54 mm apart, shorter leg at the cathode. The sheet shows a round ring; the small flat edge belongs to the drawing shared by all LEDs. The legs are drawn shorter than they are (27 mm or more); the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The real body is clear like water and its ring is round; the colour and the small flat edge belong to the drawing shared by all LEDs. Forward voltage is typical at 20 mA, at 9 mA it is a little lower."
+  }
+}

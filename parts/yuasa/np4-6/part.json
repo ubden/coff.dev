@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "yuasa/np4-6",
+  "kind": "part",
+  "brand": "Yuasa",
+  "name": "NP4-6 6 V 4 Ah sealed lead battery",
+  "title": {"tr": "6 V 4 Ah kurşun akü (NP4-6)", "en": "6 V 4 Ah lead battery (NP4-6)"},
+  "category": "power",
+  "summary": {"tr": "Fenerlerin, acil aydınlatmaların ve akülü oyuncakların dik duran küçük aküsü. 6 V’luk motorları saatlerce döndürür ve dört AA pilin yerine geçer, ama 850 gram ağırlığındadır.", "en": "The small upright battery of lanterns, emergency lights and ride-on toys. It turns 6 V motors for hours and can take the place of four AA cells, but it weighs 850 grams."},
+  "aliases": ["akü", "kuru akü", "kurşun akü", "bakımsız akü", "oyuncak araba aküsü", "6V", "6 V", "4Ah", "4 Ah", "NP4-6", "lead acid battery", "SLA", "VRLA", "battery"],
+  "size": [70, 47],
+  "pins": [
+    {"id": "+", "at": [10, 37], "kind": "rail", "style": "flat", "side": "left", "volts": 6, "notes": [{"level": "danger", "text": {"tr": "Akünün uçlarına aynı anda metal değdirme. Kısa devrede çok büyük akım geçer; metal ısınır ve yakar. Kullanmadığın zaman uçlara kılıf ya da bant tak.", "en": "Never touch both tabs with metal at the same time. In a short circuit a very large current flows; the metal gets hot and burns you. Cover the tabs with caps or tape when you do not use it."}, "source": "series"}, {"level": "danger", "text": {"tr": "6 V verir. Kartın 5 V ya da 3,3 V pinine bağlama; 6 V kabul eden girişini kullan.", "en": "It gives 6 V. Do not connect it to the 5 V or 3.3 V pin of a board; use the input that accepts 6 V."}, "source": "series"}, {"level": "caution", "text": {"tr": "Kurşun aküler şarj olurken hidrojen gazı çıkarabilir. Kapalı, hava almayan bir kutuda şarj etme.", "en": "Lead batteries can give off hydrogen while charging. Do not charge it inside a sealed box."}, "source": "sheet"}]},
+    {"id": "-", "label": "−", "at": [60, 10], "kind": "ground", "style": "flat", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kutuplu düz bıçak uç, akünün eksisi. Bütün devrenin GND’si buraya gelir.", "en": "The flat tab at the black pole, the minus of the battery. GND of the whole circuit goes here."}, "source": "series"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [35.0, 23.5], "w": 70, "h": 47, "tone": "#8d9398", "r": 1.5, "height": 98.5, "id": "case", "title": {"tr": "Kapalı kurşun akü", "en": "Sealed lead battery"}, "info": {"tr": "70 × 47 mm, uçlarıyla birlikte 105,5 mm yüksek. İçinde üç hücre vardır, her biri 2 V. Biten akü çöpe atılmaz, akü satan yere geri verilir.", "en": "70 × 47 mm and 105.5 mm high with its tabs. It holds three cells of 2 V each. An old battery does not go into the bin; give it back to a shop that sells them."}},
+    {"use": "block", "at": [35.0, 23.5], "w": 67, "h": 44, "tone": "#2b2f34", "r": 1.2, "height": 100.5},
+    {"use": "silk-path", "at": [35.0, 23.5], "w": 58, "h": 39, "d": "M-29.0 -19.5H29.0V19.5H-29.0Z", "width": 0.35, "color": "#4d545b"},
+    {"use": "block", "at": [10, 37], "w": 11, "h": 10, "tone": "#b3261e", "r": 0.8, "height": 101.5},
+    {"use": "block", "at": [10, 37], "w": 4.7, "h": 2.2, "tone": "#cfd3d6", "r": 0.1, "height": 105.5, "material": "metal"},
+    {"use": "silk-text", "at": [19.5, 37], "text": "+", "size": 7, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [60, 10], "w": 11, "h": 10, "tone": "#16181b", "r": 0.8, "height": 101.5},
+    {"use": "block", "at": [60, 10], "w": 4.7, "h": 2.2, "tone": "#cfd3d6", "r": 0.1, "height": 105.5, "material": "metal"},
+    {"use": "silk-text", "at": [50.5, 10], "text": "−", "size": 7, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [35, 20], "text": "NP4-6", "size": 7, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [35, 29], "text": "6 V  4 Ah", "size": 5, "weight": 700, "color": "#ffffff"}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 4000, "source": "series", "where": "page 1, table, NP4-6: 4 Ah at the 20 hour rate", "when": {"tr": "20 saatte boşaltırken, yani yaklaşık 200 mA ile.", "en": "When it is emptied in 20 hours, at about 200 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Artı kabloya, aküye yakın bir yerde sigorta koy. Küçük motorlu projelerde 3 A uygundur.", "en": "Put a fuse into the plus wire close to the battery. 3 A suits projects with small motors."}, "pins": ["+"]},
+    {"text": {"tr": "Artı ile eksi karşılıklı köşelerdedir. Kabloları yassı dişi uçla (Faston) tak ve renklere bak: kırmızı artı, siyah eksi.", "en": "Plus and minus sit in opposite corners. Plug the wires on with flat female connectors (Faston) and watch the colours: red is plus, black is minus."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. 400 mA çeken iki küçük motor 4000 ÷ 400 = yaklaşık 10 saat döner; gerçekte biraz daha az, çünkü akım büyüdükçe akü daha az enerji verir.", "en": "How long it lasts: capacity ÷ current. Two small motors that draw 400 mA turn for 4000 ÷ 400 = about 10 hours; really a little less, because the battery gives less energy with a larger current."}},
+    {"text": {"tr": "Yalnız 6 V kurşun akü için yapılmış bir şarj aleti kullan. 12 V’luk alet bu aküyü bozar.", "en": "Use only a charger made for 6 V lead batteries. One for 12 V destroys this battery."}}
+  ],
+  "sources": [
+    {"id": "series", "title": "NP/NPX Series sealed rechargeable lead-acid batteries, 10-2020, GS Yuasa Energy Solutions (copy at a shop)", "url": "https://cdn.shopify.com/s/files/1/0011/4235/8052/files/Spec_Sheet.pdf", "accessed": "2027-01-01"},
+    {"id": "sheet", "title": "Yuasa Technical Data Sheet NP7-12, NP series, GS Yuasa (German issue, copy at RS)", "url": "https://docs.rs-online.com/c9be/A700000015871462.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 70 x 47 x 105.5 mm, plus and minus in opposite corners (layout 5) and the tabs (terminal A): series sheet. The exact place of the tabs and the colours are judged. The label is our own. Seen from above. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "6 V is the nominal voltage; this laboratory keeps it there and does not let the battery empty. The opened sheet names no largest current for this size. The note on hydrogen comes from the sheet of the larger NP7-12 of the same series. The fuse of 3 A is our own advice."
+  }
+}

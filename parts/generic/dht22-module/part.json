@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "generic/dht22-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DHT22 module (AM2302 on a board with 3 pins)",
+  "title": {"tr": "Nem ve sıcaklık modülü (DHT22)", "en": "Humidity and temperature module (DHT22)"},
+  "category": "sensor",
+  "summary": {"tr": "Beyaz DHT22, direnci hazır bir kartta. DHT11 modülünün yerine takılır ve aynı üç kabloyla çalışır, ama eksi dereceleri de ölçer ve sıcaklıkta yalnız yarım derece yanılır. Balkon ya da buzdolabı için bunu seç. Üstüne su damlamamalı.", "en": "A white DHT22 on a board with its resistor. It takes the place of a DHT11 module and uses the same three wires, but it also measures below zero and is off by only half a degree. Take this one for a balcony or a fridge. No water may drip on it."},
+  "chip": "AM2302",
+  "aliases": ["DHT22", "DHT-22", "AM2302", "DHT22 module", "nem sensörü", "sıcaklık sensörü", "humidity", "temperature", "nem sıcaklık modülü", "3 pin"],
+  "size": [15.1, 37],
+  "pcb": {"outline": {"shape": "path", "d": "M0.9 8H14.2V37H0.9Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "+", "at": [5.01, 35.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico'nun yanında 5 V verirsen veri hattı da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the data line also rises to 5 V and can damage the pin of the board."}, "source": "proto"}]},
+    {"id": "out", "at": [7.55, 35.4], "kind": "io", "side": "bottom", "functions": ["DHT data"], "notes": [{"level": "info", "text": {"tr": "Soru da cevap da bu telden geçer. Kartın arkasındaki 512 yazılı direnç 5,1 kΩ demektir, ek direnç takma.", "en": "Question and answer both use this wire. The resistor marked 512 on the back means 5.1 kΩ, do not add another one."}, "source": "proto"}, {"level": "info", "text": {"tr": "Tek kablo kullanır ama DS18B20 ile aynı dili konuşmaz. İkisini aynı hatta bağlama.", "en": "It uses a single wire, but it does not speak the same language as the DS18B20. Do not put both on one line."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [10.09, 35.4], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "Bu kartta sıra +, out, −. DHT11 modüllerinde sıra başka olabilir; yerine takarken yazıları oku.", "en": "On this board the order is +, out, −. DHT11 modules may have another order; read the print when you swap them."}, "source": "proto"}]}
+  ],
+  "resistors": [["out", "+", 5100]],
+  "drawing": [
+    {"use": "leg", "at": [5.01, 36.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [7.55, 36.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [10.09, 36.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "silk-frame", "at": [7.55, 27.1], "w": 11.4, "h": 2.6, "width": 0.17},
+    {"use": "leg", "at": [3.74, 24.6], "to": [0, 2.5], "width": 0.5},
+    {"use": "leg", "at": [6.28, 24.6], "to": [0, 2.5], "width": 0.5},
+    {"use": "leg", "at": [8.82, 24.6], "to": [0, 2.5], "width": 0.5},
+    {"use": "leg", "at": [11.36, 24.6], "to": [0, 2.5], "width": 0.5},
+    {"use": "disc", "at": [3.74, 27.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "disc", "at": [6.28, 27.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "disc", "at": [8.82, 27.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "disc", "at": [11.36, 27.1], "d": 1.5, "tone": "#c3c8cc", "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [7.55, 3.6], "w": 15.1, "h": 7.2, "tone": "#e9ebe8", "r": 1.2, "height": 2},
+    {"use": "mounting-hole", "at": [7.55, 2.6], "d": 3},
+    {"use": "vented", "id": "housing", "at": [7.55, 15.1], "w": 15.1, "h": 20, "tone": "#eef0ee", "height": 7.8, "title": {"tr": "Izgaralı gövde", "en": "Housing with grille"}, "info": {"tr": "Hava aralıklardan içeri girer. İçeride nem ve sıcaklık ölçen iki küçük parça ile sonucu sayıya çeviren bir çip vardır. Üstünü kapatma ve suya batırma.", "en": "Air enters through the slots. Inside are two small parts that sense humidity and temperature and a chip that turns the result into numbers. Do not cover it and do not put it in water."}},
+    {"use": "mounting-hole", "at": [7.55, 30.6], "d": 2.4, "ring": 0.9},
+    {"use": "silk-frame", "at": [7.55, 35.4], "w": 8.2, "h": 2.6, "width": 0.17},
+    {"use": "silk-text", "at": [5.01, 33.2], "text": "+", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [7.55, 33.2], "text": "out", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [10.09, 33.2], "text": "−", "size": 1.5, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "datasheet", "where": "Section 3 Technical Specification, Power supply", "when": {"tr": "Satıcı da modül için 3,3 V yazar.", "en": "The shop gives 3.3 V for the module too."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "proto", "where": "Technical specifications, operating ratings Vcc range 3.3 to 5.5V; the data sheet says 6 V in section 3", "when": {"tr": "Modülün çalışma aralığının üst ucu. Sensörün kendi belgesi 6 V yazar, küçük olan alındı.", "en": "Upper end of the working range of the module. The sheet of the sensor itself says 6 V; the lower value is used."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "Section 7 Electrical Characteristics, measuring, max", "when": {"tr": "Ölçüm yaparken en çok. Kartta ışık yoktur.", "en": "At most while it measures. There is no light on the board."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 80, "source": "datasheet"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "dht",
+    "pins": {"data": "out"},
+    "source": "datasheet",
+    "where": "Section 6 Operating specifications: 40 bits after a start signal of at least 1 ms"
+  },
+  "guide": [
+    {"text": {"tr": "+ pinini 5 V'luk kartta 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. − pini GND'ye gider.", "en": "Connect + to 5 V on a 5 V board or to 3.3 V on an ESP32 or a Pico. − goes to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "out pinini bir dijital pine bağla.", "en": "Connect out to a digital pin."}, "pins": ["out"]},
+    {"text": {"tr": "Programda DHT sensor library kütüphanesini kullan ve türü DHT22 yap.", "en": "Use the DHT sensor library in the program and set the type to DHT22."}},
+    {"text": {"tr": "İki okuma arasında en az 2 saniye bekle. Dışarıda kullanacaksan delikli bir kutuya koy: güneş vurursa havayı değil kendi gövdesini ölçer.", "en": "Wait at least 2 seconds between two readings. Outside put it in a box with holes: in the sun it measures its own housing, not the air."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "DHT22 humidity and temperature sensor module, ProtoSupplies: measures, pins, photos of both sides", "url": "https://protosupplies.com/product/dht22-humidity-and-temp-sensor-module/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Digital relative humidity and temperature sensor DHT22 (AM2302), Aosong (copy at SparkFun)", "url": "https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Photos of both sides at ProtoSupplies, turned so that the pins point down; places measured with the 2.54 mm between two pins as the ruler. The 37 x 16 mm of the shop cover board and sensor together. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "That the resistor 512 on the back joins out and + is taken from its place; no circuit diagram was found."
+  }
+}

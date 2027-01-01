@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/aht20-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "AHT20 module",
+  "title": {"tr": "Nem ve sıcaklık modülü (AHT20)", "en": "Humidity and temperature module (AHT20)"},
+  "category": "sensor",
+  "summary": {"tr": "DHT11'in yerini alan, tırnak kadar yeşil kart. Nemi ve sıcaklığı I2C ile verir, yani özel zamanlama istemez. Regülatörü ve seviye çeviricisi üstündedir; 5 V kartta da 3,3 V kartta da çalışır.", "en": "A green board as small as a fingernail that replaces a DHT11. It gives humidity and temperature over I2C, so it needs no special timing. A regulator and a level shifter are on it; it works with 5 V boards and with 3.3 V boards."},
+  "chip": "AHT20",
+  "aliases": ["AHT20", "AHT21", "AHT10", "nem", "sıcaklık", "humidity", "temperature", "hava istasyonu", "weather station", "I2C", "0x38"],
+  "size": [14.86, 10.16],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "SDA", "at": [0.98, 1.22], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Pin adları kartın arkasında yazar. Önden bakınca en üstteki delik SDA, köşeli olan en alttaki delik VIN olur.", "en": "The names of the pins are on the back of the board. Seen from the front the top hole is SDA and the square one at the bottom is VIN."}, "source": "photo"}]},
+    {"id": "SCL", "at": [0.98, 3.76], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 4,7 kΩ direnci kartın üstündeki 472 yazılı parçanın içindedir.", "en": "The 4.7 kΩ resistor of this line sits in the part marked 472 on the board."}, "source": "photo"}]},
+    {"id": "GND", "at": [0.98, 6.3], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VIN", "at": [0.98, 8.84], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V. Yanında regülatör (üç bacaklı siyah parça) olmayan kartlar da satılır.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico. Boards without the regulator (the black part with three legs) are sold too."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10.45, 7.9], "d": 3.5, "ring": 0.3},
+    {"use": "chip", "id": "shift", "at": [4.35, 2.35], "w": 1.9, "h": 1.2, "sides": [0, 3], "pitch": 0.75, "lead": "gull", "height": 0.9, "text": ["RK"], "textSize": 0.6, "rot": 90, "mark": "none", "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "İçindeki iki minik transistör 5 V'luk sinyali çipin 3,3 V'una uydurur.", "en": "The two tiny transistors in it fit a 5 V signal to the 3.3 V of the chip."}},
+    {"use": "resistor-array", "at": [3.9, 5.05], "w": 3.2, "h": 1.6, "ways": 4, "text": "472"},
+    {"use": "passive", "at": [6.75, 1.65], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [6.8, 4.7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [2.9, 8.15], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "sot23", "id": "regulator", "at": [6.15, 8.25], "pins": 3, "text": "662", "rot": 180, "title": {"tr": "3,3 V regülatör", "en": "3.3 V regulator"}, "info": {"tr": "VIN'e gelen 5 V'u çip için 3,3 V'a indirir.", "en": "Lowers 5 V at VIN to 3.3 V for the chip."}},
+    {"use": "chip", "id": "sensor", "at": [10.7, 3.1], "w": 3, "h": 3, "sides": [3, 0], "pitch": 1, "lead": "none", "height": 1, "tone": "#cfd2d4", "mark": "none", "title": {"tr": "AHT20 çipi", "en": "AHT20 chip"}, "info": {"tr": "Metal kapağındaki yarıktan havayı hisseder. Dokunma ve üstüne nefes verme: uzun süre yüzde 80'den nemli havada kalırsa nemi bir süre fazla gösterir.", "en": "It feels the air through the slot in its metal lid. Do not touch it or blow on it: after a long time in air above 80 % humidity it reads too high for a while."}},
+    {"use": "block", "at": [11.3, 3.1], "w": 0.55, "h": 1.5, "r": 0.27, "tone": "#3c3d40", "height": 1.02}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "AHT20 pinout, VCC: power supply input (3.3V to 5V)", "when": {"tr": "VIN pini için. Çıplak çip 2 V ile de çalışır.", "en": "For the pin VIN. The bare chip runs from 2 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "AHT20 pinout, VCC: power supply input (3.3V to 5V)", "when": {"tr": "VIN pini için çalışma aralığının üst ucu.", "en": "Upper end of the working range for the pin VIN."}},
+    "supplyMilliamps": {"value": 0.023, "source": "datasheet", "where": "Table 2, current IDD while measuring, typical 23 µA", "when": {"tr": "Yalnız çip, 3,3 V ile ölçerken. Regülatörün harcadığı bunun içinde değildir.", "en": "The chip alone, while measuring at 3.3 V. What the regulator uses is not included."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "photo", "where": "Photo of the front: a dual transistor RK with the 4.7 kΩ array 472 between the pins and the chip, as in a level shifter", "when": {"tr": "SDA ve SCL için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x38"], "source": "wiki"},
+  "senses": [
+    {"id": "celsius"},
+    {"id": "humidity"}
+  ],
+  "works": {
+    "as": "aht20",
+    "source": "datasheet",
+    "where": "Section 5 Sensor communication, section 6 Signal transformation"
+  },
+  "guide": [
+    {"text": {"tr": "Kartın arkasını çevir ve adları oku. VIN pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Turn the board round and read the names. Connect VIN to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL and SDA to the pins with the same names on your board: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda Adafruit_AHTX0 kütüphanesini kullan. Adres hep 0x38 olduğundan aynı hatta ikinci bir AHT20 takılmaz.", "en": "Use the Adafruit_AHTX0 library in the program. The address is always 0x38, so a second AHT20 cannot share the lines."}},
+    {"text": {"tr": "Kartı ESP32'nin ya da regülatörün hemen yanına koyma. Onların sıcaklığı değeri yükseltir.", "en": "Do not put the board right beside an ESP32 or a regulator. Their heat raises the value."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "ESP32 AHT20 temperature and humidity sensor pinout, espboards.dev", "url": "https://www.espboards.dev/sensors/aht20/", "accessed": "2027-01-01"},
+    {"id": "photo", "title": "Photos of the front and of the back with the pin names, espboards.dev", "url": "https://www.espboards.dev/sensors/aht20/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "AHT20 product manual, Aosong, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/091/676/original/AHT20-datasheet-2020-4-16.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Front and back photos at espboards.dev. Size measured in the front photo with the 2.54 mm between two holes as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No maker publishes limits for this board; 3.3 to 5 V is what the wiki says. That RK with the array 472 is a level shifter was read from the photo and the traces, not from a schematic. Size within about half a millimetre."
+  }
+}

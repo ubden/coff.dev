@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "generic/relay-module-12v-30a",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Relay module 12 V, 1 channel, 30 A, high/low trigger",
+  "title": {"tr": "Güçlü röle modülü, 12 V 30 A", "en": "Strong relay module, 12 V 30 A"},
+  "category": "driver",
+  "summary": {"tr": "Mavi küçük rölelerin yetmediği yerde kullanılır: 12 V’luk bir akü pompasını ya da kalın bir LED hattını açıp kapatır. Sinyali en az 4,5 V ister; ESP32 ve Pico gibi 3,3 V’luk kartlar onu doğrudan çalıştıramaz.", "en": "For the places where the small blue relays are too weak: it switches a pump on a 12 V battery or a thick line of LEDs. Its signal must be at least 4.5 V; 3.3 V boards such as the ESP32 and the Pico cannot work it directly."},
+  "aliases": ["relay", "röle", "30A röle", "30A relay", "12V röle", "12V relay", "güçlü röle", "SLA-12VDC-SL-C", "FC-65", "high low trigger", "optokuplör", "optocoupler", "akü", "pompa"],
+  "size": [50, 33],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.6}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "DC+", "at": [6.2, 10], "kind": "supply", "style": "socket", "side": "left", "volts": 12, "ownSupply": true, "functions": ["12 V"], "notes": [{"level": "info", "text": {"tr": "12 V kaynağının artısı. Hem bobini hem girişteki ışığı besler, röle çekince 80 mA kadar akım geçer.", "en": "The plus of the 12 V supply. It feeds the coil and the light of the input; with the relay on up to 80 mA flow."}, "source": "sheet"}]},
+    {"id": "DC-", "label": "DC−", "at": [6.2, 15], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "12 V’un eksisi. Kartının GND pini de buraya bağlanır, yoksa sinyal işe yaramaz.", "en": "The minus of the 12 V. GND of your board goes here too, otherwise the signal does nothing."}, "source": "sheet"}]},
+    {"id": "IN", "at": [6.2, 20], "kind": "input", "style": "socket", "side": "left", "functions": ["Switch signal"], "notes": [{"level": "info", "text": {"tr": "Köprü H tarafındayken bu pin 1 (4,5–12 V) olunca röle çeker, 0 ya da boşta iken bırakır.", "en": "With the jumper on H the relay switches on when this pin is 1 (4.5 to 12 V); at 0 or open it lets go."}, "source": "sheet"}, {"level": "caution", "text": {"tr": "3,3 V’luk kartta araya bir transistör ya da 5 V veren bir seviye çevirici koy. L tarafı da işe yaramaz: orada 4 V’a kadar her sinyal röleyi çektirir.", "en": "With a 3.3 V board put a transistor or a level shifter that gives 5 V in between. The L side does not help: there every signal up to 4 V switches the relay on."}, "source": "sheet"}]},
+    {"id": "NO", "at": [43.8, 14.5], "kind": "passive", "style": "socket", "side": "right", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle kapalıyken boştadır, çekince COM ile birleşir. Yük çoğunlukla buraya bağlanır.", "en": "Open while the relay is off, joined with COM when it is on. The load is mostly connected here."}, "source": "sheet"}, {"level": "caution", "text": {"tr": "Pilin artısını COM, eksisini NO vidasına bağlama: röle çekince pil kısa devre olur. Arada hep bir lamba ya da motor olmalı.", "en": "Do not connect the plus of a battery to COM and its minus to NO: the battery is shorted when the relay switches on. A lamp or a motor must always be in between."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 30 V doğru akım. Bu laboratuvarda prizdeki elektrik (şebeke gerilimi) hiçbir zaman kullanılmaz, öldürücüdür.", "en": "Connect only low voltage to these screws: a battery or at most 30 V DC. This laboratory never deals with mains voltage from a wall socket; it can kill."}, "source": "sheet"}]},
+    {"id": "COM", "at": [43.8, 19.5], "kind": "passive", "style": "socket", "side": "right", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Ortak uç. Röle bunu ya NC ya da NO ile birleştirir.", "en": "The shared contact. The relay joins it either with NC or with NO."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 30 V doğru akım. Bu laboratuvarda prizdeki elektrik (şebeke gerilimi) hiçbir zaman kullanılmaz, öldürücüdür.", "en": "Connect only low voltage to these screws: a battery or at most 30 V DC. This laboratory never deals with mains voltage from a wall socket; it can kill."}, "source": "sheet"}]},
+    {"id": "NC", "at": [43.8, 24.5], "kind": "passive", "style": "socket", "side": "right", "optional": true, "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle kapalıyken COM ile birleşiktir, çekince ayrılır.", "en": "Joined with COM while the relay is off; it opens when the relay switches on."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 30 V doğru akım. Bu laboratuvarda prizdeki elektrik (şebeke gerilimi) hiçbir zaman kullanılmaz, öldürücüdür.", "en": "Connect only low voltage to these screws: a battery or at most 30 V DC. This laboratory never deals with mains voltage from a wall socket; it can kill."}, "source": "sheet"}]}
+  ],
+  "works": {
+    "as": "relays",
+    "pins": {"select": ["IN"], "common": ["COM"], "rest": ["NC"], "way": ["NO"]},
+    "levels": {"up": 4.5, "down": 4, "of": "volts"},
+    "drive": [{"supply": 12, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}],
+    "source": "sheet",
+    "where": "Section 2, table, 12 V version: high trigger 4.5–12 V, low trigger 0–4 V; section 3: jumper on H for a high level. The 100 mΩ of the contact are those of a smaller relay, Songle SRD sheet, section 8"
+  },
+  "drawing": [
+    {"use": "silk-path", "at": [2.75, 2.75], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [2.75, 2.75], "d": 3.1},
+    {"use": "silk-path", "at": [47.25, 2.75], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [47.25, 2.75], "d": 3.1},
+    {"use": "silk-path", "at": [2.75, 30.25], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [2.75, 30.25], "d": 3.1},
+    {"use": "silk-path", "at": [47.25, 30.25], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [47.25, 30.25], "d": 3.1},
+    {"use": "block", "at": [30, 16.5], "w": 27, "h": 32.2, "tone": "#2a5fd0", "r": 0.5, "height": 20, "id": "relay", "title": {"tr": "Röle", "en": "Relay"}, "info": {"tr": "Büyük bobin kalın bir metal kolu çeker. Kol COM ucunu NC yerine NO ile birleştirir ve belirgin bir \"tık\" duyulur.", "en": "The big coil pulls a thick metal arm. The arm joins COM with NO instead of NC, with a clear click."}},
+    {"use": "silk-text", "at": [29, 13], "text": "SLA-12VDC-SL-C", "size": 1.9, "weight": 700, "color": "#eef3fb", "z": 20.1},
+    {"use": "silk-text", "at": [29, 17], "text": "30 A  30 V DC", "size": 1.7, "weight": 700, "color": "#eef3fb", "z": 20.1},
+    {"use": "terminal", "at": [5.4, 15], "rot": 90, "id": "control", "ways": 3, "pitch": 5, "title": {"tr": "Kumanda vidaları", "en": "Control screws"}, "info": {"tr": "Yukarıdan aşağıya DC+, DC−, IN.", "en": "From top to bottom DC+, DC−, IN."}},
+    {"use": "terminal", "at": [44.6, 19.5], "rot": -90, "id": "load", "ways": 3, "pitch": 5, "title": {"tr": "Anahtar vidaları", "en": "Switch screws"}, "info": {"tr": "Yukarıdan aşağıya NO, COM, NC. Gerçek kartta bu üç adın yanında Çince yazı vardır.", "en": "From top to bottom NO, COM, NC. On the real board Chinese words stand beside these screws."}},
+    {"use": "header", "at": [9.6, 4.9], "cols": 3, "rows": 1, "kind": "male"},
+    {"use": "jumper", "at": [10.87, 4.9], "id": "jumper", "ways": 2, "pitch": 2.54, "tone": "#2f6be0", "title": {"tr": "H / L köprüsü", "en": "H / L jumper"}, "info": {"tr": "H tarafında röle 1 ile, L tarafında 0 ile çeker. Burada H tarafındadır.", "en": "On H the relay switches on with a 1, on L with a 0. Here it sits on H."}},
+    {"use": "silk-text", "at": [7.06, 6.85], "text": "L", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.14, 6.85], "text": "H", "size": 0.95, "weight": 700},
+    {"use": "header", "at": [10.3, 25.6], "cols": 2, "rows": 2, "kind": "male"},
+    {"use": "jumper", "at": [10.3, 24.33], "id": "supply-jumper", "ways": 2, "pitch": 2.54, "tone": "#2f6be0", "title": {"tr": "Besleme köprüleri", "en": "Supply jumpers"}, "info": {"tr": "DC+ ile JD+’yı, DC− ile JD−’yi birleştirir. Takılı kalsınlar; ancak bobine ayrı kaynak vereceksen çıkarılırlar.", "en": "They join DC+ with JD+ and DC− with JD−. Leave them on; they come off only if the coil gets a supply of its own."}},
+    {"use": "jumper", "at": [10.3, 26.87], "ways": 2, "pitch": 2.54, "tone": "#2f6be0"},
+    {"use": "silk-text", "at": [6.3, 24.5], "text": "DC+", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [6.3, 27], "text": "DC−", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.75, 24.5], "text": "JD+", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.75, 27], "text": "JD−", "size": 1, "weight": 700},
+    {"use": "chip", "at": [13.3, 11.6], "id": "optocoupler", "w": 2.6, "h": 4, "sides": [2, 0], "pitch": 2.54, "height": 2.1, "title": {"tr": "Işıkla ayıran çip (optokuplör)", "en": "Optocoupler"}, "info": {"tr": "Sinyali içindeki küçük bir ışıkla karşı tarafa geçirir.", "en": "It passes the signal on with a tiny light inside."}},
+    {"use": "sot23", "at": [13.3, 20.3], "pins": 3, "rot": 90},
+    {"use": "passive", "at": [13.3, 16.6], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "at": [8.2, 1.7], "id": "power-led", "color": "green", "size": "0805", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "12 V gelince yanar.", "en": "Lit while it gets 12 V."}},
+    {"use": "passive", "at": [12.4, 1.7], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "at": [8.2, 31.2], "id": "relay-led", "color": "red", "size": "0805", "light": "pin:IN", "title": {"tr": "Röle ışığı", "en": "Relay light"}, "info": {"tr": "Röle çekince yanar.", "en": "Lit while the relay is on."}},
+    {"use": "passive", "at": [12.4, 31.2], "kind": "r", "size": "0603"},
+    {"use": "silk-text", "at": [1, 10], "text": "DC+", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [1, 15], "text": "DC−", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [1, 20], "text": "IN", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [49.3, 14.5], "text": "NO", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [49.3, 19.5], "text": "COM", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [49.3, 24.5], "text": "NC", "size": 1.1, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 12, "source": "sheet", "where": "heading and table: 12 V version", "when": {"tr": "Sayfa 12 V’luk tür için yalnız bu değeri yazar.", "en": "For this version the sheet names only 12 V."}},
+    "supplyVoltsMax": {"value": 12, "source": "sheet", "where": "heading and table: 12 V version", "when": {"tr": "Sayfa 12 V’luk tür için yalnız bu değeri yazar.", "en": "For this version the sheet names only 12 V."}},
+    "supplyMilliamps": {"value": 80, "source": "sheet", "where": "section 2, table, 12 V version, maximum current 80 mA", "when": {"tr": "Röle çekiliyken. Bırakmışken 5 mA.", "en": "While the relay is on. While it is off 5 mA."}},
+    "inputHighVoltsMin": {"value": 4.5, "source": "sheet", "where": "section 2, table, 12 V version, high trigger 4.5–12 V", "when": {"tr": "Köprü H tarafındayken. 3,3 V yetmez.", "en": "With the jumper on H. 3.3 V are not enough."}},
+    "ioVoltsMax": {"value": 12, "source": "sheet", "where": "section 2, table, 12 V version, high trigger 4.5–12 V", "when": {"tr": "IN için üst sınır.", "en": "The upper edge for IN."}},
+    "switchVoltsMax": {"value": 30, "source": "sheet", "where": "section 1: normally open contact DC 30 V / 30 A", "when": {"tr": "Doğru akım. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "Direct current. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 30000, "source": "sheet", "where": "section 1: normally open contact DC 30 V / 30 A", "when": {"tr": "Yalnız NO ucunda ve çok kalın kabloyla. Motorlarda bunun çok altında kal.", "en": "Only at NO and with very thick cable. With motors stay far below it."}}
+  },
+  "guide": [
+    {"text": {"tr": "12 V kaynağının artısını DC+, eksisini DC− vidasına bağla. Kartının GND pinini de DC−’ye getir.", "en": "Connect the plus of the 12 V supply to DC+ and its minus to DC−. Bring GND of your board to DC− too."}, "pins": ["DC+", "DC-"]},
+    {"text": {"tr": "H / L köprüsünü H tarafına tak ve IN’i Uno gibi 5 V’luk bir kartın dijital pinine bağla.", "en": "Put the H / L jumper on H and connect IN to a digital pin of a 5 V board such as an Uno."}, "pins": ["IN"]},
+    {"text": {"tr": "Akünün artısını bir sigortadan geçirip COM’a, pompanın artısını NO’ya bağla. Pompanın eksisi akünün eksisine gider.", "en": "Lead the plus of the battery through a fuse to COM and connect the plus of the pump to NO. The minus of the pump goes to the minus of the battery."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Pini 1 yap: röle tık eder ve kırmızı ışık yanar. Kalın tel kullan; ince tel bu akımlarda ısınıp yanabilir.", "en": "Set the pin to 1: the relay clicks and the red light goes on. Use thick wire; thin wire gets hot at such currents and can burn."}, "pins": ["IN"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "30A Relay Board 1-CH 12VDC with optocoupler isolation, module 200335, Mantech", "url": "https://mantech.co.za/datasheets/products/RELAY-200335.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 50 x 33 mm, holes 3.1 mm, 44.5 x 27.5 mm apart: section 1 of the sheet; places of the parts: photo on page 2, which shows the 5 V version. The relay stands a little over the upper edge in reality. Chinese words, brand and test marks are left out. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet gives no resistance of the contact; the calculation takes the largest value of a smaller Songle relay, so at high currents it shows too much loss. The jumper cannot be moved in the program; it stays on H. The 5 mA while the relay is off are not reckoned."
+  }
+}

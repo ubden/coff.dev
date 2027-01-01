@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "honeywell/ss443a",
+  "kind": "part",
+  "brand": "Honeywell",
+  "name": "SS443A",
+  "title": {"tr": "Sağlam mıknatıs anahtarı, hall sensörü (SS443A)", "en": "Sturdy magnet switch, hall sensor (SS443A)"},
+  "category": "sensor",
+  "summary": {"tr": "Yanına güney kutbu gelince çıkışını GND'ye bağlayan anahtar. Zayıf ve uzak mıknatıslara aldırmaz, çünkü 11 ile 18 militesla arası ister. Motor ya da hoparlör yakınında yanlış saymaması gereken kapı ve limit anahtarlarında kullanılır.", "en": "A switch that joins its output with GND when a south pole comes near. It ignores weak and far magnets, because it wants 11 to 18 millitesla. It is used for doors and end stops that must not count wrongly next to a motor or a loudspeaker."},
+  "aliases": ["SS443", "SS443A", "SS400", "SS441A", "43A", "hall switch", "unipolar", "limit anahtarı", "end stop", "kapı sensörü", "door sensor", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "3,8 V ile 30 V arası ister. 3,3 V yetmez, 3,3 V'luk kartta da 5 V pininden besle.", "en": "It wants 3.8 V to 30 V. 3.3 V is not enough, feed it from the 5 V pin on a 3.3 V board as well."}, "source": "datasheet"}]},
+    {"id": "-", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "O", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "caution", "text": {"tr": "Kendisi 1 veremez, yalnız GND'ye bağlar. Bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself, it only joins with GND. Put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Mıknatıs yakınken 0, uzaktayken 1 okursun. Direnci 3,3 V'a bağlarsan pin de 3,3 V görür; sensörün 5 V'u ona ulaşmaz.", "en": "You read a 0 while the magnet is near and a 1 while it is away. If you connect the resistor to 3.3 V the pin sees 3.3 V too; the 5 V of the sensor do not reach it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["SS443A"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Mıknatısı çok yaklaştırman gerekir, küçük bir neodimde çoğu zaman 1 santimetreden az. Uzaktan çalışmasını istiyorsan DRV5023 daha duyarlıdır.", "en": "You have to bring the magnet very close, with a small neodymium one mostly less than 1 centimetre. If it should work from further away the DRV5023 is more sensitive."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.8, "source": "datasheet", "where": "page 1, Table 3, supply voltage, min"},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Table 3, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu, aynı zamanda kesin üst sınırdır.", "en": "The top end of the working range, which is the absolute upper edge too."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 1, Table 3, current consumption, max (6.5 mA typical at 5 V and 25 °C)", "when": {"tr": "En çok; 5 V'ta tipik olarak 6,5 mA.", "en": "At most; 6.5 mA are typical at 5 V."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Table 1, voltage externally applied to output, max 30 V, only while off", "when": {"tr": "Kesin üst sınırdır, yalnız çıkış kapalıyken.", "en": "The absolute upper edge, and only while the output is off."}},
+    "switchMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 1, Table 3, output current (operated), max 20 mA", "when": {"tr": "O bacağına giren akım için çalışma aralığının üst ucu.", "en": "The top end of the working range for current into O."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"O": {"of": "field", "at": [[11.5, 1], [14.5, 0]], "share": true, "ohms": 1000000000000, "sinks": 20, "snaps": true}},
+    "source": "datasheet",
+    "where": "Page 2, Table 4, SS443A at 25 °C: operates between 110 and 180 G, releases between 155 and 75 G; the middles are used (14.5 and 11.5 mT). Page 1, Table 3: at most 0.40 V at 20 mA, which is 20 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +, −, O.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +, −, O."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "+ bacağını 5 V'a, − bacağını GND'ye bağla.", "en": "Connect + to 5 V and − to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "O bacağını dijital bir pine bağla. O ile kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "Connect O to a digital pin. Put 10 kΩ between O and the signal voltage of the board."}, "pins": ["O"]},
+    {"text": {"tr": "Mıknatısın bir yüzünü yazılı yüze iyice yaklaştır. Olmazsa çevir: yalnız güney kutbunu görür.", "en": "Bring one face of a magnet really close to the printed side. If nothing happens turn it round: it sees only the south pole."}, "pins": ["O"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS400 Series temperature compensated digital Hall-effect sensor ICs, installation instructions, Honeywell (PK 88700, issue 6; copy at Farnell)", "url": "https://www.farnell.com/datasheets/2634475.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Honeywell sheet PK 88700, page 3, Figure 5 (seen from the printed side: + on the left, − in the middle, O on the right). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet gives only the edges of the switching points, no typical ones; the calculation takes the middle. The resistance of 20 Ω is the worst case of the sheet. How near a magnet must come is general experience and depends on the magnet."
+  }
+}

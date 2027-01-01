@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "generic/sw-420-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "SW-420 vibration sensor module",
+  "title": {"tr": "Titreşim sensörü modülü (SW-420)", "en": "Vibration sensor module (SW-420)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir şey sarsılınca çıkışı 1 olur. Kapıya vurulduğunu, kutunun taşındığını ya da çamaşır makinesinin durduğunu anlamak için kullanılır. Ne kadar güçlü sarsıldığını ölçmez ve gerçek modülde çıkış çok kısa süreli atımlar verir; yavaş bir program onları kaçırır.", "en": "Its output becomes 1 when something shakes it. It is used to notice a knock at the door, a box that is carried away or a washing machine that has finished. It does not measure how strong the shaking is, and on a real module the output gives very short pulses that a slow program misses."},
+  "chip": "LM393",
+  "aliases": ["SW-420", "SW420", "vibration sensor", "titreşim sensörü", "sarsıntı", "shake", "deprem", "earthquake", "darbe", "knock", "alarm", "LM393"],
+  "size": [14, 32],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "DO", "at": [4.46, 30.4], "kind": "output", "side": "bottom", "functions": ["Vibration"], "notes": [{"level": "info", "text": {"tr": "Dururken 0, sarsılırken 1 olur.", "en": "It is 0 at rest and 1 while it shakes."}, "source": "handson"}]},
+    {"id": "GND", "at": [7, 30.4], "kind": "ground", "side": "bottom"},
+    {"id": "VCC", "at": [9.54, 30.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico ile 5 V verirsen çıkış da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the output also reaches 5 V and can damage the pin of the board."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 3.6], "to": [1.2, 0], "width": 0.5},
+    {"use": "leg", "at": [13.4, 3.6], "to": [-1.2, 0], "width": 0.5},
+    {"use": "barrel", "id": "switch", "at": [7, 3.6], "hand": "feel:shaking", "d": 5.6, "length": 11.4, "tone": "#2f86dc", "rot": 90, "title": {"tr": "Titreşim anahtarı (SW-420)", "en": "Vibration switch (SW-420)"}, "info": {"tr": "Dururken içinden akım geçer, sarsıntıda kısa kısa kopar. Karta yatay takılıdır; modülü ölçeceğin şeye sıkıca vidala.", "en": "At rest current flows through it, when it is shaken the contact breaks for short moments. It lies flat on the board; screw the module firmly to the thing you watch."}},
+    {"use": "leg", "at": [4.46, 31.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [7, 31.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [9.54, 31.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "passive", "at": [2.5, 8], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [5.1, 8], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [8.4, 8], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [11.2, 8], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "chip", "id": "comparator", "at": [3.7, 15.4], "w": 3.9, "h": 4.9, "text": ["LM393"], "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "rot": 90, "title": {"tr": "Karşılaştırıcı çip (LM393)", "en": "Comparator chip (LM393)"}, "info": {"tr": "Anahtarın gerilimini ayar düğmesinin gerilimiyle karşılaştırır. Anahtar kopunca DO 1 olur.", "en": "Compares the voltage at the switch with that of the adjuster. When the switch breaks, DO becomes 1."}},
+    {"use": "trimmer", "id": "adjuster", "at": [10.2, 15.4], "w": 6.7, "h": 6.7, "title": {"tr": "Ayar düğmesi", "en": "Adjuster"}, "info": {"tr": "Duyarlılığı ayarlar. Bir çizgi kadar çevir, modüle hafifçe vur ve yeşil ışığa bak.", "en": "Sets the sensitivity. Turn it by one mark, tap the module lightly and watch the green light."}},
+    {"use": "passive", "at": [4, 20.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "passive", "at": [10.3, 20.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "mounting-hole", "at": [7, 24.4], "d": 3},
+    {"use": "led-chip", "id": "seen", "at": [2.9, 24.4], "color": "green", "size": "0805", "light": "pin-low:DO", "rot": 90, "title": {"tr": "DO ışığı", "en": "DO light"}, "info": {"tr": "Her şey dururken yanar, sarsılınca söner.", "en": "Is on while everything is still and goes out when it shakes."}},
+    {"use": "led-chip", "id": "power", "at": [11.1, 24.4], "color": "red", "size": "0805", "light": "power", "rot": 90, "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "VCC'ye gerilim gelince yanar.", "en": "Is on while VCC has a voltage."}},
+    {"use": "silk-text", "at": [1, 24.4], "text": "DO-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [13, 24.4], "text": "PWR-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [4.2, 27.9], "text": "DO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [7.0, 27.9], "text": "GND", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [9.8, 27.9], "text": "VCC", "size": 0.95, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "handson", "where": "Brief data, operating voltage (3.3~5)Vdc", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Brief data, operating voltage (3.3~5)Vdc", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 15, "source": "c101", "where": "Features & Specifications, operating current 15mA", "when": {"tr": "Bütün modül, iki ışıkla birlikte.", "en": "The whole module with its two lights."}}
+  },
+  "senses": [
+    {"id": "shaking"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DO": {"of": "shaking", "at": [[0, 0], [1, 1]], "share": true, "ohms": 10000, "sinks": 38}},
+    "source": "handson",
+    "where": "Text: no vibration gives logic LOW, vibration gives logic HIGH; contact normally closed. 10 kΩ from DO to plus as on the light module of the same maker. Here DO stays 1 as long as it is shaken; a real one gives short pulses. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, 3,3 V'luk kartta 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DO pinini kesme kullanabilen bir pine bağla: Uno'da 2 ya da 3. attachInterrupt ile RISING yakala, böylece kısa atımlar kaçmaz.", "en": "Connect DO to a pin that can use interrupts: 2 or 3 on an Uno. Catch RISING with attachInterrupt, then you miss no short pulse."}, "pins": ["DO"]},
+    {"text": {"tr": "Bir darbe çok sayıda atım verir. İlk atımdan sonra yarım saniye bekle, yoksa tek vuruş on vuruş gibi sayılır.", "en": "One knock makes many pulses. Wait half a second after the first one, or a single knock counts as ten."}},
+    {"text": {"tr": "Burada mavi silindire basılı tut ya da sarsıntıyı aç: DO 1 olur ve yeşil ışık söner.", "en": "Here hold the blue cylinder or switch the shaking on: DO becomes 1 and the green light goes out."}, "pins": ["DO"]}
+  ],
+  "sources": [
+    {"id": "handson", "title": "SW-420 Vibration Sensor Module user guide, Handson Technology (SSR1064)", "url": "https://www.handsontec.com/dataspecs/sensor/Vibration%20Sensor.pdf", "accessed": "2027-01-01"},
+    {"id": "c101", "title": "SW-420 Vibration Sensor Module, Components101", "url": "https://components101.com/sensors/sw-420-vibration-sensor-module", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size and photos in the user guide of Handson Technology (32 x 14 mm); places of the parts measured in those photos. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No source says how long the pulses of a real module are or which of the lights has which colour. That DO carries 10 kΩ to plus was taken from the circuit of the light module of the same maker; the circuit at Components101 shows no such resistor."
+  }
+}

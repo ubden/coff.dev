@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "generic/dht11-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DHT11 module with power light (3 pins)",
+  "title": {"tr": "Nem ve sıcaklık modülü (DHT11)", "en": "Humidity and temperature module (DHT11)"},
+  "category": "sensor",
+  "summary": {"tr": "Mavi DHT11, direnci ve güç ışığıyla birlikte küçük bir kartta. Dört bacaklı çıplak sensördeki boş bacak ve ek direnç derdi yoktur, üç kabloyla çalışır. Oda için yeterlidir: sıcaklıkta 2 derece, nemde yüzde 5 kadar yanılabilir ve sıfırın altını ölçemez.", "en": "A blue DHT11 on a small board with its resistor and a power light. It saves you the empty leg and the extra resistor of the bare sensor and works with three wires. Good enough for a room: it can be off by 2 degrees and 5 percent, and it cannot measure below zero."},
+  "chip": "DHT11",
+  "aliases": ["DHT11", "DHT-11", "DHT11 module", "nem sensörü", "sıcaklık sensörü", "humidity", "temperature", "nem sıcaklık modülü", "oda", "3 pin"],
+  "size": [14, 31],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [4.46, 29.4], "kind": "ground", "side": "bottom"},
+    {"id": "DATA", "at": [7, 29.4], "kind": "io", "side": "bottom", "functions": ["DHT data"], "notes": [{"level": "info", "text": {"tr": "Soru da cevap da bu telden geçer. Direnci kartın üstündedir, ek direnç takma.", "en": "Question and answer both use this wire. Its resistor is on the board, do not add another one."}, "source": "proto"}, {"level": "info", "text": {"tr": "Tek kablo kullanır ama DS18B20 ile aynı dili konuşmaz. İkisini aynı hatta bağlama.", "en": "It uses a single wire, but it does not speak the same language as the DS18B20. Do not put both on one line."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [9.54, 29.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico'nun yanında 5 V verirsen veri hattı da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the data line also rises to 5 V and can damage the pin of the board."}, "source": "proto"}, {"level": "caution", "text": {"tr": "Bu kartta sıra GND, DATA, VCC. Başka DHT11 modüllerinde sıra değişir; bağlamadan önce yazıları oku.", "en": "On this board the order is GND, DATA, VCC. Other DHT11 modules have another order; read the print before you connect it."}, "source": "proto"}]}
+  ],
+  "resistors": [["DATA", "VCC", 1000]],
+  "drawing": [
+    {"use": "leg", "at": [4.46, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [7, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [9.54, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "silk-frame", "at": [7, 9.1], "w": 13, "h": 17, "width": 0.17},
+    {"use": "block", "id": "housing", "at": [7, 8.85], "w": 12, "h": 15.5, "tone": "#2f93d6", "r": 0.5, "height": 5.5, "material": "plastic-blue", "title": {"tr": "Izgaralı gövde", "en": "Housing with grille"}, "info": {"tr": "Hava deliklerden içeri girer. İçeride nemi ve sıcaklığı ölçen iki küçük parça ile sonucu sayıya çeviren bir çip vardır. Üstünü kapatma ve suya batırma.", "en": "Air enters through the holes. Inside are two small parts that sense humidity and temperature and a chip that turns the result into numbers. Do not cover it and do not put it in water."}},
+    {"use": "silk-path", "at": [7, 8.85], "w": 12, "h": 15.5, "fill": true, "color": "#1d6fae", "d": "M-3.17 -7.68h1.35v1.1h-1.35zM-0.77 -7.68h1.35v1.1h-1.35zM1.63 -7.68h1.35v1.1h-1.35zM-5.95 -3.03h0.65v1.25h-0.65zM5.3 -3.03h0.65v1.25h-0.65zM-5.95 -0.53h0.65v1.25h-0.65zM5.3 -0.53h0.65v1.25h-0.65zM-5.95 4.43h0.65v1.25h-0.65zM5.3 4.43h0.65v1.25h-0.65z"},
+    {"use": "silk-path", "at": [7, 8.85], "w": 12, "h": 15.5, "fill": true, "color": "#122a3a", "d": "M-3.17 -5.42h1.35v1.25h-1.35zM-0.77 -5.42h1.35v1.25h-1.35zM1.63 -5.42h1.35v1.25h-1.35zM-3.17 -3.03h1.35v1.25h-1.35zM-0.77 -3.03h1.35v1.25h-1.35zM1.63 -3.03h1.35v1.25h-1.35zM-3.17 -0.53h1.35v1.25h-1.35zM-0.77 -0.53h1.35v1.25h-1.35zM1.63 -0.53h1.35v1.25h-1.35zM-3.17 2.03h1.35v1.25h-1.35zM-0.77 2.03h1.35v1.25h-1.35zM1.63 2.03h1.35v1.25h-1.35zM-3.17 4.43h1.35v1.25h-1.35zM-0.77 4.43h1.35v1.25h-1.35zM1.63 4.43h1.35v1.25h-1.35zM-5.3 -3.03h1v1.25h-1zM4.3 -3.03h1v1.25h-1zM-5.3 -0.53h1v1.25h-1zM4.3 -0.53h1v1.25h-1zM-5.3 4.43h1v1.25h-1zM4.3 4.43h1v1.25h-1z"},
+    {"use": "silk-path", "at": [7, 8.85], "w": 12, "h": 15.5, "fill": true, "color": "#07141d", "d": "M-3.17 -5.42h1.35v0.25h-1.35zM-0.77 -5.42h1.35v0.25h-1.35zM1.63 -5.42h1.35v0.25h-1.35zM-3.17 -3.03h1.35v0.25h-1.35zM-0.77 -3.03h1.35v0.25h-1.35zM1.63 -3.03h1.35v0.25h-1.35zM-3.17 -0.53h1.35v0.25h-1.35zM-0.77 -0.53h1.35v0.25h-1.35zM1.63 -0.53h1.35v0.25h-1.35zM-3.17 2.03h1.35v0.25h-1.35zM-0.77 2.03h1.35v0.25h-1.35zM1.63 2.03h1.35v0.25h-1.35zM-3.17 4.43h1.35v0.25h-1.35zM-0.77 4.43h1.35v0.25h-1.35zM1.63 4.43h1.35v0.25h-1.35z"},
+    {"use": "mounting-hole", "at": [7, 21.9], "d": 3.1},
+    {"use": "silk-frame", "at": [7, 21.9], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.17},
+    {"use": "silk-frame", "at": [12.3, 20.6], "w": 1.9, "h": 2.9, "width": 0.17},
+    {"use": "passive", "at": [12.3, 20.6], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "silk-frame", "at": [12.3, 24.4], "w": 1.9, "h": 2.9, "width": 0.17},
+    {"use": "passive", "at": [12.3, 24.4], "kind": "r", "size": "0805", "rot": 90},
+    {"use": "led", "id": "light", "at": [2.3, 23.3], "color": "red", "d": 3, "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "VCC'ye gerilim gelince yanar. Pille çalışan bir projede akımı boşuna harcar.", "en": "Is on while VCC has a voltage. In a project with a battery it only wastes current."}},
+    {"use": "silk-text", "at": [4.2, 26.9], "text": "GND", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [7, 26.9], "text": "DATA", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [9.9, 26.9], "text": "VCC", "size": 0.95, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "manual", "where": "Section 5 Parameters, power supply DC 3.3 to 5.5 V", "when": {"tr": "Satıcı da modül için aynı aralığı yazar.", "en": "The shop gives the same range for the module."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "manual", "where": "Section 5 Parameters, power supply DC 3.3 to 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 5, "source": "proto", "where": "Key features, low current: < 5 mA", "when": {"tr": "Güç ışığıyla birlikte bütün modül, en çok.", "en": "The whole module with its light, at most."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": 0, "max": 50, "source": "datasheet"},
+    {"id": "humidity", "min": 20, "max": 90, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "dht",
+    "pins": {"data": "DATA"},
+    "source": "manual",
+    "where": "Section 7 Serial Communications Description: 40 bits after a start signal of at least 18 ms"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board or to 3.3 V on an ESP32 or a Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DATA'yı bir dijital pine bağla. Kartın seri pinlerini (Uno'da 0 ve 1) kullanma.", "en": "Connect DATA to a digital pin. Do not use the serial pins of the board (0 and 1 on an Uno)."}, "pins": ["DATA"]},
+    {"text": {"tr": "Programda DHT sensor library kütüphanesini kullan ve türü DHT11 yap. DHT22 seçersen doğru sayıları göremezsin.", "en": "Use the DHT sensor library in the program and set the type to DHT11. With DHT22 you do not get the right numbers."}},
+    {"text": {"tr": "İki okuma arasında en az 2 saniye bekle.", "en": "Wait at least 2 seconds between two readings."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "DHT11 humidity and temperature sensor module, ProtoSupplies: measures, pins, photo", "url": "https://protosupplies.com/product/dht11-humidity-and-temp-sensor-module/", "accessed": "2027-01-01"},
+    {"id": "manual", "title": "DHT11 Product Manual, Aosong (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove-TemperatureAndHumidity_Sensor/res/DHT11.pdf", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "Temperature and humidity module DHT11, Aosong (copy at bastlik.cz)", "url": "https://bastlik.cz/user/documents/upload/datasheet_DHT11_EN.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 31 x 14 mm and photo at ProtoSupplies, turned so that the pins point down; places measured in the photo with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The photo shows two resistors marked 102 (1 kΩ): one is taken as the pull-up of DATA, the other as that of the light; no circuit diagram was found."
+  }
+}

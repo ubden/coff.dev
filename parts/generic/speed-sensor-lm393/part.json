@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "generic/speed-sensor-lm393",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Speed sensor with a 5 mm slot and LM393 (4 pins)",
+  "title": {"tr": "Hız sensörü (çatal, LM393)", "en": "Speed sensor (slot, LM393)"},
+  "category": "sensor",
+  "summary": {"tr": "Siyah çatalın arasından geçen her şeyi sayar. Robot tekerinin miline delikli bir disk takınca tekerin ne kadar hızlı döndüğünü bulursun. Yarık 5 mm genişliktedir ve ışık kızılötesidir, gözle görünmez. Dönüş yönünü söylemez; bunun için iki sensör gerekir.", "en": "It counts everything that passes through its black fork. Put a disc with holes on the axle of a robot wheel and you find out how fast the wheel turns. The slot is 5 mm wide and its light is infrared, which you cannot see. It does not tell the direction; that takes two sensors."},
+  "chip": "LM393",
+  "aliases": ["hız sensörü", "speed sensor", "FC-03", "LM393", "encoder", "photo interrupter", "opto", "çatal sensör", "slotted optocoupler", "devir", "RPM", "tur sayacı", "tacho", "ışık bariyeri", "light barrier", "H2010"],
+  "size": [14, 31],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "AO", "at": [3.19, 29.4], "kind": "output", "side": "bottom", "optional": true, "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Çatalın gözünün ham gerilimi: yarık boşken düşük, kapalıyken yüksek. Saymak için DO yeter.", "en": "The raw voltage of the eye in the fork: low with a free slot, high with a blocked one. DO is enough for counting."}, "source": "handson"}]},
+    {"id": "DO", "at": [5.73, 29.4], "kind": "output", "side": "bottom", "functions": ["Blocked"], "notes": [{"level": "info", "text": {"tr": "Yarık boşken 0, arada bir şey varken 1 olur.", "en": "It is 0 while the slot is free and 1 while something is in it."}, "source": "handson"}]},
+    {"id": "GND", "at": [8.27, 29.4], "kind": "ground", "side": "bottom"},
+    {"id": "VCC", "at": [10.81, 29.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ya da Pico ile 5 V verirsen çıkış da 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the voltage your board uses for signals. With 5 V next to an ESP32 or Pico the output also reaches 5 V and can damage the pin of the board."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [7, 3.4], "w": 12.9, "h": 6, "tone": "#1a1c1f", "r": 0.2, "height": 2, "material": "plastic-black"},
+    {"use": "block", "id": "light", "at": [2.45, 3.4], "hand": "feel:touch", "w": 3.8, "h": 6, "tone": "#24282c", "r": 0.2, "height": 10, "material": "plastic-black", "title": {"tr": "Çatalın ışık kolu", "en": "Arm with the light"}, "info": {"tr": "Gözle görülmeyen kızılötesi ışık buradan karşı kola gider. Arayı kapatmak için bana basılı tut.", "en": "Infrared light, which you cannot see, goes from here to the other arm. Hold me down to block the gap."}},
+    {"use": "block", "id": "eye", "at": [11.55, 3.4], "hand": "feel:touch", "w": 3.8, "h": 6, "tone": "#24282c", "r": 0.2, "height": 10, "material": "plastic-black", "title": {"tr": "Çatalın göz kolu", "en": "Arm with the eye"}, "info": {"tr": "Karşıdan gelen ışığı bu kol görür. Araya giren cisim ışığı keser.", "en": "This arm sees the light from the other side. A thing in between cuts it off."}},
+    {"use": "passive", "at": [2.2, 8.9], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [4.7, 8.9], "kind": "r", "size": "0805", "rot": 90, "text": "102"},
+    {"use": "passive", "at": [7.2, 8.9], "kind": "r", "size": "0805", "rot": 90, "text": "103"},
+    {"use": "passive", "at": [9.6, 8.9], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [12, 8.9], "kind": "c", "size": "0805", "rot": 90},
+    {"use": "passive", "at": [10.6, 14.4], "kind": "r", "size": "0805", "text": "103"},
+    {"use": "passive", "at": [8.6, 17.6], "kind": "r", "size": "0805", "text": "103"},
+    {"use": "leg", "at": [3.19, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [5.73, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [8.27, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [10.81, 30.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "chip", "id": "comparator", "at": [3.7, 14.4], "w": 3.9, "h": 4.9, "text": ["LM393"], "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "rot": 90, "title": {"tr": "Karşılaştırıcı çip (LM393)", "en": "Comparator chip (LM393)"}, "info": {"tr": "Gözün gerilimini beslemenin yarısıyla karşılaştırır ve DO için temiz bir 0 ya da 1 yapar.", "en": "Compares the voltage of the eye with half the supply and makes a clean 0 or 1 for DO."}},
+    {"use": "passive", "at": [4, 19.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "passive", "at": [10.3, 19.6], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "mounting-hole", "at": [7, 23.4], "d": 3},
+    {"use": "led-chip", "id": "seen", "at": [2.9, 23.4], "color": "green", "size": "0805", "light": "pin-low:DO", "rot": 90, "title": {"tr": "DO ışığı", "en": "DO light"}, "info": {"tr": "Yarık boşken yanar, araya bir şey girince söner.", "en": "Is on while the slot is free and goes out when something is in it."}},
+    {"use": "led-chip", "id": "power", "at": [11.1, 23.4], "color": "red", "size": "0805", "light": "power", "rot": 90, "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "VCC'ye gerilim gelince yanar.", "en": "Is on while VCC has a voltage."}},
+    {"use": "silk-text", "at": [1, 23.4], "text": "DO-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [13, 23.4], "text": "PWR-LED", "size": 0.85, "weight": 700, "rot": 90, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [3.19, 26.9], "text": "AO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [5.73, 26.9], "text": "DO", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [8.27, 26.9], "text": "GND", "size": 0.95, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [10.81, 26.9], "text": "VCC", "size": 0.95, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "handson", "where": "Brief data, operating voltage: 3.3~5Vdc", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Brief data, operating voltage: 3.3~5Vdc", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [
+    {"id": "touch"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"DO": {"of": "touch", "at": [[0, 0], [1, 1]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "touch", "at": [[0, 0], [1, 1]], "share": true, "ohms": 10000, "sinks": 100}},
+    "source": "handson",
+    "where": "Text: blocked makes the digital output high, free makes it low; circuit diagram: 10 kΩ to plus at DO and at the collector AO. How far the eye pulls AO down is not named, 100 Ω are an example. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip. \"Touch\" stands for a thing in the slot"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, 3,3 V'luk kartta 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DO'yu kesme kullanabilen bir pine bağla: Uno'da 2 ya da 3. attachInterrupt ile RISING yakala ve her seferinde sayacı 1 artır.", "en": "Connect DO to a pin that can use interrupts: 2 or 3 on an Uno. Catch RISING with attachInterrupt and add 1 to a counter each time."}, "pins": ["DO"]},
+    {"text": {"tr": "Diski mile tak ve delikleri tam yarığın ortasından geçir. Dakikadaki devir = bir saniyedeki sayı × 60 ÷ delik sayısı.", "en": "Put the disc on the axle so that its holes pass right through the middle of the slot. Turns per minute = counts in one second × 60 ÷ number of holes."}},
+    {"text": {"tr": "Sayı gerçekten büyük çıkıyorsa bir delikte birkaç atım oluyordur: DO ile GND arasına 100 nF koy ya da 1 milisaniyeden kısa aralıkları sayma.", "en": "If the count is much too high, one hole makes several pulses: put 100 nF between DO and GND or ignore gaps shorter than 1 millisecond."}, "pins": ["DO", "GND"]},
+    {"text": {"tr": "Burada çatalın bir koluna basılı tut: yarık kapanır, DO 1 olur ve yeşil ışık söner.", "en": "Here hold one arm of the fork: the slot is blocked, DO becomes 1 and the green light goes out."}, "pins": ["DO"]}
+  ],
+  "sources": [
+    {"id": "handson", "title": "Slotted IR Opto-Coupler Module user guide, Handson Technology (SSR1027)", "url": "https://www.handsontec.com/dataspecs/sensor/Slot%20IR%20Detector.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 31 x 14 mm, fork 12.9 x 6 x 10 mm with a 5 mm slot from the drawing in the user guide of Handson Technology; places of the parts measured in its photos. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The guide gives the width of the board as 14 mm in the text and 13.3 mm in the picture; 14 mm was drawn. The current of the board is not in it. 100 nF against double counts is common advice, not from the guide."
+  }
+}

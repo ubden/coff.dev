@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "generic/gy-530",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-530",
+  "title": {"tr": "Lazerli mesafe modülü (GY-530, VL53L0X)", "en": "Laser distance module (GY-530, VL53L0X)"},
+  "category": "sensor",
+  "summary": {"tr": "Görünmeyen bir ışık yollayıp geri dönüş süresinden mesafeyi bulan minik kart. 2 metreye kadar milimetre olarak ölçer. HC-SR04'ten küçüktür ve sesle değil ışıkla ölçer; güneşte ve siyah yüzeyde menzili kısalır.", "en": "A tiny board that sends invisible light and finds the distance from the time it takes to come back. It measures up to 2 metres, in millimetres. It is smaller than an HC-SR04 and measures with light instead of sound; in sunlight and on black surfaces its range gets shorter."},
+  "chip": "VL53L0X",
+  "aliases": ["GY530", "GYVL53L0X", "VL53L0X", "VL53L0XV2", "GY-VL53L0XV2", "ToF", "time of flight", "lazer", "laser", "mesafe", "distance", "I2C", "0x29"],
+  "size": [12.8, 10.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.35, 1.4], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V. SDA ve SCL boştayken bu gerilimde durur. Benzer kartlar farklı olabilir; emin değilsen 3,3 V ver.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico. SDA and SCL rest at this voltage when nothing is sent. Boards that look alike may differ; if you are not sure, give it 3.3 V."}, "source": "wiki"}]},
+    {"id": "GND", "at": [1.35, 3.94], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.35, 6.48], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Seviye çevirici kartın üstünde hazır.", "en": "A level shifter is already on the board."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [1.35, 9.02], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Ölçülen mesafe bu hattan sayı olarak gider. Seviye çevirici hazır.", "en": "The measured distance travels over this line as a number. A level shifter is on the board."}, "source": "wiki"}]},
+    {"id": "XSHUT", "at": [11.45, 6.48], "kind": "control", "style": "hole", "side": "right", "optional": true, "functions": ["Shutdown"], "limits": {"ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Section 4.1, Table 6, SCL, SDA, XSHUT and GPIO1 max 3.6 V", "when": {"tr": "Çipin kesin üst sınırı. Bu pin seviye çeviriciden geçmez.", "en": "The absolute upper limit of the chip. This pin does not pass the level shifter."}}}, "notes": [{"level": "info", "text": {"tr": "Kartta yalnız X yazar. Boşsa sensör açıktır, GND'ye bağlarsan uyur. İki sensörü sırayla uyandırıp birine yeni adres vermek için kullanılır.", "en": "The print is just an X. Open, the sensor is on; connected to GND, it sleeps. Used to wake two sensors one after the other and give one a new address."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Bu deliğe 5 V verme.", "en": "Do not give this hole 5 V."}, "source": "datasheet"}]},
+    {"id": "GPIO1", "at": [11.45, 9.02], "kind": "output", "style": "hole", "side": "right", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Kartta yalnız G yazar. Yeni ölçüm hazır olunca haber verebilir, çoğu projede boş kalır.", "en": "The print is just a G. It can signal that a new measurement is ready; most projects leave it open."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10.2, 2.7], "d": 3.3, "ring": 0.35},
+    {"use": "silk-text", "at": [3.95, 1.4], "text": "VIN", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [3.95, 3.94], "text": "GND", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [3.95, 6.48], "text": "SCL", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [3.95, 9.02], "text": "SDA", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [6.15, 5.2], "text": "GYVL53L0X", "size": 0.95, "weight": 700, "rot": 90},
+    {"use": "passive", "at": [7.6, 4.1], "kind": "c", "size": "0402", "rot": 90},
+    {"use": "silk-text", "at": [10.05, 5.6], "text": "X", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.35, 9.75], "text": "G", "size": 0.95, "weight": 700},
+    {"use": "chip", "id": "sensor", "at": [8.45, 7.35], "w": 2.4, "h": 4.4, "sides": [0, 5], "pitch": 0.8, "lead": "none", "height": 1, "tone": "#17181b", "mark": "none", "title": {"tr": "VL53L0X çipi", "en": "VL53L0X chip"}, "info": {"tr": "Küçük delikten göze görünmeyen ışık çıkar, büyük delikten geri gelir. Üstünde koruyucu film varsa sök; cam ya da parmak izi ölçümü bozar.", "en": "Light the eye cannot see leaves the small hole and comes back through the big one. Peel off the protective film if there is one; glass or a fingerprint spoils the measurement."}},
+    {"use": "disc", "at": [8.45, 6.0], "d": 0.55, "tone": "#4a4d55", "height": 1.02},
+    {"use": "disc", "at": [8.45, 8.5], "d": 0.9, "tone": "#4a4d55", "height": 1.02}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "wiki", "where": "GY-530 pinout, VIN: power input (2.6V-5.5V), with onboard regulator", "when": {"tr": "VIN pini için çalışma aralığının alt ucu.", "en": "Lower end of the working range for the pin VIN."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "GY-530 pinout, VIN: power input (2.6V-5.5V), with onboard regulator", "when": {"tr": "VIN pini için çalışma aralığının üst ucu.", "en": "Upper end of the working range for the pin VIN."}},
+    "supplyMilliamps": {"value": 19, "source": "datasheet", "where": "Table 9, active ranging average consumption, typical 19 mA", "when": {"tr": "Yalnız çip, sürekli ölçerken, ortalama.", "en": "The chip alone while it keeps measuring, on average."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 9, note 4: peak current including the laser can reach 40 mA", "when": {"tr": "Işığı yolladığı kısa anlarda.", "en": "In the short moments when it sends its light."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "wiki", "where": "GY-530 pinout, SCL and SDA: level-shifted to VIN voltage", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "wiki"},
+  "senses": [
+    {"id": "centimetres"}
+  ],
+  "works": {
+    "as": "vl53l0x",
+    "source": "datasheet",
+    "where": "I2C interface, reference registers 0xC0 to 0xC2"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini GND'ye bağla.", "en": "Connect VIN to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL and SDA to the pins with the same names on your board: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda Adafruit_VL53L0X ya da VL53L0X kütüphanesini kullan. Değer milimetre olarak gelir; 8190 dolayında bir sayı hedef bulunamadı demektir.", "en": "Use the Adafruit_VL53L0X or the VL53L0X library. The value comes in millimetres; a number around 8190 means that no target was found."}},
+    {"text": {"tr": "İki tane kullanacaksan ikisinin de XSHUT deliğini kartının ayrı pinlerine bağla. Çünkü ikisi de 0x29 adresiyle açılır.", "en": "To use two, connect the XSHUT hole of each to a pin of its own on your board, because both start at the address 0x29."}, "pins": ["XSHUT"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "ESP32 GY-530 VL53L0X time-of-flight sensor pinout, espboards.dev (photo and pin drawing)", "url": "https://www.espboards.dev/sensors/gy530/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "VL53L0X time-of-flight ranging sensor data sheet, STMicroelectronics, copy at Pololu", "url": "https://www.pololu.com/file/0J1187/vl53l0x.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Pin drawing and photo of the board marked GYVL53L0X at espboards.dev. Size measured with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No schematic of this board was found; regulator and level shifters come from the wiki. Another board with the same chip (CJVL53L0XV2, two holes in ears) has all six pins in one row. Size within about half a millimetre."
+  }
+}

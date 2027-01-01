@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "generic/hc-sr505",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "HC-SR505 mini motion sensor",
+  "title": {"tr": "Mini hareket sensörü (HC-SR505)", "en": "Mini movement sensor (HC-SR505)"},
+  "category": "sensor",
+  "summary": {"tr": "HC-SR501'in parmak kadar kardeşi. Ayar düğmesi yoktur: 3 m'den yakında bir insan kıpırdarsa çıkışı yaklaşık 8 saniye 1 kalır. Dolap içi ışığı ya da gizli alarm için uygundur. Yalnız 3,3 V varsa çalışmaz, en az 4,5 V ister.", "en": "The brother of the HC-SR501, no bigger than a finger. It has no knobs: when a person moves within 3 m, its output stays at 1 for about 8 seconds. Good for a light in a cupboard or a hidden alarm. It does not run on 3.3 V alone, it wants at least 4.5 V."},
+  "aliases": ["HC-SR505", "SR505", "PIR", "mini PIR", "hareket sensörü", "motion sensor", "movement", "alarm", "insan algılama", "varlık sensörü"],
+  "size": [12, 34],
+  "pcb": {"outline": {"shape": "path", "d": "M1 9H11V34H1Z"}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "-", "label": "−", "at": [3.46, 32.4], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "OUT", "at": [6, 32.4], "kind": "output", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "3,3 V verir; Uno, ESP32 ve Pico'ya doğrudan bağlanır.", "en": "Gives 3.3 V and goes straight to an Uno, an ESP32 or a Pico."}, "source": "trusens"}, {"level": "caution", "text": {"tr": "Çıkışın önünde 1 kΩ vardır. Bir girişi çalıştırır, röle ya da motor çalıştıramaz.", "en": "There is 1 kΩ in front of the output. It runs an input, it cannot run a relay or a motor."}, "source": "trusens"}]},
+    {"id": "+", "at": [8.54, 32.4], "kind": "supply", "side": "bottom", "functions": ["4.5-20 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın 3,3 V pinine bağlama. ESP32 ya da Pico'da USB'den gelen 5 V'u veren pini kullan.", "en": "Do not connect it to the 3.3 V pin of the board. On an ESP32 or a Pico use the pin that carries the 5 V from USB."}, "source": "trusens"}, {"level": "caution", "text": {"tr": "Bu yüzde yalnız − ve + yazar. Baştaki ve sondaki teli karıştırma.", "en": "Only − and + are printed on this side. Do not mix up the first and the last wire."}, "source": "proto"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.46, 33.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [6, 33.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "leg", "at": [8.54, 33.4], "to": [0, 4.4], "width": 0.64},
+    {"use": "silk-text", "at": [2, 31.4], "text": "−", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [10, 31.4], "text": "+", "size": 1.5, "weight": 700},
+    {"use": "passive", "at": [6.1, 29], "kind": "c", "size": "tantalum"},
+    {"use": "passive", "at": [6.1, 25.3], "kind": "c", "size": "tantalum"},
+    {"use": "chip", "id": "chip", "at": [6, 18.8], "rot": 90, "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "height": 1.5, "textSize": 0.7, "title": {"tr": "Hareket çipi", "en": "Movement chip"}, "info": {"tr": "Algılayıcıdaki çok küçük değişimi büyütür, sonra çıkışı yaklaşık 8 saniye 1 tutar.", "en": "Makes the very small change in the sensor larger and then holds the output at 1 for about 8 seconds."}},
+    {"use": "silk-text", "at": [1.9, 18.8], "text": "MH", "size": 1.3, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [10.2, 18.8], "text": "SR505", "size": 1.3, "weight": 700, "rot": -90},
+    {"use": "disc", "at": [2.9, 12], "d": 1.4, "tone": "#c3c8cc", "height": 0.6, "material": "metal"},
+    {"use": "disc", "at": [5.9, 12], "d": 1.4, "tone": "#c3c8cc", "height": 0.6, "material": "metal"},
+    {"use": "disc", "at": [8.9, 12], "d": 1.4, "tone": "#c3c8cc", "height": 0.6, "material": "metal"},
+    {"use": "silk-text", "at": [5.9, 14], "text": "S", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.9, 14.2], "text": "D+", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "block", "id": "lens", "at": [6, 4.5], "hand": "feel:motion", "w": 10, "h": 9, "tone": "#eef1f3", "r": 4.2, "height": 11, "material": "plastic-white", "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Yayılan ısıyı küçük bir algılayıcıda toplar. Önüne cam koyma: pencere camı bu ısıyı geçirmez.", "en": "Collects the heat on a small sensor. Do not put glass in front of it: window glass does not let this heat through."}},
+    {"use": "block", "at": [6, 8.9], "w": 12, "h": 1.6, "tone": "#dfe3e6", "r": 0.4, "height": 12.1, "material": "plastic-white"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "trusens", "where": "Product specification, operating voltage range DC4.5-20V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 20, "source": "trusens", "where": "Product specification, operating voltage range DC4.5-20V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.07, "source": "proto", "where": "Technical specifications, operating current 70uA (measured)", "when": {"tr": "Satıcının ölçümü, hareket varken de böyle.", "en": "Measured by the shop, also while there is movement."}},
+    "logicVolts": {"value": 3.3, "source": "trusens", "where": "Product specification, level output: high 3.3V / low 0V", "when": {"tr": "OUT pini, hareket varken.", "en": "OUT pin while there is movement."}}
+  },
+  "senses": [
+    {"id": "motion"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "motion", "at": [[0, 0], [1, 3.3]], "ohms": 1000, "holds": 8}},
+    "source": "trusens",
+    "where": "Product specification: high 3.3 V, low 0 V, delay 8 s ± 30 %, trigger again while it is high; circuit diagram: 1 kΩ (R14) in front of the output"
+  },
+  "guide": [
+    {"text": {"tr": "+ pinini kartın 5 V pinine, − pinini GND'ye bağla.", "en": "Connect + to the 5 V pin of the board and − to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "OUT pinini bir giriş pinine bağla. Programda digitalRead() ile oku: 1 hareket demektir.", "en": "Connect OUT to an input pin. Read it with digitalRead() in the program: 1 means movement."}, "pins": ["OUT"]},
+    {"text": {"tr": "Güç verdikten sonra yaklaşık 15 saniye bekle. Bu sürede odanın ısısını öğrenir.", "en": "After power on wait about 15 seconds. In that time it learns the heat of the room."}},
+    {"text": {"tr": "Hareket sürdükçe süre yeniden başlar. Son hareketten yaklaşık 8 saniye sonra çıkış 0 olur.", "en": "The time starts again as long as there is movement. About 8 seconds after the last movement the output goes to 0."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "trusens", "title": "PIR Motion Module HC-SR505, TruSens / Rapid Electronics 78-4110 (copy at components101.com)", "url": "https://components101.com/sites/default/files/component_datasheet/HC-SR505%20Datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "proto", "title": "HC-SR505 mini PIR motion sensing module, ProtoSupplies: measures, pins, photos", "url": "https://protosupplies.com/product/hc-sr505-mini-pir-motion-sensing-module/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Board 25 x 10 mm, 34 x 12 x 12 mm with the lens: ProtoSupplies. Places measured in the photo of the side with the parts, turned so that the pins point down. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet of Rapid gives 23 x 10 mm for the board, the shop 25 x 10. Its circuit shows a BISS0001 with 16 legs, the board carries a chip with 8 whose print cannot be read. The warm-up of 15 seconds and the time after the output goes to 0 are not in the calculation."
+  }
+}

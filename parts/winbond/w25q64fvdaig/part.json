@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "winbond/w25q64fvdaig",
+  "kind": "part",
+  "brand": "Winbond",
+  "name": "W25Q64FVDAIG",
+  "title": {"tr": "Flash bellek çipi, 8 MB (W25Q64)", "en": "Flash memory chip, 8 MB (W25Q64)"},
+  "category": "chip",
+  "summary": {"tr": "Breadboard'a takılan 8 megabaytlık bellek çipi. Ses, resim ya da haftalarca ölçüm saklar ve elektriksiz unutmaz. Modülden farkı, WP ile HOLD bacaklarının da sende olmasıdır: ikisini VCC'ye bağlamayı unutursan çip kimi zaman çalışır, kimi zaman cevap vermez.", "en": "A memory chip of 8 megabytes that fits into a breadboard. It stores sounds, pictures or weeks of measurements and does not forget them without power. Unlike on a module the legs WP and HOLD are left to you: if you forget to connect them to VCC the chip works at some times and does not answer at others."},
+  "chip": "W25Q64",
+  "aliases": ["W25Q64", "W25Q64FV", "W25Q64FVDAIG", "25Q64", "25Q64FVAIG", "W25QXX", "flash", "SPI flash", "bellek", "hafıza", "memory", "storage", "veri kaydı", "data logger", "SPI", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "CS", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "functions": ["SPI CS"], "limits": {"inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "datasheet", "where": "page 74, DC Electrical Characteristics, input high voltage VIH min VCC x 0.7", "when": {"tr": "VCC 3,3 V iken.", "en": "With VCC at 3.3 V."}}, "ioVoltsMax": {"value": 3.7, "source": "datasheet", "where": "page 72, Absolute Maximum Ratings, voltage applied to any pin up to VCC + 0.4 V", "when": {"tr": "VCC 3,3 V iken kesin üst sınır. Arduino Uno'nun 5 V'luk sinyali bunu aşar.", "en": "The absolute upper edge with VCC at 3.3 V. The 5 V signal of an Arduino Uno goes beyond it."}}}, "notes": [{"level": "info", "text": {"tr": "Çipi seçen bacak. 0 olunca çip dinler. Açılışta kart pini boştayken çipin seçilmemesi için VCC'ye 10 kΩ ile bağlayabilirsin.", "en": "The leg that selects the chip. At 0 it listens. So that it is not selected while the board starts you can join it with VCC through 10 kΩ."}, "source": "datasheet"}]},
+    {"id": "DO", "at": [0.4, 3.81], "kind": "output", "style": "lead", "side": "left", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Okunan veri buradan çıkar. Kartın MISO pinine gider.", "en": "The data that is read comes out here. It goes to MISO of the board."}, "source": "datasheet"}]},
+    {"id": "WP", "at": [0.4, 6.35], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "VCC'ye bağla. GND'de olursa, programın kurduğu yazma kilidi sen onu yeniden VCC'ye bağlayana dek açılamayabilir.", "en": "Connect it to VCC. At GND a write lock that a program has set may stay shut until you connect it to VCC again."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "DI", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI MOSI"], "limits": {"inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "datasheet", "where": "page 74, DC Electrical Characteristics, input high voltage VIH min VCC x 0.7", "when": {"tr": "VCC 3,3 V iken.", "en": "With VCC at 3.3 V."}}, "ioVoltsMax": {"value": 3.7, "source": "datasheet", "where": "page 72, Absolute Maximum Ratings, voltage applied to any pin up to VCC + 0.4 V", "when": {"tr": "VCC 3,3 V iken kesin üst sınır. Arduino Uno'nun 5 V'luk sinyali bunu aşar.", "en": "The absolute upper edge with VCC at 3.3 V. The 5 V signal of an Arduino Uno goes beyond it."}}}, "notes": [{"level": "info", "text": {"tr": "Yazılacak veri buraya girer. Kartın MOSI pinine gider.", "en": "The data to be written goes in here. It goes to MOSI of the board."}, "source": "datasheet"}]},
+    {"id": "CLK", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI SCK"], "limits": {"inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "datasheet", "where": "page 74, DC Electrical Characteristics, input high voltage VIH min VCC x 0.7", "when": {"tr": "VCC 3,3 V iken.", "en": "With VCC at 3.3 V."}}, "ioVoltsMax": {"value": 3.7, "source": "datasheet", "where": "page 72, Absolute Maximum Ratings, voltage applied to any pin up to VCC + 0.4 V", "when": {"tr": "VCC 3,3 V iken kesin üst sınır. Arduino Uno'nun 5 V'luk sinyali bunu aşar.", "en": "The absolute upper edge with VCC at 3.3 V. The 5 V signal of an Arduino Uno goes beyond it."}}}, "notes": [{"level": "info", "text": {"tr": "Saat hattı. Kartın SCK pinine gider.", "en": "The clock line. It goes to SCK of the board."}, "source": "datasheet"}]},
+    {"id": "HOLD", "at": [8.02, 3.81], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "VCC'ye bağla. 0 olursa çip seçiliyken durur, saat ve veri hatlarını dinlemez.", "en": "Connect it to VCC. At 0 the chip pauses while it is selected and does not listen to clock and data."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. 4,6 V'un üstü çipi bozabilir.", "en": "Give it 3.3 V only. More than 4.6 V can destroy the chip."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["25Q64FVAIG"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Belleği bir defter gibi düşün: yazmak kalemle işaret koymaktır, silgi ise tek satırı değil en az 4096 baytlık bir sayfayı siler. 8.388.608 bayt saklar, bir seferde en çok 256 bayt yazar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of the memory as a notebook: writing puts marks with a pen, but the eraser cleans at least a page of 4096 bytes and not a single line. It stores 8,388,608 bytes and writes at most 256 of them at a time."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 72, Operating Ranges, supply voltage VCC min (up to 80 MHz)"},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "page 72, Operating Ranges, supply voltage VCC max", "when": {"tr": "Çalışma aralığının üst ucu. 4,6 V kesin üst sınırdır.", "en": "The top end of the working range. 4.6 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 25, "source": "datasheet", "where": "page 74, DC Electrical Characteristics, page program and sector erase, max 25 mA", "when": {"tr": "Yazarken ve silerken en çok.", "en": "At most, while it writes and erases."}}
+  },
+  "works": {
+    "as": "w25q",
+    "pins": {"select": "CS", "hold": "HOLD"},
+    "source": "datasheet",
+    "where": "Page 22, Instruction Set Table 1: write enable, status registers, page program, sector and block erase, read data, JEDEC ID, power-down; page 21, device identification"
+  },
+  "guide": [
+    {"text": {"tr": "VCC, WP ve HOLD bacaklarını kartın 3V3 pinine, GND'yi GND pinine bağla. VCC ile GND arasına, çipe yakın 100 nF koy.", "en": "Connect VCC, WP and HOLD to the 3V3 pin of the board and GND to GND. Put 100 nF between VCC and GND close to the chip."}, "pins": ["VCC", "WP", "HOLD", "GND"]},
+    {"text": {"tr": "SPI hatlarını bağla: CLK → SCK, DI → MOSI, DO → MISO, CS → seçtiğin bir pin. ESP32'de bunlar genellikle 18, 23, 19 ve 5'tir.", "en": "Connect the SPI lines: CLK → SCK, DI → MOSI, DO → MISO, CS → a pin of your choice. On an ESP32 these are mostly 18, 23, 19 and 5."}, "pins": ["CLK", "DI", "DO", "CS"]},
+    {"text": {"tr": "Arduino Uno gibi 5 V'luk kartta CLK, DI ve CS hatlarına seviye çevirici koy.", "en": "With a 5 V board such as an Arduino Uno put a level shifter into the lines CLK, DI and CS."}, "pins": ["CLK", "DI", "CS"]},
+    {"text": {"tr": "SPIMemory kütüphanesinde sıra hep aynıdır: önce flash.eraseSector(0);, sonra flash.writeByte(0, 42);, en son flash.readByte(0);. Silmeden ikinci kez yazarsan sayı bozulur.", "en": "With the library SPIMemory the order is always the same: first flash.eraseSector(0);, then flash.writeByte(0, 42);, at last flash.readByte(0);. If you write a second time without erasing the number is wrong."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "W25Q64FV 3V 64M-bit serial flash memory datasheet, Winbond (revision S, July 2017)", "url": "https://www.winbond.com/resource-files/w25q64fv%20revs%2007182017.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Winbond datasheet, page 7, Figure 1c (pin assignments, 8-pin PDIP 300 mil) and page 90 (text on the case). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The FV is an older series; shops also sell other letters in DIP-8 with the same legs. With WP and HOLD at VCC a program must not set the bit QE (page 18). The calculation stops the talk while HOLD is at GND, but does not look at WP and takes an open HOLD as 1. The 100 nF are common practice."
+  }
+}

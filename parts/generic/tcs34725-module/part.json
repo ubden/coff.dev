@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "id": "generic/tcs34725-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "TCS34725 module",
+  "title": {"tr": "Renk sensörü modülü (TCS34725)", "en": "Colour sensor module (TCS34725)"},
+  "category": "sensor",
+  "summary": {"tr": "Önündeki cismin kırmızı, yeşil ve mavi payını ölçen mor kart. Beyaz ışığı üstündedir, yani cismi kendisi aydınlatır. Şeker ya da düğme ayıran bir makinede kullanılır; cismi çok yakın tutman gerekir.", "en": "A purple board that measures how much red, green and blue an object reflects. It carries its own white light, so it lights the object itself. Used in machines that sort sweets or buttons; the object has to be held very close."},
+  "chip": "TCS34725",
+  "aliases": ["TC34725", "TCS3472", "GY-TCS34725", "renk sensörü", "colour sensor", "color sensor", "RGB", "I2C", "0x29"],
+  "size": [20.32, 20.32],
+  "pcb": {"outline": {"shape": "rect", "radius": 2}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "LED", "at": [1.35, 2.54], "kind": "input", "side": "left", "optional": true, "functions": ["LED"], "limits": {"ioVoltsMax": {"value": 5, "source": "shop", "where": "Module connections: LED can be attached to a digital output on the MCU; the schematic shows it at the gate of a BSS138", "when": {"tr": "Bu pin bir transistörü açıp kapatır ve 4,7 kΩ dirençle 3,3 V'a bağlıdır.", "en": "This pin switches a transistor and is tied to 3.3 V through 4.7 kΩ."}}}, "notes": [{"level": "info", "text": {"tr": "Boşsa beyaz ışık yanar. GND'ye bağlarsan söner. Bir kart pinine bağlayıp yalnız ölçerken yakabilirsin.", "en": "Open, the white light is on. Connected to GND, it goes out. You can put it on a pin of your board and light it only while measuring."}, "source": "shop"}]},
+    {"id": "INT", "at": [1.35, 5.08], "kind": "output", "side": "left", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Işık, programla verdiğin sınırı geçince 0 olur. Kartta direnci yoktur; kullanacaksan kartının pininde INPUT_PULLUP seç.", "en": "Goes to 0 when the light crosses a limit your program has set. It has no resistor on the board; if you use it, choose INPUT_PULLUP for the pin of your board."}, "source": "shop"}]},
+    {"id": "SDA", "at": [1.35, 7.62], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "4,7 kΩ direnci ve seviye çeviricisi kartın üstündedir.", "en": "Its 4.7 kΩ resistor and a level shifter are on the board."}, "source": "shop"}]},
+    {"id": "SCL", "at": [1.35, 10.16], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "4,7 kΩ direnci ve seviye çeviricisi kartın üstündedir.", "en": "Its 4.7 kΩ resistor and a level shifter are on the board."}, "source": "shop"}]},
+    {"id": "3V3", "at": [1.35, 12.7], "kind": "rail", "side": "left", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörün çıkışıdır, buraya güç verme. Boş bırakabilirsin.", "en": "This is the output of the regulator on the board; do not feed power in here. You can leave it open."}, "source": "shop"}]},
+    {"id": "GND", "at": [1.35, 15.24], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VIN", "at": [1.35, 17.78], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. SDA ve SCL boştayken bu gerilimde durur.", "en": "Give it the signal voltage of your board. SDA and SCL rest at this voltage."}, "source": "shop"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [17.75, 2.55], "d": 2.8, "ring": 0.6},
+    {"use": "mounting-hole", "at": [17.75, 17.75], "d": 2.8, "ring": 0.6},
+    {"use": "silk-text", "at": [3.05, 2.54], "text": "LED", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 5.08], "text": "INT", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 7.62], "text": "SDA", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 10.16], "text": "SCL", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 12.7], "text": "3V3", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 15.24], "text": "GND", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.05, 17.78], "text": "VIN", "size": 1.05, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [18.6, 10.15], "text": "TC34725", "size": 1.55, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [16.45, 10.15], "text": "RGB Sensor", "size": 1.35, "weight": 700, "rot": 90},
+    {"use": "sot23", "at": [6.7, 2.8], "pins": 3},
+    {"use": "sot23", "at": [5.95, 7.1], "pins": 3, "rot": 90},
+    {"use": "sot23", "at": [14.1, 11.35], "pins": 3, "rot": 270},
+    {"use": "passive", "at": [11.0, 1.75], "kind": "r", "size": "0603", "text": "472"},
+    {"use": "passive", "at": [11.0, 4.2], "kind": "r", "size": "0603", "text": "331"},
+    {"use": "passive", "at": [6.0, 10.1], "kind": "r", "size": "0603", "text": "472"},
+    {"use": "passive", "at": [5.0, 13.5], "kind": "r", "size": "0603", "rot": 90, "text": "472"},
+    {"use": "passive", "at": [10.5, 13.8], "kind": "r", "size": "0603", "text": "472"},
+    {"use": "passive", "at": [13.9, 7.2], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [7.3, 13.1], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [5.0, 17.3], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [11.4, 17.0], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "sot23", "id": "regulator", "at": [8.5, 16.9], "pins": 5, "title": {"tr": "3,3 V regülatör", "en": "3.3 V regulator"}, "info": {"tr": "VIN'e gelen 5 V'u çip için 3,3 V'a indirir. Çıkışı 3V3 pinindedir.", "en": "Lowers 5 V at VIN to 3.3 V for the chip. Its output is at the pin 3V3."}},
+    {"use": "led-chip", "id": "lamp", "at": [10.1, 6.85], "color": "white", "size": "1206", "light": "power", "title": {"tr": "Beyaz ışık", "en": "White light"}, "info": {"tr": "Cismi aydınlatır. LED pinini GND'ye bağlayınca söner.", "en": "Lights the object. It goes out when you connect the pin LED to GND."}},
+    {"use": "chip", "id": "sensor", "at": [10.05, 10.1], "w": 2.4, "h": 2, "sides": [3, 0], "pitch": 0.65, "lead": "none", "height": 0.7, "tone": "#c9a84a", "mark": "none", "title": {"tr": "TCS34725 çipi", "en": "TCS34725 chip"}, "info": {"tr": "Üstündeki minik süzgeçler kırmızı, yeşil ve mavi ışığı ayrı ayrı sayar. Bir süzgeç de kızılötesi ışığı tutar.", "en": "Tiny filters on it count red, green and blue light separately. One more filter keeps infrared light out."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Technical specifications, Vcc 3.3 to 5.5 V", "when": {"tr": "VIN pini için çalışma aralığının alt ucu.", "en": "Lower end of the working range for the pin VIN."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "shop", "where": "Technical specifications, Vcc 3.3 to 5.5 V", "when": {"tr": "VIN pini için çalışma aralığının üst ucu. Çıplak çip 3,3 V ile çalışır.", "en": "Upper end of the working range for the pin VIN. The bare chip runs on 3.3 V."}},
+    "supplyMilliamps": {"value": 3, "source": "shop", "where": "Technical specifications, maximum current draw < 3 mA (measured, LED on, at 5 V)", "when": {"tr": "Bütün kart, beyaz ışık yanarken, 5 V ile.", "en": "The whole board at 5 V with the white light on."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "shop", "where": "Schematic: SCL and SDA pass through BSS138 transistors and are pulled up to VIN by 4.7 kΩ", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "shop"},
+  "senses": [
+    {"id": "red"},
+    {"id": "green"},
+    {"id": "blue"},
+    {"id": "lux"}
+  ],
+  "works": {
+    "as": "tcs34725",
+    "source": "datasheet",
+    "where": "Register set and principles of operation"
+  },
+  "guide": [
+    {"text": {"tr": "VIN pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini GND'ye bağla.", "en": "Connect VIN to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL and SDA to the pins with the same names on your board: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda Adafruit_TCS34725 kütüphanesini kullan. Kırmızı, yeşil ve mavi sayıyı toplam ışık sayısına (c) böl; oda aydınlık ya da karanlık olsa da renk benzer çıkar.", "en": "Use the Adafruit_TCS34725 library. Divide the red, green and blue count by the count of all light (c); then the colour looks similar in a bright and in a dark room."}},
+    {"text": {"tr": "Ekran ya da lamba gibi kendisi ışık veren bir şeyi ölçeceksen LED pinini GND'ye bağla, yoksa kartın kendi ışığı da sayıya karışır.", "en": "To measure something that gives light itself, such as a screen or a lamp, connect LED to GND; otherwise the light of the board mixes into the count."}, "pins": ["LED"]},
+    {"text": {"tr": "VL53L0X mesafe sensörü de 0x29 adresini kullanır. İkisi aynı hatta doğrudan çalışmaz.", "en": "The distance sensor VL53L0X uses the address 0x29 too. The two cannot share the same lines directly."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "TCS34725 RGB Color Sensor Module, ProtoSupplies (photos, schematic, measurements)", "url": "https://protosupplies.com/product/tcs34725-rgb-color-sensor-module/", "accessed": "2027-01-01"},
+    {"id": "datasheet", "title": "TCS3472 color light-to-digital converter data sheet, TAOS, copy at Adafruit", "url": "https://www.adafruit.com/datasheets/TCS34725.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Photos and schematic at ProtoSupplies. Size from the same page (0.8 x 0.8 inch), parts measured in the photo with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The print on the photographed board says TC34725; other runs say TCS34725. A similar board with a small processor is sold as GY-33 and speaks another way; it is not this one."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "bivar/uv5tz-395-30",
+  "kind": "part",
+  "brand": "Bivar",
+  "name": "UV5TZ-395-30",
+  "title": {"tr": "Morötesi LED (UV5TZ-395-30)", "en": "Ultraviolet LED (UV5TZ-395-30)"},
+  "category": "led",
+  "summary": {"tr": "Gözün zor gördüğü morötesi ışık veren 5 mm'lik LED. Fosforlu boya, pul, kâğıt para ve deterjanla yıkanmış kumaş onun ışığında parlar; gizli mürekkeple oynanır. Sönük mor görünmesine aldanma: göze ve cilde zararlıdır, içine bakılmaz.", "en": "A 5 mm LED with ultraviolet light, which the eye can hardly see. Glowing paint, stamps, banknotes and washed cloth light up in it, and you can play with secret ink. Do not be fooled by its weak purple look: it harms eyes and skin, never look into it."},
+  "aliases": ["UV LED", "ultraviyole", "ultraviolet", "morötesi", "mor LED", "purple LED", "siyah ışık", "black light", "395 nm", "5 mm LED", "UV5TZ-395-30", "gizli mürekkep", "secret ink", "T-1 3/4"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. 5 V'ta en az 100 Ω koy.", "en": "Never connect the LED without a resistor. At 5 V use at least 100 Ω."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new LED it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED yanarken içine bakma ve kimseye tutma; kısa süre bile göze ve cilde zarar verebilir. Küçük çocukların ulaşamayacağı yerde tut.", "en": "Do not look into the LED while it is on and do not point it at anyone; even a short time can harm eyes and skin. Keep it out of reach of small children."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Ters bağlama: içindeki koruma diyodu ters yönde akım geçirir ve direnç yoksa bozulur.", "en": "Do not connect it the wrong way round: the protection diode inside lets current through in that direction and breaks without a resistor."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "led", "id": "lens", "at": [2.9, 2.9], "color": "blue", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Gövde su gibi saydamdır. 395 nm'lik ışığını 30 derecelik bir koni içinde yayar; gözün bunun yalnız sönük mor kısmını görür.", "en": "The body is clear like water. It sends out light of 395 nm in a cone of 30 degrees; your eye sees only a weak purple part of it."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.2, "source": "datasheet", "where": "page 2, Electrical Characteristics, UV5TZ-395-30, forward voltage at 20 mA, typical (2.9 to 3.5 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, Electrical Characteristics, TA = 25 °C and IF = 20 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür. Üretici 10 ile 20 mA arasını önerir.", "en": "The LED voltage was measured at this current. The maker recommends 10 to 20 mA."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, forward current (DC)", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken en çok 20 mA kullan.", "en": "The absolute upper edge at 25 °C. Use at most 20 mA."}},
+    "powerWattsMax": {"value": 0.12, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, power dissipation 120 mW", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Düz kenar da eksi tarafını gösterir.", "en": "The long leg is plus, the short leg is minus. The flat edge marks the minus side too."}, "pins": ["A", "K"]},
+    {"text": {"tr": "5 V'luk kartta: pin → 120 Ω → uzun bacak, kısa bacak → GND. (5 − 3,2) ÷ 120 = 15 mA geçer. Bu, bir Uno pini için uygundur.", "en": "On a 5 V board: pin → 120 Ω → long leg, short leg → GND. (5 − 3.2) ÷ 120 = 15 mA flows. That is fine for a pin of an Uno."}, "pins": ["A", "K"]},
+    {"text": {"tr": "3,3 V'luk kartın pini yetmez, çünkü LED'in kendisi 3,2 V ister. 5 V'tan bir transistörle yak.", "en": "A pin of a 3.3 V board is not enough because the LED itself wants 3.2 V. Switch it from 5 V with a transistor."}, "pins": ["A"]},
+    {"text": {"tr": "LED'i bir kutunun içine, aşağı bakacak biçimde tak ve kutuya bir yarık aç: pulu ya da kâğıdı yarıktan bakarak incele. Işık göze gelmez.", "en": "Put the LED into a box so that it points down and cut a slot into the box: look at the stamp or paper through the slot. Then the light does not reach your eyes."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "UV5TZ-XXX-XX tight tolerance ultraviolet LED lamp datasheet, Bivar (Revision E, 07/24)", "url": "https://www.bivar.com/parts_content/Datasheets/UV5TZ-XXX-XX.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Bivar datasheet, page 1: lens 5.0 mm, ring 5.8 mm with a flat edge at the cathode, legs 2.5 mm apart (here 2.54 mm), shorter leg at the cathode. The legs are drawn shorter than they are (25.4 mm); the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The real body is clear and the light purple; the drawing knows no purple and shows blue. What glows in the light (stamps, banknotes, cloth) is general knowledge, the sheet only names fluorescence checks. The protection diode inside is not in the calculation. The sheet gives no reverse voltage."
+  }
+}

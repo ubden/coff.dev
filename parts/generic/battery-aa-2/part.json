@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "generic/battery-aa-2",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 2 x AA",
+  "title": {"tr": "2 x AA pil yuvası (3 V)", "en": "2 x AA battery holder (3 V)"},
+  "category": "power",
+  "summary": {"tr": "İki AA pili arka arkaya bağlar ve yaklaşık 3 V verir. 3 V ile çalışan küçük kartlar, ışıklar ve radyo modülleri için uygundur. 5 V isteyen kartı çalıştırmaz.", "en": "Connects two AA cells one after the other and gives about 3 V. It suits small boards, lights and radio modules that run on 3 V. It cannot run a board that needs 5 V."},
+  "aliases": ["pil", "kalem pil", "pil yuvası", "2xAA", "AA", "LR6", "3V", "3 V", "battery", "battery holder"],
+  "size": [78.2, 31.5],
+  "pins": [
+    {"id": "+", "at": [77.9, 18.29], "kind": "rail", "style": "lead", "side": "right", "volts": 3, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Bu kısa devredir; pil çok ısınabilir ya da içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and the black wire touch. That is a short circuit; the cells can get very hot or leak."}, "source": "care"}, {"level": "caution", "text": {"tr": "3 V verir, yeni pillerle biraz fazla. 3,3 V isteyen bir parçayı ancak o parça 3 V ya da altında da çalışıyorsa besler. Kartının en düşük besleme değerine bak.", "en": "It gives 3 V, a little more with fresh cells. It can feed a 3.3 V part only if that part also works at 3 V or less. Look up the lowest supply voltage of your board."}, "source": "cell"}]},
+    {"id": "-", "label": "−", "at": [77.9, 13.21], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pillerin eksisi. Kartın GND pinine bağlanır.", "en": "The black wire, the minus of the cells. It goes to GND of the board."}, "source": "holder"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [55.81, 13.9], "to": [22.09, -0.69], "width": 0.6},
+    {"use": "leg", "at": [55.81, 17.6], "to": [22.09, 0.69], "width": 0.6},
+    {"use": "cable", "at": [64.36, 13.55], "color": "#1f2326", "width": 1.5, "points": [[-8.55, 0.35], [-5.55, 0.35], [-4.55, 0.34], [-3.55, 0.32], [-2.55, 0.28], [-1.56, 0.22], [-0.56, 0.15], [0.44, 0.06], [2.55, -0.15], [3.21, -0.21], [3.88, -0.25], [4.54, -0.29], [5.21, -0.32], [5.87, -0.33], [6.54, -0.34], [8.54, -0.34]]},
+    {"use": "cable", "at": [64.36, 17.95], "color": "#d0332a", "width": 1.5, "points": [[-8.55, -0.35], [-5.55, -0.35], [-4.55, -0.34], [-3.55, -0.32], [-2.55, -0.28], [-1.56, -0.22], [-0.56, -0.15], [0.44, -0.06], [2.55, 0.15], [3.21, 0.21], [3.88, 0.25], [4.54, 0.29], [5.21, 0.32], [5.87, 0.33], [6.54, 0.34], [8.54, 0.34]]},
+    {"use": "block", "at": [28.91, 15.75], "w": 57.81, "h": 31.5, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [2.57, 8.5], "w": 1.4, "h": 6.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [55.24, 8.5], "w": 1.4, "h": 9.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 23.0], "w": 1.4, "h": 9.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "block", "at": [55.24, 23.0], "w": 1.4, "h": 6.0, "tone": "#c8ccd1", "r": 0.1, "height": 11.0, "material": "metal"},
+    {"use": "cell", "at": [28.91, 8.5], "length": 50.5, "d": 14.5, "id": "cells", "title": {"tr": "İki AA pil", "en": "Two AA cells"}, "info": {"tr": "Piller arka arkaya bağlıdır: 2 × 1,5 V = 3 V. Yönleri birbirine terstir, düz uçlar yaylara gelir.", "en": "The cells are connected one after the other: 2 × 1.5 V = 3 V. They point in opposite directions; the flat ends go to the springs."}, "rot": 180},
+    {"use": "silk-text", "at": [32.91, 8.5], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [10.16, 8.5], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [50.36, 8.5], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [28.91, 23.0], "length": 50.5, "d": 14.5},
+    {"use": "silk-text", "at": [24.91, 23.0], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [47.66, 23.0], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [7.46, 23.0], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [1.1, 15.75], "w": 2.2, "h": 31.5, "tone": "#2b2f33", "r": 0.6, "height": 16.0},
+    {"use": "block", "at": [56.71, 15.75], "w": 2.2, "h": 31.5, "tone": "#2b2f33", "r": 0.6, "height": 16.0}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2610, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 1.0 V: 2.61 Ah", "when": {"tr": "Yeni alkalin pille, 50 mA çekerken. 250 mA çekersen 2340 mAh olur.", "en": "Fresh alkaline cells at 50 mA. If you draw 250 mA it is 2340 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilleri işaretlere göre tak. İkisi de aynı tür ve aynı yaşta olsun.", "en": "Insert the cells as the signs show. Use two of the same type and age."}},
+    {"text": {"tr": "Siyah kabloyu GND hattına, kırmızı kabloyu 3 V ile çalışan devrenin artısına bağla.", "en": "Connect the black wire to the GND line and the red one to the plus of a circuit that runs on 3 V."}, "pins": ["-", "+"]},
+    {"text": {"tr": "İlk deneme: kırmızı kablo, 100 Ω direnç, kırmızı LED, siyah kablo. LED’in uzun bacağı dirence gelir. Mavi ve beyaz LED’ler çoğunlukla 3 V ister, bu yüzden sönük kalabilir.", "en": "A first try: red wire, a 100 Ω resistor, a red LED, black wire. The long leg of the LED goes to the resistor. Blue and white LEDs mostly need about 3 V and may stay dim."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Piller boşaldıkça gerilim 2 V’a doğru iner. Devren erken duruyorsa pili multimetreyle ölç.", "en": "While the cells empty, the voltage falls towards 2 V. If your circuit stops early, measure the cells with a multimeter."}, "pins": ["+", "-"]},
+    {"text": {"tr": "İşin bitince kabloları çıkar ve uçlarını birbirine değmeyecek biçimde bırak.", "en": "When you are done, unplug the wires and leave their ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BH2AAW, two AA battery holder with wire leads, drawing BH2AA-W, drawing, Memory Protection Devices", "url": "https://batteryholders.com/uploads/parts/BH2AAW/datasheets/BH2AAW-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "Industrial PRO 4006 (LR6, AA) datasheet, Varta", "url": "https://docs.rs-online.com/fb41/0900766b812c4101.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 57.81 x 31.5 x 16 mm, cell directions and wire exit: MPD drawing BH2AA-W. Cells 14.5 x 50.5 mm: Varta datasheet. The wires are 152 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "3 V is the nominal voltage, two times 1.5 V; it falls while the cells empty. This laboratory keeps it at 3 V. A limit for the largest current is missing because the cell datasheet gives none."
+  }
+}

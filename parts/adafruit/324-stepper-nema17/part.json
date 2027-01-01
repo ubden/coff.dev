@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "adafruit/324-stepper-nema17",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Stepper motor NEMA-17, 12 V 350 mA (324)",
+  "title": {"tr": "Adım motoru, NEMA 17, 12 V (Adafruit 324)", "en": "Stepper motor, NEMA 17, 12 V (Adafruit 324)"},
+  "category": "motor",
+  "summary": {"tr": "Bobinleri 12 V’a göre sarılmış adım motoru. Akım ayarlayan özel bir sürücü istemez, L293D ya da L298N ile 12 V’ta çalışır; bu yüzden ilk adım motoru denemesi için kolaydır. Hızlı dönen makinelerde kuvveti çabuk azalır.", "en": "A stepper whose coils are made for 12 V. It needs no special driver that sets the current and works with an L293D or L298N at 12 V, which makes it easy for a first try. In machines that turn fast it soon loses its strength."},
+  "aliases": ["NEMA 17", "NEMA17", "step motor", "stepper motor", "adım motoru", "bipolar", "42 mm", "1.8 derece", "324", "XY42STH34-0354A", "12 V", "350 mA", "L293D", "L298N", "motor shield"],
+  "size": [42.3, 66.6],
+  "pins": [
+    {"id": "A+", "at": [17.34, 66.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Sarı kabloyla aynı bobinin ucudur.", "en": "The red wire. It belongs to the same coil as the yellow wire."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 350 mA çeker; bir pin bunu veremez. Araya L293D gibi iki köprülü bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 350 mA; a pin cannot give that. Put a driver with two bridges in between, such as an L293D."}, "source": "sheet"}]},
+    {"id": "A-", "label": "A−", "at": [19.88, 66.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo. Kırmızı kabloyla aynı bobinin ucudur.", "en": "The yellow wire. It belongs to the same coil as the red wire."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 350 mA çeker; bir pin bunu veremez. Araya L293D gibi iki köprülü bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 350 mA; a pin cannot give that. Put a driver with two bridges in between, such as an L293D."}, "source": "sheet"}]},
+    {"id": "B+", "at": [22.42, 66.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Gri kablo; bazı motorlarda kahverengidir. Yeşil kabloyla aynı bobinin ucudur.", "en": "The gray wire; on some motors it is brown. It belongs to the same coil as the green wire."}, "source": "product"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 350 mA çeker; bir pin bunu veremez. Araya L293D gibi iki köprülü bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 350 mA; a pin cannot give that. Put a driver with two bridges in between, such as an L293D."}, "source": "sheet"}]},
+    {"id": "B-", "label": "B−", "at": [24.96, 66.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Yeşil kablo. Gri kabloyla aynı bobinin ucudur.", "en": "The green wire. It belongs to the same coil as the gray wire."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 350 mA çeker; bir pin bunu veremez. Araya L293D gibi iki köprülü bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 350 mA; a pin cannot give that. Put a driver with two bridges in between, such as an L293D."}, "source": "sheet"}]}
+  ],
+  "works": {
+    "as": "stepper",
+    "pins": {"coils": ["A+", "A-", "B+", "B-"]},
+    "turns": {"degrees": 1.8, "speed": 2200},
+    "source": "sheet",
+    "where": "Step angle 1.8°; wiring diagram, red and yellow one coil, gray and green the other. The speed is worked out from 1.6 kg·cm, 0.35 A and 12 V: at about 1200 steps in a second the motor itself makes as much voltage as the supply"
+  },
+  "drawing": [
+    {"use": "cable", "at": [18.44, 49.75], "color": "#d0332a", "width": 1.35, "z": 3, "points": [[1.11, -8.25], [1.11, -5.5], [1.08, -4.59], [1.0, -3.69], [0.87, -2.79], [0.69, -1.91], [0.45, -1.03], [0.16, -0.17], [-0.24, 0.9], [-0.5, 1.69], [-0.72, 2.49], [-0.88, 3.29], [-1.0, 4.1], [-1.08, 4.92], [-1.1, 5.75], [-1.1, 8.25]]},
+    {"use": "leg", "at": [17.34, 58], "to": [0, 8.2], "width": 0.7},
+    {"use": "cable", "at": [20.25, 49.75], "color": "#e2b93b", "width": 1.35, "z": 3, "points": [[0.37, -8.25], [0.37, -5.5], [0.36, -4.58], [0.33, -3.67], [0.28, -2.76], [0.22, -1.84], [0.13, -0.93], [0.03, -0.02], [-0.07, 0.77], [-0.16, 1.6], [-0.23, 2.42], [-0.29, 3.25], [-0.34, 4.09], [-0.36, 4.92], [-0.37, 5.75], [-0.37, 8.25]]},
+    {"use": "leg", "at": [19.88, 58], "to": [0, 8.2], "width": 0.7},
+    {"use": "cable", "at": [22.05, 49.75], "color": "#a9afb4", "width": 1.35, "z": 3, "points": [[-0.37, -8.25], [-0.37, -5.5], [-0.36, -4.58], [-0.33, -3.67], [-0.28, -2.76], [-0.22, -1.84], [-0.13, -0.93], [-0.03, -0.02], [0.07, 0.77], [0.16, 1.6], [0.23, 2.42], [0.29, 3.25], [0.34, 4.09], [0.36, 4.92], [0.37, 5.75], [0.37, 8.25]]},
+    {"use": "leg", "at": [22.42, 58], "to": [0, 8.2], "width": 0.7},
+    {"use": "cable", "at": [23.86, 49.75], "color": "#2f9e4f", "width": 1.35, "z": 3, "points": [[-1.11, -8.25], [-1.11, -5.5], [-1.08, -4.59], [-1.0, -3.69], [-0.87, -2.79], [-0.69, -1.91], [-0.45, -1.03], [-0.16, -0.17], [0.24, 0.9], [0.5, 1.69], [0.72, 2.49], [0.88, 3.29], [1.0, 4.1], [1.08, 4.92], [1.1, 5.75], [1.1, 8.25]]},
+    {"use": "leg", "at": [24.96, 58], "to": [0, 8.2], "width": 0.7},
+    {"use": "block", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "tone": "#aeb3b7", "r": 9, "height": 34, "material": "metal"},
+    {"use": "silk-path", "id": "body", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "fill": true, "color": "#c6cacd", "d": "M-15.9 -21.15H15.9L21.15 -15.9V15.9L15.9 21.15H-15.9L-21.15 15.9V-15.9Z", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Kare yüz 42,3 mm kenarlıdır, bu boya NEMA 17 denir. Motor dururken de akım çeker ve ısınır; veri sayfası gövdenin ortamdan 80 °C’ye kadar daha sıcak olabileceğini yazar.", "en": "The square face is 42.3 mm wide; this size is called NEMA 17. The motor draws current and gets warm even while it stands still; the data sheet states a rise of up to 80 °C above the room."}},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "width": 0.35, "color": "#7d8489", "d": "M-15.8 -20.95H15.8L20.95 -15.8V15.8L15.8 20.95H-15.8L-20.95 15.8V-15.8Z"},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 32, "h": 32, "width": 0.3, "color": "#959b9f", "d": "M-15.8 0A15.8 15.8 0 1 1 15.8 0A15.8 15.8 0 1 1 -15.8 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 22, "tone": "#d3d6d9", "height": 36, "material": "metal"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 9, "tone": "#8d9397", "height": 36.1, "material": "metal"},
+    {"use": "shaft", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "from": 36.1, "height": 58, "cut": 0.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 24 mm uzunluğundadır, bir yanı düz kesilmiştir. Kasnağın vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 24 mm long, with one flat side. The screw of a pulley is tightened onto this flat side."}}
+  ],
+  "limits": {
+    "coilOhms": {"value": 34, "source": "sheet", "where": "table, resistance/phase 34 Ω ±10 %"},
+    "supplyVoltsMax": {"value": 12, "source": "sheet", "where": "table, rated voltage 12 V", "when": {"tr": "Akımı ayarlamayan bir sürücüyle. Akım sınırı 0,35 A yapılmış bir sürücüye daha yüksek gerilim verilebilir.", "en": "With a driver that does not set the current. A driver whose current limit is set to 0.35 A may be fed with more."}},
+    "supplyMilliamps": {"value": 350, "source": "sheet", "where": "table, current/phase 0.35 A", "when": {"tr": "Her bobin için. İki bobin birlikte 700 mA çeker, motor dururken de.", "en": "For each coil. Both coils together draw 700 mA, also while the motor stands still."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı ile sarı bir bobin, gri ile yeşil öteki bobindir. L293D’li bir sürücüde ilk çifti A− ve A+ vidalarına, ikinci çifti B− ve B+ vidalarına bağla.", "en": "Red and yellow are one coil, gray and green the other. On an L293D driver connect the first pair to the screws A− and A+ and the second pair to B− and B+."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Sürücüye 12 V ve en az 1 A veren bir adaptör bağla. 34 Ω’luk bobinden 12 V ile 0,35 A geçer, fazlası geçemez.", "en": "Give the driver a 12 V adapter for at least 1 A. Through a coil of 34 Ω 12 V push 0.35 A and no more."}},
+    {"text": {"tr": "Programda Stepper kütüphanesini kullan: bir tur 200 adımdır. Önce dakikada 50 turla başla.", "en": "Use the Stepper library in the program: one turn is 200 steps. Start with 50 turns a minute."}},
+    {"text": {"tr": "Titriyor ama dönmüyorsa bobinler karışmıştır. Multimetreyle ölç: aynı bobinin iki ucu arasında yaklaşık 34 Ω vardır, ayrı bobinler arasında bağlantı yoktur.", "en": "If it shakes but does not turn the coils are mixed up. Measure: there are about 34 Ω between the two ends of one coil and no connection between different coils."}},
+    {"text": {"tr": "İş bitince köprülerin enable pinlerini 0 yap. Yoksa motor dururken de 8 W dolayında ısı üretir.", "en": "When the work is done set the enable pins of the bridges to 0. Otherwise the motor makes about 8 W of heat while it stands still."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Stepper motor - NEMA-17 size - 200 steps/rev, 12V 350mA, product 324, Adafruit", "url": "https://www.adafruit.com/product/324", "accessed": "2027-01-01"},
+    {"id": "sheet", "title": "XY42STH34-0354A, 42 mm high torque hybrid stepping motor, data sheet, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/324/P324+C140-A+datasheet.jpg", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Data sheet: face 42.3 mm at most, holes 31 mm apart, ring 22 mm, shaft 5 mm wide and 24 mm long, body 34 mm deep, wires at the lower edge. Wire colours from the data sheet and the photos. The wires are about 200 to 300 mm long in reality and are drawn short, their ends 2.54 mm apart. Colour of the metal: judged by eye. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The shop page gives 35 Ω and 20 N·cm, the data sheet 34 Ω and 1.6 kg·cm; the data sheet is used. Which end of a coil is plus is not stated, swapping one pair only turns the other way."
+  }
+}

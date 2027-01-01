@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "kingbright/wp154a4sej3vbdzgw-ca",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP154A4SEJ3VBDZGW/CA",
+  "title": {"tr": "Ortak artılı RGB LED (WP154A4SEJ3VBDZGW/CA)", "en": "RGB LED with a common plus (WP154A4SEJ3VBDZGW/CA)"},
+  "category": "led",
+  "summary": {"tr": "Tek gövdede kırmızı, yeşil ve mavi ışık; üçünün artı bacağı ortaktır. Mat beyaz gövde renkleri karıştırır, bu yüzden gece lambası ve renkli süs ışığı için saydam olandan daha uygundur. Tuzağı: renkler pin 0 olunca yanar, 1 olunca söner. Ortak eksili LED için yazılmış program renkleri ters gösterir.", "en": "Red, green and blue light in one body; the three share their plus leg. The milky white body mixes the colours, so it suits a night light or a mood lamp better than a clear one. The trap: a colour lights up when its pin is 0 and goes out at 1. A program for an LED with a common minus shows all colours the wrong way round."},
+  "aliases": ["RGB", "RGB LED", "ortak anot", "common anode", "renkli LED", "4 bacaklı LED", "WP154A4SEJ3VBDZGW/CA", "WP154A4", "gece lambası", "mood lamp", "ışık", "light", "5 mm LED"],
+  "size": [8.22, 14.4],
+  "pins": [
+    {"id": "R", "at": [0.3, 14.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Red"], "limits": {"forwardVolts": {"value": 2.2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.8 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 10 mA is enough."}}}, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ışığın eksi bacağı. Kendi direncini koy ve kartın pinine bağla; pin 0 olunca kırmızı yanar.", "en": "The minus leg of the red light. Give it its own resistor and connect it to a pin of the board; red lights up when the pin is 0."}, "source": "datasheet"}]},
+    {"id": "A", "label": "+", "at": [2.84, 14.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Common plus"], "notes": [{"level": "info", "text": {"tr": "Üç rengin ortak artı bacağı. En uzun bacak budur, kartın sinyal gerilimine bağlanır.", "en": "The shared plus leg of all three colours. It is the longest leg and goes to the signal voltage of the board."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "5 V'a bağladıysan renk bacaklarını 3,3 V'luk kartın pinlerine bağlama: LED sönükken pine 3,3 V'tan fazla gerilim gelebilir.", "en": "If it is at 5 V do not connect the colour legs to pins of a 3.3 V board: while the light is off more than 3.3 V can reach the pin."}, "source": "datasheet"}]},
+    {"id": "B", "at": [5.38, 14.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Blue"], "limits": {"forwardVolts": {"value": 3.3, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 4.0 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 10 mA is enough."}}}, "notes": [{"level": "danger", "text": {"tr": "Mavi ışığın eksi bacağı. Kendi direncini koy.", "en": "The minus leg of the blue light. Give it its own resistor."}, "source": "datasheet"}]},
+    {"id": "G", "at": [7.92, 14.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Green"], "limits": {"forwardVolts": {"value": 3.3, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 4.1 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}}, "forwardMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 10 mA is enough."}}}, "notes": [{"level": "danger", "text": {"tr": "Yeşil ışığın eksi bacağı. Kendi direncini koy.", "en": "The minus leg of the green light. Give it its own resistor."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacak sırası her RGB LED'de aynı değildir. Bu modelde düz kenardan başlayarak kırmızı, ortak artı, mavi, yeşil gelir.", "en": "The order of the legs is not the same on every RGB LED. On this model it is red, common plus, blue, green, starting at the flat edge."}, "source": "datasheet"}]}
+  ],
+  "leds": [["A", "R"], ["A", "G"], ["A", "B"]],
+  "drawing": [
+    {"use": "leg", "at": [2.2, 4.4], "to": [-1.9, 4.1]},
+    {"use": "leg", "at": [0.3, 8.5], "to": [0, 5.6]},
+    {"use": "leg", "at": [3.47, 5.2], "to": [-1.13, 3.3]},
+    {"use": "leg", "at": [2.34, 8.5], "to": [0, 1.9]},
+    {"use": "leg", "at": [2.34, 10.4], "to": [0.5, 0.8]},
+    {"use": "leg", "at": [2.84, 11.2], "to": [0, 2.9]},
+    {"use": "leg", "at": [4.74, 5.2], "to": [0.64, 3.3]},
+    {"use": "leg", "at": [5.38, 8.5], "to": [0, 5.6]},
+    {"use": "leg", "at": [6.01, 4.4], "to": [1.91, 4.1]},
+    {"use": "leg", "at": [7.92, 8.5], "to": [0, 5.6]},
+    {"use": "led", "id": "lens", "at": [4.11, 2.95], "rot": 180, "color": "white", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Mat beyaz gövde üç rengi karıştırır ve ışığı 60 derecelik geniş bir koniye yayar. Alttaki halkanın düz kenarı kırmızı bacağın tarafındadır.", "en": "The milky white body mixes the three colours and spreads the light in a wide cone of 60 degrees. The flat edge of the ring at the bottom is on the side of the red leg."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.3, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical, blue and green; red has its own", "when": {"tr": "Tipik değer, 20 mA'de, mavi ve yeşil için.", "en": "Typical value at 20 mA for blue and green."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 2, forward voltage measured at IF = 20 mA", "when": {"tr": "Renklerin gerilimi bu akımda ölçülmüştür.", "en": "The voltages of the colours were measured at this current."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Üç renk için de aynıdır.", "en": "The absolute upper edge at 25 °C, the same for all three colours."}}
+  },
+  "guide": [
+    {"text": {"tr": "En uzun bacak ortak artıdır. Düz kenar sola gelecek gibi tut; soldan sağa: kırmızı, ortak artı, mavi, yeşil.", "en": "The longest leg is the common plus. Hold it with the flat edge on the left; from left to right: red, common plus, blue, green."}, "pins": ["R", "A", "B", "G"]},
+    {"text": {"tr": "Uzun bacağı kartın sinyal gerilimine bağla: Uno'da 5 V. GND'ye bağlama.", "en": "Connect the long leg to the signal voltage of the board: 5 V on an Uno. Do not connect it to GND."}, "pins": ["A"]},
+    {"text": {"tr": "Her renge ayrı bir direnç koy: renk bacağı → direnç → kartın PWM verebilen pini. 5 V'ta kırmızı için 330 Ω, yeşil ve mavi için 220 Ω yaklaşık 8 mA verir.", "en": "Give every colour its own resistor: colour leg → resistor → board pin that can do PWM. At 5 V 330 Ω for red and 220 Ω for green and blue give about 8 mA."}, "pins": ["R", "G", "B"]},
+    {"text": {"tr": "Programda sayıyı ters çevir: analogWrite(pin, 255 - parlaklik);. Pin 0 tam parlak, 255 sönük demektir.", "en": "Turn the number round in the program: analogWrite(pin, 255 - brightness);. 0 at the pin means full light, 255 means dark."}, "pins": ["R", "G", "B"]},
+    {"text": {"tr": "Hangi türün elinde olduğunu bilmiyorsan uzun bacağı 330 Ω ile 5 V'a, başka bir bacağı GND'ye bağla. Yanarsa ortak artılıdır.", "en": "If you do not know which kind you have connect the long leg to 5 V through 330 Ω and another leg to GND. If it lights up it has a common plus."}, "pins": ["A"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP154A4SEJ3VBDZGW/CA 5 mm full color LED lamp datasheet, Kingbright (DSAN1168, Rev. V.7A, 2 November 2024)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP154A4SEJ3VBDZGW-CA.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), leg order 1 red, 2 anode, 3 blue, 4 green, flat edge of the ring at leg 1. The real legs stand 1.27 mm apart; they are drawn bent to 2.54 mm for a breadboard and shorter than they are (24.5 mm). The kink stands for the longer common leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The sheet gives the forward voltage at 20 mA, so at 8 mA it is a little lower. What a pin of a 3.3 V board sees when the plus is at 5 V is general knowledge, not from the sheet. Makers use other leg orders; only this model was checked."
+  }
+}

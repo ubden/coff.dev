@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/battery-aaa-3",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 3 x AAA",
+  "title": {"tr": "3 x AAA pil yuvası (4,5 V)", "en": "3 x AAA battery holder (4.5 V)"},
+  "category": "power",
+  "summary": {"tr": "Üç ince (AAA) pil için yuva, yaklaşık 4,5 V verir. Gerilimi 3 x AA ile aynıdır, ama daha küçük ve hafiftir. Karşılığında piller aynı devrede yarısından kısa sürede biter.", "en": "A holder for three thin (AAA) cells that gives about 4.5 V. The voltage is the same as with 3 x AA, but it is smaller and lighter. In return the cells last less than half as long in the same circuit."},
+  "aliases": ["pil", "ince pil", "ince kalem pil", "pil yuvası", "3xAAA", "AAA", "LR03", "4.5V", "4,5 V", "battery", "battery holder"],
+  "size": [71.9, 38.0],
+  "pins": [
+    {"id": "+", "at": [71.6, 27.22], "kind": "rail", "style": "lead", "side": "right", "volts": 4.5, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Bu kısa devredir; pil çok ısınabilir ya da içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and the black wire touch. That is a short circuit; the cells can get very hot or leak."}, "source": "care"}, {"level": "danger", "text": {"tr": "4,5 V verir. Kartın 3,3 V pinine bağlama, kart bozulabilir. Kartının regülatörlü güç girişini kullan.", "en": "It gives 4.5 V. Do not connect it to the 3.3 V pin of a board, it can damage the board. Use the power input of your board that has a regulator."}, "source": "cell"}]},
+    {"id": "-", "label": "−", "at": [71.6, 22.14], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo, pillerin eksisi. Kartın GND pinine bağlanır.", "en": "The black wire, the minus of the cells. It goes to GND of the board."}, "source": "holder"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [49.5, 22.9], "to": [22.1, -0.76], "width": 0.6},
+    {"use": "leg", "at": [49.5, 26.3], "to": [22.1, 0.92], "width": 0.6},
+    {"use": "cable", "at": [58.05, 22.52], "color": "#1f2326", "width": 1.5, "points": [[-8.55, 0.38], [-5.55, 0.38], [-4.55, 0.37], [-3.55, 0.34], [-2.55, 0.3], [-1.56, 0.24], [-0.56, 0.16], [0.43, 0.06], [2.56, -0.17], [3.22, -0.23], [3.89, -0.29], [4.55, -0.33], [5.22, -0.36], [5.88, -0.37], [6.55, -0.38], [8.55, -0.38]]},
+    {"use": "cable", "at": [58.05, 26.76], "color": "#d0332a", "width": 1.5, "points": [[-8.55, -0.46], [-5.55, -0.46], [-4.55, -0.45], [-3.55, -0.42], [-2.56, -0.36], [-1.56, -0.29], [-0.57, -0.19], [0.43, -0.07], [2.57, 0.2], [3.23, 0.28], [3.89, 0.35], [4.55, 0.4], [5.22, 0.43], [5.88, 0.45], [6.55, 0.46], [8.55, 0.46]]},
+    {"use": "block", "at": [25.75, 19.0], "w": 51.5, "h": 38.0, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [2.57, 7.2], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [48.93, 7.2], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 19.0], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [48.93, 19.0], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [2.57, 30.8], "w": 1.4, "h": 6.52, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "block", "at": [48.93, 30.8], "w": 1.4, "h": 4.34, "tone": "#c8ccd1", "r": 0.1, "height": 8.0, "material": "metal"},
+    {"use": "cell", "at": [25.75, 7.2], "length": 44.5, "d": 10.5, "id": "cells", "title": {"tr": "Üç AAA pil", "en": "Three AAA cells"}, "info": {"tr": "Her pil 1,5 V ekler: 3 × 1,5 V = 4,5 V. AAA pil 10,5 mm kalın, 44,5 mm uzundur ve AA pilin yarısından az enerji taşır.", "en": "Each cell adds 1.5 V: 3 × 1.5 V = 4.5 V. An AAA cell is 10.5 mm thick and 44.5 mm long and holds less than half the energy of an AA cell."}},
+    {"use": "silk-text", "at": [22.85, 7.2], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [41.5, 7.2], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [6.25, 7.2], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [25.75, 19.0], "length": 44.5, "d": 10.5, "rot": 180},
+    {"use": "silk-text", "at": [28.65, 19.0], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [10.0, 19.0], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [45.25, 19.0], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "cell", "at": [25.75, 30.8], "length": 44.5, "d": 10.5},
+    {"use": "silk-text", "at": [22.85, 30.8], "text": "AAA 1.5 V", "size": 3.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [41.5, 30.8], "text": "+", "size": 4.7, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [6.25, 30.8], "text": "−", "size": 4.7, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [1.1, 19.0], "w": 2.2, "h": 38.0, "tone": "#2b2f33", "r": 0.6, "height": 13.5},
+    {"use": "block", "at": [50.4, 19.0], "w": 2.2, "h": 38.0, "tone": "#2b2f33", "r": 0.6, "height": 13.5}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 1142, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 0.9 V: 1142 mAh", "when": {"tr": "Yeni alkalin pille, 50 mA çekerken.", "en": "Fresh alkaline cells at 50 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilleri işaretlere göre tak. Ortadaki pilin yönü ötekilere terstir.", "en": "Insert the cells as the signs show. The one in the middle points the other way."}},
+    {"text": {"tr": "Siyah kabloyu kartın GND pinine, kırmızı kabloyu regülatörlü güç girişine bağla.", "en": "Connect the black wire to GND of the board and the red one to its power input with a regulator."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. Devren 50 mA çekiyorsa 1142 ÷ 50 = yaklaşık 23 saat. Aynı devre AA pillerle yaklaşık 52 saat çalışır.", "en": "How long it lasts: capacity ÷ current. If your circuit draws 50 mA it is 1142 ÷ 50 = about 23 hours. With AA cells the same circuit runs for about 52 hours."}},
+    {"text": {"tr": "Motor ve servo gibi çok akım çeken parçalar için bu küçük pilleri değil, AA ya da şarjlı pil seç.", "en": "For parts that draw much current, such as motors and servos, take AA or rechargeable cells instead of these small ones."}},
+    {"text": {"tr": "İşin bitince kabloları çıkar ve uçlarını birbirine değmeyecek biçimde bırak.", "en": "When you are done, unplug the wires and leave their ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BC3AAAW, three AAA cell holder with wire leads, drawing, Memory Protection Devices", "url": "https://www.memoryprotectiondevices.com/datasheets/BC3AAAW/BC3AAAW-datasheet.pdf", "accessed": "2027-01-01"},
+    {"id": "cell", "title": "Industrial PRO 4003 (LR03, AAA) datasheet, 2019-01-14, Varta (copy at bto.pl)", "url": "https://www.bto.pl/pdf/10833/Varta%20Industrial%20Pro%20AAA%204003%20Spec%20Sheet.pdf", "accessed": "2027-01-01"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Holder 38 x 51.5 x 13.5 mm, cell directions and wire exit: MPD drawing BC3AAAW. Cells 10.5 x 44.5 mm: Varta datasheet. The wires are 150 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "4.5 V is the nominal voltage, three times 1.5 V; it falls while the cells empty. This laboratory keeps it at 4.5 V. The 52 hours with AA cells come from the datasheet of Varta 4006. A limit for the largest current is missing because the cell datasheet gives none."
+  }
+}

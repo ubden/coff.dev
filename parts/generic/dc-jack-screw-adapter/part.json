@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "generic/dc-jack-screw-adapter",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DC power jack 5.5 x 2.1 mm with screw terminals",
+  "title": {"tr": "Vidalı uçlu yuvarlak güç yuvası (5,5 × 2,1 mm)", "en": "Round power socket with screw ends (5.5 × 2.1 mm)"},
+  "category": "power",
+  "summary": {"tr": "Adaptörün yuvarlak fişini iki vidaya çevirir, lehim gerekmez. 12 V’luk bir adaptörle LED şerit, pompa ya da motor sürücü beslemek için kullanılır. Yanlış ölçüde bir fiş gevşek durur ve ısınabilir.", "en": "It turns the round plug of an adapter into two screws without soldering. Use it to feed an LED strip, a pump or a motor driver from a 12 V adapter. A plug of the wrong size sits loose and can get hot."},
+  "aliases": ["DC jack", "DC jak", "barrel jack", "5.5x2.1", "5,5x2,1", "adaptör girişi", "güç yuvası", "vidalı DC jack", "DC fiş çevirici", "screw terminal", "CCTV adapter", "female DC connector"],
+  "size": [38.4, 14],
+  "pins": [
+    {"id": "+", "at": [1.4, 4.5], "kind": "passive", "style": "socket", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı vidası. Fişin ortasındaki deliğe bağlıdır.", "en": "The plus screw. It is joined with the hole in the middle of the plug."}, "source": "page"}, {"level": "caution", "text": {"tr": "Adaptörün etiketinde ortanın artı olduğunu gösteren işarete bak. Ortası eksi olan adaptörde bu vida eksi olur ve devren bozulabilir.", "en": "Look at the sign on your adapter that shows the middle as plus. With an adapter whose middle is minus this screw becomes minus and your circuit can be destroyed."}, "source": "page"}]},
+    {"id": "-", "label": "−", "at": [1.4, 9.5], "kind": "passive", "style": "socket", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi vidası. Fişin dışına bağlıdır, devrenin GND’sine gider.", "en": "The minus screw. It is joined with the outside of the plug and goes to GND of the circuit."}, "source": "page"}]},
+    {"id": "IN+", "label": "orta / centre", "at": [37.3, 5.9], "kind": "passive", "style": "flat", "side": "right", "notes": [{"level": "info", "text": {"tr": "Yuvanın içindeki ince pin: adaptör fişinin ortası buraya değer.", "en": "The thin pin inside the socket: the middle of the plug touches it."}, "source": "page"}]},
+    {"id": "IN-", "label": "dış / outside", "at": [37.3, 8.1], "kind": "passive", "style": "flat", "side": "right", "notes": [{"level": "info", "text": {"tr": "Yuvanın dış kenarı: fişin dış yüzü buraya değer.", "en": "The outer wall of the socket: the outside of the plug touches it."}, "source": "page"}]}
+  ],
+  "joined": [["+", "IN+"], ["-", "IN-"]],
+  "drawing": [
+    {"use": "block", "at": [17, 7], "w": 20, "h": 14, "tone": "#1b1d20", "r": 1.4, "height": 12, "id": "body", "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "İki telli bir köprüdür, içinde elektronik yoktur. Gerilimi değiştirmez ve ters bağlamaya karşı korumaz.", "en": "Just a bridge of two wires with no electronics inside. It does not change the voltage and does not protect against swapped wires."}},
+    {"use": "silk-path", "at": [17, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "silk-path", "at": [18.6, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "silk-path", "at": [20.2, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "silk-path", "at": [21.8, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "silk-path", "at": [23.4, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "silk-path", "at": [25, 7], "w": 0.4, "h": 12, "d": "M0 -6V6", "width": 0.35, "color": "#3a3f44"},
+    {"use": "block", "at": [30, 7], "w": 7, "h": 10, "tone": "#1b1d20", "r": 1, "height": 11},
+    {"use": "block", "at": [35.4, 7], "w": 5.6, "h": 8, "tone": "#c9cdd1", "r": 0.6, "height": 9, "material": "metal", "id": "socket", "title": {"tr": "Yuvarlak yuva", "en": "Round socket"}, "info": {"tr": "Dışı 5,5 mm, ortası 2,1 mm olan fişler içindir. Bu ölçü 12 V’luk adaptörlerde en yaygın olanıdır.", "en": "For plugs of 5.5 mm outside and 2.1 mm inside, the most common size of 12 V adapters."}},
+    {"use": "terminal", "at": [3.9, 7], "rot": 90, "ways": 2, "pitch": 5, "tone": "#3f9b46"},
+    {"use": "silk-text", "at": [10.6, 4.5], "text": "+", "size": 3.6, "weight": 700},
+    {"use": "silk-text", "at": [10.6, 9.5], "text": "−", "size": 3.6, "weight": 700},
+    {"use": "silk-text", "at": [14, 7], "text": "5.5 x 2.1", "size": 1.5, "weight": 700, "color": "#c9ced2", "rot": -90}
+  ],
+  "limits": {
+    "voltsMax": {"value": 24, "source": "page", "where": "Technical Specifications, maximum voltage 24 VDC", "when": {"tr": "Üst sınır, yalnız doğru akım.", "en": "The upper edge, direct current only."}}
+  },
+  "guide": [
+    {"text": {"tr": "Telleri 6 mm soy, vidaların altına sok ve sık. Tek bir tel kılı bile karşı vidaya değmesin.", "en": "Strip 6 mm of the wires, push them under the screws and tighten. Not a single strand may touch the other screw."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Adaptörü tak ve vidalar arasındaki gerilimi ölç. Eksi değer görürsen adaptörün ortası eksidir; bu yuvayla kullanma.", "en": "Plug the adapter in and measure between the screws. If you see a minus sign the middle of your adapter is minus; do not use it with this socket."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Adaptörü çek, devreyi bağla, sonra adaptörü yeniden tak.", "en": "Pull the adapter out, connect your circuit, then plug the adapter in again."}, "pins": ["+", "-"]},
+    {"text": {"tr": "5 A’in üstünde akım çeken uzun LED şeritlerde bu küçük yuvayı kullanma; kalın kabloyu doğrudan güç kaynağına bağla.", "en": "For long LED strips that draw more than 5 A do not use this small socket; connect a thick cable straight to the supply."}}
+  ],
+  "sources": [
+    {"id": "page", "title": "DC Power Jack Adapter, Female, ProtoSupplies", "url": "https://protosupplies.com/product/dc-power-jack-adapter-female/", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "About 35 x 14 x 12 mm, terminal, signs and round metal end: pictures and measures of the ProtoSupplies page. Drawn 38 mm long with its metal end. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The adapters in this catalogue already end in such screws, so in the program you need this part only to show a socket in a case. That 5.5 x 2.1 mm is the most common size is experience. The largest current of 5 A is named on the page but not watched by the program."
+  }
+}

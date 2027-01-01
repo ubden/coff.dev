@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "analog-devices/ds1307",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "DS1307",
+  "title": {"tr": "Saat çipi (DS1307)", "en": "Clock chip (DS1307)"},
+  "category": "chip",
+  "summary": {"tr": "Saniyeden yıla kadar sayan, pille çalışmaya devam eden saat çipi. Modüller bu çipi ve kristalini hazır taşır; çıplak çiple saati kendi devrene kurarsın. Kristal ve iki direnç eklemen gerekir. Sıcaklık değişince ayda bir iki dakika şaşabilir, daha doğrusu için DS3231 seç.", "en": "A clock chip that counts from seconds to years and goes on with a battery. Modules carry it together with its crystal; with the bare chip you build the clock into your own circuit. It wants a crystal and two resistors. When the temperature changes it can be wrong by a minute or two in a month; for more exact time choose a DS3231."},
+  "aliases": ["DS1307", "DS1307+", "DS1307N", "RTC", "gerçek zamanlı saat", "real-time clock", "saat", "tarih", "clock", "calendar", "I2C", "Dallas", "Maxim", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "X1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "functions": ["32.768 kHz crystal"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Buraya 32,768 kHz'lik bir saat kristali gelir. Kristal 12,5 pF yük için olmalı; 16 MHz'lik kristal uymaz. Bu program kristalsiz de sayar, gerçek çip ise kristalsiz ilerlemez.", "en": "A watch crystal of 32.768 kHz goes here. It has to be one for a load of 12.5 pF; a 16 MHz crystal does not fit. This program counts without the crystal too, but a real chip stands still without one."}, "source": "datasheet"}]},
+    {"id": "X2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "functions": ["32.768 kHz crystal"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Kristalin öbür bacağı. Kristali çipin dibine tak; uzun kabloda saat hızlı gidebilir.", "en": "The other leg of the crystal. Plug the crystal in right next to the chip; with long wires the clock may run fast."}, "source": "datasheet"}]},
+    {"id": "VBAT", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "functions": ["3 V battery"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3 V'luk düğme pilin artısı, CR2032 uygundur. 2 V ile 3,5 V arası olmalı; 5 V bağlama. Elektrik kesilince saat bu pille çalışır. Pil takmayacaksan bu bacağı GND'ye bağla. Bu programda pil hep takılı ve dolu sayılır.", "en": "The plus of a 3 V coin cell, a CR2032 fits. It has to be between 2 V and 3.5 V; do not connect 5 V. The clock lives from it while the supply is off. Without a battery connect this leg to GND. In this program the battery always counts as present and full."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "SDA", "at": [8.02, 8.89], "kind": "io", "style": "lead", "side": "right", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, logic 1, VIH min", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "caution", "text": {"tr": "I2C veri hattı. Bu hatla VCC arasında bir direnç olmalı. Bağlı başka modülde yoksa 4,7 kΩ ekle.", "en": "The I2C data line. There must be a resistor between this line and VCC. If no other module on the line has one add 4.7 kΩ."}, "source": "datasheet"}]},
+    {"id": "SCL", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, logic 1, VIH min", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "I2C saat hattı. Bu hatla VCC arasına da 4,7 kΩ gelir.", "en": "The I2C clock line. 4.7 kΩ between this line and VCC belong here too."}, "source": "datasheet"}]},
+    {"id": "SQW", "label": "SQW/OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["Square wave"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Program isterse saniyede 1, 4.096, 8.192 ya da 32.768 kez değişen bir sinyal verir. Kendisi artı vermez, pinMode(pin, INPUT_PULLUP) ile oku. Çoğu projede boş kalır.", "en": "On request it gives a signal that repeats 1, 4,096, 8,192 or 32,768 times per second. It gives no plus itself, so read it with pinMode(pin, INPUT_PULLUP). Most projects leave it open."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "5 V ister. Pil 3 V iken VCC yaklaşık 3,75 V'un altına inerse çip cevap vermez; 3,3 V yetmez.", "en": "It needs 5 V. With a 3 V battery the chip does not answer once VCC is below about 3.75 V; 3.3 V is not enough."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["DS1307"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kristal saniyede 32.768 kez titrer; çip bunu on beş kez ikiye böler ve tam saniyede bir vuruş elde eder. Tarih ve saat dışında 56 baytlık küçük bir belleği vardır, o da pille yaşar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. The crystal swings 32,768 times per second; the chip halves that fifteen times and gets exactly one beat per second. Beside date and time it has a small memory of 56 bytes that lives from the battery too."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, supply voltage VCC min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, supply voltage VCC max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır.", "en": "The top end of the working range. 7 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, active supply current ICCA at 100 kHz, max", "when": {"tr": "Kartla konuşurken en çok. Pilden bunun binde biri bile geçmez.", "en": "At most, while it talks with the board. From the battery it takes less than a thousandth of that."}}
+  },
+  "i2c": {"addresses": ["0x68"], "bare": true, "source": "datasheet"},
+  "works": {
+    "as": "ds1307",
+    "pins": {"out": "SQW"},
+    "source": "datasheet",
+    "where": "Page 7, RTC and RAM address map; page 8, timekeeper registers; page 9, control register; pages 10 to 13, I2C data bus"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi kartın 5V pinine, GND'yi GND pinine bağla. Aralarına, çipe yakın 100 nF koy.", "en": "Connect VCC to the 5V pin of the board and GND to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "32,768 kHz'lik kristali X1 ile X2 arasına tak. Düğme pilin artısını VBAT'a, eksisini GND'ye bağla.", "en": "Plug the 32.768 kHz crystal in between X1 and X2. Connect the plus of the coin cell to VBAT and its minus to GND."}, "pins": ["X1", "X2", "VBAT", "GND"]},
+    {"text": {"tr": "SDA ve SCL'yi kartın aynı adlı pinlerine bağla, Uno'da A4 ve A5. SDA ile VCC, SCL ile VCC arasına birer 4,7 kΩ koy. 3,3 V'luk kartta dirençleri 5 V'a değil 3V3'e götür.", "en": "Connect SDA and SCL to the pins with the same names, A4 and A5 on an Uno. Put 4.7 kΩ between SDA and VCC and 4.7 kΩ between SCL and VCC. With a 3.3 V board lead the resistors to 3V3 and not to 5 V."}, "pins": ["SDA", "SCL", "VCC"]},
+    {"text": {"tr": "RTClib kütüphanesindeki RTC_DS1307 sınıfını kullan. Yeni çip durur; saati bir kez rtc.adjust ile ayarlayınca yürümeye başlar. Sonra o satırı sil.", "en": "Use the class RTC_DS1307 of the library RTClib. A new chip stands still; it starts when you set the time once with rtc.adjust. Then remove that line."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DS1307 64 x 8, serial, I2C real-time clock datasheet, Maxim (REV 100208), copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/DS1307.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "DS1307 datasheet, page 1 (pin assignment, 8-pin DIP 300 mil). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The maker's own sheet did not open; the copy of 2008 agrees with a later one of 3/15 in all values used here. The calculation runs without crystal and takes the battery as present. One or two minutes in a month is judged from usual crystals (20 to 50 millionths). The 4.7 kΩ and 100 nF are common practice."
+  }
+}

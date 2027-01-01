@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "adafruit/518-led-1w",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "1 Watt Cool White LED - Heatsink Mounted (518)",
+  "title": {"tr": "1 W beyaz güç LED'i (yıldız soğutuculu)", "en": "1 W white power LED (on a star)"},
+  "category": "led",
+  "summary": {"tr": "20 mA'lik sıradan LED bunun yanında kıvılcım gibi kalır: yaklaşık 90 lümen beyaz ışık verir. Alüminyum yıldız ısıyı taşır ve lehimlemeyi kolaylaştırır. El feneri, kafa lambası ya da fotoğraf ışığı yapılır. Kartın pini onu yakamaz: 350 mA ister, pin en çok 20-40 mA verir. Araya MOSFET ve direnç girer.", "en": "White light that makes a 20 mA LED look like a spark: about 90 lumens. The aluminium star carries the heat away and is easy to solder. Build a torch, a head lamp or a photo light. A pin of a board cannot feed it: it wants 350 mA, a pin gives 20 to 40 mA at most. A MOSFET and a resistor go in between."},
+  "aliases": ["518", "power LED", "güç LED'i", "1W LED", "1 watt", "high power LED", "yıldız LED", "star LED", "MCPCB", "BL-HP20AUWCL", "beyaz LED", "white LED", "el feneri", "flashlight", "torch", "kafa lambası"],
+  "size": [21.494, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M4.17 1.39A1.6 1.6 0 0 0 6.57 0.00L14.92 0.00A1.6 1.6 0 0 0 17.32 1.39L21.49 8.61A1.6 1.6 0 0 0 21.49 11.39L17.32 18.61A1.6 1.6 0 0 0 14.92 20.00L6.57 20.00A1.6 1.6 0 0 0 4.17 18.61L-0.00 11.39A1.6 1.6 0 0 0 -0.00 8.61Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "A", "label": "+", "at": [4.647, 13.6], "kind": "passive", "style": "flat", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı yeri. Kabloyu buraya lehimle; iki + yeri aynıdır.", "en": "The plus place. Solder the wire here; both + places are the same."}, "source": "product"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. 5 V'ta en az 6,8 Ω koy ve 1 W'lık direnç seç, küçük direnç yanar.", "en": "Never connect the LED without a resistor. At 5 V use at least 6.8 Ω and choose a 1 W type, a small resistor burns."}, "source": "datasheet"}]},
+    {"id": "A2", "label": "+", "at": [16.847, 13.6], "kind": "passive", "style": "flat", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Öbür + yeriyle aynıdır, birini lehimlemen yeter.", "en": "The same as the other + place, soldering one of them is enough."}, "source": "product"}]},
+    {"id": "K", "label": "−", "at": [4.647, 6.4], "kind": "passive", "style": "flat", "side": "top", "notes": [{"level": "info", "text": {"tr": "Eksi yeri. MOSFET'in D bacağına gider, MOSFET'in S bacağı GND'ye.", "en": "The minus place. It goes to leg D of a MOSFET, whose leg S goes to GND."}, "source": "product"}, {"level": "caution", "text": {"tr": "Uzun yanınca yıldız çok ısınır. Isı macunuyla bir alüminyum parçaya vidala ve yanarken dokunma.", "en": "The star gets very hot when it is on for long. Screw it to a piece of aluminium with thermal paste and do not touch it while it is on."}, "source": "datasheet"}]},
+    {"id": "K2", "label": "−", "at": [16.847, 6.4], "kind": "passive", "style": "flat", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Öbür − yeriyle aynıdır, birini lehimlemen yeter.", "en": "The same as the other − place, soldering one of them is enough."}, "source": "product"}]}
+  ],
+  "joined": [["A", "A2"], ["K", "K2"]],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "silk-path", "at": [10.747, 10], "w": 21.4, "h": 20, "d": "M-7.55 -4.21L-5.90 -5.16L-4.65 -2.99L-6.30 -2.04ZM5.90 -5.16L7.55 -4.21L6.30 -2.04L4.65 -2.99ZM-6.30 2.04L-4.65 2.99L-5.90 5.16L-7.55 4.21ZM4.65 2.99L6.30 2.04L7.55 4.21L5.90 5.16Z", "fill": true, "color": "#cdd2d5"},
+    {"use": "silk-path", "at": [10.747, 10], "w": 21.4, "h": 20, "d": "M-3.9 -6.6H-2.3M2.3 -6.6H3.9M-3.9 6.6H-2.3M-3.1 5.8V7.4M2.3 6.6H3.9M3.1 5.8V7.4", "width": 0.35, "color": "#e8ecef"},
+    {"use": "block", "at": [10.147, 5], "w": 1.5, "h": 3.6, "tone": "#c3c8cd", "r": 0.1, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [11.347, 15], "w": 1.5, "h": 3.6, "tone": "#c3c8cd", "r": 0.1, "height": 1.2, "material": "metal"},
+    {"use": "disc", "at": [10.747, 10], "d": 8, "tone": "#e9e8e2", "height": 2.8},
+    {"use": "led", "id": "lens", "at": [10.747, 10], "color": "white", "d": 5.2, "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Işığını 140 derecelik geniş bir koniye yayar. El feneri yapacaksan önüne bir mercek ya da yansıtıcı koy. Yakından içine bakma.", "en": "It spreads its light in a wide cone of 140 degrees. For a torch put a lens or a reflector in front of it. Do not look into it from near."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.2, "source": "datasheet", "where": "page 1, table, Ultra White BL-HP20AUWCL, forward voltage at 350 mA, typical (max 3.8 V)", "when": {"tr": "Tipik değer, 350 mA'de.", "en": "Typical value at 350 mA."}},
+    "forwardMilliamps": {"value": 350, "source": "datasheet", "where": "page 1, test condition IF = 350 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür.", "en": "The LED voltage was measured at this current."}},
+    "forwardMilliampsMax": {"value": 350, "source": "datasheet", "where": "page 1, Absolute maximum ratings, forward current IF, UW", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. 250-300 mA ile daha serin çalışır.", "en": "The absolute upper edge at 25 °C. With 250 to 300 mA it stays cooler."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kartın pininden değil, en az 500 mA verebilen bir 5 V kaynaktan besle. Kartın ve kaynağın GND'sini birleştir.", "en": "Feed it from a 5 V supply that gives at least 500 mA, not from a pin of the board. Join GND of the board and of the supply."}, "pins": ["A", "K"]},
+    {"text": {"tr": "5 V → 6,8 Ω (1 W'lık) → +. (5 − 3,2) ÷ 6,8 = yaklaşık 265 mA geçer; direnç de 0,5 W kadar ısınır.", "en": "5 V → 6.8 Ω (a 1 W type) → +. About (5 − 3.2) ÷ 6.8 = 265 mA flows; the resistor turns about 0.5 W into heat too."}, "pins": ["A"]},
+    {"text": {"tr": "− yerini IRLZ44N gibi 5 V ile açılan bir MOSFET'in D bacağına, S bacağını GND'ye bağla. G bacağı kartın PWM pinine gider.", "en": "Connect − to leg D of a MOSFET that opens with 5 V, such as the IRLZ44N, and its leg S to GND. Its leg G goes to a PWM pin of the board."}, "pins": ["K"]},
+    {"text": {"tr": "Birkaç dakikadan uzun yakacaksan yıldızı önce bir soğutucuya vidala. Isınan LED kararır ve ömrü kısalır.", "en": "If it is to shine longer than a few minutes screw the star to a heat sink first. An LED that gets hot fades and lives shorter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BL-HP20AxxxL high power LED datasheet, Betlux (Rev. V.4; copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/BL-HP20AxxxL.pdf", "accessed": "2027-01-01"},
+    {"id": "product", "title": "1 Watt Cool White LED - Heatsink Mounted, product 518, Adafruit", "url": "https://www.adafruit.com/product/518", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Betlux datasheet, page 2: star of 20 mm with six notches of radius 1.6 mm, lens 6 mm, four solder places; size of the places read from that drawing. Black star, white body, + + and − − in print: photos on the product page. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The heat sink is general knowledge; the sheet only limits the inside to 120 °C and the aluminium board to 105 °C. 90 lumens hold at 350 mA. The current of a pin (20 to 40 mA) is that of common boards. The wide lamp body is drawn with the shared LED shape."
+  }
+}

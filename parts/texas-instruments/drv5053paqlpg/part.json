@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "texas-instruments/drv5053paqlpg",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "DRV5053PAQLPG",
+  "title": {"tr": "Her beslemede 1 V ortalı mıknatıs ölçer (DRV5053PA)", "en": "Magnet meter centred on 1 V with any supply (DRV5053PA)"},
+  "category": "sensor",
+  "summary": {"tr": "Mıknatısı gerilimle gösteren, çıkışı beslemeye bağlı olmayan hall sensörü. 12 V'luk bir araçta bile çıkış 2 V'u geçmez, 3,3 V'luk kartın pini onu rahatça okur. Yönü terstir: güney kutbu gerilimi düşürür.", "en": "A Hall sensor that shows a magnet as a voltage, and whose output does not depend on the supply. Even in a 12 V vehicle the output does not go above 2 V, so a pin of a 3.3 V board can read it safely. Its direction is reversed: a south pole lowers the voltage."},
+  "aliases": ["DRV5053", "DRV5053PA", "linear hall", "doğrusal hall", "manyetik alan", "magnetic field", "12 V", "akü", "gaz kolu", "hall", "hall sensörü", "hall sensor", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VCC", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "2,5 V ile 38 V arasında çalışır: 3,3 V, 5 V ve 12 V uygundur. Bacağa yakın, GND'ye 100 nF koy.", "en": "It works from 2.5 V to 38 V: 3.3 V, 5 V and 12 V are fine. Put 100 nF to GND close to the leg."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 2, "source": "datasheet", "where": "page 4, section 6.3, output pin voltage, max 2 V", "when": {"tr": "En çok; güçlü bir kuzey kutbu yakınken genelde 1,8 V'ta durur.", "en": "At most; with a strong north pole close by it mostly stops at 1.8 V."}}, "ioMilliampsMax": {"value": 0.3, "source": "datasheet", "where": "page 4, section 6.3, output pin current source, max 300 µA", "when": {"tr": "Çıkışın verebildiği en çok akım.", "en": "The most that the output can give."}}}, "notes": [{"level": "info", "text": {"tr": "Mıknatıs yokken yaklaşık 1 V. Güney kutbu yazılı yüze yaklaşınca 0,2 V'a doğru iner, kuzey kutbu yaklaşınca 1,8 V'a doğru çıkar.", "en": "About 1 V without a magnet. It falls towards 0.2 V when a south pole comes near the printed side and rises towards 1.8 V with a north pole."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["DRV", "5053 PA"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "SS49E ve DRV5055 beslemenin yarısını verir, bu yüzden besleme oynayınca sonuç da oynar. Bu sensörde orta nokta hep 1 V civarındadır. Yaklaşık 35 militeslada uca dayanır.", "en": "An SS49E and a DRV5055 give half of the supply, so the result moves when the supply moves. On this sensor the middle always lies near 1 V. It reaches its end at about 35 millitesla."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "page 4, section 6.3, power supply voltage, min"},
+    "supplyVoltsMax": {"value": 38, "source": "datasheet", "where": "page 4, section 6.3, power supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 40 V kesin üst sınırdır.", "en": "The top end of the working range. 40 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 3.6, "source": "datasheet", "where": "page 5, section 6.5, operating supply current, max (2.7 mA typical at 25 °C)", "when": {"tr": "125 °C'de en çok; 25 °C'de tipik olarak 2,7 mA.", "en": "At most, at 125 °C; 2.7 mA are typical at 25 °C."}}
+  },
+  "senses": [
+    {"id": "field"}
+  ],
+  "works": {
+    "as": "sensor",
+    "gives": {"OUT": {"of": "field", "at": [[-34, 1.8], [0, 1.02], [35.5, 0.2]], "ohms": 1}},
+    "source": "datasheet",
+    "where": "Page 5: 1.02 V without a field, −23 mV per mT (DRV5053PA), typical; 0.2 V and 1.8 V at the ends"
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VCC, GND, OUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VCC, GND, OUT."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "VCC'yi 3,3 V'a ya da 5 V'a, GND'yi GND'ye bağla. 12 V kullanıyorsan iki devrenin GND'sini birleştir.", "en": "Connect VCC to 3.3 V or 5 V and GND to GND. If you use 12 V join GND of both circuits."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "OUT'u analog bir pine bağla. Arduino Uno'da analogReference(INTERNAL) kullanma: çıkış 1,8 V'a çıkar, 1,1 V'u geçer.", "en": "Connect OUT to an analog pin. Do not use analogReference(INTERNAL) on an Arduino Uno: the output goes up to 1.8 V, which is more than 1.1 V."}, "pins": ["OUT"]},
+    {"text": {"tr": "Önce mıknatıs yokken ölç. Alan = (bu değer − ölçülen) ÷ 0,023 militesla. Örneğin 1,02 V'tan 0,79 V'a inmesi 10 militesla güney demektir.", "en": "Measure without a magnet first. Field = (that value − measured) ÷ 0.023 millitesla. Going from 1.02 V down to 0.79 V, for example, means 10 millitesla of south."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DRV5053 analog-bipolar Hall effect sensor datasheet, Texas Instruments (SLIS153D, revised February 2023)", "url": "https://www.ti.com/lit/ds/symlink/drv5053.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "TI datasheet SLIS153D, page 3, Figure 5-2 (LPG package: 1 VCC, 2 GND, 3 OUT, seen from the marked side). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "One sensor may give 10 to 35 mV per mT and 0.9 to 1.15 V in the middle (page 5), so it needs to be compared once. The sheet gives no resistance of the output; 1 Ω is used. The real print is +ALPA."
+  }
+}

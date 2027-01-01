@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "microchip/tc4428acpa",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "TC4428ACPA",
+  "title": {"tr": "MOSFET sürücü, biri ters biri düz (TC4428A)", "en": "MOSFET driver, one side inverted (TC4428A)"},
+  "category": "driver",
+  "summary": {"tr": "İki kanalı birbirine zıt çalışan kapı sürücü: OUT A sinyali ters çevirir, OUT B aynen geçirir. İki girişi birleştirirsen tek pinle zıt iki çıkış alırsın; aralarına takılan piezo böylece iki kat gerilimle, daha yüksek sesle öter. IN A 0 iken OUT A'nın 1 olduğunu unutma.", "en": "A gate driver whose two channels work in opposite ways: OUT A flips the signal, OUT B passes it on as it is. Join both inputs and a single pin gives you two opposite outputs; a piezo between them gets twice the voltage and sounds louder. Do not forget that OUT A is 1 while IN A is 0."},
+  "aliases": ["TC4428A", "TC4428", "TC4428CPA", "TC4428ACPA", "4428", "tamamlayıcı", "complementary", "piezo sürücü", "piezo driver", "gate driver", "MOSFET driver", "kapı sürücü", "MOSFET sürücü", "seviye dönüştürücü", "level shifter", "PWM", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left"},
+    {"id": "INA", "label": "IN A", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "A girişi, ters çalışır: burada 0 varken OUT A 1 olur. 2,4 V'un üstü 1 sayılır, 3,3 V'luk kart yeter.", "en": "Input A, it works the other way round: while it is 0 OUT A is 1. More than 2.4 V count as a 1, so a 3.3 V board is enough."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 6.35], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Kısa bir kabloyla GND'ye bağla; MOSFET kapanırken büyük bir akım buradan geçer.", "en": "Connect it to GND with a short wire; a large current flows here when the MOSFET switches off."}, "source": "datasheet"}]},
+    {"id": "INB", "label": "IN B", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "B girişi, OUT B onu aynen izler. Kullanmıyorsan GND'ye bağla, boş bırakma.", "en": "Input B, OUT B follows it. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "OUTB", "label": "OUT B", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B çıkışı, IN B'yi aynen izler. 1 iken burada da VDD gerilimi vardır.", "en": "Output B, it follows IN B. At 1 it carries the voltage of VDD too."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 6.35], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "MOSFET'in kapısına verilecek gerilim budur: 4,5 V ile 18 V arası. 12 V uygundur.", "en": "This is the voltage the gate of the MOSFET gets: 4.5 V to 18 V. 12 V is fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VDD ile GND arasına, bacağa çok yakın 100 nF ile 4,7 µF koy.", "en": "Put 100 nF and 4.7 µF between VDD and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "OUTA", "label": "OUT A", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine bağlama: 1 iken VDD gerilimi çıkar, yani 12 V.", "en": "Do not connect it to a pin of the board: at 1 it carries the voltage of VDD, that is 12 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "IN A 0 iken 1'dir. Buna bağlı MOSFET, kart pini 0'da beklerken açık kalır.", "en": "It is 1 while IN A is 0. A MOSFET on it stays on while the pin of the board waits at 0."}, "source": "datasheet"}]},
+    {"id": "NC8", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right"}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TC4428A"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Bir tahterevallinin iki ucu gibidir: iki girişi birleştirince OUT A inerken OUT B çıkar. İkisi arasındaki gerilim bu yüzden +12 V ile −12 V arasında gidip gelir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like the two ends of a seesaw: with both inputs joined OUT A goes down while OUT B goes up. The voltage between them therefore swings from +12 V to −12 V."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 3, DC Characteristics, 4.5 V ≤ VDD ≤ 18 V"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "page 3, DC Characteristics, 4.5 V ≤ VDD ≤ 18 V", "when": {"tr": "Çalışma aralığının üst ucu. 22 V'un üstü çipi bozabilir.", "en": "The top end of the working range. More than 22 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 2, "source": "datasheet", "where": "page 4, power supply current, both inputs at 3 V, max (1 mA typical)", "when": {"tr": "Durağan hâlde, iki giriş de 3 V iken en çok. Hızlı PWM'de daha çok akım ister.", "en": "At rest, at most, with both inputs at 3 V. With fast PWM it needs more."}},
+    "inputHighVoltsMin": {"value": 2.4, "source": "datasheet", "where": "page 3, DC Characteristics, logic 1, high input voltage, min", "when": {"tr": "VDD kaç volt olursa olsun değişmez.", "en": "It stays the same whatever VDD is."}},
+    "ioVoltsMax": {"value": 18, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, input voltage up to VDD + 0.3 V", "when": {"tr": "Girişlere VDD'den fazlasını verme.", "en": "Do not give the inputs more than VDD."}},
+    "ioMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 3, DC Characteristics, peak output current, 1.5 A typical at VDD = 18 V", "when": {"tr": "Yalnız bir anlık tepe, sürekli değer değildir. MOSFET'in kapısı akımı zaten yalnız açılıp kapanırken çeker.", "en": "Only a peak for an instant, not a steady value. The gate of a MOSFET draws current only while it switches anyway."}},
+    "powerWattsMax": {"value": 0.73, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, package power dissipation, PDIP, up to 70 °C", "when": {"tr": "Bütün çip için kesin üst sınırdır.", "en": "The absolute upper edge for the whole chip."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"OUTA": ["not", "INA"], "OUTB": ["copy", "INB"]},
+    "levels": {"up": 2.4, "down": 0.8, "of": "volts"},
+    "drive": [{"supply": 5, "high": [[0.14, 10]], "low": [[0.125, 10]]}, {"supply": 10, "high": [[0.085, 10]], "low": [[0.065, 10]]}, {"supply": 18, "high": [[0.07, 10]], "low": [[0.07, 10]]}],
+    "source": "datasheet",
+    "where": "Page 1, package types (TC4428A: A inverts, B does not); page 3, output resistance 7 Ω at 18 V, and Figures 2-7 and 2-10 at 5 V and 10 V, typical at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi 12 V'un artısına, GND'yi eksisine bağla. Kartın GND'si de buraya gelir. İkisinin arasına, çipe çok yakın 100 nF ve 4,7 µF koy.", "en": "Connect VDD to the plus of 12 V and GND to its minus. GND of the board goes here too. Put 100 nF and 4.7 µF between them very close to the chip."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "Piezo için IN A ile IN B'yi birleştir ve kartın ton verebilen bir pinine bağla.", "en": "For a piezo join IN A with IN B and connect them to a pin of the board that can play a tone."}, "pins": ["INA", "INB"]},
+    {"text": {"tr": "Piezonun bir ucunu OUT A'ya, öbür ucunu OUT B'ye bağla. Piezonun en yüksek gerilimi VDD'nin iki katını karşılamalı; emin değilsen VDD'yi 5 V yap.", "en": "Connect one end of the piezo to OUT A and the other one to OUT B. The piezo has to stand twice the voltage of VDD; if you are not sure feed VDD with 5 V."}, "pins": ["OUTA", "OUTB"]},
+    {"text": {"tr": "MOSFET sürmek için OUT B'yi kullan ve IN B ile GND arasına 10 kΩ koy; kart açılırken MOSFET kapalı durur. OUT A'ya bağlı MOSFET ise kart 0 verdiğinde açılır.", "en": "To drive a MOSFET use OUT B and put 10 kΩ between IN B and GND; the MOSFET then stays off while the board starts. A MOSFET on OUT A switches on when the board gives 0."}, "pins": ["INB", "OUTA", "OUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TC4426A, TC4427A, TC4428A 1.5A dual high-speed power MOSFET drivers datasheet, Microchip (DS20001423J)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001423J.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001423J, page 1 (package types, 8-pin PDIP, TC4428A). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "The resistance at 5 V and 10 V is read from Figures 2-7 and 2-10 (page 6). The 100 nF and 4.7 µF are those of the test circuit on page 9. The calculation switches at 2.4 V and 0.8 V; the real threshold lies between them. The use with a piezo is common practice, not from the sheet."
+  }
+}

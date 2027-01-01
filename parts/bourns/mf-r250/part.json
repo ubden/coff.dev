@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "bourns/mf-r250",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "MF-R250",
+  "title": {"tr": "Kendini onaran sigorta (MF-R250, 2,5 A)", "en": "Resettable fuse (MF-R250, 2.5 A)"},
+  "category": "passive",
+  "summary": {"tr": "2,5 A’e kadar geçiren kalın bacaklı, kendini onaran sigorta. Robotun piliyle motor sürücüsü arasına konur; motor sıkışınca ya da kablolar değince akımı kısar. Atması için 5 A gerekir, küçük piller bunu veremeyebilir.", "en": "A resettable fuse with thick legs that lets up to 2.5 A pass. It goes between the battery of a robot and the motor driver and holds the current back when a motor is stuck or wires touch. It needs 5 A to trip, and small batteries may not be able to give that."},
+  "aliases": ["polyfuse", "PTC", "PPTC", "resettable fuse", "sigorta", "fuse", "kendini onaran sigorta", "sıfırlanabilir sigorta", "multifuse", "2.5A", "robot sigortası", "motor sigortası", "akü sigortası", "battery fuse", "MF-R250"],
+  "size": [12.1, 22.1],
+  "props": {"ohms": {"type": "number", "label": {"tr": "Soğukken direnci", "en": "Resistance when cold"}, "unit": "Ω", "default": 0.048, "min": 0.025, "max": 0.07}},
+  "pins": [
+    {"id": "1", "at": [3.51, 21.4], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Artı kablonun içine, olabildiğince pile yakın girer: kablonun yalnız sigortadan sonraki bölümü korunur.", "en": "It has no direction. It goes into the plus wire, as close to the battery as possible: only the part of the wire behind the fuse is protected."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "En çok 40 A’lik bir kısa devreye dayanır. Büyük bir kurşun akü kısa devrede bundan çok fazlasını verir; onun yanına eriyen bir sigorta koy.", "en": "It stands a short circuit of 40 A at most. A large lead battery gives much more than that in a short circuit; put a fuse that melts next to it."}, "source": "datasheet"}]},
+    {"id": "2", "at": [8.59, 21.4], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Oda sıcaklığında 2,5 A’e kadar akımı geçirir, 5 A’de atar. İkisinin arasında atabilir de atmayabilir de.", "en": "At room temperature it lets up to 2.5 A pass and trips at 5 A. In between it may trip or not."}, "source": "datasheet"}]}
+  ],
+  "works": {
+    "as": "fuse",
+    "pins": {"one": "1", "other": "2"},
+    "trips": {"holds": 2.5, "at": 5, "fast": [12.5, 10.3], "watts": 1.2},
+    "source": "datasheet",
+    "where": "page 1, Electrical Characteristics, MF-R250 at 23 °C: Ihold 2.50 A, Itrip 5.00 A, at most 10.3 s at 12.5 A, tripped power dissipation 1.20 W. How far it has to cool down is not stated"
+  },
+  "drawing": [
+    {"use": "leg", "at": [3.51, 15], "to": [0, 6.4], "width": 0.81},
+    {"use": "leg", "at": [8.59, 15], "to": [0, 6.4], "width": 0.81},
+    {"use": "block", "at": [3.51, 14.3], "w": 1.7, "h": 7.4, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "block", "at": [8.59, 14.3], "w": 1.7, "h": 7.4, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "block", "at": [6.05, 6.05], "w": 12.0, "h": 12.0, "tone": "#e8a917", "r": 1.6, "height": 3.0, "id": "body", "title": {"tr": "Sigortanın gövdesi", "en": "Body of the fuse"}, "info": {"tr": "Kare gövdenin içinde ısınınca direnci çok büyüyen bir plastik vardır. Atınca 1,2 W dolayında ısı verir; yanına kablo değdirme.", "en": "Inside the square body is a plastic whose resistance grows a lot when it gets warm. Tripped it gives off about 1.2 W of heat; keep wires from touching it."}},
+    {"use": "silk-text", "at": [6.05, 6.15], "text": "R250", "size": 2.8, "weight": 700, "color": "#4a3203"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Electrical Characteristics, Vmax, MF-R250: 30 V", "when": {"tr": "Kesin üst sınır: atmış haldeyken iki bacağı arasında bundan fazlası olmamalı.", "en": "The absolute upper edge: there must not be more than this between its legs while it is tripped."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilin ya da akünün artısını bir bacağa, motor sürücüsünün güç girişini öbür bacağa bağla.", "en": "Connect the plus of the battery to one leg and the power input of the motor driver to the other."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Motorların toplam akımını hesapla. İki motor sıkışınca 5 A’i geçiyorsa sigorta atar; normal sürüşte 2,5 A’in altında kalmalısın.", "en": "Add up the current of the motors. If two stuck motors draw more than 5 A the fuse trips; in normal driving you should stay below 2.5 A."}},
+    {"text": {"tr": "Kalem piller kısa devrede bile 5 A’i uzun süre veremeyebilir. Onlarda daha küçük bir model, örneğin MF-R110 kullan.", "en": "AA cells may not be able to give 5 A for long even in a short circuit. Use a smaller model with them, for example an MF-R110."}},
+    {"text": {"tr": "12,5 A geçerken bile atması 10 saniyeyi bulabilir. Kabloları bu akıma yetecek kadar kalın seç.", "en": "Even at 12.5 A it can take up to 10 seconds to trip. Choose wires thick enough for that current."}},
+    {"text": {"tr": "40 °C’de sınır 2,08 A’e, 50 °C’de 1,93 A’e düşer. Sigortayı motorun ya da sürücünün sıcak yerinden uzak tut.", "en": "At 40 °C the limit drops to 2.08 A and at 50 °C to 1.93 A. Keep the fuse away from the hot parts of the motor or driver."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MF-R series PTC resettable fuses datasheet, Bourns (Rev. AR, 09/26), model MF-R250", "url": "https://www.bourns.com/docs/Product-Datasheets/mfr.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Bourns datasheet MF-R, pages 3 and 4, MF-R250 (style 2): square body, 12 mm wide at most, coat down to 18.3 mm below the top, 3 mm thick at most, straight legs 0.81 mm wide and 5.1 mm apart (here 5.08 mm). Colour from the photo on page 1. The legs are drawn shorter than they are. The maker's mark is left out. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "In the simulator it trips between 2.5 and 5 A, after some minutes at the lower end, and as slowly as the maker allows at most; warm air around it is not counted. The voltage it keeps for itself is worked out from 0.025 to 0.07 Ω."
+  }
+}

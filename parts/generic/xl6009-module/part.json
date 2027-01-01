@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "generic/xl6009-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "XL6009 step-up module",
+  "title": {"tr": "Güçlü gerilim yükseltici modül (XL6009)", "en": "Strong step-up voltage module (XL6009)"},
+  "category": "power",
+  "summary": {"tr": "MT3608’in büyük kardeşi. 5 V’tan 12 V ya da 12 V’tan 24 V yapar; adım motoru sürücüsüne, LED şeride ve fana yetecek güç verir. Tek lityum pille tam çalışmaz, en az 5 V ister.", "en": "The big brother of the MT3608. It makes 12 V from 5 V or 24 V from 12 V, with enough power for a stepper driver, an LED strip or a fan. It wants at least 5 V, so a single lithium cell is too little."},
+  "aliases": ["XL6009", "XL6009E1", "boost", "step up", "step-up", "gerilim yükseltici", "voltaj yükseltici", "DC-DC", "booster", "12V to 24V", "5V to 12V", "4A boost", "power module"],
+  "size": [45, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "props": {"volts": {"type": "number", "label": {"tr": "Vidayla ayarladığın çıkış", "en": "Output you set with the screw"}, "unit": "V", "default": 12, "min": 5, "max": 35}},
+  "pins": [
+    {"id": "IN+", "at": [1.8, 1.8], "kind": "supply", "style": "hole", "side": "left", "volts": 5, "ownSupply": true, "functions": ["Input 5-32 V"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısı. Ters bağlarsan modül yanabilir; güç vermeden önce iki kez bak.", "en": "The plus of the source. Connected the wrong way round the module can burn out; look twice before you switch on."}, "source": "module"}, {"level": "caution", "text": {"tr": "Satıcılar 3 V’tan çalışır diye yazar, çipin kendi kâğıdı en az 5 V der. 3,7 V’luk pil için MT3608 seç.", "en": "Shops write that it works from 3 V, the sheet of the chip says at least 5 V. For a 3.7 V cell choose the MT3608."}, "source": "chip"}]},
+    {"id": "IN-", "label": "IN−", "at": [1.8, 18.2], "kind": "ground", "style": "hole", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi. OUT− ile modülün içinde birleşiktir.", "en": "The minus of the source. It is joined with OUT− on the module."}, "source": "module"}]},
+    {"id": "OUT+", "at": [43.2, 1.8], "kind": "rail", "style": "hole", "side": "right", "converts": "up", "adjustable": {"prop": "volts"}, "optional": true, "functions": ["Output 5-35 V"], "notes": [{"level": "danger", "text": {"tr": "Hiçbir şey bağlamadan önce buradaki gerilimi ölç ve vidayla ayarla. 35 V’a kadar çıkabilir; yüksek gerilim kartını ve motor sürücünü bozar.", "en": "Measure the voltage here and set it with the screw before you connect anything. It can go up to 35 V; a high voltage destroys your board and your motor driver."}, "source": "module"}]},
+    {"id": "OUT-", "label": "OUT−", "at": [43.2, 18.2], "kind": "ground", "style": "hole", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi. Yükün eksisine gider.", "en": "The minus of the output. It goes to the minus of the load."}, "source": "module"}]}
+  ],
+  "joined": [["IN-", "OUT-"]],
+  "drawing": [
+    {"use": "pads", "at": [1.8, 1.8], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [2.9, 2.9], "tone": "tin"},
+    {"use": "pads", "at": [1.8, 18.2], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [2.9, 2.9], "tone": "tin"},
+    {"use": "pads", "at": [43.2, 1.8], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [2.9, 2.9], "tone": "tin"},
+    {"use": "pads", "at": [43.2, 18.2], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [2.9, 2.9], "tone": "tin"},
+    {"use": "silk-path", "at": [7.2, 2.6], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [7.2, 2.6], "d": 3.2},
+    {"use": "silk-path", "at": [38.7, 17.4], "w": 4.6, "h": 4.6, "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z", "fill": true, "color": "#c6cbd0"},
+    {"use": "mounting-hole", "at": [38.7, 17.4], "d": 3.2},
+    {"use": "cap-can", "at": [4.3, 10.2], "rot": -90, "id": "cap-in", "d": 8, "height": 10.5, "title": {"tr": "Giriş kondansatörü", "en": "Input capacitor"}, "info": {"tr": "100 µF, 50 V. Koyu yarısı eksi tarafıdır.", "en": "100 µF, 50 V. The dark half is the minus side."}},
+    {"use": "silk-text", "at": [4.3, 8.2], "text": "100", "size": 1.5, "weight": 700, "color": "#23272a"},
+    {"use": "silk-text", "at": [4.3, 9.7], "text": "50V", "size": 1.4, "weight": 700, "color": "#23272a"},
+    {"use": "cap-can", "at": [40.7, 10.2], "rot": -90, "id": "cap-out", "d": 8, "height": 10.5, "title": {"tr": "Çıkış kondansatörü", "en": "Output capacitor"}, "info": {"tr": "220 µF, 35 V. Dayandığı gerilim 35 V olduğu için çıkışı bunun üstüne ayarlama.", "en": "220 µF, 35 V. It stands 35 V, so never set the output above that."}},
+    {"use": "silk-text", "at": [40.7, 8.2], "text": "220", "size": 1.5, "weight": 700, "color": "#23272a"},
+    {"use": "silk-text", "at": [40.7, 9.7], "text": "35V", "size": 1.4, "weight": 700, "color": "#23272a"},
+    {"use": "block", "at": [15.6, 2.3], "w": 10.6, "h": 2.6, "tone": "#c8ccd1", "r": 0.1, "height": 1.3, "material": "metal"},
+    {"use": "block", "at": [12.2, 14.3], "w": 0.85, "h": 4, "tone": "#c8ccd1", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [13.9, 14.3], "w": 0.85, "h": 4, "tone": "#c8ccd1", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [15.6, 14.3], "w": 0.85, "h": 4, "tone": "#c8ccd1", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [17.3, 14.3], "w": 0.85, "h": 4, "tone": "#c8ccd1", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [19, 14.3], "w": 0.85, "h": 4, "tone": "#c8ccd1", "r": 0.1, "height": 0.8, "material": "metal"},
+    {"use": "block", "at": [15.6, 7.6], "w": 10, "h": 8.6, "tone": "#24272b", "r": 0.2, "height": 4.5, "id": "chip", "text": ["XL6009"], "textColor": "#aeb4ba", "textSize": 1.7, "title": {"tr": "XL6009 çipi", "en": "XL6009 chip"}, "info": {"tr": "Bobini saniyede 400.000 kez açıp kapatır. Yazan 4 A, çıkışın değil, bobinden geçen akımın sınırıdır.", "en": "It switches the coil on and off 400,000 times a second. The 4 A on its sheet are the limit for the current in the coil, not at the output."}},
+    {"use": "passive", "at": [24.3, 1.3], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [24, 5], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [39, 2.6], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [9.4, 17], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "diode-smd", "at": [14.2, 18.4], "id": "diode", "w": 4.6, "h": 2.6, "text": "SS34", "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Bobinin enerjisini çıkışa geçirir, geri dönmesini önler.", "en": "It passes the energy of the coil to the output and keeps it from coming back."}},
+    {"use": "block", "at": [29.2, 12.9], "w": 12.6, "h": 12.8, "tone": "#3b3e42", "r": 2, "height": 7, "id": "coil", "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "47 µH. Enerjiyi biriktirir ve girişin üstüne ekler. Yükte ısınır.", "en": "47 µH. It stores the energy and adds it to the input. It gets warm under load."}},
+    {"use": "disc", "at": [29.2, 12.9], "d": 10.2, "tone": "#54585d", "height": 7.1},
+    {"use": "silk-text", "at": [29.2, 12.9], "text": "470", "size": 2.6, "weight": 700, "color": "#1d2023", "rot": -90},
+    {"use": "block", "at": [31.8, 2.6], "w": 10, "h": 4.8, "tone": "#2f6be0", "r": 0.15, "height": 10, "id": "adjuster", "title": {"tr": "Gerilim ayarı", "en": "Voltage adjuster"}, "info": {"tr": "Küçük pirinç vidayı çevir ve multimetreye bak. Gerilim yavaş değişir, birkaç tur gerekebilir.", "en": "Turn the small brass screw and watch the multimeter. The voltage changes slowly, you may need several turns."}},
+    {"use": "disc", "at": [28.3, 2], "d": 2.2, "tone": "#d6a94a", "height": 11, "material": "metal"},
+    {"use": "silk-path", "at": [28.3, 2], "w": 2, "h": 0.5, "d": "M-0.8 0H0.8", "width": 0.45, "color": "#6d4f14"},
+    {"use": "silk-text", "at": [33.4, 2.4], "text": "W103", "size": 1.5, "weight": 700, "color": "#17408f"},
+    {"use": "silk-text", "at": [2.6, 4.7], "text": "IN+", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [5.6, 18.2], "text": "IN−", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [42.4, 4.7], "text": "OUT+", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [42.2, 15.5], "text": "OUT−", "size": 1.4, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "chip", "where": "page 1, Features: wide 5V to 32V input voltage range", "when": {"tr": "Çipin kâğıdındaki en düşük değer.", "en": "The lowest value in the sheet of the chip."}},
+    "supplyVoltsMax": {"value": 32, "source": "chip", "where": "page 1, Features: wide 5V to 32V input voltage range", "when": {"tr": "Üst sınır. Çip 36 V’ta bozulabilir.", "en": "The upper edge. At 36 V the chip can break."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını IN+, eksisini IN− deliğine lehimle. OUT tarafı boş kalsın.", "en": "Solder the plus of the source to IN+ and its minus to IN−. Leave the OUT side empty."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "Multimetreyi OUT+ ile OUT− arasına tut ve mavi kutudaki vidayı çevirerek gerilimi ayarla. Çıkış hiçbir zaman girişin altına inmez.", "en": "Hold the multimeter between OUT+ and OUT− and set the voltage with the screw on the blue box. The output never goes below the input."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Girişten çekeceği akımı hesapla: 5 V’tan 12 V’a 500 mA için yaklaşık 1,3 A. Bilgisayarın USB’si bunu vermez, ayrı bir 5 V adaptör kullan.", "en": "Work out what it draws from the input: for 500 mA at 12 V from 5 V about 1.3 A. The USB of a computer does not give that; use a separate 5 V adapter."}, "pins": ["IN+"]},
+    {"text": {"tr": "Gücü kes, yükü bağla ve yeniden ver. İlk dakikada çipe ve bobine dokunup ısınmaya bak; çok sıcaksa akımı azalt ya da soğutucu yapıştır.", "en": "Switch off, connect the load and switch on again. In the first minute feel whether chip and coil get hot; if they do, draw less current or stick on a heat sink."}, "pins": ["OUT+", "OUT-"]}
+  ],
+  "sources": [
+    {"id": "module", "title": "XL6009 DC-DC Buck Boost Converter Module, pinout, features and dimensions, Components101", "url": "https://components101.com/modules/xl6009-dc-dc-step-down-voltage-regulator-module", "accessed": "2027-01-01"},
+    {"id": "chip", "title": "XL6009 400KHz 60V 4A Switching Current Boost / Buck-Boost / Inverting DC/DC Converter, datasheet, Kylinchip (copy at HAOYU Electronics)", "url": "https://www.haoyuelectronics.com/Attachment/XL6009/XL6009-DC-DC-Converter-Datasheet.pdf", "accessed": "2027-01-01"}
+  ],
+  "drawingSource": "Size 45 x 20 mm, places of the parts and print: dimension picture of Components101. Shops also sell it as 43 x 21 mm. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2027-01-01",
+    "open": "No steady output current is given because the sources do not name one for the module; 4 A is the limit of the switch in the chip. The laboratory reckons with an efficiency of 90 percent. A similar blue module lowers and raises the voltage; it has two coils."
+  }
+}
