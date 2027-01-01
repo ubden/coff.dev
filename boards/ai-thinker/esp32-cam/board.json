@@ -108,7 +108,8 @@
     {"use": "silk-text", "at": [13.7, 37.43], "text": "ESP32-CAM", "size": 2.75, "weight": 500}
   ],
   "limits": {
-    "supplyMilliamps": {"value": 310, "source": "spec", "where": "Page 2, Power Dissipation: flash lamp on, maximum brightness, 310 mA at 5 V", "when": {"tr": "Flaş ışığı en parlakken. Işık kapalıyken 180 mA.", "en": "With the flash light at full brightness. 180 mA with the light off."}},
+    "supplyMilliamps": {"value": 180, "source": "spec", "where": "Page 2, Power Dissipation: flash lamp off, 180 mA at 5 V", "when": {"tr": "Flaş ışığı kapalıyken.", "en": "With the flash light off."}},
+    "supplyMilliampsPeak": {"value": 310, "source": "spec", "where": "Page 2, Power Dissipation: flash lamp on, maximum brightness, 310 mA at 5 V", "when": {"tr": "Flaş ışığı en parlakken.", "en": "With the flash light at full brightness."}},
     "logicVolts": {"value": 3.3, "source": "datasheet", "where": "Table 5-2"},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 5-3, VIH max = VDD + 0.3 V", "when": {"tr": "En üst uç, 3,3 V besleme için. Normal sinyal 3,3 V'tur, 5 V bağlanmaz.", "en": "Upper edge, for the 3.3 V supply. A normal signal is 3.3 V; 5 V must not be connected."}},
     "inputHighVoltsMin": {"value": 2.475, "source": "datasheet", "where": "Table 5-3, VIH min = 0.75 x VDD, VDD = 3.3 V"},

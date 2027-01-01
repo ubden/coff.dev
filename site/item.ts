@@ -162,7 +162,7 @@ function quick(item: Item, lang: Lang, wires: boolean): [string, string][] {
     return when && when.length < 60 ? `<span class="soft when">${esc(glue(when))}</span>` : '';
   };
   const wanted: Record<ReturnType<typeof familyOf>, LimitName[]> = {
-    board: ['logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'railMilliampsMax', 'clockMegahertz', 'flashKilobytes', 'ramKilobytes'],
+    board: ['logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'railMilliampsMax', 'supplyMilliamps', 'sleepMilliamps', 'clockMegahertz', 'flashKilobytes', 'ramKilobytes'],
     mosfet: ['switchVoltsMax', 'switchMilliampsMax', 'turnOnVolts', 'thresholdVolts', 'onOhms'],
     jfet: ['switchVoltsMax', 'closeVolts', 'openMilliamps'],
     bipolar: ['switchVoltsMax', 'switchMilliampsMax', 'currentGain', 'baseVolts', 'powerWattsMax'],

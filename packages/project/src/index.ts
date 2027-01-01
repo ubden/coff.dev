@@ -4,6 +4,7 @@ export { readImage, sizeOf as imageSize, writeImage, type CardImage } from './fa
 export * from './files.ts';
 export * from './folder.ts';
 export * from './drive.ts';
+export type { ChipState } from './chip-current.ts';
 export * from './feed.ts';
 export * from './cable.ts';
 export * from './arrange.ts';

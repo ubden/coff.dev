@@ -406,16 +406,16 @@ export class Run {
   }
 
   /** What a board takes for itself and for everything on its pins, and where from. Undefined for one that is off. */
-  takes(uid: string): { amps: number; known: boolean; feed: Feed; pin: string | undefined } | undefined {
+  takes(uid: string): { amps: number; own: number; known: 'board' | 'chip' | undefined; feed: Feed; pin: string | undefined } | undefined {
     const [item, feed] = [this.itemOf(uid), this.supply.feedOf(uid)];
     if (!item || !feed || !this.hasPower(uid)) return undefined;
     const pin = this.supply.fed.get(uid)?.pin;
-    return { ...takenBy(item, uid, this.solved, pin), feed, pin };
+    return { ...takenBy(item, uid, this.solved, pin, this.rig.doing(uid)), feed, pin };
   }
 
   /** Boards on a battery start, stop and start again with what it gives. True when that changed the circuit. */
   private feed(look: Solved): boolean {
-    if (!this.supply.look(look, (uid, amps) => this.bench.load(uid, amps))) return false;
+    if (!this.supply.look(look, (uid, amps) => this.bench.load(uid, amps), this.rig.doing)) return false;
     this.rebuild(this.bench.project, this.bench.items);
     this.rig.run(1e-6, WORK);
     return true;
@@ -424,7 +424,7 @@ export class Run {
   /** What happened since the last look, with the cables of the boards. */
   private look(): Solved {
     const solved = this.bench.look();
-    const cables = this.supply.cables(solved);
+    const cables = this.supply.cables(solved, this.rig.doing);
     return cables.length ? { ...solved, overloads: [...solved.overloads, ...cables] } : solved;
   }
 

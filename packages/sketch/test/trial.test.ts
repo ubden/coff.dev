@@ -213,6 +213,14 @@ describe('between two holds', () => {
     const code = 'void setup() { pinMode(9, OUTPUT); digitalWrite(9, HIGH); delay(500); digitalWrite(9, LOW); }\nvoid loop() {}';
     const parts = { b: 'generic/battery-aa-4', m: 'sparkfun/pro-mini-3v3', r: 'generic/resistor', l: 'generic/led-5mm' };
     const wires = ['b.+ m.RAW', 'b.- m.GND_2', 'm.D9 r.1', 'r.2 l.A', 'l.K m.GND_1'];
-    expect(wrong(parts, wires, [{ run: 0.3, milliamps: { 'b.+': [-12, -3] } }, { run: 0.5, milliamps: { 'b.+': [-0.5, 0] } }], code)).toEqual([]);
+    expect(wrong(parts, wires, [{ run: 0.3, milliamps: { 'b.+': [-15, -6] } }, { run: 0.5, milliamps: { 'b.+': [-2.9, -2.7] } }], code)).toEqual([]);
+  });
+  it('a board that sleeps takes next to nothing', () => {
+    const wires = ['b.+ m.5V', 'b.- m.GND1'];
+    const parts = { b: 'generic/battery-aa-4', m: 'espressif/esp32-devkitc-v4' };
+    const sleeps = 'void setup() { delay(200); esp_sleep_enable_timer_wakeup(1000000); esp_deep_sleep_start(); }\nvoid loop() {}';
+    expect(wrong(parts, wires, [{ run: 0.1, milliamps: { 'b.+': [-50, -48] } }, { run: 0.5, milliamps: { 'b.+': [-0.02, 0] } }, { run: 0.8, milliamps: { 'b.+': [-50, -48] } }], sleeps)).toEqual([]);
+    const waits = '#include <WiFi.h>\nvoid setup() { delay(200); WiFi.begin("Coff-WiFi", ""); }\nvoid loop() {}';
+    expect(wrong(parts, wires, [{ run: 0.1, milliamps: { 'b.+': [-50, -48] } }, { run: 0.5, milliamps: { 'b.+': [-98, -97] } }], waits)).toEqual([]);
   });
 });

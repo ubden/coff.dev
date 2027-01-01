@@ -8,7 +8,7 @@ import { checkProject, powerBudget } from './rules.ts';
 type Lang = 'tr' | 'en';
 
 /** What somebody has to know about a part to give advice. */
-const TOLD: readonly LimitName[] = ['supplyVoltsMin', 'supplyVoltsMax', 'supplyMilliamps', 'supplyMilliampsPeak', 'logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'forwardVolts', 'forwardMilliampsMax'];
+const TOLD: readonly LimitName[] = ['supplyVoltsMin', 'supplyVoltsMax', 'supplyMilliamps', 'supplyMilliampsPeak', 'sleepMilliamps', 'logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'forwardVolts', 'forwardMilliampsMax'];
 
 const WORDS = {
   tr: {

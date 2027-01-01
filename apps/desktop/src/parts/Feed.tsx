@@ -81,20 +81,21 @@ export function FeedNow({ run, uid }: { run: Run; uid: string }) {
   const number = useNumber();
   const taken = run.takes(uid);
   if (!taken) return null;
-  const { amps, known, feed, pin } = taken;
+  const { amps, own, known, feed, pin } = taken;
   const milliamps = Math.round(amps * 1000);
+  const few = (a: number) => number(a * 1000 < 10 ? Number((a * 1000).toPrecision(2)) : Math.round(a * 1000));
   const volts = pin === undefined ? undefined : run.solved.volts(uid, pin);
   return (
     <div className="budget">
       {feed === 'none' ? (
-        volts !== undefined && <p>{text(FEED.onPin).replace('{0}', pin!).replace('{1}', number(Math.round(volts * 100) / 100))}</p>
+        volts !== undefined && <p>{text(FEED.onPin).replace('{0}', pin!).replace('{1}', number(Math.round(volts * 100) / 100)).replace('{2}', few(amps))}</p>
       ) : (
         <>
           <p>{text(FEED.draws).replace('{0}', number(milliamps)).replace('{1}', number(FEED_MOST[feed]))}</p>
           <meter min={0} max={FEED_MOST[feed]} high={FEED_MOST[feed] * 0.8} optimum={0} value={Math.min(milliamps, FEED_MOST[feed])} aria-label={text(T.power)} />
-          {!known && <p className="quiet">{text(FEED.unknown)}</p>}
         </>
       )}
+      {known !== 'board' && <p className="quiet">{known ? text(FEED.chip).replace('{0}', few(own)) : text(FEED.unknown)}</p>}
     </div>
   );
 }

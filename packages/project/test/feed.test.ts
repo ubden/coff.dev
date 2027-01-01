@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Bench, feedersOf, feedOf, hasSource, readProject, Supply, writeProject, type Feed, type Project, type Solved } from '../src/index.ts';
+import { Bench, feedersOf, feedOf, hasSource, readProject, Supply, takenBy, writeProject, type ChipState, type Feed, type Project, type Solved } from '../src/index.ts';
 import { build } from './desk.ts';
 
 const LED = ['u:D9 r:1', 'r:2 d:A', 'd:K u:GND1'];
@@ -47,6 +47,33 @@ describe('where a board has its power from', () => {
     expect(hasSource(project, items)).toBe(true);
     expect(hasSource(withFeed({ project, items }, 'none').project, items)).toBe(false);
     expect(hasSource({ ...project, items: project.items.slice(1) }, items)).toBe(false);
+  });
+});
+
+describe('what a board takes for itself', () => {
+  const own = (id: string, does?: ChipState) => {
+    const { project, items } = build({ u: id }, []);
+    const { amps, known } = takenBy(items.get(id)!, 'u', new Bench(project, items, new Map(), undefined, {}).look(), undefined, does);
+    return [Math.round(amps * 1e7) / 1e4, known];
+  };
+
+  it('is what its chip needs for what it does', () => {
+    expect(own('espressif/esp32-c3-devkitm-1')).toEqual([23, 'chip']);
+    expect((['idle', 'light', 'deep', 'wifi', 'bluetooth'] as const).map((s) => own('espressif/esp32-c3-devkitm-1', s)[0])).toEqual([16, 0.13, 0.005, 84, 86]);
+    expect(own('sparkfun/pro-mini-5v')).toEqual([9.2, 'chip']);
+    expect(own('sparkfun/pro-mini-3v3', 'light')).toEqual([0.0042, 'chip']);
+  });
+
+  it('takes the next state when the maker names no number, and adds the radio chip next to it', () => {
+    expect(own('raspberry-pi/pico', 'deep')).toEqual(own('raspberry-pi/pico', 'light'));
+    expect(own('raspberry-pi/pico-w', 'wifi')[0]).toBeCloseTo(62.45, 2);
+    expect(own('arduino/uno-r4-wifi', 'wifi')[0]).toBeCloseTo(8.3 + 88, 2);
+  });
+
+  it('is the number of its maker when there is one, less what the chip saves', () => {
+    expect(own('arduino/nano')).toEqual([19, 'board']);
+    expect(own('arduino/nano', 'light')).toEqual([9.8066, 'board']);
+    expect(own('raspberry-pi/4-model-b')).toEqual([600, 'board']);
   });
 });
 

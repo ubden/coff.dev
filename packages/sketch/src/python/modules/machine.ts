@@ -64,8 +64,10 @@ function waker(m: Runner): { pins: number[]; test: (() => number | undefined) | 
 }
 function* lightSleep(m: Runner, ms: Value): Steps {
   const { test } = waker(m);
+  m.world.nap = 'light';
   if (ms !== null || test) {
     lastingOf(m).reason = Number((yield* wait(ms === null ? Infinity : m.time + Math.max(0, int(ms)) * 1000, test)) ?? 4);
+    m.world.nap = undefined;
     return null;
   }
   m.world.note('sleep', 'Süre verilmediği için kart bir daha uyanmaz. Örnek: machine.lightsleep(1000)', 'The board never wakes up because no time was given. Example: machine.lightsleep(1000)');
@@ -77,6 +79,8 @@ function* deepSleep(m: Runner, ms: Value): Steps {
   release(m, pins);
   const { family } = m.world.chip;
   let us = ms === null ? Infinity : Math.max(1, int(ms)) * 1000;
+  // On a Pico it is the same sleep, only with a new start at the end.
+  m.world.nap = family === 'rp2040' ? 'light' : 'deep';
   if (family === 'esp8266') {
     us = Math.min(us, m.keep('rtc alarm', () => ({ ms: Infinity })).ms * 1000);
     m.world.note('deepsleep', 'Gerçek kart bu uykudan ancak D0 (GPIO16) pini RST pinine bir kabloyla bağlıysa uyanır.', 'A real board wakes up from this sleep only if D0 (GPIO16) is wired to RST.');

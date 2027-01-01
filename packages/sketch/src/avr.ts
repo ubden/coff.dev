@@ -852,6 +852,7 @@ class Inside {
     const until = m.time + us;
     if (m.masked && us === Infinity) m.world.note('sleep masked', 'Kart kesmeler kapalıyken (cli) uyudu: onu hiçbir şey uyandıramaz. Uyumadan önce sei(); yaz.', 'The board went to sleep while interrupts were off (cli): nothing can wake it up. Write sei(); before it sleeps.');
     this.rate(deep);
+    m.world.nap = deep ? 'light' : 'idle';
     // In a light sleep the timer behind millis() wakes it up all the time.
     const tick = deep || us < Infinity || !(this.raw(this.flagName(this.timers[0]!, 'TIMSK')) & (1 << this.plan.timers[0]!.bits[0]!)) ? Infinity : this.timers[0]!.due(OVER);
     m.wait = {
@@ -859,6 +860,7 @@ class Inside {
       test: () => {
         if (m.served === served && m.time < Math.min(until, tick)) return undefined;
         this.rate(false);
+        m.world.nap = undefined;
         return 0;
       },
     };

@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import { isFlat, isPulse, resetsOf, type Bench, type PinHand } from '@coff/project';
+import { isFlat, isPulse, resetsOf, type Bench, type ChipState, type PinHand } from '@coff/project';
 import { wakeUp } from './avr.ts';
 import type { Beside } from './beside.ts';
 import { boardOf, type Board } from './board.ts';
@@ -90,6 +90,7 @@ export class Controller implements World {
   readonly notes = new Map<string, Problem>();
   readonly bus: Bus;
   readonly net: Net;
+  nap: World['nap'];
   talks: Talk[] = [];
   /** Pins that carry messages, with the name of the line, for example "I2C SDA". */
   readonly carries = new Map<number, string>();
@@ -132,7 +133,7 @@ export class Controller implements World {
     this.inbox = [];
     this.talks = [];
     this.watching = this.again = false;
-    this.beside = undefined;
+    this.nap = this.beside = undefined;
     this.leave();
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
@@ -389,6 +390,14 @@ export class Rig {
     this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
     for (const [uid, program] of programs) this.load(uid, program);
   }
+
+  /** What the chip of this board does now. */
+  doing = (uid: string): ChipState => {
+    const c = this.controllers.find((one) => one.uid === uid);
+    if (!c) return 'run';
+    if (c.nap) return c.nap;
+    return this.net.isOn(c) ? 'wifi' : this.net.air.of(c) ? 'bluetooth' : 'run';
+  };
 
   /** Puts a program on a board, which starts it. Without one the person sets the pins. */
   load(uid: string, program: Program | undefined): void {

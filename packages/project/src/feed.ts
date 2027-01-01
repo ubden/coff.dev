@@ -1,4 +1,5 @@
 import { limitOf, type Item, type Pin } from '@coff/catalog';
+import { chipAmps, type ChipState } from './chip-current.ts';
 import { givesPower } from './circuit.ts';
 import { buildNets, type Net } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
@@ -124,7 +125,7 @@ export function fedBy(item: Item, volts: (pin: string) => number | undefined, be
     if (now === undefined || now < least * (before.pin === p.id ? STOPS : STARTS)) continue;
     // A regulator makes less out of what comes in. Those for 3.3 V work from a single lithium cell too.
     const rails = item.pins.filter((r) => r.kind === 'rail' && r.volts !== undefined && (p.kind === 'supply' ? r.volts <= Math.max(3.3, now + 0.6) : r.volts < p.volts!)).map((r) => r.id);
-    return { pin: p.id, rails: new Set(rails), amps: before.pin === p.id ? before.amps : (limitOf(item, 'supplyMilliamps')?.value ?? 0) / 1000 };
+    return { pin: p.id, rails: new Set(rails), amps: before.pin === p.id ? before.amps : ownAmps(item).amps };
   }
   return OFF;
 }
@@ -157,7 +158,7 @@ export class Supply {
   }
 
   /** Follows what arrives at the boards. True when one of them came to life, went off or gives other voltages: the circuit is another one then. */
-  look(solved: Solved, load: (uid: string, amps: number) => void): boolean {
+  look(solved: Solved, load: (uid: string, amps: number) => void, does?: (uid: string) => ChipState): boolean {
     if (!solved.settled || solved.short) return false;
     let other = false;
     for (const { uid, item } of this.boards) {
@@ -165,10 +166,10 @@ export class Supply {
       if (!before) continue;
       const now = fedBy(item, (pin) => solved.volts(uid, pin), before);
       if (now.pin === undefined && before.pin === undefined) continue;
-      const amps = now.pin === before.pin ? takenBy(item, uid, solved, now.pin).amps : now.amps;
+      const amps = now.pin === before.pin ? takenBy(item, uid, solved, now.pin, does?.(uid)).amps : now.amps;
       if (now.pin !== before.pin || now.rails.size !== before.rails.size || [...now.rails].some((r) => !before.rails.has(r))) other = true;
       // Every little change would keep the circuit from ever coming to rest.
-      const same = Math.abs(amps - before.amps) < Math.max(0.002, before.amps * 0.05);
+      const same = Math.abs(amps - before.amps) < Math.max(amps, before.amps) * 0.05;
       this.fed.set(uid, { ...now, amps: same ? before.amps : amps });
       if (!other && !same) load(uid, amps);
     }
@@ -176,19 +177,31 @@ export class Supply {
   }
 
   /** Boards that take more over their cable than the other end gives. */
-  cables(solved: Solved): Overload[] {
+  cables(solved: Solved, does?: (uid: string) => ChipState): Overload[] {
     if (!solved.settled || solved.short) return [];
     return this.boards.flatMap(({ uid, item, feed }) => {
       if (feed === 'none') return [];
-      const [value, max] = [takenBy(item, uid, solved).amps * 1000, FEED_MOST[feed]];
+      const [value, max] = [takenBy(item, uid, solved, undefined, does?.(uid)).amps * 1000, FEED_MOST[feed]];
       return value > max * 1.02 ? [{ kind: 'cable' as const, uid, value, max }] : [];
     });
   }
 }
 
-/** Amperes that a board takes for itself and for everything on its pins. `known`: its maker says what it needs itself. */
-export function takenBy(item: Item, uid: string, solved: Solved, input?: string): { amps: number; known: boolean } {
-  const own = limitOf(item, 'supplyMilliamps')?.value;
+/** What a board takes itself: as its maker says, or at least what its chip needs for what it does. `known`: whose number that is. */
+function ownAmps(item: Item, does: ChipState = 'run'): { amps: number; known: 'board' | 'chip' | undefined } {
+  const asleep = does === 'deep' ? limitOf(item, 'sleepMilliamps')?.value : undefined;
+  if (asleep !== undefined) return { amps: asleep / 1000, known: 'board' };
+  const chip = chipAmps(item, does);
+  const whole = limitOf(item, 'supplyMilliamps')?.value;
+  if (whole === undefined) return { amps: chip ?? 0, known: chip === undefined ? undefined : 'chip' };
+  // The maker measured while the program ran. A chip that rests takes that much less, and the rest of the board stays on.
+  const saved = chip === undefined ? 0 : Math.max(0, chipAmps(item, 'run')! - chip);
+  return { amps: Math.max(chip ?? 0, whole / 1000 - saved), known: 'board' };
+}
+
+/** Amperes that a board takes for itself and for everything on its pins. `own`: those for itself. */
+export function takenBy(item: Item, uid: string, solved: Solved, input?: string, does?: ChipState): { amps: number; own: number; known: 'board' | 'chip' | undefined } {
+  const own = ownAmps(item, does);
   const out = item.pins.reduce((sum, p) => (p.id !== input && (p.kind === 'rail' || p.kind === 'io') ? sum + Math.max(0, -solved.amps(uid, p.id)) : sum), 0);
-  return { amps: (own ?? 0) / 1000 + out, known: own !== undefined };
+  return { amps: own.amps + out, own: own.amps, known: own.known };
 }

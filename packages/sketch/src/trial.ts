@@ -118,7 +118,7 @@ export class Trial {
   }
 
   private follow(seen: Solved): void {
-    for (let i = 0; i < 4 && this.supply.look(seen, (uid, amps) => this.rig.bench.load(uid, amps)); i++) {
+    for (let i = 0; i < 4 && this.supply.look(seen, (uid, amps) => this.rig.bench.load(uid, amps), this.rig.doing); i++) {
       this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed }));
       seen = this.rig.bench.look();
     }

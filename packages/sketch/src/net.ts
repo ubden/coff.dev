@@ -118,6 +118,12 @@ export class Net {
     return host;
   }
 
+  /** Whether this board has switched its WiFi on. */
+  isOn(world: World): boolean {
+    const host = this.hosts.get(world);
+    return !!(host && (host.link ?? host.own ?? host.wish));
+  }
+
   /** Every board that has switched its radio on. */
   get boards(): Host[] {
     return [...this.hosts.values()];

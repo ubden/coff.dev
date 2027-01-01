@@ -38,6 +38,7 @@ function sleep(m: Machine, a: Alarm, deep: boolean): number {
     for (const n of m.world.chip.pins.keys()) if (!awake.get(m)?.has(n)) m.world.drive(n, undefined);
     m.masked++;
   }
+  m.world.nap = deep ? 'deep' : 'light';
   const cause = (): number | undefined => {
     if (m.time >= due) return CAUSES.TIMER;
     if (a.pin && m.world.level(a.pin.n) === a.pin.level) return CAUSES.PIN;
@@ -51,6 +52,7 @@ function sleep(m: Machine, a: Alarm, deep: boolean): number {
     test: () => {
       why ??= cause();
       if (why === undefined) return undefined;
+      m.world.nap = undefined;
       if (!deep) return woken.set(m, why), 0;
       ready ??= m.time + START;
       if (m.time >= ready) wake(m, why);

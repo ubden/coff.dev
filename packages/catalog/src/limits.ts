@@ -30,6 +30,11 @@ export const LIMITS = {
     label: { tr: 'Kısa süreli en yüksek akım', en: 'Short peak current' },
     plain: { tr: 'Kaynak bu akımı da verebilmeli.', en: 'The supply must be able to deliver this too.' },
   },
+  sleepMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Derin uykuda çektiği akım', en: 'Current in deep sleep' },
+    plain: { tr: 'Bütün kartın, çipi derin uykudayken çektiği akım. Pilin ne kadar dayanacağını çoğunlukla bu belirler.', en: 'What the whole board takes while its chip is in deep sleep. It mostly decides how long a battery lasts.' },
+  },
   railMilliampsMax: {
     unit: 'mA',
     label: { tr: 'Dışarı verebileceği akım', en: 'Current it can supply' },

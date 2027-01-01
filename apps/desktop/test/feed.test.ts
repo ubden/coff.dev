@@ -45,7 +45,7 @@ describe('power that comes from somewhere', () => {
     frames(30);
     expect(run.source.read('u', 'power')).toEqual({ on: true });
     expect(run.source.wire!('feed:u')).toBeGreaterThan(0.005);
-    expect(run.takes('u')).toMatchObject({ feed: 'computer', known: false });
+    expect(run.takes('u')).toMatchObject({ feed: 'computer', known: 'chip' });
     run.follow(withFeed(project, 'u', 'none'), items, new Map());
     expect(run.hasPower('u')).toBe(false);
     expect(run.source.read('u', 'power')).toEqual({ on: false });
