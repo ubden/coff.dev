@@ -64,7 +64,8 @@ The steps follow each other, and the circuit goes on running between them:
 | Field | Meaning |
 |---|---|
 | `name` | What the step is called in the report |
-| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board, `{ "touched": ["GPIO4"] }` puts a finger on a pin |
+| `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first step |
 | `send` | Typed into the serial window |
 | `run` | Seconds that go by, 60 at most in a step |
 | `until` | `["Ready"]`: the step ends as soon as the program has printed these texts in this order. `run` is then the longest time to wait |

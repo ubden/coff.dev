@@ -1,8 +1,8 @@
 import { Bench, type Hands } from '@coff/project';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { Item } from '@coff/catalog';
 import { build as desk, load } from '../../project/test/desk.ts';
-import { satellites, sentence } from '../src/devices/talk-gps.ts';
+import { sentence } from '../src/devices/talk-gps.ts';
 import { messageBytes, readMessage } from '../src/devices/talk-player.ts';
 import { build, Rig } from '../src/index.ts';
 import { Trial } from './show.ts';
@@ -256,10 +256,6 @@ void loop() { if (HC12.available()) HC12.write(HC12.read()); }`;
 });
 
 describe('satellite receiver', () => {
-  const real = satellites.now;
-  afterEach(() => {
-    satellites.now = real;
-  });
   const wires = ['u:5V g:VCC', 'u:GND1 g:GND', 'g:TX u:D4', 'g:RX u:D3'];
   const raw = `#include <SoftwareSerial.h>
 SoftwareSerial gps(4, 3);
@@ -267,8 +263,9 @@ void setup() { Serial.begin(115200); gps.begin(9600); }
 void loop() { if (gps.available()) Serial.write(gps.read()); }`;
 
   it('writes the sentences of a NEO-6M once a second', () => {
-    satellites.now = () => Date.UTC(2026, 11, 30, 14, 29, 50);
-    const t = new Trial({ u: UNO, g: GPS }, wires, raw).run(5.8);
+    const t = new Trial({ u: UNO, g: GPS }, wires, raw);
+    t.rig.net.clock = () => Date.UTC(2026, 11, 30, 14, 29, 50) / 1000;
+    t.run(5.8);
     const lines = t.text.split('\n').filter((l) => l.startsWith('$GP'));
     for (const line of lines) expect(sentence(line.slice(1, -3)).trimEnd()).toBe(line);
     expect(lines).toContain('$GPRMC,,V,,,,,,,,,,N*53');
@@ -331,8 +328,9 @@ void displayInfo() {
 }`;
 
   it('is read by TinyGPS++', () => {
-    satellites.now = () => Date.UTC(2026, 11, 30, 8, 5, 0);
-    const t = new Trial({ u: UNO, g: GPS }, wires, plus).sense('g', { latitude: 41.0082, longitude: 28.9784, speed: 36, course: 90, altitude: 40 }).run(5.5);
+    const t = new Trial({ u: UNO, g: GPS }, wires, plus).sense('g', { latitude: 41.0082, longitude: 28.9784, speed: 36, course: 90, altitude: 40 });
+    t.rig.net.clock = () => Date.UTC(2026, 11, 30, 8, 5, 0) / 1000;
+    t.run(5.5);
     const lines = t.text.split('\n');
     expect(lines[0]).toContain('Location: INVALID');
     const last = lines.at(-1)!;

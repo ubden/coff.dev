@@ -162,3 +162,45 @@ describe('the light on a module', () => {
     expect(wrong({ uno: { item: UNO } }, [], [{ run: 0.1, lit: { 'uno.D13': true } }], HIGH.replaceAll('7', '13'))).toEqual([]);
   });
 });
+
+describe('a finger on a pin', () => {
+  const ESP = 'espressif/esp32-devkitc-v4';
+  const code = 'void setup() { Serial.begin(115200); }\nvoid loop() { Serial.println(touchRead(4) < 40 ? "finger" : "nobody"); delay(50); }';
+  it('is felt as long as it lies there', () => {
+    const check = [{ run: 0.3, said: 'nobody', unsaid: 'finger' }, { hold: { u: { touched: ['GPIO4'] } }, run: 0.3, said: ['finger', 'finger'] }, { hold: { u: {} }, run: 0.2 }, { run: 0.2, unsaid: 'finger' }];
+    expect(wrong({ u: ESP }, [], check, code)).toEqual([]);
+    expect(wrong({ u: ESP }, [], [{ hold: { u: { touched: ['GPIO5'] } }, run: 0.3, said: 'finger' }], code).join()).toMatch(/was not printed/);
+  });
+});
+
+describe('the time in the world', () => {
+  const net = '#include <WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("Coff-WiFi", "coffcoff"); while (WiFi.status() != WL_CONNECTED) delay(100); configTime(0, 0, "pool.ntp.org"); struct tm t; while (!getLocalTime(&t)) delay(100); Serial.println(&t, "%Y-%m-%d %H:%M"); }\nvoid loop() {}';
+  const sky = { u: UNO, g: 'generic/neo-6m-gy-gps6mv2' };
+  const wires = ['u.5V g.VCC', 'u.GND1 g.GND', 'g.TX u.D4'];
+  const code = '#include <SoftwareSerial.h>\nSoftwareSerial gps(4, 3);\nvoid setup() { Serial.begin(115200); gps.begin(9600); }\nvoid loop() { if (gps.available()) Serial.write(gps.read()); }';
+
+  it('is the same every day, for the internet, for satellites and on a Raspberry Pi', () => {
+    expect(wrong({ u: 'espressif/esp32-devkitc-v4' }, [], [{ run: 20, noted: 'clock of your computer', until: ['2027-03-14 09:30'] }], net)).toEqual([]);
+    expect(wrong(sky, wires, [{ run: 6, until: ['GPRMC,093004.00,A'] }], code)).toEqual([]);
+    expect(wrong({ u: { item: 'raspberry-pi/4-model-b', code: 'from datetime import datetime, timezone\nprint(datetime.now(timezone.utc))', language: 'python' } }, [], [{ run: 5, until: ['2027-03-14 09:30'] }])).toEqual([]);
+  });
+  it('is what the first check says', () => {
+    const clock = '2026-10-25T06:59:50Z';
+    expect(wrong({ u: 'espressif/esp32-devkitc-v4' }, [], [{ clock, run: 20, noted: 'clock of your computer', until: ['2026-10-25 0'] }], net)).toEqual([]);
+    expect(wrong(sky, wires, [{ clock, run: 6, until: ['GPRMC,065954.00,A'] }], code)).toEqual([]);
+  });
+});
+
+describe('between two holds', () => {
+  it('the light of a board without its power pin is dark', () => {
+    const code = '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel one(1, 22, NEO_GRB + NEO_KHZ800);\nvoid setup() { pinMode(23, OUTPUT); digitalWrite(23, HIGH); one.begin(); one.setPixelColor(0, 255, 0, 0); one.show(); delay(500); digitalWrite(23, LOW); }\nvoid loop() {}';
+    expect(wrong({ x: 'seeed/xiao-rp2350' }, [], [{ run: 0.3, lit: { 'x.0': '#ff0000' } }, { run: 0.5, lit: { 'x.0': false } }], code)).toEqual([]);
+    expect(wrong({ x: 'seeed/xiao-rp2350' }, [], [{ run: 0.3, lit: { 'x.7': false } }], code).join()).toMatch(/no light/);
+  });
+  it('a battery gives what its board takes at that moment', () => {
+    const code = 'void setup() { pinMode(9, OUTPUT); digitalWrite(9, HIGH); delay(500); digitalWrite(9, LOW); }\nvoid loop() {}';
+    const parts = { b: 'generic/battery-aa-4', m: 'sparkfun/pro-mini-3v3', r: 'generic/resistor', l: 'generic/led-5mm' };
+    const wires = ['b.+ m.RAW', 'b.- m.GND_2', 'm.D9 r.1', 'r.2 l.A', 'l.K m.GND_1'];
+    expect(wrong(parts, wires, [{ run: 0.3, milliamps: { 'b.+': [-12, -3] } }, { run: 0.5, milliamps: { 'b.+': [-0.5, 0] } }], code)).toEqual([]);
+  });
+});

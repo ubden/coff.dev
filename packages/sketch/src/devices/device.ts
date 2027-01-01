@@ -16,6 +16,8 @@ export interface Site {
   readonly props: PropValues | undefined;
   /** Seconds since the power was switched on, as the program that talks to it counts them. */
   now(): number;
+  /** Seconds since 1970 in the world around the desk. */
+  world(): number;
   /** What the person set around it. */
   sense(id: SenseName): number;
   /** Where a finger presses on its display: 0 to 1 from the left and from the top. */

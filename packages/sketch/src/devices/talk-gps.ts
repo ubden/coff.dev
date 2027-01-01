@@ -2,8 +2,6 @@ import type { SenseName } from '@coff/catalog';
 import type { Glow } from './device.ts';
 import { LinePart } from './talk-line.ts';
 
-/** The time that the satellites tell. Tests set another one. */
-export const satellites = { now: (): number => Date.now() };
 
 /**
  * Seconds under the open sky until it knows where it is. The data sheet names 27 seconds for a cold start and
@@ -78,7 +76,7 @@ export class Gps extends LinePart {
 
   override start(): void {
     this.from = this.site.now();
-    this.world = satellites.now();
+    this.world = this.site.world() * 1000;
     // It speaks when a new second begins.
     this.next = this.from + (1000 - (this.world % 1000)) / 1000;
     this.seen = undefined;

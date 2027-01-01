@@ -299,7 +299,7 @@ export class Runner implements Engine {
     this.chip = chipOf(world.chip.model, world.chip.family);
     this.slow = this.chip.slow;
     // A Raspberry Pi asks the internet for the time.
-    this.clock = this.three ? Math.round(Date.now() / 1000) : world.chip.family === 'rp2040' ? 1_609_459_200 : 0;
+    this.clock = this.three ? Math.round(world.net.clock()) : world.chip.family === 'rp2040' ? 1_609_459_200 : 0;
     this.costs = COSTS.map((c) => c * this.slow);
     this.base = this.used = 4864 + Math.round(source.length * 0.6);
     this.main.set('__file__', this.three ? '/home/pi/main.py' : 'main.py');

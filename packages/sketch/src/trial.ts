@@ -20,6 +20,8 @@ const COMES_IN = 0.01;
 const SHOWS_UP = 5;
 /** Seconds between two looks at what the program prints. */
 const LISTENS = 0.01;
+/** The time in the world when the power comes, so that a check finds the same every day. */
+const STARTS = Date.UTC(2027, 2, 14, 9, 30) / 1000;
 
 const list = <T>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
@@ -53,6 +55,8 @@ export class Trial {
   private pictures = new Map<string, string>();
   private readonly told = new Set<string>();
   private begun = false;
+  /** Seconds since 1970 when the power comes. */
+  private starts = STARTS;
   /** What was printed and no check has looked at. */
   private heard = '';
 
@@ -67,6 +71,7 @@ export class Trial {
     const t = this.say;
     this.supply = new Supply(project, items);
     this.rig = new Rig(new Bench(project, items, this.hands, undefined, { fed: this.supply.fed }));
+    this.rig.net.clock = () => this.starts + this.rig.bench.time;
     for (const placed of project.items) {
       const item = items.get(placed.item);
       const code = placed.code ?? lesson.code?.[lang];
@@ -109,8 +114,14 @@ export class Trial {
     // What was before counts no more.
     this.rig.bench.run(1e-6);
     this.rig.bench.look();
-    for (let i = 0; i < 4 && this.supply.look(this.rig.bench.look(), (uid, amps) => this.rig.bench.load(uid, amps)); i++)
+    this.follow(this.rig.bench.look());
+  }
+
+  private follow(seen: Solved): void {
+    for (let i = 0; i < 4 && this.supply.look(seen, (uid, amps) => this.rig.bench.load(uid, amps)); i++) {
       this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed }));
+      seen = this.rig.bench.look();
+    }
     for (const [uid, program] of this.programs) {
       const on = this.supply.has(uid);
       if (on === this.awake.has(uid)) continue;
@@ -123,11 +134,17 @@ export class Trial {
   /** Lets the time go on, and looks at the end of it. */
   run(seconds: number): Solved {
     this.begin();
-    const { bench } = this.rig;
-    this.pass(Math.max(0, seconds - BLINK_OF_AN_EYE));
-    bench.look();
-    this.pass(Math.min(seconds, BLINK_OF_AN_EYE));
-    const seen = bench.look();
+    const last = Math.min(seconds, BLINK_OF_AN_EYE);
+    const before = Math.min(seconds - last, BLINK_OF_AN_EYE);
+    this.pass(seconds - last - before);
+    this.rig.bench.look();
+    if (before > 0) {
+      this.pass(before);
+      // What a board takes from its battery follows what it does.
+      this.follow(this.rig.bench.look());
+    }
+    this.pass(last);
+    const seen = this.rig.bench.look();
     this.complain(seen);
     return seen;
   }
@@ -290,6 +307,7 @@ export class Trial {
     const bad = (what: string) => this.problems.push(`${name}: ${what}`);
     const partOf = (name: string) => this.partOf(name);
     const uidOf = (name: string) => partOf(name)[0];
+    if (check.clock !== undefined) this.starts = Date.parse(check.clock) / 1000 - this.rig.bench.time;
     if (check.hold) this.hold(Object.fromEntries(Object.entries(check.hold).map(([name, hands]) => [uidOf(name), hands])));
     this.begin();
     if (check.send !== undefined) for (const c of this.rig.controllers) c.send(check.send);
@@ -389,7 +407,8 @@ export class Trial {
     const placed = this.lesson.project.items.find((i) => i.uid === uid);
     const item = this.items.get(placed?.item ?? '');
     const device = light ? this.rig.wiring.device(uid) : undefined;
-    const glow = device?.light(light) ?? device?.light(rest);
+    const asleep = device ? undefined : this.rig.wiring.part(uid);
+    const glow = device?.light(light) ?? device?.light(rest) ?? (light && (asleep?.light(light) ?? asleep?.light(rest)) ? { level: 0 } : undefined);
     const amps = glow ? undefined : seen.light(uid, rest || anodeOf(item, seen, uid) || 'A');
     const lamps = glow || amps !== undefined || !placed || !item ? undefined : lampsOn(this.rig, placed, item, seen);
     if (lamps && lamps.size > 1 && !rest) return bad(t(`${name} üstünde birkaç ışık var, birini seç: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`, `${name} has several lights, name one of them: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`));

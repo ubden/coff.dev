@@ -115,6 +115,7 @@ class Place implements Site {
   }
 
   now = (): number => Math.max(this.wiring.now, this.wiring.bench.time);
+  world = (): number => this.wiring.clock();
   sense = (id: SenseName): number => this.wiring.bench.sense(this.uid, id);
   finger = (): readonly [x: number, y: number] | undefined => this.wiring.bench.finger(this.uid);
   load(amps: number): void {
@@ -221,11 +222,13 @@ export class Wiring {
   private readonly known = new Map<string, Contact[]>();
   private version = -1;
   private readonly speakers: () => Iterable<Speaker>;
+  readonly clock: () => number;
 
-  /** `speakers`: the boards with a program and what they do with their pins. */
-  constructor(bench: Bench, speakers: () => Iterable<Speaker>) {
+  /** `speakers`: the boards with a program and what they do with their pins. `clock`: seconds since 1970. */
+  constructor(bench: Bench, speakers: () => Iterable<Speaker>, clock = () => Date.now() / 1000) {
     this.bench = bench;
     this.speakers = speakers;
+    this.clock = clock;
     this.move(bench);
   }
 
@@ -267,6 +270,9 @@ export class Wiring {
     const entry = this.places.get(uid);
     return entry && this.awake(entry) ? entry.device : undefined;
   }
+
+  /** The part, whether it has power or not. */
+  part = (uid: string): Device | undefined => this.places.get(uid)?.device;
 
   /** What its display shows. */
   picture(uid: string): Picture | undefined {

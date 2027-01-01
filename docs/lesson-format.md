@@ -56,7 +56,8 @@ A list of moments, one after the other, without switching off in between. Each o
 
 | Field | Meaning |
 |---|---|
-| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`. `{}` lets go |
+| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`, and `touched` pins of a board that feel a finger. `{}` lets go |
+| `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first check. Without it every check starts on 14 March 2027 at 9:30 in Greenwich |
 | `send` | Text for the serial window, with `\n` where Enter is pressed |
 | `run` | Seconds until the look, 60 at most |
 | `until` | Texts that end the wait as soon as the program has printed them in this order. `run` is then the longest time to wait |

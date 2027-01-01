@@ -47,6 +47,8 @@ export interface Hands {
   finger?: readonly [x: number, y: number];
   /** Pins of a board whose button is held down, which connects them to ground. */
   pressed?: string[];
+  /** Pins of a board with a finger on them or on a wire that leads to them, for programs that feel for one. */
+  touched?: string[];
 }
 
 export type AllHands = ReadonlyMap<string, Hands>;
@@ -711,6 +713,9 @@ export class Bench {
 
   /** The button of this pin on the board is held down. */
   pressed = (uid: string, pin: string): boolean => !!this.hands.get(uid)?.pressed?.includes(pin);
+
+  /** A finger lies on this pin of the board. */
+  feels = (uid: string, pin: string): boolean => !!this.hands.get(uid)?.touched?.includes(pin);
 
   /** The program of a board is gone: its pins are in the hands of the person again. */
   release(uid: string): void {

@@ -23,6 +23,8 @@ export type Range = readonly [least: number, most: number];
 export interface Check {
   /** What hands do to these parts from now on. An empty one lets go. */
   hold?: Record<string, Hands>;
+  /** Date and time in the world from now on, `2027-03-14T09:30:00Z`: satellites and the internet tell it. Whoever has asked already goes on counting, so it belongs to the first check. */
+  clock?: string;
   /** Typed into the serial window. */
   send?: string;
   /** Seconds that go by before anybody looks. */
@@ -75,6 +77,9 @@ export interface Visit {
   /** What a form sends, `name=Ada&age=9`. */
   body?: string;
 }
+
+/** A date and a time in Greenwich, `2027-03-14T09:30:00Z`. */
+export const isMoment = (text: unknown): boolean => typeof text === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(text) && !Number.isNaN(Date.parse(text));
 
 /** The name of a service or a value in Bluetooth LE: `2a19`, or the long form with 36 characters. */
 export const isUuid = (name: string): boolean => /^(?:[\da-f]{4}|[\da-f]{8}|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.test(name);
@@ -170,6 +175,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
     const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    if (c.clock !== undefined && !isMoment(c.clock)) bad(`check ${i + 1} has the clock "${c.clock}", which is no time such as "2027-03-14T09:30:00Z"`);
     if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
     if (c.bluetooth?.away !== undefined && !(c.bluetooth.away > 0)) bad(`check ${i + 1} puts the phone ${c.bluetooth.away} metres away`);
     for (const uuid of [c.bluetooth?.hear ?? [], Object.keys(c.bluetooth?.write ?? {}), Object.keys(c.values ?? {})].flat()) if (!isUuid(uuid)) bad(`check ${i + 1} names the value "${uuid}", which is no UUID such as "2a19"`);

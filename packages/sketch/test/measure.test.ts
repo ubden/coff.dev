@@ -624,7 +624,7 @@ function alone(id: string, pins: Record<string, string | string[]>, senses: Part
   const item = { ...load(id), works: { as: 'hx711', pins, source: 'datasheet' } } as unknown as Site['item'];
   const state = { now: 0, volts: {} as Record<string, number>, hand: undefined as PinHand | undefined, since: 0 };
   const site: Site = {
-    uid: 'd', item, props: undefined, now: () => state.now, sense: (name) => senses[name] ?? 0, finger: () => undefined, load: () => undefined,
+    uid: 'd', item, props: undefined, now: () => state.now, world: () => 0, sense: (name) => senses[name] ?? 0, finger: () => undefined, load: () => undefined,
     volts: (pin) => state.volts[pin], level: (pin) => (state.volts[pin] ?? 0) / 5, drive: (_pin, hand) => void Object.assign(state, { hand, since: state.now }), others: () => [], say: () => undefined, near: () => [], slide: () => undefined, swing: () => undefined, play: () => undefined,
   };
   /** What its output shows now. A pulse begins with a 1. */

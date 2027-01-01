@@ -349,7 +349,7 @@ export class Controller implements World {
   touched(pin: number): boolean {
     this.touchPins.add(pin);
     this.used.add(pin);
-    return this.touching.has(pin);
+    return this.touching.has(pin) || !!this.board.ids.get(pin)?.some((id) => this.rig.bench.feels(this.uid, id));
   }
 
   /** Nothing that its program opened is there any more. */
@@ -385,7 +385,7 @@ export class Rig {
 
   constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map()) {
     this.bench = bench;
-    this.wiring = new Wiring(bench, () => this.controllers);
+    this.wiring = new Wiring(bench, () => this.controllers, () => this.net.clock());
     this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
     for (const [uid, program] of programs) this.load(uid, program);
   }

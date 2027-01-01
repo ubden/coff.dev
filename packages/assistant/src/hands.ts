@@ -12,6 +12,7 @@ const LONG: Record<string, (v: unknown) => boolean> = {
   turned: share,
   finger: (v) => list(v, share, 2),
   pressed: (v) => list(v, (x) => typeof x === 'string'),
+  touched: (v) => list(v, (x) => typeof x === 'string'),
 };
 
 /**

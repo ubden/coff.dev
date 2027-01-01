@@ -1,5 +1,5 @@
 import type { Lang } from '@coff/catalog';
-import { isUuid, type Called, type Check, type Hands } from '@coff/project';
+import { isMoment, isUuid, type Called, type Check, type Hands } from '@coff/project';
 import { handsOf } from './hands.ts';
 
 /** A step of a test: what hands do, how long it runs, and what can be seen then. */
@@ -36,6 +36,7 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   name: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
   run: { fits: (v) => number(v) && v >= 0, names: 'none', as: ['saniye olarak bir sayı', 'a number of seconds'] },
   until: { fits: (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string'), names: 'none', as: ['yazı listesi', 'a list of texts'] },
+  clock: { fits: isMoment, names: 'none', as: ['"2027-03-14T09:30:00Z" gibi bir tarih ve saat', 'a date and time such as "2027-03-14T09:30:00Z"'] },
   send: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
   said: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   unsaid: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
