@@ -46,6 +46,7 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   hertz: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },
   degrees: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
   rpm: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
+  pulled: { fits: (v) => typeof v === 'boolean', names: 'part', as: ['true ya da false', 'true or false'] },
   sounds: { fits: (v) => v === false || range(v), names: 'part', as: ['false ya da [en az, en çok]', 'false or [least, most]'] },
   shows: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   hides: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },

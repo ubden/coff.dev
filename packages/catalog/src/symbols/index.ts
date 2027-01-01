@@ -112,7 +112,7 @@ interface Placed {
   pulled?: boolean;
   /** The button joins its pin with the supply and not with ground. The resistor then goes to ground. */
   high?: boolean;
-  /** Millimetres that the shape moves when the contact named in "hand" changes over. */
+  /** Millimetres that the shape moves when the contact named in "hand" changes over, or when the coil of a solenoid pulls. What moves lies above the rest; `[0, 0]` keeps a shape above the moving ones before it. */
   moves?: Point;
 }
 

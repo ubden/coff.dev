@@ -163,6 +163,18 @@ describe('the light on a module', () => {
   });
 });
 
+describe('a coil that pulls', () => {
+  const HIGH = 'void setup() { pinMode(7, OUTPUT); digitalWrite(7, HIGH); }\nvoid loop() {}';
+  const LOW = HIGH.replace('HIGH', 'LOW');
+  const relay = { uno: { item: UNO }, relay: { item: 'generic/relay-module-5v-1' } };
+  const wires = ['uno.GND1 relay.DC-', 'uno.5V relay.DC+', 'uno.D7 relay.IN'];
+  it('is known for a relay, and for nothing that has no coil', () => {
+    expect(wrong(relay, wires, [{ run: 0.1, pulled: { relay: false } }], LOW).concat(wrong(relay, wires, [{ run: 0.1, pulled: { relay: true } }], HIGH))).toEqual([]);
+    expect(wrong(relay, wires, [{ run: 0.1, pulled: { relay: true } }], LOW)[0]).toContain('relay does not pull');
+    expect(wrong(relay, wires, [{ run: 0.1, pulled: { uno: true } }], LOW)[0]).toContain('neither a relay nor a solenoid');
+  });
+});
+
 describe('a finger on a pin', () => {
   const ESP = 'espressif/esp32-devkitc-v4';
   const code = 'void setup() { Serial.begin(115200); }\nvoid loop() { Serial.println(touchRead(4) < 40 ? "finger" : "nobody"); delay(50); }';

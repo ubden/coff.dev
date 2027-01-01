@@ -330,6 +330,8 @@ export class Bench {
   /** Parts that make a sound, with the nodes of their two ends. */
   private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
   private readonly relays = new Map<string, () => readonly number[]>();
+  /** Coils that move something: relays and solenoids. */
+  private readonly rods = new Map<string, () => boolean>();
   /** Chips that a person wrote. */
   private readonly owns = new Map<string, OwnPins>();
   private readonly pulses = new Map<Line, Pulse & { on: boolean; begin: number; next: number; volts: number }>();
@@ -701,7 +703,7 @@ export class Bench {
   /** A part takes more or less current than usual, for example when its lights go on. */
   load(uid: string, amps: number): void {
     const load = this.loads.get(uid);
-    if (!load || Math.abs(load.amps - amps) < 1e-5) return;
+    if (!load || Math.abs(load.amps - amps) <= Math.min(1e-5, 0.02 * Math.max(load.amps, amps))) return;
     load.amps = amps;
     this.scene = this.sceneOf();
     this.sudden = true;
@@ -1012,6 +1014,10 @@ export class Bench {
       if (chip) this.chips.push(chip);
       if (chip?.links) this.links.push(chip);
       if (chip?.share) this.shares.set(uid, () => chip.share!());
+      if (chip?.pulled) {
+        this.rods.set(uid, () => chip.pulled!());
+        this.relays.set(uid, () => (chip.pulled!() ? [0] : []));
+      }
       if (item.works.as === 'stepper' || item.works.as === 'fuse') return;
     }
 
@@ -1163,6 +1169,7 @@ export class Bench {
     this.chips.push(chip);
     if (coil === undefined) this.shares.set(uid, () => (chip.bits[0] ? 1 : 0));
     this.relays.set(uid, () => (chip.bits[0] ? [two ? 1 : 0] : []));
+    this.rods.set(uid, () => chip.bits[0]!);
   }
 
   // Solving
@@ -1834,6 +1841,11 @@ export class Bench {
 
   stopRecording(): void {
     this.trace = undefined;
+  }
+
+  /** Whether the coil of a relay or a solenoid pulls. Undefined for anything else. */
+  pulled(uid: string): boolean | undefined {
+    return this.rods.get(uid)?.();
   }
 
   /** What flows: the average since the last look, or this very moment when no time has passed. */

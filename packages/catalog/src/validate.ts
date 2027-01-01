@@ -16,7 +16,7 @@ const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor', 'fuse']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor', 'fuse', 'solenoid']);
 
 /** Limits that only mean something next to others: each one needs all of the names behind it. */
 const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
@@ -300,7 +300,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (s.hand !== undefined) checkHand(item, s, pins, (what) => bad(where, what));
     if (s.moves !== undefined) {
       point(where, s.moves);
-      if (!/^(press|flip)/.test(s.hand ?? '')) bad(where, '"moves" needs a "hand" that presses or flips a contact');
+      if (item.works?.as !== 'solenoid' && !/^(press|flip)/.test(s.hand ?? '')) bad(where, '"moves" needs a "hand" that presses or flips a contact, or the behaviour "solenoid"');
     }
     if (s.id !== undefined) {
       if (ids.has(s.id)) bad(where, `id "${s.id}" appears twice`);

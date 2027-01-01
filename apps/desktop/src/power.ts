@@ -17,6 +17,7 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     const item = items.get(placed.get(uid)?.item ?? '');
     if (!item) return undefined;
     if (pin === 'closed') return { on: hasContacts(item) && solved.closed(uid).length > 0 };
+    if (item.works?.as === 'solenoid' && pin === 'closed:0') return { on: solved.closed(uid).length > 0 };
     if (pin.startsWith('closed:')) return { on: isClosed(hands.get(uid), item, pin.slice(7)) };
     if (!works) return undefined;
     if (pin === 'power') return { on: item.kind === 'board' ? runs(uid) : isFed(item, uid, solved) };

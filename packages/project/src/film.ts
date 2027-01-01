@@ -1,4 +1,4 @@
-import { itemLights, type Item } from '@coff/catalog';
+import { itemLights, itemTurning, type Item } from '@coff/catalog';
 import { itemGrips } from './grips.ts';
 import { needsPower } from './lamps.ts';
 import type { Picture, PinSource, PinState } from './live.ts';
@@ -70,8 +70,9 @@ const round = (n: number, places: number): number => Math.round(n * 10 ** places
 /** Names under which the drawing asks for the lights and contacts of an item. */
 function signalsOf(item: Item, props: Project['items'][number]['props']): string[] {
   const lights = itemLights(item, props).flatMap(({ signal }) => (signal ? [signal.slice(signal.indexOf(':') + 1), ...(needsPower(item, signal) ? ['power'] : [])] : []));
+  const rod = item.works?.as === 'solenoid' && itemTurning(item, props).length ? ['closed:0'] : [];
   const contacts = itemGrips(item, props).flatMap((g) => [g.pin, g.contact].flatMap((c) => (c === undefined ? [] : [`closed:${c}`])));
-  return [...lights, ...contacts, 'closed', ...(item.category === 'sound' ? ['sound'] : [])];
+  return [...lights, ...contacts, ...rod, 'closed', ...(item.category === 'sound' ? ['sound'] : [])];
 }
 
 /** Writes a film while the circuit runs. */

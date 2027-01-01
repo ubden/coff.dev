@@ -58,6 +58,8 @@ export interface Chip {
   linked?(): string;
   /** Everything in its memory that decides how it acts on the circuit. Without it that is all of it. */
   mark?(): string;
+  /** Whether its coil has moved its rod. */
+  pulled?(): boolean;
   /** How much of its supply current it takes now, from 0 to 1. Without it that is always all of it. */
   share?(): number;
   /** How far the piece that turns has come, in degrees clockwise, and the number a person wants to read. */

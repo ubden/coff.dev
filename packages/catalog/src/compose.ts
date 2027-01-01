@@ -120,7 +120,7 @@ export function drawItem(item: Item, values: PropValues = {}, still = false): Op
   }
   const shapes = resolve(item, values);
   for (const s of shapes)
-    if (!still || !s.shape.moves) pen.group(s.at, s.rot, (g) => {
+    if (!still || !goes(s.shape.moves)) pen.group(s.at, s.rot, (g) => {
       s.def.draw(g, s.params);
       const t = still ? undefined : s.def.turns?.(s.params);
       if (t) g.group(t.at, t.start, (inner) => t.draw(inner));
@@ -148,15 +148,29 @@ export const pcbMaterial = (c: PcbColor): Material => `pcb-${c}`;
 /** Bodies for the 3D scene. Board surfaces are at z = 0, the board itself lies below. */
 export function itemSolids(item: Item, values: PropValues = {}): PlacedSolid[] {
   return resolve(item, values).flatMap((s) =>
-    (s.shape.moves ? [] : (s.def.solids?.(s.params) ?? [])).map((solid) => ({ solid, at: s.at, rot: s.rot, ...(s.shape.id ? { owner: s.shape.id } : {}) })),
+    (goes(s.shape.moves) ? [] : (s.def.solids?.(s.params) ?? [])).map((solid) => ({ solid, at: s.at, rot: s.rot, ...(s.shape.id ? { owner: s.shape.id } : {}) })),
   );
 }
 
+/** `[0, 0]` is for what stays where it is and only hides the pieces that move below it. */
+const goes = (moves: Point | undefined): boolean => !!moves && (moves[0] !== 0 || moves[1] !== 0);
+
 /** The pieces that turn or move. `at` is the axis on the item, `start` counts from the item. */
 export function itemTurning(item: Item, values: PropValues = {}): Turning[] {
-  return resolve(item, values).flatMap((s) => {
+  const shapes = resolve(item, values);
+  return shapes.flatMap((s, i) => {
     const { moves, hand } = s.shape;
-    if (moves) return [{ at: s.at, start: s.rot, reach: Math.max(...s.def.size(s.params)) * 0.75, draw: (pen) => void s.def.draw(pen, s.params), solids: s.def.solids?.(s.params) ?? [], slides: { by: moves, contact: contactOf(hand) ?? 1 } } satisfies Turning];
+    if (moves && !goes(moves)) {
+      // Those that follow each other are one picture. Their bodies stand with the others that do not move.
+      const covers = (x: (typeof shapes)[number] | undefined) => !!x?.shape.moves && !goes(x.shape.moves);
+      if (covers(shapes[i - 1])) return [];
+      const end = shapes.findIndex((x, n) => n > i && !covers(x));
+      const all = shapes.slice(i, end < 0 ? undefined : end);
+      const reach = Math.max(...all.map((x) => Math.hypot(x.at[0] - s.at[0], x.at[1] - s.at[1]) + Math.max(...x.def.size(x.params)) * 0.75));
+      const draw = (pen: Pen) => all.forEach((x) => pen.group([x.at[0] - s.at[0], x.at[1] - s.at[1]], x.rot, (g) => void x.def.draw(g, x.params)));
+      return [{ at: s.at, start: 0, reach, draw, solids: [], slides: { by: [0, 0], contact: 0 } } satisfies Turning];
+    }
+    if (moves) return [{ at: s.at, start: s.rot, reach: Math.max(...s.def.size(s.params)) * 0.75, draw: (pen) => void s.def.draw(pen, s.params), solids: s.def.solids?.(s.params) ?? [], slides: { by: moves, contact: contactOf(hand) ?? (item.works?.as === 'solenoid' ? 0 : 1) } } satisfies Turning];
     const t = s.def.turns?.(s.params);
     return t ? [{ ...t, at: place(t.at, s.at, s.rot), start: t.start + s.rot }] : [];
   });

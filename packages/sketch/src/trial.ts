@@ -361,6 +361,11 @@ export class Trial {
     watched.forEach((name, i) => within(name, hertzOf(waveOf(trace!, (k) => trace!.volts(i, k), from, bench.time)), check.hertz![name]!, ' Hz'));
     for (const [uid, range] of Object.entries(check.degrees ?? {})) within(uid, bench.turn(uidOf(uid))?.shows, range, '°');
     for (const [uid, range] of Object.entries(check.rpm ?? {})) within(uid, bench.turn(uidOf(uid))?.perMinute, range, t(' devir/dakika', ' turns a minute'));
+    for (const [uid, want] of Object.entries(check.pulled ?? {})) {
+      const is = bench.pulled(uidOf(uid));
+      if (is === undefined) bad(t(`${uid} röle ya da solenoid değil`, `${uid} is neither a relay nor a solenoid`));
+      else if (is !== want) bad(want ? t(`${uid} çekmiyor`, `${uid} does not pull`) : t(`${uid} hâlâ çekiyor`, `${uid} still pulls`));
+    }
     for (const [uid, range] of Object.entries(check.sounds ?? {})) {
       const hertz = bench.sound(uidOf(uid))?.hertz;
       if (range) within(uid, hertz, range, ' Hz');

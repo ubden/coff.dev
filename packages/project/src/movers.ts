@@ -4,6 +4,7 @@ import { buildEndless } from './endless.ts';
 import { Block, Curve, junction, Line, Reader } from './flow.ts';
 import { buildFuse } from './fuse.ts';
 import { above, clamp } from './math.ts';
+import { buildSolenoid } from './solenoid.ts';
 
 /** Shortest way from one angle to another, -180 to 180. */
 const way = (degrees: number): number => ((((degrees + 180) % 360) + 360) % 360) - 180;
@@ -328,6 +329,9 @@ export function buildMover(kit: Kit): boolean {
     }
     case 'fuse':
       buildFuse(kit);
+      return true;
+    case 'solenoid':
+      buildSolenoid(kit);
       return true;
     case 'servo-endless':
       buildEndless(kit);

@@ -46,6 +46,8 @@ export interface Check {
   degrees?: Record<string, Range>;
   /** Turns of a motor in a minute. Less than nothing is the other way round. */
   rpm?: Record<string, Range>;
+  /** The coil of a relay or a solenoid pulls, or has let go. */
+  pulled?: Record<string, boolean>;
   /** The tone of a buzzer or speaker in Hz, or silence. */
   sounds?: Record<string, false | Range>;
   /** Stands on a display for text, or in the lines of one. */
@@ -174,7 +176,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   const uids = new Set(lesson.project.items.map((i) => i.uid));
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
-    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.clock !== undefined && !isMoment(c.clock)) bad(`check ${i + 1} has the clock "${c.clock}", which is no time such as "2027-03-14T09:30:00Z"`);
     if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
     if (c.bluetooth?.away !== undefined && !(c.bluetooth.away > 0)) bad(`check ${i + 1} puts the phone ${c.bluetooth.away} metres away`);

@@ -66,6 +66,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
 | `hertz` | How often the voltage at a pin goes up and down |
 | `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |
+| `pulled` | `true` while the coil of a relay or a solenoid pulls, `false` after it has let go |
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
 | `shows`, `hides` | Texts on a display for letters; texts that do not stand there any more, or not yet |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |

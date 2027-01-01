@@ -99,6 +99,7 @@ function stepText(step: unknown, lang: Lang): string {
     return Object.entries(v).map(([who, x]) => {
       if (word === 'hold') return `${who}: ${x === true ? t('basılı', 'pressed') : x === false ? t('bırakılmış', 'let go') : value(x)}`;
       if (word === 'lit') return `${who}: ${x === true ? t('yanmalı', 'should be on') : x === false ? t('sönük olmalı', 'should be off') : value(x)}`;
+      if (word === 'pulled') return `${who}: ${x === true ? t('çekmeli', 'should pull') : t('bırakmış olmalı', 'should have let go')}`;
       if (word === 'shows') return `${who}: ${t(`${quoted(x)} göstermeli`, `should show ${quoted(x)}`)}`;
       return UNITS[word] ? `${who}: ${value(x)} ${UNITS[word]}` : `${word}: ${who} ${value(x)}`;
     });
