@@ -3,6 +3,8 @@ import { mode, takes, write } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { drawing, Gfx } from './gfx.ts';
+import type { Spi } from './spi.ts';
+import { Cable } from './tft-cable.ts';
 import { theWire, TwoWire } from './wire.ts';
 
 /** A display with one bit for each dot. The picture is drawn in the memory of the board and sent as a whole. */
@@ -10,16 +12,17 @@ class Oled extends Gfx {
   readonly buffer: Uint8Array;
   address = 0;
   begun = false;
-  private readonly own: TwoWire | undefined;
+  /** An I2C of the board, the usual one if nothing is said, or the wires of SPI. */
+  private readonly way: TwoWire | Cable | undefined;
   private readonly reset: number;
   private readonly hertz: number;
   private readonly kind: 'ssd1306' | 'sh1106';
 
-  constructor(kind: 'ssd1306' | 'sh1106', wide: number, tall: number, wire: TwoWire | undefined, reset: number, hertz: number) {
+  constructor(kind: 'ssd1306' | 'sh1106', wide: number, tall: number, way: TwoWire | Cable | undefined, reset: number, hertz: number) {
     super(wide, tall);
     Object.assign(this, { color: 1, ground: 1 });
     this.kind = kind;
-    this.own = wire;
+    this.way = way;
     this.reset = reset;
     this.hertz = hertz;
     this.buffer = new Uint8Array(wide * Math.ceil(tall / 8));
@@ -35,7 +38,11 @@ class Oled extends Gfx {
 
   /** Commands go out in messages of their own, with a 0 in front. */
   order(m: Machine, ...bytes: number[]): void {
-    const wire = this.own ?? theWire(m);
+    const wire = this.way ?? theWire(m);
+    if (wire instanceof Cable) {
+      for (const b of bytes) wire.order(m, b);
+      return;
+    }
     const before = wire.of(m).hertz;
     wire.of(m).hertz = this.hertz;
     const room = TwoWire.room(m) - 1;
@@ -45,15 +52,21 @@ class Oled extends Gfx {
 
   begin(m: Machine, external: boolean, address: number, reset: boolean, starts: boolean): number {
     this.address = address || (this.tall === 32 ? 0x3c : 0x3d);
-    const wire = this.own ?? theWire(m);
-    if (starts && !wire.of(m).begun) wire.begin(m);
-    const line = this.kind === 'ssd1306' ? wire.of(m).sda : undefined;
+    const wire = this.way ?? theWire(m);
+    if (wire instanceof Cable) wire.begin(m);
+    else if (starts && !wire.of(m).begun) wire.begin(m);
+    const line = this.kind !== 'ssd1306' ? undefined : wire instanceof Cable ? wire.lines(m).clock : wire.of(m).sda;
     const glass = line === undefined ? undefined : m.world.bus.at(line).map(({ device: { site } }) => (site.item.works?.as === 'ssd1306' ? itemScreens(site.item)[0]?.pixels : undefined)).find((size) => size);
-    if (glass && (glass[0] !== this.wide || glass[1] !== this.tall)) {
-      const line = `Adafruit_SSD1306 display(${glass[0]}, ${glass[1]}, &Wire, ${this.reset});`;
+    if (glass && glass[0] < 128)
+      m.world.note('oled small', `Bu ekranda ${glass[0]} x ${glass[1]} nokta var ve Adafruit_SSD1306 kütüphanesi bu kadar küçük bir camı bilmez. U8g2lib.h ile U8G2_SSD1306_72X40_ER_F_HW_I2C sınıfını kullan.`, `This display has ${glass[0]} by ${glass[1]} dots, and the library Adafruit_SSD1306 does not know such a small glass. Use the class U8G2_SSD1306_72X40_ER_F_HW_I2C of U8g2lib.h.`);
+    else if (glass && (glass[0] !== this.wide || glass[1] !== this.tall)) {
+      const line = `Adafruit_SSD1306 display(${glass[0]}, ${glass[1]}, ${wire instanceof Cable ? '…' : `&Wire, ${this.reset}`});`;
       m.world.note('oled size', `Kütüphane ekranı ${this.wide} x ${this.tall} sayıyor, takılı ekran ise ${glass[0]} x ${glass[1]}. Şöyle yaz: ${line}`, `The library takes the display for ${this.wide} x ${this.tall}, but this one has ${glass[0]} x ${glass[1]}. Write: ${line}`);
     }
-    if (reset && this.reset >= 0 && m.world.chip.pins.has(this.reset)) {
+    if (wire instanceof Cable) {
+      if (reset) wire.reset(m, 1, 10, this.kind === 'sh1106' ? 10 : 0);
+      wire.check(m, this.kind);
+    } else if (reset && this.reset >= 0 && m.world.chip.pins.has(this.reset)) {
       mode(m, this.reset, 'out');
       write(m, this.reset, 0);
       m.time += 10_000;
@@ -71,8 +84,16 @@ class Oled extends Gfx {
 
   show(m: Machine): void {
     if (!this.begun) return m.world.note('oled begin', 'Ekran çalışmıyor, çünkü setup içinde display.begin(…) yok.', 'The display does not work because display.begin(…) is missing in setup.');
-    const wire = this.own ?? theWire(m);
+    const wire = this.way ?? theWire(m);
     const { wide } = this;
+    if (wire instanceof Cable) {
+      if (this.kind === 'ssd1306') this.order(m, 0x22, 0, 0xff, 0x21, 0, wide - 1);
+      for (let page = 0; page < this.tall / 8; page++) {
+        if (this.kind === 'sh1106') this.order(m, 0xb0 + page, 0x10, 2);
+        wire.send(m, this.buffer.subarray(page * wide, (page + 1) * wide));
+      }
+      return;
+    }
     const before = wire.of(m).hertz;
     const room = TwoWire.room(m) - 1;
     const send = (bytes: Uint8Array) => {
@@ -108,12 +129,19 @@ const methods = {
 };
 const scroll = (m: Machine, d: Oled, bytes: number[]) => d.order(m, ...bytes, 0x2f);
 
+/** The two ways over SPI, with the pins in the order of these libraries. */
+const overSpi = (kind: 'ssd1306' | 'sh1106') => ({
+  '(uint16_t width, uint16_t height, SPIClass spi, int dc, int rst, int cs, uint32_t hertz = 8000000)': (_m: Machine, w: number, h: number, spi: Spi, dc: number, rst: number, cs: number, hertz: number) => new Oled(kind, w, h, new Cable(spi, { cs, dc, rst }, hertz), rst, hertz),
+  '(uint16_t width, uint16_t height, int mosi, int sclk, int dc, int rst, int cs)': (_m: Machine, w: number, h: number, out: number, clock: number, dc: number, rst: number, cs: number) => new Oled(kind, w, h, new Cable({ clock, out }, { cs, dc, rst }, 8e6), rst, 8e6),
+});
+
 export const SSD1306: Library = {
   classes: {
     Adafruit_SSD1306: {
       make: {
         '(uint8_t width, uint8_t height, TwoWire wire, int reset = -1, uint32_t hertz = 400000, uint32_t after = 100000)': (_m: Machine, w: number, h: number, wire: TwoWire, reset: number, hertz: number) => new Oled('ssd1306', w, h, wire, reset, hertz),
         '(uint8_t width, uint8_t height)': (_m: Machine, w: number, h: number) => new Oled('ssd1306', w, h, undefined, -1, 400_000),
+        ...overSpi('ssd1306'),
         // As old programs write it.
         '(int reset = -1)': (_m: Machine, reset: number) => new Oled('ssd1306', 128, 32, undefined, reset, 400_000),
       },
@@ -130,13 +158,13 @@ export const SSD1306: Library = {
     },
   },
   constants: { ...colors, SSD1306_LCDWIDTH: 128, SSD1306_LCDHEIGHT: 32, SSD1306_SWITCHCAPVCC: 2, SSD1306_EXTERNALVCC: 1 },
-  needs: ['Adafruit_GFX.h', 'Wire.h'],
+  needs: ['Adafruit_GFX.h', 'Wire.h', 'SPI.h'],
 };
 
 export const SH1106: Library = {
   classes: {
     Adafruit_SH1106G: {
-      make: { '(uint16_t width, uint16_t height, TwoWire wire, int reset = -1, uint32_t hertz = 400000, uint32_t after = 100000)': (_m: Machine, w: number, h: number, wire: TwoWire, reset: number, hertz: number) => new Oled('sh1106', w, h, wire, reset, hertz) },
+      make: { '(uint16_t width, uint16_t height, TwoWire wire, int reset = -1, uint32_t hertz = 400000, uint32_t after = 100000)': (_m: Machine, w: number, h: number, wire: TwoWire, reset: number, hertz: number) => new Oled('sh1106', w, h, wire, reset, hertz), ...overSpi('sh1106') },
       methods: {
         ...methods,
         'bool begin(uint8_t address = 60, bool reset = true)': (m: Machine, d: Oled, address: number, reset: number) => d.begin(m, false, address, !!reset, true),
@@ -146,6 +174,6 @@ export const SH1106: Library = {
     },
   },
   constants: { SH110X_BLACK: 0, SH110X_WHITE: 1, SH110X_INVERSE: 2 },
-  needs: ['Adafruit_GFX.h', 'Wire.h'],
+  needs: ['Adafruit_GFX.h', 'Wire.h', 'SPI.h'],
 };
 

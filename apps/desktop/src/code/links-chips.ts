@@ -292,7 +292,7 @@ const tftPins = (p: Wired) => (p.usual ? `${p.cs}, ${p.dc}, ${p.rst}` : `${p.cs}
 const GLASSES: Record<string, Glass> = {
   ssd1306: { header: 'Adafruit_SSD1306.h', of: 'Adafruit_SSD1306', colors: 'SSD1306', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(SSD1306_SWITCHCAPVCC${p.bus ? `, ${p.address}` : ''})`, kept: true },
   sh1107: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1107', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, &Wire`, start: (p) => `begin(${p.address}, true)`, kept: true },
-  sh1106: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1106G', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, &Wire, -1`, start: (p) => `begin(${p.address}, true)`, kept: true },
+  sh1106: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1106G', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(${p.bus ? p.address : '0'}, true)`, kept: true },
   ssd1327: { header: 'Adafruit_SSD1327.h', of: 'Adafruit_SSD1327', colors: 'SSD1327', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(${p.bus ? p.address : ''})`, kept: true },
   pcd8544: { header: 'Adafruit_PCD8544.h', of: 'Adafruit_PCD8544', colors: '', make: (p) => (p.usual ? `${p.dc}, ${p.cs}, ${p.rst}` : `${p.sck}, ${p.mosi}, ${p.dc}, ${p.cs}, ${p.rst}`), start: () => 'begin()', kept: true, dark: true },
   st7789: { header: 'Adafruit_ST7789.h', of: 'Adafruit_ST7789', colors: 'ST77XX', make: tftPins, start: (p) => `init(${p.w}, ${p.h}${p.select ? '' : ', SPI_MODE3'})` },

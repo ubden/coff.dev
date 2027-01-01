@@ -305,6 +305,8 @@ export class Controller implements World {
     const ids = this.board.ids.get(pin);
     if (!ids || !this.board.ground) return undefined;
     if (this.beside ? !this.beside.busy : this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
+    const held = this.rig.wiring.holds(this.uid, ids);
+    if (held === 'low' || held === 'high') return held === 'low' ? 0 : this.chip.volts;
     for (const id of ids) {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
@@ -312,7 +314,7 @@ export class Controller implements World {
     const button = this.board.buttons.find((b) => ids.includes(b.pin));
     if (button && ids.some((id) => bench.pressed(this.uid, id))) return button.high ? this.chip.volts : 0;
     const hand = this.hands.get(ids[0]!);
-    if (hand === undefined) return !button?.pulled ? undefined : button.high ? 0 : this.chip.volts;
+    if (hand === undefined) return held === 'up' ? this.chip.volts : !button?.pulled ? undefined : button.high ? 0 : this.chip.volts;
     if (isFlat(hand)) return hand.volts;
     if (isPulse(hand)) return (this.at * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;

@@ -63,6 +63,9 @@
     {"what": "display", "source": "docs", "where": "Features: 1.47-inch LCD screen, 172 x 320"},
     {"what": "sd-card", "source": "docs", "where": "Features: on-board TF card slot"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO40", "MOSI": "GPIO45", "CS": "GPIO42", "DC": "GPIO41", "RST": "GPIO39", "BL": "GPIO48"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCLK IO40, MOSI IO45, CS IO42, DC IO41, RST IO39, BL IO48"}, "screen": "screen", "turned": 180}
+  ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"Waveshare ESP32-S3-LCD-1.47\" kartını seç. Serial.print yazıları görünsün diye Araçlar menüsünden \"USB CDC On Boot\" ayarını Enabled yap.", "en": "Choose the board \"Waveshare ESP32-S3-LCD-1.47\" in the Arduino IDE. To see what Serial.print writes, set \"USB CDC On Boot\" to Enabled in the Tools menu."}},
     {"text": {"tr": "Ekran için \"Adafruit ST7735 and ST7789\" kütüphanesini kur. SPI.begin(40, -1, 45, 42) ile başlat, tft.init(172, 320) yaz. Arka ışık için önce pinMode(48, OUTPUT), sonra digitalWrite(48, HIGH) yaz.", "en": "For the display install the library \"Adafruit ST7735 and ST7789\". Begin with SPI.begin(40, -1, 45, 42), write tft.init(172, 320). For the backlight write pinMode(48, OUTPUT) and then digitalWrite(48, HIGH)."}},

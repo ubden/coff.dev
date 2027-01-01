@@ -188,6 +188,25 @@ export const BUS_FUNCTIONS = [
 /** What the address pin of a part can be joined to. */
 export type Joined = 'ground' | 'plus' | 'sda' | 'scl';
 
+/** A chip that is soldered on a board. */
+export interface Aboard {
+  title: Text;
+  /**
+   * Its legs, each with the pin of the board it is joined to, which may be one of the `internal` ones: {"SDA": "GPIO17"}.
+   * SDA, SCL, SCK, MOSI, MISO and CS also say what a leg is for, with "T_" in front for the touch chip of a display.
+   */
+  legs: Record<string, string>;
+  /** How it works. The jobs name its legs. */
+  works: Works;
+  i2c?: { addresses: string[]; source: string };
+  /** The `id` of the display in `drawing` that shows its picture. */
+  screen?: string;
+  /** How far the glass is turned on the board, clockwise, when the chip itself would show an upright picture. */
+  turned?: 90 | 180 | 270;
+  /** It has power only while this pin of the board is at `at`. Until the program sets the pin there is none, or some with `starts`. */
+  switched?: { by: string; at: 0 | 1; starts?: true };
+}
+
 export interface Item {
   format: 1;
   /** "<brand>/<model>", equal to the folder. */
@@ -251,6 +270,8 @@ export interface Item {
   i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; source: string };
   /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
   works?: Works;
+  /** Chips on a board that its program talks to over lines of the board, such as the one behind its display. */
+  aboard?: Aboard[];
   /** For a chip that a person wrote. Items of the catalogue never have it. */
   own?: OwnChip;
   /** Short wiring instructions. */

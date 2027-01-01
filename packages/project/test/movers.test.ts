@@ -134,15 +134,18 @@ describe('sensors with a voltage', () => {
   });
 });
 
-describe('knob with clicks KY-040', () => {
-  it('gives two pulses, one after the other, and the order tells the direction', () => {
-    const b = wire({ u: uno, k: 'generic/rotary-encoder-ky-040' }, ['u:5V k:VCC', 'u:GND1 k:GND', 'u:D2 k:CLK', 'u:D3 k:DT']);
+describe('knob with clicks', () => {
+  it.each([
+    ['generic/rotary-encoder-ky-040', 'CLK', 'DT', 'GND', ['u:5V k:VCC']],
+    ['bourns/pec11r-4220f-s0024', 'A', 'B', 'C', []],
+  ])('gives two pulses, one after the other, and the order tells the direction: %s', (id, first, second, ground, more) => {
+    const b = wire({ u: uno, k: id }, [...more, `u:GND1 k:${ground}`, `u:D2 k:${first}`, `u:D3 k:${second}`]);
     const turn = (notches: number) => {
       b.setHands(hands({ u: { pins: { D2: 'up', D3: 'up' } }, k: { sense: { notches } } }));
       let seen = '';
       for (let i = 0; i < 60; i++) {
         b.run(0.0005);
-        const now = ['CLK', 'DT'].map((p) => (b.probe('k', p, 'GND')! > 2.5 ? 1 : 0)).join('');
+        const now = [first, second].map((p) => (b.probe('k', p, ground)! > 2.5 ? 1 : 0)).join('');
         if (!seen.endsWith(now)) seen += ` ${now}`;
       }
       return seen.trim();

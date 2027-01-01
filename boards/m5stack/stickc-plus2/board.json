@@ -88,6 +88,9 @@
     {"what": "microphone", "source": "docs", "where": "Specifications, Microphone: SPM1423"},
     {"what": "battery-charger", "source": "schematic", "where": "U5, TP4057, charges the 200 mAh battery inside"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO13", "MOSI": "GPIO15", "CS": "GPIO5", "DC": "GPIO14", "RST": "GPIO12", "BL": "GPIO27"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCK G13, MOSI G15, CS G5, DC G14, RST G12, BL G27"}, "screen": "screen"}
+  ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"M5StickCPlus2\" kartını seç, Kütüphane Yöneticisi'nden M5Unified'ı kur ve USB-C kablosunu tak. Port görünmezse CH9102 sürücüsünü kur.", "en": "Choose the board \"M5StickCPlus2\" in the Arduino IDE, install M5Unified from the Library Manager and plug in the USB-C cable. If no port shows up, install the driver for the CH9102."}},
     {"text": {"tr": "setup içinde M5.begin() yaz: ekranı hazırlar ve kartı pille açık tutar. Kütüphane kullanmıyorsan pinMode(4, OUTPUT) ve digitalWrite(4, HIGH) ile başla.", "en": "Write M5.begin() in setup: it prepares the display and keeps the board on from its battery. Without the library begin with pinMode(4, OUTPUT) and digitalWrite(4, HIGH)."}},

@@ -114,6 +114,9 @@
     {"what": "usb-c", "source": "guide", "where": "1.2: Type-C USB interface"},
     {"what": "battery-charger", "source": "guide", "where": "1.2: integrated lithium battery management system, SH1.25-2 battery interface"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"}, "legs": {"SDA": "GPIO17", "SCL": "GPIO18", "RST": "GPIO21"}, "works": {"as": "ssd1306", "pins": {"reset": "RST"}, "source": "schematic", "where": "OLED: SDA_OLED GPIO17, SCL_OLED GPIO18, RST_OLED GPIO21, power from Ve"}, "i2c": {"addresses": ["0x3c"], "source": "panel"}, "screen": "screen", "switched": {"by": "GPIO36", "at": 0}}
+  ],
   "guide": [
     {"text": {"tr": "Kartı USB'ye takmadan önce LoRa antenini üstteki küçük yuvaya bastırarak tak. Antensiz gönderme yaparsan radyo çipi zarar görebilir.", "en": "Before you plug in USB, press the LoRa antenna onto the small socket at the top. Sending without the antenna may damage the radio chip."}},
     {"text": {"tr": "Arduino IDE'de \"Heltec WiFi LoRa 32(V3)\" kartını seç. LoRa için bir SX1262 kütüphanesi, örneğin RadioLib gerekir.", "en": "Choose the board \"Heltec WiFi LoRa 32(V3)\" in the Arduino IDE. For LoRa you need a library for the SX1262, for example RadioLib."}},

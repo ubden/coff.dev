@@ -77,7 +77,7 @@ describe('numbers and lines beside the usual ones', () => {
   });
 
   it('knows where Wire1 is', () => {
-    const second = (id: string) => Object.entries(boardOf(itemOf(id))!.chip.lines).flatMap(([k, n]) => (k.endsWith('1') ? [n] : [])).join('/');
+    const second = (id: string) => Object.entries(boardOf(itemOf(id))!.chip.lines).flatMap(([k, n]) => (/^(sda|scl)1$/.test(k) ? [n] : [])).join('/');
     expect(second('raspberry-pi/pico')).toBe('26/27');
     expect(second('adafruit/qt-py-rp2040')).toBe('22/23');
     expect(second('seeed/xiao-rp2040')).toBe('');

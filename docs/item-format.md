@@ -147,7 +147,24 @@ A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or
 
 ### Parts that understand messages
 
-Displays, digital sensors and other parts with I2C, SPI or a protocol of their own have the name of their chip as behaviour: `"as": "ssd1306"`. The names are in the list `DEVICES` in the same file. Their pins need the right `functions`, such as `I2C SDA` or `SPI SCK`, because the app follows the wires from there to the board.
+Displays, digital sensors and other parts with I2C, SPI or a protocol of their own have the name of their chip as behaviour: `"as": "ssd1306"`. The names are in the list `DEVICES` in the same file. Their pins need the right `functions`, such as `I2C SDA` or `SPI SCK`, because the app follows the wires from there to the board. An `ssd1306` or `sh1106` listens to I2C; with `"pins": {"command": "DC", "select": "CS", "reset": "RES"}` and the functions of SPI it listens to SPI instead.
+
+A chip that is soldered on a board stands in `aboard`, for example the display of a board:
+
+```json
+"aboard": [{
+  "title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"},
+  "legs": {"SDA": "GPIO17", "SCL": "GPIO18", "RST": "GPIO21"},
+  "works": {"as": "ssd1306", "pins": {"reset": "RST"}, "source": "schematic", "where": "Page 1, OLED"},
+  "i2c": {"addresses": ["0x3c"], "source": "schematic"},
+  "screen": "screen",
+  "switched": {"by": "GPIO36", "at": 0}
+}]
+```
+
+- `legs` names the legs of the chip and the pin of the board behind each. That pin stands in `pins` or in `internal`. `SDA`, `SCL`, `SCK`, `MOSI`, `MISO` and `CS` also tell what the leg is for; with `T_` in front they belong to the touch chip of a display.
+- `screen` is the `id` of the display in `drawing`. `turned` is 90, 180 or 270 when the glass lies turned on the board: so far clockwise from the place in which the chip shows an upright picture.
+- `switched`: the chip has power only while this pin of the board is at `at`. Until the program sets the pin there is none; `"starts": true` belongs to boards where a resistor or the start-up code of the core sees to it.
 
 `ohms` belongs to chips that measure a current through a small resistor on the module (`ina226`, `ina260`, `ina3221`; the `ina219` has 0.1 Ω without it) and to resistors with a sliding contact that a program moves (`mcp4131`, `x9c103`: the resistance between the two ends).
 
@@ -180,13 +197,13 @@ A radio counts only when the board as it is sold can use it.
 
 `drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads) and [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
 
-- A `screen` with `"round": true` is a circle with the width `w`, as on the small displays for watches.
+- A `screen` with `"round": true` is a circle with the width `w`, as on the small displays for watches. `colors` on one of the kind `oled` gives its dots another colour than white, from the top with the number of rows: `[["#ffd84a", 16], ["#5cb8ff", 48]]` is the one with a yellow line over a blue field.
 - Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.
 - `light` connects a light to a signal: `power`, `pin:D13` (on while high), `pin-low:D13` (on while low; on a module both stay dark without power, unless the light hangs on the signal itself) or `lit` (current flows through the part; loose LEDs have this on their own).
 - `data` on an `rgb-led` of a board is the pin that sends it the colour, and `feeds` the pin that has to be high first because it gives the light its power. `"order": "RGB"` belongs to the few lights that want red first. Programs then light it with `rgbLedWrite` or with the NeoPixel libraries.
-- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it or hang on a button, for example `["GP25"]` on the Pico. Only `light`, `data`, `feeds` and `hand` can use them.
+- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it or hang on a button, for example `["GP25"]` on the Pico. Only `light`, `data`, `feeds`, `hand` and the chips in `aboard` can use them.
 - `hand` says what a person can do at this place while the power is on, in the drawing and in 3D: `press:0` holds the first of the `contacts` closed, `press:GPIO0` holds the button of a pin on a board down (the pin is then at ground), `flip:0` changes a contact over with each click, `keys` makes one button of each key of a keypad, `turn` turns a knob and `turn:notches` a sensor that counts turns, `stick` pushes a joystick, `feel:touch` holds a finger on a sensor, `finger` touches a display, `reset` starts the program again. A part with a single button or switch needs none: the whole part is the place.
 - `pulled` next to `press:` on a board says that a resistor on the board holds the pin at 1 while nobody presses. Leave it out when no source shows the resistor. With `"high": true` the button joins its pin with the supply, and `pulled` is a resistor to ground, as on many boards of ST.
 - `moves` next to `flip` is how far the lever slides when the contact changes, in millimetres to the right and down. A `solenoid` moves its shapes without a `hand`. Everything that moves is drawn above the rest; `"moves": [0, 0]` keeps a shape above the moving ones before it, such as the frame into which a rod goes.

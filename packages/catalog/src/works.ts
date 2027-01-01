@@ -281,8 +281,9 @@ export const DEVICES = {
   /** A chip that a person wrote, see own.ts. No item of the catalogue works like this. */
   own: {},
   // Displays and lights
-  ssd1306: {},
-  sh1106: {},
+  /** `command` and `select` are for SPI. An item without them listens to I2C. */
+  ssd1306: { command: 'maybe', select: 'maybe', reset: 'maybe' },
+  sh1106: { command: 'maybe', select: 'maybe', reset: 'maybe' },
   hd44780: { select: 'one', write: 'maybe', enable: 'one', data: 'many', contrast: 'maybe', light: 'maybe' },
   /** The same with a small chip behind it that turns I2C into those pins. */
   'hd44780-i2c': {},

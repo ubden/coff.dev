@@ -244,6 +244,8 @@ export const screen = define<{
   pixels: [number, number];
   /** The color of the light behind a glass that has one. */
   shines?: string;
+  /** Colors of the dots of an OLED that is not white, from the top, each with its number of rows. */
+  colors?: [color: string, rows: number][];
   /** Radius of the corners of the picture, in dots. */
   corner?: number;
   height?: number;
@@ -288,7 +290,7 @@ export const screen = define<{
       { body: 'box', at: [0, 0], size: [p.w, p.h], z: [z, z + 0.05], material: 'screen' },
     ];
   },
-  screen: (p) => ({ at: [0, 0], size: [p.w, p.h], pixels: p.pixels, ...(p.round && { round: true }) }),
+  screen: (p) => ({ at: [0, 0], size: [p.w, p.h], pixels: p.pixels, ...(p.round && { round: true }), ...(p.colors && { colors: p.colors }) }),
 });
 
 /** The white arm on a servo, pointing up at 0 degrees. */

@@ -5,6 +5,7 @@ export * from './pen.ts';
 export * from './render.ts';
 export * from './props.ts';
 export * from './compose.ts';
+export * from './aboard.ts';
 export * from './picture.ts';
 export * from './validate.ts';
 export * from './symbols/index.ts';

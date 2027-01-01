@@ -62,6 +62,14 @@ describe('the colour light on a board', () => {
     expect(light('wemos/s3-mini', show, 0.2, head('NEO_GRB')).color).toBe(0x00ff00);
   });
 
+  it('can be a whole row of lights', () => {
+    const t = new Trial({ u: 'adafruit/macropad-rp2040' }, [], `#include <Adafruit_NeoPixel.h>
+Adafruit_NeoPixel pixels(NUM_NEOPIXEL, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);
+void setup() { pixels.begin(); pixels.setPixelColor(0, 0xff0000); pixels.setPixelColor(11, 0x0000ff); pixels.show(); }
+void loop() {}`).run(0.1);
+    expect([0, 1, 11, 12].map((n) => t.rig.wiring.device('u')!.light(String(n))?.color)).toEqual([0xff0000, 0, 0x0000ff, undefined]);
+  });
+
   it('leaves other things on the desk alone', () => {
     const t = new Trial({ u: 'espressif/esp32-c3-devkitm-1', s: 'adafruit/neopixel-stick-8' }, ['u:5V_1 s:5V', 'u:GND1 s:GND', 'u:GPIO4 s:DIN'], '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel strip(8, 4, NEO_GRB + NEO_KHZ800);\nvoid setup() { strip.begin(); strip.fill(0x00FF00); strip.show(); rgbLedWrite(8, 50, 0, 0); }\nvoid loop() {}').run(0.2);
     expect([t.rig.wiring.device('s')!.light('3')!.color, t.rig.wiring.device('u')!.light('0')!.color]).toEqual([0x00ff00, 0xff0000]);

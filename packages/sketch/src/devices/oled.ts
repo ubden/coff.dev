@@ -1,6 +1,7 @@
 import { itemScreens } from '@coff/catalog';
 import type { Picture } from '@coff/project';
-import { Canvas, Device } from './device.ts';
+import { Canvas, type Port } from './device.ts';
+import { SlowScreen, sorted } from './glow-screen.ts';
 
 /** Bytes that follow a command. The rest has none. */
 const FOLLOW: Record<number, number> = { 0x20: 1, 0x21: 2, 0x22: 2, 0x23: 1, 0x26: 6, 0x27: 6, 0x29: 5, 0x2a: 5, 0x81: 1, 0x8d: 1, 0xa3: 2, 0xa8: 1, 0xad: 1, 0xd3: 1, 0xd5: 1, 0xd6: 1, 0xd9: 1, 0xda: 1, 0xdb: 1 };
@@ -8,12 +9,20 @@ const FOLLOW: Record<number, number> = { 0x20: 1, 0x21: 2, 0x22: 2, 0x23: 1, 0x2
 const FRAMES = [5, 64, 128, 256, 3, 4, 25, 2];
 const WHITE = 0xe6f4ff;
 
-/** The display chips SSD1306 and SH1106: a memory with one bit for each dot, eight dots in a byte. */
-export class Oled extends Device {
+/**
+ * The display chips SSD1306 and SH1106: a memory with one bit for each dot, eight dots in a byte. They listen
+ * to I2C, or to SPI where the item names the pin that tells commands from dots.
+ */
+export class Oled extends SlowScreen {
   /** The SH1106 has a memory 4 dots wider than the glass and knows only one way to walk through it. */
   private readonly wide = this.site.item.works!.as === 'sh1106';
   private readonly columns = this.wide ? 132 : 128;
-  private readonly size = itemScreens(this.site.item)[0]?.pixels ?? [128, 64];
+  private readonly glass = itemScreens(this.site.item)[0];
+  private readonly size = this.glass?.pixels ?? [128, 64];
+  /** Narrow glasses hang in the middle of the columns. */
+  private readonly left = (128 - this.size[0]) >> 1;
+  /** The color of each row of dots. */
+  private readonly inks = (this.glass?.colors ?? []).flatMap(([color, rows]) => new Array<number>(rows).fill(parseInt(color.slice(1), 16)));
   private readonly ram = new Uint8Array(132 * 8);
   private readonly canvas = new Canvas(...this.size);
   private drawn = -1;
@@ -36,24 +45,28 @@ export class Oled extends Device {
   private scroll: { left: boolean; from: number; to: number; seconds: number; up: number; begin: number } | undefined;
   private plan: number[] | undefined;
 
+  override get ports(): Port[] {
+    return this.job('command') === undefined ? [] : super.ports;
+  }
+
   override start(): void {
-    Object.assign(this, { pending: [], on: false, pump: this.wide, inverse: false, all: false, contrast: 127, mirrored: false, upside: false, first: 0, offset: 0, rows: 64, pattern: 0x12, mode: 2, window: [0, this.columns - 1, 0, 7], column: 0, page: 0, scroll: undefined });
+    super.start();
     // After switching on there is noise in the memory.
     for (let i = 0; i < this.ram.length; i++) this.ram[i] = (i * 73 + (i >> 3) * 151 + 17) & 255;
+  }
+
+  protected override restart(): void {
+    Object.assign(this, { pending: [], on: false, pump: this.wide, inverse: false, all: false, contrast: 127, mirrored: false, upside: false, first: 0, offset: 0, rows: 64, pattern: 0x12, mode: 2, window: [0, this.columns - 1, 0, 7], column: 0, page: 0, scroll: undefined });
     this.version++;
   }
 
   override receive(bytes: readonly number[]): boolean {
-    for (let i = 0; i < bytes.length; ) {
-      const control = bytes[i++]!;
-      // Either one more byte of this kind, or all the rest.
-      const end = control & 0x80 ? Math.min(i + 1, bytes.length) : bytes.length;
-      for (; i < end; i++) control & 0x40 ? this.store(bytes[i]!) : this.order(bytes[i]!);
-    }
+    if (this.held) return false;
+    sorted(bytes, (b) => this.order(b), (b) => this.data(b));
     return true;
   }
 
-  private store(byte: number): void {
+  protected override data(byte: number): undefined {
     if (this.page < 8 && this.column < this.columns) this.ram[this.page * 132 + this.column] = byte;
     this.version++;
     const [left, right, top, bottom] = this.window as [number, number, number, number];
@@ -70,7 +83,7 @@ export class Oled extends Device {
     }
   }
 
-  private order(byte: number): void {
+  protected override order(byte: number): void {
     this.pending.push(byte);
     const [c, ...v] = this.pending as [number, ...number[]];
     if (v.length < (FOLLOW[c] ?? 0) && !(this.wide && [0x20, 0x21, 0x22].includes(c))) return;
@@ -85,7 +98,7 @@ export class Oled extends Device {
     else if (c === 0x22 && !this.wide) [this.window[2], this.window[3], this.page] = [v[0]! & 7, v[1]! & 7, v[0]! & 7];
     else if (c === 0x81) this.contrast = v[0]!;
     else if (c === 0x8d) this.pump = (v[0]! & 4) > 0;
-    else if (c === 0xad) this.pump = (v[0]! & 1) > 0;
+    else if (c === 0xad && this.wide) this.pump = (v[0]! & 1) > 0;
     else if (c === 0xa0 || c === 0xa1) this.mirrored = c === 0xa1;
     else if (c === 0xa4 || c === 0xa5) this.all = c === 0xa5;
     else if (c === 0xa6 || c === 0xa7) this.inverse = c === 0xa7;
@@ -109,21 +122,25 @@ export class Oled extends Device {
     if (stamp === this.drawn) return this.canvas;
     this.drawn = stamp;
     const [width, height] = this.size;
-    const { ram, canvas } = this;
+    const { ram, canvas, left, inks } = this;
+    // The lines of a small glass hang at the first outputs of the chip, which scans them backwards.
+    const skip = width < 128 ? this.rows - height : 0;
     // Even at the lowest contrast the dots can be seen in a room.
     const alpha = 110 + Math.round((145 * this.contrast) / 255);
     const usual = height === 32 ? 0x02 : 0x12;
     for (let y = 0; y < height; y++) {
-      const line = this.upside ? y : height - 1 - y;
+      const line = this.upside ? y + skip : height - 1 - y;
       // With the setting for another glass the lines arrive in another order.
       const com = (this.pattern & 0x10) === (usual & 0x10) ? line : usual & 0x10 ? (line >> 1) + (line & 1) * 32 : (line * 2) % 64;
       const row = (com + this.first + this.offset + (scroll?.up ?? 0) * steps) & 63;
       const page = row >> 3;
       const turns = scroll && page >= scroll.from && page <= scroll.to ? (scroll.left ? steps : -steps) : 0;
+      const ink = inks[y] ?? WHITE;
       for (let x = 0; x < width; x++) {
-        const at = this.wide ? (this.mirrored ? x + 2 : 129 - x) : (((this.mirrored ? x : 127 - x) + turns) % 128 + 128) % 128;
+        const c = x + left;
+        const at = this.wide ? (this.mirrored ? c + 2 : 129 - c) : (((this.mirrored ? c : 127 - c) + turns) % 128 + 128) % 128;
         const bit = this.all || ((ram[page * 132 + at]! >> (row & 7)) & 1) === 1;
-        canvas.set(x, y, WHITE, com < this.rows && bit !== this.inverse ? alpha : 0);
+        canvas.set(x, y, ink, com >= 0 && com < this.rows && bit !== this.inverse ? alpha : 0);
       }
     }
     canvas.version++;

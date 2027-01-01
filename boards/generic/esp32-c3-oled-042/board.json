@@ -92,6 +92,9 @@
     {"what": "usb-c", "source": "schematic", "where": "J1, type c USB"},
     {"what": "display", "source": "schematic", "where": "J4, 0.42OLED"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"}, "legs": {"SDA": "GPIO5", "SCL": "GPIO6"}, "works": {"as": "ssd1306", "source": "window", "where": "72 x 40 dots from column 28 on"}, "i2c": {"addresses": ["0x3c"], "source": "address"}, "screen": "screen"}
+  ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de kart olarak ESP32C3 Dev Module'ü seç ve USB CDC On Boot ayarını Enabled yap; yoksa seri ekran boş kalır.", "en": "In the Arduino IDE choose the board ESP32C3 Dev Module and set USB CDC On Boot to Enabled; otherwise the serial monitor stays empty."}},
     {"text": {"tr": "U8g2 kitaplığını kur. Wire.begin(5, 6) satırını u8g2.begin() satırından önce yaz ve SSD1306 72X40 ER ayarını seç.", "en": "Install the library U8g2. Write Wire.begin(5, 6) before u8g2.begin() and choose the setting SSD1306 72X40 ER."}},

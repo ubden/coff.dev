@@ -125,6 +125,9 @@
     {"what": "display", "source": "address", "where": "board_init: display address 0x3c, width 128, height 32; WEMOS lists it as 128x32 OLED (SSD1306 driver)"},
     {"what": "usb-c", "source": "wemos", "where": "Features: Type-C USB"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"}, "legs": {"SDA": "GPIO8", "SCL": "GPIO9", "RST": "GPIO18"}, "works": {"as": "ssd1306", "pins": {"reset": "RST"}, "source": "schematic", "where": "OLED: SDA IO8, SCL IO9, RES IO18"}, "i2c": {"addresses": ["0x3c"], "source": "address"}, "screen": "screen", "turned": 180}
+  ],
   "guide": [
     {"text": {"tr": "İki kenara pin başlığı lehimle, kartı USB kablosuyla bağla ve Arduino IDE'de \"LOLIN S2 PICO\" kartını seç.", "en": "Solder pin headers along both edges, connect the board with a USB cable and choose the board \"LOLIN S2 PICO\" in the Arduino IDE."}},
     {"text": {"tr": "Bilgisayar kartı görmezse 0 düğmesini basılı tut, RST düğmesine bir kez bas, sonra 0 düğmesini bırak. Kart yeni program bekler.", "en": "If the computer does not see the board, hold button 0, press RST once, then let go of 0. The board now waits for a new program."}},

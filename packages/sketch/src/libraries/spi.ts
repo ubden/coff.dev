@@ -47,8 +47,10 @@ export class Spi {
       // SPI.cpp of the core for the ESP32: only one bus has the pins of the board.
       if (model === 'esp32' && this.bus !== VSPI) return { sck: 14, miso: 12, mosi: 13, ss: 15 };
       if (/^esp32-s[23]/.test(model) && this.bus !== FSPI) return {};
-      // SPI1 of the core for a plain Pico.
-      if (family === 'rp2040') return { sck: 14, miso: 12, mosi: 15, ss: 13 };
+      if (family === 'rp2040') {
+        const [sck, mosi, miso, ss] = lines.spi1 ?? [];
+        return sck === undefined ? {} : { sck, mosi, miso, ss };
+      }
     }
     return { sck, miso, mosi, ss };
   }
@@ -58,7 +60,13 @@ export class Spi {
     if (this.bus === SECOND && m.world.chip.family !== 'rp2040') return m.stop('Bu kartta SPI1 yok, SPI yaz. ESP32\'de ikinci hat böyle açılır: SPIClass hspi(HSPI);', 'This board has no SPI1, write SPI. On an ESP32 the second bus is opened like this: SPIClass hspi(HSPI);');
     for (const [name, pin] of Object.entries(pins)) if (pin !== undefined && pin >= 0) s.pins[name as keyof State['pins']] = pin;
     takes(m, 10, 30);
-    if (s.pins.sck === undefined || s.pins.mosi === undefined) return m.world.note('spi pins', 'Bu kartta SPI için pin yazılmalı: SPI.begin(SCK, MISO, MOSI, SS);', 'This board needs the pins for SPI: SPI.begin(SCK, MISO, MOSI, SS);');
+    if (s.pins.sck === undefined || s.pins.mosi === undefined) {
+      if (m.world.chip.family === 'rp2040') {
+        const it = this.bus === SECOND ? 'SPI1' : 'SPI';
+        return m.world.note('spi pins', `Bu kartta ${it} hattının kendi pini yok. ${it}.begin() satırından önce pinlerini yaz: ${it}.setSCK(10); ${it}.setTX(11);`, `On this board ${it} has no pins of its own. Name them before ${it}.begin(): ${it}.setSCK(10); ${it}.setTX(11);`);
+      }
+      return m.world.note('spi pins', 'Bu kartta SPI için pin yazılmalı: SPI.begin(SCK, MISO, MOSI, SS);', 'This board needs the pins for SPI: SPI.begin(SCK, MISO, MOSI, SS);');
+    }
     s.begun = true;
     if (s.hard) outputs(m, s.pins.ss);
     for (const n of [s.pins.sck, s.pins.mosi]) if (m.world.chip.pins.has(n)) mode(m, n, 'out');

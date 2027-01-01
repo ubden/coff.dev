@@ -1,7 +1,7 @@
-import { colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Picture, type PinHand, type Swing } from '@coff/project';
+import { chipsAboard, colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
+import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Picture, type PinHand, type Placed, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
-import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
+import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { OwnChip, without } from './devices/own.ts';
@@ -181,36 +181,109 @@ class Place implements Site {
   }
 }
 
-/** A colour light that is soldered on a board. It has power as long as its board has some. */
-class Aboard extends Place {
-  private readonly feeds: string | undefined;
-  constructor(wiring: Wiring, uid: string, { item, feeds }: Own) {
-    super(wiring, uid, item, undefined);
-    this.feeds = feeds;
-  }
-  /** Its current is part of what the board needs. */
-  override load(): void {}
-  override get fed(): boolean {
-    return this.feeds === undefined || (this.told.get(this.feeds) ?? 0) > 0.5;
-  }
-}
-
-/** The light of a board as if it were a part of its own. */
+/** Something that is soldered on a board: its colour light or a chip that its program talks to. */
 interface Own {
   item: Item;
-  pins: ReadonlySet<string>;
-  feeds: string | undefined;
+  /** Its legs, by the pins of the board they are joined to. */
+  legs: ReadonlyMap<string, string>;
+  /** The pin that gives it power. */
+  feeds: { by: string; at: 0 | 1; starts?: true } | undefined;
+  light: boolean;
+  /** How far its glass is turned. */
+  turned: number;
 }
-const owns = new WeakMap<Item, { own: Own | undefined }>();
-function ownOf(board: Item): Own | undefined {
+const owns = new WeakMap<Item, readonly Own[]>();
+function ownsOf(board: Item): readonly Own[] {
   let known = owns.get(board);
   if (!known) {
     const light = colorLight(board);
-    const { i2c: _, contacts: __, ...rest } = board;
-    const own = light && { item: { ...rest, drawing: [light.shape], works: { as: 'ws2812', pins: { data: light.data }, source: '', where: '' } } as Item, pins: new Set([light.data, light.feeds ?? light.data]), feeds: light.feeds };
-    owns.set(board, (known = { own }));
+    const { i2c: _, contacts: __, aboard: ___, ...rest } = board;
+    const pin = (id: string): [string, string] => [id, id];
+    const lamp = light && {
+      item: { ...rest, drawing: [light.shape, ...board.drawing.filter((s) => s.use === 'rgb-led' && String((s as { light?: string }).light).startsWith('light:'))], works: { as: 'ws2812', pins: { data: light.data }, source: '', where: '' } } as Item,
+      legs: new Map([pin(light.data), ...(light.feeds === undefined ? [] : [pin(light.feeds)])]),
+      feeds: light.feeds === undefined ? undefined : ({ by: light.feeds, at: 1 } as const),
+      light: true,
+      turned: 0,
+    };
+    const chips = chipsAboard(board).map(({ item, legs, switched, turned = 0 }) => ({
+      item,
+      legs: new Map([...Object.entries(legs).map(([leg, id]): [string, string] => [id, leg]), ...(switched ? [pin(switched.by)] : [])]),
+      feeds: switched,
+      light: false,
+      turned,
+    }));
+    owns.set(board, (known = [...(lamp ? [lamp] : []), ...chips]));
   }
-  return known.own;
+  return known;
+}
+
+/** Something on a board. It has power as long as its board has some, and what the person does around the board reaches it. */
+class Aboard extends Place {
+  readonly home: string;
+  readonly chip: Own;
+  private readonly zero: string | undefined;
+  private readonly plus: number;
+  constructor(wiring: Wiring, uid: string, home: string, board: Item, own: Own) {
+    super(wiring, uid, own.item, undefined);
+    this.home = home;
+    this.chip = own;
+    this.zero = board.pins.find((p) => p.kind === 'ground')?.id;
+    this.plus = limitOf(board, 'logicVolts')?.value ?? 3.3;
+  }
+  /** The pin of the board that a leg is joined to. */
+  at = (leg: string): string | undefined => [...this.chip.legs].find(([, l]) => l === leg)?.[0];
+
+  override sense = (id: SenseName): number => this.wiring.bench.sense(this.home, id);
+  override finger = (): readonly [x: number, y: number] | undefined => back(this.wiring.bench.finger(this.home), this.chip.turned);
+  override volts = (leg: string): number | undefined => {
+    if (leg === 'GND') return 0;
+    if (leg === 'VCC') return this.plus;
+    const told = this.told.get(leg);
+    const pin = this.at(leg);
+    return told !== undefined ? told * this.plus : pin === undefined || this.zero === undefined ? undefined : this.wiring.bench.probe(this.home, pin, this.zero);
+  };
+  /** Its current is part of what the board needs. */
+  override load(): void {}
+  override drive(leg: string, hand: PinHand | undefined): void {
+    const pin = this.at(leg);
+    if (pin !== undefined) this.wiring.solder(this.home, pin, hand);
+  }
+  override others = (leg: string): readonly Contact[] => this.wiring.contacts(this.home, this.at(leg) ?? '').filter((c) => c.device.site.uid !== this.uid || c.pin !== leg);
+  override say(): void {}
+  override get fed(): boolean {
+    const { feeds } = this.chip;
+    if (!feeds) return true;
+    const told = this.told.get(this.chip.legs.get(feeds.by)!);
+    return told === undefined ? feeds.starts === true : told > 0.5 === (feeds.at === 1);
+  }
+}
+
+/** A place on a turned glass as the chip behind it counts. */
+function back(at: readonly [x: number, y: number] | undefined, turned: number): readonly [x: number, y: number] | undefined {
+  if (!at) return undefined;
+  const [x, y] = at;
+  return turned === 90 ? [y, 1 - x] : turned === 180 ? [1 - x, 1 - y] : turned === 270 ? [1 - y, x] : at;
+}
+
+/** Pictures on glass that lies turned on its board. */
+const turnedOnes = new WeakMap<Picture, { version: number; canvas: Canvas }>();
+function lying(picture: Picture | undefined, turned: number): Picture | undefined {
+  if (!picture || !turned) return picture;
+  const { width, height } = picture;
+  let known = turnedOnes.get(picture);
+  if (!known) turnedOnes.set(picture, (known = { version: NaN, canvas: turned === 180 ? new Canvas(width, height) : new Canvas(height, width) }));
+  if (known.version === picture.version) return known.canvas;
+  known.version = picture.version;
+  const { canvas } = known;
+  const [from, to] = [picture, canvas].map(({ pixels: p }) => new Uint32Array(p.buffer, p.byteOffset, p.length / 4)) as [Uint32Array, Uint32Array];
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const [u, v] = turned === 90 ? [height - 1 - y, x] : turned === 180 ? [width - 1 - x, height - 1 - y] : [y, width - 1 - x];
+      to[v * canvas.width + u] = from[y * width + x]!;
+    }
+  canvas.version++;
+  return canvas;
 }
 
 /** Everything on the desk that understands messages, and who is connected with whom. */
@@ -222,6 +295,10 @@ export class Wiring {
   tap: Tap | undefined;
   private readonly places = new Map<string, { place: Place; device: Device }>();
   private readonly known = new Map<string, Contact[]>();
+  /** What is soldered on each board: the names of its places. */
+  private readonly aboard = new Map<string, string[]>();
+  /** Pins of boards that a chip on them holds. */
+  private readonly soldered = new Map<string, PinHand>();
   private version = -1;
   private readonly speakers: () => Iterable<Speaker>;
   readonly clock: () => number;
@@ -239,28 +316,39 @@ export class Wiring {
     this.bench = bench;
     const old = new Map(this.places);
     this.places.clear();
-    for (const { uid, item: id, props, stored } of bench.project.items) {
-      const found = bench.items.get(id);
-      const own = found && ownOf(found);
-      const item = own?.item ?? found;
-      const Kind = own ? Ws2812 : item && kindOf(item);
-      if (!item || !Kind) continue;
-      const before = old.get(uid);
-      const place = own ? new Aboard(this, uid, own) : new Place(this, uid, item, props);
-      // Words in another language on a chip of one's own are no reason to start it again.
-      if (before && (before.place.item === item || (item.own && before.place.item.id === id && before.place.item.own?.stamp === item.own.stamp))) {
-        place.on = before.place.on;
-        const { device } = before;
-        (device as { site: Site }).site = place;
-        this.places.set(uid, { place, device });
-      } else {
-        const device = new Kind(place);
-        stock(device, stored);
-        this.places.set(uid, { place, device });
+    this.aboard.clear();
+    for (const placed of bench.project.items) {
+      const item = bench.items.get(placed.item);
+      if (!item) continue;
+      const own = ownsOf(item);
+      if (!own.length) this.put(new Place(this, placed.uid, item, placed.props), placed, old);
+      for (const [i, chip] of own.entries()) {
+        const place = new Aboard(this, chip.light ? placed.uid : `${placed.uid}/${i}`, placed.uid, item, chip);
+        this.put(place, placed, old);
+        if (this.places.has(place.uid)) this.aboard.set(placed.uid, [...(this.aboard.get(placed.uid) ?? []), place.uid]);
       }
     }
     this.version = -1;
     for (const { device } of this.places.values()) device.relaid?.();
+  }
+
+  /** Gives a place the chip that belongs there: the one that was there before, or a new one. */
+  private put(place: Place, { item: id, stored }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
+    const { uid, item } = place;
+    const Kind = place instanceof Aboard && place.chip.light ? Ws2812 : kindOf(item);
+    if (!Kind) return;
+    const before = old.get(uid);
+    // Words in another language on a chip of one's own are no reason to start it again.
+    if (before && (before.place.item === item || (item.own && before.place.item.id === id && before.place.item.own?.stamp === item.own.stamp))) {
+      place.on = before.place.on;
+      const { device } = before;
+      (device as { site: Site }).site = place;
+      this.places.set(uid, { place, device });
+      return;
+    }
+    const device = new Kind(place);
+    if (!(place instanceof Aboard)) stock(device, stored);
+    this.places.set(uid, { place, device });
   }
 
   /** Chips that a person wrote. They also work in a circuit without any board. */
@@ -279,12 +367,52 @@ export class Wiring {
 
   /** What its display shows. */
   picture(uid: string): Picture | undefined {
-    const device = this.device(uid);
-    return device ? device.picture() : this.remains(uid);
+    return this.shown(uid, (key) => {
+      const device = this.device(key);
+      return device ? device.picture() : this.places.get(key)?.device.remains();
+    });
   }
 
   /** What people still see on its display when the power is gone. */
-  remains = (uid: string): Picture | undefined => this.places.get(uid)?.device.remains();
+  remains = (uid: string): Picture | undefined => this.shown(uid, (key) => this.places.get(key)?.device.remains());
+
+  /** The picture of a part or of the display on a board. */
+  private shown(uid: string, of: (key: string) => Picture | undefined): Picture | undefined {
+    for (const key of this.aboard.get(uid) ?? [uid]) {
+      const { place } = this.places.get(key) ?? {};
+      const picture = of(key);
+      if (picture) return lying(picture, place instanceof Aboard ? place.chip.turned : 0);
+    }
+    return undefined;
+  }
+
+  /** A chip on a board holds a pin of its board. */
+  solder(uid: string, pin: string, hand: PinHand | undefined): void {
+    if (hand === undefined) this.soldered.delete(`${uid} ${pin}`);
+    else this.soldered.set(`${uid} ${pin}`, hand);
+  }
+  /** What a chip on the board does with one of these pins. */
+  holds = (uid: string, pins: readonly string[]): PinHand | undefined => (this.soldered.size ? pins.map((pin) => this.soldered.get(`${uid} ${pin}`)).find((h) => h) : undefined);
+
+  /** Pins on the wire of a leg, the pin of the board that a chip is soldered to among them. */
+  ends({ site }: Device, leg: string): readonly End[] {
+    const { place } = this.places.get(site.uid) ?? {};
+    if (!(place instanceof Aboard)) return this.bench.reach(site.uid, leg);
+    const pin = place.at(leg);
+    return pin === undefined ? [] : [[place.home, pin], ...this.bench.reach(place.home, pin)];
+  }
+
+  /** The pin of its board that switches its power, for a chip on a board. */
+  feeds(uid: string): { by: string; at: 0 | 1 } | undefined {
+    const { place } = this.places.get(uid) ?? {};
+    return place instanceof Aboard ? place.chip.feeds : undefined;
+  }
+
+  /** The part or the board on the desk that this belongs to. */
+  homeOf(uid: string): string {
+    const { place } = this.places.get(uid) ?? {};
+    return place instanceof Aboard ? place.home : uid;
+  }
 
   has = (uid: string): boolean => this.places.has(uid);
 
@@ -336,8 +464,11 @@ export class Wiring {
         const entry = this.places.get(other);
         return entry && !(entry.place instanceof Aboard) ? [{ device: entry.device, pin: id }] : [];
       });
-      const own = this.places.get(uid);
-      if (own && ownOf(this.bench.items.get(this.bench.project.items.find((p) => p.uid === uid)!.item)!)?.pins.has(pin)) list.push({ device: own.device, pin });
+      for (const key of this.aboard.get(uid) ?? []) {
+        const { place, device } = this.places.get(key)!;
+        const leg = place instanceof Aboard ? place.chip.legs.get(pin) : undefined;
+        if (leg !== undefined) list.push({ device, pin: leg });
+      }
       this.known.set(key, list);
     }
     return list;
@@ -744,13 +875,13 @@ export class Lines implements Bus {
   /** What a listener writes at the top of a message of this board. */
   private head(bus: Message['bus'], lines: Record<string, number | undefined>, to: readonly string[], hertz: number | undefined) {
     const pins = Object.fromEntries(Object.entries(lines).flatMap(([what, n]) => (n === undefined ? [] : [[what, this.board.ids.get(n)?.[0] ?? String(n)]])));
-    return { at: this.now(), bus, from: this.uid, pins, to, hertz };
+    return { at: this.now(), bus, from: this.uid, pins, to: [...new Set(to.map((uid) => this.wiring.homeOf(uid)))], hertz };
   }
 
   /** Two that answer at one address: they talk at the same time, and what arrives is mixed up. */
   private sameBoards([a, b]: readonly Seat<I2cPeer>[], device: Device | undefined, address: number): void {
     if (!b && !device) return;
-    const [one, two] = [this.wiring.title(a!.uid), b ? this.wiring.title(b.uid) : nameOf(this.wiring.bench.project.items.find((p) => p.uid === device!.site.uid)!, device!.site.item)];
+    const [one, two] = [this.wiring.title(a!.uid), b ? this.wiring.title(b.uid) : this.wiring.homeOf(device!.site.uid) === device!.site.uid ? this.wiring.title(device!.site.uid) : titleOf(device!.site.item)];
     this.note(
       `i2c twins ${address}`,
       `${one.tr} ile ${two.tr} aynı I2C adresinde: ${hex(address)}. İkisi birden cevap verir ve veriler karışır. Kartlardan birinin programında adresi değiştir.`,
@@ -915,6 +1046,11 @@ export class Lines implements Bus {
   /** A part does not answer because it has no power. */
   private dark(key: string, { site: { item, uid } }: Device): void {
     const { tr, en } = titleOf(item);
+    const feeds = this.wiring.feeds(uid);
+    if (feeds) {
+      const one = feeds.at ? 'HIGH' : 'LOW';
+      return this.note(key, `${tr} cevap vermiyor, çünkü elektriği kapalı: onu ${feeds.by} pini ${one} iken alır. Programın başında ${feeds.by} pinini OUTPUT yapıp ${one} ver.`, `${en} does not answer because its power is off: it gets it while pin ${feeds.by} is ${one}. Make ${feeds.by} an OUTPUT at the start of the program and set it ${one}.`);
+    }
     const asleep = item.pins.flatMap((p) => (p.kind === 'supply' ? [this.wiring.bench.asleep(uid, p.id)] : [])).find((x) => x);
     if (!asleep) return this.note(key, `${tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${en} does not answer because it has no power. Look at its wires to plus and GND.`);
     const { pin } = asleep;
@@ -928,7 +1064,7 @@ export class Lines implements Bus {
     for (const { device, on } of this.wiring.all()) {
       const { item, uid } = device.site;
       const { tr, en } = titleOf(item);
-      const mine = (id: string | undefined): string | undefined => (id === undefined ? undefined : this.wiring.bench.reach(uid, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1]);
+      const mine = (id: string | undefined): string | undefined => (id === undefined ? undefined : this.wiring.ends(device, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1]);
       for (const port of device.ports) {
         const pins = [port.clock, port.hears, port.speaks, port.select].map(mine);
         if (pins.every((p) => p === undefined)) continue;
@@ -974,11 +1110,11 @@ export class Lines implements Bus {
       return this.note(key, `${hex(address)} adresinde kimse cevap vermiyor. Bu hatta şunlar var: ${others.map((o) => `${o.at} (${o.name.tr})`).join(', ')}.`, `Nobody answers at ${hex(address)}. On these wires there are: ${others.map((o) => `${o.at} (${o.name.en})`).join(', ')}.`);
     if (dark) return this.dark(key, dark);
     for (const { device } of this.wiring.all()) {
-      const { item, uid } = device.site;
+      const { item } = device.site;
       if (!item.i2c) continue;
       const pins = ['I2C SDA', 'I2C SCL'].map((what) => {
         const id = pinWith(item, what)?.id;
-        return id === undefined ? undefined : this.wiring.bench.reach(uid, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1];
+        return id === undefined ? undefined : this.wiring.ends(device, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1];
       });
       const [sda, scl] = pins.map((id) => (id === undefined ? undefined : this.board.numbers.get(id)));
       if (sda === undefined && scl === undefined) continue;

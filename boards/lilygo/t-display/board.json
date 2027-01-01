@@ -36,7 +36,7 @@
     {"id": "GND5", "label": "G", "at": [23.98, 33.02], "kind": "ground", "side": "right"},
     {"id": "5V", "at": [23.98, 35.56], "kind": "rail", "side": "right", "volts": 5, "functions": ["5 V"], "limits": {"railMilliampsMax": {"value": 500, "source": "usb", "where": "Section 7.2.1: up to five unit loads of 100 mA", "when": {"tr": "Bilgisayarın USB'sinden beslenirken; kartın kendi harcadığı da bunun içinde.", "en": "While running from the USB port of a computer; what the board itself uses is included."}}}, "notes": [{"level": "danger", "text": {"tr": "Bu pine dışarıdan gerilim verme. Karta pil takılıysa akım doğrudan pile gider, bu tehlikelidir.", "en": "Never put a voltage from outside on this pin. If a battery is plugged in, the current goes straight into it, which is dangerous."}, "source": "schematic"}, {"level": "info", "text": {"tr": "USB takılıyken yaklaşık 5 V verir. Kart yalnız pille çalışırken burada 5 V değil, pilin gerilimi vardır (3,7 - 4,2 V).", "en": "It gives about 5 V while USB is plugged in. On battery alone it carries the voltage of the battery (3.7 to 4.2 V), not 5 V."}, "source": "schematic"}]}
   ],
-  "internal": ["GPIO0", "GPIO35"],
+  "internal": ["GPIO0", "GPIO4", "GPIO5", "GPIO16", "GPIO18", "GPIO19", "GPIO23", "GPIO35"],
   "joined": [
     ["GND1", "GND2", "GND3", "GND4", "GND5"],
     ["3V3_1", "3V3_2"]
@@ -126,6 +126,9 @@
     {"what": "usb-c", "source": "schematic", "where": "Connector U5, Type-C"},
     {"what": "display", "source": "repo", "where": "Pin picture V1.1: IPS ST7789V 1.14 inch"},
     {"what": "battery-charger", "source": "schematic", "where": "Charger chip U6, TP4054, with battery connector P2"}
+  ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO19", "CS": "GPIO5", "DC": "GPIO16", "RST": "GPIO23", "BL": "GPIO4"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "library", "where": "Setup25: MOSI 19, SCLK 18, CS 5, DC 16, RST 23, BL 4"}, "screen": "screen"}
   ],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de LilyGo T-Display kartını seç.", "en": "Connect the board to the computer with a USB-C cable and choose the board LilyGo T-Display in the Arduino IDE."}},

@@ -144,7 +144,7 @@ export interface Chip {
   /** The number of A0 on boards that also take a plain 0 for it. */
   a0?: number;
   /** Pins of I2C and SPI when the program names none. */
-  lines: { sda?: number; scl?: number; sda1?: number; scl1?: number; mosi?: number; miso?: number; sck?: number; ss?: number };
+  lines: { sda?: number; scl?: number; sda1?: number; scl1?: number; mosi?: number; miso?: number; sck?: number; ss?: number; spi1?: readonly [sck: number, mosi: number, miso: number, ss: number] };
   /** Pins of its serial lines by their number. The first one is there when `Serial` also goes over pins, not only over USB. */
   uarts: readonly (SerialPins | undefined)[];
   /** The ESP32 has a second number for the pin of its colour light: digitalWrite with it makes the light white. */

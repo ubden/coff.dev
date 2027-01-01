@@ -20,6 +20,8 @@ export interface Screen {
   pixels: [number, number];
   /** Only the dots inside the circle exist. */
   round?: true;
+  /** Colors of the dots from the top, each with its number of rows, where the chip only switches them on and off. */
+  colors?: [color: string, rows: number][];
 }
 
 /** A piece that turns while the power is on: the arm of a servo, the shaft of a motor. */

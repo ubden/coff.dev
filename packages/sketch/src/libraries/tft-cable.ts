@@ -14,7 +14,7 @@ export interface Pins {
 }
 
 /** Libraries for the chips of color displays, for hints to people. */
-const MADE_FOR: Record<string, string> = { st7735: 'Adafruit_ST7735.h', st7789: 'Adafruit_ST7789.h', ili9341: 'Adafruit_ILI9341.h', ssd1681: 'GxEPD2_BW.h', ssd1680: 'GxEPD2_BW.h', 'ssd1680-red': 'GxEPD2_3C.h', gc9a01: 'Adafruit_GC9A01A.h', ili9488: 'Arduino_GFX_Library.h', ssd1351: 'Adafruit_SSD1351.h', pcd8544: 'Adafruit_PCD8544.h', ssd1327: 'Adafruit_SSD1327.h', st7920: 'U8g2lib.h' };
+const MADE_FOR: Record<string, string> = { st7735: 'Adafruit_ST7735.h', st7789: 'Adafruit_ST7789.h', ili9341: 'Adafruit_ILI9341.h', ssd1681: 'GxEPD2_BW.h', ssd1680: 'GxEPD2_BW.h', 'ssd1680-red': 'GxEPD2_3C.h', gc9a01: 'Adafruit_GC9A01A.h', ili9488: 'Arduino_GFX_Library.h', ssd1351: 'Adafruit_SSD1351.h', pcd8544: 'Adafruit_PCD8544.h', ssd1327: 'Adafruit_SSD1327.h', st7920: 'U8g2lib.h', ssd1306: 'Adafruit_SSD1306.h', sh1106: 'Adafruit_SH110X.h' };
 /** Microseconds of the program after which the wires are looked up again. */
 const LOOK = 500;
 
@@ -110,7 +110,8 @@ export class Cable {
     const chosen = select === undefined ? [] : bus.at(select);
     this.found = bus.at(clock).flatMap(({ device, pin }) => {
       if (!(device instanceof SpiScreen)) return [];
-      const port = device.ports[0]!;
+      const port = device.ports[0];
+      if (!port) return [];
       const command = jobOf(device.site.item.works!, 'command')[0];
       const on = (list: typeof outs, id: string | undefined) => list.some((c) => c.device === device && c.pin === id);
       const meant = port.select === undefined || on(chosen, port.select) || (device.site.level(port.select) ?? 1) < 0.5;
@@ -161,7 +162,7 @@ export class Cable {
   check(m: Machine, kind: string): void {
     const { bus, chip } = m.world;
     const { clock } = this.lines(m);
-    const device = bus.at(clock).find((c) => c.device instanceof SpiScreen && c.device.ports[0]!.clock === c.pin)?.device;
+    const device = bus.at(clock).find((c) => c.device instanceof SpiScreen && c.device.ports[0]?.clock === c.pin)?.device;
     if (!device) return;
     const { item, uid } = device.site;
     const works = item.works!;

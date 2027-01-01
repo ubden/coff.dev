@@ -40,7 +40,7 @@
     {"id": "TX", "at": [43.31, 21.59], "kind": "io", "side": "bottom", "functions": ["PWM", "UART TX", "GPIO1", "ADC1_CH0", "TOUCH1"], "notes": [{"level": "info", "text": {"tr": "Karşı modülün RX ucuna bağlanır. Programda Serial1 yaz.", "en": "Goes to the RX pin of the other module. Write Serial1 in the program."}, "source": "core"}]},
     {"id": "DBG", "at": [45.85, 21.59], "kind": "io", "side": "bottom", "functions": ["GPIO43", "U0TXD"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çipin ayrıntılı hata yazıları buradan çıkar. Serial.print yazıları buraya değil, USB'ye gider. Çoğu projede boş kalır.", "en": "Detailed debug messages of the chip come out here. What you print with Serial.print goes to USB, not here. It stays free in most projects."}, "source": "guide"}]}
   ],
-  "internal": ["GPIO0", "GPIO33", "GPIO34"],
+  "internal": ["GPIO0", "GPIO7", "GPIO21", "GPIO33", "GPIO34", "GPIO39", "GPIO40", "GPIO45"],
   "joined": [["3V3_1", "3V3_2"]],
   "drawing": [
     {"use": "silk-text", "at": [19.26, 1.2], "rot": 270, "text": "BAT", "size": 0.86},
@@ -131,6 +131,9 @@
     {"what": "usb-c", "source": "guide", "where": "Pinouts page, Power: USB-C port"},
     {"what": "display", "source": "guide", "where": "Pinouts page, TFT Display: 1.14 inch, 240x135 pixels, ST7789"},
     {"what": "battery-charger", "source": "guide", "where": "Pinouts page, Power: LiPoly connector/charger"}
+  ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "SCK", "MOSI": "MOSI", "CS": "GPIO7", "DC": "GPIO39", "RST": "GPIO40", "BL": "GPIO45"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "guide", "where": "TFT Display pins"}, "screen": "screen", "turned": 270, "switched": {"by": "GPIO21", "at": 1}}
   ],
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de Adafruit Feather ESP32-S3 TFT kartını seç.", "en": "Connect the board to the computer with a USB-C cable and choose the board Adafruit Feather ESP32-S3 TFT in the Arduino IDE."}},

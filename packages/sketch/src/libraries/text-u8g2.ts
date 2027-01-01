@@ -5,6 +5,7 @@ import type { Machine, Ref } from '../machine.ts';
 import { Gfx } from './gfx.ts';
 import { Glass } from './glow-glass.ts';
 import { SPI_OBJECT } from './spi.ts';
+import { Cable } from './tft-cable.ts';
 import { drawable, FONTS, glyph, has, type Letters } from './text-fonts.ts';
 import { theWire, TwoWire } from './wire.ts';
 
@@ -15,15 +16,27 @@ const QUARTERS = [[1, 1, 1], [-1, 1, 2], [-1, -1, 4], [1, -1, 8]] as const;
 type Chip = 'ssd1306' | 'sh1106';
 type Slow = Glass['kind'];
 
-/** What a display needs after switching on, from its datasheet. The place is set for each row of bytes. */
-const START: Record<Chip, number[]> = {
-  ssd1306: [0xae, 0xd5, 0x80, 0xa8, 63, 0xd3, 0, 0x40, 0x8d, 0x14, 0x20, 2, 0xda, 0x12, 0x81, 0xcf, 0xd9, 0xf1, 0xdb, 0x40, 0x2e, 0xa4, 0xa6],
-  sh1106: [0xae, 0xd5, 0x80, 0xa8, 63, 0xd3, 0, 0x40, 0xad, 0x8b, 0xda, 0x12, 0x81, 0x80, 0xd9, 0x1f, 0xdb, 0x40, 0x32, 0xa4, 0xa6],
+/** A small glass: what it needs after switching on, from the datasheets, and its first column in the memory. */
+interface Small {
+  chip: Chip;
+  size: readonly [number, number];
+  left: number;
+  start: readonly number[];
+}
+/** The glasses by the names that the library gives them. The place is set for each row of bytes. */
+const SMALL: Record<string, Small> = {
+  SSD1306_128X64_NONAME: { chip: 'ssd1306', size: [128, 64], left: 0, start: [0xae, 0xd5, 0x80, 0xa8, 63, 0xd3, 0, 0x40, 0x8d, 0x14, 0x20, 2, 0xda, 0x12, 0x81, 0xcf, 0xd9, 0xf1, 0xdb, 0x40, 0x2e, 0xa4, 0xa6] },
+  SSD1306_128X32_UNIVISION: { chip: 'ssd1306', size: [128, 32], left: 0, start: [0xae, 0xd5, 0x80, 0xa8, 31, 0xd3, 0, 0x40, 0x8d, 0x14, 0x20, 2, 0xda, 0x02, 0x81, 0x8f, 0xd9, 0xf1, 0xdb, 0x40, 0x2e, 0xa4, 0xa6] },
+  SSD1306_72X40_ER: { chip: 'ssd1306', size: [72, 40], left: 28, start: [0xae, 0xd5, 0x80, 0xa8, 39, 0xd3, 0, 0xad, 0x30, 0x8d, 0x14, 0x40, 0x20, 2, 0xda, 0x12, 0x81, 0xaf, 0xd9, 0x22, 0xdb, 0x20, 0x2e, 0xa4, 0xa6] },
+  // The memory of the SH1106 begins two dots left of the glass.
+  SH1106_128X64_NONAME: { chip: 'sh1106', size: [128, 64], left: 2, start: [0xae, 0xd5, 0x80, 0xa8, 63, 0xd3, 0, 0x40, 0xad, 0x8b, 0xda, 0x12, 0x81, 0x80, 0xd9, 0x1f, 0xdb, 0x40, 0x32, 0xa4, 0xa6] },
 };
 
 /** A display with dots as the library U8g2 uses it. The board remembers the whole picture or only a few rows of it. */
 class U8g2 extends Gfx {
-  private readonly chip: Chip | undefined;
+  private readonly small: Small | undefined;
+  /** The wires of SPI. Without them the display listens to I2C. */
+  private readonly cable: Cable | undefined;
   /** A display without I2C, which has its own way to get the picture. */
   private readonly glass: Glass | undefined;
   private readonly pins: { reset: number; clock: number; data: number };
@@ -52,11 +65,12 @@ class U8g2 extends Gfx {
   private window: readonly [number, number, number, number] | undefined;
   private told = false;
 
-  constructor(chip: Chip | Glass, pages: number, rotation: number, reset: number, clock: number, data: number, soft = false) {
-    const glass = chip instanceof Glass ? chip : undefined;
-    super(glass?.wide ?? 128, glass?.tall ?? 64);
+  constructor(what: Small | Glass, pages: number, rotation: number, reset: number, clock: number, data: number, soft = false, cable?: Cable) {
+    const glass = what instanceof Glass ? what : undefined;
+    super(...(what instanceof Glass ? ([what.wide, what.tall] as const) : what.size));
     this.glass = glass;
-    this.chip = chip instanceof Glass ? undefined : chip;
+    this.small = what instanceof Glass ? undefined : what;
+    this.cable = cable;
     this.rows = this.tall / 8;
     this.buffer = new Uint8Array(this.wide * this.rows);
     this.pages = Math.min(pages, this.rows);
@@ -103,6 +117,12 @@ class U8g2 extends Gfx {
 
   /** Sends bytes in messages of 24, which fit on every board. `kind`: 0 for commands, 0x40 for the picture. */
   private message(m: Machine, kind: number, bytes: ArrayLike<number>): void {
+    const { cable } = this;
+    if (cable) {
+      if (kind) cable.send(m, bytes);
+      else for (let i = 0; i < bytes.length; i++) cable.order(m, bytes[i]!);
+      return;
+    }
     const wire = this.own ?? theWire(m);
     const state = wire.of(m);
     const before = state.hertz;
@@ -123,6 +143,13 @@ class U8g2 extends Gfx {
       this.begun = true;
       return this.glass.start(m);
     }
+    const { cable } = this;
+    if (cable) {
+      cable.begin(m);
+      cable.reset(m, 100, 100, 100);
+      cable.check(m, this.small!.chip);
+      return this.awake(m);
+    }
     const { reset, clock, data } = this.pins;
     const wire = this.own ?? theWire(m);
     if (clock !== NONE && data !== NONE) wire.begin(m, data, clock);
@@ -134,8 +161,12 @@ class U8g2 extends Gfx {
       if (wired) write(m, reset, level);
       m.time += 100_000;
     }
+    this.awake(m);
+  }
+
+  private awake(m: Machine): void {
     this.begun = true;
-    this.order(m, ...START[this.chip!]);
+    this.order(m, ...this.small!.start);
     this.flip(m, this.flipped);
   }
 
@@ -165,11 +196,10 @@ class U8g2 extends Gfx {
   private sendPart(m: Machine, page: number, count: number, from = 0, wide = this.wide): void {
     if (!this.ready(m)) return;
     if (this.glass) return this.glass.show(m, this.buffer, page, count, from, wide);
-    // The memory of the SH1106 begins two dots left of the glass.
-    const left = from + (this.chip === 'sh1106' ? 2 : 0);
-    for (let p = page; p < Math.min(8, page + count); p++) {
+    const left = from + this.small!.left;
+    for (let p = page; p < Math.min(this.rows, page + count); p++) {
       this.order(m, 0x10 | (left >> 4), left & 15, 0xb0 | p);
-      this.message(m, 0x40, this.buffer.subarray(p * 128 + from, p * 128 + Math.min(128, from + wide)));
+      this.message(m, 0x40, this.buffer.subarray(p * this.wide + from, p * this.wide + Math.min(this.wide, from + wide)));
     }
   }
 
@@ -424,7 +454,7 @@ const methods: Functions = {
 };
 
 /** `way`: HW uses the wires of Wire, SW any two pins. */
-const kind = (chip: Chip, pages: number, way: 'HW' | 'SW') => ({
+const kind = (chip: Small, pages: number, way: 'HW' | 'SW') => ({
   make:
     way === 'HW'
       ? { [`(uint8_t rotation, uint8_t reset = ${NONE}, uint8_t clock = ${NONE}, uint8_t data = ${NONE})`]: (_m: Machine, rotation: number, reset: number, clock: number, data: number) => new U8g2(chip, pages, rotation, reset, clock, data) }
@@ -432,26 +462,43 @@ const kind = (chip: Chip, pages: number, way: 'HW' | 'SW') => ({
   methods,
 });
 
+/** The same displays on SPI, with the pin D/C. */
+const fast = (chip: Small, pages: number, way: 'HW' | 'SW') => {
+  const real = (n: number) => (n === NONE ? -1 : n);
+  const make = (own: { clock: number; out: number } | undefined, rotation: number, [cs, dc, reset]: number[]) =>
+    new U8g2(chip, pages, rotation, NONE, NONE, NONE, false, new Cable(own ?? SPI_OBJECT, { cs: real(cs!), dc: real(dc!), rst: real(reset!) }, chip.chip === 'sh1106' ? 4e6 : 8e6));
+  return { make: waysOver(make, way, true), methods };
+};
+type Making = (own: { clock: number; out: number } | undefined, rotation: number, pins: number[]) => U8g2;
+const waysOver = (make: Making, way: 'HW' | 'SW', dc: boolean) => {
+  const pins = `uint8_t cs, ${dc ? 'uint8_t dc, ' : ''}uint8_t reset = ${NONE}`;
+  return way === 'HW'
+    ? { [`(uint8_t rotation, ${pins})`]: (_m: Machine, rotation: number, ...rest: number[]) => make(undefined, rotation, rest) }
+    : { [`(uint8_t rotation, uint8_t clock, uint8_t data, ${pins})`]: (_m: Machine, rotation: number, clock: number, out: number, ...rest: number[]) => make({ clock, out }, rotation, rest) };
+};
+
 /** Displays without I2C. Only the PCD8544 has a pin D/C. `way`: HW uses the wires of SPI, SW any two pins. */
 const slow = (chip: Slow, pages: number, way: 'HW' | 'SW') => {
   const dc = chip === 'pcd8544';
   const make = (own: { clock: number; out: number } | undefined, rotation: number, [cs, ...rest]: number[]) =>
     new U8g2(new Glass(chip, own ?? SPI_OBJECT, dc ? { cs: cs!, dc: rest[0]!, reset: rest[1]! } : { cs: cs!, reset: rest[0]! }), pages, rotation, NONE, NONE, NONE);
-  const pins = `uint8_t cs, ${dc ? 'uint8_t dc, ' : ''}uint8_t reset = ${NONE}`;
-  return {
-    make:
-      way === 'HW'
-        ? { [`(uint8_t rotation, ${pins})`]: (_m: Machine, rotation: number, ...rest: number[]) => make(undefined, rotation, rest) }
-        : { [`(uint8_t rotation, uint8_t clock, uint8_t data, ${pins})`]: (_m: Machine, rotation: number, clock: number, out: number, ...rest: number[]) => make({ clock, out }, rotation, rest) },
-    methods,
-  };
+  return { make: waysOver(make, way, dc), methods };
 };
 
 export const U8G2: Library = {
   classes: {
     // The names of the fonts are objects of this kind.
     u8g2_font_t: { make: {}, methods: {} },
-    ...Object.fromEntries((['ssd1306', 'sh1106'] as const).flatMap((chip) => ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([name, pages]) => (['HW', 'SW'] as const).map((way) => [`U8G2_${chip.toUpperCase()}_128X64_NONAME_${name}_${way}_I2C`, kind(chip, pages, way)])))),
+    ...Object.fromEntries(
+      Object.entries(SMALL).flatMap(([name, small]) =>
+        ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([size, pages]) =>
+          (['HW', 'SW'] as const).flatMap((way) => [
+            [`U8G2_${name}_${size}_${way}_I2C`, kind(small, pages, way)],
+            ...(small.size[0] === 128 ? [[`U8G2_${name}_${size}_4W_${way}_SPI`, fast(small, pages, way)]] : []),
+          ]),
+        ),
+      ),
+    ),
     ...Object.fromEntries((['HW', 'SW'] as const).flatMap((way) => ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([name, pages]) => [[`U8G2_ST7920_128X64_${name}_${way}_SPI`, slow('st7920', pages, way)], [`U8G2_PCD8544_84X48_${name}_4W_${way}_SPI`, slow('pcd8544', pages, way)]]))),
   },
   constants: { U8G2_R0: 0, U8G2_R1: 1, U8G2_R2: 2, U8G2_R3: 3, U8X8_PIN_NONE: NONE, U8G2_DRAW_UPPER_RIGHT: 1, U8G2_DRAW_UPPER_LEFT: 2, U8G2_DRAW_LOWER_LEFT: 4, U8G2_DRAW_LOWER_RIGHT: 8, U8G2_DRAW_ALL: 15 },

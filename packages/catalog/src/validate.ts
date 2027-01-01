@@ -12,7 +12,8 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'aboard', 'guide', 'sources', 'drawingSource', 'review'];
+const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'turned', 'switched'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
@@ -260,6 +261,24 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   }
 
   checkSenses(item, (what) => bad('senses', what));
+  for (const [i, chip] of (item.aboard ?? []).entries()) {
+    const where = `aboard ${i}`;
+    if (item.kind !== 'board') bad(where, 'only a board has chips of its own');
+    for (const key of Object.keys(chip)) if (!ABOARD_KEYS.includes(key)) bad(where, `unknown field "${key}"`);
+    text(where, chip.title);
+    const there = (id: string) => item.internal?.includes(id) || item.pins.some((p) => p.id === id && p.kind === 'io');
+    const legs = Object.entries(chip.legs ?? {});
+    for (const [leg, id] of legs) if (!there(id)) bad(where, `"${leg}" is joined to "${id}", which is neither a pin nor in "internal"`);
+    for (const [leg, id] of legs) if (legs.some(([other, same]) => other < leg && same === id)) bad(where, `two legs are joined to "${id}"`);
+    checkWorks(chip.works, new Set(Object.keys(chip.legs ?? {})), new Set(), (what) => bad(where, what));
+    cites(where, chip.works.source);
+    for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
+    if (chip.i2c) cites(where, chip.i2c.source);
+    if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK']) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
+    if (chip.screen !== undefined && !item.drawing.some((s) => s.use === 'screen' && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
+    if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
+    if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');
+  }
   if (item.works) {
     checkWorks(item.works, pins, new Set(item.senses?.map((s) => s.id)), (what) => bad('works', what));
     if (item.works.as === 'thyristor') {
@@ -304,6 +323,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         if (!pins.has(pin) && !item.internal?.includes(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
       }
       if (s.use === 'rgb-led' && (key === 'data' || key === 'feeds') && !pins.has(String(v)) && !item.internal?.includes(String(v))) bad(where, `"${key}" names the unknown pin "${v}"`);
+    }
+    const { colors, kind, pixels } = s as { colors?: [string, number][]; kind?: string; pixels?: number[] };
+    if (s.use === 'screen' && colors) {
+      if (kind !== 'oled') bad(where, '"colors" belongs to an OLED');
+      if (!colors.every(([c, n]) => /^#[0-9a-f]{6}$/.test(c) && n > 0) || colors.reduce((sum, [, n]) => sum + n, 0) !== pixels?.[1]) bad(where, '"colors" needs a color like #ffd84a with its number of rows, and all rows together are those of the glass');
     }
     if (s.hand !== undefined) checkHand(item, s, pins, (what) => bad(where, what));
     if (s.moves !== undefined) {

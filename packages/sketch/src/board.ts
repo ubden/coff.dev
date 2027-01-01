@@ -209,6 +209,34 @@ const MORE: Record<string, Lines> = {
   'adafruit/fruit-jam': [[99, 99]],
 };
 
+/** The second SPI of boards with a chip of Raspberry Pi where it is not on the pins of a Pico (pins_arduino.h): SCK, MOSI, MISO and SS, or nothing when a program has to name them. */
+const SPI1: Record<string, readonly [sck: number, mosi: number, miso: number, ss: number] | undefined> = {
+  'adafruit/feather-rp2040': undefined,
+  'adafruit/feather-rp2040-adalogger': [18, 19, 20, 23],
+  'adafruit/feather-rp2350': undefined,
+  'adafruit/fruit-jam': [30, 31, 28, 46],
+  'adafruit/itsybitsy-rp2040': undefined,
+  'adafruit/kb2040': undefined,
+  'adafruit/macropad-rp2040': [26, 27, 28, 31],
+  'adafruit/metro-rp2040': undefined,
+  'adafruit/metro-rp2350': [34, 35, 36, 39],
+  'adafruit/qt-py-rp2040': undefined,
+  'arduino/nano-rp2040-connect': [14, 11, 8, 5],
+  'cytron/maker-nano-rp2040': undefined,
+  'cytron/maker-pi-rp2040': [10, 12, 11, 15],
+  'cytron/maker-uno-rp2040': undefined,
+  'cytron/motion-2350-pro': undefined,
+  'dfrobot/beetle-rp2040': undefined,
+  'pimoroni/plasma-2350': undefined,
+  'pimoroni/tiny-2040': undefined,
+  'pimoroni/tiny-2350': [26, 27, 28, 29],
+  'seeed/xiao-rp2040': undefined,
+  'seeed/xiao-rp2350': [10, 11, 12, 9],
+  'sparkfun/pro-micro-rp2040': undefined,
+  'sparkfun/pro-micro-rp2350': undefined,
+  'sparkfun/thing-plus-rp2040': [14, 15, 12, 9],
+};
+
 /** Serial1 and so on of boards whose contacts RX and TX do not belong to the line that they usually do. An empty place is a line without contacts. */
 const LINES: Record<string, readonly (Lines[number] | undefined)[]> = {
   'adafruit/feather-esp32-s2': [[38, 39], undefined],
@@ -424,7 +452,7 @@ const NAMES: Record<string, Record<string, string>> = {
   'pimoroni/plasma-2350': { PIN_LED_R: '16', PIN_LED_G: '17', PIN_LED_B: '18', PIN_NEOPIXEL: '15', I2C_SDA: '20', I2C_SCL: '21' },
   'adafruit/fruit-jam': { PIN_NEOPIXEL: '32', NUM_NEOPIXEL: '5', PIN_BUTTON1: '0', PIN_BUTTON2: '4', PIN_BUTTON3: '5', PIN_5V_EN: '11', PIN_SD_DETECT: '33', PIN_SD_DAT3_CS: '39', MISO: '36', MOSI: '35', SCK: '34', SS: '39' },
   'adafruit/metro-rp2350': { PIN_NEOPIXEL: '25', NUM_NEOPIXEL: '1', PIN_BUTTON: '24', PIN_USB_HOST_DP: '32', PIN_USB_HOST_DM: '33', PIN_5V_EN: '29', PIN_SD_CLK: '34', PIN_SD_CMD_MOSI: '35', PIN_SD_DAT0_MISO: '36', PIN_SD_DAT3_CS: '39', PIN_SD_DETECT: '40' },
-  'adafruit/macropad-rp2040': { PIN_SWITCH: '0', PIN_SPEAKER_ENABLE: '14', PIN_SPEAKER: '16', PIN_ROTB: '17', PIN_ROTA: '18', PIN_NEOPIXEL: '19', NUM_NEOPIXEL: '12' },
+  'adafruit/macropad-rp2040': { OLED_CS: '22', OLED_RST: '23', OLED_DC: '24', PIN_SWITCH: '0', PIN_SPEAKER_ENABLE: '14', PIN_SPEAKER: '16', PIN_ROTB: '17', PIN_ROTA: '18', PIN_NEOPIXEL: '19', NUM_NEOPIXEL: '12' },
   'adafruit/feather-rp2350': { PIN_NEOPIXEL: '21', NUM_NEOPIXEL: '1', SS: '21' },
   'adafruit/feather-rp2040-adalogger': { PIN_NEOPIXEL: '17', PIN_BUTTON: '7', PIN_SD_CLK: '18', PIN_SD_CMD_MOSI: '19', PIN_SD_DAT0_MISO: '20', PIN_SD_DAT3_CS: '23', PIN_CARD_DETECT: '16', SS: '13' },
   'adafruit/circuit-playground-express': { PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', PIN_BUTTON1: '4', PIN_BUTTON2: '5', D4: '4', D5: '5', D7: '7', D8: '8', D11: '25', D12: '26', D13: '13' },
@@ -790,7 +818,9 @@ function read(item: Item, python: boolean): Board | undefined {
   const lines: Chip['lines'] = {};
   const second = SECOND[item.id] ?? (family === 'rp2040' && !ONE_WIRE.test(item.id) ? ([26, 27] as const) : undefined);
   if (second) [lines.sda1, lines.scl1] = second;
-  for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
+  const spi1 = item.id in SPI1 ? SPI1[item.id] : ([14, 15, 12, 13] as const);
+  if (family === 'rp2040' && spi1) lines.spi1 = spi1;
+  for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as Lowercase<typeof word>] = names[word];
 
   const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
   // The Digispark counts its analog pins in another order.

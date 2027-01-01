@@ -23,7 +23,7 @@
     {"use": "mounting-hole", "at": [10, 2.1], "d": 2.2},
     {"use": "mounting-hole", "at": [40, 12.1], "d": 2.2},
     {"use": "silk-frame", "at": [14.92, 12.05], "w": 25.6, "h": 17.4, "width": 0.15},
-    {"use": "screen", "id": "screen", "at": [14.92, 10.55], "w": 21.74, "h": 10.86, "frame": [1.5, 1.5, 1.5, 4.54], "kind": "oled", "pixels": [128, 64], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Üstteki 16 satır sarı, alttaki 48 satır mavi yanar. Renkler camın içindedir, programla değişmez.", "en": "The upper 16 rows shine yellow, the lower 48 blue. The colours are fixed in the glass, a program cannot change them."}},
+    {"use": "screen", "id": "screen", "at": [14.92, 10.55], "w": 21.74, "h": 10.86, "frame": [1.5, 1.5, 1.5, 4.54], "kind": "oled", "pixels": [128, 64], "colors": [["#ffd84a", 16], ["#5cb8ff", 48]], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Üstteki 16 satır sarı, alttaki 48 satır mavi yanar. Renkler camın içindedir, programla değişmez.", "en": "The upper 16 rows shine yellow, the lower 48 blue. The colours are fixed in the glass, a program cannot change them."}},
     {"use": "mounting-hole", "id": "spi", "at": [36.69, 4.43], "d": 1.1, "ring": 0.4, "title": {"tr": "SPI delikleri", "en": "SPI holes"}, "info": {"tr": "Ekran SPI ile de bağlanabilir. Bunun için önce arkadaki ince yolları kesmek, sonra köprüleri SPI tarafına lehimlemek gerekir.", "en": "The display can be connected with SPI too. For that you first cut the thin tracks on the back and then solder the bridges to the SPI side."}},
     {"use": "mounting-hole", "at": [36.69, 6.97], "d": 1.1, "ring": 0.4},
     {"use": "mounting-hole", "at": [36.69, 9.51], "d": 1.1, "ring": 0.4},
@@ -60,6 +60,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The program shows all dots in one colour. That the yellow part is 16 rows high is read from the photo. The holes for SPI are drawn but cannot be wired. The page names no current."
+    "open": "That the yellow part is 16 rows high is read from the photo. The holes for SPI are drawn but cannot be wired. The page names no current."
   }
 }
