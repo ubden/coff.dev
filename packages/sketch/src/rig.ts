@@ -10,6 +10,7 @@ import type { Engine, Language, Program } from './engine.ts';
 import { placed } from './files.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
+import { photoOf } from './libraries/camera.ts';
 import type { Library } from './library.ts';
 import { FnRef, Machine, type Chip, type World } from './machine.ts';
 import { second, SMALL_TASKS } from './tasks.ts';
@@ -20,6 +21,7 @@ import type { Talk } from './talk.ts';
 import { SORTING } from './sorting.ts';
 import { PLAIN, through } from './uart.ts';
 import type { More } from './units.ts';
+import type { Picture } from './view.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
@@ -363,6 +365,13 @@ export class Controller implements World {
     this.touchPins.add(pin);
     this.used.add(pin);
     return this.touching.has(pin) || !!this.board.ids.get(pin)?.some((id) => this.rig.bench.feels(this.uid, id));
+  }
+
+  sees = (): number => this.rig.bench.sense(this.uid, 'view');
+
+  /** The last picture its program took. */
+  get photo(): Picture | undefined {
+    return this.machine instanceof Machine ? photoOf(this.machine) : undefined;
   }
 
   /** Nothing that its program opened is there any more. */

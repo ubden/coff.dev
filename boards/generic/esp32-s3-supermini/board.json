@@ -111,6 +111,7 @@
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1.1: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "wiki", "where": "Product parameters: 4 MB flash inside, chip ESP32S3FH4R2; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.3 MB of it is for your program; the setting can be changed."}},
     "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 2 MB PSRAM of the ESP32-S3FH4R2: Table 1-1", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Çipte ayrıca 2 MB ek bellek (PSRAM) var; Arduino'da PSRAM ayarından açılır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The chip also has 2 MB of extra memory (PSRAM); switch it on with the PSRAM setting in Arduino."}},
+    "psramKilobytes": {"value": 2048, "source": "datasheet", "where": "Table 1-1, ESP32-S3FH4R2: 2 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

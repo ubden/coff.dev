@@ -118,6 +118,7 @@
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Features, page 3: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "wemos", "where": "Features: 4MB Flash, 2MB PSRAM; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.3 MB of it is for your program; the setting can be changed."}},
     "ramKilobytes": {"value": 320, "source": "datasheet", "where": "Features, page 3: SRAM 320 KB", "when": {"tr": "WiFi de bu belleği kullanır; programına daha azı kalır.", "en": "WiFi uses part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 2048, "source": "wemos", "where": "Features: 2MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

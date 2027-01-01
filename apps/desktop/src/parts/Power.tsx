@@ -10,6 +10,7 @@ import { BURNT, T } from '../texts.ts';
 import { ChipControls, ChipTroubles } from './ChipControls.tsx';
 import { Files } from './Files.tsx';
 import { FeedNow, Unpowered } from './Feed.tsx';
+import { LastPhoto } from './LastPhoto.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
 import { Phone } from './Phone.tsx';
@@ -174,6 +175,7 @@ export function ItemHands(props: Handed) {
     <>
       <Turned {...props} />
       {props.item.senses?.map((sense) => <Around key={sense.id} {...props} sense={sense} />)}
+      {props.item.camera && <LastPhoto photo={props.run?.photo(props.placed.uid)} />}
       {props.item.own && <ChipControls {...props} />}
       <Contacts {...props} />
     </>
@@ -181,7 +183,7 @@ export function ItemHands(props: Handed) {
 }
 
 /** A remote control. A button is held down as long as a finger or a key is on it, but long enough for one message. */
-function Remote({ title, buttons, value, set }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void }) {
+function Remote({ title, buttons, value, set, stays }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void; stays: boolean }) {
   const change = useRef(set);
   change.current = set;
   const since = useRef(0);
@@ -201,13 +203,17 @@ function Remote({ title, buttons, value, set }: { title: string; buttons: readon
           type="button"
           className={`press ${value === i + 1 ? 'down' : ''}`}
           aria-pressed={value === i + 1}
-          onPointerDown={() => down(i)}
-          onPointerUp={up}
-          onPointerLeave={up}
-          onPointerCancel={up}
-          onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && down(i)}
-          onKeyUp={up}
-          onBlur={up}
+          {...(stays
+            ? { onClick: () => set(value === i + 1 ? 0 : i + 1) }
+            : {
+                onPointerDown: () => down(i),
+                onPointerUp: up,
+                onPointerLeave: up,
+                onPointerCancel: up,
+                onKeyDown: (e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && down(i),
+                onKeyUp: up,
+                onBlur: up,
+              })}
         >
           {label}
         </button>
@@ -220,12 +226,12 @@ function Remote({ title, buttons, value, set }: { title: string; buttons: readon
 function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense }) {
   const text = useText();
   const number = useNumber();
-  const { id, title, unit, min, max, start, step, wide, flips, buttons } = senseOf(sense);
+  const { id, title, unit, min, max, start, step, wide, flips, buttons, stays = false } = senseOf(sense);
   // On a robot it is the floor that decides.
   const noticed = run?.noticed(placed.uid)?.sense?.[id];
   const value = noticed ?? hands.get(placed.uid)?.sense?.[id] ?? start;
   const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
-  if (buttons) return <Remote title={text(title)} buttons={buttons.map((b) => (typeof b === 'string' ? b : text(b)))} value={value} set={set} />;
+  if (buttons) return <Remote title={text(title)} buttons={buttons.map((b) => (typeof b === 'string' ? b : text(b)))} value={value} set={set} stays={stays} />;
   if (flips)
     return (
       <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} onClick={() => set(value ? 0 : 1)}>

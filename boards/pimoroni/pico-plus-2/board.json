@@ -187,6 +187,7 @@
     "clockMegahertz": {"value": 150, "source": "shop", "where": "Features: up to 150MHz"},
     "flashKilobytes": {"value": 16384, "source": "shop", "where": "Features: 16MB of QSPI flash"},
     "ramKilobytes": {"value": 520, "source": "shop", "where": "Features: 520KB of SRAM; 8 MB of PSRAM come on top as a separate chip", "when": {"tr": "Çipin içindeki bellek. Kartta buna ek olarak 8 MB'lık ayrı bir bellek (PSRAM) vardır.", "en": "The memory inside the chip. The board also carries a separate memory (PSRAM) of 8 MB."}},
+    "psramKilobytes": {"value": 8192, "source": "shop", "where": "Features: 8 MB of PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "analogFreq = 1000", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

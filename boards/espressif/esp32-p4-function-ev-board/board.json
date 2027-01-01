@@ -522,6 +522,7 @@
     "clockMegahertz": {"value": 400, "source": "datasheet", "where": "Features, High-Performance system: dual-core processor up to 400 MHz; 360 MHz for chips before v3.00 in boards.txt (source boards)", "when": {"tr": "Çipin en yüksek hızı. Arduino, 3.00'dan eski çipleri 360 MHz ile çalıştırır.", "en": "Highest speed of the chip. Arduino runs chips older than v3.00 at 360 MHz."}},
     "flashKilobytes": {"value": 16384, "source": "guide", "where": "Key components, SPI flash: 16 MB; room for programs 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun ilk ayarında bunun yaklaşık 1,3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the first setting of Arduino about 1.3 MB of it is for your program; the setting can be changed."}},
     "ramKilobytes": {"value": 768, "source": "datasheet", "where": "Features, memory: 768 KB HP L2MEM; up to 32 MB PSRAM from the overview in the user guide", "when": {"tr": "Çipin içindeki hızlı bellek. Aynı kılıfta 32 MB'a kadar ek bellek (PSRAM) de vardır.", "en": "The fast memory of the chip. Up to 32 MB of extra memory (PSRAM) sits in the same case."}},
+    "psramKilobytes": {"value": 32768, "source": "guide", "where": "Overview: up to 32 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

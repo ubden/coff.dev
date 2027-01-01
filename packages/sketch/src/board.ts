@@ -680,6 +680,13 @@ export function stampOf(at: Date, timeZone?: string): { __DATE__: string; __TIME
   return { __DATE__: `"${part({ month: 'short' })} ${part({ day: 'numeric' }).padStart(2)} ${part({ year: 'numeric' })}"`, __TIME__: `"${part({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })}"` };
 }
 
+/** What belongs to the board and not to its chip: extra memory and a camera. */
+function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera'> {
+  const psram = limitOf(item, 'psramKilobytes')?.value;
+  const { sensor, pins, lamp, socket } = item.camera ?? {};
+  return { ...(psram && { psram: psram * 1024 }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+}
+
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
 export function boardOf(item: Item, language?: Language): Board | undefined {
   const python = language === 'python' && PRINTED.test(item.id);
@@ -865,7 +872,7 @@ function read(item: Item, python: boolean): Board | undefined {
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
+    chip: { ...outside(item, numbers), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

@@ -207,7 +207,8 @@
     "ioMilliampsTotal": {"value": 1500, "source": "datasheet", "where": "Table 5-1, cumulative IO output current (absolute maximum rating)", "when": {"tr": "Çipin kesin sınırı, çalışma değeri değil. Kartın güç devresi bu kadar akım veremez.", "en": "Absolute limit of the chip, not a working value. The power supply of the board cannot give this much."}},
     "adcVoltsMax": {"value": 2.9, "source": "datasheet", "where": "Table 5-6, ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1.1"},
-    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Hardware Information, SRAM: 512KB, PSRAM: 8MB", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Hardware Information, SRAM: 512KB, PSRAM: 8MB", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 8192, "source": "wiki", "where": "Hardware Information, SRAM: 512KB, PSRAM: 8MB"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "analog_frequency", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}},
     "flashKilobytes": {"value": 16384, "source": "wiki", "where": "Hardware Information, Flash: 16MB; room for programs 6553600 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 6,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 6.2 MB of it is for your program; the setting can be changed."}}
   },
@@ -217,6 +218,8 @@
     {"what": "usb-c", "source": "wiki", "where": "Basic Parameters: Type-C Input Voltage"},
     {"what": "battery-charger", "source": "wiki", "where": "Board Overview: ETA6003, Li-ion battery charging management chip"}
   ],
+  "senses": [{"id": "view"}],
+  "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 45, "SDA": 1, "SCL": 2, "D0": 39, "D1": 40, "D2": 41, "D3": 4, "D4": 7, "D5": 8, "D6": 46, "D7": 48, "VSYNC": 6, "HREF": 42, "PCLK": 5}, "socket": true, "source": "camera-pins", "where": "CAMERA_MODEL_DFRobot_FireBeetle2_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
   "guide": [
     {"text": {"tr": "Kartı USB-C kablosuyla bilgisayara bağla ve Arduino IDE'de \"DFRobot Firebeetle 2 ESP32-S3\" kartını seç. Seri ekranda yazı görmek için USB CDC On Boot ayarını Enabled yap.", "en": "Connect the board to the computer with a USB-C cable and choose the board \"DFRobot Firebeetle 2 ESP32-S3\" in the Arduino IDE. To see text in the serial monitor, set USB CDC On Boot to Enabled."}},
     {"text": {"tr": "Kartın üstündeki D ve A adları programda da çalışır: digitalWrite(D7, HIGH) gibi. D7 burada GPIO9'dur; yalnız 7 yazarsan D5'e gidersin.", "en": "The D and A names on the board work in your program too, for example digitalWrite(D7, HIGH). D7 is GPIO9 here; if you write only 7 you reach D5."}, "pins": ["GPIO9", "GPIO7"]},
@@ -234,7 +237,8 @@
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-30"},
-    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32-S3), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"}
+    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32-S3), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"},
+    {"id": "camera-pins", "title": "Arduino core for the ESP32: camera_pins.h of the example CameraWebServer, Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Outline 25.4 x 60 mm, holes, pins and all parts: positions measured in DFRobot's dimension drawing V1.2. Colours: board picture for version V1.2 on the DFRobot wiki. Drawn from scratch, without the print on the module.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "Drawn as the newest board in DFRobot's file V1.2; it carries the number 130 next to the battery socket. DFRobot states no current for the 3V3 and VCC pins; the value is that of a computer's USB port. The colours of the two small lights could not be confirmed, so they are drawn white."}

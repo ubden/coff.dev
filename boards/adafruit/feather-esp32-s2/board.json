@@ -167,7 +167,8 @@
     "adcVoltsMax": {"value": 2.3, "source": "datasheet", "where": "Table 5-6, page 50, effective range with ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (ATTEN3).", "en": "At the widest measuring range (ATTEN3)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Features, page 3: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "guide", "where": "Overview page, Features: 4 MByte of Flash and 2 MByte of PSRAM; room for programs 2883584 bytes in boards.txt (source \"boards\"), first choice of adafruit_feather_esp32s2.menu.PartitionScheme", "when": {"tr": "Arduino'nun ilk ayarında bunun yaklaşık 2,7 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the first setting of Arduino about 2.7 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 320, "source": "datasheet", "where": "Features, page 3: SRAM 320 KB; PSRAM from the overview page of the guide", "when": {"tr": "WiFi de bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 2 MB PSRAM var.", "en": "WiFi uses part of it too, so less is left for your program. The board also has 2 MB of PSRAM."}},
+    "ramKilobytes": {"value": 320, "source": "datasheet", "where": "Features, page 3: SRAM 320 KB; PSRAM from the overview page of the guide", "when": {"tr": "WiFi de bu belleği kullanır; programına daha azı kalır.", "en": "WiFi uses part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 2048, "source": "guide", "where": "Overview page, Features: 2 MByte of PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

@@ -97,7 +97,8 @@
     "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1: up to 240 MHz"},
     "flashKilobytes": {"value": 8192, "source": "guide", "where": "Pinouts page, ESP32 Module: 8 MB Flash and 2 MB PSRAM; room for programs 3342336 bytes in boards.txt (source \"boards\"), adafruit_itsybitsy_esp32.menu.PartitionScheme.default_8MB", "when": {"tr": "Arduino'nun ilk ayarında bunun yaklaşık 3,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the first setting of Arduino about 3.2 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Section 4.1.2: 520 KB of on-chip SRAM; 2 MB of PSRAM from the guide", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 2 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 2 MB of PSRAM."}},
+    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Section 4.1.2: 520 KB of on-chip SRAM; 2 MB of PSRAM from the guide", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 2048, "source": "guide", "where": "Pinouts page, ESP32 Module: 2 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "esp32-hal-ledc.c: analog_frequency = 1000", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

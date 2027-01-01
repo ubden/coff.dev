@@ -14,6 +14,8 @@ export interface SenseKind {
   flips?: true;
   /** Labels of buttons, three in a row. The value is the number of the button that is held down, from 1, or 0. */
   buttons?: readonly (string | Text)[];
+  /** A button stays down until it is pressed again, or another one is. */
+  stays?: true;
 }
 
 /** What a person can change around a sensor while the power is on. */
@@ -55,6 +57,17 @@ export const SENSES = {
   pads: { title: { tr: 'Dokunulan uç', en: 'Pad that is touched' }, unit: '', min: 0, max: 12, start: 0, step: 1, buttons: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'] },
   /** Buttons on a module with eight digits. */
   keys: { title: { tr: 'Basılan düğme', en: 'Button that is pressed' }, unit: '', min: 0, max: 8, start: 0, step: 1, buttons: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] },
+  /** What stands before a camera. 0 is an empty room. The order is the one of `VIEWS` in packages/sketch/src/view.ts. */
+  view: {
+    title: { tr: 'Kameranın gördüğü', en: 'What the camera sees' },
+    unit: '',
+    min: 0,
+    max: 6,
+    start: 0,
+    step: 1,
+    stays: true,
+    buttons: [{ tr: 'Biri geldi', en: 'Somebody' }, { tr: 'Kedi', en: 'Cat' }, { tr: 'Kırmızı top', en: 'Red ball' }, { tr: 'Yeşil top', en: 'Green ball' }, { tr: 'Çizgi', en: 'Line' }, { tr: 'Karanlık', en: 'Dark' }],
+  },
   bend: { title: { tr: 'Bükülme', en: 'Bend' }, unit: '°', min: 0, max: 90, start: 0, step: 1 },
   uv: { title: { tr: 'Morötesi ışık (UV indeksi)', en: 'Ultraviolet light (UV index)' }, unit: '', min: 0, max: 11, start: 0, step: 0.1 },
   shaking: { title: { tr: 'Sallanıyor', en: 'It is shaken' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },

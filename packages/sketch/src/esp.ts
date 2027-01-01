@@ -4,6 +4,7 @@ import { RMT } from './esp-rmt.ts';
 import { chars } from './libraries/net-base.ts';
 import type { Functions, Library } from './library.ts';
 import type { Machine } from './machine.ts';
+import { memory as bytes } from './memory.ts';
 import { wake, wokenBy } from './sleep.ts';
 import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
 
@@ -109,6 +110,9 @@ const forEver = (m: Machine): number => {
   return 0;
 };
 
+/** Memory outside of the chip. Without any the program gets no address. */
+const extra = (m: Machine, n: number) => (n > (m.world.chip.psram ?? 0) ? 0 : bytes(n));
+
 /** What the ESP32 can do on top of the common functions. */
 export const ESP32: Library = {
   functions: {
@@ -157,8 +161,10 @@ export const ESP32: Library = {
     ...TIMERS,
     'bool setCpuFrequencyMhz(uint32_t megahertz)': (m: Machine, mhz: number) => (speeds.set(m, mhz), 1),
     'uint32_t getCpuFrequencyMhz()': speed,
-    // Nothing of the large extra memory is on the boards here.
-    'bool psramFound()': () => 0,
+    'bool psramFound()': (m: Machine) => Number(!!m.world.chip.psram),
+    'bool psramInit()': (m: Machine) => Number(!!m.world.chip.psram),
+    'void* ps_malloc(size_t bytes)': (m: Machine, n: number) => extra(m, n),
+    'void* ps_calloc(size_t count, size_t bytes)': (m: Machine, count: number, n: number) => extra(m, count * n),
     'bool btStop()': () => 1,
     'int ets_printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => {
       const text = format(m, pattern, values);
@@ -182,8 +188,8 @@ export const ESP32: Library = {
         'uint32_t getHeapSize()': () => 330_000,
         'uint32_t getMinFreeHeap()': () => 285_000,
         'uint32_t getMaxAllocHeap()': () => 110_000,
-        'uint32_t getPsramSize()': () => 0,
-        'uint32_t getFreePsram()': () => 0,
+        'uint32_t getPsramSize()': (m: Machine) => m.world.chip.psram ?? 0,
+        'uint32_t getFreePsram()': (m: Machine) => Math.max(0, (m.world.chip.psram ?? 0) - 1_400),
         'uint32_t getFlashChipSpeed()': () => 80_000_000,
       },
     },

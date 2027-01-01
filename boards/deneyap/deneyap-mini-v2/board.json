@@ -143,6 +143,7 @@
     "adcVoltsMax": {"value": 2.6, "source": "warnings", "where": "Analog Okumada Maksimum Gerilim", "when": {"tr": "Yaklaşık değer: ölçüm burada en yüksek sayıya (8191) ulaşır. Pine en çok 3,3 V verilir.", "en": "Approximate: the reading reaches its highest number (8191) here. The pin itself takes 3.3 V at most."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1.1"},
     "ramKilobytes": {"value": 320, "source": "specs", "where": "Teknik Özellikler: 320 KB SRAM, 2 MB PSRAM", "when": {"tr": "WiFi da bu belleği kullanır; programına daha azı kalır. Çipte ayrıca 2 MB PSRAM var.", "en": "WiFi uses part of it too, so less is left for your program. The chip also has 2 MB of PSRAM."}},
+    "psramKilobytes": {"value": 2048, "source": "specs", "where": "Teknik Özellikler: 320 KB SRAM, 2 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "analog_frequency", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}},
     "flashKilobytes": {"value": 4096, "source": "specs", "where": "Teknik Özellikler: 4 MB SPI Flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}}
   },

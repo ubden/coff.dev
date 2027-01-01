@@ -204,6 +204,8 @@ export const T = {
   release: t('Bırak', 'Let go'),
   way: t('Yönü', 'Position'),
   knob: t('Çevir', 'Turn'),
+  noPhoto: t('Program daha resim çekmedi.', 'The program has not taken a picture yet.'),
+  lastPhoto: t('Son çekilen resim', 'Last picture taken'),
   current: t('Akım', 'Current'),
   heat: t('Isı', 'Heat'),
   across: t('Üzerindeki gerilim', 'Voltage across it'),

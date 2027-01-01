@@ -51,6 +51,7 @@ export function CompareScreen({ ids }: { ids: string[] }) {
         limit('clockMegahertz'),
         { ...limit('flashKilobytes'), of: (i) => (i.limits.flashKilobytes ? amount(i.limits.flashKilobytes.value, 'KB') : i.limits.ramKilobytes ? text(COMPARE.card) : null) },
         limit('ramKilobytes'),
+        limit('psramKilobytes'),
       ],
     },
     {

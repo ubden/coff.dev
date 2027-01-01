@@ -69,7 +69,8 @@
     "adcVoltsMax": {"value": 2.5, "source": "board", "where": "Table 6-4, 11 dB attenuation (default)", "when": {"tr": "Arduino'nun normal ayarında. Daha yükseği doğru ölçülmez, 3,6 V'un üstü pini bozabilir.", "en": "With the normal setting of Arduino. Anything higher is not measured correctly, and more than 3.6 V can damage the pin."}},
     "clockMegahertz": {"value": 240, "source": "board", "where": "Table 1-1, Processor: up to 240 MHz"},
     "flashKilobytes": {"value": 8192, "source": "board", "where": "Table 1-1, Memory: on-board 8 MB Flash; program space 3342336 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 3 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Feature list of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Feature list of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 8192, "source": "board", "where": "Feature list: 8 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
@@ -81,6 +82,8 @@
     {"what": "sd-card", "source": "board", "where": "Section 2.3.3, MicroSD Card Interface Module"},
     {"what": "battery-charger", "source": "board", "where": "Table 1-1, Battery Charging: built-in PMIC"}
   ],
+  "senses": [{"id": "view"}],
+  "camera": {"sensor": "OV5640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 10, "SDA": 40, "SCL": 39, "D0": 15, "D1": 17, "D2": 18, "D3": 16, "D4": 14, "D5": 12, "D6": 11, "D7": 48, "VSYNC": 38, "HREF": 47, "PCLK": 13}, "source": "camera-pins", "where": "CAMERA_MODEL_XIAO_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
   "guide": [
     {"text": {"tr": "Üst kartı ana karta düz bastırarak oturt. Kutudan çıkan anteni alttaki küçük yuvarlak sokete tak.", "en": "Press the upper board straight onto the main board. Clip the antenna from the box onto the small round socket below it."}},
     {"text": {"tr": "USB-C kablosunu tak. Arduino IDE'de XIAO_ESP32S3 kartını seç ve Araçlar menüsünde PSRAM'i OPI PSRAM yap; kamera buna ihtiyaç duyar.", "en": "Plug in the USB-C cable. In the Arduino IDE choose the board XIAO_ESP32S3 and set PSRAM to OPI PSRAM in the Tools menu; the camera needs it."}},
@@ -97,7 +100,8 @@
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP32: pins of the board \"XIAO_ESP32S3\", Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h", "accessed": "2026-12-30"},
     {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-30"},
-    {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"}
+    {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"},
+    {"id": "camera-pins", "title": "Arduino core for the ESP32: camera_pins.h of the example CameraWebServer, Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Main board: outline and pins from the KiCad board file V1.5 of Seeed Studio, only its measurements were read. Upper board: outline and part positions from the DXF drawing v1.0 of the expansion board, size also in Series Datasheet, Table 7-10. Camera size and place: front pin picture in the wiki. Drawn from scratch.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "On the real board the upper board hides the edge pads below GND; here all pads are shown so that wires can be drawn. The size of the camera was measured in a picture. The holes D11 and D12 (GPIO42 and GPIO41, shared with the microphone) lie almost on D2 and 3V3 and are left out."}

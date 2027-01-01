@@ -443,7 +443,8 @@
     "ioMilliampsTotal": {"value": 1500, "source": "datasheet", "where": "Table 5-1, cumulative IO output current (absolute maximum rating)", "when": {"tr": "Çipin kesin sınırı, çalışma değeri değil. Kartın güç devresi bu kadar akım veremez.", "en": "Absolute limit of the chip, not a working value. The power supply of the board cannot give this much."}},
     "adcVoltsMax": {"value": 2.9, "source": "datasheet", "where": "Table 5-6, ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1.1"},
-    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Hardware Information, SRAM: 512 KB", "when": {"tr": "Ayrıca 8 MB ek bellek (PSRAM) var; kamera resimleri orada durur.", "en": "There are 8 MB of extra memory (PSRAM) as well; camera pictures are kept there."}},
+    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Hardware Information, SRAM: 512 KB"},
+    "psramKilobytes": {"value": 8192, "source": "wiki", "where": "Hardware Information"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "analog_frequency", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}},
     "flashKilobytes": {"value": 16384, "source": "wiki", "where": "Hardware Information, Flash: 16 MB; room for programs 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
     "supplyVoltsMin": {"value": 5, "source": "wiki", "where": "Basic Parameters, VM Input Voltage: 5-24V", "when": {"tr": "VM vidaları için. VIN vidalarına en az 7 V gerekir.", "en": "For the VM screws. The VIN screws need at least 7 V."}},
@@ -457,6 +458,8 @@
     {"what": "usb-c", "source": "wiki", "where": "On-board Function Diagram: Type-C USB port"},
     {"what": "sd-card", "source": "wiki", "where": "On-board Function Diagram: MicroSD, TF card slot"}
   ],
+  "senses": [{"id": "view"}],
+  "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 45, "SDA": 1, "SCL": 2, "D0": 39, "D1": 40, "D2": 41, "D3": 4, "D4": 7, "D5": 8, "D6": 46, "D7": 48, "VSYNC": 6, "HREF": 42, "PCLK": 5}, "socket": true, "source": "camera-pins", "where": "CAMERA_MODEL_DFRobot_Romeo_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"DFRobot Romeo ESP32-S3\" kartını seç. Seri ekranda yazı görmek için USB CDC On Boot ayarını Enabled yap.", "en": "Choose the board \"DFRobot Romeo ESP32-S3\" in the Arduino IDE. To see text in the serial monitor, set USB CDC On Boot to Enabled."}},
     {"text": {"tr": "Anahtarı OFF yap, robotun pilini VIN vidalarına bağla (7-24 V, artıya dikkat). JP1 atlaması takılıysa motorlar da bu pilden beslenir.", "en": "Set the switch to OFF and connect the battery of the robot to the VIN screws (7-24 V, mind the plus). With the JP1 jumper on, the motors run from this battery too."}, "pins": ["VIN", "VIN-"]},
@@ -475,7 +478,8 @@
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-30"},
-    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32-S3), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"}
+    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32-S3), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"},
+    {"id": "camera-pins", "title": "Arduino core for the ESP32: camera_pins.h of the example CameraWebServer, Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Outline, pin and part places: measured in DFRobot's dimension drawing V1.0 (CAD file) and compared with the board drawings of the schematics. Colours: function picture on the DFRobot wiki. Drawn from scratch.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "The picture shows version 1.0; version 1.1 has another 3.3 V converter and no pull-ups on the I2C line. DFRobot states neither the colour of the power light, nor which jumpers are fitted in the box, nor a current for the 3V3 pins (the value is that of a USB port). The wiki table gives 25.4x60 mm as the size; the drawing says 90x75 mm."}

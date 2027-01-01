@@ -78,8 +78,8 @@ function target(m: Machine, v: unknown, t: Type): Type {
 export function bytesOf(m: Machine, v: unknown, t: Type, count: number): number[] {
   const seen = v instanceof Ref ? views.get(v.at) : undefined;
   if (seen) {
-    const from = (v as Ref).i * seen.size;
-    return bytesOf(m, seen.ref, { k: 'ptr', to: seen.of }, from + count).slice(from);
+    const [near, rest] = nearest(m, seen.ref, seen.of, (v as Ref).i * seen.size);
+    return bytesOf(m, near, { k: 'ptr', to: seen.of }, rest + count).slice(rest);
   }
   if (typeof v === 'string') return Array.from({ length: count }, (_, i) => (i < v.length ? v.charCodeAt(i) & 255 : 0));
   const type = target(m, v, t);
@@ -97,7 +97,8 @@ export function bytesInto(m: Machine, v: unknown, t: Type, bytes: readonly numbe
   const seen = v instanceof Ref ? views.get(v.at) : undefined;
   if (seen) {
     const to: Type = { k: 'ptr', to: seen.of };
-    return bytesInto(m, seen.ref, to, [...bytesOf(m, seen.ref, to, (v as Ref).i * seen.size), ...bytes]);
+    const [near, rest] = nearest(m, seen.ref, seen.of, (v as Ref).i * seen.size);
+    return bytesInto(m, near, to, [...bytesOf(m, near, to, rest), ...bytes]);
   }
   const type = target(m, v, t);
   const list = (v as Ref).at;
@@ -113,6 +114,13 @@ export function bytesInto(m: Machine, v: unknown, t: Type, bytes: readonly numbe
 
 /** A list of registers that take a single byte or a half word in every place of the 32 bits, as those of the RP2040 do: 2.1.4 of its data sheet. */
 export const REPEATS = Symbol('repeats');
+
+/** The item in which the byte with this number lies, counted from an address, and its place inside. Long lists are not read from the start for it. */
+function nearest(m: Machine, ref: Ref, of: Type, at: number): [item: Ref, rest: number] {
+  const size = sizeOf(of, wideOf(m) ? WIDE : AVR);
+  const n = Math.floor(at / size);
+  return [new Ref(ref.at, ref.i + n), at - n * size];
+}
 
 /** Lists made by `seenAs`, with the memory behind them. */
 const views = new WeakMap<object, { ref: Ref; of: Type; size: number }>();
@@ -136,8 +144,9 @@ export function seenAs(m: Machine, ref: Ref, of: Type, as: Type): Ref {
       if (n < 0 || n >= own.length) return Reflect.get(own, key) as unknown;
       // The old item has the right form for a struct.
       const one = [isNum(as) ? 0 : fresh(m, as)];
-      bytesInto(m, new Ref(one, 0), to, bytesOf(m, ref, from, (n + 1) * each).slice(n * each));
-      return written(one[0], () => bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref(one, 0), to, each)]));
+      const [near, rest] = nearest(m, ref, of, n * each);
+      bytesInto(m, new Ref(one, 0), to, bytesOf(m, near, from, rest + each).slice(rest));
+      return written(one[0], () => bytesInto(m, near, from, [...bytesOf(m, near, from, rest), ...bytesOf(m, new Ref(one, 0), to, each)]));
     },
     set(own, key, value) {
       const n = place(key);
@@ -147,7 +156,8 @@ export function seenAs(m: Machine, ref: Ref, of: Type, as: Type): Ref {
         bytesInto(m, new Ref(ref.at, ref.i + Math.floor((n * each) / size(of))), from, Array.from({ length: size(of) }, (_, i) => narrow[i % each]!));
         return true;
       }
-      bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref([value], 0), to, each)]);
+      const [near, rest] = nearest(m, ref, of, n * each);
+      bytesInto(m, near, from, [...bytesOf(m, near, from, rest), ...bytesOf(m, new Ref([value], 0), to, each)]);
       return true;
     },
   });

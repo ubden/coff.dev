@@ -402,6 +402,9 @@ meter::-webkit-meter-suboptimum-value { background: var(--caution); }
 .remote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 220px; }
 .remote span { grid-column: 1 / -1; }
 .remote .press { padding: 7px 0; text-align: center; font-size: 14px; user-select: none; touch-action: none; }
+.photo { margin: 0; max-width: 240px; }
+.photo canvas { display: block; width: 100%; border: 1px solid var(--edge-strong); border-radius: 6px; }
+.photo figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 14px; }
 .press.down { background: var(--warm); border-color: var(--warm); color: var(--on-warm); }
 .colors { display: flex; gap: 8px; }
 .colors button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--edge-strong); }

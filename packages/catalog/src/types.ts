@@ -207,6 +207,21 @@ export interface Aboard {
   switched?: { by: string; at: 0 | 1; starts?: true };
 }
 
+/** The camera on a board, or the one that its socket is made for. */
+export interface Camera {
+  sensor: 'OV2640' | 'OV3660' | 'OV5640';
+  /** Numbers of the chip, as programs write them. -1: the line is not joined. */
+  pins: Record<(typeof CAMERA_LINES)[number], number>;
+  /** The pin of a bright lamp beside the camera. */
+  lamp?: string;
+  /** The board is sold without the camera. */
+  socket?: true;
+  source: string;
+  where?: string;
+}
+
+export const CAMERA_LINES = ['PWDN', 'RESET', 'XCLK', 'SDA', 'SCL', 'D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'VSYNC', 'HREF', 'PCLK'] as const;
+
 export interface Item {
   format: 1;
   /** "<brand>/<model>", equal to the folder. */
@@ -272,6 +287,7 @@ export interface Item {
   works?: Works;
   /** Chips on a board that its program talks to over lines of the board, such as the one behind its display. */
   aboard?: Aboard[];
+  camera?: Camera;
   /** For a chip that a person wrote. Items of the catalogue never have it. */
   own?: OwnChip;
   /** Short wiring instructions. */

@@ -149,7 +149,8 @@
     "adcVoltsMax": {"value": 3.15, "source": "warnings", "where": "Analog Okumada Maksimum Gerilim", "when": {"tr": "Yaklaşık değer: ölçüm burada en yüksek sayıya (4095) ulaşır. Pine en çok 3,3 V verilir.", "en": "Approximate: the reading reaches its highest number (4095) here. The pin itself takes 3.3 V at most."}},
     "clockMegahertz": {"value": 240, "source": "specs", "where": "Teknik Özellikler: 240 MHz, two cores"},
     "flashKilobytes": {"value": 4096, "source": "specs", "where": "Teknik Özellikler: 4 MB SPI Flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 520, "source": "specs", "where": "Teknik Özellikler: 520 KB SRAM, 8 MB PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "ramKilobytes": {"value": 520, "source": "specs", "where": "Teknik Özellikler: 520 KB SRAM, 8 MB PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 8192, "source": "specs", "where": "Teknik Özellikler: 520 KB SRAM, 8 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
@@ -160,6 +161,8 @@
     {"what": "sd-card", "source": "specs", "where": "Teknik Özellikler: SD Kart"},
     {"what": "battery-charger", "source": "specs", "where": "Teknik Özellikler: Li-Po Batarya Şarjı"}
   ],
+  "senses": [{"id": "view"}],
+  "camera": {"sensor": "OV2640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 32, "SDA": 33, "SCL": 25, "D0": 19, "D1": 22, "D2": 23, "D3": 21, "D4": 18, "D5": 26, "D6": 35, "D7": 34, "VSYNC": 36, "HREF": 39, "PCLK": 5}, "socket": true, "source": "camera-pins", "where": "CAMD2 to CAMD9 are the lines D0 to D7"},
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Arduino IDE'ye Deneyap kart paketini ekle ve \"Deneyap Kart 1A\"yı seç.", "en": "Connect the board to the computer with a micro USB cable. Add the Deneyap board package to the Arduino IDE and choose \"Deneyap Kart 1A\"."}},
     {"text": {"tr": "Kablo bağlamadan ilk denemeyi yap: renkli ışık D12'ye, BUT düğmesi D8'e bağlıdır.", "en": "Make a first try without any wires: the colour light is on D12 and the BUT button on D8."}, "pins": ["D12", "D8"]},
@@ -182,7 +185,8 @@
     {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "shop", "title": "Deneyap Kart 1A product photos, Deneyap Kart Mağaza", "url": "https://magaza.deneyapkart.org/tr/product/detail/deneyap-kart-1a", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32 Series Datasheet v5.3, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "accessed": "2026-12-30"},
-    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"}
+    {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"},
+    {"id": "camera-pins", "title": "Arduino core for the ESP32: pins_arduino.h of the variant deneyapkart1A, Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/deneyapkart1A/pins_arduino.h", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Outline, notches, pin positions and the positions of module, buttons, colour light and sockets: technical drawing of the maker. Small parts: measured on the board picture in the maker's pin diagram. Colours: product photos of the maker. Drawn from scratch, without the logo.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "Drawn is the first version of the Deneyap Kart 1A (print on the back: mpv1.0, 20211110) with micro USB and ESP32-WROVER-E; Deneyap Kart 1A v2 has another processor (ESP32-S3) and other GPIO numbers, so it needs its own file. The colours of the lights RX, TX, ŞARJ and GÜÇ could not be confirmed: their bodies are clear on the photos, so they are drawn white. The pin names are printed on the back only; the front prints RGB, RX, TX, ŞARJ, GÜÇ, RES and BUT. The camera connector and the memory card slot sit on the back and are not visible in the drawing. The RX and TX lights are wired from 3.3 V to the lines (schematic), so they are on while the line is low. The maker's table gives a supply range of 3.0 to 5.5 V, the list of features 3.3 to 5.5 V; the narrower one is used. Which way the maker's own battery wires are arranged was not checked; the contact order VBAT and GND comes from the technical pages. The value for VBAT is the upper end of the range 3.3 to 4.2 V; the maker states no current for this pin."}

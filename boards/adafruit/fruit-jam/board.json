@@ -264,7 +264,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "rp2350", "where": "Table 1685, ADC input range up to ADC_AVDD"},
     "clockMegahertz": {"value": 150, "source": "rp2350", "where": "Chapter 1, key features: Dual Cortex-M33 or Hazard3 processors at 150 MHz"},
     "flashKilobytes": {"value": 16384, "source": "guide", "where": "Pinout page, Microcontroller, Flash, and PSRAM: 16 MB QSPI Flash"},
-    "ramKilobytes": {"value": 520, "source": "rp2350", "where": "Chapter 1, key features: 520 kB on-chip SRAM", "when": {"tr": "Çipin içindeki. Kartta ayrıca 8 MB ek bellek (PSRAM) var.", "en": "Inside the chip. The board also has 8 MB of extra memory (PSRAM)."}},
+    "ramKilobytes": {"value": 520, "source": "rp2350", "where": "Chapter 1, key features: 520 kB on-chip SRAM", "when": {"tr": "Çipin içindeki.", "en": "Inside the chip."}},
+    "psramKilobytes": {"value": 8192, "source": "guide", "where": "Pinout page, Microcontroller, Flash, and PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "where": "analogFreq = 1000", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

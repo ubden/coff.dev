@@ -176,6 +176,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['Adafruit PWM Servo Driver Library', 'Adafruit_PWMServoDriver.h', 'PCA9685 ile on altı servo ya da LED', 'Sixteen servos or LEDs with a PCA9685'],
   ],
   input: [
+    ['esp_camera', 'esp_camera.h img_converters.h', 'ESP32-CAM ve benzeri kartların kamerası', 'The camera of the ESP32-CAM and boards like it', ['esp32']],
     ['Bounce2', 'Bounce2.h', 'Bir basışı bir kez sayan düğme', 'Buttons that count one press only once'],
     ['ezButton', 'ezButton.h', 'Basışları sayan düğme', 'Buttons that count how often they were pressed'],
     ['OneButton', 'OneButton.h', 'Tek düğmede tek, çift ve uzun basış', 'One, two and long presses on one button'],
@@ -414,7 +415,7 @@ const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en
 export const boardsWith = ({ chips }: Pick<BuiltIn, 'chips'>): Text | undefined => chips && { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') };
 
 /** Names that a program may write too, but that nobody looks for as a library: pieces of the language, fonts, second names, drivers that only come with others, and headers whose message says what to take instead. */
-export const PIECES = /^(Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
+export const PIECES = /^(Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
 
 /** The library behind a header or a module. */
 export const builtIn = (head: string, language: BuiltIn['language'] = 'arduino'): BuiltIn | undefined => BUILT_IN.find((l) => l.language === language && l.heads.includes(head));

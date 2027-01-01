@@ -1,3 +1,4 @@
+import { chars } from './net-base.ts';
 import { takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import { Ref, type FnRef, type Machine } from '../machine.ts';
@@ -220,7 +221,7 @@ const quit = (m: Machine): number => {
 export const ESP_ERR: Library = {
   code: 'typedef int esp_err_t;',
   constants: ERRORS,
-  functions: { 'text esp_err_to_name(int code)': (_m: Machine, code: number) => Object.entries(ERRORS).find(([, v]) => v === code)?.[0] ?? 'UNKNOWN ERROR' },
+  functions: { 'const char* esp_err_to_name(int code)': (_m: Machine, code: number) => chars(Object.entries(ERRORS).find(([, v]) => v === code)?.[0] ?? 'UNKNOWN ERROR') },
 };
 
 const BYTES: Type = { k: 'ptr', to: { k: 'num', name: 'uint8_t', size: 1, signed: false } };

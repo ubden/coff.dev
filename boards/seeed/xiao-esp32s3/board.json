@@ -78,7 +78,8 @@
     "adcVoltsMax": {"value": 2.5, "source": "board", "where": "Table 6-4, 11 dB attenuation (default)", "when": {"tr": "Arduino'nun normal ayarında. Daha yükseği doğru ölçülmez, 3,6 V'un üstü pini bozabilir.", "en": "With the normal setting of Arduino. Anything higher is not measured correctly, and more than 3.6 V can damage the pin."}},
     "clockMegahertz": {"value": 240, "source": "board", "where": "Table 1-1, Processor: up to 240 MHz"},
     "flashKilobytes": {"value": 8192, "source": "board", "where": "Table 1-1, Memory: on-board 8 MB Flash; program space 3342336 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 3 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Table 1-1 of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Table 1-1 of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "psramKilobytes": {"value": 8192, "source": "board", "where": "Table 1-1: 8 MB PSRAM"},
     "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [

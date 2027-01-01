@@ -255,6 +255,11 @@ export const LIMITS = {
     label: { tr: 'Çalışma belleği (RAM)', en: 'Working memory (RAM)' },
     plain: { tr: 'Program çalışırken kullandığı yer. Büyük ekran resimleri ve uzun yazılar burayı doldurur.', en: 'Room the program uses while it runs. Large pictures and long texts fill it up.' },
   },
+  psramKilobytes: {
+    unit: 'KB',
+    label: { tr: 'Ek bellek (PSRAM)', en: 'Extra memory (PSRAM)' },
+    plain: { tr: 'Çipin kendi belleğine sığmayan şeyler için: kamera resimleri, ses ve büyük listeler.', en: 'For what does not fit into the memory of the chip: pictures of a camera, sound and long lists.' },
+  },
   pwmHertz: {
     unit: 'Hz',
     label: { tr: 'PWM hızı', en: 'PWM speed' },

@@ -77,7 +77,7 @@ Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then 
 
 `pwmHertz` is the speed of PWM on a board when a program sets nothing else. Pins with another speed get their own.
 
-Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program) and `ramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
+Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program), `ramKilobytes` and, where there is a chip for it, `psramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
 
 `ioMilliampsTotal` is what all outputs may give together. With power on, the app adds up the pins of a board; at a chip it looks at the current through the supply and ground legs.
 
@@ -165,6 +165,17 @@ A chip that is soldered on a board stands in `aboard`, for example the display o
 - `legs` names the legs of the chip and the pin of the board behind each. That pin stands in `pins` or in `internal`. `SDA`, `SCL`, `SCK`, `MOSI`, `MISO` and `CS` also tell what the leg is for; with `T_` in front they belong to the touch chip of a display.
 - `screen` is the `id` of the display in `drawing`. `turned` is 90, 180 or 270 when the glass lies turned on the board: so far clockwise from the place in which the chip shows an upright picture.
 - `switched`: the chip has power only while this pin of the board is at `at`. Until the program sets the pin there is none; `"starts": true` belongs to boards where a resistor or the start-up code of the core sees to it.
+
+A board with a camera, or with a socket for one, names it in `camera`:
+
+```json
+"senses": [{"id": "view"}],
+"camera": {"sensor": "OV2640", "pins": {"PWDN": 32, "RESET": -1, "XCLK": 0, "SDA": 26, "SCL": 27, "D0": 5, "D1": 18, "D2": 19, "D3": 21, "D4": 36, "D5": 39, "D6": 34, "D7": 35, "VSYNC": 25, "HREF": 23, "PCLK": 22}, "lamp": "IO4", "source": "camera-pins"}
+```
+
+- `pins` has the numbers of the chip as programs write them, -1 for a line that is not joined. The lists of Espressif count the data lines from Y2 to Y9; here they are D0 to D7.
+- `lamp` is the pin of a bright lamp beside the camera. `"socket": true` belongs to boards that are sold without the camera.
+- The sense `view` lets a person choose what the camera sees. The pictures are drawn in [packages/sketch/src/view.ts](../packages/sketch/src/view.ts).
 
 `ohms` belongs to chips that measure a current through a small resistor on the module (`ina226`, `ina260`, `ina3221`; the `ina219` has 0.1 Ω without it) and to resistors with a sliding contact that a program moves (`mcp4131`, `x9c103`: the resistance between the two ends).
 

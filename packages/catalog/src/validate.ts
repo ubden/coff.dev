@@ -3,7 +3,7 @@ import { isLimitName, type LimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
-import { BUS_FUNCTIONS, PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
+import { BUS_FUNCTIONS, CAMERA_LINES, PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 import { checkWorks, jobOf } from './works.ts';
 
 const KINDS = ['board', 'part'];
@@ -12,7 +12,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'aboard', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
 const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'turned', 'switched'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'ownSupply'];
 
@@ -278,6 +278,16 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (chip.screen !== undefined && !item.drawing.some((s) => s.use === 'screen' && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
     if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
     if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');
+  }
+  if (item.camera) {
+    const { sensor, pins: lines, lamp, source } = item.camera;
+    if (item.kind !== 'board') bad('camera', 'only a board has one');
+    if (!['OV2640', 'OV3660', 'OV5640'].includes(sensor)) bad('camera', `unknown sensor "${sensor}"`);
+    for (const line of CAMERA_LINES) if (!Number.isInteger(lines?.[line]) || lines[line] < -1) bad('camera', `"${line}" needs the number of a pin, or -1`);
+    for (const line of Object.keys(lines ?? {})) if (!(CAMERA_LINES as readonly string[]).includes(line)) bad('camera', `unknown line "${line}"`);
+    if (lamp !== undefined && !item.pins.some((p) => p.id === lamp)) bad('camera', `there is no pin "${lamp}"`);
+    if (!item.senses?.some((s) => s.id === 'view')) bad('camera', 'needs "view" in "senses", for what it sees');
+    cites('camera', source);
   }
   if (item.works) {
     checkWorks(item.works, pins, new Set(item.senses?.map((s) => s.id)), (what) => bad('works', what));

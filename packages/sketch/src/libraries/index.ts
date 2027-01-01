@@ -4,6 +4,7 @@ import { PICO_HEADERS } from '../pico/index.ts';
 import { AIR } from './air.ts';
 import { BLE } from './ble.ts';
 import { BUS } from './bus.ts';
+import { CAMERA } from './camera.ts';
 import { CLIMATE } from './climate.ts';
 import { FONT_HEADERS } from './gfx-fonts.ts';
 import { GFX } from './gfx.ts';
@@ -58,6 +59,7 @@ export const HEADERS: Record<string, Library> = {
   ...MOTION,
   ...GLOW,
   ...PANELS,
+  ...CAMERA,
   ...BUS,
   ...STD,
   ...ESP_HEADERS,

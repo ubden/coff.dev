@@ -1,7 +1,7 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type More, type Net, type Talk } from '@coff/sketch';
+import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Photo, type More, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
@@ -104,6 +104,9 @@ export class Run {
     const wire = (id: string) => (id === boardOfCable(id) ? now.wire!(id) : this.source.wire!(id));
     return { ...this.source, wire, read: (uid, pin) => (pin === 'sound' ? this.source.read(uid, pin) : (this.glow(uid, pin) ?? now.read(uid, pin))) };
   }
+
+  /** The last picture that the program of a board took with its camera. */
+  photo = (uid: string): Photo | undefined => this.controller(uid)?.photo;
 
   /** What people still see when the power is gone: the picture on e-paper. Undefined: nothing. */
   get rest(): PinSource | undefined {
