@@ -20,9 +20,11 @@ export abstract class LeggedChip extends Device {
     return volts === undefined ? undefined : volts >= this.share * supply ? 1 : volts <= (1 - this.share) * supply ? 0 : undefined;
   }
 
-  override get ownAddress(): number {
+  override get ownAddress(): number | undefined {
     if (this.busy) return -1;
     const { addresses, legs } = this.site.item.i2c!;
+    // On some boards the legs are out of reach and the address is a setting.
+    if (!legs) return undefined;
     return Number(addresses[legs!.reduce((sum, leg, i) => sum + (this.bit(leg) ?? 0) * 2 ** i, 0)]);
   }
 }

@@ -70,7 +70,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, Recommended Operating Conditions, absolute input voltage GND to VDD", "when": {"tr": "Analog girişler için, VIN 5 V iken. Ölçülen gerilim VIN'i geçmemeli; kesin sınır 0,3 V üstüdür.", "en": "For the analog inputs, with VIN at 5 V. The measured voltage must not exceed VIN; the absolute limit is 0.3 V above it."}}
   },
   "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "datasheet"},
-  "works": {"as": "ads1115", "pins": {"in": ["A0", "A1", "A2", "A3"]}, "source": "datasheet", "where": "Register map"},
+  "works": {"as": "ads1115", "pins": {"in": ["A0", "A1", "A2", "A3"], "alert": "ALRT"}, "source": "datasheet", "where": "Register map"},
   "guide": [
     {"text": {"tr": "VIN pinini 3,3 V ile çalışan kartta (Raspberry Pi, ESP32, Pico) 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND, GND'ye gider.", "en": "Connect VIN to 3.3 V on a 3.3 V board (Raspberry Pi, ESP32, Pico) and to 5 V on a 5 V board. GND goes to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. Raspberry Pi'de SDA GPIO 2, SCL GPIO 3'tür.", "en": "Connect SDA and SCL to the pins with the same names on the board. On a Raspberry Pi SDA is GPIO 2 and SCL is GPIO 3."}, "pins": ["SDA", "SCL"]},

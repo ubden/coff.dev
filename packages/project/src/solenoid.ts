@@ -23,8 +23,8 @@ export function buildSolenoid({ works, socket, chip, list }: Kit): void {
     memory[1] = Math.abs(mean) >= at - 1e-9 ? 1 : Math.abs(mean) <= holds + 1e-9 ? 0 : out;
     memory[2] = socket.now();
     memory[3] = volts;
-    // The moment at which it will have got over the edge.
-    const edge = Math.sign(volts || mean) * (memory[1] ? holds : at);
+    // The moment at which it will have got over the edge: on its way up the one of the new voltage, on its way down the one it comes from.
+    const edge = memory[1] ? Math.sign(mean) * holds : Math.sign(volts) * at;
     const left = (mean - volts) / (edge - volts);
     const turns = memory[1] ? Math.abs(volts) < holds : Math.abs(volts) > at;
     chip.alarm = turns && left > 1 ? socket.now() + LAG * Math.log(left) + 1e-6 : Infinity;

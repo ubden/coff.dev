@@ -100,8 +100,8 @@ export class Tm1637 extends Device {
   }
 
   private lit(name: string): boolean {
-    // The two dots in the middle hang on the point of the second digit.
-    const [digit, bar] = name === 'colon' ? [1, 7] : [Number(name[0]), 'abcdefg'.indexOf(name[1]!)];
+    // The two dots in the middle hang on the point of the second digit. Other boards have a point behind each digit.
+    const [digit, bar] = name === 'colon' ? [1, 7] : [Number(name[0]), name.endsWith('dp') ? 7 : 'abcdefg'.indexOf(name[1]!)];
     return !!((this.memory[digit]! >> bar) & 1);
   }
 

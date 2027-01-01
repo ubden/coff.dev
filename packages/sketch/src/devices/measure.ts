@@ -2,7 +2,8 @@ import type { Kinds } from './device.ts';
 import { Apds9960, Tcs34725, Vl53l0x } from './measure-light.ts';
 import { As5600, Mpu6050 } from './measure-motion.ts';
 import { Max30102 } from './measure-pulse.ts';
-import { Ads1115, Ina219, Mcp3008 } from './measure-volts.ts';
+import { Ads1115 } from './bus-volts.ts';
+import { Ina219, Mcp3008 } from './measure-volts.ts';
 import { Hx711 } from './measure-weight.ts';
 
 /** Sensors for distance, motion, color, voltage, weight and pulse. */

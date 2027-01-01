@@ -30,6 +30,14 @@ describe('solenoid, a coil that moves a rod', () => {
     expect(d.bench.pulled('s')).toBe(false);
   });
 
+  it('lets go behind a switch that leaks a little, without a diode', () => {
+    const d = new Desk(
+      wire({ u: 'arduino/uno-r3', s: 'generic/door-lock-12v', m: 'generic/lr7843-mosfet-module', p: 'mean-well/gst25a12-p1j' }, ['p:+ m:+', 'p:- m:-', 'u:D9 m:PWM', 'u:GND1 m:GND', 's:+ p:+', 's:- m:LOAD']),
+    );
+    const turn = (level: 'high' | 'low') => (d.set({ D9: level }, 0.1), d.bench.pulled('s'));
+    expect([turn('low'), turn('high'), turn('low'), turn('high'), turn('low')]).toEqual([false, true, false, true, false]);
+  });
+
   it('works either way round, and a relay tells the same of its coil', () => {
     const b = wire({ p: 'mean-well/gst25a12-p1j', s: 'adafruit/412-solenoid-12v', k: 'generic/slide-switch' }, ['p:- s:+', 's:- k:2', 'k:3 p:+']);
     const turn = (on: boolean) => (b.setHands(new Map<string, Hands>([['k', { closed: on ? [1] : [] }]])), b.run(0.1), b.pulled('s'));

@@ -89,6 +89,8 @@ const CONDUCTS = 0.7;
 const TRANSFER = 50;
 const ZENER_MILLIAMPS = 5;
 const ZENER_OHMS = 6;
+/** Volts over which its curve bends at least if nothing is said about that. No junction bends quicker. */
+const ZENER_BEND = 0.026;
 const LEAK = 1e-10;
 /** More than this out of a supply is a short circuit, unless the supply is made for as much. */
 const SHORT_AMPS = 5;
@@ -1075,7 +1077,7 @@ export class Bench {
       const forward = junction(limit('forwardVolts') ?? 0.8, (limit('forwardMilliamps') ?? limit('forwardMilliampsMax') ?? 200) / 1000, 0.052, 2);
       const zener = limit('zenerVolts');
       const amps = (limit('zenerMilliamps') ?? ZENER_MILLIAMPS) / 1000;
-      const back = zener === undefined ? undefined : junction(off * zener, amps, amps * (limit('zenerOhms') ?? ZENER_OHMS));
+      const back = zener === undefined ? undefined : junction(off * zener, amps, limit('zenerOhms') === undefined ? Math.max(amps * ZENER_OHMS, ZENER_BEND) : amps * limit('zenerOhms')!);
       for (const pair of diodes) this.diode(uid, ...pair, back ? (v) => forward(v) - back(-v) : forward);
       // A board with a chip and a diode takes its current as well.
       if (!item.works || !isDevice(item.works)) return;

@@ -73,7 +73,7 @@
   "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "joyit"},
   "works": {
     "as": "ads1115",
-    "pins": {"in": ["A0", "A1", "A2", "A3"]},
+    "pins": {"in": ["A0", "A1", "A2", "A3"], "alert": "ALRT"},
     "source": "ads1115",
     "where": "Register map"
   },

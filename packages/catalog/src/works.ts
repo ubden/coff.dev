@@ -308,7 +308,7 @@ export const DEVICES = {
   tcs34725: {},
   apds9960: {},
   max30102: {},
-  ads1115: { in: 'many' },
+  ads1115: { in: 'many', alert: 'maybe' },
   ina219: { plus: 'one', minus: 'one' },
   /** `excite`: the voltage that it gives a load cell; `cell`: plus and minus of the first input, then of the second. Without them a load cell belongs to the item. */
   hx711: { data: 'one', clock: 'one', excite: 'maybe', cell: 'some' },

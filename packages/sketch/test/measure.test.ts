@@ -553,6 +553,21 @@ void loop(void) { ${body} delay(1000); }`;
     expect(t.notes).toEqual([]);
   });
 
+  it('pulls its alarm pin down above a limit, for a program that talks to the chip itself', () => {
+    const t = new Trial({ u: UNO, d: 'adafruit/ads1115-breakout', p: 'generic/potentiometer' }, [...five('VIN'), 'u:5V p:3', 'u:GND2 p:1', ...POT, 'u:D3 d:ALRT'], `
+#include <Wire.h>
+void put(byte place, unsigned int value) { Wire.beginTransmission(0x48); Wire.write(place); Wire.write(value >> 8); Wire.write(value & 255); Wire.endTransmission(); }
+void setup() {
+  Serial.begin(9600); Wire.begin(); pinMode(3, INPUT_PULLUP);
+  put(2, 8000); put(3, 16000);  // 1.5 V and 3 V with a range of 6.144 V
+  put(1, 0x40E0);               // A0 against ground, on and on, 860 times a second, alarm after one result
+}
+void loop() { Serial.println(digitalRead(3)); delay(50); }`);
+    const shows = (turned: number) => (t.hold('p', { turned }).run(0.3), lines(t).at(-1) || lines(t).at(-2));
+    // Between the limits the alarm stays as it was.
+    expect([0.4, 0.8, 0.4, 0.1, 0.4].map(shows)).toEqual(['1', '0', '0', '1', '1']);
+  });
+
   it('measures the difference of two inputs on a Pico', () => {
     const t = new Trial({ u: PICO, d: 'adafruit/ads1115-breakout', p: 'generic/potentiometer' }, ['u:3V3 d:VIN', 'u:GND1 d:GND', 'u:GP4 d:SDA', 'u:GP5 d:SCL', 'u:3V3 p:1', 'u:GND2 p:3', ...POT, 'u:3V3 d:A1'], source('Serial.println(ads.readADC_Differential_0_1()); Serial.println(ads.readADC_SingleEnded(1));')).run(0.1);
     const [apart, plus] = lines(t).map(Number) as [number, number];
@@ -653,6 +668,21 @@ void loop() {}`).run(0.1);
 });
 
 describe('MCP3008', () => {
+  it.each([['microchip/mcp3004-i-p', 1023], ['microchip/mcp3204-ci-p', 4095]] as const)('has a small brother %s that takes channel 5 for channel 1', (chip, most) => {
+    const t = new Trial({ u: UNO, d: chip }, ['u:5V d:VDD', 'u:5V d:VREF', 'u:GND1 d:AGND', 'u:GND1 d:DGND', 'u:D13 d:CLK', 'u:D12 d:DOUT', 'u:D11 d:DIN', 'u:D10 d:CS', 'u:5V d:CH1', 'u:GND1 d:CH0', 'u:GND1 d:CH2', 'u:GND1 d:CH3'], `
+#include <SPI.h>
+int get(int channel) {
+  digitalWrite(10, LOW);
+  ${most > 1023 ? 'SPI.transfer(0x06 | channel >> 2); int high = SPI.transfer((channel & 3) << 6) & 15;' : 'SPI.transfer(1); int high = SPI.transfer((8 + channel) << 4) & 3;'}
+  int all = high << 8 | SPI.transfer(0);
+  digitalWrite(10, HIGH);
+  return all;
+}
+void setup() { Serial.begin(9600); pinMode(10, OUTPUT); digitalWrite(10, HIGH); SPI.begin(); for (int i = 0; i < 8; i++) { Serial.print(get(i)); Serial.print(" "); } }
+void loop() {}`).run(0.2);
+    expect(t.text.trim().split(' ').map(Number)).toEqual([0, most, 0, 0, 0, most, 0, 0]);
+  });
+
   it('measures knobs for a board without analog pins', () => {
     const t = new Trial({ u: UNO, d: 'microchip/mcp3008', p: 'generic/potentiometer' }, ['u:5V d:VDD', 'u:5V d:VREF', 'u:GND1 d:AGND', 'u:GND1 d:DGND', 'u:D13 d:SCLK', 'u:D12 d:DOUT', 'u:D11 d:DIN', 'u:D10 d:CS', 'u:5V p:3', 'u:GND1 p:1', 'p:2 d:CH2', 'u:5V d:CH0', 'u:GND1 d:CH1'], `
 #include <Adafruit_MCP3008.h>

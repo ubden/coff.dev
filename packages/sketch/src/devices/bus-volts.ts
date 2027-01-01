@@ -279,6 +279,9 @@ const signed = (word: number): number => (word << 16) >> 16;
 
 /** The ADS1015: measures volts at four pins with 12 bits, quicker than its big brother ADS1115, and gives alarm. */
 export class Ads1015 extends BusChip {
+  protected readonly speeds: readonly number[] = SPEEDS;
+  /** Steps from zero to the end of the range. */
+  protected readonly steps: number = 2048;
   /** Result, settings, lower and upper limit. */
   private words = [0, 0x8583, 0x8000, 0x7fff];
   private place = 0;
@@ -299,7 +302,17 @@ export class Ads1015 extends BusChip {
     return this.words[1]!;
   }
   private get time(): number {
-    return 1 / SPEEDS[(this.setting >> 5) & 7]!;
+    return 1 / this.speeds[(this.setting >> 5) & 7]!;
+  }
+  /** The last result, as a program would fetch it. */
+  get result(): number {
+    this.settle();
+    return signed(this.words[0]!);
+  }
+  /** Nothing holds this input. */
+  open(input: number): boolean {
+    const pin = this.jobs('in')[input];
+    return pin !== undefined && this.site.volts(pin) === undefined;
   }
   /** Volts at an input. More than its own supply never comes in. */
   private volts(input: number): number {
@@ -322,9 +335,10 @@ export class Ads1015 extends BusChip {
     const way = (this.setting >> 12) & 7;
     const [plus, minus] = way >= 4 ? [way - 4, -1] : ([[0, 1], [0, 3], [1, 3], [2, 3]][way] as [number, number]);
     const volts = this.volts(plus) - (minus < 0 ? 0 : this.volts(minus));
-    const steps = Math.max(-2048, Math.min(2047, Math.round((volts / SPANS[(this.setting >> 9) & 7]!) * 2048)));
-    // The lowest four bits stay empty.
-    this.words[0] = (steps * 16) & 0xffff;
+    const { steps } = this;
+    const found = Math.max(-steps, Math.min(steps - 1, Math.round((volts / SPANS[(this.setting >> 9) & 7]!) * steps)));
+    // With 12 bits the lowest four stay empty.
+    this.words[0] = (found * (32768 / steps)) & 0xffff;
     // It measures once and goes to sleep, or on and on.
     const once = this.setting & 0x100;
     if (once) this.due = Infinity;
@@ -390,7 +404,13 @@ export class Ads1015 extends BusChip {
   }
 }
 
-/** The MCP3208: measures volts at eight pins with 12 bits, over SPI. */
+/** The ADS1115: the same with 16 bits, and slower. */
+export class Ads1115 extends Ads1015 {
+  protected override readonly speeds = [8, 16, 32, 64, 128, 250, 475, 860];
+  protected override readonly steps = 32768;
+}
+
+/** The MCP3208: measures volts at eight pins with 12 bits, over SPI. The MCP3204 is the same with four. */
 export class Mcp3208 extends BusChip {
   /** Bits since the one that starts a measurement. Zero: it waits for that one. */
   private count = 0;
@@ -410,7 +430,8 @@ export class Mcp3208 extends BusChip {
     const { site, order } = this;
     const pins = this.jobs('in');
     const volts = (input: number) => (pins[input] === undefined ? undefined : site.volts(pins[input])) ?? 0;
-    const input = order & 7;
+    // One with four inputs does not look at the top bit.
+    const input = (order & 7) % pins.length;
     const share = (volts(input) - (order & 8 ? 0 : volts(input ^ 1))) / (site.volts(this.job('reference')!) || Infinity);
     return Math.max(0, Math.min(4095, Math.floor(share * 4096 + 1e-6)));
   }

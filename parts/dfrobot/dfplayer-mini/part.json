@@ -7,7 +7,7 @@
   "title": {"tr": "MP3 çalar modülü (DFPlayer Mini)", "en": "MP3 player module (DFPlayer Mini)"},
   "category": "sound",
   "summary": {"tr": "Hafıza kartındaki MP3 dosyalarını küçük bir hoparlörden çalar. Kartından seri hatla komut verirsin ya da iki düğmeyle kullanırsın.", "en": "Plays MP3 files from a memory card through a small speaker. You control it from your board over a serial line, or with two buttons."},
-  "aliases": ["DFR0299", "DFPlayer", "MP3", "MP3 çalar", "ses", "müzik", "konuşma", "hoparlör", "microSD", "hafıza kartı", "MP3 player", "sound", "music", "voice", "speaker", "FN-M16P"],
+  "aliases": ["DFR0299", "DFPlayer", "MP3", "MP3 çalar", "ses", "müzik", "konuşma", "hoparlör", "microSD", "hafıza kartı", "MP3 player", "sound", "music", "voice", "speaker", "FN-M16P", "MP3-TF-16P"],
   "size": [20.55, 20.55],
   "pcb": {"outline": {"shape": "path", "d": "M0.3 0H8.6A1.73 1.73 0 0 0 11.95 0H20.25L20.55 0.3V20.25L20.25 20.55H0.3L0 20.25V0.3Z"}, "color": "black", "pinText": null},
   "pins": [

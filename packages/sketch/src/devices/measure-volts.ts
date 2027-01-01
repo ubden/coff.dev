@@ -1,87 +1,6 @@
 import { Device, type Port } from './device.ts';
 import { Registers, word } from './measure-registers.ts';
 
-/** Volts at the end of the range, by the setting of its amplifier. */
-const SPANS = [6.144, 4.096, 2.048, 1.024, 0.512, 0.256, 0.256, 0.256];
-/** Measurements in a second. */
-const SPEEDS = [8, 16, 32, 64, 128, 250, 475, 860];
-/** Seconds that it needs to wake up. */
-const WAKE = 25e-6;
-
-/** The ADS1115: measures volts at four pins with 16 bits. */
-export class Ads1115 extends Device {
-  /** Result, settings and the two limits of its alarm, 16 bits each. */
-  private words = [0, 0, 0, 0];
-  private place = 0;
-  private due = Infinity;
-
-  override start(): void {
-    Object.assign(this, { words: [0, 0x8583, 0x8000, 0x7fff], place: 0, due: Infinity });
-  }
-
-  private get setting(): number {
-    return this.words[1]!;
-  }
-  private get time(): number {
-    return 1 / SPEEDS[(this.setting >> 5) & 7]!;
-  }
-
-  /** The last result, as a program would fetch it. */
-  get result(): number {
-    this.settle();
-    return (this.words[0]! << 16) >> 16;
-  }
-
-  /** Nothing holds this input. */
-  open(input: number): boolean {
-    const pin = this.jobs('in')[input];
-    return pin !== undefined && this.site.volts(pin) === undefined;
-  }
-
-  /** Volts at an input. More than its own supply never comes in. */
-  private volts(input: number): number {
-    const { site } = this;
-    const power = Math.max(...site.item.pins.filter((p) => p.kind === 'supply').map((p) => site.volts(p.id) ?? 0));
-    const pin = this.jobs('in')[input];
-    return Math.max(-0.3, Math.min(power + 0.3, (pin === undefined ? undefined : site.volts(pin)) ?? 0));
-  }
-
-  /** Writes down the result when a measurement is over. */
-  private settle(): void {
-    const now = this.site.now();
-    if (now < this.due) return;
-    const way = (this.setting >> 12) & 7;
-    const [plus, minus] = way >= 4 ? [way - 4, -1] : ([[0, 1], [0, 3], [1, 3], [2, 3]][way] as [number, number]);
-    const volts = this.volts(plus) - (minus < 0 ? 0 : this.volts(minus));
-    this.words[0] = word((volts / SPANS[(this.setting >> 9) & 7]!) * 32768) & 0xffff;
-    // It measures once and goes to sleep, or on and on.
-    if (this.setting & 0x100) this.due = Infinity;
-    else this.due += Math.ceil((now - this.due + 1e-9) / this.time) * this.time;
-  }
-
-  override receive(bytes: readonly number[]): boolean {
-    const [place, high, low] = bytes;
-    if (place === undefined) return true;
-    this.place = place & 3;
-    if (high === undefined || low === undefined || this.place === 0) return true;
-    this.settle();
-    const value = high * 256 + low;
-    if (this.place !== 1) return ((this.words[this.place] = value), true);
-    this.words[1] = value & 0x7fff;
-    // The top bit starts a single measurement. Without sleep it goes on by itself.
-    if (!(value & 0x100)) this.due = this.site.now() + this.time;
-    else this.due = value & 0x8000 ? this.site.now() + WAKE + this.time : Infinity;
-    return true;
-  }
-
-  override request(count: number): number[] {
-    this.settle();
-    // The top bit of the settings says that nothing is being measured.
-    const value = this.place === 1 ? this.setting | (this.due === Infinity ? 0x8000 : 0) : this.words[this.place]!;
-    return Array.from({ length: count }, (_, i) => (i % 2 ? value & 255 : value >> 8));
-  }
-}
-
 /** Seconds for one measurement with 9, 10, 11 and 12 bits. */
 const ADC_TIMES = [84e-6, 148e-6, 276e-6, 532e-6];
 
@@ -168,7 +87,7 @@ export class Ina219 extends Registers {
   }
 }
 
-/** The MCP3008: measures volts at eight pins with 10 bits, over SPI. */
+/** The MCP3008: measures volts at eight pins with 10 bits, over SPI. The MCP3004 is the same with four. */
 export class Mcp3008 extends Device {
   /** Bits since the one that starts a measurement. Zero: it waits for that one. */
   private count = 0;
@@ -188,7 +107,8 @@ export class Mcp3008 extends Device {
     const { site, order } = this;
     const pins = this.jobs('in');
     const volts = (input: number) => (pins[input] === undefined ? undefined : site.volts(pins[input])) ?? 0;
-    const input = order & 7;
+    // One with four inputs does not look at the top bit.
+    const input = (order & 7) % pins.length;
     const share = (volts(input) - (order & 8 ? 0 : volts(input ^ 1))) / (site.volts(this.job('reference')!) || Infinity);
     return Math.max(0, Math.min(1023, Math.floor(share * 1024)));
   }

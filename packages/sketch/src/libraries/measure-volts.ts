@@ -1,5 +1,6 @@
 import { memory, takes } from '../core.ts';
-import { Ads1115, Ina219 } from '../devices/measure-volts.ts';
+import { Ads1115 } from '../devices/bus-volts.ts';
+import { Ina219 } from '../devices/measure-volts.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { Link, signedOf, until } from './measure-link.ts';
