@@ -1,0 +1,405 @@
+{
+ "id": "hourglass-of-light",
+ "order": 550,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Işıktan kum saati",
+  "en": "An hourglass made of light"
+ },
+ "summary": {
+  "tr": "Kum yerine ışık akar; yarıda çevirirsen gerçek kum saati gibi yalnız akan kısım geri döner.",
+  "en": "Light runs instead of sand, and if you turn it halfway, only what has run through comes back, as in a real hourglass."
+ },
+ "project": {
+  "format": 1,
+  "name": "An hourglass made of light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tilt",
+    "item": "seeed/grove-tilt-switch",
+    "at": [
+     196,
+     18.735
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sand",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     109.4,
+     -36.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+21"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "sand",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+12"
+    ],
+    "to": [
+     "sand",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-12"
+    ],
+    "to": [
+     "sand",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "tilt",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "tilt",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "tilt",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İçinde iki top yuvarlanır",
+    "en": "Two balls roll inside"
+   },
+   "text": {
+    "tr": "Eğim anahtarının içinde iki küçük metal top vardır. Bir yana yatınca toplar içerideki uçlara değip onları birleştirir ve SIG 1 olur. Öbür yana yatınca uzaklaşırlar ve SIG 0 olur.",
+    "en": "Two small metal balls lie inside the tilt switch. Lean it to one side and they touch the contacts inside and join them, so SIG becomes 1. Lean it to the other side and they roll away, so SIG becomes 0."
+   },
+   "pins": [
+    [
+     "tilt",
+     "SIG"
+    ],
+    [
+     "tilt",
+     "VCC"
+    ],
+    [
+     "tilt",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıklar kum taneleri",
+    "en": "The lights are the sand"
+   },
+   "text": {
+    "tr": "Sekiz ışık üst bölmedeki kumdur; süre geçtikçe tek tek söner. 330 ohm'luk direnç ışıkların veri girişini ani sıçramalardan korur.",
+    "en": "The eight lights are the sand in the upper half and go out one by one as time passes. The 330 ohm resistor protects the data input of the lights from sudden jumps."
+   },
+   "pins": [
+    [
+     "sand",
+     "DIN"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarıda çevirince",
+    "en": "Turned halfway"
+   },
+   "text": {
+    "tr": "2 dakikalık bir kum saatini yarım dakika sonra çevirirsen üstte yarım dakikalık kum olur, 2 dakikalık değil. Program da aynısını yapar: kalan = toplam - kalan.",
+    "en": "Turn a real 2 minute hourglass after half a minute and there is half a minute of sand on top, not 2 minutes. The program does the same: left = total - left."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diş fırçalama saati yap",
+    "en": "Make it a toothbrush timer"
+   },
+   "text": {
+    "tr": "Hepsini uzun bir kutuya dik yerleştir. Işıklar kum gibi yukarıdan aşağıya sönmeli; tersi olursa ışık çubuğunu ters çevir. TOTAL denerken 8 saniyedir, diş fırçalarken 120000 yaz; yeşil olunca süre dolmuştur.",
+    "en": "Put everything upright into a long box. The lights must go out from the top down, like sinking sand; if they do not, turn the light stick round. TOTAL is 8 seconds for testing, write 120000 for brushing your teeth; green means the time is up."
+   },
+   "pins": [
+    [
+     "sand",
+     "5V"
+    ],
+    [
+     "sand",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int TILT = 2;\nconst int LIGHTS = 8;\nconst long TOTAL = 8000;               // ms; diş için 120000\n\nAdafruit_NeoPixel sand(LIGHTS, 6, NEO_GRB + NEO_KHZ800);\nbool side;                             // hangi uç altta?\nlong left = TOTAL;                     // üstte kalan kum, ms olarak\nunsigned long before;\n\nvoid setup() {\n  pinMode(TILT, INPUT);\n  sand.begin();\n  sand.setBrightness(40);\n  side = digitalRead(TILT);\n  before = millis();\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  left = max(0L, left - (long)(now - before));\n  before = now;\n\n  if (digitalRead(TILT) != side) {\n    delay(50);                         // toplar sekebilir, bir kez daha bak\n    if (digitalRead(TILT) != side) {\n      side = !side;\n      left = TOTAL - left;             // alta akan şimdi üstte\n    }\n  }\n\n  sand.clear();\n  int grains = (left * LIGHTS + TOTAL - 1) / TOTAL;\n  for (int i = 0; i < grains; i++) {\n    sand.setPixelColor(side ? i : LIGHTS - 1 - i, 255, 150, 0);\n  }\n  if (left == 0) sand.fill(sand.Color(0, 255, 0));   // süre doldu\n  sand.show();\n  delay(20);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int TILT = 2;\nconst int LIGHTS = 8;\nconst long TOTAL = 8000;               // ms; 120000 for your teeth\n\nAdafruit_NeoPixel sand(LIGHTS, 6, NEO_GRB + NEO_KHZ800);\nbool side;                             // which end is at the bottom?\nlong left = TOTAL;                     // the sand still on top, in ms\nunsigned long before;\n\nvoid setup() {\n  pinMode(TILT, INPUT);\n  sand.begin();\n  sand.setBrightness(40);\n  side = digitalRead(TILT);\n  before = millis();\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  left = max(0L, left - (long)(now - before));\n  before = now;\n\n  if (digitalRead(TILT) != side) {\n    delay(50);                         // the balls may bounce, look again\n    if (digitalRead(TILT) != side) {\n      side = !side;\n      left = TOTAL - left;             // what ran down is on top now\n    }\n  }\n\n  sand.clear();\n  int grains = (left * LIGHTS + TOTAL - 1) / TOTAL;\n  for (int i = 0; i < grains; i++) {\n    sand.setPixelColor(side ? i : LIGHTS - 1 - i, 255, 150, 0);\n  }\n  if (left == 0) sand.fill(sand.Color(0, 255, 0));   // time is up\n  sand.show();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Süre dolduktan sonra çevirirsen kaç ışık yanar?",
+    "en": "How many lights are on when you turn it after the time is up?"
+   },
+   "answer": {
+    "tr": "Sekizi birden: kumun hepsi alttaydı, çevirince hepsi üste geçer.",
+    "en": "All eight: all the sand was at the bottom, and turning brings it to the top."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 90
+     }
+    }
+   },
+   "run": 2.5,
+   "lit": {
+    "sand.0": true,
+    "sand.1": true,
+    "sand.2": true,
+    "sand.3": true,
+    "sand.4": true,
+    "sand.5": true,
+    "sand.6": false,
+    "sand.7": false
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": -90
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "sand.0": false,
+    "sand.1": false,
+    "sand.2": false,
+    "sand.3": false,
+    "sand.4": false,
+    "sand.5": false,
+    "sand.6": true,
+    "sand.7": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "sand.0": true,
+    "sand.1": true,
+    "sand.2": true,
+    "sand.3": true,
+    "sand.4": true,
+    "sand.5": true,
+    "sand.6": true,
+    "sand.7": true
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 90
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "sand.0": true,
+    "sand.1": true,
+    "sand.2": true,
+    "sand.3": true,
+    "sand.4": true,
+    "sand.5": true,
+    "sand.6": true,
+    "sand.7": true
+   }
+  },
+  {
+   "run": 4,
+   "lit": {
+    "sand.0": true,
+    "sand.1": true,
+    "sand.2": true,
+    "sand.3": true,
+    "sand.4": false,
+    "sand.5": false,
+    "sand.6": false,
+    "sand.7": false
+   }
+  }
+ ]
+}

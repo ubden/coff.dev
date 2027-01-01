@@ -1,0 +1,546 @@
+{
+ "id": "recipe-without-touching",
+ "order": 559,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Dokunmadan çevrilen tarif",
+  "en": "A recipe you never touch"
+ },
+ "summary": {
+  "tr": "Elin hamurluyken elini sağa sallayınca tarifin sonraki adımı gelir, dairesel bir hareket süreyi başlatır.",
+  "en": "With dough on your hands you wave to the right for the next step of the recipe, and a circle in the air starts the timer."
+ },
+ "project": {
+  "format": 1,
+  "name": "A recipe you never touch",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hand",
+    "item": "seeed/grove-gesture",
+    "at": [
+     100.08,
+     -54.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     97.5,
+     71.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+5"
+    ],
+    "to": [
+     "hand",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "hand",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "hand",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "hand",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L+5"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eli gören küçük kamera",
+    "en": "A tiny camera for hands"
+   },
+   "text": {
+    "tr": "PAJ7620 önüne görünmeyen ışık yollar ve geri dönen ışığı küçük bir kamerayla izler. Elin yönünü kendi içinde tanır; program yalnız \"sağa\" ya da \"saat yönünde daire\" gibi bir cevap alır.",
+    "en": "The PAJ7620 sends out invisible light and watches it come back with a tiny camera. It recognises the movement of your hand by itself; the program only gets an answer such as \"right\" or \"circle clockwise\"."
+   },
+   "pins": [
+    [
+     "hand",
+     "VCC"
+    ],
+    [
+     "hand",
+     "GND"
+    ],
+    [
+     "hand",
+     "SDA"
+    ],
+    [
+     "hand",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tarif bir liste",
+    "en": "The recipe is a list"
+   },
+   "text": {
+    "tr": "Adımlar STEPS listesinde, süreleri MINUTES listesinde durur. step sayısı kaçıncı adımda olduğunu tutar: sağa 1 artar, sola 1 azalır. İlk ve son adımda durur, listeden dışarı çıkmaz.",
+    "en": "The steps stand in the list STEPS and their times in MINUTES. The number step knows where you are: right adds 1, left takes 1 away. It stops at the first and the last step and never runs out of the list."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Daire çiz, süre başlasın",
+    "en": "Draw a circle to start the timer"
+   },
+   "text": {
+    "tr": "Bekleme ve pişirme adımlarında havada saat yönünde bir daire çiz. Kalan süre üst satırda geri sayar, bitince Tamam yazar. Süresi olmayan adımda daire bir şey yapmaz.",
+    "en": "At the steps for resting and frying, draw a clockwise circle in the air. The time left counts down in the upper line, and at the end it says Ready. At a step without a time the circle does nothing."
+   },
+   "pins": [
+    [
+     "hand",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doğru uzaklık",
+    "en": "The right distance"
+   },
+   "text": {
+    "tr": "Sensörün kablo yuvası altta dursun, yoksa sağ ile sol karışır. Elini 5 ile 15 santim önünde, çok yavaş ya da çok hızlı olmadan salla; ocaktan ve güneş ışığından uzak dur. Kendi tarifini yaz: her satır en çok 16 harf, ekranda ı, ş ve ğ yoktur.",
+    "en": "Keep the cable socket of the sensor at the bottom, or right and left get mixed up. Move your hand 5 to 15 centimetres in front of it, neither very slowly nor very fast, and stay away from the stove and from bright sun. Then write your own recipe, with 16 letters at most in each line."
+   },
+   "pins": [
+    [
+     "hand",
+     "VCC"
+    ],
+    [
+     "hand",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n#include <RevEng_PAJ7620.h>\n\nconst long SPEED = 60;                 // 1 saniye 1 dakika sayılır; mutfakta 1 yaz\nconst char* STEPS[] = {\"200 g un\", \"300 ml sut\", \"2 yumurta, cirp\", \"Hamur dinlensin\", \"Bir yuzunu pisir\"};\nconst int MINUTES[] = {0, 0, 0, 10, 2};   // o adımın süresi\nconst int COUNT = 5;\n\nRevEng_PAJ7620 hand;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint step = 0;\nbool counting = false;\nunsigned long started;\n\nvoid show() {\n  lcd.clear();\n  lcd.print(step + 1);\n  lcd.print(\"/\");\n  lcd.print(COUNT);\n  lcd.setCursor(0, 1);\n  lcd.print(STEPS[step]);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  if (!hand.begin()) Serial.println(\"Sensör yok\");\n  show();\n}\n\nvoid loop() {\n  Gesture g = hand.readGesture();\n  if (g == GES_RIGHT && step < COUNT - 1) {\n    step++;\n    counting = false;\n    show();\n  }\n  if (g == GES_LEFT && step > 0) {\n    step--;\n    counting = false;\n    show();\n  }\n  if (g == GES_CLOCKWISE && MINUTES[step] > 0) {\n    counting = true;\n    started = millis();\n  }\n\n  if (counting) {\n    long left = max(0L, MINUTES[step] * 60L - (long)((millis() - started) * SPEED / 1000));\n    char text[12];\n    snprintf(text, 12, \"%2ld:%02ld\", left / 60, left % 60);\n    lcd.setCursor(6, 0);\n    lcd.print(left == 0 ? \"Tamam\" : text);\n  }\n  delay(100);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n#include <RevEng_PAJ7620.h>\n\nconst long SPEED = 60;                 // 1 second counts as 1 minute; write 1 in the kitchen\nconst char* STEPS[] = {\"200 g flour\", \"300 ml milk\", \"2 eggs, stir\", \"Let it rest\", \"Fry the 1st side\"};\nconst int MINUTES[] = {0, 0, 0, 10, 2};   // the time of that step\nconst int COUNT = 5;\n\nRevEng_PAJ7620 hand;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nint step = 0;\nbool counting = false;\nunsigned long started;\n\nvoid show() {\n  lcd.clear();\n  lcd.print(step + 1);\n  lcd.print(\"/\");\n  lcd.print(COUNT);\n  lcd.setCursor(0, 1);\n  lcd.print(STEPS[step]);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  if (!hand.begin()) Serial.println(\"No sensor\");\n  show();\n}\n\nvoid loop() {\n  Gesture g = hand.readGesture();\n  if (g == GES_RIGHT && step < COUNT - 1) {\n    step++;\n    counting = false;\n    show();\n  }\n  if (g == GES_LEFT && step > 0) {\n    step--;\n    counting = false;\n    show();\n  }\n  if (g == GES_CLOCKWISE && MINUTES[step] > 0) {\n    counting = true;\n    started = millis();\n  }\n\n  if (counting) {\n    long left = max(0L, MINUTES[step] * 60L - (long)((millis() - started) * SPEED / 1000));\n    char text[12];\n    snprintf(text, 12, \"%2ld:%02ld\", left / 60, left % 60);\n    lcd.setCursor(6, 0);\n    lcd.print(left == 0 ? \"Ready\" : text);\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Süre işlerken sağa sallarsan ne olur?",
+    "en": "What happens if you wave to the right while the timer runs?"
+   },
+   "answer": {
+    "tr": "Sonraki adım gelir ve süre silinir, çünkü program counting değerini false yapar.",
+    "en": "The next step appears and the timer is gone, because the program sets counting to false."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 1.5,
+   "unsaid": "No sensor",
+   "shows": {
+    "lcd": [
+     "1/5",
+     "200 g flour"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 3
+     }
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": [
+     "1/5",
+     "200 g flour"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 4
+     }
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": [
+     "2/5",
+     "300 ml milk"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 3
+     }
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": [
+     "1/5",
+     "200 g flour"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 7
+     }
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": [
+     "1/5",
+     "200 g flour"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 4
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 4
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 4
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 4
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "shows": {
+    "lcd": [
+     "5/5",
+     "Fry the 1st side"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 7
+     }
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": [
+     "5/5    1:",
+     "Fry the 1st side"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hand": {
+     "sense": {
+      "gesture": 0
+     }
+    }
+   },
+   "run": 2,
+   "shows": {
+    "lcd": [
+     "5/5   Ready",
+     "Fry the 1st side"
+    ]
+   }
+  }
+ ]
+}

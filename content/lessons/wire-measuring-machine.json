@@ -1,0 +1,561 @@
+{
+ "id": "wire-measuring-machine",
+ "order": 616,
+ "minutes": 45,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kabloyu ölçen makine",
+  "en": "A machine that measures wire"
+ },
+ "summary": {
+  "tr": "\"12.5 20\" yaz: lastik silindir her seferinde 12,5 cm kablo verir, kesmeni bekler, 20 parçayı da aynı boyda çıkarır.",
+  "en": "Type \"12.5 20\": a rubber roller feeds 12.5 cm of wire, waits for you to cut, and makes all 20 pieces equally long."
+ },
+ "project": {
+  "format": 1,
+  "name": "A machine that measures wire",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cut",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/mp6500-carrier",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/14hs13-0804s",
+    "at": [
+     88.4,
+     93.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     124.14,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -116,
+     84
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "f1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Silindir",
+    "en": "The roller"
+   },
+   "text": {
+    "tr": "Motorun miline 20 mm'lik lastik bir silindir tak, karşısına yaylı ikinci bir silindir koy; kablo aralarından geçer. Bir tur, çevresi kadar kablo verir: 3,14 × 20 = 62,8 mm.",
+    "en": "Put a rubber roller of 20 mm on the shaft and a second one with a spring against it; the wire runs between them. One turn feeds as much wire as the roller measures around: 3.14 × 20 = 62.8 mm."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden adım motoru?",
+    "en": "Why a stepper?"
+   },
+   "text": {
+    "tr": "Adım motoru her darbede aynı açıyı döner; saymak yeter, ölçen bir sensör gerekmez. MS1 ve MS2 5 volttayken bir tur 1600 darbedir, yani 1 mm için 25,5 darbe.",
+    "en": "A stepper turns by the same angle at each pulse, so counting is enough and no sensor is needed. With MS1 and MS2 at 5 volts one turn is 1600 pulses, and that makes 25.5 pulses for 1 mm."
+   },
+   "pins": [
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ],
+    [
+     "drv",
+     "MS1"
+    ],
+    [
+     "drv",
+     "MS2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden MP6500?",
+    "en": "Why the MP6500?"
+   },
+   "text": {
+    "tr": "Motorun bobini yalnız 6,8 ohm'dur, 12 voltta 1,8 A çekip yanardı. MP6500 akımı kendi kısar: kartın küçük vidasını motorun sınırı olan 0,8 A'e ayarla. Aynı yere takılan A4988 1 A'de soğutucu ister, bu 1,5 A'e kadar istemez.",
+    "en": "A coil of this motor has only 6.8 ohms; 12 volts would push 1.8 A through it and burn it. The MP6500 holds the current back by itself: set its little screw to 0.8 A, the limit of the motor. An A4988 fits into the same place but needs a heat sink at 1 A; this one goes up to 1.5 A without."
+   },
+   "pins": [
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "drv",
+     "A1"
+    ],
+    [
+     "drv",
+     "B1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kondansatör şart",
+    "en": "The capacitor is a must"
+   },
+   "text": {
+    "tr": "Adaptörün uzun kablosu, fişi takınca gerilimi bir an çok yükseltir. 100 µF bu tepeyi yutar; onsuz birçok sürücü ilk gün bozulur. Motorun kablosunu da elektrik varken hiç çıkarma.",
+    "en": "The long lead of the adapter makes the voltage jump for a moment when you plug it in. 100 µF swallow that peak; without them many drivers die on the first day. And never unplug the motor while the power is on."
+   },
+   "pins": [
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "adapter",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kes",
+    "en": "Cut"
+   },
+   "text": {
+    "tr": "Seri ekrana boyu santimetre olarak ve parça sayısını yaz. Her parçadan sonra kablo durur; kes ve düğmeye bas. İlk parçayı cetvelle ölç: kısa çıkıyorsa ROLLER sayısını biraz küçült.",
+    "en": "Type the length in centimetres and the number of pieces. After each piece the wire stops; cut it and press the button. Check the first piece with a ruler: if it is too short, make ROLLER a little smaller."
+   },
+   "pins": [
+    [
+     "cut",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AccelStepper.h>\n\nconst int BUTTON = 2;\nconst float ROLLER = 20.0;             // silindirin çapı, mm\nconst float PULSES_PER_MM = 1600 / (3.1416 * ROLLER);\n\nAccelStepper feed(AccelStepper::DRIVER, 3, 4);   // STEP, DIR\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  feed.setMaxSpeed(1600);\n  feed.setAcceleration(3200);\n  Serial.println(\"Boy (cm) ve parça sayısı?\");\n}\n\nvoid waitForCut() {\n  while (digitalRead(BUTTON) == HIGH) {}\n  delay(30);\n  while (digitalRead(BUTTON) == LOW) {}\n  delay(30);\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  float length = Serial.parseFloat();\n  int pieces = Serial.parseInt();\n  while (Serial.read() >= 0) {}\n\n  for (int i = 1; i <= pieces; i++) {\n    feed.move(lround(length * 10 * PULSES_PER_MM));\n    feed.runToPosition();\n    Serial.print(\"Kes ve bas, parça \");\n    Serial.println(i);\n    waitForCut();\n  }\n  Serial.println(\"Bitti\");\n}\n",
+  "en": "#include <AccelStepper.h>\n\nconst int BUTTON = 2;\nconst float ROLLER = 20.0;             // diameter of the roller in mm\nconst float PULSES_PER_MM = 1600 / (3.1416 * ROLLER);\n\nAccelStepper feed(AccelStepper::DRIVER, 3, 4);   // STEP, DIR\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  feed.setMaxSpeed(1600);\n  feed.setAcceleration(3200);\n  Serial.println(\"Length (cm) and number of pieces?\");\n}\n\nvoid waitForCut() {\n  while (digitalRead(BUTTON) == HIGH) {}\n  delay(30);\n  while (digitalRead(BUTTON) == LOW) {}\n  delay(30);\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  float length = Serial.parseFloat();\n  int pieces = Serial.parseInt();\n  while (Serial.read() >= 0) {}\n\n  for (int i = 1; i <= pieces; i++) {\n    feed.move(lround(length * 10 * PULSES_PER_MM));\n    feed.runToPosition();\n    Serial.print(\"Cut and press, piece \");\n    Serial.println(i);\n    waitForCut();\n  }\n  Serial.println(\"Done\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kablo kayarsa ne olur?",
+    "en": "What happens if the wire slips?"
+   },
+   "answer": {
+    "tr": "Motor darbeleri saydığı için hiçbir şey fark etmez, parça kısa kalır. Çaresi, kablonun döndürdüğü ikinci silindire bir encoder takıp gerçek boyu ölçmektir.",
+    "en": "The motor only counts pulses and notices nothing, so the piece comes out short. The cure is an encoder on the second roller: the wire turns it, and you measure the real length."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "drv": {
+     "sense": {
+      "amps": 0.8
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Length (cm)",
+   "degrees": {
+    "motor": [
+     -5,
+     5
+    ]
+   }
+  },
+  {
+   "send": "3 2\n",
+   "run": 2.3,
+   "said": "piece 1",
+   "unsaid": "Done",
+   "degrees": {
+    "motor": [
+     165,
+     178
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     165,
+     178
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cut": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "cut": {}
+   },
+   "run": 1.3,
+   "said": "piece 2",
+   "unsaid": "Done",
+   "degrees": {
+    "motor": [
+     337,
+     350
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cut": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "cut": {}
+   },
+   "run": 0.2,
+   "said": "Done",
+   "degrees": {
+    "motor": [
+     337,
+     350
+    ]
+   }
+  }
+ ]
+}

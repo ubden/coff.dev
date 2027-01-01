@@ -1,0 +1,696 @@
+{
+ "id": "shop-sign-letter-by-letter",
+ "order": 612,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Harf harf yanan tabela",
+  "en": "A sign that lights up letter by letter"
+ },
+ "summary": {
+  "tr": "Dükkânın anahtarını çevir: 12 voltluk dört harf sırayla yanar, kapatınca sondan söner. Her harfi bir röle açar.",
+  "en": "Flip the switch of the shop: four 12 volt letters come on one by one and go out from the end. A relay switches each letter."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sign that lights up letter by letter",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relays",
+    "item": "generic/relay-module-5v-4",
+    "at": [
+     146,
+     -100.5
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "letter1",
+    "item": "generic/led-5mm",
+    "at": [
+     109.32,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "letter2",
+    "item": "generic/led-5mm",
+    "at": [
+     127.1,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "letter3",
+    "item": "generic/led-5mm",
+    "at": [
+     144.88,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     153.53,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "letter4",
+    "item": "generic/led-5mm",
+    "at": [
+     162.66,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "shop",
+    "item": "generic/toggle-switch",
+    "at": [
+     25.065,
+     -56.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -40,
+     84
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "f1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "relays",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e2"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "relays",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "relays",
+     "IN4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "relays",
+     "IN3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "relays",
+     "IN2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "relays",
+     "IN1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "shop",
+     "2"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "shop",
+     "3"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+15"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relays",
+     "COM4"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relays",
+     "COM3"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "relays",
+     "COM2"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "relays",
+     "COM1"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "relays",
+     "NO4"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "relays",
+     "NO3"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "relays",
+     "NO2"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "relays",
+     "NO1"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Harfler 12 volt ister",
+    "en": "The letters want 12 volts"
+   },
+   "text": {
+    "tr": "Tabela harfleri çoğu zaman 12 voltluk LED şeritten kesilir. Burada her harfin yerinde bir LED ve 680 Ω var: (12 - 2) / 680, yaklaşık 15 mA. Gerçek harf 200-500 mA çeker; adaptör 2 A verir.",
+    "en": "The letters of a sign are usually cut from 12 volt LED strip. Here an LED with 680 Ω stands for each letter: (12 - 2) / 680, about 15 mA. A real letter takes 200 to 500 mA; the adapter gives 2 A."
+   },
+   "pins": [
+    [
+     "letter1",
+     "A"
+    ],
+    [
+     "letter4",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden röle?",
+    "en": "Why a relay?"
+   },
+   "text": {
+    "tr": "Rölede Uno tarafı ile 12 volt tarafı arasında tel yoktur; biri bozulsa öteki sağ kalır. Harf ne çekerse çeksin gerilim kaybolmaz. Kısmak için değil, yalnız açıp kapamak içindir.",
+    "en": "In a relay no wire joins the side of the Uno and the 12 volt side; if one goes wrong, the other survives. It loses no voltage whatever the letter takes. But it is only good for on and off, not for dimming."
+   },
+   "pins": [
+    [
+     "relays",
+     "COM1"
+    ],
+    [
+     "relays",
+     "NO1"
+    ],
+    [
+     "relays",
+     "COM4"
+    ],
+    [
+     "relays",
+     "NO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tersine çalışır",
+    "en": "It works the other way round"
+   },
+   "text": {
+    "tr": "Bu modülde IN 0 olunca röle çeker, 1 olunca bırakır. Program pini çıkış yapmadan önce 1 yazar; yoksa kart her açıldığında dört röle birden tıklar. Dördü birlikte 5 volttan 290 mA çeker; USB bunu verir ama yanına motor bağlama.",
+    "en": "On this module a 0 at IN switches the relay on and a 1 lets it go. The program writes 1 before it makes the pin an output; otherwise all four relays click each time the board starts. Together they take 290 mA at 5 volts; USB can give that, but do not add a motor."
+   },
+   "pins": [
+    [
+     "relays",
+     "IN1"
+    ],
+    [
+     "relays",
+     "IN4"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Röleyi yorma",
+    "en": "Do not wear it out"
+   },
+   "text": {
+    "tr": "Bir röle yük altında yaklaşık 100.000 kez çeker. Tabela günde 10 saat, saniyede bir yanıp sönse bu üç günde biter. Bu yüzden gösteri yalnız açılışta ve kapanışta yapılır.",
+    "en": "A relay switches a load about 100,000 times. If the sign blinked once a second for ten hours a day, that would be over in three days. So the show runs only when the shop opens and closes."
+   },
+   "pins": [
+    [
+     "shop",
+     "3"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LETTERS[] = {2, 3, 4, 5};    // A Ç I K\nconst int COUNT = 4;\nconst int SHOP = 7;\nconst int ON = LOW;                    // röle 0 ile çeker\nconst int OFF = HIGH;\n\nbool shown = false;\n\nvoid setup() {\n  pinMode(SHOP, INPUT_PULLUP);\n  for (int pin : LETTERS) {\n    digitalWrite(pin, OFF);            // önce 1, sonra çıkış\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  bool open = digitalRead(SHOP) == LOW;\n  if (open == shown) return;\n  shown = open;\n\n  for (int i = 0; i < COUNT; i++) {\n    int letter = open ? i : COUNT - 1 - i;       // kapanırken sondan\n    digitalWrite(LETTERS[letter], open ? ON : OFF);\n    delay(500);\n  }\n}\n",
+  "en": "const int LETTERS[] = {2, 3, 4, 5};    // O P E N\nconst int COUNT = 4;\nconst int SHOP = 7;\nconst int ON = LOW;                    // the relay switches on with 0\nconst int OFF = HIGH;\n\nbool shown = false;\n\nvoid setup() {\n  pinMode(SHOP, INPUT_PULLUP);\n  for (int pin : LETTERS) {\n    digitalWrite(pin, OFF);            // first the 1, then the output\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  bool open = digitalRead(SHOP) == LOW;\n  if (open == shown) return;\n  shown = open;\n\n  for (int i = 0; i < COUNT; i++) {\n    int letter = open ? i : COUNT - 1 - i;       // from the end when closing\n    digitalWrite(LETTERS[letter], open ? ON : OFF);\n    delay(500);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tabela bütün gün yanıp sönsün istersen rölenin yerine ne koyarsın?",
+    "en": "What do you use in place of a relay if the sign has to blink all day?"
+   },
+   "answer": {
+    "tr": "MOSFET. Oynayan parçası yoktur, milyarlarca kez açılıp kapanır ve sessizdir. PWM ile harfi yavaşça da yakabilirsin.",
+    "en": "A MOSFET. It has no moving part, switches billions of times and makes no noise. With PWM you can even fade the letters in."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "shop": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "letter1": false,
+    "letter2": false,
+    "letter3": false,
+    "letter4": false
+   }
+  },
+  {
+   "hold": {
+    "shop": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "letter1": true,
+    "letter2": false,
+    "letter4": false
+   },
+   "milliamps": {
+    "letter1.A": [
+     13,
+     16
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "letter2": true,
+    "letter3": false
+   }
+  },
+  {
+   "run": 1.5,
+   "lit": {
+    "letter1": true,
+    "letter2": true,
+    "letter3": true,
+    "letter4": true
+   }
+  },
+  {
+   "hold": {
+    "shop": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "letter1": true,
+    "letter3": true,
+    "letter4": false
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "letter1": false,
+    "letter2": false,
+    "letter3": false,
+    "letter4": false
+   }
+  }
+ ]
+}

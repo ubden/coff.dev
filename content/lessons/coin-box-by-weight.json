@@ -1,0 +1,549 @@
+{
+ "id": "coin-box-by-weight",
+ "order": 614,
+ "minutes": 50,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Parayı tartan kumbara",
+  "en": "A money box that weighs"
+ },
+ "summary": {
+  "tr": "Kumbara her atılan parayı ağırlığından tanır, toplar; 16 ışıklı halka hedefe ne kadar kaldığını gösterir.",
+  "en": "The box knows each coin by its weight and adds it up; a ring of 16 lights shows how far it is to your goal."
+ },
+ "project": {
+  "format": 1,
+  "name": "A money box that weighs",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "seeed/grove-hx711",
+    "at": [
+     95.045,
+     -50.35
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     160.955,
+     -45.725
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "ring",
+    "item": "adafruit/neopixel-ring-16",
+    "at": [
+     204,
+     4.425
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "down",
+    "item": "generic/lm2596-module",
+    "at": [
+     118.5,
+     83.8
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -56,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cell",
+     "E+"
+    ],
+    "to": [
+     "amp",
+     "E+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "cell",
+     "E-"
+    ],
+    "to": [
+     "amp",
+     "E-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "cell",
+     "A-"
+    ],
+    "to": [
+     "amp",
+     "INA-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cell",
+     "A+"
+    ],
+    "to": [
+     "amp",
+     "INA+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "amp",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "amp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "amp",
+     "DOUT"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "ring",
+     "IN"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "down",
+     "IN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "down",
+     "IN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "down",
+     "OUT+"
+    ],
+    "to": [
+     "ring",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "down",
+     "OUT-"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "ring",
+     "G"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Terazi",
+    "en": "The scale"
+   },
+   "text": {
+    "tr": "Metal çubuğun bir ucunu tahtaya, öteki ucunu kutuya vidala. Para düşünce çubuk gözle görünmeyecek kadar eğilir ve üstündeki ince tellerin direnci değişir.",
+    "en": "Screw one end of the metal bar to a board and the other end to the box. When a coin drops in, the bar bends far too little to see, and the resistance of the thin wires on it changes."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ],
+    [
+     "cell",
+     "E-"
+    ],
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "cell",
+     "A-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Milyonda birler",
+    "en": "Millionths of a volt"
+   },
+   "text": {
+    "tr": "Bir gram, hücrenin ucunda 1 mikrovolttan az bir fark yapar. Uno'nun girişi 5 milivolttan küçüğünü görmez; HX711 ise görür ve saniyede on kez sayı yollar.",
+    "en": "One gram makes a difference of less than 1 microvolt. An Uno pin sees nothing below 5 millivolts; the HX711 does, and sends ten numbers a second."
+   },
+   "pins": [
+    [
+     "amp",
+     "DOUT"
+    ],
+    [
+     "amp",
+     "SCK"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Halka",
+    "en": "The ring"
+   },
+   "text": {
+    "tr": "Her ışık 1 liradır ve kuruş kuruş parlar. 16 ışık tam beyazda 1 ampere yaklaşır; bu yüzden halka 5 voltunu Uno'dan değil, adaptörden LM2596 ile alır. GND ortaktır.",
+    "en": "Each light is 1 lira and grows brighter coin by coin. In full white 16 lights take almost 1 ampere, so the ring gets its 5 volts from the adapter through an LM2596 and not from the Uno. They share one GND."
+   },
+   "pins": [
+    [
+     "ring",
+     "IN"
+    ],
+    [
+     "ring",
+     "V+"
+    ],
+    [
+     "ring",
+     "G"
+    ],
+    [
+     "down",
+     "OUT+"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi paranı tart",
+    "en": "Weigh your own coins"
+   },
+   "text": {
+    "tr": "COINS listesinde ağırlık ve değer yazar: 1 lira 8,2 gram, 50 kuruş 6,8 gram, 25 kuruş 4 gram. Başka bir ülkenin parası için listeyi değiştir. Paralar arasında en az 1 gram fark olmalı.",
+    "en": "The list COINS holds weight and worth: 1 lira has 8.2 grams, 50 kuruş 6.8 grams, 25 kuruş 4 grams. Write your own coins into it. There must be at least 1 gram between two kinds."
+   },
+   "pins": [
+    [
+     "cell",
+     "A+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayarla",
+    "en": "Set it up"
+   },
+   "text": {
+    "tr": "Kutuyu boşken aç. 100 gramlık bir şey koy; ekranda 100 değil de 105 çıkıyorsa PER_GRAM sayısını 1,05 ile çarp. Bir parayı geri alırsan program onu da düşer.",
+    "en": "Switch it on while it is empty. Put in something of 100 grams; if it reads 105, multiply PER_GRAM by 1.05. If you take a coin out again, the program takes it off."
+   },
+   "pins": [
+    [
+     "amp",
+     "DOUT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <HX711.h>\n#include <Adafruit_NeoPixel.h>\n\nstruct Coin {\n  float grams;\n  int worth;                           // kuruş\n};\nconst Coin COINS[] = {{8.2, 100}, {6.8, 50}, {4.0, 25}};\nconst float PER_GRAM = 429;            // 1 gramda HX711'in sayısı\n\nHX711 scale;\nAdafruit_NeoPixel ring(16, 6, NEO_GRB + NEO_KHZ800);\nfloat before = 0;\nlong total = 0;\n\nfloat steadyWeight() {                 // sallantı durana kadar tart\n  float last;\n  float now = scale.get_units(3);\n  do {\n    last = now;\n    now = scale.get_units(3);\n  } while (fabs(now - last) > 0.3);\n  return now;\n}\n\nint worthOf(float grams) {\n  for (const Coin &coin : COINS) {\n    if (fabs(grams - coin.grams) < 0.5) return coin.worth;\n  }\n  return 0;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  scale.begin(4, 5);                   // DOUT, SCK\n  scale.set_scale(PER_GRAM);\n  scale.tare();                        // boş kutu sıfırdır\n  ring.begin();\n  ring.show();\n}\n\nvoid loop() {\n  float now = steadyWeight();\n  float change = now - before;\n  before = now;\n  if (fabs(change) < 1) return;\n\n  int worth = worthOf(fabs(change));\n  if (worth == 0) {\n    Serial.print(\"Para değil: \");\n    Serial.println(now);\n    return;\n  }\n  total += change > 0 ? worth : -worth;\n  Serial.print(\"Toplam lira: \");\n  Serial.println(total / 100.0);\n\n  for (int i = 0; i < 16; i++) {       // her ışık 100 kuruş\n    int part = constrain(total - i * 100, 0, 100);\n    ring.setPixelColor(i, 0, part * 6 / 10, 0);\n  }\n  ring.show();\n}\n",
+  "en": "#include <HX711.h>\n#include <Adafruit_NeoPixel.h>\n\nstruct Coin {\n  float grams;\n  int worth;                           // kuruş, 100 make a lira\n};\nconst Coin COINS[] = {{8.2, 100}, {6.8, 50}, {4.0, 25}};\nconst float PER_GRAM = 429;            // counts of the HX711 for 1 gram\n\nHX711 scale;\nAdafruit_NeoPixel ring(16, 6, NEO_GRB + NEO_KHZ800);\nfloat before = 0;\nlong total = 0;\n\nfloat steadyWeight() {                 // weigh until nothing shakes\n  float last;\n  float now = scale.get_units(3);\n  do {\n    last = now;\n    now = scale.get_units(3);\n  } while (fabs(now - last) > 0.3);\n  return now;\n}\n\nint worthOf(float grams) {\n  for (const Coin &coin : COINS) {\n    if (fabs(grams - coin.grams) < 0.5) return coin.worth;\n  }\n  return 0;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  scale.begin(4, 5);                   // DOUT, SCK\n  scale.set_scale(PER_GRAM);\n  scale.tare();                        // the empty box is zero\n  ring.begin();\n  ring.show();\n}\n\nvoid loop() {\n  float now = steadyWeight();\n  float change = now - before;\n  before = now;\n  if (fabs(change) < 1) return;\n\n  int worth = worthOf(fabs(change));\n  if (worth == 0) {\n    Serial.print(\"Not a coin: \");\n    Serial.println(now);\n    return;\n  }\n  total += change > 0 ? worth : -worth;\n  Serial.print(\"Total in lira: \");\n  Serial.println(total / 100.0);\n\n  for (int i = 0; i < 16; i++) {       // each light is 100 kuruş\n    int part = constrain(total - i * 100, 0, 100);\n    ring.setPixelColor(i, 0, part * 6 / 10, 0);\n  }\n  ring.show();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki 25 kuruşu aynı anda atarsan ne olur?",
+    "en": "What happens if you drop two 25 kuruş coins at once?"
+   },
+   "answer": {
+    "tr": "İkisi 8 gram eder, 1 lira da 8,2 gramdır: kumbara 1 lira sanır. Paraları tek tek at ya da kapağa bir seferde tek para geçiren bir yarık yap.",
+    "en": "Together they weigh 8 grams, and 1 lira weighs 8.2: the box takes them for 1 lira. Drop the coins one by one, or make a slot that lets only one through."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 150
+     }
+    }
+   },
+   "run": 2.2,
+   "lit": {
+    "ring.0": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 158.2
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Total in lira: 1.00",
+   "lit": {
+    "ring.0": true,
+    "ring.1": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 162.2
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Total in lira: 1.25",
+   "lit": {
+    "ring.1": true,
+    "ring.2": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 169
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Total in lira: 1.75"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 160.8
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Total in lira: 0.75",
+   "lit": {
+    "ring.0": true,
+    "ring.1": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 190.8
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Not a coin: 40.",
+   "unsaid": "Total"
+  }
+ ]
+}

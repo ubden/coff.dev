@@ -1,0 +1,437 @@
+{
+ "id": "cold-spot-finder",
+ "order": 535,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Isı nereden kaçıyor?",
+  "en": "Where does the heat get out?"
+ },
+ "summary": {
+  "tr": "Duvar boyunca gezdir: soğuk bir yere gelince mavi ışıklar çoğalır.",
+  "en": "Move it along the wall: the colder the spot in front of it, the more blue lights come on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Where does the heat get out?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "generic/gy-906",
+    "at": [
+     134.2,
+     17.92
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "warm",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "seeed/grove-led-stick-10",
+    "at": [
+     88.08,
+     -30.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "stick",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+13"
+    ],
+    "to": [
+     "stick",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-14"
+    ],
+    "to": [
+     "stick",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Uzaktan bakan termometre",
+    "en": "A thermometer that looks"
+   },
+   "text": {
+    "tr": "Her şey sıcaklığına göre gözle görülmeyen bir ışık yayar. MLX90614 bu kızılötesi ışığı ölçer ve duvara değmeden sıcaklığını söyler.",
+    "en": "Everything gives off light that you cannot see, and how much depends on how warm it is. The MLX90614 measures this infrared light and tells the temperature of the wall without touching it."
+   },
+   "pins": [
+    [
+     "eye",
+     "VIN"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SCL"
+    ],
+    [
+     "eye",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ilık yeri öğret",
+    "en": "Teach it a warm spot"
+   },
+   "text": {
+    "tr": "Önce duvarın ortasına, sıcaklığı olağan bir yere tut ve düğmeye bas. Program o sıcaklığı saklar; her mavi ışık bundan yarım derece daha soğuk demektir.",
+    "en": "First point it at the middle of the wall, where everything is normal, and press the button. The program keeps that temperature; every blue light means half a degree colder."
+   },
+   "pins": [
+    [
+     "warm",
+     "1"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "stick",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaşça gez",
+    "en": "Go slowly"
+   },
+   "text": {
+    "tr": "Pencere kenarını, prizleri, kapının altını, tavanın köşelerini gez. Bu sensör geniş görür: 10 santimden 20 santimlik bir daireye bakar. Küçük bir aralığı bulmak için 2 santime yaklaş.",
+    "en": "Try the edge of the window, the sockets, the gap below the door and the corners of the ceiling. This sensor sees a wide field: from 10 centimetres it looks at a circle of 20. Go as near as 2 centimetres to find a small gap."
+   },
+   "pins": [
+    [
+     "eye",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parlak şeylere aldanma",
+    "en": "Shiny things fool it"
+   },
+   "text": {
+    "tr": "Ayna gibi parlayan metal kendi ışığını değil çevresininkini yansıtır, sensör onu yanlış ölçer. Üstüne kâğıt bant yapıştırıp bandı ölç. En iyi sonuç dışarısı soğuk ve kalorifer açıkken çıkar.",
+    "en": "Polished metal reflects the infrared light of the room like a mirror, so the reading is wrong. Stick paper tape on it and measure the tape. The best time is a cold day with the heating on."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_MLX90614.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 2;\nconst int LIGHTS = 10;\nconst float STEP = 0.5;                 // ışık başına derece\n\nAdafruit_MLX90614 eye;\nAdafruit_NeoPixel stick(LIGHTS, 6, NEO_GRB + NEO_KHZ800);\nfloat warmSpot;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  stick.begin();\n  stick.setBrightness(40);\n  if (!eye.begin()) Serial.println(\"Sensör yok\");\n  delay(300);                           // ilk ölçüm çeyrek saniye sürer\n  warmSpot = eye.readObjectTempC();\n}\n\nvoid loop() {\n  float wall = eye.readObjectTempC();\n  if (digitalRead(BUTTON) == LOW) warmSpot = wall;\n\n  int lit = constrain(round((warmSpot - wall) / STEP), 0, LIGHTS);\n  stick.clear();\n  for (int i = 0; i < lit; i++) stick.setPixelColor(i, 0, 60, 255);\n  if (lit == 0) stick.setPixelColor(0, 255, 120, 0);   // ılık: tek turuncu ışık\n  stick.show();\n\n  Serial.print(wall, 1);\n  Serial.print(\"  fark \");\n  Serial.println(wall - warmSpot, 1);\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_MLX90614.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 2;\nconst int LIGHTS = 10;\nconst float STEP = 0.5;                 // degrees for each light\n\nAdafruit_MLX90614 eye;\nAdafruit_NeoPixel stick(LIGHTS, 6, NEO_GRB + NEO_KHZ800);\nfloat warmSpot;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  stick.begin();\n  stick.setBrightness(40);\n  if (!eye.begin()) Serial.println(\"No sensor\");\n  delay(300);                           // the first reading takes a quarter of a second\n  warmSpot = eye.readObjectTempC();\n}\n\nvoid loop() {\n  float wall = eye.readObjectTempC();\n  if (digitalRead(BUTTON) == LOW) warmSpot = wall;\n\n  int lit = constrain(round((warmSpot - wall) / STEP), 0, LIGHTS);\n  stick.clear();\n  for (int i = 0; i < lit; i++) stick.setPixelColor(i, 0, 60, 255);\n  if (lit == 0) stick.setPixelColor(0, 255, 120, 0);   // warm: a single orange light\n  stick.show();\n\n  Serial.print(wall, 1);\n  Serial.print(\"  difference \");\n  Serial.println(wall - warmSpot, 1);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pencere camı duvardan 6 derece soğuk çıktı. Cam mı bozuk?",
+    "en": "The window glass is 6 degrees colder than the wall. Is something wrong with it?"
+   },
+   "answer": {
+    "tr": "Hayır. Cam ince olduğu için hep soğuktur. Asıl ipucu, bir çerçevenin ya da köşenin öteki benzerlerinden soğuk olmasıdır.",
+    "en": "No. Glass is thin and always colder. The real clue is a frame or a corner that is colder than the others like it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 23,
+      "celsius": 21
+     }
+    }
+   },
+   "run": 0.6,
+   "unsaid": "No sensor"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 20.5
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "20.5  difference -2.5",
+   "lit": {
+    "stick.4": true,
+    "stick.5": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 20.5
+     }
+    },
+    "warm": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 20.5
+     }
+    },
+    "warm": {}
+   },
+   "run": 0.6,
+   "said": "20.5  difference 0.0",
+   "lit": {
+    "stick.0": true,
+    "stick.1": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 17.5
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "17.5  difference -3.0",
+   "lit": {
+    "stick.0": true,
+    "stick.5": true,
+    "stick.6": false
+   },
+   "milliamps": {
+    "stick.VCC": [
+     10,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 14
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "14.0  difference -6.5",
+   "lit": {
+    "stick.9": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "target": 22
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "22.0  difference 1.5",
+   "lit": {
+    "stick.0": true,
+    "stick.1": false
+   }
+  }
+ ]
+}

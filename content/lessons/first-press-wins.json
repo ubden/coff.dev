@@ -1,0 +1,599 @@
+{
+ "id": "first-press-wins",
+ "order": 579,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İlk basan kazanır",
+  "en": "The first press wins"
+ },
+ "summary": {
+  "tr": "Bilgi yarışması için: kim önce basarsa onun ışığı yanar ve öbürünün düğmesi o anda ölür.",
+  "en": "For a quiz: whoever presses first gets the light, and the button of the other one is dead from that moment on."
+ },
+ "project": {
+  "format": 1,
+  "name": "The first press wins",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "z1",
+    "item": "vishay/1n4733a",
+    "at": [
+     112.99,
+     41.58
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "player1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     128.23,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g1",
+    "item": "generic/resistor",
+    "at": [
+     133.31,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "scr1",
+    "item": "onsemi/mcr100-6",
+    "at": [
+     141.22,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k1",
+    "item": "generic/resistor",
+    "at": [
+     143.47,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "lamp1",
+    "item": "generic/led-5mm",
+    "at": [
+     157.68,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "player2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     173.95,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g2",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "scr2",
+    "item": "onsemi/mcr100-6",
+    "at": [
+     186.94,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k2",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     203.4,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "again",
+    "item": "generic/push-button-6mm",
+    "at": [
+     224.75,
+     27.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d27"
+    ],
+    "to": [
+     "bb",
+     "d21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "d45"
+    ],
+    "to": [
+     "bb",
+     "d39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "b26"
+    ],
+    "to": [
+     "bb",
+     "c44"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir kez aç, açık kalsın",
+    "en": "Switch it on once"
+   },
+   "text": {
+    "tr": "Tristör, kapısı G'ye bir an akım gelince A'dan K'ye yol açar. Sonra G'yi bıraksan da içinden akım geçtikçe açık kalır. Bu yüzden ışık, düğme bırakılınca da yanar.",
+    "en": "A thyristor opens the way from A to K when a little current goes into its gate G for a moment. After that it stays open as long as current flows, even if you let go of G. So the light stays on when you release the button."
+   },
+   "pins": [
+    [
+     "scr1",
+     "G"
+    ],
+    [
+     "scr1",
+     "A"
+    ],
+    [
+     "scr1",
+     "K"
+    ],
+    [
+     "lamp1",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kazanan gerilimi düşürür",
+    "en": "The winner pulls the voltage down"
+   },
+   "text": {
+    "tr": "İki ışık da aynı 470 Ω'dan beslenir. Kimse basmamışken oradaki gerilim 9 V'tur. Bir ışık yanınca 13 mA geçer ve gerilim 3 V'a iner.",
+    "en": "Both lights are fed through the same 470 Ω. While nobody has pressed there are 9 V behind it. As soon as one light is on, 13 mA flow and the voltage falls to 3 V."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "lamp1",
+     "A"
+    ],
+    [
+     "lamp2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zener kapıyı kapatır",
+    "en": "The zener shuts the gate"
+   },
+   "text": {
+    "tr": "Düğmeler akımı 5,1 V'luk zenerden alır. Bu diyot 5,1 V'tan azını geçirmez: 9 V varken tristör açılır, 3 V kalınca ikinci düğme boşa basılır.",
+    "en": "The buttons get their current through a 5.1 V zener. It lets nothing through below 5.1 V: with 9 V a thyristor opens, with only 3 V left the second button does nothing."
+   },
+   "pins": [
+    [
+     "z1",
+     "K"
+    ],
+    [
+     "z1",
+     "A"
+    ],
+    [
+     "player1",
+     "1"
+    ],
+    [
+     "player2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeni soru",
+    "en": "The next question"
+   },
+   "text": {
+    "tr": "Sağdaki düğme 470 Ω'un arkasını bir an GND'ye bağlar. Tristörden akım geçmez, o da kapanır ve yarış baştan başlar.",
+    "en": "The button on the right joins the far end of the 470 Ω with GND for a moment. No current flows through the thyristor, it closes, and the race starts again."
+   },
+   "pins": [
+    [
+     "again",
+     "1"
+    ],
+    [
+     "again",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir yarışmacı nasıl eklenir?",
+    "en": "How do you add a third player?"
+   },
+   "answer": {
+    "tr": "Aynı parçalardan bir takım daha kur: düğme, iki 10 kΩ, tristör ve LED. Zener ile 470 Ω ortak kalır; onları çoğaltmazsın.",
+    "en": "Build one more set of the same parts: button, two times 10 kΩ, thyristor and LED. The zener and the 470 Ω are shared, you do not double them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   },
+   "volts": {
+    "r1.2": [
+     8.8,
+     9.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "player2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "lamp1": false,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "player2": {},
+    "player1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp1": false,
+    "lamp2": true
+   },
+   "volts": {
+    "r1.2": [
+     2.5,
+     3.8
+    ]
+   },
+   "milliamps": {
+    "lamp2.A": [
+     11,
+     14
+    ]
+   }
+  },
+  {
+   "hold": {
+    "player1": {},
+    "again": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "again": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "player1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "lamp1": true,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "player1": {},
+    "player2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp1": true,
+    "lamp2": false
+   }
+  }
+ ]
+}

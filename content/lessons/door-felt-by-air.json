@@ -1,0 +1,474 @@
+{
+ "id": "door-felt-by-air",
+ "order": 537,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kapıyı havadan duymak",
+  "en": "Feel a door through the air"
+ },
+ "summary": {
+  "tr": "Sen yokken kapıların kaç kez oynadığını sayar; kapıya kablo ya da mıknatıs takılmaz, hava basıncındaki küçük sıçrama yeter.",
+  "en": "It counts how often a door moved while you were out, without a wire or a magnet on the door: a small jump of the air pressure is enough."
+ },
+ "project": {
+  "format": 1,
+  "name": "Feel a door through the air",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/bmp388-breakout",
+    "at": [
+     102.06,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     2.465,
+     75.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A3"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L+3"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Açılan kapı havayı iter",
+    "en": "A door pushes the air"
+   },
+   "text": {
+    "tr": "Kapalı bir evde kapı açılınca odadaki hava bir an sıkışır ya da seyrekleşir. Fark çok küçüktür: 0,1 hPa kadar, yani hava basıncının on binde biri. BMP388 bunun onda birini bile görür.",
+    "en": "When a door opens in a closed home, the air in the room is squeezed or stretched for a moment. The change is tiny: about 0.1 hPa, a ten-thousandth of the pressure of the air. The BMP388 can see a tenth of that."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hava durumu da değişir",
+    "en": "The weather changes too"
+   },
+   "text": {
+    "tr": "Fırtına gelirken basınç bir saatte 1 hPa düşer, yani kapınınkinden çok daha fazla ama çok yavaş. Program büyüklüğe değil hıza bakmalıdır.",
+    "en": "When a storm comes, the pressure falls by 1 hPa in an hour: much more than a door makes, but very slowly. So the program has to look at the speed and not at the size."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaş yürüyen ortalama",
+    "en": "An average that walks slowly"
+   },
+   "text": {
+    "tr": "calm sayısı ölçülen basıncın arkasından yavaşça yürür. Hava durumu ona yetişme fırsatı verir, kapı vermez: aradaki fark bir an 0,05 hPa'yı geçer ve kapı sayılır.",
+    "en": "The number calm walks slowly behind the pressure. The weather leaves it time to keep up, a door does not: for a moment the gap is larger than 0.05 hPa, and a door is counted."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Evde dene",
+    "en": "Try it at home"
+   },
+   "text": {
+    "tr": "Pencereleri kapat, sensörü odanın içine koy, kapıları tek tek aç ve kapat. Açılan kapı da kapanan kapı da sayılır. Rüzgârlı günde esinti de sayılır; böyle günlerde JUMP sayısını büyüt.",
+    "en": "Close the windows, put the sensor inside the room, then open and shut one door after the other. Opening counts, and so does shutting. On a windy day gusts get counted as well; then make JUMP larger."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_BMP3XX.h>\n#include <TM1637Display.h>\n\nconst float JUMP = 0.05;              // hPa\nconst unsigned long REST = 3000;      // ms, bir kapı bir kez sayılsın\n\nAdafruit_BMP3XX sensor;\nTM1637Display display(A2, A3);        // CLK, DIO\nfloat calm = 0;                       // yavaş yürüyen ortalama\nint doors = 0;\nunsigned long last = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  if (!sensor.begin_I2C()) Serial.println(\"Sensör yok\");\n  sensor.setTemperatureOversampling(BMP3_OVERSAMPLING_2X);\n  sensor.setPressureOversampling(BMP3_OVERSAMPLING_16X);   // daha az titreyen ölçüm\n}\n\nvoid loop() {\n  if (!sensor.performReading()) return;\n  float now = sensor.pressure / 100.0;\n  if (calm == 0) calm = now;\n\n  float change = now - calm;\n  if (abs(change) > JUMP && millis() - last > REST) {\n    last = millis();\n    doors++;\n    display.showNumberDec(doors);\n    Serial.print(\"Kapı \");\n    Serial.print(doors);\n    Serial.print(\": \");\n    Serial.print(change, 2);\n    Serial.println(\" hPa\");\n  }\n  calm += change * 0.1;\n  delay(50);\n}\n",
+  "en": "#include <Adafruit_BMP3XX.h>\n#include <TM1637Display.h>\n\nconst float JUMP = 0.05;              // hPa\nconst unsigned long REST = 3000;      // ms, count each door only once\n\nAdafruit_BMP3XX sensor;\nTM1637Display display(A2, A3);        // CLK, DIO\nfloat calm = 0;                       // the average that walks slowly\nint doors = 0;\nunsigned long last = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  if (!sensor.begin_I2C()) Serial.println(\"No sensor\");\n  sensor.setTemperatureOversampling(BMP3_OVERSAMPLING_2X);\n  sensor.setPressureOversampling(BMP3_OVERSAMPLING_16X);   // steadier readings\n}\n\nvoid loop() {\n  if (!sensor.performReading()) return;\n  float now = sensor.pressure / 100.0;\n  if (calm == 0) calm = now;\n\n  float change = now - calm;\n  if (abs(change) > JUMP && millis() - last > REST) {\n    last = millis();\n    doors++;\n    display.showNumberDec(doors);\n    Serial.print(\"Door \");\n    Serial.print(doors);\n    Serial.print(\": \");\n    Serial.print(change, 2);\n    Serial.println(\" hPa\");\n  }\n  calm += change * 0.1;\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Asansörde bu alet ne yapar?",
+    "en": "What does this do in a lift?"
+   },
+   "answer": {
+    "tr": "Her 8 metrede basınç 1 hPa değişir ve bu birkaç saniyede olur. Program bunu kapı sanır ve üç saniyede bir sayar.",
+    "en": "The pressure changes by 1 hPa for every 8 metres, and that takes only a few seconds. The program takes it for a door and counts every three seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1013,
+      "celsius": 21
+     }
+    }
+   },
+   "run": 3.5,
+   "unsaid": [
+    "No sensor",
+    "Door"
+   ],
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1012.88
+     }
+    }
+   },
+   "run": 3.5,
+   "said": "Door 1: -0.12 hPa",
+   "unsaid": "Door 2",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1012.86
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Door"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1012.84
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Door"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1012.82
+     }
+    }
+   },
+   "run": 2.5,
+   "unsaid": "Door",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 1012.95
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Door 2: 0.13 hPa",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": false,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": false,
+    "display.3g": true
+   }
+  }
+ ]
+}

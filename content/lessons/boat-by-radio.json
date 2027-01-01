@@ -1,0 +1,906 @@
+{
+ "id": "boat-by-radio",
+ "order": 608,
+ "minutes": 60,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Telsizli çarklı vapur",
+  "en": "A paddle boat by radio"
+ },
+ "summary": {
+  "tr": "Kumanda kolu iki çarkı telsizle döndürür; kumandanın sesi kesilirse vapur yarım saniyede kendi durur.",
+  "en": "A joystick turns two paddle wheels by radio, and when the remote falls silent the boat stops by itself within half a second."
+ },
+ "project": {
+  "format": 1,
+  "name": "A paddle boat by radio",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "adafruit/joystick-breakout",
+    "at": [
+     198,
+     7.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "radio",
+    "item": "generic/hc-12-module",
+    "at": [
+     98.1,
+     -47.6
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "boat",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     132
+    ],
+    "rot": 0,
+    "code": "#include <SoftwareSerial.h>\n\nSoftwareSerial radio(2, 3);            // RX, TX\nunsigned long lastWord = 0;\n\nvoid wheel(int ahead, int back, int power) {\n  power = constrain(power, -255, 255);\n  analogWrite(ahead, power > 0 ? power : 0);\n  analogWrite(back, power < 0 ? -power : 0);\n}\n\nvoid setup() {\n  radio.begin(9600);\n}\n\nvoid loop() {\n  if (radio.available()) {\n    String line = radio.readStringUntil('\\n');\n    int ahead = line.toInt();\n    int turn = line.substring(line.indexOf(' ') + 1).toInt();\n    wheel(5, 6, ahead + turn);         // left wheel\n    wheel(9, 10, ahead - turn);        // right wheel\n    lastWord = millis();\n  }\n\n  if (millis() - lastWord > 500) {     // nothing from the remote: stop\n    wheel(5, 6, 0);\n    wheel(9, 10, 0);\n  }\n}\n"
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     131.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "radio2",
+    "item": "generic/hc-12-module",
+    "at": [
+     98.1,
+     84.4
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drv",
+    "item": "generic/mx1508-module",
+    "at": [
+     99.65,
+     209.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "pololu/993-micro-gearmotor-30-1",
+    "at": [
+     158.55,
+     188.1
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "right",
+    "item": "pololu/993-micro-gearmotor-30-1",
+    "at": [
+     158.55,
+     216.1
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -13.285,
+     215.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "radio",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "radio",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "radio",
+     "TXD"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "radio",
+     "RXD"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "stick",
+     "Vcc"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "stick",
+     "Yout"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "stick",
+     "Xout"
+    ],
+    "to": [
+     "bb",
+     "h27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "boat",
+     "5V"
+    ],
+    "to": [
+     "bb2",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "boat",
+     "GND2"
+    ],
+    "to": [
+     "bb2",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb2",
+     "L+25"
+    ],
+    "to": [
+     "bb2",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb2",
+     "L-24"
+    ],
+    "to": [
+     "bb2",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "radio2",
+     "VCC"
+    ],
+    "to": [
+     "bb2",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "radio2",
+     "GND"
+    ],
+    "to": [
+     "bb2",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "radio2",
+     "TXD"
+    ],
+    "to": [
+     "boat",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "radio2",
+     "RXD"
+    ],
+    "to": [
+     "boat",
+     "D3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "boat",
+     "D5"
+    ],
+    "to": [
+     "bb2",
+     "j11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "boat",
+     "D6"
+    ],
+    "to": [
+     "bb2",
+     "j10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "boat",
+     "D9"
+    ],
+    "to": [
+     "bb2",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "boat",
+     "D10"
+    ],
+    "to": [
+     "bb2",
+     "j7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb2",
+     "e11"
+    ],
+    "to": [
+     "bb2",
+     "f11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb2",
+     "e10"
+    ],
+    "to": [
+     "bb2",
+     "f10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb2",
+     "e8"
+    ],
+    "to": [
+     "bb2",
+     "f8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb2",
+     "e7"
+    ],
+    "to": [
+     "bb2",
+     "f7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb2",
+     "a11"
+    ],
+    "to": [
+     "drv",
+     "IN1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb2",
+     "a10"
+    ],
+    "to": [
+     "drv",
+     "IN2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb2",
+     "a8"
+    ],
+    "to": [
+     "drv",
+     "IN3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb2",
+     "a7"
+    ],
+    "to": [
+     "drv",
+     "IN4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "drv",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb2",
+     "L-4"
+    ],
+    "to": [
+     "drv",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "left",
+     "M1"
+    ],
+    "to": [
+     "drv",
+     "OUT1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "left",
+     "M2"
+    ],
+    "to": [
+     "drv",
+     "OUT2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "right",
+     "M1"
+    ],
+    "to": [
+     "drv",
+     "OUT3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "right",
+     "M2"
+    ],
+    "to": [
+     "drv",
+     "OUT4"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Telsiz bir kablo gibi",
+    "en": "A radio like a cable"
+   },
+   "text": {
+    "tr": "HC-12'ye seri hattan ne yazarsan ötekinden aynısı çıkar; kütüphane istemez. 433 MHz ile açık havada yüzlerce metre gider. Antenini takmadan çalıştırma.",
+    "en": "Whatever you write into one HC-12 over its serial line comes out of the other; it needs no library. At 433 MHz it reaches hundreds of metres in the open. Never run it without its antenna."
+   },
+   "pins": [
+    [
+     "radio",
+     "TXD"
+    ],
+    [
+     "radio",
+     "RXD"
+    ],
+    [
+     "radio2",
+     "TXD"
+    ],
+    [
+     "radio2",
+     "RXD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kumanda kolu",
+    "en": "The joystick"
+   },
+   "text": {
+    "tr": "Kolun içinde iki potansiyometre var: Y ileri geri, X sağ sol. Program ikisini -255 ile 255 arasına çevirip saniyede on kez \"ileri dönüş\" diye yollar.",
+    "en": "The joystick holds two potentiometers: Y for ahead and back, X for left and right. The program turns them into numbers from -255 to 255 and sends \"ahead turn\" ten times a second."
+   },
+   "pins": [
+    [
+     "stick",
+     "Xout"
+    ],
+    [
+     "stick",
+     "Yout"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden MX1508?",
+    "en": "Why the MX1508?"
+   },
+   "text": {
+    "tr": "İki küçük motoru iki yöne de döndürür ve madeni para kadardır, vapurda yer kaplamaz. Her çıkışı 0,8 A taşır, bu motorlar en çok 0,36 A çeker. Motorların kendi pili var; vapurdaki Uno'yu küçük bir powerbank besler.",
+    "en": "It turns two small motors both ways and is no bigger than a coin, so it takes no room in the boat. Each output carries 0.8 A, and these motors take 0.36 A at most. They have batteries of their own; a small power bank feeds the Uno in the boat."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "IN3"
+    ],
+    [
+     "drv",
+     "IN4"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dümen yok",
+    "en": "No rudder"
+   },
+   "text": {
+    "tr": "İki çark aynı hızda dönerse vapur düz gider. Sola dönmek için sağ çark hızlanır, sol çark yavaşlar: bir toplama, bir çıkarma yeter.",
+    "en": "When both wheels turn equally, the boat goes straight. To turn left, the right wheel gets faster and the left one slower: one sum and one difference do it."
+   },
+   "pins": [
+    [
+     "left",
+     "M1"
+    ],
+    [
+     "right",
+     "M1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ses kesilirse dur",
+    "en": "Stop when it is quiet"
+   },
+   "text": {
+    "tr": "Kumandanın pili biterse vapur son emri sonsuza dek uygulardı. Bu yüzden her mesaj saati yeniden başlatır; yarım saniye mesaj gelmezse çarklar durur. Gerçek uçak modelleri de böyle korunur.",
+    "en": "With an empty battery in the remote, the boat would follow the last order for ever. So each message starts a clock again, and after half a second without one the wheels stop. Real model planes are protected in the same way."
+   },
+   "pins": [
+    [
+     "boat",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SoftwareSerial.h>\n\nSoftwareSerial radio(2, 3);            // RX, TX\n\nint lever(int pin) {\n  int value = map(analogRead(pin), 0, 1023, -255, 255);\n  return abs(value) < 30 ? 0 : value;  // kol ortadayken tam 0\n}\n\nvoid setup() {\n  radio.begin(9600);\n}\n\nvoid loop() {\n  radio.print(lever(A1));              // ileri, geri\n  radio.print(' ');\n  radio.println(lever(A0));            // sağ, sol\n  delay(100);\n}\n",
+  "en": "#include <SoftwareSerial.h>\n\nSoftwareSerial radio(2, 3);            // RX, TX\n\nint lever(int pin) {\n  int value = map(analogRead(pin), 0, 1023, -255, 255);\n  return abs(value) < 30 ? 0 : value;  // exactly 0 in the middle\n}\n\nvoid setup() {\n  radio.begin(9600);\n}\n\nvoid loop() {\n  radio.print(lever(A1));              // ahead, back\n  radio.print(' ');\n  radio.println(lever(A0));            // right, left\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kardeş iki vapurla yarışırsa ne olur?",
+    "en": "What happens if two children race with two boats?"
+   },
+   "answer": {
+    "tr": "Dört modül de aynı kanalı dinler ve iki kumanda karışır. SET ucunu GND'ye bağlayıp bir çifte \"AT+C021\" yazarsan o çift 21. kanala geçer.",
+    "en": "All four modules listen to the same channel and the remotes get mixed up. Connect SET to GND and write \"AT+C021\" to one pair, and it moves to channel 21."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "left": [
+     -1,
+     1
+    ],
+    "right": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 100
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "left": [
+     425,
+     452
+    ],
+    "right": [
+     425,
+     452
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 0,
+      "across": 100
+     }
+    }
+   },
+   "run": 1.6,
+   "rpm": {
+    "left": [
+     425,
+     452
+    ],
+    "right": [
+     -452,
+     -425
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 100,
+      "across": 0
+     }
+    }
+   },
+   "run": 1.6,
+   "rpm": {
+    "left": [
+     425,
+     452
+    ],
+    "right": [
+     425,
+     452
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "left": [
+     425,
+     452
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "rpm": {
+    "left": [
+     -1,
+     1
+    ],
+    "right": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 1,
+   "rpm": {
+    "left": [
+     425,
+     452
+    ],
+    "right": [
+     425,
+     452
+    ]
+   }
+  }
+ ]
+}

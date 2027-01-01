@@ -1,0 +1,342 @@
+{
+ "id": "is-the-freezer-alive",
+ "order": 636,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Dondurucu yaşıyor mu?",
+  "en": "Is the freezer alive?"
+ },
+ "summary": {
+  "tr": "Bodrumdaki kart dondurucunun sıcaklığını mutfağa yollar. Elektrik kesilirse artık konuşamaz, ama son sözünü önceden bırakmıştır.",
+  "en": "The board in the cellar sends the temperature of the freezer to the kitchen. If the power fails it can no longer speak, but it has left its last words beforehand."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the freezer alive?",
+  "items": [
+   {
+    "uid": "cellar",
+    "item": "adafruit/feather-esp32-s2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "seeed/grove-mcp9808",
+    "at": [
+     77,
+     16.51
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kitchen",
+    "item": "waveshare/esp32-s3-zero",
+    "at": [
+     193.92,
+     3.93
+    ],
+    "rot": 0,
+    "code": "\n#include <WiFi.h>\n#include <PubSubClient.h>\n#include <Wire.h>\n#include <Adafruit_SH110X.h>\n\nconst int RGB_LIGHT = 21;\nAdafruit_SH1107 oled(128, 128, &Wire);\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\n\nvoid heard(char* topic, byte* bytes, unsigned int length) {\n  String words;\n  for (int i = 0; i < length; i++) words += (char)bytes[i];\n  bool silent = words == \"silent\";\n  bool good = !silent && words.toFloat() < -15;\n\n  if (good) rgbLedWrite(RGB_LIGHT, 0, 40, 0);\n  else rgbLedWrite(RGB_LIGHT, 80, 0, 0);\n\n  oled.clearDisplay();\n  oled.setTextColor(SH110X_WHITE);\n  oled.setTextSize(4);\n  oled.setCursor(4, 50);\n  oled.print(silent ? \"?\" : words.c_str());\n  oled.display();\n}\n\nvoid setup() {\n  Wire.begin(1, 2);\n  oled.begin(0x3C, true);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(heard);\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"coff-house-4711-kitchen\")) mqtt.subscribe(\"coff-house-4711/freezer\");\n    else delay(1000);\n  }\n  mqtt.loop();\n}\n"
+   },
+   {
+    "uid": "oled",
+    "item": "seeed/grove-oled-112",
+    "at": [
+     129.52,
+     -5.77
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cellar",
+     "3V3_2"
+    ],
+    "to": [
+     "sensor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cellar",
+     "GND"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "cellar",
+     "SDA"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "cellar",
+     "SCL"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kitchen",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kitchen",
+     "GND"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "kitchen",
+     "GPIO1"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "kitchen",
+     "GPIO2"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Soğuğa dayanan sensör",
+    "en": "A sensor for the cold"
+   },
+   "text": {
+    "tr": "MCP9808 eksi 40 dereceye kadar ölçer, genelde en çok çeyrek derece şaşar. Yalnız sensörü dondurucuya koy, ince kablo kapak lastiğinden geçer. Kart dışarıda kalsın. Kütüphane: Adafruit MCP9808.",
+    "en": "The MCP9808 measures down to minus 40 degrees and is usually right to a quarter of a degree. Put only the sensor into the freezer; a thin cable fits past the seal of the lid. The board stays outside. Library: Adafruit MCP9808."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Konuya yaz, konuyu dinle",
+    "en": "Write to a topic, listen to a topic"
+   },
+   "text": {
+    "tr": "Bodrumdaki kart sıcaklığı MQTT sunucusunda coff-house-4711/freezer konusuna yazar. Mutfaktaki kart bu konuyu dinler. Sunucu herkese açıktır, 4711 yerine kendi sayını koy. Kütüphane: PubSubClient (Nick O'Leary).",
+    "en": "The board in the cellar writes the temperature to the topic coff-house-4711/freezer on an MQTT server. The board in the kitchen listens to that topic. The server is open to everybody, so use a number of your own instead of 4711. Library: PubSubClient by Nick O'Leary."
+   }
+  },
+  {
+   "title": {
+    "tr": "Son söz",
+    "en": "The last words"
+   },
+   "text": {
+    "tr": "Kart bağlanırken sunucuya \"benden ses çıkmazsa silent yaz\" der. setKeepAlive(5) her 5 saniyede bir yaşam belirtisi ister. 7,5 saniye ses çıkmazsa sunucu son sözü kartın yerine yayımlar.",
+    "en": "When it connects, the board tells the server: \"if you no longer hear me, write silent\". setKeepAlive(5) asks for a sign of life every 5 seconds. After 7.5 seconds without one the server publishes the last words in place of the board."
+   }
+  },
+  {
+   "title": {
+    "tr": "Elektriği kes",
+    "en": "Cut the power"
+   },
+   "text": {
+    "tr": "Bodrumdaki kartın RESET düğmesini 8 saniye basılı tut. Mutfakta ışık kırmızı olur, ekranda soru işareti çıkar. Eksi 15'ten sıcak bir dondurucuda da ışık kırmızıdır.",
+    "en": "Hold RESET on the board in the cellar for 8 seconds. In the kitchen the light turns red and the screen shows a question mark. The light is also red when the freezer is warmer than minus 15."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <PubSubClient.h>\n#include <Wire.h>\n#include <Adafruit_MCP9808.h>\n\nconst char TOPIC[] = \"coff-house-4711/freezer\";   // 4711 yerine kendi sayın\n\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nAdafruit_MCP9808 sensor;\nunsigned long last = 0;\n\nvoid join() {\n  // ad, son sözün konusu, kalite, saklansın, son söz\n  while (!mqtt.connect(\"coff-house-4711-cellar\", TOPIC, 1, true, \"silent\")) delay(1000);\n  Serial.println(\"Sunucudayım, son sözümü bıraktım\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin(0x18)) {\n    Serial.println(\"Sensör yok, kablolara bak\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setKeepAlive(5);                     // saniye\n}\n\nvoid loop() {\n  if (!mqtt.connected()) join();\n  mqtt.loop();                              // yaşam belirtisini de bu yollar\n\n  if (millis() - last > 2000) {\n    last = millis();\n    String degrees = String(sensor.readTempC(), 1);\n    mqtt.publish(TOPIC, degrees.c_str(), true);\n    Serial.println(degrees);\n  }\n}\n",
+  "en": "#include <WiFi.h>\n#include <PubSubClient.h>\n#include <Wire.h>\n#include <Adafruit_MCP9808.h>\n\nconst char TOPIC[] = \"coff-house-4711/freezer\";   // a number of your own instead of 4711\n\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nAdafruit_MCP9808 sensor;\nunsigned long last = 0;\n\nvoid join() {\n  // name, topic of the last words, quality, keep it, the last words\n  while (!mqtt.connect(\"coff-house-4711-cellar\", TOPIC, 1, true, \"silent\")) delay(1000);\n  Serial.println(\"With the server, my last words are left\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin(0x18)) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setKeepAlive(5);                     // seconds\n}\n\nvoid loop() {\n  if (!mqtt.connected()) join();\n  mqtt.loop();                              // this also sends the sign of life\n\n  if (millis() - last > 2000) {\n    last = millis();\n    String degrees = String(sensor.readTempC(), 1);\n    mqtt.publish(TOPIC, degrees.c_str(), true);\n    Serial.println(degrees);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mutfaktaki kart son sıcaklığı hep gösterse ne olurdu?",
+    "en": "What if the kitchen simply kept showing the last temperature?"
+   },
+   "answer": {
+    "tr": "Ekranda -18 yazmaya devam ederdi, oysa dondurucu çoktan çözülmüş olabilir. Sessizlik de bir haberdir, ama onu ancak son söz görünür yapar.",
+    "en": "It would go on saying -18 while everything in the freezer is thawing. Silence is news too, but only the last words make it visible."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -18
+     }
+    }
+   },
+   "run": 7,
+   "noted": "this lab stands in for it",
+   "said": [
+    "last words are left",
+    "-18.0"
+   ],
+   "lit": {
+    "kitchen.0": "#00ff00"
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -5
+     }
+    }
+   },
+   "run": 3,
+   "said": "-5.0",
+   "lit": {
+    "kitchen.0": "#ff0000"
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -18
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "kitchen.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "cellar": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 5,
+   "lit": {
+    "kitchen.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "cellar": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 4,
+   "lit": {
+    "kitchen.0": "#ff0000"
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "cellar": {}
+   },
+   "run": 7,
+   "said": "-18.0",
+   "lit": {
+    "kitchen.0": "#00ff00"
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "id": "which-note-was-that",
+ "order": 516,
+ "minutes": 30,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hangi notayı çaldın?",
+  "en": "Which note was that?"
+ },
+ "summary": {
+  "tr": "Bir nota söyle ya da bir tele vur; kart notanın adını ve ne kadar pes ya da tiz kaldığını söyler.",
+  "en": "Sing a note or pluck a string, and the board tells the name of the note and how far it is off."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which note was that?",
+  "items": [
+   {
+    "uid": "pill",
+    "item": "weact/black-pill-f411ce",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mic",
+    "item": "adafruit/max4466-mic",
+    "at": [
+     58.59,
+     9.61
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pill",
+     "3V3_2"
+    ],
+    "to": [
+     "mic",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pill",
+     "GND2"
+    ],
+    "to": [
+     "mic",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pill",
+     "PA1"
+    ],
+    "to": [
+     "mic",
+     "OUT"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mikrofonu bağla",
+    "en": "Connect the microphone"
+   },
+   "text": {
+    "tr": "MAX4466 sesi dalga olarak verir. Kartın 3,3 V pininden besle; OUT ucu da böylece 3,3 V'u geçemez.",
+    "en": "The MAX4466 gives the sound as a wave. Feed it from a 3.3 V pin of the board; then its OUT cannot go above 3.3 V either."
+   },
+   "pins": [
+    [
+     "pill",
+     "3V3_2"
+    ],
+    [
+     "mic",
+     "VCC"
+    ],
+    [
+     "mic",
+     "OUT"
+    ],
+    [
+     "pill",
+     "PA1"
+    ],
+    [
+     "mic",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dalga kaç adımda kendini yineliyor?",
+    "en": "When does the wave repeat?"
+   },
+   "text": {
+    "tr": "Kart saniyede 10.000 kez ölçer. Sonra dalgayı kendi üstünde kaydırır ve en iyi hangi kaymada çakıştığını arar. 20 ölçümde bir yineleniyorsa ses 10.000 / 20 = 500 Hz'dir.",
+    "en": "The board measures 10,000 times a second. Then it slides the wave over itself and looks for the shift where both match best. If it repeats every 20 readings, the tone has 10,000 / 20 = 500 Hz."
+   },
+   "pins": [
+    [
+     "mic",
+     "OUT"
+    ],
+    [
+     "pill",
+     "PA1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden Uno değil?",
+    "en": "Why not an Uno?"
+   },
+   "text": {
+    "tr": "Her nota için 25.000 kadar çarpma gerekir. Black Pill'in çipinde virgüllü sayılar için ayrı bir hesap bölümü vardır ve bu iş saniyenin küçük bir parçasında biter. Uno'da yarım saniye kadar sürer, ölçümler de belleğe zor sığar.",
+    "en": "Each note takes about 25,000 multiplications. The chip of the Black Pill has a unit of its own for numbers with a decimal point and is done in a small part of a second. An Uno would need about half a second and has hardly any room for the readings."
+   },
+   "pins": [
+    [
+     "pill",
+     "PA1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mavi ışık tersine yanar",
+    "en": "The blue light works the other way round"
+   },
+   "text": {
+    "tr": "Nota tam yerindeyse karttaki mavi ışık yanar. Bu ışık 3,3 V ile PC13 arasındadır: pin LOW olunca yanar, HIGH olunca söner.",
+    "en": "When the note is right, the blue light on the board comes on. It sits between 3.3 V and PC13: LOW turns it on and HIGH turns it off."
+   },
+   "pins": [
+    [
+     "pill",
+     "PC13"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int MIC_PIN = PA1;\nconst int COUNT = 256;                // dinlenen ölçüm sayısı\nconst int STEP = 100;                 // iki ölçüm arası, mikrosaniye\nconst int LONGEST = 100;              // en pes ses: 100 Hz\nconst int SHORTEST = 8;               // en tiz ses: 1250 Hz\nconst char* NAMES[12] = {\"Do\", \"Do#\", \"Re\", \"Re#\", \"Mi\", \"Fa\", \"Fa#\", \"Sol\", \"Sol#\", \"La\", \"La#\", \"Si\"};\n\nfloat wave[COUNT + LONGEST + 2];\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PC13, OUTPUT);\n  digitalWrite(PC13, HIGH);           // HIGH = sönük\n  analogReadResolution(12);\n}\n\nfloat match(int shift) {\n  float sum = 0;\n  for (int i = 0; i < COUNT; i++) sum += wave[i] * wave[i + shift];\n  return sum;\n}\n\nfloat listen() {\n  int total = COUNT + LONGEST + 2;\n  float middle = 0;\n  unsigned long next = micros();\n  for (int i = 0; i < total; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += STEP;\n    wave[i] = analogRead(MIC_PIN);\n    middle += wave[i] / total;\n  }\n  for (int i = 0; i < total; i++) wave[i] -= middle;\n\n  float loud = match(0);\n  if (loud / COUNT < 2000) return 0;                      // sessizlik\n  float before = match(SHORTEST - 1), now = match(SHORTEST);\n  for (int shift = SHORTEST; shift < LONGEST; shift++) {\n    float after = match(shift + 1);\n    if (now > before && now >= after && now > 0.8 * loud) {\n      float between = (before - after) / (2 * (before - 2 * now + after));   // tepe iki ölçümün arasında olabilir\n      return 1000000.0 / STEP / (shift + between);\n    }\n    before = now;\n    now = after;\n  }\n  return 0;\n}\n\nvoid loop() {\n  float hertz = listen();\n  bool right = false;\n  if (hertz > 0) {\n    float keys = 69 + 12 * log2(hertz / 440);             // 69: 440 Hz'lik La\n    int key = round(keys);\n    int off = round((keys - key) * 100);                  // 100 = yarım ses\n    right = abs(off) <= 25;\n    Serial.print(NAMES[key % 12]);\n    Serial.print(off < 0 ? \"  \" : \"  +\");\n    Serial.print(off);\n    Serial.print(\"  \");\n    Serial.print(hertz, 0);\n    Serial.println(\" Hz\");\n  }\n  digitalWrite(PC13, right ? LOW : HIGH);\n  delay(200);\n}\n",
+  "en": "const int MIC_PIN = PA1;\nconst int COUNT = 256;                // number of readings\nconst int STEP = 100;                 // microseconds between two readings\nconst int LONGEST = 100;              // lowest tone: 100 Hz\nconst int SHORTEST = 8;               // highest tone: 1250 Hz\nconst char* NAMES[12] = {\"C\", \"C#\", \"D\", \"D#\", \"E\", \"F\", \"F#\", \"G\", \"G#\", \"A\", \"A#\", \"B\"};\n\nfloat wave[COUNT + LONGEST + 2];\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PC13, OUTPUT);\n  digitalWrite(PC13, HIGH);           // HIGH = dark\n  analogReadResolution(12);\n}\n\nfloat match(int shift) {\n  float sum = 0;\n  for (int i = 0; i < COUNT; i++) sum += wave[i] * wave[i + shift];\n  return sum;\n}\n\nfloat listen() {\n  int total = COUNT + LONGEST + 2;\n  float middle = 0;\n  unsigned long next = micros();\n  for (int i = 0; i < total; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += STEP;\n    wave[i] = analogRead(MIC_PIN);\n    middle += wave[i] / total;\n  }\n  for (int i = 0; i < total; i++) wave[i] -= middle;\n\n  float loud = match(0);\n  if (loud / COUNT < 2000) return 0;                      // silence\n  float before = match(SHORTEST - 1), now = match(SHORTEST);\n  for (int shift = SHORTEST; shift < LONGEST; shift++) {\n    float after = match(shift + 1);\n    if (now > before && now >= after && now > 0.8 * loud) {\n      float between = (before - after) / (2 * (before - 2 * now + after));   // the peak may lie between two readings\n      return 1000000.0 / STEP / (shift + between);\n    }\n    before = now;\n    now = after;\n  }\n  return 0;\n}\n\nvoid loop() {\n  float hertz = listen();\n  bool right = false;\n  if (hertz > 0) {\n    float keys = 69 + 12 * log2(hertz / 440);             // 69: the A with 440 Hz\n    int key = round(keys);\n    int off = round((keys - key) * 100);                  // 100 = one semitone\n    right = abs(off) <= 25;\n    Serial.print(NAMES[key % 12]);\n    Serial.print(off < 0 ? \"  \" : \"  +\");\n    Serial.print(off);\n    Serial.print(\"  \");\n    Serial.print(hertz, 0);\n    Serial.println(\" Hz\");\n  }\n  digitalWrite(PC13, right ? LOW : HIGH);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "440 Hz ile 880 Hz neden aynı notadır?",
+    "en": "Why are 440 Hz and 880 Hz the same note?"
+   },
+   "answer": {
+    "tr": "Titreşim iki katına çıkınca bir oktav yukarı gidersin ve kulak iki sesi aynı notanın pesi ve tizi olarak duyar. Aradaki on iki adımın her biri titreşimi 1,06 kat artırır.",
+    "en": "Twice as many vibrations take you up one octave, and the ear hears both as the same note, low and high. In between are twelve steps, each 1.06 times the one before."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "Hz",
+   "volts": {
+    "pill.PC13": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 70
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "B  +21  500 Hz",
+   "volts": {
+    "pill.PC13": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "volts": {
+    "pill.PC13": [
+     3.2,
+     3.4
+    ]
+   }
+  }
+ ]
+}

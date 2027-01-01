@@ -1,0 +1,543 @@
+{
+ "id": "bubble-machine",
+ "order": 596,
+ "minutes": 30,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Baloncuk makinesi",
+  "en": "A bubble machine"
+ },
+ "summary": {
+  "tr": "Servo halkayı köpüğe batırır, kaldırır ve küçük fan önünden üfler; her beş saniyede bir avuç baloncuk uçar.",
+  "en": "A servo dips a ring into the soap and lifts it, and a small fan blows through it: a handful of bubbles every five seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bubble machine",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.19,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "texas-instruments/uln2003an",
+    "at": [
+     133.41,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "fan",
+    "item": "sunon/mf40100v1-1000u-a99",
+    "at": [
+     29.465,
+     79.34
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "arm",
+    "item": "towerpro/mg90s",
+    "at": [
+     97,
+     73.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     198,
+     -0.21
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "fan",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "fan",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "arm",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "arm",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "arm",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e10"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hepsi dört pilden",
+    "en": "All from four batteries"
+   },
+   "text": {
+    "tr": "Fan 160 mA, servo dönerken bir an 1 A'e kadar çeker. İkisi de gücünü dört AA pilden alır, kart USB'den. Pilin eksisi ile Uno'nun GND'si birleşir.",
+    "en": "The fan takes 160 mA and the servo up to 1 A for a moment while it turns. Both get their power from four AA batteries, the board from USB. Minus of the batteries joins GND of the Uno."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "arm",
+     "VCC"
+    ],
+    [
+     "fan",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fan için ULN2003",
+    "en": "A ULN2003 for the fan"
+   },
+   "text": {
+    "tr": "Fan hep aynı yöne döner, bu yüzden köprülü bir motor sürücüsüne gerek yok. Bu çipte yedi elektronik anahtar var, biri yeter: 1B 1 olunca fanın eksisi GND'ye bağlanır. Anahtar yaklaşık 1 voltu kendine alır; pilin 6 voltundan fana tam istediği 5 volt kalır.",
+    "en": "The fan always turns the same way, so it needs no bridge driver. This chip holds seven electronic switches and one is enough: when 1B is 1, minus of the fan is joined to GND. The switch keeps about 1 volt for itself, so of the 6 volts of the batteries the fan gets just the 5 it wants."
+   },
+   "pins": [
+    [
+     "drv",
+     "1B"
+    ],
+    [
+     "drv",
+     "1C"
+    ],
+    [
+     "drv",
+     "E"
+    ],
+    [
+     "fan",
+     "+"
+    ],
+    [
+     "fan",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Köpük ve halka",
+    "en": "The soap and the ring"
+   },
+   "text": {
+    "tr": "Servonun koluna telden bir halka bağla; aşağıdaki kaba girsin, yukarıda fanın önüne gelsin. Köpük için bir bardak suya iki kaşık bulaşık deterjanı ve bir kaşık şeker koy. Pili ve kartı kaptan uzak tut.",
+    "en": "Tie a ring of wire to the arm of the servo; down it goes into the cup, up it stands in front of the fan. For the soap take a glass of water, two spoons of washing-up liquid and one spoon of sugar. Keep batteries and board away from the cup."
+   },
+   "pins": [
+    [
+     "arm",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bekleme yok, tarife var",
+    "en": "No waiting, a timetable"
+   },
+   "text": {
+    "tr": "Program saatten beş saniyelik turun neresinde olduğunu hesaplar ve tarifeye bakar: 1,5 saniyeye kadar köpükte, 2,2 saniyeye kadar yukarı, sonra üfle. Hiç delay olmadığı için düğme her an çalışır.",
+    "en": "From the clock the program works out where it is in a round of five seconds and looks at the timetable: in the soap up to 1.5 s, on the way up until 2.2 s, then blow. There is no long delay, so the button works at any moment."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int FAN = 6;\nconst int ARM = 9;\nconst int IN_SOAP = 30;                // derece\nconst int AT_FAN = 120;\n\nServo arm;\nbool on = false;\nbool wasDown = false;\nunsigned long start = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(FAN, OUTPUT);\n  arm.write(IN_SOAP);\n  arm.attach(ARM, 500, 2400);\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON) == LOW;\n  if (down && !wasDown) {              // aç ya da kapat\n    on = !on;\n    start = millis();\n  }\n  wasDown = down;\n\n  int now = (millis() - start) % 5000; // turun neresindeyiz?\n  bool soap = !on || now < 1500;\n  arm.write(soap ? IN_SOAP : AT_FAN);\n  digitalWrite(FAN, on && now > 2200);\n  delay(10);\n}\n",
+  "en": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int FAN = 6;\nconst int ARM = 9;\nconst int IN_SOAP = 30;                // degrees\nconst int AT_FAN = 120;\n\nServo arm;\nbool on = false;\nbool wasDown = false;\nunsigned long start = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(FAN, OUTPUT);\n  arm.write(IN_SOAP);\n  arm.attach(ARM, 500, 2400);\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON) == LOW;\n  if (down && !wasDown) {              // turn it on or off\n    on = !on;\n    start = millis();\n  }\n  wasDown = down;\n\n  int now = (millis() - start) % 5000; // where are we in the round?\n  bool soap = !on || now < 1500;\n  arm.write(soap ? IN_SOAP : AT_FAN);\n  digitalWrite(FAN, on && now > 2200);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Halka kapalıyken neden köpüğün içinde bekler?",
+    "en": "Why does the ring wait in the soap when the machine is off?"
+   },
+   "answer": {
+    "tr": "Havada beklese üstündeki köpük kurur ve halka yapış yapış olur. Köpüğün içinde hep hazırdır.",
+    "en": "In the air the soap on it would dry and make it sticky. In the soap it is always ready."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "degrees": {
+    "arm": [
+     28,
+     32
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "degrees": {
+    "arm": [
+     28,
+     32
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.7,
+   "degrees": {
+    "arm": [
+     118,
+     122
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "degrees": {
+    "arm": [
+     118,
+     122
+    ]
+   },
+   "rpm": {
+    "fan": [
+     6700,
+     7150
+    ]
+   }
+  },
+  {
+   "run": 2.6,
+   "degrees": {
+    "arm": [
+     28,
+     32
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 2.5,
+   "rpm": {
+    "fan": [
+     6700,
+     7150
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "degrees": {
+    "arm": [
+     28,
+     32
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.5,
+   "degrees": {
+    "arm": [
+     28,
+     32
+    ]
+   },
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

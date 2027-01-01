@@ -1,0 +1,890 @@
+{
+ "id": "watered-or-not",
+ "order": 571,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çiçekler sulandı mı?",
+  "en": "Are the plants watered?"
+ },
+ "summary": {
+  "tr": "Her saksının bir düğmesi var: sulayan basar, ışık ertesi sabaha kadar yanar ve kimse ikinci kez su vermez.",
+  "en": "Every pot has a button: whoever waters it presses, the light stays on until the next morning, and nobody waters it twice."
+ },
+ "project": {
+  "format": 1,
+  "name": "Are the plants watered?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fern",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.21,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rose",
+    "item": "generic/push-button-6mm",
+    "at": [
+     105.37,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mint",
+    "item": "generic/push-button-6mm",
+    "at": [
+     115.53,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cactus",
+    "item": "generic/push-button-6mm",
+    "at": [
+     125.69,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "morning",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.85,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "bourns/4606x-101-472lf",
+    "at": [
+     142.83,
+     26.21
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4043be",
+    "at": [
+     166.53,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     184.11,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "ferndone",
+    "item": "generic/led-5mm",
+    "at": [
+     193.24,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     199.35,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "rosedone",
+    "item": "generic/led-5mm",
+    "at": [
+     208.48,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     214.59,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "mintdone",
+    "item": "generic/led-5mm",
+    "at": [
+     223.72,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     229.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "cactusdone",
+    "item": "generic/led-5mm",
+    "at": [
+     238.96,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "bb",
+     "c30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "c32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d11"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "i31"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "bb",
+     "c24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "d24"
+    ],
+    "to": [
+     "bb",
+     "i29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "c25"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "a33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "d33"
+    ],
+    "to": [
+     "bb",
+     "d35"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "e35"
+    ],
+    "to": [
+     "bb",
+     "f35"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "h32"
+    ],
+    "to": [
+     "bb",
+     "h35"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "g32"
+    ],
+    "to": [
+     "bb",
+     "g28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "a36"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "d48"
+    ],
+    "to": [
+     "bb",
+     "d45"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "e45"
+    ],
+    "to": [
+     "bb",
+     "f45"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "i33"
+    ],
+    "to": [
+     "bb",
+     "i45"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "c54"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir dokunuşu hatırla",
+    "en": "Remember one touch"
+   },
+   "text": {
+    "tr": "CD4043'te dört ayrı hafıza vardır. S bir an 1 olunca Q 1 olur ve düğme bırakılınca da öyle kalır. İkinci kez basmak bir şey değiştirmez: o zaten sulandı.",
+    "en": "A CD4043 holds four separate memories. When S is 1 for a moment, Q becomes 1 and stays so after you let go. Pressing again changes nothing: that plant has had its water."
+   },
+   "pins": [
+    [
+     "fern",
+     "3"
+    ],
+    [
+     "chip",
+     "S1"
+    ],
+    [
+     "chip",
+     "Q1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sabah hepsini sil",
+    "en": "Clear them in the morning"
+   },
+   "text": {
+    "tr": "Dört R bacağı tek düğmeye bağlıdır. \"Sabah\" düğmesine basınca dört Q birden 0 olur ve yeni gün başlar.",
+    "en": "The four R legs go to one button. Press \"morning\" and all four Q become 0 at once: a new day begins."
+   },
+   "pins": [
+    [
+     "morning",
+     "3"
+    ],
+    [
+     "chip",
+     "R1"
+    ],
+    [
+     "chip",
+     "R2"
+    ],
+    [
+     "chip",
+     "R3"
+    ],
+    [
+     "chip",
+     "R4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boş girişler 0 dursun",
+    "en": "Keep the inputs at 0"
+   },
+   "text": {
+    "tr": "Basılmayan düğmenin hattı boştadır. Altı bacaklı parçada beş tane 4,7 kΩ vardır ve beş hattı birden GND'ye çeker. ENABLE 1 iken çıkışlar açıktır.",
+    "en": "The line of a button that nobody presses hangs in the air. The part with six legs holds five resistors of 4.7 kΩ and pulls all five lines to GND. The outputs work while ENABLE is 1."
+   },
+   "pins": [
+    [
+     "pull",
+     "COM"
+    ],
+    [
+     "pull",
+     "R1"
+    ],
+    [
+     "pull",
+     "R5"
+    ],
+    [
+     "chip",
+     "ENABLE"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gece elektrik kesilirse ne olur?",
+    "en": "What happens when the power fails at night?"
+   },
+   "answer": {
+    "tr": "Hafıza silinir. Bu çip yalnız beslenirken hatırlar; güç gelince ışıkların nasıl yanacağı da belli olmaz, önce \"sabah\" düğmesine bas.",
+    "en": "The memory is lost. This chip remembers only while it has power, and when the power comes back the lights can start either way, so press \"morning\" first."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "morning": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "morning": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "ferndone": false,
+    "rosedone": false,
+    "mintdone": false,
+    "cactusdone": false
+   }
+  },
+  {
+   "hold": {
+    "fern": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "fern": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "ferndone": true,
+    "rosedone": false
+   },
+   "milliamps": {
+    "ferndone.A": [
+     2.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cactus": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "cactus": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "ferndone": true,
+    "rosedone": false,
+    "mintdone": false,
+    "cactusdone": true
+   }
+  },
+  {
+   "hold": {
+    "fern": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "fern": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "ferndone": true,
+    "cactusdone": true
+   }
+  },
+  {
+   "hold": {
+    "morning": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "morning": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "ferndone": false,
+    "cactusdone": false
+   }
+  }
+ ]
+}

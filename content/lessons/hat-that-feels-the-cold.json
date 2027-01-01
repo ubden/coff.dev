@@ -1,0 +1,227 @@
+{
+ "id": "hat-that-feels-the-cold",
+ "order": 523,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Soğuğu bilen şapka",
+  "en": "A hat that feels the cold"
+ },
+ "summary": {
+  "tr": "Dikilen bir kart: hava soğuksa mavi, ılıksa yeşil, sıcaksa turuncu yanar.",
+  "en": "A board you sew on: it glows blue when it is cold outside, green when it is mild and orange when it is warm."
+ },
+ "project": {
+  "format": 1,
+  "name": "A hat that feels the cold",
+  "items": [
+   {
+    "uid": "kart",
+    "item": "deneyap/deneyap-kart-g",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feel",
+    "item": "sparkfun/lilypad-temperature-sensor",
+    "at": [
+     -46,
+     -17.85
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "kart",
+     "3V3_L1"
+    ],
+    "to": [
+     "feel",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "kart",
+     "GND_L"
+    ],
+    "to": [
+     "feel",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "kart",
+     "A1_L"
+    ],
+    "to": [
+     "feel",
+     "S"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lehim yok, iplik var",
+    "en": "Thread instead of solder"
+   },
+   "text": {
+    "tr": "Deneyap Kart G'nin kenarlarında on bir büyük delikli kontak vardır. İletken ipliği delikten üç dört kez geçirip sıkıca dik. Uno'nun pinlerine iplik dikilmez, kendisi de şapkaya ağır gelir.",
+    "en": "The Deneyap Kart G has eleven large contacts with holes along its edge. Pass conductive thread through a hole three or four times and pull it tight. You cannot sew to the pins of an Uno, and it is too heavy for a hat."
+   },
+   "pins": [
+    [
+     "kart",
+     "3V3_L1"
+    ],
+    [
+     "kart",
+     "GND_L"
+    ],
+    [
+     "kart",
+     "A1_L"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç iplik, üç ayrı yol",
+    "en": "Three threads, three paths"
+   },
+   "text": {
+    "tr": "Masada kablo gördüğün yerler şapkada ipliktir. İplikler birbirine değerse kısa devre olur; aralarında en az 1 cm bırak, kesişecekleri yere bir parça kumaş koy.",
+    "en": "Where you see wires on the desk there is thread on the hat. If threads touch you get a short circuit: keep them 1 cm apart and put a piece of cloth where two have to cross."
+   },
+   "pins": [
+    [
+     "feel",
+     "+"
+    ],
+    [
+     "feel",
+     "-"
+    ],
+    [
+     "feel",
+     "S"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimden dereceye",
+    "en": "From volts to degrees"
+   },
+   "text": {
+    "tr": "Sensör 0 °C'de 500 mV verir, her derecede 10 mV ekler. 620 mV okuyunca (620 - 500) / 10 = 12 °C eder. Sensörü şapkanın dışına dik, yoksa başını ölçer.",
+    "en": "The sensor gives 500 mV at 0 °C and 10 mV more for each degree. A reading of 620 mV means (620 - 500) / 10 = 12 °C. Sew it onto the outside, or it measures your head."
+   },
+   "pins": [
+    [
+     "feel",
+     "S"
+    ],
+    [
+     "kart",
+     "A1_L"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pil ve yıkama",
+    "en": "Battery and washing"
+   },
+   "text": {
+    "tr": "Yalnız 3,7 V'luk, korumalı bir Li-Po pil tak ve onu ince bir keseye koy; bükülmesin, delinmesin. Yıkamadan önce pili çıkar, şapka iyice kurumadan takma.",
+    "en": "Use only a protected 3.7 V Li-Po battery and give it a small pouch, so that it is never bent or pierced. Take it out before washing and put it back only when the hat is quite dry."
+   },
+   "pins": [
+    [
+     "kart",
+     "VBAT_R"
+    ],
+    [
+     "kart",
+     "GND_R"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int SENSOR_PIN = 1;            // kartta A1 yazar\nconst int LIGHT_PIN = 10;            // karttaki renkli ışık\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  light.begin();\n}\n\nfloat celsius() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogReadMilliVolts(SENSOR_PIN);\n  return (sum / 20.0 - 500) / 10;\n}\n\nvoid loop() {\n  float t = celsius();\n  if (t < 8) light.setPixelColor(0, 0, 0, 60);             // soğuk: mavi\n  else if (t < 20) light.setPixelColor(0, 0, 60, 0);       // ılık: yeşil\n  else light.setPixelColor(0, 60, 25, 0);                  // sıcak: turuncu\n  light.show();\n  Serial.print(t, 1);\n  Serial.println(\" C\");\n  delay(1000);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int SENSOR_PIN = 1;            // marked A1 on the board\nconst int LIGHT_PIN = 10;            // the colour light on the board\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  light.begin();\n}\n\nfloat celsius() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogReadMilliVolts(SENSOR_PIN);\n  return (sum / 20.0 - 500) / 10;\n}\n\nvoid loop() {\n  float t = celsius();\n  if (t < 8) light.setPixelColor(0, 0, 0, 60);             // cold: blue\n  else if (t < 20) light.setPixelColor(0, 0, 60, 0);       // mild: green\n  else light.setPixelColor(0, 60, 25, 0);                  // warm: orange\n  light.show();\n  Serial.print(t, 1);\n  Serial.println(\" C\");\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 20 ölçümün ortalamasını alıyoruz?",
+    "en": "Why do we take the average of 20 readings?"
+   },
+   "answer": {
+    "tr": "İplik bir kablo kadar iyi değildir, sen yürüdükçe ölçüm biraz oynar. Ortalama bu oynamaları birbirine yedirir ve ışık renkten renge atlamaz.",
+    "en": "Thread is not as good as wire, and the reading trembles while you walk. The average evens that out, and the light does not jump between two colours."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "celsius": 2
+     }
+    }
+   },
+   "run": 1.2,
+   "said": " C",
+   "lit": {
+    "kart.0": "#0000ff"
+   }
+  },
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "celsius": 12
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "12.",
+   "lit": {
+    "kart.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "celsius": 26
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "26.",
+   "lit": {
+    "kart.0": "#ff6a00"
+   }
+  }
+ ]
+}

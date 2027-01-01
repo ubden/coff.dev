@@ -1,0 +1,606 @@
+{
+ "id": "airing-the-cellar",
+ "order": 532,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bodrum ne zaman havalandırılır?",
+  "en": "When to air the cellar"
+ },
+ "summary": {
+  "tr": "İçerideki ve dışarıdaki havanın taşıdığı suyu karşılaştırır; pencereyi açmak işe yarayacaksa yeşil yanar.",
+  "en": "It compares how much water the air inside and outside carries, and turns green only when opening the window will help."
+ },
+ "project": {
+  "format": 1,
+  "name": "When to air the cellar",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     3.525
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "inside",
+    "item": "adafruit/sht31-d-breakout",
+    "at": [
+     44.45,
+     15.87
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "adafruit/oled-128x32-091",
+    "at": [
+     69.85,
+     12.19
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     107.35,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "open",
+    "item": "generic/led-5mm",
+    "at": [
+     116.48,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.21,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "shut",
+    "item": "generic/led-5mm",
+    "at": [
+     139.34,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "outside",
+    "item": "adafruit/sht31-d-breakout",
+    "at": [
+     81.85,
+     78.6
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "bb",
+     "c32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b22"
+    ],
+    "to": [
+     "bb",
+     "b31"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f42"
+    ],
+    "to": [
+     "bb",
+     "e42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "i51"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "f51"
+    ],
+    "to": [
+     "bb",
+     "e51"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a56"
+    ],
+    "to": [
+     "bb",
+     "L-45"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L+37"
+    ],
+    "to": [
+     "outside",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "outside",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "outside",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "outside",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "outside",
+     "ADDR"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki sensör, iki adres",
+    "en": "Two sensors, two addresses"
+   },
+   "text": {
+    "tr": "Aynı SHT31'den iki tane aynı hatta durabilir, çünkü ADDR ucu adresi değiştirir: boştayken 0x44, 5 V'a bağlıyken 0x45. Biri bodrumda kalır, öteki beş telle dışarıya, gölgeye ve yağmur görmeyen bir yere asılır.",
+    "en": "Two SHT31 of the same kind can share the lines because the pin ADDR changes the address: 0x44 when it is free, 0x45 when it is at 5 V. One stays in the cellar, the other hangs outside on five wires, in the shade and out of the rain."
+   },
+   "pins": [
+    [
+     "inside",
+     "VIN"
+    ],
+    [
+     "outside",
+     "ADDR"
+    ],
+    [
+     "outside",
+     "SCL"
+    ],
+    [
+     "outside",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüzdeler seni kandırır",
+    "en": "Percentages fool you"
+   },
+   "text": {
+    "tr": "Bodrum 16 derece ve %80, dışarısı 28 derece ve %60 olsun. Dışarısı daha kuru görünür ama sıcak hava çok su taşır: metreküpte 16 grama karşı 11 gram. Pencereyi açarsan bu su soğuk duvarlara konar.",
+    "en": "Say the cellar has 16 degrees and 80 %, and outside it is 28 degrees and 60 %. Outside looks drier, but warm air carries a lot of water: 16 grams per cubic metre against 11. Open the window, and that water settles on the cold walls."
+   },
+   "pins": [
+    [
+     "inside",
+     "SCL"
+    ],
+    [
+     "inside",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıklar",
+    "en": "The lights"
+   },
+   "text": {
+    "tr": "Dışarıdaki hava en az 1 gram daha az su taşıyorsa yeşil yanar: aç. Fark bitince kırmızı yanar: kapat. Aradaki 1 gramlık pay ışıkların sürekli yer değiştirmesini önler.",
+    "en": "Green means open: the air outside carries at least 1 gram less water. Red comes on when nothing is left of that difference: shut the window. The gram in between keeps the lights from flickering back and forth."
+   },
+   "pins": [
+    [
+     "open",
+     "A"
+    ],
+    [
+     "shut",
+     "A"
+    ],
+    [
+     "nano",
+     "D3"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kabloyu kısa tut",
+    "en": "Keep the cable short"
+   },
+   "text": {
+    "tr": "I2C kısa kablolar içindir; uzun kabloda sinyal bozulur. Kartı pencerenin dibine koy ki dışarıdaki sensörün kablosu 1 metreyi geçmesin. Bodrumun havası pencerenin yanında da aynıdır, ama sensörü soğuk camın üstüne yapıştırma.",
+    "en": "I2C is made for short wires; in a long cable the signal gets blurred. Put the board right by the window, so that the outside sensor needs less than 1 metre of wire. The cellar air is the same there, but do not stick the inside sensor onto the cold glass."
+   },
+   "pins": [
+    [
+     "nano",
+     "A4"
+    ],
+    [
+     "nano",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SHT31.h>\n#include <Adafruit_SSD1306.h>\n\nconst int GREEN = 3;\nconst int RED = 2;\n\nAdafruit_SHT31 inside;\nAdafruit_SHT31 outside;\nAdafruit_SSD1306 screen(128, 32, &Wire);\nbool open = false;\n\n// Bu havanın bir metreküpünde kaç gram su var?\nfloat water(Adafruit_SHT31& sensor) {\n  float celsius = sensor.readTemperature();\n  float share = sensor.readHumidity() / 100;\n  float pressure = 6.112 * exp(17.62 * celsius / (243.12 + celsius));\n  return 216.7 * share * pressure / (273.15 + celsius);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(2);\n  if (!inside.begin(0x44) || !outside.begin(0x45)) Serial.println(F(\"Sensör yok\"));\n}\n\nvoid loop() {\n  float in = water(inside);\n  float out = water(outside);\n  if (out < in - 1) open = true;\n  if (out > in) open = false;\n  digitalWrite(GREEN, open);\n  digitalWrite(RED, !open);\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(F(\"ic  \"));\n  screen.print(in, 1);\n  screen.setCursor(0, 17);\n  screen.print(F(\"dis \"));\n  screen.print(out, 1);\n  screen.display();\n  Serial.print(in, 1);\n  Serial.print(\" g, \");\n  Serial.print(out, 1);\n  Serial.println(open ? F(\" g: aç\") : F(\" g: kapat\"));\n  delay(1000);\n}\n",
+  "en": "#include <Adafruit_SHT31.h>\n#include <Adafruit_SSD1306.h>\n\nconst int GREEN = 3;\nconst int RED = 2;\n\nAdafruit_SHT31 inside;\nAdafruit_SHT31 outside;\nAdafruit_SSD1306 screen(128, 32, &Wire);\nbool open = false;\n\n// How many grams of water are in a cubic metre of this air?\nfloat water(Adafruit_SHT31& sensor) {\n  float celsius = sensor.readTemperature();\n  float share = sensor.readHumidity() / 100;\n  float pressure = 6.112 * exp(17.62 * celsius / (243.12 + celsius));\n  return 216.7 * share * pressure / (273.15 + celsius);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(2);\n  if (!inside.begin(0x44) || !outside.begin(0x45)) Serial.println(F(\"No sensor\"));\n}\n\nvoid loop() {\n  float in = water(inside);\n  float out = water(outside);\n  if (out < in - 1) open = true;\n  if (out > in) open = false;\n  digitalWrite(GREEN, open);\n  digitalWrite(RED, !open);\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(F(\"in  \"));\n  screen.print(in, 1);\n  screen.setCursor(0, 17);\n  screen.print(F(\"out \"));\n  screen.print(out, 1);\n  screen.display();\n  Serial.print(in, 1);\n  Serial.print(\" g, \");\n  Serial.print(out, 1);\n  Serial.println(open ? F(\" g: open\") : F(\" g: shut\"));\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yazın bodrumu günün hangi saatinde havalandırmak en iyisidir?",
+    "en": "What is the best time of a summer day to air a cellar?"
+   },
+   "answer": {
+    "tr": "Gecenin sonunda ve sabah erken. O saatte hava en serindir ve en az su taşır.",
+    "en": "Late at night and early in the morning. The air is coolest then and carries the least water."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 16,
+      "humidity": 80
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 28,
+      "humidity": 60
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "10.9 g, 16.3 g: shut",
+   "unsaid": "No sensor",
+   "lit": {
+    "open": false,
+    "shut": true
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 16,
+      "humidity": 80
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 14,
+      "humidity": 75
+     }
+    }
+   },
+   "run": 2,
+   "said": "10.9 g, 9.0 g: open",
+   "lit": {
+    "open": true,
+    "shut": false
+   },
+   "changed": [
+    "oled"
+   ],
+   "milliamps": {
+    "open.A": [
+     8,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 16,
+      "humidity": 80
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 15,
+      "humidity": 82
+     }
+    }
+   },
+   "run": 2,
+   "said": "10.5 g: open",
+   "lit": {
+    "open": true,
+    "shut": false
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 16,
+      "humidity": 80
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 16,
+      "humidity": 85
+     }
+    }
+   },
+   "run": 2,
+   "said": "11.6 g: shut",
+   "lit": {
+    "open": false,
+    "shut": true
+   }
+  }
+ ]
+}

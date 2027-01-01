@@ -1,0 +1,777 @@
+{
+ "id": "two-tone-siren",
+ "order": 576,
+ "minutes": 50,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki sesli itfaiye sireni",
+  "en": "A two-tone fire siren"
+ },
+ "summary": {
+  "tr": "Tek çipte iki zamanlayıcı var: biri sesi yapar, öbürü saniyede bir kez sesi inceltip kalınlaştırır.",
+  "en": "One chip holds two timers: one makes the sound, the other changes its pitch once every second."
+ },
+ "project": {
+  "format": 1,
+  "name": "A two-tone fire siren",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "horn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.21,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.69,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 68000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     135.02,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/ne556n",
+    "at": [
+     147.48,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     166.33,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     166.33,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     176.49,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     185.97,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 22
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     196.81,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     206.14,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     204.55,
+     -50
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d23"
+    ],
+    "to": [
+     "bb",
+     "d27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "i29"
+    ],
+    "to": [
+     "bb",
+     "i28"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "e33"
+    ],
+    "to": [
+     "bb",
+     "h21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "d37"
+    ],
+    "to": [
+     "bb",
+     "h26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "g26"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "i25"
+    ],
+    "to": [
+     "bb",
+     "i40"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "f40"
+    ],
+    "to": [
+     "bb",
+     "e40"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "c40"
+    ],
+    "to": [
+     "bb",
+     "c41"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "d46"
+    ],
+    "to": [
+     "bb",
+     "d48"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "e48"
+    ],
+    "to": [
+     "bb",
+     "f48"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "speaker",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j48"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "speaker",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-38"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yavaş olan",
+    "en": "The slow one"
+   },
+   "text": {
+    "tr": "NE556, iki tane 555'tir. Birincisi 10 µF kondansatörü 10 ve 68 kΩ üzerinden doldurur, 68 kΩ üzerinden boşaltır: 1OUT yarım saniye 1, yarım saniye 0 olur.",
+    "en": "An NE556 is two 555 timers. The first one fills 10 µF through 10 and 68 kΩ and empties it through the 68 kΩ: 1OUT is 1 for half a second and 0 for half a second."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesi yapan",
+    "en": "The one that sounds"
+   },
+   "text": {
+    "tr": "İkincisi aynı işi 22 nF ile çok daha hızlı yapar. 2CONT bacağı onun üst sınırını belirler: sınır yüksekse kondansatör oraya geç varır ve ses kalınlaşır.",
+    "en": "The second one does the same with 22 nF, much faster. Its leg 2CONT sets the upper limit: with a higher limit the capacitor needs longer to get there, and the sound gets lower."
+   },
+   "pins": [
+    [
+     "r6",
+     "1"
+    ],
+    [
+     "r6",
+     "2"
+    ],
+    [
+     "c2",
+     "1"
+    ],
+    [
+     "chip",
+     "2CONT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Birbirine bağla",
+    "en": "Join them"
+   },
+   "text": {
+    "tr": "1OUT, 10 kΩ üzerinden 2CONT'u çeker. 1OUT 1 iken sınır 6,3 V olur ve 590 Hz duyarsın, 0 iken 4,5 V'a iner ve 810 Hz olur: gerçek itfaiye gibi iki ses.",
+    "en": "1OUT pulls at 2CONT through 10 kΩ. While 1OUT is 1 the limit is 6.3 V and you hear 590 Hz, while it is 0 the limit falls to 4.5 V and you hear 810 Hz: two tones like a real fire engine."
+   },
+   "pins": [
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "chip",
+     "2CONT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlöre ver",
+    "en": "On to the speaker"
+   },
+   "text": {
+    "tr": "NE556 transistörsüz 200 mA verebilir; 100 Ω bunu 70 mA'in altında tutar. 100 µF yalnız titreşimi geçirir, sürekli akımı durdurur. Düğmeye basmadıkça RESET 0'dır ve siren susar.",
+    "en": "An NE556 can give 200 mA without a transistor; 100 Ω keep it below 70 mA. The 100 µF let only the swinging part through and stop a steady current. While nobody presses the button RESET is 0 and the siren is silent."
+   },
+   "pins": [
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "r7",
+     "1"
+    ],
+    [
+     "c3",
+     "+"
+    ],
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "horn",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ses birden atlamasın, polis sireni gibi kaysın istersen?",
+    "en": "How do you make it glide like a police siren instead of jumping?"
+   },
+   "answer": {
+    "tr": "2CONT ile GND arasına 100 µF koy. 1OUT onu yavaş yavaş doldurup boşaltır, sınır da ses de kayarak değişir.",
+    "en": "Put 100 µF between 2CONT and GND. 1OUT then fills and empties it slowly, so the limit slides and the sound glides."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "horn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "sounds": {
+    "speaker": [
+     560,
+     620
+    ]
+   },
+   "volts": {
+    "chip.2CONT": [
+     6,
+     6.7
+    ]
+   }
+  },
+  {
+   "run": 0.55,
+   "sounds": {
+    "speaker": [
+     770,
+     850
+    ]
+   },
+   "volts": {
+    "chip.2CONT": [
+     4.3,
+     4.8
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": [
+     560,
+     620
+    ]
+   }
+  },
+  {
+   "hold": {
+    "horn": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

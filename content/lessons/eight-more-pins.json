@@ -1,0 +1,602 @@
+{
+ "id": "eight-more-pins",
+ "order": 659,
+ "minutes": 40,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sekiz pin daha",
+  "en": "Eight more pins"
+ },
+ "summary": {
+  "tr": "Küçük bir çip karta iki telle sekiz pin ekler; aynı döngü kartın kendi pinini de çipin pinini de kullanır.",
+  "en": "A small chip gives the board eight more pins over two wires, and the same loop uses a pin of the board and a pin of the chip alike."
+ },
+ "project": {
+  "format": 1,
+  "name": "Eight more pins",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "nodemcu/devkit-v1",
+    "at": [
+     14.165,
+     2.975
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "chip",
+    "item": "adafruit/pcf8574-breakout",
+    "at": [
+     53.34,
+     20.95
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp1",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     97.19,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     106.32,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.05,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.21,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     142.91,
+     14.57
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp3",
+    "item": "generic/led-5mm",
+    "at": [
+     139.34,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button3",
+    "item": "generic/push-button-6mm",
+    "at": [
+     155.61,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b32"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b38"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j60"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b22"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "b43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j55"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "b26"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "b51"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j61"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a63"
+    ],
+    "to": [
+     "bb",
+     "L-50"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi bağla",
+    "en": "Connect the chip"
+   },
+   "text": {
+    "tr": "PCF8574 yalnız SDA ve SCL ister: D2 ve D1. VIN 3,3V'a gider. Adresi 0x20'dir.",
+    "en": "The PCF8574 needs only SDA and SCL: D2 and D1. VIN goes to 3.3V. Its address is 0x20."
+   },
+   "pins": [
+    [
+     "chip",
+     "VIN"
+    ],
+    [
+     "chip",
+     "GND"
+    ],
+    [
+     "chip",
+     "SDA"
+    ],
+    [
+     "chip",
+     "SCL"
+    ],
+    [
+     "esp",
+     "D1"
+    ],
+    [
+     "esp",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'ler artıdan beslenir",
+    "en": "The LEDs hang on plus"
+   },
+   "text": {
+    "tr": "Bu çip 1 yazınca neredeyse hiç akım vermez, 0 yazınca 10 mA çeker. Bu yüzden LED 3,3V ile pin arasındadır ve 0 yazınca yanar. 330 Ω ile yaklaşık 4 mA geçer.",
+    "en": "At 1 this chip gives almost no current, at 0 it can take 10 mA. So each LED sits between 3.3V and the pin and lights at 0. With 330 Ω about 4 mA flow."
+   },
+   "pins": [
+    [
+     "lamp1",
+     "A"
+    ],
+    [
+     "lamp1",
+     "K"
+    ],
+    [
+     "lamp2",
+     "K"
+    ],
+    [
+     "chip",
+     "P0"
+    ],
+    [
+     "chip",
+     "P1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç düğme",
+    "en": "Three buttons"
+   },
+   "text": {
+    "tr": "İlk ikisi çipin P4 ve P5 pinlerine, üçüncüsü kartın D5 pinine bağlıdır. Hepsi basınca GND'ye iner.",
+    "en": "The first two are on P4 and P5 of the chip, the third one on D5 of the board. All of them pull to GND when pressed."
+   },
+   "pins": [
+    [
+     "button1",
+     "1"
+    ],
+    [
+     "button2",
+     "1"
+    ],
+    [
+     "button3",
+     "1"
+    ],
+    [
+     "chip",
+     "P4"
+    ],
+    [
+     "chip",
+     "P5"
+    ],
+    [
+     "esp",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı işi bilen aynı sayılır",
+    "en": "What can do the same is the same"
+   },
+   "text": {
+    "tr": "ExtraPin sınıfının da value adlı bir işi vardır, tıpkı Pin gibi. Döngü elindekinin hangisi olduğunu sormaz; yalnız value çağırır. Python'da bunun adı duck typing'dir: ördek gibi yüzen ve ördek gibi öten, ördek sayılır.",
+    "en": "The class ExtraPin has a job called value, just like Pin. The loop never asks which of the two it holds; it only calls value. In Python this is called duck typing: what swims like a duck and quacks like a duck counts as a duck."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\n\n\nclass PCF8574:\n    def __init__(self, i2c, address=0x20):\n        self.i2c = i2c\n        self.address = address\n        self.levels = 0\n        self.write(0xFF, 1)                     # başta bütün pinler 1: hem giriş hem sönük LED\n\n    def read(self):\n        return self.i2c.readfrom(self.address, 1)[0]\n\n    def write(self, bits, level):\n        self.levels = self.levels | bits if level else self.levels & ~bits\n        self.i2c.writeto(self.address, bytes([self.levels]))\n\n\nclass ExtraPin:\n    def __init__(self, chip, number):\n        self.chip = chip\n        self.bit = 1 << number\n\n    def value(self, level=None):\n        if level is None:\n            return 1 if self.chip.read() & self.bit else 0\n        self.chip.write(self.bit, level)\n\n\nchip = PCF8574(I2C(scl=Pin(5), sda=Pin(4)))\npairs = [\n    (ExtraPin(chip, 4), ExtraPin(chip, 0)),\n    (ExtraPin(chip, 5), ExtraPin(chip, 1)),\n    (Pin(14, Pin.IN, Pin.PULL_UP), Pin(12, Pin.OUT, value=1)),\n]\nbefore = [1] * len(pairs)\n\nwhile True:\n    for place, (button, lamp) in enumerate(pairs):\n        now = button.value()\n        if before[place] and not now:\n            lamp.value(1 - lamp.value())\n        before[place] = now\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\n\n\nclass PCF8574:\n    def __init__(self, i2c, address=0x20):\n        self.i2c = i2c\n        self.address = address\n        self.levels = 0\n        self.write(0xFF, 1)                     # all pins start at 1: an input, or an LED that is off\n\n    def read(self):\n        return self.i2c.readfrom(self.address, 1)[0]\n\n    def write(self, bits, level):\n        self.levels = self.levels | bits if level else self.levels & ~bits\n        self.i2c.writeto(self.address, bytes([self.levels]))\n\n\nclass ExtraPin:\n    def __init__(self, chip, number):\n        self.chip = chip\n        self.bit = 1 << number\n\n    def value(self, level=None):\n        if level is None:\n            return 1 if self.chip.read() & self.bit else 0\n        self.chip.write(self.bit, level)\n\n\nchip = PCF8574(I2C(scl=Pin(5), sda=Pin(4)))\npairs = [\n    (ExtraPin(chip, 4), ExtraPin(chip, 0)),\n    (ExtraPin(chip, 5), ExtraPin(chip, 1)),\n    (Pin(14, Pin.IN, Pin.PULL_UP), Pin(12, Pin.OUT, value=1)),\n]\nbefore = [1] * len(pairs)\n\nwhile True:\n    for place, (button, lamp) in enumerate(pairs):\n        now = button.value()\n        if before[place] and not now:\n            lamp.value(1 - lamp.value())\n        before[place] = now\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İkinci bir PCF8574 daha eklemek istersen ne gerekir?",
+    "en": "What do you need for a second PCF8574?"
+   },
+   "answer": {
+    "tr": "Aynı iki tel yeter, ama adresi başka olmalıdır: A0 pinini 3,3V'a bağla, adres 0x21 olur. Programda PCF8574(i2c, 0x21) yazarsın.",
+    "en": "The same two wires will do, but it needs another address: connect A0 to 3.3V and it becomes 0x21. In the program write PCF8574(i2c, 0x21)."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false,
+    "lamp3": false
+   }
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": true,
+    "lamp2": false,
+    "lamp3": false
+   },
+   "milliamps": {
+    "lamp1.A": [
+     3.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button1": {},
+    "button3": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": true,
+    "lamp2": false,
+    "lamp3": true
+   }
+  },
+  {
+   "hold": {
+    "button3": {},
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": true,
+    "lamp2": true,
+    "lamp3": true
+   }
+  },
+  {
+   "hold": {
+    "button2": {},
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": false,
+    "lamp2": true,
+    "lamp3": true
+   }
+  }
+ ]
+}

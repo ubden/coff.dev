@@ -1,0 +1,633 @@
+{
+ "id": "how-steady-do-you-stand",
+ "order": 547,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Tek ayakta denge oyunu",
+  "en": "The one-leg balance game"
+ },
+ "summary": {
+  "tr": "Denge tahtasının üstünde 10 saniye dur; ekran kaç derece sallandığını toplar, en az olan kazanır.",
+  "en": "Stand on a wobble board for 10 seconds; the display adds up how many degrees you swayed, and the lowest number wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "The one-leg balance game",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-ra4m1",
+    "at": [
+     93.215,
+     13.735
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "generic/gy-bmi160",
+    "at": [
+     127.3,
+     18.93
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     153.53,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     87,
+     -44.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+15"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-13"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tahtanın eğimi",
+    "en": "The tilt of the board"
+   },
+   "text": {
+    "tr": "BMI160'ı denge tahtasının altına yapıştır. Yer çekiminin yönünden tahtanın kaç derece yattığını bulur: atan2 iki eksenden açıyı hesaplar.",
+    "en": "Stick the BMI160 under a wobble board. From the direction of gravity it finds how many degrees the board leans: atan2 works the angle out from two axes."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yolu topla",
+    "en": "Add up the way"
+   },
+   "text": {
+    "tr": "Hafif yatık ama kıpırdamadan durmak da dengedir. Program bu yüzden açıya değil, açının iki ölçüm arasında ne kadar değiştiğine bakar ve bütün değişimleri toplar. 8 derece sağa gidip dönmek 16 eder.",
+    "en": "Standing still but a little crooked is balance too. So the program does not look at the angle but at how much it changes from one reading to the next, and adds all changes up. Going 8 degrees to the right and back makes 16."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük titreme sayılmasın",
+    "en": "Small jitter does not count"
+   },
+   "text": {
+    "tr": "Sensör masada bile bir derecenin küçük bir parçası kadar oynar. Yarım dereceden küçük değişimler atılmazsa kıpırdamayan bir tahta da puan toplardı.",
+    "en": "Even on a table the sensor moves by a fraction of a degree. If changes below half a degree were not ignored, a board that does not move would collect points as well."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D4"
+    ],
+    [
+     "xiao",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarış",
+    "en": "The contest"
+   },
+   "text": {
+    "tr": "Düğmeye bas, tek ayakla çık, 10 saniye dur. Tahtanın yanında tutunacak bir şey ve bir arkadaş olsun. En düşük sayı kazanır.",
+    "en": "Press the button, step on with one leg and hold out for 10 seconds. Have something to hold on to and a friend next to you. The lowest number wins."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "xiao",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <DFRobot_BMI160.h>\n#include <TM1637Display.h>\n\nconst int BUTTON = D7;\nconst unsigned long GAME = 10000;      // ms\n\nDFRobot_BMI160 sensor;\nTM1637Display display(D10, D9);        // CLK, DIO\n\nfloat angle() {\n  int16_t a[3];                        // x, y, z\n  sensor.getAccelData(a);\n  return atan2(a[1], a[2]) * 180 / PI;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  if (sensor.I2cInit(0x69) != 0) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;     // düğme bekleniyor\n\n  Serial.println(\"Başla\");\n  float swayed = 0;\n  float last = angle();\n  unsigned long started = millis();\n  while (millis() - started < GAME) {\n    float now = angle();\n    if (abs(now - last) > 0.5) {       // titremeyi sayma\n      swayed += abs(now - last);\n      last = now;\n      display.showNumberDec(round(swayed));\n    }\n    delay(20);\n  }\n  display.showNumberDec(round(swayed));\n  Serial.print(\"Sallanma: \");\n  Serial.print(swayed, 0);\n  Serial.println(\"°\");\n}\n",
+  "en": "#include <DFRobot_BMI160.h>\n#include <TM1637Display.h>\n\nconst int BUTTON = D7;\nconst unsigned long GAME = 10000;      // ms\n\nDFRobot_BMI160 sensor;\nTM1637Display display(D10, D9);        // CLK, DIO\n\nfloat angle() {\n  int16_t a[3];                        // x, y, z\n  sensor.getAccelData(a);\n  return atan2(a[1], a[2]) * 180 / PI;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  if (sensor.I2cInit(0x69) != 0) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;     // waiting for the button\n\n  Serial.println(\"Go\");\n  float swayed = 0;\n  float last = angle();\n  unsigned long started = millis();\n  while (millis() - started < GAME) {\n    float now = angle();\n    if (abs(now - last) > 0.5) {       // ignore jitter\n      swayed += abs(now - last);\n      last = now;\n      display.showNumberDec(round(swayed));\n    }\n    delay(20);\n  }\n  display.showNumberDec(round(swayed));\n  Serial.print(\"Swayed: \");\n  Serial.print(swayed, 0);\n  Serial.println(\"°\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ayşe 5 derece yatık ama kıpırdamadan durdu. Kaç puan aldı?",
+    "en": "Mia leaned 5 degrees to one side but did not move at all. What is her score?"
+   },
+   "answer": {
+    "tr": "0. Yalnız değişim sayılır; başlarken de o açıdaysa hiç yol gitmemiştir.",
+    "en": "0. Only changes count, and if she started at that angle she has not moved at all."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "No sensor",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0
+     }
+    },
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Go"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 8
+     }
+    },
+    "start": {}
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": -4
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0.4
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0.4
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 6,
+   "said": "Swayed: 24",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "roll": 30
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": false,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  }
+ ]
+}

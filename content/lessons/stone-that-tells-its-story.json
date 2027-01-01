@@ -1,0 +1,116 @@
+{
+ "id": "stone-that-tells-its-story",
+ "order": 624,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kendini anlatan taş",
+  "en": "A stone that tells its story"
+ },
+ "summary": {
+  "tr": "Ağa bağlanan telefonda sayfa kendiliğinden açılır: müzede, bahçede ya da rafındaki taşın yanında.",
+  "en": "A page opens by itself on every phone that joins: in a museum, in the garden or next to the stone on your shelf."
+ },
+ "project": {
+  "format": 1,
+  "name": "A stone that tells its story",
+  "items": [
+   {
+    "uid": "atom",
+    "item": "m5stack/atoms3-lite",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart, taşın arkasında",
+    "en": "The board behind the stone"
+   },
+   "text": {
+    "tr": "ATOM 24 mm genişliğindedir, içinde WiFi ve renkli bir ışık vardır. Kablo gerekmez: USB'den bir güç bankasına tak ve taşın arkasına koy.",
+    "en": "The ATOM is 24 mm wide and holds WiFi and a colour light. It needs no wires: plug its USB into a power bank and put it behind the stone."
+   }
+  },
+  {
+   "title": {
+    "tr": "Telefon hep aynı şeyi sorar",
+    "en": "A phone always asks the same thing"
+   },
+   "text": {
+    "tr": "Bir ağa giren telefon önce internette bilinen küçük bir sayfayı ister. Böylece internete çıkabildiğini anlar. Yerine başka bir sayfa gelirse onu sana gösterir; otellerdeki giriş sayfası da böyle açılır.",
+    "en": "A phone that joins a network first asks for a small, well known page on the internet. That is how it finds out whether it is online. If another page comes instead, it shows you that one; the welcome page of a hotel opens the same way."
+   }
+  },
+  {
+   "title": {
+    "tr": "Her ad bize çıkar",
+    "en": "Every name leads to us"
+   },
+   "text": {
+    "tr": "Site adını adrese çeviren servise DNS denir. Bu ağda onu da kart yapar ve hangi ad sorulursa sorulsun kendi adresini söyler. onNotFound da hangi adres istenirse istensin aynı sayfayı verir.",
+    "en": "The service that turns the name of a site into an address is called DNS. In this network the board does that too, and whatever name is asked for, it answers with its own address. onNotFound then gives the same page for every address."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi hikâyeni yaz",
+    "en": "Write your own story"
+   },
+   "text": {
+    "tr": "Ağın şifresi yoktur, herkes girebilir. Oraya gizli bir şey yazma. Mavi ışık kartın beklediğini, yeşil ışık bir misafiri olduğunu söyler.",
+    "en": "The network has no password, anybody can join. Write nothing secret there. A blue light means that the board is waiting, a green one that it has a guest."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <DNSServer.h>\n\nconst int LIGHT_PIN = 35;                   // karttaki renkli ışık\n\nDNSServer names;\nWebServer server(80);\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Ben bir ammonitim</h1>\n<p>150 milyon yıl önce denizde yüzüyordum. Kabuğum çamura gömüldü ve taş oldu.</p>\n<p>Çizgilerimi say: her biri, içinde yaşadığım eski bir odanın duvarı.</p>)\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setup() {\n  WiFi.softAP(\"Ben bir fosilim\");   // şifre yok\n  names.start(53, \"*\", WiFi.softAPIP());      // *: her ad\n  server.onNotFound(showPage);                // hangi adres sorulursa sorulsun\n  server.begin();\n}\n\nvoid loop() {\n  names.processNextRequest();\n  server.handleClient();\n  if (WiFi.softAPgetStationNum() > 0) rgbLedWrite(LIGHT_PIN, 0, 20, 0);\n  else rgbLedWrite(LIGHT_PIN, 0, 0, 20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <DNSServer.h>\n\nconst int LIGHT_PIN = 35;                   // the colour light on the board\n\nDNSServer names;\nWebServer server(80);\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>I am an ammonite</h1>\n<p>I swam in the sea 150 million years ago. My shell sank into the mud and turned to stone.</p>\n<p>Count my lines: each one is the wall of an old room I lived in.</p>)\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setup() {\n  WiFi.softAP(\"Hear the stone\");   // no password\n  names.start(53, \"*\", WiFi.softAPIP());      // *: every name\n  server.onNotFound(showPage);                // whatever address is asked for\n  server.begin();\n}\n\nvoid loop() {\n  names.processNextRequest();\n  server.handleClient();\n  if (WiFi.softAPgetStationNum() > 0) rgbLedWrite(LIGHT_PIN, 0, 20, 0);\n  else rgbLedWrite(LIGHT_PIN, 0, 0, 20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu ağa bağlıyken telefonda neden hiçbir site açılmaz?",
+    "en": "Why does no other site open while the phone is in this network?"
+   },
+   "answer": {
+    "tr": "Kartın internete çıkan bir yolu yoktur ve her ada kendi adresini söyler. Telefon ne isterse istesin karşısında hep bu kart vardır.",
+    "en": "The board has no way out to the internet and gives its own address for every name. Whatever the phone asks for, it always ends up at this board."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "atom.0": "#0000ff"
+   }
+  },
+  {
+   "visit": {
+    "address": "http://captive.apple.com/hotspot-detect.html",
+    "network": "Hear the stone"
+   },
+   "run": 0.5,
+   "page": "I am an ammonite",
+   "lit": {
+    "atom.0": "#00ff00"
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Hear the stone"
+   },
+   "run": 0.5,
+   "page": "150 million years"
+  }
+ ]
+}

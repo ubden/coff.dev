@@ -1,0 +1,840 @@
+{
+ "id": "bell-in-your-pocket",
+ "order": 607,
+ "minutes": 50,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Cebinde titreyen zil",
+  "en": "A bell you can feel"
+ },
+ "summary": {
+  "tr": "Kapıdaki düğmeye basılınca cebindeki kutu titrer; zili duymayan biri de bilir. Kapıdaki ışık haberin ulaştığını gösterir.",
+  "en": "Someone presses the button at the door and the box in your pocket shakes, so people who cannot hear know it too. A light at the door shows that the message has arrived."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bell you can feel",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ring",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.11,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "sent",
+    "item": "generic/led-5mm",
+    "at": [
+     119.48,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "coming",
+    "item": "generic/led-5mm",
+    "at": [
+     137.26,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "radio",
+    "item": "generic/nrf24l01-module",
+    "at": [
+     4.965,
+     -48.125
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     147,
+     -1.27
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "uno2",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     138
+    ],
+    "rot": 0,
+    "code": "#include <SPI.h>\n#include <RF24.h>\n\nconst int BUTTON = 2;\nconst int MOTOR = 5;\n\nRF24 radio(9, 10);                     // CE, CSN\nconst byte TO_POCKET[] = \"bell1\";\nconst byte TO_DOOR[] = \"bell2\";\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(MOTOR, OUTPUT);\n  radio.begin();\n  radio.openReadingPipe(1, TO_POCKET);\n  radio.openWritingPipe(TO_DOOR);\n  radio.startListening();\n}\n\nvoid loop() {\n  char word;\n  if (radio.available()) {             // the bell rang\n    radio.read(&word, 1);\n    for (int i = 0; i < 3; i++) {\n      digitalWrite(MOTOR, HIGH);\n      delay(300);\n      digitalWrite(MOTOR, LOW);\n      delay(200);\n    }\n  }\n\n  if (digitalRead(BUTTON) == LOW) {    // I am coming\n    word = 'C';\n    radio.stopListening();\n    radio.write(&word, 1);\n    radio.startListening();\n    delay(300);\n  }\n}\n"
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     137.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "answer",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.11,
+     160.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "radio2",
+    "item": "generic/nrf24l01-module",
+    "at": [
+     4.965,
+     89.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cap2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     147,
+     136.73
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "seeed/grove-vibration-motor",
+    "at": [
+     202,
+     152.55
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "radio",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "radio",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "radio",
+     "CE"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "radio",
+     "CSN"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "radio",
+     "MOSI"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "radio",
+     "MISO"
+    ],
+    "to": [
+     "uno",
+     "D12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "radio",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno2",
+     "3V3"
+    ],
+    "to": [
+     "bb2",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno2",
+     "GND2"
+    ],
+    "to": [
+     "bb2",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb2",
+     "L+25"
+    ],
+    "to": [
+     "bb2",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb2",
+     "L-24"
+    ],
+    "to": [
+     "bb2",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "uno2",
+     "D2"
+    ],
+    "to": [
+     "bb2",
+     "j2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb2",
+     "a4"
+    ],
+    "to": [
+     "bb2",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "radio2",
+     "VCC"
+    ],
+    "to": [
+     "bb2",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "radio2",
+     "GND"
+    ],
+    "to": [
+     "uno2",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "radio2",
+     "CE"
+    ],
+    "to": [
+     "uno2",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "radio2",
+     "CSN"
+    ],
+    "to": [
+     "uno2",
+     "D10"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "radio2",
+     "MOSI"
+    ],
+    "to": [
+     "uno2",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "radio2",
+     "MISO"
+    ],
+    "to": [
+     "uno2",
+     "D12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "radio2",
+     "SCK"
+    ],
+    "to": [
+     "uno2",
+     "D13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "uno2",
+     "5V"
+    ],
+    "to": [
+     "bb2",
+     "a19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb2",
+     "b19"
+    ],
+    "to": [
+     "motor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb2",
+     "L-20"
+    ],
+    "to": [
+     "motor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "uno2",
+     "D5"
+    ],
+    "to": [
+     "bb2",
+     "j17"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb2",
+     "g17"
+    ],
+    "to": [
+     "motor",
+     "SIG"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kutu",
+    "en": "Two boxes"
+   },
+   "text": {
+    "tr": "Üstteki Uno kapıda durur; alttaki küçük bir powerbank ile cebinde gezer. nRF24L01 modülleri aralarında 2,4 GHz ile konuşur; ev içinde 10-20 metre giderler.",
+    "en": "The Uno at the top sits at the door; the lower one goes into your pocket with a small power bank. The nRF24L01 modules talk to each other at 2.4 GHz and reach 10 to 20 metres inside a house."
+   },
+   "pins": [
+    [
+     "radio",
+     "CE"
+    ],
+    [
+     "radio",
+     "CSN"
+    ],
+    [
+     "radio2",
+     "CE"
+    ],
+    [
+     "radio2",
+     "CSN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Modül 3,3 volt ister",
+    "en": "The module wants 3.3 volts"
+   },
+   "text": {
+    "tr": "VCC pini 3V3'e gider; 5 volt modülü bozar. Gönderirken akımı bir anda yükselir, bu yüzden yanına 10 µF koyduk. Bu modülün \"çalışmıyor\" derdinin çoğu o kondansatörle biter.",
+    "en": "VCC goes to 3V3; 5 volts kill the module. Its current jumps when it sends, so we put 10 µF next to it. Most complaints that \"this module does not work\" end with that capacitor."
+   },
+   "pins": [
+    [
+     "radio",
+     "VCC"
+    ],
+    [
+     "radio",
+     "GND"
+    ],
+    [
+     "cap",
+     "+"
+    ],
+    [
+     "cap",
+     "-"
+    ],
+    [
+     "uno",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ulaştı mı?",
+    "en": "Did it arrive?"
+   },
+   "text": {
+    "tr": "Öteki modül mesajı alınca kendiliğinden \"aldım\" der. radio.write bu cevabı bekler ve gelirse true verir; sarı ışık o zaman yanar. Sarı yanmıyorsa kutu uzakta ya da kapalıdır.",
+    "en": "When the other module gets the message, it answers \"got it\" by itself. radio.write waits for that answer and then gives true; the yellow light goes on. No yellow light means the box is too far away or off."
+   },
+   "pins": [
+    [
+     "sent",
+     "A"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geliyorum",
+    "en": "I am coming"
+   },
+   "text": {
+    "tr": "Cebindeki düğmeye bas: kapıda yeşil yanar ve misafir beklemesi gerektiğini bilir. Modül aynı anda hem konuşup hem dinleyemez; program konuşmadan önce stopListening der.",
+    "en": "Press the button on the pocket box: the green light at the door tells the visitor to wait. A module cannot talk and listen at the same time, so the program calls stopListening before it talks."
+   },
+   "pins": [
+    [
+     "answer",
+     "1"
+    ],
+    [
+     "coming",
+     "A"
+    ],
+    [
+     "uno2",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titreşim",
+    "en": "The vibration"
+   },
+   "text": {
+    "tr": "Motorun milinde yarım ay biçimli bir ağırlık döner ve kutuyu sarsar. Grove modülünün içinde transistörü vardır; 60 mA 5 V pininden, yalnız sinyal D5'ten gelir.",
+    "en": "A half-moon weight turns on the shaft of the motor and shakes the box. The Grove module has a transistor inside: its 60 mA come from the 5 V pin and only the signal from D5."
+   },
+   "pins": [
+    [
+     "motor",
+     "SIG"
+    ],
+    [
+     "motor",
+     "VCC"
+    ],
+    [
+     "motor",
+     "GND"
+    ],
+    [
+     "uno2",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <RF24.h>\n\nconst int BUTTON = 2;\nconst int SENT = 3;                    // sarı\nconst int COMING = 4;                  // yeşil\n\nRF24 radio(9, 10);                     // CE, CSN\nconst byte TO_POCKET[] = \"bell1\";      // 5 harflik adresler\nconst byte TO_DOOR[] = \"bell2\";\nunsigned long changed = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SENT, OUTPUT);\n  pinMode(COMING, OUTPUT);\n  radio.begin();\n  radio.openReadingPipe(1, TO_DOOR);\n  radio.openWritingPipe(TO_POCKET);\n  radio.startListening();\n}\n\nvoid loop() {\n  char word;\n  if (digitalRead(BUTTON) == LOW) {\n    word = 'R';\n    radio.stopListening();\n    bool arrived = radio.write(&word, 1);\n    radio.startListening();\n    digitalWrite(SENT, arrived);\n    digitalWrite(COMING, LOW);\n    changed = millis();\n    delay(500);\n  }\n\n  if (radio.available()) {             // içeriden cevap geldi\n    radio.read(&word, 1);\n    digitalWrite(COMING, HIGH);\n    changed = millis();\n  }\n\n  if (millis() - changed > 20000) {\n    digitalWrite(SENT, LOW);\n    digitalWrite(COMING, LOW);\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <RF24.h>\n\nconst int BUTTON = 2;\nconst int SENT = 3;                    // yellow\nconst int COMING = 4;                  // green\n\nRF24 radio(9, 10);                     // CE, CSN\nconst byte TO_POCKET[] = \"bell1\";      // addresses of 5 letters\nconst byte TO_DOOR[] = \"bell2\";\nunsigned long changed = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SENT, OUTPUT);\n  pinMode(COMING, OUTPUT);\n  radio.begin();\n  radio.openReadingPipe(1, TO_DOOR);\n  radio.openWritingPipe(TO_POCKET);\n  radio.startListening();\n}\n\nvoid loop() {\n  char word;\n  if (digitalRead(BUTTON) == LOW) {\n    word = 'R';\n    radio.stopListening();\n    bool arrived = radio.write(&word, 1);\n    radio.startListening();\n    digitalWrite(SENT, arrived);\n    digitalWrite(COMING, LOW);\n    changed = millis();\n    delay(500);\n  }\n\n  if (radio.available()) {             // an answer from inside\n    radio.read(&word, 1);\n    digitalWrite(COMING, HIGH);\n    changed = millis();\n  }\n\n  if (millis() - changed > 20000) {\n    digitalWrite(SENT, LOW);\n    digitalWrite(COMING, LOW);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Komşunda da aynı zil varsa?",
+    "en": "What if your neighbour builds the same bell?"
+   },
+   "answer": {
+    "tr": "İkisi de \"bell1\" adresini dinler, onun zili senin cebini titretir. Adresleri değiştir, örneğin \"door7\" yap; istersen radio.setChannel ile başka kanala da geçebilirsin.",
+    "en": "Both listen to the address \"bell1\", and the bell next door shakes your pocket. Change the addresses, to \"door7\" for example; you can also move to another channel with radio.setChannel."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "sent": false,
+    "coming": false
+   },
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ring": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.28,
+   "lit": {
+    "sent": true,
+    "coming": false
+   },
+   "rpm": {
+    "motor": [
+     6000,
+     9500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ring": {}
+   },
+   "run": 2,
+   "lit": {
+    "sent": true,
+    "coming": false
+   },
+   "rpm": {
+    "motor": [
+     -1,
+     300
+    ]
+   }
+  },
+  {
+   "hold": {
+    "answer": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "sent": true,
+    "coming": true
+   }
+  },
+  {
+   "hold": {
+    "answer": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "coming": true
+   }
+  },
+  {
+   "hold": {
+    "ring": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.28,
+   "lit": {
+    "sent": true,
+    "coming": false
+   },
+   "rpm": {
+    "motor": [
+     6000,
+     9500
+    ]
+   }
+  }
+ ]
+}

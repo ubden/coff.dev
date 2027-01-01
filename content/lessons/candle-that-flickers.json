@@ -1,0 +1,783 @@
+{
+ "id": "candle-that-flickers",
+ "order": 572,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Titreyen sahte mum",
+  "en": "A candle that flickers"
+ },
+ "summary": {
+  "tr": "LED gerçek bir alev gibi düzensiz titrer; rastgele görünen sayıları iki çip kendi kendine üretir.",
+  "en": "The LED flickers unevenly like a real flame; two chips make the numbers that look random all by themselves."
+ },
+ "project": {
+  "format": 1,
+  "name": "A candle that flickers",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "renesas/icm7555ipa",
+    "at": [
+     97.95,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     112.31,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "row",
+    "item": "texas-instruments/cd4015be",
+    "at": [
+     130.97,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gate",
+    "item": "texas-instruments/cd4077be",
+    "at": [
+     157.64,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     38.89
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     18.57
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "flame",
+    "item": "generic/led-5mm",
+    "at": [
+     208.48,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+48"
+    ],
+    "to": [
+     "bb",
+     "R+48"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-49"
+    ],
+    "to": [
+     "bb",
+     "R-49"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d8"
+    ],
+    "to": [
+     "bb",
+     "h4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "d4"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "g20"
+    ],
+    "to": [
+     "bb",
+     "g21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "g19"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "d24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "i18"
+    ],
+    "to": [
+     "bb",
+     "i23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "b26"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "h19"
+    ],
+    "to": [
+     "bb",
+     "g34"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "e38"
+    ],
+    "to": [
+     "bb",
+     "f38"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "d38"
+    ],
+    "to": [
+     "bb",
+     "d46"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yedi kişilik sıra",
+    "en": "A queue of seven"
+   },
+   "text": {
+    "tr": "CD4015 bir sıra gibidir: her vuruşta içindeki 0'lar ve 1'ler bir adım ilerler. Dört ve üç kişilik iki sırayı uç uca bağla. ICM7555 saniyede 15 vuruş verir.",
+    "en": "A CD4015 is like a queue: at every beat the 0s and 1s in it move on by one place. Join a row of four and a row of three end to end. The ICM7555 gives 15 beats a second."
+   },
+   "pins": [
+    [
+     "clock",
+     "OUT"
+    ],
+    [
+     "row",
+     "Q1A"
+    ],
+    [
+     "row",
+     "Q4A"
+    ],
+    [
+     "row",
+     "Q3B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıranın sonu başını belirler",
+    "en": "The end decides the beginning"
+   },
+   "text": {
+    "tr": "CD4077'nin bir kapısı 6. ve 7. yere bakar: ikisi aynıysa başa 1, farklıysa 0 koyar. Çıkan dizi ancak 127 vuruşta, yani 8 saniyeden uzun bir sürede başa döner. Açılışta yedi yer de 1 olursa ışık hiç titremez; o zaman pili çıkarıp yeniden tak.",
+    "en": "One gate of the CD4077 looks at places 6 and 7: if they are alike it puts a 1 at the beginning, if not a 0. The row it makes repeats only after 127 beats, which is more than 8 seconds. If all seven places happen to start at 1 the light stays steady; then take a battery out and put it back."
+   },
+   "pins": [
+    [
+     "row",
+     "Q2B"
+    ],
+    [
+     "row",
+     "Q3B"
+    ],
+    [
+     "gate",
+     "J"
+    ],
+    [
+     "gate",
+     "A"
+    ],
+    [
+     "gate",
+     "B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alevi karıştır",
+    "en": "Mix the flame"
+   },
+   "text": {
+    "tr": "1 kΩ (r2) LED'e hep 4 mA verir. Üç yerden gelen 1, 2,2 ve 4,7 kΩ, orada 1 varsa akım ekler, 0 varsa biraz çalar. Üç yer sekiz ayrı parlaklık eder: en az 2, en çok 9 mA. Alev hiç tam sönmez.",
+    "en": "1 kΩ (r2) always gives the LED 4 mA. The 1, 2.2 and 4.7 kΩ from three places add current while there is a 1 and steal some while there is a 0. Three places make eight levels, from 2 to 9 mA, and the flame never goes out."
+   },
+   "pins": [
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "r5",
+     "2"
+    ],
+    [
+     "flame",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu gerçekten rastgele mi?",
+    "en": "Is this really random?"
+   },
+   "answer": {
+    "tr": "Hayır. Aynı başlangıçtan hep aynı dizi çıkar ve 127 vuruşta bir başa döner. Buna sözde rastgele denir; oyunlarda da çoğu zaman böyle sayılar kullanılır.",
+    "en": "No. The same start always gives the same row, and it begins again after 127 beats. This is called pseudo-random; most games use numbers of this kind too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.52,
+   "milliamps": {
+    "flame.A": [
+     4.4,
+     5.8
+    ]
+   },
+   "volts": {
+    "row.Q1A": [
+     -0.05,
+     0.6
+    ],
+    "row.Q4A": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "run": 0.326,
+   "milliamps": {
+    "flame.A": [
+     8.4,
+     9.8
+    ]
+   }
+  },
+  {
+   "run": 1.239,
+   "lit": {
+    "flame": true
+   },
+   "milliamps": {
+    "flame.A": [
+     1.5,
+     2.2
+    ]
+   }
+  },
+  {
+   "run": 8.345,
+   "hertz": {
+    "clock.OUT": [
+     14.5,
+     16
+    ]
+   },
+   "milliamps": {
+    "flame.A": [
+     1.5,
+     2.2
+    ]
+   }
+  }
+ ]
+}

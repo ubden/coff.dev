@@ -1,0 +1,255 @@
+{
+ "id": "three-kinds-of-white",
+ "order": 526,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Üç çeşit beyaz",
+  "en": "Three kinds of white"
+ },
+ "summary": {
+  "tr": "Mum, akşam lambası, gündüz: bir okuma lambası, üç ışık rengi, üç parlaklık.",
+  "en": "Candle, evening lamp, daylight: one reading lamp with three tints of light and three levels."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three kinds of white",
+  "items": [
+   {
+    "uid": "plasma",
+    "item": "pimoroni/plasma-2350",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     95,
+     13.92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "plasma",
+     "LED_5V"
+    ],
+    "to": [
+     "stick",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "plasma",
+     "GP15"
+    ],
+    "to": [
+     "stick",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "plasma",
+     "LED_GND"
+    ],
+    "to": [
+     "stick",
+     "GND2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık şeridi için yapılmış kart",
+    "en": "A board made for strips of light"
+   },
+   "text": {
+    "tr": "Işık çubuğu 5 V ister, veriyi de 5 V'a yakın bekler; 3,3 V'luk kartlarda araya bir çevirici gerekir. Plasma 2350'de bu çevirici hazırdır: üç kabloyu vidalı uçlara sıkıştır, yeter.",
+    "en": "The stick wants 5 V and expects its data near 5 V too, so most 3.3 V boards need a converter in between. The Plasma 2350 has it on board: clamp three wires into the screw terminals and you are done."
+   },
+   "pins": [
+    [
+     "plasma",
+     "LED_5V"
+    ],
+    [
+     "plasma",
+     "GP15"
+    ],
+    [
+     "plasma",
+     "LED_GND"
+    ],
+    [
+     "stick",
+     "5V"
+    ],
+    [
+     "stick",
+     "DIN"
+    ],
+    [
+     "stick",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımı unutma",
+    "en": "Mind the current"
+   },
+   "text": {
+    "tr": "8 ışık tam beyazda yarım amper çeker, bu USB'nin sınırıdır. Program en çok 100 / 255 parlaklık kullanır ve 0,2 A'in altında kalır. Daha uzun şeride güçlü bir 5 V adaptör gerekir.",
+    "en": "At full white 8 lights take half an ampere, and that is all USB can give. The program uses 100 of 255 at most and stays below 0.2 A. A longer strip needs a strong 5 V supply."
+   },
+   "pins": [
+    [
+     "plasma",
+     "LED_5V"
+    ],
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karttaki iki düğme",
+    "en": "The two buttons on the board"
+   },
+   "text": {
+    "tr": "A düğmesi ışığın rengini, BOOT düğmesi parlaklığını değiştirir. Uno'da bunun için iki düğme ve iki sinyal kablosu daha gerekirdi.",
+    "en": "Button A changes the tint, the BOOT button changes the brightness. On an Uno this would take two more buttons and their wires."
+   },
+   "pins": [
+    [
+     "plasma",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int TINT_BUTTON = 12;          // kartta A\nconst int LEVEL_BUTTON = 22;         // kartta BOOT\n\nAdafruit_NeoPixel stick(8, 15, NEO_GRB + NEO_KHZ800);\n\nconst char* NAMES[3] = {\"Mum\", \"Akşam lambası\", \"Gündüz\"};\nconst int TINTS[3][3] = {{100, 50, 0}, {100, 66, 34}, {100, 98, 100}};    // kırmızı, yeşil, mavi\nconst int LEVELS[3] = {100, 50, 20};                                      // yüzde\nint tint = 0;\nint level = 0;\n\nvoid show() {\n  const int* c = TINTS[tint];\n  int part = LEVELS[level];\n  stick.fill(stick.Color(c[0] * part / 100, c[1] * part / 100, c[2] * part / 100));\n  stick.show();\n  Serial.print(NAMES[tint]);\n  Serial.print(\" %\");\n  Serial.print(part);\n  Serial.println(\"\");\n}\n\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TINT_BUTTON, INPUT_PULLUP);\n  pinMode(LEVEL_BUTTON, INPUT_PULLUP);\n  stick.begin();\n  show();\n}\n\nvoid loop() {\n  if (pressed(TINT_BUTTON)) {\n    tint = (tint + 1) % 3;\n    show();\n  }\n  if (pressed(LEVEL_BUTTON)) {\n    level = (level + 1) % 3;\n    show();\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int TINT_BUTTON = 12;          // A on the board\nconst int LEVEL_BUTTON = 22;         // BOOT on the board\n\nAdafruit_NeoPixel stick(8, 15, NEO_GRB + NEO_KHZ800);\n\nconst char* NAMES[3] = {\"Candle\", \"Evening lamp\", \"Daylight\"};\nconst int TINTS[3][3] = {{100, 50, 0}, {100, 66, 34}, {100, 98, 100}};    // red, green, blue\nconst int LEVELS[3] = {100, 50, 20};                                      // percent\nint tint = 0;\nint level = 0;\n\nvoid show() {\n  const int* c = TINTS[tint];\n  int part = LEVELS[level];\n  stick.fill(stick.Color(c[0] * part / 100, c[1] * part / 100, c[2] * part / 100));\n  stick.show();\n  Serial.print(NAMES[tint]);\n  Serial.print(\" \");\n  Serial.print(part);\n  Serial.println(\"%\");\n}\n\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TINT_BUTTON, INPUT_PULLUP);\n  pinMode(LEVEL_BUTTON, INPUT_PULLUP);\n  stick.begin();\n  show();\n}\n\nvoid loop() {\n  if (pressed(TINT_BUTTON)) {\n    tint = (tint + 1) % 3;\n    show();\n  }\n  if (pressed(LEVEL_BUTTON)) {\n    level = (level + 1) % 3;\n    show();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yatmadan önce hangisini açmalısın?",
+    "en": "Which one should you use before going to bed?"
+   },
+   "answer": {
+    "tr": "Mumu. İçinde hiç mavi yok; mavi ışık vücuduna gündüz olduğunu söyler ve uykuyu geciktirir.",
+    "en": "The candle. There is no blue in it at all; blue light tells your body that it is day and keeps you awake."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Candle 100%",
+   "lit": {
+    "stick.0": "#ff8000",
+    "stick.7": "#ff8000"
+   },
+   "milliamps": {
+    "stick.5V": [
+     85,
+     120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP12"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "plasma": {}
+   },
+   "run": 0.2,
+   "said": "Evening lamp 100%",
+   "lit": {
+    "stick.4": "#ffa857"
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP22"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "plasma": {}
+   },
+   "run": 0.2,
+   "said": "Evening lamp 50%",
+   "lit": {
+    "stick.4": "#ffa857"
+   },
+   "milliamps": {
+    "stick.5V": [
+     55,
+     85
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP12"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "plasma": {}
+   },
+   "run": 0.2,
+   "said": "Daylight 50%",
+   "lit": {
+    "stick.4": "#fffaff"
+   },
+   "milliamps": {
+    "stick.5V": [
+     85,
+     120
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,643 @@
+{
+ "id": "card-dealer",
+ "order": 618,
+ "minutes": 50,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kart dağıtan makine",
+  "en": "A machine that deals cards"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, önüne üç kart düşsün: lastik tekerlek üstteki kartı iter, sensör sayar, motor bir an geri dönüp ikinci kartı tutar.",
+  "en": "Press the button and three cards land in front of you: a rubber wheel pushes the top card, a sensor counts it and the motor turns back a moment to hold the next one."
+ },
+ "project": {
+  "format": 1,
+  "name": "A machine that deals cards",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "deal",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "joy-it/ky-033",
+    "at": [
+     55.965,
+     -66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/l9110s-module",
+    "at": [
+     97.4,
+     77.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wheel",
+    "item": "pololu/992-micro-gearmotor-100-1",
+    "at": [
+     164.8,
+     77.1
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -13.285,
+     83.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "eye",
+     "S"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e11"
+    ],
+    "to": [
+     "bb",
+     "f11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "e10"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "drv",
+     "A-IA"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "drv",
+     "A-IB"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "drv",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L-4"
+    ],
+    "to": [
+     "drv",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "wheel",
+     "M1"
+    ],
+    "to": [
+     "drv",
+     "A-OA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "wheel",
+     "M2"
+    ],
+    "to": [
+     "drv",
+     "A-OB"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tekerlek kartı iter",
+    "en": "The wheel pushes the card"
+   },
+   "text": {
+    "tr": "Motorun miline 30 mm'lik lastik bir tekerlek tak ve destenin üstüne hafifçe bastır. Tekerlek saniyede iki tur döner, yani kartı saniyede 20 cm iter.",
+    "en": "Put a rubber wheel of 30 mm on the motor and let it rest lightly on the deck. It turns twice a second, so the card moves 20 cm a second."
+   },
+   "pins": [
+    [
+     "wheel",
+     "M1"
+    ],
+    [
+     "wheel",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz sayar",
+    "en": "The eye counts"
+   },
+   "text": {
+    "tr": "KY-033 çıkıştaki yarığa bakar. Kart beyazdır, ışığı geri yollar ve S 0 olur; kart geçince S yeniden 1 olur. Koyu arkalı kartlar için üstündeki vidayla ayarla.",
+    "en": "The KY-033 looks at the slot. A card is white and sends the light back, so S goes to 0; when the card has passed, S is 1 again. Adjust its little screw if the backs of your cards are dark."
+   },
+   "pins": [
+    [
+     "eye",
+     "S"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden L9110S?",
+    "en": "Why an L9110S?"
+   },
+   "text": {
+    "tr": "İkinci kart hep birinciye yapışıp gelir. Onu tutmak için motor bir an geri dönmeli; tek transistör bunu yapamaz, bir H köprüsü gerekir. L9110S 0,75 A verir, bu motor ise en çok 0,36 A çeker.",
+    "en": "The second card always sticks to the first. To hold it back the motor must reverse for a moment; a single transistor cannot do that, it takes an H-bridge. The L9110S gives 0.75 A and this motor takes 0.36 A at most."
+   },
+   "pins": [
+    [
+     "drv",
+     "A-IA"
+    ],
+    [
+     "drv",
+     "A-IB"
+    ],
+    [
+     "drv",
+     "A-OA"
+    ],
+    [
+     "drv",
+     "A-OB"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce dur, sonra dön",
+    "en": "Stop, then turn back"
+   },
+   "text": {
+    "tr": "Dönen bir motoru birden ters çevirirsen akım iki katına çıkar. Program araya 40 milisaniye koyar. Motorun pili ayrıdır ama GND'si Uno ile ortaktır.",
+    "en": "If you reverse a motor at full speed, its current doubles. The program waits 40 milliseconds in between. The motor has its own battery but shares GND with the Uno."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Deste biterse",
+    "en": "When the deck is empty"
+   },
+   "text": {
+    "tr": "İki saniyede kart gelmezse program durur ve yazar. Böyle bir süre sınırı her makinede olmalı: sıkışan kart yüzünden motor saatlerce zorlanmasın.",
+    "en": "If no card comes within two seconds the program stops and says so. Every machine should have such a limit, so that a stuck card does not strain the motor for hours."
+   },
+   "pins": [
+    [
+     "deal",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 2;\nconst int EYE = 4;                     // kart varken 0\nconst int OUTWARD = 5;\nconst int BACK = 6;\nconst int HAND = 3;                    // bir basışta kaç kart\n\nbool dealOne() {\n  unsigned long start = millis();\n  digitalWrite(OUTWARD, HIGH);\n  while (digitalRead(EYE) == HIGH) {   // kart henüz gelmedi\n    if (millis() - start > 2000) {\n      digitalWrite(OUTWARD, LOW);\n      return false;\n    }\n  }\n  while (digitalRead(EYE) == LOW && millis() - start < 4000) {}   // kart geçiyor\n  digitalWrite(OUTWARD, LOW);\n  delay(40);\n  digitalWrite(BACK, HIGH);            // sıradaki kartı geri çek\n  delay(200);\n  digitalWrite(BACK, LOW);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(OUTWARD, OUTPUT);\n  pinMode(BACK, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  for (int i = 1; i <= HAND; i++) {\n    if (!dealOne()) {\n      Serial.println(\"Deste bitti\");\n      return;\n    }\n    Serial.print(\"Kart \");\n    Serial.println(i);\n    delay(300);\n  }\n}\n",
+  "en": "const int BUTTON = 2;\nconst int EYE = 4;                     // 0 while a card is there\nconst int OUTWARD = 5;\nconst int BACK = 6;\nconst int HAND = 3;                    // cards for one press\n\nbool dealOne() {\n  unsigned long start = millis();\n  digitalWrite(OUTWARD, HIGH);\n  while (digitalRead(EYE) == HIGH) {   // no card yet\n    if (millis() - start > 2000) {\n      digitalWrite(OUTWARD, LOW);\n      return false;\n    }\n  }\n  while (digitalRead(EYE) == LOW && millis() - start < 4000) {}   // the card goes by\n  digitalWrite(OUTWARD, LOW);\n  delay(40);\n  digitalWrite(BACK, HIGH);            // pull the next card back\n  delay(200);\n  digitalWrite(BACK, LOW);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(OUTWARD, OUTPUT);\n  pinMode(BACK, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  for (int i = 1; i <= HAND; i++) {\n    if (!dealOne()) {\n      Serial.println(\"The deck is empty\");\n      return;\n    }\n    Serial.print(\"Card \");\n    Serial.println(i);\n    delay(300);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Makine desteyi karıştırır mı?",
+    "en": "Does it shuffle the deck as well?"
+   },
+   "answer": {
+    "tr": "Hayır, üstteki kart hep önce çıkar. Karıştırmak için iki yarım desteyi iki motorla, sırasını random() ile seçerek ortaya atan ikinci bir makine gerekir. L9110S'in ikinci motor çıkışı boş duruyor.",
+    "en": "No, the top card always comes first. A shuffler throws two half decks together with two motors and lets random() choose whose turn it is. The second output of the L9110S is still free."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "wheel": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "deal": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "deal": {}
+   },
+   "run": 0.3,
+   "unsaid": "Card",
+   "rpm": {
+    "wheel": [
+     105,
+     132
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": "Card",
+   "rpm": {
+    "wheel": [
+     105,
+     132
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 0
+     }
+    }
+   },
+   "run": 0.23,
+   "rpm": {
+    "wheel": [
+     -132,
+     -15
+    ]
+   }
+  },
+  {
+   "run": 0.2,
+   "said": "Card 1",
+   "rpm": {
+    "wheel": [
+     -20,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "rpm": {
+    "wheel": [
+     90,
+     132
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": "Card"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 0
+     }
+    }
+   },
+   "run": 0.83,
+   "said": "Card 2",
+   "rpm": {
+    "wheel": [
+     90,
+     132
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": "Card"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "white": 0
+     }
+    }
+   },
+   "run": 0.83,
+   "said": "Card 3",
+   "rpm": {
+    "wheel": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "unsaid": "Card",
+   "rpm": {
+    "wheel": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "deal": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "deal": {}
+   },
+   "run": 1.5,
+   "unsaid": "The deck is empty",
+   "rpm": {
+    "wheel": [
+     105,
+     132
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "said": "The deck is empty",
+   "rpm": {
+    "wheel": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

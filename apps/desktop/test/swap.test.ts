@@ -64,6 +64,32 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'three-boards-one-line': { fresh: ['bus-volts'] },
   'own-library': { fresh: ['led-dim'] },
   'card-light-show': { fresh: ['led-dim'] },
+  'blind-that-feels-a-hand': { fresh: ['too-many-volts'] },
+  'boat-by-radio': { fresh: ['too-many-volts', 'too-many-volts'] },
+  'coil-winder': { fresh: ['too-many-volts'] },
+  'compass-held-crooked': { fresh: ['bus-volts'] },
+  'feeder-that-never-feeds-twice': { fresh: ['bus-volts'] },
+  'fridge-cold-enough': { fresh: ['bus-volts'] },
+  'honest-oven': { fresh: ['bus-volts'] },
+  'is-the-baby-crying': { fresh: ['too-many-volts'] },
+  'laundry-is-done': { fresh: ['too-many-volts', 'led-dim'] },
+  'motor-with-cruise-control': { fresh: ['too-many-volts'] },
+  'music-box-with-a-crank': { fresh: ['too-many-volts', 'too-many-volts'] },
+  'recipe-without-touching': { fresh: ['bus-volts'] },
+  'tin-or-carton': { fresh: ['led-dim'] },
+  'toast-is-burning': { fresh: ['too-many-volts', 'too-many-volts'] },
+  'which-magnet-wins': { fresh: ['led-dim'] },
+  // WiFiNINA asks the radio for the time, and the radio of the Uno R4 opens its network in its own way.
+  'clock-from-the-internet': { problem: 'WiFi' },
+  'is-the-garage-free': { problem: 'WiFi' },
+  // Lights, buttons and switches that sit on the old board.
+  'colour-code-lamp': { left: [3] },
+  'colours-it-learned': { left: [6] },
+  'homework-cube': { left: [4] },
+  'light-with-a-main-switch': { left: [3, 4] },
+  'three-kinds-of-white': { left: [4] },
+  'letters-are-numbers': { left: [18] },
+  'six-lights-three-pins': { left: [20] },
 };
 
 describe('the lessons on an ESP32', () => {
@@ -71,8 +97,8 @@ describe('the lessons on an ESP32', () => {
     it(`${id} keeps its circuit and its program`, () => {
       const plan = planSwap(project, items, uid, ESP32, 'en', RESISTOR);
       expect([plan.problem?.text.en.split('"')[1], plan.silent, plan.left.map((l) => l.line)]).toEqual([TOLD[id]?.problem, undefined, TOLD[id]?.left ?? []]);
-      // Only the batteries that feed the board do not suit this one: 9 V of the robots and the lithium cell of the drones.
-      expect(plan.lost.filter((l) => l.volts !== 9 && l.volts !== 3.7)).toEqual([]);
+      // Only the batteries that feed the board do not suit this one: 9 V of the robots, 6 V of four cells and the lithium cell of the drones.
+      expect(plan.lost.filter((l) => ![9, 6, 3.7].includes(l.volts ?? 0))).toEqual([]);
       expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule)).toEqual(TOLD[id]?.fresh ?? []);
     });
 

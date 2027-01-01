@@ -1,0 +1,218 @@
+{
+ "id": "house-that-greets-you",
+ "order": 641,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Seni karşılayan ev",
+  "en": "A house that greets you"
+ },
+ "summary": {
+  "tr": "Eve gelince hiçbir şeye basmazsın: telefonun kartın ağına kendiliğinden girer, kart da hoş geldin ezgisini çalar.",
+  "en": "You come home and press nothing: your phone joins the network of the board by itself, and the board plays a welcome tune."
+ },
+ "project": {
+  "format": 1,
+  "name": "A house that greets you",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "olimex/esp32-poe",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "seeed/grove-speaker",
+    "at": [
+     -70.2,
+     35.8
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "speaker",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "speaker",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sesi yükselten modül",
+    "en": "A module that makes it loud"
+   },
+   "text": {
+    "tr": "Modülün üstünde küçük bir yükselteç vardır, bu yüzden pinden yalnız işaret gelir, güç 5 V'tan. Sesi üstündeki küçük vidayla ayarlarsın. Bu kart gücünü ağ kablosundan da alabilir (PoE); öyle bir kablo takılıysa USB'yi takma.",
+    "en": "The module has a small amplifier of its own: the pin only gives the signal, the power comes from 5 V. Turn the small screw on it to set the volume. This board can also take its power from the network cable (PoE); with such a cable in it, leave USB out."
+   },
+   "pins": [
+    [
+     "speaker",
+     "VCC"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefon ağını tanır",
+    "en": "The phone knows its networks"
+   },
+   "text": {
+    "tr": "Bir kez girdiğin ağa telefonun sonra kendiliğinden girer. Ağın adı Home-Sweet-Home, şifresi comeoninside. \"İnternet yok\" uyarısı çıkarsa bu ağda kal de.",
+    "en": "Your phone joins every network it has been in before, all by itself. This one is called Home-Sweet-Home, the password is comeoninside. When the phone says \"no internet\", tell it to stay."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sormak yerine haber almak",
+    "en": "Be told instead of asking"
+   },
+   "text": {
+    "tr": "Kart \"biri geldi mi?\" diye durmadan sormaz. WiFi.onEvent ile onJoin işlevini bırakır; telsiz biri girince onu çağırır. Orada yalnız bir işaret koyarız, ezgiyi loop çalar.",
+    "en": "The board does not ask \"is anybody there?\" all the time. With WiFi.onEvent it leaves the function onJoin, and the radio calls it when somebody joins. There we only set a flag; loop plays the tune."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kim evde?",
+    "en": "Who is at home?"
+   },
+   "text": {
+    "tr": "192.168.4.1 sayfası ağda kaç telefon olduğunu gösterir. Kart en çok 4 telefonu alır. Ezgiyi değiştirmek için notes listesine başka frekanslar yaz.",
+    "en": "The page at 192.168.4.1 shows how many phones are in the network. The board takes four at most. For another tune write other frequencies into the list notes."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int SPEAKER = 4;\nint notes[] = {523, 659, 784, 1047};        // do, mi, sol, ince do\n\nWebServer server(80);\nvolatile bool somebodyCame = false;\n\nvoid onJoin(WiFiEvent_t event) {\n  somebodyCame = true;\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>Evdeki telefonlar: \" + String(WiFi.softAPgetStationNum()) + \"</h1>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.onEvent(onJoin, ARDUINO_EVENT_WIFI_AP_STACONNECTED);   // biri girince onJoin\\'i çağır\n  WiFi.softAP(\"Home-Sweet-Home\", \"comeoninside\");\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n\n  if (somebodyCame) {\n    somebodyCame = false;\n    Serial.println(\"Hoş geldin\");\n    for (int note : notes) {\n      tone(SPEAKER, note, 250);\n      delay(300);\n    }\n  }\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int SPEAKER = 4;\nint notes[] = {523, 659, 784, 1047};        // C, E, G and the high C\n\nWebServer server(80);\nvolatile bool somebodyCame = false;\n\nvoid onJoin(WiFiEvent_t event) {\n  somebodyCame = true;\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>Phones at home: \" + String(WiFi.softAPgetStationNum()) + \"</h1>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.onEvent(onJoin, ARDUINO_EVENT_WIFI_AP_STACONNECTED);   // call onJoin when somebody joins\n  WiFi.softAP(\"Home-Sweet-Home\", \"comeoninside\");\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n\n  if (somebodyCame) {\n    somebodyCame = false;\n    Serial.println(\"Welcome home!\");\n    for (int note : notes) {\n      tone(SPEAKER, note, 250);\n      delay(300);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ezgi neden onJoin içinde çalınmaz?",
+    "en": "Why is the tune not played inside onJoin?"
+   },
+   "answer": {
+    "tr": "onJoin telsizin işinin ortasında çağrılır. Orada 1,2 saniye oyalansan telsiz bekler, telefon da ağa giremeyebilirdi. Bir işaret koymak ise hemen biter.",
+    "en": "onJoin is called while the radio is at work. If you stayed there for 1.2 seconds, the radio would have to wait and the phone might not get in. Setting a flag takes no time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "sounds": {
+    "speaker": false
+   },
+   "unsaid": "Welcome"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Home-Sweet-Home",
+    "password": "comeoninside"
+   },
+   "run": 0.1,
+   "page": "Phones at home: 1",
+   "said": "Welcome home!",
+   "sounds": {
+    "speaker": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     650,
+     668
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     773,
+     795
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     1030,
+     1064
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "sounds": {
+    "speaker": false
+   },
+   "unsaid": "Welcome"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Home-Sweet-Home",
+    "password": "comeoninside"
+   },
+   "run": 1,
+   "page": "Phones at home: 1",
+   "unsaid": "Welcome"
+  }
+ ]
+}

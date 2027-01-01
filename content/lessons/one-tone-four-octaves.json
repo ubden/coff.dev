@@ -1,0 +1,764 @@
+{
+ "id": "one-tone-four-octaves",
+ "order": 573,
+ "minutes": 45,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bir sesten dört oktav",
+  "en": "Four octaves from one tone"
+ },
+ "summary": {
+  "tr": "Dört düğme aynı notayı dört kalınlıkta çalar; bir çip sesi her seferinde ikiye böler.",
+  "en": "Four buttons play the same note at four heights; a chip cuts the tone in half each time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Four octaves from one tone",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tone",
+    "item": "renesas/icm7555ipa",
+    "at": [
+     97.95,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 39000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     112.31,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "half",
+    "item": "texas-instruments/cd4024be",
+    "at": [
+     127.16,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     146.01,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "high",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.17,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     158.71,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "middle",
+    "item": "generic/push-button-6mm",
+    "at": [
+     168.87,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     171.41,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "low",
+    "item": "generic/push-button-6mm",
+    "at": [
+     181.57,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     184.11,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "deep",
+    "item": "generic/push-button-6mm",
+    "at": [
+     194.27,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "diotec/bc337",
+    "at": [
+     212.34,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     205.55,
+     -50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     222.21,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     212.05,
+     18.72
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j55"
+    ],
+    "to": [
+     "bb",
+     "R+45"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "d8"
+    ],
+    "to": [
+     "bb",
+     "h4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d4"
+    ],
+    "to": [
+     "bb",
+     "c12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "g15"
+    ],
+    "to": [
+     "bb",
+     "c26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "d31"
+    ],
+    "to": [
+     "bb",
+     "d28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "i28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "c36"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "c27"
+    ],
+    "to": [
+     "bb",
+     "c32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d32"
+    ],
+    "to": [
+     "bb",
+     "d37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "c37"
+    ],
+    "to": [
+     "bb",
+     "c42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "b42"
+    ],
+    "to": [
+     "bb",
+     "b48"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "e46"
+    ],
+    "to": [
+     "bb",
+     "f46"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "h47"
+    ],
+    "to": [
+     "bb",
+     "h46"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "j47"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "j51"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek bir ince ses",
+    "en": "One high tone"
+   },
+   "text": {
+    "tr": "ICM7555, 39 kΩ ile 10 nF'tan saniyede 1850 vuruş yapar. Bunu doğrudan dinlemiyoruz, sayacın girişine veriyoruz.",
+    "en": "From 39 kΩ and 10 nF the ICM7555 makes 1850 beats a second. We do not listen to this one, it goes into the counter."
+   },
+   "pins": [
+    [
+     "tone",
+     "OUT"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "c1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her kat ikiye böler",
+    "en": "Every stage halves"
+   },
+   "text": {
+    "tr": "CD4024'te art arda yedi hafıza vardır. Her biri, önceki iki kez değişince bir kez değişir. Q1 925, Q2 462, Q3 231, Q4 116 Hz verir.",
+    "en": "A CD4024 holds seven memories in a row. Each one changes once when the one before it has changed twice. Q1 gives 925, Q2 462, Q3 231 and Q4 116 Hz."
+   },
+   "pins": [
+    [
+     "half",
+     "Q1"
+    ],
+    [
+     "half",
+     "Q2"
+    ],
+    [
+     "half",
+     "Q3"
+    ],
+    [
+     "half",
+     "Q4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesi çal",
+    "en": "Play it"
+   },
+   "text": {
+    "tr": "Bir düğmeye basınca o çıkış 10 kΩ üzerinden transistöre gider, transistör de hoparlörü açıp kapatır. 100 Ω akımı 55 mA'de tutar, diyot da bobinin kapanırken yaptığı yüksek gerilimi yutar. Düğmelerin ayrı dirençleri olduğu için ikisine birden basmak çipi yormaz.",
+    "en": "Press a button and its output goes to the transistor through 10 kΩ, and the transistor switches the speaker. 100 Ω keep the current at 55 mA, and the diode swallows the high voltage the coil makes when it is switched off. Every button has its own resistor, so pressing two at once does not hurt the chip."
+   },
+   "pins": [
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "r6",
+     "1"
+    ],
+    [
+     "d1",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dördü de neden aynı nota gibi duyulur?",
+    "en": "Why do all four sound like the same note?"
+   },
+   "answer": {
+    "tr": "Titreşim sayısı tam iki katına çıkınca kulağın \"aynı nota, daha ince\" der. Bu aralığın adı oktavdır; piyanodaki bütün do'lar böyle ikişer kat arayla dizilir.",
+    "en": "When a sound swings exactly twice as fast, your ear says \"the same note, but higher\". This distance is called an octave; all the C keys of a piano are a factor of two apart."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.05,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "high": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06,
+   "sounds": {
+    "speaker": [
+     880,
+     960
+    ]
+   }
+  },
+  {
+   "hold": {
+    "high": {},
+    "middle": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06,
+   "sounds": {
+    "speaker": [
+     440,
+     480
+    ]
+   }
+  },
+  {
+   "hold": {
+    "middle": {},
+    "low": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06,
+   "sounds": {
+    "speaker": [
+     220,
+     240
+    ]
+   }
+  },
+  {
+   "hold": {
+    "low": {},
+    "deep": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.09,
+   "sounds": {
+    "speaker": [
+     110,
+     120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "deep": {}
+   },
+   "run": 0.06,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

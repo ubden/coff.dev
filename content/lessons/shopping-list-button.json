@@ -1,0 +1,447 @@
+{
+ "id": "shopping-list-button",
+ "order": 632,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Süt bitti düğmesi",
+  "en": "The out-of-milk button"
+ },
+ "summary": {
+  "tr": "Mutfakta bir düğmeye bas, süt alışveriş listesine yazılsın. Evden çıkarken listeyi telefonunda açarsın.",
+  "en": "Press a button in the kitchen and milk goes on the shopping list. Before you leave, you open the list on your phone."
+ },
+ "project": {
+  "format": 1,
+  "name": "The out-of-milk button",
+  "items": [
+   {
+    "uid": "kitchen",
+    "item": "dfrobot/beetle-esp32-c6",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bread",
+    "item": "seeed/grove-led-button",
+    "at": [
+     -71.92,
+     15.335
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "milk",
+    "item": "seeed/grove-led-button",
+    "at": [
+     -71.92,
+     -14.495
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "list",
+    "item": "espressif/esp32-c5-devkitc-1",
+    "at": [
+     50.5,
+     -16.975
+    ],
+    "rot": 180,
+    "code": "\n#include <WiFi.h>\n#include <ESPmDNS.h>\n#include <WebServer.h>\n\nconst int LAMP = 6;\nWebServer server(80);\nString items;\n\nvoid add() {\n  String line = \"<li>\" + server.arg(\"what\") + \"</li>\";\n  if (items.indexOf(line) < 0) items += line;\n  digitalWrite(LAMP, HIGH);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid show() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<ul style='font-size:2em'>\" + items + \"</ul>\";\n  page += \"<form action='/clear' method='post'><button style='font-size:2em'>&#10003;</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid clear() {\n  items = \"\";\n  digitalWrite(LAMP, LOW);\n  show();\n}\n\nvoid setup() {\n  pinMode(LAMP, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  MDNS.begin(\"list\");\n  server.on(\"/\", show);\n  server.on(\"/add\", add);\n  server.on(\"/clear\", HTTP_POST, clear);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0021",
+    "at": [
+     104.9,
+     -1.75
+    ],
+    "rot": 90,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "kitchen",
+     "3V3"
+    ],
+    "to": [
+     "milk",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "kitchen",
+     "GND_1"
+    ],
+    "to": [
+     "milk",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "kitchen",
+     "3V3"
+    ],
+    "to": [
+     "bread",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "kitchen",
+     "GND_1"
+    ],
+    "to": [
+     "bread",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kitchen",
+     "GPIO4"
+    ],
+    "to": [
+     "milk",
+     "SIG2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kitchen",
+     "GPIO5"
+    ],
+    "to": [
+     "milk",
+     "SIG1"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "kitchen",
+     "GPIO23"
+    ],
+    "to": [
+     "bread",
+     "SIG2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "kitchen",
+     "GPIO22"
+    ],
+    "to": [
+     "bread",
+     "SIG1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "list",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "list",
+     "GND1"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "list",
+     "GPIO6"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıklı düğmeler",
+    "en": "Buttons with a light"
+   },
+   "text": {
+    "tr": "SIG2 düğmenin kendisidir: boşta 1, basılıyken 0 verir. SIG1 içindeki ışığı yakar. Işık basınca değil, liste kartı \"yazdım\" deyince yanar.",
+    "en": "SIG2 is the button itself: 1 when free, 0 when pressed. SIG1 switches the light inside. It does not shine when you press but when the board with the list has answered."
+   },
+   "pins": [
+    [
+     "milk",
+     "SIG1"
+    ],
+    [
+     "milk",
+     "SIG2"
+    ],
+    [
+     "bread",
+     "SIG1"
+    ],
+    [
+     "bread",
+     "SIG2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adres haber de taşır",
+    "en": "An address can carry a message"
+   },
+   "text": {
+    "tr": "http://list.local/add?what=milk adresinde list.local kartın adı, add yapılacak iştir. Soru işaretinden sonrası bilgidir: what adlı kutuya milk konur.",
+    "en": "In http://list.local/add?what=milk the board is called list.local and the job is add. Everything after the question mark is data: milk goes into a box called what."
+   },
+   "pins": [
+    [
+     "kitchen",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boşluk ve ü nasıl yazılır?",
+    "en": "How do you write a space?"
+   },
+   "text": {
+    "tr": "Adreste boşluk ve Türkçe harf olamaz. Yerlerine % ve sayı yazılır: boşluk %20, ü ise %C3%BC. Karşıdaki kart bunları kendisi geri çevirir.",
+    "en": "An address must not contain a space. Write % and its number instead: %20. The other board turns it back into a space by itself."
+   },
+   "pins": [
+    [
+     "kitchen",
+     "GPIO23"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapının yanındaki kart",
+    "en": "The board by the door"
+   },
+   "text": {
+    "tr": "Öteki kart listeyi tutar, sayfayı gösterir ve eksik bir şey varsa kırmızı ışığı yakar. MDNS.begin(\"list\") ona list.local adını verir. Sayfa yalnız evin ağında açılır, çıkmadan aç ve açık bırak. Dönünce onay düğmesi listeyi boşaltır.",
+    "en": "The other board keeps the list, shows the page and lights a red lamp while something is missing. MDNS.begin(\"list\") gives it the name list.local. The page opens only in the WiFi at home, so open it before you leave and keep it open. Back from the shop, the tick clears the list."
+   },
+   "pins": [
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ],
+    [
+     "lamp",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <ESPmDNS.h>\n#include <HTTPClient.h>\n\nconst int MILK = 4, MILK_LIGHT = 5;\nconst int BREAD = 23, BREAD_LIGHT = 22;\n\nvoid add(String what, int light) {\n  HTTPClient http;\n  http.begin(\"http://list.local/add?what=\" + what);\n  if (http.GET() == 200) {\n    Serial.println(\"Listeye yazıldı: \" + what);\n    digitalWrite(light, HIGH);\n    delay(800);\n    digitalWrite(light, LOW);\n  } else {\n    Serial.println(\"Liste kartı cevap vermiyor\");\n  }\n  http.end();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(MILK, INPUT);\n  pinMode(BREAD, INPUT);\n  pinMode(MILK_LIGHT, OUTPUT);\n  pinMode(BREAD_LIGHT, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  MDNS.begin(\"kitchen\");                    // .local adlarını bulabilmek için\n}\n\nvoid loop() {\n  if (digitalRead(MILK) == LOW) {           // basılı\n    add(\"s%C3%BCt\", MILK_LIGHT);\n    while (digitalRead(MILK) == LOW) delay(20);\n  }\n  if (digitalRead(BREAD) == LOW) {\n    add(\"taze%20ekmek\", BREAD_LIGHT);\n    while (digitalRead(BREAD) == LOW) delay(20);\n  }\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <ESPmDNS.h>\n#include <HTTPClient.h>\n\nconst int MILK = 4, MILK_LIGHT = 5;\nconst int BREAD = 23, BREAD_LIGHT = 22;\n\nvoid add(String what, int light) {\n  HTTPClient http;\n  http.begin(\"http://list.local/add?what=\" + what);\n  if (http.GET() == 200) {\n    Serial.println(\"On the list: \" + what);\n    digitalWrite(light, HIGH);\n    delay(800);\n    digitalWrite(light, LOW);\n  } else {\n    Serial.println(\"The board with the list does not answer\");\n  }\n  http.end();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(MILK, INPUT);\n  pinMode(BREAD, INPUT);\n  pinMode(MILK_LIGHT, OUTPUT);\n  pinMode(BREAD_LIGHT, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  MDNS.begin(\"kitchen\");                    // needed to find names with .local\n}\n\nvoid loop() {\n  if (digitalRead(MILK) == LOW) {           // pressed\n    add(\"milk\", MILK_LIGHT);\n    while (digitalRead(MILK) == LOW) delay(20);\n  }\n  if (digitalRead(BREAD) == LOW) {\n    add(\"fresh%20bread\", BREAD_LIGHT);\n    while (digitalRead(BREAD) == LOW) delay(20);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç kişi de süt düğmesine basarsa listede ne olur?",
+    "en": "Three people press the milk button. What is on the list?"
+   },
+   "answer": {
+    "tr": "Tek bir süt. Liste kartı indexOf ile önce bakar, yazı zaten varsa ikinci kez eklemez.",
+    "en": "Milk, once. The board with the list looks first, with indexOf, and does not add a line that is already there."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "milk": {
+     "sense": {
+      "touch": 0
+     }
+    },
+    "bread": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 5,
+   "unsaid": "list",
+   "volts": {
+    "lamp.D": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "milk": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "On the list: milk",
+   "volts": {
+    "milk.SIG1": [
+     3,
+     3.4
+    ],
+    "bread.SIG1": [
+     -0.05,
+     0.1
+    ],
+    "lamp.D": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "milk": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "milk.SIG1": [
+     -0.05,
+     0.1
+    ],
+    "lamp.D": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bread": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "On the list: fresh%20bread",
+   "volts": {
+    "bread.SIG1": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bread": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "milk": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "On the list: milk"
+  },
+  {
+   "visit": {
+    "address": "http://list.local/"
+   },
+   "hold": {
+    "milk": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 1,
+   "page": "<li>milk</li><li>fresh bread</li></ul>"
+  },
+  {
+   "visit": {
+    "address": "http://list.local/clear",
+    "method": "POST"
+   },
+   "run": 0.5,
+   "page": "2em'></ul>",
+   "volts": {
+    "lamp.D": [
+     -0.05,
+     0.1
+    ]
+   }
+  }
+ ]
+}

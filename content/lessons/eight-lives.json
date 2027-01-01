@@ -1,0 +1,247 @@
+{
+ "id": "eight-lives",
+ "order": 653,
+ "minutes": 35,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sekiz canla kelime bul",
+  "en": "Guess a word with eight lives"
+ },
+ "summary": {
+  "tr": "Gizli kelimeyi harf harf bulursun. Her yanlış harf, şeritten bir ışık söndürür.",
+  "en": "You find a hidden word letter by letter. Each wrong letter costs one light of the strip."
+ },
+ "project": {
+  "format": 1,
+  "name": "Guess a word with eight lives",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "waveshare/rp2350-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "strip",
+    "item": "generic/apa102-strip-8",
+    "at": [
+     56,
+     21.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "VBUS"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND8"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pico",
+     "GP18"
+    ],
+    "to": [
+     "strip",
+     "CI"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pico",
+     "GP19"
+    ],
+    "to": [
+     "strip",
+     "DI"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Şeridi bağla",
+    "en": "Connect the strip"
+   },
+   "text": {
+    "tr": "Bu şeridin iki işaret teli vardır: CI saat, DI veri. CI GP18'e, DI GP19'a gider; bunlar SPI0'ın SCK ve TX pinleridir. Kart 3,3V gönderir, şerit 5V ister: kısa telde çoğu şerit bunu anlar, uzun telde araya seviye çevirici koy.",
+    "en": "This strip has two signal wires: CI is the clock, DI the data. CI goes to GP18 and DI to GP19, which are SCK and TX of SPI0. The board sends 3.3V and the strip is made for 5V: with short wires most strips understand it, with long ones put a level shifter between."
+   },
+   "pins": [
+    [
+     "strip",
+     "CI"
+    ],
+    [
+     "strip",
+     "DI"
+    ],
+    [
+     "pico",
+     "GP18"
+    ],
+    [
+     "pico",
+     "GP19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5V ile besle",
+    "en": "Feed it with 5V"
+   },
+   "text": {
+    "tr": "Şerit gücünü kartın VBUS pininden, yani USB'den alır. Sekiz ışık tam parlaklıkta 0,4 A ister; program parlaklığı 31 basamaktan 3'e ayarlar, akım çok küçük kalır.",
+    "en": "The strip gets its power from the pin VBUS, which is USB. At full brightness eight lights want 0.4 A; the program sets them to step 3 of 31, so the current stays small."
+   },
+   "pins": [
+    [
+     "strip",
+     "5V"
+    ],
+    [
+     "strip",
+     "GND"
+    ],
+    [
+     "pico",
+     "VBUS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küme, aynı harfi bir kez tutar",
+    "en": "A set keeps each letter once"
+   },
+   "text": {
+    "tr": "found ve wrong birer kümedir. Aynı yanlış harfi iki kez yazarsan kümeye ikinci kez girmez, bir can daha kaybetmezsin.",
+    "en": "found and wrong are sets. If you write the same wrong letter twice, the set does not take it a second time, and you lose no second life."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kümelerle çıkarma",
+    "en": "Subtract one set from another"
+   },
+   "text": {
+    "tr": "set(word) - found, kelimede olup henüz bulunmayan harfleri verir. Geriye harf kalmadıysa kazandın.",
+    "en": "set(word) - found gives the letters of the word that are still missing. When none is left, you have won."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import choice\nfrom time import sleep\nfrom machine import Pin, SPI\n\nWORDS = ('elma', 'robot', 'bulut', 'masal', 'orman', 'roket')\nLIVES = 8\n# Bir ışığa 4 bayt gider: parlaklık, mavi, yeşil, kırmızı\nGREEN, RED, DARK = b'\\xe3\\x00\\xff\\x00', b'\\xe3\\x00\\x00\\xff', b'\\xe3\\x00\\x00\\x00'\n\nspi = SPI(0, baudrate=1_000_000, sck=Pin(18), mosi=Pin(19))\n\n\ndef show(lives):\n    colour = GREEN if lives > 2 else RED\n    spi.write(bytes(4) + colour * lives + DARK * (LIVES - lives) + bytes(4))\n\n\nwhile True:\n    word = choice(WORDS)\n    found, wrong = set(), set()\n    print('Yeni kelime. Bir harf yaz.')\n    while set(word) - found and len(wrong) < LIVES:\n        show(LIVES - len(wrong))\n        print(' '.join(letter if letter in found else '_' for letter in word), ' yanlış:', *sorted(wrong))\n        letter = input().strip().lower()\n        if len(letter) == 1:\n            (found if letter in word else wrong).add(letter)\n    show(LIVES - len(wrong))\n    print('Bildin:' if len(wrong) < LIVES else 'Canın bitti. Kelime:', word)\n    sleep(2)\n",
+  "en": "from random import choice\nfrom time import sleep\nfrom machine import Pin, SPI\n\nWORDS = ('apple', 'robot', 'cloud', 'ocean', 'garden', 'bread')\nLIVES = 8\n# One light takes 4 bytes: brightness, blue, green, red\nGREEN, RED, DARK = b'\\xe3\\x00\\xff\\x00', b'\\xe3\\x00\\x00\\xff', b'\\xe3\\x00\\x00\\x00'\n\nspi = SPI(0, baudrate=1_000_000, sck=Pin(18), mosi=Pin(19))\n\n\ndef show(lives):\n    colour = GREEN if lives > 2 else RED\n    spi.write(bytes(4) + colour * lives + DARK * (LIVES - lives) + bytes(4))\n\n\nwhile True:\n    word = choice(WORDS)\n    found, wrong = set(), set()\n    print('A new word. Write a letter.')\n    while set(word) - found and len(wrong) < LIVES:\n        show(LIVES - len(wrong))\n        print(' '.join(letter if letter in found else '_' for letter in word), ' wrong:', *sorted(wrong))\n        letter = input().strip().lower()\n        if len(letter) == 1:\n            (found if letter in word else wrong).add(letter)\n    show(LIVES - len(wrong))\n    print('You got it:' if len(wrong) < LIVES else 'No lives left. It was:', word)\n    sleep(2)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Arkadaşın kelimenin tamamını yazıp bilmek istiyor. Ne eklersin?",
+    "en": "A friend wants to answer with the whole word. What do you add?"
+   },
+   "answer": {
+    "tr": "Yazılan metin word'e eşitse found kümesine bütün harfleri eklersin: if letter == word: found |= set(word). Döngü kendiliğinden biter.",
+    "en": "If the text equals word, put all its letters into found: if letter == word: found |= set(word). The loop then ends by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "A new word",
+    "_ _ _ _ _"
+   ],
+   "lit": {
+    "strip.0": "#00ff00",
+    "strip.7": "#00ff00"
+   }
+  },
+  {
+   "send": "x",
+   "run": 0.1,
+   "said": "wrong: x",
+   "lit": {
+    "strip.6": "#00ff00",
+    "strip.7": false
+   }
+  },
+  {
+   "send": "x",
+   "run": 0.1,
+   "said": "wrong: x",
+   "lit": {
+    "strip.6": "#00ff00",
+    "strip.7": false
+   }
+  },
+  {
+   "send": "z\nq\nv\ny\nj",
+   "run": 0.3,
+   "said": "wrong: j q v x y z",
+   "lit": {
+    "strip.0": "#ff0000",
+    "strip.1": "#ff0000",
+    "strip.2": false
+   }
+  },
+  {
+   "send": "k\nw",
+   "run": 0.2,
+   "said": "No lives left",
+   "unsaid": "A new word",
+   "lit": {
+    "strip.0": false,
+    "strip.7": false
+   }
+  },
+  {
+   "run": 2,
+   "said": "A new word",
+   "lit": {
+    "strip.0": "#00ff00",
+    "strip.7": "#00ff00"
+   }
+  },
+  {
+   "send": "a\ne\nr\no\nd\nn\nl\np\nb\nt\nc\nu\ng",
+   "run": 1,
+   "said": "You got it",
+   "unsaid": "No lives left",
+   "lit": {
+    "strip.0": true
+   }
+  }
+ ]
+}

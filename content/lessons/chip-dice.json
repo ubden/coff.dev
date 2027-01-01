@@ -1,0 +1,1145 @@
+{
+ "id": "chip-dice",
+ "order": 562,
+ "minutes": 60,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Programsız zar",
+  "en": "Dice without a program"
+ },
+ "summary": {
+  "tr": "Düğme basılıyken çip saniyede 1200 kez 1'den 6'ya sayar; bıraktığın an ne kaldıysa zar odur.",
+  "en": "While you hold the button a chip counts from 1 to 6, 1200 steps a second; what is left when you let go is your throw."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dice without a program",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "roll",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.21,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "gates",
+    "item": "texas-instruments/cd4093be",
+    "at": [
+     117,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.77,
+     41.43
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     130.09,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "count",
+    "item": "texas-instruments/cd40161be",
+    "at": [
+     148.75,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "write",
+    "item": "texas-instruments/cd4511be",
+    "at": [
+     184.31,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "bourns/4116r-1-331lf",
+    "at": [
+     207.17,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "face",
+    "item": "kingbright/sc56-11",
+    "at": [
+     231.7,
+     20.505
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "c19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "g23"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "h24"
+    ],
+    "to": [
+     "bb",
+     "h13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i12"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "i22"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "h23"
+    ],
+    "to": [
+     "bb",
+     "d34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "g24"
+    ],
+    "to": [
+     "bb",
+     "b35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "c39"
+    ],
+    "to": [
+     "bb",
+     "c33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "e33"
+    ],
+    "to": [
+     "bb",
+     "f33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "g35"
+    ],
+    "to": [
+     "bb",
+     "g43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "j44"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "i37"
+    ],
+    "to": [
+     "bb",
+     "i45"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "i38"
+    ],
+    "to": [
+     "bb",
+     "g46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "j47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "g40"
+    ],
+    "to": [
+     "bb",
+     "h48"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "g41"
+    ],
+    "to": [
+     "bb",
+     "g49"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "b43"
+    ],
+    "to": [
+     "bb",
+     "b52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "e52"
+    ],
+    "to": [
+     "bb",
+     "f52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "i56"
+    ],
+    "to": [
+     "bb",
+     "i52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "d44"
+    ],
+    "to": [
+     "bb",
+     "d51"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "e51"
+    ],
+    "to": [
+     "bb",
+     "f51"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w55",
+    "from": [
+     "bb",
+     "j55"
+    ],
+    "to": [
+     "bb",
+     "j51"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w56",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "a53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w57",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w58",
+    "from": [
+     "bb",
+     "i58"
+    ],
+    "to": [
+     "bb",
+     "h53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w59",
+    "from": [
+     "bb",
+     "d46"
+    ],
+    "to": [
+     "bb",
+     "a54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w60",
+    "from": [
+     "bb",
+     "e54"
+    ],
+    "to": [
+     "bb",
+     "f54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w61",
+    "from": [
+     "bb",
+     "j59"
+    ],
+    "to": [
+     "bb",
+     "j54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w62",
+    "from": [
+     "bb",
+     "b47"
+    ],
+    "to": [
+     "bb",
+     "b58"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w63",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "b56"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w64",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w65",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çok hızlı bir saat",
+    "en": "A very fast clock"
+   },
+   "text": {
+    "tr": "Düğme basılıyken CD4093'ün bir kapısı, 100 kΩ ile 10 nF'ı doldurup boşaltır ve saniyede yaklaşık 1200 vuruş verir. Bırakınca durur. 100 kΩ (r1), kimse basmazken A'yı 0'da tutar.",
+    "en": "While you hold the button, one gate of the CD4093 fills and empties 10 nF through 100 kΩ and gives about 1200 beats a second. It stops when you let go. The other 100 kΩ (r1) keep A at 0 while nobody presses."
+   },
+   "pins": [
+    [
+     "roll",
+     "3"
+    ],
+    [
+     "gates",
+     "A"
+    ],
+    [
+     "gates",
+     "J"
+    ],
+    [
+     "cap",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "6'dan sonra 1",
+    "en": "After 6 comes 1"
+   },
+   "text": {
+    "tr": "CD40161 her vuruşta bir ekler. 6'da Q2 ile Q3 birlikte 1'dir; ikinci bir kapı bunu görür ve LOAD'u 0 yapar. Çip bir sonraki vuruşta 7'ye gitmez, P1 ile P4 arasına bağladığın sayıyı, yani 1'i alır.",
+    "en": "The CD40161 adds one at every beat. At 6 both Q2 and Q3 are 1; a second gate sees that and makes LOAD 0. At the next beat the chip does not go to 7 but takes the number that you wired to P1 to P4, which is 1."
+   },
+   "pins": [
+    [
+     "count",
+     "Q2"
+    ],
+    [
+     "count",
+     "Q3"
+    ],
+    [
+     "gates",
+     "L"
+    ],
+    [
+     "count",
+     "LOAD"
+    ],
+    [
+     "count",
+     "P1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıyı çiz",
+    "en": "Draw the number"
+   },
+   "text": {
+    "tr": "CD4511 dört hattaki sayıyı yedi çizgiye çevirir. Yanındaki kutuda sekiz ayrı 330 Ω vardır, karşılıklı bacaklar bir direncin iki ucudur. Çizgi başına 10 mA geçer.",
+    "en": "The CD4511 turns the number on four lines into seven bars. The box beside it holds eight separate resistors of 330 Ω; legs that face each other are the two ends of one. Each bar gets 10 mA."
+   },
+   "pins": [
+    [
+     "write",
+     "A"
+    ],
+    [
+     "write",
+     "a"
+    ],
+    [
+     "r3",
+     "14"
+    ],
+    [
+     "r3",
+     "3"
+    ],
+    [
+     "face",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hile yapılır mı?",
+    "en": "Can you cheat?"
+   },
+   "text": {
+    "tr": "Her sayı yalnız 0,8 ms durur. Parmağın en iyi ihtimalle 10 ms'lik bir anı tutturur ve o sürede zar iki kez baştan sona döner. Altı sayı da aynı süre kaldığı için hepsinin şansı eşittir.",
+    "en": "Each number stays for only 0.8 ms. At best your finger can hit a moment of 10 ms, and in that time the dice goes round twice. All six numbers stay equally long, so all have the same chance."
+   },
+   "pins": [
+    [
+     "face",
+     "K1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeye basarken neden 8 gibi bir şey görünür?",
+    "en": "Why do you see something like an 8 while you press?"
+   },
+   "answer": {
+    "tr": "Altı rakam gözünün ayıramayacağı kadar hızlı değişir. Çizgiler üst üste biner ve yedisi de yanıyor gibi olur.",
+    "en": "The six digits change faster than your eye can follow. The bars blend, and all seven seem to be on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "roll": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.0056
+  },
+  {
+   "hold": {
+    "roll": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": false,
+    "face.b": false,
+    "face.c": true,
+    "face.d": true,
+    "face.e": true,
+    "face.f": true,
+    "face.g": true
+   },
+   "milliamps": {
+    "face.c": [
+     9,
+     11
+    ]
+   },
+   "volts": {
+    "gates.L": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "roll": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "roll": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": false,
+    "face.d": true,
+    "face.e": true,
+    "face.f": false,
+    "face.g": true
+   }
+  },
+  {
+   "hold": {
+    "roll": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "hertz": {
+    "gates.J": [
+     1170,
+     1290
+    ]
+   },
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": true,
+    "face.e": true,
+    "face.f": true,
+    "face.g": true
+   },
+   "volts": {
+    "count.Q4": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "roll": {}
+   },
+   "run": 0.05,
+   "volts": {
+    "count.Q4": [
+     -0.05,
+     0.1
+    ],
+    "gates.A": [
+     -0.05,
+     0.05
+    ]
+   }
+  }
+ ]
+}

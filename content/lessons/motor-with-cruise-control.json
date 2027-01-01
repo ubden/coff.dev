@@ -1,0 +1,511 @@
+{
+ "id": "motor-with-cruise-control",
+ "order": 591,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Hızını koruyan motor",
+  "en": "A motor that keeps its speed"
+ },
+ "summary": {
+  "tr": "Mili elinle yavaşlatsan da motor dakikada 60 tur dönmeye devam eder, çünkü program hızı sayar ve gücü ayarlar.",
+  "en": "Slow the shaft down with your hand and it still does 60 turns a minute, because the program counts the speed and adjusts the power."
+ },
+ "project": {
+  "format": 1,
+  "name": "A motor that keeps its speed",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "blind",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.19,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/max14870-carrier",
+    "at": [
+     123.65,
+     20.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/4865-gearmotor-encoder",
+    "at": [
+     141,
+     84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -44,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "motor",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "f25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "12 voltluk motor",
+    "en": "A 12 volt motor"
+   },
+   "text": {
+    "tr": "Motor gücünü 12 voltluk adaptörden alır. Mili tutulunca 1,8 A ister; adaptör 2 A verir. MAX14870 kartı 1,7 A'i sürekli, daha çoğunu kısa süre taşır. Mili uzun süre tutup durdurma.",
+    "en": "The motor gets its power from a 12 volt adapter. It wants 1.8 A when its shaft is held; the adapter gives 2 A. The MAX14870 board carries 1.7 A all the time and more for a short while. Do not hold the shaft still for long."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "M1"
+    ],
+    [
+     "drv",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun arkasındaki sayaç",
+    "en": "The counter on its back"
+   },
+   "text": {
+    "tr": "Motorun arkasındaki küçük mıknatıs döndükçe A kablosu 0 ve 1 olur: milin bir turunda 562 kez. Bu sayaca enkoder denir ve 5 volt ister. A, kesme alabilen D2 pinine gider.",
+    "en": "A small magnet on the back of the motor makes wire A go to 0 and 1 while it turns: 562 times for each turn of the shaft. This counter is called an encoder, and it runs on 5 volts. A goes to D2, a pin that can interrupt the program."
+   },
+   "pins": [
+    [
+     "motor",
+     "VCC"
+    ],
+    [
+     "motor",
+     "GND"
+    ],
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kabloluk sürücü",
+    "en": "A driver with two signals"
+   },
+   "text": {
+    "tr": "DIR yönü söyler, burada hep 5 V'a bağlı. PWM hızı söyler, D9'a gider. EN 0 olunca sürücü çalışır, bu yüzden GND'ye bağlı.",
+    "en": "DIR gives the direction; here it always stays at 5 V. PWM gives the speed and goes to D9. The driver works while EN is 0, so EN goes to GND."
+   },
+   "pins": [
+    [
+     "drv",
+     "DIR"
+    ],
+    [
+     "drv",
+     "PWM"
+    ],
+    [
+     "drv",
+     "EN"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölç, karşılaştır, düzelt",
+    "en": "Measure, compare, correct"
+   },
+   "text": {
+    "tr": "Program saniyede 10 kez hızı ölçer. Yavaşsa biraz daha güç, hızlıysa biraz daha az güç verir. Arabaların hız sabitleyicisi yokuşta böyle çalışır.",
+    "en": "Ten times a second the program measures the speed. Too slow: a little more power. Too fast: a little less. The cruise control of a car climbs a hill in the same way."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gözünü kapat",
+    "en": "Close its eyes"
+   },
+   "text": {
+    "tr": "Düğmeyi basılı tutunca program ayar yapmayı bırakır. Şimdi mili parmağınla hafifçe sık: motor yavaşlar ve yavaş kalır. Düğmeyi bırak, hız geri gelir.",
+    "en": "While you hold the button, the program stops correcting. Now squeeze the shaft a little with your fingers: the motor slows down and stays slow. Let go of the button and the speed comes back."
+   },
+   "pins": [
+    [
+     "blind",
+     "1"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int COUNTER = 2;                 // enkoderin A kablosu\nconst int BLIND = 3;\nconst int SPEED = 9;\nconst float COUNTS = 562.2;            // milin bir turunda\nconst float GOAL = 60;                 // dakikada tur\n\nvolatile unsigned int counts = 0;\nunsigned long lastLook = 0;\nfloat power = 0;                       // 0-255\n\nvoid count() {\n  counts++;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COUNTER, INPUT);\n  pinMode(BLIND, INPUT_PULLUP);\n  pinMode(SPEED, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(COUNTER), count, RISING);\n}\n\nvoid loop() {\n  if (millis() - lastLook < 100) return;\n  lastLook += 100;\n\n  noInterrupts();                      // okurken sayı değişmesin\n  unsigned int seen = counts;\n  counts = 0;\n  interrupts();\n\n  float turns = seen * 600.0 / COUNTS; // 0,1 saniyeden dakikaya\n  if (digitalRead(BLIND) == HIGH) {\n    power = constrain(power + 0.6 * (GOAL - turns), 0, 255);\n    analogWrite(SPEED, power);\n  }\n\n  Serial.print(\"hız:\");\n  Serial.print(turns);\n  Serial.print(\",güç:\");\n  Serial.println(power);\n}\n",
+  "en": "const int COUNTER = 2;                 // wire A of the encoder\nconst int BLIND = 3;\nconst int SPEED = 9;\nconst float COUNTS = 562.2;            // in one turn of the shaft\nconst float GOAL = 60;                 // turns a minute\n\nvolatile unsigned int counts = 0;\nunsigned long lastLook = 0;\nfloat power = 0;                       // 0-255\n\nvoid count() {\n  counts++;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COUNTER, INPUT);\n  pinMode(BLIND, INPUT_PULLUP);\n  pinMode(SPEED, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(COUNTER), count, RISING);\n}\n\nvoid loop() {\n  if (millis() - lastLook < 100) return;\n  lastLook += 100;\n\n  noInterrupts();                      // the number must not change while we read it\n  unsigned int seen = counts;\n  counts = 0;\n  interrupts();\n\n  float turns = seen * 600.0 / COUNTS; // from 0.1 seconds to a minute\n  if (digitalRead(BLIND) == HIGH) {\n    power = constrain(power + 0.6 * (GOAL - turns), 0, 255);\n    analogWrite(SPEED, power);\n  }\n\n  Serial.print(\"speed:\");\n  Serial.print(turns);\n  Serial.print(\",power:\");\n  Serial.println(power);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "0,6 yerine 5 yazarsan ne olur?",
+    "en": "What happens if you write 5 in place of 0.6?"
+   },
+   "answer": {
+    "tr": "Program her seferinde fazla düzeltir: motor bir hızlanır bir yavaşlar ve hiç sakinleşmez. Küçük adımlar yavaş ama sakindir.",
+    "en": "The program corrects too much each time: the motor speeds up and slows down and never settles. Small steps are slower but calm."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.2,
+   "rpm": {
+    "motor": [
+     57,
+     63
+    ]
+   },
+   "said": "speed:"
+  },
+  {
+   "hold": {
+    "blind": {
+     "closed": [
+      0
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 30
+     }
+    }
+   },
+   "run": 0.9,
+   "rpm": {
+    "motor": [
+     0,
+     42
+    ]
+   }
+  },
+  {
+   "hold": {
+    "blind": {}
+   },
+   "run": 2,
+   "rpm": {
+    "motor": [
+     57,
+     63
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 2,
+   "rpm": {
+    "motor": [
+     57,
+     63
+    ]
+   }
+  }
+ ]
+}

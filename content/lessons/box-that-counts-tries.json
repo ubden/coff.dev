@@ -1,0 +1,366 @@
+{
+ "id": "box-that-counts-tries",
+ "order": 623,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Denemeleri sayan kutu",
+  "en": "A box that counts your tries"
+ },
+ "summary": {
+  "tr": "Kutu telefondan yazılan şifreyle açılır. Üç yanlıştan sonra bekletir, böylece bütün şifreleri denemek saatler sürer.",
+  "en": "The box opens with a code from your phone. After three wrong ones it makes you wait, so trying all codes takes hours."
+ },
+ "project": {
+  "format": 1,
+  "name": "A box that counts your tries",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c6-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     49.4,
+     23.475
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lock",
+    "item": "feetech/fs90",
+    "at": [
+     62,
+     -47.625
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     119.1,
+     20.415
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "lock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "lock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lock",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "g8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "f7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "i7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "h9"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servo kilidin dili olur",
+    "en": "The servo is the bolt"
+   },
+   "text": {
+    "tr": "Servoyu kutunun içine yapıştır. Kolu bir yana dönünce kapaktaki kancaya girip kapağı tutar, öbür yana dönünce bırakır. Gücünü kendi pillerinden alır, pilin eksisi kartın GND'siyle birleşir.",
+    "en": "Glue the servo inside the box. Turned one way, its arm slips into a hook on the lid and holds it; turned the other way it lets go. It gets its power from its own batteries, and their minus joins GND of the board."
+   },
+   "pins": [
+    [
+     "lock",
+     "VCC"
+    ],
+    [
+     "lock",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "esp",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açı, darbenin boyudur",
+    "en": "The angle is the length of a pulse"
+   },
+   "text": {
+    "tr": "Bu servo 120 derece döner. 900 mikrosaniyelik darbe bir uca, 2100'lük öbür uca götürür: 10 mikrosaniye bir derecedir. 1000 kilitler, 1900 açar, aradaki fark 90 derece.",
+    "en": "This servo turns 120 degrees. A pulse of 900 microseconds takes it to one end, 2100 to the other: 10 microseconds make one degree. 1000 locks and 1900 opens, 90 degrees apart."
+   },
+   "pins": [
+    [
+     "lock",
+     "Signal"
+    ],
+    [
+     "esp",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beklemek kilidi güçlendirir",
+    "en": "Waiting makes the lock strong"
+   },
+   "text": {
+    "tr": "Dört rakamla 10 000 şifre yazılır. Saniyede 10 deneme yapan bir program hepsini 17 dakikada bitirir. Her üç denemede 20 saniye beklemek bunu 19 saate yaklaştırır.",
+    "en": "Four digits make 10,000 codes. A program that tries 10 a second is through in 17 minutes. Waiting 20 seconds after every third try turns that into almost 19 hours."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Telefonu acilsusam şifresiyle Kutu ağına bağla ve 192.168.4.1 adresini aç. 4071 kutuyu 5 saniye açar. Şifreyi programda değiştir ve kutuyu kapatmadan önce bir kez dene.",
+    "en": "Join the network Box with the password opensesame and open 192.168.4.1. 4071 opens the box for 5 seconds. Put your own code into the program and try it once before you close the lid."
+   },
+   "pins": [
+    [
+     "lock",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <ESP32Servo.h>\n\nconst char SECRET[] = \"4071\";\nconst int SHUT = 1000;                      // darbenin boyu, mikrosaniye\nconst int OPEN = 1900;\nconst int TRIES = 3;\nconst unsigned long PAUSE = 20000;\n\nServo lock;\nWebServer server(80);\nint wrong = 0;\nunsigned long lastWrong = 0;\nbool isOpen = false;\nunsigned long openedAt = 0;\n\nvoid answer(String words) {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'><h1>\" + words + \"</h1>\";\n  page += \"<form action='/try' method='post'><input name='code' type='password' inputmode='numeric'><button>Aç</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid showPage() {\n  answer(\"Şifre?\");\n}\n\nvoid tryCode() {\n  unsigned long waited = millis() - lastWrong;\n  if (wrong >= TRIES && waited < PAUSE) {\n    answer(\"Bekle, saniye: \" + String((PAUSE - waited) / 1000 + 1));\n    return;                                 // doğru şifreye bile bakma\n  }\n  if (wrong >= TRIES) wrong = 0;\n\n  if (server.arg(\"code\") == SECRET) {\n    wrong = 0;\n    isOpen = true;\n    openedAt = millis();\n    lock.writeMicroseconds(OPEN);\n    answer(\"Açık\");\n  } else {\n    wrong++;\n    lastWrong = millis();\n    answer(\"Yanlış, deneme \" + String(wrong) + \" / \" + String(TRIES));\n  }\n}\n\nvoid setup() {\n  lock.attach(18, 900, 2100);\n  lock.writeMicroseconds(SHUT);\n  WiFi.softAP(\"Kutu\", \"acilsusam\");\n  server.on(\"/\", showPage);\n  server.on(\"/try\", HTTP_POST, tryCode);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (isOpen && millis() - openedAt > 5000) {\n    isOpen = false;\n    lock.writeMicroseconds(SHUT);\n  }\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <ESP32Servo.h>\n\nconst char SECRET[] = \"4071\";\nconst int SHUT = 1000;                      // length of the pulse in microseconds\nconst int OPEN = 1900;\nconst int TRIES = 3;\nconst unsigned long PAUSE = 20000;\n\nServo lock;\nWebServer server(80);\nint wrong = 0;\nunsigned long lastWrong = 0;\nbool isOpen = false;\nunsigned long openedAt = 0;\n\nvoid answer(String words) {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'><h1>\" + words + \"</h1>\";\n  page += \"<form action='/try' method='post'><input name='code' type='password' inputmode='numeric'><button>Open</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid showPage() {\n  answer(\"The code?\");\n}\n\nvoid tryCode() {\n  unsigned long waited = millis() - lastWrong;\n  if (wrong >= TRIES && waited < PAUSE) {\n    answer(\"Wait, seconds: \" + String((PAUSE - waited) / 1000 + 1));\n    return;                                 // do not even look at the code\n  }\n  if (wrong >= TRIES) wrong = 0;\n\n  if (server.arg(\"code\") == SECRET) {\n    wrong = 0;\n    isOpen = true;\n    openedAt = millis();\n    lock.writeMicroseconds(OPEN);\n    answer(\"It is open\");\n  } else {\n    wrong++;\n    lastWrong = millis();\n    answer(\"Wrong, try \" + String(wrong) + \" / \" + String(TRIES));\n  }\n}\n\nvoid setup() {\n  lock.attach(18, 900, 2100);\n  lock.writeMicroseconds(SHUT);\n  WiFi.softAP(\"Box\", \"opensesame\");\n  server.on(\"/\", showPage);\n  server.on(\"/try\", HTTP_POST, tryCode);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (isOpen && millis() - openedAt > 5000) {\n    isOpen = false;\n    lock.writeMicroseconds(SHUT);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Akıllı bir hırsız 20 saniye beklemekten nasıl kurtulur?",
+    "en": "How could a clever thief get around the 20 seconds?"
+   },
+   "answer": {
+    "tr": "Kartın fişini çekip takar: wrong yeniden sıfır olur. Yanlış sayısını Preferences ile kartın belleğine yazarsan bu yol da kapanır.",
+    "en": "By pulling the plug and putting it back: wrong is zero again. Keep the count in the memory of the board with Preferences and that way is closed too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Box",
+    "password": "opensesame"
+   },
+   "run": 0.5,
+   "page": "The code?",
+   "degrees": {
+    "lock": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=4071"
+   },
+   "run": 0.6,
+   "page": "It is open",
+   "degrees": {
+    "lock": [
+     95,
+     105
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "degrees": {
+    "lock": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=1234"
+   },
+   "run": 0.1,
+   "page": "Wrong, try 1 / 3"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=1111"
+   },
+   "run": 0.1,
+   "page": "Wrong, try 2 / 3"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=2222"
+   },
+   "run": 0.1,
+   "page": "Wrong, try 3 / 3"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=4071"
+   },
+   "run": 20,
+   "page": "Wait, seconds: 20",
+   "degrees": {
+    "lock": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=3333"
+   },
+   "run": 0.1,
+   "page": "Wrong, try 1 / 3"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/try",
+    "network": "Box",
+    "password": "opensesame",
+    "method": "POST",
+    "body": "code=4071"
+   },
+   "run": 0.6,
+   "page": "It is open",
+   "degrees": {
+    "lock": [
+     95,
+     105
+    ]
+   }
+  }
+ ]
+}

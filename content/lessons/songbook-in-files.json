@@ -1,0 +1,254 @@
+{
+ "id": "songbook-in-files",
+ "order": 673,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kartın şarkı defteri",
+  "en": "A songbook on the board"
+ },
+ "summary": {
+  "tr": "Şarkıyı bir kez notalarıyla yazarsın, kart onu bir dosyaya kaydeder. Fişini çeksen de adını yazınca yine çalar.",
+  "en": "You write a song in letters once, and the board keeps it in a file. Even after you pull the plug it plays when you type its name."
+ },
+ "project": {
+  "format": 1,
+  "name": "A songbook on the board",
+  "items": [
+   {
+    "uid": "speaker",
+    "item": "seeed/grove-speaker",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "pico",
+    "item": "pimoroni/tiny-2350",
+    "at": [
+     70.2,
+     -1.2
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "speaker",
+     "VCC"
+    ],
+    "to": [
+     "pico",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "pico",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "speaker",
+     "SIG"
+    ],
+    "to": [
+     "pico",
+     "GP28"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlör",
+    "en": "The speaker"
+   },
+   "text": {
+    "tr": "Modül en az 4V ister, kırmızı tel 5V pinine gider. Sarı teldeki işaret 3,3V olabilir, GP28 yeter. En iyi 262 ile 494 Hz arasındaki kalın notaları çalar.",
+    "en": "The module wants at least 4V, so the red wire goes to 5V. The signal on the yellow wire may have 3.3V, GP28 will do. It sounds best with the low notes from 262 to 494 Hz."
+   },
+   "pins": [
+    [
+     "speaker",
+     "VCC"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "pico",
+     "5V"
+    ],
+    [
+     "pico",
+     "GP28"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şarkı bir dosyadır",
+    "en": "A song is a file"
+   },
+   "text": {
+    "tr": "\"frere = do re mi do\" yazınca program frere.song adlı bir dosya açar ve notaları içine yazar. \"w\" yazmak için aç demektir; with bitince dosya kapanır.",
+    "en": "When you write \"frere = C D E C\", the program opens a file called frere.song and puts the notes in. \"w\" means open for writing; at the end of with the file is closed."
+   }
+  },
+  {
+   "title": {
+    "tr": "Notayı ikiye ayır",
+    "en": "Split a note in two"
+   },
+   "text": {
+    "tr": "mi2, iki vuruş süren mi notasıdır; \"-\" ise susma yeridir. rstrip sondaki rakamları siler ve notanın adı kalır. Rakam yoksa or \"1\" devreye girer, nota bir vuruş sürer.",
+    "en": "E2 is an E that lasts two beats, and \"-\" is a pause. rstrip removes the digits at the end, so the letter is left. If there was no digit, or \"1\" steps in and the note lasts one beat."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Defterde ne var?",
+    "en": "What is in the book?"
+   },
+   "text": {
+    "tr": "os.listdir karttaki bütün dosyaların adını verir. Program yalnız .song ile bitenleri seçer ve son beş işareti kesip yazar. Boş satır yolla, listeyi gör.",
+    "en": "os.listdir gives the names of all files on the board. The program picks those that end in .song and cuts off the last five signs. Send an empty line to see the list."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import os\nfrom time import sleep_ms\nfrom machine import PWM, Pin\n\nNOTES = {'do': 262, 're': 294, 'mi': 330, 'fa': 349, 'sol': 392, 'la': 440, 'si': 494, '-': 0}\nspeaker = PWM(Pin(28), freq=262, duty_u16=0)\n\n\ndef split(note):\n    letter = note.rstrip('0123456789')\n    if letter not in NOTES:\n        raise ValueError('böyle bir nota yok: ' + note)\n    return NOTES[letter], int(note[len(letter):] or '1')\n\n\ndef save(name, song):\n    for note in song.split():\n        split(note)                             # yanlış nota varsa kaydetmeden hata ver\n    with open(name + '.song', 'w') as file:\n        file.write(song)\n    print('Kaydettim:', name)\n\n\ndef play(name):\n    with open(name + '.song') as file:\n        song = file.read()\n    for note in song.split():\n        hertz, beats = split(note)\n        if hertz:\n            speaker.freq(hertz)\n            speaker.duty_u16(32768)\n        sleep_ms(300 * beats - 40)\n        speaker.duty_u16(0)                     # notalar birbirine yapışmasın\n        sleep_ms(40)\n\n\nprint('Kaydet: ad = do re mi do. Çal: ad. Liste: boş satır.')\nwhile True:\n    name, equals, song = input().partition('=')\n    name = name.strip()\n    try:\n        if equals:\n            save(name, song.strip())\n        elif name:\n            play(name)\n        else:\n            print('Defterde:', *[file[:-5] for file in sorted(os.listdir()) if file.endswith('.song')])\n    except ValueError as problem:\n        print(problem)\n    except OSError:\n        print('Defterde yok:', name)\n",
+  "en": "import os\nfrom time import sleep_ms\nfrom machine import PWM, Pin\n\nNOTES = {'C': 262, 'D': 294, 'E': 330, 'F': 349, 'G': 392, 'A': 440, 'B': 494, '-': 0}\nspeaker = PWM(Pin(28), freq=262, duty_u16=0)\n\n\ndef split(note):\n    letter = note.rstrip('0123456789')\n    if letter not in NOTES:\n        raise ValueError('there is no note ' + note)\n    return NOTES[letter], int(note[len(letter):] or '1')\n\n\ndef save(name, song):\n    for note in song.split():\n        split(note)                             # a wrong note raises an error before we save\n    with open(name + '.song', 'w') as file:\n        file.write(song)\n    print('Saved:', name)\n\n\ndef play(name):\n    with open(name + '.song') as file:\n        song = file.read()\n    for note in song.split():\n        hertz, beats = split(note)\n        if hertz:\n            speaker.freq(hertz)\n            speaker.duty_u16(32768)\n        sleep_ms(300 * beats - 40)\n        speaker.duty_u16(0)                     # a small gap between the notes\n        sleep_ms(40)\n\n\nprint('Save: name = C D E C. Play: name. List: empty line.')\nwhile True:\n    name, equals, song = input().partition('=')\n    name = name.strip()\n    try:\n        if equals:\n            save(name, song.strip())\n        elif name:\n            play(name)\n        else:\n            print('In the book:', *[file[:-5] for file in sorted(os.listdir()) if file.endswith('.song')])\n    except ValueError as problem:\n        print(problem)\n    except OSError:\n        print('Not in the book:', name)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir şarkıyı defterden nasıl silersin?",
+    "en": "How do you remove a song from the book?"
+   },
+   "answer": {
+    "tr": "os.remove(\"frere.song\") ile. Programa bir komut ekle: satır \"-\" ile başlıyorsa adın önündeki eksiyi at ve dosyayı sil.",
+    "en": "With os.remove(\"frere.song\"). Add a command to the program: if the line begins with \"-\", cut that sign off and remove the file."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Save: name"
+  },
+  {
+   "send": "frere = C D E C E F G2",
+   "run": 0.3,
+   "said": "Saved: frere"
+  },
+  {
+   "send": "scale = C D H",
+   "run": 0.3,
+   "said": "there is no note H",
+   "unsaid": "Saved"
+  },
+  {
+   "send": "frere",
+   "run": 0.15,
+   "sounds": {
+    "speaker": [
+     255,
+     269
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     286,
+     302
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "send": "hymn = E E F G",
+   "run": 0.3,
+   "said": "Saved: hymn"
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "In the book: frere hymn"
+  },
+  {
+   "send": "jazz",
+   "run": 0.3,
+   "said": "Not in the book: jazz"
+  },
+  {
+   "hold": {
+    "pico": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pico": {}
+   },
+   "run": 0.5,
+   "said": "Save: name"
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "In the book: frere hymn"
+  },
+  {
+   "send": "frere",
+   "run": 0.15,
+   "sounds": {
+    "speaker": [
+     255,
+     269
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "id": "frost-watch",
+ "order": 536,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Don nöbetçisi",
+  "en": "The frost watch"
+ },
+ "summary": {
+  "tr": "Sensör sıcaklığa kendi başına bakar ve don yaklaşınca buzzerı öttürür; programın tek işi iki sayı yazmaktır.",
+  "en": "The sensor watches the temperature all by itself and sounds the buzzer before frost; the program only writes two numbers into it."
+ },
+ "project": {
+  "format": 1,
+  "name": "The frost watch",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "guard",
+    "item": "generic/cjmcu-75",
+    "at": [
+     131.43,
+     15.26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "pull",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     196,
+     22.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b22"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bakan ve karar veren sensör",
+    "en": "A sensor that decides"
+   },
+   "text": {
+    "tr": "LM75A yalnız ölçmez, ölçtüğünü iki sınırla da karşılaştırır. Sonucu OS ucundan söyler: sıcaklık üst sınırı geçince bu ucu GND'ye bağlar, alt sınırın altına inince bırakır.",
+    "en": "The LM75A does not only measure, it also compares the reading with two limits. The answer comes out at OS: above the upper limit the chip joins this pin to GND, below the lower limit it lets go of it."
+   },
+   "pins": [
+    [
+     "guard",
+     "VCC"
+    ],
+    [
+     "guard",
+     "GND"
+    ],
+    [
+     "guard",
+     "SDA"
+    ],
+    [
+     "guard",
+     "SCL"
+    ],
+    [
+     "guard",
+     "OS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Direnç neden var?",
+    "en": "What the resistor is for"
+   },
+   "text": {
+    "tr": "OS ucu yalnız aşağı çekebilir. Çip onu bırakınca 10 kiloohm'luk direnç kabloyu 5 V'a çeker ve buzzer öter. Yani ılıkken sessiz, soğukta sesli.",
+    "en": "OS can only pull down. When the chip lets go, the 10 kilohm resistor lifts the wire to 5 V and the buzzer sounds. So it is quiet while it is warm and loud when it is cold."
+   },
+   "pins": [
+    [
+     "pull",
+     "1"
+    ],
+    [
+     "pull",
+     "2"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki sayı, sonra hiç iş",
+    "en": "Two numbers, then nothing"
+   },
+   "text": {
+    "tr": "Program sınırları yazar: 3 derecenin altında öt, 5'in üstünde sus. loop() bomboştur. Çipin kendisi 2 derece yanılabilir, bu yüzden sınır 0 değil 3'tür.",
+    "en": "The program writes the limits: sound below 3 degrees, be quiet above 5. Then loop() is empty. The chip can be off by 2 degrees, so the limit is 3 and not 0."
+   },
+   "pins": [
+    [
+     "nano",
+     "A4"
+    ],
+    [
+     "nano",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Balkona koy",
+    "en": "Put it on the balcony"
+   },
+   "text": {
+    "tr": "Çipi saksının yanına as, üstü örtülü olsun ki yağmur değmesin. Açılışta duyduğun kısa ses buzzerın sağlam olduğunu söyler.",
+    "en": "Hang the chip next to the flower pots, under a cover that keeps the rain off. The short sound at power-on tells you that the buzzer works."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "VCC"
+    ],
+    [
+     "buzzer",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Temperature_LM75_Derived.h>\n#include <Wire.h>\n\nGeneric_LM75_11Bit guard;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  guard.setTemperatureHighC(5);     // bunun üstünde sus\n  guard.setTemperatureLowC(3);      // bunun altında öt\n  Serial.print(\"Sınırlar yazıldı: \");\n  Serial.print(guard.readTemperatureLowC(), 0);\n  Serial.print(\"° ve \");\n  Serial.print(guard.readTemperatureHighC(), 0);\n  Serial.println(\"°\");\n}\n\nvoid loop() {\n  // Yapacak iş yok: artık sensör nöbette.\n}\n",
+  "en": "#include <Temperature_LM75_Derived.h>\n#include <Wire.h>\n\nGeneric_LM75_11Bit guard;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  guard.setTemperatureHighC(5);     // quiet above this\n  guard.setTemperatureLowC(3);      // sound below this\n  Serial.print(\"Limits written: \");\n  Serial.print(guard.readTemperatureLowC(), 0);\n  Serial.print(\"° and \");\n  Serial.print(guard.readTemperatureHighC(), 0);\n  Serial.println(\"°\");\n}\n\nvoid loop() {\n  // Nothing to do: the sensor is on watch now.\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sınırlar neden aynı sayı değil?",
+    "en": "Why are the two limits not the same number?"
+   },
+   "answer": {
+    "tr": "Aynı olsalardı sıcaklık tam o sayıda oynarken buzzer durmadan başlayıp susardı. Aradaki 2 derece bunu önler.",
+    "en": "With a single number the buzzer would start and stop all the time while the temperature hovers around it. The 2 degrees in between prevent that."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Nano'nun programı takılıp kalsa nöbet biter mi?",
+    "en": "Would the watch end if the program of the Nano crashed?"
+   },
+   "answer": {
+    "tr": "Hayır. Çip sınırları kendi içinde tutar; yalnız gücü kesilirse unutur.",
+    "en": "No. The chip keeps the limits inside. It forgets them only when its power is cut."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "celsius": 9
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Limits written: 3° and 5°",
+   "sounds": {
+    "buzzer": false
+   },
+   "volts": {
+    "guard.OS": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "celsius": 4
+     }
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "celsius": 2.5
+     }
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   },
+   "volts": {
+    "guard.OS": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "celsius": 4
+     }
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "celsius": 5.5
+     }
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

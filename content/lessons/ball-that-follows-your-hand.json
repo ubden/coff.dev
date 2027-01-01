@@ -1,0 +1,267 @@
+{
+ "id": "ball-that-follows-your-hand",
+ "order": 629,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Elini izleyen top",
+  "en": "A ball that follows your hand"
+ },
+ "summary": {
+  "tr": "Elini sensörün üstünde kaldır, telefondaki top da yükselsin. Sayfa hiç yenilenmez, sayılar açık bir hattan akar.",
+  "en": "Lift your hand above the sensor and the ball on your phone rises too. The page never reloads; the numbers flow through an open line."
+ },
+ "project": {
+  "format": 1,
+  "name": "A ball that follows your hand",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c5",
+    "at": [
+     5.215,
+     14.235
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/vl53l0x-breakout",
+    "at": [
+     31.84,
+     20.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-12"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkla mesafe",
+    "en": "Distance by light"
+   },
+   "text": {
+    "tr": "VL53L0X görünmeyen bir ışık yollar ve geri gelmesini bekler. 30 cm uzağa gidip dönmesi saniyenin yalnız milyarda ikisi kadar sürer. Kart 3,3 V verir, sonuç SDA (D4) ve SCL (D5) ile gelir.",
+    "en": "The VL53L0X sends out invisible light and waits for it to return. To a hand 30 cm away and back takes only two billionths of a second. The board gives 3.3 V, and the result comes over SDA (D4) and SCL (D5)."
+   },
+   "pins": [
+    [
+     "eye",
+     "VIN"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hat açık kalır",
+    "en": "The line stays open"
+   },
+   "text": {
+    "tr": "Sıradan bir sayfada telefon sorar, kart cevap verir ve hat kapanır. EventSource ise bir kez sorar ve bekler. Kart yeni bir sayı oldukça aynı hattan gönderir.",
+    "en": "With an ordinary page the phone asks, the board answers and the line closes. An EventSource asks once and then waits. Whenever there is a new number, the board sends it down the same line."
+   }
+  },
+  {
+   "title": {
+    "tr": "Milimetreden ekrana",
+    "en": "From millimetres to the screen"
+   },
+   "text": {
+    "tr": "vh, ekran boyunun yüzde biridir. 400 mm'yi 5'e bölünce 80vh eder; top en yukarıda bile görünür kalır. Bölme işini telefon yapar, kart yalnız ölçer.",
+    "en": "vh is one percent of the height of the screen. 400 mm divided by 5 gives 80vh, so the ball stays visible even at the top. The phone does that sum; the board only measures."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "WiFi adını ve şifreni yaz, seri ekrandaki adresi telefonda aç. Elini sensörün 5 ile 40 cm üstünde gezdir. Kütüphaneler: ESP Async WebServer ve Adafruit VL53L0X.",
+    "en": "Write in the name and password of your WiFi and open the address from the serial window on your phone. Move your hand 5 to 40 cm above the sensor. Libraries: ESP Async WebServer and Adafruit VL53L0X."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <ESPAsyncWebServer.h>\n#include <Wire.h>\n#include <Adafruit_VL53L0X.h>\n\nAdafruit_VL53L0X eye;\nAsyncWebServer server(80);\nAsyncEventSource events(\"/events\");         // açık kalan hat\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Elini oynat</h1>\n<div id=\"ball\" style=\"position:fixed;left:40vw;width:20vw;height:20vw;border-radius:50%;background:tomato\"></div>\n<script>\nconst ball = document.getElementById('ball');\nnew EventSource('/events').onmessage = (message) => {\n  ball.style.bottom = message.data / 5 + 'vh';\n};\n</script>)page\";\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!eye.begin()) {\n    Serial.println(\"Sensör yok, kablolara bak\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n\n  server.on(\"/\", HTTP_GET, [](AsyncWebServerRequest* request) {\n    request->send(200, \"text/html\", PAGE);\n  });\n  server.addHandler(&events);\n  server.begin();\n}\n\nvoid loop() {\n  VL53L0X_RangingMeasurementData_t seen;\n  eye.rangingTest(&seen, false);\n  bool found = seen.RangeStatus != 4;       // 4: geri gelen ışık yok\n  if (found && seen.RangeMilliMeter <= 400) {\n    events.send(String(seen.RangeMilliMeter).c_str());\n  }\n  delay(50);\n}\n",
+  "en": "#include <WiFi.h>\n#include <ESPAsyncWebServer.h>\n#include <Wire.h>\n#include <Adafruit_VL53L0X.h>\n\nAdafruit_VL53L0X eye;\nAsyncWebServer server(80);\nAsyncEventSource events(\"/events\");         // the line that stays open\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Move your hand</h1>\n<div id=\"ball\" style=\"position:fixed;left:40vw;width:20vw;height:20vw;border-radius:50%;background:tomato\"></div>\n<script>\nconst ball = document.getElementById('ball');\nnew EventSource('/events').onmessage = (message) => {\n  ball.style.bottom = message.data / 5 + 'vh';\n};\n</script>)page\";\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!eye.begin()) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n\n  server.on(\"/\", HTTP_GET, [](AsyncWebServerRequest* request) {\n    request->send(200, \"text/html\", PAGE);\n  });\n  server.addHandler(&events);\n  server.begin();\n}\n\nvoid loop() {\n  VL53L0X_RangingMeasurementData_t seen;\n  eye.rangingTest(&seen, false);\n  bool found = seen.RangeStatus != 4;       // 4: no light came back\n  if (found && seen.RangeMilliMeter <= 400) {\n    events.send(String(seen.RangeMilliMeter).c_str());\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sayfa saniyede 12 kez yenilense aynı şey olmaz mıydı?",
+    "en": "Would reloading the page 12 times a second do the same?"
+   },
+   "answer": {
+    "tr": "Hayır. Her yenilemede hat baştan kurulur, bütün sayfa yeniden gelir ve ekran titrer. Açık hattan ise her seferinde yalnız birkaç harf geçer.",
+    "en": "No. Each reload opens a new line, fetches the whole page again and makes the screen flicker. Down the open line only a few letters travel each time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 20
+     }
+    }
+   },
+   "run": 5,
+   "said": "http://192.168.1.100",
+   "unsaid": "No sensor"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.2,
+   "page": [
+    "new EventSource('/events')",
+    "Move your hand"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/events"
+   },
+   "run": 0.2,
+   "page": "data: 20"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 9
+     }
+    }
+   },
+   "visit": {
+    "address": "http://192.168.1.100/events"
+   },
+   "run": 0.2,
+   "page": "data: 9"
+  }
+ ]
+}

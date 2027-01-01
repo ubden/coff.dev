@@ -1,0 +1,241 @@
+{
+ "id": "sunrise-for-the-fish",
+ "order": 640,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Balıklara gün doğumu",
+  "en": "A sunrise for the fish"
+ },
+ "summary": {
+  "tr": "Akvaryumun ışığı birden yanmaz, güneş gibi yavaşça açılır. Telefondan yalnız hedefi seçersin, ışık oraya kendi yürür.",
+  "en": "The light of the aquarium does not jump on, it rises slowly like the sun. On your phone you only choose where it should go; the light walks there by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sunrise for the fish",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     69.58,
+     24.34
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Küçük bir güneş",
+    "en": "A small sun"
+   },
+   "text": {
+    "tr": "Birden yanan ışık balıkları ürkütür. Deneme için sarı bir LED yeter: 470 Ω ile içinden 2,8 mA geçer. Akvaryumda GP15'e bir MOSFET modülü ve 12 V LED şerit bağla; suya yakın yerde yalnız pil ya da adaptörün düşük gerilimini kullan.",
+    "en": "A light that jumps on frightens fish. For trying, one yellow LED is enough: 470 Ω let 2.8 mA through. For the aquarium connect a MOSFET module and a 12 V LED strip to GP15; near water use only the low voltage of a battery or adapter."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki iş, tek çip",
+    "en": "Two jobs, one chip"
+   },
+   "text": {
+    "tr": "time.sleep ile beklesek sayfa o sürede cevap veremezdi. await asyncio.sleep ise \"ben beklerken sıra başkasının\" der. Böylece fade ışığı artırırken serve telefona cevap verir.",
+    "en": "With time.sleep the page could not answer while we wait. await asyncio.sleep says: \"while I wait, it is somebody else's turn\". So fade raises the light while serve answers the phone."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz kareyi sever",
+    "en": "The eye likes squares"
+   },
+   "text": {
+    "tr": "Göz karanlıkta çok duyarlıdır: %20 ışık ona yarı parlak görünür. Bu yüzden yüzdenin karesini alırız. 10 adımda ışık %1, 50 adımda %25 olur.",
+    "en": "In the dark the eye is very sensitive: 20 percent of the light already looks half bright. So we take the square of the percent. At step 10 the light is 1 percent, at step 50 it is 25."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarım saate uzat",
+    "en": "Stretch it to half an hour"
+   },
+   "text": {
+    "tr": "Kendi WiFi adını ve şifreni yaz, yazdırılan adresi telefonda aç. STEP = 0.05 ile gün 5 saniyede doğar. 100 adımın yarım saat sürmesi için 18 yaz: 100 x 18 = 1800 saniye.",
+    "en": "Write in the name and password of your WiFi and open the printed address on your phone. With STEP = 0.05 the sun rises in 5 seconds. For half an hour write 18: 100 x 18 = 1800 seconds."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport network\nimport time\nfrom machine import Pin, PWM\n\nSTEP = 0.05          # bir adım, saniye (yarım saat için 18)\n\nlamp = PWM(Pin(15), freq=1000, duty_u16=0)\nnow = 0              # şimdiki ışık, yüzde\ngoal = 0             # gidilen ışık\n\nPAGE = \"\"\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\n\\r\\n\n<!doctype html><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Işık: yüzde {}</h1>\n<p><a href=\"/sunrise\">Gün doğsun</a></p>\n<p><a href=\"/sunset\">Gün batsın</a></p>\"\"\"\n\n\nasync def fade():\n    global now\n    while True:\n        if now < goal:\n            now += 1\n        elif now > goal:\n            now -= 1\n        lamp.duty_u16(now * now * 65535 // 10000)\n        await asyncio.sleep(STEP)\n\n\nasync def serve(reader, writer):\n    global goal\n    first = await reader.readline()\n    while await reader.readline() not in (b\"\\r\\n\", b\"\"):\n        pass\n    if b\" /sunrise \" in first:\n        goal = 100\n    if b\" /sunset \" in first:\n        goal = 0\n    writer.write(PAGE.format(now).encode())\n    await writer.drain()\n    writer.close()\n    await writer.wait_closed()\n\n\nasync def main():\n    asyncio.create_task(fade())\n    await asyncio.start_server(serve, \"0.0.0.0\", 80)\n    while True:\n        await asyncio.sleep(60)\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(\"Coff-WiFi\", \"coffcoff\")\nwhile not wifi.isconnected():\n    time.sleep(0.2)\nprint(\"http://\" + wifi.ifconfig()[0])\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport network\nimport time\nfrom machine import Pin, PWM\n\nSTEP = 0.05          # one step in seconds (18 for half an hour)\n\nlamp = PWM(Pin(15), freq=1000, duty_u16=0)\nnow = 0              # light now, percent\ngoal = 0             # where it is going\n\nPAGE = \"\"\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\n\\r\\n\n<!doctype html><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Light in percent: {}</h1>\n<p><a href=\"/sunrise\">Sunrise</a></p>\n<p><a href=\"/sunset\">Sunset</a></p>\"\"\"\n\n\nasync def fade():\n    global now\n    while True:\n        if now < goal:\n            now += 1\n        elif now > goal:\n            now -= 1\n        lamp.duty_u16(now * now * 65535 // 10000)\n        await asyncio.sleep(STEP)\n\n\nasync def serve(reader, writer):\n    global goal\n    first = await reader.readline()\n    while await reader.readline() not in (b\"\\r\\n\", b\"\"):\n        pass\n    if b\" /sunrise \" in first:\n        goal = 100\n    if b\" /sunset \" in first:\n        goal = 0\n    writer.write(PAGE.format(now).encode())\n    await writer.drain()\n    writer.close()\n    await writer.wait_closed()\n\n\nasync def main():\n    asyncio.create_task(fade())\n    await asyncio.start_server(serve, \"0.0.0.0\", 80)\n    while True:\n        await asyncio.sleep(60)\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(\"Coff-WiFi\", \"coffcoff\")\nwhile not wifi.isconnected():\n    time.sleep(0.2)\nprint(\"http://\" + wifi.ifconfig()[0])\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gün doğarken Sunset'e basarsan ne olur?",
+    "en": "What happens if you press Sunset in the middle of the sunrise?"
+   },
+   "answer": {
+    "tr": "Işık sıçramaz, olduğu yerden yavaşça geri döner. Çünkü sayfa ışığı değil, yalnız hedefi değiştirir; yolu fade yürür.",
+    "en": "The light does not jump, it turns round slowly where it is. The page does not change the light, only the goal; fade walks the way there."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": "http://192.168.1.100",
+   "milliamps": {
+    "led.A": [
+     -0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/sunrise"
+   },
+   "run": 2.5,
+   "page": "Light in percent: 0"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 3,
+   "page": "Light in percent: 5",
+   "milliamps": {
+    "led.A": [
+     2.4,
+     3.2
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/sunset"
+   },
+   "run": 6,
+   "page": "Light in percent: 100",
+   "milliamps": {
+    "led.A": [
+     -0.01,
+     0.01
+    ]
+   }
+  }
+ ]
+}

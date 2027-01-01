@@ -1,0 +1,451 @@
+{
+ "id": "toast-is-burning",
+ "order": 544,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ekmek yanıyor",
+  "en": "The toast is burning"
+ },
+ "summary": {
+  "tr": "Dumanı duyup öter; düğme onu bir süre susturur ama duman çok olunca susmaz.",
+  "en": "It hears the smoke and sounds the alarm; a button hushes it for a while, but not when there is a lot of smoke."
+ },
+ "project": {
+  "format": 1,
+  "name": "The toast is burning",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nose",
+    "item": "generic/mq-2-module",
+    "at": [
+     65.465,
+     79.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hush",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     196,
+     20.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "nose",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-2"
+    ],
+    "to": [
+     "nose",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "nose",
+     "AO"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "nose",
+     "DO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İçinde küçük bir ocak var",
+    "en": "There is a small stove inside"
+   },
+   "text": {
+    "tr": "MQ-2 duman ve yanıcı gazlarla karşılaşınca direnci düşen bir tabaka taşır. Tabaka ancak sıcakken çalışır; bunun için içindeki ısıtıcı durmadan 150 mA çeker. Elle tutulmayacak kadar ısınması olağandır.",
+    "en": "The MQ-2 carries a layer whose resistance falls in smoke and burnable gases. It works only when it is hot, so a heater inside draws 150 mA all the time. It is normal that the metal cap gets too warm to hold."
+   },
+   "pins": [
+    [
+     "nose",
+     "VCC"
+    ],
+    [
+     "nose",
+     "GND"
+    ],
+    [
+     "nose",
+     "AO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Temiz havayı öğren",
+    "en": "Learn what clean air is"
+   },
+   "text": {
+    "tr": "Her sensörün temiz havadaki sayısı başkadır. Program bu yüzden ısınmayı bekler, o andaki sayıyı saklar ve yalnız artışa bakar. Açarken ortalık duman olmasın.",
+    "en": "Every sensor gives a different number in clean air. So the program waits for the warm-up, keeps that number and then looks only at the rise. Do not switch it on in a smoky kitchen."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Susturma düğmesi",
+    "en": "The hush button"
+   },
+   "text": {
+    "tr": "Ekmeği gördün, pencereyi açtın, alarm hâlâ bağırıyor. Düğme onu HUSH süresi kadar susturur. Süre bitince duman sürüyorsa yine öter.",
+    "en": "You have seen the toast and opened the window, but the alarm still shouts. The button hushes it for the time HUSH. If there is still smoke afterwards, it starts again."
+   },
+   "pins": [
+    [
+     "hush",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Susturulamayan sınır",
+    "en": "The limit nobody can hush"
+   },
+   "text": {
+    "tr": "Modülün üstündeki mavi vida ikinci bir sınır koyar: çok dumanda DO ucu 0 olur. Bu durumda düğme işe yaramaz, alarm hemen öter.",
+    "en": "The blue screw on the module sets a second limit: with a lot of smoke DO goes to 0. Then the button does not help and the alarm sounds at once."
+   },
+   "pins": [
+    [
+     "nose",
+     "DO"
+    ],
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bu gerçek bir alarm değil",
+    "en": "This is not a real alarm"
+   },
+   "text": {
+    "tr": "Mutfakta ekmeğe göz kulak olur ama evi korumaz. Yatak odası ve koridor için onaylı bir duman alarmı al. Denerken ısınma 3 saniye, susma 5 saniyedir; mutfakta 180000 ve 300000 yaz.",
+    "en": "It keeps an eye on your toast but does not protect your home. Buy an approved smoke alarm for the bedroom and the hall. For testing the warm-up takes 3 seconds and the hush 5; write 180000 and 300000 in the kitchen."
+   },
+   "pins": [
+    [
+     "nose",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int NOSE = A0;\nconst int LOTS = A1;                     // 0 ise çok duman var\nconst int BUTTON = 2;\nconst int BUZZER = 6;\nconst int RISE = 150;                    // temiz havadan bu kadar fazlası duman\nconst unsigned long WARM_UP = 3000;      // ms; mutfakta 180000\nconst unsigned long HUSH = 5000;         // ms; mutfakta 300000\n\nint clean;\nbool hushed = false;\nunsigned long since;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LOTS, INPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(BUZZER, OUTPUT);\n  Serial.println(\"Isınıyor\");\n  delay(WARM_UP);\n  clean = analogRead(NOSE);\n  Serial.println(\"Hazır\");\n}\n\nvoid loop() {\n  bool smoke = analogRead(NOSE) - clean > RISE;\n  bool lots = digitalRead(LOTS) == LOW;\n\n  if (digitalRead(BUTTON) == LOW) {\n    hushed = true;\n    since = millis();\n  }\n  if (millis() - since > HUSH) hushed = false;\n\n  digitalWrite(BUZZER, lots || (smoke && !hushed));\n  delay(50);\n}\n",
+  "en": "const int NOSE = A0;\nconst int LOTS = A1;                     // 0 means a lot of smoke\nconst int BUTTON = 2;\nconst int BUZZER = 6;\nconst int RISE = 150;                    // this much above clean air is smoke\nconst unsigned long WARM_UP = 3000;      // ms; 180000 in the kitchen\nconst unsigned long HUSH = 5000;         // ms; 300000 in the kitchen\n\nint clean;\nbool hushed = false;\nunsigned long since;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LOTS, INPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(BUZZER, OUTPUT);\n  Serial.println(\"Warming up\");\n  delay(WARM_UP);\n  clean = analogRead(NOSE);\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  bool smoke = analogRead(NOSE) - clean > RISE;\n  bool lots = digitalRead(LOTS) == LOW;\n\n  if (digitalRead(BUTTON) == LOW) {\n    hushed = true;\n    since = millis();\n  }\n  if (millis() - since > HUSH) hushed = false;\n\n  digitalWrite(BUZZER, lots || (smoke && !hushed));\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu alarm neden küçük bir pille çalışmaz?",
+    "en": "Why does this alarm not work from a small battery?"
+   },
+   "answer": {
+    "tr": "Isıtıcı günde 150 mA × 24 saat = 3600 mAh çeker; dört kalem pil bile bir gün dayanmaz.",
+    "en": "The heater takes 150 mA for 24 hours, that is 3600 mAh a day. Even four AA batteries would not last that long."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 3.5,
+   "said": "Ready",
+   "sounds": {
+    "buzzer": false
+   },
+   "milliamps": {
+    "nose.VCC": [
+     140,
+     195
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 300
+     }
+    }
+   },
+   "run": 0.6,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 300
+     }
+    },
+    "hush": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 300
+     }
+    },
+    "hush": {}
+   },
+   "run": 2,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 3000
+     }
+    }
+   },
+   "run": 0.5,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 300
+     }
+    }
+   },
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 3,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

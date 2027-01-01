@@ -1,0 +1,336 @@
+{
+ "id": "colours-it-learned",
+ "order": 663,
+ "minutes": 35,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Renkleri senden öğrenir",
+  "en": "It learns colours from you"
+ },
+ "summary": {
+  "tr": "Bir nesne tutup adını yazarsın. Sonra aynı renkte bir şey gösterince hangisine en çok benzediğini söyler.",
+  "en": "Hold up a thing and write its name. Later show something of the same colour, and it tells you what it looks like most."
+ },
+ "project": {
+  "format": 1,
+  "name": "It learns colours from you",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/feather-esp32-s2",
+    "at": [
+     0.16,
+     14.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/tcs34725-breakout",
+    "at": [
+     53.43,
+     19.28
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Renk sensörü",
+    "en": "The colour sensor"
+   },
+   "text": {
+    "tr": "VIN 3,3V'a gider. Karttaki SDA yazılı pin GPIO3, SCL yazılı pin GPIO4'tür; program bu sayıları kullanır. Sensörün beyaz LED'i nesneyi aydınlatır.",
+    "en": "VIN goes to 3.3V. The pin marked SDA on the board is GPIO3 and the one marked SCL is GPIO4; the program uses these numbers. The white LED of the sensor lights the thing."
+   },
+   "pins": [
+    [
+     "eye",
+     "VIN"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ],
+    [
+     "esp",
+     "SDA"
+    ],
+    [
+     "esp",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Payları karşılaştır",
+    "en": "Compare shares"
+   },
+   "text": {
+    "tr": "Loş ışıkta bütün sayılar küçülür, ama aralarındaki oran aynı kalır. look bu yüzden her rengi toplama böler: kırmızı bir elma 0,7 kırmızı, 0,2 yeşil, 0,1 mavi verir.",
+    "en": "In dim light all numbers get smaller, but their proportion stays. So look divides each colour by the total: a red apple gives 0.7 red, 0.2 green and 0.1 blue."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğrenmek, saklamaktır",
+    "en": "To learn is to keep"
+   },
+   "text": {
+    "tr": "known sözlüğü, yazdığın adla üç payı yan yana tutar. Program hiçbir rengi önceden bilmez; hepsini sen öğretirsin.",
+    "en": "The dictionary known keeps three shares under the name you write. The program knows no colour beforehand; you teach it all of them."
+   }
+  },
+  {
+   "title": {
+    "tr": "En yakın komşu",
+    "en": "The nearest neighbour"
+   },
+   "text": {
+    "tr": "Tahmin için program yeni rengi saklananların her biriyle karşılaştırır. min, farkı en küçük olanı bulur; neye göre küçük olduğunu key söyler.",
+    "en": "To guess, the program compares the new colour with each one it kept. min finds the one with the smallest difference; key tells it what small means here."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import struct\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\nEYE = 0x29\nPin(7, Pin.OUT, value=1)                        # karttaki I2C dirençlerinin gücünü açar; Arduino bunu kendisi yapar\ni2c = I2C(0, sda=Pin(3), scl=Pin(4))\nfor register, value in ((0x80, 1), (0x81, 0xEB), (0x8F, 1), (0x80, 3)):     # uyan, 50 ms bak, 4 kat güçlendir, ölç\n    i2c.writeto_mem(EYE, register, bytes([value]))\n    sleep_ms(3)\n\nknown = {}\n\n\ndef look():\n    sleep_ms(120)                               # nesne yerine yerleşsin\n    clear, red, green, blue = struct.unpack('<4H', i2c.readfrom_mem(EYE, 0xB4, 8))\n    total = max(1, red + green + blue)\n    return red / total, green / total, blue / total\n\n\ndef difference(one, other):\n    return sum((a - b) ** 2 for a, b in zip(one, other))\n\n\nprint('Nesneyi göster ve adını yaz. Tahmin istersen boş satır gönder.')\nwhile True:\n    name = input().strip()\n    now = look()\n    if name:\n        known[name] = now\n        print('Öğrendim:', name, '{:.2f} {:.2f} {:.2f}'.format(*now))\n    elif known:\n        print('En çok buna benziyor:', min(known, key=lambda name: difference(known[name], now)))\n    else:\n        print('Daha hiçbir renk bilmiyorum')\n",
+  "en": "import struct\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\nEYE = 0x29\nPin(7, Pin.OUT, value=1)                        # switches on the I2C resistors of this board; Arduino does it by itself\ni2c = I2C(0, sda=Pin(3), scl=Pin(4))\nfor register, value in ((0x80, 1), (0x81, 0xEB), (0x8F, 1), (0x80, 3)):     # wake up, look for 50 ms, 4 times gain, measure\n    i2c.writeto_mem(EYE, register, bytes([value]))\n    sleep_ms(3)\n\nknown = {}\n\n\ndef look():\n    sleep_ms(120)                               # let the thing settle\n    clear, red, green, blue = struct.unpack('<4H', i2c.readfrom_mem(EYE, 0xB4, 8))\n    total = max(1, red + green + blue)\n    return red / total, green / total, blue / total\n\n\ndef difference(one, other):\n    return sum((a - b) ** 2 for a, b in zip(one, other))\n\n\nprint('Show a thing and write its name. Send an empty line to let me guess.')\nwhile True:\n    name = input().strip()\n    now = look()\n    if name:\n        known[name] = now\n        print('Learned:', name, '{:.2f} {:.2f} {:.2f}'.format(*now))\n    elif known:\n        print('It looks most like:', min(known, key=lambda name: difference(known[name], now)))\n    else:\n        print('I do not know any colour yet')\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yalnız domates ve yaprak öğrettin, sonra mavi bir kapak gösterdin. Ne der?",
+    "en": "You taught it only tomato and leaf, then you show a blue lid. What does it say?"
+   },
+   "answer": {
+    "tr": "Yine ikisinden birini söyler, çünkü min her zaman bir kazanan bulur. Farkın bir sınırı aşıp aşmadığına da bakarsan \"bunu tanımıyorum\" diyebilir.",
+    "en": "Still one of the two, because min always finds a winner. If you also check whether the difference is above some limit, it can say \"I do not know this one\"."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 200,
+      "green": 45,
+      "blue": 35,
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Show a thing"
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "I do not know any colour yet"
+  },
+  {
+   "send": "tomato",
+   "run": 0.3,
+   "said": "Learned: tomato 0.7"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 60,
+      "green": 150,
+      "blue": 50,
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "send": "leaf",
+   "run": 0.3,
+   "said": "Learned: leaf 0.2"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 210,
+      "green": 180,
+      "blue": 40,
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "send": "lemon",
+   "run": 0.3,
+   "said": "Learned: lemon 0.4"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 190,
+      "green": 60,
+      "blue": 45,
+      "lux": 90
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "It looks most like: tomato"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 70,
+      "green": 130,
+      "blue": 60,
+      "lux": 600
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "It looks most like: leaf"
+  }
+ ]
+}

@@ -89,7 +89,7 @@ export function examplePages(lib: Library, sizes: ReadonlyMap<Lesson, [number, n
       const board = family(l, lib);
       const own = board && !name.includes(board.split(' ').at(-1)!) ? `${name} (${board})` : name;
       const tails = l.code ? [t('devre, bağlantı ve kod', 'circuit, wiring and code'), t('devre ve kod', 'circuit and code'), t('kod', 'code')] : [t('devre ve bağlantı', 'circuit and wiring'), t('devre', 'circuit')];
-      return tails.map((x) => `${own}: ${x}`).find((x) => x.length <= 60) ?? own;
+      return tails.map((x) => `${own}: ${x}`).find((x) => x.length <= 60) ?? (own.length <= 65 ? own : name);
     };
     const lessons = [...lib.lessons].sort((a, b) => a.order - b.order);
     const groups = [...new Set(lessons.map((l) => family(l, lib)))];

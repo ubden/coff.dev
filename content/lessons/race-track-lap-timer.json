@@ -1,0 +1,611 @@
+{
+ "id": "race-track-lap-timer",
+ "order": 613,
+ "minutes": 35,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Yarış pisti kronometresi",
+  "en": "A lap timer for a race track"
+ },
+ "summary": {
+  "tr": "Araba köprünün altından geçer, büyük ekran son turu saniyenin yüzde biriyle yazar; en iyi turda yeşil ışık yanar.",
+  "en": "The car drives under a bridge and the big display shows its last lap to a hundredth of a second; a green light marks the best lap."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lap timer for a race track",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bridge",
+    "item": "generic/fc-51-module",
+    "at": [
+     54.465,
+     -64.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "record",
+    "item": "generic/led-5mm",
+    "at": [
+     134.72,
+     8.6
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "display",
+    "item": "adafruit/seven-segment-backpack-12",
+    "at": [
+     40.185,
+     83.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bridge",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bridge",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bridge",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "display",
+     "Vio"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "display",
+     "Vin"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "display",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "display",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Köprü",
+    "en": "The bridge"
+   },
+   "text": {
+    "tr": "FC-51 kızılötesi ışık yollar; araba altına girince ışık geri döner ve OUT 0 olur. Modülü piste bakacak biçimde kartondan bir köprüye tak, üstündeki vidayla mesafeyi ayarla.",
+    "en": "The FC-51 sends infrared light; when a car comes, the light bounces back and OUT goes to 0. Fix it to a cardboard bridge so that it looks at the track, and set the distance with its little screw."
+   },
+   "pins": [
+    [
+     "bridge",
+     "OUT"
+    ],
+    [
+     "bridge",
+     "VCC"
+    ],
+    [
+     "bridge",
+     "GND"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzaktan okunan ekran",
+    "en": "A display you read from afar"
+   },
+   "text": {
+    "tr": "Ekranın rakamları 3 cm yüksektir ve yalnız iki kablodan, I2C ile konuşur. Vio sinyalin, Vin ise rakamların beslemesidir; Uno'da ikisi de 5 volt alır.",
+    "en": "Its digits are 3 cm high and it needs only two wires for I2C. Vio is the voltage of the signals and Vin feeds the digits; with an Uno both get 5 volts."
+   },
+   "pins": [
+    [
+     "display",
+     "SDA"
+    ],
+    [
+     "display",
+     "SCL"
+    ],
+    [
+     "display",
+     "Vio"
+    ],
+    [
+     "display",
+     "Vin"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden kesme?",
+    "en": "Why an interrupt?"
+   },
+   "text": {
+    "tr": "Saniyede 3 metre giden 10 cm'lik araba köprünün altında yalnız 33 milisaniye kalır. Program o anda ekrana yazıyor olabilir. Kesme, program ne yaparsa yapsın saati tam o anda okur.",
+    "en": "A 10 cm car at 3 metres a second stays under the bridge for only 33 milliseconds. The program may be busy writing to the display just then. The interrupt reads the clock at that very moment, whatever the program is doing."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı araba iki kez sayılmasın",
+    "en": "Do not count it twice"
+   },
+   "text": {
+    "tr": "Arabanın camı ve tekerleri ışığı birkaç kez keser. Son geçişten sonraki bir saniye içinde gelen her şeyi program aynı araba sayar.",
+    "en": "The windows and wheels of the car break the light several times. Whatever comes within a second of the last pass is the same car to the program."
+   },
+   "pins": [
+    [
+     "bridge",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarış başlasın",
+    "en": "Off they go"
+   },
+   "text": {
+    "tr": "İlk geçiş kronometreyi başlatır, sonraki her geçiş bir turdur. Yeşil ışık \"bu tur şimdiye kadarki en iyisi\" demektir. Yeni yarış için RESET'e bas.",
+    "en": "The first pass starts the clock, each later one is a lap. The green light says: this lap is the best so far. Press RESET for a new race."
+   },
+   "pins": [
+    [
+     "record",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LEDBackpack.h>\n\nconst int BRIDGE = 2;\nconst int RECORD = 4;\n\nAdafruit_7segment display;\nvolatile unsigned long lastPass = 0;\nvolatile unsigned long lapTime = 0;\nvolatile bool passed = false;\nbool racing = false;\nunsigned long best = 0;\n\nvoid carPasses() {                     // kesme: araba tam şimdi köprüde\n  unsigned long now = millis();\n  if (now - lastPass < 1000) return;   // hâlâ aynı araba\n  lapTime = now - lastPass;\n  lastPass = now;\n  passed = true;\n}\n\nvoid show(unsigned long time) {\n  display.print((int)((time + 5) / 10));         // 1234, yani 12:34 saniye\n  display.drawColon(true);\n  display.writeDisplay();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RECORD, OUTPUT);\n  display.begin(0x70);\n  display.setBrightness(8);\n  show(0);\n  attachInterrupt(digitalPinToInterrupt(BRIDGE), carPasses, FALLING);\n}\n\nvoid loop() {\n  if (!passed) return;\n  noInterrupts();                      // sayıyı okurken değişmesin\n  unsigned long time = lapTime;\n  passed = false;\n  interrupts();\n\n  if (!racing) {                       // ilk geçiş: başla\n    racing = true;\n    Serial.println(\"Başladı\");\n    return;\n  }\n  bool record = best == 0 || time < best;\n  if (record) best = time;\n  digitalWrite(RECORD, record);\n  show(time);\n  Serial.println(time / 1000.0);\n}\n",
+  "en": "#include <Adafruit_LEDBackpack.h>\n\nconst int BRIDGE = 2;\nconst int RECORD = 4;\n\nAdafruit_7segment display;\nvolatile unsigned long lastPass = 0;\nvolatile unsigned long lapTime = 0;\nvolatile bool passed = false;\nbool racing = false;\nunsigned long best = 0;\n\nvoid carPasses() {                     // interrupt: the car is at the bridge right now\n  unsigned long now = millis();\n  if (now - lastPass < 1000) return;   // still the same car\n  lapTime = now - lastPass;\n  lastPass = now;\n  passed = true;\n}\n\nvoid show(unsigned long time) {\n  display.print((int)((time + 5) / 10));         // 1234 means 12:34 seconds\n  display.drawColon(true);\n  display.writeDisplay();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RECORD, OUTPUT);\n  display.begin(0x70);\n  display.setBrightness(8);\n  show(0);\n  attachInterrupt(digitalPinToInterrupt(BRIDGE), carPasses, FALLING);\n}\n\nvoid loop() {\n  if (!passed) return;\n  noInterrupts();                      // it must not change while we read it\n  unsigned long time = lapTime;\n  passed = false;\n  interrupts();\n\n  if (!racing) {                       // first pass: go\n    racing = true;\n    Serial.println(\"Go\");\n    return;\n  }\n  bool record = best == 0 || time < best;\n  if (record) best = time;\n  digitalWrite(RECORD, record);\n  show(time);\n  Serial.println(time / 1000.0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki araba yarışırsa ne yapmalı?",
+    "en": "What do you need for two cars?"
+   },
+   "answer": {
+    "tr": "Her şeride bir köprü: ikincisi D3'e gider, çünkü Uno'da yalnız D2 ve D3 bu hızlı kesmeyi bilir. Her arabanın kendi lastPass ve lapTime değişkeni olur.",
+    "en": "A bridge for each lane: the second one goes to D3, because on an Uno only D2 and D3 know this fast interrupt. Each car gets its own lastPass and lapTime."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "lit": {
+    "record": false
+   }
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "Go"
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 2.95,
+   "lit": {
+    "record": false
+   }
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "3.00"
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 2.45,
+   "lit": {
+    "record": true,
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": true,
+    "display.right:0f": true,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false
+   }
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "2.50"
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 3.15,
+   "lit": {
+    "record": true,
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": false,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": false,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": false,
+    "display.right:0f": true,
+    "display.right:0g": true,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false
+   }
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "3.20"
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "record": false,
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": false,
+    "display.right:0d": true,
+    "display.right:0e": true,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false
+   }
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "unsaid": "0."
+  },
+  {
+   "hold": {
+    "bridge": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": false,
+    "display.right:0d": true,
+    "display.right:0e": true,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false
+   }
+  }
+ ]
+}

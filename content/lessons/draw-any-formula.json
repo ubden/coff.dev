@@ -1,0 +1,233 @@
+{
+ "id": "draw-any-formula",
+ "order": 669,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Yazdığın formülü çizer",
+  "en": "Draw any formula"
+ },
+ "summary": {
+  "tr": "Seri ekrana sin(x)*x yaz, eğrisi ekranda belirsin. Python, yazdığın satırı programın bir parçası gibi hesaplar.",
+  "en": "Write sin(x)*x into the serial window and its curve appears. Python works out your line as if it were part of the program."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw any formula",
+  "items": [
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "waveshare/rp2350-zero",
+    "at": [
+     4.65,
+     -51.285
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "pico",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "pico",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "pico",
+     "GP27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "pico",
+     "GP26"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "SDA GP26'ya, SCL GP27'ye gider. Bu pinler ikinci I2C birimidir, programda I2C(1) yazar. ssd1306 kütüphanesini karta yükle.",
+    "en": "SDA goes to GP26 and SCL to GP27. These pins are the second I2C unit, so the program says I2C(1). Install the library ssd1306 on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "pico",
+     "GP27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "eval satırı hesaplar",
+    "en": "eval works out the line"
+   },
+   "text": {
+    "tr": "eval(\"x*x\", KNOWN) yazıyı alır ve sonucunu verir. KNOWN sözlüğü formülde kullanacağın adları verir: sin, cos, sqrt, exp, abs, pi ve x.",
+    "en": "eval(\"x*x\", KNOWN) takes the text and gives its result. The dictionary KNOWN brings the names for your formula: sin, cos, sqrt, exp, abs, pi and x."
+   }
+  },
+  {
+   "title": {
+    "tr": "128 nokta, 128 hesap",
+    "en": "128 dots, 128 results"
+   },
+   "text": {
+    "tr": "Her sütun için x biraz büyür: -6,4'ten 6,3'e. Sıfıra bölme gibi hesabı olmayan yerlerde değer None kalır ve çizgi orada kopar.",
+    "en": "For each column x grows a little: from -6.4 to 6.3. Where there is no result, as with a division by zero, the value stays None and the line has a gap."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekrana sığdır",
+    "en": "Make it fit"
+   },
+   "text": {
+    "tr": "En küçük değer alta, en büyük değer üste gelir; ötekiler arada yerini bulur. Seri ekran bu iki sayıyı yazar.",
+    "en": "The smallest value goes to the bottom, the largest to the top, and the others find their place between them. The serial window tells these two numbers."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import math\nimport ssd1306\nfrom machine import I2C, Pin\n\noled = ssd1306.SSD1306_I2C(128, 64, I2C(1, sda=Pin(26), scl=Pin(27)))\nKNOWN = {'abs': abs}\nfor name in ('sin', 'cos', 'sqrt', 'exp', 'pi'):\n    KNOWN[name] = getattr(math, name)\n\n\ndef results(formula):\n    values = []\n    for column in range(128):\n        KNOWN['x'] = (column - 64) / 10\n        try:\n            values.append(eval(formula, KNOWN))\n        except (ZeroDivisionError, ValueError, OverflowError):      # burada sonuç yok\n            values.append(None)\n    return values\n\n\ndef draw(values):\n    numbers = [value for value in values if value is not None]\n    low, high = min(numbers), max(numbers)\n    last = None\n    oled.fill(0)\n    for column, value in enumerate(values):\n        row = None\n        if value is not None:\n            row = 63 - int((value - low) / (high - low or 1) * 63)\n            oled.line(column - (last is not None), row if last is None else last, column, row, 1)\n        last = row\n    oled.show()\n    print('en küçük {:.2f}, en büyük {:.2f}'.format(low, high))\n\n\nprint('Bir formül yaz, örneğin sin(x)*x')\nwhile True:\n    formula = input().strip()\n    try:\n        draw(results(formula))\n    except Exception as problem:\n        print('Bunu anlamadım:', problem)\n",
+  "en": "import math\nimport ssd1306\nfrom machine import I2C, Pin\n\noled = ssd1306.SSD1306_I2C(128, 64, I2C(1, sda=Pin(26), scl=Pin(27)))\nKNOWN = {'abs': abs}\nfor name in ('sin', 'cos', 'sqrt', 'exp', 'pi'):\n    KNOWN[name] = getattr(math, name)\n\n\ndef results(formula):\n    values = []\n    for column in range(128):\n        KNOWN['x'] = (column - 64) / 10\n        try:\n            values.append(eval(formula, KNOWN))\n        except (ZeroDivisionError, ValueError, OverflowError):      # no result here\n            values.append(None)\n    return values\n\n\ndef draw(values):\n    numbers = [value for value in values if value is not None]\n    low, high = min(numbers), max(numbers)\n    last = None\n    oled.fill(0)\n    for column, value in enumerate(values):\n        row = None\n        if value is not None:\n            row = 63 - int((value - low) / (high - low or 1) * 63)\n            oled.line(column - (last is not None), row if last is None else last, column, row, 1)\n        last = row\n    oled.show()\n    print('lowest {:.2f}, highest {:.2f}'.format(low, high))\n\n\nprint('Write a formula, for example sin(x)*x')\nwhile True:\n    formula = input().strip()\n    try:\n        draw(results(formula))\n    except Exception as problem:\n        print('I do not understand this:', problem)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden bir web sayfasından gelen yazıyı eval ile çalıştırmamalısın?",
+    "en": "Why should you never run text from a web page with eval?"
+   },
+   "answer": {
+    "tr": "eval yalnız formül değil, her Python ifadesini çalıştırır. Yabancı biri kartındaki dosyaları okuyan ya da silen bir satır yollayabilir. Burada yazan yalnız sensin.",
+    "en": "eval runs any Python expression, not just formulas. A stranger could send a line that reads or deletes the files on your board. Here only you are writing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "said": "Write a formula"
+  },
+  {
+   "send": "sin(x)",
+   "run": 1.5,
+   "said": "lowest -1.00, highest 1.00",
+   "drawn": {
+    "oled": [
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "send": "x*x/10",
+   "run": 1.5,
+   "said": "lowest 0.00, highest 4.10",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "send": "sqrt(x)",
+   "run": 1.5,
+   "said": "lowest 0.00, highest 2.51",
+   "drawn": {
+    "oled": [
+     0.7,
+     1.3
+    ]
+   }
+  },
+  {
+   "send": "1/(x-1)",
+   "run": 1.5,
+   "said": "lowest -10.00, highest 10.00",
+   "drawn": {
+    "oled": [
+     1.8,
+     2.4
+    ]
+   }
+  },
+  {
+   "send": "sun(x)",
+   "run": 0.5,
+   "said": "I do not understand this"
+  }
+ ]
+}

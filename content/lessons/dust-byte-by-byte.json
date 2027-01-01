@@ -1,0 +1,197 @@
+{
+ "id": "dust-byte-by-byte",
+ "order": 664,
+ "minutes": 35,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Tozu bayt bayt oku",
+  "en": "Dust, byte by byte"
+ },
+ "summary": {
+  "tr": "Lazerli bir sensör her saniye 32 bayt yollar. Program mesajın başını bulur, sayıları ayırır ve sağlamasını yapar.",
+  "en": "A sensor with a laser sends 32 bytes every second. The program finds the beginning, takes the numbers apart and checks the sum."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dust, byte by byte",
+  "items": [
+   {
+    "uid": "dust",
+    "item": "plantower/pms5003",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "waveshare/esp32-s3-zero",
+    "at": [
+     18,
+     82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "dust",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "dust",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "dust",
+     "TX"
+    ],
+    "to": [
+     "esp",
+     "GPIO4"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç tel yeter",
+    "en": "Three wires are enough"
+   },
+   "text": {
+    "tr": "Sensörün içinde küçük bir fan ve bir lazer var, bu yüzden 5V ister. TX teli 3,3V verir ve doğrudan GPIO4'e gider. Açıldıktan sonra değerlerin oturması 30 saniye sürer.",
+    "en": "There is a small fan and a laser inside, so the sensor wants 5V. Its TX wire gives 3.3V and goes straight to GPIO4. After the start it takes 30 seconds until the numbers are steady."
+   },
+   "pins": [
+    [
+     "dust",
+     "VCC"
+    ],
+    [
+     "dust",
+     "GND"
+    ],
+    [
+     "dust",
+     "TX"
+    ],
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mesajın başını bul",
+    "en": "Find the beginning"
+   },
+   "text": {
+    "tr": "Kart mesajın ortasında dinlemeye başlayabilir. Her mesaj 0x42 ve 0x4D ile başlar; program 0x42 gelene kadar baytları atlar.",
+    "en": "The board may start to listen in the middle of a message. Each message begins with 0x42 and 0x4D; the program skips bytes until 0x42 comes."
+   },
+   "pins": [
+    [
+     "dust",
+     "TX"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "struct baytları sayıya çevirir",
+    "en": "struct turns bytes into numbers"
+   },
+   "text": {
+    "tr": "\">16H\" şunu söyler: 16 sayı, her biri 2 bayt, büyük basamak önde. 00 23 baytları 35 olur. Tek satır, 32 baytı 16 sayıya ayırır.",
+    "en": "\">16H\" says: 16 numbers of 2 bytes each, the big part first. The bytes 00 23 become 35. A single line cuts 32 bytes into 16 numbers."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sağlama yap",
+    "en": "Check the sum"
+   },
+   "text": {
+    "tr": "Son sayı, kendinden önceki 30 baytın toplamıdır. Yolda tek bir bayt bozulsa toplam tutmaz ve program o mesajı atar.",
+    "en": "The last number is the sum of the 30 bytes before it. If a single byte gets damaged on the way, the sum is wrong and the program throws the message away."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import struct\nfrom machine import UART, Pin\n\nuart = UART(1, 9600, tx=Pin(5), rx=Pin(4), timeout=3000, timeout_char=50)\nLIMITS = ((15, 'temiz'), (35, 'biraz tozlu'), (1000, 'tozlu, kaynağını ara'))\n\n\ndef read_message():\n    byte = None\n    while byte != b'\\x42':\n        byte = uart.read(1)\n        if byte is None:\n            raise OSError('sensörden ses yok')\n    message = byte + (uart.read(31) or b'')\n    if len(message) < 32 or message[1] != 0x4D or sum(message[:30]) != message[30] * 256 + message[31]:\n        raise ValueError('bozuk mesaj')\n    return struct.unpack('>16H', message)\n\n\nwhile True:\n    try:\n        numbers = read_message()\n    except (OSError, ValueError) as problem:\n        print('Olmadı:', problem)\n        continue\n    dust, grains = numbers[6], numbers[8]\n    for limit, word in LIMITS:\n        if dust <= limit:\n            break\n    print('PM2.5 =', dust, 'µg/m³, 0,1 litrede', grains, 'tane:', word)\n",
+  "en": "import struct\nfrom machine import UART, Pin\n\nuart = UART(1, 9600, tx=Pin(5), rx=Pin(4), timeout=3000, timeout_char=50)\nLIMITS = ((15, 'clean'), (35, 'a little dusty'), (1000, 'dusty, look for the source'))\n\n\ndef read_message():\n    byte = None\n    while byte != b'\\x42':\n        byte = uart.read(1)\n        if byte is None:\n            raise OSError('the sensor is silent')\n    message = byte + (uart.read(31) or b'')\n    if len(message) < 32 or message[1] != 0x4D or sum(message[:30]) != message[30] * 256 + message[31]:\n        raise ValueError('damaged message')\n    return struct.unpack('>16H', message)\n\n\nwhile True:\n    try:\n        numbers = read_message()\n    except (OSError, ValueError) as problem:\n        print('No good:', problem)\n        continue\n    dust, grains = numbers[6], numbers[8]\n    for limit, word in LIMITS:\n        if dust <= limit:\n            break\n    print('PM2.5 =', dust, 'µg/m³, grains in 0.1 litres:', grains, '-', word)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Baytlar 01 2C gelirse sayı kaçtır?",
+    "en": "Which number do the bytes 01 2C make?"
+   },
+   "answer": {
+    "tr": "1 x 256 + 44 = 300. 0x2C, onluk düzende 44'tür.",
+    "en": "1 x 256 + 44 = 300. 0x2C is 44 in decimal."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "dust": {
+     "sense": {
+      "dust": 8
+     }
+    }
+   },
+   "run": 12,
+   "said": [
+    "PM2.5 = 8 ",
+    "clean"
+   ],
+   "unsaid": "No good"
+  },
+  {
+   "hold": {
+    "dust": {
+     "sense": {
+      "dust": 120
+     }
+    }
+   },
+   "run": 12,
+   "said": [
+    "PM2.5 = 120 ",
+    "dusty, look for the source"
+   ],
+   "unsaid": "No good"
+  }
+ ]
+}

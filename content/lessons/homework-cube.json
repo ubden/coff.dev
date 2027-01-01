@@ -1,0 +1,195 @@
+{
+ "id": "homework-cube",
+ "order": 521,
+ "minutes": 15,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ödev küpü",
+  "en": "The homework cube"
+ },
+ "summary": {
+  "tr": "Bas: 25 dakika kırmızı, çalış. Sonra 5 dakika yeşil, dinlen. Küp sırayı senin yerine tutar.",
+  "en": "Press it: 25 minutes of red for work, then 5 minutes of green for a break. The cube keeps the order for you."
+ },
+ "project": {
+  "format": 1,
+  "name": "The homework cube",
+  "items": [
+   {
+    "uid": "atom",
+    "item": "m5stack/atom-lite",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kutusu, düğmesi, ışığı hazır",
+    "en": "Case, button and light are there"
+   },
+   "text": {
+    "tr": "ATOM Lite kibrit kutusundan küçük bir kutunun içinde gelir; ön yüzünün tamamı düğmedir ve ortasında renkli bir ışık vardır. Uno ile aynı küpü yapmak için kutu, düğme, ışık ve lehim gerekir.",
+    "en": "The ATOM Lite comes in a case smaller than a matchbox. Its whole front is a button with a colour light in the middle. To build such a cube around an Uno you need a box, a button, a light and some soldering."
+   },
+   "pins": [
+    [
+     "atom",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce hızlı dene",
+    "en": "First try it fast"
+   },
+   "text": {
+    "tr": "MINUTE 60000 milisaniyedir. Denemek için 200 yazdık: 25 dakika 5 saniyede geçer. Beğenince 60000 yaz.",
+    "en": "A real MINUTE has 60000 milliseconds. We wrote 200 for trying it out: 25 minutes pass in 5 seconds. Write 60000 when you like it."
+   },
+   "pins": [
+    [
+     "atom",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kullan",
+    "en": "Use it"
+   },
+   "text": {
+    "tr": "Bas ve çalış. Son beş dakikada kırmızı ışık yanıp söner. Yeşil olunca kalk, su iç, uzağa bak. Yeşil bitince ışık söner; yeniden başlamak için bas. Çalışırken basarsan vazgeçmiş olursun.",
+    "en": "Press and work. In the last five minutes the red light blinks. When it is green, get up, drink some water and look far away. Then the light goes out; press to start again. A press during work gives up."
+   },
+   "pins": [
+    [
+     "atom",
+     "5V_1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON_PIN = 39;\nconst int LIGHT_PIN = 27;\nconst unsigned long MINUTE = 200;       // gerçekte 60000\nconst int WORK = 25;                    // dakika\nconst int REST = 5;\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid colour(int red, int green) {\n  light.setPixelColor(0, red, green, 0);\n  light.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);           // direnci kutunun içinde\n  light.begin();\n  colour(0, 0);\n}\n\nbool pressed() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return false;\n  delay(20);\n  while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid loop() {\n  if (!pressed()) return;\n\n  Serial.println(\"Çalış\");\n  unsigned long start = millis();\n  while (millis() - start < WORK * MINUTE) {\n    bool lastPart = millis() - start > (WORK - 5) * MINUTE;\n    colour(lastPart && millis() / 250 % 2 ? 0 : 60, 0);\n    if (pressed()) {\n      Serial.println(\"Vazgeçtin\");\n      colour(0, 0);\n      return;\n    }\n    delay(10);\n  }\n\n  Serial.println(\"Dinlen\");\n  colour(0, 60);\n  delay(REST * MINUTE);\n  colour(0, 0);\n  Serial.println(\"Yeniden basabilirsin\");\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON_PIN = 39;\nconst int LIGHT_PIN = 27;\nconst unsigned long MINUTE = 200;       // 60000 for real use\nconst int WORK = 25;                    // minutes\nconst int REST = 5;\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid colour(int red, int green) {\n  light.setPixelColor(0, red, green, 0);\n  light.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);           // its resistor is inside the case\n  light.begin();\n  colour(0, 0);\n}\n\nbool pressed() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return false;\n  delay(20);\n  while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid loop() {\n  if (!pressed()) return;\n\n  Serial.println(\"Work\");\n  unsigned long start = millis();\n  while (millis() - start < WORK * MINUTE) {\n    bool lastPart = millis() - start > (WORK - 5) * MINUTE;\n    colour(lastPart && millis() / 250 % 2 ? 0 : 60, 0);\n    if (pressed()) {\n      Serial.println(\"You gave up\");\n      colour(0, 0);\n      return;\n    }\n    delay(10);\n  }\n\n  Serial.println(\"Rest\");\n  colour(0, 60);\n  delay(REST * MINUTE);\n  colour(0, 0);\n  Serial.println(\"Press for another round\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden ara veriyoruz?",
+    "en": "Why take a break at all?"
+   },
+   "answer": {
+    "tr": "Dikkat yarım saat kadar sonra düşer. Kısa bir ara onu geri getirir; ne zaman biteceğini bilmek de başlamayı kolaylaştırır.",
+    "en": "Attention drops after about half an hour. A short break brings it back, and knowing when it ends makes it easier to begin."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "atom.0": false
+   }
+  },
+  {
+   "hold": {
+    "atom": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "atom": {}
+   },
+   "run": 2,
+   "said": "Work",
+   "lit": {
+    "atom.0": "#ff0000"
+   }
+  },
+  {
+   "run": 2.25,
+   "unsaid": "Rest",
+   "lit": {
+    "atom.0": "#ff0000"
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "atom.0": false
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "atom.0": "#ff0000"
+   }
+  },
+  {
+   "run": 0.75,
+   "said": "Rest",
+   "lit": {
+    "atom.0": "#00ff00"
+   }
+  },
+  {
+   "run": 1,
+   "said": "Press for another round",
+   "lit": {
+    "atom.0": false
+   }
+  },
+  {
+   "hold": {
+    "atom": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "atom": {}
+   },
+   "run": 1,
+   "said": "Work"
+  },
+  {
+   "hold": {
+    "atom": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "atom": {}
+   },
+   "run": 0.2,
+   "said": "You gave up",
+   "lit": {
+    "atom.0": false
+   }
+  }
+ ]
+}

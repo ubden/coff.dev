@@ -1,0 +1,337 @@
+{
+ "id": "water-from-your-phone",
+ "order": 620,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Telefondan sula",
+  "en": "Water from your phone"
+ },
+ "summary": {
+  "tr": "Telefonuna kaç saniye yazarsan pompa o kadar çalışır, sonra kendi kendine durur.",
+  "en": "Type a number of seconds on your phone: the pump runs for that long and stops by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "Water from your phone",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/d1-r32",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sw",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     100.93,
+     39.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     176.03,
+     12.37
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -15.285,
+     79.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO26"
+    ],
+    "to": [
+     "sw",
+     "In"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "sw",
+     "OUT+"
+    ],
+    "to": [
+     "pump",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "sw",
+     "OUT-"
+    ],
+    "to": [
+     "pump",
+     "-"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pompanın kendi pili var",
+    "en": "The pump has its own batteries"
+   },
+   "text": {
+    "tr": "Pompa 220 mA çeker, bir pin ise 20 mA verebilir. Bu yüzden onu dört AA pil besler, küçük modül de açıp kapatır: GPIO26 1 olunca içindeki transistör yolu açar. Motor durunca geri gelen gerilimi modülün üstündeki diyot yutar.",
+    "en": "The pump draws 220 mA, a pin can give 20 mA. So four AA batteries feed it and the small module switches it: when GPIO26 is 1, the transistor inside opens the way. The diode on the module swallows the kick of the motor when it stops."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ],
+    [
+     "sw",
+     "OUT+"
+    ],
+    [
+     "sw",
+     "OUT-"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "sw",
+     "V+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND ortak",
+    "en": "One common GND"
+   },
+   "text": {
+    "tr": "Pilin eksisi ile kartın GND'si modülde buluşur. Buluşmazsa modül, kartın verdiği 3,3 V'un neye göre 3,3 V olduğunu bilemez.",
+    "en": "Minus of the batteries and GND of the board meet at the module. Without that, the module cannot tell what the 3.3 V of the board are measured against."
+   },
+   "pins": [
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "esp",
+     "GND_2"
+    ],
+    [
+     "sw",
+     "GND"
+    ],
+    [
+     "esp",
+     "GPIO26"
+    ],
+    [
+     "sw",
+     "In"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Su her zaman aşağı akar",
+    "en": "Water always runs down"
+   },
+   "text": {
+    "tr": "Pompayı kovanın dibine koy, havada çalıştırma. Hortumun ucu kovadaki sudan yüksekte dursun. Aşağıda kalırsa pompa dursa da su akmaya devam eder.",
+    "en": "Put the pump at the bottom of the bucket and never run it dry. Keep the end of the hose higher than the water in the bucket. If it hangs lower, the water goes on running after the pump has stopped."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dışarıdan gelen sayıya güvenme",
+    "en": "Do not trust a number from outside"
+   },
+   "text": {
+    "tr": "Telefonu suverbana şifresiyle Fidan ağına bağla ve 192.168.4.1 adresini aç. Biri 30 yerine 5000 yollarsa constrain onu 30'a indirir. Süreyi de kart sayar: telefon uzaklaşsa bile pompa zamanında durur.",
+    "en": "Join the network Garden with the password waterplease and open 192.168.4.1. If somebody sends 5000, constrain brings it down to 30. The board counts the time as well: the pump stops on time even when the phone is gone."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO26"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int PUMP_PIN = 26;\nconst int LONGEST = 30;                     // en çok 30 saniye\n\nWebServer server(80);\nunsigned long started = 0;\nunsigned long runTime = 0;                  // 0 ise pompa dinlenir\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  if (runTime > 0) {\n    long left = runTime - (millis() - started);   // ms\n    page += \"<meta http-equiv='refresh' content='1'>\";\n    page += \"<h1>Su akıyor, kalan saniye: \" + String(left / 1000 + 1) + \"</h1>\";\n    page += \"<form action='/stop' method='post'><button>Dur</button></form>\";\n  } else {\n    page += \"<form action='/water' method='post'><input name='seconds' type='number' max='30' value='10'>\";\n    page += \"<button>saniye sula</button></form>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid backToPage() {\n  server.sendHeader(\"Location\", \"/\");       // telefonu ilk sayfaya geri yollar\n  server.send(303);\n}\n\nvoid water() {\n  runTime = constrain(server.arg(\"seconds\").toInt(), 0, LONGEST) * 1000;\n  started = millis();\n  backToPage();\n}\n\nvoid stopWater() {\n  runTime = 0;\n  backToPage();\n}\n\nvoid setup() {\n  pinMode(PUMP_PIN, OUTPUT);\n  WiFi.softAP(\"Fidan\", \"suverbana\");\n  server.on(\"/\", showPage);\n  server.on(\"/water\", HTTP_POST, water);\n  server.on(\"/stop\", HTTP_POST, stopWater);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - started >= runTime) runTime = 0;\n  digitalWrite(PUMP_PIN, runTime > 0);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int PUMP_PIN = 26;\nconst int LONGEST = 30;                     // 30 seconds at most\n\nWebServer server(80);\nunsigned long started = 0;\nunsigned long runTime = 0;                  // 0 means the pump rests\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  if (runTime > 0) {\n    long left = runTime - (millis() - started);   // ms\n    page += \"<meta http-equiv='refresh' content='1'>\";\n    page += \"<h1>Water is running, seconds left: \" + String(left / 1000 + 1) + \"</h1>\";\n    page += \"<form action='/stop' method='post'><button>Stop</button></form>\";\n  } else {\n    page += \"<form action='/water' method='post'><input name='seconds' type='number' max='30' value='10'>\";\n    page += \"<button>seconds of water</button></form>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid backToPage() {\n  server.sendHeader(\"Location\", \"/\");       // sends the phone back to the first page\n  server.send(303);\n}\n\nvoid water() {\n  runTime = constrain(server.arg(\"seconds\").toInt(), 0, LONGEST) * 1000;\n  started = millis();\n  backToPage();\n}\n\nvoid stopWater() {\n  runTime = 0;\n  backToPage();\n}\n\nvoid setup() {\n  pinMode(PUMP_PIN, OUTPUT);\n  WiFi.softAP(\"Garden\", \"waterplease\");\n  server.on(\"/\", showPage);\n  server.on(\"/water\", HTTP_POST, water);\n  server.on(\"/stop\", HTTP_POST, stopWater);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - started >= runTime) runTime = 0;\n  digitalWrite(PUMP_PIN, runTime > 0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeye basınca telefon neden hemen ilk sayfaya dönüyor?",
+    "en": "Why does the phone go back to the first page at once?"
+   },
+   "answer": {
+    "tr": "Orada kalsaydı sayfayı yenileyen biri aynı formu bir daha yollar, bitki iki kez sulanırdı. İlk sayfayı yenilemek ise hiçbir şeyi değiştirmez.",
+    "en": "If it stayed, anybody who reloads the page would send the same form again and water the plant twice. Reloading the first page changes nothing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garden",
+    "password": "waterplease"
+   },
+   "run": 0.3,
+   "page": "seconds of water",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/water",
+    "network": "Garden",
+    "password": "waterplease",
+    "method": "POST",
+    "body": "seconds=3"
+   },
+   "run": 1,
+   "milliamps": {
+    "pump.+": [
+     150,
+     300
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garden",
+    "password": "waterplease"
+   },
+   "run": 3,
+   "page": "seconds left: 2",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/water",
+    "network": "Garden",
+    "password": "waterplease",
+    "method": "POST",
+    "body": "seconds=5000"
+   },
+   "run": 0.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garden",
+    "password": "waterplease"
+   },
+   "run": 0.5,
+   "page": "seconds left: 30",
+   "milliamps": {
+    "pump.+": [
+     150,
+     300
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/stop",
+    "network": "Garden",
+    "password": "waterplease",
+    "method": "POST"
+   },
+   "run": 1.5,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

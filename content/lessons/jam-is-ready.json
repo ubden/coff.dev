@@ -1,0 +1,755 @@
+{
+ "id": "jam-is-ready",
+ "order": 538,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Reçel oldu mu?",
+  "en": "Is the jam ready?"
+ },
+ "summary": {
+  "tr": "Reçelin kıvamını derecesinden anlar; hedefi de senin mutfağında kaynayan suya göre kendisi bulur.",
+  "en": "It tells from the temperature when jam will set, and finds the right number from the water that boils in your own kitchen."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the jam ready?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "generic/max31865-module",
+    "at": [
+     96.78,
+     19.81
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "water",
+    "item": "generic/push-button-6mm",
+    "at": [
+     133.21,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-module-low-trigger",
+    "at": [
+     192,
+     32.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/max7219-8-digit",
+    "at": [
+     98,
+     -40
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "buzzer",
+     "IO"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "display",
+     "DIN"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "display",
+     "CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Telin direnci sıcaklığı söyler",
+    "en": "A wire that tells the temperature"
+   },
+   "text": {
+    "tr": "Çelik çubuğun ucunda ince bir platin tel vardır: 0 derecede 100 ohm'dur ve ısındıkça direnci artar. MAX31865 bu direnci ölçer, program onu dereceye çevirir. Dört telli bir PT100 çubuğu al: modül ona göre ayarlı gelir.",
+    "en": "At the tip of the steel probe sits a thin platinum wire. It has 100 ohms at 0 degrees and more when it gets hotter. The MAX31865 measures this resistance and the program turns it into degrees. Buy a PT100 probe with four wires: that is what the module is set for."
+   },
+   "pins": [
+    [
+     "amp",
+     "VIN"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "amp",
+     "CLK"
+    ],
+    [
+     "amp",
+     "SDO"
+    ],
+    [
+     "amp",
+     "SDI"
+    ],
+    [
+     "amp",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Reçel suyu bitince ısınır",
+    "en": "Jam gets hotter when the water goes"
+   },
+   "text": {
+    "tr": "Meyve ve şeker kaynarken su buhar olup gider, kalan şerbet koyulaşır ve daha yüksek derecede kaynar. Reçel, sudan 4,5 derece daha sıcak kaynadığında soğuyunca donacak kıvamdadır.",
+    "en": "While fruit and sugar boil, the water leaves as steam, the syrup gets thicker and boils at a higher temperature. When it is 4.5 degrees hotter than boiling water, the jam will set as it cools."
+   },
+   "pins": [
+    [
+     "display",
+     "DIN"
+    ],
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce suyu kaynat",
+    "en": "Boil water first"
+   },
+   "text": {
+    "tr": "Su her yerde 100 derecede kaynamaz: 1000 metre yukarıda 96,7 derecede kaynar. Çubuğu kaynayan suya sok ve düğmeye bas. Ekranın sağında hedef belirir.",
+    "en": "Water does not boil at 100 degrees everywhere: 1000 metres up it is 96.7. Put the probe into boiling water and press the button. The goal appears on the right of the display."
+   },
+   "pins": [
+    [
+     "water",
+     "1"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer 0 ile öter",
+    "en": "This buzzer sounds with a 0"
+   },
+   "text": {
+    "tr": "Bu buzzer modülü, IO ucu GND olunca öter. Bu yüzden program açılışta hemen HIGH yazar, yoksa daha pişirmeye başlamadan bağırır.",
+    "en": "This buzzer module sounds when IO is joined to GND. That is why the program writes HIGH right at the start, otherwise it would shout before you have begun to cook."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "IO"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaynar şeker çok yakar",
+    "en": "Boiling sugar burns badly"
+   },
+   "text": {
+    "tr": "Kaynar şerbet sudan sıcaktır ve deriye yapışır: bu işi bir büyükle yap. Çubuk tencerenin dibine değmesin, yoksa reçeli değil metali ölçer.",
+    "en": "Boiling syrup is hotter than water and sticks to the skin, so do this with a grown-up. Keep the probe off the bottom of the pot, or it measures the metal instead of the jam."
+   },
+   "pins": [
+    [
+     "amp",
+     "VIN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_MAX31865.h>\n#include <LedControl.h>\n\nconst float MORE = 4.5;                // reçel sudan bu kadar sıcak kaynar\nconst int BUTTON = 7;\nconst int BUZZER = 6;\n\nAdafruit_MAX31865 probe(10);\nLedControl display(2, 3, 4, 1);        // DIN, CLK, CS\nfloat water = 100.0;                   // düğmeye basılana kadar\n\n// Bir sayıyı dört haneye, noktadan sonra bir basamakla yazar.\nvoid show(int first, float degrees) {\n  int tenths = round(degrees * 10);\n  for (int i = 0; i < 4; i++) {\n    if (tenths == 0 && i > 1) display.setChar(0, first + i, ' ', false);\n    else display.setDigit(0, first + i, tenths % 10, i == 1);\n    tenths /= 10;\n  }\n}\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  digitalWrite(BUZZER, HIGH);          // HIGH: sus\n  pinMode(BUTTON, INPUT_PULLUP);\n  probe.begin(MAX31865_4WIRE);\n  display.shutdown(0, false);\n  display.setIntensity(0, 4);\n}\n\nvoid loop() {\n  float jam = probe.temperature(100, 430);   // platin tel 100, karttaki direnç 430 ohm\n  if (digitalRead(BUTTON) == LOW) water = jam;\n\n  float goal = water + MORE;\n  show(4, jam);                        // sol yarı\n  show(0, goal);                       // sağ yarı\n  digitalWrite(BUZZER, jam >= goal ? LOW : HIGH);\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_MAX31865.h>\n#include <LedControl.h>\n\nconst float MORE = 4.5;                // jam boils this much hotter than water\nconst int BUTTON = 7;\nconst int BUZZER = 6;\n\nAdafruit_MAX31865 probe(10);\nLedControl display(2, 3, 4, 1);        // DIN, CLK, CS\nfloat water = 100.0;                   // until the button is pressed\n\n// Writes a number into four digits, one of them after the point.\nvoid show(int first, float degrees) {\n  int tenths = round(degrees * 10);\n  for (int i = 0; i < 4; i++) {\n    if (tenths == 0 && i > 1) display.setChar(0, first + i, ' ', false);\n    else display.setDigit(0, first + i, tenths % 10, i == 1);\n    tenths /= 10;\n  }\n}\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  digitalWrite(BUZZER, HIGH);          // HIGH: be quiet\n  pinMode(BUTTON, INPUT_PULLUP);\n  probe.begin(MAX31865_4WIRE);\n  display.shutdown(0, false);\n  display.setIntensity(0, 4);\n}\n\nvoid loop() {\n  float jam = probe.temperature(100, 430);   // platinum wire 100, resistor on the board 430 ohms\n  if (digitalRead(BUTTON) == LOW) water = jam;\n\n  float goal = water + MORE;\n  show(4, jam);                        // left half\n  show(0, goal);                       // right half\n  digitalWrite(BUZZER, jam >= goal ? LOW : HIGH);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dağ evinde hedefi 104,5 bırakırsan ne olur?",
+    "en": "What happens if you keep 104.5 as the goal in a mountain hut?"
+   },
+   "answer": {
+    "tr": "Reçel gereğinden çok pişer: fazla su gider, reçel macun gibi olur ya da yanar.",
+    "en": "The jam cooks for too long: more water leaves than it should, and it turns into a sticky paste or burns."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "tip": 60
+     }
+    }
+   },
+   "run": 1.2,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": false,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": true,
+    "display.left:1g": true,
+    "display.left:2a": true,
+    "display.left:2b": true,
+    "display.left:2c": true,
+    "display.left:2d": true,
+    "display.left:2e": true,
+    "display.left:2f": true,
+    "display.left:2g": false,
+    "display.left:3a": true,
+    "display.left:3b": true,
+    "display.left:3c": true,
+    "display.left:3d": true,
+    "display.left:3e": true,
+    "display.left:3f": true,
+    "display.left:3g": false,
+    "display.right:0a": false,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false,
+    "display.right:2a": false,
+    "display.right:2b": true,
+    "display.right:2c": true,
+    "display.right:2d": false,
+    "display.right:2e": false,
+    "display.right:2f": true,
+    "display.right:2g": true,
+    "display.right:3a": true,
+    "display.right:3b": false,
+    "display.right:3c": true,
+    "display.right:3d": true,
+    "display.right:3e": false,
+    "display.right:3f": true,
+    "display.right:3g": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "tip": 96.7
+     }
+    },
+    "water": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": false,
+    "display.left:1f": true,
+    "display.left:1g": true,
+    "display.left:2a": true,
+    "display.left:2b": false,
+    "display.left:2c": true,
+    "display.left:2d": true,
+    "display.left:2e": true,
+    "display.left:2f": true,
+    "display.left:2g": true,
+    "display.left:3a": true,
+    "display.left:3b": true,
+    "display.left:3c": true,
+    "display.left:3d": false,
+    "display.left:3e": false,
+    "display.left:3f": false,
+    "display.left:3g": false,
+    "display.right:0a": false,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false,
+    "display.right:2a": false,
+    "display.right:2b": true,
+    "display.right:2c": true,
+    "display.right:2d": false,
+    "display.right:2e": false,
+    "display.right:2f": false,
+    "display.right:2g": false,
+    "display.right:3a": true,
+    "display.right:3b": true,
+    "display.right:3c": false,
+    "display.right:3d": true,
+    "display.right:3e": true,
+    "display.right:3f": false,
+    "display.right:3g": true
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "tip": 100.5
+     }
+    },
+    "water": {}
+   },
+   "run": 1,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": true,
+    "display.left:0c": true,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": true,
+    "display.left:1g": false,
+    "display.left:2a": true,
+    "display.left:2b": true,
+    "display.left:2c": true,
+    "display.left:2d": true,
+    "display.left:2e": true,
+    "display.left:2f": true,
+    "display.left:2g": false,
+    "display.left:3a": true,
+    "display.left:3b": false,
+    "display.left:3c": true,
+    "display.left:3d": true,
+    "display.left:3e": false,
+    "display.left:3f": true,
+    "display.left:3g": true,
+    "display.right:0a": false,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false,
+    "display.right:2a": false,
+    "display.right:2b": true,
+    "display.right:2c": true,
+    "display.right:2d": false,
+    "display.right:2e": false,
+    "display.right:2f": false,
+    "display.right:2g": false,
+    "display.right:3a": true,
+    "display.right:3b": true,
+    "display.right:3c": false,
+    "display.right:3d": true,
+    "display.right:3e": true,
+    "display.right:3f": false,
+    "display.right:3g": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "tip": 101.4
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": true,
+    "display.left:0c": true,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": true,
+    "display.left:1g": false,
+    "display.left:2a": false,
+    "display.left:2b": true,
+    "display.left:2c": true,
+    "display.left:2d": false,
+    "display.left:2e": false,
+    "display.left:2f": false,
+    "display.left:2g": false,
+    "display.left:3a": false,
+    "display.left:3b": true,
+    "display.left:3c": true,
+    "display.left:3d": false,
+    "display.left:3e": false,
+    "display.left:3f": true,
+    "display.left:3g": true,
+    "display.right:0a": false,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false,
+    "display.right:2a": false,
+    "display.right:2b": true,
+    "display.right:2c": true,
+    "display.right:2d": false,
+    "display.right:2e": false,
+    "display.right:2f": false,
+    "display.right:2g": false,
+    "display.right:3a": true,
+    "display.right:3b": true,
+    "display.right:3c": false,
+    "display.right:3d": true,
+    "display.right:3e": true,
+    "display.right:3f": false,
+    "display.right:3g": true
+   },
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "id": "light-without-flicker",
+ "order": 511,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Titremeyen ışık",
+  "en": "A light that does not flicker"
+ },
+ "summary": {
+  "tr": "Video çekerken çizgi yapmayan bir lamba: akımı sen seçersin, transistör onu sabit tutar.",
+  "en": "A lamp that makes no stripes in your videos: you choose the current, and a transistor holds it steady."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light that does not flicker",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-samd21",
+    "at": [
+     5.725,
+     14.655
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     26.4,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc547b",
+    "at": [
+     37.88,
+     19.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     42.67,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     24.89,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     62.97,
+     23.04
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b2"
+    ],
+    "to": [
+     "bb",
+     "b9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Göz aldanır, kamera aldanmaz",
+    "en": "The eye is fooled, the camera is not"
+   },
+   "text": {
+    "tr": "Uno ışığı saniyede 490 kez açıp kapatarak kısar. Telefonunun kamerasını böyle bir LED'e tut: ekranda koyu çizgiler kayar. XIAO SAMD21'in D0 pini ise gerçek ve durgun bir gerilim verir.",
+    "en": "An Uno dims a light by switching it on and off 490 times a second. Point the camera of your phone at such an LED and dark stripes creep across the picture. Pin D0 of a XIAO SAMD21 gives a true, steady voltage instead."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Transistör akımı tutar",
+    "en": "The transistor holds the current"
+   },
+   "text": {
+    "tr": "BC547'nin E bacağı, B bacağından hep yaklaşık 0,7 V aşağıda durur. 100 Ω direncin üstüne düşen gerilimi böylece sen belirlersin: 1 V ise akım 1 V / 100 Ω = 10 mA. LED'in türü ne olursa olsun akım değişmez.",
+    "en": "Leg E of the BC547 always stays about 0.7 V below leg B. So you decide how many volts lie across the 100 Ω resistor: with 1 V the current is 1 V / 100 Ω = 10 mA. It stays the same whatever LED you use."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i 5 voltla besle",
+    "en": "Feed the LED with 5 volts"
+   },
+   "text": {
+    "tr": "Beyaz LED'e 3 V gerekir; direnç ve transistörle birlikte 3,3 V yetmez. LED'in artısı bu yüzden 5V rayındadır. Bu 5 V hiçbir pine değmez, arada transistör vardır.",
+    "en": "A white LED needs 3 V; together with the resistor and the transistor 3.3 V are not enough. That is why its plus is on the 5 V rail. These 5 V touch no pin, because the transistor is in between."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "xiao",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Potansiyometreye 3,3 volt ver",
+    "en": "Feed the knob with 3.3 volts"
+   },
+   "text": {
+    "tr": "XIAO'nun pinleri en çok 3,3 V kaldırır. Potansiyometrenin artısı turuncu kabloyla 3V3 pinine gider, 5V rayına değil.",
+    "en": "The pins of the XIAO survive 3.3 V at most. The plus of the potentiometer goes to 3V3 with the orange wire, not to the 5 V rail."
+   },
+   "pins": [
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "xiao",
+     "3V3"
+    ],
+    [
+     "xiao",
+     "D10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int OUT_PIN = A0;        // D0: gerçek gerilim verir\nconst int KNOB_PIN = A10;      // D10\nconst float MOST = 12;         // mA\nconst float OHMS = 100;\n\nvoid setup() {\n  Serial.begin(9600);\n  analogWriteResolution(10);\n}\n\nvoid loop() {\n  float milliamps = analogRead(KNOB_PIN) * MOST / 1023;\n  float volts = 0;\n  if (milliamps > 0) volts = 0.7 + milliamps / 1000 * OHMS;   // B bacağı 0,7 V yukarıda durur\n  analogWrite(OUT_PIN, volts / 3.3 * 1023);\n  Serial.print(milliamps, 1);\n  Serial.println(\" mA\");\n  delay(100);\n}\n",
+  "en": "const int OUT_PIN = A0;        // D0: gives a true voltage\nconst int KNOB_PIN = A10;      // D10\nconst float MOST = 12;         // mA\nconst float OHMS = 100;\n\nvoid setup() {\n  Serial.begin(9600);\n  analogWriteResolution(10);\n}\n\nvoid loop() {\n  float milliamps = analogRead(KNOB_PIN) * MOST / 1023;\n  float volts = 0;\n  if (milliamps > 0) volts = 0.7 + milliamps / 1000 * OHMS;   // leg B stays 0.7 V higher\n  analogWrite(OUT_PIN, volts / 3.3 * 1023);\n  Serial.print(milliamps, 1);\n  Serial.println(\" mA\");\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu yöntemin kötü yanı ne?",
+    "en": "What is the drawback of this method?"
+   },
+   "answer": {
+    "tr": "LED'in kullanmadığı gerilim transistörde ısıya döner. 10 mA'de bu yalnız 10 miliwatt kadardır, büyük lambalarda ise çok ısınır.",
+    "en": "The voltage that the LED does not use turns into heat in the transistor. With 10 mA that is only about 10 milliwatts, but a big lamp would get hot."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "said": "6.0 mA",
+   "milliamps": {
+    "lamp.A": [
+     5,
+     7
+    ]
+   },
+   "hertz": {
+    "xiao.D0": [
+     0,
+     0
+    ]
+   },
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "said": "12.0 mA",
+   "milliamps": {
+    "lamp.A": [
+     10.8,
+     13
+    ]
+   },
+   "volts": {
+    "xiao.D0": [
+     1.88,
+     1.92
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "said": "0.0 mA",
+   "milliamps": {
+    "lamp.A": [
+     0,
+     0.01
+    ]
+   },
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

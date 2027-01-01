@@ -1,0 +1,458 @@
+{
+ "id": "fridge-cold-enough",
+ "order": 530,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Buzdolabı yeterince soğuk mu?",
+  "en": "Is the fridge cold enough?"
+ },
+ "summary": {
+  "tr": "Yiyeceğin 5 derecenin üstünde toplam kaç dakika kaldığını sayar ve çok uzun sürünce uyarır.",
+  "en": "It counts the minutes your food has spent above 5 degrees and warns when they add up to too many."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the fridge cold enough?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/tmp117-breakout",
+    "at": [
+     94.44,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     87.5,
+     -54.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "b6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Onda bir dereceyi gören sensör",
+    "en": "A sensor that sees a tenth of a degree"
+   },
+   "text": {
+    "tr": "TMP117 en çok 0,1 derece yanılır. Ucuz sensörlerin birçoğu 2 derece şaşar; onlarla 4 derece ile 6 derece birbirine karışır. Burada ise bütün iş bu iki sayının arasındadır.",
+    "en": "The TMP117 is off by a tenth of a degree at most. Many cheap sensors are off by 2 degrees and cannot tell 4 from 6, and here everything happens between those two."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Havayı değil yiyeceği ölç",
+    "en": "Measure the food, not the air"
+   },
+   "text": {
+    "tr": "Sensörü küçük bir poşete koy ve iki paket tereyağının arasına sıkıştır. Kapı açılınca hava birkaç saniyede ısınır, tereyağı ise çok yavaş; bozulan da hava değil yiyecektir. İnce kablolar kapının lastiğine sıkışıp geçer, ekran dışarıda kalır.",
+    "en": "Put the sensor into a small bag and squeeze it between two packs of butter. When the door opens, the air warms up within seconds but the butter hardly does, and it is the food that goes bad. The thin wires fit past the rubber of the door, and the display stays outside."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "En yüksek sayı yetmez",
+    "en": "The highest number is not enough"
+   },
+   "text": {
+    "tr": "8 dereceye bir dakika çıkmak sorun değildir, saatlerce orada kalmak sorundur. Program bu yüzden 5 derecenin üstünde geçen dakikaları toplar. Et ve süt için toplam 2 saat dolunca kırmızı ışık yanar.",
+    "en": "One minute at 8 degrees does no harm, hours of it do. So the program adds up the minutes above 5 degrees. For meat and milk the limit is 2 hours in all: then the red light comes on."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce masada dene",
+    "en": "Try it on the table first"
+   },
+   "text": {
+    "tr": "SPEED 600 iken 1 saniye 10 dakika sayılır. Sıcaklığı 8 yap ve dakikaları izle, sonra 4 yap: sayı durur ama silinmez. Dolaba koyarken SPEED'i 1 yap, sensör soğuyunca da karttaki RESET düğmesine bas; yoksa odadaki ılık dakikalar da sayılmış olur.",
+    "en": "With SPEED 600 one second counts as 10 minutes. Set the temperature to 8 and watch the minutes, then to 4: the count stops but is not cleared. Write 1 for SPEED before it goes into the fridge, and press RESET on the board once the sensor is cold, or the warm minutes in the room count too."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_TMP117.h>\n#include <LiquidCrystal_I2C.h>\n\nconst float LIMIT = 5.0;       // derece\nconst int TOO_LONG = 120;      // dakika\nconst int SPEED = 600;         // 1 saniye 10 dakika sayılır; dolapta 1 yaz\nconst int LIGHT = 4;\n\nAdafruit_TMP117 sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat highest = -100;\nfloat warmMinutes = 0;\nunsigned long before = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LIGHT, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  sensors_event_t event;\n  sensor.getEvent(&event);     // yeni ölçümü bekler, saniyede bir gelir\n  float food = event.temperature;\n  unsigned long now = millis();\n  if (food > LIMIT) warmMinutes += (now - before) / 60000.0 * SPEED;\n  before = now;\n  highest = max(highest, food);\n  digitalWrite(LIGHT, warmMinutes >= TOO_LONG);\n\n  lcd.setCursor(0, 0);\n  lcd.print(food, 1);\n  lcd.print(\"C  maks \");\n  lcd.print(highest, 1);\n  lcd.print(\" \");\n  lcd.setCursor(0, 1);\n  lcd.print(\"Ilik: \");\n  lcd.print((int)warmMinutes);\n  lcd.print(\" dk \");\n}\n",
+  "en": "#include <Adafruit_TMP117.h>\n#include <LiquidCrystal_I2C.h>\n\nconst float LIMIT = 5.0;       // degrees\nconst int TOO_LONG = 120;      // minutes\nconst int SPEED = 600;         // 1 second counts as 10 minutes; write 1 in the fridge\nconst int LIGHT = 4;\n\nAdafruit_TMP117 sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat highest = -100;\nfloat warmMinutes = 0;\nunsigned long before = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LIGHT, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  sensors_event_t event;\n  sensor.getEvent(&event);     // waits for the next reading, one comes every second\n  float food = event.temperature;\n  unsigned long now = millis();\n  if (food > LIMIT) warmMinutes += (now - before) / 60000.0 * SPEED;\n  before = now;\n  highest = max(highest, food);\n  digitalWrite(LIGHT, warmMinutes >= TOO_LONG);\n\n  lcd.setCursor(0, 0);\n  lcd.print(food, 1);\n  lcd.print(\"C  most \");\n  lcd.print(highest, 1);\n  lcd.print(\" \");\n  lcd.setCursor(0, 1);\n  lcd.print(\"Warm: \");\n  lcd.print((int)warmMinutes);\n  lcd.print(\" min \");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapı açık kaldı, dolabın havası 12 dereceye çıktı ama sayaç yerinde duruyor. Bozuk mu?",
+    "en": "The door was left open and the air in the fridge went up to 12 degrees, but the count did not move. Is it broken?"
+   },
+   "answer": {
+    "tr": "Hayır. Sensör tereyağının arasında ve tereyağı daha ısınmadı. Kapı açık kalsaydı yarım saat sonra o da 5 dereceyi geçerdi ve sayaç yürürdü.",
+    "en": "No. The sensor lies between the packs of butter, and they are still cold. With the door open for half an hour they would pass 5 degrees too, and the count would start."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 4
+     }
+    }
+   },
+   "run": 3,
+   "unsaid": "No sensor",
+   "shows": {
+    "lcd": [
+     "4.0C  most 4.0",
+     "Warm: 0 min"
+    ]
+   },
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 8
+     }
+    }
+   },
+   "run": 6,
+   "shows": {
+    "lcd": [
+     "8.0C  most 8.0",
+     "Warm: 60 min"
+    ]
+   },
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 3.5
+     }
+    }
+   },
+   "run": 3,
+   "shows": {
+    "lcd": [
+     "3.5C  most 8.0",
+     "Warm: 60 min"
+    ]
+   },
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 12.5
+     }
+    }
+   },
+   "run": 8,
+   "shows": {
+    "lcd": [
+     "12.5C  most 12.5",
+     "Warm: 140 min"
+    ]
+   },
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     10,
+     17
+    ]
+   }
+  }
+ ]
+}

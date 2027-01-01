@@ -1,0 +1,433 @@
+{
+ "id": "music-box-with-a-crank",
+ "order": 615,
+ "minutes": 25,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kollu müzik kutusu",
+  "en": "A music box with a crank"
+ },
+ "summary": {
+  "tr": "Kolu çevirdikçe şarkı ilerler: hızlı çevir, hızlı çalsın; geri çevir, şarkı tersten çalsın.",
+  "en": "The tune moves on as you turn the crank: turn faster and it plays faster, turn back and it plays backwards."
+ },
+ "project": {
+  "format": 1,
+  "name": "A music box with a crank",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "crank",
+    "item": "seeed/grove-encoder",
+    "at": [
+     49.545,
+     -47.92
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "speaker",
+    "item": "seeed/grove-speaker",
+    "at": [
+     200,
+     16.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "crank",
+     "SIGA"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "crank",
+     "SIGB"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "crank",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "crank",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "g20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "speaker",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kol",
+    "en": "The crank"
+   },
+   "text": {
+    "tr": "Encoder sonsuza dek dönen bir düğmedir ve her tıkta iki darbe verir. Düğmesine bir karton kol ve bir kürdan yapıştır: müzik kutusunun kolu hazır.",
+    "en": "The encoder is a knob that turns without end and gives two pulses at each click. Glue a cardboard arm with a toothpick to it and you have the crank of a music box."
+   },
+   "pins": [
+    [
+     "crank",
+     "SIGA"
+    ],
+    [
+     "crank",
+     "SIGB"
+    ],
+    [
+     "crank",
+     "VCC"
+    ],
+    [
+     "crank",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi yöne?",
+    "en": "Which way?"
+   },
+   "text": {
+    "tr": "İki darbe birbirinden biraz kaymıştır. A 0'a düştüğü anda B'ye bakarız: B 1 ise kol ileri, 0 ise geri dönüyordur.",
+    "en": "The two pulses are slightly apart. At the moment A falls to 0 we look at B: if B is 1, the crank goes forward, if it is 0, backward."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diş atlamasın",
+    "en": "Do not miss a tooth"
+   },
+   "text": {
+    "tr": "D2 kesmeyle okunur; hızlı çevirsen de hiçbir tık kaybolmaz. Kontak yaylandığı için ilk darbeden sonraki 3 milisaniye sayılmaz.",
+    "en": "D2 is read with an interrupt, so no click is lost when you turn quickly. The contact bounces, so for 3 milliseconds after a pulse nothing is counted."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şarkı",
+    "en": "The tune"
+   },
+   "text": {
+    "tr": "SONG listesindeki her sayı bir notanın frekansıdır, 0 susmaktır. Bu, eski bir Fransız şarkısı: Au clair de la lune. Gerçek kutuda silindirin dişleri neyse burada bu liste odur: istediğin şarkıyı yaz.",
+    "en": "Each number in SONG is the frequency of a note, 0 is silence. This is an old French song, Au clair de la lune. The list does the job of the pins on the drum of a real box: write any tune you like."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int A = 2;\nconst int B = 3;\nconst int SPEAKER = 9;\n\nconst int SONG[] = {\n  262, 262, 262, 294, 330, 0, 294, 0, 262, 330, 294, 294, 262, 0, 0, 0,\n  294, 294, 294, 294, 220, 0, 220, 0, 294, 262, 247, 220, 196, 0, 0, 0\n};\nconst int NOTES = 32;\n\nvolatile int place = -1;\nvolatile unsigned long lastPulse = 0;\nint played = -1;\n\nvoid turned() {\n  if (millis() - lastPulse < 3) return;          // kontak yaylandı\n  lastPulse = millis();\n  place = place + (digitalRead(B) == HIGH ? 1 : -1);\n}\n\nvoid setup() {\n  pinMode(A, INPUT);\n  pinMode(B, INPUT);\n  attachInterrupt(digitalPinToInterrupt(A), turned, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();\n  int now = place;\n  interrupts();\n  if (now == played) return;\n  played = now;\n\n  int note = SONG[((now % NOTES) + NOTES) % NOTES];   // geri çevirince de listede kal\n  if (note > 0) tone(SPEAKER, note, 300);\n  else noTone(SPEAKER);\n}\n",
+  "en": "const int A = 2;\nconst int B = 3;\nconst int SPEAKER = 9;\n\nconst int SONG[] = {\n  262, 262, 262, 294, 330, 0, 294, 0, 262, 330, 294, 294, 262, 0, 0, 0,\n  294, 294, 294, 294, 220, 0, 220, 0, 294, 262, 247, 220, 196, 0, 0, 0\n};\nconst int NOTES = 32;\n\nvolatile int place = -1;\nvolatile unsigned long lastPulse = 0;\nint played = -1;\n\nvoid turned() {\n  if (millis() - lastPulse < 3) return;          // the contact bounced\n  lastPulse = millis();\n  place = place + (digitalRead(B) == HIGH ? 1 : -1);\n}\n\nvoid setup() {\n  pinMode(A, INPUT);\n  pinMode(B, INPUT);\n  attachInterrupt(digitalPinToInterrupt(A), turned, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();\n  int now = place;\n  interrupts();\n  if (now == played) return;\n  played = now;\n\n  int note = SONG[((now % NOTES) + NOTES) % NOTES];   // stay in the list when turning back\n  if (note > 0) tone(SPEAKER, note, 300);\n  else noTone(SPEAKER);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden now % NOTES yetmiyor?",
+    "en": "Why is now % NOTES not enough?"
+   },
+   "answer": {
+    "tr": "Geriye çevirince sayı eksiye iner ve C dilinde -1 % 32, 31 değil -1 eder. Listede eksi yer yoktur; 32 ekleyip yeniden kalan almak bunu düzeltir.",
+    "en": "Turning back makes the number negative, and in C -1 % 32 is -1 and not 31. A list has no place -1; adding 32 and taking the remainder again puts that right."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     259,
+     265
+    ]
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 4
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     291,
+     297
+    ]
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     326,
+     334
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 4
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     291,
+     297
+    ]
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     259,
+     265
+    ]
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": 10
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     326,
+     334
+    ]
+   }
+  },
+  {
+   "hold": {
+    "crank": {
+     "sense": {
+      "notches": -3
+     }
+    }
+   },
+   "run": 0.12,
+   "sounds": {
+    "speaker": [
+     194,
+     198
+    ]
+   }
+  }
+ ]
+}

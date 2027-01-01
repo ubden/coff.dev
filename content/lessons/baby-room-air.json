@@ -1,0 +1,424 @@
+{
+ "id": "baby-room-air",
+ "order": 531,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bebeğin odası kuru mu?",
+  "en": "Is the baby's room too dry?"
+ },
+ "summary": {
+  "tr": "Odanın nemini yazar; hava kuruysa ne kadar su eksik olduğunu da hesaplar.",
+  "en": "It shows how humid the room is and, when the air is dry, works out how much water it is short of."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the baby's room too dry?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     93.63,
+     14.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "seeed/grove-sht4x",
+    "at": [
+     198,
+     -1.265
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "seeed/grove-oled-096",
+    "at": [
+     198,
+     30.725
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "sensor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i27"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c28"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c27"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yüzde neyin yüzdesi?",
+    "en": "Percent of what?"
+   },
+   "text": {
+    "tr": "SHT40 bağıl nemi ölçer: hava o sıcaklıkta tutabileceği suyun yüzde kaçını taşıyor? Sıcak hava daha çok su tutar; kışın içeri giren soğuk hava ısınınca suyu artmaz ama yüzdesi düşer, ev bu yüzden kurur.",
+    "en": "The SHT40 measures relative humidity: what share of the water that air can hold at this temperature is really in it? Warm air can hold more, so when cold winter air is heated its water stays the same but the percentage falls. That is why homes get dry."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki modül, aynı iki kablo",
+    "en": "Two modules, the same two wires"
+   },
+   "text": {
+    "tr": "Sensör ile ekran I2C hattını paylaşır: D5 saat, D4 veri. İkisinin de adresi başka olduğu için karışmazlar.",
+    "en": "The sensor and the display share the I2C lines: D5 is the clock and D4 the data. They have different addresses, so they do not get mixed up."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D4"
+    ],
+    [
+     "xiao",
+     "D5"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaç mililitre su?",
+    "en": "How many millilitres?"
+   },
+   "text": {
+    "tr": "21 derecede bir metreküp hava en çok 18 gram su tutar. Program eksik yüzdeyi bununla ve odanın hacmiyle çarpar; 1 gram su 1 mililitredir. ROOM'a kendi odanın hacmini yaz: en × boy × yükseklik.",
+    "en": "At 21 degrees a cubic metre of air holds 18 grams of water at most. The program multiplies the missing share by this and by the size of the room; 1 gram of water is 1 millilitre. Write the size of your own room for ROOM: width × length × height."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Odada dene",
+    "en": "Try it in the room"
+   },
+   "text": {
+    "tr": "Bebek odası için %40 ile 60 arası iyidir. Modülü yatağın yanına, kaloriferden uzağa koy. Hava kendiliğinden değiştiği için suyu gün boyu birkaç kez eklemek gerekir; %60'ın üstünde ise duvarlar küflenebilir.",
+    "en": "Between 40 and 60 % is good for a baby. Put the module near the bed and away from the radiator. The air in a room is replaced all the time, so the water has to be added several times a day. Above 60 %, though, the walls may grow mould."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SHT4x.h>\n#include <Adafruit_SSD1306.h>\n\nconst float ROOM = 30;      // odanın hacmi, m3\nconst float GOAL = 45;      // istediğimiz nem, %\n\nAdafruit_SHT4x sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\n\n// Bir metreküp hava en çok kaç gram su tutar?\nfloat mostWater(float celsius) {\n  float pressure = 6.112 * exp(17.62 * celsius / (243.12 + celsius));   // hPa\n  return 216.7 * pressure / (273.15 + celsius);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  sensors_event_t wet, warm;\n  sensor.getEvent(&wet, &warm);\n  float humidity = wet.relative_humidity;\n\n  String advice = \"iyi\";\n  if (humidity > 60) advice = \"nemli: pencereyi ac\";\n  if (humidity < 40) {\n    float missing = (GOAL - humidity) / 100 * mostWater(warm.temperature) * ROOM;\n    advice = \"kuru: \" + String(missing, 0) + \" ml su eksik\";\n  }\n\n  screen.clearDisplay();\n  screen.setTextSize(3);\n  screen.setCursor(0, 6);\n  screen.print(\"%\");\n  screen.print(humidity, 0);\n  screen.print(\"\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 44);\n  screen.print(advice);\n  screen.display();\n  Serial.println(String(warm.temperature, 0) + \" C, %\" + String(humidity, 0) + \", \" + advice);\n  delay(1000);\n}\n",
+  "en": "#include <Adafruit_SHT4x.h>\n#include <Adafruit_SSD1306.h>\n\nconst float ROOM = 30;      // size of the room, m3\nconst float GOAL = 45;      // the humidity we want, %\n\nAdafruit_SHT4x sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire);\n\n// How many grams of water can a cubic metre of air hold?\nfloat mostWater(float celsius) {\n  float pressure = 6.112 * exp(17.62 * celsius / (243.12 + celsius));   // hPa\n  return 216.7 * pressure / (273.15 + celsius);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  sensors_event_t wet, warm;\n  sensor.getEvent(&wet, &warm);\n  float humidity = wet.relative_humidity;\n\n  String advice = \"just right\";\n  if (humidity > 60) advice = \"damp: air the room\";\n  if (humidity < 40) {\n    float missing = (GOAL - humidity) / 100 * mostWater(warm.temperature) * ROOM;\n    advice = \"dry: add \" + String(missing, 0) + \" ml water\";\n  }\n\n  screen.clearDisplay();\n  screen.setTextSize(3);\n  screen.setCursor(0, 6);\n  screen.print(\"\");\n  screen.print(humidity, 0);\n  screen.print(\" %\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 44);\n  screen.print(advice);\n  screen.display();\n  Serial.println(String(warm.temperature, 0) + \" C, \" + String(humidity, 0) + \" %, \" + advice);\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dışarısı 0 derece ve %90 nemli. Pencereyi açıp havayı 21 dereceye ısıtınca nem ne olur?",
+    "en": "It is 0 degrees outside with 90 % humidity. You air the room and heat it to 21 degrees. What is the humidity now?"
+   },
+   "answer": {
+    "tr": "Yaklaşık %22. Dışarıdaki havanın bir metreküpünde 4,4 gram su vardır; ısınınca hava genişler ve metreküpte 4 gram kalır, oysa 21 derecede 18 gram sığar.",
+    "en": "About 22 %. A cubic metre of the air outside carries 4.4 grams of water. Warm air takes up more space, so 4 grams are left in each cubic metre, and at 21 degrees there is room for 18."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21,
+      "humidity": 28
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "21 C, 28 %, dry: add 93 ml water",
+   "unsaid": "No sensor",
+   "drawn": {
+    "oled": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 26,
+      "humidity": 28
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "dry: add 124 ml water"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21,
+      "humidity": 47
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "47 %, just right",
+   "unsaid": "dry",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "humidity": 72
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "damp: air the room",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

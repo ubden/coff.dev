@@ -1,0 +1,197 @@
+{
+ "id": "gift-that-asks-for-the-wifi",
+ "order": 631,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "WiFi'yi soran hediye",
+  "en": "A gift that asks for the WiFi"
+ },
+ "summary": {
+  "tr": "Yaptığın şeyi büyükannene veriyorsun, ama onun WiFi şifresi programda yok. Kart ilk açılışta telefondan sorar ve bir daha unutmaz.",
+  "en": "You give your project to your grandmother, but her WiFi password is not in the program. The board asks for it once, through a phone, and remembers it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A gift that asks for the WiFi",
+  "items": [
+   {
+    "uid": "gift",
+    "item": "dfrobot/firebeetle-2-esp32-c6",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Şifresiz program",
+    "en": "A program without a password"
+   },
+   "text": {
+    "tr": "Bugüne kadar ağın adını ve şifresini programa yazdın. Kart başka bir eve gidince o program işe yaramaz. WiFiManager kütüphanesi (tzapu) adı ve şifreyi kartın belleğinde tutar.",
+    "en": "So far you wrote the name and password of your network into the program. In another house that program is useless. The library WiFiManager by tzapu keeps both in the memory of the board instead."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kart ağını kendisi sorar",
+    "en": "The board asks for itself"
+   },
+   "text": {
+    "tr": "Bildiği bir ağ yoksa kart \"Gift\" adlı kendi ağını açar. Telefonla bu ağa gir, 192.168.4.1 adresini aç, evin ağını ve şifresini yaz. Karttaki ışık yanınca iş tamamdır.",
+    "en": "If it knows no network, the board opens one of its own, called \"Gift\". Join it with your phone, open 192.168.4.1 and type in the network of the house. When the light on the board goes on, it is done."
+   },
+   "pins": [
+    [
+     "gift",
+     "GPIO15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ya elektrik kesilirse?",
+    "en": "And after a power cut?"
+   },
+   "text": {
+    "tr": "Elektrik gelince kart, modemden önce uyanır ve ağı bulamaz. Süre sınırı olmasa sonsuza dek telefonunu beklerdi. 180 saniye sonra yeniden başlar ve kayıtlı ağı bir daha dener.",
+    "en": "When the power returns, the board is awake before the router and finds no network. Without a time limit it would wait for a phone forever. After 180 seconds it restarts and tries the network it knows again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yeni ev, yeni ağ",
+    "en": "New house, new network"
+   },
+   "text": {
+    "tr": "BOOT düğmesini 3 saniye basılı tut: kart ağı unutur ve baştan sorar. Kendi projende loop'un sonuna kendi programını yaz, gerisi aynı kalır.",
+    "en": "Hold the BOOT button for 3 seconds: the board forgets the network and asks again. For your own project write your program at the end of loop; the rest stays the same."
+   },
+   "pins": [
+    [
+     "gift",
+     "GPIO9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiManager.h>\n\nconst int LIGHT = 15;                       // karttaki ışık\nconst int BOOT = 9;                         // karttaki BOOT düğmesi\n\nWiFiManager manager;\nunsigned long lastFree = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  pinMode(BOOT, INPUT_PULLUP);\n\n  manager.setConfigPortalTimeout(180);      // saniye\n  if (!manager.autoConnect(\"Gift\", \"unwrapme\")) {\n    ESP.restart();                          // kimse yazmadı, baştan dene\n  }\n  digitalWrite(LIGHT, HIGH);\n  Serial.println(\"Girdiğim ağ: \" + WiFi.SSID());\n}\n\nvoid loop() {\n  if (digitalRead(BOOT) == HIGH) lastFree = millis();\n  if (millis() - lastFree > 3000) {\n    Serial.println(\"Ağı unuttum\");\n    manager.resetSettings();\n    ESP.restart();\n  }\n\n  // buraya kendi programın\n}\n",
+  "en": "#include <WiFiManager.h>\n\nconst int LIGHT = 15;                       // the light on the board\nconst int BOOT = 9;                         // the BOOT button on the board\n\nWiFiManager manager;\nunsigned long lastFree = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  pinMode(BOOT, INPUT_PULLUP);\n\n  manager.setConfigPortalTimeout(180);      // seconds\n  if (!manager.autoConnect(\"Gift\", \"unwrapme\")) {\n    ESP.restart();                          // nobody typed anything, try again\n  }\n  digitalWrite(LIGHT, HIGH);\n  Serial.println(\"I am in the network \" + WiFi.SSID());\n}\n\nvoid loop() {\n  if (digitalRead(BOOT) == HIGH) lastFree = millis();\n  if (millis() - lastFree > 3000) {\n    Serial.println(\"I forgot the network\");\n    manager.resetSettings();\n    ESP.restart();\n  }\n\n  // your own program goes here\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Gift\" ağının neden bir şifresi var?",
+    "en": "Why does the network \"Gift\" have a password of its own?"
+   },
+   "answer": {
+    "tr": "Evin WiFi şifresi bu ağın içinden geçer. Açık bir ağda yakındaki biri onu dinleyebilirdi. Bu yüzden \"unwrapme\" yerine kendi sözcüğünü yaz ve hediyenin altına yapıştır.",
+    "en": "The WiFi password of the house travels through it. On an open network somebody nearby could listen in. So write a word of your own instead of \"unwrapme\" and stick it under the gift."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3,
+   "noted": "The board does not know which WiFi to join",
+   "volts": {
+    "gift.GPIO15": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Gift",
+    "password": "unwrapme"
+   },
+   "run": 0.5,
+   "page": [
+    "Coff-WiFi",
+    "/wifisave"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/wifisave",
+    "method": "POST",
+    "body": "s=Coff-WiFi&p=coffcoff",
+    "network": "Gift",
+    "password": "unwrapme"
+   },
+   "run": 5,
+   "said": "I am in the network Coff-WiFi",
+   "volts": {
+    "gift.GPIO15": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gift": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "gift": {}
+   },
+   "run": 4,
+   "said": "I am in the network Coff-WiFi",
+   "volts": {
+    "gift.GPIO15": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gift": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 3.2,
+   "said": "I forgot the network"
+  },
+  {
+   "hold": {
+    "gift": {}
+   },
+   "run": 2,
+   "volts": {
+    "gift.GPIO15": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Gift",
+    "password": "unwrapme"
+   },
+   "run": 0.5,
+   "page": "/wifisave"
+  }
+ ]
+}

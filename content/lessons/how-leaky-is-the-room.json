@@ -1,0 +1,438 @@
+{
+ "id": "how-leaky-is-the-room",
+ "order": 533,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Oda ne kadar hava kaçırıyor?",
+  "en": "How draughty is the room?"
+ },
+ "summary": {
+  "tr": "Nefesinle dolan karbondioksitin ne hızla azaldığına bakar ve odanın havasının saatte kaç kez değiştiğini bulur.",
+  "en": "It watches how fast the carbon dioxide from your breath fades and works out how many times an hour the air is replaced."
+ },
+ "project": {
+  "format": 1,
+  "name": "How draughty is the room?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     -1.39
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "pimoroni/scd41-breakout",
+    "at": [
+     72.05,
+     -9.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     112.43,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     62.9,
+     72.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+19"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f30"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f34"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b31"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e32"
+    ],
+    "to": [
+     "bb",
+     "f32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e31"
+    ],
+    "to": [
+     "bb",
+     "f31"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a44"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b32"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+22"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nefesin iz bırakır",
+    "en": "Your breath leaves a mark"
+   },
+   "text": {
+    "tr": "Bir kişi saatte yaklaşık 18 litre karbondioksit verir. SCD41 bunu ppm ile, yani milyonda kaç parça diye ölçer; dışarıdaki temiz havada 420 ppm kadar vardır. Pencereyi kapat ve odada birlikte oturun, sayı 1500'ü geçsin.",
+    "en": "One person gives off about 18 litres of carbon dioxide an hour. The SCD41 measures it in ppm, which means parts in a million; fresh air outside holds about 420. Close the window and sit in the room together until the number is above 1500."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas ve çık",
+    "en": "Press and leave"
+   },
+   "text": {
+    "tr": "Düğme o anki sayıyı başlangıç olarak saklar. Sonra herkes çıkar ve kapıyı kapatır. Artık kimse karbondioksit eklemez; sayı yalnız aralıklardan giren temiz hava yüzünden düşer.",
+    "en": "The button keeps the present number as the start. Then everybody leaves and shuts the door. Nobody adds carbon dioxide now, so the number falls only because fresh air gets in through the gaps."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düşüşten hız",
+    "en": "From fall to speed"
+   },
+   "text": {
+    "tr": "Fazlalık hep kendi büyüklüğüyle orantılı azalır, tıpkı soğuyan bir çay gibi. Logaritma bu eğriden tek bir sayı çıkarır: hava saatte kaç kez değişiyor?",
+    "en": "The surplus shrinks in proportion to its own size, just like tea cools down. A logarithm turns that curve into a single number: how many times an hour is the air replaced?"
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı ne diyor?",
+    "en": "What the number says"
+   },
+   "text": {
+    "tr": "0,5 dolayı olağan bir ev demektir. 0,2 çok sıkı kapalı demektir: günde birkaç kez pencere aç. 1'in üstünde ısı da kaçıyordur. SPEED 60 iken bir saniye bir dakika sayılır; gerçek odada SPEED'i 1 yap ve yarım saat bekle.",
+    "en": "About 0.5 is a normal home. 0.2 means very airtight: open a window several times a day. Above 1 a lot of heat gets away too. With SPEED 60 a second counts as a minute; write 1 for a real room and wait half an hour."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom math import log\nfrom ssd1306 import SSD1306_I2C\nimport time\n\nSENSOR = 0x62\nFRESH = 420            # dışarıdaki hava, ppm\nSPEED = 60             # 1 saniye 1 dakika sayılır; gerçek odada 1 yaz\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100_000)\nscreen = SSD1306_I2C(128, 64, i2c)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef order(code):\n    i2c.writeto(SENSOR, code.to_bytes(2, 'big'))\n    time.sleep_ms(2)\n\n\ndef read_co2():\n    order(0xE4B8)                        # yeni ölçüm var mı?\n    ready = i2c.readfrom(SENSOR, 3)\n    if not (ready[0] & 7 or ready[1]):\n        return None\n    order(0xEC05)                        # ölçümü ver\n    data = i2c.readfrom(SENSOR, 9)\n    return data[0] << 8 | data[1]\n\n\ntime.sleep(1)                            # sensör uyansın\norder(0x3F86)                            # eskiden kalan ölçüm varsa dursun\ntime.sleep_ms(500)\norder(0x21B1)                            # 5 saniyede bir ölç\nlast = None                              # son ölçüm ve zamanı\nstart = None\n\nwhile True:\n    if button.value() == 0 and last:\n        start = last\n    ppm = read_co2()\n    if ppm:\n        last = (ppm, time.ticks_ms())\n        text = ''\n        if start and FRESH < ppm < start[0]:\n            hours = time.ticks_diff(last[1], start[1]) / 1000 * SPEED / 3600\n            changes = log((start[0] - FRESH) / (ppm - FRESH)) / hours\n            text = '{:.1f} / saat'.format(changes)\n        screen.fill(0)\n        screen.text('CO2 {} ppm'.format(ppm), 0, 12)\n        screen.text(text, 0, 36)\n        screen.show()\n        print('CO2', ppm, text)\n    time.sleep_ms(50)\n",
+  "en": "from machine import I2C, Pin\nfrom math import log\nfrom ssd1306 import SSD1306_I2C\nimport time\n\nSENSOR = 0x62\nFRESH = 420            # air outside, ppm\nSPEED = 60             # 1 second counts as 1 minute; write 1 in a real room\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100_000)\nscreen = SSD1306_I2C(128, 64, i2c)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef order(code):\n    i2c.writeto(SENSOR, code.to_bytes(2, 'big'))\n    time.sleep_ms(2)\n\n\ndef read_co2():\n    order(0xE4B8)                        # is there a new reading?\n    ready = i2c.readfrom(SENSOR, 3)\n    if not (ready[0] & 7 or ready[1]):\n        return None\n    order(0xEC05)                        # give me the reading\n    data = i2c.readfrom(SENSOR, 9)\n    return data[0] << 8 | data[1]\n\n\ntime.sleep(1)                            # let the sensor wake up\norder(0x3F86)                            # stop, in case it is still measuring\ntime.sleep_ms(500)\norder(0x21B1)                            # measure every 5 seconds\nlast = None                              # the last reading and its time\nstart = None\n\nwhile True:\n    if button.value() == 0 and last:\n        start = last\n    ppm = read_co2()\n    if ppm:\n        last = (ppm, time.ticks_ms())\n        text = ''\n        if start and FRESH < ppm < start[0]:\n            hours = time.ticks_diff(last[1], start[1]) / 1000 * SPEED / 3600\n            changes = log((start[0] - FRESH) / (ppm - FRESH)) / hours\n            text = '{:.1f} per hour'.format(changes)\n        screen.fill(0)\n        screen.text('CO2 {} ppm'.format(ppm), 0, 12)\n        screen.text(text, 0, 36)\n        screen.show()\n        print('CO2', ppm, text)\n    time.sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çıktıktan sonra odada kedi uyursa sonuç nasıl değişir?",
+    "en": "A cat stays asleep in the room. How does that change the result?"
+   },
+   "answer": {
+    "tr": "Kedi de karbondioksit verir, bu yüzden sayı daha yavaş düşer. Oda olduğundan daha sıkı kapalı görünür.",
+    "en": "A cat breathes out carbon dioxide too, so the number falls more slowly. The room looks more airtight than it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 2000
+     }
+    }
+   },
+   "run": 7.1,
+   "said": "CO2 2000",
+   "unsaid": "per hour",
+   "drawn": {
+    "oled": [
+     0.5,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 2000
+     }
+    },
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 1923
+     }
+    },
+    "start": {}
+   },
+   "run": 5,
+   "said": "CO2 1923 0.6 per hour",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 1850
+     }
+    }
+   },
+   "run": 5,
+   "said": "CO2 1850 0.6 per hour"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 700
+     }
+    }
+   },
+   "run": 5,
+   "said": "CO2 700 6.9 per hour",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

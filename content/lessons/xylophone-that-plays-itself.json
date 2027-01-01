@@ -1,0 +1,630 @@
+{
+ "id": "xylophone-that-plays-itself",
+ "order": 597,
+ "minutes": 45,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kendi çalan ksilofon",
+  "en": "A xylophone that plays itself"
+ },
+ "summary": {
+  "tr": "Beş itme bobini beş tuşa vurur ve Beethoven'ın Neşeye Övgü'sünü çalar; notalar programda bir harf dizisidir.",
+  "en": "Five push solenoids hit five bars and play the Ode to Joy by Beethoven; in the program the tune is a row of letters."
+ },
+ "project": {
+  "format": 1,
+  "name": "A xylophone that plays itself",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.19,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "stmicroelectronics/uln2803a",
+    "at": [
+     127.06,
+     15.22
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "c",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     62,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     92,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "e",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     122,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "f",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     152,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "g",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     182,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -70,
+     -84
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "c",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "d",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "e",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "f",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "g",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "c",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "d",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "e",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "f",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "g",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bobin çekiç olur",
+    "en": "A coil becomes a hammer"
+   },
+   "text": {
+    "tr": "İtme bobinine 12 volt gelince içindeki demir çubuk fırlar, kesilince yay onu geri çeker. 40 Ω'luk bobin 300 mA ister, bir pin ise 20 mA verebilir.",
+    "en": "When a push solenoid gets 12 volts, its iron rod shoots out; when they are gone, a spring pulls it back. Its coil of 40 Ω wants 300 mA, but a pin can give 20 mA."
+   },
+   "pins": [
+    [
+     "c",
+     "+"
+    ],
+    [
+     "c",
+     "-"
+    ],
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden ULN2803A?",
+    "en": "Why the ULN2803A?"
+   },
+   "text": {
+    "tr": "Çekiç yalnız açılıp kapanır, yön değiştirmez; köprü gerekmez. Bu çipin içinde sekiz anahtar ve sekiz koruma diyodu hazır durur. Her anahtar 500 mA taşır ve yaklaşık 1 voltu kendine alır.",
+    "en": "A hammer is only on or off and never turns round, so it needs no bridge. This chip has eight switches and eight safety diodes ready inside. Each switch carries 500 mA and keeps about 1 volt for itself."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "OUT1"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "COMMON'ı unutma",
+    "en": "Do not forget COMMON"
+   },
+   "text": {
+    "tr": "Bobinin akımını bir anda kesince bobin geri teper ve yüksek gerilim üretir. COMMON 12 volta bağlıysa bu darbe diyotlardan güvenle geri döner.",
+    "en": "A coil kicks back with a high voltage when its current is cut off. With COMMON at 12 volts, this kick runs back safely through the diodes."
+   },
+   "pins": [
+    [
+     "drv",
+     "COMMON"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kısa vur",
+    "en": "Hit it briefly"
+   },
+   "text": {
+    "tr": "Çekiç yalnız 30 milisaniye iter. Daha uzun iterse çubuk tuşun üstünde kalır ve sesi boğar; bobin de boşuna ısınır.",
+    "en": "The hammer pushes for 30 milliseconds only. If it pushed longer, the rod would rest on the bar and choke the sound, and the coil would get hot for nothing."
+   },
+   "pins": [
+    [
+     "e",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nota yerine harf",
+    "en": "Letters as notes"
+   },
+   "text": {
+    "tr": "C do, D re, E mi, F fa, G sol demektir. Tire bir vuruş bekler. Düğmeye bas, sonra kendi şarkını yaz.",
+    "en": "C, D, E, F and G are the names of the bars. A dash waits one beat. Press the button, then write a song of your own."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 7;\nconst int HAMMERS[] = {6, 5, 4, 3, 2};      // C D E F G\nconst char SONG[] = \"EEFGGFEDCCDEE-DD\";\nconst int BEAT = 400;                       // ms\nconst int HIT = 30;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : HAMMERS) pinMode(pin, OUTPUT);\n}\n\nvoid hit(char note) {\n  int pin = HAMMERS[note - 'C'];            // C 0, D 1, E 2 olur\n  digitalWrite(pin, HIGH);\n  delay(HIT);\n  digitalWrite(pin, LOW);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  for (int i = 0; SONG[i] != 0; i++) {\n    unsigned long start = millis();\n    if (SONG[i] != '-') hit(SONG[i]);\n    while (millis() - start < BEAT) {}      // vuruşun sonunu bekle\n  }\n}\n",
+  "en": "const int BUTTON = 7;\nconst int HAMMERS[] = {6, 5, 4, 3, 2};      // C D E F G\nconst char SONG[] = \"EEFGGFEDCCDEE-DD\";\nconst int BEAT = 400;                       // ms\nconst int HIT = 30;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : HAMMERS) pinMode(pin, OUTPUT);\n}\n\nvoid hit(char note) {\n  int pin = HAMMERS[note - 'C'];            // C becomes 0, D 1, E 2\n  digitalWrite(pin, HIGH);\n  delay(HIT);\n  digitalWrite(pin, LOW);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  for (int i = 0; SONG[i] != 0; i++) {\n    unsigned long start = millis();\n    if (SONG[i] != '-') hit(SONG[i]);\n    while (millis() - start < BEAT) {}      // wait for the end of the beat\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki çekiç aynı anda vurabilir mi?",
+    "en": "Can two hammers hit at the same time?"
+   },
+   "answer": {
+    "tr": "Evet. İki bobin birlikte 600 mA ister; adaptör 2 A, çipin her anahtarı 0,5 A verir. Programda iki pini aynı anda 1 yapman yeter.",
+    "en": "Yes. Two coils together want 600 mA; the adapter gives 2 A and each switch of the chip carries 0.5 A. In the program you only set two pins to 1 at the same time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "milliamps": {
+    "e.+": [
+     -1,
+     1
+    ],
+    "c.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.026,
+   "milliamps": {
+    "e.+": [
+     255,
+     285
+    ],
+    "f.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1,
+   "milliamps": {
+    "e.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "milliamps": {
+    "e.+": [
+     255,
+     285
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "milliamps": {
+    "f.+": [
+     255,
+     285
+    ],
+    "e.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "milliamps": {
+    "g.+": [
+     255,
+     285
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "milliamps": {
+    "c.+": [
+     255,
+     285
+    ]
+   }
+  },
+  {
+   "run": 4,
+   "milliamps": {
+    "c.+": [
+     -1,
+     1
+    ],
+    "d.+": [
+     -1,
+     1
+    ],
+    "e.+": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

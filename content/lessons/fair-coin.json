@@ -1,0 +1,757 @@
+{
+ "id": "fair-coin",
+ "order": 566,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Adil yazı tura",
+  "en": "A fair coin"
+ },
+ "summary": {
+  "tr": "Düğmeyi bırakınca ya sarı ya yeşil yanar; ikisinin şansı tam eşittir, çünkü bir çip süreyi ikiye böler.",
+  "en": "Let go of the button and either yellow or green stays on; both have exactly the same chance, because a chip cuts the time in half."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fair coin",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "throw",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.21,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     105.37,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "clock",
+    "item": "texas-instruments/tlc551cp",
+    "at": [
+     118.27,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     120.61,
+     16.03
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     135.17,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1
+    }
+   },
+   {
+    "uid": "coin",
+    "item": "texas-instruments/cd4027be",
+    "at": [
+     153.83,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "heads",
+    "item": "generic/led-5mm",
+    "at": [
+     188.16,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     201.89,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "tails",
+    "item": "generic/led-5mm",
+    "at": [
+     211.02,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "g9"
+    ],
+    "to": [
+     "bb",
+     "g11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "g12"
+    ],
+    "to": [
+     "bb",
+     "g15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "d15"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "e14"
+    ],
+    "to": [
+     "bb",
+     "f14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "h25"
+    ],
+    "to": [
+     "bb",
+     "h14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "h23"
+    ],
+    "to": [
+     "bb",
+     "e34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "c43"
+    ],
+    "to": [
+     "bb",
+     "c30"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "e30"
+    ],
+    "to": [
+     "bb",
+     "f30"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "bb",
+     "h30"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saat hızlı ama adil değil",
+    "en": "A fast clock that is not fair"
+   },
+   "text": {
+    "tr": "Düğme basılıyken TLC551 saniyede 7400 kez vurur. Kondansatör 100 + 47 kΩ'dan dolar, yalnız 47 kΩ'dan boşalır; bu yüzden OUT sürenin yüzde 76'sında 1'dir. Bununla yazı tura atsaydın hep aynı taraf kazanırdı.",
+    "en": "While you hold the button the TLC551 beats 7400 times a second. Its capacitor fills through 100 + 47 kΩ but empties through 47 kΩ alone, so OUT is 1 for 76 percent of the time. If you tossed with that, the same side would win most of the time."
+   },
+   "pins": [
+    [
+     "clock",
+     "OUT"
+    ],
+    [
+     "cap",
+     "1"
+    ],
+    [
+     "throw",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her vuruşta çevir",
+    "en": "Turn it over at every beat"
+   },
+   "text": {
+    "tr": "CD4027'nin J ve K girişleri artıdadır. Bu durumda çip her yükselen vuruşta Q1'i ters çevirir, vuruşun ne kadar sürdüğüne bakmaz. İki vuruş arası hep aynı uzunlukta olduğu için Q1 tam yarı yarıya 1 ve 0 olur.",
+    "en": "J and K of the CD4027 are at plus. Then the chip turns Q1 over at every rising beat and does not care how long the beat lasts. From one beat to the next it always takes equally long, so Q1 is 1 for exactly half the time."
+   },
+   "pins": [
+    [
+     "coin",
+     "J1"
+    ],
+    [
+     "coin",
+     "K1"
+    ],
+    [
+     "coin",
+     "CLOCK1"
+    ],
+    [
+     "coin",
+     "Q1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "At ve bak",
+    "en": "Toss and look"
+   },
+   "text": {
+    "tr": "Basarken iki LED de yarım parlaklıkta görünür, çünkü saniyede binlerce kez yer değiştirirler. Bırakınca saat durur ve çip son hâlini saklar. İkinci hafızanın girişlerini GND'ye bağla.",
+    "en": "While you press, both LEDs look half bright, because they change places thousands of times a second. When you let go the clock stops, and the chip keeps what it had. Connect the inputs of the second memory to GND."
+   },
+   "pins": [
+    [
+     "heads",
+     "A"
+    ],
+    [
+     "tails",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Arka arkaya beş kez sarı geldi. Sonraki atışta yeşilin şansı artar mı?",
+    "en": "Yellow came five times in a row. Is green more likely now?"
+   },
+   "answer": {
+    "tr": "Hayır. Devre önceki atışları bilmez, şans yine yarı yarıyadır. Beş aynı sonuç da sandığından sık olur: her 16 denemede bir.",
+    "en": "No. The circuit knows nothing about earlier tosses, the chance is one half again. And five alike are not that rare: they come once in 16 tries."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "heads": false,
+    "tails": true
+   },
+   "volts": {
+    "clock.OUT": [
+     -0.05,
+     0.1
+    ]
+   },
+   "milliamps": {
+    "tails.A": [
+     2.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "throw": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.0001
+  },
+  {
+   "hold": {
+    "throw": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "heads": true,
+    "tails": false
+   }
+  },
+  {
+   "hold": {
+    "throw": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "hertz": {
+    "clock.OUT": [
+     7000,
+     7900
+    ]
+   },
+   "volts": {
+    "clock.OUT": [
+     4.3,
+     4.75
+    ],
+    "coin.Q1": [
+     2.25,
+     2.45
+    ],
+    "coin./Q1": [
+     2.2,
+     2.5
+    ]
+   },
+   "lit": {
+    "heads": true,
+    "tails": true
+   }
+  }
+ ]
+}

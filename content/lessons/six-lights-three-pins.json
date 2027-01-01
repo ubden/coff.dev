@@ -1,0 +1,464 @@
+{
+ "id": "six-lights-three-pins",
+ "order": 505,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Üç pinle altı ışık",
+  "en": "Six lights on three pins"
+ },
+ "summary": {
+  "tr": "Digispark'ın boştaki üç pini, bir halkanın çevresinde koşan altı LED'i yönetir.",
+  "en": "The three free pins of a Digispark run six LEDs, and a light races around in a ring."
+ },
+ "project": {
+  "format": 1,
+  "name": "Six lights on three pins",
+  "items": [
+   {
+    "uid": "spark",
+    "item": "digistump/digispark",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     48.5,
+     -17.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     53.07,
+     12.01
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     55.61,
+     14.55
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     58.15,
+     17.09
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "l1",
+    "item": "generic/led-5mm",
+    "at": [
+     79.98,
+     1.61
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l2",
+    "item": "generic/led-5mm",
+    "at": [
+     92.68,
+     1.61
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "l3",
+    "item": "generic/led-5mm",
+    "at": [
+     105.38,
+     1.61
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "l4",
+    "item": "generic/led-5mm",
+    "at": [
+     105.38,
+     20.63
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "l5",
+    "item": "generic/led-5mm",
+    "at": [
+     92.68,
+     20.63
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "l6",
+    "item": "generic/led-5mm",
+    "at": [
+     79.98,
+     20.63
+    ],
+    "rot": 180,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "spark",
+     "P0"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "spark",
+     "P1"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "spark",
+     "P2"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "c12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "c18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d13"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d22"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden Digispark?",
+    "en": "Why a Digispark?"
+   },
+   "text": {
+    "tr": "Digispark bir Uno'nun yanında tırnak kadardır, küçük bir model arabaya bile sığar. Ama altı pini vardır; ikisini USB, birini RESET kullanır, sana üçü kalır. Bu üç pinle altı LED'i ayrı ayrı yakacağız.",
+    "en": "Next to an Uno a Digispark is tiny; it even fits into a small model car. But it has six pins, two of them belong to USB and one to RESET, so three are left. With these three we light six LEDs one by one."
+   },
+   "pins": [
+    [
+     "spark",
+     "P0"
+    ],
+    [
+     "spark",
+     "P1"
+    ],
+    [
+     "spark",
+     "P2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ters duran çiftler",
+    "en": "Pairs in opposite directions"
+   },
+   "text": {
+    "tr": "Her iki pinin arasına, biri öbürüne ters duran iki LED tak. LED akımı tek yöne geçirir; hangi pin artıysa o yöndeki LED yanar. Üç pinden üç çift çıkar.",
+    "en": "Between every two pins sit two LEDs, one turned the other way round. An LED lets current through in one direction only, so the pin that is plus decides which one lights. Three pins make three pairs."
+   },
+   "pins": [
+    [
+     "l1",
+     "A"
+    ],
+    [
+     "l6",
+     "A"
+    ],
+    [
+     "l2",
+     "A"
+    ],
+    [
+     "l5",
+     "A"
+    ],
+    [
+     "l3",
+     "A"
+    ],
+    [
+     "l4",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üçüncü pin havada",
+    "en": "The third pin stands aside"
+   },
+   "text": {
+    "tr": "Program iki pini kullanırken üçüncüyü giriş yapar. Giriş neredeyse hiç akım almaz, sanki kablosu çıkmış gibidir. Bu yönteme charlieplexing denir.",
+    "en": "While two pins are at work the program makes the third one an input. An input takes almost no current, as if its wire were out. This method is called charlieplexing."
+   },
+   "pins": [
+    [
+     "spark",
+     "P0"
+    ],
+    [
+     "spark",
+     "P1"
+    ],
+    [
+     "spark",
+     "P2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımı hesapla",
+    "en": "Work out the current"
+   },
+   "text": {
+    "tr": "Akım iki dirençten geçer: (5 V - 2 V) / 300 Ω = 10 mA. Kartın kendi ışığı da P1'dedir: P1 artı olunca yanar, P1 havadayken bir LED'in çok hafif parlamasına yol açabilir.",
+    "en": "The current flows through two resistors: (5 V - 2 V) / 300 Ω = 10 mA. The light of the board hangs on P1 too: it comes on when P1 is plus, and while P1 stands aside it can make an LED glow very faintly."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const byte LIGHTS[6][2] = {   // artı pin, eksi pin\n  {0, 1}, {1, 2}, {2, 0},     // üst sıra, soldan sağa\n  {0, 2}, {2, 1}, {1, 0},     // alt sıra, sağdan sola\n};\n\nvoid setup() {\n}\n\nvoid flash(byte plus, byte minus) {\n  pinMode(plus, OUTPUT);\n  pinMode(minus, OUTPUT);     // çıkış olunca kendiliğinden LOW'dur\n  digitalWrite(plus, HIGH);\n  delay(100);\n  digitalWrite(plus, LOW);\n  pinMode(plus, INPUT);       // ikisi de yeniden kenara çekilir\n  pinMode(minus, INPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 6; i++) flash(LIGHTS[i][0], LIGHTS[i][1]);\n}\n",
+  "en": "const byte LIGHTS[6][2] = {   // plus pin, minus pin\n  {0, 1}, {1, 2}, {2, 0},     // upper row, left to right\n  {0, 2}, {2, 1}, {1, 0},     // lower row, right to left\n};\n\nvoid setup() {\n}\n\nvoid flash(byte plus, byte minus) {\n  pinMode(plus, OUTPUT);\n  pinMode(minus, OUTPUT);     // an output starts LOW by itself\n  digitalWrite(plus, HIGH);\n  delay(100);\n  digitalWrite(plus, LOW);\n  pinMode(plus, INPUT);       // both stand aside again\n  pinMode(minus, INPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 6; i++) flash(LIGHTS[i][0], LIGHTS[i][1]);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki LED'i aynı anda yakmak istersen?",
+    "en": "What if you want two LEDs on at the same time?"
+   },
+   "answer": {
+    "tr": "İkisini çok hızlı sırayla yakarsın, göz ikisini birden yanıyor sanır. Dört pinle bu yolla 4 x 3 = 12 LED yakılır.",
+    "en": "You light them in turn so fast that your eyes see both. With four pins this method runs 4 x 3 = 12 LEDs."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.05,
+   "lit": {
+    "l1": true,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   },
+   "milliamps": {
+    "l1.A": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": false,
+    "l2": true,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": true,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": true,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": true,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "l1": true,
+    "l6": false
+   }
+  }
+ ]
+}

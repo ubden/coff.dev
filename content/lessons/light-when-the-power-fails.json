@@ -1,0 +1,532 @@
+{
+ "id": "light-when-the-power-fails",
+ "order": 617,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Elektrik kesilince yanan ışık",
+  "en": "A light for the power cut"
+ },
+ "summary": {
+  "tr": "Adaptör çalıştıkça röle pilli ışığı kapalı tutar; elektrik kesilince röle bırakır ve ışık kendiliğinden yanar. Program yok.",
+  "en": "While the adapter runs, a relay keeps the battery light off; when the power fails the relay lets go and the light comes on by itself. No program."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light for the power cut",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     12.19,
+     22.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "light1",
+    "item": "generic/led-5mm",
+    "at": [
+     21.32,
+     9.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     35.05,
+     22.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "light2",
+    "item": "generic/led-5mm",
+    "at": [
+     44.18,
+     9.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     22.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "light3",
+    "item": "generic/led-5mm",
+    "at": [
+     67.04,
+     9.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "relay",
+    "item": "joy-it/ky-019",
+    "at": [
+     -60.5,
+     -1.85
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "down",
+    "item": "generic/lm2596-module",
+    "at": [
+     -137,
+     10.65
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5
+    }
+   },
+   {
+    "uid": "mains",
+    "item": "generic/toggle-switch",
+    "at": [
+     -89.9,
+     -39.85
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -330,
+     40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -6.75,
+     76.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "down",
+     "IN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "down",
+     "IN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "down",
+     "OUT+"
+    ],
+    "to": [
+     "mains",
+     "2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "mains",
+     "1"
+    ],
+    "to": [
+     "relay",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mains",
+     "1"
+    ],
+    "to": [
+     "relay",
+     "S"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "down",
+     "OUT-"
+    ],
+    "to": [
+     "relay",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relay",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rölenin boştaki ucu",
+    "en": "The resting contact"
+   },
+   "text": {
+    "tr": "Rölede COM, akım yokken NC ile, bobin çekince NO ile birleşir. Işığı NC'ye bağladık: röle güçsüz kalınca yanar. Tersini düşünmek gerek, bu işin bütün sırrı budur.",
+    "en": "In a relay COM touches NC while the coil is off, and NO when it pulls. We connect the light to NC: it shines when the relay has no power. Thinking the other way round is the whole trick."
+   },
+   "pins": [
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ayrı devre",
+    "en": "Two separate circuits"
+   },
+   "text": {
+    "tr": "Adaptörden gelen 5 volt yalnız bobini besler. Pil yalnız ışığı besler. İkisi birbirine hiç değmez, GND bile ortak değildir; rölenin güzelliği de buradadır.",
+    "en": "The 5 volts of the adapter feed only the coil. The battery feeds only the lights. The two never touch, not even at GND, and that is the beauty of a relay."
+   },
+   "pins": [
+    [
+     "relay",
+     "S"
+    ],
+    [
+     "relay",
+     "+"
+    ],
+    [
+     "relay",
+     "-"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç ışık",
+    "en": "Three lights"
+   },
+   "text": {
+    "tr": "Her beyaz LED'in kendi 150 Ω'u var: (6 - 3) / 150 = 20 mA. Üçü 60 mA çeker; dört kalem pil bunu 40 saatten uzun taşır.",
+    "en": "Each white LED has its own 150 Ω: (6 - 3) / 150 = 20 mA. The three take 60 mA, and four AA batteries keep that up for more than 40 hours."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "light1",
+     "A"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "light2",
+     "A"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "light3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektriği kes",
+    "en": "Cut the power"
+   },
+   "text": {
+    "tr": "Anahtar burada elektrik kesintisini oynar; gerçek kutuda ona gerek yoktur, adaptörü prizden çekmen yeter. Ayda bir böyle dene: kesinti gecesi pilin bittiğini öğrenmek istemezsin.",
+    "en": "Here the switch plays the power cut; the real box does not need it, you just unplug the adapter. Test it like that once a month: you do not want to find the batteries empty on the night of a power cut."
+   },
+   "pins": [
+    [
+     "mains",
+     "1"
+    ],
+    [
+     "mains",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu kutu bekleme sırasında ne kadar harcar?",
+    "en": "How much does the box use while it waits?"
+   },
+   "answer": {
+    "tr": "Röle 5 voltta 71 mA çeker: 0,36 watt. Çeviricinin kaybıyla birlikte yılda 4 kilowattsaat kadar eder. Pil ise hiç harcanmaz, çünkü NC açıktır.",
+    "en": "The relay takes 71 mA at 5 volts: 0.36 watts. With the losses of the converter that is about 4 kilowatt hours a year. The batteries give nothing at all, because NC is open."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "light1": false,
+    "light2": false,
+    "light3": false
+   },
+   "volts": {
+    "relay.+": [
+     4.9,
+     5.1
+    ]
+   },
+   "milliamps": {
+    "battery.+": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mains": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "light1": true,
+    "light2": true,
+    "light3": true
+   },
+   "milliamps": {
+    "light1.A": [
+     17,
+     21
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mains": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "light1": false,
+    "light2": false,
+    "light3": false
+   }
+  }
+ ]
+}

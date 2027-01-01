@@ -1,0 +1,360 @@
+{
+ "id": "light-that-repeats-your-hand",
+ "order": 500,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Elini tekrar eden ışık",
+  "en": "A light that repeats your hand"
+ },
+ "summary": {
+  "tr": "Düğmeye basıp ışığı elinle oynat; bırakınca kart aynı hareketi durmadan tekrarlar.",
+  "en": "Hold the button and play with the light by hand; let go, and the board repeats your moves for ever."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light that repeats your hand",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-every",
+    "at": [
+     13.325,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     45.19,
+     17.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     57.91,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     65.53,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     74.66,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f26"
+    ],
+    "to": [
+     "bb",
+     "e25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı ve parçaları tak",
+    "en": "Plug in the board and the parts"
+   },
+   "text": {
+    "tr": "Nano Every'yi breadboard'un sol ucuna tak. Potansiyometrenin kenar bacakları 5 V ile GND'ye, orta bacağı A0'a gider. Düğme D2 ile GND arasındadır, LED 220 Ω dirençle D3'e bağlıdır, akımı 14 mA olur.",
+    "en": "Plug the Nano Every into the left end of the breadboard. The outer legs of the potentiometer go to 5 V and GND, the middle one to A0. The button sits between D2 and GND, and the LED hangs on D3 with a 220 Ω resistor, which lets 14 mA through."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "nano",
+     "D3"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareketini kaydet",
+    "en": "Record your moves"
+   },
+   "text": {
+    "tr": "Düğmeyi basılı tut ve potansiyometreyi çevir: mum gibi titret, yavaşça yükselt ya da birden söndür. Program saniyede 100 kez elinin yerini yazar.",
+    "en": "Hold the button and turn the knob: flicker like a candle, rise slowly or go dark at once. The program writes down where your hand is, 100 times a second."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden Uno değil?",
+    "en": "Why not an Uno?"
+   },
+   "text": {
+    "tr": "50 saniyelik kayıt 5000 bayt tutar. Uno'nun belleği (RAM) 2048 bayttır, 20 saniyeye bile yetmez. Nano Every'nin belleği 6144 bayttır; boyu ve pinleri küçük Nano ile aynıdır.",
+    "en": "A recording of 50 seconds takes 5000 bytes. The memory (RAM) of an Uno has 2048, not even enough for 20 seconds. The Nano Every has 6144, with the size and the pins of the small Nano."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = A0;\nconst int BUTTON_PIN = 2;\nconst int LIGHT_PIN = 3;\nconst int MOST = 5000;   // 50 saniye\n\nbyte moves[MOST];        // 5000 bayt, Uno'ya sığmaz\nint count = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n}\n\nvoid record() {\n  count = 0;\n  while (digitalRead(BUTTON_PIN) == LOW && count < MOST) {\n    moves[count] = analogRead(KNOB_PIN) / 4;   // 0-1023 yerine 0-255: bir bayta sığar\n    analogWrite(LIGHT_PIN, moves[count]);\n    count++;\n    delay(10);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) record();\n  for (int i = 0; i < count && digitalRead(BUTTON_PIN) == HIGH; i++) {\n    analogWrite(LIGHT_PIN, moves[i]);\n    delay(10);\n  }\n}\n",
+  "en": "const int KNOB_PIN = A0;\nconst int BUTTON_PIN = 2;\nconst int LIGHT_PIN = 3;\nconst int MOST = 5000;   // 50 seconds\n\nbyte moves[MOST];        // 5000 bytes, too many for an Uno\nint count = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n}\n\nvoid record() {\n  count = 0;\n  while (digitalRead(BUTTON_PIN) == LOW && count < MOST) {\n    moves[count] = analogRead(KNOB_PIN) / 4;   // 0-255 instead of 0-1023: fits in one byte\n    analogWrite(LIGHT_PIN, moves[count]);\n    count++;\n    delay(10);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) record();\n  for (int i = 0; i < count && digitalRead(BUTTON_PIN) == HIGH; i++) {\n    analogWrite(LIGHT_PIN, moves[i]);\n    delay(10);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fiş çekilince kayıt ne olur?",
+    "en": "What happens to the recording when you pull the plug?"
+   },
+   "answer": {
+    "tr": "Silinir. RAM yalnız elektrik varken hatırlar. Kalması gereken şeyi EEPROM'a yazarsın; bu kartta orası 256 bayttır.",
+    "en": "It is gone. RAM remembers only while there is power. What has to stay goes into the EEPROM, which has 256 bytes on this board."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.25,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": true
+   }
+  }
+ ]
+}

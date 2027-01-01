@@ -1,0 +1,229 @@
+{
+ "id": "roman-numbers",
+ "order": 652,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Roma rakamı çevirici",
+  "en": "Roman numbers, both ways"
+ },
+ "summary": {
+  "tr": "2027 yaz, MMXXVII çıksın; MCMXCIX yaz, 1999 çıksın. Yanlış yazılan rakamı da yakalar.",
+  "en": "Write 2027 and get MMXXVII; write MCMXCIX and get 1999. It also catches a number that is spelled wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "Roman numbers, both ways",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-pico",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "dfrobot/dfr0486",
+    "at": [
+     -7.9,
+     55.7
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "SDA GPIO4'e, SCL GPIO5'e, VCC 3V3 pinine, GND kartın GND pinine gider. Dört kablo yeter, breadboard gerekmez. ssd1306.py dosyasını karta yükle.",
+    "en": "SDA goes to GPIO4, SCL to GPIO5, VCC to the pin 3V3 and GND to GND of the board. Four wires are enough, no breadboard is needed. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ],
+    [
+     "esp",
+     "GPIO5"
+    ],
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Büyükten küçüğe 13 çift",
+    "en": "13 pairs from large to small"
+   },
+   "text": {
+    "tr": "SIGNS listesi en büyük sayıdan başlar. 2027'den iki kez 1000, iki kez 10, bir kez 5, iki kez 1 çıkar: MM XX V II.",
+    "en": "The list SIGNS begins with the largest value. From 2027 you can take 1000 twice, 10 twice, 5 once and 1 twice: MM XX V II."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geri dönüş, yazımı sınar",
+    "en": "The way back checks the spelling"
+   },
+   "text": {
+    "tr": "IIII yazarsan program 4 bulur. Sonra 4'ü yeniden Roma rakamına çevirir, IV çıkar. IV ile IIII aynı değildir, demek ki yazım yanlıştır.",
+    "en": "Write IIII and the program finds 4. Then it turns 4 back into a Roman number and gets IV. IV is not IIII, so the spelling was wrong."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nSIGNS = ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, 'XC'), (50, 'L'),\n         (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I'))\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef to_roman(number):\n    text = ''\n    for value, sign in SIGNS:\n        while number >= value:\n            text += sign\n            number -= value\n    return text\n\n\ndef to_number(text):\n    number = 0\n    for value, sign in SIGNS:\n        while text.startswith(sign):\n            number += value\n            text = text[len(sign):]      # okunan harfleri kes\n    return number\n\n\nprint('2027 ya da MMXXVII gibi bir sayı yaz')\nwhile True:\n    text = input().strip().upper()\n    number = int(text) if text.isdigit() else to_number(text)\n    roman = to_roman(number) if number < 4000 else ''\n    if not roman or text not in (str(number), roman):\n        print(text, 'olmadı. 1 ile 3999 arasında bir sayı yaz')\n        continue\n    print(number, '=', roman)\n    screen.fill(0)\n    for row, line in ((16, str(number)), (40, roman)):\n        screen.text(line, 64 - len(line) * 4, row)      # harf 8 nokta; ortala\n    screen.show()\n",
+  "en": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nSIGNS = ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, 'XC'), (50, 'L'),\n         (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I'))\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef to_roman(number):\n    text = ''\n    for value, sign in SIGNS:\n        while number >= value:\n            text += sign\n            number -= value\n    return text\n\n\ndef to_number(text):\n    number = 0\n    for value, sign in SIGNS:\n        while text.startswith(sign):\n            number += value\n            text = text[len(sign):]      # cut off the letters just read\n    return number\n\n\nprint('Write a number like 2027 or MMXXVII')\nwhile True:\n    text = input().strip().upper()\n    number = int(text) if text.isdigit() else to_number(text)\n    roman = to_roman(number) if number < 4000 else ''\n    if not roman or text not in (str(number), roman):\n        print(text, 'is no good. Write a number from 1 to 3999')\n        continue\n    print(number, '=', roman)\n    screen.fill(0)\n    for row, line in ((16, str(number)), (40, roman)):\n        screen.text(line, 64 - len(line) * 4, row)      # a letter has 8 dots; centre the line\n    screen.show()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "SIGNS küçükten büyüğe sıralı olsaydı 2027 nasıl çıkardı?",
+    "en": "What would 2027 look like if SIGNS went from small to large?"
+   },
+   "answer": {
+    "tr": "Program 2027 kez 1 çıkarır ve arka arkaya 2027 tane I yazardı. Büyükten başlamak en kısa yazımı verir.",
+    "en": "The program would take away 1 as often as it can and write the letter I 2027 times. Starting with the largest gives the shortest spelling."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Write a number"
+  },
+  {
+   "send": "2027",
+   "run": 0.2,
+   "said": "2027 = MMXXVII",
+   "drawn": {
+    "oled": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "send": "mcmxcix",
+   "run": 0.2,
+   "said": "1999 = MCMXCIX",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "send": "3888",
+   "run": 0.2,
+   "said": "3888 = MMMDCCCLXXXVIII",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "send": "IIII",
+   "run": 0.2,
+   "said": "IIII is no good",
+   "unsaid": "="
+  },
+  {
+   "send": "4000",
+   "run": 0.2,
+   "said": "4000 is no good",
+   "unsaid": "="
+  },
+  {
+   "send": "hello",
+   "run": 0.2,
+   "said": "HELLO is no good",
+   "unsaid": "="
+  }
+ ]
+}

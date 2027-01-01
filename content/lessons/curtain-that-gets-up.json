@@ -1,0 +1,609 @@
+{
+ "id": "curtain-that-gets-up",
+ "order": 592,
+ "minutes": 45,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sabah açılan perde",
+  "en": "A curtain that gets up early"
+ },
+ "summary": {
+  "tr": "Perde 7:00'de açılır, 20:30'da kapanır; elektrik kesilse de geri gelince ne yapacağını bilir.",
+  "en": "The curtain opens at 7:00 and closes at 20:30, and after a power cut it still knows what to do."
+ },
+ "project": {
+  "format": 1,
+  "name": "A curtain that gets up early",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/max14870-carrier",
+    "at": [
+     123.65,
+     20.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "clock",
+    "item": "adafruit/pcf8523-breakout",
+    "at": [
+     16.765,
+     -41.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "openEnd",
+    "item": "omron/ss-5gl",
+    "at": [
+     106,
+     -45.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shutEnd",
+    "item": "omron/ss-5gl",
+    "at": [
+     142,
+     -45.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/jgb37-520-12v",
+    "at": [
+     142,
+     88
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -50,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "clock",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "openEnd",
+     "NC"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "openEnd",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "shutEnd",
+     "NC"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "shutEnd",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücüsü",
+    "en": "The motor and its driver"
+   },
+   "text": {
+    "tr": "Perdeyi 12 voltluk dişli motor çeker: boşta 50 mA, kalkarken 1,2 A. MAX14870 kartı 1,7 A'i sürekli taşır ve 12 voltun yarım volttan azını kendine alır. Mantığı için ayrı besleme istemez.",
+    "en": "A 12 volt gear motor pulls the curtain: 50 mA when it runs free, 1.2 A when it starts. The MAX14870 board carries 1.7 A all the time and keeps less than half a volt of the 12 for itself. Its logic needs no supply of its own."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Git ve hangi yöne",
+    "en": "Go, and which way"
+   },
+   "text": {
+    "tr": "PWM = 1 \"git\", DIR ise yön demektir. PWM 0 olunca sürücü motorun iki telini birleştirir; bu fren olur ve perde anahtarı ezmeden durur. EN GND'dedir, sürücü hep çalışır durumdadır.",
+    "en": "PWM = 1 means \"go\" and DIR is the direction. With PWM at 0 the driver joins the two wires of the motor; that is a brake, and the curtain stops before it crushes the switch. EN sits at GND, which keeps the driver on."
+   },
+   "pins": [
+    [
+     "drv",
+     "PWM"
+    ],
+    [
+     "drv",
+     "DIR"
+    ],
+    [
+     "drv",
+     "EN"
+    ],
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki uçta birer anahtar",
+    "en": "A switch at each end"
+   },
+   "text": {
+    "tr": "Perde sonuna gelince küçük anahtara basar. Yolda anahtar kapalıdır ve pin 0 okunur. Basılınca açılır, pin 1 olur ve motor durur. Kablo koparsa da 1 okunur: motor yine durur.",
+    "en": "At the end of its way the curtain presses a small switch. On the way the switch is closed and the pin reads 0. Pressed, it opens, the pin reads 1 and the motor stops. A broken wire reads 1 as well, so the motor stops then too."
+   },
+   "pins": [
+    [
+     "openEnd",
+     "NC"
+    ],
+    [
+     "openEnd",
+     "COM"
+    ],
+    [
+     "shutEnd",
+     "NC"
+    ],
+    [
+     "shutEnd",
+     "COM"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat kendi piliyle çalışır",
+    "en": "The clock has its own battery"
+   },
+   "text": {
+    "tr": "PCF8523 saati küçük bir pille sayar ve elektrik kesilse de durmaz. İlk açılışta bilgisayarının saatini alır. Denemek için seri ekrana 6 59 50 yaz: on saniye sonra perde açılır.",
+    "en": "The PCF8523 counts the time with a small battery of its own and does not stop in a power cut. At first it takes the time of your computer. To try it, type 6 59 50 into the serial window: ten seconds later the curtain opens."
+   },
+   "pins": [
+    [
+     "clock",
+     "VIN"
+    ],
+    [
+     "clock",
+     "GND"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doğru soruyu sor",
+    "en": "Ask the right question"
+   },
+   "text": {
+    "tr": "Program \"saat tam 7:00 mi?\" diye sormaz. \"Şu anda açık mı olmalı?\" diye sorar. Elektrik 6:50'de kesilip 8:00'de gelirse ilk soru 7:00'yi kaçırır, ikincisi perdeyi hemen açar.",
+    "en": "The program does not ask \"is it exactly 7:00?\". It asks \"should it be open now?\". When the power goes at 6:50 and comes back at 8:00, the first question has missed 7:00, but the second one opens the curtain at once."
+   },
+   "pins": [
+    [
+     "uno",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <RTClib.h>\n\nconst int OPEN_END = 2;                // perde sona gelince 1\nconst int SHUT_END = 3;\nconst int WAY = 4;                     // DIR\nconst int GO = 5;                      // PWM\nconst int OPENS = 7 * 60;              // gece yarısından beri dakika\nconst int CLOSES = 20 * 60 + 30;\n\nRTC_PCF8523 rtc;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OPEN_END, INPUT_PULLUP);\n  pinMode(SHUT_END, INPUT_PULLUP);\n  pinMode(WAY, OUTPUT);\n  pinMode(GO, OUTPUT);\n  rtc.begin();\n  if (!rtc.initialized() || rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.start();\n}\n\nvoid loop() {\n  if (Serial.available()) {            // saati ayarla, örneğin 6 59 50\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  int today = now.hour() * 60 + now.minute();\n  bool open = today >= OPENS && today < CLOSES;      // şu anda açık mı olmalı?\n  bool there = digitalRead(open ? OPEN_END : SHUT_END) == HIGH;\n\n  digitalWrite(WAY, open);\n  digitalWrite(GO, !there);\n  delay(20);\n}\n",
+  "en": "#include <RTClib.h>\n\nconst int OPEN_END = 2;                // 1 when the curtain is at the end\nconst int SHUT_END = 3;\nconst int WAY = 4;                     // DIR\nconst int GO = 5;                      // PWM\nconst int OPENS = 7 * 60;              // minutes since midnight\nconst int CLOSES = 20 * 60 + 30;\n\nRTC_PCF8523 rtc;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OPEN_END, INPUT_PULLUP);\n  pinMode(SHUT_END, INPUT_PULLUP);\n  pinMode(WAY, OUTPUT);\n  pinMode(GO, OUTPUT);\n  rtc.begin();\n  if (!rtc.initialized() || rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.start();\n}\n\nvoid loop() {\n  if (Serial.available()) {            // set the clock, such as 6 59 50\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  int today = now.hour() * 60 + now.minute();\n  bool open = today >= OPENS && today < CLOSES;      // should it be open now?\n  bool there = digitalRead(open ? OPEN_END : SHUT_END) == HIGH;\n\n  digitalWrite(WAY, open);\n  digitalWrite(GO, !there);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Perde hafta sonu 9:00'da açılsın. Neyi eklersin?",
+    "en": "The curtain should open at 9:00 at the weekend. What do you add?"
+   },
+   "answer": {
+    "tr": "now.dayOfTheWeek() günü söyler: 0 pazar, 6 cumartesi. O günlerde 7 * 60 yerine 9 * 60 kullanırsın.",
+    "en": "now.dayOfTheWeek() tells the day: 0 is Sunday, 6 is Saturday. On those days you use 9 * 60 in place of 7 * 60."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "shutEnd": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "send": "6 59 58\n",
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "run": 2.5,
+   "rpm": {
+    "motor": [
+     33,
+     35.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "shutEnd": {}
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     33,
+     35.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "openEnd": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "send": "20 29 59\n",
+   "run": 2.5,
+   "rpm": {
+    "motor": [
+     -35.5,
+     -33
+    ]
+   }
+  },
+  {
+   "hold": {
+    "openEnd": {},
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 1.5,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 3,
+   "rpm": {
+    "motor": [
+     -35.5,
+     -33
+    ]
+   }
+  },
+  {
+   "hold": {
+    "shutEnd": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "send": "8 0 0\n",
+   "run": 2,
+   "rpm": {
+    "motor": [
+     33,
+     35.5
+    ]
+   }
+  }
+ ]
+}

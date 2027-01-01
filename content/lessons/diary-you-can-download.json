@@ -1,0 +1,242 @@
+{
+ "id": "diary-you-can-download",
+ "order": 630,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "İndirilen günlük",
+  "en": "A diary you can download"
+ },
+ "summary": {
+  "tr": "Kart gece boyunca sıcaklığı bir dosyaya yazar. Sabah dosyayı indirir, tablo programında grafiğini çizersin.",
+  "en": "All night the board writes the temperature into a file. In the morning you download it and draw a chart in a spreadsheet."
+ },
+ "project": {
+  "format": 1,
+  "name": "A diary you can download",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "sparkfun/thing-plus-esp32-c6",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "sensor",
+    "item": "sparkfun/tmp117-qwiic",
+    "at": [
+     -1.27,
+     -55.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çok hassas bir termometre",
+    "en": "A very exact thermometer"
+   },
+   "text": {
+    "tr": "TMP117 en çok 0,1 derece yanılır ve 0,01 derecelik değişimi gösterir. İki kartta da Qwiic yuvası vardır, tek bir hazır kablo yeter; burada aynı dört teli ayrı ayrı görürsün. Kütüphane: SparkFun TMP117.",
+    "en": "The TMP117 is wrong by 0.1 degrees at most and shows changes of 0.01. Both boards have a Qwiic socket, so one ready-made cable will do; here you see its four wires one by one. Library: SparkFun TMP117."
+   },
+   "pins": [
+    [
+     "sensor",
+     "3V3"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değişken unutur, dosya unutmaz",
+    "en": "A variable forgets, a file does not"
+   },
+   "text": {
+    "tr": "LittleFS kartın belleğinde küçük bir disk açar. \"a\" harfi sona ekle demektir. close() deyince satır gerçekten yazılmış olur; fiş çekilse de orada kalır.",
+    "en": "LittleFS makes a small disk in the memory of the board. The letter \"a\" means: add at the end. After close() the line is really written and stays even if the plug is pulled."
+   }
+  },
+  {
+   "title": {
+    "tr": "CSV: virgülle ayrılmış yazı",
+    "en": "CSV: text with commas"
+   },
+   "text": {
+    "tr": "Her satırda saniye ve sıcaklık vardır, arada virgül. Tablo programları bunu iki sütun olarak açar. Saniye yeniden 0'dan başlıyorsa o an elektrik kesilmiş demektir.",
+    "en": "Each line holds the seconds and the temperature with a comma in between. Spreadsheets open that as two columns. If the seconds start again at 0, the power was out at that moment."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gece için yavaşlat",
+    "en": "Slow it down for the night"
+   },
+   "text": {
+    "tr": "Denemek için 2 saniyede bir yazar. Gece için 2000 yerine 600000 yaz: on dakikada bir satır, sabaha 50 satır kadar. Belleğin her yeri 100 000 kez kadar yazılabilir, böylesi yıllarca yeter.",
+    "en": "For trying it writes every 2 seconds. For the night write 600000 instead of 2000: a line every ten minutes, about 50 by morning. Each spot of the memory can be written some 100,000 times, so that lasts for years."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <LittleFS.h>\n#include <Wire.h>\n#include <SparkFun_TMP117.h>\n\nconst unsigned long EVERY = 2000;           // gece için 600000\nconst char DIARY[] = \"/diary.csv\";\n\nTMP117 sensor;\nWebServer server(80);\nunsigned long last = 0;\n\nvoid writeLine() {\n  bool isNew = !LittleFS.exists(DIARY);\n  File file = LittleFS.open(DIARY, \"a\");    // a: sona ekle\n  if (isNew) file.println(\"saniye,derece\");\n  file.println(String(millis() / 1000) + \",\" + String(sensor.readTempC(), 2));\n  file.close();\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>\" + String(sensor.readTempC(), 1) + \" °C</h1>\";\n  page += \"<p><a href='/diary.csv' download>Günlüğü indir</a></p>\";\n  page += \"<form action='/clear' method='post'><button>Yeni günlük başlat</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid sendDiary() {\n  File file = LittleFS.open(DIARY, \"r\");\n  server.streamFile(file, \"text/csv\");\n  file.close();\n}\n\nvoid clearDiary() {\n  LittleFS.remove(DIARY);\n  writeLine();\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  LittleFS.begin(true);                     // true: ilk seferde diski hazırla\n  Wire.begin();\n  while (!sensor.begin()) {\n    Serial.println(\"Sensör yok, kablolara bak\");\n    delay(1000);\n  }\n  while (!sensor.dataReady()) delay(10);    // ilk ölçümü bekle, öncesinde -256 der\n  writeLine();\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n  server.on(\"/\", showPage);\n  server.on(\"/diary.csv\", sendDiary);\n  server.on(\"/clear\", HTTP_POST, clearDiary);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - last < EVERY) return;\n  last = millis();\n  writeLine();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <LittleFS.h>\n#include <Wire.h>\n#include <SparkFun_TMP117.h>\n\nconst unsigned long EVERY = 2000;           // 600000 for the night\nconst char DIARY[] = \"/diary.csv\";\n\nTMP117 sensor;\nWebServer server(80);\nunsigned long last = 0;\n\nvoid writeLine() {\n  bool isNew = !LittleFS.exists(DIARY);\n  File file = LittleFS.open(DIARY, \"a\");    // a: add at the end\n  if (isNew) file.println(\"seconds,degrees\");\n  file.println(String(millis() / 1000) + \",\" + String(sensor.readTempC(), 2));\n  file.close();\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>\" + String(sensor.readTempC(), 1) + \" °C</h1>\";\n  page += \"<p><a href='/diary.csv' download>Download the diary</a></p>\";\n  page += \"<form action='/clear' method='post'><button>Begin a new diary</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid sendDiary() {\n  File file = LittleFS.open(DIARY, \"r\");\n  server.streamFile(file, \"text/csv\");\n  file.close();\n}\n\nvoid clearDiary() {\n  LittleFS.remove(DIARY);\n  writeLine();\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  LittleFS.begin(true);                     // true: prepare the disk the first time\n  Wire.begin();\n  while (!sensor.begin()) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(1000);\n  }\n  while (!sensor.dataReady()) delay(10);    // wait for the first value, before that it says -256\n  writeLine();\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n  server.on(\"/\", showPage);\n  server.on(\"/diary.csv\", sendDiary);\n  server.on(\"/clear\", HTTP_POST, clearDiary);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - last < EVERY) return;\n  last = millis();\n  writeLine();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Excel her şeyi tek sütuna yazdı. Neden?",
+    "en": "Excel put everything into one column. Why?"
+   },
+   "answer": {
+    "tr": "Türkiye'de ondalık virgülle yazılır, 21,5 gibi; Excel de sütunları noktalı virgülle ayrılmış bekler. Veri, Metinden seçeneğiyle aç, ayırıcı olarak virgülü, ondalık için noktayı seç.",
+    "en": "In countries that write 21,5 instead of 21.5 Excel expects semicolons between the columns. Open the file with Data, From Text, and choose the comma as separator and the point for decimals."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 6,
+   "said": "http://192.168.1.100",
+   "unsaid": "No sensor"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/diary.csv"
+   },
+   "run": 0.2,
+   "page": [
+    "seconds,degrees",
+    "0,21.50",
+    ",21.50"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 17.25
+     }
+    },
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 17.25
+     }
+    },
+    "esp": {}
+   },
+   "run": 6,
+   "said": "http://192.168.1.100"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/diary.csv"
+   },
+   "run": 0.2,
+   "page": [
+    "seconds,degrees",
+    ",21.50",
+    ",17.25"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/clear",
+    "method": "POST"
+   },
+   "run": 0.2
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.2,
+   "page": "17.3 °C"
+  }
+ ]
+}

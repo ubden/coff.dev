@@ -1,0 +1,313 @@
+{
+ "id": "good-morning-from-far",
+ "order": 510,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uzaktan günaydın",
+  "en": "A good morning from far away"
+ },
+ "summary": {
+  "tr": "Büyükannen sabah düğmeye basınca senin ışığın yeşile döner; arada kaç kilometre olduğu önemsizdir.",
+  "en": "When your grandmother presses a button in the morning, your light turns green, however many miles lie between you."
+ },
+ "project": {
+  "format": 1,
+  "name": "A good morning from far away",
+  "items": [
+   {
+    "uid": "mkr",
+    "item": "arduino/mkr-wifi-1010",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     45,
+     4.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     72.43,
+     27.29
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     169,
+     4.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "home",
+    "item": "adafruit/qt-py-esp32-c3",
+    "at": [
+     174.89,
+     19.28
+    ],
+    "rot": 270,
+    "code": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst char TOPIC[] = \"coff-7391/grandma/morning\";\nconst int BUZZER_PIN = MOSI;\nconst unsigned long DAY = 24UL * 60 * 60 * 1000;\n\nWiFiClient line;\nPubSubClient post(line);\nunsigned long heard = 0;\nbool fine = false;\n\nvoid arrived(char* topic, byte* text, unsigned int length) {\n  fine = true;\n  heard = millis();\n  tone(BUZZER_PIN, 880, 400);\n  Serial.println(\"She is up\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n  post.setCallback(arrived);\n}\n\nvoid loop() {\n  if (!post.connected() && post.connect(\"coff-7391-home\")) post.subscribe(TOPIC);\n  post.loop();\n  if (fine && millis() - heard > DAY) fine = false;\n  if (fine) rgbLedWrite(RGB_BUILTIN, 0, 30, 0);\n  else rgbLedWrite(RGB_BUILTIN, 30, 10, 0);\n  delay(50);\n}\n"
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     201.51,
+     26.34
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     209.93,
+     8.1
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mkr",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mkr",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb2",
+     "j5"
+    ],
+    "to": [
+     "bb2",
+     "j12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb2",
+     "j3"
+    ],
+    "to": [
+     "bb2",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb2",
+     "j19"
+    ],
+    "to": [
+     "bb2",
+     "R-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Büyükannenin kartı",
+    "en": "The board of your grandmother"
+   },
+   "text": {
+    "tr": "MKR WiFi 1010'da WiFi ile birlikte pil yuvası ve şarj devresi vardır; elektrik kesilse de çalışır. Uno'da ikisi de yok. Tek düğme D7 ile GND arasındadır.",
+    "en": "The MKR WiFi 1010 has WiFi together with a battery socket and a charger, so it goes on when the power fails. An Uno has neither. A single button sits between D7 and GND."
+   },
+   "pins": [
+    [
+     "mkr",
+     "D7"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "mkr",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Senin kartın",
+    "en": "Your own board"
+   },
+   "text": {
+    "tr": "QT Py ESP32-C3'ün üstünde renkli bir ışık var, sen yalnız bir buzzer eklersin. Turuncu: henüz haber yok. Haber gelince öter ve yeşile döner, 24 saat sonra yeniden turuncu olur.",
+    "en": "The QT Py ESP32-C3 has a colour light of its own, you only add a buzzer. Orange means no news yet. When the news comes it beeps and turns green, and after 24 hours it is orange again."
+   },
+   "pins": [
+    [
+     "home",
+     "MOSI"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aradaki postane",
+    "en": "The post office in between"
+   },
+   "text": {
+    "tr": "İki ev birbirini doğrudan göremez. İkisi de internetteki bir MQTT sunucusuna bağlanır: biri bir başlığa yazar, öteki o başlığı dinler. Kart yeniden başlarsa turuncuyla başlar; sunucudan eski bir haberi yeni sanmasın diye mesajı orada saklatmıyoruz.",
+    "en": "Two homes cannot see each other directly. Both join an MQTT server on the internet: one writes to a topic, the other listens to it. The server could keep the last message, but we do not ask for that: a board that restarts would take old news for new."
+   },
+   "pins": [
+    [
+     "mkr",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlığı değiştir",
+    "en": "Change the topic"
+   },
+   "text": {
+    "tr": "Bu sunucu herkese açıktır ve başlığı bilen herkes okuyabilir. 7391 yerine kendi uzun sayını yaz, gizli bir şey gönderme. MKR'nin pil yuvasına yalnız 3,7 V'luk, korumalı bir Li-Po tak ve artıyla eksiyi kontrol et.",
+    "en": "This server is open to everybody, and whoever knows the topic can read it. Put a long number of your own instead of 7391 and send nothing secret. Into the battery socket of the MKR goes only a protected 3.7 V Li-Po; check plus and minus first."
+   },
+   "pins": [
+    [
+     "mkr",
+     "BAT"
+    ],
+    [
+     "mkr",
+     "GND_BAT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiNINA.h>\n#include <PubSubClient.h>\n\nconst char TOPIC[] = \"coff-7391/grandma/morning\";\nconst int BUTTON_PIN = 7;\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_BUILTIN, OUTPUT);\n  while (WiFi.begin(\"Coff-WiFi\", \"coffcoff\") != WL_CONNECTED) delay(2000);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected()) post.connect(\"coff-7391-grandma\");\n  post.loop();\n  digitalWrite(LED_BUILTIN, post.connected());       // sarı ışık: bağlantı var\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    bool sent = post.publish(TOPIC, \"ok\");\n    Serial.println(sent ? \"Günaydın gönderildi\" : \"Bağlantı yok\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  delay(10);\n}\n",
+  "en": "#include <WiFiNINA.h>\n#include <PubSubClient.h>\n\nconst char TOPIC[] = \"coff-7391/grandma/morning\";\nconst int BUTTON_PIN = 7;\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_BUILTIN, OUTPUT);\n  while (WiFi.begin(\"Coff-WiFi\", \"coffcoff\") != WL_CONNECTED) delay(2000);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected()) post.connect(\"coff-7391-grandma\");\n  post.loop();\n  digitalWrite(LED_BUILTIN, post.connected());       // yellow light: connected\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    bool sent = post.publish(TOPIC, \"ok\");\n    Serial.println(sent ? \"Good morning sent\" : \"No connection\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 24 saat sonra ışık yeniden turuncu oluyor?",
+    "en": "Why does the light turn orange again after 24 hours?"
+   },
+   "answer": {
+    "tr": "Dünkü haber bugün bir şey söylemez. Işık öğlene kadar yeşile dönmezse arayıp sormanın zamanıdır.",
+    "en": "The news of yesterday says nothing about today. If the light is still orange at noon, it is time to call."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "lit": {
+    "home.0": "#ff5500"
+   },
+   "unsaid": [
+    "She is up",
+    "sent"
+   ],
+   "noted": "this lab stands in for it"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "Good morning sent",
+    "She is up"
+   ],
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "home.0": "#00ff00"
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

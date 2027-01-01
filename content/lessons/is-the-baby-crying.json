@@ -1,0 +1,398 @@
+{
+ "id": "is-the-baby-crying",
+ "order": 558,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bebek mi ağlıyor?",
+  "en": "Is the baby crying?"
+ },
+ "summary": {
+  "tr": "Kapı çarpınca değil, ses birkaç saniye sürünce lambayı yakar.",
+  "en": "It does not mind a door that slams, but turns on a lamp when the noise goes on for some seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the baby crying?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "ear",
+    "item": "sparkfun/sound-detector",
+    "at": [
+     82.41,
+     -47.36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0021",
+    "at": [
+     145,
+     -54.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "ear",
+     "GATE"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+14"
+    ],
+    "to": [
+     "ear",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-12"
+    ],
+    "to": [
+     "ear",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+22"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-23"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Evet ya da hayır diyen kulak",
+    "en": "An ear that says yes or no"
+   },
+   "text": {
+    "tr": "Bu kartın üç çıkışı vardır. Biz GATE'i kullanırız: gürültü varken 1, sessizken 0 olur. Ne söylendiğini duyamaz ve hiçbir şey kaydetmez.",
+    "en": "This board has three outputs. We use GATE: it is 1 while there is noise and 0 when it is quiet. It cannot hear what is said and records nothing."
+   },
+   "pins": [
+    [
+     "ear",
+     "VCC"
+    ],
+    [
+     "ear",
+     "GND"
+    ],
+    [
+     "ear",
+     "GATE"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesi kovaya doldur",
+    "en": "Fill a bucket with noise"
+   },
+   "text": {
+    "tr": "Program saniyede 10 kez bakar. Gürültü varsa kovaya bir damla ekler, yoksa bir damla alır. 50 damla dolunca, yani yaklaşık 5 saniye sonra, lamba yanar.",
+    "en": "The program looks 10 times a second. With noise a drop goes into the bucket, without noise one comes out. At 50 drops, after about 5 seconds, the lamp comes on."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nefes arası kovayı boşaltmaz",
+    "en": "A breath does not empty it"
+   },
+   "text": {
+    "tr": "Bebek ağlarken nefes almak için susar. Kova o yarım saniyede biraz iner ama boşalmaz. Kapı çarpması ise birkaç damla eder ve hemen unutulur.",
+    "en": "A crying baby stops for a breath. In that half second the bucket sinks a little but does not run empty. A slamming door adds only a few drops, which are soon forgotten."
+   },
+   "pins": [
+    [
+     "lamp",
+     "D"
+    ],
+    [
+     "nano",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba neden hemen sönmez?",
+    "en": "Why the lamp stays on"
+   },
+   "text": {
+    "tr": "Lamba ancak kova tamamen boşalınca söner. Yoksa bebek her sustuğunda yanıp sönerdi. Bu alet bakmaya gitmenin yerini tutmaz; bebeği yalnız bırakmak için kullanma.",
+    "en": "The lamp goes out only when the bucket is quite empty, otherwise it would flicker with every pause. This does not replace going to look; never use it to leave a baby alone."
+   },
+   "pins": [
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int EAR = 2;                     // gürültü varsa 1\nconst int LAMP = 3;\nconst int FULL = 50;                   // 50 × 0,1 saniye = 5 saniye\n\nint bucket = 0;                        // sesin dolduğu kova\nbool crying = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(EAR, INPUT);\n  pinMode(LAMP, OUTPUT);\n}\n\nvoid loop() {\n  bool loud = false;\n  for (int i = 0; i < 100; i++) {      // 0,1 saniye boyunca dinle\n    if (digitalRead(EAR) == HIGH) loud = true;\n    delay(1);\n  }\n\n  if (loud) bucket++;                  // ses kovayı doldurur\n  else bucket--;                       // sessizlik boşaltır\n  bucket = constrain(bucket, 0, FULL);\n\n  if (bucket == FULL && !crying) {\n    crying = true;\n    Serial.println(\"Ağlıyor\");\n  }\n  if (bucket == 0 && crying) {\n    crying = false;\n    Serial.println(\"Sakinleşti\");\n  }\n  digitalWrite(LAMP, crying);\n}\n",
+  "en": "const int EAR = 2;                     // 1 while it is loud\nconst int LAMP = 3;\nconst int FULL = 50;                   // 50 × 0.1 seconds = 5 seconds\n\nint bucket = 0;                        // the bucket that noise fills\nbool crying = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(EAR, INPUT);\n  pinMode(LAMP, OUTPUT);\n}\n\nvoid loop() {\n  bool loud = false;\n  for (int i = 0; i < 100; i++) {      // listen for 0.1 seconds\n    if (digitalRead(EAR) == HIGH) loud = true;\n    delay(1);\n  }\n\n  if (loud) bucket++;                  // noise fills the bucket\n  else bucket--;                       // silence empties it\n  bucket = constrain(bucket, 0, FULL);\n\n  if (bucket == FULL && !crying) {\n    crying = true;\n    Serial.println(\"Crying\");\n  }\n  if (bucket == 0 && crying) {\n    crying = false;\n    Serial.println(\"Calm again\");\n  }\n  digitalWrite(LAMP, crying);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba daha geç yansın istersen neyi değiştirirsin?",
+    "en": "What do you change to make the lamp wait longer?"
+   },
+   "answer": {
+    "tr": "FULL sayısını büyütürsün: 100 yazınca kova yaklaşık 10 saniyede dolar.",
+    "en": "Make FULL larger: with 100 the bucket takes about 10 seconds to fill."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "lamp.D": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 95
+     }
+    }
+   },
+   "run": 0.4,
+   "volts": {
+    "lamp.D": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 2,
+   "volts": {
+    "lamp.D": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 2,
+   "volts": {
+    "lamp.D": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Crying"
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 4.5,
+   "said": "Crying",
+   "volts": {
+    "lamp.D": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 3,
+   "unsaid": "Calm",
+   "volts": {
+    "lamp.D": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 3.5,
+   "said": "Calm again",
+   "volts": {
+    "lamp.D": [
+     0,
+     0.2
+    ]
+   }
+  }
+ ]
+}

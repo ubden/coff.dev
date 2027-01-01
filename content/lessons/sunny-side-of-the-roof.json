@@ -1,0 +1,490 @@
+{
+ "id": "sunny-side-of-the-roof",
+ "order": 541,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Güneş paneli hangi yana?",
+  "en": "Which side for the solar panel?"
+ },
+ "summary": {
+  "tr": "Çatının iki yanına düşen ışığı bütün gün toplar ve hangi yanın kazandığını yüzdeyle gösterir.",
+  "en": "It adds up the light on both sides of the roof all day long and shows in percent which side wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which side for the solar panel?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-every",
+    "at": [
+     101.325,
+     3.055
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "west",
+    "item": "adafruit/bh1750-breakout",
+    "at": [
+     96,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "east",
+    "item": "adafruit/bh1750-breakout",
+    "at": [
+     140,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     124.35,
+     73.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "west",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "west",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i21"
+    ],
+    "to": [
+     "east",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i23"
+    ],
+    "to": [
+     "east",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+5"
+    ],
+    "to": [
+     "west",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-5"
+    ],
+    "to": [
+     "west",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+20"
+    ],
+    "to": [
+     "east",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-20"
+    ],
+    "to": [
+     "east",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "east",
+     "3Vo"
+    ],
+    "to": [
+     "east",
+     "ADDR"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+15"
+    ],
+    "to": [
+     "screen",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-15"
+    ],
+    "to": [
+     "screen",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c23"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki sensör, iki adres",
+    "en": "Two sensors, two addresses"
+   },
+   "text": {
+    "tr": "İki ışık ölçer aynı iki kabloyu paylaşır. Doğudakinin ADDR ucu 3,3 V'a bağlıdır; böylece adresi 0x5C olur, batıdaki 0x23 kalır. Bağlamasaydın ikisi birden cevap verirdi.",
+    "en": "The two light meters share the same two wires. On the east one ADDR is joined to 3.3 V, so its address becomes 0x5C while the west one keeps 0x23. Without that wire both would answer at once."
+   },
+   "pins": [
+    [
+     "east",
+     "ADDR"
+    ],
+    [
+     "east",
+     "3Vo"
+    ],
+    [
+     "west",
+     "SDA"
+    ],
+    [
+     "west",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güneş sensörü doldurur",
+    "en": "The sun is too bright for it"
+   },
+   "text": {
+    "tr": "BH1750 olağan ayarında en çok 54.000 lüks sayar, öğle güneşi ise 100.000 lükse varır. setMTreg(32) bakma süresini yarıya indirir; sınır 117.000 lükse çıkar.",
+    "en": "With its normal setting the BH1750 counts up to 54,000 lux, but the midday sun reaches 100,000. setMTreg(32) halves the time it looks, and the limit rises to 117,000 lux."
+   },
+   "pins": [
+    [
+     "west",
+     "VIN"
+    ],
+    [
+     "east",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir an değil, bütün gün",
+    "en": "Not a moment but a whole day"
+   },
+   "text": {
+    "tr": "Panel bütün günün ışığını toplar. Program da öyle yapar: her ölçümü geçen süreyle çarpıp ekler. Sabah parlak olan yan, akşam ağaç gölgesinde kalabilir.",
+    "en": "A solar panel collects the light of the whole day. The program does the same: it multiplies every reading by the time that has passed and adds it up. A side that is bright in the morning may lie in the shade of a tree later."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartondan bir çatı",
+    "en": "A roof of cardboard"
+   },
+   "text": {
+    "tr": "Evin çatısıyla aynı eğimde bir karton çatı yap, sensörleri iki yüzüne yapıştır ve yağmursuz bir günde açık bir yere, evin yönünde koy. Denerken 1 saniye 1 saattir, dışarıda SPEED yerine 1 yaz.",
+    "en": "Fold a cardboard roof with the same slope as your own, stick a sensor on each side and put it in the open on a dry day, turned like the house. For testing, one second counts as one hour; write 1 for SPEED outside."
+   },
+   "pins": [
+    [
+     "nano",
+     "A4"
+    ],
+    [
+     "nano",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SSD1306.h>\n#include <BH1750.h>\n#include <Wire.h>\n\nconst float SPEED = 3600;              // 1 saniye 1 saat sayılır; dışarıda 1 yaz\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nBH1750 west;\nBH1750 east;\nfloat westSum = 0, eastSum = 0;        // lüks × saat\nunsigned long before;\n\nvoid bar(int y, const char* name, float part) {\n  screen.setCursor(0, y);\n  screen.print(name);\n  screen.print(\" %\");\n  screen.print(part * 100, 0);\n  screen.print(\"\");\n  screen.drawRect(0, y + 10, 128, 14, SSD1306_WHITE);\n  screen.fillRect(0, y + 10, 128 * part, 14, SSD1306_WHITE);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  // Adresi begin() içinde yaz; yazmazsan 0x23 olur.\n  if (!west.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x23)) Serial.println(\"Batı sensörü yok\");\n  if (!east.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x5C)) Serial.println(\"Doğu sensörü yok\");\n  west.setMTreg(32);                   // güneşte dolmasın\n  east.setMTreg(32);\n  before = millis();\n}\n\nvoid loop() {\n  delay(250);\n  unsigned long now = millis();\n  float hours = (now - before) / 3600000.0 * SPEED;\n  before = now;\n  westSum += west.readLightLevel() * hours;\n  eastSum += east.readLightLevel() * hours;\n\n  float all = westSum + eastSum;\n  if (all == 0) return;                // gece: bölünecek bir şey yok\n  screen.clearDisplay();\n  bar(0, \"Dogu\", eastSum / all);\n  bar(34, \"Bati\", westSum / all);\n  screen.display();\n  Serial.print(\"Doğu %\");\n  Serial.println(eastSum / all * 100, 0);\n}\n",
+  "en": "#include <Adafruit_SSD1306.h>\n#include <BH1750.h>\n#include <Wire.h>\n\nconst float SPEED = 3600;              // 1 second counts as 1 hour; write 1 outside\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nBH1750 west;\nBH1750 east;\nfloat westSum = 0, eastSum = 0;        // lux × hours\nunsigned long before;\n\nvoid bar(int y, const char* name, float part) {\n  screen.setCursor(0, y);\n  screen.print(name);\n  screen.print(\" \");\n  screen.print(part * 100, 0);\n  screen.print(\" %\");\n  screen.drawRect(0, y + 10, 128, 14, SSD1306_WHITE);\n  screen.fillRect(0, y + 10, 128 * part, 14, SSD1306_WHITE);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  // Give the address to begin(); without it the address is 0x23.\n  if (!west.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x23)) Serial.println(\"No west sensor\");\n  if (!east.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x5C)) Serial.println(\"No east sensor\");\n  west.setMTreg(32);                   // so that the sun does not fill it\n  east.setMTreg(32);\n  before = millis();\n}\n\nvoid loop() {\n  delay(250);\n  unsigned long now = millis();\n  float hours = (now - before) / 3600000.0 * SPEED;\n  before = now;\n  westSum += west.readLightLevel() * hours;\n  eastSum += east.readLightLevel() * hours;\n\n  float all = westSum + eastSum;\n  if (all == 0) return;                // night: nothing to divide\n  screen.clearDisplay();\n  bar(0, \"East\", eastSum / all);\n  bar(34, \"West\", westSum / all);\n  screen.display();\n  Serial.print(\"East \");\n  Serial.println(eastSum / all * 100, 0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sensörleri gerçekten çatının iki ucuna, 10 metre kabloyla koysan ne olur?",
+    "en": "What if you put the sensors on the real roof with 10 metres of wire?"
+   },
+   "answer": {
+    "tr": "I2C kısa kablolar içindir; bir metreden uzun kabloda sinyal bozulur ve sensörler cevap vermez.",
+    "en": "I2C is made for short wires. Beyond about a metre the signal gets blurred and the sensors stop answering."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "lux": 80000
+     }
+    },
+    "west": {
+     "sense": {
+      "lux": 20000
+     }
+    }
+   },
+   "run": 5,
+   "said": "East 80",
+   "unsaid": [
+    "No east",
+    "No west"
+   ],
+   "drawn": {
+    "screen": [
+     22,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "lux": 10000
+     }
+    },
+    "west": {
+     "sense": {
+      "lux": 30000
+     }
+    }
+   },
+   "run": 5,
+   "said": "East 64"
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "lux": 0
+     }
+    },
+    "west": {
+     "sense": {
+      "lux": 0
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "East 64",
+   "unsaid": [
+    "East 65",
+    "East 50"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "id": "map-that-answers",
+ "order": 520,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Cevap veren harita",
+  "en": "A map that answers"
+ },
+ "summary": {
+  "tr": "Karton haritada bir ülkeye dokun, başkenti ekranda çıksın. Düğme yok, yalnız alüminyum folyo.",
+  "en": "Touch a country on a cardboard map and its capital appears. No buttons, only kitchen foil."
+ },
+ "project": {
+  "format": 1,
+  "name": "A map that answers",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-s2-saola-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     -67.55,
+     8.5
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO9"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO8"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Folyo düğme olur",
+    "en": "Foil becomes a button"
+   },
+   "text": {
+    "tr": "ESP32-S2'nin 14 pini parmağını duyar; Uno'nunkiler duymaz. Parmağın yaklaşınca pinin tuttuğu elektrik yükü büyür ve touchRead'in sayısı yükselir. Akım geçmez, bir şey hissetmezsin.",
+    "en": "Fourteen pins of the ESP32-S2 feel your finger; those of an Uno do not. When a finger comes close, the pin holds more electric charge and the number of touchRead goes up. No current flows and you feel nothing."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO1"
+    ],
+    [
+     "esp",
+     "GPIO2"
+    ],
+    [
+     "esp",
+     "GPIO3"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Haritayı yap",
+    "en": "Make the map"
+   },
+   "text": {
+    "tr": "Kartona dünya haritası çiz. Dört ülkenin üstüne birer parça folyo yapıştır ve her birinden GPIO1, 2, 3 ve 4'e bir kablo götür. Kabloyu folyoya bantla, folyolar birbirine değmesin.",
+    "en": "Draw a map of the world on cardboard. Stick a piece of foil on four countries and run a wire from each to GPIO1, 2, 3 and 4. Tape the wires to the foil and keep the pieces apart."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO1"
+    ],
+    [
+     "esp",
+     "GPIO2"
+    ],
+    [
+     "esp",
+     "GPIO3"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "OLED 3,3 V ile çalışır. SDA GPIO8'e, SCL GPIO9'a gider.",
+    "en": "The OLED works with 3.3 V. SDA goes to GPIO8 and SCL to GPIO9."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND1"
+    ],
+    [
+     "esp",
+     "GPIO8"
+    ],
+    [
+     "esp",
+     "GPIO9"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açarken dokunma",
+    "en": "Hands off while it starts"
+   },
+   "text": {
+    "tr": "Kart açılınca her folyonun boştaki sayısını öğrenir. Uzun kablo ve büyük folyo sayıyı değiştirir, o yüzden sabit bir sınır yazmıyoruz.",
+    "en": "At the start the board learns the number of each piece of foil at rest. A long wire or a big piece changes it, so we do not write a fixed limit."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO1"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int PADS[4] = {1, 2, 3, 4};\nconst char* COUNTRIES[4] = {\"Fransa\", \"Kenya\", \"Japonya\", \"Peru\"};\nconst char* CAPITALS[4] = {\"Paris\", \"Nairobi\", \"Tokyo\", \"Lima\"};\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nunsigned long rest[4];                        // dokunulmazken okunan sayı\n\nvoid show(const char* above, const char* below) {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(1);\n  oled.setCursor(0, 8);\n  oled.print(above);\n  oled.setTextSize(3);\n  oled.setCursor(0, 28);\n  oled.print(below);\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  for (int i = 0; i < 4; i++) rest[i] = touchRead(PADS[i]);\n  show(\"Bir yere dokun\", \"?\");\n  Serial.println(\"Hazır\");\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    if (touchRead(PADS[i]) > rest[i] * 3 / 2) {     // bir buçuk katı: dokunuldu\n      show(COUNTRIES[i], CAPITALS[i]);\n      Serial.println(CAPITALS[i]);\n      while (touchRead(PADS[i]) > rest[i] * 3 / 2) delay(20);\n    }\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int PADS[4] = {1, 2, 3, 4};\nconst char* COUNTRIES[4] = {\"France\", \"Kenya\", \"Japan\", \"Peru\"};\nconst char* CAPITALS[4] = {\"Paris\", \"Nairobi\", \"Tokyo\", \"Lima\"};\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nunsigned long rest[4];                        // the number while nobody touches\n\nvoid show(const char* above, const char* below) {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(1);\n  oled.setCursor(0, 8);\n  oled.print(above);\n  oled.setTextSize(3);\n  oled.setCursor(0, 28);\n  oled.print(below);\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  for (int i = 0; i < 4; i++) rest[i] = touchRead(PADS[i]);\n  show(\"Touch a country\", \"?\");\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    if (touchRead(PADS[i]) > rest[i] * 3 / 2) {     // one and a half times as much: touched\n      show(COUNTRIES[i], CAPITALS[i]);\n      Serial.println(CAPITALS[i]);\n      while (touchRead(PADS[i]) > rest[i] * 3 / 2) delay(20);\n    }\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Folyonun üstüne kâğıt yapıştırırsan çalışır mı?",
+    "en": "Does it work with paper over the foil?"
+   },
+   "answer": {
+    "tr": "Evet. Pin, parmağının yaklaşmasını duyar, metale değmen gerekmez. Kalın kartonda etki azalır; o zaman 3 / 2 yerine 5 / 4 dene.",
+    "en": "Yes. The pin feels that your finger is near, you need not touch the metal. Thick cardboard weakens the effect; try 5 / 4 instead of 3 / 2 then."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Ready",
+   "unsaid": [
+    "Paris",
+    "Nairobi",
+    "Tokyo",
+    "Lima"
+   ],
+   "drawn": {
+    "oled": [
+     1,
+     12
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "unsaid": [
+    "Paris",
+    "Nairobi",
+    "Tokyo",
+    "Lima"
+   ],
+   "drawn": {
+    "oled": [
+     1,
+     12
+    ]
+   }
+  }
+ ]
+}

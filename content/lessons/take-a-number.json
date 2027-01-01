@@ -1,0 +1,351 @@
+{
+ "id": "take-a-number",
+ "order": 626,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sıra numarası al",
+  "en": "Take a number"
+ },
+ "summary": {
+  "tr": "Şenlikteki standının önünde kuyruk olmasın: herkes numarasını telefonundan alır, sırası gelince sayfada görür.",
+  "en": "No queue at your stand: everybody gets a number on the phone and sees there when it is their turn."
+ },
+ "project": {
+  "format": 1,
+  "name": "Take a number",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "unexpected-maker/tinys3",
+    "at": [
+     11.735,
+     8.185
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     47.75,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "dfrobot/dfr0486",
+    "at": [
+     3.4,
+     74.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "display",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "display",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Ekran 3,3 V ve GND ile çalışır, yazıyı SDA (GPIO8) ve SCL (GPIO9) taşır. Düğme GPIO4 ile GND arasındadır: sıradakini çağırmak için sen basarsın.",
+    "en": "The display runs on 3.3 V and GND, and SDA (GPIO8) and SCL (GPIO9) carry the picture. The button sits between GPIO4 and GND: you press it to call the next one."
+   },
+   "pins": [
+    [
+     "display",
+     "VCC"
+    ],
+    [
+     "display",
+     "GND"
+    ],
+    [
+     "display",
+     "SDA"
+    ],
+    [
+     "display",
+     "SCL"
+    ],
+    [
+     "next",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartın telefonları tanıması",
+    "en": "How the board knows a phone"
+   },
+   "text": {
+    "tr": "Kart, ağına giren her telefona bir adres verir: 192.168.4.2, 192.168.4.3 gibi. Son sayı telefondan telefona değişir. Numarayı onun yanına yazarız, sayfayı yenileyen yeni numara almaz.",
+    "en": "The board gives an address to each phone that joins: 192.168.4.2, 192.168.4.3 and so on. The last part differs from phone to phone. We write the number next to it, so nobody gets a new one by reloading."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kaç telefon sığar?",
+    "en": "How many phones fit in?"
+   },
+   "text": {
+    "tr": "Bu kart kendi ağına varsayılan olarak 4 telefon alır. softAP'nin sonundaki 10 bunu 10'a çıkarır, çip en çok 15 telefon kaldırır. Daha kalabalıksa kartı evin ya da okulun ağına bağla.",
+    "en": "By default this board lets 4 phones into its own network. The 10 at the end of softAP raises that to 10; the chip can manage 15 at most. For bigger crowds let the board join the network of the school instead."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Telefonu siradaki1 şifresiyle Numara ağına bağla, 192.168.4.1 adresini aç ve numaranı gör. Sonra düğmeye bas: ekranda numaran çıkar, üç saniye içinde telefonunda da sıranın geldiği yazar.",
+    "en": "Join the network Queue with the password nextplease, open 192.168.4.1 and look at your number. Then press the button: the display shows it, and within three seconds your phone says that it is your turn."
+   },
+   "pins": [
+    [
+     "next",
+     "1"
+    ],
+    [
+     "next",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 4;\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\nWebServer server(80);\nint numberOf[256];                          // her telefonun numarası\nint given = 0;                              // son verilen\nint called = 0;                             // son çağrılan\n\nint askingPhone() {\n  return server.client().remoteIP()[3];     // adresin son sayısı\n}\n\nvoid showPage() {\n  int phone = askingPhone();\n  if (numberOf[phone] == 0) numberOf[phone] = ++given;\n  int mine = numberOf[phone];\n\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'><h1>Numaran: \" + String(mine) + \"</h1>\";\n  if (mine > called) page += \"Önünde bekleyen: \" + String(mine - called - 1);\n  else if (mine == called) page += \"Sıra sende\";\n  else page += \"<form action='/again' method='post'><button>Yeni numara</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid takeAnother() {\n  numberOf[askingPhone()] = 0;\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid showCalled() {\n  display.clearDisplay();\n  display.setCursor(10, 8);\n  display.print(called);\n  display.display();\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.begin(8, 9);                         // SDA, SCL\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  display.setTextSize(6);\n  showCalled();\n  WiFi.softAP(\"Numara\", \"siradaki1\", 1, 0, 10);   // en çok 10 telefon\n  server.on(\"/\", showPage);\n  server.on(\"/again\", HTTP_POST, takeAnother);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    if (called < given) called++;\n    showCalled();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // parmak çekilsin\n    delay(20);\n  }\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 4;\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\nWebServer server(80);\nint numberOf[256];                          // the number of each phone\nint given = 0;                              // the last one given out\nint called = 0;                             // the last one called\n\nint askingPhone() {\n  return server.client().remoteIP()[3];     // the last part of its address\n}\n\nvoid showPage() {\n  int phone = askingPhone();\n  if (numberOf[phone] == 0) numberOf[phone] = ++given;\n  int mine = numberOf[phone];\n\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'><h1>Your number: \" + String(mine) + \"</h1>\";\n  if (mine > called) page += \"Waiting before you: \" + String(mine - called - 1);\n  else if (mine == called) page += \"It is your turn!\";\n  else page += \"<form action='/again' method='post'><button>New number</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid takeAnother() {\n  numberOf[askingPhone()] = 0;\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid showCalled() {\n  display.clearDisplay();\n  display.setCursor(10, 8);\n  display.print(called);\n  display.display();\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.begin(8, 9);                         // SDA, SCL\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  display.setTextSize(6);\n  showCalled();\n  WiFi.softAP(\"Queue\", \"nextplease\", 1, 0, 10);   // 10 phones at most\n  server.on(\"/\", showPage);\n  server.on(\"/again\", HTTP_POST, takeAnother);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    if (called < given) called++;\n    showCalled();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(20);   // wait for the finger to leave\n    delay(20);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Numaraları telefonlar kendi kendine sayamaz mıydı?",
+    "en": "Could the phones not count by themselves?"
+   },
+   "answer": {
+    "tr": "Hayır, iki telefon aynı anda aynı numarayı seçebilirdi. Sayıyı tek bir yer verince her numara yalnız bir kişiye gider.",
+    "en": "No, two phones could choose the same number at the same time. When one place hands them out, each number goes to one person only."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "display": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Queue",
+    "password": "nextplease"
+   },
+   "run": 0.3,
+   "page": [
+    "Your number: 1",
+    "Waiting before you: 0"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Queue",
+    "password": "nextplease"
+   },
+   "run": 0.3,
+   "page": "Your number: 1"
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "changed": [
+    "display"
+   ]
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Queue",
+    "password": "nextplease"
+   },
+   "run": 0.3,
+   "page": "It is your turn!"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/again",
+    "network": "Queue",
+    "password": "nextplease",
+    "method": "POST"
+   },
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Queue",
+    "password": "nextplease"
+   },
+   "run": 0.3,
+   "page": [
+    "Your number: 2",
+    "Waiting before you: 0"
+   ]
+  }
+ ]
+}

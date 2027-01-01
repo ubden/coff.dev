@@ -1,0 +1,208 @@
+{
+ "id": "letters-are-numbers",
+ "order": 514,
+ "minutes": 10,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Harfler aslında sayıdır",
+  "en": "Letters are really numbers"
+ },
+ "summary": {
+  "tr": "Bir harf yaz; kartın kenarındaki sekiz ışık o harfin bilgisayardaki hâlini gösterir.",
+  "en": "Type a letter, and eight lights along the edge of the board show what it looks like inside a computer."
+ },
+ "project": {
+  "format": 1,
+  "name": "Letters are really numbers",
+  "items": [
+   {
+    "uid": "nano",
+    "item": "cytron/maker-nano-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hiç kablo yok",
+    "en": "No wires at all"
+   },
+   "text": {
+    "tr": "Maker Nano'nun 14 pininin yanında birer mavi ışık vardır; pin HIGH olunca yanar. Uno'da bunun için sekiz LED, sekiz direnç ve bir breadboard gerekirdi.",
+    "en": "Next to 14 pins of the Maker Nano there is a small blue light that comes on when the pin is HIGH. On an Uno you would need eight LEDs, eight resistors and a breadboard."
+   },
+   "pins": [
+    [
+     "nano",
+     "GP2"
+    ],
+    [
+     "nano",
+     "GP3"
+    ],
+    [
+     "nano",
+     "GP4"
+    ],
+    [
+     "nano",
+     "GP5"
+    ],
+    [
+     "nano",
+     "GP6"
+    ],
+    [
+     "nano",
+     "GP7"
+    ],
+    [
+     "nano",
+     "GP8"
+    ],
+    [
+     "nano",
+     "GP9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her harfin bir numarası var",
+    "en": "Every letter has a number"
+   },
+   "text": {
+    "tr": "Bilgisayar yapanlar 1960'larda bir listede anlaştı: A 65, B 66, a 97, boşluk 32. ASCII adlı bu listede ç, ğ, ı, ö, ş ve ü yoktur, program onları atlar. Seri ekrana adını yaz, harfler birer saniye görünsün.",
+    "en": "In the 1960s the makers of computers agreed on a list: A is 65, B is 66, a is 97 and a space is 32. This list, called ASCII, has no ç, ñ or ü, so the program skips them. Type your name into the serial window and each letter shows for a second."
+   },
+   "pins": [
+    [
+     "nano",
+     "GP2"
+    ],
+    [
+     "nano",
+     "GP9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıkları oku",
+    "en": "Read the lights"
+   },
+   "text": {
+    "tr": "9 yazan yerdeki ışık 128, ondan sonrakiler 64, 32, 16, 8, 4, 2 ve 1 eder. Yananları topla: A'da 64 ile 1 yanar, 65.",
+    "en": "The light at the number 9 counts 128, the next ones 64, 32, 16, 8, 4, 2 and 1. Add up those that are on: for A they are 64 and 1, which makes 65."
+   },
+   "pins": [
+    [
+     "nano",
+     "GP9"
+    ],
+    [
+     "nano",
+     "GP8"
+    ],
+    [
+     "nano",
+     "GP2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "void setup() {\n  Serial.begin(115200);\n  for (int pin = 2; pin <= 9; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  char letter = Serial.read();\n  if (letter < 32 || letter > 126) return;   // Enter tuşu ya da listede olmayan bir harf\n\n  Serial.print(letter);\n  Serial.print(\" = \");\n  Serial.print((int)letter);\n  Serial.print(\" = \");\n  for (int bit = 7; bit >= 0; bit--) {\n    int on = bitRead(letter, bit);\n    digitalWrite(bit + 2, on);          // 128 GP9'da, 1 GP2'de\n    Serial.print(on);\n  }\n  Serial.println();\n  delay(1000);\n}\n",
+  "en": "void setup() {\n  Serial.begin(115200);\n  for (int pin = 2; pin <= 9; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  char letter = Serial.read();\n  if (letter < 32 || letter > 126) return;   // the Enter key, or a letter that is not on the list\n\n  Serial.print(letter);\n  Serial.print(\" = \");\n  Serial.print((int)letter);\n  Serial.print(\" = \");\n  for (int bit = 7; bit >= 0; bit--) {\n    int on = bitRead(letter, bit);\n    digitalWrite(bit + 2, on);          // 128 on GP9, 1 on GP2\n    Serial.print(on);\n  }\n  Serial.println();\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "A ile a arasında hangi ışık değişir?",
+    "en": "Which light changes between A and a?"
+   },
+   "answer": {
+    "tr": "Yalnız 32'ninki: 65 + 32 = 97. Bütün harflerde böyledir; küçük harfi büyük yapmak için tek bir ışığı söndürmek yeter.",
+    "en": "Only the one for 32: 65 + 32 = 97. It is the same for every letter; to make a small letter big you just put out one light."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "unsaid": "=",
+   "volts": {
+    "nano.GP8": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "send": "A\n",
+   "run": 0.3,
+   "said": "A = 65 = 01000001",
+   "volts": {
+    "nano.GP9": [
+     0,
+     0.1
+    ],
+    "nano.GP8": [
+     3.2,
+     3.4
+    ],
+    "nano.GP7": [
+     0,
+     0.1
+    ],
+    "nano.GP2": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "run": 1
+  },
+  {
+   "send": "az\n",
+   "run": 0.3,
+   "said": "a = 97 = 01100001",
+   "volts": {
+    "nano.GP7": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "said": "z = 122 = 01111010",
+   "volts": {
+    "nano.GP2": [
+     0,
+     0.1
+    ],
+    "nano.GP3": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "run": 1
+  },
+  {
+   "send": "ş\n",
+   "run": 0.3,
+   "unsaid": "="
+  }
+ ]
+}

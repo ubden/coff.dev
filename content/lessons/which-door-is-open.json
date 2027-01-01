@@ -1,0 +1,1153 @@
+{
+ "id": "which-door-is-open",
+ "order": 570,
+ "minutes": 60,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hangi kapı açık?",
+  "en": "Which door is open?"
+ },
+ "summary": {
+  "tr": "Altı kapıdan biri açık kalınca rakam onun numarasını gösterir; hepsi kapalıysa ekran karanlıktır.",
+  "en": "When one of six doors is open the digit shows its number; when all are closed the display is dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which door is open?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "doors",
+    "item": "generic/dip-switch-6",
+    "at": [
+     95.99,
+     26.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "bourns/4609x-101-103lf",
+    "at": [
+     117.43,
+     26.21
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4532be",
+    "at": [
+     153.83,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "write",
+    "item": "texas-instruments/cd4511be",
+    "at": [
+     184.31,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "bourns/4116r-1-331lf",
+    "at": [
+     209.71,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "face",
+    "item": "kingbright/sc56-11",
+    "at": [
+     231.7,
+     20.505
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c2"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "h27"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d13"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "g21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "bb",
+     "d14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c7"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "d16"
+    ],
+    "to": [
+     "bb",
+     "c24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "e32"
+    ],
+    "to": [
+     "bb",
+     "f32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "h29"
+    ],
+    "to": [
+     "bb",
+     "h32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "c28"
+    ],
+    "to": [
+     "bb",
+     "c34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "d27"
+    ],
+    "to": [
+     "bb",
+     "c35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "d37"
+    ],
+    "to": [
+     "bb",
+     "d33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "e33"
+    ],
+    "to": [
+     "bb",
+     "f33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "bb",
+     "h33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "h35"
+    ],
+    "to": [
+     "bb",
+     "h44"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "g36"
+    ],
+    "to": [
+     "bb",
+     "g45"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "bb",
+     "h47"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "i39"
+    ],
+    "to": [
+     "bb",
+     "g48"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "bb",
+     "h49"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w55",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "j50"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w56",
+    "from": [
+     "bb",
+     "c44"
+    ],
+    "to": [
+     "bb",
+     "c52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w57",
+    "from": [
+     "bb",
+     "e52"
+    ],
+    "to": [
+     "bb",
+     "f52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w58",
+    "from": [
+     "bb",
+     "i56"
+    ],
+    "to": [
+     "bb",
+     "i52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w59",
+    "from": [
+     "bb",
+     "b45"
+    ],
+    "to": [
+     "bb",
+     "b53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w60",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w61",
+    "from": [
+     "bb",
+     "j55"
+    ],
+    "to": [
+     "bb",
+     "j53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w62",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "a54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w63",
+    "from": [
+     "bb",
+     "e54"
+    ],
+    "to": [
+     "bb",
+     "f54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w64",
+    "from": [
+     "bb",
+     "j58"
+    ],
+    "to": [
+     "bb",
+     "j54"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w65",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a62"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w66",
+    "from": [
+     "bb",
+     "e62"
+    ],
+    "to": [
+     "bb",
+     "f62"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w67",
+    "from": [
+     "bb",
+     "i59"
+    ],
+    "to": [
+     "bb",
+     "i62"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w68",
+    "from": [
+     "bb",
+     "d48"
+    ],
+    "to": [
+     "bb",
+     "a58"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w69",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "a56"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w70",
+    "from": [
+     "bb",
+     "c50"
+    ],
+    "to": [
+     "bb",
+     "b55"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapalı kapı 0 yapar",
+    "en": "A closed door makes 0"
+   },
+   "text": {
+    "tr": "Altı küçük anahtar altı kapının yerindedir; ON konumundaki anahtar, kapalı kapı demektir. Kapı kapalıyken hat GND'ye bağlıdır. Kapı açılınca bağ kopar ve 10 kΩ hattı 6 V'a çeker: kablo kesilse bile bunu görürsün.",
+    "en": "The six little switches stand for six doors; a switch at ON means a door that is closed. While it is closed its line is joined with GND. When the door opens the contact breaks and 10 kΩ pull the line to 6 V, so you would also notice a cut wire."
+   },
+   "pins": [
+    [
+     "doors",
+     "1B"
+    ],
+    [
+     "doors",
+     "2B"
+    ],
+    [
+     "pull",
+     "COM"
+    ],
+    [
+     "pull",
+     "R1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Altı hattan üç hatta",
+    "en": "From six lines to three"
+   },
+   "text": {
+    "tr": "CD4532 en büyük numaralı açık kapıyı bulur ve numarasını üç hatla söyler: Q2 dört, Q1 iki, Q0 bir eder. Kapı 5 için Q2 ile Q0 yanar. Buna öncelikli kodlayıcı denir.",
+    "en": "The CD4532 finds the open door with the highest number and tells it on three lines: Q2 counts 4, Q1 counts 2, Q0 counts 1. For door 5 that is Q2 and Q0. This is called a priority encoder."
+   },
+   "pins": [
+    [
+     "chip",
+     "D5"
+    ],
+    [
+     "chip",
+     "Q0"
+    ],
+    [
+     "chip",
+     "Q1"
+    ],
+    [
+     "chip",
+     "Q2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız gerekince yan",
+    "en": "Shine only when needed"
+   },
+   "text": {
+    "tr": "CD4511 sayıyı rakama çevirir. GS, en az bir kapı açıkken 1'dir ve rakamı açan BL bacağına gider. Hepsi kapalıyken ekran karanlık kalır; boşuna akım harcanmaz ve 0 diye bir kapı da görünmez.",
+    "en": "The CD4511 turns the number into a digit. GS is 1 while at least one door is open, and it goes to leg BL, which switches the digit on. With all doors closed the display stays dark; it wastes no current and shows no door 0."
+   },
+   "pins": [
+    [
+     "chip",
+     "GS"
+    ],
+    [
+     "write",
+     "BL"
+    ],
+    [
+     "face",
+     "a"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "2 ve 5 açık, ekran 5 diyor. 2'yi nasıl öğrenirsin?",
+    "en": "2 and 5 are open and it says 5. How do you learn about 2?"
+   },
+   "answer": {
+    "tr": "5'i kapatınca ekran 2'ye döner. Kodlayıcı hep en büyük numarayı söyler; bu yüzden en önemli kapıya en büyük numarayı ver.",
+    "en": "Close 5 and it changes to 2. The encoder always tells the highest number, so give the highest number to the most important door."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "doors": {
+     "closed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": false,
+    "face.b": false,
+    "face.c": false,
+    "face.d": false,
+    "face.e": false,
+    "face.f": false,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "doors": {
+     "closed": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": false,
+    "face.d": true,
+    "face.e": true,
+    "face.f": false,
+    "face.g": true
+   },
+   "milliamps": {
+    "face.b": [
+     9,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "doors": {
+     "closed": [
+      0,
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": false,
+    "face.c": true,
+    "face.d": true,
+    "face.e": false,
+    "face.f": true,
+    "face.g": true
+   }
+  },
+  {
+   "hold": {
+    "doors": {
+     "closed": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": false,
+    "face.d": true,
+    "face.e": true,
+    "face.f": false,
+    "face.g": true
+   }
+  },
+  {
+   "hold": {
+    "doors": {
+     "closed": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": false,
+    "face.b": true,
+    "face.c": true,
+    "face.d": false,
+    "face.e": false,
+    "face.f": false,
+    "face.g": false
+   }
+  }
+ ]
+}

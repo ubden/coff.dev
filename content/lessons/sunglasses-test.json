@@ -1,0 +1,587 @@
+{
+ "id": "sunglasses-test",
+ "order": 540,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gözlüğün gözünü koruyor mu?",
+  "en": "Do your sunglasses protect you?"
+ },
+ "summary": {
+  "tr": "Güneş gözlüğünün camından yüzde kaç morötesi ışık geçtiğini ölçer; koyu cam her zaman iyi cam değildir.",
+  "en": "It measures what percentage of the ultraviolet light gets through your sunglasses; dark glass is not always good glass."
+ },
+ "project": {
+  "format": 1,
+  "name": "Do your sunglasses protect you?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-minima",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/guva-uv-sensor",
+    "at": [
+     98.5,
+     13.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sun",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.97,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "good",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     22.44,
+     -46
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gözün görmediği ışık",
+    "en": "Light your eye cannot see"
+   },
+   "text": {
+    "tr": "Güneşin morötesi ışığı (UV) cildi yakar, göze de zarar verir ama görünmez. Bu sensör yalnız onu duyar: her UV basamağı çıkışında 0,11 V eder.",
+    "en": "The ultraviolet light of the sun burns the skin and harms the eyes, but you cannot see it. This sensor reacts to nothing else: every step of the UV index gives 0.11 V at its output."
+   },
+   "pins": [
+    [
+     "eye",
+     "V+"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Koyu cam neden tehlikeli olabilir?",
+    "en": "Why dark glass can be worse"
+   },
+   "text": {
+    "tr": "Koyu camın arkasında gözbebeği büyür. Cam UV ışığını durdurmuyorsa göze gözlüksüzkinden bile çok UV girer. Durdurup durdurmadığını camın rengi söylemez, ölçüm söyler.",
+    "en": "Behind dark glass your pupils open wide. If the glass does not stop UV, even more of it gets into the eye than without glasses. The colour does not tell you whether it does. A measurement does."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce çıplak, sonra camla",
+    "en": "First without, then with the glass"
+   },
+   "text": {
+    "tr": "Öğlen dışarıda sensörü güneşe çevir ve düğmeye bas: bu %100'dür. Sonra camı sensörün üstüne koy. Ekran geçen payı yüzde olarak yazar; %2 ve altında yeşil ışık yanar.",
+    "en": "Go outside at noon, turn the sensor to the sun and press the button: that is 100 percent. Then hold the glass over the sensor. The display shows the part that gets through; at 2 percent or less the green light comes on."
+   },
+   "pins": [
+    [
+     "sun",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "14 bit ne işe yarar?",
+    "en": "What 14 bits are good for"
+   },
+   "text": {
+    "tr": "Güçlü güneşte (UV 8) yüzde 1 yalnız 0,009 V eder. Uno R3 bunu 2 adım olarak görürdü, Uno R4 ise 14 bit ile 29 adım olarak görür. Program 32 ölçümün ortalamasını da alır.",
+    "en": "In strong sun (UV 8) one percent is only 0.009 V. An Uno R3 would see that as 2 steps, the Uno R4 with its 14 bits sees 29. The program also takes the average of 32 readings."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güneşe bakma",
+    "en": "Do not look at the sun"
+   },
+   "text": {
+    "tr": "Güneşe sensör baksın, sen değil. Pencere camının arkasında ya da bulut geçerken ölçme. Bu sensör UV'nin 370 nanometreye kadar olan bölümünü görür; gözlük alırken yine de UV400 yazısını ara.",
+    "en": "Let the sensor look at the sun, not you. Do not measure behind a window or while a cloud passes. This sensor sees UV up to 370 nanometres, so still look for the mark UV400 when you buy glasses."
+   },
+   "pins": [
+    [
+     "good",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int EYE = A0;\nconst int BUTTON = 2;\nconst int GOOD = 5;\n\nTM1637Display display(9, 8);           // CLK, DIO\nfloat full = 0;                        // camsız ölçüm\n\nfloat readUv() {\n  long sum = 0;\n  for (int i = 0; i < 32; i++) sum += analogRead(EYE);\n  return sum / 32.0;\n}\n\nvoid setup() {\n  analogReadResolution(14);            // 0 ile 16383 arası\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GOOD, OUTPUT);\n  display.setBrightness(4);\n  display.clear();\n}\n\nvoid loop() {\n  float now = readUv();\n  if (digitalRead(BUTTON) == LOW) full = now;\n\n  if (full > 300) {                    // yaklaşık UV 1; daha azında ölçme\n    int percent = round(now * 100 / full);\n    display.showNumberDec(percent);\n    digitalWrite(GOOD, percent <= 2);\n  }\n  delay(100);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int EYE = A0;\nconst int BUTTON = 2;\nconst int GOOD = 5;\n\nTM1637Display display(9, 8);           // CLK, DIO\nfloat full = 0;                        // the reading without glass\n\nfloat readUv() {\n  long sum = 0;\n  for (int i = 0; i < 32; i++) sum += analogRead(EYE);\n  return sum / 32.0;\n}\n\nvoid setup() {\n  analogReadResolution(14);            // from 0 to 16383\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GOOD, OUTPUT);\n  display.setBrightness(4);\n  display.clear();\n}\n\nvoid loop() {\n  float now = readUv();\n  if (digitalRead(BUTTON) == LOW) full = now;\n\n  if (full > 300) {                    // about UV 1; do not test with less\n    int percent = round(now * 100 / full);\n    display.showNumberDec(percent);\n    digitalWrite(GOOD, percent <= 2);\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bulutlu bir kış günü ekran neden boş kalıyor?",
+    "en": "Why does the display stay empty on a cloudy winter day?"
+   },
+   "answer": {
+    "tr": "UV 1'in altındaysa yüzde hesabı güvenilmezdir; program bu yüzden ölçmeyi reddeder.",
+    "en": "With a UV index below 1 the percentages cannot be trusted, so the program refuses to test."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "uv": 0.5
+     }
+    },
+    "sun": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": false,
+    "display.3c": false,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "uv": 8
+     }
+    },
+    "sun": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "uv": 2.4
+     }
+    },
+    "sun": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false,
+    "good": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "uv": 0.08
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false,
+    "good": true
+   },
+   "milliamps": {
+    "good.A": [
+     2,
+     4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1103 @@
+{
+ "id": "chip-music-box",
+ "order": 568,
+ "minutes": 70,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Programsız müzik kutusu",
+  "en": "Music box without a program"
+ },
+ "summary": {
+  "tr": "Düğmeyi tut: üç çip, içinde tek satır program olmadan sekiz notalık bir çocuk şarkısı çalar.",
+  "en": "Hold the button: three chips play eight notes of a nursery song without a single line of program."
+ },
+ "project": {
+  "format": 1,
+  "name": "Music box without a program",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "play",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.21,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "clock",
+    "item": "texas-instruments/cd4060be",
+    "at": [
+     120.81,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     128.23,
+     16.03
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     135.17,
+     27.19
+    ],
+    "rot": 180,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     138.39,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150000
+    }
+   },
+   {
+    "uid": "pick",
+    "item": "texas-instruments/cd4051be",
+    "at": [
+     161.45,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "do",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 30000
+    }
+   },
+   {
+    "uid": "re",
+    "item": "generic/resistor",
+    "at": [
+     191.73,
+     41.43
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 27000
+    }
+   },
+   {
+    "uid": "mi",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 24000
+    }
+   },
+   {
+    "uid": "tone",
+    "item": "renesas/icm7555ipa",
+    "at": [
+     209.71,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     218.99,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 47
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     224.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "diotec/bc337",
+    "at": [
+     232.66,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     211.55,
+     -50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     209.51,
+     18.57
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     219.67,
+     21.26
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d3"
+    ],
+    "to": [
+     "bb",
+     "h13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "g15"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i16"
+    ],
+    "to": [
+     "bb",
+     "i17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i31"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "g21"
+    ],
+    "to": [
+     "bb",
+     "g32"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "c49"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "g28"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "e34"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c34"
+    ],
+    "to": [
+     "bb",
+     "c28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "bb",
+     "c23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "g27"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "c43"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "d26"
+    ],
+    "to": [
+     "bb",
+     "d33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "e33"
+    ],
+    "to": [
+     "bb",
+     "f33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "g33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "d47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a50"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "c47"
+    ],
+    "to": [
+     "bb",
+     "c45"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "e45"
+    ],
+    "to": [
+     "bb",
+     "f45"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "h48"
+    ],
+    "to": [
+     "bb",
+     "h45"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "a39"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "e39"
+    ],
+    "to": [
+     "bb",
+     "f38"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "d39"
+    ],
+    "to": [
+     "bb",
+     "a48"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "d48"
+    ],
+    "to": [
+     "bb",
+     "d52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "j46"
+    ],
+    "to": [
+     "bb",
+     "R+37"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "f54"
+    ],
+    "to": [
+     "bb",
+     "e54"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "d54"
+    ],
+    "to": [
+     "bb",
+     "d55"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "j54"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "j50"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Direnç nota yapar",
+    "en": "A resistor makes the note"
+   },
+   "text": {
+    "tr": "ICM7555 kondansatörü kendi çıkışından doldurup boşaltır. Direnç küçükse bu hızlanır ve ses incelir: 30 kΩ yaklaşık 500 Hz, 27 kΩ 560 Hz, 24 kΩ 630 Hz verir. Bunlar do, re ve mi gibi duyulur.",
+    "en": "The ICM7555 fills and empties its capacitor from its own output. A smaller resistor makes that faster and the sound higher: 30 kΩ give about 500 Hz, 27 kΩ 560 Hz and 24 kΩ 630 Hz. They sound like do, re and mi."
+   },
+   "pins": [
+    [
+     "do",
+     "1"
+    ],
+    [
+     "re",
+     "1"
+    ],
+    [
+     "mi",
+     "1"
+    ],
+    [
+     "tone",
+     "OUT"
+    ],
+    [
+     "c2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sırayla seç",
+    "en": "Choose one after the other"
+   },
+   "text": {
+    "tr": "CD4051, A, B ve C'deki sayıya göre sekiz bacağından birini COM'a bağlar. Notalar 0'dan 7'ye şöyle yazılıdır: do re mi do, do re mi do. Şarkıyı kablolar taşır.",
+    "en": "A CD4051 joins one of its eight legs with COM, the one whose number stands at A, B and C. From 0 to 7 the notes are: do re mi do, do re mi do. The song is written in wires."
+   },
+   "pins": [
+    [
+     "pick",
+     "CH0"
+    ],
+    [
+     "pick",
+     "CH1"
+    ],
+    [
+     "pick",
+     "CH2"
+    ],
+    [
+     "pick",
+     "COM"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tempoyu say",
+    "en": "Count the time"
+   },
+   "text": {
+    "tr": "CD4060 kendi vuruşunu yapar ve sayar. Q5, Q6 ve Q7 notanın numarasıdır; saniyede yaklaşık iki nota geçer. Q4 her notanın ilk yarısında sesi keser, yoksa yan yana iki do tek uzun ses olurdu.",
+    "en": "The CD4060 makes its own beat and counts it. Q5, Q6 and Q7 are the number of the note; about two notes pass in a second. Q4 cuts the sound in the first half of each note, or two do in a row would be one long sound."
+   },
+   "pins": [
+    [
+     "clock",
+     "Q4"
+    ],
+    [
+     "clock",
+     "Q5"
+    ],
+    [
+     "clock",
+     "Q6"
+    ],
+    [
+     "clock",
+     "Q7"
+    ],
+    [
+     "tone",
+     "RESET"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başa sar",
+    "en": "Wind it back"
+   },
+   "text": {
+    "tr": "Düğme bırakılınca 10 kΩ, RESET'i artıya çeker: sayaç 0'a döner ve susar. Basınca şarkı hep baştan başlar. Transistör hoparlörü sürer, 100 Ω akımı 55 mA'de tutar, diyot da bobinin kapanırken yaptığı yüksek gerilimi yutar.",
+    "en": "When you let go, 10 kΩ pull RESET to plus: the counter goes back to 0 and is silent. Press and the song starts from the beginning. The transistor drives the speaker, 100 Ω keep the current at 55 mA, and the diode swallows the high voltage the coil makes when it is switched off."
+   },
+   "pins": [
+    [
+     "play",
+     "3"
+    ],
+    [
+     "clock",
+     "RESET"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "d1",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Şarkı iki kat hızlı çalsın istersen neyi değiştirirsin?",
+    "en": "What do you change to play it twice as fast?"
+   },
+   "answer": {
+    "tr": "150 kΩ'u 75 kΩ yaparsın. Yalnız vuruş hızlanır, notalar aynı kalır; çünkü sesi başka bir direnç ve kondansatör yapar.",
+    "en": "Use 75 kΩ in place of 150 kΩ. Only the beat gets faster, the notes stay; another resistor and capacitor make the sound."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": false
+   },
+   "volts": {
+    "clock.RESET": [
+     5.9,
+     6.05
+    ],
+    "clock.Q4": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "play": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": [
+     480,
+     530
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 0.28,
+   "sounds": {
+    "speaker": [
+     530,
+     590
+    ]
+   }
+  },
+  {
+   "run": 0.53,
+   "sounds": {
+    "speaker": [
+     595,
+     660
+    ]
+   }
+  },
+  {
+   "run": 0.53,
+   "sounds": {
+    "speaker": [
+     480,
+     530
+    ]
+   }
+  },
+  {
+   "hold": {
+    "play": {}
+   },
+   "run": 0.1,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "play": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": [
+     480,
+     530
+    ]
+   }
+  }
+ ]
+}

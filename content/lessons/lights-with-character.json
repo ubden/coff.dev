@@ -1,0 +1,411 @@
+{
+ "id": "lights-with-character",
+ "order": 661,
+ "minutes": 35,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Her ışığın bir huyu var",
+  "en": "Lights with character"
+ },
+ "summary": {
+  "tr": "Biri mum gibi titrer, biri deniz feneri gibi çakar, biri kalp gibi atar. Düğme huyları ışıklar arasında dolaştırır.",
+  "en": "One light flickers like a candle, one flashes like a lighthouse, one beats like a heart. The button passes the characters around."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights with character",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/d1-r32",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -4.535,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     5.115,
+     -45.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "left",
+    "item": "generic/led-5mm",
+    "at": [
+     14.245,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     20.355,
+     -45.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "middle",
+    "item": "generic/led-5mm",
+    "at": [
+     29.485,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     35.595,
+     -45.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     44.725,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     60.995,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND_1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO14"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO25"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO26"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "c27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç LED, bir düğme",
+    "en": "Three LEDs, one button"
+   },
+   "text": {
+    "tr": "LED'ler 330 Ω dirençlerle GPIO14, GPIO27 ve GPIO25'e bağlıdır. Düğme GPIO26 ile GND arasındadır.",
+    "en": "The LEDs are on GPIO14, GPIO27 and GPIO25, each through 330 Ω. The button sits between GPIO26 and GND."
+   },
+   "pins": [
+    [
+     "left",
+     "A"
+    ],
+    [
+     "middle",
+     "A"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO14"
+    ],
+    [
+     "esp",
+     "GPIO27"
+    ],
+    [
+     "esp",
+     "GPIO25"
+    ],
+    [
+     "esp",
+     "GPIO26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortak iş üst sınıfta",
+    "en": "The shared work sits in the parent class"
+   },
+   "text": {
+    "tr": "Light, parlaklığı LED'e yazar. Bunu üç huy da aynı biçimde yapar, bu yüzden yalnız bir kez yazılır.",
+    "en": "Light writes the brightness to the LED. All three characters do this in the same way, so it is written only once."
+   }
+  },
+  {
+   "title": {
+    "tr": "Huy alt sınıfta",
+    "en": "The character sits in the child class"
+   },
+   "text": {
+    "tr": "class Candle(Light) şu demektir: mum da bir ışıktır, bildiği her işi Light'tan alır. Yalnız level ona özeldir: o anda ne kadar parlak olsun?",
+    "en": "class Candle(Light) means: a candle is a light and knows everything that Light knows. Only level is its own: how bright shall it be right now?"
+   },
+   "pins": [
+    [
+     "left",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınıflar da listeye girer",
+    "en": "Classes fit in a list as well"
+   },
+   "text": {
+    "tr": "kinds listesinde üç sınıf durur. Düğmeye basınca liste bir sıra döner ve her pin için yeni huyuyla yeni bir ışık kurulur.",
+    "en": "The list kinds holds three classes. At a press the list turns by one place, and for every pin a new light is made with its new character."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import random\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import PWM, Pin\n\nPINS = (14, 27, 25)\nbutton = Pin(26, Pin.IN, Pin.PULL_UP)\n\n\nclass Light:\n    def __init__(self, number):\n        self.pwm = PWM(Pin(number), freq=1000, duty_u16=0)\n\n    def show(self, seconds):\n        level = self.level(seconds)             # 0 ile 1 arası\n        self.pwm.duty_u16(int(65535 * level * level))    # karesi, göze daha doğal görünür\n\n\nclass Candle(Light):\n    def level(self, seconds):\n        return 0.6 + 0.4 * random()\n\n\nclass Lighthouse(Light):\n    def level(self, seconds):\n        return 1 if seconds % 4 < 0.5 else 0    # 4 saniyede bir yarım saniye\n\n\nclass Heart(Light):\n    def level(self, seconds):\n        beat = seconds % 1\n        return 1 if beat < 0.1 or 0.25 < beat < 0.35 else 0\n\n\nkinds = [Candle, Lighthouse, Heart]\nwhile True:\n    lights = [kind(number) for kind, number in zip(kinds, PINS)]\n    print(*[kind.__name__ for kind in kinds])\n    start = ticks_ms()\n    while button.value():\n        for light in lights:\n            light.show(ticks_diff(ticks_ms(), start) / 1000)\n        sleep_ms(50)\n    while not button.value():\n        sleep_ms(20)\n    kinds = kinds[-1:] + kinds[:-1]             # sondaki başa geçer\n",
+  "en": "from random import random\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import PWM, Pin\n\nPINS = (14, 27, 25)\nbutton = Pin(26, Pin.IN, Pin.PULL_UP)\n\n\nclass Light:\n    def __init__(self, number):\n        self.pwm = PWM(Pin(number), freq=1000, duty_u16=0)\n\n    def show(self, seconds):\n        level = self.level(seconds)             # from 0 to 1\n        self.pwm.duty_u16(int(65535 * level * level))    # squared it looks more natural to the eye\n\n\nclass Candle(Light):\n    def level(self, seconds):\n        return 0.6 + 0.4 * random()\n\n\nclass Lighthouse(Light):\n    def level(self, seconds):\n        return 1 if seconds % 4 < 0.5 else 0    # half a second in every four\n\n\nclass Heart(Light):\n    def level(self, seconds):\n        beat = seconds % 1\n        return 1 if beat < 0.1 or 0.25 < beat < 0.35 else 0\n\n\nkinds = [Candle, Lighthouse, Heart]\nwhile True:\n    lights = [kind(number) for kind, number in zip(kinds, PINS)]\n    print(*[kind.__name__ for kind in kinds])\n    start = ticks_ms()\n    while button.value():\n        for light in lights:\n            light.show(ticks_diff(ticks_ms(), start) / 1000)\n        sleep_ms(50)\n    while not button.value():\n        sleep_ms(20)\n    kinds = kinds[-1:] + kinds[:-1]             # the last one moves to the front\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nefes alır gibi yavaşça yanıp sönen bir ışık istersen ne yazarsın?",
+    "en": "You want a light that swells and fades like breathing. What do you write?"
+   },
+   "answer": {
+    "tr": "Light'tan yeni bir sınıf türetir, yalnız level yazarsın: return abs(seconds % 4 - 2) / 2. Parlaklık 1'den 0'a iner ve geri çıkar.",
+    "en": "Make one more child of Light and write only its level: return abs(seconds % 4 - 2) / 2. The brightness goes from 1 down to 0 and back."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.25,
+   "said": "Candle Lighthouse Heart",
+   "lit": {
+    "left": true,
+    "middle": true
+   }
+  },
+  {
+   "run": 0.95,
+   "lit": {
+    "left": true,
+    "middle": false
+   }
+  },
+  {
+   "run": 3.1,
+   "lit": {
+    "left": true,
+    "middle": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.07,
+   "said": "Heart Candle Lighthouse",
+   "lit": {
+    "left": true,
+    "middle": true,
+    "right": true
+   }
+  },
+  {
+   "run": 0.13,
+   "lit": {
+    "left": false,
+    "middle": true,
+    "right": true
+   }
+  },
+  {
+   "run": 0.12,
+   "lit": {
+    "left": true
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "left": false,
+    "middle": true,
+    "right": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "left": true,
+    "right": false
+   }
+  }
+ ]
+}

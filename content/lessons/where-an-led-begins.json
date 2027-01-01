@@ -1,0 +1,401 @@
+{
+ "id": "where-an-led-begins",
+ "order": 508,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "LED kaç voltta başlar?",
+  "en": "Where does an LED begin?"
+ },
+ "summary": {
+  "tr": "Kart gerilimi azar azar yükseltir ve kızılötesi, kırmızı, yeşil LED'in kaç voltta çalışmaya başladığını yazar.",
+  "en": "The board raises a voltage bit by bit and writes down where an infrared, a red and a green LED begin to work."
+ },
+ "project": {
+  "format": 1,
+  "name": "Where does an LED begin?",
+  "items": [
+   {
+    "uid": "zero",
+    "item": "arduino/zero",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     92.57,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "hidden",
+    "item": "everlight/ir333-a",
+    "at": [
+     101.7,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "m1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     127.1,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "m2",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     143.37,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     152.5,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "m3",
+    "item": "generic/resistor",
+    "at": [
+     153.53,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "zero",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "zero",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "c1"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e11"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "zero",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "zero",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "zero",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerçek bir ara gerilim",
+    "en": "A true voltage in between"
+   },
+   "text": {
+    "tr": "Uno'nun analogWrite komutu pini hızla açıp kapatır; pinde her an ya 0 ya 5 V vardır. Zero'nun A0 pini ise sahiden 1,7 V verebilir: 1024 basamak, biri 3 mV. Üç LED'i de bu pin besler.",
+    "en": "On an Uno analogWrite switches a pin on and off quickly; at any moment it has either 0 or 5 V. Pin A0 of a Zero can really give 1.7 V, in 1024 steps of 3 mV. This pin feeds all three LEDs."
+   },
+   "pins": [
+    [
+     "zero",
+     "A0"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'lerin üstündeki gerilim",
+    "en": "The voltage on the LEDs"
+   },
+   "text": {
+    "tr": "A1, A2 ve A3 her LED'in uzun bacağındaki gerilimi ölçer. A0 ile arasındaki fark 10 kΩ direncin üstünde kalır; farkı dirence bölünce akım bulunur. Ölçen pinlerin önündeki 10 kΩ yalnız korur; pin akım almadığı için ölçümü bozmaz.",
+    "en": "A1, A2 and A3 measure the voltage at the long leg of each LED. The rest of what A0 gives is lost in the 10 kΩ resistor; divide that by the resistance and you know the current. The 10 kΩ in front of each measuring pin is only for safety; the pin takes no current, so the reading stays right."
+   },
+   "pins": [
+    [
+     "zero",
+     "A1"
+    ],
+    [
+     "zero",
+     "A2"
+    ],
+    [
+     "zero",
+     "A3"
+    ],
+    [
+     "hidden",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlat ve oku",
+    "en": "Start and read"
+   },
+   "text": {
+    "tr": "Seri ekranda Enter'a bas. Kart akım 0,05 mA olunca durur; LED karanlıkta o anda belli belirsiz yanar. Kızılötesini göz görmez. Sayılar senin LED'lerinde biraz başka çıkar.",
+    "en": "Press Enter in the serial window. The board stops when 0.05 mA flow; in the dark you can just see an LED glow then. Your eye never sees the infrared one. Your own LEDs may give slightly different numbers."
+   },
+   "pins": [
+    [
+     "hidden",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int OUT_PIN = A0;                       // gerçek gerilim veren pin\nconst int LIGHTS[3] = {A1, A2, A3};\nconst char* NAMES[3] = {\"Kızılötesi\", \"Kırmızı\", \"Yeşil\"};\nconst float OHMS = 10000;\n\nvoid setup() {\n  Serial.begin(9600);\n  analogWriteResolution(10);                  // 0-1023 arası verir\n  analogReadResolution(12);                   // 0-4095 arası ölçer\n  Serial.println(\"Başlamak için Enter'a bas\");\n}\n\nfloat startVolts(int pin) {\n  for (int step = 0; step < 1024; step++) {\n    analogWrite(OUT_PIN, step);\n    delay(1);\n    float given = step * 3.3 / 1023;\n    float volts = analogRead(pin) * 3.3 / 4095;\n    float milliamps = (given - volts) / OHMS * 1000;\n    if (milliamps >= 0.05) return volts;\n  }\n  return 0;\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  while (Serial.available()) Serial.read();\n  for (int i = 0; i < 3; i++) {\n    Serial.print(NAMES[i]);\n    Serial.print(\": \");\n    Serial.print(startVolts(LIGHTS[i]), 2);\n    Serial.println(\" V\");\n  }\n  analogWrite(OUT_PIN, 0);\n}\n",
+  "en": "const int OUT_PIN = A0;                       // the pin that gives a true voltage\nconst int LIGHTS[3] = {A1, A2, A3};\nconst char* NAMES[3] = {\"Infrared\", \"Red\", \"Green\"};\nconst float OHMS = 10000;\n\nvoid setup() {\n  Serial.begin(9600);\n  analogWriteResolution(10);                  // gives 0 to 1023\n  analogReadResolution(12);                   // measures 0 to 4095\n  Serial.println(\"Press Enter to start\");\n}\n\nfloat startVolts(int pin) {\n  for (int step = 0; step < 1024; step++) {\n    analogWrite(OUT_PIN, step);\n    delay(1);\n    float given = step * 3.3 / 1023;\n    float volts = analogRead(pin) * 3.3 / 4095;\n    float milliamps = (given - volts) / OHMS * 1000;\n    if (milliamps >= 0.05) return volts;\n  }\n  return 0;\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  while (Serial.available()) Serial.read();\n  for (int i = 0; i < 3; i++) {\n    Serial.print(NAMES[i]);\n    Serial.print(\": \");\n    Serial.print(startVolts(LIGHTS[i]), 2);\n    Serial.println(\" V\");\n  }\n  analogWrite(OUT_PIN, 0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mavi LED bu sıraya takılsa kaç volt isterdi?",
+    "en": "How many volts would a blue LED need?"
+   },
+   "answer": {
+    "tr": "Yeşilden de çok: bu küçük akımda 2,5 V, parlak yanarken 3 V kadar. Işık küçük paketler hâlinde çıkar ve mavi paketin enerjisi en büyüktür; elektron bu enerjiyi gerilimden alır. 3,3 V veren kartlarda mavi LED bu yüzden sönük kalır.",
+    "en": "Even more than green: about 2.5 V for this tiny current and 3 V to shine brightly. Light comes in tiny packets, and a blue packet holds the most energy; the electrons get it from the voltage. That is why blue LEDs are dim on 3.3 V boards."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Press Enter to start",
+   "unsaid": "Red:"
+  },
+  {
+   "send": "\n",
+   "run": 5,
+   "said": [
+    "Infrared: 0.8",
+    "Red: 1.5",
+    "Green: 1.8"
+   ]
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "red": false,
+    "green": false
+   },
+   "volts": {
+    "zero.A0": [
+     0,
+     0.01
+    ]
+   }
+  }
+ ]
+}

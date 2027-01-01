@@ -1,0 +1,1359 @@
+{
+ "id": "magnet-door-lock",
+ "order": 610,
+ "minutes": 50,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Şifresini unutmayan kilit",
+  "en": "A lock that keeps its code"
+ },
+ "summary": {
+  "tr": "Mıknatıs dolap kapağını tutar, doğru şifre bırakır. Şifreyi tuşlardan değiştirirsin ve elektrik kesilse de unutulmaz.",
+  "en": "A magnet holds the cupboard door and the right code lets it go. You change the code on the keys, and a power cut does not wipe it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock that keeps its code",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "memory",
+    "item": "microchip/24lc256",
+    "at": [
+     115.63,
+     21.57
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     123.05,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "keys",
+    "item": "generic/keypad-4x4",
+    "at": [
+     32.965,
+     -135
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "magnet",
+    "item": "seeed/grove-electromagnet",
+    "at": [
+     202,
+     14.735
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "down",
+    "item": "generic/lm2596-module",
+    "at": [
+     118.5,
+     83.8
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -56,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "keys",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "keys",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "keys",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "keys",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "keys",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "keys",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "keys",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "keys",
+     "C4"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "g21"
+    ],
+    "to": [
+     "magnet",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "down",
+     "IN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "down",
+     "IN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "down",
+     "OUT+"
+    ],
+    "to": [
+     "magnet",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "down",
+     "OUT-"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "magnet",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mıknatıs kapıyı tutar",
+    "en": "A magnet holds the door"
+   },
+   "text": {
+    "tr": "Bobinden 400 mA geçtikçe mıknatıs kapaktaki demir parçayı tutar. Bu kadar akım pinden de Uno'nun 5 V pininden de alınmaz; 12 voltluk adaptörden LM2596 ile 5 volt yapılır. SIG yalnız \"çek\" der.",
+    "en": "While 400 mA flow through the coil, the magnet holds a piece of iron on the door. That is too much for a pin and for the 5 V pin of the Uno; an LM2596 makes the 5 volts from a 12 volt adapter. SIG only says \"pull\"."
+   },
+   "pins": [
+    [
+     "magnet",
+     "SIG"
+    ],
+    [
+     "magnet",
+     "VCC"
+    ],
+    [
+     "magnet",
+     "GND"
+    ],
+    [
+     "down",
+     "OUT+"
+    ],
+    [
+     "adapter",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektrik kesilirse açılır",
+    "en": "No power, no lock"
+   },
+   "text": {
+    "tr": "Mıknatıslı kilit elektriksiz tutmaz. Yangın kapılarında bilerek böyle yapılır: kimse içeride kalmaz. Para kutusuna ise uymaz.",
+    "en": "A lock with a magnet does not hold without power. Fire doors are built like this on purpose, so that nobody is shut in. For a cash box it is the wrong choice."
+   },
+   "pins": [
+    [
+     "magnet",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bellek çipi",
+    "en": "The memory chip"
+   },
+   "text": {
+    "tr": "24LC256, 32.768 baytı elektriksiz 200 yıl saklar. A0, A1, A2 GND'de olunca adresi 0x50'dir. I2C hatlarını 4,7 kΩ'luk iki direnç 5 volta çeker. WP GND'de: yazmak serbest.",
+    "en": "The 24LC256 keeps 32,768 bytes for 200 years without power. With A0, A1 and A2 at GND its address is 0x50. Two 4.7 kΩ resistors pull the I2C lines up to 5 volts. WP at GND means writing is allowed."
+   },
+   "pins": [
+    [
+     "memory",
+     "SDA"
+    ],
+    [
+     "memory",
+     "SCL"
+    ],
+    [
+     "memory",
+     "WP"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tuşlar",
+    "en": "The keys"
+   },
+   "text": {
+    "tr": "16 tuş yalnız 8 kabloyla okunur: program satırları sırayla yoklar ve hangi sütunun cevap verdiğine bakar. Bunu Keypad kütüphanesi yapar.",
+    "en": "16 keys need only 8 wires: the program asks one row after the other and looks which column answers. The library Keypad does this for you."
+   },
+   "pins": [
+    [
+     "keys",
+     "R1"
+    ],
+    [
+     "keys",
+     "C1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kullan",
+    "en": "Use it"
+   },
+   "text": {
+    "tr": "İlk şifre 1234. 1234# kapıyı beş saniye açar. 1234A5678# yazınca yeni şifre 5678 olur. Üç yanlıştan sonra kilit 10 saniye cevap vermez; * yazdığını siler.",
+    "en": "The first code is 1234. 1234# opens the door for five seconds. 1234A5678# makes 5678 the new code. After three wrong codes the lock does not answer for 10 seconds; * clears what you typed."
+   },
+   "pins": [
+    [
+     "keys",
+     "R4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Keypad.h>\n\nconst int MAGNET = 10;\nconst int MEMORY = 0x50;               // çipin I2C adresi\nconst int LENGTH = 4;\n\nchar KEYS[4][4] = {{'1', '2', '3', 'A'}, {'4', '5', '6', 'B'}, {'7', '8', '9', 'C'}, {'*', '0', '#', 'D'}};\nbyte ROWS[] = {9, 8, 7, 6};\nbyte COLUMNS[] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(KEYS), ROWS, COLUMNS, 4, 4);\n\nString code;\nString typed;\nint wrong = 0;\n\nvoid store(String text) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(0);                       // bellekteki yer: 0\n  Wire.write(0);\n  for (char c : text) Wire.write(c);\n  Wire.endTransmission();\n  delay(5);                            // çip bu sürede yazar\n}\n\nString stored() {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(0);\n  Wire.write(0);\n  Wire.endTransmission();\n  Wire.requestFrom(MEMORY, LENGTH);\n  String text;\n  while (Wire.available()) text += (char)Wire.read();\n  return text;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(MAGNET, OUTPUT);\n  digitalWrite(MAGNET, HIGH);\n  Wire.begin();\n  code = stored();\n  if (code.length() < LENGTH || code[0] == char(0xFF)) {       // çip yok ya da boş\n    code = \"1234\";\n    store(code);\n  }\n}\n\nvoid enter() {\n  if (typed == code) {\n    wrong = 0;\n    Serial.println(\"Açık\");\n    digitalWrite(MAGNET, LOW);\n    delay(5000);\n    digitalWrite(MAGNET, HIGH);\n  } else if (typed.startsWith(code + \"A\") && typed.length() == 2 * LENGTH + 1) {\n    wrong = 0;\n    code = typed.substring(LENGTH + 1);\n    store(code);\n    Serial.println(\"Yeni şifre saklandı\");\n  } else {\n    wrong++;\n    Serial.println(\"Yanlış\");\n    if (wrong == 3) {\n      delay(10000);\n      wrong = 0;\n    }\n  }\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) return;\n  if (key == '#') {\n    enter();\n    typed = \"\";\n  } else if (key == '*') {\n    typed = \"\";\n  } else {\n    typed += key;\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <Keypad.h>\n\nconst int MAGNET = 10;\nconst int MEMORY = 0x50;               // I2C address of the chip\nconst int LENGTH = 4;\n\nchar KEYS[4][4] = {{'1', '2', '3', 'A'}, {'4', '5', '6', 'B'}, {'7', '8', '9', 'C'}, {'*', '0', '#', 'D'}};\nbyte ROWS[] = {9, 8, 7, 6};\nbyte COLUMNS[] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(KEYS), ROWS, COLUMNS, 4, 4);\n\nString code;\nString typed;\nint wrong = 0;\n\nvoid store(String text) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(0);                       // place in the memory: 0\n  Wire.write(0);\n  for (char c : text) Wire.write(c);\n  Wire.endTransmission();\n  delay(5);                            // the chip needs this time to write\n}\n\nString stored() {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(0);\n  Wire.write(0);\n  Wire.endTransmission();\n  Wire.requestFrom(MEMORY, LENGTH);\n  String text;\n  while (Wire.available()) text += (char)Wire.read();\n  return text;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(MAGNET, OUTPUT);\n  digitalWrite(MAGNET, HIGH);\n  Wire.begin();\n  code = stored();\n  if (code.length() < LENGTH || code[0] == char(0xFF)) {       // no chip, or an empty one\n    code = \"1234\";\n    store(code);\n  }\n}\n\nvoid enter() {\n  if (typed == code) {\n    wrong = 0;\n    Serial.println(\"Open\");\n    digitalWrite(MAGNET, LOW);\n    delay(5000);\n    digitalWrite(MAGNET, HIGH);\n  } else if (typed.startsWith(code + \"A\") && typed.length() == 2 * LENGTH + 1) {\n    wrong = 0;\n    code = typed.substring(LENGTH + 1);\n    store(code);\n    Serial.println(\"New code stored\");\n  } else {\n    wrong++;\n    Serial.println(\"Wrong\");\n    if (wrong == 3) {\n      delay(10000);\n      wrong = 0;\n    }\n  }\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) return;\n  if (key == '#') {\n    enter();\n    typed = \"\";\n  } else if (key == '*') {\n    typed = \"\";\n  } else {\n    typed += key;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç yanlıştan sonra beklemek neden işe yarar?",
+    "en": "Why does it help to wait after three wrong codes?"
+   },
+   "answer": {
+    "tr": "Dört rakamla 10.000 şifre yazılır. Her deneme 3 saniye sürse hepsi 8 saat eder; beklemeyle 18 saate çıkar. Bekleme süresini uzatırsan günler sürer.",
+    "en": "Four digits make 10,000 codes. At 3 seconds each, trying them all takes 8 hours; with the waiting it is 18. Make the wait longer and it takes days."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "volts": {
+    "magnet.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Open"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.3,
+   "volts": {
+    "magnet.SIG": [
+     -0.1,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "volts": {
+    "magnet.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "New code stored"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.2,
+   "volts": {
+    "magnet.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Wrong"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.2,
+   "volts": {
+    "magnet.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Open"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.3,
+   "volts": {
+    "magnet.SIG": [
+     -0.1,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 5
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Wrong"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Wrong"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Wrong"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 1,
+   "unsaid": "Open",
+   "volts": {
+    "magnet.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 9
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": [
+    "Open"
+   ]
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  }
+ ]
+}

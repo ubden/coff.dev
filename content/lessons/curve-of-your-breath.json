@@ -1,0 +1,245 @@
+{
+ "id": "curve-of-your-breath",
+ "order": 628,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Nefesinin eğrisi",
+  "en": "The curve of your breath"
+ },
+ "summary": {
+  "tr": "Sensöre üfle, telefonundaki çizgi bir tepe yapsın. Kart yalnız yazı yollar, çizgiyi o yazıdan telefon çizer.",
+  "en": "Breathe on the sensor and the line on your phone makes a hill. The board sends nothing but text, and the phone draws the line from it."
+ },
+ "project": {
+  "format": 1,
+  "name": "The curve of your breath",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "waveshare/esp32-c6-zero",
+    "at": [
+     8.12,
+     13.38
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/sht40-breakout",
+    "at": [
+     30.57,
+     20.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-14"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nemi ölçen çip",
+    "en": "The chip that feels damp"
+   },
+   "text": {
+    "tr": "SHT40 havadaki nemi yüzde olarak söyler. Oda 40 ile 60 arasındadır, nefesin ise neredeyse %100. Kart 3,3 V ile besler, ölçümü SDA (GPIO0) ve SCL (GPIO1) taşır. Kütüphane: Adafruit SHT4x.",
+    "en": "The SHT40 tells how damp the air is, in percent. A room has 40 to 60, your breath almost 100. The board feeds it 3.3 V, and SDA (GPIO0) and SCL (GPIO1) carry the value. Library: Adafruit SHT4x."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartı evin ağına al",
+    "en": "Let the board into your network"
+   },
+   "text": {
+    "tr": "Programa kendi WiFi adını ve şifreni yaz. Kart bağlanınca adresini seri ekrana yazar. Telefon aynı ağdayken o adresi aç.",
+    "en": "Write the name and password of your own WiFi into the program. Once the board is in, it prints its address in the serial window. Open that address on a phone in the same network."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çizgi aslında yazıdır",
+    "en": "A line is text"
+   },
+   "text": {
+    "tr": "SVG, resmi sözle anlatır: polyline, verilen noktaları birleştir demektir. Kart son 60 ölçümü \"295,55\" gibi çiftlere çevirir, çizmek telefonun işidir.",
+    "en": "SVG describes a picture in words: polyline means, join these points. The board turns the last 60 values into pairs like \"295,55\", and the phone does the drawing."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yukarı neden eksi?",
+    "en": "Why up is minus"
+   },
+   "text": {
+    "tr": "Ekranda y yukarıdan aşağı sayılır, 0 en üsttedir. Bu yüzden 100 - nem yazarız, yoksa tepe çukur olurdu. Bir günü görmek için 1000 yerine 1440000 yaz: 60 ölçüm 24 saate yayılır.",
+    "en": "On a screen y counts from the top down, 0 is at the top. So we write 100 - humidity, or the hill would be a valley. To see a whole day, write 1440000 instead of 1000: then 60 values cover 24 hours."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_SHT4x.h>\n\nconst int MANY = 60;                        // kaç nokta\nconst unsigned long EVERY = 1000;           // iki nokta arası, ms\n\nAdafruit_SHT4x sensor;\nWebServer server(80);\nint humidity[MANY];\nint oldest = 0;                             // sıradaki ölçüm bunun yerine yazılır\nunsigned long last = 0;\n\nvoid showPage() {\n  String points;\n  for (int i = 0; i < MANY; i++) {\n    int value = humidity[(oldest + i) % MANY];   // en eskiden en yeniye\n    points += String(i * 5) + \",\" + String(100 - value) + \" \";\n  }\n  int newest = humidity[(oldest + MANY - 1) % MANY];\n\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='2'>\";\n  page += \"<h1>Nem: yüzde \" + String(newest) + \"</h1>\";\n  page += \"<svg viewBox='0 0 300 100' style='width:100%;background:#def'>\";\n  page += \"<polyline fill='none' stroke='navy' stroke-width='2' points='\" + points + \"'/></svg>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(0, 1);                         // SDA, SCL\n  while (!sensor.begin()) {\n    Serial.println(\"Sensör yok, kablolara bak\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - last < EVERY) return;\n  last = millis();\n\n  sensors_event_t damp, warm;\n  sensor.getEvent(&damp, &warm);\n  humidity[oldest] = round(damp.relative_humidity);\n  oldest = (oldest + 1) % MANY;\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_SHT4x.h>\n\nconst int MANY = 60;                        // how many points\nconst unsigned long EVERY = 1000;           // between two points, ms\n\nAdafruit_SHT4x sensor;\nWebServer server(80);\nint humidity[MANY];\nint oldest = 0;                             // the next value takes its place\nunsigned long last = 0;\n\nvoid showPage() {\n  String points;\n  for (int i = 0; i < MANY; i++) {\n    int value = humidity[(oldest + i) % MANY];   // from the oldest to the newest\n    points += String(i * 5) + \",\" + String(100 - value) + \" \";\n  }\n  int newest = humidity[(oldest + MANY - 1) % MANY];\n\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='2'>\";\n  page += \"<h1>Humidity in percent: \" + String(newest) + \"</h1>\";\n  page += \"<svg viewBox='0 0 300 100' style='width:100%;background:#def'>\";\n  page += \"<polyline fill='none' stroke='navy' stroke-width='2' points='\" + points + \"'/></svg>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(0, 1);                         // SDA, SCL\n  while (!sensor.begin()) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(1000);\n  }\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString());\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - last < EVERY) return;\n  last = millis();\n\n  sensors_event_t damp, warm;\n  sensor.getEvent(&damp, &warm);\n  humidity[oldest] = round(damp.relative_humidity);\n  oldest = (oldest + 1) % MANY;\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "60 ölçüm dolunca yenisi nereye yazılır?",
+    "en": "Where does a new value go when all 60 places are full?"
+   },
+   "answer": {
+    "tr": "En eskisinin üstüne. % işlemi 60'tan sonra başa döndürür; böylece kutu hiç taşmaz ve hep son 60 ölçüm durur.",
+    "en": "Over the oldest one. The % sign leads back to the start after 60, so the box never overflows and always holds the last 60."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "humidity": 45,
+      "celsius": 22
+     }
+    }
+   },
+   "run": 6,
+   "said": "http://192.168.1.100",
+   "unsaid": "No sensor"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.3,
+   "page": [
+    "Humidity in percent: 45",
+    "295,55 "
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "humidity": 92,
+      "celsius": 30
+     }
+    }
+   },
+   "run": 3
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.3,
+   "page": [
+    "Humidity in percent: 92",
+    ",55 ",
+    "295,8 "
+   ]
+  }
+ ]
+}

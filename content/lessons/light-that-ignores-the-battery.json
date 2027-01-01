@@ -1,0 +1,454 @@
+{
+ "id": "light-that-ignores-the-battery",
+ "order": 577,
+ "minutes": 30,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pile aldırmayan ışık",
+  "en": "Light that ignores the battery"
+ },
+ "summary": {
+  "tr": "Pil 9 volttan 6 volta düşer: sıradan LED kararır, öbürü hiç değişmez.",
+  "en": "The battery falls from 9 to 6 volts: the ordinary LED gets dimmer, the other one does not change at all."
+ },
+ "project": {
+  "format": 1,
+  "name": "Light that ignores the battery",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "old",
+    "item": "generic/battery-aa-4",
+    "at": [
+     25.75,
+     75
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     96.45,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     109.27,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "ref",
+    "item": "texas-instruments/lt1009clp",
+    "at": [
+     117.18,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "diotec/bc546b",
+    "at": [
+     127.34,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     132.13,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 180
+    }
+   },
+   {
+    "uid": "steady",
+    "item": "generic/led-5mm",
+    "at": [
+     146.34,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     154.99,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "plain",
+    "item": "generic/led-5mm",
+    "at": [
+     164.12,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "old",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "old",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d10"
+    ],
+    "to": [
+     "bb",
+     "d14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c22"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hiç değişmeyen 2,5 volt",
+    "en": "2.5 volts that never change"
+   },
+   "text": {
+    "tr": "LT1009 üstünde hep 2,5 V tutar; pil 9 V da olsa 6 V da olsa. 2,2 kΩ ona 1,5 ile 3 mA arasında akım verir.",
+    "en": "An LT1009 always keeps 2.5 V across itself, whether the battery gives 9 V or 6 V. The 2.2 kΩ feed it with 1.5 to 3 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "ref",
+     "CATHODE"
+    ],
+    [
+     "ref",
+     "ANODE"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimden akım yap",
+    "en": "Turn voltage into current"
+   },
+   "text": {
+    "tr": "Transistörün E bacağı B'den 0,7 V aşağıdadır: 1,8 V. Bu gerilim 180 Ω'dan 1,8 / 180 = 10 mA geçirir. Akım LED'den gelir, çünkü başka yolu yoktur.",
+    "en": "Leg E of the transistor is 0.7 V below B: 1.8 V. This voltage sends 1.8 / 180 = 10 mA through the 180 Ω. The current comes through the LED, as there is no other way."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "steady",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yan yana karşılaştır",
+    "en": "Compare them side by side"
+   },
+   "text": {
+    "tr": "Sağdaki LED'in yalnız 680 Ω direnci var. Anahtarı 6 V'luk pile çevir: onun akımı 10 mA'den 6 mA'e düşer, soldaki 10 mA'de kalır.",
+    "en": "The LED on the right has just a 680 Ω resistor. Move the switch to the 6 V battery: its current falls from 10 mA to 6 mA, the one on the left stays at 10 mA."
+   },
+   "pins": [
+    [
+     "plain",
+     "A"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "steady",
+     "A"
+    ],
+    [
+     "choice",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pil kaç volta inene kadar böyle sürer?",
+    "en": "How low may the battery get?"
+   },
+   "answer": {
+    "tr": "Yaklaşık 4,2 V'a kadar: LED 2 V, 180 Ω 1,8 V, transistör de 0,2 V ister, LT1009'a da biraz akım kalmalıdır. Daha aşağıda bu ışık da kararır.",
+    "en": "Down to about 4.2 V: the LED wants 2 V, the 180 Ω 1.8 V and the transistor 0.2 V, and some current must be left for the LT1009. Below that this light gets dimmer too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "steady": true,
+    "plain": true
+   },
+   "milliamps": {
+    "steady.A": [
+     9.5,
+     10.8
+    ],
+    "plain.A": [
+     9.6,
+     10.6
+    ]
+   },
+   "volts": {
+    "ref.CATHODE": [
+     2.45,
+     2.55
+    ],
+    "q1.E": [
+     1.7,
+     1.95
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "milliamps": {
+    "steady.A": [
+     9.5,
+     10.8
+    ],
+    "plain.A": [
+     5.5,
+     6.3
+    ]
+   },
+   "volts": {
+    "ref.CATHODE": [
+     2.45,
+     2.55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {}
+   },
+   "run": 0.1,
+   "milliamps": {
+    "plain.A": [
+     9.6,
+     10.6
+    ]
+   }
+  }
+ ]
+}

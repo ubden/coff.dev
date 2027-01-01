@@ -1,0 +1,241 @@
+{
+ "id": "ten-seconds-to-answer",
+ "order": 672,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Cevap için on saniye",
+  "en": "Ten seconds to answer"
+ },
+ "summary": {
+  "tr": "Kart soru sorar ve ekranda geri sayar. Süre biterse doğrusunu söyler ve sıradaki soruya geçer. Soruları sen yazarsın.",
+  "en": "The board asks a question and counts down on the display. When the time is up it tells the answer and goes on. You write the questions."
+ },
+ "project": {
+  "format": 1,
+  "name": "Ten seconds to answer",
+  "items": [
+   {
+    "uid": "display",
+    "item": "seeed/grove-4-digit-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "sparkfun/thing-plus-esp32-c6",
+    "at": [
+     73.91,
+     -17.96
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "esp",
+     "GPIO2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "esp",
+     "GPIO3"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "CLK GPIO2'ye, DIO GPIO3'e gider, VCC 3,3V alır. Ekranın çipi TM1637'dir; tm1637 kütüphanesini karta yükle.",
+    "en": "CLK goes to GPIO2 and DIO to GPIO3; VCC gets 3.3V. The chip of the display is a TM1637; install the library tm1637 on the board."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "display",
+     "VCC"
+    ],
+    [
+     "display",
+     "GND"
+    ],
+    [
+     "esp",
+     "GPIO2"
+    ],
+    [
+     "esp",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki iş bir arada",
+    "en": "Two things at once"
+   },
+   "text": {
+    "tr": "input() her şeyi durdururdu. StreamReader ise await ile bekler: sen düşünürken count_down görevi sayıyı düşürür.",
+    "en": "input() would stop everything. StreamReader waits with await: while you think, the task count_down lowers the number."
+   }
+  },
+  {
+   "title": {
+    "tr": "Beklemenin sonu",
+    "en": "An end to the waiting"
+   },
+   "text": {
+    "tr": "wait_for, readline'ı en çok 10 saniye bekler. Sonra onu iptal eder ve TimeoutError hatası verir. Bu hata burada bir arıza değil, oyunun kuralıdır.",
+    "en": "wait_for waits 10 seconds for readline at most. Then it cancels it and raises a TimeoutError. Here this error is no fault, it is a rule of the game."
+   }
+  },
+  {
+   "title": {
+    "tr": "finally hep çalışır",
+    "en": "finally always runs"
+   },
+   "text": {
+    "tr": "Doğru, yanlış, geç ya da anlamsız cevap: ask hangi yoldan biterse bitsin, finally geri sayımı durdurur.",
+    "en": "A right answer, a wrong one, too late or nonsense: whichever way ask ends, finally stops the countdown."
+   },
+   "pins": [
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport sys\nfrom machine import Pin\nfrom tm1637 import TM1637\n\nQUESTIONS = (\n    ('Örümceğin kaç bacağı vardır?', 8),\n    ('İki saat kaç dakikadır?', 120),\n    ('Altıgenin kaç kenarı vardır?', 6),\n    ('Bir baytta kaç bit vardır?', 8),\n)\ndisplay = TM1637(clk=Pin(2), dio=Pin(3))\nkeyboard = asyncio.StreamReader(sys.stdin)\n\n\nasync def count_down(seconds):\n    for left in range(seconds, -1, -1):\n        display.number(left)\n        await asyncio.sleep(1)\n\n\nasync def ask(question, right):\n    print(question)\n    clock = asyncio.create_task(count_down(10))\n    try:\n        answer = await asyncio.wait_for(keyboard.readline(), 10)\n        return int(answer) == right\n    finally:\n        clock.cancel()\n\n\nasync def main():\n    points = 0\n    while True:\n        for question, right in QUESTIONS:\n            try:\n                if await ask(question, right):\n                    points += 1\n                    print('Doğru! Puan:', points)\n                else:\n                    print('Olmadı, doğrusu', right)\n            except asyncio.TimeoutError:\n                print('Süre bitti, doğrusu', right)\n            except ValueError:\n                print('Yalnız sayı yaz')\n            await asyncio.sleep(1)\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport sys\nfrom machine import Pin\nfrom tm1637 import TM1637\n\nQUESTIONS = (\n    ('How many legs does a spider have?', 8),\n    ('How many minutes are two hours?', 120),\n    ('How many sides does a hexagon have?', 6),\n    ('How many bits are in a byte?', 8),\n)\ndisplay = TM1637(clk=Pin(2), dio=Pin(3))\nkeyboard = asyncio.StreamReader(sys.stdin)\n\n\nasync def count_down(seconds):\n    for left in range(seconds, -1, -1):\n        display.number(left)\n        await asyncio.sleep(1)\n\n\nasync def ask(question, right):\n    print(question)\n    clock = asyncio.create_task(count_down(10))\n    try:\n        answer = await asyncio.wait_for(keyboard.readline(), 10)\n        return int(answer) == right\n    finally:\n        clock.cancel()\n\n\nasync def main():\n    points = 0\n    while True:\n        for question, right in QUESTIONS:\n            try:\n                if await ask(question, right):\n                    points += 1\n                    print('Right! Points:', points)\n                else:\n                    print('No, it is', right)\n            except asyncio.TimeoutError:\n                print('Time is up, it is', right)\n            except ValueError:\n                print('Write a number only')\n            await asyncio.sleep(1)\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hızlı cevabın daha çok puan getirmesini istersen neyi bilmen gerekir?",
+    "en": "You want a quick answer to earn more points. What do you need to know?"
+   },
+   "answer": {
+    "tr": "Kaç saniye kaldığını. count_down her saniye left değerini ortak bir yere, örneğin bir sözlüğe yazsın; ask doğru cevapta bu sayıyı döndürsün.",
+    "en": "The seconds that are left. Let count_down write left into a shared place, such as a dictionary, and let ask return this number for a right answer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "How many legs does a spider have?",
+   "lit": {
+    "display.2b": true,
+    "display.2c": true,
+    "display.2a": false,
+    "display.3a": true,
+    "display.3g": false
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "display.2b": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false
+   }
+  },
+  {
+   "send": "8",
+   "run": 0.3,
+   "said": "Right! Points: 1"
+  },
+  {
+   "run": 1.5,
+   "said": "How many minutes are two hours?",
+   "lit": {
+    "display.2b": true,
+    "display.2c": true,
+    "display.2a": false,
+    "display.3a": true,
+    "display.3g": false
+   }
+  },
+  {
+   "run": 10,
+   "said": "Time is up, it is 120"
+  },
+  {
+   "run": 0.5,
+   "said": "hexagon"
+  },
+  {
+   "send": "5",
+   "run": 1.5,
+   "said": [
+    "No, it is 6",
+    "How many bits"
+   ]
+  },
+  {
+   "send": "eight",
+   "run": 0.3,
+   "said": "Write a number only"
+  }
+ ]
+}

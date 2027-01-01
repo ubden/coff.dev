@@ -1,0 +1,754 @@
+{
+ "id": "bath-just-right",
+ "order": 582,
+ "minutes": 55,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Banyo suyu tam kıvamında mı?",
+  "en": "Is the bath just right?"
+ },
+ "summary": {
+  "tr": "Suyu üç ışık anlatır: 35 dereceden soğuksa mavi, 39 dereceden sıcaksa kırmızı, arada yeşil.",
+  "en": "Three lights tell you about the water: blue below 35 degrees, red above 39, green in between."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the bath just right?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.21,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3300
+    }
+   },
+   {
+    "uid": "ref",
+    "item": "texas-instruments/lm385z-2-5",
+    "at": [
+     103.12,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     105.37,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 33000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     125.69,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 820
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     135.85,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 18000
+    }
+   },
+   {
+    "uid": "water",
+    "item": "microchip/mcp9700a-e-to",
+    "at": [
+     151.38,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm2903p",
+    "at": [
+     169.07,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     184.11,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "cold",
+    "item": "generic/led-5mm",
+    "at": [
+     193.24,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     204.43,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "hot",
+    "item": "generic/led-5mm",
+    "at": [
+     213.56,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     222.21,
+     39.04
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d2",
+    "item": "vishay/1n4148",
+    "at": [
+     232.37,
+     36.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r8",
+    "item": "generic/resistor",
+    "at": [
+     237.45,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     231.34,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+21"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L+36"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a61"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a56"
+    ],
+    "to": [
+     "bb",
+     "L-45"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "d5"
+    ],
+    "to": [
+     "bb",
+     "d23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d24"
+    ],
+    "to": [
+     "bb",
+     "d32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "b32"
+    ],
+    "to": [
+     "bb",
+     "b34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e34"
+    ],
+    "to": [
+     "bb",
+     "f34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j32"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "d17"
+    ],
+    "to": [
+     "bb",
+     "b31"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "h33"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "b30"
+    ],
+    "to": [
+     "bb",
+     "c41"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "b41"
+    ],
+    "to": [
+     "bb",
+     "b51"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d49"
+    ],
+    "to": [
+     "bb",
+     "d46"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "e46"
+    ],
+    "to": [
+     "bb",
+     "f46"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "a59"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sıcaklık gerilim olur",
+    "en": "Temperature becomes voltage"
+   },
+   "text": {
+    "tr": "MCP9700A 0 derecede 0,5 V verir ve her derece için 0,01 V ekler. 37 derecede 0,87 V olur. Suya sokacaksan bacaklarını kabloyla uzat ve ısıyla daralan makaronla su geçirmez yap.",
+    "en": "An MCP9700A gives 0.5 V at 0 degrees and adds 0.01 V for every degree, which makes 0.87 V at 37. To put it into water, lengthen its legs with wires and seal them with heat-shrink tube."
+   },
+   "pins": [
+    [
+     "water",
+     "VDD"
+    ],
+    [
+     "water",
+     "VOUT"
+    ],
+    [
+     "water",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki sınır kur",
+    "en": "Set two limits"
+   },
+   "text": {
+    "tr": "LM385 pil ne durumda olursa olsun 2,5 V tutar. Dört direnç bunu böler: 820 Ω'un altında 0,85 V (35 derece), üstünde 0,89 V (39 derece) vardır.",
+    "en": "An LM385 keeps 2.5 V whatever the batteries do. Four resistors divide it: below the 820 Ω there are 0.85 V (35 degrees), above it 0.89 V (39 degrees)."
+   },
+   "pins": [
+    [
+     "ref",
+     "+"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karşılaştır",
+    "en": "Compare"
+   },
+   "text": {
+    "tr": "LM2903'te iki karşılaştırıcı var. Su soğuksa 1OUT GND'ye iner ve maviyi yakar, sıcaksa 2OUT kırmızıyı yakar.",
+    "en": "An LM2903 holds two comparators. In cold water 1OUT goes down to GND and lights blue, in hot water 2OUT lights red."
+   },
+   "pins": [
+    [
+     "chip",
+     "1IN+"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "chip",
+     "2IN-"
+    ],
+    [
+     "chip",
+     "2OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeşil kalan zaman",
+    "en": "Green is what is left"
+   },
+   "text": {
+    "tr": "Yeşil LED hep yanmak ister. Çıkışlardan biri aşağı inince diyot onun akımını oraya kaçırır. İkisi de boştaysa su tam kıvamındadır.",
+    "en": "The green LED always wants to shine. When one of the outputs goes down, a diode leads its current away. If neither does, the water is just right."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d2",
+     "A"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "r8",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Buna tam güvenebilir misin?",
+    "en": "Can you trust it completely?"
+   },
+   "answer": {
+    "tr": "Hayır. Bu sensör 1 ya da 2 derece yanılabilir. Bir bebeği yıkamadan önce suyu yine dirseğinle yokla.",
+    "en": "No. This sensor can be wrong by 1 or 2 degrees. Before you bathe a baby, still test the water with your elbow."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "cold": true,
+    "right": false,
+    "hot": false
+   },
+   "volts": {
+    "water.VOUT": [
+     0.79,
+     0.81
+    ],
+    "r4.2": [
+     0.845,
+     0.86
+    ],
+    "r4.1": [
+     0.885,
+     0.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "celsius": 37
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "cold": false,
+    "right": true,
+    "hot": false
+   },
+   "milliamps": {
+    "right.A": [
+     3.4,
+     4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "celsius": 42
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "cold": false,
+    "right": false,
+    "hot": true
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "celsius": 38
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "cold": false,
+    "right": true,
+    "hot": false
+   }
+  }
+ ]
+}

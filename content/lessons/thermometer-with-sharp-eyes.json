@@ -1,0 +1,223 @@
+{
+ "id": "thermometer-with-sharp-eyes",
+ "order": 506,
+ "minutes": 15,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Keskin gözlü termometre",
+  "en": "A thermometer with sharp eyes"
+ },
+ "summary": {
+  "tr": "Uno R4 aynı sensöre iki gözle bakar: biri yarım dereceyi, öteki yüzde üç dereceyi görür.",
+  "en": "An Uno R4 reads one sensor in two ways: one sees half a degree, the other three hundredths."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermometer with sharp eyes",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-minima",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "texas-instruments/lm35dz",
+    "at": [
+     115.72,
+     18.76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Plug in the sensor"
+   },
+   "text": {
+    "tr": "LM35'in düz yüzü sana baksın: soldaki bacak 5 V, ortadaki A1, sağdaki GND. En az 4 V ister; bu yüzden 3,3 V'luk kartlarda çalışmaz.",
+    "en": "With the flat side of the LM35 facing you, the left leg goes to 5 V, the middle one to A1 and the right one to GND. It needs at least 4 V, so it does not work with 3.3 V boards."
+   },
+   "pins": [
+    [
+     "sensor",
+     "+VS"
+    ],
+    [
+     "sensor",
+     "VOUT"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cetvelin çizgileri",
+    "en": "The marks on a ruler"
+   },
+   "text": {
+    "tr": "LM35 her derece için 10 mV verir. Eski Uno 5 voltu 1024 parçaya böler: bir parça 4,9 mV, yani yarım derecedir. Uno R4 aynı 5 voltu 16.384 parçaya bölebilir: bir parça 0,3 mV, yani 0,03 derecedir.",
+    "en": "The LM35 gives 10 mV for each degree. An old Uno cuts 5 V into 1024 parts: one part is 4.9 mV, half a degree. An Uno R4 can cut the same 5 V into 16,384 parts: one is 0.3 mV, or 0.03 degrees."
+   },
+   "pins": [
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elini yaklaştır",
+    "en": "Bring your hand closer"
+   },
+   "text": {
+    "tr": "Avucunu sensöre değdirmeden yaklaştır. İnce sayı hemen yükselmeye başlar, kaba sayı bir süre yerinde durur ve birden yarım derece atlar.",
+    "en": "Hold your palm near the sensor without touching it. The fine number starts to climb at once; the coarse one stands still for a while and then jumps by half a degree."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VOUT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR_PIN = A1;\n\nfloat celsius(int bits) {\n  analogReadResolution(bits);                    // 10: Uno gibi, 14: R4'ün en iyisi\n  long sum = 0;\n  for (int i = 0; i < 16; i++) sum += analogRead(SENSOR_PIN);\n  float volts = sum / 16.0 * 5.0 / (1L << bits);\n  return volts * 100;                            // her derece 10 mV\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.print(\"Kaba: \");\n  Serial.print(celsius(10), 2);\n  Serial.print(\"  İnce: \");\n  Serial.println(celsius(14), 2);\n  delay(500);\n}\n",
+  "en": "const int SENSOR_PIN = A1;\n\nfloat celsius(int bits) {\n  analogReadResolution(bits);                    // 10: like an Uno, 14: the best of the R4\n  long sum = 0;\n  for (int i = 0; i < 16; i++) sum += analogRead(SENSOR_PIN);\n  float volts = sum / 16.0 * 5.0 / (1L << bits);\n  return volts * 100;                            // 10 mV for each degree\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.print(\"Coarse: \");\n  Serial.print(celsius(10), 2);\n  Serial.print(\"  Fine: \");\n  Serial.println(celsius(14), 2);\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İnce sayı 24,45 diyorsa oda sahiden 24,45 derece mi?",
+    "en": "If the fine number says 24.45, is it really 24.45 degrees in the room?"
+   },
+   "answer": {
+    "tr": "Kesin değil. LM35'in bu türü bir buçuk dereceye kadar yanılabilir. İnce ölçüm değişimi iyi gösterir ama sensörün kendi hatasını düzeltmez.",
+    "en": "Not for certain. This type of the LM35 may be off by up to one and a half degrees. A fine reading is good at showing a change, but it does not repair the error of the sensor."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 24.45
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Coarse: 24.41  Fine: 24.4"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 24.8
+     }
+    }
+   },
+   "run": 1,
+   "said": "Coarse: 24.41  Fine: 24.7"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 25.1
+     }
+    }
+   },
+   "run": 1,
+   "said": "Coarse: 24.90  Fine: 25."
+  }
+ ]
+}

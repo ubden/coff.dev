@@ -1,0 +1,221 @@
+{
+ "id": "number-in-the-middle",
+ "order": 662,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Ortadaki sayıya güven",
+  "en": "Trust the number in the middle"
+ },
+ "summary": {
+  "tr": "Mesafe ölçerin önünden bir el geçer: ortalama şaşar, ortadaki sayı yerinden oynamaz.",
+  "en": "A hand passes in front of a distance sensor: the mean goes wrong, the number in the middle does not move."
+ },
+ "project": {
+  "format": 1,
+  "name": "Trust the number in the middle",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c6-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ranger",
+    "item": "seeed/grove-ultrasonic",
+    "at": [
+     -80,
+     -21.225
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "ranger",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "ranger",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "ranger",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek işaret teli",
+    "en": "One signal wire"
+   },
+   "text": {
+    "tr": "SIG, GPIO10'a gider. VCC 3,3V alır; 5V ile yankı teli de 5V verirdi ve karta zarar verirdi.",
+    "en": "SIG goes to GPIO10. VCC gets 3.3V; with 5V the echo on the wire would have 5V as well and harm the board."
+   },
+   "pins": [
+    [
+     "ranger",
+     "SIG"
+    ],
+    [
+     "ranger",
+     "VCC"
+    ],
+    [
+     "ranger",
+     "GND"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "esp",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce seslen, sonra dinle",
+    "en": "Call first, then listen"
+   },
+   "text": {
+    "tr": "Pin önce çıkıştır: 10 mikrosaniyelik bir vuruş sesi yollar. Sonra giriş olur: yankı gelene kadar 1 okunur. 100 cm uzaktaki duvarda bu 5,8 ms sürer.",
+    "en": "First the pin is an output: a pulse of 10 microseconds sends the sound. Then it becomes an input: it reads 1 until the echo is back. With a wall 100 cm away this takes 5.8 ms."
+   },
+   "pins": [
+    [
+     "ranger",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sırala, ortadakini al",
+    "en": "Sort and take the middle"
+   },
+   "text": {
+    "tr": "Son beş ölçüm 150, 20, 150, 150, 150 olsun: ortalaması 124'tür, oysa kimse 124 cm'de durmadı. Sıralarsan 20 kenara gider ve ortada 150 kalır. Buna ortanca denir.",
+    "en": "Say the last five readings are 150, 20, 150, 150, 150: their mean is 124, though nobody was at 124 cm. Sort them, and 20 goes to the edge while 150 stands in the middle. This is the median."
+   }
+  },
+  {
+   "title": {
+    "tr": "Grafiğe bak",
+    "en": "Look at the graph"
+   },
+   "text": {
+    "tr": "Seri çiziciyi aç ve elini bir an sensörün önünden geçir. Ortalama çizgisi çöker, ortanca çizgisi düz kalır.",
+    "en": "Open the serial plotter and pass your hand in front of the sensor for a moment. The line of the mean drops, the line of the median stays flat."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, sleep_us\nfrom machine import Pin, time_pulse_us\n\nsignal = Pin(10, Pin.OUT, value=0)\nreadings = []\n\n\ndef centimetres():\n    signal.init(Pin.OUT, value=0)\n    sleep_us(5)\n    signal.on()\n    sleep_us(10)\n    signal.off()\n    signal.init(Pin.IN)\n    time = time_pulse_us(signal, 1, 30000)\n    return time * 0.0343 / 2 if time > 0 else 350       # yankı yoksa en uzak değer\n\n\nwhile True:\n    readings = readings[-4:] + [centimetres()]          # en yeni beş ölçüm\n    mean = sum(readings) / len(readings)\n    median = sorted(readings)[len(readings) // 2]\n    print('ortalama:{:.0f},ortanca:{:.0f}'.format(mean, median))\n    sleep_ms(60)\n",
+  "en": "from time import sleep_ms, sleep_us\nfrom machine import Pin, time_pulse_us\n\nsignal = Pin(10, Pin.OUT, value=0)\nreadings = []\n\n\ndef centimetres():\n    signal.init(Pin.OUT, value=0)\n    sleep_us(5)\n    signal.on()\n    sleep_us(10)\n    signal.off()\n    signal.init(Pin.IN)\n    time = time_pulse_us(signal, 1, 30000)\n    return time * 0.0343 / 2 if time > 0 else 350       # no echo: take the farthest value\n\n\nwhile True:\n    readings = readings[-4:] + [centimetres()]          # the newest five readings\n    mean = sum(readings) / len(readings)\n    median = sorted(readings)[len(readings) // 2]\n    print('mean:{:.0f},median:{:.0f}'.format(mean, median))\n    sleep_ms(60)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elin sensörün önünde bir saniye kalırsa ne olur?",
+    "en": "What happens if your hand stays there for a whole second?"
+   },
+   "answer": {
+    "tr": "Bir saniyede yaklaşık 15 ölçüm yapılır. Son beşin üçü eli görünce ortanca da ona geçer. Bu doğrudur: el artık oradadır.",
+    "en": "In a second there are about 15 readings. Once three of the last five see the hand, the median moves to it as well. That is right: now the hand really is there."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ranger": {
+     "sense": {
+      "centimetres": 150
+     }
+    }
+   },
+   "run": 1,
+   "said": "mean:150,median:150"
+  },
+  {
+   "hold": {
+    "ranger": {
+     "sense": {
+      "centimetres": 20
+     }
+    }
+   },
+   "run": 0.11,
+   "said": "median:150",
+   "unsaid": "median:20"
+  },
+  {
+   "hold": {
+    "ranger": {
+     "sense": {
+      "centimetres": 150
+     }
+    }
+   },
+   "run": 0.25,
+   "said": "median:150",
+   "unsaid": [
+    "mean:150",
+    "median:20"
+   ]
+  },
+  {
+   "run": 0.6,
+   "said": "mean:150,median:150",
+   "unsaid": "median:20"
+  },
+  {
+   "hold": {
+    "ranger": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 1,
+   "said": "mean:40,median:40"
+  }
+ ]
+}

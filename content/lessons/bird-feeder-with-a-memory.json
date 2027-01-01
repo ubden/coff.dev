@@ -1,0 +1,366 @@
+{
+ "id": "bird-feeder-with-a-memory",
+ "order": 635,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kuşları unutmayan yemlik",
+  "en": "A bird feeder with a memory"
+ },
+ "summary": {
+  "tr": "Yemliğe konan her kuş evdeki karta bildirilir. WiFi kopunca kuşlar kaybolmaz: kart biriktirir, ağ gelince hepsini yollar.",
+  "en": "Every bird at the feeder is reported to the board in the house. When the WiFi drops, no bird is lost: the board keeps them and sends them all later."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bird feeder with a memory",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/itsybitsy-esp32",
+    "at": [
+     5.84,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "seeed/grove-digital-pir",
+    "at": [
+     32,
+     67.385
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "count",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     99,
+     15.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "house",
+    "item": "waveshare/esp32-s3-zero",
+    "at": [
+     166,
+     14.65
+    ],
+    "rot": 0,
+    "code": "\n#include <WiFi.h>\n#include <WebServer.h>\n#include <TM1637Display.h>\n\nTM1637Display count(1, 2);\nWebServer server(80);\nconst int ROOM = 500;\nlong came[ROOM];\nint birds = 0;\n\nvoid take() {\n  String ages = server.arg(\"plain\");\n  long now = millis() / 1000;\n  int from = 0;\n  while (from < ages.length() && birds < ROOM) {\n    int to = ages.indexOf(' ', from);\n    came[birds++] = now - ages.substring(from, to).toInt();\n    from = to + 1;\n  }\n  count.showNumberDec(birds);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid show() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<h1>&#128038; \" + String(birds) + \"</h1><ol>\";\n  long now = millis() / 1000;\n  for (int i = 0; i < birds; i++) page += \"<li>\" + String(now - came[i]) + \" s</li>\";\n  server.send(200, \"text/html\", page + \"</ol>\");\n}\n\nvoid setup() {\n  count.setBrightness(4);\n  count.showNumberDec(0);\n  WiFi.softAP(\"Garden\", \"featherfriends\");\n  server.on(\"/\", show);\n  server.on(\"/birds\", HTTP_POST, take);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-11"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "eye",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "house",
+     "3V3"
+    ],
+    "to": [
+     "count",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "house",
+     "GND"
+    ],
+    "to": [
+     "count",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "house",
+     "GPIO1"
+    ],
+    "to": [
+     "count",
+     "CLK"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "house",
+     "GPIO2"
+    ],
+    "to": [
+     "count",
+     "DIO"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kuşu gören sensör",
+    "en": "A sensor that sees the bird"
+   },
+   "text": {
+    "tr": "PIR sensörü sıcak bir şey kıpırdayınca 1 verir. Yemliğin çatısının altına, kuşun konduğu yere bakacak biçimde koy. Sinyal A0'a (GPIO25) gider.",
+    "en": "The PIR sensor gives 1 when something warm moves. Put it under the roof of the feeder, looking at the perch. Its signal goes to A0 (GPIO25)."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce yaz, sonra yolla",
+    "en": "Write first, send later"
+   },
+   "text": {
+    "tr": "Her kuşun geldiği an visits listesine yazılır, ağ olsa da olmasa da. Liste ancak evdeki kart 200, yani \"aldım\" deyince boşalır. Yolda kaybolan bir şey böylece bir daha yollanır.",
+    "en": "The moment of each bird goes into the list visits, network or not. The list is emptied only after the board in the house answers 200, which means \"got it\". Whatever is lost on the way is sent again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Saat yerine yaş",
+    "en": "An age instead of a time"
+   },
+   "text": {
+    "tr": "Yemliğin saati yoktur, yalnız açıldığından beri geçen süreyi bilir. Bu yüzden \"12 saniye önce\" der. Evdeki kart kendi saatinden 12 çıkarır ve doğru anı bulur.",
+    "en": "The feeder has no clock, it only knows how long it has been on. So it says \"12 seconds ago\". The board in the house takes 12 from its own time and has the right moment."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene: ağı kopar",
+    "en": "Try it: cut the network"
+   },
+   "text": {
+    "tr": "Evdeki kartın RESET düğmesine bas ve basılı tut; ağı kapanır. O sırada iki kuş gelsin, sonra bırak. Telefonla featherfriends şifresiyle Garden ağına gir, 192.168.4.1 adresinde iki kuş da durur, her birinin kaç saniye önce geldiği de yazar. Daha öncekiler silinmiştir, çünkü evdeki kart onları dosyaya yazmaz.",
+    "en": "Press RESET on the board in the house and hold it: its network is gone. Let two birds come, then let go. Join the network Garden with the password featherfriends and open 192.168.4.1: both birds are there, and how many seconds ago each one came. Older ones are gone, because the board in the house does not write them into a file."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <HTTPClient.h>\n\nconst int EYE = 25;                         // A0\nconst int ROOM = 100;                       // en çok bu kadar kuş bekler\n\nunsigned long visits[ROOM];\nint waiting = 0;\nbool before = false;\nunsigned long lastTry = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(EYE, INPUT);\n  WiFi.begin(\"Garden\", \"featherfriends\");   // kopunca kendisi yeniden bağlanır\n}\n\nvoid loop() {\n  bool now = digitalRead(EYE) == HIGH;\n  if (now && !before && waiting < ROOM) {\n    visits[waiting++] = millis();\n    Serial.printf(\"Kuş geldi, bekleyen: %d\\n\", waiting);\n  }\n  before = now;\n\n  if (waiting > 0 && WiFi.status() == WL_CONNECTED && millis() - lastTry > 1000) {\n    lastTry = millis();\n    sendBirds();\n  }\n  delay(20);\n}\n\nvoid sendBirds() {\n  String ages;                              // her kuş kaç saniye önce geldi\n  for (int i = 0; i < waiting; i++) ages += String((millis() - visits[i]) / 1000) + \" \";\n\n  HTTPClient http;\n  http.setConnectTimeout(1000);\n  http.begin(\"http://192.168.4.1/birds\");\n  if (http.POST(ages) == 200) {\n    Serial.printf(\"%d kuş yollandı\\n\", waiting);\n    waiting = 0;\n  }\n  http.end();\n}\n",
+  "en": "#include <WiFi.h>\n#include <HTTPClient.h>\n\nconst int EYE = 25;                         // A0\nconst int ROOM = 100;                       // at most this many birds can wait\n\nunsigned long visits[ROOM];\nint waiting = 0;\nbool before = false;\nunsigned long lastTry = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(EYE, INPUT);\n  WiFi.begin(\"Garden\", \"featherfriends\");   // it joins again by itself\n}\n\nvoid loop() {\n  bool now = digitalRead(EYE) == HIGH;\n  if (now && !before && waiting < ROOM) {\n    visits[waiting++] = millis();\n    Serial.printf(\"A bird! Waiting: %d\\n\", waiting);\n  }\n  before = now;\n\n  if (waiting > 0 && WiFi.status() == WL_CONNECTED && millis() - lastTry > 1000) {\n    lastTry = millis();\n    sendBirds();\n  }\n  delay(20);\n}\n\nvoid sendBirds() {\n  String ages;                              // how many seconds ago each bird came\n  for (int i = 0; i < waiting; i++) ages += String((millis() - visits[i]) / 1000) + \" \";\n\n  HTTPClient http;\n  http.setConnectTimeout(1000);\n  http.begin(\"http://192.168.4.1/birds\");\n  if (http.POST(ages) == 200) {\n    Serial.printf(\"%d sent\\n\", waiting);\n    waiting = 0;\n  }\n  http.end();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ağ bir hafta gelmezse ne olur?",
+    "en": "What happens if the network stays away for a week?"
+   },
+   "answer": {
+    "tr": "Liste 100 kuşta dolar, yeni gelenler yazılmaz. ROOM'u büyütebilirsin: her kuş 4 bayt tutar, 10 000 kuş için 40 KB yeter.",
+    "en": "The list is full after 100 birds and new ones are not written down. You can raise ROOM: each bird takes 4 bytes, so 10,000 birds need 40 KB."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 4,
+   "unsaid": "bird"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1,
+   "said": [
+    "A bird! Waiting: 1",
+    "1 sent"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garden",
+    "password": "featherfriends"
+   },
+   "run": 0.5,
+   "page": " 1</h1><ol><li>"
+  },
+  {
+   "hold": {
+    "house": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "eye": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1,
+   "said": "Waiting: 1",
+   "unsaid": "sent"
+  },
+  {
+   "hold": {
+    "house": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 1,
+   "noted": "There is no network called \"Garden\""
+  },
+  {
+   "hold": {
+    "house": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "eye": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1,
+   "said": "Waiting: 2",
+   "unsaid": "sent"
+  },
+  {
+   "hold": {
+    "house": {},
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 8,
+   "said": "2 sent"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garden",
+    "password": "featherfriends"
+   },
+   "run": 0.5,
+   "page": " 2</h1><ol><li>11 s</li><li>9 s</li></ol>"
+  }
+ ]
+}

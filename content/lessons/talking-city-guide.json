@@ -1,0 +1,464 @@
+{
+ "id": "talking-city-guide",
+ "order": 503,
+ "minutes": 40,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Konuşan gezi rehberi",
+  "en": "A talking city guide"
+ },
+ "summary": {
+  "tr": "Yanında taşı: bir yere yaklaşınca oranın hikâyesini kendiliğinden anlatır.",
+  "en": "Carry it along: when you come near a place, it tells the story of that place by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A talking city guide",
+  "items": [
+   {
+    "uid": "mega",
+    "item": "dfrobot/dfrduino-mega2560",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     131.95,
+     -48.48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "player",
+    "item": "dfrobot/dfplayer-mini",
+    "at": [
+     178.915,
+     -34.26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     146.68,
+     -11.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     156.84,
+     -13.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2000
+    }
+   },
+   {
+    "uid": "gps",
+    "item": "generic/neo-6m-gy-gps6mv2",
+    "at": [
+     45.725,
+     -62
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     174.95,
+     23.82
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mega",
+     "5V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mega",
+     "GND5"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "gps",
+     "VCC"
+    ],
+    "to": [
+     "mega",
+     "5V2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "gps",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "gps",
+     "TX"
+    ],
+    "to": [
+     "mega",
+     "D19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "mega",
+     "D16"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "mega",
+     "D17"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden Mega?",
+    "en": "Why a Mega?"
+   },
+   "text": {
+    "tr": "GPS ile müzik çalar aynı seri hattı paylaşamaz: ikisi de aynı anda konuşur. Uno'nun tek hattı USB'ye gider. Mega'da dört hat vardır; GPS Serial1'i, çalar Serial2'yi alır, USB sana kalır.",
+    "en": "The GPS and the music player cannot share a serial line, because both of them talk at the same time. The only line of an Uno goes to USB. A Mega has four: the GPS gets Serial1, the player Serial2, and USB stays yours."
+   },
+   "pins": [
+    [
+     "mega",
+     "D19"
+    ],
+    [
+     "mega",
+     "D16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GPS'i bağla",
+    "en": "Connect the GPS"
+   },
+   "text": {
+    "tr": "GPS yerini saniyede bir D19'a yazar. Açık havada, seramik kare gökyüzüne bakarken çalışır; ilk yeri bulması bir dakikayı aşabilir.",
+    "en": "The GPS writes its position to D19 once a second. It works outdoors with the ceramic square facing the sky, and it may need more than a minute for the first position."
+   },
+   "pins": [
+    [
+     "gps",
+     "TX"
+    ],
+    [
+     "gps",
+     "VCC"
+    ],
+    [
+     "gps",
+     "GND"
+    ],
+    [
+     "mega",
+     "D19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çaları bağla",
+    "en": "Connect the player"
+   },
+   "text": {
+    "tr": "DFPlayer'ın RX ucu 3,3 V ister, Mega 5 V verir; 1 kΩ ile 2 kΩ bunu 3,3 V'a indirir. Hoparlör doğrudan SPK_1 ve SPK_2 uçlarına bağlanır, GND'ye değil.",
+    "en": "RX of the DFPlayer wants 3.3 V, the Mega gives 5 V; 1 kΩ and 2 kΩ bring it down to 3.3 V. The speaker goes straight to SPK_1 and SPK_2, not to GND."
+   },
+   "pins": [
+    [
+     "player",
+     "RX"
+    ],
+    [
+     "player",
+     "SPK_1"
+    ],
+    [
+     "player",
+     "SPK_2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "mega",
+     "D16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hikâyeleri kaydet",
+    "en": "Record the stories"
+   },
+   "text": {
+    "tr": "Telefonunla anlat, sesleri hafıza kartında MP3 adlı klasöre 0001.mp3, 0002.mp3 diye koy. Yerlerin enlem ve boylamını bir haritadan al, listeye yaz.",
+    "en": "Tell the stories to your phone and put the files on the memory card, in a folder called MP3, as 0001.mp3 and 0002.mp3. Take the latitude and longitude of your places from a map and write them into the list."
+   },
+   "pins": [
+    [
+     "player",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yola çık",
+    "en": "Set off"
+   },
+   "text": {
+    "tr": "Kartı küçük bir powerbank ile besle. Program uzaklığı hesaplar, 40 m kala hikâyeyi bir kez çalar. Kulağın sokakta kalsın diye kulaklık yerine hoparlör kullandık.",
+    "en": "Feed it from a small power bank. The program works out the distance and plays the story once when you are 40 m away. We use a speaker and no headphones, so your ears stay with the traffic."
+   },
+   "pins": [
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "speaker",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TinyGPS++.h>\n#include <DFRobotDFPlayerMini.h>\n\nstruct Place {\n  const char* name;\n  double latitude, longitude;\n};\nconst Place PLACES[] = {                       // kendi yerlerini yaz\n  {\"Eski çeşme\", 39.9260, 32.8369},\n  {\"Taş köprü\", 39.9251, 32.8400},\n};\nconst int COUNT = 2;\nconst double NEAR = 40;                        // metre\n\nTinyGPSPlus gps;\nDFRobotDFPlayerMini player;\nint told = -1;                                 // son anlatılan yer\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);                         // GPS\n  Serial2.begin(9600);                         // çalar\n  Serial.println(player.begin(Serial2) ? \"Çalar hazır\" : \"Çalar cevap vermiyor\");\n  player.volume(20);                           // en çok 30\n}\n\nvoid loop() {\n  while (Serial1.available()) gps.encode(Serial1.read());\n  if (!gps.location.isUpdated()) {\n    delay(10);\n    return;\n  }\n\n  double latitude = gps.location.lat();\n  double longitude = gps.location.lng();\n  for (int i = 0; i < COUNT; i++) {\n    double metres = TinyGPSPlus::distanceBetween(latitude, longitude, PLACES[i].latitude, PLACES[i].longitude);\n    if (metres < NEAR && i != told) {\n      told = i;\n      Serial.println(PLACES[i].name);\n      player.playMp3Folder(i + 1);\n    }\n  }\n}\n",
+  "en": "#include <TinyGPS++.h>\n#include <DFRobotDFPlayerMini.h>\n\nstruct Place {\n  const char* name;\n  double latitude, longitude;\n};\nconst Place PLACES[] = {                       // write your own places\n  {\"The old fountain\", 39.9260, 32.8369},\n  {\"The stone bridge\", 39.9251, 32.8400},\n};\nconst int COUNT = 2;\nconst double NEAR = 40;                        // metres\n\nTinyGPSPlus gps;\nDFRobotDFPlayerMini player;\nint told = -1;                                 // the place it told about last\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial1.begin(9600);                         // GPS\n  Serial2.begin(9600);                         // player\n  Serial.println(player.begin(Serial2) ? \"Player ready\" : \"The player does not answer\");\n  player.volume(20);                           // 30 at most\n}\n\nvoid loop() {\n  while (Serial1.available()) gps.encode(Serial1.read());\n  if (!gps.location.isUpdated()) {\n    delay(10);\n    return;\n  }\n\n  double latitude = gps.location.lat();\n  double longitude = gps.location.lng();\n  for (int i = 0; i < COUNT; i++) {\n    double metres = TinyGPSPlus::distanceBetween(latitude, longitude, PLACES[i].latitude, PLACES[i].longitude);\n    if (metres < NEAR && i != told) {\n      told = i;\n      Serial.println(PLACES[i].name);\n      player.playMp3Folder(i + 1);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden \"told\" değişkeni var?",
+    "en": "What is \"told\" for?"
+   },
+   "answer": {
+    "tr": "GPS yeri saniyede bir gelir. O olmasa çeşmenin yanında durdukça hikâye her saniye baştan başlardı.",
+    "en": "A position comes every second. Without it the story would start again each second for as long as you stand at the fountain."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9255,
+      "longitude": 32.8369
+     }
+    }
+   },
+   "run": 14,
+   "said": "Player ready",
+   "unsaid": [
+    "fountain",
+    "bridge"
+   ],
+   "sounds": {
+    "speaker": false
+   },
+   "volts": {
+    "player.BUSY": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9257,
+      "longitude": 32.8369
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "The old fountain",
+   "unsaid": "bridge",
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 2.5,
+   "unsaid": "fountain",
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 39.9251,
+      "longitude": 32.8398
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "The stone bridge",
+   "unsaid": "fountain",
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   }
+  }
+ ]
+}

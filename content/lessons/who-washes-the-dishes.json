@@ -1,0 +1,200 @@
+{
+ "id": "who-washes-the-dishes",
+ "order": 519,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bulaşığı kim yıkayacak?",
+  "en": "Who washes the dishes?"
+ },
+ "summary": {
+  "tr": "Düğmeye bas; ışık halkada döner, yavaşlar ve birinin önünde durur.",
+  "en": "Press the button: a light runs round the ring, slows down and stops in front of somebody."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who washes the dishes?",
+  "items": [
+   {
+    "uid": "disco",
+    "item": "stmicroelectronics/stm32f3discovery",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Halka kartın üstünde",
+    "en": "The ring is on the board"
+   },
+   "text": {
+    "tr": "STM32F3DISCOVERY'de sekiz ışık halka hâlinde dizilidir ve PE8'den PE15'e kadar olan pinlere bağlıdır. Uno ile bunun için sekiz LED, sekiz direnç ve en az dokuz kablo gerekirdi.",
+    "en": "On the STM32F3DISCOVERY eight lights stand in a ring, joined to the pins PE8 to PE15. With an Uno you would need eight LEDs, eight resistors and at least nine wires."
+   },
+   "pins": [
+    [
+     "disco",
+     "PE8"
+    ],
+    [
+     "disco",
+     "PE9"
+    ],
+    [
+     "disco",
+     "PE10"
+    ],
+    [
+     "disco",
+     "PE11"
+    ],
+    [
+     "disco",
+     "PE12"
+    ],
+    [
+     "disco",
+     "PE13"
+    ],
+    [
+     "disco",
+     "PE14"
+    ],
+    [
+     "disco",
+     "PE15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adları yaz",
+    "en": "Write the names"
+   },
+   "text": {
+    "tr": "Kartı bir kâğıdın üstüne koy, her ışığın yanına bir ad yaz. Dört kişiyseniz karşılıklı ışıklar aynı renktedir: herkese bir renk düşer.",
+    "en": "Lay the board on a sheet of paper and write a name beside each light. If you are four, opposite lights have the same colour, so everyone gets a colour."
+   },
+   "pins": [
+    [
+     "disco",
+     "PE9"
+    ],
+    [
+     "disco",
+     "PE13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçek bir çark gibi",
+    "en": "Like a real wheel"
+   },
+   "text": {
+    "tr": "Mavi USER düğmesine bas. İki adım arasındaki süre her adımda yüzde 8 uzar; sürtünme de gerçek bir çarkı böyle yavaşlatır.",
+    "en": "Press the blue USER button. The time between two steps grows by 8 percent each step, much as friction slows a real wheel."
+   },
+   "pins": [
+    [
+     "disco",
+     "PA0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "// halkanın sırası, üstten başlayıp sağa doğru\nconst int RING[8] = {PE9, PE10, PE11, PE12, PE13, PE14, PE15, PE8};\nconst char* COLOURS[4] = {\"kırmızı\", \"turuncu\", \"yeşil\", \"mavi\"};\nconst int BUTTON_PIN = PA0;\n\nint place = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 8; i++) pinMode(RING[i], OUTPUT);\n  pinMode(BUTTON_PIN, INPUT);\n  digitalWrite(RING[place], HIGH);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) return;\n\n  randomSeed(micros());                      // basış anını kimse seçemez\n  float wait = 20;                           // milisaniye\n  int steps = random(32, 40);\n  for (int i = 0; i < steps; i++) {\n    digitalWrite(RING[place], LOW);\n    place = (place + 1) % 8;\n    digitalWrite(RING[place], HIGH);\n    delay(wait);\n    wait = wait * 1.08;\n  }\n  Serial.print(\"Durduğu renk: \");\n  Serial.println(COLOURS[place % 4]);\n}\n",
+  "en": "// the ring from the top, going to the right\nconst int RING[8] = {PE9, PE10, PE11, PE12, PE13, PE14, PE15, PE8};\nconst char* COLOURS[4] = {\"red\", \"orange\", \"green\", \"blue\"};\nconst int BUTTON_PIN = PA0;\n\nint place = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 8; i++) pinMode(RING[i], OUTPUT);\n  pinMode(BUTTON_PIN, INPUT);\n  digitalWrite(RING[place], HIGH);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) return;\n\n  randomSeed(micros());                      // nobody can choose this moment\n  float wait = 20;                           // milliseconds\n  int steps = random(32, 40);\n  for (int i = 0; i < steps; i++) {\n    digitalWrite(RING[place], LOW);\n    place = (place + 1) % 8;\n    digitalWrite(RING[place], HIGH);\n    delay(wait);\n    wait = wait * 1.08;\n  }\n  Serial.print(\"It stopped at \");\n  Serial.println(COLOURS[place % 4]);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çark hile yapıyor mu?",
+    "en": "Does the wheel cheat?"
+   },
+   "answer": {
+    "tr": "Hayır. Adım sayısı 32 ile 39 arasındaki sekiz sayıdan biridir; sekiz ışığın her birine tam bir sayı düşer. 32 ile 36 arasında seçseydi üç ışık hiç kazanamazdı.",
+    "en": "No. The number of steps is one of the eight numbers from 32 to 39, and each of the eight lights belongs to exactly one of them. With 32 to 36 three lights could never win."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "unsaid": "stopped",
+   "volts": {
+    "disco.PE9": [
+     2.9,
+     3.1
+    ],
+    "disco.PE13": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "disco": {
+     "pressed": [
+      "PA0"
+     ]
+    }
+   },
+   "run": 0.11,
+   "volts": {
+    "disco.PE14": [
+     2.9,
+     3.1
+    ],
+    "disco.PE9": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "disco": {}
+   },
+   "run": 0.95,
+   "unsaid": "stopped",
+   "volts": {
+    "disco.PE15": [
+     2.9,
+     3.1
+    ],
+    "disco.PE14": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 0.1,
+   "unsaid": "stopped",
+   "volts": {
+    "disco.PE8": [
+     2.9,
+     3.1
+    ],
+    "disco.PE15": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "said": "It stopped at "
+  }
+ ]
+}

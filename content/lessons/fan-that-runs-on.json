@@ -1,0 +1,389 @@
+{
+ "id": "fan-that-runs-on",
+ "order": 534,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İşini bitiren aspiratör",
+  "en": "A fan that finishes its job"
+ },
+ "summary": {
+  "tr": "Mutfak kokunca fan açılır, hava düzeldikten sonra da bir süre daha çalışır.",
+  "en": "The fan starts when the kitchen smells and keeps running for a while after the air is good again."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fan that finishes its job",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "dfrobot/sen0514",
+    "at": [
+     8.465,
+     77.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "switch",
+    "item": "generic/aod4184-module",
+    "at": [
+     108.93,
+     -7.83
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fan",
+    "item": "noctua/nf-a4x10-flx",
+    "at": [
+     168.93,
+     -54.83
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -3.535,
+     115.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "air",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "air",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "air",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "air",
+     "D"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "switch",
+     "PWM"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "switch",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "switch",
+     "VIN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "switch",
+     "VIN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "switch",
+     "OUT+"
+    ],
+    "to": [
+     "fan",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "switch",
+     "OUT-"
+    ],
+    "to": [
+     "fan",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Havaya not veren sensör",
+    "en": "A sensor that marks the air"
+   },
+   "text": {
+    "tr": "ENS160 yanabilen gazları ve kokuları duyar ve havaya 1 ile 5 arası not verir: 1 çok iyi, 5 çok kötü. Kızartma, soğan, kolonya, hepsi notu bozar. Karbonmonoksidi ve gaz kaçağını haber vermez; bunun için onaylı alarm gerekir.",
+    "en": "The ENS160 notices smells and gases that can burn and gives the air a mark from 1, very good, to 5, very bad. Frying, onions or cologne all spoil the mark. It does not warn of carbon monoxide or a gas leak; that takes an approved alarm."
+   },
+   "pins": [
+    [
+     "air",
+     "VCC"
+    ],
+    [
+     "air",
+     "GND"
+    ],
+    [
+     "air",
+     "C"
+    ],
+    [
+     "air",
+     "D"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fanın kendi gücü",
+    "en": "The fan has its own supply"
+   },
+   "text": {
+    "tr": "Fan 12 V ister ve onu adaptörden alır. Uno yalnız MOSFET modülüne \"aç\" ya da \"kapat\" der. GND uçları birleşik olmalı, yoksa modül Uno'nun işaretini okuyamaz.",
+    "en": "The fan needs 12 V and gets it from the adapter. The Uno only tells the MOSFET module when to switch it. The GND sides must be joined, otherwise the module cannot read the signal of the Uno."
+   },
+   "pins": [
+    [
+     "switch",
+     "VIN+"
+    ],
+    [
+     "switch",
+     "VIN-"
+    ],
+    [
+     "switch",
+     "OUT+"
+    ],
+    [
+     "switch",
+     "OUT-"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hemen durma",
+    "en": "Do not stop at once"
+   },
+   "text": {
+    "tr": "Not 3 olunca fan açılır. Not yeniden 1 olunca saat başlar ve fan RUN_ON süresi kadar daha çalışır: tavanın altında ve perdelerde kalan kokuyu da alır. Bu arada hava bozulursa saat baştan başlar.",
+    "en": "At mark 3 the fan starts. When the mark is back to 1 a clock starts, and the fan runs on for the time RUN_ON: that also clears the smell left under the ceiling and in the curtains. If the air gets worse again, the clock starts anew."
+   },
+   "pins": [
+    [
+     "fan",
+     "VCC"
+    ],
+    [
+     "fan",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Isınmasını bekle",
+    "en": "Let it warm up"
+   },
+   "text": {
+    "tr": "Sensör açılınca içindeki küçük tabakaları ısıtır; ilk 3 dakikadaki nota güvenme. Ocağın buharından uzağa, duvara as. RUN_ON denerken 5 saniyedir, mutfakta 300000 yaz: 5 dakika.",
+    "en": "After power-on the sensor heats up tiny layers inside; do not trust the mark during the first 3 minutes. Hang it on the wall, away from the steam of the stove. RUN_ON is 5 seconds for testing; write 300000 in the kitchen, which is 5 minutes."
+   },
+   "pins": [
+    [
+     "air",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <DFRobot_ENS160.h>\n\nconst int FAN = 9;\nconst int BAD = 3;                      // fan bu nottan sonra açılır\nconst unsigned long RUN_ON = 5000;      // ms; mutfakta 300000 yaz\n\nDFRobot_ENS160_I2C air(&Wire, 0x53);\nbool running = false;\nunsigned long lastBad = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FAN, OUTPUT);\n  if (air.begin() != NO_ERR) Serial.println(\"Sensör yok\");\n  air.setPWRMode(ENS160_STANDARD_MODE);\n}\n\nvoid loop() {\n  int mark = air.getAQI();              // 1 çok iyi, 5 çok kötü\n  if (mark >= BAD) running = true;\n  if (mark > 1) lastBad = millis();\n  if (millis() - lastBad >= RUN_ON) running = false;\n  digitalWrite(FAN, running);\n\n  Serial.print(\"Not \");\n  Serial.print(mark);\n  Serial.println(running ? \", fan çalışıyor\" : \", fan duruyor\");\n  delay(500);\n}\n",
+  "en": "#include <DFRobot_ENS160.h>\n\nconst int FAN = 9;\nconst int BAD = 3;                      // the fan starts from this mark on\nconst unsigned long RUN_ON = 5000;      // ms; write 300000 in the kitchen\n\nDFRobot_ENS160_I2C air(&Wire, 0x53);\nbool running = false;\nunsigned long lastBad = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FAN, OUTPUT);\n  if (air.begin() != NO_ERR) Serial.println(\"No sensor\");\n  air.setPWRMode(ENS160_STANDARD_MODE);\n}\n\nvoid loop() {\n  int mark = air.getAQI();              // 1 is very good, 5 very bad\n  if (mark >= BAD) running = true;\n  if (mark > 1) lastBad = millis();\n  if (millis() - lastBad >= RUN_ON) running = false;\n  digitalWrite(FAN, running);\n\n  Serial.print(\"Mark \");\n  Serial.print(mark);\n  Serial.println(running ? \", fan on\" : \", fan off\");\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fan 3'te açılıp 2'de hemen dursaydı ne olurdu?",
+    "en": "What would happen if the fan started at 3 and stopped right away at 2?"
+   },
+   "answer": {
+    "tr": "Koku bitmeden durur, not yeniden 3'e çıkar ve fan bütün akşam açılıp kapanırdı.",
+    "en": "It would stop before the smell is gone, the mark would go back to 3, and the fan would switch on and off all evening."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "Mark 1, fan off",
+   "unsaid": "No sensor",
+   "rpm": {
+    "fan": [
+     0,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "gas": 200
+     }
+    }
+   },
+   "run": 3,
+   "said": "Mark 4, fan on",
+   "rpm": {
+    "fan": [
+     4200,
+     4600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "gas": 30
+     }
+    }
+   },
+   "run": 7,
+   "said": "Mark 2, fan on",
+   "unsaid": "fan off",
+   "rpm": {
+    "fan": [
+     4200,
+     4600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 4,
+   "said": "Mark 1, fan on",
+   "unsaid": "fan off",
+   "rpm": {
+    "fan": [
+     4200,
+     4600
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "said": "Mark 1, fan off",
+   "rpm": {
+    "fan": [
+     0,
+     100
+    ]
+   }
+  }
+ ]
+}

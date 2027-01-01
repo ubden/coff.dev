@@ -1,0 +1,726 @@
+{
+ "id": "three-judges",
+ "order": 561,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Üç jüri, tek karar",
+  "en": "Three judges, one verdict"
+ },
+ "summary": {
+  "tr": "Üç jüri üyesi gizlice evet ya da hayır der; en az ikisi evet derse yeşil ışık yanar.",
+  "en": "Three judges say yes or no in secret; the green light comes on when at least two say yes."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three judges, one verdict",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "judge1",
+    "item": "generic/slide-switch",
+    "at": [
+     95.09,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "judge2",
+    "item": "generic/slide-switch",
+    "at": [
+     107.79,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "judge3",
+    "item": "generic/slide-switch",
+    "at": [
+     120.49,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4512be",
+    "at": [
+     148.75,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "yes",
+    "item": "generic/led-5mm",
+    "at": [
+     188.16,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     199.35,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "no",
+    "item": "generic/led-5mm",
+    "at": [
+     208.48,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e16"
+    ],
+    "to": [
+     "bb",
+     "f16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "g16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "h24"
+    ],
+    "to": [
+     "bb",
+     "h17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "h23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "i22"
+    ],
+    "to": [
+     "bb",
+     "e34"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "c34"
+    ],
+    "to": [
+     "bb",
+     "c47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L+34"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç oydan bir numara",
+    "en": "Three votes make a number"
+   },
+   "text": {
+    "tr": "Her anahtar sağdayken 6 V, yani \"evet\", soldayken 0 V, yani \"hayır\" verir. Çip oyları sayıya çevirir: A 1, B 2, C 4 eder. A ile C evet derse numara 1 + 4 = 5 olur.",
+    "en": "Each switch gives 6 V, which means yes, on the right, and 0 V, which means no, on the left. The chip turns the votes into a number: A counts 1, B counts 2, C counts 4. If A and C say yes, the number is 1 + 4 = 5."
+   },
+   "pins": [
+    [
+     "judge1",
+     "2"
+    ],
+    [
+     "judge2",
+     "2"
+    ],
+    [
+     "judge3",
+     "2"
+    ],
+    [
+     "chip",
+     "A"
+    ],
+    [
+     "chip",
+     "B"
+    ],
+    [
+     "chip",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cevaplar önceden yazılı",
+    "en": "The answers are written down"
+   },
+   "text": {
+    "tr": "CD4512 sekiz girişinden o numaralı olanı çıkışına bağlar. En az iki evet olan numaralar 3, 5, 6 ve 7'dir; onları artıya, 0, 1, 2 ve 4'ü GND'ye bağla. Çip hesap yapmaz, senin kablolarla yazdığın tabloya bakar.",
+    "en": "A CD4512 passes on the one of its eight inputs that has this number. At least two yes votes are in the numbers 3, 5, 6 and 7, so these go to plus, and 0, 1, 2 and 4 go to GND. The chip does no sums, it looks up the table that you wrote with wires."
+   },
+   "pins": [
+    [
+     "chip",
+     "D3"
+    ],
+    [
+     "chip",
+     "D5"
+    ],
+    [
+     "chip",
+     "D6"
+    ],
+    [
+     "chip",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kararı göster",
+    "en": "Show the verdict"
+   },
+   "text": {
+    "tr": "Çıkış 1 iken yeşil LED'e akım verir. 0 iken artıdan gelen akım kırmızı LED'den geçip çıkışa girer. İkisinden de yaklaşık 3 mA geçer.",
+    "en": "While the output is 1 it feeds the green LED. While it is 0, current from plus passes the red LED and goes into the output. Both get about 3 mA."
+   },
+   "pins": [
+    [
+     "yes",
+     "A"
+    ],
+    [
+     "no",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "A üyesi başkan olsun: o hayır derse sonuç hep hayır çıksın. Neyi değiştirirsin?",
+    "en": "Make judge A the boss: if A says no, the verdict is always no. What do you change?"
+   },
+   "answer": {
+    "tr": "Yalnız bir kabloyu. 6 numarada B ile C evet, A hayır der; bu girişi artıdan GND'ye al.",
+    "en": "Just one wire. In number 6 B and C say yes and A says no; move that input from plus to GND."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "yes": false,
+    "no": true
+   },
+   "milliamps": {
+    "no.A": [
+     2.3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "judge1": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  },
+  {
+   "hold": {
+    "judge3": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": true,
+    "no": false
+   },
+   "milliamps": {
+    "yes.A": [
+     2.3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "judge1": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  },
+  {
+   "hold": {
+    "judge2": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": true,
+    "no": false
+   }
+  },
+  {
+   "hold": {
+    "judge1": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": true,
+    "no": false
+   }
+  },
+  {
+   "hold": {
+    "judge3": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": true,
+    "no": false
+   }
+  },
+  {
+   "hold": {
+    "judge1": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,476 @@
+{
+ "id": "brake-or-coast",
+ "order": 590,
+ "minutes": 25,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Yuvarlan ya da dur",
+  "en": "Roll out or stop dead"
+ },
+ "summary": {
+  "tr": "Soldaki düğmeyi bırakınca tekerlek yuvarlanarak durur, sağdakini bırakınca hemen durur; aradaki fark iki sinyaldir.",
+  "en": "Let go of the left button and the wheel rolls to a stop, let go of the right one and it stops at once; two signals make the difference."
+ },
+ "project": {
+  "format": 1,
+  "name": "Roll out or stop dead",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "roll",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.11,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "brake",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.81,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "adafruit/drv8833-breakout",
+    "at": [
+     117.3,
+     17.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/993-micro-gearmotor-30-1",
+    "at": [
+     119,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     198,
+     -0.21
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motorun pili ayrı",
+    "en": "The motor has its own batteries"
+   },
+   "text": {
+    "tr": "Dört AA pil DRV8833'ün VM pinine gider; kart USB'den beslenir. Bu küçük motor boşta 40 mA çeker ama kalkarken bir an 360 mA ister, bir pin ise en çok 20 mA verebilir. Pilin eksisi ile Uno'nun GND'si birleşir.",
+    "en": "Four AA batteries feed the pin VM of the DRV8833, while the board runs from USB. This little motor takes 40 mA when it runs free but 360 mA for a moment when it starts, and a pin may give only 20 mA. Minus of the batteries joins GND of the Uno."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VM"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden DRV8833?",
+    "en": "Why the DRV8833?"
+   },
+   "text": {
+    "tr": "Sürekli 1 A taşır, 2,7 volttan başlar ve pilin yalnız onda bir iki voltunu kendine alır. Eski L298N'de 2 volt kaybolurdu: 6 voltluk pilin üçte biri. SLP pini 1 olunca uyanır.",
+    "en": "It carries 1 A all the time, works from 2.7 volts on and keeps only a tenth of a volt or two for itself. An old L298N would lose 2 volts, a third of these batteries. It wakes up when its pin SLP is 1."
+   },
+   "pins": [
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki sinyal, dört iş",
+    "en": "Two signals, four jobs"
+   },
+   "text": {
+    "tr": "AIN1 = 1 ve AIN2 = 0 motoru döndürür, tersi öbür yöne döndürür. İkisi de 0 olunca sürücü telleri bırakır. İkisi de 1 olunca iki teli birbirine bağlar.",
+    "en": "AIN1 = 1 and AIN2 = 0 turn the motor, the other way round it turns backwards. With both at 0 the driver lets go of the wires. With both at 1 it joins the two wires."
+   },
+   "pins": [
+    [
+     "drv",
+     "AIN1"
+    ],
+    [
+     "drv",
+     "AIN2"
+    ],
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Teller birleşince fren olur",
+    "en": "Joined wires are a brake"
+   },
+   "text": {
+    "tr": "Dönen motor aynı zamanda üreteçtir. Telleri boştaysa akım geçmez ve motor yalnız sürtünmeyle durur. Teller birleşince ürettiği akım kendi bobininden geçer ve mili geri çeker. Kartsız da dene: motorun iki telini birbirine değdir ve mili elinle çevir; sana direndiğini duyarsın.",
+    "en": "A turning motor is a generator too. With loose wires no current flows, and only friction stops it. With joined wires its own current flows through its own coil and holds the shaft back. Try it without any board too: touch the two wires of the motor together and turn the shaft by hand; you feel it push back."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "drv",
+     "AOUT1"
+    ],
+    [
+     "drv",
+     "AOUT2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int ROLL_BUTTON = 2;\nconst int BRAKE_BUTTON = 3;\nconst int AIN1 = 5;\nconst int AIN2 = 6;\nconst int WAKE = 7;                    // SLP\n\nbool stopDead = false;                 // bırakınca nasıl dursun?\n\nvoid setup() {\n  pinMode(ROLL_BUTTON, INPUT_PULLUP);\n  pinMode(BRAKE_BUTTON, INPUT_PULLUP);\n  pinMode(AIN1, OUTPUT);\n  pinMode(AIN2, OUTPUT);\n  pinMode(WAKE, OUTPUT);\n  digitalWrite(WAKE, HIGH);\n}\n\nvoid loop() {\n  bool roll = digitalRead(ROLL_BUTTON) == LOW;\n  bool brake = digitalRead(BRAKE_BUTTON) == LOW;\n\n  if (roll || brake) {\n    stopDead = brake;\n    digitalWrite(AIN1, HIGH);\n    digitalWrite(AIN2, LOW);\n  } else {\n    digitalWrite(AIN1, stopDead);      // 1 ve 1: fren, 0 ve 0: bırak\n    digitalWrite(AIN2, stopDead);\n  }\n}\n",
+  "en": "const int ROLL_BUTTON = 2;\nconst int BRAKE_BUTTON = 3;\nconst int AIN1 = 5;\nconst int AIN2 = 6;\nconst int WAKE = 7;                    // SLP\n\nbool stopDead = false;                 // how to stop when the button is let go\n\nvoid setup() {\n  pinMode(ROLL_BUTTON, INPUT_PULLUP);\n  pinMode(BRAKE_BUTTON, INPUT_PULLUP);\n  pinMode(AIN1, OUTPUT);\n  pinMode(AIN2, OUTPUT);\n  pinMode(WAKE, OUTPUT);\n  digitalWrite(WAKE, HIGH);\n}\n\nvoid loop() {\n  bool roll = digitalRead(ROLL_BUTTON) == LOW;\n  bool brake = digitalRead(BRAKE_BUTTON) == LOW;\n\n  if (roll || brake) {\n    stopDead = brake;\n    digitalWrite(AIN1, HIGH);\n    digitalWrite(AIN2, LOW);\n  } else {\n    digitalWrite(AIN1, stopDead);      // 1 and 1: brake, 0 and 0: let go\n    digitalWrite(AIN2, stopDead);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oyuncak araba masanın kenarında durmalı. Hangisini seçersin?",
+    "en": "A toy car has to stop at the edge of the table. Which one do you choose?"
+   },
+   "answer": {
+    "tr": "Freni. Yuvarlanan motor bir saniyeye yakın döner, araba o sırada masadan düşer. Yumuşak durması gereken bir trende ise yuvarlanmak daha güzeldir.",
+    "en": "The brake. A motor that rolls out turns for almost a second, and the car falls off the table. For a train that should stop gently, rolling out looks better."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "roll": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     430,
+     452
+    ]
+   }
+  },
+  {
+   "hold": {
+    "roll": {}
+   },
+   "run": 0.2,
+   "rpm": {
+    "motor": [
+     290,
+     370
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "brake": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "rpm": {
+    "motor": [
+     430,
+     452
+    ]
+   }
+  },
+  {
+   "hold": {
+    "brake": {}
+   },
+   "run": 0.2,
+   "rpm": {
+    "motor": [
+     -1,
+     40
+    ]
+   }
+  },
+  {
+   "run": 0.15,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

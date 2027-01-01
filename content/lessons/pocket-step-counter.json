@@ -1,0 +1,371 @@
+{
+ "id": "pocket-step-counter",
+ "order": 548,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Cepte adım sayar",
+  "en": "A step counter for your pocket"
+ },
+ "summary": {
+  "tr": "Adımları kart değil, sensörün içindeki sayaç sayar; ekran adımı, yolu ve günlük hedefi gösterir.",
+  "en": "Not the board but a counter inside the sensor counts your steps; the display shows steps, metres and the goal of the day."
+ },
+ "project": {
+  "format": 1,
+  "name": "A step counter for your pocket",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-samd21",
+    "at": [
+     93.725,
+     14.055
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/lsm6ds3tr-c-breakout",
+    "at": [
+     123.65,
+     15.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     116.35,
+     73.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L+15"
+    ],
+    "to": [
+     "screen",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-15"
+    ],
+    "to": [
+     "screen",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c18"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sayan bir sensör",
+    "en": "A sensor that counts"
+   },
+   "text": {
+    "tr": "LSM6DS3TR-C yürürken gövdenin inip kalkmasını tanır ve adımları kendi içinde sayar. Kart uyusa bile sayaç yürür; program yalnız sayıyı okur.",
+    "en": "The LSM6DS3TR-C recognises how your body goes up and down when you walk and counts the steps inside the chip. The counter goes on even while the board sleeps; the program only reads the number."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adımdan metreye",
+    "en": "From steps to metres"
+   },
+   "text": {
+    "tr": "Yolu bulmak için adım boyunu bilmek gerekir. 10 adım yürü, yolu metreyle ölç ve 10'a böl. Bu sayıyı STEP yerine yaz: çocukta 0,5, yetişkinde 0,7 metre kadardır.",
+    "en": "To get the distance you need the length of a step. Walk 10 steps, measure the way and divide it by 10. Write the result for STEP: about 0.5 metres for a child, 0.7 for an adult."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nereye takarsan orada doğru",
+    "en": "It matters where you wear it"
+   },
+   "text": {
+    "tr": "Cebe ya da kemere tak. Bilekte diş fırçalamayı ve el sallamayı da adım sanır, bebek arabası iterken ise bilek kıpırdamadığı için hiç saymaz.",
+    "en": "Wear it in a pocket or on the belt. On the wrist it takes brushing your teeth for steps, and when you push a pram the wrist does not move and nothing is counted."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Sensörü salla: sayaç saniyede yaklaşık 2 adım ilerler, bu olağan bir yürüyüştür. Masada dururken sayı değişmez.",
+    "en": "Shake the sensor: the counter goes up by about 2 steps a second, which is a normal walk. When it lies on the table the number stays."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D4"
+    ],
+    [
+     "xiao",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LSM6DS3TRC.h>\n#include <Adafruit_SSD1306.h>\n#include <Wire.h>\n\nconst float STEP = 0.7;                // bir adım kaç metre?\nconst int GOAL = 20;                   // denemek için; günlük hedef 8000 olabilir\n\nAdafruit_LSM6DS3TRC sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nint shown = -1;\n\n// Kütüphanenin enablePedometer() işlevi bu çipin eski kardeşi içindir.\n// Sayacı burada kendimiz açarız: 0x19 numaralı yazmaca 0x14 yazılır.\nvoid countSteps() {\n  Wire.beginTransmission(0x6A);\n  Wire.write(0x19);\n  Wire.write(0x14);\n  Wire.endTransmission();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin_I2C()) Serial.println(\"Sensör yok\");\n  sensor.setAccelDataRate(LSM6DS_RATE_26_HZ);   // adım saymak için yeter\n  countSteps();\n}\n\nvoid loop() {\n  int steps = sensor.readPedometer();\n  if (steps != shown) {\n    shown = steps;\n    screen.clearDisplay();\n    screen.setTextSize(3);\n    screen.setCursor(0, 0);\n    screen.print(steps);\n    screen.setTextSize(1);\n    screen.setCursor(0, 32);\n    screen.print(steps * STEP, 1);\n    screen.print(\" m\");\n    screen.drawRect(0, 48, 128, 12, SSD1306_WHITE);\n    screen.fillRect(0, 48, min(128, 128 * steps / GOAL), 12, SSD1306_WHITE);   // hedefe ne kaldı?\n    screen.display();\n    Serial.print(steps);\n    Serial.println(steps >= GOAL ? \" adım, hedef tamam\" : \" adım\");\n  }\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_LSM6DS3TRC.h>\n#include <Adafruit_SSD1306.h>\n#include <Wire.h>\n\nconst float STEP = 0.7;                // metres for each step\nconst int GOAL = 20;                   // for testing; 8000 is a good goal for a day\n\nAdafruit_LSM6DS3TRC sensor;\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nint shown = -1;\n\n// The function enablePedometer() of the library is made for an older sister of this chip.\n// So we switch the counter on ourselves: 0x14 goes into register 0x19.\nvoid countSteps() {\n  Wire.beginTransmission(0x6A);\n  Wire.write(0x19);\n  Wire.write(0x14);\n  Wire.endTransmission();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin_I2C()) Serial.println(\"No sensor\");\n  sensor.setAccelDataRate(LSM6DS_RATE_26_HZ);   // enough for counting steps\n  countSteps();\n}\n\nvoid loop() {\n  int steps = sensor.readPedometer();\n  if (steps != shown) {\n    shown = steps;\n    screen.clearDisplay();\n    screen.setTextSize(3);\n    screen.setCursor(0, 0);\n    screen.print(steps);\n    screen.setTextSize(1);\n    screen.setCursor(0, 32);\n    screen.print(steps * STEP, 1);\n    screen.print(\" m\");\n    screen.drawRect(0, 48, 128, 12, SSD1306_WHITE);\n    screen.fillRect(0, 48, min(128, 128 * steps / GOAL), 12, SSD1306_WHITE);   // how close is the goal?\n    screen.display();\n    Serial.print(steps);\n    Serial.println(steps >= GOAL ? \" steps, goal reached\" : \" steps\");\n  }\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program ekranı neden yalnız sayı değişince çiziyor?",
+    "en": "Why does the program draw only when the number has changed?"
+   },
+   "answer": {
+    "tr": "Çizmek hem zaman hem pil harcar; sayı aynıysa ekranda değişecek bir şey yoktur.",
+    "en": "Drawing takes time and battery power, and with the same number there is nothing new to show."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 2,
+   "said": "0 steps",
+   "unsaid": [
+    "No sensor",
+    "1 steps"
+   ],
+   "drawn": {
+    "screen": [
+     3,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 4,
+   "said": "6 steps",
+   "unsaid": "goal"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "run": 2,
+   "unsaid": "steps"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 8,
+   "said": "goal reached",
+   "drawn": {
+    "screen": [
+     22,
+     40
+    ]
+   }
+  }
+ ]
+}

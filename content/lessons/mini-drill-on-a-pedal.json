@@ -1,0 +1,536 @@
+{
+ "id": "mini-drill-on-a-pedal",
+ "order": 598,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Pedallı mini matkap",
+  "en": "A mini drill on a pedal"
+ },
+ "summary": {
+  "tr": "Pedala bastıkça matkap hızlanır. Pico'nun 3,3 voltu bu güçlü MOSFET'i açamaz; aradaki küçük çip kapıya 12 volt verir.",
+  "en": "The more you press the pedal, the faster the drill turns. The 3.3 volts of a Pico cannot open this strong MOSFET; a small chip in between gives its gate 12 volts."
+ },
+ "project": {
+  "format": 1,
+  "name": "A mini drill on a pedal",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "chip",
+    "item": "microchip/tc4427acpa",
+    "at": [
+     64.37,
+     22.22
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "fet",
+    "item": "infineon/irf540n",
+    "at": [
+     90.15,
+     11.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "diotec/sb360",
+    "at": [
+     109.89,
+     30.85
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pedal",
+    "item": "generic/potentiometer",
+    "at": [
+     10.85,
+     -33.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "tsl-motor/rs-370-17234",
+    "at": [
+     94.35,
+     78.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -84,
+     74
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pedal",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pedal",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pedal",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "a36"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "b37"
+    ],
+    "to": [
+     "bb",
+     "b43"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "L+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a43"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Güçlü motor, güçlü anahtar",
+    "en": "A strong motor, a strong switch"
+   },
+   "text": {
+    "tr": "Bu 12 voltluk motor boşta 42 mA, kalkarken 1,3 A çeker. Tek yöne döneceği için köprü gerekmez; tek bir MOSFET yeter. IRF540N 20 A'den çok taşır.",
+    "en": "This 12 volt motor takes 42 mA when it runs free and 1.3 A when it starts. It only turns one way, so it needs no bridge; one MOSFET will do. The IRF540N carries more than 20 A."
+   },
+   "pins": [
+    [
+     "fet",
+     "D"
+    ],
+    [
+     "fet",
+     "S"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "3,3 volt yetmez",
+    "en": "3.3 volts are not enough"
+   },
+   "text": {
+    "tr": "IRF540N tam açılmak için kapısında 10 volt ister. Pico'nun 3,3 voltunda ancak aralanır: motor dönmez, MOSFET ise çok ısınır.",
+    "en": "To open fully, the IRF540N wants 10 volts at its gate. With the 3.3 volts of a Pico it opens only a crack: the motor does not run, and the MOSFET gets very hot."
+   },
+   "pins": [
+    [
+     "fet",
+     "G"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aradaki tercüman",
+    "en": "The translator in between"
+   },
+   "text": {
+    "tr": "TC4427A'nın girişi 2,4 volttan sonrasını 1 sayar. Çıkışı ise kendi beslemesini, yani 12 voltu verir ve kapıyı 1,5 A ile bir anda doldurur. Kullanılmayan girişi GND'ye bağla.",
+    "en": "The TC4427A counts anything above 2.4 volts at its input as a 1. Its output gives its own supply, 12 volts, and fills the gate in an instant with up to 1.5 A. Tie the input you do not use to GND."
+   },
+   "pins": [
+    [
+     "chip",
+     "INA"
+    ],
+    [
+     "chip",
+     "OUTA"
+    ],
+    [
+     "chip",
+     "VDD"
+    ],
+    [
+     "chip",
+     "INB"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geri tepmeye diyot",
+    "en": "A diode against the kick"
+   },
+   "text": {
+    "tr": "MOSFET saniyede bin kez kapanır. Motorun bobini her kapanışta yüksek gerilimle geri teper; diyot bu akıma motorun içinden dönecek bir yol açar.",
+    "en": "The MOSFET switches off a thousand times a second. Each time the coil of the motor kicks back with a high voltage; the diode gives this current a way round through the motor."
+   },
+   "pins": [
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayak pedalı",
+    "en": "The foot pedal"
+   },
+   "text": {
+    "tr": "Pedal bir potansiyometredir; menteşeli iki tahtanın arasına koy. Boşta dönen motor az güçle de hızlıdır; farkı delerken görürsün. Delerken gözlük tak ve parçayı mengeneye sık.",
+    "en": "The pedal is a potentiometer; put it between two boards on a hinge. A motor that runs free is quick even with little power; you see the difference while you drill. Wear safety glasses and hold the piece in a clamp."
+   },
+   "pins": [
+    [
+     "pedal",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PEDAL = 26;\nconst int DRILL = 16;                  // TC4427A'nın girişi\n\nvoid setup() {\n  pinMode(DRILL, OUTPUT);\n}\n\nvoid loop() {\n  int pedal = analogRead(PEDAL);       // 0-1023\n  int power = 0;\n  if (pedal > 50) {                    // ayak yalnız duruyorsa dönme\n    power = map(pedal, 50, 1023, 50, 255);\n  }\n  analogWrite(DRILL, power);           // saniyede 1000 darbe\n  delay(10);\n}\n",
+  "en": "const int PEDAL = 26;\nconst int DRILL = 16;                  // input of the TC4427A\n\nvoid setup() {\n  pinMode(DRILL, OUTPUT);\n}\n\nvoid loop() {\n  int pedal = analogRead(PEDAL);       // 0-1023\n  int power = 0;\n  if (pedal > 50) {                    // a resting foot does not start it\n    power = map(pedal, 50, 1023, 50, 255);\n  }\n  analogWrite(DRILL, power);           // 1000 pulses a second\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "IRLZ44N gibi bir MOSFET'te bu çipe gerek kalır mıydı?",
+    "en": "Would a MOSFET like the IRLZ44N need this chip?"
+   },
+   "answer": {
+    "tr": "Hayır. Adındaki L \"logic\" demektir: kapısı düşük gerilimle de açılır. Elinde olan 10 volt isteyen türdense sürücü çip şarttır.",
+    "en": "No. The L in its name means \"logic\": its gate opens with a low voltage too. But when the one you have wants 10 volts, you need the driver chip."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pedal": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "fet.G": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pedal": {
+     "turned": 1
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     5800,
+     6000
+    ]
+   },
+   "volts": {
+    "fet.G": [
+     11.5,
+     12.1
+    ],
+    "chip.INA": [
+     3.1,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 30
+     }
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     4000,
+     4350
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pedal": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     2450,
+     2950
+    ]
+   },
+   "volts": {
+    "fet.G": [
+     6.5,
+     7.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pedal": {
+     "turned": 0
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

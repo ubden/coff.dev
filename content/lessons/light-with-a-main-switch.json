@@ -1,0 +1,219 @@
+{
+ "id": "light-with-a-main-switch",
+ "order": 513,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Şalteri olan gece ışığı",
+  "en": "A night light with a main switch"
+ },
+ "summary": {
+  "tr": "Karttaki ışık turuncudan karanlığa yavaşça söner, sonra program onun elektriğini de keser.",
+  "en": "The light on the board fades slowly from orange to dark, and then the program cuts its power as well."
+ },
+ "project": {
+  "format": 1,
+  "name": "A night light with a main switch",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-rp2350",
+    "at": [
+     5.315,
+     14.335
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     40.13,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığın şalteri",
+    "en": "The main switch of the light"
+   },
+   "text": {
+    "tr": "XIAO RP2350'nin üstünde renkli bir ışık vardır, Uno'da yoktur. Birçok kişi onu bozuk sanır, çünkü elektriği 23 numaralı iç pinden gelir. Program bu pini HIGH yapmadan ışık hiçbir komutu duymaz.",
+    "en": "The XIAO RP2350 has a colour light, an Uno has none. Many people think it is broken, because it gets its power from pin 23 inside the board. Until the program sets this pin HIGH, the light hears no command."
+   },
+   "pins": [
+    [
+     "xiao",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir düğme ekle",
+    "en": "Add a button"
+   },
+   "text": {
+    "tr": "Düğme D7 ile GND arasındadır. Karttaki B düğmesi yalnız program yüklemeye yarar, programdan kolayca okunmaz.",
+    "en": "The button sits between D7 and GND. The button B on the board is only for uploading; a program cannot read it easily."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "4"
+    ],
+    [
+     "xiao",
+     "D7"
+    ],
+    [
+     "xiao",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden kapatıyoruz?",
+    "en": "Why switch it off?"
+   },
+   "text": {
+    "tr": "Bu tür ışığın içinde küçük bir çip vardır. Simsiyahken bile 1 mA kadar çeker; küçük bir pil bununla birkaç haftada boşalır. Pin LOW olunca çip de durur.",
+    "en": "There is a small chip inside this kind of light. Even when it is black it takes about 1 mA, and that empties a small battery within weeks. With the pin LOW the chip stops too."
+   },
+   "pins": [
+    [
+     "xiao",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreyi ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "Denemek için NIGHT 12 saniyedir. Beğenince 900000 yaz: 15 dakika.",
+    "en": "NIGHT is 12 seconds for trying it out. When you like it, write 900000: that is 15 minutes."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHT_PIN = 22;              // ışığın veri pini\nconst int POWER_PIN = 23;              // ışığın şalteri\nconst int BUTTON_PIN = D7;\nconst unsigned long NIGHT = 12000;     // milisaniye, 900000 = 15 dakika\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(POWER_PIN, OUTPUT);\n}\n\nvoid goToSleep() {\n  digitalWrite(POWER_PIN, HIGH);\n  light.begin();\n  unsigned long start = millis();\n  while (millis() - start < NIGHT) {\n    float left = 1 - float(millis() - start) / NIGHT;   // 1'den 0'a\n    light.setPixelColor(0, 120 * left, 40 * left * left, 0);\n    light.show();\n    delay(20);\n  }\n  digitalWrite(POWER_PIN, LOW);\n  Serial.println(\"İyi geceler\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) goToSleep();\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHT_PIN = 22;              // data pin of the light\nconst int POWER_PIN = 23;              // main switch of the light\nconst int BUTTON_PIN = D7;\nconst unsigned long NIGHT = 12000;     // milliseconds, 900000 = 15 minutes\n\nAdafruit_NeoPixel light(1, LIGHT_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(POWER_PIN, OUTPUT);\n}\n\nvoid goToSleep() {\n  digitalWrite(POWER_PIN, HIGH);\n  light.begin();\n  unsigned long start = millis();\n  while (millis() - start < NIGHT) {\n    float left = 1 - float(millis() - start) / NIGHT;   // from 1 to 0\n    light.setPixelColor(0, 120 * left, 40 * left * left, 0);\n    light.show();\n    delay(20);\n  }\n  digitalWrite(POWER_PIN, LOW);\n  Serial.println(\"Good night\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) goToSleep();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Renk neden giderek kırmızıya kayıyor?",
+    "en": "Why does the colour drift towards red?"
+   },
+   "answer": {
+    "tr": "Yeşil iki kez \"left\" ile çarpılır, kırmızıdan çabuk söner. Batan güneş de böyledir ve mavisiz ışık uykuyu daha az kaçırır.",
+    "en": "Green is multiplied by left twice and fades sooner than red. The setting sun does the same, and light without blue disturbs your sleep less."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "unsaid": "Good night"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "xiao.0": "#ff5500"
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 6,
+   "lit": {
+    "xiao.0": "#ff2a00"
+   }
+  },
+  {
+   "run": 5.6,
+   "unsaid": "Good night",
+   "lit": {
+    "xiao.0": "#ff0000"
+   }
+  },
+  {
+   "run": 0.5,
+   "said": "Good night"
+  }
+ ]
+}

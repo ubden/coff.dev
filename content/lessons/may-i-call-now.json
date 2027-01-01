@@ -1,0 +1,236 @@
+{
+ "id": "may-i-call-now",
+ "order": 633,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Şimdi aranır mı?",
+  "en": "May I call now?"
+ },
+ "summary": {
+  "tr": "Arkadaşın Tokyo'da, teyzen Berlin'de. Ekran orada saatin kaç olduğunu ve uyuyup uyumadıklarını söyler.",
+  "en": "Your friend lives in Tokyo, your aunt in Berlin. The screen tells you what time it is there and whether they are asleep."
+ },
+ "project": {
+  "format": 1,
+  "name": "May I call now?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "unexpected-maker/feathers3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "oled",
+    "item": "pimoroni/oled-112-i2c",
+    "at": [
+     15.43,
+     -74
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "oled",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "SDA"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "SCL"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört tel, kare ekran",
+    "en": "Four wires, a square screen"
+   },
+   "text": {
+    "tr": "Ekranda 128 x 128 nokta vardır ve çipi SH1107'dir. Gücü 3V3.1 pininden alır; 3V3.2 ise program 39. pini 1 yapana kadar boştur. Resim SDA ve SCL'den gider. Kütüphane: Adafruit SH110X.",
+    "en": "The screen has 128 x 128 dots and a chip called SH1107. It gets its power from the pin 3V3.1; the pin 3V3.2 gives nothing until the program sets pin 39 to 1. The picture travels over SDA and SCL. Library: Adafruit SH110X."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3_1"
+    ],
+    [
+     "oled",
+     "VIN"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat internetten gelir",
+    "en": "The time comes from the internet"
+   },
+   "text": {
+    "tr": "NTP sunucuları atom saatlerine göre ayarlanır ve herkese aynı saati verir: Londra'nın kış saatini, yani UTC'yi. Kart saati bir kez alır, sonra kendisi sayar.",
+    "en": "NTP servers follow atomic clocks and give everybody the same time: that of London in winter, called UTC. The board fetches it once and then counts on by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kural, fark değil",
+    "en": "A rule, not a difference"
+   },
+   "text": {
+    "tr": "JST-9, Japonya saatinin UTC'den 9 saat ileri olduğunu söyler; işaret terstir. Almanya'nın kuralında CEST de vardır: yaz saati martın son pazarı başlar, ekimin son pazarı biter. Günü kart kendisi hesaplar.",
+    "en": "JST-9 says that Japan is 9 hours ahead of UTC; the sign is the wrong way round. The rule of Germany also has CEST: summer time begins on the last Sunday of March and ends on the last Sunday of October. The board works out the days itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Şehir değiştir",
+    "en": "Change the city"
+   },
+   "text": {
+    "tr": "Karttaki BOOT düğmesi sıradaki şehre geçer. Saat 9 ile 21 arasındaysa arayabilirsin. Kendi şehirlerini cities listesine ekle; kuralları \"TZ strings\" diye arayınca bulursun.",
+    "en": "The BOOT button on the board goes to the next city. Between 9 in the morning and 9 in the evening you may call. Add your own cities to the list; search for \"TZ strings\" to find their rules."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <time.h>\n#include <Wire.h>\n#include <Adafruit_SH110X.h>\n\nstruct City { const char* name; const char* rule; };\nCity cities[] = {\n  {\"Istanbul\", \"<+03>-3\"},\n  {\"Berlin\", \"CET-1CEST,M3.5.0,M10.5.0/3\"},\n  {\"New York\", \"EST5EDT,M3.2.0,M11.1.0\"},\n  {\"Tokyo\", \"JST-9\"},\n};\nconst int MANY = 4;\nconst int BOOT = 0;                         // karttaki BOOT düğmesi\n\nAdafruit_SH1107 oled(128, 128, &Wire);\nint city = 0;\n\nvoid choose(int next) {\n  city = next % MANY;\n  configTzTime(cities[city].rule, \"pool.ntp.org\");\n  struct tm there;\n  while (!getLocalTime(&there)) delay(200); // saat gelene kadar\n  Serial.print(cities[city].name);\n  Serial.println(&there, \" %z\");            // UTC ile fark\n}\n\nvoid show() {\n  struct tm there;\n  getLocalTime(&there);\n  bool awake = there.tm_hour >= 9 && there.tm_hour < 21;\n\n  oled.clearDisplay();\n  oled.setTextColor(SH110X_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(4, 10);\n  oled.print(cities[city].name);\n  oled.setTextSize(4);\n  oled.setCursor(4, 46);\n  char clock[6];\n  strftime(clock, sizeof(clock), \"%H:%M\", &there);\n  oled.print(clock);\n  oled.setTextSize(2);\n  oled.setCursor(4, 100);\n  oled.print(awake ? \"Ara\" : \"Uyuyor\");\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOOT, INPUT_PULLUP);\n  oled.begin(0x3C, true);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  choose(0);\n}\n\nvoid loop() {\n  if (digitalRead(BOOT) == LOW) {\n    choose(city + 1);\n    show();\n    while (digitalRead(BOOT) == LOW) delay(20);\n  }\n  show();\n  delay(200);\n}\n",
+  "en": "#include <WiFi.h>\n#include <time.h>\n#include <Wire.h>\n#include <Adafruit_SH110X.h>\n\nstruct City { const char* name; const char* rule; };\nCity cities[] = {\n  {\"Istanbul\", \"<+03>-3\"},\n  {\"Berlin\", \"CET-1CEST,M3.5.0,M10.5.0/3\"},\n  {\"New York\", \"EST5EDT,M3.2.0,M11.1.0\"},\n  {\"Tokyo\", \"JST-9\"},\n};\nconst int MANY = 4;\nconst int BOOT = 0;                         // the BOOT button on the board\n\nAdafruit_SH1107 oled(128, 128, &Wire);\nint city = 0;\n\nvoid choose(int next) {\n  city = next % MANY;\n  configTzTime(cities[city].rule, \"pool.ntp.org\");\n  struct tm there;\n  while (!getLocalTime(&there)) delay(200); // until the time has arrived\n  Serial.print(cities[city].name);\n  Serial.println(&there, \" %z\");            // the difference to UTC\n}\n\nvoid show() {\n  struct tm there;\n  getLocalTime(&there);\n  bool awake = there.tm_hour >= 9 && there.tm_hour < 21;\n\n  oled.clearDisplay();\n  oled.setTextColor(SH110X_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(4, 10);\n  oled.print(cities[city].name);\n  oled.setTextSize(4);\n  oled.setCursor(4, 46);\n  char clock[6];\n  strftime(clock, sizeof(clock), \"%H:%M\", &there);\n  oled.print(clock);\n  oled.setTextSize(2);\n  oled.setCursor(4, 100);\n  oled.print(awake ? \"Call\" : \"Asleep\");\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOOT, INPUT_PULLUP);\n  oled.begin(0x3C, true);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  choose(0);\n}\n\nvoid loop() {\n  if (digitalRead(BOOT) == LOW) {\n    choose(city + 1);\n    show();\n    while (digitalRead(BOOT) == LOW) delay(20);\n  }\n  show();\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Türkiye'nin kuralında neden tek bir saat var?",
+    "en": "Why does the rule of Istanbul name only one time?"
+   },
+   "answer": {
+    "tr": "Türkiye 2016'dan beri saatini değiştirmiyor, bütün yıl UTC'nin 3 saat ilerisinde. Japonya da 1951'den beri yaz saati kullanmıyor.",
+    "en": "Turkey has not changed its clocks since 2016; it is 3 hours ahead of UTC all year. Japan has had no summer time since 1951."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 4,
+   "noted": "The time here comes from",
+   "said": "Istanbul +0300",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "Berlin +0",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "New York -0"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "Tokyo +0900",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

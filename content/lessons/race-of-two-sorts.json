@@ -1,0 +1,384 @@
+{
+ "id": "race-of-two-sorts",
+ "order": 656,
+ "minutes": 40,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sıralama yarışı",
+  "en": "A race of two sorts"
+ },
+ "summary": {
+  "tr": "İki ekranda aynı karışık çubuklar durur ve iki yöntem yan yana yarışır. Hangisi daha az adımla bitirir?",
+  "en": "Two displays show the same muddle of bars, and two methods race side by side. Which one needs fewer steps?"
+ },
+ "project": {
+  "format": 1,
+  "name": "A race of two sorts",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "pimoroni/pico-plus-2",
+    "at": [
+     18.23,
+     1.08
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "adafruit/small-8x8-matrix-backpack-12",
+    "at": [
+     -8.32,
+     76.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "adafruit/small-8x8-matrix-backpack-12",
+    "at": [
+     67.68,
+     76.3
+    ],
+    "rot": 0,
+    "props": {
+     "address": "0x71"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "left",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "left",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "left",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "left",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "right",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "right",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "right",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "right",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ekran, iki adres",
+    "en": "Two displays, two addresses"
+   },
+   "text": {
+    "tr": "İki ekran aynı kabloları paylaşır: SDA GP4'e, SCL GP5'e, VCC 3,3V'a gider. Sağdakinin arkasındaki A0 köprüsünü lehimle; adresi 0x70 yerine 0x71 olur.",
+    "en": "Both displays share the same wires: SDA goes to GP4, SCL to GP5 and VCC to 3.3V. Solder the bridge A0 on the back of the right one, and its address becomes 0x71 instead of 0x70."
+   },
+   "pins": [
+    [
+     "left",
+     "VCC"
+    ],
+    [
+     "left",
+     "GND"
+    ],
+    [
+     "left",
+     "SDA"
+    ],
+    [
+     "left",
+     "SCL"
+    ],
+    [
+     "right",
+     "VCC"
+    ],
+    [
+     "right",
+     "GND"
+    ],
+    [
+     "right",
+     "SDA"
+    ],
+    [
+     "right",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Solda kabarcık",
+    "en": "Bubble on the left"
+   },
+   "text": {
+    "tr": "Yan yana iki çubuğa bakar, soldaki uzunsa yerlerini değiştirir. En uzun çubuk her turda bir kabarcık gibi sağa çıkar. Sekiz çubukta hep 7+6+5+4+3+2+1 = 28 adım sürer.",
+    "en": "It looks at two neighbours and swaps them if the left one is taller. In each round the tallest bar rises to the right like a bubble. With eight bars this always takes 7+6+5+4+3+2+1 = 28 steps."
+   },
+   "pins": [
+    [
+     "left",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sağda yerine koyma",
+    "en": "Insertion on the right"
+   },
+   "text": {
+    "tr": "Elindeki oyun kâğıtlarını böyle dizersin: sıradaki çubuğu alır, daha kısa birine rastlayana kadar sola kaydırırsın. Yarı sıralı dizide çok az adım yeter.",
+    "en": "This is how you sort playing cards in your hand: take the next bar and move it to the left until you meet a shorter one. When the row is half in order, few steps are enough."
+   },
+   "pins": [
+    [
+     "right",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "yield fonksiyonu bekletir",
+    "en": "yield makes a function wait"
+   },
+   "text": {
+    "tr": "İki yöntem aynı anda nasıl yürür? yield satırına gelen fonksiyon orada durur ve yerini unutmaz; next onu bir adım ilerletir. Döngü next'i bir solda, bir sağda çağırır.",
+    "en": "How can two methods run at the same time? A function stops at yield and keeps its place; next moves it on by one step. The loop calls next once for the left side and once for the right."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import randrange\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef draw(display, row):\n    memory = bytearray(16)\n    for height in range(8):\n        # Bu ekranda ilk sütun son bite bağlıdır\n        memory[(7 - height) * 2] = sum(1 << (place - 1) % 8 for place, bar in enumerate(row) if bar > height)\n    i2c.writeto_mem(display, 0, memory)\n\n\ndef bubble(row):\n    for end in range(7, 0, -1):\n        for i in range(end):\n            yield\n            if row[i] > row[i + 1]:\n                row[i], row[i + 1] = row[i + 1], row[i]\n\n\ndef insertion(row):\n    for start in range(1, 8):\n        for i in range(start, 0, -1):\n            yield\n            if row[i - 1] <= row[i]:\n                break\n            row[i - 1], row[i] = row[i], row[i - 1]\n\n\nfor display in (0x70, 0x71):\n    for order in (0x21, 0x81, 0xE7):        # çipi uyandır, ekranı aç, yarı parlaklık\n        i2c.writeto(display, bytes([order]))\n\nwhile True:\n    bars = list(range(1, 9))\n    muddle = [bars.pop(randrange(len(bars))) for _ in range(8)]\n    race = []\n    for name, sort, display in (('Kabarcık', bubble, 0x70), ('Yerine koyma', insertion, 0x71)):\n        row = list(muddle)                  # ikisi de aynı karışıklıkla başlar\n        draw(display, row)\n        race.append((name, sort(row), display, row))\n    steps = 0\n    while race:\n        sleep_ms(150)\n        for runner in list(race):\n            name, sorter, display, row = runner\n            done = next(sorter, True)       # fonksiyon bitince True gelir\n            draw(display, row)\n            if done:\n                print(name, steps, 'adım', row)\n                race.remove(runner)\n        steps += 1\n    print('Yeni yarış için düğmeye bas')\n    while button.value():\n        sleep_ms(20)\n",
+  "en": "from random import randrange\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef draw(display, row):\n    memory = bytearray(16)\n    for height in range(8):\n        # On this display the first column hangs on the last bit\n        memory[(7 - height) * 2] = sum(1 << (place - 1) % 8 for place, bar in enumerate(row) if bar > height)\n    i2c.writeto_mem(display, 0, memory)\n\n\ndef bubble(row):\n    for end in range(7, 0, -1):\n        for i in range(end):\n            yield\n            if row[i] > row[i + 1]:\n                row[i], row[i + 1] = row[i + 1], row[i]\n\n\ndef insertion(row):\n    for start in range(1, 8):\n        for i in range(start, 0, -1):\n            yield\n            if row[i - 1] <= row[i]:\n                break\n            row[i - 1], row[i] = row[i], row[i - 1]\n\n\nfor display in (0x70, 0x71):\n    for order in (0x21, 0x81, 0xE7):        # wake the chip, display on, half brightness\n        i2c.writeto(display, bytes([order]))\n\nwhile True:\n    bars = list(range(1, 9))\n    muddle = [bars.pop(randrange(len(bars))) for _ in range(8)]\n    race = []\n    for name, sort, display in (('Bubble', bubble, 0x70), ('Insertion', insertion, 0x71)):\n        row = list(muddle)                  # both start with the same muddle\n        draw(display, row)\n        race.append((name, sort(row), display, row))\n    steps = 0\n    while race:\n        sleep_ms(150)\n        for runner in list(race):\n            name, sorter, display, row = runner\n            done = next(sorter, True)       # True comes when the function has ended\n            draw(display, row)\n            if done:\n                print(name, steps, 'steps', row)\n                race.remove(runner)\n        steps += 1\n    print('Press the button for a new race')\n    while button.value():\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çubuklar baştan sıralı olsaydı iki yöntem kaç adım atardı?",
+    "en": "How many steps would the two methods need if the bars were in order from the start?"
+   },
+   "answer": {
+    "tr": "Kabarcık yine 28. Yerine koyma her çubuk için bir kez bakar ve bırakır: 7 adım.",
+    "en": "Bubble still needs 28. Insertion looks once for each bar and stops: 7 steps."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "unsaid": "steps",
+   "lit": {
+    "left.7,0": true,
+    "left.7,7": true,
+    "right.7,0": true,
+    "right.7,7": true
+   }
+  },
+  {
+   "run": 3.8,
+   "said": [
+    "Insertion",
+    "Bubble 28 steps [1, 2, 3, 4, 5, 6, 7, 8]",
+    "Press the button"
+   ],
+   "lit": {
+    "left.7,0": true,
+    "left.6,0": false,
+    "left.0,7": true,
+    "left.0,6": false,
+    "right.7,0": true,
+    "right.6,0": false,
+    "right.0,7": true,
+    "right.0,6": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4.7,
+   "said": [
+    "Insertion",
+    "Bubble 28 steps",
+    "Press the button"
+   ]
+  }
+ ]
+}

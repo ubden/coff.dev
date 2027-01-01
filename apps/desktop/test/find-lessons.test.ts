@@ -30,7 +30,7 @@ describe('the short form of a lesson', () => {
     expect(e).toMatchObject({ language: 'python', libraries: expect.arrayContaining(['machine', 'random', 'ssd1306']) });
     expect(new Set(e.parts).size).toBe(e.parts.length);
     const code = 'void setup() {}\n\n// only words\nvoid loop() {\n}\n';
-    const small = exampleOf({ ...lessons[0]!, code: { tr: code, en: code }, topic: 'power', added: '2027-01-15' });
+    const small = exampleOf({ ...lessons.find((l) => l.id === 'first-light')!, code: { tr: code, en: code }, topic: 'power', added: '2027-01-15' });
     expect(small).toMatchObject({ lines: 2, language: 'arduino', topic: 'power', added: '2027-01-15' });
     expect(exampleOf(lessons.find((l) => l.id === 'battery-light')!)).not.toHaveProperty('language');
   });

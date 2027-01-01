@@ -1,0 +1,347 @@
+{
+ "id": "cupboard-light-that-sleeps",
+ "order": 504,
+ "minutes": 30,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uyuyan dolap ışığı",
+  "en": "A cupboard light that sleeps"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, dolap beş saniye aydınlansın; sonra kart uykuya dalar ve piller aylarca dayanır.",
+  "en": "Press the button and the cupboard is lit for five seconds; then the board falls asleep, and the batteries last for months."
+ },
+ "project": {
+  "format": 1,
+  "name": "A cupboard light that sleeps",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mini",
+    "item": "sparkfun/pro-mini-3v3",
+    "at": [
+     11.52,
+     9.37
+    ],
+    "rot": 270,
+    "feed": "none"
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     45.21,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     54.34,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     68.07,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     3.25,
+     -79.72
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden Pro Mini?",
+    "en": "Why a Pro Mini?"
+   },
+   "text": {
+    "tr": "Uno'da ana çip uyusa bile USB çipi ve gerilim çeviricisi onlarca miliamper çeker; dört kalem pil birkaç günde biter. Pro Mini'de USB çipi yoktur. Programı takılıp çıkarılan 3,3 V'luk bir USB-seri çeviriciyle yüklersin.",
+    "en": "On an Uno the USB chip and the voltage regulator take tens of milliamps even while the main chip sleeps, and four AA batteries are empty within days. A Pro Mini has no USB chip. You upload with a 3.3 V USB-to-serial adapter and then take it off."
+   },
+   "pins": [
+    [
+     "mini",
+     "GRN"
+    ],
+    [
+     "mini",
+     "TXO"
+    ],
+    [
+     "mini",
+     "RXI"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pilleri bağla",
+    "en": "Connect the batteries"
+   },
+   "text": {
+    "tr": "Dört pil 6 V eder. Artı uç RAW pinine gider; kartın çeviricisi bunu 3,3 V yapar. 6 voltu VCC pinine bağlama, çip bozulur.",
+    "en": "Four batteries make 6 V. Plus goes to the pin RAW, and the regulator of the board turns it into 3.3 V. Do not connect 6 V to VCC, that damages the chip."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "mini",
+     "RAW"
+    ],
+    [
+     "mini",
+     "GND_2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık ve düğme",
+    "en": "The light and the button"
+   },
+   "text": {
+    "tr": "LED'in akımı (3,3 V - 2 V) / 150 Ω, yaklaşık 9 mA'dir. Düğme D2 ile GND arasındadır; uyuyan çip bu pini dinlemeye devam eder.",
+    "en": "The LED gets (3.3 V - 2 V) / 150 Ω, about 9 mA. The button sits between D2 and GND; the sleeping chip goes on listening to that pin."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "mini",
+     "D2"
+    ],
+    [
+     "mini",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uykuyu gör",
+    "en": "See it sleep"
+   },
+   "text": {
+    "tr": "Çip uyurken bir amperin milyonda birkaçını çeker. Kartın kırmızı güç ışığı ise hiç uyumaz ve pilin çoğunu o yer; yıllarca dayansın istersen o küçük LED'i sök.",
+    "en": "Asleep, the chip needs a few millionths of an ampere. The red power light of the board never sleeps and eats most of the battery; if you want years, take that tiny LED off."
+   },
+   "pins": [
+    [
+     "mini",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LowPower.h>\n\nconst int BUTTON_PIN = 2;\nconst int LIGHT_PIN = 9;\n\nvoid wake() {\n  detachInterrupt(digitalPinToInterrupt(BUTTON_PIN));    // bir kez uyandırması yeter\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n}\n\nvoid loop() {\n  attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), wake, LOW);\n  LowPower.powerDown(SLEEP_FOREVER, ADC_OFF, BOD_OFF);   // düğmeye basılana kadar burada durur\n\n  digitalWrite(LIGHT_PIN, HIGH);\n  delay(5000);\n  digitalWrite(LIGHT_PIN, LOW);\n}\n",
+  "en": "#include <LowPower.h>\n\nconst int BUTTON_PIN = 2;\nconst int LIGHT_PIN = 9;\n\nvoid wake() {\n  detachInterrupt(digitalPinToInterrupt(BUTTON_PIN));    // waking up once is enough\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n}\n\nvoid loop() {\n  attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), wake, LOW);\n  LowPower.powerDown(SLEEP_FOREVER, ADC_OFF, BOD_OFF);   // stops here until the button is pressed\n\n  digitalWrite(LIGHT_PIN, HIGH);\n  delay(5000);\n  digitalWrite(LIGHT_PIN, LOW);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeye bakmak için neden sürekli digitalRead yapmadık?",
+    "en": "Why did we not simply keep reading the button?"
+   },
+   "answer": {
+    "tr": "Bakmak için uyanık olmak gerekir. Kesme (interrupt) çipin içinde ayrı bir devredir; çip uyurken nöbet tutar ve düğmeye basılınca onu uyandırır.",
+    "en": "You have to be awake to look. An interrupt is a separate circuit inside the chip; it stands guard while the chip sleeps and wakes it when the button is pressed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4.6,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "light": true
+   }
+  }
+ ]
+}

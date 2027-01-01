@@ -1,0 +1,460 @@
+{
+ "id": "sit-up-straight",
+ "order": 512,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Dik otur",
+  "en": "Sit up straight"
+ },
+ "summary": {
+  "tr": "Yakana tak: kambur durursan üç saniye sonra titrer, doğrulunca susar.",
+  "en": "Wear it on your collar: slouch for three seconds and it buzzes until you sit up again."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sit up straight",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-nrf52840",
+    "at": [
+     5.69,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "tilt",
+    "item": "adafruit/lis3dh-breakout",
+    "at": [
+     33.11,
+     14.45
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc547b",
+    "at": [
+     58.2,
+     19.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     57.91,
+     34.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "adafruit/1201-vibration-motor",
+    "at": [
+     59,
+     72.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yakaya sığan kart",
+    "en": "A board that fits a collar"
+   },
+   "text": {
+    "tr": "XIAO nRF52840 bir parmak ucu kadardır ve arkasına küçük bir Li-Po pil lehimlenir; Uno bu işe çok büyük kalır. Yalnız 3,7 V'luk, korumalı bir pil kullan ve onu delme, bükme.",
+    "en": "The XIAO nRF52840 is as small as a fingertip, and a small Li-Po battery can be soldered to its back; an Uno is far too big for this. Use only a protected 3.7 V battery and never bend or pierce it."
+   },
+   "pins": [
+    [
+     "xiao",
+     "3V3"
+    ],
+    [
+     "xiao",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eğimi ölçen sensör",
+    "en": "The sensor that feels tilt"
+   },
+   "text": {
+    "tr": "LIS3DH yerçekiminin yönünü ölçer. Program açılışta dik duruşunu öğrenir, sonra şimdiki yön ile o yön arasındaki açıyı hesaplar. Sensörü nasıl taktığının önemi kalmaz.",
+    "en": "The LIS3DH measures where gravity points. At the start the program learns your upright position, and later it works out the angle between that direction and the present one. It does not matter how you wear the sensor."
+   },
+   "pins": [
+    [
+     "tilt",
+     "SDA"
+    ],
+    [
+     "tilt",
+     "SCL"
+    ],
+    [
+     "xiao",
+     "D4"
+    ],
+    [
+     "xiao",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pin zayıf, transistör güçlü",
+    "en": "The pin is weak, the transistor strong"
+   },
+   "text": {
+    "tr": "Bu kartın bir pini rahatça 2 mA verir, motor ise 60 mA çeker. 1,5 kΩ direnç B bacağına 1,7 mA gönderir; BC547 bununla motoru açar. Diyot, motor dururken doğan ters gerilimi yakalar.",
+    "en": "A pin of this board gives 2 mA with ease, but the motor takes 60 mA. The 1.5 kΩ resistor sends 1.7 mA to leg B, and with that the BC547 switches the motor. The diode catches the reverse voltage that the motor makes when it stops."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D1"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "motor",
+     "-"
+    ],
+    [
+     "motor",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Dik otur ve kartı aç. Sonra öne eğil: 20 dereceyi geçip üç saniye öyle kalırsan motor titrer.",
+    "en": "Sit up straight and switch it on. Then lean forward: past 20 degrees for three seconds, and the motor buzzes."
+   },
+   "pins": [
+    [
+     "motor",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_LIS3DH.h>\n\nconst int MOTOR_PIN = D1;\nconst float MOST = 20;             // derece\nconst unsigned long PATIENCE = 3000;\n\nAdafruit_LIS3DH tilt;\nfloat ux, uy, uz;                  // dik dururken yerçekiminin yönü\nunsigned long fine = 0;            // son dik durduğun an\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(MOTOR_PIN, OUTPUT);\n  if (!tilt.begin(0x18)) Serial.println(\"Sensör yok\");\n  delay(500);\n  tilt.read();\n  ux = tilt.x_g;\n  uy = tilt.y_g;\n  uz = tilt.z_g;\n}\n\nfloat leaning() {\n  tilt.read();\n  float x = tilt.x_g, y = tilt.y_g, z = tilt.z_g;\n  float together = x * ux + y * uy + z * uz;\n  float lengths = sqrt(x * x + y * y + z * z) * sqrt(ux * ux + uy * uy + uz * uz);\n  return degrees(acos(constrain(together / lengths, -1.0, 1.0)));\n}\n\nvoid loop() {\n  float angle = leaning();\n  if (angle < MOST) fine = millis();\n  digitalWrite(MOTOR_PIN, millis() - fine > PATIENCE);\n  Serial.println(angle, 0);\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_LIS3DH.h>\n\nconst int MOTOR_PIN = D1;\nconst float MOST = 20;             // degrees\nconst unsigned long PATIENCE = 3000;\n\nAdafruit_LIS3DH tilt;\nfloat ux, uy, uz;                  // where gravity points while you sit upright\nunsigned long fine = 0;            // the last moment you sat upright\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(MOTOR_PIN, OUTPUT);\n  if (!tilt.begin(0x18)) Serial.println(\"No sensor\");\n  delay(500);\n  tilt.read();\n  ux = tilt.x_g;\n  uy = tilt.y_g;\n  uz = tilt.z_g;\n}\n\nfloat leaning() {\n  tilt.read();\n  float x = tilt.x_g, y = tilt.y_g, z = tilt.z_g;\n  float together = x * ux + y * uy + z * uz;\n  float lengths = sqrt(x * x + y * y + z * z) * sqrt(ux * ux + uy * uy + uz * uz);\n  return degrees(acos(constrain(together / lengths, -1.0, 1.0)));\n}\n\nvoid loop() {\n  float angle = leaning();\n  if (angle < MOST) fine = millis();\n  digitalWrite(MOTOR_PIN, millis() - fine > PATIENCE);\n  Serial.println(angle, 0);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden hemen değil de üç saniye sonra titriyor?",
+    "en": "Why does it wait three seconds before it buzzes?"
+   },
+   "answer": {
+    "tr": "Yere düşen kalemi alırken de eğilirsin. Beklemeseydi gün boyu titrer, sen de onu çıkarıp atardın.",
+    "en": "You also bend down to pick up a pencil. Without the wait it would buzz all day, and you would take it off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "pitch": 10
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "No sensor",
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "pitch": 20
+     }
+    }
+   },
+   "run": 4,
+   "said": "10",
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "pitch": 45
+     }
+    }
+   },
+   "run": 2,
+   "said": "35",
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "rpm": {
+    "motor": [
+     9000,
+     13000
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     50,
+     70
+    ],
+    "q1.B": [
+     1.5,
+     1.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "pitch": 12
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "2",
+   "rpm": {
+    "motor": [
+     0,
+     1500
+    ]
+   }
+  }
+ ]
+}

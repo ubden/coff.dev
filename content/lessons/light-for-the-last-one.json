@@ -1,0 +1,333 @@
+{
+ "id": "light-for-the-last-one",
+ "order": 666,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Son çıkana kadar yanan ışık",
+  "en": "A light for the last one"
+ },
+ "summary": {
+  "tr": "Kapıdan geçen olunca ışık yanar, son hareketten 5 saniye sonra söner. Program o sırada konuk defterine isim yazmayı bekler.",
+  "en": "The light goes on when somebody walks by and off 5 seconds after the last movement. Meanwhile the program waits for names for its guest book."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light for the last one",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/itsybitsy-esp32",
+    "at": [
+     5.84,
+     19.53
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.83,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     61.96,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "seeed/grove-pir",
+    "at": [
+     27.045,
+     83.33
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "eye",
+     "SIG"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hareket sensörü",
+    "en": "The motion sensor"
+   },
+   "text": {
+    "tr": "PIR sensörü 3,3V ile çalışır. Sarı teli MISO yazılı pine, yani GPIO22'ye gider. Biri geçince SIG 1 olur ve en az bir saniye öyle kalır.",
+    "en": "The PIR sensor runs on 3.3V. Its yellow wire goes to the pin marked MISO, which is GPIO22. When somebody passes, SIG becomes 1 and stays so for at least a second."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SIG"
+    ],
+    [
+     "esp",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba",
+    "en": "The lamp"
+   },
+   "text": {
+    "tr": "LED, 330 Ω ile A0 yazılı pine bağlıdır. Bu pinin numarası GPIO25'tir.",
+    "en": "The LED is on the pin marked A0 through 330 Ω. The number of this pin is GPIO25."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "esp",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kesme: kapı zili gibi",
+    "en": "An interrupt: like a door bell"
+   },
+   "text": {
+    "tr": "Program input() satırında durur ve isim bekler. Yine de sinyal değişince kart movement fonksiyonunu çağırır, sonra kaldığı yere döner. Buna kesme denir.",
+    "en": "The program stands still at input() and waits for a name. Still, when the signal changes, the board calls movement and then goes back to where it was. This is an interrupt."
+   },
+   "pins": [
+    [
+     "eye",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek atımlık zamanlayıcı",
+    "en": "A timer for one shot"
+   },
+   "text": {
+    "tr": "ONE_SHOT bir kez çalar. Hareket bitince kurulur, yeni hareket gelirse deinit ile iptal edilir. Süre böylece hep son hareketten sayılır.",
+    "en": "ONE_SHOT rings once. It is set when the movement ends and cancelled with deinit when a new one begins. So the time always counts from the last movement."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, Timer\n\nlamp = Pin(25, Pin.OUT, value=0)\nmotion = Pin(22, Pin.IN)\ntimer = Timer(0)\nguests = []\n\n\ndef dark(timer):\n    lamp.off()\n\n\ndef movement(pin):\n    if pin.value():\n        timer.deinit()                          # yeni hareket: geri sayımı unut\n        lamp.on()\n    else:\n        timer.init(mode=Timer.ONE_SHOT, period=5000, callback=dark)\n\n\nmotion.irq(movement, Pin.IRQ_RISING | Pin.IRQ_FALLING)\n\nwhile True:\n    name = input('Adın: ').strip()\n    if name:\n        guests.append(name)\n        print('Hoş geldin', name, '- konuk sayısı', len(guests))\n",
+  "en": "from machine import Pin, Timer\n\nlamp = Pin(25, Pin.OUT, value=0)\nmotion = Pin(22, Pin.IN)\ntimer = Timer(0)\nguests = []\n\n\ndef dark(timer):\n    lamp.off()\n\n\ndef movement(pin):\n    if pin.value():\n        timer.deinit()                          # a new movement: forget the countdown\n        lamp.on()\n    else:\n        timer.init(mode=Timer.ONE_SHOT, period=5000, callback=dark)\n\n\nmotion.irq(movement, Pin.IRQ_RISING | Pin.IRQ_FALLING)\n\nwhile True:\n    name = input('Your name: ').strip()\n    if name:\n        guests.append(name)\n        print('Welcome', name, '- number of guests', len(guests))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "movement içinde neden print ya da uzun bir iş yok?",
+    "en": "Why is there no print and no long work in movement?"
+   },
+   "answer": {
+    "tr": "Kesme, programı neresindeyse orada durdurur. Kısa olmalı: pini değiştir, zamanlayıcıyı kur ve çık. Uzun işi ana döngüye bırak.",
+    "en": "An interrupt stops the program wherever it is. Keep it short: change the pin, set the timer and leave. Long work belongs to the main loop."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Your name",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "send": "Ada",
+   "run": 3.5,
+   "said": "Welcome Ada - number of guests 1",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 4,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "send": "Mert",
+   "run": 3,
+   "said": "number of guests 2",
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

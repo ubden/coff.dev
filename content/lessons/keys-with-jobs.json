@@ -1,0 +1,402 @@
+{
+ "id": "keys-with-jobs",
+ "order": 654,
+ "minutes": 35,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Her tuşa bir iş",
+  "en": "A job for every key"
+ },
+ "summary": {
+  "tr": "Dört parça folyo yatağının başında tuş olur: ışığı açar, parlatır, kısar ya da seni yavaşça uyutur.",
+  "en": "Four pieces of foil become keys beside your bed: light on and off, brighter, darker, and a slow good night."
+ },
+ "project": {
+  "format": 1,
+  "name": "A job for every key",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "pimoroni/pico-lipo",
+    "at": [
+     18.23,
+     1.08
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     67.04,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "touch",
+    "item": "generic/mpr121-module",
+    "at": [
+     9.84,
+     69.22
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "touch",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "touch",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "touch",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "touch",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dokunma modülü",
+    "en": "The touch module"
+   },
+   "text": {
+    "tr": "Modül yalnız 3,3V ile çalışır, 5V onu bozar. SDA GP4'e, SCL GP5'e gider. 0, 1, 2 ve 3 numaralı uçlara kısa birer telle folyo parçası bağla.",
+    "en": "The module works with 3.3V only; 5V destroys it. SDA goes to GP4 and SCL to GP5. Connect a piece of foil to each of the pads 0, 1, 2 and 3 with a short wire."
+   },
+   "pins": [
+    [
+     "touch",
+     "3V3"
+    ],
+    [
+     "touch",
+     "GND"
+    ],
+    [
+     "touch",
+     "SDA"
+    ],
+    [
+     "touch",
+     "SCL"
+    ],
+    [
+     "touch",
+     "0"
+    ],
+    [
+     "touch",
+     "1"
+    ],
+    [
+     "touch",
+     "2"
+    ],
+    [
+     "touch",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba",
+    "en": "The lamp"
+   },
+   "text": {
+    "tr": "LED, GP15'e 470 Ω dirençle bağlıdır. PWM parlaklığını dört basamakta ayarlar.",
+    "en": "The LED hangs on GP15 through 470 Ω. PWM sets its brightness in four steps."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "@key(0) ne yapar?",
+    "en": "What does @key(0) do?"
+   },
+   "text": {
+    "tr": "@ ile başlayan satıra bezeyici (decorator) denir. Altındaki fonksiyonu alır, jobs sözlüğüne 0 numarayla koyar. Yeni bir tuş için yeni bir fonksiyon yazar, üstüne @key(4) koyarsın.",
+    "en": "A line that begins with @ is a decorator. It takes the function below it and puts it into the dictionary jobs under the number 0. For a new key you write a new function with @key(4) above it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yalnız ilk dokunuş",
+    "en": "Only the first touch counts"
+   },
+   "text": {
+    "tr": "Çip 12 ucun durumunu tek bir sayıda verir, her uca bir bit düşer. now & ~before, şimdi dokunulan ama az önce dokunulmayan uçları bırakır.",
+    "en": "The chip gives the state of its 12 pads in one number, one bit for each pad. now & ~before keeps the pads that are touched now and were not a moment ago."
+   },
+   "pins": [
+    [
+     "touch",
+     "0"
+    ],
+    [
+     "touch",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\n\nTOUCH = 0x5A\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\n# Baştan başlat; 12 ucun eşikleri; durgun değeri izleme ayarları; 12 ucu aç\nfor register, data in ((0x80, b'\\x63'), (0x41, b'\\x0c\\x06' * 12), (0x2B, b'\\x01\\x01\\x0e\\x00\\x01\\x05\\x01'), (0x5E, b'\\x8f')):\n    i2c.writeto_mem(TOUCH, register, data)\n\nlamp = PWM(Pin(15), freq=1000, duty_u16=0)\nlevel = 0\njobs = {}\n\n\ndef key(number):\n    def keep(job):\n        jobs[number] = job\n        return job\n    return keep\n\n\ndef set_lamp(wanted):\n    global level\n    level = min(4, max(0, wanted))\n    lamp.duty_u16(65535 * level * level // 16)\n    print('Işık', level)\n\n\n@key(0)\ndef on_off():\n    set_lamp(0 if level else 2)\n\n\n@key(1)\ndef brighter():\n    set_lamp(level + 1)\n\n\n@key(2)\ndef darker():\n    set_lamp(level - 1)\n\n\n@key(3)\ndef good_night():\n    while level:\n        sleep_ms(400)\n        set_lamp(level - 1)\n\n\nbefore = 0\nwhile True:\n    now = int.from_bytes(i2c.readfrom_mem(TOUCH, 0, 2), 'little')\n    for number, job in jobs.items():\n        if now & ~before & (1 << number):\n            job()\n    before = now\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\n\nTOUCH = 0x5A\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\n# Restart; limits of 12 pads; how it follows the resting value; switch on 12 pads\nfor register, data in ((0x80, b'\\x63'), (0x41, b'\\x0c\\x06' * 12), (0x2B, b'\\x01\\x01\\x0e\\x00\\x01\\x05\\x01'), (0x5E, b'\\x8f')):\n    i2c.writeto_mem(TOUCH, register, data)\n\nlamp = PWM(Pin(15), freq=1000, duty_u16=0)\nlevel = 0\njobs = {}\n\n\ndef key(number):\n    def keep(job):\n        jobs[number] = job\n        return job\n    return keep\n\n\ndef set_lamp(wanted):\n    global level\n    level = min(4, max(0, wanted))\n    lamp.duty_u16(65535 * level * level // 16)\n    print('Light', level)\n\n\n@key(0)\ndef on_off():\n    set_lamp(0 if level else 2)\n\n\n@key(1)\ndef brighter():\n    set_lamp(level + 1)\n\n\n@key(2)\ndef darker():\n    set_lamp(level - 1)\n\n\n@key(3)\ndef good_night():\n    while level:\n        sleep_ms(400)\n        set_lamp(level - 1)\n\n\nbefore = 0\nwhile True:\n    now = int.from_bytes(i2c.readfrom_mem(TOUCH, 0, 2), 'little')\n    for number, job in jobs.items():\n        if now & ~before & (1 << number):\n            job()\n    before = now\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "4 numaralı tuş ışığı hemen en parlak yapsın. Ne yazarsın?",
+    "en": "Key 4 should give full light at once. What do you write?"
+   },
+   "answer": {
+    "tr": "Yalnız üç satır: @key(4), altına def full():, onun altına set_lamp(4). Döngüye dokunmazsın.",
+    "en": "Only three lines: @key(4), below it def full(): and below that set_lamp(4). The loop stays as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   },
+   "unsaid": "Light"
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Light 2",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 0
+     }
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Light"
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 2
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Light 3",
+   "volts": {
+    "pico.GP15": [
+     1.75,
+     1.95
+    ]
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 3
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Light 2",
+   "unsaid": "Light 1",
+   "volts": {
+    "pico.GP15": [
+     0.7,
+     0.95
+    ]
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "pads": 4
+     }
+    }
+   },
+   "run": 1.2,
+   "said": [
+    "Light 1",
+    "Light 0"
+   ],
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

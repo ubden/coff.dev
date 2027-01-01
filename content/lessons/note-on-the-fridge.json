@@ -1,0 +1,311 @@
+{
+ "id": "note-on-the-fridge",
+ "order": 622,
+ "minutes": 45,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Buzdolabına not",
+  "en": "A note on the fridge"
+ },
+ "summary": {
+  "tr": "Telefonundan yaz, not buzdolabındaki kâğıt gibi ekranda görünsün. Fişi çeksen de orada kalır.",
+  "en": "Write on your phone and the note appears on a display like paper. It stays there even without power."
+ },
+ "project": {
+  "format": 1,
+  "name": "A note on the fridge",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c3-devkitc-02",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "paper",
+    "item": "waveshare/epaper-213-module",
+    "at": [
+     -22.3,
+     -68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "paper",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "paper",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "paper",
+     "DIN"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "paper",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "paper",
+     "CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO0"
+    ],
+    "to": [
+     "paper",
+     "DC"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO1"
+    ],
+    "to": [
+     "paper",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO3"
+    ],
+    "to": [
+     "paper",
+     "BUSY"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Elektriksiz duran resim",
+    "en": "A picture that needs no power"
+   },
+   "text": {
+    "tr": "E-kâğıdın içinde siyah ve beyaz tanecikler vardır. Ekran onları yalnız resim değişirken iter, sonra akım istemez. Bu yüzden fişi çekince not silinmez.",
+    "en": "Inside e-paper are black and white grains. The display pushes them only while the picture changes and needs no current after that. So the note does not vanish when you pull the plug."
+   },
+   "pins": [
+    [
+     "paper",
+     "VCC"
+    ],
+    [
+     "paper",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranın bağlantıları",
+    "en": "The wires of the display"
+   },
+   "text": {
+    "tr": "Ekran 3,3 V'a bağlanır. DIN ve CLK resmi taşır: bu kartta GPIO6 ve GPIO4. CS, DC ve RST ekranı yönetir. BUSY, resim değişirken karta bekle der.",
+    "en": "The display goes to 3.3 V. DIN and CLK carry the picture: on this board GPIO6 and GPIO4. CS, DC and RST steer the display. BUSY tells the board to wait while the picture changes."
+   },
+   "pins": [
+    [
+     "paper",
+     "DIN"
+    ],
+    [
+     "paper",
+     "CLK"
+    ],
+    [
+     "paper",
+     "CS"
+    ],
+    [
+     "paper",
+     "DC"
+    ],
+    [
+     "paper",
+     "RST"
+    ],
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Notu yaz",
+    "en": "Write the note"
+   },
+   "text": {
+    "tr": "Telefonu sutbitti1 şifresiyle Mutfak ağına bağla, 192.168.4.1 adresini aç, yaz ve gönder. Ekran iki saniye kadar yanıp söner, sonra notu gösterir. Kütüphanenin yazı tipinde ç, ğ, ı, ö, ş ve ü yoktur, notu onlarsız yaz.",
+    "en": "Join the network Fridge with the password nomoremilk, open 192.168.4.1, write and send. The display flashes for about two seconds and then shows the note. The font of the library has no é, ü or ñ, so write without them."
+   },
+   "pins": [
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kart da unutmasın",
+    "en": "The board remembers too"
+   },
+   "text": {
+    "tr": "Ekran notu tutar ama karta geri okutamaz. Bu yüzden kart onu Preferences ile kendi belleğine de yazar. RST düğmesine bas ve sayfayı yenile: son not hâlâ oradadır.",
+    "en": "The display keeps the note but cannot tell it back to the board. So the board also stores it in its own memory with Preferences. Press RST and load the page again: the last note is still there."
+   },
+   "pins": [
+    [
+     "esp",
+     "RST"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Preferences.h>\n#include <GxEPD2_BW.h>\n\nGxEPD2_BW<GxEPD2_213_GDEY0213B74, 250> paper(GxEPD2_213_GDEY0213B74(7, 0, 1, 3));   // CS, DC, RST, BUSY\nWebServer server(80);\nPreferences memory;\n\n// Notta < varsa sayfa onu bir etiket sanmasın\nString harmless(String text) {\n  text.replace(\"&\", \"&amp;\");\n  text.replace(\"<\", \"&lt;\");\n  return text;\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<form action='/note' method='post'><textarea name='text' rows='5' maxlength='60'>\";\n  page += harmless(memory.getString(\"note\", \"\")) + \"</textarea><br><button>Buzdolabına as</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid draw(String text) {\n  paper.fillScreen(GxEPD_WHITE);\n  paper.setCursor(0, 1);                    // beş satır, her birinde 13 harf\n  paper.print(text);\n  paper.display();\n  paper.hibernate();                        // ekran uyur, not kalır\n}\n\nvoid takeNote() {\n  String text = server.arg(\"text\").substring(0, 60);\n  memory.putString(\"note\", text);\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);                         // önce telefona cevap ver, çizmek uzun sürer\n  draw(text);\n}\n\nvoid setup() {\n  memory.begin(\"fridge\");\n  paper.init();\n  paper.setRotation(1);\n  paper.setTextSize(3);\n  paper.setTextColor(GxEPD_BLACK);\n  WiFi.softAP(\"Mutfak\", \"sutbitti1\");\n  server.on(\"/\", showPage);\n  server.on(\"/note\", HTTP_POST, takeNote);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Preferences.h>\n#include <GxEPD2_BW.h>\n\nGxEPD2_BW<GxEPD2_213_GDEY0213B74, 250> paper(GxEPD2_213_GDEY0213B74(7, 0, 1, 3));   // CS, DC, RST, BUSY\nWebServer server(80);\nPreferences memory;\n\n// If the note has a < in it, the page must not take it for a tag\nString harmless(String text) {\n  text.replace(\"&\", \"&amp;\");\n  text.replace(\"<\", \"&lt;\");\n  return text;\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<form action='/note' method='post'><textarea name='text' rows='5' maxlength='60'>\";\n  page += harmless(memory.getString(\"note\", \"\")) + \"</textarea><br><button>Put it on the fridge</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid draw(String text) {\n  paper.fillScreen(GxEPD_WHITE);\n  paper.setCursor(0, 1);                    // five lines of 13 letters\n  paper.print(text);\n  paper.display();\n  paper.hibernate();                        // the display sleeps, the note stays\n}\n\nvoid takeNote() {\n  String text = server.arg(\"text\").substring(0, 60);\n  memory.putString(\"note\", text);\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);                         // answer the phone first, drawing takes long\n  draw(text);\n}\n\nvoid setup() {\n  memory.begin(\"fridge\");\n  paper.init();\n  paper.setRotation(1);\n  paper.setTextSize(3);\n  paper.setTextColor(GxEPD_BLACK);\n  WiFi.softAP(\"Fridge\", \"nomoremilk\");\n  server.on(\"/\", showPage);\n  server.on(\"/note\", HTTP_POST, takeNote);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı düzeni OLED ekranla kursan ne değişirdi?",
+    "en": "What would change with an OLED display?"
+   },
+   "answer": {
+    "tr": "OLED ancak akım aldıkça ışık verir: fiş çekilince not kaybolur. Aylarca aynı yazıyı gösterirse o noktalar da yorulur ve iz kalır.",
+    "en": "An OLED glows only while it has power: pull the plug and the note is gone. And if it shows the same words for months, those dots wear out and leave a shadow."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Fridge",
+    "password": "nomoremilk"
+   },
+   "run": 0.3,
+   "page": "<textarea"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/note",
+    "network": "Fridge",
+    "password": "nomoremilk",
+    "method": "POST",
+    "body": "text=Milk+%3C+1+litre"
+   },
+   "run": 3,
+   "drawn": {
+    "paper": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Fridge",
+    "password": "nomoremilk"
+   },
+   "run": 0.5,
+   "page": "Milk &lt; 1 litre",
+   "drawn": {
+    "paper": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/note",
+    "network": "Fridge",
+    "password": "nomoremilk",
+    "method": "POST",
+    "body": "text=Dinner+at+seven"
+   },
+   "run": 3,
+   "changed": [
+    "paper"
+   ]
+  }
+ ]
+}

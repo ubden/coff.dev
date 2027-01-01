@@ -1,0 +1,129 @@
+{
+ "id": "colour-code-lamp",
+ "order": 522,
+ "minutes": 10,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "#FF8800 ne renk?",
+  "en": "What colour is #FF8800?"
+ },
+ "summary": {
+  "tr": "Bilgisayara takılan minik bir lamba: bir renk kodu yaz, o renkte yansın.",
+  "en": "A tiny lamp that plugs into the computer: type a colour code and it glows in that colour."
+ },
+ "project": {
+  "format": 1,
+  "name": "What colour is #FF8800?",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "waveshare/rp2040-one",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "USB bellek gibi tak",
+    "en": "Plug it in like a memory stick"
+   },
+   "text": {
+    "tr": "RP2040-One'ın bir ucu USB fişidir, kablo bile istemez. Uno'nun hem kablosu hem de renkli ışık için dört kablosu olurdu.",
+    "en": "One end of the RP2040-One is a USB plug, so it needs no cable at all. An Uno would need its cable and four more wires for a colour light."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kod üç sayıdır",
+    "en": "The code is three numbers"
+   },
+   "text": {
+    "tr": "#FF8800 üç parçadır: FF kırmızı, 88 yeşil, 00 mavi. Her parça on altılık düzende yazılır ve 0 ile 255 arasındadır: FF = 255, 88 = 136. Web sayfalarının renkleri hep böyle yazılır.",
+    "en": "#FF8800 has three parts: FF is red, 88 is green, 00 is blue. Each part counts in sixteens and lies between 0 and 255: FF = 255, 88 = 136. The colours of web pages are always written this way."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yaz ve bak",
+    "en": "Type and look"
+   },
+   "text": {
+    "tr": "Seri ekrana #FF8800 yaz, sonra kendi renklerini dene: #00FFFF, #800080, #FFFFFF. Işık çok parlaktır, program onu dörtte bire kısar.",
+    "en": "Type #FF8800 into the serial window and then your own colours: #00FFFF, #800080, #FFFFFF. The light is very bright, so the program turns it down to a quarter."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nAdafruit_NeoPixel light(1, 16, NEO_GRB + NEO_KHZ800);    // ışık GP16'da; kırmızı ile yeşil yer değişirse NEO_RGB yaz\n\nvoid setup() {\n  Serial.begin(115200);\n  light.begin();\n  light.show();\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  String text = Serial.readStringUntil('\\n');\n  text.trim();\n  if (text.length() != 7 || text[0] != '#') {\n    Serial.println(\"Şöyle yaz: #FF8800\");\n    return;\n  }\n\n  long code = strtol(text.c_str() + 1, NULL, 16);     // 16'lık düzende oku\n  int red = code >> 16 & 255;\n  int green = code >> 8 & 255;\n  int blue = code & 255;\n  light.setPixelColor(0, red / 4, green / 4, blue / 4);\n  light.show();\n\n  Serial.print(\"Kırmızı \");\n  Serial.print(red);\n  Serial.print(\", yeşil \");\n  Serial.print(green);\n  Serial.print(\", mavi \");\n  Serial.println(blue);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nAdafruit_NeoPixel light(1, 16, NEO_GRB + NEO_KHZ800);    // the light is on GP16; if red and green are swapped, write NEO_RGB\n\nvoid setup() {\n  Serial.begin(115200);\n  light.begin();\n  light.show();\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  String text = Serial.readStringUntil('\\n');\n  text.trim();\n  if (text.length() != 7 || text[0] != '#') {\n    Serial.println(\"Write it like this: #FF8800\");\n    return;\n  }\n\n  long code = strtol(text.c_str() + 1, NULL, 16);     // read it in sixteens\n  int red = code >> 16 & 255;\n  int green = code >> 8 & 255;\n  int blue = code & 255;\n  light.setPixelColor(0, red / 4, green / 4, blue / 4);\n  light.show();\n\n  Serial.print(\"Red \");\n  Serial.print(red);\n  Serial.print(\", green \");\n  Serial.print(green);\n  Serial.print(\", blue \");\n  Serial.println(blue);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Renk neden ekrandakinden daha soluk?",
+    "en": "Why does it look paler than on the screen?"
+   },
+   "answer": {
+    "tr": "Ekran küçük sayıları bilerek daha da kısar, çünkü göz karanlıkta küçük farkları iyi görür. Bu ışık ise sayıyı olduğu gibi verir; 88 yazan yeşil fazla parlak kalır.",
+    "en": "A screen makes small numbers even darker on purpose, because the eye sees small differences well in the dark. This light takes the numbers as they are, so a green of 88 comes out too bright."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "stick.0": false
+   }
+  },
+  {
+   "send": "#FF8800\n",
+   "run": 0.5,
+   "said": "Red 255, green 136, blue 0",
+   "lit": {
+    "stick.0": "#ff8800"
+   }
+  },
+  {
+   "send": "orange\n",
+   "run": 0.5,
+   "said": "Write it like this",
+   "lit": {
+    "stick.0": "#ff8800"
+   }
+  },
+  {
+   "send": "#00FFFF\n",
+   "run": 0.5,
+   "said": "Red 0, green 255, blue 255",
+   "lit": {
+    "stick.0": "#00ffff"
+   }
+  }
+ ]
+}

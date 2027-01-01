@@ -1,0 +1,309 @@
+{
+ "id": "a-display-without-a-library",
+ "order": 670,
+ "minutes": 45,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kütüphanesi olmayan ekran",
+  "en": "A display without a library"
+ },
+ "summary": {
+  "tr": "Yeni ekranın için hazır kütüphane yoksa sınıfını kendin yazarsın: on beş satır yeter. Sonra iki dişli çark onunla çiçek çizer.",
+  "en": "No library for your new display? Write the class yourself: fifteen lines are enough. Then two toothed wheels draw flowers with it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A display without a library",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "sparkfun/pro-micro-rp2350",
+    "at": [
+     13.385,
+     11.235
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "pimoroni/oled-112-i2c",
+    "at": [
+     44.51,
+     -27.17
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     42.67,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "h20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "h24"
+    ],
+    "to": [
+     "bb",
+     "h29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "h21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "h22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "SDA A0 yazılı pine (GPIO26), SCL A1 yazılı pine (GPIO27) gider. Ekran 3,3V alır. İçindeki çip SH1107'dir ve MicroPython'da onun için hazır bir kütüphane yoktur.",
+    "en": "SDA goes to the pin marked A0 (GPIO26) and SCL to A1 (GPIO27). The display gets 3.3V. Its chip is the SH1107, and MicroPython does not bring a library for it."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "VIN"
+    ],
+    [
+     "screen",
+     "GND"
+    ],
+    [
+     "pico",
+     "A0"
+    ],
+    [
+     "pico",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çizmeyi miras al",
+    "en": "Inherit the drawing"
+   },
+   "text": {
+    "tr": "FrameBuffer bellekte çizmeyi zaten bilir: line, text, fill. SH1107 ondan türeyince bunların hepsini alır. Ona yalnız belleği ekrana yollamak, yani show kalır.",
+    "en": "FrameBuffer already knows how to draw in memory: line, text, fill. SH1107 is made from it and gets all of that. Only sending the memory to the display is left: show."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Komut mu, resim mi?",
+    "en": "Order or picture?"
+   },
+   "text": {
+    "tr": "Her iletinin ilk baytı bunu söyler: 0x00 gelirse arkası komuttur, 0x40 gelirse resimdir. Komutların listesi çipin veri sayfasındadır.",
+    "en": "The first byte of each message tells: after 0x00 come orders, after 0x40 comes picture. The list of orders is in the data sheet of the chip."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çark içinde çark",
+    "en": "A wheel in a wheel"
+   },
+   "text": {
+    "tr": "Büyük halkanın 60 dişi var, küçük çark onun içinde yuvarlanır ve deliğindeki kalem çizer. 24 dişli çarkta 60 ile 24'ün en büyük ortak böleni 12'dir, çiçek 60 / 12 = 5 yapraklı olur. Düğmeye bas, yenisi gelsin.",
+    "en": "The large ring has 60 teeth, the small wheel rolls inside it and a pen in its hole draws. With 24 teeth the largest common divisor of 60 and 24 is 12, so the flower gets 60 / 12 = 5 petals. Press the button for a new one."
+   },
+   "pins": [
+    [
+     "next",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import framebuf\nfrom math import cos, pi, sin\nfrom random import randint\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\n\nclass SH1107(framebuf.FrameBuffer):\n    def __init__(self, i2c, address=0x3C):\n        self.i2c = i2c\n        self.address = address\n        self.memory = bytearray(128 * 128 // 8)\n        super().__init__(self.memory, 128, 128, framebuf.MONO_VLSB)\n        # 128 satır, baştan başla, iç gerilim, parlaklık, aç\n        self.order(0xAE, 0xA8, 0x7F, 0xDC, 0, 0xD3, 0, 0xAD, 0x8B, 0x81, 0x60, 0xAF)\n\n    def order(self, *codes):\n        self.i2c.writeto(self.address, b'\\x00' + bytes(codes))\n\n    def show(self):\n        for page in range(16):                  # her sayfa 8 satırlık bir şerit\n            self.order(0xB0 + page, 0x00, 0x10)\n            self.i2c.writeto(self.address, b'\\x40' + self.memory[page * 128:page * 128 + 128])\n\n\ndef common_divisor(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\n\ndef flower(screen, teeth, hole):\n    petals = 60 // common_divisor(60, teeth)\n    arm = 60 - teeth\n    last = None\n    screen.fill(0)\n    for step in range(60 * teeth // common_divisor(60, teeth) + 1):\n        angle = step * 2 * pi / 60\n        x = 64 + round(arm * cos(angle) + hole * cos(angle * arm / teeth))\n        y = 64 + round(arm * sin(angle) - hole * sin(angle * arm / teeth))\n        if last:\n            screen.line(*last, x, y, 1)\n        last = x, y\n    screen.show()\n    print(teeth, 'diş:', petals, 'yaprak')\n\n\nscreen = SH1107(I2C(1, sda=Pin(26), scl=Pin(27), freq=400000))\nbutton = Pin(9, Pin.IN, Pin.PULL_UP)\nflower(screen, 24, 20)\n\nwhile True:\n    if not button.value():\n        teeth = randint(14, 45)\n        flower(screen, teeth, randint(teeth // 2, teeth))\n    sleep_ms(50)\n",
+  "en": "import framebuf\nfrom math import cos, pi, sin\nfrom random import randint\nfrom time import sleep_ms\nfrom machine import I2C, Pin\n\n\nclass SH1107(framebuf.FrameBuffer):\n    def __init__(self, i2c, address=0x3C):\n        self.i2c = i2c\n        self.address = address\n        self.memory = bytearray(128 * 128 // 8)\n        super().__init__(self.memory, 128, 128, framebuf.MONO_VLSB)\n        # 128 rows, begin at the top, inner voltage, brightness, on\n        self.order(0xAE, 0xA8, 0x7F, 0xDC, 0, 0xD3, 0, 0xAD, 0x8B, 0x81, 0x60, 0xAF)\n\n    def order(self, *codes):\n        self.i2c.writeto(self.address, b'\\x00' + bytes(codes))\n\n    def show(self):\n        for page in range(16):                  # each page is a strip of 8 rows\n            self.order(0xB0 + page, 0x00, 0x10)\n            self.i2c.writeto(self.address, b'\\x40' + self.memory[page * 128:page * 128 + 128])\n\n\ndef common_divisor(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\n\ndef flower(screen, teeth, hole):\n    petals = 60 // common_divisor(60, teeth)\n    arm = 60 - teeth\n    last = None\n    screen.fill(0)\n    for step in range(60 * teeth // common_divisor(60, teeth) + 1):\n        angle = step * 2 * pi / 60\n        x = 64 + round(arm * cos(angle) + hole * cos(angle * arm / teeth))\n        y = 64 + round(arm * sin(angle) - hole * sin(angle * arm / teeth))\n        if last:\n            screen.line(*last, x, y, 1)\n        last = x, y\n    screen.show()\n    print(teeth, 'teeth:', petals, 'petals')\n\n\nscreen = SH1107(I2C(1, sda=Pin(26), scl=Pin(27), freq=400000))\nbutton = Pin(9, Pin.IN, Pin.PULL_UP)\nflower(screen, 24, 20)\n\nwhile True:\n    if not button.value():\n        teeth = randint(14, 45)\n        flower(screen, teeth, randint(teeth // 2, teeth))\n    sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çarkta 20 diş olsa çiçek kaç yapraklı olur?",
+    "en": "How many petals does a wheel with 20 teeth give?"
+   },
+   "answer": {
+    "tr": "60 ile 20'nin en büyük ortak böleni 20'dir, 60 / 20 = 3 yaprak. 17 dişte bu sayı 1'dir ve 60 yaprak çıkar.",
+    "en": "The largest common divisor of 60 and 20 is 20, and 60 / 20 = 3 petals. With 17 teeth it is 1, and you get 60 petals."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "said": "24 teeth: 5 petals",
+   "drawn": {
+    "screen": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 1.5,
+   "said": "petals",
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     2,
+     60
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "id": "clock-from-the-internet",
+ "order": 509,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendini ayarlayan saat",
+  "en": "A clock that sets itself"
+ },
+ "summary": {
+  "tr": "Fişe tak, gerisini kart yapar: saati internetten alır, yıllarca geri kalmaz.",
+  "en": "Plug it in and the board does the rest: it takes the time from the internet and is never slow."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock that sets itself",
+  "items": [
+   {
+    "uid": "nano",
+    "item": "arduino/nano-33-iot",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "face",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     -76,
+     10.325
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nano",
+     "3V3"
+    ],
+    "to": [
+     "face",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nano",
+     "GND1"
+    ],
+    "to": [
+     "face",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nano",
+     "A0"
+    ],
+    "to": [
+     "face",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "nano",
+     "A1"
+    ],
+    "to": [
+     "face",
+     "DIO"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "5V pini boştur",
+    "en": "The 5V pin is empty"
+   },
+   "text": {
+    "tr": "Nano 33 IoT 3,3 V ile çalışır. Üstünde 5V yazan pine fabrikadan çıktığında hiçbir şey bağlı değildir. Bu yüzden ekranı 3V3 pininden besle; TM1637 3,3 V ile de çalışır.",
+    "en": "The Nano 33 IoT works at 3.3 V. The pin marked 5V is not connected to anything when the board leaves the factory. So feed the display from the pin 3V3; the TM1637 works with that too."
+   },
+   "pins": [
+    [
+     "nano",
+     "3V3"
+    ],
+    [
+     "face",
+     "VCC"
+    ],
+    [
+     "face",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki veri kablosu",
+    "en": "Two data wires"
+   },
+   "text": {
+    "tr": "CLK A0'a, DIO A1'e gider; analog pinler sayısal pin olarak da çalışır. Eski Nano'nun boyundaki bu kartta ayrıca bir WiFi modülü vardır, yani saat çipi takmaya gerek kalmaz.",
+    "en": "CLK goes to A0 and DIO to A1; analog pins work as digital ones too. This board is as big as an old Nano but carries a WiFi module as well, so you need no clock chip."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ],
+    [
+     "face",
+     "CLK"
+    ],
+    [
+     "face",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ağını yaz, saat dilimini söyle",
+    "en": "Fill in your network, tell the time zone"
+   },
+   "text": {
+    "tr": "Programa kendi WiFi adını ve şifreni yaz. İnternetteki saat Londra'nın kış saatidir (UTC). Program buna Türkiye için 3 saat ekler; başka bir yer için seri ekrana kendi sayını yaz, örneğin 0 ya da -5.",
+    "en": "Write the name and the password of your own WiFi into the program. The time on the internet is the winter time of London (UTC). The program adds 3 hours for Istanbul; type your own number, such as 0 or -5, into the serial window."
+   },
+   "pins": [
+    [
+     "face",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiNINA.h>\n#include <TM1637Display.h>\n\nTM1637Display face(A0, A1);    // CLK, DIO\nint zone = 3;                  // Türkiye: UTC + 3\n\nvoid setup() {\n  Serial.begin(9600);\n  face.setBrightness(4);\n  while (WiFi.begin(\"Coff-WiFi\", \"coffcoff\") != WL_CONNECTED) delay(2000);\n  Serial.println(\"Ağa bağlandı\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    zone = Serial.parseInt();\n    while (Serial.available()) Serial.read();\n    Serial.print(\"UTC\");\n    Serial.print(zone < 0 ? \"\" : \"+\");\n    Serial.println(zone);\n  }\n\n  unsigned long now = WiFi.getTime();              // 1970'ten beri geçen saniye\n  if (now > 0) {\n    long today = (now + zone * 3600L) % 86400;     // bugün geçen saniye\n    int hours = today / 3600;\n    int minutes = today / 60 % 60;\n    int dots = now % 2 ? 0b01000000 : 0;           // iki nokta saniyede bir yanıp söner\n    face.showNumberDecEx(hours * 100 + minutes, dots, true);\n  }\n  delay(200);\n}\n",
+  "en": "#include <WiFiNINA.h>\n#include <TM1637Display.h>\n\nTM1637Display face(A0, A1);    // CLK, DIO\nint zone = 3;                  // hours to add: 3 for Istanbul, 0 for London\n\nvoid setup() {\n  Serial.begin(9600);\n  face.setBrightness(4);\n  while (WiFi.begin(\"Coff-WiFi\", \"coffcoff\") != WL_CONNECTED) delay(2000);\n  Serial.println(\"Joined the network\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    zone = Serial.parseInt();\n    while (Serial.available()) Serial.read();\n    Serial.print(\"UTC\");\n    Serial.print(zone < 0 ? \"\" : \"+\");\n    Serial.println(zone);\n  }\n\n  unsigned long now = WiFi.getTime();              // seconds since 1970\n  if (now > 0) {\n    long today = (now + zone * 3600L) % 86400;     // seconds of this day\n    int hours = today / 3600;\n    int minutes = today / 60 % 60;\n    int dots = now % 2 ? 0b01000000 : 0;           // the two dots blink every second\n    face.showNumberDecEx(hours * 100 + minutes, dots, true);\n  }\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İnternet kesilirse ne olur?",
+    "en": "What happens when the internet is gone?"
+   },
+   "answer": {
+    "tr": "WiFi modülü saati aldıktan sonra kendi sayar, saat bir süre daha doğru gider. Kart kapanıp açılırsa interneti yeniden bulana kadar ekran boş kalır.",
+    "en": "Once the WiFi module has the time it goes on counting by itself, so the clock is right for a while. If the board restarts, the display stays empty until the internet is back."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.05,
+   "unsaid": "Joined",
+   "lit": {
+    "face.0b": false,
+    "face.3b": false
+   }
+  },
+  {
+   "run": 4,
+   "said": "Joined the network",
+   "lit": {
+    "face.0b": true
+   }
+  },
+  {
+   "send": "2",
+   "run": 1.5,
+   "said": "UTC+2",
+   "lit": {
+    "face.0b": true
+   }
+  },
+  {
+   "send": "-5",
+   "run": 1.5,
+   "said": "UTC-5",
+   "lit": {
+    "face.0b": true
+   }
+  }
+ ]
+}

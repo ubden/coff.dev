@@ -1,0 +1,112 @@
+{
+ "id": "what-your-browser-says",
+ "order": 627,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Tarayıcın ne diyor?",
+  "en": "What your browser says"
+ },
+ "summary": {
+  "tr": "Her sayfayı açarken telefonun birkaç satır yazı yollar. Bu kart onları sana ayna gibi geri gösterir.",
+  "en": "Your phone sends a few lines of text for every page it opens. This board shows them to you like a mirror."
+ },
+ "project": {
+  "format": 1,
+  "name": "What your browser says",
+  "items": [
+   {
+    "uid": "nano",
+    "item": "arduino/nano-esp32",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart ve kablosu",
+    "en": "The board and its cable"
+   },
+   "text": {
+    "tr": "Nano ESP32, eski Nano ile aynı boydadır ama içinde WiFi olan bir ESP32-S3 vardır. USB kablosundan başka bir şey gerekmez.",
+    "en": "The Nano ESP32 is as small as the old Nano but has an ESP32-S3 with WiFi inside. You need nothing but the USB cable."
+   }
+  },
+  {
+   "title": {
+    "tr": "Web düz yazıdır",
+    "en": "The web is plain text"
+   },
+   "text": {
+    "tr": "Telefon \"GET /merhaba HTTP/1.1\" yazar: merhaba sayfasını ver. Altına kime sorduğunu ve kendini anlatan satırlar ekler. Boş bir satır, sözüm bitti demektir.",
+    "en": "The phone writes \"GET /hello HTTP/1.1\": give me the page hello. Below it come lines that say whom it asks and who it is. An empty line means: that was all."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynaya bak",
+    "en": "Look into the mirror"
+   },
+   "text": {
+    "tr": "Telefonu aynaayna1 şifresiyle Ayna ağına bağla, sonra 192.168.4.1/merhaba adresini aç. Gerçek bir telefonda daha çok satır görürsün: User-Agent telefonunu, Accept-Language dilini söyler. Bunu açtığın her site okur.",
+    "en": "Join the network Mirror with the password mirrormirror, then open 192.168.4.1/hello. A real phone sends more lines: User-Agent tells which phone you have, Accept-Language which languages you read. Every site you open can read this."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n\nWiFiServer server(80);\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.softAP(\"Ayna\", \"aynaayna1\");\n  server.begin();\n}\n\nvoid loop() {\n  WiFiClient phone = server.available();\n  if (!phone) return;\n\n  String words;\n  while (phone.connected()) {\n    String line = phone.readStringUntil('\\n');\n    line.trim();\n    if (line.length() == 0) break;          // boş satır: soru bitti\n    words += line + \"\\n\";\n  }\n\n  phone.println(\"HTTP/1.1 200 OK\");\n  phone.println(\"Content-Type: text/plain; charset=utf-8\");\n  phone.println(\"Connection: close\");\n  phone.println();                          // boş satır: şimdi sayfa geliyor\n  phone.println(\"Tarayıcın bana bunu yazdı:\");\n  phone.print(words);\n  phone.stop();\n  Serial.print(words);\n}\n",
+  "en": "#include <WiFi.h>\n\nWiFiServer server(80);\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.softAP(\"Mirror\", \"mirrormirror\");\n  server.begin();\n}\n\nvoid loop() {\n  WiFiClient phone = server.available();\n  if (!phone) return;\n\n  String words;\n  while (phone.connected()) {\n    String line = phone.readStringUntil('\\n');\n    line.trim();\n    if (line.length() == 0) break;          // an empty line: the question is over\n    words += line + \"\\n\";\n  }\n\n  phone.println(\"HTTP/1.1 200 OK\");\n  phone.println(\"Content-Type: text/plain; charset=utf-8\");\n  phone.println(\"Connection: close\");\n  phone.println();                          // an empty line: now comes the page\n  phone.println(\"Your browser wrote this to me:\");\n  phone.print(words);\n  phone.stop();\n  Serial.print(words);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir ağın şifresi yoksa bu satırları başka kim görür?",
+    "en": "Who else can read these lines if a network has no password?"
+   },
+   "answer": {
+    "tr": "Yakındaki herkes, çünkü havada düz yazı olarak giderler. Adresi https ile başlayan siteler yazıyı şifreler; görünen yalnız hangi siteyle konuştuğundur.",
+    "en": "Anybody nearby, because they travel through the air as plain text. Sites that begin with https encrypt the text; others can only see which site you talk to."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/hello",
+    "network": "Mirror",
+    "password": "mirrormirror"
+   },
+   "run": 0.3,
+   "page": [
+    "Your browser wrote this",
+    "GET /hello HTTP/1.1",
+    "Host: 192.168.4.1"
+   ],
+   "said": [
+    "GET /hello HTTP/1.1",
+    "Host: 192.168.4.1"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/form",
+    "network": "Mirror",
+    "password": "mirrormirror",
+    "method": "POST",
+    "body": "name=Ada"
+   },
+   "run": 0.3,
+   "page": [
+    "POST /form HTTP/1.1",
+    "Content-Length: 8"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "id": "words-on-digits",
+ "order": 655,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Rakam ekranına kelime yaz",
+  "en": "Words on a number display"
+ },
+ "summary": {
+  "tr": "Saat ekranının yedi çubuğuyla kelime yazarsın. Program hangi harflerin çizilemediğini de söyler.",
+  "en": "You write words with the seven bars of a clock display. The program also tells you which letters cannot be drawn."
+ },
+ "project": {
+  "format": 1,
+  "name": "Words on a number display",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/feather-esp32-v2",
+    "at": [
+     1.34,
+     14.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wing",
+    "item": "adafruit/featherwing-seven-segment-056",
+    "at": [
+     71.12,
+     14.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j45"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart ve ekran",
+    "en": "Board and display"
+   },
+   "text": {
+    "tr": "Ekran bu kartın üstüne takılacak boydadır. Burada yanında durur ve dört kabloyla bağlanır: 3V, GND, SCL ve SDA.",
+    "en": "The display is made to be plugged on top of this board. Here it stands beside it, with four wires: 3V, GND, SCL and SDA."
+   },
+   "pins": [
+    [
+     "wing",
+     "3V"
+    ],
+    [
+     "wing",
+     "GND"
+    ],
+    [
+     "wing",
+     "SCL"
+    ],
+    [
+     "wing",
+     "SDA"
+    ],
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "SCL"
+    ],
+    [
+     "esp",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yedi çubuğun adı var",
+    "en": "Seven bars, seven names"
+   },
+   "text": {
+    "tr": "Üstteki çubuk a'dır; saat yönünde b, c, d, e, f gelir, ortadaki g'dir. BARS sözlüğünde h harfinin karşısında \"bcefg\" yazar: a ve d sönük kalır.",
+    "en": "The bar on top is a; clockwise follow b, c, d, e and f, and the one in the middle is g. In the dictionary BARS the letter h has \"bcefg\": a and d stay dark."
+   },
+   "pins": [
+    [
+     "wing",
+     "3V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harften sayıya",
+    "en": "From letters to numbers"
+   },
+   "text": {
+    "tr": "Çip her hane için bir bayt ister, her çubuk bir bittir: a 1, b 2, c 4 eder. SHAPES bu sayıları BARS'tan kendisi hesaplar; 20 sayıyı elle yazmazsın.",
+    "en": "The chip wants one byte for each digit, and each bar is one bit: a counts 1, b 2, c 4. SHAPES works these numbers out from BARS, so you do not write 20 numbers by hand."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çizilemeyen harfler",
+    "en": "Letters that do not work"
+   },
+   "text": {
+    "tr": "k, m, v, w, x ve z için yedi çubuk yetmez. all, kelimenin bütün harfleri sözlükte varsa True verir; program listeden uygun hayvanları böyle seçer.",
+    "en": "Seven bars are not enough for k, m, v, w, x and z. all says True when every letter of a word stands in the dictionary; this is how the program picks the animals that fit."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nBARS = {\n    'a': 'abcefg', 'b': 'cdefg', 'c': 'adef', 'd': 'bcdeg', 'e': 'adefg', 'f': 'aefg', 'g': 'acdef',\n    'h': 'bcefg', 'i': 'ef', 'j': 'bcde', 'l': 'def', 'n': 'ceg', 'o': 'cdeg', 'p': 'abefg', 'q': 'abcfg', 'r': 'eg',\n    's': 'acdfg', 't': 'defg', 'u': 'bcdef', 'y': 'bcdfg', ' ': '',\n}\nSHAPES = {letter: sum(1 << 'abcdefg'.index(bar) for bar in bars) for letter, bars in BARS.items()}\nANIMALS = ('fil', 'kedi', 'yunus', 'zebra', 'balina')\nDISPLAY = 0x70\n\ni2c = I2C(0, scl=Pin(20), sda=Pin(22))\nfor order in (0x21, 0x81, 0xE7):        # çipi uyandır, ekranı aç, yarı parlaklık\n    i2c.writeto(DISPLAY, bytes([order]))\n\n\ndef show(letters):\n    a, b, c, d = (SHAPES[letter] for letter in letters)\n    # Her hane iki bayt tutar; ortadaki çift iki noktanındır\n    i2c.writeto_mem(DISPLAY, 0, bytes([a, 0, b, 0, 0, 0, c, 0, d, 0]))\n\n\nshow('    ')\nprint('Uyan hayvanlar:', *[animal for animal in ANIMALS if all(letter in SHAPES for letter in animal)])\nwhile True:\n    word = input('Kelime: ').strip().lower()\n    missing = [letter for letter in word if letter not in SHAPES]\n    if missing:\n        print('Çizilemiyor:', *missing)\n        continue\n    word += ' ' * (4 - len(word))       # kısa kelimeyi dört haneye tamamla\n    for start in range(len(word) - 3):\n        show(word[start:start + 4])\n        sleep_ms(400)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nBARS = {\n    'a': 'abcefg', 'b': 'cdefg', 'c': 'adef', 'd': 'bcdeg', 'e': 'adefg', 'f': 'aefg', 'g': 'acdef',\n    'h': 'bcefg', 'i': 'ef', 'j': 'bcde', 'l': 'def', 'n': 'ceg', 'o': 'cdeg', 'p': 'abefg', 'q': 'abcfg', 'r': 'eg',\n    's': 'acdfg', 't': 'defg', 'u': 'bcdef', 'y': 'bcdfg', ' ': '',\n}\nSHAPES = {letter: sum(1 << 'abcdefg'.index(bar) for bar in bars) for letter, bars in BARS.items()}\nANIMALS = ('dog', 'monkey', 'snail', 'zebra', 'tiger')\nDISPLAY = 0x70\n\ni2c = I2C(0, scl=Pin(20), sda=Pin(22))\nfor order in (0x21, 0x81, 0xE7):        # wake the chip, display on, half brightness\n    i2c.writeto(DISPLAY, bytes([order]))\n\n\ndef show(letters):\n    a, b, c, d = (SHAPES[letter] for letter in letters)\n    # Each digit takes two bytes; the pair in the middle is the colon\n    i2c.writeto_mem(DISPLAY, 0, bytes([a, 0, b, 0, 0, 0, c, 0, d, 0]))\n\n\nshow('    ')\nprint('Animals that fit:', *[animal for animal in ANIMALS if all(letter in SHAPES for letter in animal)])\nwhile True:\n    word = input('Word: ').strip().lower()\n    missing = [letter for letter in word if letter not in SHAPES]\n    if missing:\n        print('Cannot be drawn:', *missing)\n        continue\n    word += ' ' * (4 - len(word))       # fill a short word up to four digits\n    for start in range(len(word) - 3):\n        show(word[start:start + 4])\n        sleep_ms(400)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"hello\" dört haneye sığmaz. Ekranda ne görürsün?",
+    "en": "The word hello does not fit into four digits. What do you see?"
+   },
+   "answer": {
+    "tr": "Önce hell, 0,4 saniye sonra ello. Dilim bir harf kayar: word[0:4], sonra word[1:5].",
+    "en": "First hell, and 0.4 seconds later ello. The slice moves on by one letter: word[0:4], then word[1:5]."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Animals that fit: dog snail tiger",
+   "unsaid": "monkey",
+   "lit": {
+    "wing.0a": false,
+    "wing.3g": false
+   }
+  },
+  {
+   "send": "dog",
+   "run": 0.3,
+   "lit": {
+    "wing.0a": false,
+    "wing.0b": true,
+    "wing.1b": false,
+    "wing.1g": true,
+    "wing.2a": true,
+    "wing.2g": false,
+    "wing.3g": false
+   }
+  },
+  {
+   "run": 0.3
+  },
+  {
+   "send": "Hello",
+   "run": 0.2,
+   "lit": {
+    "wing.0b": true,
+    "wing.0d": false,
+    "wing.3a": false,
+    "wing.3b": false,
+    "wing.3d": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "wing.0a": true,
+    "wing.0b": false,
+    "wing.3c": true,
+    "wing.3g": true,
+    "wing.3f": false
+   }
+  },
+  {
+   "send": "monkey",
+   "run": 0.2,
+   "said": "Cannot be drawn: m k",
+   "lit": {
+    "wing.0a": true,
+    "wing.3c": true
+   }
+  }
+ ]
+}

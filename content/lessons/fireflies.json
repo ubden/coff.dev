@@ -1,0 +1,587 @@
+{
+ "id": "fireflies",
+ "order": 567,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kavanozda ateş böcekleri",
+  "en": "Fireflies in a jar"
+ },
+ "summary": {
+  "tr": "Üç ışık kendi temposunda kısacık parlar; enerjiyi iki saniye biriktirip bir anda harcadıkları için pil iki yıla yakın dayanır.",
+  "en": "Three lights flash for a moment, each at its own pace; they save energy for two seconds and spend it at once, so the batteries last almost two years."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fireflies in a jar",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd40106be",
+    "at": [
+     129.7,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     96.92,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 47
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "s1",
+    "item": "generic/resistor",
+    "at": [
+     107.91,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "fly1",
+    "item": "generic/led-5mm",
+    "at": [
+     114.5,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     152.8,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 47
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     153.63,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 82000
+    }
+   },
+   {
+    "uid": "s2",
+    "item": "generic/resistor",
+    "at": [
+     163.79,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "fly2",
+    "item": "generic/led-5mm",
+    "at": [
+     170.38,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     183.28,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 47
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     184.11,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 120000
+    }
+   },
+   {
+    "uid": "s3",
+    "item": "generic/resistor",
+    "at": [
+     194.27,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "fly3",
+    "item": "generic/led-5mm",
+    "at": [
+     200.86,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "d2"
+    ],
+    "to": [
+     "bb",
+     "d9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c2"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "d24"
+    ],
+    "to": [
+     "bb",
+     "d31"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c24"
+    ],
+    "to": [
+     "bb",
+     "c15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d36"
+    ],
+    "to": [
+     "bb",
+     "d43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yavaşça biriktir",
+    "en": "Save slowly"
+   },
+   "text": {
+    "tr": "CD40106'da altı \"değil\" kapısı vardır: girişi 0 ise çıkışı 6 V olur. O çıkış 47 µF kondansatörü 100 kΩ üzerinden doldurur. Bu 2 saniyeye yakın sürer ve pilden yalnız 0,03 mA alır.",
+    "en": "A CD40106 holds six \"not\" gates: while the input is 0 the output is at 6 V. That output fills the 47 µF capacitor through 100 kΩ. It takes almost 2 seconds and only 0.03 mA from the battery."
+   },
+   "pins": [
+    [
+     "chip",
+     "G"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir anda harca",
+    "en": "Spend at once"
+   },
+   "text": {
+    "tr": "Kondansatör 3,5 V'a varınca kapı çıkışını 0 yapar. Şimdi birikmiş enerji LED ile 1 kΩ'dan geçip hızla boşalır: ateş böceği parlar. 2,3 V'ta kapı yine 6 V verir ve dolma başlar.",
+    "en": "When the capacitor reaches 3.5 V the gate sets its output to 0. Now the saved energy rushes out through the LED and 1 kΩ: the firefly flashes. At 2.3 V the gate gives 6 V again and the filling starts anew."
+   },
+   "pins": [
+    [
+     "fly1",
+     "A"
+    ],
+    [
+     "fly1",
+     "K"
+    ],
+    [
+     "s1",
+     "2"
+    ],
+    [
+     "s1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Herkes kendi temposunda",
+    "en": "Everyone at its own pace"
+   },
+   "text": {
+    "tr": "Üç böceğin dirençleri 82, 100 ve 120 kΩ'dur; araları 1,6, 1,9 ve 2,3 saniye olur. Bu yüzden hiç uyuşmaz, canlı görünürler. Boştaki üç kapının girişini GND'ye bağla.",
+    "en": "The three have 82, 100 and 120 kΩ, so they flash every 1.6, 1.9 and 2.3 seconds. They never agree, and that makes them look alive. Connect the inputs of the three spare gates to GND."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "chip",
+     "D"
+    ],
+    [
+     "chip",
+     "E"
+    ],
+    [
+     "chip",
+     "F"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pil ne kadar dayanır?",
+    "en": "How long do the batteries last?"
+   },
+   "answer": {
+    "tr": "Üç böcek ve çip birlikte 0,15 mA kadar alır. 2600 mAh / 0,15 mA = 17 000 saat eder, yani neredeyse iki yıl. Sürekli yanan üç LED aynı pili on günde bitirirdi.",
+    "en": "The three flies and the chip take about 0.15 mA together. 2600 mAh / 0.15 mA = 17,000 hours, almost two years. Three LEDs that stay on would empty the same batteries in ten days."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3.2,
+   "lit": {
+    "fly1": false,
+    "fly2": false,
+    "fly3": false
+   }
+  },
+  {
+   "run": 0.18,
+   "lit": {
+    "fly1": false,
+    "fly2": true,
+    "fly3": false
+   }
+  },
+  {
+   "run": 6.5,
+   "hertz": {
+    "chip.G": [
+     0.49,
+     0.56
+    ],
+    "chip.H": [
+     0.59,
+     0.68
+    ],
+    "chip.I": [
+     0.4,
+     0.47
+    ]
+   }
+  }
+ ]
+}

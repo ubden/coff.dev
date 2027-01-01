@@ -1,0 +1,486 @@
+{
+ "id": "lamp-that-counts",
+ "order": 575,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sayarak bekleyen lamba",
+  "en": "A lamp that counts beats"
+ },
+ "summary": {
+  "tr": "Dokun, ışık yanar; çip 512 vuruş sayar ve 11 saniye sonra ışığı da kendini de kapatır.",
+  "en": "Touch it and the light comes on; the chip counts 512 beats and after 11 seconds it turns off the light and itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that counts beats",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "touch",
+    "item": "generic/push-button-6mm",
+    "at": [
+     96.57,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     101.65,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4060be",
+    "at": [
+     122.17,
+     20.99
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     129.59,
+     15.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     136.53,
+     27.04
+    ],
+    "rot": 180,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     139.75,
+     18.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     139.75,
+     41.43
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     153.96,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     144.83,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "d3"
+    ],
+    "to": [
+     "bb",
+     "h13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "g15"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i16"
+    ],
+    "to": [
+     "bb",
+     "i17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "h14"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "c18"
+    ],
+    "to": [
+     "bb",
+     "d25"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kendi saati",
+    "en": "A clock of its own"
+   },
+   "text": {
+    "tr": "CD4060'ın içindeki iki kapı, 100 kΩ ile 100 nF'ı doldurup boşaltır. Bir vuruş 2,2 × 100 kΩ × 100 nF = 22 ms sürer.",
+    "en": "Two gates inside the CD4060 fill and empty 100 nF through 100 kΩ. One beat takes 2.2 × 100 kΩ × 100 nF = 22 ms."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "c1",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzun süreyi say",
+    "en": "Count a long time"
+   },
+   "text": {
+    "tr": "Q10, 512 vuruştan sonra 1 olur: 512 × 22 ms = 11,3 saniye. LED artı ile Q10 arasındadır, yani Q10 0 iken yanar. Düğme RESET'i 1 yapar, sayaç 0'a döner ve süre baştan başlar.",
+    "en": "Q10 becomes 1 after 512 beats: 512 × 22 ms = 11.3 seconds. The LED sits between plus and Q10, so it shines while Q10 is 0. The button makes RESET 1, the counter goes back to 0 and the time starts again."
+   },
+   "pins": [
+    [
+     "chip",
+     "Q10"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "touch",
+     "3"
+    ],
+    [
+     "chip",
+     "RESET"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonra dur",
+    "en": "Then stop"
+   },
+   "text": {
+    "tr": "Q10 1 olunca diyot φI'yi de 1'de tutar ve saat durur. Diyot olmasa sayaç dönüp ışığı 11 saniye sonra yeniden yakardı.",
+    "en": "When Q10 is 1 the diode holds φI at 1 as well, and the clock stops. Without the diode the counter would go round and light the lamp again after another 11 seconds."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "chip",
+     "φI"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç dakika yansın istersen?",
+    "en": "How do you make it shine for three minutes?"
+   },
+   "answer": {
+    "tr": "LED ile diyotu Q10'dan Q14'e taşı. Q14 8192 vuruşta 1 olur: 8192 × 22 ms = 180 saniye. Büyük kondansatör gerekmez, saymak yeter.",
+    "en": "Move the LED and the diode from Q10 to Q14. Q14 becomes 1 after 8192 beats: 8192 × 22 ms = 180 seconds. You need no big capacitor, counting is enough."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "touch": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "touch": {}
+   },
+   "run": 10.5,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     2.2,
+     3.6
+    ]
+   }
+  },
+  {
+   "run": 1.8,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 11.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

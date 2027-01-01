@@ -1,0 +1,334 @@
+{
+ "id": "story-teller",
+ "order": 650,
+ "minutes": 30,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Masalcı",
+  "en": "The story teller"
+ },
+ "summary": {
+  "tr": "Düğmeye her basışında dört listeden birer parça seçilir ve ekranda yeni bir masal başlar.",
+  "en": "At each press the program picks one piece from each of four lists, and a new story begins on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "The story teller",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "waveshare/rp2040-plus",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "adafruit/oled-128x64-130",
+    "at": [
+     4.77,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "Data"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "Clk"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Data ucu GP4'e, Clk ucu GP5'e gider. Aynı boydaki çoğu ekranın çipi SH1106'dır ve adresi 0x3C'dir. Bu ekranda SSD1306 vardır, adresi 0x3D'dir.",
+    "en": "Data goes to GP4 and Clk to GP5. Most displays of this size have the chip SH1106 and the address 0x3C. This one has an SSD1306 at 0x3D."
+   },
+   "pins": [
+    [
+     "oled",
+     "Data"
+    ],
+    [
+     "oled",
+     "Clk"
+    ],
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Besleme ve düğme",
+    "en": "Power and button"
+   },
+   "text": {
+    "tr": "Ekran 3,3V ile çalışır; güç kartın 3V3 pininden üst raya, oradan alt raya gelir. Düğme GP15 ile GND arasındadır.",
+    "en": "The display runs on 3.3V, which goes from the 3V3 pin to the upper rail and on to the lower one. The button sits between GP15 and GND."
+   },
+   "pins": [
+    [
+     "oled",
+     "VIN"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört liste, 256 masal",
+    "en": "Four lists, 256 stories"
+   },
+   "text": {
+    "tr": "choice bir listeden rastgele bir parça çeker. Her listede 4 parça var, demek ki 4 x 4 x 4 x 4 = 256 ayrı masal çıkar. Oysa sen yalnız 16 parça yazdın.",
+    "en": "choice draws one piece of a list at random. Each list has 4 of them, so 4 x 4 x 4 x 4 = 256 stories can come out. Yet you wrote only 16 pieces."
+   }
+  },
+  {
+   "title": {
+    "tr": "Satırı sözcükten böl",
+    "en": "Break lines between words"
+   },
+   "text": {
+    "tr": "Ekranın bir satırına 16 harf sığar. lines, cümleyi split ile sözcüklere ayırır ve sığmayan sözcüğü alt satıra geçirir. ssd1306.py dosyasını karta yükle.",
+    "en": "One line of the display holds 16 letters. lines cuts the sentence into words with split and moves a word that does not fit to the next line. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "Data"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import choice\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\n# Ekranın harflerinde ı, ş, ğ, ü, ö ve ç yok; sözcükleri buna göre seç\nWHEN = ['Bu sabah', 'Dersten sonra', 'Cuma gecesi', 'Tam o anda']\nWHERE = ['ormanda', 'Mars yolunda', 'denizin dibinde', 'bir balonda']\nWHO = ['bir robot', 'dedem', 'iki penguen', 'bir ejderha']\nDID = ['dans etti.', 'pilav yedi.', 'kale kurdu.', 'kitap okudu.']\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)), addr=0x3D)\n\n\ndef lines(text, width=16):\n    line = ''\n    for word in text.split():\n        if len(line) + 1 + len(word) > width:\n            yield line\n            line = word\n        else:\n            line = (line + ' ' + word).strip()\n    yield line\n\n\nnumber = 0\nwhile True:\n    number += 1\n    story = ' '.join(choice(pieces) for pieces in (WHEN, WHERE, WHO, DID))\n    print('Masal', number, '-', story)\n    screen.fill(0)\n    for row, line in enumerate(lines(story)):\n        screen.text(line, 0, 4 + row * 12)\n    screen.show()\n    while button.value():\n        sleep_ms(20)\n    while not button.value():\n        sleep_ms(20)\n",
+  "en": "from random import choice\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\n# The letters of the display are plain English ones\nWHEN = ['This morning', 'After school', 'On Friday night', 'At that moment']\nWHERE = ['in the forest', 'on the way to Mars', 'under the sea', 'in a balloon']\nWHO = ['a robot', 'my grandpa', 'two penguins', 'a dragon']\nDID = ['danced.', 'ate rice.', 'built a castle.', 'read a book.']\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)), addr=0x3D)\n\n\ndef lines(text, width=16):\n    line = ''\n    for word in text.split():\n        if len(line) + 1 + len(word) > width:\n            yield line\n            line = word\n        else:\n            line = (line + ' ' + word).strip()\n    yield line\n\n\nnumber = 0\nwhile True:\n    number += 1\n    story = ' '.join(choice(pieces) for pieces in (WHEN, WHERE, WHO, DID))\n    print('Story', number, '-', story)\n    screen.fill(0)\n    for row, line in enumerate(lines(story)):\n        screen.text(line, 0, 4 + row * 12)\n    screen.show()\n    while button.value():\n        sleep_ms(20)\n    while not button.value():\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Her listeye beşinci bir parça eklersen kaç masal çıkar?",
+    "en": "How many stories are there with a fifth piece in each list?"
+   },
+   "answer": {
+    "tr": "5 x 5 x 5 x 5 = 625. Dört parça eklemek 369 yeni masal getirir.",
+    "en": "5 x 5 x 5 x 5 = 625. Four more pieces bring 369 new stories."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": [
+    "Story 1 - ",
+    "."
+   ],
+   "unsaid": "Story 2",
+   "drawn": {
+    "oled": [
+     3,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "unsaid": "Story"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "said": [
+    "Story 2 - ",
+    "."
+   ],
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "said": [
+    "Story 3 - ",
+    "."
+   ],
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

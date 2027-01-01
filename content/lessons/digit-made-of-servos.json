@@ -1,0 +1,716 @@
+{
+ "id": "digit-made-of-servos",
+ "order": 603,
+ "minutes": 60,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Servolardan bir rakam",
+  "en": "A digit made of servos"
+ },
+ "summary": {
+  "tr": "Yedi servo yedi çubuğu çevirir; düz duran çubuklar bir rakam olur, yan duranlar görünmez.",
+  "en": "Seven servos turn seven sticks; the sticks that lie flat make a digit, the ones on edge cannot be seen."
+ },
+ "project": {
+  "format": 1,
+  "name": "A digit made of servos",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "seeed/grove-pca9685",
+    "at": [
+     108,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "a",
+    "item": "feetech/fs90",
+    "at": [
+     192,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b",
+    "item": "feetech/fs90",
+    "at": [
+     173,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c",
+    "item": "feetech/fs90",
+    "at": [
+     154,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d",
+    "item": "feetech/fs90",
+    "at": [
+     135,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e",
+    "item": "feetech/fs90",
+    "at": [
+     116,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "f",
+    "item": "feetech/fs90",
+    "at": [
+     97,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g",
+    "item": "feetech/fs90",
+    "at": [
+     78,
+     -88
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "down",
+    "item": "pololu/d24v50f5",
+    "at": [
+     204,
+     12
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     22,
+     78
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "drv",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "drv",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "drv",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "down",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "down",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "down",
+     "OUT"
+    ],
+    "to": [
+     "drv",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "down",
+     "GND2"
+    ],
+    "to": [
+     "drv",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "a",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "a",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "a",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "b",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "b",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "b",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "c",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "c",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "c",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "d",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "d",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "d",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "e",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "e",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "e",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "f",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "f",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "f",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "g",
+     "Signal"
+    ],
+    "to": [
+     "drv",
+     "P7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "g",
+     "VCC"
+    ],
+    "to": [
+     "drv",
+     "V7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "g",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "G7"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yedi servo, iki kablo",
+    "en": "Seven servos, two wires"
+   },
+   "text": {
+    "tr": "PCA9685 çipi 16 servonun darbelerini kendi üretir. Uno yalnız iki I2C kablosundan \"şu çıkışı şu uzunluğa getir\" der. Modülün adresi 0x7F'dir.",
+    "en": "The PCA9685 chip makes the pulses for 16 servos by itself. Over two I2C wires the Uno only says \"set this output to this length\". The address of the module is 0x7F."
+   },
+   "pins": [
+    [
+     "drv",
+     "SCL"
+    ],
+    [
+     "drv",
+     "SDA"
+    ],
+    [
+     "uno",
+     "SCL"
+    ],
+    [
+     "uno",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5 volt nereden gelir?",
+    "en": "Where do the 5 volts come from?"
+   },
+   "text": {
+    "tr": "Servolar gücünü modülün mavi girişinden alır. D24V50F5, adaptörün 12 voltunu 5 volta indirir ve en çok 5 A verir. Kartın 5 V pini yalnız çipi besler.",
+    "en": "The servos take their power from the blue input of the module. A D24V50F5 turns the 12 volts of the adapter into 5 and gives 5 A at most. The 5 V pin of the board feeds only the chip."
+   },
+   "pins": [
+    [
+     "down",
+     "OUT"
+    ],
+    [
+     "down",
+     "GND2"
+    ],
+    [
+     "drv",
+     "5V"
+    ],
+    [
+     "drv",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sırayla dönsünler",
+    "en": "One after the other"
+   },
+   "text": {
+    "tr": "Bir servo kalkarken 0,8 A'e kadar çeker. Yedisi birden kalkarsa 5,6 A eder ve 5 volt çöker. Program bu yüzden çubukları tek tek çevirir; izlemesi de daha güzel olur.",
+    "en": "A servo takes up to 0.8 A when it starts. All seven at once would want 5.6 A, and the 5 volts would break down. So the program turns the sticks one by one, and that is nicer to watch too."
+   },
+   "pins": [
+    [
+     "a",
+     "VCC"
+    ],
+    [
+     "a",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çubukları tak",
+    "en": "Fit the sticks"
+   },
+   "text": {
+    "tr": "Her servo koluna 8 cm'lik renkli bir karton şerit yapıştır ve yedisini 8 rakamı gibi diz: a üst, b sağ üst, c sağ alt, d alt, e sol alt, f sol üst, g orta.",
+    "en": "Glue a coloured strip of card, 8 cm long, to each servo arm and arrange the seven like a figure 8: a top, b top right, c bottom right, d bottom, e bottom left, f top left, g middle."
+   },
+   "pins": [
+    [
+     "a",
+     "Signal"
+    ],
+    [
+     "g",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Rakam bir bit dizisidir",
+    "en": "A digit is a row of bits"
+   },
+   "text": {
+    "tr": "Her rakam için yedi bit yazılıdır, en sağdaki a çubuğudur. Seri ekrana bir rakam yaz. Yalnız değişen çubuklar döner: 8'den 0'a geçerken bir tane.",
+    "en": "For each digit there are seven bits; the one on the right is stick a. Type a digit into the serial window. Only the sticks that change will turn: from 8 to 0 it is just one."
+   },
+   "pins": [
+    [
+     "drv",
+     "P1"
+    ],
+    [
+     "drv",
+     "P7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst int SEEN = 1200;                 // darbe, µs: çubuk düz\nconst int HIDDEN = 2100;               // 90 derece sonra: yan\n\n//                         gfedcba\nconst byte DIGITS[] = {0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n                       0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111};\n\nAdafruit_PWMServoDriver servos(0x7F);\nbyte shown = 0;\n\nvoid turn(int stick, bool seen) {\n  servos.writeMicroseconds(stick, seen ? SEEN : HIDDEN);\n  delay(250);                          // biri bitmeden öteki başlamasın\n}\n\nvoid show(byte wanted) {\n  for (int stick = 0; stick < 7; stick++) {\n    bool seen = bitRead(wanted, stick);\n    if (seen != bitRead(shown, stick)) turn(stick, seen);\n  }\n  shown = wanted;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  servos.begin();\n  servos.setPWMFreq(50);\n  for (int stick = 0; stick < 7; stick++) turn(stick, false);\n  show(DIGITS[0]);\n}\n\nvoid loop() {\n  int key = Serial.read();\n  if (key >= '0' && key <= '9') show(DIGITS[key - '0']);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst int SEEN = 1200;                 // pulse, µs: the stick lies flat\nconst int HIDDEN = 2100;               // 90 degrees further: on edge\n\n//                         gfedcba\nconst byte DIGITS[] = {0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n                       0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111};\n\nAdafruit_PWMServoDriver servos(0x7F);\nbyte shown = 0;\n\nvoid turn(int stick, bool seen) {\n  servos.writeMicroseconds(stick, seen ? SEEN : HIDDEN);\n  delay(250);                          // the next one waits for this one\n}\n\nvoid show(byte wanted) {\n  for (int stick = 0; stick < 7; stick++) {\n    bool seen = bitRead(wanted, stick);\n    if (seen != bitRead(shown, stick)) turn(stick, seen);\n  }\n  shown = wanted;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  servos.begin();\n  servos.setPWMFreq(50);\n  for (int stick = 0; stick < 7; stick++) turn(stick, false);\n  show(DIGITS[0]);\n}\n\nvoid loop() {\n  int key = Serial.read();\n  if (key >= '0' && key <= '9') show(DIGITS[key - '0']);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "1'den 7'ye geçerken kaç çubuk döner?",
+    "en": "How many sticks turn when 1 becomes 7?"
+   },
+   "answer": {
+    "tr": "Bir: yalnız üstteki a. 7'nin b ve c çubukları 1'de zaten görünür.",
+    "en": "One: only a at the top. The sticks b and c of the 7 can already be seen in the 1."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.9,
+   "degrees": {
+    "b": [
+     116,
+     121
+    ],
+    "g": [
+     116,
+     121
+    ]
+   }
+  },
+  {
+   "run": 1.7,
+   "degrees": {
+    "a": [
+     28,
+     33
+    ],
+    "b": [
+     28,
+     33
+    ],
+    "c": [
+     28,
+     33
+    ],
+    "d": [
+     28,
+     33
+    ],
+    "e": [
+     28,
+     33
+    ],
+    "f": [
+     28,
+     33
+    ],
+    "g": [
+     116,
+     121
+    ]
+   }
+  },
+  {
+   "send": "4",
+   "run": 1.2,
+   "degrees": {
+    "a": [
+     116,
+     121
+    ],
+    "b": [
+     28,
+     33
+    ],
+    "c": [
+     28,
+     33
+    ],
+    "d": [
+     116,
+     121
+    ],
+    "e": [
+     116,
+     121
+    ],
+    "f": [
+     28,
+     33
+    ],
+    "g": [
+     28,
+     33
+    ]
+   }
+  },
+  {
+   "send": "8",
+   "run": 0.15,
+   "degrees": {
+    "a": [
+     28,
+     100
+    ],
+    "d": [
+     116,
+     121
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "degrees": {
+    "a": [
+     28,
+     33
+    ],
+    "d": [
+     28,
+     33
+    ],
+    "e": [
+     28,
+     33
+    ]
+   }
+  }
+ ]
+}

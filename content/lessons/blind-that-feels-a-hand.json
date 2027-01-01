@@ -1,0 +1,575 @@
+{
+ "id": "blind-that-feels-a-hand",
+ "order": 553,
+ "minutes": 35,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıkışınca duran perde",
+  "en": "A blind that stops in time"
+ },
+ "summary": {
+  "tr": "Motor zorlanınca çektiği akım artar; perde bunu duyar, durur ve sıkışan şeyi bırakır.",
+  "en": "A motor that is blocked takes more current; the blind notices, stops and lets go of what is stuck."
+ },
+ "project": {
+  "format": 1,
+  "name": "A blind that stops in time",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amps",
+    "item": "sparkfun/acs723-current-sensor",
+    "at": [
+     89.995,
+     12.045
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     115.43,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "driver",
+    "item": "adafruit/drv8871-breakout",
+    "at": [
+     140.16,
+     11.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     123.05,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "stuck",
+    "item": "generic/led-5mm",
+    "at": [
+     132.18,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -39,
+     -80.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/jgb37-520-12v",
+    "at": [
+     206,
+     -30.45
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f13"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "amps",
+     "IPP"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "amps",
+     "IPN"
+    ],
+    "to": [
+     "driver",
+     "VMOTOR"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GNDMOTOR"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "driver",
+     "OUT1"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "driver",
+     "OUT2"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akım zoru ele verir",
+    "en": "The current gives it away"
+   },
+   "text": {
+    "tr": "Bu motor boşta 50 mA çeker, mili tutulunca 1200 mA. ACS723 motorun artı kablosuna girer ve her amper için çıkışını 0,4 V değiştirir. Motora değmeden zorlandığını anlarsın.",
+    "en": "This motor takes 50 mA when it runs free and 1200 mA when its shaft is held. The ACS723 sits in the plus wire of the motor and changes its output by 0.4 V for each amp. So you know that the motor struggles without touching it."
+   },
+   "pins": [
+    [
+     "amps",
+     "IPP"
+    ],
+    [
+     "amps",
+     "IPN"
+    ],
+    [
+     "amps",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalkışa sabret",
+    "en": "Be patient at the start"
+   },
+   "text": {
+    "tr": "Her motor kalkarken de bir an çok akım çeker. Program ilk 0,3 saniyeye bakmaz, yoksa perde hiç kıpırdamadan sıkıştı sanırdı.",
+    "en": "Every motor also takes a lot of current for a moment when it starts. The program does not look during the first 0.3 seconds, otherwise it would think the blind is stuck before it has moved."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki yöne dönen sürücü",
+    "en": "A driver for both directions"
+   },
+   "text": {
+    "tr": "DRV8871'in IN1 ucu 1 olunca motor bir yana, IN2 ucu 1 olunca öbür yana döner; ikisi birden 1 olunca motor fren yapar. Motorun 12 V'u adaptörden gelir, GND'ler birleşiktir.",
+    "en": "With IN1 at 1 the DRV8871 turns the motor one way, with IN2 at 1 the other way; with both at 1 the motor brakes. The 12 V for the motor come from the adapter, and the GND sides are joined."
+   },
+   "pins": [
+    [
+     "driver",
+     "IN1"
+    ],
+    [
+     "driver",
+     "IN2"
+    ],
+    [
+     "driver",
+     "OUT1"
+    ],
+    [
+     "driver",
+     "OUT2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dur ve biraz geri git",
+    "en": "Stop and go back a little"
+   },
+   "text": {
+    "tr": "Akım 0,7 amperi geçince perde yalnız durmaz, yarım saniye geri döner; parmak ya da oyuncak kurtulur. Kırmızı ışık, düğmeye yeniden basılana kadar yanar. Araba camları da böyle çalışır.",
+    "en": "When the current passes 0.7 amps, the blind does not only stop but goes back for half a second, so that a finger or a toy gets free. The red light stays on until the button is pressed again. Car windows work in the same way."
+   },
+   "pins": [
+    [
+     "stuck",
+     "A"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı kendin bul",
+    "en": "Find your own limit"
+   },
+   "text": {
+    "tr": "Seri ekranda perden rahatça inerken kaç amper yazdığına bak ve LIMIT'i onun iki katı yap. Bu 35 devirlik motor kuvvetlidir: denerken parmağını değil, bir süngeri sıkıştır.",
+    "en": "Watch in the serial monitor how many amps your blind needs while it moves freely, and set LIMIT to twice that. This motor with its 35 turns a minute is strong: test it with a sponge, never with your finger."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int AMPS = A0;\nconst int BUTTON = 2;\nconst int UP = A2;                     // analog uçlar çıkış da olabilir\nconst int DOWN = A3;\nconst int STUCK = 7;\nconst float LIMIT = 0.7;               // amper\nconst unsigned long START = 300;       // ms; kalkış akımı sayılmaz\n\nfloat zero;                            // motor dururken okunan sayı\nbool goingDown = false;\nbool moving = false;\nunsigned long since;\n\nfloat readRaw() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogRead(AMPS);\n  return sum / 20.0;\n}\n\nvoid motor(bool down, bool up) {\n  digitalWrite(DOWN, down);\n  digitalWrite(UP, up);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(DOWN, OUTPUT);\n  pinMode(UP, OUTPUT);\n  pinMode(STUCK, OUTPUT);\n  zero = readRaw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    goingDown = !goingDown;\n    moving = true;\n    digitalWrite(STUCK, LOW);\n    motor(goingDown, !goingDown);\n    since = millis();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (!moving || millis() - since < START) return;\n\n  float amps = abs(readRaw() - zero) * 5.0 / 1023 / 0.4;   // amper başına 0,4 V\n  Serial.println(amps);\n  if (amps > LIMIT) {\n    Serial.println(\"Sıkıştı\");\n    motor(!goingDown, goingDown);      // biraz geri git, sıkışanı bırak\n    delay(500);\n    motor(true, true);                 // ikisi de 1: motor fren yapar\n    moving = false;\n    digitalWrite(STUCK, HIGH);\n  }\n  delay(20);\n}\n",
+  "en": "const int AMPS = A0;\nconst int BUTTON = 2;\nconst int UP = A2;                     // analog pins can be outputs too\nconst int DOWN = A3;\nconst int STUCK = 7;\nconst float LIMIT = 0.7;               // amps\nconst unsigned long START = 300;       // ms; the current at the start does not count\n\nfloat zero;                            // the number read while the motor stands\nbool goingDown = false;\nbool moving = false;\nunsigned long since;\n\nfloat readRaw() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogRead(AMPS);\n  return sum / 20.0;\n}\n\nvoid motor(bool down, bool up) {\n  digitalWrite(DOWN, down);\n  digitalWrite(UP, up);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(DOWN, OUTPUT);\n  pinMode(UP, OUTPUT);\n  pinMode(STUCK, OUTPUT);\n  zero = readRaw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    goingDown = !goingDown;\n    moving = true;\n    digitalWrite(STUCK, LOW);\n    motor(goingDown, !goingDown);\n    since = millis();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n  if (!moving || millis() - since < START) return;\n\n  float amps = abs(readRaw() - zero) * 5.0 / 1023 / 0.4;   // 0.4 V for each amp\n  Serial.println(amps);\n  if (amps > LIMIT) {\n    Serial.println(\"Stuck\");\n    motor(!goingDown, goingDown);      // go back a little and let go\n    delay(500);\n    motor(true, true);                 // both at 1: the motor brakes\n    moving = false;\n    digitalWrite(STUCK, HIGH);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Perde en alta varınca ne olur?",
+    "en": "What happens when the blind reaches the bottom?"
+   },
+   "answer": {
+    "tr": "Aşağıda bir engele dayanırsa akım yine yükselir ve perde durur. Bu yöntem uçtaki anahtarların yerini de tutar.",
+    "en": "If it runs against a stop down there, the current rises as well and the blind stops. So this also takes the place of switches at both ends."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 1.5,
+   "unsaid": "Stuck",
+   "rpm": {
+    "motor": [
+     30,
+     36
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 30
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "Stuck"
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "Stuck"
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -36,
+     -30
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "stuck": true
+   },
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    },
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    },
+    "go": {}
+   },
+   "run": 1,
+   "lit": {
+    "stuck": false
+   },
+   "rpm": {
+    "motor": [
+     -36,
+     -30
+    ]
+   }
+  }
+ ]
+}

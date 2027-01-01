@@ -1,0 +1,558 @@
+{
+ "id": "tin-or-carton",
+ "order": 555,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Teneke mi, karton mu?",
+  "en": "Tin or carton?"
+ },
+ "summary": {
+  "tr": "Geri dönüşüm kutusuna gelen şeyin metal olup olmadığını dokunmadan anlar.",
+  "en": "It tells without touching whether something on its way to the recycling bin is made of metal."
+ },
+ "project": {
+  "format": 1,
+  "name": "Tin or carton?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "metal",
+    "item": "generic/lj12a3-4-z-bx",
+    "at": [
+     236,
+     -16.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "thing",
+    "item": "joy-it/ky-032",
+    "at": [
+     108,
+     -61.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "generic/resistor",
+    "at": [
+     150.99,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "yes",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     148.45,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "no",
+    "item": "generic/led-5mm",
+    "at": [
+     157.58,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     41,
+     79.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+7"
+    ],
+    "to": [
+     "thing",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "thing",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "thing",
+     "S"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "h24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "metal",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "metal",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "metal",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "f23"
+    ],
+    "to": [
+     "bb",
+     "e23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Metali duyan bobin",
+    "en": "A coil that feels metal"
+   },
+   "text": {
+    "tr": "Sensörün ucunda bir bobin çok hızlı değişen bir manyetik alan yapar. Önüne metal gelince alan onun içinde küçük akımlar doğurur; bunlar bobinin gücünü azaltır ve sensör bunu anlar. Karton, cam ve plastik hiçbir şey yapmaz.",
+    "en": "A coil in the tip of the sensor makes a magnetic field that changes very fast. In a piece of metal this field starts small currents; they take strength away from the coil and the sensor notices. Carton, glass and plastic do nothing."
+   },
+   "pins": [
+    [
+     "metal",
+     "VCC"
+    ],
+    [
+     "metal",
+     "GND"
+    ],
+    [
+     "metal",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "12 volt sensör, 5 volt kart",
+    "en": "A 12 volt sensor and a 5 volt board"
+   },
+   "text": {
+    "tr": "Bu sensör 12 V ister ama OUT ucu 12 V vermez: metal varken ucu GND'ye bağlar, yokken bırakır. 5 V'a giden 10 kiloohm'luk direnç kabloyu yukarı çeker, böylece Nano hiç 12 V görmez.",
+    "en": "This sensor needs 12 V, but its OUT pin never gives 12 V: with metal it joins the pin to GND, without metal it lets go. The 10 kilohm resistor to 5 V lifts the wire, so the Nano never meets the 12 V."
+   },
+   "pins": [
+    [
+     "pull",
+     "1"
+    ],
+    [
+     "pull",
+     "2"
+    ],
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce \"bir şey var mı?\"",
+    "en": "First: is there anything?"
+   },
+   "text": {
+    "tr": "Metal sensörü kartonla boşluğu ayıramaz, ikisinde de susar. Bu yüzden KY-032 önce bir şey geldiğini söyler; sonra metal değilse \"öteki\" denir.",
+    "en": "The metal sensor cannot tell carton from nothing, it stays silent for both. So the KY-032 says first that something has arrived, and if it is not metal it must be something else."
+   },
+   "pins": [
+    [
+     "thing",
+     "S"
+    ],
+    [
+     "nano",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çok yakın tut",
+    "en": "Hold it very close"
+   },
+   "text": {
+    "tr": "Sensör çeliği 4 mm'den, alüminyum kutuyu ancak 1,5 mm'den duyar. Her şeyi sensörün 1 mm önüne getiren bir raf yap. Meyve suyu kartonunun içinde ince alüminyum vardır; onu ölç ve ne dediğine bak.",
+    "en": "The sensor feels steel from 4 mm away, but an aluminium can only from about 1.5 mm. Build a shelf that brings everything to 1 mm in front of it. Juice cartons have a thin layer of aluminium inside; try one and see what it says."
+   },
+   "pins": [
+    [
+     "yes",
+     "A"
+    ],
+    [
+     "no",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int METAL = 2;                   // metal varsa 0\nconst int THING = 3;                   // bir şey varsa 0\nconst int YES = 5;\nconst int NO = 6;\nint tins = 0, others = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(METAL, INPUT);\n  pinMode(THING, INPUT);\n  pinMode(YES, OUTPUT);\n  pinMode(NO, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(THING) == HIGH) return;    // kimse yok\n\n  delay(500);                                // yerine otursun\n  bool metal = digitalRead(METAL) == LOW;\n  if (metal) tins++;\n  else others++;\n  digitalWrite(metal ? YES : NO, HIGH);\n  Serial.print(\"Metal \");\n  Serial.print(tins);\n  Serial.print(\", öteki \");\n  Serial.println(others);\n\n  while (digitalRead(THING) == LOW) delay(20);   // alınana kadar bekle\n  digitalWrite(YES, LOW);\n  digitalWrite(NO, LOW);\n}\n",
+  "en": "const int METAL = 2;                   // 0 when there is metal\nconst int THING = 3;                   // 0 when there is something\nconst int YES = 5;\nconst int NO = 6;\nint tins = 0, others = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(METAL, INPUT);\n  pinMode(THING, INPUT);\n  pinMode(YES, OUTPUT);\n  pinMode(NO, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(THING) == HIGH) return;    // nothing there\n\n  delay(500);                                // let it settle\n  bool metal = digitalRead(METAL) == LOW;\n  if (metal) tins++;\n  else others++;\n  digitalWrite(metal ? YES : NO, HIGH);\n  Serial.print(\"Metal \");\n  Serial.print(tins);\n  Serial.print(\", other \");\n  Serial.println(others);\n\n  while (digitalRead(THING) == LOW) delay(20);   // wait until it is taken away\n  digitalWrite(YES, LOW);\n  digitalWrite(NO, LOW);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kutu çelik mi alüminyum mu, nasıl anlarsın?",
+    "en": "How do you find out whether a can is steel or aluminium?"
+   },
+   "answer": {
+    "tr": "Mıknatıs yaklaştır: çelik yapışır, alüminyum yapışmaz. Bu sensör ikisine de metal der.",
+    "en": "Use a magnet: steel sticks to it, aluminium does not. This sensor calls both of them metal."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "thing": {
+     "sense": {
+      "centimetres": 35
+     }
+    },
+    "metal": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "yes": false,
+    "no": false
+   },
+   "volts": {
+    "metal.OUT": [
+     4.8,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "thing": {
+     "sense": {
+      "centimetres": 6
+     }
+    },
+    "metal": {
+     "sense": {
+      "centimetres": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Metal 1, other 0",
+   "lit": {
+    "yes": true,
+    "no": false
+   },
+   "volts": {
+    "metal.OUT": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "thing": {
+     "sense": {
+      "centimetres": 35
+     }
+    },
+    "metal": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "yes": false,
+    "no": false
+   }
+  },
+  {
+   "hold": {
+    "thing": {
+     "sense": {
+      "centimetres": 6
+     }
+    },
+    "metal": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Metal 1, other 1",
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  }
+ ]
+}

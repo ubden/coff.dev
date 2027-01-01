@@ -1,0 +1,259 @@
+{
+ "id": "watchdog-in-the-birdhouse",
+ "order": 667,
+ "minutes": 30,
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kuş evindeki bekçi köpeği",
+  "en": "The watchdog in the birdhouse"
+ },
+ "summary": {
+  "tr": "Ağaçtaki kuş evinde program takılırsa reset düğmesine kim basar? Bekçi köpeği: iki saniye ses gelmezse kartı yeniden başlatır.",
+  "en": "Who presses reset when the program in a birdhouse up in the tree gets stuck? The watchdog: two seconds of silence and it starts the board again."
+ },
+ "project": {
+  "format": 1,
+  "name": "The watchdog in the birdhouse",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "pulse",
+    "item": "generic/led-5mm",
+    "at": [
+     64.5,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "mistake",
+    "item": "generic/push-button-6mm",
+    "at": [
+     73.15,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nabız ve tuzak",
+    "en": "A pulse and a trap"
+   },
+   "text": {
+    "tr": "LED, 470 Ω ile GP15'tedir ve program çalıştıkça yanıp söner. Düğme GP16 ile GND arasındadır; ona basmak programı bilerek takar.",
+    "en": "The LED is on GP15 through 470 Ω and blinks as long as the program is alive. The button sits between GP16 and GND; pressing it gets the program stuck on purpose."
+   },
+   "pins": [
+    [
+     "pulse",
+     "A"
+    ],
+    [
+     "mistake",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Köpeği besle",
+    "en": "Feed the dog"
+   },
+   "text": {
+    "tr": "WDT, programdan ayrı sayan bir devredir. Her feed onu iki saniyeye geri kurar. Program takılırsa feed gelmez, süre biter ve çip yeniden başlar.",
+    "en": "WDT is a circuit that counts on its own. Each feed sets it back to two seconds. If the program gets stuck no feed comes, the time runs out and the chip starts again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden uyandım?",
+    "en": "Why did I wake up?"
+   },
+   "text": {
+    "tr": "reset_cause, çipin neden başladığını söyler: elektrik mi geldi, bekçi mi uyandırdı? Program ikincisini sayar. Programı karta main.py adıyla kaydet: MicroPython bu dosyayı kendiliğinden başlatır.",
+    "en": "reset_cause tells why the chip started: did the power come, or was it the watchdog? The program counts the second case. Save the program on the board as main.py: MicroPython starts this file by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dosya unutmaz",
+    "en": "A file does not forget"
+   },
+   "text": {
+    "tr": "Yeniden başlayınca bütün değişkenler silinir, dosyalar kalır. Sayı bu yüzden falls.txt dosyasındadır. İlk seferde dosya yoktur, except bunu karşılar.",
+    "en": "After a restart all variables are gone, but files stay. That is why the number lives in falls.txt. The first time there is no such file, and except takes care of that."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import machine\nfrom time import sleep_ms\nfrom machine import WDT, Pin\n\npulse = Pin(15, Pin.OUT)\nmistake = Pin(16, Pin.IN, Pin.PULL_UP)\n\ntry:\n    with open('falls.txt') as file:\n        falls = int(file.read())\nexcept OSError:                                 # dosya daha yok\n    falls = 0\n\nif machine.reset_cause() == machine.WDT_RESET:\n    falls += 1\n    with open('falls.txt', 'w') as file:\n        file.write(str(falls))\n    print('Takılmıştım, bekçi beni kaldırdı. Kaçıncı kez:', falls)\nelse:\n    print('Günaydın, elektrik geldi. Eski takılmalar:', falls)\n\ndog = WDT(timeout=2000)\nwhile True:\n    pulse.toggle()\n    if not mistake.value():\n        while True:                             # bilerek konmuş hata: buradan çıkış yok\n            pass\n    dog.feed()\n    sleep_ms(250)\n",
+  "en": "import machine\nfrom time import sleep_ms\nfrom machine import WDT, Pin\n\npulse = Pin(15, Pin.OUT)\nmistake = Pin(16, Pin.IN, Pin.PULL_UP)\n\ntry:\n    with open('falls.txt') as file:\n        falls = int(file.read())\nexcept OSError:                                 # there is no file yet\n    falls = 0\n\nif machine.reset_cause() == machine.WDT_RESET:\n    falls += 1\n    with open('falls.txt', 'w') as file:\n        file.write(str(falls))\n    print('I was stuck and the watchdog woke me. Times so far:', falls)\nelse:\n    print('Good morning, the power is on. Times stuck before:', falls)\n\ndog = WDT(timeout=2000)\nwhile True:\n    pulse.toggle()\n    if not mistake.value():\n        while True:                             # a mistake on purpose: no way out of here\n            pass\n    dog.feed()\n    sleep_ms(250)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "dog.feed() satırını bir zamanlayıcıya versen ne olur?",
+    "en": "What happens if you let a timer call dog.feed()?"
+   },
+   "answer": {
+    "tr": "Köpek hiç havlamaz. Zamanlayıcı, ana döngü takılsa da çalışır ve onu beslemeyi sürdürür. Beslemek, gerçekten iş yapan döngünün işidir.",
+    "en": "The dog never barks. The timer keeps running while the main loop is stuck, and goes on feeding. Feeding is a job for the loop that does the real work."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Good morning, the power is on. Times stuck before: 0"
+  },
+  {
+   "hold": {
+    "mistake": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "mistake": {}
+   },
+   "run": 1,
+   "unsaid": "I was stuck"
+  },
+  {
+   "run": 2,
+   "said": "Times so far: 1"
+  },
+  {
+   "hold": {
+    "mistake": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "mistake": {}
+   },
+   "run": 3,
+   "said": "Times so far: 2"
+  },
+  {
+   "run": 3,
+   "unsaid": "Times so far"
+  }
+ ]
+}

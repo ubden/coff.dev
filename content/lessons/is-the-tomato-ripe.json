@@ -1,0 +1,372 @@
+{
+ "id": "is-the-tomato-ripe",
+ "order": 542,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Domates oldu mu?",
+  "en": "Is the tomato ripe?"
+ },
+ "summary": {
+  "tr": "Domatesin rengini ölçer; trafik ışığı bekle, yaklaştı ya da topla der.",
+  "en": "It measures the colour of a tomato, and a traffic light says wait, nearly or pick it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the tomato ripe?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "seeed/grove-color",
+    "at": [
+     63.045,
+     71.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "traffic",
+    "item": "generic/traffic-light-module",
+    "at": [
+     137.23,
+     -21.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "L+1"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "eye",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç ayrı göz",
+    "en": "Three separate eyes"
+   },
+   "text": {
+    "tr": "TCS34725 ışığı kırmızı, yeşil ve mavi olarak ayrı ayrı sayar. Üstündeki beyaz LED domatesi hep aynı ışıkla aydınlatır, yoksa akşam ışığında her domates kırmızı görünürdü.",
+    "en": "The TCS34725 counts red, green and blue light separately. The white LED on it always lights the tomato in the same way, otherwise every tomato would look red in the evening sun."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıyı değil oranı ölç",
+    "en": "Use the ratio, not the number"
+   },
+   "text": {
+    "tr": "Domatesi biraz uzağa tutunca bütün sayılar küçülür. Ama kırmızı bölü yeşil aynı kalır: ham domateste 1'in altında, olgun domateste 2'nin üstündedir.",
+    "en": "Hold the tomato a little further away and all numbers get smaller. But red divided by green stays the same: below 1 for a green tomato, above 2 for a ripe one."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıklar domatesle aynı renkte",
+    "en": "Lights in the colour of the tomato"
+   },
+   "text": {
+    "tr": "Yeşil ışık ham, sarı ışık birkaç gün daha, kırmızı ışık topla demektir. Trafik ışığı modülünde her LED'in direnci zaten vardır.",
+    "en": "The green light means unripe, yellow means a few more days and red means pick it. The traffic light module already has a resistor for every LED."
+   },
+   "pins": [
+    [
+     "traffic",
+     "G"
+    ],
+    [
+     "traffic",
+     "Y"
+    ],
+    [
+     "traffic",
+     "R"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi domatesinle ayarla",
+    "en": "Set it for your own tomatoes"
+   },
+   "text": {
+    "tr": "Sensörün çevresine siyah kâğıttan kısa bir boru sar, domates borunun ağzına değsin: dışarıdan ışık girmez. Sarı ya da mor domateste başka sınırlar gerekir; olgun birini ölç ve NEARLY ile RIPE sayılarını ona göre yaz.",
+    "en": "Wrap a short tube of black paper around the sensor and let the tomato touch its end, so that no other light gets in. Yellow or purple tomatoes need other limits: measure a ripe one and change NEARLY and RIPE to fit."
+   },
+   "pins": [
+    [
+     "nano",
+     "A1"
+    ],
+    [
+     "nano",
+     "A2"
+    ],
+    [
+     "nano",
+     "A3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_TCS34725.h>\n\nconst float NEARLY = 1.0;              // kırmızı / yeşil\nconst float RIPE = 2.0;\nconst int GREEN = A1;                  // bu pinler ışık da yakar\nconst int YELLOW = A2;\nconst int RED = A3;\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN, OUTPUT);\n  pinMode(YELLOW, OUTPUT);\n  pinMode(RED, OUTPUT);\n  if (!eye.begin()) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  if (all < 50 || g == 0) return;      // çok karanlık\n\n  float ratio = (float)r / g;\n  digitalWrite(GREEN, ratio < NEARLY);\n  digitalWrite(YELLOW, ratio >= NEARLY && ratio < RIPE);\n  digitalWrite(RED, ratio >= RIPE);\n\n  Serial.print(\"Kırmızı / yeşil: \");\n  Serial.println(ratio, 1);\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_TCS34725.h>\n\nconst float NEARLY = 1.0;              // red / green\nconst float RIPE = 2.0;\nconst int GREEN = A1;                  // these pins can switch lights too\nconst int YELLOW = A2;\nconst int RED = A3;\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GREEN, OUTPUT);\n  pinMode(YELLOW, OUTPUT);\n  pinMode(RED, OUTPUT);\n  if (!eye.begin()) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  if (all < 50 || g == 0) return;      // too dark\n\n  float ratio = (float)r / g;\n  digitalWrite(GREEN, ratio < NEARLY);\n  digitalWrite(YELLOW, ratio >= NEARLY && ratio < RIPE);\n  digitalWrite(RED, ratio >= RIPE);\n\n  Serial.print(\"Red / green: \");\n  Serial.println(ratio, 1);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden yalnız kırmızıya bakmıyor?",
+    "en": "Why does the program not look at red alone?"
+   },
+   "answer": {
+    "tr": "Yakındaki ham domates, uzaktaki olgun domatesten daha çok kırmızı ışık yansıtabilir. Oran uzaklıktan etkilenmez.",
+    "en": "A green tomato close by can send back more red light than a ripe one further away. The ratio does not depend on the distance."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 90,
+      "green": 150,
+      "blue": 50,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "Red / green: 0.6",
+   "unsaid": "No sensor",
+   "lit": {
+    "traffic.green": true,
+    "traffic.yellow": false,
+    "traffic.red": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 190,
+      "green": 130,
+      "blue": 50,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "Red / green: 1.5",
+   "lit": {
+    "traffic.green": false,
+    "traffic.yellow": true,
+    "traffic.red": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 200,
+      "green": 45,
+      "blue": 35,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "Red / green: 4.4",
+   "lit": {
+    "traffic.green": false,
+    "traffic.yellow": false,
+    "traffic.red": true
+   },
+   "milliamps": {
+    "traffic.R": [
+     10,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "red": 200,
+      "green": 45,
+      "blue": 35,
+      "lux": 60
+     }
+    }
+   },
+   "run": 1,
+   "said": "Red / green: 4",
+   "lit": {
+    "traffic.red": true
+   }
+  }
+ ]
+}

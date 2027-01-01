@@ -1,0 +1,406 @@
+{
+ "id": "lamps-that-read",
+ "order": 651,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Cümleden anlayan lambalar",
+  "en": "Lamps that read sentences"
+ },
+ "summary": {
+  "tr": "\"Mutfağı yakar mısın\" yaz, mutfak yansın; \"her yeri kapat\" yaz, ev kararsın.",
+  "en": "Write \"kitchen on please\" and the kitchen lights up; write \"everything off\" and the house goes dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lamps that read sentences",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "wemos/d32",
+    "at": [
+     29.3,
+     60.175
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     9.65,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "kitchen",
+    "item": "generic/led-5mm",
+    "at": [
+     18.78,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     24.89,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "living",
+    "item": "generic/led-5mm",
+    "at": [
+     34.02,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     40.13,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "bath",
+    "item": "generic/led-5mm",
+    "at": [
+     49.26,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "bed",
+    "item": "generic/led-5mm",
+    "at": [
+     64.5,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "orange"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "c26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört oda, dört LED",
+    "en": "Four rooms, four LEDs"
+   },
+   "text": {
+    "tr": "Kırmızı LED mutfak, sarı salon, yeşil banyo, turuncu yatak odasıdır. Uzun bacakları 330 Ω dirençlerden geçip GPIO19, GPIO18, GPIO17 ve GPIO16'ya gider.",
+    "en": "The red LED is the kitchen, yellow the living room, green the bathroom and orange the bedroom. Their long legs go through 330 Ω to GPIO19, GPIO18, GPIO17 and GPIO16."
+   },
+   "pins": [
+    [
+     "kitchen",
+     "A"
+    ],
+    [
+     "living",
+     "A"
+    ],
+    [
+     "bath",
+     "A"
+    ],
+    [
+     "bed",
+     "A"
+    ],
+    [
+     "esp",
+     "GPIO19"
+    ],
+    [
+     "esp",
+     "GPIO18"
+    ],
+    [
+     "esp",
+     "GPIO17"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sözlük, adı pine bağlar",
+    "en": "A dictionary ties names to pins"
+   },
+   "text": {
+    "tr": "ROOMS bir sözlüktür: sol yanda odanın adı, sağ yanda LED'inin pini durur. Yeni bir oda eklemek istersen tek satır yazarsın.",
+    "en": "ROOMS is a dictionary: the name of a room on the left, the pin of its LED on the right. A new room needs just one more line."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sözcüğün başına bak",
+    "en": "Look at how words begin"
+   },
+   "text": {
+    "tr": "Mutfak, cümlede \"mutfağı\" ya da \"mutfakta\" olur. Program bu yüzden sözcüğün tamamına değil, \"mutfa\" diye başlayıp başlamadığına bakar: startswith.",
+    "en": "In a sentence you may write bath or bathroom, bed or bedroom. So the program does not compare whole words, it asks how a word begins: startswith."
+   }
+  },
+  {
+   "title": {
+    "tr": "Cümleni yaz",
+    "en": "Write your sentence"
+   },
+   "text": {
+    "tr": "Seri ekrana \"banyoyu ve salonu aç\" yaz. any, koşula uyan tek bir sözcük bulduğunda True verir; öteki sözcükler cümleyi bozmaz.",
+    "en": "Write \"bath and living room on\" into the serial monitor. any says True as soon as one word fits; the other words do no harm."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\n\nROOMS = {\n    'mutfa': Pin(19, Pin.OUT, value=0),\n    'salon': Pin(18, Pin.OUT, value=0),\n    'banyo': Pin(17, Pin.OUT, value=0),\n    'yatak': Pin(16, Pin.OUT, value=0),\n}\nEVERYWHERE = ('her', 'heps')\nON = ('aç', 'yak')\nOFF = ('kapat', 'söndür')\n\n\ndef found(words, beginnings):\n    return any(word.startswith(beginning) for word in words for beginning in beginnings)\n\n\nprint('Ne yapayım?')\nwhile True:\n    words = input().lower().split()\n    rooms = [pin for name, pin in ROOMS.items() if found(words, (name,) + EVERYWHERE)]\n    on, off = found(words, ON), found(words, OFF)\n    if not rooms or on == off:          # ikisi de yoksa ya da ikisi de varsa\n        print('Hangi oda? Yakayım mı, kapatayım mı?')\n        continue\n    for pin in rooms:\n        pin.value(on)\n    print('Yanan lamba:', sum(pin.value() for pin in ROOMS.values()))\n",
+  "en": "from machine import Pin\n\nROOMS = {\n    'kitchen': Pin(19, Pin.OUT, value=0),\n    'living': Pin(18, Pin.OUT, value=0),\n    'bath': Pin(17, Pin.OUT, value=0),\n    'bed': Pin(16, Pin.OUT, value=0),\n}\nEVERYWHERE = ('every', 'all')\nON = ('on', 'bright')\nOFF = ('off', 'dark')\n\n\ndef found(words, beginnings):\n    return any(word.startswith(beginning) for word in words for beginning in beginnings)\n\n\nprint('What shall I do?')\nwhile True:\n    words = input().lower().split()\n    rooms = [pin for name, pin in ROOMS.items() if found(words, (name,) + EVERYWHERE)]\n    on, off = found(words, ON), found(words, OFF)\n    if not rooms or on == off:          # neither of the two, or both\n        print('Which room? On or off?')\n        continue\n    for pin in rooms:\n        pin.value(on)\n    print('Lamps on:', sum(pin.value() for pin in ROOMS.values()))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Mutfağı aç, salonu kapat\" yazınca program neden soru sorar?",
+    "en": "Why does the program ask back when you write \"kitchen on, living room off\"?"
+   },
+   "answer": {
+    "tr": "Cümlede hem \"aç\" hem \"kapat\" var, hangisinin hangi odaya ait olduğunu bilmez. Cümleyi önce virgülden bölersen (split(',')) her parçayı ayrı anlayabilir.",
+    "en": "The sentence has both on and off, and it cannot tell which belongs to which room. Cut the sentence at the comma first, with split(','), and it can read each piece on its own."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "What shall I do?",
+   "lit": {
+    "kitchen": false,
+    "bed": false
+   }
+  },
+  {
+   "send": "kitchen on please",
+   "run": 0.2,
+   "said": "Lamps on: 1",
+   "lit": {
+    "kitchen": true,
+    "living": false,
+    "bath": false,
+    "bed": false
+   }
+  },
+  {
+   "send": "Turn on the bathroom and the bedroom",
+   "run": 0.2,
+   "said": "Lamps on: 3",
+   "lit": {
+    "kitchen": true,
+    "living": false,
+    "bath": true,
+    "bed": true
+   }
+  },
+  {
+   "send": "make the bedroom dark",
+   "run": 0.2,
+   "said": "Lamps on: 2",
+   "lit": {
+    "kitchen": true,
+    "bath": true,
+    "bed": false
+   }
+  },
+  {
+   "send": "kitchen on, living room off",
+   "run": 0.2,
+   "said": "Which room?",
+   "lit": {
+    "kitchen": true,
+    "living": false
+   }
+  },
+  {
+   "send": "everything off",
+   "run": 0.2,
+   "said": "Lamps on: 0",
+   "lit": {
+    "kitchen": false,
+    "living": false,
+    "bath": false,
+    "bed": false
+   }
+  }
+ ]
+}

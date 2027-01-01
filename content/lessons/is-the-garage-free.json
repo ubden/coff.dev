@@ -1,0 +1,223 @@
+{
+ "id": "is-the-garage-free",
+ "order": 507,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Garaj boş mu?",
+  "en": "Is the garage free?"
+ },
+ "summary": {
+  "tr": "Sensör duvardan bakar, telefonundaki sayfa garajın boş mu dolu mu olduğunu yazar.",
+  "en": "A sensor looks from the wall, and a page on your phone tells whether the garage is free or taken."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the garage free?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-wifi",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     104.98,
+     4.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört kablo yeter",
+    "en": "Four wires are enough"
+   },
+   "text": {
+    "tr": "HC-SR04 hem 5 V ister hem 5 V'luk bir yankı verir. ESP32 gibi 3,3 V'luk WiFi kartlarında yankı ucuna direnç gerekir. Uno R4 WiFi 5 V ile çalışır, dört kablo doğrudan bağlanır.",
+    "en": "The HC-SR04 needs 5 V and answers with 5 V. WiFi boards with 3.3 V, such as an ESP32, want resistors at the echo pin. The Uno R4 WiFi works at 5 V, so all four wires go straight in."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü yerleştir",
+    "en": "Place the sensor"
+   },
+   "text": {
+    "tr": "Sensörü garajın arka duvarına, tampon yüksekliğine koy. Ses gidip dönene kadar geçen süre uzaklığı verir: her santim için 58 mikrosaniye. 150 cm'den yakında bir şey varsa yer doludur.",
+    "en": "Put the sensor on the back wall of the garage, as high as a bumper. The time until the sound comes back gives the distance: 58 microseconds for each centimetre. Anything closer than 150 cm means taken."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefondan bak",
+    "en": "Look with your phone"
+   },
+   "text": {
+    "tr": "Eski Uno'da WiFi yoktur; bu kartta ikinci bir çip, bir ESP32, bu işi yapar. Kart Garaj adlı bir ağ açar. Telefonunu parkyeri1 şifresiyle bu ağa bağla ve 192.168.4.1 adresini aç; sayfa üç saniyede bir yenilenir.",
+    "en": "The old Uno has no WiFi; on this board a second chip, an ESP32, does that job. The board opens a network called Garage. Join it with the password freeplace and open 192.168.4.1; the page renews itself every three seconds."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiS3.h>\n\nconst int TRIG_PIN = 9;\nconst int ECHO_PIN = 10;\nconst int CAR = 150;   // cm, bundan yakınsa araba var\n\nWiFiServer server(80);\n\nlong distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  long time = pulseIn(ECHO_PIN, HIGH, 30000);\n  return time == 0 ? 500 : time / 58;   // yankı yoksa önü boştur\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  WiFi.beginAP(\"Garaj\", \"parkyeri1\");\n  server.begin();\n  Serial.println(WiFi.localIP());\n}\n\nvoid loop() {\n  WiFiClient phone = server.available();\n  if (!phone) return;\n  phone.readStringUntil('\\n');         // telefonun sorusu\n  long cm = distance();\n  phone.println(\"HTTP/1.1 200 OK\");\n  phone.println(\"Content-Type: text/html; charset=utf-8\");\n  phone.println(\"Refresh: 3\");          // 3 saniye sonra yeniden sor\n  phone.println(\"Connection: close\");\n  phone.println();\n  phone.print(cm < CAR ? \"<body style='background:tomato'><h1>DOLU</h1>\" : \"<body style='background:lightgreen'><h1>BOŞ</h1>\");\n  phone.print(cm);\n  phone.println(\" cm\");\n  phone.stop();\n}\n",
+  "en": "#include <WiFiS3.h>\n\nconst int TRIG_PIN = 9;\nconst int ECHO_PIN = 10;\nconst int CAR = 150;   // cm, closer than this is a car\n\nWiFiServer server(80);\n\nlong distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  long time = pulseIn(ECHO_PIN, HIGH, 30000);\n  return time == 0 ? 500 : time / 58;   // no echo: nothing is there\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  WiFi.beginAP(\"Garage\", \"freeplace\");\n  server.begin();\n  Serial.println(WiFi.localIP());\n}\n\nvoid loop() {\n  WiFiClient phone = server.available();\n  if (!phone) return;\n  phone.readStringUntil('\\n');         // the question of the phone\n  long cm = distance();\n  phone.println(\"HTTP/1.1 200 OK\");\n  phone.println(\"Content-Type: text/html; charset=utf-8\");\n  phone.println(\"Refresh: 3\");          // ask again after 3 seconds\n  phone.println(\"Connection: close\");\n  phone.println();\n  phone.print(cm < CAR ? \"<body style='background:tomato'><h1>TAKEN</h1>\" : \"<body style='background:lightgreen'><h1>FREE</h1>\");\n  phone.print(cm);\n  phone.println(\" cm\");\n  phone.stop();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Garajın önünden biri geçerse sayfa yanılır mı?",
+    "en": "Does the page go wrong when somebody walks past?"
+   },
+   "answer": {
+    "tr": "Bir an için evet, sensör arabayla insanı ayırt edemez. On saniye boyunca hep yakınsa dolu demek bunu çözer.",
+    "en": "For a moment, yes: the sensor cannot tell a car from a person. Saying taken only after ten seconds of being close solves it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 320
+     }
+    }
+   },
+   "run": 2,
+   "said": "192.168.4.1"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garage",
+    "password": "freeplace"
+   },
+   "run": 0.6,
+   "page": [
+    "FREE",
+    "321 cm"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 85
+     }
+    }
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Garage",
+    "password": "freeplace"
+   },
+   "run": 0.6,
+   "page": [
+    "TAKEN",
+    "85 cm"
+   ]
+  }
+ ]
+}

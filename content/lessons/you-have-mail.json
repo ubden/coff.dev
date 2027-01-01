@@ -1,0 +1,293 @@
+{
+ "id": "you-have-mail",
+ "order": 525,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Mektubun var",
+  "en": "You have mail"
+ },
+ "summary": {
+  "tr": "Posta kutusundaki kart uyur; kapak açılınca uyanır, telefonuna haber verir ve yeniden uyur.",
+  "en": "The board in your letter box sleeps. When the flap opens it wakes up, tells your phone and goes back to sleep."
+ },
+ "project": {
+  "format": 1,
+  "name": "You have mail",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     5.605,
+     14.625
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     35.05,
+     32.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "reed",
+    "item": "generic/reed-switch",
+    "at": [
+     35.35,
+     37.18
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mıknatıs kapağa, anahtar kutuya",
+    "en": "Magnet on the flap, switch on the box"
+   },
+   "text": {
+    "tr": "Reed anahtarın içinde iki ince metal dil vardır, mıknatıs yaklaşınca birbirine değer. Mıknatısı kapağın içine, anahtarı kutuya öyle yapıştır ki kapak açılınca yan yana gelsinler. Kapak kapalıyken akım geçmez, pil boşalmaz.",
+    "en": "Inside a reed switch are two thin metal tongues that touch when a magnet comes near. Glue the magnet inside the flap and the switch to the box so that they meet when the flap opens. While it is closed no current flows and the battery lasts."
+   },
+   "pins": [
+    [
+     "reed",
+     "1"
+    ],
+    [
+     "reed",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyandıran pin",
+    "en": "The pin that wakes it"
+   },
+   "text": {
+    "tr": "Kapak kapalıyken 10 kΩ direnç D0'ı 3,3 V'ta tutar. Kapak açılınca D0 GND'ye iner ve kart uyanır. XIAO ESP32C6'yı derin uykudan yalnız D0, D1 ve D2 uyandırabilir, başka pin seçme.",
+    "en": "While the flap is closed the 10 kΩ resistor holds D0 at 3.3 V. When it opens, D0 drops to GND and the board wakes up. Only D0, D1 and D2 can wake a XIAO ESP32C6 from deep sleep, so choose no other pin."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D0"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "reed",
+     "1"
+    ],
+    [
+     "xiao",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden Uno değil?",
+    "en": "Why not an Uno?"
+   },
+   "text": {
+    "tr": "Uno'da WiFi yoktur ve boş dururken bile 45 mA kadar çeker; pil birkaç günde biter. Bu kart uykuda amperin milyonda 15'i kadar çeker ve arkasındaki küçük Li-Po aylarca dayanır.",
+    "en": "An Uno has no WiFi and takes about 45 mA even when it does nothing, so a battery is empty within days. This board takes about 15 millionths of an ampere in its sleep, and a small Li-Po at its back lasts for months."
+   },
+   "pins": [
+    [
+     "xiao",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefona gelsin",
+    "en": "Get it on your phone"
+   },
+   "text": {
+    "tr": "Telefonuna bir MQTT uygulaması kur ve programdaki başlığa abone ol. Sunucu herkese açıktır; 5528 yerine uzun bir sayı seç. Uyuyan karta program yükleyemezsen B düğmesini basılı tutarak USB'yi tak.",
+    "en": "Install an MQTT app on your phone and subscribe to the topic in the program. The server is open to everybody, so choose a long number instead of 5528. If a sleeping board takes no upload, hold its button B while you plug in USB."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int FLAP_PIN = D0;                     // GPIO0, uykudan uyandırabilir\nconst char TOPIC[] = \"coff-5528/letterbox\";\n\nRTC_DATA_ATTR int letters = 0;               // uykuda silinmeyen tek bellek\n\nWiFiClient line;\nPubSubClient post(line);\n\nbool tellPhone() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  for (int i = 0; i < 50 && WiFi.status() != WL_CONNECTED; i++) delay(200);   // en çok 10 saniye\n  if (WiFi.status() != WL_CONNECTED) return false;\n  post.setServer(\"broker.hivemq.com\", 1883);\n  if (!post.connect(\"coff-5528-box\")) return false;\n  bool sent = post.publish(TOPIC, String(letters).c_str(), true);             // true: telefon sonra da görsün\n  post.disconnect();\n  delay(100);\n  return sent;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FLAP_PIN, INPUT);\n  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) {\n    letters++;\n    Serial.printf(\"Mektup %d, \", letters);\n    Serial.println(tellPhone() ? \"haber gitti\" : \"ağ yok\");\n    while (digitalRead(FLAP_PIN) == LOW) delay(100);                          // kapak kapansın\n  }\n  Serial.println(\"Uyuyor\");\n  Serial.flush();\n  esp_sleep_enable_ext1_wakeup(1ULL << FLAP_PIN, ESP_EXT1_WAKEUP_ANY_LOW);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}                               // buraya hiç gelmez\n",
+  "en": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int FLAP_PIN = D0;                     // GPIO0, it can wake the board\nconst char TOPIC[] = \"coff-5528/letterbox\";\n\nRTC_DATA_ATTR int letters = 0;               // the only memory that survives the sleep\n\nWiFiClient line;\nPubSubClient post(line);\n\nbool tellPhone() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  for (int i = 0; i < 50 && WiFi.status() != WL_CONNECTED; i++) delay(200);   // 10 seconds at most\n  if (WiFi.status() != WL_CONNECTED) return false;\n  post.setServer(\"broker.hivemq.com\", 1883);\n  if (!post.connect(\"coff-5528-box\")) return false;\n  bool sent = post.publish(TOPIC, String(letters).c_str(), true);             // true: the phone can see it later\n  post.disconnect();\n  delay(100);\n  return sent;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FLAP_PIN, INPUT);\n  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) {\n    letters++;\n    Serial.printf(\"Letter %d, \", letters);\n    Serial.println(tellPhone() ? \"phone told\" : \"no network\");\n    while (digitalRead(FLAP_PIN) == LOW) delay(100);                          // wait until the flap is closed\n  }\n  Serial.println(\"Sleeping\");\n  Serial.flush();\n  esp_sleep_enable_ext1_wakeup(1ULL << FLAP_PIN, ESP_EXT1_WAKEUP_ANY_LOW);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}                               // it never gets here\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sayıyı neden RTC_DATA_ATTR ile tutuyoruz?",
+    "en": "Why is the count kept with RTC_DATA_ATTR?"
+   },
+   "answer": {
+    "tr": "Derin uykudan uyanan kart programı baştan başlatır ve sıradan değişkenler sıfırlanır. RTC belleği ise uykuda beslenmeye devam eder; onu yalnız pili çıkarmak siler.",
+    "en": "A board that wakes from deep sleep starts its program from the top, and ordinary variables are zero again. The RTC memory stays powered during the sleep; only taking out the battery clears it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Sleeping",
+   "unsaid": "Letter"
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 4,
+   "said": "Letter 1, phone told",
+   "unsaid": "Sleeping",
+   "noted": "this lab stands in for it"
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.6,
+   "said": "Sleeping"
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 4,
+   "said": "Letter 2, phone told"
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.6,
+   "said": "Sleeping"
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "id": "any-colour-by-phone",
+ "order": 621,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Işığın rengi telefonda",
+  "en": "Any colour by phone"
+ },
+ "summary": {
+  "tr": "Telefonunda bir renk seç, sekiz ışık hemen o renge dönsün. Sayfa yenilenmez, karta yalnız renk gider.",
+  "en": "Pick a colour on your phone and eight lights take it at once. The page does not reload, only the colour travels to the board."
+ },
+ "project": {
+  "format": 1,
+  "name": "Any colour by phone",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "waveshare/esp32-c3-zero",
+    "at": [
+     8.045,
+     13.305
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4007",
+    "at": [
+     37.59,
+     34.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     37.59,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "strip",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     108,
+     22.07
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "strip",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Diyot neden var?",
+    "en": "Why there is a diode"
+   },
+   "text": {
+    "tr": "Bu ışıklar 1 için besleme geriliminin en az %70'ini ister: 5 V ile 3,5 V. Kart ise 3,3 V verir. Çizgisi ışıklara bakan diyot 0,8 V'u kendine ayırır, ışıklara 4,2 V kalır. O zaman 2,9 V yeter.",
+    "en": "For a 1 these lights want at least 70% of their supply voltage: 3.5 V at 5 V. The board gives 3.3 V. The diode, its ring towards the lights, keeps 0.8 V for itself and leaves them 4.2 V. Then 2.9 V are enough."
+   },
+   "pins": [
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "strip",
+     "5V"
+    ],
+    [
+     "strip",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri ve parlaklık",
+    "en": "Data and brightness"
+   },
+   "text": {
+    "tr": "GPIO6, 330 Ω üzerinden DIN'e gider; direnç bu hızlı sinyalin telin ucundan yankılanmasını önler. Sekiz ışık bembeyaz yanınca 480 mA çeker, USB'nin sınırına dayanır. setBrightness(100) bunu 190 mA'e indirir.",
+    "en": "GPIO6 goes to DIN through 330 Ω; the resistor softens the echo of this fast signal at the end of the wire. At full white eight lights draw 480 mA, close to the limit of USB. setBrightness(100) brings that down to 190 mA."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO6"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız renk yola çıkar",
+    "en": "Only the colour travels"
+   },
+   "text": {
+    "tr": "type=\"color\" telefonun renk kutusunu açar. Sen rengi seçince sayfadaki fetch karttan /set?rgb=ff8800 adresini ister, sayfa ise yerinde kalır. Kart bu yazıyı strtol ile tek bir sayıya çevirip ışıklara verir.",
+    "en": "type=\"color\" opens the colour box of your phone. Once you have chosen, the fetch in the page asks the board for /set?rgb=ff8800, and the page stays where it is. The board turns that text into one number with strtol and hands it to the lights."
+   }
+  },
+  {
+   "title": {
+    "tr": "Renk seç",
+    "en": "Pick a colour"
+   },
+   "text": {
+    "tr": "Telefonu gokkusagi şifresiyle Renk ağına bağla, 192.168.4.1 adresini aç ve büyük kutuya dokun. Seri ekran kırmızının, yeşilin ve mavinin kaç olduğunu da yazar.",
+    "en": "Join the network Colour with the password rainbow123, open 192.168.4.1 and touch the large box. The serial window also tells how much red, green and blue there is."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int DATA_PIN = 6;\nconst int LIGHTS = 8;\n\nAdafruit_NeoPixel lights(LIGHTS, DATA_PIN, NEO_GRB + NEO_KHZ800);\nWebServer server(80);\n\n// slice(1) baştaki # işaretini atar, adreste onun başka bir anlamı var\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Hangi renk?</h1>\n<input type=\"color\" style=\"width:100%;height:60vh\" onchange=\"fetch('/set?rgb=' + this.value.slice(1))\">)page\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setColour() {\n  long rgb = strtol(server.arg(\"rgb\").c_str(), nullptr, 16);   // 16: on altılık yazı\n  lights.fill(rgb);\n  lights.show();\n  Serial.printf(\"kırmızı %ld, yeşil %ld, mavi %ld\\n\", rgb >> 16, (rgb >> 8) & 255, rgb & 255);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  lights.begin();\n  lights.setBrightness(100);\n  lights.show();\n  WiFi.softAP(\"Renk\", \"gokkusagi\");\n  server.on(\"/\", showPage);\n  server.on(\"/set\", setColour);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int DATA_PIN = 6;\nconst int LIGHTS = 8;\n\nAdafruit_NeoPixel lights(LIGHTS, DATA_PIN, NEO_GRB + NEO_KHZ800);\nWebServer server(80);\n\n// slice(1) drops the # in front, in an address it has another meaning\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>Which colour?</h1>\n<input type=\"color\" style=\"width:100%;height:60vh\" onchange=\"fetch('/set?rgb=' + this.value.slice(1))\">)page\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setColour() {\n  long rgb = strtol(server.arg(\"rgb\").c_str(), nullptr, 16);   // 16: written in sixteens\n  lights.fill(rgb);\n  lights.show();\n  Serial.printf(\"red %ld, green %ld, blue %ld\\n\", rgb >> 16, (rgb >> 8) & 255, rgb & 255);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  lights.begin();\n  lights.setBrightness(100);\n  lights.show();\n  WiFi.softAP(\"Colour\", \"rainbow123\");\n  server.on(\"/\", showPage);\n  server.on(\"/set\", setColour);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "onchange yerine oninput yazsan ne olur?",
+    "en": "What if you write oninput instead of onchange?"
+   },
+   "answer": {
+    "tr": "oninput parmağın her kıpırdayışında haber verir. Işıklar seni canlı izler, ama telefon saniyede onlarca istek yollar ve küçük kart hepsine sırayla yanıt vermek zorunda kalır. onchange yalnız en son seçtiğin rengi yollar.",
+    "en": "oninput reports every small move of your finger. The lights follow you live, but the phone sends dozens of requests a second and the small board has to answer them one by one. onchange sends only the colour you end up with."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Colour",
+    "password": "rainbow123"
+   },
+   "run": 0.3,
+   "page": "type=\"color\"",
+   "lit": {
+    "strip.0": false,
+    "strip.7": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/set?rgb=ff8800",
+    "network": "Colour",
+    "password": "rainbow123"
+   },
+   "run": 0.3,
+   "page": "ok",
+   "said": "red 255, green 136, blue 0",
+   "lit": {
+    "strip.0": "#ff8800",
+    "strip.7": "#ff8800"
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/set?rgb=0000ff",
+    "network": "Colour",
+    "password": "rainbow123"
+   },
+   "run": 0.3,
+   "said": "red 0, green 0, blue 255",
+   "lit": {
+    "strip.0": "#0000ff",
+    "strip.4": "#0000ff"
+   }
+  }
+ ]
+}

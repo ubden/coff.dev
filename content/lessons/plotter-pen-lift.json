@@ -1,0 +1,588 @@
+{
+ "id": "plotter-pen-lift",
+ "order": 601,
+ "minutes": 50,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kesik çizgi çizen makine",
+  "en": "A machine that draws dashed lines"
+ },
+ "summary": {
+  "tr": "Adım motoru kâğıdı çeker, küçük servo kalemi kaldırıp indirir; çizginin deseni programda # ve boşluklarla yazılıdır.",
+  "en": "A stepper motor pulls the paper and a tiny servo lifts the pen; the pattern of the line is written in the program with # and spaces."
+ },
+ "project": {
+  "format": 1,
+  "name": "A machine that draws dashed lines",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "sparkfun/easydriver",
+    "at": [
+     100.79,
+     17.76
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     153.53,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/11hs12-0674s",
+    "at": [
+     121.9,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "down",
+    "item": "generic/lm2596-module",
+    "at": [
+     198,
+     16.15
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5
+    }
+   },
+   {
+    "uid": "pen",
+    "item": "hitec/hs-55",
+    "at": [
+     211.75,
+     63.15
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -64,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-20"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "down",
+     "IN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "down",
+     "IN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "down",
+     "OUT+"
+    ],
+    "to": [
+     "pen",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "down",
+     "OUT-"
+    ],
+    "to": [
+     "pen",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e29"
+    ],
+    "to": [
+     "bb",
+     "f29"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "pen",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden EasyDriver?",
+    "en": "Why the EasyDriver?"
+   },
+   "text": {
+    "tr": "Bu minik motor bobin başına 0,67 A ister, EasyDriver en çok 0,7 A verir: tam uyuyor. Kart kendi 5 voltunu yaptığı için Uno'dan yalnız STEP, DIR ve GND gelir.",
+    "en": "This tiny motor wants 0.67 A for each coil and the EasyDriver gives 0.7 A at most: a good fit. The board makes its own 5 volts, so only STEP, DIR and GND come from the Uno."
+   },
+   "pins": [
+    [
+     "drv",
+     "M+"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ],
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoya ayrı 5 volt",
+    "en": "Own 5 volts for the servo"
+   },
+   "text": {
+    "tr": "Servo 12 volta dayanmaz. LM2596 modülü adaptörün 12 voltunu 5 volta indirir ve 2 A'e kadar verir. Modülü takmadan önce vidasını çevirip çıkışını ölçerek 5 volta ayarla.",
+    "en": "The servo does not survive 12 volts. The LM2596 module turns the 12 volts of the adapter into 5 and gives up to 2 A. Before you connect the servo, turn its screw and measure until the output is 5 volts."
+   },
+   "pins": [
+    [
+     "down",
+     "IN+"
+    ],
+    [
+     "down",
+     "IN-"
+    ],
+    [
+     "down",
+     "OUT+"
+    ],
+    [
+     "down",
+     "OUT-"
+    ],
+    [
+     "pen",
+     "VCC"
+    ],
+    [
+     "pen",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Milimetreden adıma",
+    "en": "From millimetres to steps"
+   },
+   "text": {
+    "tr": "MS pinleri boşken sürücü adımı 8'e böler: bir tur 1600 adım. Çevresi 40 mm olan bir tekerlek kâğıdı çekerse 40 adım 1 mm eder.",
+    "en": "With the MS pins open, the driver cuts each step into 8: 1600 steps are one turn. When a wheel of 40 mm around pulls the paper, 40 steps make 1 mm."
+   },
+   "pins": [
+    [
+     "drv",
+     "STEP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalem yavaş insin",
+    "en": "Let the pen down slowly"
+   },
+   "text": {
+    "tr": "Servo bir anda inerse kalem zıplar ve kâğıda nokta bırakır. Program darbeyi azar azar değiştirir; kalem üçte bir saniyede yumuşakça konar. Motor kalem hareket ederken bekler.",
+    "en": "If the servo drops at once, the pen bounces and leaves a blot. The program changes the pulse bit by bit, and the pen lands gently in a third of a second. The motor waits while the pen moves."
+   },
+   "pins": [
+    [
+     "pen",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Desenini yaz",
+    "en": "Write your pattern"
+   },
+   "text": {
+    "tr": "Her işaret 1 mm'dir: # kalem aşağıda, boşluk kalem yukarıda. Düğmeye her basışta sıradaki desen çizilir.",
+    "en": "Each sign is 1 mm: # means pen down, a space means pen up. Each press of the button draws the next pattern."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int STEP = 3;\nconst int DIR = 4;\nconst int PEN = 9;\nconst int UP = 1700;                   // servonun darbesi, µs\nconst int DOWN = 1300;\nconst int STEPS_PER_MM = 40;\nconst int LENGTH = 16;                 // mm\nconst char* PATTERNS[] = {\"####    \", \"##  \", \"######  #  \"};\n\nServo pen;\nint pulse = UP;\nint chosen = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(STEP, OUTPUT);\n  pinMode(DIR, OUTPUT);\n  pen.writeMicroseconds(UP);\n  pen.attach(PEN);\n}\n\nvoid movePen(int goal) {\n  while (pulse != goal) {\n    pulse += goal > pulse ? 10 : -10;\n    pen.writeMicroseconds(pulse);\n    delay(8);\n  }\n}\n\nvoid pullPaper() {                     // 1 mm\n  for (int i = 0; i < STEPS_PER_MM; i++) {\n    digitalWrite(STEP, HIGH);\n    delayMicroseconds(1000);\n    digitalWrite(STEP, LOW);\n    delayMicroseconds(1000);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  const char* pattern = PATTERNS[chosen];\n  for (int mm = 0; mm < LENGTH; mm++) {\n    char sign = pattern[mm % strlen(pattern)];     // desen bitince başa dön\n    movePen(sign == '#' ? DOWN : UP);\n    pullPaper();\n  }\n  movePen(UP);\n  chosen = (chosen + 1) % 3;\n}\n",
+  "en": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int STEP = 3;\nconst int DIR = 4;\nconst int PEN = 9;\nconst int UP = 1700;                   // pulse of the servo, µs\nconst int DOWN = 1300;\nconst int STEPS_PER_MM = 40;\nconst int LENGTH = 16;                 // mm\nconst char* PATTERNS[] = {\"####    \", \"##  \", \"######  #  \"};\n\nServo pen;\nint pulse = UP;\nint chosen = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(STEP, OUTPUT);\n  pinMode(DIR, OUTPUT);\n  pen.writeMicroseconds(UP);\n  pen.attach(PEN);\n}\n\nvoid movePen(int goal) {\n  while (pulse != goal) {\n    pulse += goal > pulse ? 10 : -10;\n    pen.writeMicroseconds(pulse);\n    delay(8);\n  }\n}\n\nvoid pullPaper() {                     // 1 mm\n  for (int i = 0; i < STEPS_PER_MM; i++) {\n    digitalWrite(STEP, HIGH);\n    delayMicroseconds(1000);\n    digitalWrite(STEP, LOW);\n    delayMicroseconds(1000);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  const char* pattern = PATTERNS[chosen];\n  for (int mm = 0; mm < LENGTH; mm++) {\n    char sign = pattern[mm % strlen(pattern)];     // start again when the pattern ends\n    movePen(sign == '#' ? DOWN : UP);\n    pullPaper();\n  }\n  movePen(UP);\n  chosen = (chosen + 1) % 3;\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Haritalarda sınır \"çizgi nokta nokta\" çizilir. Desenini yazar mısın?",
+    "en": "On maps a border is \"dash dot dot\". Can you write its pattern?"
+   },
+   "answer": {
+    "tr": "\"######  #  #  \": uzun çizgi, iki boşluk, nokta, iki boşluk, nokta, iki boşluk.",
+    "en": "\"######  #  #  \": a long dash, two spaces, a dot, two spaces, a dot, two spaces."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "degrees": {
+    "pen": [
+     122,
+     126
+    ],
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "degrees": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "degrees": {
+    "pen": [
+     76,
+     80
+    ],
+    "motor": [
+     -24,
+     -8
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "degrees": {
+    "pen": [
+     122,
+     126
+    ],
+    "motor": [
+     -70,
+     -50
+    ]
+   }
+  },
+  {
+   "run": 2.2,
+   "degrees": {
+    "pen": [
+     122,
+     126
+    ],
+    "motor": [
+     -145,
+     -142
+    ]
+   }
+  }
+ ]
+}

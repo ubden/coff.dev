@@ -1,0 +1,417 @@
+{
+ "id": "your-first-g-code",
+ "order": 599,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "CNC'nin dili: G kodu",
+  "en": "The language of CNC machines"
+ },
+ "summary": {
+  "tr": "Seri ekrana \"G0 X20\" yaz; büyük motor vidalı mili döndürür ve tabla 20 milimetreye gider.",
+  "en": "Type \"G0 X20\" into the serial window; a big motor turns a threaded rod and the table moves to 20 millimetres."
+ },
+ "project": {
+  "format": 1,
+  "name": "The language of CNC machines",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "dfrobot/tb6600-driver",
+    "at": [
+     -76,
+     -102
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/23hs22-2804s",
+    "at": [
+     -70,
+     -8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "supply",
+    "item": "korad/ka3005d",
+    "at": [
+     -200,
+     -182
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 24,
+     "milliamps": 4000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "drv",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "drv",
+     "PUL+"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "drv",
+     "DIR+"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "drv",
+     "DIR-"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "drv",
+     "PUL-"
+    ],
+    "to": [
+     "drv",
+     "DIR-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "drv",
+     "PUL-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "drv",
+     "A+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "drv",
+     "A-"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "drv",
+     "B+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "drv",
+     "B-"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden TB6600?",
+    "en": "Why the TB6600?"
+   },
+   "text": {
+    "tr": "NEMA 23 boyundaki bu motor bobin başına 2,8 A ister. Parmak ucu kadar A4988 en çok 2 A, soğutucusuz 1 A verir. TB6600 kutusu 3,5 A taşır; yanındaki küçük anahtarları 2,8 A'e ayarla.",
+    "en": "This motor of size NEMA 23 wants 2.8 A for each coil. An A4988, small as a fingertip, gives 2 A at most and 1 A without cooling. The TB6600 box carries 3.5 A; set the small switches at its side to 2.8 A."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ],
+    [
+     "drv",
+     "A+"
+    ],
+    [
+     "drv",
+     "A-"
+    ],
+    [
+     "drv",
+     "B+"
+    ],
+    [
+     "drv",
+     "B-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "24 volt",
+    "en": "24 volts"
+   },
+   "text": {
+    "tr": "Motor 12 voltla da döner ama 24 voltta akım bobine daha çabuk dolar, hızlı giderken adım kaçırmaz. Güç kaynağını 24 V ve 4 A'e ayarla. Motorun tellerini güç açıkken sökme, sürücü bozulur.",
+    "en": "The motor turns with 12 volts too, but with 24 volts the current fills the coils faster, and it loses no steps when it goes quickly. Set the supply to 24 V and 4 A. Never unplug the motor while the power is on, it kills the driver."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "drv",
+     "VCC"
+    ],
+    [
+     "drv",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki sinyal",
+    "en": "Two signals"
+   },
+   "text": {
+    "tr": "PUL her darbede bir adım attırır, DIR yönü söyler. Girişlerin içinde birer küçük ışık vardır; akım + ucundan girip - ucundan çıkar.",
+    "en": "Each pulse at PUL is one step, and DIR gives the direction. Behind each input sits a small light; the current goes in at + and comes out at -."
+   },
+   "pins": [
+    [
+     "drv",
+     "PUL+"
+    ],
+    [
+     "drv",
+     "PUL-"
+    ],
+    [
+     "drv",
+     "DIR+"
+    ],
+    [
+     "drv",
+     "DIR-"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adımdan milimetreye",
+    "en": "From steps to millimetres"
+   },
+   "text": {
+    "tr": "Motorun bir turu 200 adımdır, vidalı mil bir turda tablayı 8 mm iter. Demek ki 25 adım 1 mm eder. Milin farklıysa yalnız bu sayıyı değiştir.",
+    "en": "One turn of the motor is 200 steps, and in one turn the rod pushes the table by 8 mm. So 25 steps make 1 mm. If your rod is different, change only this number."
+   },
+   "pins": [
+    [
+     "drv",
+     "PUL+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Makineyle konuş",
+    "en": "Talk to the machine"
+   },
+   "text": {
+    "tr": "G0 hızlı git, G1 kesme hızıyla git (F dakikada milimetre), G4 bekle (P milisaniye) demektir. Her satırdan sonra makine \"ok\" der. Gerçek CNC'ler ve 3B yazıcılar da bu dili konuşur.",
+    "en": "G0 means go fast, G1 go at cutting speed (F is millimetres a minute), G4 wait (P is milliseconds). After each line the machine says \"ok\". Real CNC machines and 3D printers speak this language too."
+   },
+   "pins": [
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int STEP = 3;                    // PUL+\nconst int DIR = 4;\nconst float STEPS_PER_MM = 200 / 8.0;  // 8 mm ilerleten vidalı mil\nconst float FAST = 1200;               // dakikada mm\n\nlong position = 0;                     // adım\nfloat feed = 600;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(STEP, OUTPUT);\n  pinMode(DIR, OUTPUT);\n  Serial.println(\"Hazır. Örnek: G0 X20\");\n}\n\n// Harften sonraki sayı; harf yoksa öteki değer\nfloat after(String line, char letter, float other) {\n  int at = line.indexOf(letter);\n  return at < 0 ? other : line.substring(at + 1).toFloat();\n}\n\nvoid moveTo(float mm, float speed) {\n  long goal = lround(mm * STEPS_PER_MM);\n  unsigned long pause = 60000000.0 / (speed * STEPS_PER_MM);   // bir adımın süresi, µs\n  digitalWrite(DIR, goal > position);\n  while (position != goal) {\n    unsigned long start = micros();\n    digitalWrite(STEP, HIGH);\n    delayMicroseconds(20);\n    digitalWrite(STEP, LOW);\n    position += goal > position ? 1 : -1;\n    while (micros() - start < pause) {}                        // sıradaki adımın zamanını bekle\n  }\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  String line = Serial.readStringUntil('\\n');\n  float here = position / STEPS_PER_MM;\n\n  switch ((int)after(line, 'G', -1)) {\n    case 0:\n      moveTo(after(line, 'X', here), FAST);\n      break;\n    case 1:\n      feed = after(line, 'F', feed);   // F yoksa eskisi geçerli\n      moveTo(after(line, 'X', here), feed);\n      break;\n    case 4:\n      delay(after(line, 'P', 0));\n      break;\n    default:\n      Serial.println(\"bilmiyorum\");\n      return;\n  }\n  Serial.println(\"ok\");\n}\n",
+  "en": "const int STEP = 3;                    // PUL+\nconst int DIR = 4;\nconst float STEPS_PER_MM = 200 / 8.0;  // a rod that moves 8 mm in a turn\nconst float FAST = 1200;               // mm a minute\n\nlong position = 0;                     // steps\nfloat feed = 600;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(STEP, OUTPUT);\n  pinMode(DIR, OUTPUT);\n  Serial.println(\"Ready. Try: G0 X20\");\n}\n\n// The number after a letter, or the other value\nfloat after(String line, char letter, float other) {\n  int at = line.indexOf(letter);\n  return at < 0 ? other : line.substring(at + 1).toFloat();\n}\n\nvoid moveTo(float mm, float speed) {\n  long goal = lround(mm * STEPS_PER_MM);\n  unsigned long pause = 60000000.0 / (speed * STEPS_PER_MM);   // time of one step, µs\n  digitalWrite(DIR, goal > position);\n  while (position != goal) {\n    unsigned long start = micros();\n    digitalWrite(STEP, HIGH);\n    delayMicroseconds(20);\n    digitalWrite(STEP, LOW);\n    position += goal > position ? 1 : -1;\n    while (micros() - start < pause) {}                        // wait for the time of the next step\n  }\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  String line = Serial.readStringUntil('\\n');\n  float here = position / STEPS_PER_MM;\n\n  switch ((int)after(line, 'G', -1)) {\n    case 0:\n      moveTo(after(line, 'X', here), FAST);\n      break;\n    case 1:\n      feed = after(line, 'F', feed);   // without F the old one stays\n      moveTo(after(line, 'X', here), feed);\n      break;\n    case 4:\n      delay(after(line, 'P', 0));\n      break;\n    default:\n      Serial.println(\"unknown\");\n      return;\n  }\n  Serial.println(\"ok\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "G1 X10 iki kez üst üste gelirse tabla 20 mm mi gider?",
+    "en": "If G1 X10 comes twice, does the table move 20 mm?"
+   },
+   "answer": {
+    "tr": "Hayır. X gidilecek yeri söyler, ne kadar gidileceğini değil. İkinci satırda tabla zaten 10 mm'dedir ve kıpırdamaz.",
+    "en": "No. X tells the place, not the distance. At the second line the table already stands at 10 mm and does not move."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "drv": {
+     "sense": {
+      "amps": 2.8
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Ready",
+   "degrees": {
+    "motor": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "send": "G0 X2\n",
+   "run": 0.5,
+   "said": "ok",
+   "degrees": {
+    "motor": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "send": "G1 X10 F600\n",
+   "run": 0.4,
+   "unsaid": "ok"
+  },
+  {
+   "run": 0.7,
+   "said": "ok",
+   "degrees": {
+    "motor": [
+     448,
+     452
+    ]
+   }
+  },
+  {
+   "send": "G4 P500\nG0 X0\n",
+   "run": 0.4,
+   "unsaid": "ok"
+  },
+  {
+   "run": 1,
+   "said": "ok\nok",
+   "degrees": {
+    "motor": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "send": "M3\n",
+   "run": 0.2,
+   "said": "unknown"
+  }
+ ]
+}

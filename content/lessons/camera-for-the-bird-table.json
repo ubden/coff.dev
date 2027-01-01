@@ -1,0 +1,605 @@
+{
+ "id": "camera-for-the-bird-table",
+ "order": 619,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kuşları çeken kamera",
+  "en": "A camera for the bird table"
+ },
+ "summary": {
+  "tr": "Yemliğe bir kuş konunca kamera önce netler, sonra üç fotoğraf çeker; sen evde kahvaltını yaparsın.",
+  "en": "When a bird lands at the table the camera focuses and takes three photos, while you are having breakfast indoors."
+ },
+ "project": {
+  "format": 1,
+  "name": "A camera for the bird table",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pir",
+    "item": "generic/hc-sr501",
+    "at": [
+     13.465,
+     -50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relays",
+    "item": "seeed/grove-relay-2-channel",
+    "at": [
+     159.9,
+     -74.7
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "sharp",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "photo",
+    "item": "generic/led-5mm",
+    "at": [
+     124.56,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     81.25,
+     75.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "f1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "relays",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pir",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pir",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pir",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "relays",
+     "SIG1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relays",
+     "SIG2"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "relays",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+13"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "relays",
+     "COM1"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relays",
+     "COM2"
+    ],
+    "to": [
+     "bb",
+     "i17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relays",
+     "NO1"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "relays",
+     "NO2"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e10"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kamera yerine iki ışık",
+    "en": "Two lights for the camera"
+   },
+   "text": {
+    "tr": "Çoğu kameranın kumanda girişinde üç uç vardır: ortak, netleme, çekim. Kumanda yalnız bunları birleştirir. Burada kameranın yerinde pil ve iki LED var: sarı netlemeyi, kırmızı çekimi gösterir.",
+    "en": "The remote socket of most cameras has three contacts: common, focus and shutter. A remote just joins them. Here a battery and two LEDs stand for the camera: yellow shows focus, red shows the photo."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "sharp",
+     "A"
+    ],
+    [
+     "photo",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden röle?",
+    "en": "Why relays?"
+   },
+   "text": {
+    "tr": "Kameranın içine yabancı gerilim sokmak istemezsin. Röle yalnız iki teli birleştirir; Uno ile kamera arasında tel yoktur, GND bile ayrıdır. Tık sesi kuşu ürkütebilir, kutuyu yemlikten bir iki metre uzağa koy.",
+    "en": "You do not want a strange voltage inside your camera. A relay only joins two wires; nothing connects the Uno with the camera, not even GND. The click may scare the birds, so keep this box a metre or two away from the table."
+   },
+   "pins": [
+    [
+     "relays",
+     "COM1"
+    ],
+    [
+     "relays",
+     "NO1"
+    ],
+    [
+     "relays",
+     "COM2"
+    ],
+    [
+     "relays",
+     "NO2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareketi gör",
+    "en": "See it move"
+   },
+   "text": {
+    "tr": "HC-SR501 sıcak bir şeyin kıpırdadığını birkaç metreden görür ve OUT'u 3 saniye 1 yapar. Küçük kuş için yarım metreye koy. Açıldıktan sonra bir dakika ısınması gerekir.",
+    "en": "The HC-SR501 sees warm things move from some metres away and holds OUT at 1 for 3 seconds. For a small bird put it half a metre away. After switching on it needs a minute to settle."
+   },
+   "pins": [
+    [
+     "pir",
+     "OUT"
+    ],
+    [
+     "pir",
+     "VCC"
+    ],
+    [
+     "pir",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce netle, sonra çek",
+    "en": "Focus, then shoot"
+   },
+   "text": {
+    "tr": "Parmağın da düğmeyi önce yarım basar. Program netlemeyi yarım saniye tutar, sonra çekimi 0,2 saniyelik üç dokunuşla ister. Netleme üç fotoğraf boyunca basılı kalır, yoksa kamera her seferinde yeniden arar.",
+    "en": "Your finger presses the button halfway first, too. The program holds focus for half a second and then asks for the photos with three touches of 0.2 seconds. Focus stays held through all three, or the camera would search again each time."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PIR = 2;\nconst int FOCUS = 8;\nconst int SHUTTER = 9;\nconst int PHOTOS = 3;\nconst unsigned long REST = 10000;      // kuş gidene kadar yeniden çekme\n\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PIR, INPUT);\n  pinMode(FOCUS, OUTPUT);\n  pinMode(SHUTTER, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(PIR) == LOW) return;\n\n  digitalWrite(FOCUS, HIGH);\n  delay(500);\n  for (int i = 0; i < PHOTOS; i++) {\n    digitalWrite(SHUTTER, HIGH);\n    delay(200);\n    digitalWrite(SHUTTER, LOW);\n    delay(800);\n  }\n  digitalWrite(FOCUS, LOW);\n\n  count += PHOTOS;\n  Serial.print(\"Fotoğraf sayısı: \");\n  Serial.println(count);\n  delay(REST);\n}\n",
+  "en": "const int PIR = 2;\nconst int FOCUS = 8;\nconst int SHUTTER = 9;\nconst int PHOTOS = 3;\nconst unsigned long REST = 10000;      // no new photos until the bird has had time to leave\n\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PIR, INPUT);\n  pinMode(FOCUS, OUTPUT);\n  pinMode(SHUTTER, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(PIR) == LOW) return;\n\n  digitalWrite(FOCUS, HIGH);\n  delay(500);\n  for (int i = 0; i < PHOTOS; i++) {\n    digitalWrite(SHUTTER, HIGH);\n    delay(200);\n    digitalWrite(SHUTTER, LOW);\n    delay(800);\n  }\n  digitalWrite(FOCUS, LOW);\n\n  count += PHOTOS;\n  Serial.print(\"Photos so far: \");\n  Serial.println(count);\n  delay(REST);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hafıza kartı bir günde dolar mı?",
+    "en": "Will the memory card be full in a day?"
+   },
+   "answer": {
+    "tr": "En kötü durumda 13,5 saniyede üç fotoğraf, yani saatte 800 eder. 10 MB'lık fotoğraflarla 32 GB dört saatte dolar. REST'i bir dakikaya çıkarırsan bütün gün yeter.",
+    "en": "At worst it takes three photos every 13.5 seconds, 800 an hour. With photos of 10 MB, 32 GB are full in four hours. Set REST to a minute and it lasts the whole day."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "sharp": false,
+    "photo": false
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "sharp": true,
+    "photo": false
+   },
+   "milliamps": {
+    "sharp.A": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "sharp": true,
+    "photo": true
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "sharp": true,
+    "photo": false
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "sharp": true,
+    "photo": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "sharp": true,
+    "photo": true
+   }
+  },
+  {
+   "run": 1.1,
+   "said": "Photos so far: 3",
+   "lit": {
+    "sharp": false,
+    "photo": false
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 4,
+   "unsaid": "Photos",
+   "lit": {
+    "sharp": false,
+    "photo": false
+   }
+  },
+  {
+   "run": 6,
+   "lit": {
+    "sharp": true
+   }
+  }
+ ]
+}

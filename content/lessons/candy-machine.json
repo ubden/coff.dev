@@ -1,0 +1,562 @@
+{
+ "id": "candy-machine",
+ "order": 595,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Şeker makinesi",
+  "en": "A candy machine"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca kepçe tam bir tur döner ve bir şeker düşürür; şeker sıkışırsa makine geri çekilip yeniden dener.",
+  "en": "Press the button and the scoop makes exactly one turn and drops one sweet; if a sweet gets stuck, the machine backs off and tries again."
+ },
+ "project": {
+  "format": 1,
+  "name": "A candy machine",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/mp6550-carrier",
+    "at": [
+     77.47,
+     20.95
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.35,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cam",
+    "item": "omron/ss-5gl",
+    "at": [
+     68.55,
+     -42.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/1094-micro-gearmotor-298-1",
+    "at": [
+     74.55,
+     78.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     189.1,
+     0.44
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+48"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-47"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j42"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "cam",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "cam",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "3,3 voltluk kart, pilli motor",
+    "en": "A 3.3 volt board, a motor on batteries"
+   },
+   "text": {
+    "tr": "Pico'nun pinleri 3,3 volt verir. MP6550 kartı bunu rahat anlar ve motorunu 1,8 volttan 22 volta kadar her kaynakla sürer. Dikkat: girişleri en çok 4,9 volta dayanır, 5 voltluk Uno'ya takma.",
+    "en": "The pins of a Pico give 3.3 volts. The MP6550 board understands that easily and drives its motor from any supply between 1.8 and 22 volts. Careful: its inputs survive 4.9 volts at most, so do not use it with a 5 volt Uno."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaş ama güçlü motor",
+    "en": "Slow but strong"
+   },
+   "text": {
+    "tr": "Bu motorun içindeki dişliler devri 298'de birine indirir. Kepçe bir turu 1,3 saniyede döner ve şekerleri itecek kadar güçlü olur.",
+    "en": "The gears in this motor divide the speed by 298. One turn of the scoop takes 1.3 seconds, and it is strong enough to push sweets."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir tur nerede biter?",
+    "en": "Where does a turn end?"
+   },
+   "text": {
+    "tr": "Mile çıkıntılı bir disk tak; her turda bir kez anahtara bassın. Program önce anahtarın bırakılmasını, sonra yeniden basılmasını bekler. Süre tutsaydı, pil zayıfladıkça kepçe yarım yolda kalırdı.",
+    "en": "Put a disc with one bump on the shaft; it presses the switch once in each turn. The program first waits until the switch is let go and then until it is pressed again. If it only counted the time, the scoop would stop half way when the batteries get weak."
+   },
+   "pins": [
+    [
+     "cam",
+     "COM"
+    ],
+    [
+     "cam",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıkışınca inat etme",
+    "en": "Do not push a stuck sweet"
+   },
+   "text": {
+    "tr": "Anahtar zamanında değişmezse şeker sıkışmıştır. Motor biraz geri döner, sonra yeniden dener. Üç denemede olmazsa durur: tutulan motor 40 mA yerine 360 mA çeker ve ısınır.",
+    "en": "If the switch does not change in time, a sweet is stuck. The motor turns back a little and tries again. After three tries it gives up: a motor that is held takes 360 mA in place of 40 and gets hot."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nahead = Pin(16, Pin.OUT)\nback = Pin(17, Pin.OUT)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\ncam = Pin(19, Pin.IN, Pin.PULL_UP)     # 0: kepçe yerinde\n\n\ndef turn(a, b):\n    ahead.value(a)\n    back.value(b)\n\n\ndef cam_gets(value, limit):\n    start = ticks_ms()\n    while cam.value() != value:\n        if ticks_diff(ticks_ms(), start) > limit:\n            return False\n        sleep_ms(2)\n    return True\n\n\ndef one_sweet():\n    for attempt in range(3):\n        turn(1, 0)\n        done = cam_gets(1, 800) and cam_gets(0, 2500)\n        turn(1, 1)                     # fren\n        sleep_ms(200)\n        if done:\n            return True\n        turn(0, 1)                     # biraz geri\n        sleep_ms(300)\n        turn(1, 1)\n        sleep_ms(200)\n    return False\n\n\nturn(1, 1)\nwhile True:\n    if button.value() == 0:\n        if one_sweet():\n            print(\"Afiyet olsun\")\n        else:\n            print(\"Sıkıştı, kapağı aç\")\n        while button.value() == 0:     # basılı tutmak ikinci şekeri vermez\n            sleep_ms(20)\n    sleep_ms(10)\n",
+  "en": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nahead = Pin(16, Pin.OUT)\nback = Pin(17, Pin.OUT)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\ncam = Pin(19, Pin.IN, Pin.PULL_UP)     # 0: the scoop is home\n\n\ndef turn(a, b):\n    ahead.value(a)\n    back.value(b)\n\n\ndef cam_gets(value, limit):\n    start = ticks_ms()\n    while cam.value() != value:\n        if ticks_diff(ticks_ms(), start) > limit:\n            return False\n        sleep_ms(2)\n    return True\n\n\ndef one_sweet():\n    for attempt in range(3):\n        turn(1, 0)\n        done = cam_gets(1, 800) and cam_gets(0, 2500)\n        turn(1, 1)                     # brake\n        sleep_ms(200)\n        if done:\n            return True\n        turn(0, 1)                     # back a little\n        sleep_ms(300)\n        turn(1, 1)\n        sleep_ms(200)\n    return False\n\n\nturn(1, 1)\nwhile True:\n    if button.value() == 0:\n        if one_sweet():\n            print(\"Enjoy\")\n        else:\n            print(\"Stuck, open the lid\")\n        while button.value() == 0:     # holding it does not give a second one\n            sleep_ms(20)\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çocuklar arka arkaya basmasın istersen?",
+    "en": "What if children should not press again and again?"
+   },
+   "answer": {
+    "tr": "Son şekerin zamanını ticks_ms() ile saklarsın ve aradan beş dakika geçmeden düğmeye cevap vermezsin.",
+    "en": "You keep the time of the last sweet with ticks_ms() and do not answer the button until five minutes have passed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cam": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     42,
+     45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "cam": {}
+   },
+   "run": 0.9,
+   "rpm": {
+    "motor": [
+     42,
+     45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cam": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "said": "Enjoy"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -45,
+     -30
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "rpm": {
+    "motor": [
+     42,
+     45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cam": {}
+   },
+   "run": 0.7,
+   "rpm": {
+    "motor": [
+     42,
+     45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cam": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "said": "Enjoy",
+   "unsaid": "Stuck"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4.1,
+   "unsaid": "Stuck"
+  },
+  {
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "said": "Stuck, open the lid"
+  }
+ ]
+}

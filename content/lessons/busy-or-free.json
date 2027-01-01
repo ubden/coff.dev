@@ -1,0 +1,520 @@
+{
+ "id": "busy-or-free",
+ "order": 580,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kapıdaki meşgul ışığı",
+  "en": "Busy or free"
+ },
+ "summary": {
+  "tr": "Soldaki düğme kırmızı \"meşgul\" ışığını, sağdaki yeşil \"gel\" ışığını yakar; biri yanınca öbürünü bir kondansatör söndürür.",
+  "en": "The left button lights a red \"busy\", the right one a green \"come in\"; when one comes on, a capacitor puts out the other."
+ },
+ "project": {
+  "format": 1,
+  "name": "Busy or free",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "busykey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.75,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g1",
+    "item": "generic/resistor",
+    "at": [
+     102.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "scr1",
+    "item": "littelfuse/c106d",
+    "at": [
+     107.15,
+     17.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k1",
+    "item": "generic/resistor",
+    "at": [
+     112.99,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     130.77,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "busy",
+    "item": "generic/led-5mm",
+    "at": [
+     139.9,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "freekey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     173.95,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g2",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "scr2",
+    "item": "littelfuse/c106d",
+    "at": [
+     183.35,
+     17.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k2",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     206.97,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "free",
+    "item": "generic/led-5mm",
+    "at": [
+     216.1,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     158.03,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d20"
+    ],
+    "to": [
+     "bb",
+     "d7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L+36"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d50"
+    ],
+    "to": [
+     "bb",
+     "d37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c26"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c27"
+    ],
+    "to": [
+     "bb",
+     "c37"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki tristör",
+    "en": "Two thyristors"
+   },
+   "text": {
+    "tr": "Her ışığın altında bir tristör var. Düğme G'ye 0,8 mA verir, tristör açılır ve düğmeyi bıraksan da açık kalır. Işıktan 6 mA geçer.",
+    "en": "There is a thyristor below each light. The button sends 0.8 mA into G, the thyristor opens and stays open when you let go. The light gets 6 mA."
+   },
+   "pins": [
+    [
+     "busykey",
+     "3"
+    ],
+    [
+     "scr1",
+     "G"
+    ],
+    [
+     "scr1",
+     "A"
+    ],
+    [
+     "busy",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tristör nasıl kapanır?",
+    "en": "How do you close a thyristor?"
+   },
+   "text": {
+    "tr": "Açık bir tristör, G'ye ne yaparsan yap kapanmaz. Tek yol, içinden geçen akımı bir an kesmektir.",
+    "en": "Whatever you do to G, an open thyristor does not close. The only way is to stop the current through it for a moment."
+   },
+   "pins": [
+    [
+     "scr1",
+     "A"
+    ],
+    [
+     "scr1",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kondansatör itiyor",
+    "en": "The capacitor gives a push"
+   },
+   "text": {
+    "tr": "Kırmızı yanarken 1 µF'ın sol ucu 1 V'ta, sağ ucu 7 V'ta durur. Yeşilin düğmesine basınca sağ uç birden 1 V'a iner; kondansatör farkı bir anda değiştiremez ve sol ucu 0'ın altına iter. Kırmızının akımı kesilir, tristörü kapanır.",
+    "en": "While red is on, the left end of the 1 µF sits at 1 V and the right end at 7 V. Press the button of green and the right end drops to 1 V at once; a capacitor cannot change its difference in an instant, so it pushes the left end below 0. The current of red stops and its thyristor closes."
+   },
+   "pins": [
+    [
+     "c1",
+     "1"
+    ],
+    [
+     "c1",
+     "2"
+    ],
+    [
+     "scr2",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ne kadar elektrik harcar?",
+    "en": "How much power does it use?"
+   },
+   "answer": {
+    "tr": "Yalnız yanan ışığın 6 mA'i kadar; 440 mAh'lik pil 70 saat dayanır. İki düğmeye uzun kablo takarsan ışık kapının dışında, düğmeler masanda durabilir.",
+    "en": "Only the 6 mA of the light that is on, so a 440 mAh battery lasts 70 hours. With long wires the lights can hang outside the door while the buttons lie on your desk."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "busy": false,
+    "free": false
+   }
+  },
+  {
+   "hold": {
+    "busykey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "busykey": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "busy": true,
+    "free": false
+   },
+   "milliamps": {
+    "busy.A": [
+     5.4,
+     6.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "freekey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "freekey": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "busy": false,
+    "free": true
+   },
+   "milliamps": {
+    "free.A": [
+     5,
+     6.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "busykey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "busykey": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "busy": true,
+    "free": false
+   }
+  }
+ ]
+}

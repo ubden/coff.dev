@@ -1,0 +1,380 @@
+{
+ "id": "message-without-a-wire-across",
+ "order": 581,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Birbirine değmeyen iki devre",
+  "en": "Two circuits that never touch"
+ },
+ "summary": {
+  "tr": "Alt yarıdaki düğme üst yarıdaki ışığı yakar, ama aralarında tek bir kablo bile yoktur: haberi ışık taşır.",
+  "en": "The button in the lower half lights the lamp in the upper half, though not a single wire joins them: light carries the message."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two circuits that never touch",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "other",
+    "item": "generic/battery-9v",
+    "at": [
+     18.25,
+     -80
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key",
+    "item": "generic/push-button-6mm",
+    "at": [
+     104.19,
+     34.61
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     119.43,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "opto",
+    "item": "vishay/4n35",
+    "at": [
+     136.14,
+     27.34
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     120.94,
+     13.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     111.81,
+     26.04
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d14"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f12"
+    ],
+    "to": [
+     "bb",
+     "g18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "other",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "other",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ada",
+    "en": "Two islands"
+   },
+   "text": {
+    "tr": "Breadboard'un alt yarısı dört AA pilden, üst yarısı 9 V'luk pilden beslenir. İkisinin GND'si de ayrıdır. Oluğun üstünden yalnız çip geçer.",
+    "en": "The lower half of the breadboard runs from four AA cells, the upper half from the 9 V battery. Even their GND is separate. Only the chip sits across the groove."
+   },
+   "pins": [
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "other",
+     "-"
+    ],
+    [
+     "opto",
+     "A"
+    ],
+    [
+     "opto",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gönderen",
+    "en": "The sender"
+   },
+   "text": {
+    "tr": "4N35'in içinde görünmeyen ışık veren küçük bir LED vardır. Düğmeye basınca 470 Ω'dan 10 mA geçer ve o LED yanar.",
+    "en": "Inside the 4N35 there is a tiny LED that gives light you cannot see. Press the button and 10 mA flow through the 470 Ω and light it."
+   },
+   "pins": [
+    [
+     "key",
+     "3"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "opto",
+     "A"
+    ],
+    [
+     "opto",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alan",
+    "en": "The receiver"
+   },
+   "text": {
+    "tr": "Karşısında ışığı gören bir transistör vardır. Işık gelince C'den E'ye yol açılır ve sarı LED 7 mA ile yanar.",
+    "en": "Opposite it is a transistor that sees the light. When light comes it opens the way from C to E, and the yellow LED shines with 7 mA."
+   },
+   "pins": [
+    [
+     "opto",
+     "C"
+    ],
+    [
+     "opto",
+     "E"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu ne işe yarar?",
+    "en": "What is this good for?"
+   },
+   "answer": {
+    "tr": "Bir taraf arızalanırsa öbürü zarar görmez. Bilgisayarlı makineler gürültülü motorların haberini, elektronik müzik aletleri de birbirinin notalarını böyle alır.",
+    "en": "If one side breaks, the other one comes to no harm. Machines with a computer read their noisy motors this way, and electronic instruments receive notes from each other."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   },
+   "milliamps": {
+    "opto.A": [
+     -0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "opto.A": [
+     9,
+     11
+    ],
+    "lamp.A": [
+     6,
+     7.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

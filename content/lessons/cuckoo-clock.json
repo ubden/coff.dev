@@ -1,0 +1,520 @@
+{
+ "id": "cuckoo-clock",
+ "order": 604,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Guguklu saat",
+  "en": "A cuckoo clock"
+ },
+ "summary": {
+  "tr": "Her saat başı kuş kapıdan çıkar, saat kaçsa o kadar öter ve içeri girer; gece susar.",
+  "en": "On every hour the bird comes out, calls as many times as the hour and goes back in; at night it is quiet."
+ },
+ "project": {
+  "format": 1,
+  "name": "A cuckoo clock",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "adafruit/ds3231-breakout",
+    "at": [
+     16.765,
+     -41.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bird",
+    "item": "towerpro/sg92r",
+    "at": [
+     105.9,
+     75.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "speaker",
+    "item": "seeed/grove-speaker",
+    "at": [
+     109.9,
+     -43
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     198,
+     -0.21
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "clock",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e2"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i2"
+    ],
+    "to": [
+     "speaker",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-5"
+    ],
+    "to": [
+     "speaker",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "speaker",
+     "SIG"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "bird",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "bird",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e14"
+    ],
+    "to": [
+     "bb",
+     "f14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bird",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yılda bir iki dakika şaşan saat",
+    "en": "A clock that is off by a minute a year"
+   },
+   "text": {
+    "tr": "DS3231 kendi sıcaklığını ölçer ve ona göre kendini düzeltir; yılda en çok bir iki dakika şaşar. Elektrik kesilince küçük piliyle saymaya devam eder.",
+    "en": "The DS3231 measures its own temperature and corrects itself; in a year it is off by a minute or two at most. In a power cut it goes on counting with its little battery."
+   },
+   "pins": [
+    [
+     "clock",
+     "VIN"
+    ],
+    [
+     "clock",
+     "GND"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kuş bir servonun kolunda",
+    "en": "The bird sits on a servo arm"
+   },
+   "text": {
+    "tr": "Kartondan bir kuşu servonun koluna yapıştır. 0 derecede duvarın arkasında durur, 90 derecede kapıdan bakar. Servonun kendi pili var; dönerken karttan akım çalmaz.",
+    "en": "Glue a bird of card to the arm of the servo. At 0 degrees it hides behind the wall, at 90 degrees it looks out of the door. The servo has its own batteries, so it does not steal current from the board."
+   },
+   "pins": [
+    [
+     "bird",
+     "VCC"
+    ],
+    [
+     "bird",
+     "GND"
+    ],
+    [
+     "bird",
+     "Signal"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gu-guk",
+    "en": "Cuck-oo"
+   },
+   "text": {
+    "tr": "Gerçek guguk kuşu iki nota söyler, ikincisi daha pestir. Burada 784 Hz ve 659 Hz, yani sol ve mi. Grove hoparlörün içinde küçük bir yükselteç var, sinyali doğrudan pinden alır.",
+    "en": "A real cuckoo sings two notes, the second one lower. Here they are 784 Hz and 659 Hz, a G and an E. The Grove speaker has a little amplifier inside and takes the signal straight from a pin."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "VCC"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat başında bir kez",
+    "en": "Only once an hour"
+   },
+   "text": {
+    "tr": "Dakika 0 bir dakika sürer. Program hangi saatte öttüğünü aklında tutar, yoksa kuş 60 saniye boyunca çıkıp dururdu. Denemek için seri ekrana 14 59 55 yaz: beş saniye sonra kuş üç kez öter.",
+    "en": "Minute 0 lasts a whole minute. The program remembers the hour it has called, or the bird would come out again and again for 60 seconds. To try it, type 14 59 55 into the serial window: five seconds later the bird calls three times."
+   },
+   "pins": [
+    [
+     "uno",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <RTClib.h>\n#include <Servo.h>\n\nconst int SPEAKER = 8;\nconst int BIRD = 9;\nconst int INSIDE = 0;                  // derece\nconst int OUTSIDE = 90;\n\nRTC_DS3231 rtc;\nServo bird;\nint called = -1;                       // son ötülen saat\n\nvoid setup() {\n  Serial.begin(9600);\n  bird.attach(BIRD, 750, 2250);\n  bird.write(INSIDE);\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid cuckoo() {\n  tone(SPEAKER, 784, 250);\n  delay(350);\n  tone(SPEAKER, 659, 400);\n  delay(850);\n}\n\nvoid loop() {\n  if (Serial.available()) {            // saati ayarla: 14 59 55\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n    called = -1;\n  }\n\n  DateTime now = rtc.now();\n  bool awake = now.hour() >= 8 && now.hour() <= 21;\n  if (now.minute() == 0 && now.hour() != called && awake) {\n    called = now.hour();\n    bird.write(OUTSIDE);\n    delay(400);\n    for (int i = 0; i < now.twelveHour(); i++) cuckoo();\n    bird.write(INSIDE);\n  }\n  delay(50);\n}\n",
+  "en": "#include <RTClib.h>\n#include <Servo.h>\n\nconst int SPEAKER = 8;\nconst int BIRD = 9;\nconst int INSIDE = 0;                  // degrees\nconst int OUTSIDE = 90;\n\nRTC_DS3231 rtc;\nServo bird;\nint called = -1;                       // the last hour it has called\n\nvoid setup() {\n  Serial.begin(9600);\n  bird.attach(BIRD, 750, 2250);\n  bird.write(INSIDE);\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid cuckoo() {\n  tone(SPEAKER, 784, 250);\n  delay(350);\n  tone(SPEAKER, 659, 400);\n  delay(850);\n}\n\nvoid loop() {\n  if (Serial.available()) {            // set the clock: 14 59 55\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n    called = -1;\n  }\n\n  DateTime now = rtc.now();\n  bool awake = now.hour() >= 8 && now.hour() <= 21;\n  if (now.minute() == 0 && now.hour() != called && awake) {\n    called = now.hour();\n    bird.write(OUTSIDE);\n    delay(400);\n    for (int i = 0; i < now.twelveHour(); i++) cuckoo();\n    bird.write(INSIDE);\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yarım saatlerde bir kez ötsün istersen?",
+    "en": "What if it should call once at every half hour too?"
+   },
+   "answer": {
+    "tr": "now.minute() == 30 için ikinci bir koşul yazar, içinde cuckoo() işlevini bir kez çağırırsın. Onun için de ayrı bir \"öttüm\" notu tutman gerekir.",
+    "en": "You write a second condition for now.minute() == 30 and call cuckoo() once in it. It needs its own note of what it has called as well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "send": "14 59 59\n",
+   "run": 0.5,
+   "degrees": {
+    "bird": [
+     -1,
+     1
+    ]
+   },
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 2,
+   "degrees": {
+    "bird": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "degrees": {
+    "bird": [
+     88,
+     92
+    ]
+   },
+   "sounds": {
+    "speaker": [
+     650,
+     670
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "degrees": {
+    "bird": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "degrees": {
+    "bird": [
+     -1,
+     1
+    ]
+   },
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "send": "2 59 59\n",
+   "run": 3,
+   "degrees": {
+    "bird": [
+     -1,
+     1
+    ]
+   },
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "send": "13 0 0\n",
+   "run": 1,
+   "sounds": {
+    "speaker": [
+     650,
+     670
+    ]
+   },
+   "degrees": {
+    "bird": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "degrees": {
+    "bird": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

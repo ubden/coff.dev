@@ -1,0 +1,467 @@
+{
+ "id": "radio-hide-and-seek",
+ "order": 609,
+ "minutes": 45,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Telsizle saklambaç",
+  "en": "Hide and seek by radio"
+ },
+ "summary": {
+  "tr": "Bir kutu saklanır ve saniyede bir fısıldar; elindeki kutu yaklaştıkça daha ince öter.",
+  "en": "One box hides and whispers once a second; the box in your hand beeps higher the closer you get."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hide and seek by radio",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "radio",
+    "item": "generic/ra-02-breakout",
+    "at": [
+     18.1,
+     -52.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "seeed/grove-speaker",
+    "at": [
+     -74.2,
+     38.95
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "hidden",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     110,
+     0
+    ],
+    "rot": 0,
+    "code": "#include <SPI.h>\n#include <LoRa.h>\n\nconst int BUTTON = 13;\nint count = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  LoRa.setPins(5, -1, -1);             // NSS at 5; RST and DIO0 stay open\n  LoRa.begin(433E6);\n}\n\nvoid loop() {\n  bool hard = digitalRead(BUTTON) == LOW;\n  LoRa.setTxPower(hard ? 2 : 10);      // dBm\n  LoRa.beginPacket();\n  LoRa.print(count++);\n  LoRa.endPacket();\n  delay(1000);\n}\n"
+   },
+   {
+    "uid": "radio2",
+    "item": "generic/ra-02-breakout",
+    "at": [
+     128.1,
+     -52.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     73.72,
+     23.04
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "radio",
+     "3V3"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "radio",
+     "GND3"
+    ],
+    "to": [
+     "esp",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "radio",
+     "NSS"
+    ],
+    "to": [
+     "esp",
+     "GPIO5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "radio",
+     "SCK"
+    ],
+    "to": [
+     "esp",
+     "GPIO18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "radio",
+     "MISO"
+    ],
+    "to": [
+     "esp",
+     "GPIO19"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "radio",
+     "MOSI"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "speaker",
+     "SIG"
+    ],
+    "to": [
+     "esp",
+     "GPIO27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "speaker",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "radio2",
+     "3V3"
+    ],
+    "to": [
+     "hidden",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "radio2",
+     "GND3"
+    ],
+    "to": [
+     "hidden",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "radio2",
+     "NSS"
+    ],
+    "to": [
+     "hidden",
+     "GPIO5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "radio2",
+     "SCK"
+    ],
+    "to": [
+     "hidden",
+     "GPIO18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "radio2",
+     "MISO"
+    ],
+    "to": [
+     "hidden",
+     "GPIO19"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "radio2",
+     "MOSI"
+    ],
+    "to": [
+     "hidden",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "button",
+     "2"
+    ],
+    "to": [
+     "hidden",
+     "GPIO13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "button",
+     "4"
+    ],
+    "to": [
+     "hidden",
+     "GND1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LoRa nedir?",
+    "en": "What is LoRa?"
+   },
+   "text": {
+    "tr": "Ra-02 modülü 433 MHz'te çok yavaş ama çok uzağa konuşur: açık arazide kilometrelerce. Saniyede birkaç kelime yollar, resim ya da ses değil.",
+    "en": "The Ra-02 module talks at 433 MHz, very slowly but very far: kilometres in open country. It carries a few words a second, no pictures and no sound."
+   },
+   "pins": [
+    [
+     "radio",
+     "NSS"
+    ],
+    [
+     "radio",
+     "SCK"
+    ],
+    [
+     "radio",
+     "MISO"
+    ],
+    [
+     "radio",
+     "MOSI"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden ESP32?",
+    "en": "Why an ESP32?"
+   },
+   "text": {
+    "tr": "Modülün pinleri en çok 3,6 volta dayanır. ESP32 3,3 volt konuşur, doğrudan bağlanır; 5 voltluk Uno modülü bozardı. Anteni takmadan hiç gönderme, gücü geri dönüp çipi yakabilir.",
+    "en": "The pins of this module survive 3.6 volts at most. An ESP32 speaks 3.3 volts and connects directly; a 5 volt Uno would kill it. Never send without the antenna: the power turns back and can burn the chip."
+   },
+   "pins": [
+    [
+     "radio",
+     "3V3"
+    ],
+    [
+     "radio",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü ölç",
+    "en": "Measure the strength"
+   },
+   "text": {
+    "tr": "packetRssi gelen sinyalin gücünü dBm ile söyler. -35 çok yakın, -120 neredeyse duyulmaz demektir. Uzaklık iki katına çıkınca açık havada yaklaşık 6 azalır.",
+    "en": "packetRssi tells the strength of the signal in dBm. -35 is very near, -120 can hardly be heard. In the open it falls by about 6 each time the distance doubles."
+   },
+   "pins": [
+    [
+     "radio",
+     "NSS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sese çevir",
+    "en": "Turn it into sound"
+   },
+   "text": {
+    "tr": "Program gücü bir sese çevirir: zayıf sinyal pes, güçlü sinyal ince öter. Üç saniye hiçbir şey gelmezse \"sessizlik\" yazar: fazla uzaklaştın.",
+    "en": "The program turns the strength into a tone: a weak signal is low, a strong one high. When nothing comes for three seconds it writes \"silence\": you are too far away."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "VCC"
+    ],
+    [
+     "speaker",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Sağdaki kutuyu bir taşınabilir şarj cihazıyla sakla. Zor olsun istersen düğmesini bantla: 10 yerine 2 dBm ile, yani altı kat daha zayıf fısıldar. Duvarlar ve bedenin sinyali keser; yerinde yavaşça dön ve dinle.",
+    "en": "Hide the box on the right with a power bank. For a harder game tape its button down: it whispers with 2 dBm in place of 10, about six times weaker. Walls and your own body block the signal, so turn round slowly and listen."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <LoRa.h>\n\nconst int SPEAKER = 27;\nunsigned long lastHeard = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  LoRa.setPins(5, -1, -1);             // NSS 5'te; RST ile DIO0 boşta\n  if (!LoRa.begin(433E6)) {\n    Serial.println(\"Telsiz bulunamadı\");\n    while (true) delay(1000);\n  }\n}\n\nvoid loop() {\n  if (LoRa.parsePacket()) {\n    String number;\n    while (LoRa.available()) number += (char)LoRa.read();\n    int strength = LoRa.packetRssi();  // dBm\n    int pitch = map(strength, -120, -30, 200, 2000);\n    tone(SPEAKER, constrain(pitch, 200, 2000), 500);\n    Serial.printf(\"%s: %d dBm\\n\", number.c_str(), strength);\n    lastHeard = millis();\n  }\n\n  if (millis() - lastHeard > 3000) {\n    Serial.println(\"sessizlik\");\n    lastHeard = millis();\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <LoRa.h>\n\nconst int SPEAKER = 27;\nunsigned long lastHeard = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  LoRa.setPins(5, -1, -1);             // NSS at 5; RST and DIO0 stay open\n  if (!LoRa.begin(433E6)) {\n    Serial.println(\"No radio\");\n    while (true) delay(1000);\n  }\n}\n\nvoid loop() {\n  if (LoRa.parsePacket()) {\n    String number;\n    while (LoRa.available()) number += (char)LoRa.read();\n    int strength = LoRa.packetRssi();  // dBm\n    int pitch = map(strength, -120, -30, 200, 2000);\n    tone(SPEAKER, constrain(pitch, 200, 2000), 500);\n    Serial.printf(\"%s: %d dBm\\n\", number.c_str(), strength);\n    lastHeard = millis();\n  }\n\n  if (millis() - lastHeard > 3000) {\n    Serial.println(\"silence\");\n    lastHeard = millis();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saklanan kutu neden sürekli değil, saniyede bir konuşur?",
+    "en": "Why does the hidden box speak only once a second?"
+   },
+   "answer": {
+    "tr": "Pil için ve başkaları için: bu frekansı herkes paylaşır, kurallar az konuşmayı ve en çok 10 dBm gücü ister. Saniyede bir, yürüyerek aramaya yeter.",
+    "en": "For its battery and for other people: everybody shares this frequency, and the rules ask you to talk little and with no more than 10 dBm. Once a second is enough for somebody on foot."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.3,
+   "said": "-40 dBm",
+   "unsaid": "silence",
+   "sounds": {
+    "speaker": [
+     1780,
+     1820
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": "-48 dBm",
+   "sounds": {
+    "speaker": [
+     1620,
+     1660
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "hidden": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 4,
+   "said": "silence",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "hidden": {}
+   },
+   "run": 1.3,
+   "said": "-40 dBm",
+   "sounds": {
+    "speaker": [
+     1780,
+     1820
+    ]
+   }
+  }
+ ]
+}

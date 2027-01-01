@@ -1,0 +1,553 @@
+{
+ "id": "turn-signals-on-a-jacket",
+ "order": 524,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bisiklet ceketine sinyal",
+  "en": "Turn signals on a jacket"
+ },
+ "summary": {
+  "tr": "Kolundaki düğmeye bas, sırtındaki ışık döneceğin yönü göstersin. Kartın yalnız üç pini var ve üçü yetiyor.",
+  "en": "Press a button on your sleeve and your back shows where you turn. The board has only three pins, and three are enough."
+ },
+ "project": {
+  "format": 1,
+  "name": "Turn signals on a jacket",
+  "items": [
+   {
+    "uid": "gemma",
+    "item": "adafruit/gemma-m0",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "left",
+    "item": "sparkfun/lilypad-led",
+    "at": [
+     -42,
+     -22
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "right",
+    "item": "sparkfun/lilypad-led",
+    "at": [
+     64,
+     -22
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     -24,
+     -21
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     36,
+     -21
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "goLeft",
+    "item": "sparkfun/lilypad-button",
+    "at": [
+     -34,
+     40
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "goRight",
+    "item": "sparkfun/lilypad-button",
+    "at": [
+     54,
+     46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     -20,
+     14
+    ],
+    "rot": 90,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     30,
+     48
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "gemma",
+     "D0"
+    ],
+    "to": [
+     "r3",
+     "2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "r3",
+     "1"
+    ],
+    "to": [
+     "left",
+     "+"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "gemma",
+     "D2"
+    ],
+    "to": [
+     "r4",
+     "1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "r4",
+     "2"
+    ],
+    "to": [
+     "right",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "gemma",
+     "GND"
+    ],
+    "to": [
+     "right",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "right",
+     "-"
+    ],
+    "to": [
+     "goRight",
+     "2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "gemma",
+     "GND"
+    ],
+    "to": [
+     "goLeft",
+     "1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "goLeft",
+     "1"
+    ],
+    "to": [
+     "left",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "gemma",
+     "3V3"
+    ],
+    "to": [
+     "r1",
+     "1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "gemma",
+     "D1"
+    ],
+    "to": [
+     "r1",
+     "2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "gemma",
+     "D1"
+    ],
+    "to": [
+     "r2",
+     "1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "gemma",
+     "D1"
+    ],
+    "to": [
+     "goLeft",
+     "2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "r2",
+     "2"
+    ],
+    "to": [
+     "goRight",
+     "1"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç pin, dört iş",
+    "en": "Three pins, four jobs"
+   },
+   "text": {
+    "tr": "GEMMA M0 madeni para kadardır ve dikilir, ama yalnız üç pini vardır. İki ışık iki pini alır. İki düğmeye tek pin kalır; Uno'da pin çok olduğundan böyle bir şey düşünmezdin.",
+    "en": "The GEMMA M0 is as small as a coin and made for sewing, but it has only three pins. Two lights take two of them, so one pin is left for two buttons. On an Uno with its many pins you would never have to think of this."
+   },
+   "pins": [
+    [
+     "gemma",
+     "D0"
+    ],
+    [
+     "gemma",
+     "D1"
+    ],
+    [
+     "gemma",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilim düğmeyi ele verir",
+    "en": "The voltage gives the button away"
+   },
+   "text": {
+    "tr": "D1 bir dirençle 3,3 V'a bağlıdır: hiçbir düğme basılı değilken 1023 okunur. Sol düğme onu doğrudan GND'ye çeker, 0 okunur. Sağ düğme eşit bir direnç üzerinden çeker, tam ortası okunur: 512.",
+    "en": "D1 is tied to 3.3 V through a resistor and reads 1023 while no button is pressed. The left button pulls it straight to GND: 0. The right one pulls through an equal resistor, so it reads the middle: 512."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "goLeft",
+     "1"
+    ],
+    [
+     "goLeft",
+     "2"
+    ],
+    [
+     "goRight",
+     "1"
+    ],
+    [
+     "goRight",
+     "2"
+    ],
+    [
+     "gemma",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıkları koru",
+    "en": "Go easy on the pins"
+   },
+   "text": {
+    "tr": "GEMMA'nın bir pini rahatça 7 mA verir. LilyPad ışığının üstünde 150 Ω hazırdır; 220 Ω daha ekleyince akım 3 mA'de kalır. Dirençlerin bacaklarını küçük birer halka yap, iplik oradan geçer.",
+    "en": "A pin of the GEMMA gives 7 mA with ease. The LilyPad light carries 150 Ω of its own; with another 220 Ω the current stays at 3 mA. Bend the legs of the resistors into small loops, so that the thread can go through."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "left",
+     "+"
+    ],
+    [
+     "right",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pil ve trafik",
+    "en": "Battery and traffic"
+   },
+   "text": {
+    "tr": "Pil yuvasına yalnız 3,7 V'luk, korumalı bir Li-Po tak; bu kart onu şarj etmez, yıkamadan önce de çıkar. Işık altı kez yanıp söner ve durur, aynı düğmeye yeniden basarsan hemen susar. Yine de kolunla da işaret ver ve bisikletin kendi ışıklarını yak: sürücü bu küçük ışıkları görmeyebilir.",
+    "en": "Into the battery socket goes only a protected 3.7 V Li-Po; this board does not charge it, and take it out before washing. The light blinks six times and stops; press the same button again to stop it at once. Still stretch out your arm and use the lights of your bike: a driver may not see lights as small as these."
+   },
+   "pins": [
+    [
+     "left",
+     "+"
+    ],
+    [
+     "right",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LEFT_LIGHT = 0;\nconst int RIGHT_LIGHT = 2;\nconst int BUTTONS = A0;              // kartta D1 yazar\n\nint light = -1;                      // yanıp sönen ışığın pini, -1: yok\nunsigned long since = 0;\nbool held = false;\n\nvoid setup() {\n  pinMode(LEFT_LIGHT, OUTPUT);\n  pinMode(RIGHT_LIGHT, OUTPUT);\n}\n\nint pressed() {\n  int value = analogRead(BUTTONS);\n  if (value < 200) return LEFT_LIGHT;\n  if (value < 700) return RIGHT_LIGHT;\n  return -1;\n}\n\nvoid loop() {\n  int wish = pressed();\n  if (wish >= 0 && !held) {\n    delay(10);\n    wish = pressed();                          // düğme yerine otursun, sonra karar ver\n    light = wish == light ? -1 : wish;         // aynı düğme: sus\n    since = millis();\n  }\n  held = wish >= 0;\n\n  unsigned long time = millis() - since;\n  if (time > 6 * 700) light = -1;              // altı kez yeter\n  bool on = time % 700 < 350;\n  digitalWrite(LEFT_LIGHT, light == LEFT_LIGHT && on);\n  digitalWrite(RIGHT_LIGHT, light == RIGHT_LIGHT && on);\n  delay(5);\n}\n",
+  "en": "const int LEFT_LIGHT = 0;\nconst int RIGHT_LIGHT = 2;\nconst int BUTTONS = A0;              // marked D1 on the board\n\nint light = -1;                      // pin of the light that blinks, -1: none\nunsigned long since = 0;\nbool held = false;\n\nvoid setup() {\n  pinMode(LEFT_LIGHT, OUTPUT);\n  pinMode(RIGHT_LIGHT, OUTPUT);\n}\n\nint pressed() {\n  int value = analogRead(BUTTONS);\n  if (value < 200) return LEFT_LIGHT;\n  if (value < 700) return RIGHT_LIGHT;\n  return -1;\n}\n\nvoid loop() {\n  int wish = pressed();\n  if (wish >= 0 && !held) {\n    delay(10);\n    wish = pressed();                          // decide once the button has settled\n    light = wish == light ? -1 : wish;         // same button: stop\n    since = millis();\n  }\n  held = wish >= 0;\n\n  unsigned long time = millis() - since;\n  if (time > 6 * 700) light = -1;              // six times are enough\n  bool on = time % 700 < 350;\n  digitalWrite(LEFT_LIGHT, light == LEFT_LIGHT && on);\n  digitalWrite(RIGHT_LIGHT, light == RIGHT_LIGHT && on);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki düğmeye birden basarsan hangisi kazanır?",
+    "en": "Which one wins if you press both buttons?"
+   },
+   "answer": {
+    "tr": "Sol. Sol düğme pini doğrudan GND'ye bağlar; yanındaki direncin artık bir etkisi kalmaz ve 0 okunur.",
+    "en": "The left one. It connects the pin straight to GND, so the resistor beside it has no effect any more and the pin reads 0."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "left": false,
+    "right": false
+   },
+   "volts": {
+    "gemma.D1": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "goRight": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "left": false,
+    "right": true
+   },
+   "volts": {
+    "gemma.D1": [
+     1.55,
+     1.75
+    ]
+   },
+   "milliamps": {
+    "right.+": [
+     2.5,
+     4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "goRight": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "right": false
+   }
+  },
+  {
+   "run": 0.35,
+   "lit": {
+    "right": true
+   }
+  },
+  {
+   "hold": {
+    "goLeft": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "left": true,
+    "right": false
+   },
+   "volts": {
+    "gemma.D1": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "goLeft": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "goLeft": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "goLeft": {}
+   },
+   "run": 0.8,
+   "lit": {
+    "left": false,
+    "right": false
+   }
+  },
+  {
+   "hold": {
+    "goRight": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "goRight": {}
+   },
+   "run": 3.55,
+   "lit": {
+    "left": false,
+    "right": true
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "left": false,
+    "right": false
+   }
+  }
+ ]
+}

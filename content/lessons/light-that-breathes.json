@@ -1,0 +1,650 @@
+{
+ "id": "light-that-breathes",
+ "order": 565,
+ "minutes": 40,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendi kendine nefes alan ışık",
+  "en": "Light that breathes by itself"
+ },
+ "summary": {
+  "tr": "Mavi ışık dört saniyede bir yavaşça parlar ve söner; işi iki yükselteç yapar, program yok.",
+  "en": "A blue light swells and fades every four seconds; two amplifiers do it, without a program."
+ },
+ "project": {
+  "format": 1,
+  "name": "Light that breathes by itself",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     96.57,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/tlc2272cp",
+    "at": [
+     122.17,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     129.59,
+     20.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     119.43,
+     15.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     139.75,
+     18.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     133.99,
+     24.26
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc547b",
+    "at": [
+     145.12,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     159.04,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d13"
+    ],
+    "to": [
+     "bb",
+     "d15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "e15"
+    ],
+    "to": [
+     "bb",
+     "f15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i13"
+    ],
+    "to": [
+     "bb",
+     "i15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "d11"
+    ],
+    "to": [
+     "bb",
+     "d8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e8"
+    ],
+    "to": [
+     "bb",
+     "f8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "h10"
+    ],
+    "to": [
+     "bb",
+     "h8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b11"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "d16"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "h22"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i12"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ortayı bul",
+    "en": "Find the middle"
+   },
+   "text": {
+    "tr": "İki 10 kΩ, 9 V'u ikiye böler: beyaz kabloda 4,5 V vardır. Çipin iki yarısı da kendi işaretini bu ortayla karşılaştırır.",
+    "en": "Two times 10 kΩ divide the 9 V in two: the white wires carry 4.5 V. Both halves of the chip compare their signal with this middle."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "chip",
+     "1IN+"
+    ],
+    [
+     "chip",
+     "2IN-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Birinci yarı rampa çizer",
+    "en": "The first half draws a ramp"
+   },
+   "text": {
+    "tr": "2,2 MΩ'dan her an 4,5 V / 2,2 MΩ = 2 mikroamper geçer. Çip bu akımın hepsini 1 µF kondansatöre gönderir, bu yüzden 1OUT saniyede 2 V düz bir çizgiyle iner ya da çıkar. Buna integratör denir.",
+    "en": "All the time 4.5 V / 2.2 MΩ = 2 microamperes flow through the 2.2 MΩ. The chip sends all of it into the 1 µF capacitor, so 1OUT falls or rises in a straight line, 2 V a second. This is called an integrator."
+   },
+   "pins": [
+    [
+     "r5",
+     "1"
+    ],
+    [
+     "r5",
+     "2"
+    ],
+    [
+     "cap",
+     "1"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkinci yarı yön değiştirir",
+    "en": "The second half turns it round"
+   },
+   "text": {
+    "tr": "2OUT ya 0 ya 9 V'tur. 47 kΩ ile 100 kΩ rampayı izler: rampa 6,6 V'a varınca 2OUT 9 V'a atlar ve rampa inmeye başlar, 2,4 V'ta 0 V olur ve rampa yine çıkar. Bir tur 4,1 saniyedir.",
+    "en": "2OUT is either 0 or 9 V. 47 kΩ and 100 kΩ watch the ramp: when it reaches 6.6 V, 2OUT jumps to 9 V and the ramp goes down; at 2.4 V it becomes 0 V and the ramp goes up again. One round takes 4.1 seconds."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "chip",
+     "2IN+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığa güç ver",
+    "en": "Give the light its power"
+   },
+   "text": {
+    "tr": "Transistörün E bacağı rampayı 0,7 V aşağıdan izler ve LED'in akımını taşır. Mavi LED 3 V ister; onun üstündeki her volt 470 Ω'dan 2 mA geçirir, en parlak anda 6 mA olur. Ucundaki 1 kΩ, B bacağını korur.",
+    "en": "Leg E of the transistor follows the ramp 0.7 V below and carries the current of the LED. A blue LED wants about 3 V; every volt above that sends 2 mA through the 470 Ω, 6 mA at the brightest moment. The 1 kΩ protects leg B."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "r6",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nefes iki kat yavaş olsun istersen?",
+    "en": "How do you make it breathe half as fast?"
+   },
+   "answer": {
+    "tr": "1 µF yerine 2,2 µF takarsın ya da 2,2 MΩ'u iki katına çıkarırsın. Aynı akım daha büyük bir kabı doldurur, rampa yavaşlar.",
+    "en": "Take 2.2 µF in place of 1 µF, or double the 2.2 MΩ. The same current then fills a bigger cup, and the ramp gets slower."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.03,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     1.2,
+     2
+    ]
+   },
+   "volts": {
+    "chip.1IN+": [
+     4.45,
+     4.55
+    ],
+    "chip.1OUT": [
+     4.45,
+     4.6
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "milliamps": {
+    "lamp.A": [
+     5.2,
+     6.6
+    ]
+   },
+   "volts": {
+    "chip.1OUT": [
+     6.3,
+     6.75
+    ]
+   }
+  },
+  {
+   "run": 0.1,
+   "volts": {
+    "chip.2OUT": [
+     8.9,
+     9.05
+    ]
+   }
+  },
+  {
+   "run": 1.8,
+   "lit": {
+    "lamp": false
+   },
+   "volts": {
+    "chip.1OUT": [
+     2.6,
+     2.9
+    ]
+   }
+  },
+  {
+   "run": 0.2,
+   "volts": {
+    "chip.2OUT": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "run": 1.9,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "chip.1OUT": [
+     6.1,
+     6.5
+    ],
+    "chip.2OUT": [
+     -0.05,
+     0.05
+    ]
+   }
+  }
+ ]
+}

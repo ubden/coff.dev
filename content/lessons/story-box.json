@@ -1,0 +1,461 @@
+{
+ "id": "story-box",
+ "order": 611,
+ "minutes": 45,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Figürle çalışan masal kutusu",
+  "en": "A story box for figures"
+ },
+ "summary": {
+  "tr": "Altına çip yapıştırdığın figürü kutuya koy, masalı başlasın; kaldır, sussun; geri koy, kaldığı yerden sürsün.",
+  "en": "Put a figure with a chip under its feet on the box and its story starts; take it away and it stops; put it back and it goes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "A story box for figures",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reader",
+    "item": "generic/rfid-rc522",
+    "at": [
+     -2.05,
+     -78
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "player",
+    "item": "dfrobot/dfplayer-mini",
+    "at": [
+     27.675,
+     84.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     -11.05,
+     124.95
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "reader",
+     "3.3V"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "reader",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "reader",
+     "RST"
+    ],
+    "to": [
+     "esp",
+     "GPIO4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "reader",
+     "SDA"
+    ],
+    "to": [
+     "esp",
+     "GPIO5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "reader",
+     "SCK"
+    ],
+    "to": [
+     "esp",
+     "GPIO18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "reader",
+     "MISO"
+    ],
+    "to": [
+     "esp",
+     "GPIO19"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "reader",
+     "MOSI"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "player",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "player",
+     "RX"
+    ],
+    "to": [
+     "esp",
+     "GPIO17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "player",
+     "TX"
+    ],
+    "to": [
+     "esp",
+     "GPIO16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "player",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "player",
+     "SPK_1"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "player",
+     "SPK_2"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "player",
+     "BUSY"
+    ],
+    "to": [
+     "esp",
+     "GPIO21"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pilsiz konuşan çip",
+    "en": "A chip that talks without a battery"
+   },
+   "text": {
+    "tr": "RC522 küçük bir alan yayar; 2-3 cm içine giren etiket gücünü bu alandan alır ve numarasını söyler. Etiketi bir oyuncağın altına yapıştır. Metalin üstünde çalışmaz.",
+    "en": "The RC522 makes a small field; a tag within 2 or 3 cm takes its power from this field and tells its number. Glue the tag under a toy. It does not work on metal."
+   },
+   "pins": [
+    [
+     "reader",
+     "SDA"
+    ],
+    [
+     "reader",
+     "SCK"
+    ],
+    [
+     "reader",
+     "MOSI"
+    ],
+    [
+     "reader",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her şey 3,3 volt",
+    "en": "All at 3.3 volts"
+   },
+   "text": {
+    "tr": "Okuyucu en çok 3,6 volta dayanır; bu yüzden 3,3 voltluk ESP32 kullandık. Çalar 5 volttan beslenir ama 3,3 voltluk sinyalle konuşur.",
+    "en": "The reader survives 3.6 volts at most, so we use an ESP32 with its 3.3 volts. The player is fed with 5 volts but talks with 3.3 volt signals."
+   },
+   "pins": [
+    [
+     "reader",
+     "3.3V"
+    ],
+    [
+     "player",
+     "VCC"
+    ],
+    [
+     "player",
+     "RX"
+    ],
+    [
+     "player",
+     "TX"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Masalları koy",
+    "en": "Put the stories in"
+   },
+   "text": {
+    "tr": "Masalı telefonunla kaydet ya da büyükannene okut. Dosyaları hafıza kartındaki MP3 klasörüne 0001.mp3, 0002.mp3 diye kopyala. Hoparlör doğrudan çalara bağlanır.",
+    "en": "Record the stories with your phone, or ask your grandmother to read them. Copy the files into the folder MP3 of the memory card as 0001.mp3, 0002.mp3. The speaker goes straight to the player."
+   },
+   "pins": [
+    [
+     "player",
+     "SPK_1"
+    ],
+    [
+     "player",
+     "SPK_2"
+    ],
+    [
+     "player",
+     "BUSY"
+    ],
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "speaker",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeni figür tanıt",
+    "en": "Teach it a new figure"
+   },
+   "text": {
+    "tr": "Tanımadığı bir figür gelince kutu numarasını seri ekrana yazar. Bu numarayı FIGURES listesine ekle; listedeki sırası dosyanın numarasıdır.",
+    "en": "When the box does not know a figure, it writes its number into the serial window. Add that number to the list FIGURES; its place in the list is the number of the file."
+   },
+   "pins": [
+    [
+     "reader",
+     "RST"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hâlâ orada mı?",
+    "en": "Is it still there?"
+   },
+   "text": {
+    "tr": "Bir etiket soruya yalnız iki seferde bir cevap verir, bu çipin kuralıdır. Program o yüzden iki kez sorar. Cevap yoksa figür kalkmış demektir ve masal duraklar.",
+    "en": "A tag answers only every second question; that is a rule of these chips. So the program asks twice. No answer means the figure is gone, and the story pauses."
+   },
+   "pins": [
+    [
+     "reader",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <MFRC522.h>\n#include <DFRobotDFPlayerMini.h>\n\nconst byte FIGURES[][4] = {\n  {0xDE, 0xAD, 0xBE, 0xEF},            // 1: ayı\n  {0x04, 0x7A, 0x31, 0xC2},            // 2: robot\n};\nconst int COUNT = 2;\n\nMFRC522 reader(5, 4);                  // SDA, RST\nDFRobotDFPlayerMini player;\nconst int BUSY = 21;                   // masal sürerken 0\nint story = 0;\nbool playing = false;\nunsigned long started = 0;\n\nvoid setup() {\n  pinMode(BUSY, INPUT);\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);\n  SPI.begin();\n  reader.PCD_Init();\n  player.begin(Serial2);\n  player.volume(15);                   // en çok 30\n}\n\nint whoIsIt() {\n  for (int i = 0; i < COUNT; i++) {\n    if (memcmp(reader.uid.uidByte, FIGURES[i], 4) == 0) return i + 1;\n  }\n  Serial.print(\"Yeni figür:\");\n  for (int i = 0; i < 4; i++) Serial.printf(\" 0x%02X\", reader.uid.uidByte[i]);\n  Serial.println();\n  return 0;\n}\n\nvoid loop() {\n  bool there = reader.PICC_IsNewCardPresent() || reader.PICC_IsNewCardPresent();\n\n  if (there && !playing && reader.PICC_ReadCardSerial()) {\n    int who = whoIsIt();\n    if (who > 0) {\n      if (who == story) player.start();          // kaldığı yerden\n      else player.playMp3Folder(who);\n      story = who;\n      playing = true;\n      started = millis();\n    }\n  } else if (!there && playing) {\n    player.pause();\n    playing = false;\n  }\n\n  if (playing && millis() - started > 1000 && digitalRead(BUSY) == HIGH) {\n    story = 0;                         // masal bitti, bir daha baştan başlasın\n  }\n  delay(200);\n}\n",
+  "en": "#include <SPI.h>\n#include <MFRC522.h>\n#include <DFRobotDFPlayerMini.h>\n\nconst byte FIGURES[][4] = {\n  {0xDE, 0xAD, 0xBE, 0xEF},            // 1: the bear\n  {0x04, 0x7A, 0x31, 0xC2},            // 2: the robot\n};\nconst int COUNT = 2;\n\nMFRC522 reader(5, 4);                  // SDA, RST\nDFRobotDFPlayerMini player;\nconst int BUSY = 21;                   // 0 while a story is running\nint story = 0;\nbool playing = false;\nunsigned long started = 0;\n\nvoid setup() {\n  pinMode(BUSY, INPUT);\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);\n  SPI.begin();\n  reader.PCD_Init();\n  player.begin(Serial2);\n  player.volume(15);                   // 30 at most\n}\n\nint whoIsIt() {\n  for (int i = 0; i < COUNT; i++) {\n    if (memcmp(reader.uid.uidByte, FIGURES[i], 4) == 0) return i + 1;\n  }\n  Serial.print(\"New figure:\");\n  for (int i = 0; i < 4; i++) Serial.printf(\" 0x%02X\", reader.uid.uidByte[i]);\n  Serial.println();\n  return 0;\n}\n\nvoid loop() {\n  bool there = reader.PICC_IsNewCardPresent() || reader.PICC_IsNewCardPresent();\n\n  if (there && !playing && reader.PICC_ReadCardSerial()) {\n    int who = whoIsIt();\n    if (who > 0) {\n      if (who == story) player.start();          // go on\n      else player.playMp3Folder(who);\n      story = who;\n      playing = true;\n      started = millis();\n    }\n  } else if (!there && playing) {\n    player.pause();\n    playing = false;\n  }\n\n  if (playing && millis() - started > 1000 && digitalRead(BUSY) == HIGH) {\n    story = 0;                         // the story is over, next time from the start\n  }\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Masal etiketin içinde mi?",
+    "en": "Is the story inside the tag?"
+   },
+   "answer": {
+    "tr": "Hayır. Etikete ancak 1 kilobayt sığar, on dakikalık bir masal ise 10 megabayt tutar. Etiket yalnız numarasını söyler, masal çaların hafıza kartındadır.",
+    "en": "No. Only 1 kilobyte fits into the tag, and a story of ten minutes takes 10 megabytes. The tag just tells its number, the story is on the memory card of the player."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "volts": {
+    "player.BUSY": [
+     3,
+     3.4
+    ]
+   },
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   },
+   "unsaid": "New figure"
+  },
+  {
+   "run": 2,
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "player.BUSY": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "volts": {
+    "player.BUSY": [
+     0,
+     0.2
+    ]
+   },
+   "sounds": {
+    "speaker": [
+     1030,
+     1060
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "volts": {
+    "player.BUSY": [
+     3,
+     3.4
+    ]
+   },
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

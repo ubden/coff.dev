@@ -1,0 +1,1015 @@
+{
+ "id": "clap-counter",
+ "order": 563,
+ "minutes": 60,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Alkış sayan rakam",
+  "en": "A digit that counts claps"
+ },
+ "summary": {
+  "tr": "Her alkışta rakam bir artar; alkışın titremesi ve yankısı ikinci kez sayılmaz.",
+  "en": "The digit goes up by one at every clap, and the crackle and echo of a clap do not count twice."
+ },
+ "project": {
+  "format": 1,
+  "name": "A digit that counts claps",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reg",
+    "item": "stmicroelectronics/l78l05acz",
+    "at": [
+     105.66,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     114.85,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 330
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     97.07,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "ear",
+    "item": "generic/sound-sensor-ky-037",
+    "at": [
+     108.95,
+     -39.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     127.55,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 470
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     128.23,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680000
+    }
+   },
+   {
+    "uid": "pulse",
+    "item": "texas-instruments/cd14538be",
+    "at": [
+     146.21,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "zero",
+    "item": "generic/push-button-6mm",
+    "at": [
+     166.33,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     171.41,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "count",
+    "item": "texas-instruments/cd4026be",
+    "at": [
+     184.31,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "bourns/4116r-1-331lf",
+    "at": [
+     207.17,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "digit",
+    "item": "kingbright/sc56-11",
+    "at": [
+     231.7,
+     20.505
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "c7"
+    ],
+    "to": [
+     "bb",
+     "c9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "ear",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "ear",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "ear",
+     "DO"
+    ],
+    "to": [
+     "bb",
+     "h17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "bb",
+     "c22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "d31"
+    ],
+    "to": [
+     "bb",
+     "h35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "g37"
+    ],
+    "to": [
+     "bb",
+     "g43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "h38"
+    ],
+    "to": [
+     "bb",
+     "h44"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "i39"
+    ],
+    "to": [
+     "bb",
+     "i45"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "i41"
+    ],
+    "to": [
+     "bb",
+     "g47"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "a48"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "b40"
+    ],
+    "to": [
+     "bb",
+     "b49"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "d43"
+    ],
+    "to": [
+     "bb",
+     "a58"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "c44"
+    ],
+    "to": [
+     "bb",
+     "c53"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "i59"
+    ],
+    "to": [
+     "bb",
+     "i53"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "c45"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "a51"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "e51"
+    ],
+    "to": [
+     "bb",
+     "f51"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "j58"
+    ],
+    "to": [
+     "bb",
+     "j51"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "b47"
+    ],
+    "to": [
+     "bb",
+     "a56"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "g48"
+    ],
+    "to": [
+     "bb",
+     "j56"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "g49"
+    ],
+    "to": [
+     "bb",
+     "i55"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "5 volt hazırla",
+    "en": "Make 5 volts"
+   },
+   "text": {
+    "tr": "Mikrofon modülü en çok 5 V ister. L78L05, 9 V'luk pilden 5 V yapar; yanındaki 330 nF ile 100 nF onu sakin tutar. Kırmızı hatta artık 5 V vardır.",
+    "en": "The microphone module wants 5 V at most. An L78L05 makes 5 V out of the 9 V battery, and the 330 nF and 100 nF beside it keep it calm. The red rail now has 5 V."
+   },
+   "pins": [
+    [
+     "reg",
+     "IN"
+    ],
+    [
+     "reg",
+     "GND"
+    ],
+    [
+     "reg",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alkışı duy",
+    "en": "Hear the clap"
+   },
+   "text": {
+    "tr": "Ses, sınırı geçince modülün DO çıkışı 1 olur. Sınırı üstündeki vidayla ayarla: sessizlikte ışığı sönük kalsın, alkışta yansın.",
+    "en": "When the sound passes the limit, output DO of the module becomes 1. Set the limit with its screw: the light on the module should stay off in silence and flash when you clap."
+   },
+   "pins": [
+    [
+     "ear",
+     "DO"
+    ],
+    [
+     "ear",
+     "VCC"
+    ],
+    [
+     "ear",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir alkış, bir vuruş",
+    "en": "One clap, one pulse"
+   },
+   "text": {
+    "tr": "Alkış yüzlerce küçük dalgadan oluşur ve odada yankılanır; DO bu sırada birkaç kez açılıp kapanabilir. CD14538 ilk sesle birlikte Q1'i 1 yapar ve son sesten sonra 680 kΩ × 0,47 µF = 0,32 saniye daha bırakmaz.",
+    "en": "A clap is made of hundreds of small waves and echoes in the room, so DO can go on and off several times. The CD14538 sets Q1 to 1 at the first sound and holds it for another 680 kΩ × 0.47 µF = 0.32 seconds after the last one."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "c3",
+     "1"
+    ],
+    [
+     "pulse",
+     "Q1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Say ve göster",
+    "en": "Count and show"
+   },
+   "text": {
+    "tr": "CD4026 her yükselen vuruşta bir ekler ve rakamı kendisi çizer. Çizgilerin dirençleri kutunun içindedir. Düğme sayıyı sıfırlar.",
+    "en": "The CD4026 adds one at every rising pulse and draws the digit by itself. The resistors for the bars are in the box. The button sets the count back to zero."
+   },
+   "pins": [
+    [
+     "count",
+     "CLOCK"
+    ],
+    [
+     "count",
+     "RESET"
+    ],
+    [
+     "digit",
+     "a"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saniyede beş kez alkışlarsan ne görürsün?",
+    "en": "What do you see when you clap five times a second?"
+   },
+   "answer": {
+    "tr": "Yalnız 1. Alkışların arası 0,2 saniyedir, yani Q1 hiç 0'a dönemez. Daha hızlı saymak için 680 kΩ'u 220 kΩ yap; vuruş 0,1 saniyeye iner, ama yankılı odada fazla sayabilir.",
+    "en": "Only a 1. The claps are 0.2 seconds apart, so Q1 never gets back to 0. To count faster, use 220 kΩ in place of the 680 kΩ; the pulse is then 0.1 seconds long, but in a room with an echo it may count too many."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "zero": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "reg.OUT": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "zero": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.f": true,
+    "digit.g": false
+   },
+   "volts": {
+    "pulse.Q1": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 90
+     }
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "digit.a": false,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": false
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.05,
+   "volts": {
+    "pulse.Q1": [
+     4.7,
+     5.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 70
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.28,
+   "volts": {
+    "pulse.Q1": [
+     4.7,
+     5.05
+    ]
+   }
+  },
+  {
+   "run": 0.1,
+   "volts": {
+    "pulse.Q1": [
+     -0.05,
+     0.1
+    ]
+   },
+   "lit": {
+    "digit.a": false,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.g": false
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 90
+     }
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": false,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": false,
+    "digit.g": true
+   }
+  }
+ ]
+}

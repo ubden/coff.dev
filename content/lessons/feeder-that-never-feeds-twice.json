@@ -1,0 +1,436 @@
+{
+ "id": "feeder-that-never-feeds-twice",
+ "order": 605,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "İki kez yem vermeyen kutu",
+  "en": "A feeder that never feeds twice"
+ },
+ "summary": {
+  "tr": "Balıklara her gün 9:00'da bir kez yem verir; elektrik kesilse de bugün yem verip vermediğini unutmaz.",
+  "en": "It feeds the fish once a day at 9:00, and even after a power cut it remembers whether today is done."
+ },
+ "project": {
+  "format": 1,
+  "name": "A feeder that never feeds twice",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/tiny-rtc-ds1307",
+    "at": [
+     9.465,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drum",
+    "item": "hitec/hs-422",
+    "at": [
+     102,
+     75.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     198,
+     -0.21
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "e2"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "drum",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "drum",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "e14"
+    ],
+    "to": [
+     "bb",
+     "f14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "drum",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yarım tur, bir öğün",
+    "en": "Half a turn, one meal"
+   },
+   "text": {
+    "tr": "Küçük bir kutunun yan yüzüne bir delik aç ve kutuyu servonun koluna tak. Delik yukarıdayken yem durur; HS-422 onu yarım tur çevirince bir tutam yem suya düşer.",
+    "en": "Make a hole in the side of a small box and fix the box to the servo arm. With the hole on top the food stays in; when the HS-422 turns it by half a turn, a pinch of food falls into the water."
+   },
+   "pins": [
+    [
+     "drum",
+     "Signal"
+    ],
+    [
+     "drum",
+     "VCC"
+    ],
+    [
+     "drum",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Balığa fazla yem zarar verir",
+    "en": "Too much food harms the fish"
+   },
+   "text": {
+    "tr": "Yenmeyen yem suyu bozar. \"Saat 9:00 oldu mu?\" diye bakan bir program, 9:00'dan sonra elektrik gidip gelince günü bilmez ve yeniden yem verir.",
+    "en": "Food that nobody eats spoils the water. A program that only asks \"is it past 9:00?\" does not know what happened today: when the power goes and comes back after 9:00, it feeds again."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saatin küçük not defteri",
+    "en": "The little notebook in the clock"
+   },
+   "text": {
+    "tr": "DS1307 yalnız saati saymaz; içinde 56 baytlık bir bellek vardır. İkisi de modülün düğme piliyle yaşar. Program yem verdiği günü oraya yazar.",
+    "en": "The DS1307 does not only count the time; it also holds a memory of 56 bytes. Both live on the coin cell of the module. The program writes down there the day it has fed."
+   },
+   "pins": [
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce yaz, sonra ver",
+    "en": "Write first, then feed"
+   },
+   "text": {
+    "tr": "Elektrik tam yem verirken kesilirse ne olur? Gün önceden yazıldığı için en kötüsü bir öğün atlanır. Tersi olsaydı balıklar iki öğün alırdı; bir gün aç kalmak balığa zarar vermez.",
+    "en": "What if the power fails in the middle of a meal? The day is already written down, so at worst one meal is missed. The other way round the fish would get two; one hungry day does a fish no harm."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Seri ekrana gün, saat, dakika, saniye yaz: 5 8 59 57. Üç saniye sonra yem düşer. RESET'e bas: ikinci kez düşmez. 6 8 59 57 yazınca yeni gün başlar.",
+    "en": "Type day, hour, minute and second into the serial window: 5 8 59 57. Three seconds later the food falls. Press RESET: it does not fall again. With 6 8 59 57 a new day begins."
+   },
+   "pins": [
+    [
+     "uno",
+     "RESET"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <RTClib.h>\n#include <Servo.h>\n\nconst int DRUM = 9;\nconst int MEAL = 9 * 60;               // 9:00, gece yarısından beri dakika\nconst int NOTE = 0;                    // bellekteki yeri\n\nRTC_DS1307 rtc;\nServo drum;\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  drum.attach(DRUM, 500, 2500);\n  drum.write(0);\n}\n\nvoid feed() {\n  drum.write(165);                     // bu servoda 165 yarım tur eder: delik aşağıda\n  delay(1200);\n  drum.write(0);\n  Serial.println(\"Yem verildi\");\n}\n\nvoid loop() {\n  if (Serial.available()) {            // gün saat dakika saniye\n    int day = Serial.parseInt();\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, day, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  bool time = now.hour() * 60 + now.minute() >= MEAL;\n  if (time && rtc.readnvram(NOTE) != now.day()) {\n    rtc.writenvram(NOTE, now.day());\n    feed();\n  }\n  delay(100);\n}\n",
+  "en": "#include <RTClib.h>\n#include <Servo.h>\n\nconst int DRUM = 9;\nconst int MEAL = 9 * 60;               // 9:00 in minutes since midnight\nconst int NOTE = 0;                    // its place in the memory\n\nRTC_DS1307 rtc;\nServo drum;\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  drum.attach(DRUM, 500, 2500);\n  drum.write(0);\n}\n\nvoid feed() {\n  drum.write(165);                     // with this servo 165 is half a turn: the hole looks down\n  delay(1200);\n  drum.write(0);\n  Serial.println(\"Fed\");\n}\n\nvoid loop() {\n  if (Serial.available()) {            // day hour minute second\n    int day = Serial.parseInt();\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, day, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  bool time = now.hour() * 60 + now.minute() >= MEAL;\n  if (time && rtc.readnvram(NOTE) != now.day()) {\n    rtc.writenvram(NOTE, now.day());\n    feed();\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik 8:50'de kesilip 11:00'de gelirse ne olur?",
+    "en": "What happens when the power goes at 8:50 and comes back at 11:00?"
+   },
+   "answer": {
+    "tr": "Saat 9:00'u geçmiştir ve notta hâlâ dünün günü yazar. Program yemi hemen, iki saat geç verir.",
+    "en": "It is past 9:00 and the note still says yesterday. The program feeds at once, two hours late."
+   }
+  }
+ ],
+ "check": [
+  {
+   "send": "5 8 59 59\n",
+   "run": 0.8,
+   "degrees": {
+    "drum": [
+     -1,
+     1
+    ]
+   },
+   "unsaid": "Fed"
+  },
+  {
+   "run": 1.3,
+   "degrees": {
+    "drum": [
+     176,
+     182
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "degrees": {
+    "drum": [
+     -1,
+     1
+    ]
+   },
+   "said": "Fed"
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 2,
+   "degrees": {
+    "drum": [
+     -1,
+     1
+    ]
+   },
+   "unsaid": "Fed"
+  },
+  {
+   "send": "6 11 0 0\n",
+   "run": 1,
+   "degrees": {
+    "drum": [
+     176,
+     182
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "degrees": {
+    "drum": [
+     -1,
+     1
+    ]
+   },
+   "said": "Fed"
+  }
+ ]
+}

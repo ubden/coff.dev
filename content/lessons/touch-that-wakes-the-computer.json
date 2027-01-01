@@ -1,0 +1,258 @@
+{
+ "id": "touch-that-wakes-the-computer",
+ "order": 634,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bilgisayarı uyandıran dokunuş",
+  "en": "A touch that wakes the computer"
+ },
+ "summary": {
+  "tr": "Masanın altına yapıştırdığın bir dokunma sensörü, kapalı bilgisayarı ağ kablosundan açar.",
+  "en": "A touch sensor under your desk switches on a sleeping computer through its network cable."
+ },
+ "project": {
+  "format": 1,
+  "name": "A touch that wakes the computer",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-s2-devkitm-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "touch",
+    "item": "seeed/grove-touch",
+    "at": [
+     -50,
+     17.73
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pc",
+    "item": "espressif/esp32-s3-devkitm-1",
+    "at": [
+     60.4,
+     -4.525
+    ],
+    "rot": 180,
+    "code": "\n#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int LAMP = 4;\nWiFiUDP udp;\nbyte mine[6];\n\nvoid setup() {\n  pinMode(LAMP, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  WiFi.macAddress(mine);\n  udp.begin(9);\n}\n\nvoid loop() {\n  delay(10);\n  if (udp.parsePacket() != 102) return;\n  byte packet[102];\n  udp.read(packet, 102);\n  for (int i = 0; i < 102; i++) {\n    byte expected = i < 6 ? 0xFF : mine[i % 6];\n    if (packet[i] != expected) return;\n  }\n  digitalWrite(LAMP, HIGH);\n}\n"
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0021",
+    "at": [
+     114.8,
+     14.65
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "touch",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "touch",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "touch",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pc",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pc",
+     "GND1"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pc",
+     "GPIO4"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Görünmeyen düğme",
+    "en": "A button nobody sees"
+   },
+   "text": {
+    "tr": "Sensörü masanın kenarının altına yapıştır, parmağın ona alttan değsin. İnce plastiğin arkasından da duyar ama kalın masa tahtasından duymaz. Dokununca GPIO4'e 3,3 V verir.",
+    "en": "Stick the sensor under the edge of the desk, where your finger reaches it from below. It feels through thin plastic too, but not through a thick table top. When you touch it, it gives 3.3 V to GPIO4."
+   },
+   "pins": [
+    [
+     "touch",
+     "VCC"
+    ],
+    [
+     "touch",
+     "GND"
+    ],
+    [
+     "touch",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyuyan bilgisayar dinler",
+    "en": "A sleeping computer listens"
+   },
+   "text": {
+    "tr": "Kapalı bir bilgisayarın ağ kartı azıcık akımla açık kalır. Kendi adresini 16 kez arka arkaya duyunca ana kartı uyandırır. Bunun adı Wake on LAN'dır.",
+    "en": "The network card of a computer stays on with a little power, even when the computer is off. When it hears its own address 16 times in a row, it wakes the rest. This is called Wake on LAN."
+   }
+  },
+  {
+   "title": {
+    "tr": "102 baytlık sihirli paket",
+    "en": "A magic packet of 102 bytes"
+   },
+   "text": {
+    "tr": "Önce 6 tane FF gider, sonra 6 baytlık adres 16 kez: 6 + 96 = 102. Kapalı bir bilgisayarın IP adresi yoktur, bu yüzden paket ağdaki herkese yollanır.",
+    "en": "First come 6 times FF, then the address of 6 bytes 16 times: 6 + 96 = 102. A computer that is off has no IP address, so the packet goes to everybody in the network."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi bilgisayarın için",
+    "en": "For your own computer"
+   },
+   "text": {
+    "tr": "Burada bilgisayarı ikinci kart oynar: uyanınca güç ışığı yanar. Gerçekte BIOS'ta Wake on LAN'ı aç ve ağ kablosu kullan. Windows'ta getmac yazınca çıkan adresi COMPUTER satırına yaz.",
+    "en": "Here the second board plays the computer: when it wakes, its power light goes on. For a real one switch on Wake on LAN in the BIOS and use a network cable. On Windows the command getmac shows the address; write it into the line COMPUTER."
+   },
+   "pins": [
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ],
+    [
+     "lamp",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int TOUCH = 4;\nbyte COMPUTER[6] = {0x24, 0x6F, 0x28, 0x00, 0x0D, 0xF3};   // uyanacak bilgisayarın adresi\n\nWiFiUDP udp;\n\nvoid wake() {\n  udp.beginPacket(WiFi.broadcastIP(), 9);                  // ağdaki herkese, 9. kapıya\n  for (int i = 0; i < 6; i++) udp.write(0xFF);\n  for (int i = 0; i < 16; i++) udp.write(COMPUTER, 6);\n  udp.endPacket();\n  Serial.println(\"Uyan\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TOUCH, INPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid loop() {\n  if (digitalRead(TOUCH) == HIGH) {\n    wake();\n    while (digitalRead(TOUCH) == HIGH) delay(20);\n  }\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int TOUCH = 4;\nbyte COMPUTER[6] = {0x24, 0x6F, 0x28, 0x00, 0x0D, 0xF3};   // the address of the computer to wake\n\nWiFiUDP udp;\n\nvoid wake() {\n  udp.beginPacket(WiFi.broadcastIP(), 9);                  // to everybody in the network, port 9\n  for (int i = 0; i < 6; i++) udp.write(0xFF);\n  for (int i = 0; i < 16; i++) udp.write(COMPUTER, 6);\n  udp.endPacket();\n  Serial.println(\"Wake up!\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TOUCH, INPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid loop() {\n  if (digitalRead(TOUCH) == HIGH) {\n    wake();\n    while (digitalRead(TOUCH) == HIGH) delay(20);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Evde üç bilgisayar var. Paket hepsine gidiyor, neden yalnız biri uyanır?",
+    "en": "There are three computers in the house and all get the packet. Why does only one wake up?"
+   },
+   "answer": {
+    "tr": "Her ağ kartının dünyada tek olan bir adresi vardır. Her biri pakette kendi adresini arar; bulamayan uyumaya devam eder.",
+    "en": "Every network card has an address of its own. Each one looks for that address in the packet, and those that do not find it go on sleeping."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 4,
+   "volts": {
+    "lamp.D": [
+     -0.05,
+     0.1
+    ]
+   },
+   "unsaid": "Wake"
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Wake up!",
+   "volts": {
+    "lamp.D": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Wake"
+  }
+ ]
+}

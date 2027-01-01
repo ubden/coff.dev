@@ -1,0 +1,315 @@
+{
+ "id": "tower-solves-itself",
+ "order": 657,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kendini çözen kule",
+  "en": "The tower that solves itself"
+ },
+ "summary": {
+  "tr": "Hanoi kulesi: dört disk tek tek karşıya taşınır, büyük disk küçüğün üstüne hiç konmaz. Bulmacayı beş satırlık bir fonksiyon çözer.",
+  "en": "The Towers of Hanoi: four disks move across one by one, and never a large one onto a smaller one. A function of five lines solves the puzzle."
+ },
+ "project": {
+  "format": 1,
+  "name": "The tower that solves itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-rp2350",
+    "at": [
+     1.14,
+     14.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     59.09,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wing",
+    "item": "adafruit/featherwing-matrix-8x16",
+    "at": [
+     71.12,
+     14.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j45"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Matris 3V, GND, SCL ve SDA ile bağlanır. Düğme D25 ile GND arasındadır; basınca kule karşıya, yeniden basınca geri taşınır.",
+    "en": "The matrix needs 3V, GND, SCL and SDA. The button sits between D25 and GND; a press moves the tower across, the next press brings it back."
+   },
+   "pins": [
+    [
+     "wing",
+     "3V"
+    ],
+    [
+     "wing",
+     "GND"
+    ],
+    [
+     "wing",
+     "SCL"
+    ],
+    [
+     "wing",
+     "SDA"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "feather",
+     "D25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç çubuk, üç liste",
+    "en": "Three rods, three lists"
+   },
+   "text": {
+    "tr": "Her çubuk bir listedir, listenin sonu en üstteki disktir. pop üstteki diski alır, append öteki çubuğun üstüne koyar. Listeler zaten böyle çalışır.",
+    "en": "Each rod is a list, and the end of the list is the disk on top. pop takes the top disk, append puts it onto another rod. Lists work like this anyway."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendini çağıran fonksiyon",
+    "en": "A function that calls itself"
+   },
+   "text": {
+    "tr": "Dört diski taşımak için önce üstteki üçünü yana al, en büyüğü karşıya koy, üçünü onun üstüne getir. Üçünü nasıl taşırsın? Aynı yolla. solve bu yüzden kendini daha az diskle çağırır.",
+    "en": "To move four disks, put the upper three aside, carry the largest across and bring the three back on top of it. And how do you move three? The same way. So solve calls itself with fewer disks."
+   }
+  },
+  {
+   "title": {
+    "tr": "Nerede durur?",
+    "en": "Where does it stop?"
+   },
+   "text": {
+    "tr": "Taşınacak disk kalmayınca: if count. Bu koşul olmasa fonksiyon kendini durmadan çağırır ve bellek dolunca program hatayla biterdi.",
+    "en": "When no disk is left to move: if count. Without this test the function would call itself on and on, until the memory is full and the program ends with an error."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nDISPLAY = 0x70\ni2c = I2C(1, sda=Pin(2), scl=Pin(3))\nbutton = Pin(25, Pin.IN, Pin.PULL_UP)\nfor order in (0x21, 0x81, 0xE7):            # çipi uyandır, ekranı aç, yarı parlaklık\n    i2c.writeto(DISPLAY, bytes([order]))\n\nrods = [[4, 3, 2, 1], [], []]               # sayılar disklerin eni, ilki en altta\nmoves = 0\n\n\ndef show():\n    memory = bytearray(16)\n    for rod, disks in enumerate(rods):\n        for place, disk in enumerate(disks):\n            for column in range(rod * 6, rod * 6 + disk):\n                memory[column % 8 * 2 + column // 8] |= 0b11 << place * 2    # bir disk iki nokta kalın\n    i2c.writeto_mem(DISPLAY, 0, memory)\n\n\ndef carry(start, goal):\n    global moves\n    moves += 1\n    rods[goal].append(rods[start].pop())\n    print(moves, 'ABC'[start], '->', 'ABC'[goal])\n    show()\n    sleep_ms(250)\n\n\ndef solve(count, start, goal, spare):\n    if count:\n        solve(count - 1, start, spare, goal)\n        carry(start, goal)\n        solve(count - 1, spare, goal, start)\n\n\nshow()\nhome = 0\nwhile True:\n    while button.value():\n        sleep_ms(20)\n    moves = 0\n    solve(4, home, 2 - home, 1)\n    print('Bitti, hamle sayısı:', moves)\n    home = 2 - home\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nDISPLAY = 0x70\ni2c = I2C(1, sda=Pin(2), scl=Pin(3))\nbutton = Pin(25, Pin.IN, Pin.PULL_UP)\nfor order in (0x21, 0x81, 0xE7):            # wake the chip, display on, half brightness\n    i2c.writeto(DISPLAY, bytes([order]))\n\nrods = [[4, 3, 2, 1], [], []]               # the numbers are widths, the first one lies at the bottom\nmoves = 0\n\n\ndef show():\n    memory = bytearray(16)\n    for rod, disks in enumerate(rods):\n        for place, disk in enumerate(disks):\n            for column in range(rod * 6, rod * 6 + disk):\n                memory[column % 8 * 2 + column // 8] |= 0b11 << place * 2    # a disk is two dots thick\n    i2c.writeto_mem(DISPLAY, 0, memory)\n\n\ndef carry(start, goal):\n    global moves\n    moves += 1\n    rods[goal].append(rods[start].pop())\n    print(moves, 'ABC'[start], '->', 'ABC'[goal])\n    show()\n    sleep_ms(250)\n\n\ndef solve(count, start, goal, spare):\n    if count:\n        solve(count - 1, start, spare, goal)\n        carry(start, goal)\n        solve(count - 1, spare, goal, start)\n\n\nshow()\nhome = 0\nwhile True:\n    while button.value():\n        sleep_ms(20)\n    moves = 0\n    solve(4, home, 2 - home, 1)\n    print('Done, moves:', moves)\n    home = 2 - home\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Beş disk kaç hamle ister?",
+    "en": "How many moves do five disks need?"
+   },
+   "answer": {
+    "tr": "Dört diski yana almak 15, en büyüğü taşımak 1, dördünü geri getirmek 15: toplam 31. Her yeni disk sayıyı iki katından bir fazla yapar.",
+    "en": "Putting four disks aside takes 15, carrying the largest 1, and bringing the four back 15: 31 in all. Each new disk makes twice the number plus one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "wing.15,0": true,
+    "wing.15,7": true,
+    "wing.12,7": true,
+    "wing.12,0": false,
+    "wing.3,7": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "1 A -> B",
+   "lit": {
+    "wing.15,0": false,
+    "wing.9,7": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.7,
+   "said": [
+    "2 A -> C",
+    "3 B -> C",
+    "4 A -> B",
+    "8 A -> C"
+   ]
+  },
+  {
+   "run": 2.2,
+   "said": [
+    "15 B -> C",
+    "moves: 15"
+   ],
+   "lit": {
+    "wing.15,7": false,
+    "wing.9,7": false,
+    "wing.3,0": true,
+    "wing.0,7": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "1 C -> B"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4,
+   "said": "moves: 15",
+   "lit": {
+    "wing.15,0": true,
+    "wing.3,7": false
+   }
+  }
+ ]
+}

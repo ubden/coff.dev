@@ -1,0 +1,515 @@
+{
+ "id": "laundry-is-done",
+ "order": 551,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çamaşır bitti",
+  "en": "The laundry is done"
+ },
+ "summary": {
+  "tr": "Makinenin titremesini dinler; aradaki kısa duruşlara aldanmaz, gerçekten bitince haber verir.",
+  "en": "It feels the machine shaking, is not fooled by short breaks and calls you when it is really finished."
+ },
+ "project": {
+  "format": 1,
+  "name": "The laundry is done",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "shake",
+    "item": "seeed/grove-piezo-vibration",
+    "at": [
+     87.045,
+     -55.37
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "busy",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     148.45,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "done",
+    "item": "generic/led-5mm",
+    "at": [
+     157.58,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     196,
+     10.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+6"
+    ],
+    "to": [
+     "shake",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-4"
+    ],
+    "to": [
+     "shake",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "shake",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "f23"
+    ],
+    "to": [
+     "bb",
+     "e23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i8"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-23"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Titremeyi duyan yaprak",
+    "en": "A leaf that feels shaking"
+   },
+   "text": {
+    "tr": "Modüle küçük bir esnek yaprak takılır. İçindeki piezo denen malzeme bükülünce kendiliğinden gerilim üretir ve modül OUT ucunu 1 yapar. Ne kadar titrediğini söylemez, yalnız titrediğini söyler.",
+    "en": "A small bendy leaf is plugged into the module. A material in it called piezo makes a voltage by itself when it is bent, and the module sets OUT to 1. It does not tell how strong the shaking is, only that there is some."
+   },
+   "pins": [
+    [
+     "shake",
+     "VCC"
+    ],
+    [
+     "shake",
+     "GND"
+    ],
+    [
+     "shake",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Makine de mola verir",
+    "en": "The machine takes breaks too"
+   },
+   "text": {
+    "tr": "Çamaşır makinesi su alırken ya da çamaşırı ıslatırken dakikalarca durur. Program bu yüzden her titremede saati başa alır; bitti demek için QUIET kadar hiç kıpırtı olmamalıdır.",
+    "en": "A washing machine stands still for minutes while it takes in water or lets the clothes soak. So the program starts its clock again with every shake; only when nothing has moved for the time QUIET is it finished."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "busy",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çarpıp geçene kanma",
+    "en": "Somebody just bumped into it"
+   },
+   "text": {
+    "tr": "Biri makineye çarparsa da sensör titrer. Titreme REAL_WASH süresinden kısa sürdüyse program onu yıkama saymaz ve ötmez.",
+    "en": "The sensor also shakes when somebody bumps into the machine. If the shaking was over before REAL_WASH, the program does not call it a wash and stays silent."
+   },
+   "pins": [
+    [
+     "done",
+     "A"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Makineye yapıştır",
+    "en": "Stick it on the machine"
+   },
+   "text": {
+    "tr": "Modülü makinenin üstüne çift yanlı bantla yapıştır, yaprağı boşta kalsın; Nano'yu USB adaptöründen besle. Oradaki süreler: QUIET 300000 (5 dakika), REAL_WASH 600000 (10 dakika). Makinenin içini ya da kablosunu açma, buna gerek yok.",
+    "en": "Fix the module on top of the machine with double-sided tape, with its leaf free to move, and feed the Nano from a USB charger. The times there: QUIET 300000 (5 minutes), REAL_WASH 600000 (10 minutes). Never open the machine or its cable, there is no need to."
+   },
+   "pins": [
+    [
+     "nano",
+     "5V"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SHAKE = 2;                   // titreyince 1\nconst int BUSY = 3;\nconst int DONE = 4;\nconst int BUZZER = 5;\nconst unsigned long QUIET = 4000;      // ms; makinede 300000 yaz\nconst unsigned long REAL_WASH = 3000;  // ms; makinede 600000 yaz\n\nbool washing = false;\nunsigned long started;\nunsigned long lastShake;\n\nvoid setup() {\n  pinMode(SHAKE, INPUT);\n  pinMode(BUSY, OUTPUT);\n  pinMode(DONE, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  if (digitalRead(SHAKE) == HIGH) {\n    if (!washing) started = now;       // yeni bir yıkama\n    washing = true;\n    lastShake = now;\n    digitalWrite(DONE, LOW);\n  }\n\n  if (washing && now - lastShake > QUIET) {\n    washing = false;\n    if (lastShake - started > REAL_WASH) {     // yalnız çarpıp geçen biri değilse\n      digitalWrite(DONE, HIGH);\n      for (int i = 0; i < 3; i++) {\n        digitalWrite(BUZZER, HIGH);\n        delay(300);\n        digitalWrite(BUZZER, LOW);\n        delay(300);\n      }\n    }\n  }\n  digitalWrite(BUSY, washing);\n}\n",
+  "en": "const int SHAKE = 2;                   // 1 when it shakes\nconst int BUSY = 3;\nconst int DONE = 4;\nconst int BUZZER = 5;\nconst unsigned long QUIET = 4000;      // ms; write 300000 at the machine\nconst unsigned long REAL_WASH = 3000;  // ms; write 600000 at the machine\n\nbool washing = false;\nunsigned long started;\nunsigned long lastShake;\n\nvoid setup() {\n  pinMode(SHAKE, INPUT);\n  pinMode(BUSY, OUTPUT);\n  pinMode(DONE, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  if (digitalRead(SHAKE) == HIGH) {\n    if (!washing) started = now;       // a new wash\n    washing = true;\n    lastShake = now;\n    digitalWrite(DONE, LOW);\n  }\n\n  if (washing && now - lastShake > QUIET) {\n    washing = false;\n    if (lastShake - started > REAL_WASH) {     // unless somebody only bumped into it\n      digitalWrite(DONE, HIGH);\n      for (int i = 0; i < 3; i++) {\n        digitalWrite(BUZZER, HIGH);\n        delay(300);\n        digitalWrite(BUZZER, LOW);\n        delay(300);\n      }\n    }\n  }\n  digitalWrite(BUSY, washing);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "QUIET 1 dakika olsaydı ne olurdu?",
+    "en": "What would happen with QUIET at 1 minute?"
+   },
+   "answer": {
+    "tr": "Makine su alırken durunca alet erkenden bitti der ve yıkamanın ortasında öterdi.",
+    "en": "When the machine stops to take in water, it would call you much too early, in the middle of the wash."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "busy": false,
+    "done": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "busy": true
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 6.5,
+   "lit": {
+    "busy": false,
+    "done": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "busy": true,
+    "done": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "busy": true,
+    "done": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "busy": true,
+    "done": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 4.05,
+   "lit": {
+    "busy": true,
+    "done": true
+   },
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "busy": false,
+    "done": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

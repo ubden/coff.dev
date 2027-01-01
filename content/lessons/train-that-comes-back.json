@@ -1,0 +1,541 @@
+{
+ "id": "train-that-comes-back",
+ "order": 594,
+ "minutes": 35,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Gidip gelen tren",
+  "en": "A train that comes back"
+ },
+ "summary": {
+  "tr": "Oyuncak tren yumuşakça kalkar, istasyonda durur, biraz bekler ve geri döner; makinisti rayların ucundaki iki mıknatıs anahtarıdır.",
+  "en": "A toy train starts gently, stops at the station, waits a little and goes back; two magnet switches at the ends of the track drive it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A train that comes back",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8838-carrier",
+    "at": [
+     126.19,
+     20.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "west",
+    "item": "joy-it/ky-021",
+    "at": [
+     100.5,
+     -51
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "east",
+    "item": "joy-it/ky-021",
+    "at": [
+     144.5,
+     -51
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "train",
+    "item": "pololu/993-micro-gearmotor-30-1",
+    "at": [
+     124,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     198,
+     -0.21
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "train",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "train",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "west",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "west",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "west",
+     "S"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "east",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "east",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "east",
+     "S"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akım raylardan gelir",
+    "en": "The power comes through the rails"
+   },
+   "text": {
+    "tr": "Oyuncak trenin motoru akımını iki raydan alır. Burada motorun iki teli o iki raydır. Artı ile eksi yer değiştirince tren geri gider.",
+    "en": "The motor of a toy train takes its current from the two rails. Here the two wires of the motor are those rails. When plus and minus change places, the train goes the other way."
+   },
+   "pins": [
+    [
+     "train",
+     "M1"
+    ],
+    [
+     "train",
+     "M2"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden DRV8838?",
+    "en": "Why the DRV8838?"
+   },
+   "text": {
+    "tr": "Motoru iki yöne de döndürmek için tam köprü gerekir; tek transistör akımı ters çeviremez. Bu tırnak kadar kart bunu yapar: PH yönü, EN hızı söyler. 1,7 A taşır, bu motor en çok 0,36 A ister.",
+    "en": "To drive a motor both ways you need a full bridge; a single transistor cannot turn the current round. This board, as small as a fingernail, does it: PH gives the direction and EN the speed. It carries 1.7 A, and this motor wants 0.36 A at most."
+   },
+   "pins": [
+    [
+     "drv",
+     "PH"
+    ],
+    [
+     "drv",
+     "EN"
+    ],
+    [
+     "uno",
+     "D7"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İstasyonu mıknatıs bildirir",
+    "en": "A magnet reports the station"
+   },
+   "text": {
+    "tr": "Trenin altına küçük bir mıknatıs yapıştır, iki ucun yanına birer mıknatıs anahtarı koy. Tren üstünden geçince içindeki iki ince tel birleşir ve S pini 0 olur.",
+    "en": "Glue a small magnet under the train and put a magnet switch beside each end of the track. When the train passes over it, two thin tongues inside touch, and the pin S becomes 0."
+   },
+   "pins": [
+    [
+     "west",
+     "S"
+    ],
+    [
+     "east",
+     "S"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak kalkış, yumuşak duruş",
+    "en": "A gentle start, a gentle stop"
+   },
+   "text": {
+    "tr": "Hız sıfırdan başlayıp iki saniyede artar, istasyonda da azar azar düşer. Bir anda tam güç verirsen hafif bir tren raydan çıkar.",
+    "en": "The speed grows from zero in two seconds and falls bit by bit at the station. Full power at once throws a light train off the rails."
+   },
+   "pins": [
+    [
+     "drv",
+     "EN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tren gelmezse",
+    "en": "When no train arrives"
+   },
+   "text": {
+    "tr": "On saniyede istasyona varamayan tren devrilmiştir. Program o zaman rayların gücünü keser ve karttaki L ışığını yakar. Treni raya koy, RESET'e bas.",
+    "en": "A train that does not reach the station in ten seconds has fallen over. Then the program cuts the power of the rails and turns on the light L of the board. Put the train back and press RESET."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int WEST = 2;                    // mıknatıs gelince 0\nconst int EAST = 3;\nconst int WAY = 7;                     // PH\nconst int SPEED = 9;                   // EN\nconst int FULL = 200;                  // 0-255\n\nvoid brake(int from) {\n  for (int speed = from; speed > 0; speed -= 5) {\n    analogWrite(SPEED, speed);\n    delay(15);\n  }\n  analogWrite(SPEED, 0);\n}\n\nvoid rideTo(int station, int way) {\n  digitalWrite(WAY, way);\n  unsigned long start = millis();\n  int speed = 0;\n\n  while (digitalRead(station) == HIGH) {\n    if (millis() - start > 10000) {    // tren devrildi\n      analogWrite(SPEED, 0);\n      digitalWrite(LED_BUILTIN, HIGH);\n      while (true) {}                  // RESET'i bekle\n    }\n    if (speed < FULL) speed++;\n    analogWrite(SPEED, speed);\n    delay(10);\n  }\n  brake(speed);\n  delay(2000);                         // yolcular insin, binsin\n}\n\nvoid setup() {\n  pinMode(WEST, INPUT);\n  pinMode(EAST, INPUT);\n  pinMode(WAY, OUTPUT);\n  pinMode(SPEED, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  rideTo(EAST, LOW);\n  rideTo(WEST, HIGH);\n}\n",
+  "en": "const int WEST = 2;                    // 0 when the magnet is there\nconst int EAST = 3;\nconst int WAY = 7;                     // PH\nconst int SPEED = 9;                   // EN\nconst int FULL = 200;                  // 0-255\n\nvoid brake(int from) {\n  for (int speed = from; speed > 0; speed -= 5) {\n    analogWrite(SPEED, speed);\n    delay(15);\n  }\n  analogWrite(SPEED, 0);\n}\n\nvoid rideTo(int station, int way) {\n  digitalWrite(WAY, way);\n  unsigned long start = millis();\n  int speed = 0;\n\n  while (digitalRead(station) == HIGH) {\n    if (millis() - start > 10000) {    // the train has fallen over\n      analogWrite(SPEED, 0);\n      digitalWrite(LED_BUILTIN, HIGH);\n      while (true) {}                  // wait for RESET\n    }\n    if (speed < FULL) speed++;\n    analogWrite(SPEED, speed);\n    delay(10);\n  }\n  brake(speed);\n  delay(2000);                         // people get off and on\n}\n\nvoid setup() {\n  pinMode(WEST, INPUT);\n  pinMode(EAST, INPUT);\n  pinMode(WAY, OUTPUT);\n  pinMode(SPEED, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  rideTo(EAST, LOW);\n  rideTo(WEST, HIGH);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hattın ortasına bir istasyon daha koymak istersen?",
+    "en": "What if you want one more station in the middle?"
+   },
+   "answer": {
+    "tr": "Oraya üçüncü bir anahtar koyar, sırayı doğu, orta, batı, orta diye yazarsın: loop içinde dört rideTo olur.",
+    "en": "You put a third switch there and write the order east, middle, west, middle: four times rideTo inside loop."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "train": [
+     5,
+     110
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "rpm": {
+    "train": [
+     310,
+     350
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "train": [
+     60,
+     260
+    ]
+   }
+  },
+  {
+   "run": 0.9,
+   "rpm": {
+    "train": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "rpm": {
+    "train": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {}
+   },
+   "run": 2.9,
+   "rpm": {
+    "train": [
+     -350,
+     -310
+    ]
+   },
+   "volts": {
+    "uno.D13": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "train": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "west": {}
+   },
+   "run": 12,
+   "rpm": {
+    "train": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "uno.D13": [
+     4.5,
+     5.1
+    ]
+   }
+  }
+ ]
+}

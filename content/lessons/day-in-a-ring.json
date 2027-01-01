@@ -1,0 +1,448 @@
+{
+ "id": "day-in-a-ring",
+ "order": 606,
+ "minutes": 35,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Günün halkası",
+  "en": "The day in a ring"
+ },
+ "summary": {
+  "tr": "24 ışık 24 saattir: okul yeşil, oyun turuncu, uyku mavi. Geçen saatler söner, şimdiki saat yanıp söner.",
+  "en": "24 lights are the 24 hours: school is green, playtime orange, sleep blue. Hours that are over go dark and the present one blinks."
+ },
+ "project": {
+  "format": 1,
+  "name": "The day in a ring",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/pcf8563-module",
+    "at": [
+     29.965,
+     -41.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ring",
+    "item": "adafruit/neopixel-ring-24",
+    "at": [
+     206,
+     -6.115
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "down",
+    "item": "generic/lm2596-module",
+    "at": [
+     118.5,
+     83.8
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -56,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "e2"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "clock",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "clock",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "ring",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "down",
+     "IN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "down",
+     "IN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "down",
+     "OUT+"
+    ],
+    "to": [
+     "ring",
+     "PWR"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "down",
+     "OUT-"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "ring",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saatin modülü",
+    "en": "The clock module"
+   },
+   "text": {
+    "tr": "PCF8563 saati sayar. Uno kapalıyken modülün küçük pili onu çalıştırır. Uno ile iki I2C kablosundan konuşur.",
+    "en": "The PCF8563 counts the time. While the Uno is off, the little battery of the module keeps it going. It talks to the Uno over two I2C wires."
+   },
+   "pins": [
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Halkaya ayrı 5 volt",
+    "en": "Own 5 volts for the ring"
+   },
+   "text": {
+    "tr": "24 ışık tam parlak beyazda 1,4 A çekebilir, USB bunu veremez. Halka 5 voltunu adaptörden, LM2596 üzerinden alır. Renkleri kısık yazdık; böylece 0,2 A bile etmez.",
+    "en": "24 lights in full white can take 1.4 A, too much for USB. The ring gets its 5 volts from the adapter through an LM2596. We wrote soft colours, so it takes less than 0.2 A."
+   },
+   "pins": [
+    [
+     "ring",
+     "PWR"
+    ],
+    [
+     "ring",
+     "GND"
+    ],
+    [
+     "down",
+     "OUT+"
+    ],
+    [
+     "down",
+     "OUT-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri kablosu",
+    "en": "The data wire"
+   },
+   "text": {
+    "tr": "D6, 330 Ω üzerinden IN ucuna gider; direnç ilk ışığı sert kenarlardan korur. Uno, adaptör ve halka aynı GND'yi kullanır.",
+    "en": "D6 goes to IN through 330 Ω; the resistor protects the first light from hard edges. The Uno, the adapter and the ring share one GND."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "ring",
+     "IN"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gününü yaz",
+    "en": "Write your day"
+   },
+   "text": {
+    "tr": "DAY yazısında 24 rakam var, her biri bir saat; ilki gece yarısıdır. 0 uyku, 2 okul, 3 eğlence demektir. Rakamları kendi gününe göre değiştir, renkleri de COLOURS listesinden seç.",
+    "en": "DAY holds 24 digits, one for each hour; the first one is midnight. 0 means sleep, 2 lessons, 3 play. Change the digits to fit your own day and pick your colours in the list COLOURS."
+   },
+   "pins": [
+    [
+     "ring",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir bakışta",
+    "en": "At a glance"
+   },
+   "text": {
+    "tr": "Saati okuyamayan küçük kardeşin bile görür: turuncuya kaç ışık kaldı? Denemek için seri ekrana 14 59 55 yaz; beş saniye sonra okul biter.",
+    "en": "Even a little brother who cannot read a clock can see it: how many lights until orange? To try it, type 14 59 55 into the serial window; five seconds later lessons are over."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <RTClib.h>\n#include <Adafruit_NeoPixel.h>\n\n// Her rakam bir saat, ilki gece yarısı\nconst char DAY[] = \"000000012222222333435000\";\n\nRTC_PCF8563 rtc;\nAdafruit_NeoPixel ring(24, 6, NEO_GRB + NEO_KHZ800);\n\nconst uint32_t COLOURS[] = {\n  0x000028,                            // 0 uyku\n  0x3C3200,                            // 1 kahvaltı\n  0x003C00,                            // 2 okul\n  0x501900,                            // 3 eğlence\n  0x460000,                            // 4 yemek\n  0x002D2D                             // 5 banyo\n};\n\nvoid setup() {\n  Serial.begin(9600);\n  ring.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.start();\n}\n\nvoid loop() {\n  if (Serial.available()) {            // saati ayarla: 14 59 55\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  ring.clear();\n  for (int hour = now.hour(); hour < 24; hour++) {\n    bool blink = hour == now.hour() && now.second() % 2;\n    if (!blink) ring.setPixelColor(hour, COLOURS[DAY[hour] - '0']);\n  }\n  ring.show();\n  delay(50);\n}\n",
+  "en": "#include <RTClib.h>\n#include <Adafruit_NeoPixel.h>\n\n// Every digit is an hour, the first one begins at midnight\nconst char DAY[] = \"000000012222222333435000\";\n\nRTC_PCF8563 rtc;\nAdafruit_NeoPixel ring(24, 6, NEO_GRB + NEO_KHZ800);\n\nconst uint32_t COLOURS[] = {\n  0x000028,                            // 0 sleep\n  0x3C3200,                            // 1 breakfast\n  0x003C00,                            // 2 lessons\n  0x501900,                            // 3 play\n  0x460000,                            // 4 dinner\n  0x002D2D                             // 5 washing\n};\n\nvoid setup() {\n  Serial.begin(9600);\n  ring.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.start();\n}\n\nvoid loop() {\n  if (Serial.available()) {            // set the clock: 14 59 55\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    int second = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 1, hour, minute, second));\n  }\n\n  DateTime now = rtc.now();\n  ring.clear();\n  for (int hour = now.hour(); hour < 24; hour++) {\n    bool blink = hour == now.hour() && now.second() % 2;\n    if (!blink) ring.setPixelColor(hour, COLOURS[DAY[hour] - '0']);\n  }\n  ring.show();\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Halkayı nasıl takmalı ki öğlen üstte olsun?",
+    "en": "How do you turn the ring so that noon is at the top?"
+   },
+   "answer": {
+    "tr": "İlk ışık IN ucunun yanındadır ve gece yarısıdır. IN ucunu alta getir: 12 numaralı ışık tam üste gelir.",
+    "en": "The first light is beside IN and means midnight. Turn IN to the bottom: then light number 12 is at the top."
+   }
+  }
+ ],
+ "check": [
+  {
+   "send": "14 59 56\n",
+   "run": 0.6,
+   "lit": {
+    "ring.13": false,
+    "ring.14": true,
+    "ring.15": true,
+    "ring.23": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "ring.14": false,
+    "ring.15": true
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "ring.14": false,
+    "ring.16": true
+   }
+  },
+  {
+   "send": "0 0 0\n",
+   "run": 0.5,
+   "lit": {
+    "ring.0": true,
+    "ring.7": true,
+    "ring.23": true
+   }
+  },
+  {
+   "send": "23 10 0\n",
+   "run": 0.5,
+   "lit": {
+    "ring.22": false,
+    "ring.23": true
+   }
+  }
+ ]
+}

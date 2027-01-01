@@ -1,0 +1,721 @@
+{
+ "id": "melody-from-eight-knobs",
+ "order": 502,
+ "minutes": 35,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sekiz düğmeden ezgi",
+  "en": "A melody from eight knobs"
+ },
+ "summary": {
+  "tr": "Her döner düğme bir notadır; kart sekizini sırayla çalar, sen de çalarken ezgiyi değiştirirsin.",
+  "en": "Each knob is one note; the board plays all eight in turn while you change the melody."
+ },
+ "project": {
+  "format": 1,
+  "name": "A melody from eight knobs",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "micro",
+    "item": "arduino/micro",
+    "at": [
+     44.03,
+     1.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "k1",
+    "item": "generic/potentiometer",
+    "at": [
+     3.19,
+     17.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k2",
+    "item": "generic/potentiometer",
+    "at": [
+     15.89,
+     17.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "k3",
+    "item": "generic/potentiometer",
+    "at": [
+     79.39,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "k4",
+    "item": "generic/potentiometer",
+    "at": [
+     92.09,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "k5",
+    "item": "generic/potentiometer",
+    "at": [
+     104.79,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "k6",
+    "item": "generic/potentiometer",
+    "at": [
+     117.49,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "k7",
+    "item": "generic/potentiometer",
+    "at": [
+     130.19,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "k8",
+    "item": "generic/potentiometer",
+    "at": [
+     142.89,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     69.25,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     76.4,
+     70.6
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j32"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j42"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j44"
+    ],
+    "to": [
+     "bb",
+     "R-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j47"
+    ],
+    "to": [
+     "bb",
+     "R+38"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j49"
+    ],
+    "to": [
+     "bb",
+     "R-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j52"
+    ],
+    "to": [
+     "bb",
+     "R+42"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j54"
+    ],
+    "to": [
+     "bb",
+     "R-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j57"
+    ],
+    "to": [
+     "bb",
+     "R+46"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j59"
+    ],
+    "to": [
+     "bb",
+     "R-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "g33"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "bb",
+     "g38"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "g43"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "i22"
+    ],
+    "to": [
+     "bb",
+     "g48"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "g53"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "bb",
+     "g58"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "buzzer",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "buzzer",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerilim ölçen on iki pin",
+    "en": "Twelve pins that measure"
+   },
+   "text": {
+    "tr": "Uno'da gerilim ölçen altı pin vardır, sekiz döner düğmeye yetmez. Micro'da on iki tane bulunur: A0 ile A5 arası ve D4, D6, D8, D9, D10, D12. Programda D4'ün adı A6, D6'nın adı A7'dir.",
+    "en": "An Uno has six pins that can measure a voltage, too few for eight knobs. A Micro has twelve: A0 to A5 and also D4, D6, D8, D9, D10 and D12. In a program D4 is called A6 and D6 is called A7."
+   },
+   "pins": [
+    [
+     "micro",
+     "A0"
+    ],
+    [
+     "micro",
+     "A5"
+    ],
+    [
+     "micro",
+     "D4"
+    ],
+    [
+     "micro",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz döner düğme",
+    "en": "Eight knobs"
+   },
+   "text": {
+    "tr": "Soldaki ikisi D4 ile D6'ya, sağdakiler sırayla A0'dan A5'e gider; kenar bacaklar 5 V ile GND'dedir. Uzun breadboard'da rayın çizgisi ortada kesikse iki yarıyı birer kabloyla birleştir.",
+    "en": "The two on the left go to D4 and D6, the others in order to A0 to A5; the outer legs sit on 5 V and GND. If the line of the rail has a gap in the middle of your long breadboard, join the two halves with a wire each."
+   },
+   "pins": [
+    [
+     "k1",
+     "2"
+    ],
+    [
+     "k2",
+     "2"
+    ],
+    [
+     "k3",
+     "2"
+    ],
+    [
+     "k4",
+     "2"
+    ],
+    [
+     "k5",
+     "2"
+    ],
+    [
+     "k6",
+     "2"
+    ],
+    [
+     "k7",
+     "2"
+    ],
+    [
+     "k8",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer'ı bağla",
+    "en": "Connect the buzzer"
+   },
+   "text": {
+    "tr": "Bu çipin bir pininden 10 mA'den çok almamalı. Buzzer'ın bobini 42 Ω'dur; 470 Ω ile akım 5 V / 512 Ω, yaklaşık 10 mA olur.",
+    "en": "A pin of this chip should not give more than 10 mA. The coil of the buzzer has 42 Ω; with 470 Ω the current is 5 V / 512 Ω, about 10 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "micro",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ezgini kur",
+    "en": "Build your melody"
+   },
+   "text": {
+    "tr": "Bir düğmeyi sonuna kadar kısarsan o adım susar. Notalar beş seslik bir diziden geldiği için rastgele çevirsen de kulağa hoş gelir.",
+    "en": "Turn a knob all the way down and its step is silent. The notes come from a scale of five, so it sounds nice even if you turn them at random."
+   },
+   "pins": [
+    [
+     "k1",
+     "2"
+    ],
+    [
+     "k8",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KNOBS[8] = {A6, A7, A0, A1, A2, A3, A4, A5};   // soldan sağa; A6 = D4, A7 = D6\nconst int BUZZER_PIN = 11;\nconst int NOTES[10] = {0, 262, 294, 330, 392, 440, 523, 587, 659, 784};   // 0: sus\n\nvoid setup() {\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int step = 0; step < 8; step++) {\n    int place = analogRead(KNOBS[step]) * 10L / 1024;   // 0 ile 9 arası\n    if (NOTES[place] > 0) tone(BUZZER_PIN, NOTES[place], 200);\n    delay(250);\n  }\n}\n",
+  "en": "const int KNOBS[8] = {A6, A7, A0, A1, A2, A3, A4, A5};   // left to right; A6 = D4, A7 = D6\nconst int BUZZER_PIN = 11;\nconst int NOTES[10] = {0, 262, 294, 330, 392, 440, 523, 587, 659, 784};   // 0: silence\n\nvoid setup() {\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int step = 0; step < 8; step++) {\n    int place = analogRead(KNOBS[step]) * 10L / 1024;   // 0 to 9\n    if (NOTES[place] > 0) tone(BUZZER_PIN, NOTES[place], 200);\n    delay(250);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sekizden de çok döner düğme istersen ne yaparsın?",
+    "en": "What if you want even more than eight knobs?"
+   },
+   "answer": {
+    "tr": "Micro'da dört ölçen pin daha var. Onlar da yetmezse CD74HC4051 gibi bir seçici çip sekiz düğmeyi sırayla tek pine bağlar.",
+    "en": "The Micro has four more measuring pins. If they are not enough, a selector chip such as the CD74HC4051 connects eight knobs to one pin, one after the other."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "k1": {
+     "turned": 0.12
+    },
+    "k2": {
+     "turned": 0.35
+    },
+    "k3": {
+     "turned": 0.55
+    },
+    "k4": {
+     "turned": 0
+    },
+    "k5": {
+     "turned": 0.65
+    },
+    "k6": {
+     "turned": 0.75
+    },
+    "k7": {
+     "turned": 0.85
+    },
+    "k8": {
+     "turned": 1
+    }
+   },
+   "run": 2.1,
+   "sounds": {
+    "buzzer": [
+     259,
+     265
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "buzzer": [
+     327,
+     333
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "buzzer": [
+     436,
+     444
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "buzzer": [
+     518,
+     528
+    ]
+   }
+  },
+  {
+   "run": 0.75,
+   "sounds": {
+    "buzzer": [
+     776,
+     792
+    ]
+   }
+  },
+  {
+   "hold": {
+    "k1": {
+     "turned": 0.45
+    }
+   },
+   "run": 0.25,
+   "sounds": {
+    "buzzer": [
+     388,
+     396
+    ]
+   }
+  }
+ ]
+}

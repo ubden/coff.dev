@@ -1,0 +1,526 @@
+{
+ "id": "knob-in-place-of-batteries",
+ "order": 578,
+ "minutes": 30,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pilin yerine geçen düğme",
+  "en": "A knob instead of batteries"
+ },
+ "summary": {
+  "tr": "12 voltluk adaptörden 1,25 ile 3,9 volt arası istediğini al: bir ya da iki pille çalışan oyuncak artık pil istemez.",
+  "en": "Take any voltage from 1.25 to 3.9 volts out of a 12 volt adapter: a toy for one or two cells needs no batteries any more."
+ },
+ "project": {
+  "format": 1,
+  "name": "A knob instead of batteries",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     182.43,
+     6.26
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "reg",
+    "item": "texas-instruments/lm317t",
+    "at": [
+     193.85,
+     -7.24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     198.35,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 240
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     213.57,
+     3.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     216.13,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     230.69,
+     6.26
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     233,
+     -69.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d7"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "d16"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LM317 tek şey bilir",
+    "en": "An LM317 knows one thing"
+   },
+   "text": {
+    "tr": "LM317, OUT ile ADJ arasında hep 1,25 V tutar. Aradaki 240 Ω'dan bu yüzden hep 1,25 / 240 = 5,2 mA geçer.",
+    "en": "An LM317 always keeps 1.25 V between OUT and ADJ. So 1.25 / 240 = 5.2 mA always flow through the 240 Ω between them."
+   },
+   "pins": [
+    [
+     "reg",
+     "OUT"
+    ],
+    [
+     "reg",
+     "ADJ"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme gerilimi kaldırır",
+    "en": "The knob lifts the voltage"
+   },
+   "text": {
+    "tr": "Aynı 5,2 mA potansiyometreden GND'ye gider ve orada bir gerilim yapar; çıkış o kadar yükselir. 336 Ω 1,75 V ekler: 1,25 + 1,75 = 3 V, yani iki pil. Yandaki 1 kΩ (r2), düğmeyi sonuna çevirsen bile çıkışı 3,9 V'ta durdurur.",
+    "en": "The same 5.2 mA go on through the potentiometer to GND and make a voltage there, and the output rises by that much. 336 Ω add 1.75 V: 1.25 + 1.75 = 3 V, which is two cells. The 1 kΩ beside it (r2) stops the output at 3.9 V even with the knob at its end."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "reg",
+     "ADJ"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru bağla",
+    "en": "Connect the motor"
+   },
+   "text": {
+    "tr": "Motor 3 V'ta 110 mA çeker, kalkarken birkaç katını; LM317 1,5 A verebilir. Aradaki 9 V parçada ısıya döner: 9 V × 0,11 A = 1 W. Parça elini yakacak kadar ısınır, çalışırken dokunma.",
+    "en": "The motor takes 110 mA at 3 V and several times as much when it starts; an LM317 can give 1.5 A. The 9 V in between turn into heat in the part: 9 V × 0.11 A = 1 W. It gets hot enough to burn you, do not touch it while it works."
+   },
+   "pins": [
+    [
+     "reg",
+     "IN"
+    ],
+    [
+     "reg",
+     "OUT"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden yalnız büyük bir direnç koymuyoruz?",
+    "en": "Why not simply use a big resistor?"
+   },
+   "answer": {
+    "tr": "Direnç, akım değişince başka gerilim bırakır: motor zorlanıp çok akım çekince gerilim çöker ve motor durur. LM317 çıkışa bakıp kendini ayarlar, gerilim yerinde kalır.",
+    "en": "A resistor leaves a different voltage whenever the current changes: when the motor has to work hard it takes more, the voltage collapses and the motor stops. An LM317 watches its output and corrects itself, so the voltage stays."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.05
+    }
+   },
+   "run": 1,
+   "volts": {
+    "reg.OUT": [
+     1.45,
+     1.55
+    ]
+   },
+   "rpm": {
+    "motor": [
+     2500,
+     4500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.506
+    }
+   },
+   "run": 1,
+   "volts": {
+    "reg.OUT": [
+     2.95,
+     3.05
+    ]
+   },
+   "rpm": {
+    "motor": [
+     8000,
+     8600
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     90,
+     130
+    ]
+   }
+  },
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 10
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "reg.OUT": [
+     2.93,
+     3.05
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     140,
+     240
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    },
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 1,
+   "volts": {
+    "reg.OUT": [
+     3.75,
+     3.95
+    ]
+   }
+  }
+ ]
+}

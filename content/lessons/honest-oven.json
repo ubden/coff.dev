@@ -1,0 +1,423 @@
+{
+ "id": "honest-oven",
+ "order": 539,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Fırın doğru mu söylüyor?",
+  "en": "Does the oven tell the truth?"
+ },
+ "summary": {
+  "tr": "Fırının gerçek ortalamasını bulur ve düğmeyi kaç derece çevirmen gerektiğini yazar.",
+  "en": "It finds the true average of your oven and writes how many degrees to turn the dial."
+ },
+ "project": {
+  "format": 1,
+  "name": "Does the oven tell the truth?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "generic/max6675-module",
+    "at": [
+     196,
+     18.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     87.5,
+     -54.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+22"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "probe",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "probe",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "probe",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f21"
+    ],
+    "to": [
+     "probe",
+     "CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "probe",
+     "SO"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki metalden bir gerilim",
+    "en": "A voltage from two metals"
+   },
+   "text": {
+    "tr": "Bu çubukta iki ayrı metal tel uç uca kaynaklanmıştır. Ucu ısınınca teller arasında çok küçük bir gerilim doğar; MAX6675 onu çeyrek derecelik adımlarla okur. Bu çubuk fırına dayanır, sıradan sensörler 125 derecede bozulur.",
+    "en": "Inside this probe two wires of different metals are welded together at the tip. When the tip gets hot, a tiny voltage appears between them, and the MAX6675 reads it in steps of a quarter degree. This probe survives an oven; ordinary sensors break above 125 degrees."
+   },
+   "pins": [
+    [
+     "probe",
+     "VCC"
+    ],
+    [
+     "probe",
+     "GND"
+    ],
+    [
+     "probe",
+     "SCK"
+    ],
+    [
+     "probe",
+     "CS"
+    ],
+    [
+     "probe",
+     "SO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fırın hep iner çıkar",
+    "en": "An oven always goes up and down"
+   },
+   "text": {
+    "tr": "Fırın ısıtıcısını açar, kapatır, yine açar. 180 dereceye ayarlı bir fırın gerçekte 165 ile 195 arasında gezer. Bir anlık ölçüm bu yüzden hiçbir şey söylemez.",
+    "en": "An oven switches its heater on, off and on again. Set to 180, it really wanders between 165 and 195. That is why a single reading tells you nothing."
+   },
+   "pins": [
+    [
+     "probe",
+     "SO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son 20 ölçümün ortalaması",
+    "en": "The average of the last 20 readings"
+   },
+   "text": {
+    "tr": "Program son 20 ölçümü bir sırada tutar; yenisi en eskisinin yerine geçer. Ortalamayı, en düşük ile en yüksek sıcaklığı bu 20 sayıdan bulur.",
+    "en": "The program keeps the last 20 readings in a row; each new one takes the place of the oldest. The average, the lowest and the highest number come from these 20."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi düzelt",
+    "en": "Correct the dial"
+   },
+   "text": {
+    "tr": "DIAL yerine fırında ayarladığın dereceyi yaz. EVERY denerken yarım saniyedir, mutfakta 30000 yap: 20 ölçüm 10 dakika eder. Fırın ısındıktan 20 dakika sonra ekrana bak ve düğmeyi yazdığı kadar çevir.",
+    "en": "Write the temperature you set on the oven for DIAL. EVERY is half a second for testing; make it 30000 in the kitchen, so that 20 readings take 10 minutes. Read the display 20 minutes after the oven has heated up and turn the dial by what it says."
+   },
+   "pins": [
+    [
+     "lcd",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Isıya dikkat",
+    "en": "Mind the heat"
+   },
+   "text": {
+    "tr": "Çubuğu tepsinin üstüne, ortaya koy; kablosu kapının lastiğinden geçer. Kartı ve ekranı fırının üstüne koyma. Çubuğu bir büyük çıkarsın, saatlerce sıcak kalır.",
+    "en": "Put the probe on the middle of the tray; its cable fits past the seal of the door. Never put the board or the display on top of the oven. Let a grown-up take the probe out, it stays hot for a long time."
+   },
+   "pins": [
+    [
+     "probe",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n#include <max6675.h>\n\nconst int DIAL = 180;                    // fırında ayarladığın derece\nconst unsigned long EVERY = 500;         // ms; mutfakta 30000 yaz\nconst int COUNT = 20;\n\nMAX6675 probe(6, 5, 4);                  // SCK, CS, SO\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat readings[COUNT];\nint place = 0;\nint filled = 0;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  delay(500);                            // çip ilk ölçümünü bitirsin\n}\n\nvoid loop() {\n  readings[place] = probe.readCelsius();\n  place = (place + 1) % COUNT;           // sondan sonra yine başa\n  if (filled < COUNT) filled++;\n\n  float sum = 0, low = 9999, high = 0;\n  for (int i = 0; i < filled; i++) {\n    sum += readings[i];\n    low = min(low, readings[i]);\n    high = max(high, readings[i]);\n  }\n  int real = round(sum / filled / 5) * 5;   // fırın için 5'er derece yeter\n\n  char line[17];\n  snprintf(line, 17, \"Ortalama %3d C  \", real);\n  lcd.setCursor(0, 0);\n  lcd.print(line);\n  snprintf(line, 17, \"%3d-%3d ayar %+3d\", (int)low, (int)high, DIAL - real);\n  lcd.setCursor(0, 1);\n  lcd.print(line);\n  delay(EVERY);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n#include <max6675.h>\n\nconst int DIAL = 180;                    // what the dial of the oven says\nconst unsigned long EVERY = 500;         // ms; write 30000 in the kitchen\nconst int COUNT = 20;\n\nMAX6675 probe(6, 5, 4);                  // SCK, CS, SO\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat readings[COUNT];\nint place = 0;\nint filled = 0;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  delay(500);                            // lets the chip finish its first reading\n}\n\nvoid loop() {\n  readings[place] = probe.readCelsius();\n  place = (place + 1) % COUNT;           // after the last one back to the first\n  if (filled < COUNT) filled++;\n\n  float sum = 0, low = 9999, high = 0;\n  for (int i = 0; i < filled; i++) {\n    sum += readings[i];\n    low = min(low, readings[i]);\n    high = max(high, readings[i]);\n  }\n  int real = round(sum / filled / 5) * 5;   // steps of 5 are enough for an oven\n\n  char line[17];\n  snprintf(line, 17, \"Average  %3d C  \", real);\n  lcd.setCursor(0, 0);\n  lcd.print(line);\n  snprintf(line, 17, \"%3d-%3d dial %+3d\", (int)low, (int)high, DIAL - real);\n  lcd.setCursor(0, 1);\n  lcd.print(line);\n  delay(EVERY);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fırın 150 ile 180 arasında geziyor, sen 180'e ayarladın. Kaç dereceye çevirmelisin?",
+    "en": "The oven wanders between 150 and 180 while the dial says 180. Where should you turn it?"
+   },
+   "answer": {
+    "tr": "Ortalama 165 olduğu için 15 derece eksik: düğmeyi 195'e çevir.",
+    "en": "The average is 165, so 15 degrees are missing: turn the dial to 195."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 150
+     }
+    }
+   },
+   "run": 5.5
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 180
+     }
+    }
+   },
+   "run": 5,
+   "shows": {
+    "lcd": [
+     "Average  165 C",
+     "150-180 dial +15"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 165
+     }
+    }
+   },
+   "run": 5
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 195
+     }
+    }
+   },
+   "run": 5.3,
+   "shows": {
+    "lcd": [
+     "Average  180 C",
+     "165-195 dial  +0"
+    ]
+   }
+  }
+ ]
+}

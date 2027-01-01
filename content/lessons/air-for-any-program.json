@@ -1,0 +1,316 @@
+{
+ "id": "air-for-any-program",
+ "order": 639,
+ "minutes": 45,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Her programın okuduğu hava",
+  "en": "Air that any program can read"
+ },
+ "summary": {
+  "tr": "Bir kart havadaki karbondioksiti ölçer ve JSON olarak sunar. Başka dilde yazılmış bir kart, hatta bilgisayarın, onu üç satırla okur.",
+  "en": "One board measures the carbon dioxide in the air and serves it as JSON. A board with another language, or your computer, reads it in three lines."
+ },
+ "project": {
+  "format": 1,
+  "name": "Air that any program can read",
+  "items": [
+   {
+    "uid": "air",
+    "item": "wemos/d32-pro",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "sparkfun/scd41-qwiic",
+    "at": [
+     0,
+     -50.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     85.4,
+     6.7
+    ],
+    "rot": 0,
+    "language": "python",
+    "code": "\nimport network\nimport requests\nimport time\nfrom machine import Pin\n\nlamp = Pin(16, Pin.OUT)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(\"Coff-WiFi\", \"coffcoff\")\nwhile not wifi.isconnected():\n    time.sleep(0.2)\n\nwhile True:\n    try:\n        air = requests.get(\"http://192.168.1.60/air.json\").json()\n        print(air[\"co2\"], \"ppm,\", air[\"celsius\"], \"C\")\n        lamp.value(air[\"co2\"] > 1000)\n    except OSError:\n        print(\"no answer\")\n    time.sleep(3)\n"
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0021",
+    "at": [
+     135.4,
+     17.85
+    ],
+    "rot": 90,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "air",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "air",
+     "GND1"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "air",
+     "GPIO21"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "air",
+     "GPIO22"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pico",
+     "GND7"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pico",
+     "GP16"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Havanın ne kadar kullanıldığı",
+    "en": "How used the air is"
+   },
+   "text": {
+    "tr": "SCD41 bir milyon hava parçacığının kaçının karbondioksit olduğunu söyler: dışarıda 430, havasız sınıfta 2000. Her 5 saniyede bir ölçer. Kütüphane: SparkFun SCD4x.",
+    "en": "The SCD41 tells how many of a million air particles are carbon dioxide: about 430 outside, 2000 in a stuffy classroom. It measures every 5 seconds. Library: SparkFun SCD4x."
+   },
+   "pins": [
+    [
+     "sensor",
+     "3V3"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "JSON: adı olan sayılar",
+    "en": "JSON: numbers with names"
+   },
+   "text": {
+    "tr": "Kart {\"co2\":800,\"celsius\":21.5,\"age\":3} gibi tek bir satırla yanıt verir. Adlar sayılarla birlikte gittiği için C++ da Python da onu anlar. age, ölçümün kaç saniye önce yapıldığıdır. Kütüphane: ArduinoJson (Benoit Blanchon).",
+    "en": "The board answers with one line such as {\"co2\":800,\"celsius\":21.5,\"age\":3}. The names travel with the numbers, so C++ and Python both understand it. age says how many seconds ago the board measured. Library: ArduinoJson by Benoit Blanchon."
+   }
+  },
+  {
+   "title": {
+    "tr": "Değişmeyen adres",
+    "en": "An address that stays"
+   },
+   "text": {
+    "tr": "Modem her açılışta başka bir adres verebilir, o zaman okuyucular kartı bulamaz. WiFi.config ile kart hep 192.168.1.60 olur. Bu adresin ilk üç sayısı modeminkiyle aynı olmalı.",
+    "en": "A router may hand out another address each time, and then the readers no longer find the board. With WiFi.config the board is always 192.168.1.60. The first three numbers must be those of your router."
+   }
+  },
+  {
+   "title": {
+    "tr": "Python üç satırda okur",
+    "en": "Python reads it in three lines"
+   },
+   "text": {
+    "tr": "Pico 1000'in üstünde sarı ışığı yakar: pencereyi aç. requests.get satırı bilgisayarındaki Python'da da aynen çalışır; önce pip install requests yaz.",
+    "en": "Above 1000 the Pico switches on the yellow light: open a window. The line with requests.get works just the same in Python on your computer; type pip install requests first."
+   },
+   "pins": [
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ],
+    [
+     "lamp",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <ArduinoJson.h>\n#include <Wire.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nIPAddress ME(192, 168, 1, 60);              // hep bu adres\nIPAddress ROUTER(192, 168, 1, 1);\nIPAddress MASK(255, 255, 255, 0);\n\nSCD4x sensor;\nWebServer server(80);\nunsigned long measured = 0;\n\nvoid sendAir() {\n  JsonDocument air;\n  air[\"co2\"] = sensor.getCO2();\n  air[\"celsius\"] = round(sensor.getTemperature() * 10) / 10.0;\n  air[\"age\"] = (millis() - measured) / 1000;   // kaç saniye önce ölçüldü\n\n  String answer;\n  serializeJson(air, answer);\n  server.send(200, \"application/json\", answer);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin()) {\n    Serial.println(\"Sensör yok, kablolara bak\");\n    delay(1000);\n  }\n  WiFi.config(ME, ROUTER, MASK);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString() + \"/air.json\");\n  server.on(\"/air.json\", sendAir);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (sensor.readMeasurement()) measured = millis();   // her 5 saniyede bir yenisi\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <ArduinoJson.h>\n#include <Wire.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nIPAddress ME(192, 168, 1, 60);              // always this address\nIPAddress ROUTER(192, 168, 1, 1);\nIPAddress MASK(255, 255, 255, 0);\n\nSCD4x sensor;\nWebServer server(80);\nunsigned long measured = 0;\n\nvoid sendAir() {\n  JsonDocument air;\n  air[\"co2\"] = sensor.getCO2();\n  air[\"celsius\"] = round(sensor.getTemperature() * 10) / 10.0;\n  air[\"age\"] = (millis() - measured) / 1000;   // measured how many seconds ago\n\n  String answer;\n  serializeJson(air, answer);\n  server.send(200, \"application/json\", answer);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin()) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(1000);\n  }\n  WiFi.config(ME, ROUTER, MASK);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString() + \"/air.json\");\n  server.on(\"/air.json\", sendAir);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (sensor.readMeasurement()) measured = millis();   // a new one every 5 seconds\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"age\" ne işe yarar?",
+    "en": "What is \"age\" good for?"
+   },
+   "answer": {
+    "tr": "Sensörün kablosu çıkarsa kart son ölçümü göndermeye devam eder. Yaş 60 olduysa okuyan program sayının bayat olduğunu anlar.",
+    "en": "If the cable of the sensor comes off, the board goes on sending the last value. When the age is 60, the reading program knows that the number is stale."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 800,
+      "celsius": 21.5,
+      "humidity": 45
+     }
+    }
+   },
+   "run": 9,
+   "said": "http://192.168.1.60/air.json",
+   "volts": {
+    "lamp.D": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.60/air.json"
+   },
+   "run": 0.5,
+   "page": [
+    "\"co2\":800",
+    "\"celsius\":21.5",
+    "\"age\":"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 1600,
+      "celsius": 24,
+      "humidity": 55
+     }
+    }
+   },
+   "run": 9,
+   "volts": {
+    "lamp.D": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.60/air.json"
+   },
+   "run": 0.5,
+   "page": [
+    "\"co2\":1600",
+    "\"celsius\":24"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "co2": 600,
+      "celsius": 20,
+      "humidity": 45
+     }
+    }
+   },
+   "run": 9,
+   "volts": {
+    "lamp.D": [
+     -0.05,
+     0.1
+    ]
+   }
+  }
+ ]
+}

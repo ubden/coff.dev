@@ -1,0 +1,414 @@
+{
+ "id": "phone-sets-the-clock",
+ "order": 625,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Saati telefon kurar",
+  "en": "The phone sets the clock"
+ },
+ "summary": {
+  "tr": "Düğmesi ve interneti olmayan büyük bir duvar saati: sayfayı açman yeter, telefonun saati ona söyler.",
+  "en": "A big wall clock without buttons and without internet: open the page and your phone tells it the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "The phone sets the clock",
+  "items": [
+   {
+    "uid": "display",
+    "item": "adafruit/seven-segment-backpack-12",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "adafruit/qt-py-esp32-pico",
+    "at": [
+     50.925,
+     -47.9
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "display",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "display",
+     "Vio"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "SDA"
+    ],
+    "to": [
+     "display",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "SCL"
+    ],
+    "to": [
+     "display",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ayrı besleme",
+    "en": "Two kinds of power"
+   },
+   "text": {
+    "tr": "Rakamların her çizgisinde arka arkaya birkaç LED vardır, 5 V ister: Vin. Vio ise kartın konuştuğu gerilimdir, 3,3 V. İkisini karıştırma, yoksa sinyal pinlerine 5 V gider.",
+    "en": "Each bar of the digits has several LEDs in a row and wants 5 V: Vin. Vio is the voltage the board talks with, 3.3 V. Do not mix them up, or 5 V will reach the signal pins."
+   },
+   "pins": [
+    [
+     "display",
+     "Vin"
+    ],
+    [
+     "display",
+     "Vio"
+    ],
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "esp",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati kim biliyor?",
+    "en": "Who knows the time?"
+   },
+   "text": {
+    "tr": "Kart açılınca saatin kaç olduğunu bilmez, ekranda çizgiler durur. Telefon ise bilir. Sayfadaki birkaç satır JavaScript telefonda çalışır ve gece yarısından beri geçen saniyeyi karta yollar.",
+    "en": "When the board starts it does not know the time and shows dashes. Your phone does. The few lines of JavaScript in the page run on the phone and send the seconds since midnight to the board."
+   },
+   "pins": [
+    [
+     "display",
+     "SDA"
+    ],
+    [
+     "display",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayfayı aç",
+    "en": "Open the page"
+   },
+   "text": {
+    "tr": "Telefonu saatkac1 şifresiyle Saat ağına bağla ve 192.168.4.1 adresini aç. Basacak bir düğme yok, sayfa açılır açılmaz saat doğrulur.",
+    "en": "Join the network Clock with the password whattimeisit and open 192.168.4.1. There is no button to press: as soon as the page opens, the clock is right."
+   },
+   "pins": [
+    [
+     "esp",
+     "SDA"
+    ],
+    [
+     "esp",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar şaşar?",
+    "en": "How far does it drift?"
+   },
+   "text": {
+    "tr": "Kartın saniyelerini küçük bir kristal sayar. O, 100 000 saniyede 1 saniye kadar şaşabilir, yani günde bir saniyeden az. Ayda bir sayfayı açmak saati yine doğrultur.",
+    "en": "A small crystal counts the seconds of the board. It can be wrong by about 1 second in 100,000, which is less than one a day. Opening the page once a month puts the clock right again."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nconst long DAY = 86400;                     // bir gün kaç saniye\n\nAdafruit_7segment display;\nWebServer server(80);\nbool known = false;\nlong setTo = 0;                             // telefonun söylediği\nunsigned long setAt = 0;                    // ne zaman söylediği\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>...</h1>\n<script>\nconst now = new Date();\nconst seconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();\nfetch('/set?seconds=' + seconds).then(() => document.querySelector('h1').textContent = 'Saat kuruldu');\n</script>)\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setClock() {\n  setTo = constrain(server.arg(\"seconds\").toInt(), 0, DAY - 1);\n  setAt = millis();\n  known = true;\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  Wire.begin();\n  display.begin(0x70);\n  display.setBrightness(8);\n  display.print(\"----\");\n  display.writeDisplay();\n  WiFi.softAP(\"Saat\", \"saatkac1\");\n  server.on(\"/\", showPage);\n  server.on(\"/set\", setClock);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (!known) return;\n  if (millis() - setAt >= DAY * 1000) setAt += DAY * 1000;   // bir gün doldu, millis() 49 günde taşar\n  long now = (setTo + (millis() - setAt) / 1000) % DAY;\n  int hours = now / 3600;\n  int minutes = now / 60 % 60;\n  display.writeDigitNum(0, hours / 10);\n  display.writeDigitNum(1, hours % 10);\n  display.drawColon(now % 2 == 0);          // saniyede bir göz kırpar\n  display.writeDigitNum(3, minutes / 10);\n  display.writeDigitNum(4, minutes % 10);\n  display.writeDisplay();\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nconst long DAY = 86400;                     // seconds of a day\n\nAdafruit_7segment display;\nWebServer server(80);\nbool known = false;\nlong setTo = 0;                             // what the phone said\nunsigned long setAt = 0;                    // when it said so\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h1>...</h1>\n<script>\nconst now = new Date();\nconst seconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();\nfetch('/set?seconds=' + seconds).then(() => document.querySelector('h1').textContent = 'The clock is set');\n</script>)\";\n\nvoid showPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid setClock() {\n  setTo = constrain(server.arg(\"seconds\").toInt(), 0, DAY - 1);\n  setAt = millis();\n  known = true;\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid setup() {\n  Wire.begin();\n  display.begin(0x70);\n  display.setBrightness(8);\n  display.print(\"----\");\n  display.writeDisplay();\n  WiFi.softAP(\"Clock\", \"whattimeisit\");\n  server.on(\"/\", showPage);\n  server.on(\"/set\", setClock);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (!known) return;\n  if (millis() - setAt >= DAY * 1000) setAt += DAY * 1000;   // a day is over, millis() overflows after 49\n  long now = (setTo + (millis() - setAt) / 1000) % DAY;\n  int hours = now / 3600;\n  int minutes = now / 60 % 60;\n  display.writeDigitNum(0, hours / 10);\n  display.writeDigitNum(1, hours % 10);\n  display.drawColon(now % 2 == 0);          // blinks every second\n  display.writeDigitNum(3, minutes / 10);\n  display.writeDigitNum(4, minutes % 10);\n  display.writeDisplay();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik bir an kesilirse ne olur?",
+    "en": "What happens after a short power cut?"
+   },
+   "answer": {
+    "tr": "Kart saati unutur ve çizgiler geri gelir. Saati elektrik yokken de saymak için içinde küçük pil olan bir saat modülü gerekir, örneğin DS3231.",
+    "en": "The board forgets the time and the dashes come back. To go on counting without power you need a clock module with a small battery of its own, such as a DS3231."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": true,
+    "display.left:1a": false,
+    "display.left:1b": false,
+    "display.left:1c": false,
+    "display.left:1d": false,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": false,
+    "display.right:0b": false,
+    "display.right:0c": false,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": false,
+    "display.right:1b": false,
+    "display.right:1c": false,
+    "display.right:1d": false,
+    "display.right:1e": false,
+    "display.right:1f": false,
+    "display.right:1g": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Clock",
+    "password": "whattimeisit"
+   },
+   "run": 0.3,
+   "page": "now.getHours()",
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": false,
+    "display.left:0c": false,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": true,
+    "display.left:1a": false,
+    "display.left:1b": false,
+    "display.left:1c": false,
+    "display.left:1d": false,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": false,
+    "display.right:0b": false,
+    "display.right:0c": false,
+    "display.right:0d": false,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": false,
+    "display.right:1b": false,
+    "display.right:1c": false,
+    "display.right:1d": false,
+    "display.right:1e": false,
+    "display.right:1f": false,
+    "display.right:1g": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/set?seconds=45297",
+    "network": "Clock",
+    "password": "whattimeisit"
+   },
+   "run": 1,
+   "page": "ok",
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": true,
+    "display.left:0c": true,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": false,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": false,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": false,
+    "display.right:1e": false,
+    "display.right:1f": true,
+    "display.right:1g": true
+   }
+  },
+  {
+   "run": 2.5,
+   "lit": {
+    "display.left:0a": false,
+    "display.left:0b": true,
+    "display.left:0c": true,
+    "display.left:0d": false,
+    "display.left:0e": false,
+    "display.left:0f": false,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": false,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": false,
+    "display.right:0f": false,
+    "display.right:0g": true,
+    "display.right:1a": true,
+    "display.right:1b": false,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": false,
+    "display.right:1f": true,
+    "display.right:1g": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/set?seconds=86398",
+    "network": "Clock",
+    "password": "whattimeisit"
+   },
+   "run": 1,
+   "lit": {
+    "display.left:0a": true,
+    "display.left:0b": true,
+    "display.left:0c": false,
+    "display.left:0d": true,
+    "display.left:0e": true,
+    "display.left:0f": false,
+    "display.left:0g": true,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": false,
+    "display.left:1f": false,
+    "display.left:1g": true,
+    "display.right:0a": true,
+    "display.right:0b": false,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": false,
+    "display.right:0f": true,
+    "display.right:0g": true,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": false,
+    "display.right:1f": true,
+    "display.right:1g": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "display.left:0a": true,
+    "display.left:0b": true,
+    "display.left:0c": true,
+    "display.left:0d": true,
+    "display.left:0e": true,
+    "display.left:0f": true,
+    "display.left:0g": false,
+    "display.left:1a": true,
+    "display.left:1b": true,
+    "display.left:1c": true,
+    "display.left:1d": true,
+    "display.left:1e": true,
+    "display.left:1f": true,
+    "display.left:1g": false,
+    "display.right:0a": true,
+    "display.right:0b": true,
+    "display.right:0c": true,
+    "display.right:0d": true,
+    "display.right:0e": true,
+    "display.right:0f": true,
+    "display.right:0g": false,
+    "display.right:1a": true,
+    "display.right:1b": true,
+    "display.right:1c": true,
+    "display.right:1d": true,
+    "display.right:1e": true,
+    "display.right:1f": true,
+    "display.right:1g": false
+   }
+  }
+ ]
+}

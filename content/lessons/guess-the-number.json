@@ -1,0 +1,930 @@
+{
+ "id": "guess-the-number",
+ "order": 569,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Aklımdaki sayıyı bul",
+  "en": "Guess my number"
+ },
+ "summary": {
+  "tr": "Arkadaşın 0 ile 15 arasında gizli bir sayı kurar; her tahminde ışıklar \"daha büyük\" ya da \"daha küçük\" der.",
+  "en": "A friend sets a secret number from 0 to 15; at every guess the lights say \"higher\" or \"lower\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "Guess my number",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "secret",
+    "item": "generic/dip-switch-4",
+    "at": [
+     95.99,
+     26.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "try",
+    "item": "generic/dip-switch-4",
+    "at": [
+     111.23,
+     26.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "bourns/4609x-101-103lf",
+    "at": [
+     127.59,
+     26.21
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4063be",
+    "at": [
+     169.07,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "low",
+    "item": "generic/led-5mm",
+    "at": [
+     198.32,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     206.97,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "hit",
+    "item": "generic/led-5mm",
+    "at": [
+     216.1,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     224.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "high",
+    "item": "generic/led-5mm",
+    "at": [
+     233.88,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a50"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "bb",
+     "c28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "g30"
+    ],
+    "to": [
+     "bb",
+     "g24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c4"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "bb",
+     "c23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "h33"
+    ],
+    "to": [
+     "bb",
+     "h23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "c9"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "d20"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "h31"
+    ],
+    "to": [
+     "bb",
+     "h27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "f25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "j32"
+    ],
+    "to": [
+     "bb",
+     "i25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "h34"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "d34"
+    ],
+    "to": [
+     "bb",
+     "d38"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "c33"
+    ],
+    "to": [
+     "bb",
+     "a45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "c52"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sayıyı anahtarla yaz",
+    "en": "Write a number with switches"
+   },
+   "text": {
+    "tr": "Dört küçük anahtar soldan sağa 8, 4, 2 ve 1 eder; açık olanları toplarsın. 10 için birinciyle üçüncüyü aç: 8 + 2. Soldaki kutu gizli sayı, sağdaki tahmindir; gizli olanın üstünü bir kâğıtla ört.",
+    "en": "The four little switches count 8, 4, 2 and 1 from left to right; add those that are on. For 10 switch on the first and the third: 8 + 2. The box on the left is the secret, the one on the right is the guess; cover the secret with a piece of paper."
+   },
+   "pins": [
+    [
+     "secret",
+     "1B"
+    ],
+    [
+     "secret",
+     "3B"
+    ],
+    [
+     "try",
+     "1B"
+    ],
+    [
+     "try",
+     "3B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapalı anahtar 0 olsun",
+    "en": "An open switch must be 0"
+   },
+   "text": {
+    "tr": "Kapalı anahtarın hattı boşta kalır, çip de ne okuyacağını bilemez. Dokuz bacaklı parçada sekiz ayrı 10 kΩ vardır; hepsinin bir ucu COM'dadır ve hatları 0'a çeker.",
+    "en": "The line of a switch that is off would hang in the air, and the chip could read anything. The part with nine legs holds eight resistors of 10 kΩ with one end joined at COM; they pull the lines to 0."
+   },
+   "pins": [
+    [
+     "pull",
+     "COM"
+    ],
+    [
+     "pull",
+     "R1"
+    ],
+    [
+     "pull",
+     "R8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çip karşılaştırır",
+    "en": "The chip compares"
+   },
+   "text": {
+    "tr": "CD4063 en büyük basamaktan başlar: 8'ler farklıysa iş biter, aynıysa 4'lere bakar. Mavi \"daha büyük söyle\", kırmızı \"daha küçük söyle\", yeşil \"bildin\" demektir.",
+    "en": "The CD4063 starts at the biggest place: if the 8s differ it is done, if they are alike it looks at the 4s. Blue means \"say a higher one\", red \"say a lower one\" and green \"you got it\"."
+   },
+   "pins": [
+    [
+     "chip",
+     "A3"
+    ],
+    [
+     "chip",
+     "B3"
+    ],
+    [
+     "low",
+     "A"
+    ],
+    [
+     "hit",
+     "A"
+    ],
+    [
+     "high",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "En az tahminle nasıl bulursun?",
+    "en": "How do you find it with the fewest guesses?"
+   },
+   "answer": {
+    "tr": "Hep kalanların ortasını söyle: önce 8, sonra 4 ya da 12. Her cevap kalanları yarıya indirir; dördüncü cevaptan sonra sayıyı kesin bilirsin. Bilgisayarlar da listede böyle arar.",
+    "en": "Always say the middle of what is left: first 8, then 4 or 12. Every answer cuts the rest in half; after the fourth answer you know the number for sure. Computers search in a list the same way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "secret": {
+     "closed": [
+      0,
+      2
+     ]
+    },
+    "try": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": true,
+    "hit": false,
+    "high": false
+   }
+  },
+  {
+   "hold": {
+    "try": {
+     "closed": [
+      0,
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": false,
+    "hit": false,
+    "high": true
+   }
+  },
+  {
+   "hold": {
+    "try": {
+     "closed": [
+      0,
+      2
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": false,
+    "hit": true,
+    "high": false
+   },
+   "milliamps": {
+    "hit.A": [
+     2.3,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "secret": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "low": false,
+    "hit": false,
+    "high": true
+   }
+  },
+  {
+   "hold": {
+    "try": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "hit": true,
+    "low": false,
+    "high": false
+   }
+  }
+ ]
+}

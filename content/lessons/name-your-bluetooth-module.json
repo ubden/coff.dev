@@ -1,0 +1,349 @@
+{
+ "id": "name-your-bluetooth-module",
+ "order": 501,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bluetooth modülüne ad ver",
+  "en": "Give your Bluetooth module a name"
+ },
+ "summary": {
+  "tr": "Modülle bilgisayardan yazışır, HC-05 adını kendi seçtiğin adla değiştirirsin.",
+  "en": "You chat with the module from your computer and change its name HC-05 to one of your own."
+ },
+ "project": {
+  "format": 1,
+  "name": "Give your Bluetooth module a name",
+  "items": [
+   {
+    "uid": "leo",
+    "item": "arduino/leonardo",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2000
+    }
+   },
+   {
+    "uid": "blue",
+    "item": "generic/hc-05-module",
+    "at": [
+     202,
+     24.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "leo",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "leo",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "leo",
+     "D1"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "blue",
+     "RXD"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "blue",
+     "TXD"
+    ],
+    "to": [
+     "leo",
+     "D0"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "blue",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "blue",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "blue",
+     "EN"
+    ],
+    "to": [
+     "leo",
+     "3V3"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir hat bilgisayara, bir hat modüle",
+    "en": "One line for the computer, one for the module"
+   },
+   "text": {
+    "tr": "Uno'nun tek seri hattı vardır ve o da bilgisayara gider. Leonardo'da USB çipin içindedir; D0 ve D1 boşta kalır, programda adı Serial1'dir. Böylece kart ikisiyle birden konuşur.",
+    "en": "An Uno has a single serial line, and the computer uses it. In a Leonardo USB is part of the chip, so D0 and D1 are free; the program calls them Serial1. The board can talk to both at once."
+   },
+   "pins": [
+    [
+     "leo",
+     "D0"
+    ],
+    [
+     "leo",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5 volttan 3,3 volta",
+    "en": "From 5 volts to 3.3"
+   },
+   "text": {
+    "tr": "Modülün RXD ucu 3,3 V ister, Leonardo 5 V verir. 1 kΩ ile 2 kΩ gerilimi böler: 5 V x 2 / 3 = 3,3 V. Modülün verdiği 3,3 V ise Leonardo'ya yeter, TXD doğrudan bağlanır.",
+    "en": "RXD of the module wants 3.3 V, the Leonardo gives 5 V. 1 kΩ and 2 kΩ divide it: 5 V x 2 / 3 = 3.3 V. The 3.3 V that the module sends are enough for the Leonardo, so TXD is connected directly."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "blue",
+     "RXD"
+    ],
+    [
+     "blue",
+     "TXD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayar kipine gir",
+    "en": "Enter the setting mode"
+   },
+   "text": {
+    "tr": "EN ucu, güç geldiği anda 3,3 V'taysa modül emir bekler ve ışığı iki saniyede bir ağır ağır yanıp söner. Bazı modüllerde bu uç işe yaramaz; o zaman üstündeki küçük düğmeyi basılı tutarak USB'yi tak.",
+    "en": "If EN has 3.3 V when the power comes, the module waits for orders and its light changes slowly, every two seconds. On some modules this pin does nothing; hold the small button on the module then while you plug in USB."
+   },
+   "pins": [
+    [
+     "blue",
+     "EN"
+    ],
+    [
+     "leo",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Emir yaz",
+    "en": "Type an order"
+   },
+   "text": {
+    "tr": "Seri ekrana AT yaz, OK gelmeli. AT+NAME=Robo adı, AT+PSWD=2468 şifreyi değiştirir; şifrede ERROR gelirse sayıyı çift tırnak içine al. İşin bitince EN kablosunu çıkar ve USB'yi çekip yeniden tak.",
+    "en": "Type AT into the serial window; OK has to come back. AT+NAME=Robo changes the name and AT+PSWD=2468 the PIN; if the PIN gives ERROR, put the number in double quotes. When you are done, take the EN wire out, unplug USB and plug it in again."
+   },
+   "pins": [
+    [
+     "blue",
+     "TXD"
+    ],
+    [
+     "blue",
+     "RXD"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "void setup() {\n  Serial.begin(9600);     // bilgisayara, USB'den\n  Serial1.begin(38400);   // modüle, D0 ve D1'den\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    String order = Serial.readStringUntil('\\n');\n    order.trim();\n    Serial.println(\"> \" + order);\n    Serial1.print(order + \"\\r\\n\");   // modül emrin sonunda bu iki işareti bekler\n  }\n  if (Serial1.available()) Serial.write(Serial1.read());\n}\n",
+  "en": "void setup() {\n  Serial.begin(9600);     // to the computer, over USB\n  Serial1.begin(38400);   // to the module, over D0 and D1\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    String order = Serial.readStringUntil('\\n');\n    order.trim();\n    Serial.println(\"> \" + order);\n    Serial1.print(order + \"\\r\\n\");   // the module wants these two signs at the end\n  }\n  if (Serial1.available()) Serial.write(Serial1.read());\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Adı neden değiştirmek isteyesin?",
+    "en": "Why would you change the name?"
+   },
+   "answer": {
+    "tr": "Sınıfta on kişi aynı modülü kullanırsa telefonda on tane HC-05 görünür ve kendi robotunu bulamazsın. Şifre de hepsinde 1234'tür; değiştirmezsen herkes bağlanır.",
+    "en": "With ten of these modules in a classroom a phone shows ten times HC-05, and you cannot find your robot. The PIN is 1234 on all of them too, so anybody can connect until you change it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "volts": {
+    "blue.RXD": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "send": "AT\n",
+   "run": 0.4,
+   "said": [
+    "> AT",
+    "OK"
+   ]
+  },
+  {
+   "send": "AT+NAME?\n",
+   "run": 0.4,
+   "said": [
+    "+NAME:HC-05",
+    "OK"
+   ]
+  },
+  {
+   "send": "AT+NAME=Robo\n",
+   "run": 0.4,
+   "said": [
+    "> AT+NAME=Robo",
+    "OK"
+   ]
+  },
+  {
+   "send": "AT+NAME?\n",
+   "run": 0.4,
+   "said": "+NAME:Robo",
+   "unsaid": "HC-05"
+  },
+  {
+   "send": "AT+PSWD?\n",
+   "run": 0.4,
+   "said": "+PSWD:1234"
+  },
+  {
+   "send": "AT+PSWD=2468\n",
+   "run": 0.4,
+   "said": "OK",
+   "unsaid": "ERROR"
+  },
+  {
+   "send": "AT+PSWD?\n",
+   "run": 0.4,
+   "said": "+PSWD:2468"
+  }
+ ]
+}

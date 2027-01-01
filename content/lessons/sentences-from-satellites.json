@@ -1,0 +1,246 @@
+{
+ "id": "sentences-from-satellites",
+ "order": 668,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Uydudan gelen cümleler",
+  "en": "Sentences from satellites"
+ },
+ "summary": {
+  "tr": "GPS modülü virgüllerle ayrılmış cümleler yollar. Program birini sözcüklere ayırır, sağlamasını yapar ve haritaya bir bağlantı yazar.",
+  "en": "A GPS module sends sentences full of commas. The program takes one apart, checks its sum and prints a link to the map."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sentences from satellites",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "adafruit/qt-py-rp2040",
+    "at": [
+     5.89,
+     17.52
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gps",
+    "item": "adafruit/pa1010d-gps",
+    "at": [
+     34.38,
+     13.18
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir tel konuşur",
+    "en": "One wire talks"
+   },
+   "text": {
+    "tr": "GPS'in TXO ucu kartın RX pinine, yani GPIO5'e gider. VIN 3,3V alır. Modül kendiliğinden konuşur, ona bir şey söylemek gerekmez.",
+    "en": "TXO of the GPS goes to the RX pin of the board, which is GPIO5. VIN gets 3.3V. The module talks by itself, there is no need to tell it anything."
+   },
+   "pins": [
+    [
+     "gps",
+     "TXO"
+    ],
+    [
+     "gps",
+     "VIN"
+    ],
+    [
+     "gps",
+     "GND"
+    ],
+    [
+     "pico",
+     "RX"
+    ],
+    [
+     "pico",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gökyüzünü görsün",
+    "en": "Let it see the sky"
+   },
+   "text": {
+    "tr": "Modülü cam kenarına ya da dışarı koy. İlk konum en az yarım dakika, bazen birkaç dakika sürer. O sırada cümleler gelir ama konum alanları boştur.",
+    "en": "Put it at a window or outside. The first position takes at least half a minute, sometimes several. Until then sentences do come, but the fields for the position are empty."
+   },
+   "pins": [
+    [
+     "gps",
+     "TXO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cümleyi kes",
+    "en": "Cut the sentence"
+   },
+   "text": {
+    "tr": "split(\",\") cümleyi sözcüklerin listesine çevirir. Yıldızdan sonraki iki işaret sağlamadır: aradaki bütün harfler ^ ile birleştirilince o sayı çıkmalıdır.",
+    "en": "split(\",\") turns the sentence into a list of words. The two signs after the star are a check: all letters before it, joined with ^, must give that number."
+   }
+  },
+  {
+   "title": {
+    "tr": "Derece ve dakika",
+    "en": "Degrees and minutes"
+   },
+   "text": {
+    "tr": "GPS 41 derece 1,5 dakikayı 4101.5 diye yazar. Dakika 60'a bölünüp dereceye eklenir: 41,025. Güney ve batı eksi olur.",
+    "en": "GPS writes 41 degrees and 1.5 minutes as 4101.5. The minutes are divided by 60 and added to the degrees: 41.025. South and west become negative."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import UART, Pin\n\ngps = UART(1, 9600, tx=Pin(20), rx=Pin(5), timeout=2000)\n\n\ndef take_apart(line):\n    text, star, check = line.decode().strip().lstrip('$').partition('*')\n    total = 0\n    for letter in text:\n        total ^= ord(letter)\n    if total != int(check, 16):\n        raise ValueError('bozuk cümle')\n    return text.split(',')\n\n\ndef degrees(word, side):\n    dot = word.index('.')\n    number = int(word[:dot - 2]) + float(word[dot - 2:]) / 60\n    return -number if side in 'SW' else number\n\n\nwhile True:\n    line = gps.readline()\n    if not line:\n        print('GPS susuyor, telleri kontrol et')\n        continue\n    try:\n        kind, time, north, ns, east, ew, quality, satellites, *rest = take_apart(line)\n    except ValueError:                          # yarım ya da kısa cümle: sıradakine bak\n        continue\n    if not kind.endswith('GGA'):\n        continue\n    if quality == '0':\n        print('Uydu arıyorum, bulduğum:', satellites)\n        continue\n    print('{}:{} UTC, {} uydu, yükseklik {} m'.format(time[:2], time[2:4], int(satellites), rest[1]))\n    print('https://www.openstreetmap.org/?mlat={:.4f}&mlon={:.4f}'.format(degrees(north, ns), degrees(east, ew)))\n",
+  "en": "from machine import UART, Pin\n\ngps = UART(1, 9600, tx=Pin(20), rx=Pin(5), timeout=2000)\n\n\ndef take_apart(line):\n    text, star, check = line.decode().strip().lstrip('$').partition('*')\n    total = 0\n    for letter in text:\n        total ^= ord(letter)\n    if total != int(check, 16):\n        raise ValueError('damaged sentence')\n    return text.split(',')\n\n\ndef degrees(word, side):\n    dot = word.index('.')\n    number = int(word[:dot - 2]) + float(word[dot - 2:]) / 60\n    return -number if side in 'SW' else number\n\n\nwhile True:\n    line = gps.readline()\n    if not line:\n        print('The GPS is silent, check the wires')\n        continue\n    try:\n        kind, time, north, ns, east, ew, quality, satellites, *rest = take_apart(line)\n    except ValueError:                          # half a sentence or a short one: take the next\n        continue\n    if not kind.endswith('GGA'):\n        continue\n    if quality == '0':\n        print('Looking for satellites, found:', satellites)\n        continue\n    print('{}:{} UTC, {} satellites, height {} m'.format(time[:2], time[2:4], int(satellites), rest[1]))\n    print('https://www.openstreetmap.org/?mlat={:.4f}&mlon={:.4f}'.format(degrees(north, ns), degrees(east, ew)))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "GPS modülü konumunu uydulara yollar mı?",
+    "en": "Does the GPS module send its position to the satellites?"
+   },
+   "answer": {
+    "tr": "Hayır, yalnız dinler. Uydular saatlerini yayar, modül sinyallerin ne kadar geç geldiğinden yerini hesaplar. Yerini başkası ancak sen yollarsan öğrenir.",
+    "en": "No, it only listens. The satellites send out their time, and the module works out its place from how late the signals arrive. Others learn your place only if you send it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 41.025,
+      "longitude": -8.6,
+      "altitude": 90
+     }
+    }
+   },
+   "run": 2.3,
+   "said": "Looking for satellites",
+   "unsaid": "openstreetmap"
+  },
+  {
+   "run": 4,
+   "said": [
+    "satellites, height 90",
+    "mlat=41.0250&mlon=-8.6000"
+   ]
+  }
+ ]
+}

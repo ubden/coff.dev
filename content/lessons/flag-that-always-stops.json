@@ -1,0 +1,510 @@
+{
+ "id": "flag-that-always-stops",
+ "order": 660,
+ "minutes": 40,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bayrağı çek, motoru mutlaka durdur",
+  "en": "Raise the flag, always stop the motor"
+ },
+ "summary": {
+  "tr": "Minik motor ipi sarar ve bayrağı çeker. Bayrak tepeye varsa da ip sıkışsa da motor kendiliğinden durur.",
+  "en": "A tiny motor winds up a string and raises a flag. Whether the flag arrives or the string jams, the motor always stops."
+ },
+ "project": {
+  "format": 1,
+  "name": "Raise the flag, always stop the motor",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "adafruit/itsybitsy-rp2040",
+    "at": [
+     5.94,
+     19.53
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8838-carrier",
+    "at": [
+     53.43,
+     20.8
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     70.61,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/993-micro-gearmotor-30-1",
+    "at": [
+     58,
+     -60.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -32.75,
+     -75.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "top",
+    "item": "omron/ss-5gl",
+    "at": [
+     20,
+     76.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "top",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "top",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motora kendi pili",
+    "en": "The motor has its own battery"
+   },
+   "text": {
+    "tr": "Motor 6V ister ve sıkışınca 360 mA çeker; bunu hiçbir pin veremez. DRV8838 gücü pilden alır, EN pinini D25 açıp kapar. İki GND birbirine bağlıdır.",
+    "en": "The motor wants 6V and draws 360 mA when it is stuck; no pin can give that. The DRV8838 takes the power from the battery, and D25 switches it with EN. Both GNDs are joined."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND2"
+    ],
+    [
+     "drv",
+     "EN"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "pico",
+     "D25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yön ve beyin",
+    "en": "Direction and logic"
+   },
+   "text": {
+    "tr": "PH ucu GND'dedir, motor hep aynı yöne döner. Bayrağı indirmek istersen PH'ye 3,3V verirsin. VCC sürücünün mantık beslemesidir ve 3,3V alır.",
+    "en": "PH is at GND, so the motor always turns the same way. To lower the flag you would give PH 3.3V. VCC feeds the logic of the driver and gets 3.3V."
+   },
+   "pins": [
+    [
+     "drv",
+     "PH"
+    ],
+    [
+     "drv",
+     "VCC"
+    ],
+    [
+     "drv",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tepedeki anahtar",
+    "en": "The switch at the top"
+   },
+   "text": {
+    "tr": "Bayrak tepeye varınca anahtarın koluna basar. COM ile NO birleşir ve D24 GND'ye iner, okunan değer 0 olur.",
+    "en": "When the flag reaches the top it pushes the lever of the switch. COM and NO join, D24 goes to GND and reads 0."
+   },
+   "pins": [
+    [
+     "top",
+     "COM"
+    ],
+    [
+     "top",
+     "NO"
+    ],
+    [
+     "pico",
+     "D24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "with sözünü tutar",
+    "en": "with keeps its word"
+   },
+   "text": {
+    "tr": "with bloğundan nasıl çıkılırsa çıkılsın, Python __exit__ fonksiyonunu çağırır. Motoru durduran satır oradadır; hata çıksa bile atlanmaz.",
+    "en": "However the program leaves the with block, Python calls __exit__. The line that stops the motor stands there, so not even an error can skip it."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "drv",
+     "EN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi hatanı tanımla",
+    "en": "Make an error of your own"
+   },
+   "text": {
+    "tr": "Üç saniyede tepeye varılmazsa raise Stuck çalışır. Hata, wait_for_top fonksiyonundan çıkıp except satırına uçar ve yolda motor kapanır.",
+    "en": "If the flag does not arrive within three seconds, raise Stuck comes. The error flies out of wait_for_top to the line with except, and the motor is switched off on the way."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nbutton = Pin(12, Pin.IN, Pin.PULL_UP)\ntop = Pin(24, Pin.IN, Pin.PULL_UP)\n\n\nclass Stuck(Exception):\n    pass\n\n\nclass Motor:\n    def __init__(self, number):\n        self.enable = Pin(number, Pin.OUT, value=0)\n\n    def __enter__(self):\n        self.enable.on()\n        print('Motor açık')\n        return self\n\n    def __exit__(self, kind, error, trace):\n        self.enable.off()\n        print('Motor kapalı')\n\n\ndef wait_for_top(limit):\n    start = ticks_ms()\n    while top.value():\n        if ticks_diff(ticks_ms(), start) > limit:\n            raise Stuck('ip sıkıştı mı?')\n        sleep_ms(5)\n\n\nwhile True:\n    while button.value():\n        sleep_ms(20)\n    try:\n        with Motor(25):\n            wait_for_top(3000)\n        print('Bayrak tepede')\n    except Stuck as problem:\n        print('Olmadı:', problem)\n    while not button.value():\n        sleep_ms(20)\n",
+  "en": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nbutton = Pin(12, Pin.IN, Pin.PULL_UP)\ntop = Pin(24, Pin.IN, Pin.PULL_UP)\n\n\nclass Stuck(Exception):\n    pass\n\n\nclass Motor:\n    def __init__(self, number):\n        self.enable = Pin(number, Pin.OUT, value=0)\n\n    def __enter__(self):\n        self.enable.on()\n        print('Motor on')\n        return self\n\n    def __exit__(self, kind, error, trace):\n        self.enable.off()\n        print('Motor off')\n\n\ndef wait_for_top(limit):\n    start = ticks_ms()\n    while top.value():\n        if ticks_diff(ticks_ms(), start) > limit:\n            raise Stuck('is the string jammed?')\n        sleep_ms(5)\n\n\nwhile True:\n    while button.value():\n        sleep_ms(20)\n    try:\n        with Motor(25):\n            wait_for_top(3000)\n        print('The flag is up')\n    except Stuck as problem:\n        print('No luck:', problem)\n    while not button.value():\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motoru durduran satırı wait_for_top satırının hemen altına yazsan yetmez mi?",
+    "en": "Would it do to write the line that stops the motor right below wait_for_top?"
+   },
+   "answer": {
+    "tr": "Bayrak varınca yeter. Ama Stuck hatası çıkınca o satır atlanır ve motor ipi koparana dek çeker. with bu yolu kapatır.",
+    "en": "It would when the flag arrives. But when Stuck is raised, that line is skipped and the motor pulls until the string breaks. with closes this gap."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "top": {}
+   },
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "Motor on",
+   "rpm": {
+    "motor": [
+     400,
+     455
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "top": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "Motor off",
+    "The flag is up"
+   ],
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {},
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Motor on"
+  },
+  {
+   "hold": {
+    "button": {},
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 2.5,
+   "unsaid": "Motor off",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     300,
+     365
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "said": [
+    "Motor off",
+    "No luck: is the string jammed?"
+   ],
+   "unsaid": "The flag is up",
+   "milliamps": {
+    "motor.M1": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

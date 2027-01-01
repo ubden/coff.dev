@@ -1,0 +1,418 @@
+{
+ "id": "which-window-is-open",
+ "order": 637,
+ "minutes": 45,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Hangi pencere açık?",
+  "en": "Which window is open?"
+ },
+ "summary": {
+  "tr": "Kapının yanındaki ekran evdeki bütün pencereleri listeler. Yeni bir pencere ekleyince ekranın programına dokunmazsın.",
+  "en": "A screen by the door lists every window of the house. When you add a window, you need not touch the program of the screen."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which window is open?",
+  "items": [
+   {
+    "uid": "panel",
+    "item": "arduino/uno-r4-wifi",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "tft",
+    "item": "adafruit/st7789-tft-13",
+    "at": [
+     13.44,
+     112.16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kitchen",
+    "item": "waveshare/esp32-c6-zero",
+    "at": [
+     152.16,
+     14.17
+    ],
+    "rot": 0,
+    "code": "\n#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int MAGNET = 0;\nconst char TOPIC[] = \"coff-house-4711/kitchen/window\";\n\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nint before = -1;\n\nvoid setup() {\n  pinMode(MAGNET, INPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    before = -1;\n    mqtt.connect(\"coff-house-4711-kitchen\");\n    delay(500);\n  }\n  mqtt.loop();\n\n  bool open = digitalRead(MAGNET) == LOW;\n  if (open != before && mqtt.publish(TOPIC, open ? \"open\" : \"closed\", true)) before = open;\n  delay(50);\n}\n"
+   },
+   {
+    "uid": "hall",
+    "item": "joy-it/ky-024",
+    "at": [
+     104.66,
+     6.67
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "bath",
+    "item": "wemos/s3",
+    "at": [
+     148.46,
+     69.17
+    ],
+    "rot": 0,
+    "code": "\n#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int MAGNET = 4;\nconst char TOPIC[] = \"coff-house-4711/bath/window\";\n\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nint before = -1;\n\nvoid setup() {\n  pinMode(MAGNET, INPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    before = -1;\n    mqtt.connect(\"coff-house-4711-bath\");\n    delay(500);\n  }\n  mqtt.loop();\n\n  bool open = digitalRead(MAGNET) == HIGH;\n  if (open != before && mqtt.publish(TOPIC, open ? \"open\" : \"closed\", true)) before = open;\n  delay(50);\n}\n"
+   },
+   {
+    "uid": "reed",
+    "item": "joy-it/ky-021",
+    "at": [
+     107.71,
+     88.62
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "panel",
+     "5V"
+    ],
+    "to": [
+     "tft",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "panel",
+     "GND2"
+    ],
+    "to": [
+     "tft",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "panel",
+     "D13"
+    ],
+    "to": [
+     "tft",
+     "SCK"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "panel",
+     "D11"
+    ],
+    "to": [
+     "tft",
+     "MOSI"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "panel",
+     "D10"
+    ],
+    "to": [
+     "tft",
+     "TFT_CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "panel",
+     "D9"
+    ],
+    "to": [
+     "tft",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "panel",
+     "D8"
+    ],
+    "to": [
+     "tft",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "kitchen",
+     "3V3"
+    ],
+    "to": [
+     "hall",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "kitchen",
+     "GND"
+    ],
+    "to": [
+     "hall",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "kitchen",
+     "GPIO0"
+    ],
+    "to": [
+     "hall",
+     "DO"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bath",
+     "3V3_1"
+    ],
+    "to": [
+     "reed",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bath",
+     "GND1"
+    ],
+    "to": [
+     "reed",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bath",
+     "GPIO4"
+    ],
+    "to": [
+     "reed",
+     "S"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pencereye mıknatıs, çerçeveye sensör",
+    "en": "A magnet on the window, a sensor on the frame"
+   },
+   "text": {
+    "tr": "Pencere kapalıyken mıknatıs sensörün yanındadır: mutfaktaki çip 1, banyodaki cam tüp 0 verir. Her oda kartı bunu kendisi open ya da closed diye çevirir, panel sensörü bilmek zorunda kalmaz. Çip mıknatısın yalnız bir yüzünü duyar; tepki vermezse mıknatısı ters çevir.",
+    "en": "While the window is closed the magnet is next to the sensor: the chip in the kitchen gives 1, the glass tube in the bathroom 0. Each board turns that into open or closed by itself, so the panel need not know the sensor. The chip feels only one face of the magnet; if it does not react, turn the magnet round."
+   },
+   "pins": [
+    [
+     "hall",
+     "DO"
+    ],
+    [
+     "reed",
+     "S"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Konular klasör gibidir",
+    "en": "Topics are like folders"
+   },
+   "text": {
+    "tr": "Her oda kendi konusuna yazar: coff-house-4711/kitchen/window. Panel coff-house-4711/+/window konusunu dinler. Artı işareti \"burada ne yazarsa yazsın\" demektir.",
+    "en": "Each room writes to a topic of its own: coff-house-4711/kitchen/window. The panel listens to coff-house-4711/+/window. The plus sign means: whatever stands here."
+   }
+  },
+  {
+   "title": {
+    "tr": "Oda adı konunun içinde",
+    "en": "The room is in the topic"
+   },
+   "text": {
+    "tr": "Panel iki eğik çizginin arasını okur, orada odanın adı vardır. Adı tanımıyorsa listeye ekler. Oda kartlarında kitchen ve bath yerine istediğini yaz, Türkçe harf kullanma.",
+    "en": "The panel reads what stands between the two slashes: the name of the room. If it does not know the name, it adds it to the list. Write any names you like in the boards of the rooms."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yedi telli ekran",
+    "en": "A screen with seven wires"
+   },
+   "text": {
+    "tr": "ST7789 renkli ekranında 240 x 240 nokta vardır. Uno R4 5 V ile konuşur, ekran kartı bunu kendisi 3,3 V'a çevirir. Kütüphaneler: Adafruit ST7735 and ST7789, PubSubClient (Nick O'Leary).",
+    "en": "The colour screen has 240 x 240 dots and a chip called ST7789. The Uno R4 talks in 5 V, and the board of the screen turns that into 3.3 V. Libraries: Adafruit ST7735 and ST7789, PubSubClient by Nick O'Leary."
+   },
+   "pins": [
+    [
+     "tft",
+     "VIN"
+    ],
+    [
+     "tft",
+     "GND"
+    ],
+    [
+     "tft",
+     "SCK"
+    ],
+    [
+     "tft",
+     "MOSI"
+    ],
+    [
+     "tft",
+     "TFT_CS"
+    ],
+    [
+     "tft",
+     "RST"
+    ],
+    [
+     "tft",
+     "DC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiS3.h>\n#include <PubSubClient.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int MOST = 8;                         // en çok bu kadar pencere\n\nAdafruit_ST7789 tft(10, 8, 9);              // CS, DC, RST\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nString rooms[MOST];\nbool isOpen[MOST];\nint many = 0;\n\nvoid draw() {\n  tft.fillScreen(ST77XX_BLACK);\n  tft.setTextSize(3);\n  for (int i = 0; i < many; i++) {\n    tft.setCursor(10, 10 + i * 28);\n    tft.setTextColor(isOpen[i] ? ST77XX_RED : ST77XX_GREEN);\n    tft.print(rooms[i]);\n  }\n}\n\nvoid heard(char* topic, byte* words, unsigned int length) {\n  String room = topic;\n  room = room.substring(room.indexOf('/') + 1, room.lastIndexOf('/'));\n  bool open = words[0] == 'o';              // open ya da closed\n\n  int i = 0;\n  while (i < many && rooms[i] != room) i++;\n  if (i == MOST) return;\n  if (i == many) rooms[many++] = room;      // yeni bir pencere\n  isOpen[i] = open;\n\n  Serial.println(room + (open ? \": açık\" : \": kapalı\"));\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(240, 240);\n  tft.fillScreen(ST77XX_BLACK);\n  while (WiFi.status() != WL_CONNECTED) WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(heard);\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"coff-house-4711-panel\")) mqtt.subscribe(\"coff-house-4711/+/window\");\n    else delay(1000);\n  }\n  mqtt.loop();\n}\n",
+  "en": "#include <WiFiS3.h>\n#include <PubSubClient.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int MOST = 8;                         // at most this many windows\n\nAdafruit_ST7789 tft(10, 8, 9);              // CS, DC, RST\nWiFiClient wifi;\nPubSubClient mqtt(wifi);\nString rooms[MOST];\nbool isOpen[MOST];\nint many = 0;\n\nvoid draw() {\n  tft.fillScreen(ST77XX_BLACK);\n  tft.setTextSize(3);\n  for (int i = 0; i < many; i++) {\n    tft.setCursor(10, 10 + i * 28);\n    tft.setTextColor(isOpen[i] ? ST77XX_RED : ST77XX_GREEN);\n    tft.print(rooms[i]);\n  }\n}\n\nvoid heard(char* topic, byte* words, unsigned int length) {\n  String room = topic;\n  room = room.substring(room.indexOf('/') + 1, room.lastIndexOf('/'));\n  bool open = words[0] == 'o';              // open or closed\n\n  int i = 0;\n  while (i < many && rooms[i] != room) i++;\n  if (i == MOST) return;\n  if (i == many) rooms[many++] = room;      // a new window\n  isOpen[i] = open;\n\n  Serial.println(room + (open ? \": open\" : \": closed\"));\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  tft.init(240, 240);\n  tft.fillScreen(ST77XX_BLACK);\n  while (WiFi.status() != WL_CONNECTED) WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(heard);\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"coff-house-4711-panel\")) mqtt.subscribe(\"coff-house-4711/+/window\");\n    else delay(1000);\n  }\n  mqtt.loop();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Paneli gece kapatıp sabah açtın. Pencereleri nereden bilir?",
+    "en": "You switch the panel off at night and on in the morning. How does it know the windows?"
+   },
+   "answer": {
+    "tr": "Oda kartları mesajı true ile, yani \"sakla\" diyerek yollar. Sunucu her konunun son mesajını tutar ve yeni gelen dinleyiciye hemen verir.",
+    "en": "The boards of the rooms publish with true, which means: keep it. The server holds the last message of each topic and gives it to every new listener at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hall": {
+     "sense": {
+      "field": 50
+     }
+    },
+    "reed": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 7,
+   "noted": "this lab stands in for it",
+   "said": "kitchen: closed",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "bath: open",
+   "unsaid": "kitchen",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "hall": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "kitchen: open",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 1,
+   "said": "bath: closed",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "panel": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "panel": {}
+   },
+   "run": 6,
+   "said": [
+    "kitchen: open",
+    "bath: closed"
+   ]
+  }
+ ]
+}

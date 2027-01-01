@@ -1,0 +1,379 @@
+{
+ "id": "compass-held-crooked",
+ "order": 549,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Eğri tutulan pusula",
+  "en": "A compass held crooked"
+ },
+ "summary": {
+  "tr": "Pusulayı yatırınca düz hesap şaşar; ivme sensörü eğimi söyleyince yön yine doğru çıkar.",
+  "en": "Tilt a compass and the simple sum goes wrong; with the tilt from the acceleration sensor the direction is right again."
+ },
+ "project": {
+  "format": 1,
+  "name": "A compass held crooked",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "seeed/grove-imu-9dof",
+    "at": [
+     115.045,
+     77.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     87.5,
+     -54.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+7"
+    ],
+    "to": [
+     "sensor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Alan yere saplanır",
+    "en": "The field points into the ground"
+   },
+   "text": {
+    "tr": "Dünyanın manyetik alanı yere paralel değildir: Türkiye'de yatayla 58 derece yapıp yere doğru iner. Pusula düzken bu iniş zarar vermez, eğince iniş de yatay eksenlere karışır.",
+    "en": "The magnetic field of the earth does not run level: in Turkey it dives into the ground at 58 degrees. That does no harm while the compass lies flat, but when you tilt it, part of the dive gets into the level axes."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir modülde iki çip",
+    "en": "Two chips in one module"
+   },
+   "text": {
+    "tr": "MPU-9250'nin içinde hem ivme sensörü hem pusula vardır. İvme sensörü modülün ne kadar yattığını söyler, program pusulanın üç sayısını hesapla yeniden düz duruma çevirir.",
+    "en": "The MPU-9250 holds an acceleration sensor and a compass. The first tells how much the module is tilted, and the program turns the three numbers of the compass back to level by calculation."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şaşmayı gör",
+    "en": "See the mistake"
+   },
+   "text": {
+    "tr": "Yönü 90 yap, sonra modülü 30 derece öne yatır. Üst satır 51'e kayar: doğuya bakarken kuzeydoğu der. Alt satır 90'da kalır. Telefonun da pusulasını böyle düzeltir.",
+    "en": "Set the direction to 90, then tilt the module forward by 30 degrees. The upper line slides to 51 and says north-east although you face east. The lower line stays at 90. Your phone corrects its compass in the same way."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Demirden uzak dur",
+    "en": "Stay away from iron"
+   },
+   "text": {
+    "tr": "Hoparlör, mıknatıs, demir masa ve pil pusulayı şaşırtır; en az yarım metre uzakta ölç. Gerçek modülde her eksenin kendi kayması da vardır: ölçüp magXOffset, magYOffset ve magZOffset içine yaz.",
+    "en": "Loudspeakers, magnets, iron tables and batteries mislead a compass, so keep half a metre away. A real module also has an offset on each axis: measure it and write it into magXOffset, magYOffset and magZOffset."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n#include <MPU9250_asukiaaa.h>\n\nMPU9250_asukiaaa sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n// İki paydan açı: 0 kuzey, 90 doğu, 180 güney, 270 batı.\nint direction(float north, float east) {\n  int d = round(atan2(east, north) * 180 / PI);\n  return d < 0 ? d + 360 : d;\n}\n\nvoid show(int line, const char* name, int degrees) {\n  lcd.setCursor(0, line);\n  lcd.print(name);\n  lcd.print(degrees);\n  lcd.print(\"   \");\n}\n\nvoid setup() {\n  Wire.begin();\n  sensor.setWire(&Wire);\n  sensor.beginAccel();\n  sensor.beginMag();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  sensor.accelUpdate();\n  sensor.magUpdate();\n\n  // Yukarısı hangi yanda? Kütüphane ters işaretle verir.\n  float ux = -sensor.accelX(), uy = -sensor.accelY(), uz = -sensor.accelZ();\n  // Pusula ayrı bir çiptir ve içeride yan durur: x ile y yer değiştirir, z terstir.\n  float mx = sensor.magY(), my = sensor.magX(), mz = -sensor.magZ();\n\n  show(0, \"Duz hesap: \", direction(mx, my));\n\n  float roll = atan2(uy, uz);\n  float pitch = atan2(-ux, sqrt(uy * uy + uz * uz));\n  // Alanı hesapla yatay konuma geri çevir.\n  float north = mx * cos(pitch) + (my * sin(roll) + mz * cos(roll)) * sin(pitch);\n  float east = my * cos(roll) - mz * sin(roll);\n  show(1, \"Egimle: \", direction(north, east));\n  delay(200);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n#include <MPU9250_asukiaaa.h>\n\nMPU9250_asukiaaa sensor;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n// An angle from two parts: 0 north, 90 east, 180 south, 270 west.\nint direction(float north, float east) {\n  int d = round(atan2(east, north) * 180 / PI);\n  return d < 0 ? d + 360 : d;\n}\n\nvoid show(int line, const char* name, int degrees) {\n  lcd.setCursor(0, line);\n  lcd.print(name);\n  lcd.print(degrees);\n  lcd.print(\"   \");\n}\n\nvoid setup() {\n  Wire.begin();\n  sensor.setWire(&Wire);\n  sensor.beginAccel();\n  sensor.beginMag();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  sensor.accelUpdate();\n  sensor.magUpdate();\n\n  // Which way is up? The library gives it with the sign turned round.\n  float ux = -sensor.accelX(), uy = -sensor.accelY(), uz = -sensor.accelZ();\n  // The compass is a chip of its own and lies sideways: x and y change places, z is turned round.\n  float mx = sensor.magY(), my = sensor.magX(), mz = -sensor.magZ();\n\n  show(0, \"Flat sum: \", direction(mx, my));\n\n  float roll = atan2(uy, uz);\n  float pitch = atan2(-ux, sqrt(uy * uy + uz * uz));\n  // Turn the field back to level by calculation.\n  float north = mx * cos(pitch) + (my * sin(roll) + mz * cos(roll)) * sin(pitch);\n  float east = my * cos(roll) - mz * sin(roll);\n  show(1, \"With tilt: \", direction(north, east));\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekvatorda eğri tutulan pusula daha mı az şaşar?",
+    "en": "Does a crooked compass go less wrong at the equator?"
+   },
+   "answer": {
+    "tr": "Evet. Orada alan yere neredeyse paraleldir; hesaba karışacak aşağı doğru çekiş yoktur.",
+    "en": "Yes. The field there runs almost level with the ground, so there is no downward pull to spoil the sum."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "heading": 90,
+      "roll": 0,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 1.5,
+   "shows": {
+    "lcd": [
+     "Flat sum: 90",
+     "With tilt: 90"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "heading": 90,
+      "roll": 0,
+      "pitch": 30
+     }
+    }
+   },
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "Flat sum: 51",
+     "With tilt: 90"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "heading": 180,
+      "roll": 0,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "Flat sum: 180",
+     "With tilt: 180"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "heading": 45,
+      "roll": 25,
+      "pitch": -20
+     }
+    }
+   },
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "Flat sum: ",
+     "With tilt: 45"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,735 @@
+{
+ "id": "how-fast-do-you-run",
+ "order": 556,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ne kadar hızlı koşuyorsun?",
+  "en": "How fast do you run?"
+ },
+ "summary": {
+  "tr": "Sana doğru bakan lazer uzaklığı saniyede 20 kez ölçer ve en yüksek hızını saatte kilometreyle yazar.",
+  "en": "A laser that looks at you measures the distance 20 times a second and writes your top speed in kilometres an hour."
+ },
+ "project": {
+  "format": 1,
+  "name": "How fast do you run?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-ra4m1",
+    "at": [
+     93.215,
+     13.735
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "laser",
+    "item": "benewake/tf-luna",
+    "at": [
+     126.5,
+     -48.9
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     67,
+     -50.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     145.91,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "fast",
+    "item": "generic/led-5mm",
+    "at": [
+     155.04,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-4"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+14"
+    ],
+    "to": [
+     "laser",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e18"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "laser",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "laser",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-18"
+    ],
+    "to": [
+     "laser",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-20"
+    ],
+    "to": [
+     "laser",
+     "MODE"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkla ölçen metre",
+    "en": "A tape measure made of light"
+   },
+   "text": {
+    "tr": "TF-Luna görünmeyen bir ışık yollar ve sana çarpıp dönen ışığın ne kadar geciktiğini ölçer. 8 metreye kadar uzaklığı santimetreyle söyler. MODE ucunu GND'ye bağlamak iki kabloluk I2C'yi seçer.",
+    "en": "The TF-Luna sends out invisible light and measures how late it comes back from you. It tells the distance in centimetres up to 8 metres. Joining MODE to GND chooses I2C with its two wires."
+   },
+   "pins": [
+    [
+     "laser",
+     "5V"
+    ],
+    [
+     "laser",
+     "GND"
+    ],
+    [
+     "laser",
+     "SDA"
+    ],
+    [
+     "laser",
+     "SCL"
+    ],
+    [
+     "laser",
+     "MODE"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hız = yol bölü süre",
+    "en": "Speed is distance over time"
+   },
+   "text": {
+    "tr": "Program yarım saniye önceki uzaklıktan şimdikini çıkarır. Yarım saniyede 250 santimetre yaklaştıysan saniyede 5 metre, yani saatte 18 kilometre koşuyorsun.",
+    "en": "The program takes the distance half a second ago minus the distance now. If you have come 250 centimetres closer in half a second, you run 5 metres a second, which is 18 kilometres an hour."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden iki komşu ölçüm değil?",
+    "en": "Why not two readings in a row"
+   },
+   "text": {
+    "tr": "Sensör 2 santimetre kadar oynar. İki ölçümün arası 0,05 saniyedir; o oynama hızda 1,5 km/sa eder. Yarım saniyede ise yalnız 0,15 km/sa eder.",
+    "en": "The sensor wavers by about 2 centimetres. Between two readings only 0.05 seconds apart that makes 1.5 km/h, over half a second only 0.15."
+   },
+   "pins": [
+    [
+     "laser",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ona doğru koş",
+    "en": "Run towards it"
+   },
+   "text": {
+    "tr": "Sensörü göğüs hizasına koy, 8 metre öteden ona doğru koş ve yanından geç. Yolun sonunda duvar değil boş yer olsun. Açık renk giysi giy: koyu renk ışığı az yansıtır ve sensör seni ancak 2,5 metreden görür.",
+    "en": "Put the sensor at the height of your chest, run towards it from 8 metres away and pass beside it. Have free space behind it, not a wall. Wear something light: dark clothes send back little light, and the sensor sees you only from 2.5 metres."
+   },
+   "pins": [
+    [
+     "fast",
+     "A"
+    ],
+    [
+     "xiao",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TFLI2C.h>\n#include <TM1637Display.h>\n#include <Wire.h>\n\nconst int FAST = D7;\nconst float FAST_RUN = 15;             // km/sa; bunu geçene yeşil ışık\nconst int COUNT = 10;                  // 10 ölçüm = yarım saniye\n\nTFLI2C laser;\nTM1637Display display(D10, D9);        // CLK, DIO\nint16_t readings[COUNT];\nint place = 0, filled = 0;\nfloat best = 0;\nunsigned long next = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  pinMode(FAST, OUTPUT);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  next = millis();\n}\n\nvoid loop() {\n  // Tam 50 ms'de bir ölç; süre şaşarsa hız da şaşar.\n  long wait = next - millis();\n  if (wait > 0) delay(wait);\n  next += 50;\n  int16_t now;\n\n  // Işık dönmüyorsa ya da uzaktan dönüyorsa kimse yok: yeni koşuya hazır.\n  if (!laser.getData(now, 0x10) || now > 750) {\n    filled = 0;\n    return;\n  }\n  if (filled == 0) best = 0;\n\n  // Yarım saniye önce neredeydin?\n  int16_t before = readings[place];\n  readings[place] = now;\n  place = (place + 1) % COUNT;\n  if (filled < COUNT) {\n    filled++;\n    return;\n  }\n  float speed = (before - now) / 0.5 * 0.036;   // cm/s -> km/sa\n  if (speed > best) {\n    best = speed;\n    display.showNumberDec(round(best));\n    digitalWrite(FAST, best > FAST_RUN);\n    Serial.println(best);\n  }\n}\n",
+  "en": "#include <TFLI2C.h>\n#include <TM1637Display.h>\n#include <Wire.h>\n\nconst int FAST = D7;\nconst float FAST_RUN = 15;             // km/h; green light above this\nconst int COUNT = 10;                  // 10 readings = half a second\n\nTFLI2C laser;\nTM1637Display display(D10, D9);        // CLK, DIO\nint16_t readings[COUNT];\nint place = 0, filled = 0;\nfloat best = 0;\nunsigned long next = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  pinMode(FAST, OUTPUT);\n  display.setBrightness(4);\n  display.showNumberDec(0);\n  next = millis();\n}\n\nvoid loop() {\n  // Measure exactly every 50 ms; if the time is wrong, so is the speed.\n  long wait = next - millis();\n  if (wait > 0) delay(wait);\n  next += 50;\n  int16_t now;\n\n  // No light comes back, or from far away: nobody there, ready for the next run.\n  if (!laser.getData(now, 0x10) || now > 750) {\n    filled = 0;\n    return;\n  }\n  if (filled == 0) best = 0;\n\n  // Where were you half a second ago?\n  int16_t before = readings[place];\n  readings[place] = now;\n  place = (place + 1) % COUNT;\n  if (filled < COUNT) {\n    filled++;\n    return;\n  }\n  float speed = (before - now) / 0.5 * 0.036;   // cm/s -> km/h\n  if (speed > best) {\n    best = speed;\n    display.showNumberDec(round(best));\n    digitalWrite(FAST, best > FAST_RUN);\n    Serial.println(best);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekrandaki sayı neden sonradan düşmüyor?",
+    "en": "Why does the number not go down again?"
+   },
+   "answer": {
+    "tr": "Program yalnız daha hızlıysan yazar. Sensörün önü boşalınca bir sonraki koşu için sıfırdan başlar.",
+    "en": "The program writes only when you are faster. When nobody is in front of the sensor any more, it starts anew for the next run."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 790
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false,
+    "fast": false
+   }
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 700
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 650
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 600
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 550
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 500
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 450
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 400
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 350
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 250
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": true,
+    "fast": true
+   }
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 1200
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "fast": true
+   }
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 700
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 680
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 660
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 640
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 620
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 600
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 580
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 560
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 540
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 520
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false,
+    "fast": false
+   }
+  }
+ ]
+}

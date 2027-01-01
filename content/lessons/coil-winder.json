@@ -1,0 +1,464 @@
+{
+ "id": "coil-winder",
+ "order": 593,
+ "minutes": 40,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bobin saran makine",
+  "en": "A machine that winds coils"
+ },
+ "summary": {
+  "tr": "Seri ekrana kaç tur istediğini yaz; motor teli tam o kadar sarar, sona yaklaşırken yavaşlar ve durur.",
+  "en": "Type how many turns you want; the motor winds exactly that many, slows down near the end and stops."
+ },
+ "project": {
+  "format": 1,
+  "name": "A machine that winds coils",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8874-carrier",
+    "at": [
+     126.19,
+     17.76
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/4865-gearmotor-encoder",
+    "at": [
+     143,
+     84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -44,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "f25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ne işe yarar?",
+    "en": "What is it good for?"
+   },
+   "text": {
+    "tr": "Elektromıknatıs ya da basit bir radyo yapacaksan bir borunun üstüne yüzlerce tur ince tel sararsın ve sayıyı hep karıştırırsın. Boruyu motorun miline tak; teli sen tut, sayıyı o tutar.",
+    "en": "For an electromagnet or a simple radio you wind hundreds of turns of thin wire onto a tube, and you always lose count. Put the tube on the shaft of the motor; you guide the wire, and the motor keeps count."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bu motora güçlü sürücü gerek",
+    "en": "This motor needs a strong driver"
+   },
+   "text": {
+    "tr": "Motor tutulunca 1,8 A çeker. DRV8874 2,1 A'i sürekli taşır ve fazlasını kendi keser. 1 A'lik küçük DRV8833 burada ısınıp kapanırdı.",
+    "en": "The motor takes 1.8 A when it is held. The DRV8874 carries 2.1 A all the time and cuts off anything above its limit by itself. A little DRV8833 with its 1 A would get hot here and switch off."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "PMODE iki dil seçer",
+    "en": "PMODE chooses the language"
+   },
+   "text": {
+    "tr": "PMODE GND'deyken IN1 \"git\", IN2 yön olur. IN1 0 olunca sürücü motorun iki telini birleştirir, motor frenlenir. SLP 5 V'a bağlı: sürücü uyanık kalır.",
+    "en": "With PMODE at GND, IN1 means \"go\" and IN2 is the direction. When IN1 is 0 the driver joins the two wires of the motor, and that brakes it. SLP sits at 5 V and keeps the driver awake."
+   },
+   "pins": [
+    [
+     "drv",
+     "PMODE"
+    ],
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Turları enkoder sayar",
+    "en": "The encoder counts the turns"
+   },
+   "text": {
+    "tr": "Milin her turunda A kablosu 562 kez 1 olur. 3 tur = 1687 sayı. Sayaç küsuratları da bildiği için 2,5 tur da sarabilirsin.",
+    "en": "In each turn of the shaft wire A becomes 1 exactly 562 times. 3 turns are 1687 counts. Since the counter knows parts of a turn as well, you can also wind 2.5 turns."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "motor",
+     "VCC"
+    ],
+    [
+     "motor",
+     "GND"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce yavaşla, sonra dur",
+    "en": "Slow down, then stop"
+   },
+   "text": {
+    "tr": "Hızlı dönen motor fren yapınca da biraz daha kayar. Program bu yüzden son 800 sayıda gücü azar azar düşürür. Seri ekrana 3 yaz ve mildeki işareti izle.",
+    "en": "A quick motor slides on a little even when it brakes. So in the last 800 counts the program takes the power away bit by bit. Type 3 into the serial window and watch a mark on the shaft."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int COUNTER = 2;                 // enkoderin A kablosu\nconst int GO = 9;                      // IN1\nconst float COUNTS = 562.2;            // milin bir turunda\nconst int SLOW_FROM = 800;             // son 800 sayıda yavaşla\nconst int LEAST = 40;                  // en az güç: motor yavaş döner ama durmaz\n\nvolatile long counts = 0;\n\nvoid count() {\n  counts++;\n}\n\nlong soFar() {\n  noInterrupts();\n  long copy = counts;\n  interrupts();\n  return copy;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COUNTER, INPUT);\n  pinMode(GO, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(COUNTER), count, RISING);\n  Serial.println(\"Kaç tur?\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  long goal = Serial.parseFloat() * COUNTS;\n  while (Serial.read() >= 0) {}\n\n  counts = 0;\n  long left = goal;\n  while (left > 0) {\n    int power = left > SLOW_FROM ? 255 : map(left, 0, SLOW_FROM, LEAST, 255);\n    analogWrite(GO, power);\n    left = goal - soFar();\n  }\n  analogWrite(GO, 0);                  // fren\n  delay(300);\n\n  Serial.print(\"Sarılan tur: \");\n  Serial.println(soFar() / COUNTS, 1);\n}\n",
+  "en": "const int COUNTER = 2;                 // wire A of the encoder\nconst int GO = 9;                      // IN1\nconst float COUNTS = 562.2;            // in one turn of the shaft\nconst int SLOW_FROM = 800;             // slow down in the last 800 counts\nconst int LEAST = 40;                  // least power: the motor turns slowly but does not stop\n\nvolatile long counts = 0;\n\nvoid count() {\n  counts++;\n}\n\nlong soFar() {\n  noInterrupts();\n  long copy = counts;\n  interrupts();\n  return copy;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COUNTER, INPUT);\n  pinMode(GO, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(COUNTER), count, RISING);\n  Serial.println(\"How many turns?\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  long goal = Serial.parseFloat() * COUNTS;\n  while (Serial.read() >= 0) {}\n\n  counts = 0;\n  long left = goal;\n  while (left > 0) {\n    int power = left > SLOW_FROM ? 255 : map(left, 0, SLOW_FROM, LEAST, 255);\n    analogWrite(GO, power);\n    left = goal - soFar();\n  }\n  analogWrite(GO, 0);                  // brake\n  delay(300);\n\n  Serial.print(\"Turns wound: \");\n  Serial.println(soFar() / COUNTS, 1);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "200 tur sarmak ne kadar sürer?",
+    "en": "How long does it take to wind 200 turns?"
+   },
+   "answer": {
+    "tr": "Motor 12 voltta dakikada 170 tur döner, yani yaklaşık 70 saniye. Elle saniyede bir tur sarsan üç dakikadan uzun sürerdi ve sayıyı yine sen tutardın.",
+    "en": "At 12 volts the motor does 170 turns a minute, so about 70 seconds. By hand, at one turn a second, it would take more than three minutes, and you would have to count."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "How many turns?",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "send": "3\n",
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     158,
+     171
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "said": "Turns wound: 3.0",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "send": "0.5\n",
+   "run": 2,
+   "said": "Turns wound: 0.5",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}
