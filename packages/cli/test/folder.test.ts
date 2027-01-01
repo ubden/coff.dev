@@ -92,6 +92,13 @@ describe('programs of several files on the command line', { timeout: 60_000 }, (
     expect(await coff('run', uno, '--program', many)).toMatchObject({ code: 2, out: expect.stringContaining('up to 120') });
     expect(await coff('run', uno, '--program', folder('wrong', { 'main.py': 'print(1)\n' }))).toMatchObject({ code: 1, out: expect.stringContaining('does not run MicroPython') });
   });
+  it('names a file of the program that is too big, and passes over a film beside it', async () => {
+    const main = 'void setup() {}\nvoid loop() {}\n';
+    const loud = folder('loud', { 'loud.ino': main, 'sounds.h': ' '.repeat(8_000_001) });
+    expect(await coff('run', uno, '--program', loud)).toMatchObject({ code: 2, out: expect.stringMatching(/sounds\.h is too big\. A file can have up to 8 MB/) });
+    const film = folder('film', { 'film.ino': main, 'demo.mp4': ' '.repeat(8_000_001) });
+    expect((await coff('run', uno, '--program', film, '--for', '0.1')).code).toBe(0);
+  });
   it('reads a program from the time before UTF-8, and nothing that is no text', async () => {
     writeFileSync(join(root, 'old.ino'), Buffer.from([...'void setup() { Serial.begin(9600); Serial.println(strlen("'].map((c) => c.charCodeAt(0)).concat(0xfd, 0xfe).concat([...'")); }\nvoid loop() {}\n'].map((c) => c.charCodeAt(0)))));
     expect(await coff('run', uno, '--program', join(root, 'old.ino'), '--expect', '4')).toMatchObject({ code: 0 });

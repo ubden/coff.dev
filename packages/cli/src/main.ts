@@ -5,7 +5,7 @@ import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, speaksPython 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { readLibrary, readSource, withLibraries } from './folder.ts';
+import { inWords, readLibrary, readSource, withLibraries } from './folder.ts';
 import { init, put, sendBack } from './init.ts';
 import { serve } from './mcp.ts';
 import { isScenario, open, openScenario, read, type Opened } from './open.ts';
@@ -233,6 +233,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
             const words = (v: unknown): v is string[] => Array.isArray(v) && v.every((w) => typeof w === 'string');
             if (data.program !== undefined && typeof data.program !== 'string' && (typeof data.program !== 'object' || Array.isArray(data.program) || !words(Object.values(data.program ?? [0])))) throw new Wrong(t(`${file}: "program" bir dosyanın adı ya da { "kart": "dosya" } olmalı`, `${file}: "program" has to be the name of a file or { "board": "file" }`));
             if (data.libraries !== undefined && !words(data.libraries)) throw new Wrong(t(`${file}: "libraries" dosya adlarının listesi olmalı`, `${file}: "libraries" has to be a list of file names`));
+            if (Array.isArray(data.check) && !data.check.length) throw new Wrong(t(`${file}: "check" boş, denenecek bir şey yok`, `${file}: "check" is empty, there is nothing to try`));
             const programs = typeof data.program === 'string' ? [[undefined, near(data.program)] as [undefined, string]] : Object.entries((data.program ?? {}) as Record<string, string>).map(([board, path]): [string, string] => [board, near(path)]);
             opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang, await added([...(v.library ?? []), ...(data.libraries ?? []).map(near)]));
             steps = data.check ?? opened.check ?? [{ run: 1 }];
@@ -302,9 +303,11 @@ export async function main(words: string[], say: (text: string) => void = (text)
         else for (const i of boards) say(`${i.id}  ${i.chip}${runsLinux(i) ? ', Python 3' : speaksPython(i) ? ', MicroPython' : ''}`);
         return EXIT.good;
       }
-      case 'libraries':
-        say(v.json ? JSON.stringify(searchBuiltIn(rest.join(' ')).map(({ name, heads, about, language, chips }) => ({ name, heads, about: about[lang], language, ...(chips && { chips }) })), null, 1) : libraryLines(searchBuiltIn(rest.join(' ')), lang).join('\n') || t('Böyle bir kütüphane hazır gelmiyor. Kendininkini "--library" ile ekleyebilirsin.', 'No such library is built in. You can add your own with "--library".'));
-        return EXIT.good;
+      case 'libraries': {
+        const found = searchBuiltIn(rest.join(' '));
+        say(v.json ? JSON.stringify(found.map(({ name, heads, about, language, chips }) => ({ name, heads, about: about[lang], language, ...(chips && { chips }) })), null, 1) : libraryLines(found, lang).join('\n') || t('Böyle bir kütüphane hazır gelmiyor. Kendininkini "--library" ile ekleyebilirsin.', 'No such library is built in. You can add your own with "--library".'));
+        return found.length ? EXIT.good : EXIT.wrong;
+      }
       case 'examples': {
         const list = examples(shelf, lang);
         if (v.json) say(JSON.stringify(list.map(({ id, title, summary }) => ({ id, title, summary })), null, 1));
@@ -334,7 +337,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
   } catch (e) {
     // A disk that is full, a folder in which nobody may write: no mistake of this program.
     if (!(e instanceof Wrong) && !(e as NodeJS.ErrnoException).syscall) throw e;
-    complain((e as Error).message);
+    complain(e instanceof Wrong ? e.message : inWords(e as NodeJS.ErrnoException, lang));
     return EXIT.misuse;
   }
 }

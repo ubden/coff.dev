@@ -21,7 +21,12 @@ export function filesIn(folder: string, lang: Lang, wanted: (name: string) => bo
       const name = inside ? `${inside}/${e.name}` : e.name;
       if (e.isDirectory()) {
         if (belongsToProject(`${name}/x`)) go(name);
-      } else if (e.isFile() && wanted(name) && statSync(join(folder, name)).size <= ZIP_ROOM.file) {
+      } else if (e.isFile() && wanted(name)) {
+        if (statSync(join(folder, name)).size > ZIP_ROOM.file) {
+          // A film beside a sketch is no part of it. A program without one of its files is another program.
+          if (kindOf(name) === 'other') continue;
+          throw new Wrong(lang === 'tr' ? `${join(folder, name)} çok büyük. Bir dosya en çok ${mb(ZIP_ROOM.file, lang)} olabilir` : `${join(folder, name)} is too big. A file can have up to ${mb(ZIP_ROOM.file, lang)}`);
+        }
         const data = readFileSync(join(folder, name));
         // Half of a folder would run with mistakes that nobody understands.
         if (out.length === ZIP_ROOM.entries || (all += data.length) > ZIP_ROOM.all) throw tooBig(folder, lang);
@@ -31,6 +36,29 @@ export function filesIn(folder: string, lang: Lang, wanted: (name: string) => bo
   };
   go('');
   return out;
+}
+
+const TROUBLE: Record<string, readonly [tr: string, en: string]> = {
+  ENOENT: ['böyle bir dosya ya da klasör yok', 'there is no such file or folder'],
+  EACCES: ['buna izin yok', 'that is not allowed'],
+  EPERM: ['buna izin yok', 'that is not allowed'],
+  EROFS: ['buraya yazılamıyor', 'nothing can be written here'],
+  ENOSPC: ['diskte yer kalmadı', 'the disk is full'],
+  ENAMETOOLONG: ['bu ad çok uzun', 'this name is too long'],
+  EISDIR: ['bu bir klasör, dosya değil', 'this is a folder, not a file'],
+  ENOTDIR: ['yolun içinde klasör olmayan bir ad var', 'a name in this path is no folder'],
+  EEXIST: ['bu adda bir şey zaten var', 'there is something with this name already'],
+  EBUSY: ['başka bir program bunu kullanıyor', 'another program is using it'],
+  EMFILE: ['aynı anda çok fazla dosya açık', 'too many files are open at once'],
+};
+
+/** What the system has against a file, in words of the person. */
+export function inWords(e: NodeJS.ErrnoException, lang: Lang): string {
+  const path = e.path && e.path.length > 120 ? `${e.path.slice(0, 120)}…` : e.path;
+  // Windows calls a name that is too long a wrong one.
+  const code = e.code === 'ENOENT' && (e.path ?? '').split(/[\\/]/).some((part) => part.length > 255) ? 'ENAMETOOLONG' : e.code;
+  const why = TROUBLE[code ?? ''];
+  return why ? `${path ? `${path}: ` : ''}${why[lang === 'tr' ? 0 : 1]}` : e.message;
 }
 
 export interface Source {

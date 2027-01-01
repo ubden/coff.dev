@@ -90,7 +90,17 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect(code).toBe(2);
     for (const words of ['"run" has to be', '"lamp" is not known', 'no "lamp". There is: uno, r, led, button', 'no "uno.99"', '"volts: uno.8" has to be [least, most]', 'led: there is nothing to press', 'button: there is nothing to turn']) expect(err).toContain(words);
     for (const wrong of [{ program: 5 }, { program: null }, { program: ['a.ino'] }, { program: { uno: 5 } }, { libraries: 'Knob.zip' }, { libraries: [5] }]) expect(await coff('test', file('wrong.check.json', { circuit: 'lamp.coff', ...wrong }))).toMatchObject({ code: 2, err: expect.stringContaining(`"${Object.keys(wrong)[0]}" has to be`) });
+    expect(await coff('test', file('wrong.check.json', { circuit: 'lamp.coff', check: [] }))).toMatchObject({ code: 2, err: expect.stringContaining('"check" is empty') });
     rmSync(file('wrong.check.json'));
+  });
+
+  it('says what the system has against a file in plain words', async () => {
+    expect(await coff('draw', file('lamp.coff', lamp()), `${'a'.repeat(300)}.svg`)).toMatchObject({ code: 2, err: expect.stringContaining('this name is too long') });
+  });
+
+  it('ends with 1 when there is no library of that name', async () => {
+    expect((await coff('libraries', 'zzzz')).code).toBe(1);
+    expect(await coff('libraries', 'servo')).toMatchObject({ code: 0, out: expect.stringContaining('Servo') });
   });
 
   it('compares the picture on a display with a file', async () => {
