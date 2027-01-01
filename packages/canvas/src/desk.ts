@@ -447,7 +447,8 @@ export class Desk {
       const item = this.items.get(p.item);
       return item && (!uid || p.uid === uid) ? [deskBox(p, item)] : [];
     });
-    if (!uid) for (const { cable } of this.cords.values()) boxes.push([...cable.source]);
+    // The cable can hang lower than the thing it comes from.
+    if (!uid) for (const { cable } of this.cords.values()) boxes.push([...cable.source], ...cable.points.map(([x, y]): [number, number, number, number] => [x - 1.5, y - 1.5, 3, 3]));
     if (!boxes.length) return this.fly([0, 0], 6, calm);
     const x0 = Math.min(...boxes.map((b) => b[0]));
     const y0 = Math.min(...boxes.map((b) => b[1]));
