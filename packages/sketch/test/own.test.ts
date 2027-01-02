@@ -35,7 +35,7 @@ void chip_init(void) {
 `;
 
 describe('a chip in a circuit without a board', () => {
-  const desk = () => new OwnDesk({ inverter: chip(['VCC', 'IN', 'GND', 'OUT'], INVERTER) }, { b: BATTERY, c: 'own/inverter', s: 'generic/push-button-6mm', r: ['generic/resistor', { ohms: 330 }], l: ['generic/led-5mm', { color: 'red' }] }, ['b:+ c:VCC', 'b:- c:GND', 'c:IN s:1', 's:3 c:GND', 'c:OUT r:1', 'r:2 l:A', 'l:K c:GND']);
+  const desk = () => new OwnDesk({ inverter: chip(['VCC', 'IN', 'GND', 'OUT'], INVERTER) }, { b: BATTERY, c: 'own/inverter', s: ['generic/push-button-6mm', { bounce: 'no' }], r: ['generic/resistor', { ohms: 330 }], l: ['generic/led-5mm', { color: 'red' }] }, ['b:+ c:VCC', 'b:- c:GND', 'c:IN s:1', 's:3 c:GND', 'c:OUT r:1', 'r:2 l:A', 'l:K c:GND']);
 
   it('turns round what a button says', () => {
     const d = desk().run(0.01);
@@ -135,7 +135,7 @@ describe('time', () => {
   });
 
   it('starts again when the power was gone', () => {
-    const d = new OwnDesk({ t: chip(['VCC', 'GND'], `${HEAD}int n; void chip_init() { n++; printf("start %d at %.0f us\\n", n, get_sim_nanos_d() / 1000); }`) }, { b: BATTERY, s: 'generic/push-button-6mm', c: 'own/t' }, ['b:+ s:1', 's:3 c:VCC', 'b:- c:GND']);
+    const d = new OwnDesk({ t: chip(['VCC', 'GND'], `${HEAD}int n; void chip_init() { n++; printf("start %d at %.0f us\\n", n, get_sim_nanos_d() / 1000); }`) }, { b: BATTERY, s: ['generic/push-button-6mm', { bounce: 'no' }], c: 'own/t' }, ['b:+ s:1', 's:3 c:VCC', 'b:- c:GND']);
     d.run(0.01);
     expect(d.log()).toEqual([]);
     d.hold('s', { closed: [0] }).run(0.01);

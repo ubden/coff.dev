@@ -33,7 +33,7 @@ const lessonOn = (id: string) => start(lesson(id).project, lesson(id).code!.en);
 const circuit = (board: string, parts: Record<string, { item: string; props?: Record<string, string | number>; to: Record<string, string> }>): Project => ({
   format: 1,
   name: 'test',
-  items: [{ uid: 'b', item: board, at: [0, 0], rot: 0 }, ...Object.entries(parts).map(([uid, p], i) => ({ uid, item: p.item, at: [0, 80 + 40 * i] as [number, number], rot: 0 as const, ...(p.props && { props: p.props }) }))],
+  items: [{ uid: 'b', item: board, at: [0, 0], rot: 0 }, ...Object.entries(parts).map(([uid, p], i) => ({ uid, item: p.item, at: [0, 80 + 40 * i] as [number, number], rot: 0 as const, ...(p.item.includes('push-button') ? { props: { bounce: 'no' } } : p.props && { props: p.props }) }))],
   wires: Object.entries(parts).flatMap(([uid, p]) => Object.entries(p.to).map(([pin, to], i) => ({ id: `${uid}${i}`, from: [uid, pin] as [string, string], to: (to.includes('.') ? to.split('.') : ['b', to]) as [string, string], color: 'red' as const }))),
 });
 

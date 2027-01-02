@@ -63,6 +63,11 @@ describe('circuits from Wokwi', () => {
     expect(project.items.map((i) => i.keys)).toEqual([{ 'press:0': 'a' }, undefined, undefined]);
   });
 
+  it('keeps a button calm that has no bounce there', () => {
+    const { project } = open([part('b', 'wokwi-pushbutton', { attrs: { bounce: '0' } }), part('c', 'wokwi-pushbutton')], []);
+    expect(project.items.map((i) => i.props)).toEqual([{ bounce: 'no' }, undefined]);
+  });
+
   it('puts legs into the holes they were in', () => {
     const { project } = open(
       [part('bb', 'wokwi-breadboard-half'), part('led', 'wokwi-led', { left: 100, top: 30 })],

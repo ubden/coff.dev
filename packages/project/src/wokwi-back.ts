@@ -40,7 +40,7 @@ const BACK: Record<string, Theirs> = {
 
   'generic/breadboard-830': 'wokwi-breadboard', 'generic/breadboard-400': 'wokwi-breadboard-half', 'generic/breadboard-170': 'wokwi-breadboard-mini',
   'generic/resistor': (p) => ['wokwi-resistor', { value: String(typeof p.ohms === 'number' ? p.ohms : 1000) }],
-  'generic/potentiometer': 'wokwi-potentiometer', 'bourns/pta4543': 'wokwi-slide-potentiometer', 'generic/push-button-6mm': 'wokwi-pushbutton', 'generic/slide-switch': 'wokwi-slide-switch', 'generic/dip-switch-8': 'wokwi-dip-switch-8',
+  'generic/potentiometer': 'wokwi-potentiometer', 'bourns/pta4543': 'wokwi-slide-potentiometer', 'generic/push-button-6mm': (p) => ['wokwi-pushbutton', p.bounce === 'no' ? { bounce: '0' } : {}], 'generic/slide-switch': 'wokwi-slide-switch', 'generic/dip-switch-8': 'wokwi-dip-switch-8',
   'generic/keypad-4x4': 'wokwi-membrane-keypad', 'adafruit/419-keypad-3x4': () => ['wokwi-membrane-keypad', { columns: '3' }], 'generic/rotary-encoder-ky-040': 'wokwi-ky-040', 'generic/joystick-ky-023': 'wokwi-analog-joystick',
   'generic/led-5mm': colored('wokwi-led'), 'generic/led-rgb-5mm': () => ['wokwi-rgb-led', { common: 'cathode' }], 'kingbright/led-bar-10': () => ['wokwi-led-bar-graph', { color: 'red' }], 'kingbright/sa56-11': digit('anode'), 'kingbright/sc56-11': digit('cathode'), 'generic/tm1637-4-digit': 'wokwi-tm1637-7segment',
   'sparkfun/ws2812b-breakout': 'wokwi-neopixel', 'adafruit/neopixel-stick-8': () => ['wokwi-led-strip', { pixels: '8' }], 'adafruit/neopixel-jewel-7': ring('7'), 'adafruit/neopixel-ring-12': ring('12'), 'adafruit/neopixel-ring-16': ring('16'), 'adafruit/neopixel-ring-24': ring('24'),

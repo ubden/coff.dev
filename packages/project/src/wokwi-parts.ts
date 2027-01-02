@@ -45,6 +45,8 @@ const count = (v: unknown, usual: number): number => {
   return n >= 1 && n <= 4096 ? n : usual;
 };
 const flips = (a: Attrs): boolean => ['1', 'true'].includes(word(a.flip));
+/** A button whose contact does not bounce. */
+const still = (a: Attrs): Partial<Ours> => (word(a.bounce) === '0' ? { props: { bounce: 'no' } } : {});
 const letters = 'ABCDEFGH';
 
 /** Measured in millimetres, as they do it for boards. */
@@ -210,8 +212,8 @@ export const KNOWN: Record<string, Kind> = {
     const travel = count(a.travelLength, 30);
     return part('bourns/pta4543', [px(travel + 25), px(29)], ['VCC', 1, 43], ['GND', px(travel + 25) - 1, 43]);
   },
-  'wokwi-pushbutton': part('generic/push-button-6mm', [67, 45], ['1.l', 0, 13], ['1.r', 67, 13]),
-  'wokwi-pushbutton-6mm': part('generic/push-button-6mm', [28, 22.7], ['1.l', 0, 2.2], ['1.r', 28, 2.2]),
+  'wokwi-pushbutton': (a) => part('generic/push-button-6mm', [67, 45], ['1.l', 0, 13], ['1.r', 67, 13], still(a)),
+  'wokwi-pushbutton-6mm': (a) => part('generic/push-button-6mm', [28, 22.7], ['1.l', 0, 2.2], ['1.r', 28, 2.2], still(a)),
   'wokwi-slide-switch': part('generic/slide-switch', [32, 35], ['1', 6.5, 34], ['3', 25.5, 34]),
   'wokwi-dip-switch-8': part('generic/dip-switch-8', [82.87, 55.355], ['1b', 8.1, 3], ['8b', 75.3, 3]),
   'wokwi-membrane-keypad': (a) => (word(a.columns, '4') === '3' ? part('adafruit/419-keypad-3x4', [px(56), 338], ['R1', 76.5, 338], ['C3', 134, 338]) : part('generic/keypad-4x4', [265, 338], ['R1', 100, 338], ['C4', 167.5, 338])),

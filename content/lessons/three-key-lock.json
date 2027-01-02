@@ -518,7 +518,12 @@
   },
   {
    "hold": {
-    "left": {},
+    "left": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
     "middle": {
      "closed": [
       0
@@ -539,7 +544,12 @@
   },
   {
    "hold": {
-    "middle": {},
+    "middle": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
     "left": {
      "closed": [
       0
@@ -559,7 +569,12 @@
   },
   {
    "hold": {
-    "left": {},
+    "left": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
     "right": {
      "closed": [
       0
@@ -579,7 +594,12 @@
   },
   {
    "hold": {
-    "right": {},
+    "right": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
     "left": {
      "closed": [
       0

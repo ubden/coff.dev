@@ -19,6 +19,9 @@
     ["1", "2"],
     ["3", "4"]
   ],
+  "props": {
+    "bounce": {"type": "choice", "label": {"tr": "Titreme", "en": "Bouncing"}, "default": "yes", "options": [{"value": "yes", "label": {"tr": "Gerçekteki gibi", "en": "As in reality"}}, {"value": "no", "label": {"tr": "Yok", "en": "None"}}]}
+  },
   "contacts": [["1", "3"]],
   "drawing": [
     {"use": "leg", "at": [0.6, 5.6], "to": [0, 2.37], "width": 0.7},
@@ -29,6 +32,7 @@
   ],
   "limits": {
     "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 3 to 24 VDC"},
+    "bounceMillisMax": {"value": 5, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Bounce time: 5 ms max."},
     "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 1 to 50 mA", "when": {"tr": "Direnç gibi sade yükler için. Motoru ya da röleyi bununla doğrudan açma.", "en": "For plain loads such as a resistor. Do not switch a motor or a relay with it directly."}}
   },
   "guide": [

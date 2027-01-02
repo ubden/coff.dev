@@ -20,6 +20,7 @@ import { broughtTo, pullOf, strayOf, type Pull } from './pull.ts';
 import { addSpice, joinGrounds } from './spice-part.ts';
 import { readSpice } from './spice-read.ts';
 import { closer, fanOf, GRAINS, HEAT, sweepOf, wide, type Fan, type NoSweep, type Resting, type Sweep } from './sweep.ts';
+import { trembling } from './tremble.ts';
 
 /** A pin that switches on and off by itself: `duty` is the share of the time it is 1. */
 export interface Pulse {
@@ -1181,10 +1182,13 @@ export class Bench {
     } else if (isRelay(item)) void (item.works?.as === 'relays' || this.relay(uid, item, coil));
     else if (item.contacts && !isKnob(item)) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
-      this.follow.push(() => {
-        const closed = closedOf(item, hand());
-        lines.forEach((l, i) => (l.passes = closed.includes(i) ? 1 / CONTACT_OHMS : 0));
-      });
+      const set = (closed: readonly number[]) => lines.forEach((l, i) => (l.passes = closed.includes(i) ? 1 / CONTACT_OHMS : 0));
+      const most = limit('bounceMillisMax');
+      if (most && propOf(item, placed.props, 'bounce') !== 'no') {
+        const { chip, follow } = trembling(uid, most / 1000, () => closedOf(item, hand()), () => this.time, set);
+        this.chips.push(chip);
+        this.follow.push(follow);
+      } else this.follow.push(() => set(closedOf(item, hand())));
     }
 
     // The current that this one measures goes through a small resistor on it.

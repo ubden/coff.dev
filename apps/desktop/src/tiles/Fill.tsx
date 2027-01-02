@@ -49,7 +49,7 @@ export function Fill(props: Props) {
       b.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
       b.style.top = `${Math.max(8, below ? at.bottom + 6 : at.top - 6 - h)}px`;
     }
-    b.querySelector<HTMLElement>('[data-first], input, textarea, button')?.focus();
+    (b.querySelector<HTMLElement>('[data-first]') ?? b.querySelector<HTMLElement>('input, textarea, button'))?.focus();
   }, []);
   useEffect(() => {
     const away = (e: Event) => {

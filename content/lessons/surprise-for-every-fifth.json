@@ -213,8 +213,8 @@
  ],
  "language": "python",
  "code": {
-  "tr": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n",
-  "en": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n"
+  "tr": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        sleep_ms(20)  # düğmenin titremesi geçsin\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n        sleep_ms(20)\n",
+  "en": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        sleep_ms(20)  # let the bouncing of the button pass\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n        sleep_ms(20)\n"
  },
  "questions": [
   {

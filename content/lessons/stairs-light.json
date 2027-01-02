@@ -465,8 +465,8 @@
     "en": "What happens if you hold the button for more than five seconds?"
    },
    "answer": {
-    "tr": "Işık sen bırakana kadar yanık kalır. TRIG 0 V'ta durdukça çip çıkışı açık tutar.",
-    "en": "The light stays on until you let go. As long as TRIG is at 0 V, the chip keeps its output on."
+    "tr": "Işık sen bırakana kadar yanık kalır, çünkü TRIG 0 V'ta durdukça çip çıkışı açık tutar. Bırakırken düğmenin metali titrer ve çipi çoğu kez yeniden başlatır: ışık bir 5 saniye daha yanar.",
+    "en": "The light stays on until you let go, because the chip keeps its output on as long as TRIG is at 0 V. When you let go, the metal of the button bounces and mostly starts the chip once more: the light stays on for another 5 seconds."
    }
   }
  ],
@@ -541,6 +541,12 @@
     "b1": {}
    },
    "run": 0.1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 5.5,
    "lit": {
     "led": false
    }

@@ -150,6 +150,11 @@ export const LIMITS = {
     label: { tr: 'Anahtarlayabileceği en çok akım', en: 'Most current it can switch' },
     plain: { tr: 'Kontaklardan bundan fazla akım geçmemeli.', en: 'Do not pass more than this through the contacts.' },
   },
+  bounceMillisMax: {
+    unit: 'ms',
+    label: { tr: 'Basınca kontağın en uzun titremesi', en: 'Longest bouncing of the contact' },
+    plain: { tr: 'Basınca ve bırakınca metal birkaç kez sekip durur. Basışları sayan program ilk değişimden sonra bu kadar beklemeli.', en: 'The metal springs back a few times when you press and let go. A program that counts presses waits this long after the first change.' },
+  },
   currentGain: {
     unit: '×',
     label: { tr: 'Akım kazancı', en: 'Current gain' },

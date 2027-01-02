@@ -124,6 +124,8 @@ A MOSFET between shut and open follows a square law: nothing flows below `thresh
 }
 ```
 
+A button whose maker says how long its contact bounces has that time in `limits` as `bounceMillisMax`. In a running circuit its contact then opens and closes a few times after each press and release, as a real one does. A choice `bounce` with the values `yes` and `no` lets a person switch that off.
+
 A `text` has at most `most` bytes, and `least` bytes or none at all; with `least` 1 it cannot be left empty. `hint` says under the field which words are right. A value that does not fit counts as the default.
 
 ## Behaviour

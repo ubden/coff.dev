@@ -13,6 +13,9 @@
     {"id": "1", "at": [3.99, 5.26], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Kontağın bir ucu. Tuşa basınca 2 ile birleşir, bırakınca ayrılır.", "en": "One end of the contact. It is joined with 2 while the key is pressed."}, "source": "datasheet"}]},
     {"id": "2", "at": [10.34, 2.72], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "Kontağın öbür ucu. İki uç yer değiştirebilir.", "en": "The other end of the contact. The two ends can be swapped."}, "source": "datasheet"}]}
   ],
+  "props": {
+    "bounce": {"type": "choice", "label": {"tr": "Titreme", "en": "Bouncing"}, "default": "yes", "options": [{"value": "yes", "label": {"tr": "Gerçekteki gibi", "en": "As in reality"}}, {"value": "no", "label": {"tr": "Yok", "en": "None"}}]}
+  },
   "contacts": [["1", "2"]],
   "drawing": [
     {"use": "block", "id": "case", "at": [7.8, 7.8], "w": 15.6, "h": 15.6, "tone": "#1f2225", "r": 0.8, "height": 6.6, "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "Gövde, 14 mm'lik kare bir deliğe oturur. İçinde bir yay ile bir kontak vardır. Bacaklar altta, ortadaki kalın pimin yanındadır.", "en": "The body fits a square hole of 14 mm. Inside are a spring and a contact. The legs are underneath, next to the thick post in the middle."}},
@@ -23,6 +26,7 @@
   ],
   "limits": {
     "switchVoltsMax": {"value": 12, "source": "datasheet", "where": "page 10-2, Specifications, Voltage: 12 VAC/DC max., 2 VDC min.", "when": {"tr": "Kontak için üst sınır. En az 2 V ister.", "en": "The upper edge for the contact. It wants at least 2 V."}},
+    "bounceMillisMax": {"value": 5, "source": "datasheet", "where": "page 10-2, Specifications, Bounce Time: 5 msec or less at 16 in/sec actuation speed"},
     "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 10-2, Specifications, Current: 10 mA AC/DC max.", "when": {"tr": "Kontak için üst sınır. Yalnız sinyal içindir; LED şerit ya da motor bağlama.", "en": "The upper edge for the contact. It is for signals only; do not connect an LED strip or a motor."}}
   },
   "guide": [

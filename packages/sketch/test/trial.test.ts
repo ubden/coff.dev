@@ -48,7 +48,7 @@ describe('what a lesson promises', () => {
   });
 });
 
-type Part = string | { item: string; props?: Record<string, number>; code?: string; language?: 'python' };
+type Part = string | { item: string; props?: Record<string, number | string>; code?: string; language?: 'python' };
 /** What is wrong with a circuit that is written down in a few words. */
 const wrong = (parts: Record<string, Part>, wires: string[], check: Check[], code = ''): string[] => {
   const lesson = {
@@ -76,7 +76,7 @@ describe('a hand at the power and at the reset pin', () => {
   const count = 'void setup() { Serial.begin(9600); Serial.println("start"); }\nvoid loop() { Serial.println(millis() / 100); delay(100); }';
 
   it('starts the program anew when RESET was at ground', () => {
-    const button = { u: UNO, b: 'generic/push-button-6mm' };
+    const button = { u: UNO, b: { item: 'generic/push-button-6mm', props: { bounce: 'no' } } };
     const wires = ['u.RESET b.1', 'b.3 u.GND1'];
     expect(wrong(button, wires, [{ run: 0.35, said: ['start', '3'] }, { hold: { b: { closed: [0] } }, run: 0.3, unsaid: ['start', '4'] }, { hold: { b: {} }, run: 0.25, said: ['start', '0', '1', '2'] }], count)).toEqual([]);
   });

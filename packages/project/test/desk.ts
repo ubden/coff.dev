@@ -11,13 +11,14 @@ export const load = (id: string): Item => {
   return JSON.parse(readFileSync(existsSync(part) ? part : new URL(`boards/${id}/board.json`, root), 'utf8')) as Item;
 };
 
-/** A project of real parts from the catalogue, wires written as "u:D2 r:1". */
+/** A project of real parts from the catalogue, wires written as "u:D2 r:1". The contact of a button rests at once unless a test wants it to bounce. */
 export function build(parts: Record<string, string | [string, Placed['props']]>, wires: string[]): { project: Project; items: Map<string, Item> } {
   const items = new Map<string, Item>();
   const placed = Object.entries(parts).map(([uid, p], i): Placed => {
     const [id, props] = typeof p === 'string' ? [p, undefined] : p;
     if (!items.has(id)) items.set(id, load(id));
-    return { uid, item: id, at: [i * 200, 0], rot: 0, ...(props ? { props } : {}) };
+    const all = items.get(id)!.props?.bounce ? { bounce: 'no', ...props } : props;
+    return { uid, item: id, at: [i * 200, 0], rot: 0, ...(all ? { props: all } : {}) };
   });
   const project: Project = {
     format: 1,

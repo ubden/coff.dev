@@ -16,6 +16,9 @@
     {"id": "1", "at": [13.35, 8.54], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 2 inside."}, "source": "datasheet"}]}
   ],
   "joined": [["1", "2"], ["3", "4"]],
+  "props": {
+    "bounce": {"type": "choice", "label": {"tr": "Titreme", "en": "Bouncing"}, "default": "yes", "options": [{"value": "yes", "label": {"tr": "Gerçekteki gibi", "en": "As in reality"}}, {"value": "no", "label": {"tr": "Yok", "en": "None"}}]}
+  },
   "contacts": [["2", "4"]],
   "drawing": [
     {"use": "leg", "at": [1.6, 3.46], "to": [-0.95, 0], "width": 1},
@@ -27,6 +30,7 @@
   ],
   "limits": {
     "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 3 to 24 VDC", "when": {"tr": "Doğru akım için üst sınır.", "en": "The upper edge for direct current."}},
+    "bounceMillisMax": {"value": 5, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Bounce time: 5 ms max."},
     "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 1 to 50 mA", "when": {"tr": "Direnç gibi sade yükler için. Motoru ya da röleyi bununla doğrudan açma.", "en": "For plain loads such as a resistor. Do not switch a motor or a relay with it directly."}}
   },
   "guide": [
