@@ -90,7 +90,7 @@ Whether a program builds is still for `build` of `packages/sketch` to say. It kn
 
 | Function | For |
 |---|---|
-| `offered(tree, family, isHere)` | The kinds for the drawer, those of the desk in front. `GROUPS` has the names of the drawers. Kinds with `offer: 'more'` go behind a button. In a program for ESP-IDF the words of Arduino are left out. `isHere` says whether the board has an object that is simply there, such as `Serial1` or `WiFi`: without it the blocks for it are left out |
+| `offered(tree, family, isHere)` | The kinds for the drawer, those of the desk in front. `GROUPS` has the names of the drawers. Kinds with `offer: 'more'` go behind a button. In a program for ESP-IDF the words of Arduino are left out, and so is the drawer of the parts. `isHere` says whether the board has an object that is simply there, such as `Serial1` or `WiFi`: without it the blocks for it are left out |
 | `sample(tree, kind, lang, fields)` | A new block as it would stand in this program, to draw it in the drawer. `fields` fills its blanks, as in `insert` |
 | `sentence(kind, lang)` | The sentence in pieces: words, and blanks between them |
 | `choiceOf(blank, code, speech)` | What a choice is called |

@@ -236,6 +236,10 @@
   .code-blocks-toggle { padding: 0 7px; }
   .code-pane > header > :is(strong, select:first-child) + .button.plain { display: none; }
 }
+/* A board with options has one more button there, and mostly a longer name. */
+@container code-head (max-width: 700px) {
+  .code-pane > header:has(.options-button) .code-view button span { display: none; }
+}
 @container code-head (max-width: 560px) {
   .switch.code-view { margin: 0 auto 0 2px; }
   .switch.code-view button { padding: 2px 7px; }

@@ -1,3 +1,4 @@
+import { isApp } from '@coff/sketch';
 import { codeOf, givesOf, sample, type Kind, type Tile, type Tree } from '@coff/tiles';
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Button } from '../parts/Button.tsx';
@@ -61,7 +62,9 @@ export function Shelf(props: Props) {
   const [naming, setNaming] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const shelves = useMemo(() => shelvesOf(kinds.filter((k) => !isElsewhere(k, tree))), [kinds]);
-  const all = DRAWERS.filter(({ id }) => id === 'mine' || (id === 'parts' && !narrowed) || shelves.some((s) => s.id === id));
+  // The parts have no blocks in the C of ESP-IDF.
+  const isIdf = useMemo(() => tree.speech === 'arduino' && isApp(tree.text), [tree]);
+  const all = DRAWERS.filter(({ id }) => id === 'mine' || (id === 'parts' && !narrowed && !isIdf) || shelves.some((s) => s.id === id));
   const open = all.find((d) => d.id === drawer) ?? all.find((d) => d.id !== 'parts' && d.id !== 'mine') ?? all[0]!;
   const shelf = shelves.find((s) => s.id === open.id);
   const found = query.trim() ? search(kinds, query) : undefined;
