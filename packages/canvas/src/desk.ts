@@ -231,6 +231,7 @@ export class Desk {
   /** Wires that carry current: dots move along them, so many millimetres in a second. */
   private flowing: { points: Point[]; speed: number }[] = [];
   private flowTimer = 0;
+  private saving: 0 | 1 | 2 = 0;
   private lang: Lang = 'tr';
   private tone: (typeof TONES)[Look] = TONES.dark;
   private zoom = 6;
@@ -535,10 +536,24 @@ export class Desk {
     matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', changed, { signal, once: true });
   }
 
+  /** Points of the drawing for one of the page. */
+  private density(): number {
+    const sharp = window.devicePixelRatio || 1;
+    return [sharp, Math.min(1, 0.75 * sharp), Math.min(0.75, 0.6 * sharp)][this.saving]!;
+  }
+
+  /** For a slow computer: 1 has fewer points, and 2 also leaves out the dots that move along the wires. */
+  setSaving(saving: 0 | 1 | 2): void {
+    if (saving === this.saving) return;
+    this.saving = saving;
+    this.resize();
+    this.drawFlow();
+  }
+
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
-    this.app.renderer.resize(w, h, window.devicePixelRatio || 1);
+    this.app.renderer.resize(w, h, this.density());
     if (this.onlyShow) this.fitted?.();
     this.changedView();
   }
@@ -1037,7 +1052,7 @@ export class Desk {
   private drawFlow(): void {
     clearTimeout(this.flowTimer);
     this.flow.clear();
-    if (!this.flowing.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!this.flowing.length || this.saving === 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!document.hidden) {
       const now = performance.now() / 1000;
       const [r, gap] = [Math.max(0.3, Math.min(0.55, 2.6 / this.zoom)), 6];
@@ -1045,7 +1060,7 @@ export class Desk {
       this.flow.fill(FLOW).stroke({ width: 0.12 * U, color: EDGE, alpha: 0.7 });
       this.invalidate();
     }
-    this.flowTimer = window.setTimeout(() => this.drawFlow(), document.hidden ? 500 : 33);
+    this.flowTimer = window.setTimeout(() => this.drawFlow(), document.hidden ? 500 : this.saving ? 100 : 33);
   }
 
   /** Boards and modules that lie on an item. Small parts leave enough of the holes to see. */

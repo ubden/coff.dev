@@ -1,6 +1,7 @@
 import { Desk, type DeskEvents, type Probe, type Target } from '@coff/canvas';
 import type { End, Items, PinSource, Project } from '@coff/project';
 import { useEffect, useRef, useState, type Ref } from 'react';
+import { useEasing } from '../saving.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { MiniMap } from './MiniMap.tsx';
@@ -97,6 +98,7 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.setLocked(locked), [desk, locked]);
   useEffect(() => desk?.show(project, items, cables, pulled), [desk, project, items, cables, pulled]);
   useEffect(() => desk?.setLive(live), [desk, live, lang]);
+  useEasing(desk, !!live);
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);
   useEffect(() => desk?.flash(flashed), [desk, flashed]);

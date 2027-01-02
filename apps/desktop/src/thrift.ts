@@ -1,6 +1,6 @@
 /** Seconds of one look, and how many pictures a second are too few. */
 const LOOK = 2;
-const FEW = 20;
+export const FEW = 20;
 /** Milliseconds between two pictures that say nothing about the computer: the page was hidden or something was loading. */
 const PAUSE = 400;
 
@@ -9,14 +9,16 @@ export class Thrift {
   /** Pictures a second in the last look. */
   rate = 0;
   private readonly tell: (rate: number) => void;
+  private readonly seen: ((rate: number) => void) | undefined;
   private frame = 0;
   private last = 0;
   private first = 0;
   private count = 0;
   private slow = 0;
 
-  constructor(tell: (rate: number) => void) {
-    this.tell = tell;
+  /** `seen`: what every look has found. */
+  constructor(tell: (rate: number) => void, seen?: (rate: number) => void) {
+    [this.tell, this.seen] = [tell, seen];
   }
 
   /** Only a scene that moves can be too slow. */
@@ -43,6 +45,7 @@ export class Thrift {
     if (seconds < LOOK) return;
     this.rate = (this.count - 1) / seconds;
     [this.first, this.count] = [at, 1];
+    this.seen?.(this.rate);
     // One slow moment is none. Two looks one after the other are.
     this.slow = this.rate < FEW ? this.slow + 1 : 0;
     if (this.slow < 2) return;

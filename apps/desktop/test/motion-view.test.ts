@@ -3,6 +3,7 @@ import type { Toy } from '@coff/world3d';
 import { describe, expect, it } from 'vitest';
 import { sidesOf } from '../../../packages/world3d/src/flat-toys.ts';
 import { robotIn } from '../src/own-robot-file.ts';
+import { Easing } from '../src/easing.ts';
 import { Thrift } from '../src/thrift.ts';
 
 describe('a computer that draws slowly', () => {
@@ -29,6 +30,27 @@ describe('a computer that draws slowly', () => {
     // Hidden pages draw once a second.
     for (let i = 0; i < 60; i++) thrift.note(i * 1000);
     expect(told).toEqual([]);
+  });
+});
+
+describe('an easier drawing of a circuit', () => {
+  /** What was set and told while these many pictures a second were seen. */
+  const see = (rates: (saving: number) => number, looks: number) => {
+    const [set, told]: [number[], [number, number][]] = [[], []];
+    const easing = new Easing(0, (s) => set.push(s), (s, before) => told.push([s, before]));
+    for (let i = 0; i < looks; i++) easing.look(rates(easing.now));
+    return { set, told };
+  };
+  it('is kept when it helps', () => {
+    expect(see((saving) => [10, 30, 60][saving]!, 20)).toEqual({ set: [1], told: [[1, 10]] });
+    expect(see((saving) => [8, 14, 25][saving]!, 20)).toEqual({ set: [1, 2], told: [[1, 8], [2, 14]] });
+  });
+  it('goes away again when something else is slow', () => {
+    expect(see(() => 9, 20)).toEqual({ set: [1, 0], told: [] });
+    expect(see((saving) => [8, 14, 15][saving]!, 20)).toEqual({ set: [1, 2, 1], told: [[1, 8]] });
+  });
+  it('is not tried where there are pictures enough', () => {
+    expect(see(() => 50, 20)).toEqual({ set: [], told: [] });
   });
 });
 

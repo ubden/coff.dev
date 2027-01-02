@@ -19,6 +19,8 @@ export const M = {
   soft: t('Bu bilgisayarda 3D çizen bir ekran kartı bulunamadı. Sahneyi işlemci çiziyor; biraz yavaş ama eksiksiz.', 'No graphics card that draws in 3D was found here. The processor draws the scene: a little slower, but complete.'),
   slow: t('Çizim burada yavaş ({} kare/sn). Noktalar azaltıldı.', 'Drawing is slow here ({} pictures a second). There are fewer points now.'),
   slower: t('Çizim hâlâ yavaş ({} kare/sn). Gölgeler de kapatıldı.', 'Drawing is still slow ({} pictures a second). The shadows are off too.'),
+  flatSlow: t('Devrenin çizimi burada yavaştı ({} kare/sn). Artık daha az noktayla çiziliyor.', 'The circuit was drawn slowly here ({} pictures a second). It has fewer points now.'),
+  flatSlower: t('Devrenin çizimi hâlâ yavaştı ({} kare/sn). Kablolarda akan noktalar da kapatıldı.', 'The circuit was still drawn slowly ({} pictures a second). The dots that move along the wires are off too.'),
   slowBack: t('Geri al', 'Undo'),
   // The movement
   title: t('Gerçeğe yakınlık', 'Closer to real'),
