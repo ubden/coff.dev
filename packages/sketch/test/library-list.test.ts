@@ -2,16 +2,16 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import type { Item } from '@coff/catalog';
-import { boardOf, boardsWith, BUILT_IN, build, builtIn, LIBRARIES, PIECES, searchBuiltIn } from '../src/index.ts';
+import { boardOf, boardsWith, BUILT_IN, build, builtIn, covered, LIBRARIES, PIECES, searchBuiltIn, shelfOf } from '../src/index.ts';
 import { IDF } from '../src/idf/index.ts';
 import { HEADERS } from '../src/libraries/index.ts';
-import { COMPUTER, LIBRARY } from '../src/python/native.ts';
+import { COMPUTER, LIBRARY, SCHOOL } from '../src/python/native.ts';
 
 const board = (id: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, `../../../boards/${id}/board.json`), 'utf8')) as Item;
 /** One board of every family, with WiFi where the family has it. */
 const BOARDS = ['arduino/uno-r3', 'espressif/esp32-devkitc-v4', 'wemos/d1-mini', 'raspberry-pi/pico-w', 'arduino/uno-r4-wifi'].map(board);
 const arduino = BUILT_IN.filter((l) => l.language === 'arduino');
-const pythons = [['python', LIBRARY], ['linux', COMPUTER]] as const;
+const pythons = [['python', LIBRARY], ['linux', COMPUTER], ['microbit', SCHOOL]] as const;
 
 it('names every header and module that is built in once', () => {
   const heads = arduino.flatMap((l) => l.heads);
@@ -53,6 +53,17 @@ it('says which boards have a module', () => {
   }
   expect(wrong).toEqual([]);
   expect(boardsWith(builtIn('gpiozero', 'linux')!)?.en).toBe('Raspberry Pi');
+});
+
+it('knows that the micro:bit has lights of its own and other modules', () => {
+  const microbit = board('bbc/microbit-v2');
+  const lights = builtIn('Adafruit_Microbit.h')!;
+  expect(build(`#include <${lights.heads[0]}>\nvoid setup() {}\nvoid loop() {}\n`, microbit, 'arduino').problem).toBeUndefined();
+  expect([boardsWith(lights)?.en, shelfOf(microbit, 'arduino'), shelfOf(microbit, 'python'), shelfOf(BOARDS[3]!, 'python')]).toEqual(['BBC micro:bit', 'arduino', 'microbit', 'python']);
+  for (const l of BUILT_IN.filter((l) => l.language === 'microbit')) for (const h of l.heads) expect([h, build(`import ${h}\n`, microbit, 'python').program!.warnings]).toEqual([h, []]);
+  // A file that other boards bring along has to come from the person here.
+  const own = { name: 'ssd1306', language: 'python' as const, files: [{ name: 'ssd1306.py', text: 'WIDTH = 128\n' }] };
+  expect([covered(own), covered(own, 'microbit')]).toEqual([['ssd1306'], []]);
 });
 
 it('finds the library behind a header', () => {

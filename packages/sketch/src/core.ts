@@ -304,6 +304,7 @@ export const WAYS: Record<Chip['family'], Record<string, number>> = {
   esp8266: { INPUT_PULLDOWN_16: 9, OUTPUT_OPEN_DRAIN: 19 },
   rp2040: { INPUT_PULLDOWN: 9, OUTPUT_OPENDRAIN: 19 },
   linux: {},
+  microbit: {},
   other: { INPUT_PULLDOWN: 9 },
 };
 

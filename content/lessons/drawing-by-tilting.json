@@ -1,0 +1,173 @@
+{
+ "id": "drawing-by-tilting",
+ "order": 946,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Eğerek çizilen resim",
+  "en": "Draw by tilting"
+ },
+ "summary": {
+  "tr": "Kartı eğince parlak nokta yokuş aşağı kayar, A basılıyken iz bırakır; sallayınca resim silinir.",
+  "en": "Tilt the board and a bright dot slides downhill, leaving a trail while you hold A; a shake wipes the picture."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw by tilting",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eğim bir sayıdır",
+    "en": "Tilt is a number"
+   },
+   "text": {
+    "tr": "get_x sağa eğince artı, sola eğince eksi olur; get_y üst kenarı kaldırınca artar. Düz dururken ikisi de 0 dolayındadır.",
+    "en": "get_x is above zero when you tilt to the right and below zero to the left; get_y grows when you lift the top edge. Lying flat, both are near 0."
+   }
+  },
+  {
+   "title": {
+    "tr": "Nokta bir adım atar",
+    "en": "The dot takes a step"
+   },
+   "text": {
+    "tr": "step eğimi +1, 0 ya da -1 yapar. min ve max noktayı 0 ile 4 arasında tutar, yoksa ekranın dışına çıkar ve program hata verir.",
+    "en": "step turns the tilt into +1, 0 or -1. min and max keep the dot between 0 and 4; outside of the display the program would stop with an error."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resim ayrı durur",
+    "en": "The picture is kept apart"
+   },
+   "text": {
+    "tr": "Çizdiğin her şey picture adlı 5 x 5 resimde birikir ve 4 parlaklığında yanar. Gezen nokta 9 ile, en parlak gösterilir; onu çizgiden böyle ayırırsın.",
+    "en": "All you draw is kept in a 5 x 5 image named picture and glows at level 4. The moving dot is shown at 9, the brightest, so you can tell it from the lines."
+   }
+  },
+  {
+   "title": {
+    "tr": "Salla ve baştan başla",
+    "en": "Shake and start again"
+   },
+   "text": {
+    "tr": "was_gesture(\"shake\") son bakıştan beri kart sallandıysa True verir. Resim 0 ile dolar ve hepsi söner.",
+    "en": "was_gesture(\"shake\") is True if the board was shaken since the last look. The picture is filled with 0, and all of it goes dark."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\npicture = Image(5, 5)\nx = 2\ny = 2\n\n\ndef step(tilt):\n    if tilt > 300:\n        return 1\n    if tilt < -300:\n        return -1\n    return 0\n\n\nwhile True:\n    x = min(4, max(0, x + step(accelerometer.get_x())))\n    y = min(4, max(0, y + step(accelerometer.get_y())))\n    if button_a.is_pressed():\n        picture.set_pixel(x, y, 4)\n    if accelerometer.was_gesture(\"shake\"):\n        picture.fill(0)\n    display.show(picture)\n    display.set_pixel(x, y, 9)\n    sleep(300)\n",
+  "en": "from microbit import *\n\npicture = Image(5, 5)\nx = 2\ny = 2\n\n\ndef step(tilt):\n    if tilt > 300:\n        return 1\n    if tilt < -300:\n        return -1\n    return 0\n\n\nwhile True:\n    x = min(4, max(0, x + step(accelerometer.get_x())))\n    y = min(4, max(0, y + step(accelerometer.get_y())))\n    if button_a.is_pressed():\n        picture.set_pixel(x, y, 4)\n    if accelerometer.was_gesture(\"shake\"):\n        picture.fill(0)\n    display.show(picture)\n    display.set_pixel(x, y, 9)\n    sleep(300)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çizdiğin bir noktayı B ile nasıl silersin?",
+    "en": "How can B wipe a single dot?"
+   },
+   "answer": {
+    "tr": "A için yazılan iki satırı kopyala, button_b yap ve 4 yerine 0 yaz.",
+    "en": "Copy the two lines for A, make it button_b and write 0 instead of 4."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.35,
+   "lit": {
+    "board.2,2": true,
+    "board.2,3": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ],
+     "sense": {
+      "roll": 30
+     }
+    }
+   },
+   "run": 0.95,
+   "lit": {
+    "board.2,2": false,
+    "board.2,3": true,
+    "board.2,4": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": -30
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "board.2,0": true,
+    "board.2,1": false,
+    "board.2,3": true,
+    "board.2,4": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0,
+      "pitch": -30
+     }
+    }
+   },
+   "run": 0.9,
+   "lit": {
+    "board.4,0": true,
+    "board.2,0": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": 0,
+      "shaking": 1
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.7,
+   "lit": {
+    "board.2,3": false,
+    "board.2,4": false
+   }
+  }
+ ]
+}

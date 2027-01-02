@@ -14,7 +14,9 @@ const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
-const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'turned', 'switched'];
+const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'lights', 'turned', 'switched'];
+/** Chips aboard that need neither I2C nor SPI. */
+const BY_PINS = new Set(['light-grid', 'pin-speaker', 'pin-microphone', 'i2s-mic']);
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
@@ -275,8 +277,9 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     cites(where, chip.works.source);
     for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
     if (chip.i2c) cites(where, chip.i2c.source);
-    if (chip.works.as !== 'i2s-mic' && (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'])) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
+    if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'] && !BY_PINS.has(chip.works.as)) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
     if (chip.screen !== undefined && !item.drawing.some((s) => s.use === 'screen' && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
+    if (chip.lights !== undefined && !item.drawing.some((s) => s.use === 'light-field' && s.id === chip.lights)) bad(where, `there are no lights "${chip.lights}" in the drawing`);
     if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
     if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');
   }
@@ -403,6 +406,8 @@ function checkHand(item: Item, shape: Shape, pins: ReadonlySet<string>, bad: (wh
     const [name, level] = what?.split('=') ?? [];
     if (level !== undefined && !(does === 'feel' && Number(level) > 0)) bad(`"hand" gives the wrong value "${level}"`);
     if (name === undefined || !senses.includes(name)) bad(`"hand" needs the name of one of the senses of the item, "${what}" is none`);
+  } else if (does === 'touch') {
+    if (item.kind !== 'board' || what === undefined || (!pins.has(what) && !item.internal?.includes(what))) bad(`"hand" touches "${what}", which is no pin of a board`);
   } else if (does === 'stick') {
     if (!senses.includes('across') || !senses.includes('along')) bad('"hand": "stick" needs the senses "across" and "along"');
   } else if (does === 'finger') {

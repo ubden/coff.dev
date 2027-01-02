@@ -11,6 +11,8 @@ export function Keys({ placed, item, onChange }: { placed: Placed; item: Item; o
   const text = useText();
   const [waiting, setWaiting] = useState<string | null>(null);
   const grips = keysOf(item, placed.props);
+  // The buttons of a board stand in the order of the panel above, with the same names.
+  if (item.kind === 'board') grips.reverse();
   if (!grips.length) return null;
   const keys = placed.keys ?? {};
   const set = (hand: string, key: string | undefined) => {
@@ -37,7 +39,8 @@ export function Keys({ placed, item, onChange }: { placed: Placed; item: Item; o
       <h3>{text(T.title)}</h3>
       <ul className="key-list">
         {grips.map((g, i) => {
-          const name = g.label ?? (grips.length > 1 ? `${text(T.button)} ${i + 1}` : text(T.button));
+          const title = item.kind === 'board' ? item.drawing.find((s) => s.id === g.id)?.title : undefined;
+          const name = g.label ?? (title ? text(title) : grips.length > 1 ? `${text(T.button)} ${i + 1}` : text(T.button));
           const key = keys[g.hand];
           return (
             <li key={g.hand}>

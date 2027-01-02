@@ -23,6 +23,8 @@ export type Value = unknown;
  */
 export const era: {
   three: boolean;
+  /** On for the MicroPython of the micro:bit, which has modules of its own. */
+  school: boolean;
   /** Gives an exception of the language the class and the words of Python 3. */
   say: (exc: Exc) => Exc;
   /** What `repr(v)` shows, where that is another text than in MicroPython. */
@@ -45,7 +47,7 @@ export const era: {
   /** A call gave something that nobody took. */
   lost: (m: Runner, v: Value) => void;
 } = {
-  three: false, say: (exc) => exc, repr: () => undefined, words: () => '', format: () => '', part: (v) => v, look: () => undefined, grow: (_, cls) => cls, either: () => undefined, trace: () => '', lost: () => {},
+  three: false, school: false, say: (exc) => exc, repr: () => undefined, words: () => '', format: () => '', part: (v) => v, look: () => undefined, grow: (_, cls) => cls, either: () => undefined, trace: () => '', lost: () => {},
   *end() {
     return null;
   },
@@ -384,7 +386,7 @@ export class Exc extends Instance {
   about: string | undefined;
   /** What has no such attribute. */
   of: Value;
-  /** The words of MicroPython for the same mistake: `explain` goes by them. */
+  /** The usual words of MicroPython for the same mistake, when this board has others: `explain` goes by them. */
   words: string | undefined;
   /** What was going on when it came: another exception, and whether it was named with `from`. */
   cause: Exc | null | undefined;
@@ -404,7 +406,7 @@ export class Raised {
 }
 
 /** An exception that comes from the language and not from the program. It may still get `about`, `of` or a hint. */
-export function made(cls: Class, args: Value[], more: Partial<Pick<Exc, 'about' | 'of' | 'hint'>> = {}): Exc {
+export function made(cls: Class, args: Value[], more: Partial<Pick<Exc, 'about' | 'of' | 'hint' | 'words'>> = {}): Exc {
   const exc = Object.assign(new Exc(cls, args), more);
   return era.three ? era.say(exc) : exc;
 }

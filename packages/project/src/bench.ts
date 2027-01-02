@@ -335,6 +335,8 @@ export class Bench {
   private readonly skipped: string[] = [];
   /** Parts that make a sound, with the nodes of their two ends. */
   private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
+  /** Speakers on boards, which the circuit knows nothing of, by their board. */
+  readonly voices = new Map<string, () => Sound | undefined>();
   private readonly relays = new Map<string, () => readonly number[]>();
   /** Coils that move something: relays and solenoids. */
   private readonly rods = new Map<string, () => boolean>();
@@ -1634,12 +1636,12 @@ export class Bench {
 
   /** What a buzzer or a speaker sounds like now. Undefined while it is silent. */
   sound(uid: string): Sound | undefined {
-    return this.short || this.lost ? undefined : this.ears.get(uid)?.ear.sound(this.time);
+    return this.short || this.lost ? undefined : (this.ears.get(uid)?.ear.sound(this.time) ?? this.voices.get(uid)?.());
   }
 
   /** The parts that can make a sound. */
   get sounding(): string[] {
-    return [...this.ears.keys()];
+    return [...this.ears.keys(), ...this.voices.keys()];
   }
 
   /** Adds the step to the averages. `moved`: the currents changed from `before` to now. */

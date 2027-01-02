@@ -158,6 +158,8 @@ export function repr(v: Value): string {
     if (own !== undefined) return own;
     if (v instanceof Exc) return `${v.cls.name}(${list(v.args)}${v.args.length === 1 ? ',' : ''})`;
     if (v.native !== undefined && !(v.native instanceof Instance)) return repr(v.native);
+    // What is on a micro:bit itself has no address: `<MicroBitDisplay>`.
+    if (era.school && v.cls.name.startsWith('MicroBit')) return `<${v.cls.name}>`;
     return `<${v.cls.name} object at ${idOf(v).toString(16)}>`;
   }
   if (v instanceof Bytes) return v.fixed ? bytesText(v.data) : `bytearray(${bytesText(v.data)})`;

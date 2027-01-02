@@ -1,0 +1,30 @@
+{
+ "id": "microbit-name",
+ "topic": "display",
+ "order": 31,
+ "title": {
+  "tr": "Kayan yazı",
+  "en": "Words that scroll"
+ },
+ "summary": {
+  "tr": "Yazdığın ad ekrandan durmadan geçer. Program bu sırada başka işler de yapabilir.",
+  "en": "The name you write runs across the display again and again. Meanwhile the program can do other things."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "setup": "display.scroll(\"Merhaba\", wait=False, loop=True)  # wait=False: program beklemez"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "setup": "display.scroll(\"Hello\", wait=False, loop=True)  # wait=False: the program does not wait"
+  }
+ }
+}

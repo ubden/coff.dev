@@ -1,7 +1,7 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import type { DeskEvents, Held } from '@coff/canvas';
 import { onGrip, pressed, type AllHands, type Grip, type Hands, type Items } from '@coff/project';
-import { withContact, withHands, withPressed } from './power.ts';
+import { withContact, withHands, withPressed, withTouched } from './power.ts';
 import type { Run } from './run.ts';
 
 /** From one notch of an encoder to the next: 20 of them are a full turn. */
@@ -79,6 +79,10 @@ export function grasp({ run, uid, item, grip, at, keep, hands, setHands }: Grasp
       if (grip.contact !== undefined) return contact(grip.contact);
       const pin = grip.pin!;
       return press(!!mine?.pressed?.includes(pin), (down) => setHands((all) => withPressed(all, uid, pin, down)));
+    }
+    case 'touch': {
+      const pin = grip.pin!;
+      return press(!!mine?.touched?.includes(pin), (down) => setHands((all) => withTouched(all, uid, pin, down)));
     }
     case 'flip':
       setHands((all) => withContact(all, uid, grip.contact!, !mine?.closed?.includes(grip.contact!)));

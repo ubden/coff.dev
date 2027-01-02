@@ -38,7 +38,7 @@ An Arduino sketch follows the rules of the Arduino IDE. Its `.ino` files are joi
 
 A program in assembly takes its further files in with `.include "settings.inc"`. A compiled program is one file, `program.hex`: Intel HEX as every tool reads it. Lines in front that begin with `;` keep what an `.elf` file knew besides, such as the names of the functions.
 
-In MicroPython all files lie on the board. `boot.py` runs before the program, `import` finds modules and packages, and `open()` reads the others.
+In MicroPython all files lie on the board. `boot.py` runs before the program (not on a [micro:bit](microbit.md)), `import` finds modules and packages, and `open()` reads the others.
 
 A name has up to 8 parts with `/` between them, each of up to 63 letters, digits, points, dashes and underscores, and begins with a letter, a digit or an underscore. A program has up to 120 further files of 1.5 million letters each, 6 million together.
 

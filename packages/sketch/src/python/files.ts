@@ -58,7 +58,7 @@ export function readAll(files: Files, family: string): { body: Stat[]; warnings:
   };
   const lines = new Set<number>();
   const warnings: Problem[] = [];
-  const boot = family === 'linux' ? undefined : number.get('boot.py');
+  const boot = family === 'linux' || family === 'microbit' ? undefined : number.get('boot.py');
   /** The program and boot.py, which share their variables. */
   const pair = new Map<number, Stat[]>();
   const checks: (() => Problem[])[] = [];

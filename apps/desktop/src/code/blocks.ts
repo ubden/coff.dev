@@ -396,6 +396,7 @@ function judge(block: Block, place: Place): Text | undefined {
   const pieces = piecesOf(block, place, 'en');
   if (pieces?.include?.some((h) => /^(network|(ESP8266)?WiFi\.h)$/.test(h)) && !place.item.features?.some((f) => f.what === 'wifi')) return t('WiFi ister. Bu kartta WiFi yok.', 'It needs WiFi. This board has none.');
   if (chips && !chips.includes(board.chip.family)) {
+    if (chips.includes('microbit')) return t('Yalnız micro:bit kartının kendi Python’unda çalışır.', 'It only works in the Python of a micro:bit.');
     const names = chips.map((c) => CHIPS[c] ?? c);
     const list = (or: string) => names.join(', ').replace(/, ([^,]*)$/, ` ${or} $1`);
     return t(`${list('ya da')} çipli bir kart ister.`, `It needs a board with the chip ${list('or')}.`);
@@ -413,8 +414,11 @@ function judge(block: Block, place: Place): Text | undefined {
   if (first.includes(undefined) || (analog && !place.item.pins.some((p) => able(board, place, p.id, { can: 'analog' })))) return t('Bu kartta bu iş için pin yok.', 'This board has no pin for this job.');
   if (new Set(first).size < first.length) return t('Bu kartta bu iş için yeterince pin yok.', 'This board has too few pins for this job.');
   // The chips of one family are not all alike, and not every library knows them all. The program that comes out tells.
-  if (!chips || planBlock('', block, {}, place, 'en').edit.changes.length) return undefined;
+  // The Python of a micro:bit has no pins in `machine` and no modules for parts.
+  const foreign = !chips && board.chip.family === 'microbit' && pieces.include?.some((h) => !/^(?:time|math|random|os)\b/.test(h));
+  if (!foreign && (!chips || planBlock('', block, {}, place, 'en').edit.changes.length)) return undefined;
   const python = place.language === 'python';
+  if (foreign && !block.arduino) return t('Bu kartın Python’unda bunun modülü yok.', 'The Python of this board has no module for it.');
   if (python && block.arduino) return t('Bu kartta yalnız Arduino programında çalışır.', 'On this board it only works in Arduino programs.');
   if (!python && block.python && speaksPython(place.item)) return t('Bu kartta yalnız MicroPython programında çalışır.', 'On this board it only works in MicroPython programs.');
   return t('Bu kartın çipi bunu yapamaz.', 'The chip of this board cannot do that.');

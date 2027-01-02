@@ -1,7 +1,7 @@
 import '../style-files.css';
 import { fold, type Item, type Text } from '@coff/catalog';
 import { examplesOf, factsOf, headsOf, layoutOf, withFiles, type LibraryExample, type OwnLibrary, type Placed, type Project } from '@coff/project';
-import { boardOf, boardsWith, BUILT_IN, covered, LIBRARY_FOLDER, LIBRARY_KINDS, runsLinux, searchBuiltIn, type BuiltIn, type Language } from '@coff/sketch';
+import { boardOf, boardsWith, BUILT_IN, covered, LIBRARY_FOLDER, LIBRARY_KINDS, runsLinux, searchBuiltIn, shelfOf, type BuiltIn, type Language } from '@coff/sketch';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { Block, Edit } from '../code/types.ts';
 import { useBlocks } from '../content.ts';
@@ -31,7 +31,7 @@ interface Props {
 
 /** Programs for the chip itself take no libraries. */
 type Spoken = Exclude<Language, 'assembly' | 'compiled'>;
-const LANGUAGE = { arduino: 'Arduino', python: 'MicroPython', linux: 'Python 3' } as const;
+const LANGUAGE = { arduino: 'Arduino', python: 'MicroPython', linux: 'Python 3', microbit: 'MicroPython, micro:bit' } as const;
 /** More than this helps nobody to choose. */
 const FEW = 4;
 const filled = (t: Text, ...words: string[]): Text => words.reduce((now, w) => ({ tr: now.tr.replace('{}', w), en: now.en.replace('{}', w) }), t);
@@ -50,7 +50,7 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
   useEffect(() => (box.current?.showModal(), void keptLibraries().then(setKept)), []);
 
   const here = project.libraries ?? [];
-  const kind = runsLinux(item) ? 'linux' : language;
+  const kind = shelfOf(item, language);
   const found = useMemo(() => searchBuiltIn(wanted, BUILT_IN.filter((l) => l.language === kind)), [wanted, kind]);
   const mine = [...here, ...kept.filter((k) => !here.some((l) => l.name.toLowerCase() === k.name.toLowerCase()))]
     .filter((l) => !wanted.trim() || fold([l.name, factsOf(l).about, ...headsOf(l)].join(' ')).includes(fold(wanted.trim())))
@@ -63,8 +63,9 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
   };
   const keep = (l: OwnLibrary) => void keepLibraries([l]).then(keptLibraries).then(setKept);
   const add = (all: readonly OwnLibrary[]) => {
+    const python = shelfOf(item, 'python');
     // A library that is built in whole would only take up room.
-    const ready = all.filter((l) => headsOf(l).length > 0 && covered(l).length === headsOf(l).length);
+    const ready = all.filter((l) => headsOf(l).length > 0 && covered(l, python).length === headsOf(l).length);
     const own = all.filter((l) => !ready.includes(l));
     const next = own.length ? withLibraries(app().history.now, own) : app().history.now;
     if (!next) return setTold({ words: FILES.moreRoom, wrong: true });
@@ -73,7 +74,7 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
       void keepLibraries(own).then(keptLibraries).then(setKept);
       setOpen(`own ${own[0]!.name}`);
     }
-    const partly = own.flatMap(covered);
+    const partly = own.flatMap((l) => covered(l, python));
     const lines = [
       ...(own.length ? [own.length === 1 ? filled(FILES.added, own[0]!.name) : filled(FILES.addedMany, String(own.length))] : []),
       ...(ready.length ? [filled(FILES.builtInUsed, ready.map((l) => l.name).join(', '))] : []),
@@ -210,8 +211,9 @@ function Ready({ library, item, language, onWrite, onBlock }: { library: BuiltIn
   const blocks = useBlocks();
   const boards = boardsWith(library);
   const no = useMemo(() => hindrance(library.heads.slice(0, 1), item, language), [library, item, language]);
-  const family = boardOf(item)?.chip.family;
-  const here = !no && (!library.chips || !family || library.chips.includes(family));
+  const family = boardOf(item, language)?.chip.family;
+  // To an Arduino program the micro:bit is one of many boards, and the library itself says that it needs this one.
+  const here = !no && (!library.chips || !family || library.chips.includes(family) || library.chips.includes('microbit'));
   const names = new Set(library.heads.map((h) => (language === 'python' ? h.split('.')[0]! : h)));
   const linux = runsLinux(item);
   const circuits = (examples ?? []).filter((e) => (e.language === 'python') === (language === 'python') && (e.brain === 'pi') === linux && e.libraries.some((l) => names.has(l))).sort((a, b) => a.parts.length - b.parts.length || a.order - b.order).slice(0, FEW);

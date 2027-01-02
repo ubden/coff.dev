@@ -6,7 +6,7 @@ import type { Net } from '../net.ts';
 import { OS_ERROR, raise } from './value.ts';
 
 /** Bytes that the file system of a board holds. The rest of the flash belongs to MicroPython. */
-const ROOM: Record<string, number> = { rp2040: 1_441_792, esp32: 2_097_152, esp8266: 3_145_728, linux: 33_554_432 };
+const ROOM: Record<string, number> = { microbit: 30_000, rp2040: 1_441_792, esp32: 2_097_152, esp8266: 3_145_728, linux: 33_554_432 };
 
 interface File {
   data: Uint8Array;
@@ -163,10 +163,11 @@ export class Disk {
     this.version++;
   }
 
-  /** Files are kept in blocks of 4096 bytes. */
+  /** Files are kept in blocks of 4096 bytes, and of 128 where there is little room. */
   get used(): number {
-    let n = 8192;
-    for (const f of this.files.values()) n += Math.ceil(f.data.length / 4096) * 4096;
+    const block = this.room < 100_000 ? 128 : 4096;
+    let n = 2 * block;
+    for (const f of this.files.values()) n += Math.ceil(f.data.length / block) * block;
     return n;
   }
 

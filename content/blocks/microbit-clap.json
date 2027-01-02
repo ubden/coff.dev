@@ -1,0 +1,32 @@
+{
+ "id": "microbit-clap",
+ "topic": "sense",
+ "order": 34,
+ "title": {
+  "tr": "Alkışla aç, alkışla kapat",
+  "en": "Clap on, clap off"
+ },
+ "summary": {
+  "tr": "Mikrofon yüksek bir ses duyunca ekranda bir elmas yanar, bir sonrakinde söner.",
+  "en": "When the microphone hears a loud sound a diamond lights up, and with the next one it goes out."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "lit = False",
+   "loop": "if microphone.was_event(SoundEvent.LOUD):\n    lit = not lit\n    display.show(Image.DIAMOND if lit else Image(5, 5))  # Image(5, 5): boş resim"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "lit = False",
+   "loop": "if microphone.was_event(SoundEvent.LOUD):\n    lit = not lit\n    display.show(Image.DIAMOND if lit else Image(5, 5))  # Image(5, 5): an empty picture"
+  }
+ }
+}

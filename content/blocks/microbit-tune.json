@@ -1,0 +1,34 @@
+{
+ "id": "microbit-tune",
+ "topic": "sound",
+ "order": 30,
+ "title": {
+  "tr": "Logoya dokununca müzik",
+  "en": "Music at a touch of the logo"
+ },
+ "summary": {
+  "tr": "Altın logoya dokununca hoparlör kısa bir ezgi çalar. Notaları değiştirip kendi ezgini yaz.",
+  "en": "At a touch of the golden logo the speaker plays a short tune. Change the notes and write your own."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*",
+    "music"
+   ],
+   "top": "TUNE = [\"c4:2\", \"e4:2\", \"g4:2\", \"c5:4\"]  # nota, oktav : uzunluk",
+   "loop": "if pin_logo.is_touched():\n    music.play(TUNE, wait=False)\n    while pin_logo.is_touched():  # parmak kalkana kadar bir kez çalar\n        sleep(20)"
+  },
+  "en": {
+   "include": [
+    "microbit.*",
+    "music"
+   ],
+   "top": "TUNE = [\"c4:2\", \"e4:2\", \"g4:2\", \"c5:4\"]  # note, octave : how long",
+   "loop": "if pin_logo.is_touched():\n    music.play(TUNE, wait=False)\n    while pin_logo.is_touched():  # it plays once until the finger leaves\n        sleep(20)"
+  }
+ }
+}

@@ -119,11 +119,23 @@ const KNOWN_PYTHON: Record<string, readonly string[]> = {
   'Pin.pull': ['Pin.PULL_UP', 'Pin.PULL_DOWN'],
   'irq.trigger': ['Pin.IRQ_FALLING', 'Pin.IRQ_RISING'],
   'value.x': ['1', '0'],
+  // On a micro:bit.
+  'show.image': ['Image.HEART', 'Image.HAPPY', 'Image.SAD', 'Image.YES', 'Image.NO', 'Image.ARROW_N'],
+  'play.music': ['music.POWER_UP', 'music.JUMP_UP', 'music.BIRTHDAY', 'music.ODE'],
+  'play.source': ['Sound.HAPPY', 'Sound.HELLO', 'Sound.GIGGLE', 'Sound.SAD'],
+  'is_event.event': ['SoundEvent.LOUD', 'SoundEvent.QUIET'],
+  'was_event.event': ['SoundEvent.LOUD', 'SoundEvent.QUIET'],
+  'set_threshold.event': ['SoundEvent.LOUD', 'SoundEvent.QUIET'],
+  'write_digital.value': ['1', '0'],
 };
 /** Values that are written although the command would do without. */
 const WANTED = new Set(['Pin.mode', 'PWM.freq']);
 
-export const valuesFor = (name: string, param: string, python: boolean): readonly string[] => (python ? KNOWN_PYTHON : KNOWN)[`${name}.${param}`] ?? [];
+export const valuesFor = (name: string, param: string, python: boolean, source = ''): readonly string[] => {
+  const list = (python ? KNOWN_PYTHON : KNOWN)[`${name}.${param}`] ?? [];
+  // Programs that begin with `import microbit` write `microbit.Image.HEART`.
+  return python && /^[ \t]*import[ \t]+microbit\b/m.test(source) ? list.map((v) => v.replace(/^(?=Image|Sound)/, 'microbit.')) : list;
+};
 
 /** One place to fill in. The words of a program may have signs that mean something here. */
 const place = (words: string): string => `\${${words.replace(/[{}\\]/g, '\\$&')}}`;
@@ -141,7 +153,7 @@ export function patternOf(word: Word, source: string, from: number, to: number, 
   // Of several ways the one that needs the least but something: print(value) and not println().
   const params = ways.toSorted((a, b) => need(a) - need(b)).find((p) => need(p)) ?? ways[0] ?? [];
   const wanted = params.filter((p) => p.name !== '…' && (!p.spare || WANTED.has(`${word.name}.${p.name}`)));
-  const inside = wanted.map((p) => (word.name === 'attachInterrupt' && p.name === 'number' ? `digitalPinToInterrupt(${place('pin')})` : `${p.spare && p.name !== 'mode' ? `${p.name}=` : ''}${place(valuesFor(word.name, p.name, python)[0] ?? p.name)}`)).join(', ');
+  const inside = wanted.map((p) => (word.name === 'attachInterrupt' && p.name === 'number' ? `digitalPinToInterrupt(${place('pin')})` : `${p.spare && p.name !== 'mode' ? `${p.name}=` : ''}${place(valuesFor(word.name, p.name, python, source)[0] ?? p.name)}`)).join(', ');
   const open = !wanted.length && params.length > 0;
   return `${word.name}(${inside || (open ? '${}' : '')})${isStatement(word, source, from, to, python) ? ';' : ''}${open ? '' : '${}'}`;
 }

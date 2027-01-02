@@ -3,7 +3,6 @@ import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Pictu
 import type { Board } from './board.ts';
 import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
-import { Ws2812 } from './devices/lights.ts';
 import { OwnChip, sameInside, without } from './devices/own.ts';
 import { SdCard } from './devices/store-card.ts';
 import { stock } from './devices/store-files.ts';
@@ -205,6 +204,7 @@ interface Own {
   legs: ReadonlyMap<string, string>;
   /** The pin that gives it power. */
   feeds: { by: string; at: 0 | 1; starts?: true } | undefined;
+  /** It makes lights of the board shine, so that they are asked for by the name of the board. */
   light: boolean;
   /** How far its glass is turned. */
   turned: number;
@@ -223,11 +223,11 @@ function ownsOf(board: Item): readonly Own[] {
       light: true,
       turned: 0,
     };
-    const chips = chipsAboard(board).map(({ item, legs, switched, turned = 0 }) => ({
+    const chips = chipsAboard(board).map(({ item, legs, lights, switched, turned = 0 }) => ({
       item,
       legs: new Map([...Object.entries(legs).map(([leg, id]): [string, string] => [id, leg]), ...(switched ? [pin(switched.by)] : [])]),
       feeds: switched,
-      light: false,
+      light: lights !== undefined,
       turned,
     }));
     owns.set(board, (known = [...(lamp ? [lamp] : []), ...chips]));
@@ -265,6 +265,10 @@ class Aboard extends Place {
   override drive(leg: string, hand: PinHand | undefined): void {
     const pin = this.at(leg);
     if (pin !== undefined) this.wiring.solder(this.home, pin, hand);
+  }
+  gives(leg: string, volts: () => number): void {
+    const pin = this.at(leg);
+    if (pin !== undefined) this.wiring.solder(this.home, pin, volts);
   }
   override others = (leg: string): readonly Contact[] => this.wiring.contacts(this.home, this.at(leg) ?? '').filter((c) => c.device.site.uid !== this.uid || c.pin !== leg);
   override say(): void {}
@@ -315,7 +319,7 @@ export class Wiring {
   /** What is soldered on each board: the names of its places. */
   private readonly aboard = new Map<string, string[]>();
   /** Pins of boards that a chip on them holds. */
-  private readonly soldered = new Map<string, PinHand>();
+  private readonly soldered = new Map<string, PinHand | (() => number)>();
   private version = -1;
   private readonly speakers: () => Iterable<Speaker>;
   readonly clock: () => number;
@@ -346,13 +350,16 @@ export class Wiring {
       }
     }
     this.version = -1;
-    for (const { device } of this.places.values()) device.relaid?.();
+    for (const { place, device } of this.places.values()) {
+      device.relaid?.();
+      if (device.hum) bench.voices.set(this.homeOf(place.uid), () => (this.device(place.uid) ? device.hum!() : undefined));
+    }
   }
 
   /** Gives a place the chip that belongs there: the one that was there before, or a new one. */
   private put(place: Place, { stored }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
     const { uid, item } = place;
-    const Kind = place instanceof Aboard && place.chip.light ? Ws2812 : kindOf(item);
+    const Kind = kindOf(item);
     if (!Kind) return;
     const before = old.get(uid);
     if (before && (before.place.item === item || sameInside(before.place.item, item))) {
@@ -411,13 +418,17 @@ export class Wiring {
     return undefined;
   }
 
+  isAboard = ({ site }: Device): boolean => this.places.get(site.uid)?.place instanceof Aboard;
   /** A chip on a board holds a pin of its board. */
-  solder(uid: string, pin: string, hand: PinHand | undefined): void {
+  solder(uid: string, pin: string, hand: PinHand | (() => number) | undefined): void {
     if (hand === undefined) this.soldered.delete(`${uid} ${pin}`);
     else this.soldered.set(`${uid} ${pin}`, hand);
   }
   /** What a chip on the board does with one of these pins. */
-  holds = (uid: string, pins: readonly string[]): PinHand | undefined => (this.soldered.size ? pins.map((pin) => this.soldered.get(`${uid} ${pin}`)).find((h) => h) : undefined);
+  holds = (uid: string, pins: readonly string[]): PinHand | undefined => {
+    const hand = this.soldered.size ? pins.map((pin) => this.soldered.get(`${uid} ${pin}`)).find((h) => h) : undefined;
+    return typeof hand === 'function' ? { volts: hand() } : hand;
+  };
 
   /** Pins on the wire of a leg, the pin of the board that a chip is soldered to among them. */
   ends({ site }: Device, leg: string): readonly End[] {
@@ -516,6 +527,7 @@ export class Wiring {
     for (const device of this.singers.get(uid) ?? []) device.sing?.(new Float32Array(1), new Float32Array(1), 48_000, this.bench.time);
     this.singers.delete(uid);
     for (const list of [this.ears, this.called, this.clocked, this.sent, this.mouths, this.watched]) for (const key of list.keys()) if (key.startsWith(`${uid} `)) list.delete(key);
+    for (const key of this.aboard.get(uid) ?? []) this.places.get(key)!.device.alone?.();
   }
 
   /** Programs that can be called over I2C, by their pins for SDA, and over SPI, by their pins for the clock. */
@@ -608,6 +620,7 @@ export class Wiring {
     for (const c of this.contacts(uid, pin)) {
       const entry = this.places.get(c.device.site.uid)!;
       const { told } = entry.place;
+      c.device.handed?.(c.pin, hand);
       const before = told.get(c.pin);
       // A weak resistor loses against whatever else is on the wire, so the volts decide then.
       const now = hand === 'high' ? 1 : hand === 'low' ? 0 : isPulse(hand) ? hand.duty : isFlat(hand) ? Number(hand.volts > 1.5) : undefined;
@@ -1229,7 +1242,8 @@ export class Lines implements Bus {
     if (dark) return this.dark(key, dark);
     for (const { device } of this.wiring.all()) {
       const { item } = device.site;
-      if (!item.i2c) continue;
+      // A chip on the board is not meant when its address is another one.
+      if (!item.i2c || (this.wiring.isAboard(device) && addressOf(device) !== address)) continue;
       const pins = ['I2C SDA', 'I2C SCL'].map((what) => {
         const id = pinWith(item, what)?.id;
         return id === undefined ? undefined : this.wiring.ends(device, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1];

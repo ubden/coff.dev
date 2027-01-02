@@ -1,7 +1,7 @@
 import { libraryLines, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
 import { checkProject, tellCircuit, withFiles, type Finding, type OwnLibrary } from '@coff/project';
-import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, speaksChip, speaksPython } from '@coff/sketch';
+import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, shelfOf, speaksChip, speaksPython } from '@coff/sketch';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -132,7 +132,8 @@ function withPrograms(opened: Opened, files: readonly [board: string | undefined
     if (runsLinux(opened.items.get(board.item)) && language !== 'python') throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ya da içinde main.py olan bir klasör ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3, or a folder with a main.py`));
     return [board, withFiles({ ...rest, code, ...(language && { language }) }, files)];
   }));
-  const ready = libraries.flatMap(covered);
+  const speaks = [...all.values(), ...boards].find((p) => p.language === 'python');
+  const ready = libraries.flatMap((l) => covered(l, speaks && shelfOf(opened.items.get(speaks.item)!, 'python')));
   const notes = ready.length ? [...opened.notes, t(`hazır geldiği için hazır olanı kullanıldı: ${ready.join(', ')}`, `built in already, so the built-in one is used: ${ready.join(', ')}`)] : opened.notes;
   return { ...opened, notes, project: withLibraries({ ...opened.project, items: opened.project.items.map((p) => all.get(p) ?? p) }, libraries) };
 }

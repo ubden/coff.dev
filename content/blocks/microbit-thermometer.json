@@ -1,0 +1,32 @@
+{
+ "id": "microbit-thermometer",
+ "topic": "sense",
+ "order": 33,
+ "title": {
+  "tr": "Ekranda sıcaklık",
+  "en": "Temperature on the display"
+ },
+ "summary": {
+  "tr": "Kartın çipinin sıcaklığı beş saniyede bir ekrandan geçer. Çip biraz ısındığı için oda bundan serindir.",
+  "en": "The temperature of the chip runs across the display every five seconds. The chip warms itself a little, so the room is cooler."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "READ_TIME = 5000  # iki okuma arası, milisaniye\nread_at = -READ_TIME",
+   "loop": "if running_time() - read_at >= READ_TIME:\n    read_at = running_time()\n    display.scroll(temperature(), wait=False)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "READ_TIME = 5000  # time between two readings, in milliseconds\nread_at = -READ_TIME",
+   "loop": "if running_time() - read_at >= READ_TIME:\n    read_at = running_time()\n    display.scroll(temperature(), wait=False)"
+  }
+ }
+}

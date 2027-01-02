@@ -13,7 +13,7 @@ import { Ink } from '../code/Ink.tsx';
 import { whereInAssembly } from '../code/asm-words.ts';
 import { dropCompiled } from '../code/compiled.ts';
 import { blinkAssembly, STARTER_ASSEMBLY } from '../code/start-asm.ts';
-import { blinkFor } from '../code/start.ts';
+import { blinkFor, STARTER_MICROBIT, startsIn } from '../code/start.ts';
 import { forChip, keepIn } from '../code/written.ts';
 import type { Edit, Place } from '../code/types.ts';
 import { useCheck } from '../code/use-check.ts';
@@ -139,12 +139,12 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const room = useRoom();
   const { uid } = placed;
   const linux = runsLinux(item);
-  const language = languageOf(item, placed.language);
+  const language = languageOf(item, placed.language ?? (placed.code === undefined ? startsIn(item) : undefined));
   const python = language === 'python';
   const assembly = language === 'assembly';
-  const starter = (l: Language) => (linux ? STARTER_LINUX : l === 'python' ? STARTER_PYTHON : l === 'assembly' ? STARTER_ASSEMBLY : STARTER)[lang];
+  const starter = (l: Language) => (linux ? STARTER_LINUX : l === 'python' ? (startsIn(item) ? STARTER_MICROBIT : STARTER_PYTHON) : l === 'assembly' ? STARTER_ASSEMBLY : STARTER)[lang];
   // The language goes into the project too, so that everybody who reads it knows.
-  const write = (code: string) => (linux && !placed.language ? onLanguage(uid, language, code) : onCode(uid, code));
+  const write = (code: string) => (python && !placed.language ? onLanguage(uid, language, code) : onCode(uid, code));
   const more = useMemo(() => moreOf(project, placed), [project.libraries, placed.files]);
   // The editor knows only one kind of line end, and whoever changes the text counts in it.
   const main = (placed.code ?? starter(language)).replace(/\r\n?/g, '\n');
@@ -282,7 +282,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
       <FileTabs
         placed={placed}
         language={language}
-        linux={linux}
+        linux={linux || (python && startsIn(item) === 'python')}
         code={main}
         more={more}
         open={file}

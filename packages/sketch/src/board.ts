@@ -1,5 +1,5 @@
 import { colorLight, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
-import { buttonsOf, runsLinux } from '@coff/project';
+import { buttonsOf, padsOf, runsLinux } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
 import type { Language } from './engine.ts';
@@ -34,6 +34,8 @@ export interface Board {
   ground: string | undefined;
   /** Buttons on the board. */
   buttons: ReturnType<typeof buttonsOf>;
+  /** Gold pads that feel a finger. */
+  pads: ReturnType<typeof padsOf>;
   /** What to say when a program uses a name that this board does not have. */
   hints: Record<string, Text>;
 }
@@ -71,6 +73,8 @@ const INSIDE: Record<string, Record<string, number>> = {
   'arduino/mkr-zero': { D26: 26, D27: 27, D28: 28, D29: 29, D32: 32 },
   'pjrc/teensy-4-1': { D42: 42, D43: 43, D44: 44, D45: 45, D46: 46, D47: 47 },
   'stmicroelectronics/nucleo-f429zi': { PB7: 73, PB14: 74, PC13: 75 },
+  // variant.cpp of the core for the nRF5 chips, and the names of the schematic.
+  'bbc/microbit-v2': { ROW1: 21, ROW2: 22, ROW3: 23, ROW4: 24, ROW5: 25, LOGO: 26, SPEAKER: 27, RUN_MIC: 28, MIC_IN: 29, INT_SDA: 30, INT_SCL: 31 },
 };
 
 /** The light of LED_BUILTIN where the catalogue does not say it. */
@@ -81,6 +85,8 @@ const LIGHT: Record<string, number> = {
   'adafruit/feather-esp32-v2': 13,
   'adafruit/feather-m0-express': 13,
   'adafruit/feather-nrf52840-express': 3,
+  // variant.h of its core. Nothing shines there, see hintsFor.
+  'bbc/microbit-v2': 13,
   'adafruit/feather-rp2040': 13,
   'adafruit/huzzah32-feather': 13,
   'adafruit/itsybitsy-rp2040': 11,
@@ -255,6 +261,7 @@ const LINES: Record<string, readonly (Lines[number] | undefined)[]> = {
 };
 /** Pins of Wire1, as data and clock. The boards with a chip of Raspberry Pi have it on 26 and 27 when nothing else stands here. */
 const SECOND: Record<string, readonly [sda: number, scl: number]> = {
+  'bbc/microbit-v2': [30, 31],
   'adafruit/feather-rp2040': [24, 25],
   'adafruit/itsybitsy-rp2040': [2, 3],
   'adafruit/kb2040': [2, 3],
@@ -388,6 +395,7 @@ const NAMES: Record<string, Record<string, string>> = {
     ...{ CYD_TP_IRQ: '36', CYD_TP_MOSI: '32', CYD_TP_MISO: '39', CYD_TP_CLK: '25', CYD_TP_CS: '33', CYD_LED_RED: '4', CYD_LED_GREEN: '16', CYD_LED_BLUE: '17', CYD_AUDIO_OUT: '26', CYD_USER_BUTTON: '0', CYD_LDR: '34' },
   },
   'pjrc/teensy-4-1': { BUILTIN_SDCARD: '254' },
+  'bbc/microbit-v2': { A0: '0', A1: '1', A2: '2', A3: '3', A4: '4', A5: '10', A6: '29', PIN_BUTTON_A: '5', PIN_BUTTON_B: '11' },
   'adafruit/feather-esp32-c6': { PIN_NEOPIXEL: '9', NEOPIXEL_I2C_POWER: '20', PIN_NEOPIXEL_I2C_POWER: '20', A6: '0' },
   'adafruit/feather-esp32-s2': { PIN_NEOPIXEL: '33', NEOPIXEL_NUM: '1', NEOPIXEL_POWER: '21', NEOPIXEL_POWER_ON: 'HIGH', I2C_POWER: '7', PIN_I2C_POWER: '7', SS: '42' },
   'adafruit/feather-esp32-v2': { PIN_NEOPIXEL: '0', NEOPIXEL_I2C_POWER: '2', BUTTON: '38', BATT_MONITOR: '35', BAT_VOLT_PIN: '35', A13: '35' },
@@ -600,6 +608,7 @@ const BOARDS: Record<string, string> = {
   'adafruit/qt-py-esp32-pico': 'ARDUINO_ADAFRUIT_QTPY_ESP32_PICO',
   'adafruit/feather-esp32-s3-tft': 'ARDUINO_ADAFRUIT_FEATHER_ESP32S3_TFT',
   'adafruit/feather-esp32-s3-reverse-tft': 'ARDUINO_ADAFRUIT_FEATHER_ESP32S3_REVTFT',
+  'bbc/microbit-v2': 'ARDUINO_BBC_MICROBIT_V2 ARDUINO_ARCH_NRF5 NRF52833_XXAA',
   'wemos/d32': 'ARDUINO_LOLIN_D32',
   'wemos/d32-pro': 'ARDUINO_LOLIN_D32_PRO',
   'wemos/c3-pico': 'ARDUINO_LOLIN_C3_PICO',
@@ -642,6 +651,7 @@ function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: I
   const hints: Record<string, Text> = coreOf(modelOf(item.chip!)).length ? { ...ELSEWHERE } : strangers();
   if (family === 'rp2040') Object.assign(hints, PICO_HINTS);
   if (family === 'esp32') Object.assign(hints, RMT_HINTS);
+  if (item.id === SCHOOL) hints['LED_BUILTIN'] = { tr: 'Bu kartta LED_BUILTIN 13 numaralı pindir ve orada ışık yoktur. Ekranın ilk ışığı için 21 numaralı pini HIGH, 4 numaralı pini LOW yap.', en: 'On this board LED_BUILTIN is pin 13, and there is no light on it. For the first light of the display set pin 21 to HIGH and pin 4 to LOW.' };
   if (!('INPUT_PULLDOWN' in WAYS[family])) hints['INPUT_PULLDOWN'] = { tr: 'Bu kartın çipinde aşağı çeken direnç yok. Düğmeyi GND\'ye bağla ve INPUT_PULLUP yaz; ya da INPUT yaz ve pinle GND arasına 10 kΩ direnç koy.', en: 'The chip of this board has no resistor to ground. Wire the button to GND and write INPUT_PULLUP, or write INPUT and put a resistor of 10 kΩ between the pin and GND.' };
   if (alone) {
     const [rx, tx] = [alone.rx, alone.tx].map((n) => item.pins.find((p) => p.id === ids.get(n)?.[0])?.id);
@@ -684,6 +694,11 @@ const WAKES: Record<string, readonly number[]> = {
 /** Boards whose Arduino core counts the pins by what is printed next to them. MicroPython counts every pin by the number of the chip. */
 const PRINTED = /^arduino\/nano-(esp32|rp2040-connect)$/;
 
+/** The board with a MicroPython of its own, which has other modules than the one for all chips. */
+const SCHOOL = 'bbc/microbit-v2';
+/** Its programs do not count pins, they name them. */
+const SCHOOL_PINS: Record<string, number> = { ...Object.fromEntries([...Array.from({ length: 17 }, (_, n) => n), 19, 20].map((n) => [`pin${n}`, n])), pin_logo: 26, pin_speaker: 27 };
+
 /** Day and hour of building as a compiler writes them, on the clock of this place or of another one. */
 export function stampOf(at: Date, timeZone?: string): { __DATE__: string; __TIME__: string } {
   const part = (options: Intl.DateTimeFormatOptions) => at.toLocaleString('en-US', { ...options, ...(timeZone && { timeZone }) });
@@ -714,7 +729,7 @@ function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, '
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
 export function boardOf(item: Item, language?: Language): Board | undefined {
-  const python = language === 'python' && PRINTED.test(item.id);
+  const python = language === 'python' && (PRINTED.test(item.id) || item.id === SCHOOL);
   const all = python ? chips : boards;
   let known = all.get(item);
   if (!known) all.set(item, (known = { board: read(item, python) }));
@@ -722,7 +737,8 @@ export function boardOf(item: Item, language?: Language): Board | undefined {
 }
 
 function read(item: Item, python: boolean): Board | undefined {
-  const family = item.kind === 'board' && item.chip ? familyOf(item.chip) : undefined;
+  const school = python && item.id === SCHOOL;
+  const family = school ? 'microbit' : item.kind === 'board' && item.chip ? familyOf(item.chip) : undefined;
   if (!family) return undefined;
   const ids = new Map<number, string[]>();
   const numbers = new Map<string, number>();
@@ -738,10 +754,10 @@ function read(item: Item, python: boolean): Board | undefined {
     const does = pin?.functions ?? [];
     pins.set(n, {
       id,
-      analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^A\d+$/.test(id),
+      analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^(A\d+|MIC_IN)$/.test(id),
       pwm: !pin || does.includes('PWM'),
       dac: family === 'other' && does.some((f) => f.startsWith('DAC')),
-      touch: does.some((f) => /^(TOUCH\d*|T\d)$/.test(f)),
+      touch: does.some((f) => /^(TOUCH\d*|T\d)$/.test(f)) || (school && id === 'LOGO'),
       hertz: limitOf(item, 'pwmHertz', pin ? { pin } : {})?.value ?? 1000,
     });
   };
@@ -776,7 +792,7 @@ function read(item: Item, python: boolean): Board | undefined {
     const n = group.map((id) => numbers.get(id)).find((x) => x !== undefined);
     if (n !== undefined) for (const id of group) if (!numbers.has(id) && io.some((p) => p.id === id)) place(n, id);
   }
-  if (!python) for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
+  if (!python || school) for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
   for (const id of item.internal ?? []) {
     const m = /^(?:GPIO|GP)(\d+)$/.exec(id);
     if (m && !numbers.has(id)) place(Number(m[1]), id);
@@ -900,7 +916,7 @@ function read(item: Item, python: boolean): Board | undefined {
   return {
     chip: { ...outside(item, numbers), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
-    names,
+    names: school ? SCHOOL_PINS : names,
     macros,
     always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32, TASKS] : family === 'esp8266' ? [ESP8266] : family === 'rp2040' ? [PICO] : [])],
     ids,
@@ -909,6 +925,7 @@ function read(item: Item, python: boolean): Board | undefined {
     low: 0.3 * volts,
     ground: item.pins.find((p) => p.kind === 'ground')?.id,
     buttons: buttonsOf(item),
+    pads: padsOf(item),
     hints: hintsFor(family, alone ? main : undefined, item, ids),
   };
 }

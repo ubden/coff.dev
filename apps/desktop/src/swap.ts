@@ -1,6 +1,6 @@
 import type { Item, Text } from '@coff/catalog';
 import { buildNets, checkProject, nameOf, swapBoard, type Finding, type Items, type Placed, type Project, type Swap } from '@coff/project';
-import { boardOf, build, languageOf, pinsUsed, planOf, runsLinux, runsSketches, speaksPython, type Left, type Problem } from '@coff/sketch';
+import { boardOf, build, languageOf, pinsUsed, planOf, runsLinux, runsSketches, shelfOf, speaksPython, type Left, type Problem } from '@coff/sketch';
 import { forChip } from './code/written.ts';
 import { moveFiles, wholeOf } from './code/whole.ts';
 import { moreOf } from './program.ts';
@@ -12,8 +12,8 @@ export interface SwapPlan extends Omit<Swap, 'pins'> {
   same: number;
   /** Lines of the program that a person has to look at. */
   left: (Left & { file?: string })[];
-  /** Why the program cannot run on the new board at all. `linux`: one of the two is a Raspberry Pi, and its programs are written in another way. `chip`: it is machine code for another chip. */
-  silent?: 'python' | 'sketch' | 'linux' | 'chip';
+  /** Why the program cannot run on the new board at all. `linux`: one of the two is a Raspberry Pi, and its programs are written in another way. `chip`: it is machine code for another chip. `school`: it is the Python of a micro:bit, or goes to one. */
+  silent?: 'python' | 'sketch' | 'linux' | 'chip' | 'school';
   /** The program ran on the old board and stops here on the new one. */
   problem?: Problem;
   /** What is wrong with the circuit now and was not before. */
@@ -28,7 +28,7 @@ export function planSwap(project: Project, items: Items, uid: string, to: Item, 
   const python = spoken === 'python' ? 'python' : undefined;
   const machine = forChip(spoken);
   const code = runsSketches(from) ? old.code : undefined;
-  const silent = code === undefined ? undefined : runsLinux(from) !== runsLinux(to) ? 'linux' : !runsSketches(to) ? 'sketch' : machine && chipIn(from) !== chipIn(to) ? 'chip' : python && !speaksPython(to) ? 'python' : undefined;
+  const silent = code === undefined ? undefined : runsLinux(from) !== runsLinux(to) ? 'linux' : !runsSketches(to) ? 'sketch' : machine && chipIn(from) !== chipIn(to) ? 'chip' : python && !speaksPython(to) ? 'python' : python && shelfOf(from, python) !== shelfOf(to, python) ? 'school' : undefined;
   const swap = swapBoard(project, items, uid, to, code === undefined || machine ? undefined : pinsUsed(wholeOf(code, { project, items, board: old, item: from, language: python ?? 'arduino' }).text, from, python), resistor);
   const all = new Map([...items, [to.id, to], ...(resistor ? [[resistor.id, resistor] as const] : [])]);
 
@@ -44,8 +44,8 @@ export function planSwap(project: Project, items: Items, uid: string, to: Item, 
     if (!build(code, from, python, moreOf(project, old)).problem) problem = build(moved.placed.code ?? '', to, python, moreOf(project, moved.placed)).problem;
   }
 
-  // It would be read in the wrong language there.
-  if (silent === 'linux') next = { ...next, items: next.items.map((i) => (i.uid === uid ? without(i) : i)) };
+  // It would be read in the wrong language there, or with modules that do not exist.
+  if (silent === 'linux' || silent === 'school') next = { ...next, items: next.items.map((i) => (i.uid === uid ? without(i) : i)) };
 
   const before = new Set(checkProject(project, items).map((f) => key(f, uid)));
   const fresh = checkProject(next, all).filter((f) => f.level !== 'info' && !before.has(key(f, uid)));

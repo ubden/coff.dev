@@ -96,16 +96,19 @@ const shortWay = (w: Word, python: boolean): string => {
 };
 
 /** Values that a command knows, for the place where the cursor stands. */
-function values(source: string, at: number, python: boolean, words: Words, all: boolean): { from: number; names: string[] } | undefined {
+export function values(source: string, at: number, python: boolean, words: Words, all: boolean): { from: number; names: string[] } | undefined {
   const from = at - /[\w.]*$/.exec(source.slice(0, at))![0].length;
   const s = signatureAt(words, source, at, python);
   const param = s?.params[s.now];
   if (!s || !param) return undefined;
-  const names = valuesFor(s.name, param.name, python).filter((v) => all || !/^\d/.test(v));
+  const names = valuesFor(s.name, param.name, python, source).filter((v) => all || !/^\d/.test(v));
   const typed = source.slice(from, at).toLowerCase();
   const fitting = names.filter((v) => v.toLowerCase().startsWith(typed) || (typed && v.toLowerCase().includes(`.${typed}`)));
   // Between brackets of a call that stands inside of this place something else is meant.
-  return fitting.length && !(fitting.length === 1 && fitting[0]!.toLowerCase() === typed) ? { from, names: fitting } : undefined;
+  if (!fitting.length || (fitting.length === 1 && fitting[0]!.toLowerCase() === typed)) return undefined;
+  // Behind `Image.` the usual ones stand first and all others below them.
+  const dot = fitting.every((v) => v.toLowerCase().startsWith(typed)) ? typed.lastIndexOf('.') + 1 : 0;
+  return { from: from + dot, names: fitting.map((v) => v.slice(dot)) };
 }
 
 export function completion(helper: Helper): Extension {

@@ -136,7 +136,8 @@ export interface World {
 /** What the program has to know about the chip of its board. */
 export interface Chip {
   kind: 'avr' | 'fast';
-  family: 'avr' | 'esp32' | 'esp8266' | 'rp2040' | 'linux' | 'other';
+  /** `microbit`: the micro:bit while it runs its own MicroPython. To an Arduino program it is one of the others. */
+  family: 'avr' | 'esp32' | 'esp8266' | 'rp2040' | 'linux' | 'microbit' | 'other';
   /** In small letters: esp32, esp32-s3, atmega328p. For a Raspberry Pi which one it is: 4-model-b, zero-w. */
   model: string;
   /** Numbers of the pins and what they can do. */

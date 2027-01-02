@@ -1,6 +1,7 @@
 import { lineIn } from '../files.ts';
 import { fail, type Spot } from '../problem.ts';
 import { toBytes } from '../lex.ts';
+import { withFormat } from './microbit/core.ts';
 import { Bytes, era, Float, small, type Value } from './value.ts';
 
 /** A piece of an f-string: text, or something to work out. */
@@ -200,6 +201,12 @@ export function tokens(source: string, line = 1, col = 1): Token[] {
     const inner = code.slice(body, i);
     i += quote.length;
     const token: Token = { kind: 'text', text: quote, ...first, length: line === firstLine ? i - from : first.length };
+    if (prefix.includes('f') && era.school) {
+      const better = withFormat(quote, raw, pieces(inner, true, firstLine, first.col));
+      const short = better.length < 80 && !better.includes('\n');
+      line = firstLine;
+      fail(token, `micro:bit'in MicroPython'u başında f olan metinleri bilmez. ${short ? `Şöyle yaz: ${better}` : 'Onun yerine format kullan, örneğin: "Derece: {}".format(t)'}`, `The MicroPython of the micro:bit has no f-strings. ${short ? `Write it like this: ${better}` : 'Use format instead, for example "Degrees: {}".format(t)'}`);
+    }
     if (prefix.includes('f')) out.push({ ...token, kind: 'fstring', parts: pieces(inner, raw, firstLine, first.col + prefix.length + quote.length) });
     else if (bytes) out.push({ ...token, value: new Bytes(Uint8Array.from(raw ? toBytes(inner) : unescape(inner, true), (ch) => ch.charCodeAt(0))) });
     else out.push({ ...token, value: raw ? inner : unescape(inner, false, first) });

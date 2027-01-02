@@ -59,13 +59,14 @@ export const silkFrame = define<{ w: number; h: number; r?: number; width?: numb
     pen.rect(-p.w / 2, -p.h / 2, p.w, p.h, { r: p.r ?? 0.2, stroke: p.color ?? '#e6e9eb', width: p.width ?? 0.15, opacity: 0.9 }),
 });
 
-/** Free line or area printed on the board, path relative to `at`. */
-export const silkPath = define<{ d: string; w: number; h: number; width?: number; fill?: boolean; color?: string }>({
+/** Free line or area printed on the board, path relative to `at`. `light`: a light behind it shines through. */
+export const silkPath = define<{ d: string; w: number; h: number; width?: number; fill?: boolean; color?: string; light?: LightSignal }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) =>
     p.fill
       ? pen.path(p.d, { fill: p.color ?? '#e6e9eb', opacity: 0.9 })
       : pen.path(p.d, { stroke: p.color ?? '#e6e9eb', width: p.width ?? 0.15, opacity: 0.9, round: true }),
+  lights: (p) => (p.light ? [{ at: [0, 0], r: Math.min(p.w, p.h) * 0.5, color: p.color ?? '#e6e9eb', signal: p.light }] : []),
 });
 
 /** `ring`: gold around the hole; a number gives its width in millimetres. */

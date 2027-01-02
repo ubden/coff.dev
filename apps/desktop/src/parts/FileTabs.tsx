@@ -17,7 +17,7 @@ import { Icon } from './Icon.tsx';
 interface Props {
   placed: Placed;
   language: Language;
-  /** A Raspberry Pi. It has no boot.py. */
+  /** A Raspberry Pi or a micro:bit. They have no boot.py. */
   linux: boolean;
   code: string;
   more: More;

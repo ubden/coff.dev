@@ -1,5 +1,5 @@
 import { itemLights, lookOf, type Item, type Light, type Point } from '@coff/catalog';
-import { itemGrips, lampState, type PinSource, type Placed } from '@coff/project';
+import { isHeard, itemGrips, lampState, type PinSource, type Placed } from '@coff/project';
 import * as THREE from 'three';
 import { heightAt, itemHeight, makeBody, pinTop, type Body, type Materials } from './body.ts';
 import { Extra } from './extra.ts';
@@ -132,8 +132,8 @@ export class Cast {
       if (item.category === 'breadboard') continue;
       for (const pin of item.pins) if (live!.read(placed.uid, pin.id)?.on && pin.kind !== 'rail' && pin.kind !== 'supply') shine(pin.at, pinTop(item, pin.style) + 0.6, 6, '#2fd86f', 0.9);
       const top = itemHeight(item, placed.props);
-      for (const grip of itemGrips(item, placed.props)) if (grip.does === 'press' && live!.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, top + 0.8, Math.max(6, Math.min(...grip.size) * 1.6), '#ffb23e', 0.8);
-      const sound = item.category === 'sound' ? live!.read(placed.uid, 'sound') : undefined;
+      for (const grip of itemGrips(item, placed.props)) if ((grip.does === 'press' || grip.does === 'touch') && live!.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, top + 0.8, Math.max(6, Math.min(...grip.size) * 1.6), '#ffb23e', 0.8);
+      const sound = isHeard(item) ? live!.read(placed.uid, 'sound') : undefined;
       if (sound?.on) shine([item.size[0] / 2, item.size[1] / 2], top + 1.5, Math.min(...item.size) * (1.6 + 0.8 * ((performance.now() / 600) % 1)), '#5cc8ff', 0.25 + 0.45 * (sound.level ?? 1));
       for (const { light, height } of this.kinds.get(keyOf(role))?.lights ?? []) {
         const state = lampState(item, light.signal, (name) => live!.read(placed.uid, name));

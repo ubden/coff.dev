@@ -8,6 +8,7 @@ import type { More } from '../units.ts';
 import './builtins.ts';
 import './modules/index.ts';
 import './linux/index.ts';
+import './microbit/index.ts';
 import { variables } from './check.ts';
 import { clean, filesOf, readAll } from './files.ts';
 import { Runner } from './runner.ts';
@@ -18,22 +19,23 @@ export { Disk, diskAt } from './disk.ts';
 export { PYTHON_KEYWORDS, wordsForPython } from './words.ts';
 
 /** Chips that MicroPython is made for and that we run it on, and the computers that run Python 3. */
-const FAMILIES = new Set(['rp2040', 'esp32', 'esp8266', 'linux']);
+const FAMILIES = new Set(['rp2040', 'esp32', 'esp8266', 'linux', 'microbit']);
 
 /** Boards that run MicroPython or Python 3. */
-export const speaksPython = (item: Item): boolean => FAMILIES.has(boardOf(item)?.chip.family ?? '');
+export const speaksPython = (item: Item): boolean => FAMILIES.has(boardOf(item, 'python')?.chip.family ?? '');
 
 /** Letters of a value that are shown. */
 const LONG = 200;
 
 /** Reads or looks at something as the Python of this chip does. */
 function as<T>(chip: Chip, work: () => T): T {
-  const { three } = era;
+  const { three, school } = era;
   era.three = chip.family === 'linux';
+  era.school = chip.family === 'microbit';
   try {
     return work();
   } finally {
-    era.three = three;
+    Object.assign(era, { three, school });
   }
 }
 

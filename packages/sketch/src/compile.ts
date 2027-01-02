@@ -351,6 +351,9 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
 
   // A type from an older version of a library. Without it nothing that follows can be read.
   for (const t of lexed.tokens) if (t.kind === 'name' && t.text.endsWith('_t') && Object.hasOwn(setting.hints ?? {}, t.text)) fail(t, setting.hints![t.text]!.tr, setting.hints![t.text]!.en);
+  // A name that the board has, and that does not do what people expect.
+  const odd = lexed.tokens.find((t) => t.kind === 'name' && Object.hasOwn(setting.hints ?? {}, t.text) && Object.hasOwn(setting.names ?? {}, t.text));
+  if (odd) hints.push({ line: odd.line, col: odd.col, length: odd.length, text: setting.hints![odd.text]! });
   const bases = withBases(lexed.tokens);
   const code = [...used.map((lib) => lib.code ?? ''), bases.code].join('\n').trim();
   // A String is a type of the language here; the library only brings its methods.

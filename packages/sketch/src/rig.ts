@@ -131,6 +131,8 @@ export class Controller implements World {
     this.uid = uid;
     this.item = item;
     this.board = boardOf(item, program.language)!;
+    // Two of them with the same program play against each other and must not throw the same dice.
+    if (this.board.chip.family === 'microbit') this.seed += 7_368_787 * (rig.made++ % 290);
     this.chip = this.board.chip;
     this.program = program;
     this.net = rig.net;
@@ -327,6 +329,7 @@ export class Controller implements World {
     if (this.beside ? !this.beside.busy : this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
     const held = this.rig.wiring.holds(this.uid, ids);
     if (held === 'low' || held === 'high') return held === 'low' ? 0 : this.chip.volts;
+    if (isFlat(held)) return held.volts;
     for (const id of ids) {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
@@ -334,6 +337,9 @@ export class Controller implements World {
     const button = this.board.buttons.find((b) => ids.includes(b.pin));
     if (button && ids.some((id) => bench.pressed(this.uid, id))) return button.high ? this.chip.volts : 0;
     const hand = this.hands.get(ids[0]!);
+    // A finger brings the pad to ground, where the other hand is. Against the strong resistor in the chip it is too weak.
+    const pad = hand === undefined ? this.board.pads.find((p) => ids.includes(p.pin)) : undefined;
+    if (pad && (pad.pulled || bench.feels(this.uid, pad.pin))) return bench.feels(this.uid, pad.pin) ? 0 : this.chip.volts;
     if (hand === undefined) return held === 'up' ? this.chip.volts : !button?.pulled ? undefined : button.high ? 0 : this.chip.volts;
     if (isFlat(hand)) return hand.volts;
     if (isPulse(hand)) return (this.at * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
@@ -424,6 +430,8 @@ export class Controller implements World {
 export class Rig {
   bench: Bench;
   controllers: Controller[] = [];
+  /** So many programs have been put on a micro:bit here. */
+  made = 0;
   /** Counts what programs did to their pins. */
   changes = 0;
   /** The parts that understand messages. */

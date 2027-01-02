@@ -10,6 +10,7 @@ import { explain } from './explain.ts';
 import type { Files } from './files.ts';
 import { andThen as then, call, Call, got, Later, Resume, Wait, type Steps } from './later.ts';
 import { measure, reach, textsOf } from './memory.ts';
+import { lacks } from './microbit/core.ts';
 import { func, libraries, ordered, type Library } from './native.ts';
 import { binary, compare, contains, delItem, getItem, setItem, truth, unary, wide } from './operate.ts';
 import { parse } from './parse.ts';
@@ -196,6 +197,8 @@ const CHIPS: Record<string, Chip> = {
   'esp32-s3': { slow: 0.45, heap: 200_000, stack: 15_360 },
   'esp32-c3': { slow: 0.67, heap: 160_000, stack: 15_360 },
   esp8266: { slow: 2.3, heap: 38_000, stack: 6144 },
+  // Worked out from its clock: a Cortex-M4 with 64 MHz. Nobody has timed this calculation on it.
+  microbit: { slow: 1.3, heap: 64_512, stack: 7168 },
   // A Raspberry Pi is faster still, 10 to 100 times an RP2040. A loop that never sleeps would hold up the whole desk then. Calls are counted one by one there.
   linux: { slow: 0.2, heap: 67_108_864, stack: Infinity },
 };
@@ -330,8 +333,8 @@ export class Runner implements Engine {
       return yield new Wait(Infinity);
     }
     try {
-      // The board starts with boot.py. Both see the same variables.
-      const boot = this.three ? -1 : paths.indexOf('boot.py');
+      // The board starts with boot.py, except for the micro:bit. Both see the same variables.
+      const boot = this.three || this.world.chip.family === 'microbit' ? -1 : paths.indexOf('boot.py');
       if (boot > 0) {
         this.main.set('__file__', 'boot.py');
         yield* call(new Fn(this.read(texts[boot]!, 'boot.py'), this.main));
@@ -489,6 +492,10 @@ export class Runner implements Engine {
     return `Traceback (most recent call last):\n${places}${exc.cls.name}: ${str(exc)}\n`;
   }
 
+  /** What was called besides the program has failed, and the program ends with it. */
+  fail(exc: Exc): void {
+    this.crash(exc);
+  }
   private crash(exc: Exc, show = true): void {
     if (show) this.print(this.traceback(exc));
     const place = exc.trace.find((p) => this.own.has(p.file));
@@ -528,8 +535,9 @@ export class Runner implements Engine {
   run(until: number, work = Infinity): void {
     if (this.problem || this.resting) return;
     const stop = work === Infinity ? Infinity : performance.now() + work;
-    const [before, family, key, machine, { three }] = [caller.call, caller.family, V.own.key, caller.machine, era];
+    const [before, family, key, machine, { three, school }] = [caller.call, caller.family, V.own.key, caller.machine, era];
     era.three = this.three;
+    era.school = this.world.chip.family === 'microbit';
     caller.machine = this;
     caller.call = (fn, args) => this.now(fn, ...args);
     caller.family = this.world.chip.family;
@@ -551,7 +559,7 @@ export class Runner implements Engine {
       if (!(e instanceof SketchError)) throw e;
       this.problem = e.problem;
     } finally {
-      era.three = three;
+      Object.assign(era, { three, school });
       caller.machine = machine;
       caller.call = before;
       caller.family = family;
@@ -748,9 +756,12 @@ export class Runner implements Engine {
   print(text: string): void {
     this.write(toBytes(text.replace(/\n/g, '\r\n')));
   }
+  /** Where `print` writes to instead of the line to the computer. */
+  out: ((bytes: string) => void) | undefined;
   /** The same with bytes that go as they are. */
   write(bytes: string): void {
     if (!bytes) return;
+    if (this.out) return this.out(bytes);
     this.world.print(bytes);
     if (this.world.chip.family === 'rp2040' || this.three) this.took(20 + bytes.length);
     else {
@@ -1262,6 +1273,7 @@ export class Runner implements Engine {
 
   /** The same, but undefined when there is none. */
   look(o: Value, name: string): Value | undefined {
+    if (era.school && lacks(o, name)) return undefined;
     if (o instanceof Instance) {
       const own = o.attrs.get(name);
       if (own !== undefined) return own;

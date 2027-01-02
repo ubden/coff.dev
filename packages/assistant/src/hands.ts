@@ -1,5 +1,5 @@
-import { controlSense, senseOf, type Item, type Lang } from '@coff/catalog';
-import { isKnob, isTwoWay, type Hands } from '@coff/project';
+import { controlSense, senseOf, type Item, type Lang, type Text } from '@coff/catalog';
+import { isKnob, isTwoWay, itemGrips, type Hands } from '@coff/project';
 import { shareAt } from '@coff/robot';
 
 const number = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -14,6 +14,10 @@ const LONG: Record<string, (v: unknown) => boolean> = {
   pressed: (v) => list(v, (x) => typeof x === 'string'),
   touched: (v) => list(v, (x) => typeof x === 'string'),
 };
+
+/** The buttons on a board, or the pads that feel a finger, with the pins that name them. */
+export const placesOn = (item: Item, word: 'pressed' | 'touched'): { pin: string; title: Text | undefined }[] =>
+  item.kind !== 'board' ? [] : itemGrips(item).flatMap((g) => (g.pin !== undefined && (g.does === 'touch') === (word === 'touched') ? [{ pin: g.pin, title: item.drawing.find((s) => s.id === g.id)?.title }] : [])).reverse();
 
 /**
  * What hands do to a part, in few words: `true` presses a button or flips a switch, a number from 0 to 1 turns a knob,
@@ -49,7 +53,12 @@ export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string 
       sense[key] = v;
     } else if (!Object.hasOwn(LONG, key)) return t(`${item.name} "${key}" bilmiyor${only}`, `${item.name} does not know "${key}"${only}`);
     else if (!LONG[key]!(v)) return t(`"${key}" böyle olamaz`, `"${key}" cannot be this`);
-    else hands[key] = v;
+    else {
+      const places = key === 'pressed' || key === 'touched' ? placesOn(item, key).map((p) => p.pin) : [];
+      const lost = places.length ? (v as string[]).find((pin) => !places.includes(pin)) : undefined;
+      if (lost !== undefined) return t(`"${key}" içinde "${lost}" olamaz; burada olanlar: ${places.join(', ')}`, `"${key}" cannot hold "${lost}"; here are: ${places.join(', ')}`);
+      hands[key] = v;
+    }
   }
   return { ...hands, ...(Object.keys(sense).length && { sense }) } as Hands;
 }

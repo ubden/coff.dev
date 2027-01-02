@@ -20,6 +20,8 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
   const small = new Set<string>();
   /** Functions that give something back, perhaps another function. */
   const giving = new Set<string>();
+  /** Names that an import with a star brings. */
+  const given = new Set<string>();
   let hidden = false;
   every(beside, (n) => {
     if ((n.k === 'from' && n.names === '*') || (n.k === 'name' && n.name === 'exec')) hidden = true;
@@ -28,8 +30,11 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
     if (n.k === 'def') every(n.body, (s) => s.k === 'return' && s.value && giving.add(n.name));
     if (n.k === 'def' && n.async) later.add(n.name);
     if (n.k === 'def' && n.marks.some((e) => e.k === 'call' && (e.fn.k === 'attr' || e.fn.k === 'name') && e.fn.name === 'asm_pio')) small.add(n.name);
+    // `from microbit import *` begins nearly every program of a micro:bit, and what it brings is known.
+    const brought = n.k === 'from' && n.names === '*' && family === 'microbit' && own(n.path) === undefined ? libraries(family).get(n.path) : undefined;
+    if (brought) for (const name of brought.open().keys()) given.add(name);
     // Names may come from somewhere we cannot see.
-    if ((n.k === 'from' && n.names === '*') || (n.k === 'name' && ['exec', 'globals', 'execfile', 'locals'].includes(n.name))) hidden = true;
+    else if ((n.k === 'from' && n.names === '*') || (n.k === 'name' && ['exec', 'globals', 'execfile', 'locals'].includes(n.name))) hidden = true;
   });
 
   every(body, (n) => {
@@ -73,9 +78,11 @@ export function check(body: readonly Stat[], code: Code, family: string, own: (p
     }
   });
 
+  if (family === 'microbit') unasked(body, warn);
+
   if (!hidden) {
     const all = [...codes(code)];
-    const known = new Set([...builtins(), '__name__', '__file__', '__doc__', '__annotations__', '__package__', '__path__']);
+    const known = new Set([...builtins(), ...given, '__name__', '__file__', '__doc__', '__annotations__', '__package__', '__path__']);
     for (const c of [...all, ...(besideCode ? codes(besideCode) : [])]) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
     const told = new Set<string>();
     for (const c of all) {
@@ -101,6 +108,19 @@ function called(v: Extract<Expr, { k: 'call' }>): string | undefined {
   const { fn } = v;
   if (v.args.length) return undefined;
   return fn.k === 'name' ? fn.name : fn.k === 'attr' && fn.of.k === 'name' ? `${fn.of.name}.${fn.name}` : undefined;
+}
+
+/** `if button_a.is_pressed:` is true for ever. On a micro:bit all of these words are functions; elsewhere, as in gpiozero, some are values. */
+function unasked(body: readonly Stat[], warn: (at: Spot, tr: string, en: string) => void): void {
+  /** Called, or handed on under another name. */
+  const fine = new Set<Expr>();
+  every(body, (n) => {
+    if (n.k === 'call') for (const e of [n.fn, ...n.args.map((a) => a.value)]) fine.add(e);
+    if (n.k === 'assign' || n.k === 'expr') fine.add(n.value);
+    if (n.k !== 'attr' || fine.has(n) || n.of.k !== 'name' || !/^(?:is|was)_(?:pressed|touched|gesture|event|calibrated|playing|on)$/.test(n.name)) return;
+    const name = `${n.of.name}.${n.name}`;
+    warn(n.at, `${name} parantezsiz yazılınca soru sorulmaz ve koşul hep doğru sayılır. Çağırmak için sonuna parantez gerekir: ${name}()`, `Without brackets ${name} asks nothing, and the condition is always true. It needs brackets to be called: ${name}()`);
+  });
 }
 
 /** A value that stands on a line of its own and does nothing. */

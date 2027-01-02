@@ -14,7 +14,7 @@ A block does not hold a whole program. It holds pieces, and the app puts each pi
 | `title`, `summary` | Turkish and English: `{ "tr": "...", "en": "..." }`. The summary is one or two sentences. If the program has to wait somewhere, it says so |
 | `parts` | What the block speaks to. Left out when it needs no part |
 | `slots` | The pins it needs |
-| `chips` | Families of chips it works on: `avr`, `esp32`, `esp8266`, `rp2040`. Left out when it works on all of them |
+| `chips` | Families of chips it works on: `avr`, `esp32`, `esp8266`, `rp2040`. `microbit` is the own Python of a micro:bit. Left out when it works on all of them |
 | `own` | Constants that a person fills in, such as the name of a network. When the program has them already, they stay as they are |
 | `first` | `true` when its lines belong to the start of `loop()` and not to the end |
 | `arduino`, `python` | The pieces, each with Turkish and with English comments. One of the two may be missing |
@@ -99,6 +99,8 @@ These words are filled in when the block is added:
 - the program does not build, or builds with a warning;
 - something stops or complains while the program runs;
 - the lines differ between Turkish and English, apart from comments and printed words.
+
+`blocks-microbit.test.ts` does the same for the own Python of a micro:bit, which has no `Pin` in `machine` and no modules for parts: its blocks have names that begin with `microbit-`, and of the others only those without a part work there.
 
 `blocks-weave.test.ts` checks where the pieces go. `blocks-work.test.ts` checks what a block promises: the servo turns, the light blinks, the text is on the display. A new block needs a line there when it moves, shows or measures something.
 

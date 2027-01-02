@@ -1,5 +1,6 @@
 import { Op } from './code.ts';
 import { got, Later, call, type Steps } from './later.ts';
+import { askable } from './microbit/core.ts';
 import type { Runner } from './runner.ts';
 import { percent, writing } from './show.ts';
 import { bare, Bound, Bytes, Class, Dict, DictView, digits, era, Float, Fn, hinted, INDEX_ERROR, Instance, isInt, KEY_ERROR, MemoryView, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OVERFLOW_ERROR, PySet, raise, Range, Slice, small, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, whole, ZERO_DIVISION_ERROR, type Value } from './value.ts';
@@ -268,12 +269,14 @@ function* ownBinary(m: Runner, op: number, change: boolean, a: Value, b: Value):
     for (const name of change ? [`__i${word}__`, `__${word}__`] : [`__${word}__`]) {
       const f = m.method(a, name);
       if (f === undefined) continue;
+      if (era.school) askable(f, name, `unsupported types for ${name}: '${nameOf(a)}', '${nameOf(b)}'`);
       const v = yield* call(f, b);
       if (v !== NOT_IMPLEMENTED) return v;
     }
   }
   const f = b instanceof Instance ? m.method(b, `__r${word}__`) : undefined;
   if (f !== undefined) {
+    if (era.school) askable(f, `__r${word}__`, `unsupported types for __${change ? 'i' : ''}${word}__: '${nameOf(a)}', '${nameOf(b)}'`);
     const v = yield* call(f, a);
     if (v !== NOT_IMPLEMENTED) return v;
   }
@@ -287,7 +290,10 @@ function* ownBinary(m: Runner, op: number, change: boolean, a: Value, b: Value):
 export function unary(m: Runner, op: number, a: Value): Value {
   if (a instanceof Instance) {
     const f = m.method(a, `__${WORD[op]}__`);
-    if (f !== undefined) return new Later(call(f));
+    if (f !== undefined) {
+      if (era.school) askable(f, `__${WORD[op]}__`, `unsupported type for __${WORD[op]}__: '${nameOf(a)}'`);
+      return new Later(call(f));
+    }
     a = bare(a);
   }
   if (isInt(a)) {

@@ -4,6 +4,7 @@ import { names } from './builtins.ts';
 import { Disk } from './disk.ts';
 import { arduino, forgotten, leftOut, missing } from './known.ts';
 import { explain3 } from './linux/explain.ts';
+import { nameAtSchool, noPicture } from './microbit/known.ts';
 import { libraries } from './native.ts';
 import type { Runner } from './runner.ts';
 import { errorName, excText, repr } from './show.ts';
@@ -26,7 +27,7 @@ export const meant = (name: string, known: Iterable<string>): Text => {
 /** What is wrong with a name that nobody knows. */
 export function unknown(name: string, known: Iterable<string>): Text {
   if (name === 'self') return { tr: 'self adı bilinmiyor. Bir sınıfın içindeki her fonksiyonun ilk parametresi self olmalı: def yak(self):', en: 'The name self is not known. It has to be the first parameter of every function inside a class: def light(self):' };
-  const foreign = arduino(name);
+  const foreign = arduino(name) ?? (era.school ? nameAtSchool(name) : undefined);
   if (foreign) return foreign;
   const line = forgotten(name);
   if (line) return { tr: `${name} bilinmiyor. Programın başında şu satır eksik: ${line}`, en: `${name} is not known. This line is missing at the top of the program: ${line}` };
@@ -52,7 +53,7 @@ export function explain(exc: Exc, m: Runner): Text {
   const words = excText(exc);
   const { cls } = exc;
   // Python 3 has more exceptions and other words. Behind most of them stand the same mistakes.
-  const own = ownFile(exc, m) ?? (era.three ? (explain3(exc) ?? cls.order.map((c) => findFor(c, exc.words ?? words, exc, m)).find((t) => t)) : findFor(cls, words, exc, m));
+  const own = ownFile(exc, m) ?? (era.three ? (explain3(exc) ?? cls.order.map((c) => findFor(c, exc.words ?? words, exc, m)).find((t) => t)) : findFor(cls, exc.words ?? words, exc, m));
   if (own) return own;
   const end = words ? `: ${words}` : '.';
   return { tr: `Program bir hata yüzünden durdu. ${cls.name}${end}`, en: `An error stopped the program. ${cls.name}${end}` };
@@ -125,6 +126,7 @@ function attributeError(name: string, exc: Exc, m: Runner): Text {
   if (port) return port;
   const other = Object.hasOwn(OTHERS, name) && V.typeOf(o).native ? OTHERS[name] : undefined;
   const near = other ? { tr: ` Python'da şöyle yazılır: ${other}`, en: ` Python writes it like this: ${other}` } : meant(name, names(m, o));
+  if (era.school && !near.tr && o instanceof Class && o.name === 'MicroBitImage') return noPicture(name);
   const who = o instanceof Module ? [`${o.name} modülünde`, `The module ${o.name} has no`] : o instanceof Class ? [`${o.name} sınıfında`, `The class ${o.name} has no`] : ((k) => [`Değer ${k[0]}, onda`, `The value is ${k[1]} and has no`])(kindOf(V.typeOf(o).name));
   const own = V.typeOf(o) === V.STR || V.isInt(o) || o instanceof Module ? leftOut(name) : undefined;
   if (own && !near.tr) return own;
@@ -181,14 +183,17 @@ function typeError(words: string, how: string | undefined): Text | undefined {
     const most = /at most/.test(words);
     // `def on():` inside of a class
     const self = given === takes + 1;
+    const name = given > takes ? /[(,] ?\*, (\w+(?:=[^,)]+)?)/.exec(how ?? '')?.[1] : undefined;
+    const named = name ? { tr: `. * işaretinden sonrakiler adıyla verilir, örneğin ${name}.`, en: `. What stands behind the * needs its name, for example ${name}.` } : { tr: '', en: '' };
     return {
-      tr: `Bu fonksiyon ${most ? 'en çok ' : ''}${takes ? `${takes} değer` : 'değer'} ${takes ? 'alıyor' : 'almıyor'} ama ${given ? `${given} değer verildi` : 'hiç değer verilmedi'}.${so.tr || (self ? ' Bir sınıfın içindeki fonksiyonun ilk parametresi self olmalı.' : '')}`,
-      en: `This function takes ${takes || 'no'} ${takes === 1 ? 'value' : 'values'}${most ? ' at most' : ''}, but ${given || 'none'} ${given < 2 ? 'was' : 'were'} given.${so.en || (self ? ' A function inside of a class needs self as its first parameter.' : '')}`,
+      tr: `Bu fonksiyon ${most ? 'en çok ' : ''}${takes ? `${takes} değer` : 'değer'} ${takes ? 'alıyor' : 'almıyor'} ama ${given ? `${given} değer verildi` : 'hiç değer verilmedi'}.${so.tr || (self ? ' Bir sınıfın içindeki fonksiyonun ilk parametresi self olmalı.' : '')}${named.tr}`,
+      en: `This function takes ${takes || 'no'} ${takes === 1 ? 'value' : 'values'}${most ? ' at most' : ''}, but ${given || 'none'} ${given < 2 ? 'was' : 'were'} given.${so.en || (self ? ' A function inside of a class needs self as its first parameter.' : '')}${named.en}`,
     };
   }
   if (/^function missing/.test(words) || /^'.*' argument required$/.test(words)) return { tr: `Fonksiyona verilmesi gereken bir değer eksik.${so.tr}`, en: `A value that the function needs is missing.${so.en}` };
   m = /^unexpected keyword argument '(.*)'$/.exec(words) ?? undefined;
   if (m) return { tr: `Bu fonksiyon ${m[1]} adında bir değer bilmiyor.${so.tr}`, en: `This function does not know a value called ${m[1]}.${so.en}` };
+  if (words === 'object with buffer protocol required') return { tr: 'Burada bytes ya da bytearray gerekiyor, tek bir sayı ya da liste olmaz. 5 yerine bytes([5]), [5, 10] yerine bytes([5, 10]) yaz.', en: 'This place needs bytes or a bytearray, not a single number or a list. Write bytes([5]) instead of 5 and bytes([5, 10]) instead of [5, 10].' };
   m = /^function got multiple values for argument '(.*)'$/.exec(words) ?? undefined;
   if (m) return { tr: `${m[1]} değeri iki kez verildi.${so.tr}`, en: `The value ${m[1]} was given twice.${so.en}` };
   m = /^unsupported type for __hash__: '(.*)'$/.exec(words) ?? undefined;

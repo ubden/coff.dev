@@ -16,7 +16,10 @@ export interface Part {
   on: { spot: Spot; hang: Hang }[];
   bus?: OnBus;
   /** It is a piece of the board itself. */
-  own?: 'light' | 'color' | 'button';
+  own?: 'light' | 'color' | 'button' | 'aboard';
+  /** `aboard`: which one it is, and what it is for. */
+  key?: string;
+  about?: Text;
 }
 
 export interface Act {

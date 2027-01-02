@@ -1,0 +1,30 @@
+{
+ "id": "microbit-compass",
+ "topic": "sense",
+ "order": 35,
+ "title": {
+  "tr": "Kuzeyi gösteren ok",
+  "en": "An arrow to the north"
+ },
+ "summary": {
+  "tr": "Kartı çevirsen de ok hep kuzeyi gösterir. Pusula ilk kullanımda ayar ister: kartı her yana eğip bütün ışıkları yak.",
+  "en": "However you turn the board, the arrow points north. The compass wants to be calibrated first: tilt the board to every side until all lights are on."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "loop": "# Sekiz ok var, aralarında 45 derece\ndisplay.show(Image.ALL_ARROWS[(382 - compass.heading()) % 360 // 45])\nsleep(100)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "loop": "# There are eight arrows with 45 degrees between them\ndisplay.show(Image.ALL_ARROWS[(382 - compass.heading()) % 360 // 45])\nsleep(100)"
+  }
+ }
+}

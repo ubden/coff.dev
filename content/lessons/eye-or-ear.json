@@ -1,0 +1,271 @@
+{
+ "id": "eye-or-ear",
+ "order": 949,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gözün mü hızlı, kulağın mı?",
+  "en": "Is your eye or your ear quicker?"
+ },
+ "summary": {
+  "tr": "Üç kez ışığa, üç kez sese tepki ver; kart iki ortalamayı karşılaştırır ve hızlı olanı gösterir.",
+  "en": "React three times to a light and three times to a tone; the board compares both averages and shows the quicker one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is your eye or your ear quicker?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "A ile başla",
+    "en": "Start with A"
+   },
+   "text": {
+    "tr": "Ekranda A yazınca A düğmesine bas ve parmağını üstünde tut. Önce bütün ışıklar yanar, sonra hoparlör öter; her birinde olabildiğince çabuk bas.",
+    "en": "When the display shows A, press button A and keep your finger on it. First all the lights go on, then the speaker beeps; each time press as fast as you can."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tahmin edemediğin bir an",
+    "en": "A moment you cannot guess"
+   },
+   "text": {
+    "tr": "Her işaretten önce 1 ile 3 saniye arasında rastgele beklenir. Erken bastıysan was_pressed onu unutur ve o basış sayılmaz.",
+    "en": "Before each signal the board waits between 1 and 3 seconds, by chance. If you press too early, was_pressed forgets it and that press does not count."
+   }
+  },
+  {
+   "title": {
+    "tr": "Saniyenin binde biri",
+    "en": "A thousandth of a second"
+   },
+   "text": {
+    "tr": "running_time kart açıldığından beri geçen milisaniyeyi söyler. Basınca okunan sayıdan baştaki sayı çıkınca tepki süren kalır.",
+    "en": "running_time tells the milliseconds since the board was switched on. Take the number at the start from the number at the press, and your reaction time is left."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sonuç: göz mü, nota mı?",
+    "en": "The result: an eye or a note?"
+   },
+   "text": {
+    "tr": "Göz resmi çıkarsa gözün, nota çıkarsa kulağın hızlıdır. Çoğu insanda kulak kazanır: ses beyne ışıktan birkaç yüzde bir saniye önce ulaşır.",
+    "en": "An eye means your eye was quicker, a note means your ear. In most people the ear wins: a sound is in the brain a few hundredths of a second before a light."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport random\n\nEYE = Image(\"09990:90009:90909:90009:09990\")\nROUNDS = 3\n\n\ndef wait_for_signal():\n    display.clear()\n    sleep(random.randint(1000, 3000))\n    button_a.was_pressed()  # erken basışı unut\n\n\ndef reaction():\n    start = running_time()\n    while not button_a.was_pressed():\n        sleep(1)\n    return running_time() - start\n\n\nwhile True:\n    display.show(\"A\")\n    while not button_a.was_pressed():\n        sleep(20)\n\n    light = 0\n    tone = 0\n    for _ in range(ROUNDS):\n        wait_for_signal()\n        display.show(Image(\"99999:\" * 5))\n        light += reaction()\n        wait_for_signal()\n        music.pitch(880, wait=False)\n        tone += reaction()\n        music.stop()\n\n    print(\"göz:\", light // ROUNDS, \"ms\")\n    print(\"kulak:\", tone // ROUNDS, \"ms\")\n    display.show(EYE if light < tone else Image.MUSIC_QUAVER)\n    sleep(4000)\n",
+  "en": "from microbit import *\nimport music\nimport random\n\nEYE = Image(\"09990:90009:90909:90009:09990\")\nROUNDS = 3\n\n\ndef wait_for_signal():\n    display.clear()\n    sleep(random.randint(1000, 3000))\n    button_a.was_pressed()  # forget a press that came too early\n\n\ndef reaction():\n    start = running_time()\n    while not button_a.was_pressed():\n        sleep(1)\n    return running_time() - start\n\n\nwhile True:\n    display.show(\"A\")\n    while not button_a.was_pressed():\n        sleep(20)\n\n    light = 0\n    tone = 0\n    for _ in range(ROUNDS):\n        wait_for_signal()\n        display.show(Image(\"99999:\" * 5))\n        light += reaction()\n        wait_for_signal()\n        music.pitch(880, wait=False)\n        tone += reaction()\n        music.stop()\n\n    print(\"eye:\", light // ROUNDS, \"ms\")\n    print(\"ear:\", tone // ROUNDS, \"ms\")\n    display.show(EYE if light < tone else Image.MUSIC_QUAVER)\n    sleep(4000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden tek ölçüm değil de üçünün ortalaması?",
+    "en": "Why the average of three and not one try?"
+   },
+   "answer": {
+    "tr": "Tek deneme şansa kalır: bir an dalmış olabilirsin. Ne kadar çok denersen ortalama o kadar güvenilir olur.",
+    "en": "One try is left to chance: you may have been dreaming. The more you try, the more you can trust the average."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "board.0,0": false,
+    "board.0,1": true
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "board.0,1": false
+   }
+  },
+  {
+   "run": 2.8,
+   "lit": {
+    "board.0,0": true,
+    "board.4,4": true
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "board.0,0": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.1,
+   "lit": {
+    "board.0,0": false
+   },
+   "sounds": {
+    "board": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.1,
+   "lit": {
+    "board.0,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.1,
+   "sounds": {
+    "board": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.1,
+   "lit": {
+    "board.0,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.1,
+   "sounds": {
+    "board": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "eye:",
+    "ear:"
+   ]
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 4.5,
+   "lit": {
+    "board.0,0": false,
+    "board.0,1": true
+   }
+  }
+ ]
+}

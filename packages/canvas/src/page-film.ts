@@ -71,7 +71,7 @@ function partLayer(p: Placed, item: Item, has: ReadonlySet<string>, moves: boole
     out.push(light(uid, esc(name), `${l.signal!.startsWith('pin-low:') ? ' data-low' : ''}${needsPower(item, l.signal!) ? ' data-fed' : ''} color="${esc(l.color)}"`, bar ? line(4.4 * l.r, 'currentColor', 0.16) + line(2 * l.r, 'currentColor', 1) + line(0.7 * l.r, '#fff', 0.35) : disc(l.r * 2.6, 'currentColor', 0.12) + disc(l.r * 1.7, 'currentColor', 0.2) + own + disc(l.r * 0.55, '#fff', 0.55)));
   }
   const grips = itemGrips(item, props);
-  for (const g of grips) if (g.does === 'press' && has.has(`${p.uid} pin:closed:${g.pin ?? g.contact}`)) out.push(light(uid, esc(`closed:${g.pin ?? g.contact}`), '', `<circle cx="${r(g.at[0])}" cy="${r(g.at[1])}" r="${r(Math.max(1.4, Math.min(...g.size) * 0.45))}" fill="${PRESSED}" opacity=".6"/>`));
+  for (const g of grips) if ((g.does === 'press' || g.does === 'touch') && has.has(`${p.uid} pin:closed:${g.pin ?? g.contact}`)) out.push(light(uid, esc(`closed:${g.pin ?? g.contact}`), '', `<circle cx="${r(g.at[0])}" cy="${r(g.at[1])}" r="${r(Math.max(1.4, Math.min(...g.size) * 0.45))}" fill="${PRESSED}" opacity=".6"/>`));
   if (!grips.length && has.has(`${p.uid} pin:closed`)) out.push(light(uid, 'closed', '', `<circle cx="${r(middle[0])}" cy="${r(middle[1])}" r="${r(Math.max(2, Math.min(...item.size) * 0.4))}" fill="${PRESSED}" opacity=".6"/>`));
   if (has.has(`${p.uid} pin:sound`)) {
     const reach = Math.min(...item.size) / 2;

@@ -1,5 +1,6 @@
 import type { Item } from '@coff/catalog';
 import { isDevice } from '@coff/catalog';
+import { ABOARD } from './aboard.ts';
 import { AIR } from './air.ts';
 import { BUS } from './bus.ts';
 import { CLIMATE } from './climate.ts';
@@ -20,6 +21,6 @@ import { TFT } from './tft.ts';
 import { TOOLS } from './tools.ts';
 
 /** Those without a class stay silent. */
-export const KINDS: Kinds = { ssd1306: Oled, sh1106: Oled, ...LIGHTS, ...TEXT, ...TFT, ...CLIMATE, ...MEASURE, ...TOOLS, ...STORE, ...TALK, ...RADIO, ...AIR, ...HEAT, ...MOTION, ...GLOW, ...PANELS, ...BUS, own: OwnChip };
+export const KINDS: Kinds = { ssd1306: Oled, sh1106: Oled, ...LIGHTS, ...TEXT, ...TFT, ...CLIMATE, ...MEASURE, ...TOOLS, ...STORE, ...TALK, ...RADIO, ...AIR, ...HEAT, ...MOTION, ...GLOW, ...PANELS, ...BUS, ...ABOARD, own: OwnChip };
 
 export const kindOf = (item: Item): (new (site: Site) => Device) | undefined => (item.works && isDevice(item.works) ? KINDS[item.works.as] : undefined);

@@ -1,0 +1,218 @@
+{
+ "id": "smile-by-radio",
+ "order": 948,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Telsizle gülümseme yolla",
+  "en": "Send a smile by radio"
+ },
+ "summary": {
+  "tr": "B ile bir yüz seç, A ile yolla: öteki micro:bit aynı yüzü gösterir ve öter.",
+  "en": "Choose a face with B and send it with A: the other micro:bit shows the same face and chirps."
+ },
+ "project": {
+  "format": 1,
+  "name": "Send a smile by radio",
+  "items": [
+   {
+    "uid": "one",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     101.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport music\nimport radio\n\nFACES = [Image.HAPPY, Image.SILLY, Image.SURPRISED, Image.HEART]\nchosen = 0\n\nradio.config(group=23)\nradio.on()\ndisplay.show(FACES[chosen])\n\nwhile True:\n    if button_b.was_pressed():\n        chosen = (chosen + 1) % len(FACES)\n        display.show(FACES[chosen])\n    if button_a.was_pressed():\n        radio.send(str(chosen))\n\n    message = radio.receive()\n    if message:\n        display.show(FACES[int(message)])\n        music.play([\"e5:1\", \"g5:2\"])\n    sleep(20)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki karta aynı program",
+    "en": "The same program on both"
+   },
+   "text": {
+    "tr": "Her kart hem yollar hem dinler, o yüzden programları aynıdır. Biri sende, biri arkadaşında dursun.",
+    "en": "Each board sends and listens, so both run the same program. One stays with you, the other goes to your friend."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı gruba girin",
+    "en": "Join the same group"
+   },
+   "text": {
+    "tr": "radio.config(group=23) iki kartı 23 numaralı grupta buluşturur. Sınıfta herkes ayrı bir sayı seçerse kimse kimsenin yüzünü almaz. radio.on() ile telsiz açılır.",
+    "en": "radio.config(group=23) brings both boards into group 23. If everybody in the class picks another number, nobody gets the faces of the others. radio.on() switches the radio on."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resim değil, numarası gider",
+    "en": "The number travels, not the picture"
+   },
+   "text": {
+    "tr": "İki kartta da aynı yüz listesi var. Bu yüzden havadan yalnız sırası, yani tek bir rakam gider. Telefonundaki emojiler de böyle birer numaradır.",
+    "en": "Both boards have the same list of faces. So only its place in the list, a single digit, goes through the air. The emoji on your phone are numbers like this too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gelen mesajı oku",
+    "en": "Read what arrives"
+   },
+   "text": {
+    "tr": "radio.receive() bekleyen mesajı verir, yoksa None döner. Rakam yazı olarak gelir; int onu yeniden sayıya çevirir.",
+    "en": "radio.receive() gives the waiting message, or None if there is none. The digit arrives as text; int turns it into a number again."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport radio\n\nFACES = [Image.HAPPY, Image.SILLY, Image.SURPRISED, Image.HEART]\nchosen = 0\n\nradio.config(group=23)\nradio.on()\ndisplay.show(FACES[chosen])\n\nwhile True:\n    if button_b.was_pressed():\n        chosen = (chosen + 1) % len(FACES)\n        display.show(FACES[chosen])\n    if button_a.was_pressed():\n        radio.send(str(chosen))\n\n    message = radio.receive()\n    if message:\n        display.show(FACES[int(message)])\n        music.play([\"e5:1\", \"g5:2\"])\n    sleep(20)\n",
+  "en": "from microbit import *\nimport music\nimport radio\n\nFACES = [Image.HAPPY, Image.SILLY, Image.SURPRISED, Image.HEART]\nchosen = 0\n\nradio.config(group=23)\nradio.on()\ndisplay.show(FACES[chosen])\n\nwhile True:\n    if button_b.was_pressed():\n        chosen = (chosen + 1) % len(FACES)\n        display.show(FACES[chosen])\n    if button_a.was_pressed():\n        radio.send(str(chosen))\n\n    message = radio.receive()\n    if message:\n        display.show(FACES[int(message)])\n        music.play([\"e5:1\", \"g5:2\"])\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Arkadaşın yan odadaysa ne değiştirirsin?",
+    "en": "What do you change if your friend is in the next room?"
+   },
+   "answer": {
+    "tr": "radio.config içine power=7 ekle: telsiz en güçlü haliyle yayar. Hiç yazmazsan 6'dır.",
+    "en": "Add power=7 to radio.config: the radio then sends at full strength. Without it the power is 6."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "one.1,1": true,
+    "two.1,1": true,
+    "two.0,1": false
+   }
+  },
+  {
+   "hold": {
+    "one": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "one.0,1": true,
+    "one.2,2": true,
+    "two.0,1": false,
+    "two.2,2": false
+   },
+   "sounds": {
+    "two": false
+   }
+  },
+  {
+   "hold": {
+    "one": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "two.0,1": true,
+    "two.2,2": true
+   },
+   "sounds": {
+    "two": [
+     650,
+     668
+    ],
+    "one": false
+   }
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 0.6,
+   "sounds": {
+    "two": false
+   }
+  },
+  {
+   "hold": {
+    "two": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "one.0,1": false,
+    "one.1,1": true
+   },
+   "sounds": {
+    "one": [
+     650,
+     668
+    ]
+   }
+  }
+ ]
+}

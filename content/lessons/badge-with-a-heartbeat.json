@@ -1,0 +1,168 @@
+{
+ "id": "badge-with-a-heartbeat",
+ "order": 944,
+ "minutes": 10,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kalbi atan rozet",
+  "en": "Badge with a heartbeat"
+ },
+ "summary": {
+  "tr": "Yakanda bir kalp atar; A düğmesine basana adın ışıklarda kayar.",
+  "en": "A heart beats on your jacket; press button A and your name scrolls over the lights."
+ },
+ "project": {
+  "format": 1,
+  "name": "Badge with a heartbeat",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart her şeyi kendisi getirir",
+    "en": "The board brings everything"
+   },
+   "text": {
+    "tr": "micro:bit'in üstünde 25 ışık ve iki düğme hazır durur, kablo gerekmez. Dili MicroPython'dur; from microbit import * satırı ışıkları, düğmeleri ve sensörleri programına getirir.",
+    "en": "The micro:bit has 25 lights and two buttons on it, no wires needed. Its language is MicroPython; the line from microbit import * brings the lights, buttons and sensors into your program."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki resim bir kalp atışı eder",
+    "en": "Two pictures make a heartbeat"
+   },
+   "text": {
+    "tr": "Image.HEART büyük, Image.HEART_SMALL küçük kalptir. İkisi sırayla gösterilince kalp atıyor gibi görünür.",
+    "en": "Image.HEART is the big heart, Image.HEART_SMALL the little one. Shown in turn, they look like a beating heart."
+   }
+  },
+  {
+   "title": {
+    "tr": "Adını yaz ve A'ya bas",
+    "en": "Write your name and press A"
+   },
+   "text": {
+    "tr": "Ekrandaki harfler yalnız İngiliz alfabesindendir: ş yerine s, ı yerine i yaz. scroll yazıyı sağdan sola kaydırır.",
+    "en": "The display only knows the letters of the English alphabet. scroll moves the text from right to left."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yüzüstü koyunca uyusun",
+    "en": "It sleeps face down"
+   },
+   "text": {
+    "tr": "Kartı masaya yüzüstü koy: hareket sensörü bunu \"face down\" diye bildirir ve ışıklar söner. Böylece pil boşuna harcanmaz.",
+    "en": "Lay the board on its face: the motion sensor calls this \"face down\", and the lights go out. That saves the battery."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nNAME = \"Deniz\"  # adını buraya yaz\n\nwhile True:\n    if button_a.was_pressed():\n        display.scroll(\"Ben \" + NAME)\n    elif accelerometer.is_gesture(\"face down\"):\n        display.clear()\n        sleep(200)\n    else:\n        display.show(Image.HEART)\n        sleep(600)\n        display.show(Image.HEART_SMALL)\n        sleep(300)\n",
+  "en": "from microbit import *\n\nNAME = \"Robin\"  # write your name here\n\nwhile True:\n    if button_a.was_pressed():\n        display.scroll(\"I am \" + NAME)\n    elif accelerometer.is_gesture(\"face down\"):\n        display.clear()\n        sleep(200)\n    else:\n        display.show(Image.HEART)\n        sleep(600)\n        display.show(Image.HEART_SMALL)\n        sleep(300)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kalp koşmuş gibi daha hızlı nasıl atar?",
+    "en": "How does the heart beat faster, as after a run?"
+   },
+   "answer": {
+    "tr": "İki sleep sayısını küçült: 600 yerine 300, 300 yerine 150 yaz. Sayılar milisaniyedir, yani saniyenin binde biri.",
+    "en": "Make both sleep numbers smaller: 300 instead of 600 and 150 instead of 300. They are milliseconds, thousandths of a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.35,
+   "lit": {
+    "board.0,1": true,
+    "board.1,0": true,
+    "board.4,2": true,
+    "board.0,0": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "board.0,1": false,
+    "board.1,1": true,
+    "board.3,2": true,
+    "board.4,2": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 4,
+   "shows": {
+    "board": [
+     "I am Robin"
+    ]
+   }
+  },
+  {
+   "run": 8,
+   "hides": {
+    "board": [
+     "I am Robin"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 180
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "board.1,1": false,
+    "board.2,2": false,
+    "board.0,1": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "board.1,1": true,
+    "board.2,2": true
+   }
+  }
+ ]
+}

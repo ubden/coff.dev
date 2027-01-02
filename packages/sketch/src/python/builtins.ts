@@ -1,6 +1,7 @@
 import { Op } from './code.ts';
 import { compileProgram, compileValue } from './compile.ts';
 import { andThen as then, call, Later, Resume, type Steps } from './later.ts';
+import { askable } from './microbit/core.ts';
 import { attrs, data, float, func, int, MISSING, text, type Table } from './native.ts';
 import { binary, compare, floorDiv, forgot, length, truncate } from './operate.ts';
 import { parse, parseValue } from './parse.ts';
@@ -51,6 +52,20 @@ Type a line of Python and the board does it at once:
 
   help('modules')   the modules you can import
   help(led)         what a thing can do
+  Ctrl+C            stops the program
+  Ctrl+D            starts it again
+`;
+/** The same for a micro:bit, which has other modules. */
+const HELP_SCHOOL = `Welcome to MicroPython on a micro:bit in Coff.dev!
+
+Type a line of Python and the board does it at once:
+  from microbit import *
+  display.show(Image.HEART)
+  button_a.is_pressed()
+  temperature()
+
+  help('modules')   the modules you can import
+  help(display)     what a thing can do
   Ctrl+C            stops the program
   Ctrl+D            starts it again
 `;
@@ -125,7 +140,10 @@ const table: Table = {
     if (typeof v === 'bigint') return v < 0n ? -v : v;
     if (v instanceof Instance) {
       const f = m.method(v, '__abs__');
-      if (f !== undefined) return new Later(call(f));
+      if (f !== undefined) {
+        if (era.school) askable(f, '__abs__', `unsupported type for __abs__: '${v.cls.name}'`);
+        return new Later(call(f));
+      }
     }
     return v instanceof Float ? m.float(Math.abs(v.v)) : isInt(v) ? Number(v) : raise(TYPE_ERROR, `unsupported type for __abs__: '${typeOf(v).name}'`);
   },
@@ -158,6 +176,7 @@ const table: Table = {
   'round(number, digits=None, /)': (m: Runner, v: Value, digits: Value) => {
     v = V.bare(v);
     if (isInt(v)) {
+      if (digits !== null && era.school) V.hinted(V.NOT_IMPLEMENTED_ERROR, 'micro:bit\'in MicroPython\'u tam sayıları round(sayı, 1) gibi yuvarlayamaz. Tam sayının zaten virgülden sonrası yoktur, yalnız sayıyı yaz.', 'The MicroPython of the micro:bit cannot round a whole number with round(number, 1). A whole number has nothing behind its point, so just write the number.');
       if (digits === null || int(digits) >= 0) return typeof v === 'boolean' ? Number(v) : v;
       const p = 10 ** -int(digits);
       return round(Number(v) / p) * p;
@@ -173,6 +192,7 @@ const table: Table = {
   },
   'pow(base, exp, mod=None, /)': (m: Runner, a: Value, b: Value, mod: Value) => {
     if (mod === null) return binary(m, Op.POW, false, a, b);
+    if (era.school) V.hinted(V.NOT_IMPLEMENTED_ERROR, 'micro:bit\'in MicroPython\'unda pow iki sayı alır. Şöyle yaz: (a ** b) % c', 'On a micro:bit, pow takes two numbers. Write it like this: (a ** b) % c', '3-arg pow() not supported');
     if (!isInt(a) || !isInt(b) || !isInt(mod)) raise(TYPE_ERROR, 'pow() with 3 arguments requires integers');
     const p = BigInt(mod as number);
     if (p === 0n) raise(V.ZERO_DIVISION_ERROR, 'divide by zero');
@@ -238,7 +258,7 @@ const table: Table = {
   'delattr(object, name, /)': (m: Runner, o: Value, name: Value) => m.delAttr(o, text(name)),
   'dir(object=..., /)': (m: Runner, v: Value) => names(m, v === MISSING ? m.here : v).sort(),
   'help(object=..., /)': (m: Runner, v: Value) => {
-    if (v === MISSING) return m.print(HELP);
+    if (v === MISSING) return m.print(m.world.chip.family === 'microbit' ? HELP_SCHOOL : HELP);
     if (v === 'modules') {
       const all = [...m.libraries.keys()].sort();
       const rows = Math.ceil(all.length / 4);

@@ -1,6 +1,8 @@
-import { fold, type Text } from '@coff/catalog';
+import { fold, type Item, type Text } from '@coff/catalog';
 import { headsOf, type OwnLibrary } from '@coff/project';
+import { boardOf } from './board.ts';
 import type { Chip } from './machine.ts';
+import { SCHOOL_MODULES } from './library-school.ts';
 import { LIBRARIES } from './rig.ts';
 
 // The built in libraries as people look for them: under the name that the library manager of the Arduino IDE shows, with one line that says what it is for.
@@ -15,13 +17,13 @@ export interface BuiltIn {
   /** What a program writes to get it, the usual one first: headers, or modules of Python. */
   heads: readonly string[];
   about: Text;
-  /** `linux`: Python 3 on a Raspberry Pi. It has other modules than MicroPython. */
-  language: 'arduino' | 'python' | 'linux';
+  /** `linux`: Python 3 on a Raspberry Pi, `microbit`: the MicroPython of the micro:bit. Both have other modules than MicroPython on other boards. */
+  language: 'arduino' | 'python' | 'linux' | 'microbit';
   /** Only boards with these chips have it. */
   chips?: readonly Family[];
 }
 
-type Row = [name: string, heads: string, tr: string, en: string, chips?: Family[]];
+export type Row = [name: string, heads: string, tr: string, en: string, chips?: Family[]];
 const WITH_WIFI: Family[] = ['esp32', 'esp8266', 'rp2040'];
 const NOT_ESP32: Family[] = ['avr', 'esp8266', 'rp2040', 'other'];
 const NOT_AVR: Family[] = ['esp32', 'esp8266', 'rp2040', 'other'];
@@ -58,6 +60,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['MD_MAX72XX', 'MD_MAX72xx.h', 'Yan yana dizilmiş 8x8 LED matrisler', 'Several 8x8 LED matrices in a row'],
     ['MD_Parola', 'MD_Parola.h', 'LED matris üzerinde kayan yazı', 'Text that moves over an LED matrix'],
     ['Adafruit LED Backpack Library', 'Adafruit_LEDBackpack.h', 'HT16K33 çipli rakam, harf ve matris göstergeleri', 'Digits, letters and matrices with the HT16K33 chip'],
+    ['Adafruit microbit Library', 'Adafruit_Microbit.h', 'BBC micro:bit üstündeki 5x5 ışık alanı: resim ve kayan yazı', 'The 5x5 lights on the BBC micro:bit: pictures and text that runs', ['microbit']],
   ],
   climate: [
     ['DHT sensor library', 'DHT.h DHT_U.h', 'DHT11 ve DHT22 sıcaklık ve nem sensörü', 'Temperature and humidity with a DHT11 or DHT22'],
@@ -116,6 +119,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['SparkFun ADXL345', 'SparkFun_ADXL345.h', 'ADXL345 ile dokunma, düşme ve hareketsizlik', 'Taps, falls and rest with an ADXL345'],
     ['Adafruit LIS3DH', 'Adafruit_LIS3DH.h', 'LIS3DH ivme sensörü', 'LIS3DH acceleration sensor'],
     ['SparkFun LIS3DH', 'SparkFunLIS3DH.h', 'LIS3DH için başka bir kütüphane', 'Another library for the LIS3DH'],
+    ['STM32duino LSM303AGR', 'LSM303AGR_ACC_Sensor.h LSM303AGR_MAG_Sensor.h', 'LSM303AGR ile ivme ve pusula. BBC micro:bit üstünde bu çip var, ona Wire1 ile ulaşılır', 'Acceleration and compass with an LSM303AGR. The BBC micro:bit has this chip, and Wire1 leads to it'],
     ['Adafruit LSM6DS', 'Adafruit_LSM6DSOX.h Adafruit_LSM6DS3TRC.h Adafruit_LSM6DS3.h Adafruit_LSM6DS33.h Adafruit_LSM6DS.h', 'LSM6DS ailesiyle ivme ve dönme hızı', 'Acceleration and rotation with the LSM6DS family'],
     ['SparkFun LSM6DS3', 'SparkFunLSM6DS3.h', 'LSM6DS3 ile ivme ve dönme hızı', 'Acceleration and rotation with an LSM6DS3'],
     ['SparkFun LSM6DSO', 'SparkFunLSM6DSO.h', 'LSM6DSO ile ivme ve dönme hızı', 'Acceleration and rotation with an LSM6DSO'],
@@ -416,7 +420,13 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
 const read = (table: Partial<Record<LibraryKind, Row[]>>, language: BuiltIn['language']): BuiltIn[] =>
   LIBRARY_KINDS.flatMap((kind) => (table[kind] ?? []).map(([name, heads, tr, en, chips]): BuiltIn => ({ name, kind, heads: heads.split(' '), about: { tr, en }, language, ...(chips && { chips }) })));
 
-export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const }))];
+export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const })), ...read(SCHOOL_MODULES, 'microbit').map((l) => ({ ...l, chips: ['microbit'] as const }))];
+
+/** Under which language the libraries for programs of this board stand. */
+export const shelfOf = (item: Item, language: 'arduino' | 'python'): BuiltIn['language'] => {
+  const family = language === 'python' ? boardOf(item, language)?.chip.family : undefined;
+  return family === 'linux' || family === 'microbit' ? family : language;
+};
 
 /** Those that have all of these words in their name, their headers or what they are for. */
 export const searchBuiltIn = (words: string, from: readonly BuiltIn[] = BUILT_IN): BuiltIn[] => {
@@ -424,7 +434,7 @@ export const searchBuiltIn = (words: string, from: readonly BuiltIn[] = BUILT_IN
   return from.filter((l) => wanted.every((w) => fold([l.name, ...l.heads, l.about.tr, l.about.en].join(' ')).includes(w)));
 };
 
-const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en: 'Arduino Uno, Nano and Mega' }, esp32: { tr: 'ESP32', en: 'ESP32' }, esp8266: { tr: 'ESP8266', en: 'ESP8266' }, rp2040: { tr: 'Raspberry Pi Pico', en: 'Raspberry Pi Pico' }, linux: { tr: 'Raspberry Pi', en: 'Raspberry Pi' }, other: { tr: 'öteki ARM kartlar', en: 'other ARM boards' } };
+const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en: 'Arduino Uno, Nano and Mega' }, esp32: { tr: 'ESP32', en: 'ESP32' }, esp8266: { tr: 'ESP8266', en: 'ESP8266' }, rp2040: { tr: 'Raspberry Pi Pico', en: 'Raspberry Pi Pico' }, linux: { tr: 'Raspberry Pi', en: 'Raspberry Pi' }, microbit: { tr: 'BBC micro:bit', en: 'BBC micro:bit' }, other: { tr: 'öteki ARM kartlar', en: 'other ARM boards' } };
 /** The boards that have it, in words. Undefined: all of them. */
 export const boardsWith = ({ chips }: Pick<BuiltIn, 'chips'>): Text | undefined => chips && { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') };
 
@@ -434,5 +444,5 @@ export const PIECES = /^((hal|rom|esp32)\/|(sdkconfig|esp_(attr|types|bit_defs|e
 /** The library behind a header or a module. */
 export const builtIn = (head: string, language: BuiltIn['language'] = 'arduino'): BuiltIn | undefined => BUILT_IN.find((l) => l.language === language && l.heads.includes(head));
 
-/** Headers and modules of a library of the person that are built in as well. Programs then get the built in ones. */
-export const covered = (library: OwnLibrary): string[] => headsOf(library).filter((h) => (library.language === 'python' ? builtIn(h, 'python') !== undefined : Object.hasOwn(LIBRARIES, h)));
+/** Headers and modules of a library of the person that are built in as well. Programs then get the built in ones. `python`: which Python the board has. */
+export const covered = (library: OwnLibrary, python: BuiltIn['language'] = 'python'): string[] => headsOf(library).filter((h) => (library.language === 'python' ? builtIn(h, python) !== undefined : Object.hasOwn(LIBRARIES, h)));

@@ -1,0 +1,130 @@
+{
+ "id": "statues-when-the-music-stops",
+ "order": 945,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Müzik durunca heykel ol",
+  "en": "Statues when the music stops"
+ },
+ "summary": {
+  "tr": "Kart elinde dans et; müzik susunca kıpırdarsan hareket sensörü seni yakalar.",
+  "en": "Dance with the board in your hand; if you move after the music stops, the motion sensor catches you."
+ },
+ "project": {
+  "format": 1,
+  "name": "Statues when the music stops",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Müzik ne zaman susacak?",
+    "en": "When will the music stop?"
+   },
+   "text": {
+    "tr": "random.randint(8, 20) kaç nota çalınacağını şansa bırakır, random.choice her notayı listeden seçer. Ne kadar süreceğini sen de bilemezsin.",
+    "en": "random.randint(8, 20) leaves the number of notes to chance, and random.choice picks each note from the list. Not even you know how long it lasts."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kıpırtı nasıl ölçülür?",
+    "en": "How is a wobble measured?"
+   },
+   "text": {
+    "tr": "get_strength kartı çeken kuvveti verir. Dururken bu yalnız yerçekimidir ve hangi yana tutarsan tut 1000 dolayındadır. Kart sallanınca sayı büyür ya da küçülür.",
+    "en": "get_strength gives the force on the board. At rest that is gravity alone, about 1000 whichever way you hold it. When the board shakes, the number goes up or down."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç saniye kıpırdama",
+    "en": "Keep still for three seconds"
+   },
+   "text": {
+    "tr": "Müzik susunca durman için 0,7 saniyen var. Sonra sayı 1000'den 250'den çok uzaklaşırsa üzgün yüz çıkar ve puanın sıfırlanır.",
+    "en": "After the last note you have 0.7 seconds to stop. If the number then strays more than 250 from 1000, a sad face appears and your score is back at zero."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport random\n\nNOTES = [\"c5:2\", \"d5:2\", \"e5:2\", \"g5:2\", \"a5:2\"]\n\n\ndef holds_still(milliseconds):\n    end = running_time() + milliseconds\n    while running_time() < end:\n        if abs(accelerometer.get_strength() - 1000) > 250:\n            return False\n        sleep(20)\n    return True\n\n\nscore = 0\nwhile True:\n    display.show(Image.MUSIC_QUAVER)\n    for _ in range(random.randint(8, 20)):\n        music.play(random.choice(NOTES))\n    display.clear()\n    print(\"Kıpırdama\")\n    sleep(700)  # durmak için zaman\n\n    if holds_still(3000):\n        score += 1\n        display.show(Image.HAPPY)\n    else:\n        score = 0\n        display.show(Image.SAD)\n    print(\"Puan:\", score)\n    sleep(1000)\n    display.show(score)\n    sleep(1000)\n",
+  "en": "from microbit import *\nimport music\nimport random\n\nNOTES = [\"c5:2\", \"d5:2\", \"e5:2\", \"g5:2\", \"a5:2\"]\n\n\ndef holds_still(milliseconds):\n    end = running_time() + milliseconds\n    while running_time() < end:\n        if abs(accelerometer.get_strength() - 1000) > 250:\n            return False\n        sleep(20)\n    return True\n\n\nscore = 0\nwhile True:\n    display.show(Image.MUSIC_QUAVER)\n    for _ in range(random.randint(8, 20)):\n        music.play(random.choice(NOTES))\n    display.clear()\n    print(\"Freeze\")\n    sleep(700)  # time to stop\n\n    if holds_still(3000):\n        score += 1\n        display.show(Image.HAPPY)\n    else:\n        score = 0\n        display.show(Image.SAD)\n    print(\"Score:\", score)\n    sleep(1000)\n    display.show(score)\n    sleep(1000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oyun nasıl zorlaşır?",
+    "en": "How does the game get harder?"
+   },
+   "answer": {
+    "tr": "250 yerine 100 yaz: artık nefes alırken titreyen bir el bile yakalanabilir.",
+    "en": "Write 100 instead of 250: now even a hand that trembles with a breath may be caught."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.35,
+   "lit": {
+    "board.0,2": true
+   },
+   "sounds": {
+    "board": [
+     500,
+     900
+    ]
+   }
+  },
+  {
+   "until": [
+    "Freeze"
+   ],
+   "run": 6
+  },
+  {
+   "until": [
+    "Score: 1"
+   ],
+   "run": 5,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "board.1,1": true,
+    "board.4,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "until": [
+    "Freeze",
+    "Score: 0"
+   ],
+   "run": 10
+  }
+ ]
+}

@@ -3,10 +3,10 @@ import { hasContacts, isTwoWay } from './bench.ts';
 
 /** A place on an item that a hand can hold, and what happens then. */
 export interface Grip extends HandPlace {
-  does: 'press' | 'flip' | 'turn' | 'stick' | 'feel' | 'finger' | 'reset';
+  does: 'press' | 'flip' | 'turn' | 'stick' | 'feel' | 'touch' | 'finger' | 'reset';
   /** Place in the list of contacts. */
   contact?: number;
-  /** Pin of a board that a button on it connects to ground, or to the supply when it is `high`. */
+  /** Pin of a board that a button on it connects to ground, or to the supply when it is `high`. With `touch` the pin that feels the finger. */
   pin?: string;
   sense?: SenseName;
   /** What the sense is while the finger is there, 1 unless it says so. */
@@ -24,6 +24,7 @@ function readHand(hand: HandSpot): Pick<Grip, 'does' | 'contact' | 'pin' | 'sens
   const [does, what] = hand.split(/:(.*)/s) as [Grip['does'], string | undefined];
   if (does === 'press') return /^\d+$/.test(what!) ? { does, contact: Number(what) } : { does, pin: what! };
   if (does === 'flip') return { does, contact: Number(what ?? 1) };
+  if (does === 'touch') return { does, pin: what! };
   const [sense, level] = what?.split('=') ?? [];
   return sense === undefined ? { does } : { does, sense: sense as SenseName, ...(level !== undefined && { level: Number(level) }) };
 }
@@ -51,13 +52,16 @@ export function pressed(item: Item): number[] {
 }
 
 /** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is the other way round. */
-export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ pin, pulled = false, high = false }) => (pin === undefined ? [] : [{ pin, pulled, high }]));
+export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ does, pin, pulled = false, high = false }) => (does !== 'press' || pin === undefined ? [] : [{ pin, pulled, high }]));
+
+/** Gold pads on a board that a finger can touch, and whether a resistor next to them pulls them up. */
+export const padsOf = (item: Item): { pin: string; pulled: boolean }[] => itemGrips(item).flatMap(({ does, pin, pulled = false }) => (does === 'touch' ? [{ pin: pin!, pulled }] : []));
 
 /** Pins of a board that stop its program at 0 and start it from the beginning when they are let go. */
 export const resetsOf = (item: Item): string[] => (item.kind === 'board' ? item.pins.flatMap((p) => (p.kind === 'control' && /^(ICSP_)?(N?RST|RESET|EN|RUN|3V3_EN)(_?\d)?$/i.test(p.id) ? [p.id] : [])) : []);
 
 /** What a key of the keyboard can press on an item. Two places for the same contact are one button. */
-export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g, i, all) => /^(?:press|flip|feel)$/.test(g.does) && all.findIndex((x) => x.hand === g.hand) === i);
+export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g, i, all) => /^(?:press|flip|feel|touch)$/.test(g.does) && all.findIndex((x) => x.hand === g.hand) === i);
 
 /** The name of a key, the same for `a` and `A`. */
 export const keyName = (key: string): string => (key.length === 1 ? key.toLowerCase() : key);

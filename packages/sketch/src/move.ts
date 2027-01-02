@@ -229,6 +229,14 @@ const GPIOZERO: typeof SNAKES = Object.fromEntries((
     ['ButtonBoard', ['*'], INPUT],
   ] as [string, string[], PinUse][]
 ).flatMap(([words, names, how]) => words.split(' ').map((w) => [w, [names, how]])));
+/** What a pin of a micro:bit does, by the words that other programs have for it. */
+const SCHOOL_PIN: Record<string, [by: string, how: PinUse]> = {
+  write_digital: ['GPIO.output', OUTPUT],
+  read_digital: ['GPIO.input', INPUT],
+  write_analog: ['PWM', { drives: true, pulses: true }],
+  read_analog: ['ADC', { reads: true }],
+  is_touched: ['TouchPad', INPUT],
+};
 /** Values of those classes that are no pins. */
 const OPTIONS = /^(?:pwm|font|pull_up|pin_factory|_order)$|^(?:active|initial|hold|bounce)_/;
 /** Functions of RPi.GPIO whose first value is a pin, or a list of them. */
@@ -823,6 +831,40 @@ function find(code: string, from: Item, python: boolean): Found {
     return [];
   };
 
+  if (python && board.chip.family === 'microbit') {
+    schoolPins();
+    return { spots, uses, loops, left: [...left.values()], tokens, read: said() };
+  }
+
+  /** On a micro:bit each pin is an object: `pin0.write_digital(1)`, `music.play(tune, pin=pin1)`. */
+  function schoolPins(): void {
+    for (let i = 0; i < n; i++) {
+      if (tokens[i]!.k !== 'name' || !is(i + 1, '(') || is(i - 1, 'def')) continue;
+      const word = tokens[i]!.t;
+      const does = Object.hasOwn(SCHOOL_PIN, word) && is(i - 1, '.') ? SCHOOL_PIN[word] : undefined;
+      if (does) {
+        const from = is(i - 2, ']') ? closes(i - 2) - 1 : i - 2;
+        request(i, does[0], [from, i - 1], does[1]);
+        continue;
+      }
+      const args = split(i + 2, closes(i + 1));
+      const owner = is(i - 1, '.') ? tokens[i - 2]?.t : undefined;
+      /** Where the pin stands in `microbit.pin0`. */
+      const pin = ([a, b]: [number, number]): [number, number] => (is(a, 'microbit') && is(a + 1, '.') ? [a + 2, b] : [a, b]);
+      if (word === 'NeoPixel' && args[0]) {
+        const object = kept(owner ? i - 2 : i);
+        request(i, word, pin(args[0]), { drives: true, pulses: true }, { ...(object !== undefined && { object }) });
+      } else if (word === 'time_pulse_us' && args[0]) request(i, 'pulseIn', pin(args[0]), INPUT);
+      else if (owner === 'i2c' && args[0] && /^(?:read|write)$/.test(word)) call(i, `i2c.${word}`, owner, args[0]);
+      for (const [a, b] of args) {
+        if (!is(a + 1, '=')) continue;
+        const value = tokens[a]!.t;
+        if (value === 'pin' || value === 'return_pin') request(i, 'tone', pin([a + 2, b]), { drives: true, pulses: true });
+        else if (/^(?:sda|scl|sclk|mosi|miso|tx|rx)$/.test(value) && word === 'init') request(i, { sda: 'I2C', scl: 'I2C', tx: 'UART', rx: 'UART' }[value] ?? 'SPI', pin([a + 2, b]), value === 'miso' || value === 'rx' ? INPUT : OUTPUT, { value });
+      }
+    }
+  }
+
   if (python) {
     const pi = board.chip.family === 'linux';
     const zero = named('picozero').length > 0;
@@ -1047,6 +1089,7 @@ export function readPins(code: string, item: Item, language?: Language): PinsRea
 /** How a program writes a pin of this board. */
 function nameOf(board: Board, item: Item, pin: number, python: boolean): string {
   // The light of a Pico goes by its name. On a Pico W it hangs on the radio chip, where no number leads to it.
+  if (python && board.chip.family === 'microbit') return Object.keys(board.names).find((name) => board.names[name] === pin) ?? String(pin);
   if (python) return board.chip.family === 'rp2040' && pin === board.names['LED_BUILTIN'] && (pin === 25 || pin === board.numbers.get('WL_GPIO0')) ? '"LED"' : String(pin);
   const names = Object.entries(board.names).filter(([, v]) => v === pin).map(([k]) => k);
   const { family } = board.chip;
@@ -1165,5 +1208,7 @@ export function writtenPin(item: Item, id: string, language?: Language): string 
   const board = boardOf(item, language);
   const pin = board?.numbers.get(id);
   if (!board || pin === undefined) return undefined;
+  // The rows of lights of a micro:bit have no name in its Python.
+  if (board.chip.family === 'microbit' && !Object.values(board.names).includes(pin)) return undefined;
   return forChip(language) ? portOf(board, pin) : nameOf(board, item, pin, language === 'python');
 }

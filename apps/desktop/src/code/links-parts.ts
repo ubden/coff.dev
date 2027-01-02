@@ -6,6 +6,7 @@ import { kitFor } from './links-acts.ts';
 import { endsOf, freeFor, jobOf, onBus, pinName, plainly, shortName, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { hereAt, type Here } from './links-here.ts';
 import { Names, type Act, type Kit, type Part } from './links-kit.ts';
+import { partsAboard } from './links-microbit.ts';
 import { namesOf } from './links-pins.ts';
 import { readOf, type Read } from './links-read.ts';
 import type { Block, Change, Edit, Offer, Pieces, Place } from './types.ts';
@@ -30,6 +31,7 @@ function partsOn(desk: Desk): Part[] {
 
 /** Lights and buttons of the board itself. */
 function ownParts(desk: Desk): Part[] {
+  if (desk.board.chip.family === 'microbit') return partsAboard(desk);
   const { board, item } = desk.place;
   return [...desk.spots.values()].flatMap((spot) => {
     if (spot.hangs.length || (!spot.light && !spot.button)) return [];
@@ -97,12 +99,13 @@ function near(part: Part, query: string): number {
   const handles = [part.name.tr, part.name.en].map((n) => fold(handleOf(n)));
   if (handles.includes(q)) return 3;
   if (handles.some((h) => h.startsWith(q))) return 2;
-  const all = part.own ? ['led', 'isik', 'light', 'dugme', 'button', 'boot', 'kart', 'board'].filter((w) => (part.own === 'button' ? !/led|isik|light/.test(w) : !/dugme|button|boot/.test(w))) : namesOf(part.item, part.placed);
+  const all = part.own === 'aboard' ? [part.name.tr, part.name.en, part.key!].map(fold) : part.own ? ['led', 'isik', 'light', 'dugme', 'button', 'boot', 'kart', 'board'].filter((w) => (part.own === 'button' ? !/led|isik|light/.test(w) : !/dugme|button|boot/.test(w))) : namesOf(part.item, part.placed);
   return q.split('-').every((w) => all.some((a) => a.startsWith(w)) || handles.some((h) => h.split('-').some((x) => x.startsWith(w)))) ? 2 : 0;
 }
 
 const joinText = (a: Text, b: Text): Text => ({ tr: `${a.tr}\n${b.tr}`, en: `${a.en}\n${b.en}` });
 const pinsText = (part: Part): Text => {
+  if (part.about) return part.about;
   const words = [...new Set(part.on.map((x) => x.spot.word))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   return words.length === 1 ? LIST.onPin(words[0]!) : LIST.onPins(words);
 };
@@ -136,7 +139,7 @@ export function partOffers(desk: Desk, read: Read, here: Here, lang: 'tr' | 'en'
     const group: Text = part.own ? { tr: `${part.name.tr}, ${pinsText(part).tr}`, en: `${part.name.en}, ${pinsText(part).en}` } : { tr: `${part.name.tr}, ${part.wires ? LIST.notWired.tr : pinsText(part).tr}`, en: `${part.name.en}, ${part.wires ? LIST.notWired.en : pinsText(part).en}` };
     const shows = part.ends ?? showsOf(desk, part);
     const missing = kit ? lacking(kit, read) : {};
-    const adds = [...(missing.include ?? []).map((h) => (read.python ? h.replace(/^(\w+)\.(\w+)$/, 'from $1 import $2').replace(/^\w+$/, 'import $&') : `#include <${h}>`)), ...[missing.top, missing.setup, missing.below].flatMap((s) => s?.split('\n').filter((l) => /^\S/.test(l) && l !== '}') ?? [])].map((l) => l.replace(/\s*(?:\/\/|#(?!include)).*$/, '').replace(/ \{$/, ''));
+    const adds = [...(missing.include ?? []).map((h) => (read.python ? h.replace(/^(\w+)\.(\w+|\*)$/, 'from $1 import $2').replace(/^\w+$/, 'import $&') : `#include <${h}>`)), ...[missing.top, missing.setup, missing.below].flatMap((s) => s?.split('\n').filter((l) => /^\S/.test(l) && l !== '}') ?? [])].map((l) => l.replace(/\s*(?:\/\/|#(?!include)).*$/, '').replace(/ \{$/, ''));
     const info = [...(part.wires ? [LIST.missingWire(part.wires)] : []), ...(adds.length ? [LIST.adds(adds)] : [])].reduce<Text | undefined>((a, b) => (a ? joinText(a, b) : b), undefined);
     const row = (act: Act, label: string, extra?: Text): Offer => ({ label: fitting(label, act.say[lang]), detail: act.say, ...(info && { info }), shows, group: extra ?? group, apply: (source, from, to) => compose(source, from, to, desk.place, missing, act) });
     const acts = (kit?.acts ?? []).filter((a) => here.command || a.value !== undefined);
@@ -258,7 +261,7 @@ function lacking(kit: Kit, read: Read): Pieces {
 
 const hasModule = (bare: string, module: string): boolean => {
   const [from, name] = module.split('.');
-  return name ? new RegExp(`^\\s*from\\s+${from}\\s+import\\b[^\\n]*\\b${name}\\b`, 'm').test(bare) : new RegExp(`^\\s*import\\b[^\\n]*\\b${from}\\b`, 'm').test(bare);
+  return name ? new RegExp(`^\\s*from\\s+${from}\\s+import\\b[^\\n]*${name === '*' ? '\\*' : `\\b${name}\\b`}`, 'm').test(bare) : new RegExp(`^\\s*import\\b[^\\n]*\\b${from}\\b`, 'm').test(bare);
 };
 function numberOf(read: Read, word: string, top = ''): number | undefined {
   const made = new RegExp(`\\b${word} = (\\w+);`).exec(top)?.[1];

@@ -189,8 +189,10 @@ export function repair(source: string, problem: Problem, python: boolean): Guess
   const near = named(/(?:Did you mean|The file is called) "?([\w./-]+)"?[?.]/);
   const quoted = named(/^A file of your own is included with quotes: #include ("[^"]+")/);
   const way = named(/Write it like this: #include ("[^"]+")$/);
+  const plain = named(/^The MicroPython of the micro:bit has no f-strings\. Write it like this: (.+)$/);
   let found: Fix | undefined;
-  if (way) found = instead(way, `"${named(/^"([^"]+)"/)}"`);
+  if (plain) found = instead(plain);
+  else if (way) found = instead(way, `"${named(/^"([^"]+)"/)}"`);
   else if (quoted) found = instead(quoted, `<${quoted.slice(1, -1)}>`);
   else if (near && module) {
     // Of `from machin import Pin` only the first word is marked.
@@ -360,7 +362,7 @@ function include(source: string, header: string): Fix {
 
 const repairPython: Repair = (source, says, at, end, marked, named, instead) => {
   const insert = (from: number, text: string, label = put(text.trim())) => fix(label, { from, to: from, insert: text });
-  const line = /This line is missing at the top of the program: ((?:from [\w.]+ )?import \w+)/.exec(says)?.[1];
+  const line = /This line is missing at the top of the program: ((?:from [\w.]+ )?import (?:\w+|\*))/.exec(says)?.[1];
   if (line) return bring(source, line);
   const other = named(/Python writes it like this: (True|False|None|Pin\.\w+|[01])$/) ?? (source[end] === '(' ? named(/Python writes it like this: (time\.\w+)\(/) : undefined);
   if (other) return instead(other);

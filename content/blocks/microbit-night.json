@@ -1,0 +1,32 @@
+{
+ "id": "microbit-night",
+ "topic": "light",
+ "order": 30,
+ "title": {
+  "tr": "Karanlıkta yanan ekran",
+  "en": "A display that lights up in the dark"
+ },
+ "summary": {
+  "tr": "Ekranın ışıkları çevredeki ışığı da ölçer. Ortalık kararınca hepsi yanar.",
+  "en": "The lights of the display measure the light around them too. When it gets dark all of them come on."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "DARK = 40  # 0 karanlık, 255 çok aydınlık",
+   "loop": "if display.read_light_level() < DARK:\n    display.show(Image().invert())  # boş resmin tersi: 25 ışık da yanar\nelse:\n    display.clear()\nsleep(100)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "DARK = 40  # 0 is dark, 255 is very bright",
+   "loop": "if display.read_light_level() < DARK:\n    display.show(Image().invert())  # an empty picture turned round: all 25 lights\nelse:\n    display.clear()\nsleep(100)"
+  }
+ }
+}

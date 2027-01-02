@@ -41,6 +41,17 @@
     ["GND", "GND2", "GND3"],
     ["3V", "3V_2", "3V_3"]
   ],
+  "internal": ["ROW1", "ROW2", "ROW3", "ROW4", "ROW5", "LOGO", "SPEAKER", "RUN_MIC", "MIC_IN", "INT_SDA", "INT_SCL"],
+  "senses": [
+    {"id": "roll", "source": "schematic"},
+    {"id": "pitch", "source": "schematic"},
+    {"id": "heading", "source": "schematic"},
+    {"id": "shaking", "source": "schematic"},
+    {"id": "falling", "source": "schematic"},
+    {"id": "loudness", "source": "rev22"},
+    {"id": "lux", "source": "rev22"},
+    {"id": "celsius", "min": -40, "max": 105, "source": "rev22"}
+  ],
   "drawing": [
     {"use": "silk-path", "at": [5.8, 5.8], "d": "M-5.5 5.5L-5.5 -2.8L-5.47 -3.22L-5.37 -3.63L-5.21 -4.03L-4.98 -4.39L-4.71 -4.71L-4.39 -4.98L-4.03 -5.21L-3.63 -5.37L-3.22 -5.47L-2.8 -5.5L5.5 -5.5L-5.5 5.5z", "w": 11, "h": 11, "fill": true, "color": "#1ba1dc"},
     {"use": "silk-path", "at": [14.57, 3.17], "d": "M-2.87 -2.87L2.88 -2.87L-2.87 2.88L-2.87 -2.87z", "w": 5.75, "h": 5.75, "fill": true, "color": "#1ba1dc"},
@@ -54,21 +65,21 @@
     {"use": "disc", "at": [28.33, 4.23], "d": 1.1, "tone": "#cfd3d6", "height": 0.05},
     {"use": "mounting-hole", "at": [1.53, 21.04], "d": 1},
     {"use": "mounting-hole", "at": [50.05, 21.04], "d": 1},
-    {"use": "silk-path", "id": "logo", "at": [25.79, 7.98], "d": "M-1.91 -2.42H1.91A2.42 2.42 0 0 1 1.91 2.42H-1.91A2.42 2.42 0 0 1 -1.91 -2.42z", "w": 8.67, "h": 4.85, "fill": true, "color": "#dcae3c", "title": {"tr": "Dokunmatik logo", "en": "Touch logo"}, "info": {"tr": "Altın renkli logo parmağını algılar; programda üçüncü bir düğme gibi kullanabilirsin.", "en": "The gold logo senses your finger; in a program you can use it like a third button."}},
+    {"use": "silk-path", "id": "logo", "hand": "touch:LOGO", "pulled": true, "at": [25.79, 7.98], "d": "M-1.91 -2.42H1.91A2.42 2.42 0 0 1 1.91 2.42H-1.91A2.42 2.42 0 0 1 -1.91 -2.42z", "w": 8.67, "h": 4.85, "fill": true, "color": "#dcae3c", "title": {"tr": "Dokunmatik logo", "en": "Touch logo"}, "info": {"tr": "Altın renkli logo parmağını algılar; programda üçüncü bir düğme gibi kullanabilirsin.", "en": "The gold logo senses your finger; in a program you can use it like a third button."}},
     {"use": "mounting-hole", "at": [33.9, 10.2], "d": 0.5, "ring": 0.12},
-    {"use": "silk-path", "id": "mic", "at": [35.2, 9.9], "d": "M-0.32 -0.6a0.32 0.32 0 0 1 0.64 0v0.5a0.32 0.32 0 0 1 -0.64 0zM-0.6 -0.15a0.6 0.6 0 0 0 1.2 0M0 0.45V0.85M-0.35 0.85H0.35", "w": 1.4, "h": 2, "width": 0.17, "color": "#c2423b", "title": {"tr": "Mikrofon ışığı", "en": "Microphone light"}, "info": {"tr": "Mikrofon dinlerken bu işaret kırmızı yanar. Ses, hemen solundaki küçük delikten arkadaki mikrofona ulaşır.", "en": "This sign turns red while the microphone listens. The sound reaches the microphone on the back through the small hole to its left."}},
-    {"use": "light-field", "id": "display", "at": [25.79, 22], "cols": 5, "rows": 5, "pitch": [4, 4], "led": [0.8, 1.6], "off": "#efece1", "title": {"tr": "5x5 ışık alanı", "en": "5x5 light display"}, "info": {"tr": "25 kırmızı LED ile yazı, sayı ve küçük resimler gösterir. Ortamın ne kadar aydınlık olduğunu da bu LED'lerle ölçer.", "en": "25 red LEDs show text, numbers and small pictures. The board also uses them to measure how bright it is around it."}},
+    {"use": "silk-path", "id": "mic", "light": "pin:RUN_MIC", "at": [35.2, 9.9], "d": "M-0.32 -0.6a0.32 0.32 0 0 1 0.64 0v0.5a0.32 0.32 0 0 1 -0.64 0zM-0.6 -0.15a0.6 0.6 0 0 0 1.2 0M0 0.45V0.85M-0.35 0.85H0.35", "w": 1.4, "h": 2, "width": 0.17, "color": "#c2423b", "title": {"tr": "Mikrofon ışığı", "en": "Microphone light"}, "info": {"tr": "Mikrofon dinlerken bu işaret kırmızı yanar. Ses, hemen solundaki küçük delikten arkadaki mikrofona ulaşır.", "en": "This sign turns red while the microphone listens. The sound reaches the microphone on the back through the small hole to its left."}},
+    {"use": "light-field", "id": "display", "at": [25.79, 22], "cols": 5, "rows": 5, "pitch": [4, 4], "led": [0.8, 1.6], "off": "#efece1", "lit": "#ff3b26", "title": {"tr": "5x5 ışık alanı", "en": "5x5 light display"}, "info": {"tr": "25 kırmızı LED ile yazı, sayı ve küçük resimler gösterir. Ortamın ne kadar aydınlık olduğunu da bu LED'lerle ölçer.", "en": "25 red LEDs show text, numbers and small pictures. The board also uses them to measure how bright it is around it."}},
     {"use": "pads", "at": [5.86, 21.04], "cols": 2, "rows": 2, "pitch": [4.5, 6], "size": [1.28, 1.48], "tone": "tin"},
     {"use": "button", "id": "button-a", "hand": "press:P5", "pulled": true, "at": [5.86, 21.04], "w": 6, "h": 6, "cap": "round", "capSize": 3.3, "capColor": "#1c1e20", "title": {"tr": "A düğmesi", "en": "Button A"}, "info": {"tr": "Programda istediğin işi yaptırabileceğin düğme. P5 pinine de bağlıdır.", "en": "A button for whatever you like in your program. It shares its line with P5."}},
     {"use": "pads", "at": [45.74, 21.04], "cols": 2, "rows": 2, "pitch": [4.5, 6], "size": [1.28, 1.48], "tone": "tin"},
     {"use": "button", "id": "button-b", "hand": "press:P11", "pulled": true, "at": [45.74, 21.04], "w": 6, "h": 6, "cap": "round", "capSize": 3.3, "capColor": "#1c1e20", "title": {"tr": "B düğmesi", "en": "Button B"}, "info": {"tr": "Programda istediğin işi yaptırabileceğin düğme. P11 pinine de bağlıdır.", "en": "A button for whatever you like in your program. It shares its line with P11."}},
-    {"use": "silk-path", "at": [4.21, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c"},
+    {"use": "silk-path", "id": "ring-0", "hand": "touch:P0", "pulled": true, "at": [4.21, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c", "title": {"tr": "0 halkası", "en": "Ring 0"}, "info": {"tr": "P0 pini. Bir parmağın GND halkasındayken buna dokunursan program bunu anlar: pin0.is_touched().", "en": "Pin P0. Touch it while another finger is on the GND ring and the program feels it: pin0.is_touched()."}},
     {"use": "mounting-hole", "at": [4.21, 35.14], "d": 4, "ring": 0.5},
     {"use": "silk-text", "at": [4.21, 38.95], "text": "0", "size": 2.1, "weight": 800, "color": "#17191b"},
-    {"use": "silk-path", "at": [14.37, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c"},
+    {"use": "silk-path", "id": "ring-1", "hand": "touch:P1", "pulled": true, "at": [14.37, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c", "title": {"tr": "1 halkası", "en": "Ring 1"}, "info": {"tr": "P1 pini. Bir parmağın GND halkasındayken buna dokunursan program bunu anlar: pin1.is_touched().", "en": "Pin P1. Touch it while another finger is on the GND ring and the program feels it: pin1.is_touched()."}},
     {"use": "mounting-hole", "at": [14.37, 35.14], "d": 4, "ring": 0.5},
     {"use": "silk-text", "at": [14.37, 38.95], "text": "1", "size": 2.1, "weight": 800, "color": "#17191b"},
-    {"use": "silk-path", "at": [25.8, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c"},
+    {"use": "silk-path", "id": "ring-2", "hand": "touch:P2", "pulled": true, "at": [25.8, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c", "title": {"tr": "2 halkası", "en": "Ring 2"}, "info": {"tr": "P2 pini. Bir parmağın GND halkasındayken buna dokunursan program bunu anlar: pin2.is_touched().", "en": "Pin P2. Touch it while another finger is on the GND ring and the program feels it: pin2.is_touched()."}},
     {"use": "mounting-hole", "at": [25.8, 35.14], "d": 4, "ring": 0.5},
     {"use": "silk-text", "at": [25.8, 38.95], "text": "2", "size": 2.1, "weight": 800, "color": "#17191b"},
     {"use": "silk-path", "at": [37.23, 37.19], "d": "M-2.35 4.4V-2.05A2.35 2.35 0 0 1 2.35 -2.05V4.4H1.95L1.55 3.95L0.95 3.7H-0.95L-1.55 3.95L-1.95 4.4z", "w": 4.7, "h": 8.8, "fill": true, "color": "#dcae3c"},
@@ -97,6 +108,12 @@
     {"use": "silk-path", "at": [42.93, 39.19], "d": "M-0.45 -2.52L0.45 -2.52L0.45 2.52L-0.45 2.52L-0.45 -2.52z", "w": 0.9, "h": 5.04, "fill": true, "color": "#dcae3c"},
     {"use": "silk-path", "at": [44.2, 39.19], "d": "M-0.45 -2.52L0.45 -2.52L0.45 2.52L-0.45 2.52L-0.45 -2.52z", "w": 0.9, "h": 5.04, "fill": true, "color": "#dcae3c"},
     {"use": "silk-path", "at": [50.55, 38.63], "d": "M-0.45 -1.24L0.45 -1.24L0.45 1.24L-0.45 1.24L-0.45 -1.24z", "w": 0.9, "h": 2.48, "fill": true, "color": "#dcae3c"}
+  ],
+  "aboard": [
+    {"title": {"tr": "Karttaki 5x5 ışık alanı", "en": "The 5x5 lights on the board"}, "legs": {"ROW1": "ROW1", "ROW2": "ROW2", "ROW3": "ROW3", "ROW4": "ROW4", "ROW5": "ROW5", "COL1": "P4", "COL2": "P7", "COL3": "P3", "COL4": "P6", "COL5": "P10"}, "works": {"as": "light-grid", "pins": {"rows": ["ROW1", "ROW2", "ROW3", "ROW4", "ROW5"], "columns": ["COL1", "COL2", "COL3", "COL4", "COL5"]}, "source": "pinmap", "where": "V2 nRF52833 pin map: ROW1 to ROW5 on P0.21, P0.22, P0.15, P0.24, P0.19, COL1 to COL5 on P0.28, P0.11, P0.31, P1.05, P0.30"}, "lights": "display"},
+    {"title": {"tr": "Karttaki hareket sensörü ve pusula", "en": "The motion sensor and compass on the board"}, "legs": {"SDA": "INT_SDA", "SCL": "INT_SCL"}, "works": {"as": "lsm303agr", "source": "motion", "where": "Sections 7 and 8: registers of both sides; Table 3, page 13: sensitivity"}, "i2c": {"addresses": ["0x19"], "source": "motion"}},
+    {"title": {"tr": "Karttaki hoparlör", "en": "The speaker on the board"}, "legs": {"IN": "SPEAKER"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "pinmap", "where": "V2 nRF52833 pin map: P0.00 SPEAKER"}},
+    {"title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"}, "legs": {"RUN": "RUN_MIC", "OUT": "MIC_IN"}, "works": {"as": "pin-microphone", "pins": {"power": "RUN", "out": "OUT"}, "source": "pinmap", "where": "V2 nRF52833 pin map: P0.20 RUN_MIC, P0.05 MIC_IN"}}
   ],
   "limits": {
     "supplyVoltsMin": {"value": 1.8, "source": "rev22", "where": "Power supply table: Operating range", "when": {"tr": "3V halkasından dışarıdan beslerken.", "en": "When you feed the board at the 3V ring."}},
@@ -135,12 +152,14 @@
     {"id": "nrf52833", "title": "nRF52833 Product Specification v1.7, Nordic Semiconductor (copy at Farnell)", "url": "https://farnell.com/datasheets/4719975.pdf", "accessed": "2026-12-30"},
     {"id": "assembly", "title": "micro:bit V2 assembly drawing with dimensions (PDF), Micro:bit Educational Foundation", "url": "https://github.com/microbit-foundation/dev-docs/blob/main/static/hardware/assets/Microbit_V2_Assembly.pdf", "accessed": "2026-12-30"},
     {"id": "features", "title": "micro:bit features: Overview, microbit.org", "url": "https://microbit.org/get-started/features/overview/", "accessed": "2026-12-30"},
-    {"id": "micropython", "title": "BBC micro:bit MicroPython documentation: Input/Output Pins", "url": "https://github.com/bbcmicrobit/micropython/blob/master/docs/pin.rst", "accessed": "2026-12-30"}
+    {"id": "micropython", "title": "BBC micro:bit MicroPython documentation: Input/Output Pins", "url": "https://github.com/bbcmicrobit/micropython/blob/master/docs/pin.rst", "accessed": "2026-12-30"},
+    {"id": "pinmap", "title": "micro:bit tech site: Schematic, V2 nRF52833 pin map, Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/schematic/", "accessed": "2027-01-02"},
+    {"id": "motion", "title": "LSM303AGR datasheet, DocID027765 Rev 11, STMicroelectronics", "url": "https://www.st.com/resource/en/datasheet/lsm303agr.pdf", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Outline, rings, strips, buttons, lights, touch area, holes and coloured corner: micro:bit V2 assembly drawing of the Micro:bit Educational Foundation (PDF with dimensions), read as dimensions. The width of the gold area under each ring follows from the 1.27 mm spacing of the contacts. Colours: pictures on the micro:bit tech site. Drawn from scratch; the logo is only a plain oval.",
   "review": {
     "state": "checked",
-    "date": "2026-12-30",
+    "date": "2027-01-02",
     "open": "The pages of the maker differ: the table of the 2.2x revision says 1.8 V to 3.6 V and 190 mA for the edge connector, the power page works out 1.7 V from the chips, and a note on the edge connector page says 270 mA with the remark that it is to be confirmed. The careful values 1.8 V and 190 mA are used; there is no separate number for battery operation. The board regulator is made for 300 mA. The power page itself names both 270 mA and 190 mA, and 30 mA for the parts on the board where the 2.2x page says 90 mA. The 2.2x page also says 4.7 kΩ for the resistors of the two buttons; the schematic, the parts list, the edge connector page and the MicroPython page say 10 kΩ, which is used. The voltage limits of the pins come from the table of the foundation; the recommended current is the typical value in the nRF52833 datasheet, read in the copy of a distributor because the page of Nordic did not open. In the stronger setting (high drive), which a program must switch on, a pin gives 6 mA or more. No page gives a damage limit for the current of a pin, so ioMilliampsMax is left out. The assembly drawing is that of V2.0; V2.2 differs in the USB chip on the back. The microphone sign is placed from a picture and may be off by half a millimetre. The corner is drawn in blue as in the pictures of the maker."
   }
 }

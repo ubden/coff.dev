@@ -58,9 +58,9 @@ function mixed(levels: readonly number[]): PinState {
   return { on: level > 0, level, ...(level && { color: levels.reduce((color, l) => color * 256 + Math.round((l / level) * 255), 0) }) };
 }
 
-/** Whether a contact is closed or the button of a pin on a board is held down. `name`: place in the list of contacts, or the pin. */
+/** Whether a contact is closed, or the button or the pad of a pin on a board is held. `name`: place in the list of contacts, or the pin. */
 function isClosed(hand: Hands | undefined, item: Item, name: string): boolean {
-  if (item.kind === 'board') return !!hand?.pressed?.includes(name);
+  if (item.kind === 'board') return !!hand?.pressed?.includes(name) || !!hand?.touched?.includes(name);
   const closed = hand?.closed ?? [];
   return isTwoWay(item) ? (closed.length > 0) === (name === '1') : closed.includes(Number(name));
 }
@@ -92,6 +92,12 @@ export function withContact(hands: AllHands, uid: string, contact: number, close
 export function withPressed(hands: AllHands, uid: string, pin: string, down: boolean): AllHands {
   const rest = (hands.get(uid)?.pressed ?? []).filter((p) => p !== pin);
   return withHands(hands, uid, { pressed: down ? [...rest, pin] : rest });
+}
+
+/** Lays a finger on a pad of a board that feels one, or takes it away. */
+export function withTouched(hands: AllHands, uid: string, pin: string, there: boolean): AllHands {
+  const rest = (hands.get(uid)?.touched ?? []).filter((p) => p !== pin);
+  return withHands(hands, uid, { touched: there ? [...rest, pin] : rest });
 }
 
 /** Pins of a board a person wants to switch: those with a wire, and those that a light on the board follows. */

@@ -188,8 +188,11 @@ export const lidChip = define<{ w: number; h: number; lid: [w: number, h: number
   },
 });
 
-/** Lights in rows and columns that stand directly on a board, all dark until a program lights them. */
-export const lightField = define<{ cols: number; rows: number; pitch: [number, number]; led: [w: number, h: number]; turn?: number; off?: string }>({
+/**
+ * Lights in rows and columns that stand directly on a board, all dark until a program lights them. `lit`: their colour
+ * then, on boards where something in `aboard` lights them. It calls them "row,column", counted from the top left.
+ */
+export const lightField = define<{ cols: number; rows: number; pitch: [number, number]; led: [w: number, h: number]; turn?: number; off?: string; lit?: string }>({
   size: (p) => [(p.cols - 1) * p.pitch[0] + Math.max(...p.led), (p.rows - 1) * p.pitch[1] + Math.max(...p.led)],
   draw: (pen, p) => {
     const off = p.off ?? '#6b3430';
@@ -204,4 +207,11 @@ export const lightField = define<{ cols: number; rows: number; pitch: [number, n
         });
       }
   },
+  lights: (p) =>
+    p.lit === undefined
+      ? []
+      : Array.from({ length: p.rows * p.cols }, (_, i) => {
+          const [r, c] = [Math.floor(i / p.cols), i % p.cols];
+          return { at: [(c - (p.cols - 1) / 2) * p.pitch[0], (r - (p.rows - 1) / 2) * p.pitch[1]] as [number, number], r: Math.max(...p.led) * 0.55, color: p.lit!, signal: `light:${r},${c}` as const };
+        }),
 });

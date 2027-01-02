@@ -408,6 +408,7 @@ export const GRIPS: Record<Grip['does'], [Text, Text?]> = {
   turn: [t('Tut ve çevir', 'Hold it and turn')],
   stick: [t('Tut ve it', 'Hold it and push'), t('Tıklarsan düğmesine basılır', 'A click presses its button')],
   feel: [t('Parmağını basılı tut', 'Hold your finger on it'), t('Shift ile tıkla: parmak kalır', 'Shift and a click: the finger stays')],
+  touch: [t('Parmağını basılı tut', 'Hold your finger on it'), t('Shift ile tıkla: parmak kalır', 'Shift and a click: the finger stays')],
   finger: [t('Ekrana dokun', 'Touch the display')],
   reset: [t('Reset düğmesi', 'Reset button'), t('Programı baştan başlatır', 'Starts the program again')],
 };

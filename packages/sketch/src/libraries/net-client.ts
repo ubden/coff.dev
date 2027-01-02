@@ -7,7 +7,7 @@ import { ONE_WAY, type Server, type Socket } from '../net-way.ts';
 import { clock, explain, hostOf, inNetwork, Ip, noInternet, until } from './net-base.ts';
 
 /** Seconds after which a board gives up when nobody has the address. */
-const PATIENCE = { esp32: 3, esp8266: 5, avr: 10, rp2040: 5, linux: 10, other: 10 };
+const PATIENCE = { esp32: 3, esp8266: 5, avr: 10, rp2040: 5, linux: 10, microbit: 10, other: 10 };
 
 /** One end of a connection, as programs hold it. Everything that reads a serial line reads this too. */
 export class Client {

@@ -72,16 +72,19 @@ class File extends Stream {
     if (mode.startsWith('a')) this.at = bytes.length;
     this.changed = mode.startsWith('w');
   }
+  protected refuse(): void {
+    error('EPERM');
+  }
   override write(more: Uint8Array): void {
     this.look();
     // It was opened for reading only.
-    if (this.mode.startsWith('r') && !this.mode.includes('+')) error('EPERM');
+    if (this.mode.startsWith('r') && !this.mode.includes('+')) this.refuse();
     if (this.mode.startsWith('a')) this.at = this.bytes.data.length;
     super.write(more);
     this.changed = true;
   }
   override read(count: number): Uint8Array {
-    if (!this.mode.startsWith('r') && !this.mode.includes('+')) error('EPERM');
+    if (!this.mode.startsWith('r') && !this.mode.includes('+')) this.refuse();
     return super.read(count);
   }
   override flush(m: Runner): void {
@@ -155,7 +158,31 @@ export const STREAM = {
 export const TEXT_FILE = kind('TextIOWrapper', undefined, STREAM);
 export const BYTE_FILE = kind('FileIO', undefined, STREAM);
 
+/** The micro:bit has a list of files without folders, and its files can do less. */
+const { 'read(size=-1, /)': read, 'readline(size=-1, /)': readline, 'readinto(buf, size=-1, /)': readinto, 'write(data, /)': write, 'close()': close, '__enter__()': enter, '__exit__(*args)': leave, '__iter__()': lines } = STREAM;
+const FEW = {
+  'read(size=-1, /)': read, 'readline(size=-1, /)': readline, 'readinto(buf, size=-1, /)': readinto, 'write(data, /)': write, 'close()': close, '__enter__()': enter, '__exit__(*args)': leave, '__iter__()': lines,
+  'name()': (_: Runner, self: File) => self.path,
+  'writable()': (_: Runner, self: File) => !self.mode.startsWith('r'),
+};
+export const FEW_TEXTS = kind('TextIO', undefined, FEW);
+const FEW_BYTES = kind('FileIO', undefined, FEW);
+class FlatFile extends File {
+  protected override refuse(): void {
+    hinted(OS_ERROR, 'Dosya "r" ile açılınca yalnız okunur, "w" ile açılınca yalnız yazılır.', 'A file that was opened with "r" can only be read, and one opened with "w" can only be written.', ERRNO['EBADF']);
+  }
+}
+function flat(m: Runner, name: string, how: string): Value {
+  if (!/^[rwtb]*$/.test(how)) hinted(VALUE_ERROR, `micro:bit dosyaları yalnız "r" (okumak) ve "w" (baştan yazmak) ile açılır. Sona eklemek için önce dosyayı oku, sonra eskisiyle yenisini birlikte yaz.`, `Files on a micro:bit open only with "r" (to read) and "w" (to write anew). To add something at the end, read the file first and then write the old and the new text together.`, 'illegal mode');
+  const [path, writes] = [Disk.path(name), how.includes('w')];
+  const there = writes ? new Uint8Array() : m.disk.read(path);
+  if (!there) return hinted(OS_ERROR, `"${name}" adında bir dosya yok. Önce "w" ile açıp yazmak gerekir ya da ad yanlış yazılmış olabilir.`, `There is no file called "${name}". It has to be written with "w" first, or its name may be misspelled.`, ERRNO['ENOENT']);
+  m.took(1500);
+  return new FlatFile(how.includes('b') ? FEW_BYTES : FEW_TEXTS, path, (writes ? 'w' : 'r') + (how.includes('b') ? 'b' : ''), there.slice());
+}
+
 const open = (m: Runner, name: Value, mode: Value): Value => {
+  if (m.world.chip.family === 'microbit') return flat(m, text(name), text(mode));
   const path = Disk.path(text(name), m.keep('folder', () => ({ path: '' })).path);
   const how = text(mode);
   if (!/^(?=[^rwa]*[rwa][^rwa]*$)[rwabt+]+$/.test(how)) raise(VALUE_ERROR, 'invalid mode');

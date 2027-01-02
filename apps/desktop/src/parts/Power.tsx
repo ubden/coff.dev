@@ -3,7 +3,7 @@ import { type AllHands, buildNets, fedVolts, hasContacts, isFed, isFlat, isKnob,
 import type { Target } from '@coff/canvas';
 import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
-import { pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
+import { pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed, withTouched } from '../power.ts';
 import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
 import { BURNT, T } from '../texts.ts';
@@ -296,14 +296,14 @@ function Turned({ hands, setHands, placed, item, run }: Handed) {
 function Contacts({ hands, setHands, placed, item }: Handed) {
   const text = useText();
   const hand = hands.get(placed.uid);
-  const buttons = item.kind === 'board' ? itemGrips(item).filter((g) => g.pin !== undefined) : [];
+  const buttons = item.kind === 'board' ? itemGrips(item).filter((g) => g.pin !== undefined).reverse() : [];
   if (buttons.length)
     return (
       <div className="presses">
-        {buttons.map(({ id, pin }) => {
-          const down = !!hand?.pressed?.includes(pin!);
+        {buttons.map(({ id, pin, does }) => {
+          const down = !!(does === 'touch' ? hand?.touched : hand?.pressed)?.includes(pin!);
           return (
-            <button key={pin} type="button" className={`press ${down ? 'down' : ''}`} aria-pressed={down} onClick={() => setHands(withPressed(hands, placed.uid, pin!, !down))}>
+            <button key={pin} type="button" className={`press ${down ? 'down' : ''}`} aria-pressed={down} onClick={() => setHands((does === 'touch' ? withTouched : withPressed)(hands, placed.uid, pin!, !down))}>
               {text(item.drawing.find((s) => s.id === id)!.title!)}
             </button>
           );

@@ -420,6 +420,15 @@ export const DEVICES = {
   ad9833: { select: 'one', out: 'one' },
   w25q: { select: 'one', protect: 'maybe', hold: 'maybe' },
   fram: { protect: 'maybe' },
+  // On a board, see `aboard`
+  /** The accelerometer and the compass of ST in one case. `out`: its pin for alarms. */
+  lsm303agr: { out: 'maybe' },
+  /** Lights in rows and columns without a chip: one shines while its row is 1 and its column 0. */
+  'light-grid': { rows: 'many', columns: 'many' },
+  /** A small speaker with what it needs to be driven by a pin. */
+  'pin-speaker': { in: 'one' },
+  /** A microphone that hears while `power` is 1. */
+  'pin-microphone': { power: 'maybe', out: 'one' },
 } as const satisfies Record<string, Record<string, Job>>;
 
 export type DeviceName = keyof typeof DEVICES;

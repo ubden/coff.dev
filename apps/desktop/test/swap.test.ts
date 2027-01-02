@@ -101,9 +101,18 @@ const onlyThere = (name: string, from: Item): boolean => {
   return name === 'WiFi' || (knows(from) && !knows(ESP32));
 };
 
+/** The micro:bit has a Python of its own, which no other board understands. */
+const ownPython = ({ uid, project, board }: (typeof lessons)[number]): boolean => board === 'bbc/microbit-v2' && project.items.some((i) => i.uid === uid && i.language === 'python');
+
 describe('the lessons on an ESP32', () => {
+  it('say so when they are written in the Python of the micro:bit', () => {
+    const school = lessons.filter(ownPython);
+    expect(school.length).toBeGreaterThan(5);
+    for (const { id, uid, project } of school) expect([id, planSwap(project, items, uid, ESP32, 'en', RESISTOR).silent]).toEqual([id, 'school']);
+  });
+
   // Machine code belongs to one chip, see below.
-  const moved = lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board)) && !l.project.items.some((i) => i.language === 'assembly'));
+  const moved = lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board)) && !ownPython(l) && !l.project.items.some((i) => i.language === 'assembly'));
   let calm = 0;
   for (const { id, uid, project, board } of moved)
     it(`${id} keeps its circuit and its program`, () => {
@@ -158,6 +167,16 @@ describe('the plan', () => {
     const nano = to('arduino/nano');
     expect([nano.silent, nano.problem, nano.project.items.find((i) => i.uid === uid)!.code]).toEqual([undefined, undefined, code]);
     expect([to('espressif/esp32-devkitc-v4').silent, to('arduino/mega-2560-rev3').silent]).toEqual(['chip', 'chip']);
+  });
+  it('leaves the Python of a micro:bit behind, which has other modules', () => {
+    const code = 'from microbit import *\ndisplay.show(Image.HEART)\n';
+    const project: Project = { format: 1, name: '', items: [{ uid: 'u', item: 'bbc/microbit-v2', at: [0, 0], rot: 0, code, language: 'python' }], wires: [] };
+    load('bbc/microbit-v2');
+    const plan = planSwap(project, items, 'u', load('raspberry-pi/pico'), 'en', RESISTOR);
+    expect([plan.silent, plan.project.items[0]!.code, plan.project.items[0]!.language]).toEqual(['school', undefined, undefined]);
+    // An Arduino program goes on.
+    const sketch: Project = { ...project, items: [{ uid: 'u', item: 'bbc/microbit-v2', at: [0, 0], rot: 0, code: 'void setup() {}\nvoid loop() {}\n' }] };
+    expect(planSwap(sketch, items, 'u', load('raspberry-pi/pico'), 'en', RESISTOR).silent).toBeUndefined();
   });
   it('keeps the program from one Raspberry Pi to another', () => {
     const code = 'from gpiozero import LED\nLED(17).on()';

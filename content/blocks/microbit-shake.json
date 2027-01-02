@@ -1,0 +1,32 @@
+{
+ "id": "microbit-shake",
+ "topic": "sense",
+ "order": 31,
+ "title": {
+  "tr": "Sallayınca yüz değişsin",
+  "en": "Another face when shaken"
+ },
+ "summary": {
+  "tr": "Kartı sallayınca ekrandaki yüz şaşırır, bir saniye sonra yine güler.",
+  "en": "When you shake the board the face on the display is surprised. A second later it smiles again."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "shaken_at = -1000",
+   "loop": "if accelerometer.was_gesture(\"shake\"):\n    shaken_at = running_time()\ndisplay.show(Image.SURPRISED if running_time() - shaken_at < 1000 else Image.HAPPY)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "shaken_at = -1000",
+   "loop": "if accelerometer.was_gesture(\"shake\"):\n    shaken_at = running_time()\ndisplay.show(Image.SURPRISED if running_time() - shaken_at < 1000 else Image.HAPPY)"
+  }
+ }
+}

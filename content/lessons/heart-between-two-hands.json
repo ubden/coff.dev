@@ -1,0 +1,177 @@
+{
+ "id": "heart-between-two-hands",
+ "order": 947,
+ "minutes": 15,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "El ele yanan kalp",
+  "en": "Hold hands, light a heart"
+ },
+ "summary": {
+  "tr": "İki arkadaş kartın iki halkasını tutar; el ele verince devre tamamlanır, kalp yanar ve müzik çalar.",
+  "en": "Two friends each hold a ring of the board; when they join hands the circuit closes, a heart lights up and music plays."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hold hands, light a heart",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Herkese bir halka",
+    "en": "A ring for each of you"
+   },
+   "text": {
+    "tr": "Biriniz 0 halkasını, öbürünüz GND halkasını parmağıyla tutsun. Halkalar büyük olduğu için kablo bile gerekmez.",
+    "en": "One of you holds ring 0 with a finger, the other one ring GND. The rings are big, so you need no wire."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ],
+    [
+     "board",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boşta kalan ellerinizi birleştirin",
+    "en": "Join your free hands"
+   },
+   "text": {
+    "tr": "Kartın içindeki 10 megaohm'luk direnç 0 pinini 3,3 volta çeker. El ele verince akım bedeninizden GND'ye gider, gerilim düşer ve is_touched True olur.",
+    "en": "A 10 megohm resistor on the board pulls pin 0 to 3.3 volts. When you join hands, the current finds a way to GND through your bodies, the voltage drops, and is_touched becomes True."
+   }
+  },
+  {
+   "title": {
+    "tr": "Korkma, hiç duyulmaz",
+    "en": "Nothing to fear"
+   },
+   "text": {
+    "tr": "Büyük direnç akımı en çok 0,33 mikroamper yapar: küçük bir LED'in istediğinin on binde biri bile değil. Aynı şeyi prizle asla deneme.",
+    "en": "The large resistor keeps the current at 0.33 microamps at most, less than a ten-thousandth of what a small LED takes. Never try this with a wall socket."
+   }
+  },
+  {
+   "title": {
+    "tr": "Müzik halkaya karışmasın",
+    "en": "Keep the music out of the ring"
+   },
+   "text": {
+    "tr": "Müzik hoparlörle birlikte 0 pininden de çıkar, ama o halka elinizde. pin=None sesi yalnız hoparlöre yollar, wait=False ise program ezgiyi beklemeden ellerinize bakmayı sürdürsün diyedir.",
+    "en": "Music comes out of pin 0 as well as the speaker, but your hands are on that ring. pin=None sends the sound to the speaker only, and wait=False lets the program keep watching your hands while the tune plays."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nTUNE = [\"c4:2\", \"e4:2\", \"g4:2\", \"c5:4\"]\nholding = False\n\nwhile True:\n    touched = pin0.is_touched()\n    if touched and not holding:\n        display.show(Image.HEART)\n        music.play(TUNE, pin=None, wait=False)\n    elif holding and not touched:\n        display.clear()\n        music.stop()\n    holding = touched\n    sleep(50)\n",
+  "en": "from microbit import *\nimport music\n\nTUNE = [\"c4:2\", \"e4:2\", \"g4:2\", \"c5:4\"]\nholding = False\n\nwhile True:\n    touched = pin0.is_touched()\n    if touched and not holding:\n        display.show(Image.HEART)\n        music.play(TUNE, pin=None, wait=False)\n    elif holding and not touched:\n        display.clear()\n        music.stop()\n    holding = touched\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Halkayı beş kişi kurarsa yine yanar mı?",
+    "en": "Does it still light up with five people in a row?"
+   },
+   "answer": {
+    "tr": "Evet. Her beden direnç ekler, ama hepsi birlikte kartın 10 megaohm'undan çok küçük kalır. Biri elini bırakınca kalp söner.",
+    "en": "Yes. Every body adds resistance, but all together it stays far below the 10 megohms of the board. When one lets go, the heart goes dark."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.2,2": false
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P0"
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "board.2,2": true,
+    "board.0,1": true
+   },
+   "sounds": {
+    "board": [
+     255,
+     268
+    ]
+   }
+  },
+  {
+   "run": 0.75,
+   "sounds": {
+    "board": [
+     515,
+     532
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "board.2,2": true
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "board.2,2": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P0"
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "board.2,2": true
+   },
+   "sounds": {
+    "board": [
+     255,
+     268
+    ]
+   }
+  }
+ ]
+}

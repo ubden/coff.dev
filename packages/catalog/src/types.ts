@@ -203,6 +203,8 @@ export interface Aboard {
   i2c?: { addresses: string[]; source: string };
   /** The `id` of the display in `drawing` that shows its picture. */
   screen?: string;
+  /** The `id` of the lights in `drawing` that it lights, for "light-grid". */
+  lights?: string;
   /** How far the glass is turned on the board, clockwise, when the chip itself would show an upright picture. */
   turned?: 90 | 180 | 270;
   /** It has power only while this pin of the board is at `at`. Until the program sets the pin there is none, or some with `starts`. */

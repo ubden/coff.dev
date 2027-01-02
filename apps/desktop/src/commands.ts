@@ -1,4 +1,5 @@
 import type { Text } from '@coff/catalog';
+import { MICROBIT } from './commands-microbit.ts';
 import { PI } from './commands-pi.ts';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
@@ -237,10 +238,10 @@ const PYTHON = {
 } satisfies Record<string, Text>;
 
 /** Its words in the order in which they stand above: the useful ones of each kind come first. */
-export const PYTHON_ORDER: readonly string[] = Object.keys({ ...PYTHON, ...PI }).map((name) => `py ${name}`);
+export const PYTHON_ORDER: readonly string[] = Object.keys({ ...PYTHON, ...PI, ...MICROBIT }).map((name) => `py ${name}`);
 
 /** What the commands of a program do, in one sentence. The words of Python are found too, but are not in the list of those of Arduino. */
-export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object.fromEntries(Object.entries({ ...PYTHON, ...PI }).map(([name, words]) => [`py ${name}`, words]))) as Record<string, Text>, {
+export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object.fromEntries(Object.entries({ ...PYTHON, ...PI, ...MICROBIT }).map(([name, words]) => [`py ${name}`, words]))) as Record<string, Text>, {
   setup: t('Kart açılınca bir kez çalışır.', 'Runs once when the board starts.'),
   loop: t('setup bitince durmadan yeniden çalışır.', 'Runs again and again after setup.'),
   pinMode: t('Pinin çıkış mı giriş mi olacağını söyler: OUTPUT, INPUT ya da INPUT_PULLUP.', 'Says whether a pin is an output or an input: OUTPUT, INPUT or INPUT_PULLUP.'),
@@ -343,6 +344,9 @@ export function pythonCommand(source: string, name: string, owner?: string): str
     const made = new RegExp(`${it}\\s*=\\s*(?:[\\p{L}\\p{N}_]+\\.)*([\\p{L}\\p{N}_]+)\\(|${it}\\s*=\\s*(["'[])|\\b(open)\\([^\\n]*\\bas\\s+${owner}\\b`, 'u').exec(source);
     const cls = made?.[1] ?? made?.[3] ?? (made?.[2] === '[' ? 'list' : made?.[2] ? 'str' : undefined);
     if (owner === 'pico_led') tries.push(`LED.${name}`);
+    // `pin0`, `button_a`, `LAMP = pin0`
+    const ready = /^(?:pin(?=\d|_)|button(?=_))/.exec(new RegExp(`${it}\\s*=\\s*(?:microbit\\.)?(pin\\w+|button_[ab])\\b`, 'u').exec(source)?.[1] ?? owner)?.[0];
+    if (ready) tries.push(`${ready}.${name}`);
     if (cls) tries.push(`${KIN[cls] ?? (cls === 'open' ? 'file' : cls)}.${name}`);
     // utime is an old name of time.
     tries.push(`${owner}.${name}`, `${owner.replace(/^u/, '')}.${name}`);
@@ -355,7 +359,8 @@ export function pythonCommand(source: string, name: string, owner?: string): str
     if (/@(?:rp2\.)?asm_pio\b/.test(source)) tries.push(`asm_pio.${name}`);
     tries.push(name);
   }
-  // On a Raspberry Pi the same names belong to another library.
-  const all = /^[ \t]*(?:from|import)\s+gpiozero\b/m.test(source) ? tries.flatMap((n) => [`gpiozero.${n}`, n]) : tries;
+  // On a Raspberry Pi and on a micro:bit the same names belong to another library.
+  const home = /^[ \t]*(?:from|import)\s+gpiozero\b/m.test(source) ? 'gpiozero' : /^[ \t]*(?:from|import)\b[^\n#]*\b(?:microbit|music|speech|radio|log|power)\b/m.test(source) ? 'microbit' : undefined;
+  const all = home ? tries.flatMap((n) => [`${home}.${n}`, n]) : tries;
   return all.map((n) => `py ${n}`).find((n) => COMMANDS[n]);
 }

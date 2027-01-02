@@ -1,5 +1,6 @@
 import type { Text } from '@coff/catalog';
 import { ARDUINO as ARDUINO_3, missingHere, placeOf } from './linux/known.ts';
+import { ARDUINO as ARDUINO_SCHOOL, ITS_OWN, missingAtSchool, placeAtSchool } from './microbit/known.ts';
 import { libraries, LIBRARY } from './native.ts';
 import { era } from './value.ts';
 
@@ -22,6 +23,8 @@ const COMPUTER = new Set('RPi gpiozero numpy pandas matplotlib tkinter turtle py
 /** Why there is no module of this name. */
 export function missing(name: string, family: string): Text | undefined {
   if (family === 'linux') return libraries(family).has(name) ? undefined : missingHere(name);
+  if (family === 'microbit') return libraries(family).has(name) ? undefined : missingAtSchool(name, (n) => LIBRARY.has(n) || HARDWARE.has(n) || LATER.has(n)) ?? fromElsewhere(name);
+  if (ITS_OWN.has(name)) return { tr: `${name} modülü yalnız BBC micro:bit kartında vardır. Programı orada çalıştır ya da bu kartın kendi modüllerini kullan: from machine import Pin`, en: `Only the BBC micro:bit has the module ${name}. Run the program there, or use the modules of this board: from machine import Pin` };
   const lib = LIBRARY.get(name);
   if (lib) {
     // It is known, but the board is of another kind.
@@ -34,6 +37,9 @@ export function missing(name: string, family: string): Text | undefined {
   if (PUT.has(name) || DRIVERS.has(name)) return { tr: `${name} modülü Coff'ta hazır gelmiyor. Gerçek karta da ayrıca yüklenir. Dosyan varsa kütüphanelere ekle.`, en: `The module ${name} does not come with Coff. On a real board it has to be put there first as well. If you have its file, add it to the libraries.` };
   if (HARDWARE.has(name)) return { tr: `${name} modülü Coff'ta henüz çalışmıyor. Gerçek kartta var.`, en: `The module ${name} does not work in Coff yet. A real board has it.` };
   if (LATER.has(name)) return { tr: `${name} modülü Coff'ta yok. Gerçek kartta vardır ya da karta ayrıca yüklenebilir.`, en: `Coff has no module ${name}. A real board has it, or it can be put on the board.` };
+  return fromElsewhere(name);
+}
+const fromElsewhere = (name: string): Text | undefined => {
   if (COMPUTER.has(name)) return { tr: `${name} bilgisayardaki Python'un modülüdür. Kartlarda çalışan MicroPython'da yoktur.`, en: `${name} is a module for Python on a computer. MicroPython, which runs on boards, does not have it.` };
   return undefined;
 }
@@ -54,7 +60,8 @@ const LEFT_OUT: Record<string, [tr: string, en: string] | null> = {
 };
 export function leftOut(name: string): Text | undefined {
   if (era.three || !(name in LEFT_OUT)) return undefined;
-  const more = LEFT_OUT[name];
+  // The micro:bit has no clock that knows the day.
+  const more = era.school && name === 'strftime' ? null : LEFT_OUT[name];
   return {
     tr: `${name} bilgisayardaki Python'da vardır, kartlarda çalışan MicroPython'da yoktur.${more ? ` ${more[0]}` : ''}`,
     en: `Python on a computer has ${name}, but MicroPython, which runs on boards, does not.${more ? ` ${more[1]}` : ''}`,
@@ -66,7 +73,7 @@ const ARDUINO: Record<string, string> = {
   true: 'True', TRUE: 'True', false: 'False', FALSE: 'False', null: 'None', none: 'None', NULL: 'None', nullptr: 'None', digitalWrite: 'pin.value(1)', digitalRead: 'pin.value()', pinMode: 'Pin(15, Pin.OUT)', analogRead: 'ADC(26).read_u16()', analogWrite: 'PWM(pin).duty_u16(32768)', delay: 'time.sleep_ms(500)', delayMicroseconds: 'time.sleep_us(10)', millis: 'time.ticks_ms()', micros: 'time.ticks_us()', Serial: 'print("...")', HIGH: '1', LOW: '0', OUT: 'Pin.OUT', IN: 'Pin.IN', PULL_UP: 'Pin.PULL_UP', PULL_DOWN: 'Pin.PULL_DOWN', IRQ_FALLING: 'Pin.IRQ_FALLING', IRQ_RISING: 'Pin.IRQ_RISING', OUTPUT: 'Pin.OUT', INPUT: 'Pin.IN', INPUT_PULLUP: 'Pin.PULL_UP', LED_BUILTIN: 'Pin("LED")', printf: 'print("...")', println: 'print("...")',
 };
 export const arduino = (name: string): Text | undefined => {
-  const list = era.three ? ARDUINO_3 : ARDUINO;
+  const list = era.three ? ARDUINO_3 : era.school ? ARDUINO_SCHOOL : ARDUINO;
   return Object.hasOwn(list, name) ? { tr: `${name} adı bilinmiyor. Python'da şöyle yazılır: ${list[name]}`, en: `The name ${name} is not known. Python writes it like this: ${list[name]}` } : undefined;
 };
 
@@ -77,6 +84,7 @@ const PLACES: Record<string, string> = {
 /** The line that is missing at the top of the program: `import time`. */
 export function forgotten(name: string): string | undefined {
   if (era.three) return libraries('linux').has(name) && !/^[A-Z]/.test(name) ? `import ${name}` : placeOf(name);
+  if (era.school) return libraries('microbit').has(name) ? `import ${name}` : placeAtSchool(name);
   if (LIBRARY.has(name) || HARDWARE.has(name)) return `import ${name}`;
   return Object.hasOwn(PLACES, name) ? `from ${PLACES[name]} import ${name}` : undefined;
 }

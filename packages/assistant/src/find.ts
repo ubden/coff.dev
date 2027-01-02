@@ -124,7 +124,7 @@ export function tellFaults(all: Fault[], message: string, lang: Lang): string {
   return (found.length ? found.flatMap((f) => [`# ${f.title[lang]}`, f.meaning[lang], ...f.fix.map((x, i) => `${i + 1}. ${x[lang]}`), '']) : ['Nothing found.']).join('\n');
 }
 
-const IN = { arduino: '', python: ' [MicroPython]', linux: ' [Python 3, Raspberry Pi]' } as const;
+const IN = { arduino: '', python: ' [MicroPython]', linux: ' [Python 3, Raspberry Pi]', microbit: ' [MicroPython]' } as const;
 /** One line for each built in library: `Servo  Servo.h  Servo motors`. */
 export const libraryLines = (list: readonly BuiltIn[], lang: Lang): string[] =>
   list.map((l) => `${l.name}  ${l.heads.join(' ')}  ${l.about[lang]}${IN[l.language]}${l.chips ? ` [${boardsWith(l)![lang]}]` : ''}`);

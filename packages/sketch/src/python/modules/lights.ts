@@ -24,7 +24,7 @@ const output = (m: Runner, p: Pin, high: boolean): Pin => {
 /** Where red, green, blue and white stand among the bytes of one light. */
 const ORDER = [1, 0, 2, 3] as const;
 
-class Strip extends Instance {
+export class Strip extends Instance {
   readonly pin: Pin;
   readonly n: number;
   readonly bpp: number;
@@ -89,21 +89,25 @@ class Strip extends Instance {
     if (!chained && this.n < there && bytes.some((b) => b)) m.world.note('neopixel count', `Parçada ${there} ışık var, program ise ${this.n} ışık yazıyor. Gerisi karanlık kalır.`, `The part has ${there} lights, but the program says ${this.n}. The others stay dark.`);
   }
 }
+/** What a strip of lights can do. */
+export const STRIP: Table = {
+  n: field((_, s: Strip) => s.n),
+  bpp: field((_, s: Strip) => s.bpp),
+  buf: field((_, s: Strip) => s.buf),
+  '__len__()': (_: Runner, s: Strip) => s.n,
+  '__getitem__(i)': (m: Runner, s: Strip, i: Value) => s.get(m, int(i)),
+  '__setitem__(i, v)': (m: Runner, s: Strip, i: Value, v: Value) => s.set(m, int(i), v),
+  'fill(v)': (m: Runner, s: Strip, v: Value) => s.fill(m, v),
+  'write()': (m: Runner, s: Strip) => s.write(m),
+};
 register('neopixel', {
   NeoPixel: kind(
     'NeoPixel(pin, n, bpp=3, timing=1)',
     (m: Runner, cls: Class, pin: Value, n: Value, bpp: Value, timing: Value) => new Strip(cls, output(m, pinObject(m, pin, (p) => `NeoPixel(Pin(${p}), ${Number(n)})`), false), int(n), int(bpp), !m.truth(timing) && typeof timing !== 'object'),
     {
       ORDER: field((m) => m.tuple([...ORDER])),
-      n: field((_, s: Strip) => s.n),
-      bpp: field((_, s: Strip) => s.bpp),
       pin: field((_, s: Strip) => s.pin),
-      buf: field((_, s: Strip) => s.buf),
-      '__len__()': (_: Runner, s: Strip) => s.n,
-      '__getitem__(i)': (m: Runner, s: Strip, i: Value) => s.get(m, int(i)),
-      '__setitem__(i, v)': (m: Runner, s: Strip, i: Value, v: Value) => s.set(m, int(i), v),
-      'fill(v)': (m: Runner, s: Strip, v: Value) => s.fill(m, v),
-      'write()': (m: Runner, s: Strip) => s.write(m),
+      ...STRIP,
     },
   ),
 });

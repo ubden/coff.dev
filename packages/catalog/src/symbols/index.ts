@@ -96,9 +96,10 @@ type ParamsOf<K extends SymbolName> = (typeof SYMBOLS)[K] extends SymbolDef<infe
  * - `turn` turns the knob of a potentiometer, `turn:notches` one that a chip counts;
  * - `stick` pushes a stick to the side or down, `feel:touch` lays a finger on a sensor, `finger` one on a display;
  * - `feel:keys=3` is the third button of a chip that counts its buttons itself;
+ * - `touch:P0` lays a finger on a gold pad of a board whose program feels for one;
  * - `reset` starts the program of the board again.
  */
-export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}` | `feel:${SenseName}=${number}`;
+export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}` | `feel:${SenseName}=${number}` | `touch:${string}`;
 
 interface Placed {
   at: Point;
@@ -109,7 +110,7 @@ interface Placed {
   title?: Text;
   info?: Text;
   hand?: HandSpot;
-  /** A button on a board whose pin has a resistor to plus next to it. */
+  /** A button or a pad on a board whose pin has a resistor to plus next to it. */
   pulled?: boolean;
   /** The button joins its pin with the supply and not with ground. The resistor then goes to ground. */
   high?: boolean;

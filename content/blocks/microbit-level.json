@@ -1,0 +1,30 @@
+{
+ "id": "microbit-level",
+ "topic": "sense",
+ "order": 32,
+ "title": {
+  "tr": "Su terazisi",
+  "en": "A spirit level"
+ },
+ "summary": {
+  "tr": "Kartı eğdiğin yöne doğru bir nokta kayar. Kart düz durunca nokta ortadadır.",
+  "en": "A dot moves to the side to which you tilt the board. While the board lies flat it stays in the middle."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "loop": "# 1000, çeyrek tur demektir: nokta ortadan en çok iki ışık uzaklaşır.\nx = 2 + max(-2, min(2, accelerometer.get_x() // 250))\ny = 2 + max(-2, min(2, accelerometer.get_y() // 250))\ndisplay.clear()\ndisplay.set_pixel(x, y, 9)\nsleep(20)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "loop": "# 1000 is a quarter turn: the dot goes at most two lights away from the middle.\nx = 2 + max(-2, min(2, accelerometer.get_x() // 250))\ny = 2 + max(-2, min(2, accelerometer.get_y() // 250))\ndisplay.clear()\ndisplay.set_pixel(x, y, 9)\nsleep(20)"
+  }
+ }
+}

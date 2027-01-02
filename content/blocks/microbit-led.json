@@ -1,0 +1,49 @@
+{
+ "id": "microbit-led",
+ "topic": "light",
+ "order": 31,
+ "title": {
+  "tr": "Pindeki LED yanıp sönsün",
+  "en": "Blink an LED on a pin"
+ },
+ "summary": {
+  "tr": "Bir pine bağlı LED yarım saniye yanar, yarım saniye söner. LED’e bir direnç gerekir.",
+  "en": "An LED on a pin is on for half a second and off for half a second. It needs a resistor."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm"
+  ],
+  "category": "led"
+ },
+ "slots": [
+  {
+   "name": "LED",
+   "title": {
+    "tr": "LED",
+    "en": "LED"
+   },
+   "can": "digital",
+   "part": "A"
+  }
+ ],
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "LED = {{LED}}",
+   "loop": "LED.write_digital(running_time() // 500 % 2)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "LED = {{LED}}",
+   "loop": "LED.write_digital(running_time() // 500 % 2)"
+  }
+ }
+}

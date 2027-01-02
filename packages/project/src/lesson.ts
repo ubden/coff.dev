@@ -209,9 +209,9 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   }
   if (problems.length) return problems;
 
-  // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone.
+  // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone, and several boards talk without a wire.
   const nets = buildNets(lesson.project, items);
-  if (lesson.project.items.length > 1) for (const i of lesson.project.items) if (items.get(i.item)!.pins.length && !items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
+  if (lesson.project.items.length > 1 && lesson.project.items.some((i) => items.get(i.item)!.kind !== 'board')) for (const i of lesson.project.items) if (items.get(i.item)!.pins.length && !items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
   for (const f of checkProject(lesson.project, items)) if (f.level !== 'info') bad(`the circuit has the warning "${f.rule}": ${f.text.en}`);
   return problems;
 }

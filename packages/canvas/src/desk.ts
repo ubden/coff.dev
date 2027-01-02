@@ -7,6 +7,7 @@ import {
   freshId,
   GRID,
   gripAt,
+  isHeard,
   itemGrips,
   lampState,
   pinDirection,
@@ -907,8 +908,8 @@ export class Desk {
           this.lightUp(light, color, level, at, marks, shine);
         }
         // Buttons that are pressed. What moves shows itself how it stands.
-        for (const grip of view.grips) if (grip.does === 'press' && this.live.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, Math.max(2, Math.min(...grip.size) * 0.7), PRESSED, 0.6);
-        const sound = item.category === 'sound' ? this.live.read(placed.uid, 'sound') : undefined;
+        for (const grip of view.grips) if ((grip.does === 'press' || grip.does === 'touch') && this.live.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, Math.max(2, Math.min(...grip.size) * 0.7), PRESSED, 0.6);
+        const sound = isHeard(item) ? this.live.read(placed.uid, 'sound') : undefined;
         if (sound?.on) {
           const [r, t] = [Math.min(...item.size) / 2, performance.now() / 600];
           for (let i = 0; i < 3; i++) {

@@ -1,0 +1,32 @@
+{
+ "id": "microbit-heart",
+ "topic": "display",
+ "order": 30,
+ "title": {
+  "tr": "Atan kalp",
+  "en": "A beating heart"
+ },
+ "summary": {
+  "tr": "Ekranda bir kalp yarım saniyede bir büyür ve küçülür.",
+  "en": "A heart on the display grows and shrinks every half second."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "BEAT = 500  # iki vuruş arası, milisaniye",
+   "loop": "if running_time() // BEAT % 2:\n    display.show(Image.HEART)\nelse:\n    display.show(Image.HEART_SMALL)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "BEAT = 500  # time between two beats, in milliseconds",
+   "loop": "if running_time() // BEAT % 2:\n    display.show(Image.HEART)\nelse:\n    display.show(Image.HEART_SMALL)"
+  }
+ }
+}

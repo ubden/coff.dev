@@ -80,7 +80,7 @@ export interface Block {
   slots?: Slot[];
   /** Place within its topic. */
   order?: number;
-  /** Families of chips that it works on: avr, esp32, esp8266, rp2040. Without it, on all of them. */
+  /** Families of chips that it works on: avr, esp32, esp8266, rp2040, or microbit for its own Python. Without it, on all of them. */
   chips?: string[];
   /** Constants that a person fills in, such as the name of a network. When the program has them, they stay. */
   own?: string[];

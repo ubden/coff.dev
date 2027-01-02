@@ -10,6 +10,9 @@ const thePin = (w: string) => trPin(w, 'i', 'ini');
 const onPin = (w: string) => trPin(w, 'de', 'inde');
 const toPin = (w: string) => trPin(w, 'e', 'ine');
 const ofPin = (w: string) => trPin(w, 'in', 'inin');
+/** "pin 9", "pin A0". On a micro:bit the name begins with the word: "pin0". */
+const enPin = (w: string) => (/^pin/.test(w) ? w : `pin ${w}`);
+const EnPin = (w: string) => (/^pin/.test(w) ? w : `Pin ${w}`);
 
 const andTr = (list: readonly string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} ve ${list.at(-1)}`);
 const andEn = (list: readonly string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
@@ -30,30 +33,30 @@ const does: Record<string, Text> = {
 export const CHECK = {
   write: (word: string) => t(`${word} yaz`, `Write ${word}`),
   writeAll: (word: string, n: number) => t(`${n} yerde ${word} yaz`, `Write ${word} in ${n} places`),
-  written: (n: string, word: string) => t(`Programdaki ${n}, bu kartta ${pinIs(word)}dir.`, `The ${n} in the program is pin ${word} of this board.`),
+  written: (n: string, word: string) => t(`Programdaki ${n}, bu kartta ${pinIs(word)}dir.`, `The ${n} in the program is ${enPin(word)} of this board.`),
   order: (call: string) => t(`Değerler ters yazılmış, önce pin gelir: ${call}.`, `The values are the wrong way round, the pin comes first: ${call}.`),
   turnRound: t('Yerlerini değiştir', 'Swap them'),
-  empty: (word: string, part: Text, other: string) => t(`Program ${thePin(word)} kullanıyor ama orada bir şey bağlı değil. ${part.tr} ${onPin(other)}.`, `The program uses pin ${word}, but nothing is connected there. ${part.en}: pin ${other}.`),
-  taken: (word: string, there: Text, part: Text, other: string) => t(`${onPin(word)} ${there.tr} var. ${part.tr} ${onPin(other)}.`, `${there.en} is on pin ${word}. ${part.en}: pin ${other}.`),
-  swapped: (a: Text, aPin: string, b: Text, bPin: string) => t(`İki pin yer değiştirmiş. ${a.tr}: ${pinIs(aPin)}. ${b.tr}: ${pinIs(bPin)}.`, `Two pins have changed places. ${a.en}: pin ${aPin}. ${b.en}: pin ${bPin}.`),
+  empty: (word: string, part: Text, other: string) => t(`Program ${thePin(word)} kullanıyor ama orada bir şey bağlı değil. ${part.tr} ${onPin(other)}.`, `The program uses ${enPin(word)}, but nothing is connected there. ${part.en}: ${enPin(other)}.`),
+  taken: (word: string, there: Text, part: Text, other: string) => t(`${onPin(word)} ${there.tr} var. ${part.tr} ${onPin(other)}.`, `${there.en} is on ${enPin(word)}. ${part.en}: ${enPin(other)}.`),
+  swapped: (a: Text, aPin: string, b: Text, bPin: string) => t(`İki pin yer değiştirmiş. ${a.tr}: ${pinIs(aPin)}. ${b.tr}: ${pinIs(bPin)}.`, `Two pins have changed places. ${a.en}: ${enPin(aPin)}. ${b.en}: ${enPin(bPin)}.`),
   swap: (a: string, b: string) => t(`${a} ile ${b} yer değiştirsin`, `Swap ${a} and ${b}`),
-  move: (other: string, can: string, to: string) => t(`${pinIs(other)} ${does[can]!.tr}, kabloyu ${toPin(to)} tak.`, `Pin ${other} ${does[can]!.en}, so put the wire into pin ${to}.`),
-  twice: (word: string, part: Text, other: string) => t(`${pinIs(word)} iki şey için yazılmış. Açıkta kalan bir uç var: ${part.tr}, ${pinIs(other)}.`, `Pin ${word} is written for two things. This one is left out: ${part.en}, pin ${other}.`),
+  move: (other: string, can: string, to: string) => t(`${pinIs(other)} ${does[can]!.tr}, kabloyu ${toPin(to)} tak.`, `${EnPin(other)} ${does[can]!.en}, so put the wire into ${enPin(to)}.`),
+  twice: (word: string, part: Text, other: string) => t(`${pinIs(word)} iki şey için yazılmış. Açıkta kalan bir uç var: ${part.tr}, ${pinIs(other)}.`, `${EnPin(word)} is written for two things. This one is left out: ${part.en}, ${enPin(other)}.`),
   writeFirst: (word: string) => t(`Birincisine ${word} yaz`, `Write ${word} for the first one`),
   writeSecond: (word: string) => t(`İkincisine ${word} yaz`, `Write ${word} for the second one`),
-  loose: (word: string, part: Text, pin: Text) => t(`Program ${onPin(word)} şunu arıyor: ${part.tr}. Ama onun ${pin.tr} ucuna kablo takılı değil. Oradan ${toPin(word)} bir kablo çek.`, `The program looks for this on pin ${word}: ${part.en}. But no wire is on its ${pin.en} pin. Run one from there to pin ${word}.`),
-  none: (word: string, near: readonly string[]) => t(`Bu kartta ${word} diye bir pin yok. En yakınları: ${andTr(near)}.`, `This board has no pin ${word}. The nearest are ${andEn(near)}.`),
+  loose: (word: string, part: Text, pin: Text) => t(`Program ${onPin(word)} şunu arıyor: ${part.tr}. Ama onun ${pin.tr} ucuna kablo takılı değil. Oradan ${toPin(word)} bir kablo çek.`, `The program looks for this on ${enPin(word)}: ${part.en}. But no wire is on its ${pin.en} pin. Run one from there to ${enPin(word)}.`),
+  none: (word: string, near: readonly string[]) => t(`Bu kartta ${word} diye bir pin yok. En yakınları: ${andTr(near)}.`, `This board has no ${enPin(word)}. The nearest are ${andEn(near)}.`),
   lightName: t('Bu kartın ışığı 25. pinde değil, WiFi çipinde. Programda pin numarası yerine adı yazılır.', 'The light of this board is not on pin 25 but on the WiFi chip. A program writes its name in place of a number.'),
-  cannot: (word: string, can: string, others: readonly string[]) => t(`${pinIs(word)} ${does[can]!.tr}.${others.length ? ` Bunu yapan pinler: ${orTr(others)}.` : ''}`, `Pin ${word} ${does[can]!.en}.${others.length ? ` Pins that do it: ${orEn(others)}.` : ''}`),
+  cannot: (word: string, can: string, others: readonly string[]) => t(`${pinIs(word)} ${does[can]!.tr}.${others.length ? ` Bunu yapan pinler: ${orTr(others)}.` : ''}`, `${EnPin(word)} ${does[can]!.en}.${others.length ? ` Pins that do it: ${orEn(others)}.` : ''}`),
   andWire: t(' Kabloyu da oraya tak.', ' Move the wire there too.'),
-  memory: (word: string, other: string | undefined) => t(`${pinIs(word)} kartın kendi belleğine bağlı. Kullanırsan program çalışmaz.${other ? ` Onun yerine ${toPin(other)} geç.` : ''}`, `Pin ${word} belongs to the memory of the board. The program stops when you use it.${other ? ` Take pin ${other} instead.` : ''}`),
-  wifi: (word: string, others: readonly string[]) => t(`WiFi açıkken ${pinIs(word)} gerilim ölçemez. Ölçebilenler: ${orTr(others)}.`, `Pin ${word} cannot measure while WiFi is on. These can: ${orEn(others)}.`),
-  noMode: (word: string) => t(`Program ${toPin(word)} sinyal veriyor ama onu hiç çıkış yapmamış. setup() içine pinMode ekle.`, `The program sends a signal to pin ${word} but never makes it an output. Add pinMode to setup().`),
-  asInput: (word: string, mode: string) => t(`Program ${toPin(word)} sinyal veriyor, burada ise onu giriş yapıyor. ${mode} yerine OUTPUT yaz.`, `The program sends a signal to pin ${word}, but makes it an input here. Write OUTPUT instead of ${mode}.`),
-  asInputPython: (word: string, part: Text) => t(`${onPin(word)} ${part.tr} var, ona sinyal vermek için Pin.OUT gerekir.`, `${part.en} is on pin ${word}. It takes Pin.OUT to send it a signal.`),
-  asOutput: (word: string, part: Text, mode: string) => t(`${part.tr} ${onPin(word)} ve program onu okuyor. Burada ise pin çıkış olmuş. Onun yerine ${mode} yaz.`, `${part.en} is on pin ${word} and the program reads it, but here the pin is an output. Write ${mode} instead.`),
+  memory: (word: string, other: string | undefined) => t(`${pinIs(word)} kartın kendi belleğine bağlı. Kullanırsan program çalışmaz.${other ? ` Onun yerine ${toPin(other)} geç.` : ''}`, `${EnPin(word)} belongs to the memory of the board. The program stops when you use it.${other ? ` Take ${enPin(other)} instead.` : ''}`),
+  wifi: (word: string, others: readonly string[]) => t(`WiFi açıkken ${pinIs(word)} gerilim ölçemez. Ölçebilenler: ${orTr(others)}.`, `${EnPin(word)} cannot measure while WiFi is on. These can: ${orEn(others)}.`),
+  noMode: (word: string) => t(`Program ${toPin(word)} sinyal veriyor ama onu hiç çıkış yapmamış. setup() içine pinMode ekle.`, `The program sends a signal to ${enPin(word)} but never makes it an output. Add pinMode to setup().`),
+  asInput: (word: string, mode: string) => t(`Program ${toPin(word)} sinyal veriyor, burada ise onu giriş yapıyor. ${mode} yerine OUTPUT yaz.`, `The program sends a signal to ${enPin(word)}, but makes it an input here. Write OUTPUT instead of ${mode}.`),
+  asInputPython: (word: string, part: Text) => t(`${onPin(word)} ${part.tr} var, ona sinyal vermek için Pin.OUT gerekir.`, `${part.en} is on ${enPin(word)}. It takes Pin.OUT to send it a signal.`),
+  asOutput: (word: string, part: Text, mode: string) => t(`${part.tr} ${onPin(word)} ve program onu okuyor. Burada ise pin çıkış olmuş. Onun yerine ${mode} yaz.`, `${part.en} is on ${enPin(word)} and the program reads it, but here the pin is an output. Write ${mode} instead.`),
   add: (what: string) => t(`${what} ekle`, `Add ${what}`),
-  floating: (word: string) => t(`Düğmeye basılmayınca ${ofPin(word)} değeri belli değil, rastgele 0 ya da 1 okunur.`, `While nobody presses the button, pin ${word} has no clear value and reads 0 or 1 at random.`),
+  floating: (word: string) => t(`Düğmeye basılmayınca ${ofPin(word)} değeri belli değil, rastgele 0 ya da 1 okunur.`, `While nobody presses the button, ${enPin(word)} has no clear value and reads 0 or 1 at random.`),
   pullUp: t(' INPUT_PULLUP yaz ya da pinle artı arasına 10 kΩ direnç koy.', ' Write INPUT_PULLUP, or put a resistor of 10 kΩ between the pin and plus.'),
   pullUpPython: t(' Pin.PULL_UP ekle ya da pinle artı arasına 10 kΩ direnç koy.', ' Add Pin.PULL_UP, or put a resistor of 10 kΩ between the pin and plus.'),
   turnButton: t(' INPUT yazıp pinle GND arasına 10 kΩ direnç koy ya da düğmenin öbür ucunu artıdan alıp GND\'ye bağla.', ' Write INPUT and put a resistor of 10 kΩ between the pin and GND, or move the other side of the button from plus to GND.'),
@@ -61,12 +64,12 @@ export const CHECK = {
   pullDown: (way: string | undefined) => (way ? t(` ${way} yaz ya da pinle GND arasına 10 kΩ direnç koy.`, ` Write ${way}, or put a resistor of 10 kΩ between the pin and GND.`) : t(' Pinle GND arasına 10 kΩ direnç koy ya da düğmenin öbür ucunu GND\'ye bağlayıp INPUT_PULLUP yaz.', ' Put a resistor of 10 kΩ between the pin and GND, or wire the button to GND and write INPUT_PULLUP.')),
   noInside: t(' Bu pinin içinde direnç yok: pinle artı arasına 10 kΩ direnç koy.', ' This pin has no resistor inside: put one of 10 kΩ between the pin and plus.'),
   noInsideDown: t(' Bu pinin içinde direnç yok: pinle GND arasına 10 kΩ direnç koy.', ' This pin has no resistor inside: put one of 10 kΩ between the pin and GND.'),
-  always: (word: string, mode: string) => t(`Düğme basılınca ${thePin(word)} artıya bağlıyor, ${mode} da onu zaten artıda tutuyor. Bu yüzden hep 1 okunur.`, `The button joins pin ${word} with plus, and ${mode} holds it at plus already. So it always reads 1.`),
-  never: (word: string, mode: string) => t(`Düğme basılınca ${thePin(word)} GND'ye bağlıyor, ${mode} da onu zaten orada tutuyor. Bu yüzden hep 0 okunur.`, `The button joins pin ${word} with GND, and ${mode} holds it there already. So it always reads 0.`),
+  always: (word: string, mode: string) => t(`Düğme basılınca ${thePin(word)} artıya bağlıyor, ${mode} da onu zaten artıda tutuyor. Bu yüzden hep 1 okunur.`, `The button joins ${enPin(word)} with plus, and ${mode} holds it at plus already. So it always reads 1.`),
+  never: (word: string, mode: string) => t(`Düğme basılınca ${thePin(word)} GND'ye bağlıyor, ${mode} da onu zaten orada tutuyor. Bu yüzden hep 0 okunur.`, `The button joins ${enPin(word)} with GND, and ${mode} holds it there already. So it always reads 0.`),
   address: (asked: string, part: Text, real: string) => t(`Program I2C hattında ${asked} adresini arıyor. ${part.tr} ${real} adresinde.`, `The program calls the I2C address ${asked}. ${part.en}: address ${real}.`),
   bus: (part: Text, sda: string, scl: string, ownSda: string, ownScl: string) => t(`${part.tr} şu pinlere bağlı: SDA ${sda}, SCL ${scl}. Program ise SDA için ${ownSda}, SCL için ${ownScl} pinini kullanıyor.`, `${part.en} is wired to these pins: SDA ${sda}, SCL ${scl}. The program uses ${ownSda} for SDA and ${ownScl} for SCL.`),
   busSwapped: (part: Text) => t(`SDA ve SCL kabloları yer değiştirmiş: ${part.tr}.`, `The wires SDA and SCL have changed places: ${part.en}.`),
-  busWire: (sda: string, scl: string) => t(` Kabloları değiştir: SDA ${toPin(sda)}, SCL ${toPin(scl)}.`, ` Change the wires: SDA goes to pin ${sda}, SCL to pin ${scl}.`),
+  busWire: (sda: string, scl: string) => t(` Kabloları değiştir: SDA ${toPin(sda)}, SCL ${toPin(scl)}.`, ` Change the wires: SDA goes to ${enPin(sda)}, SCL to ${enPin(scl)}.`),
 };
 
 export const LIST = {
@@ -99,7 +102,7 @@ export const LIST = {
     const front = pins.slice(0, -1).join(', '), last = pins.at(-1)!;
     return t(`${front} ve ${last}${/^\d+$/.test(last) ? '. pinler' : ' pinleri'}`, `pins ${front} and ${last}`);
   },
-  onPin: (word: string) => t(pinIs(word), `pin ${word}`),
+  onPin: (word: string) => t(pinIs(word), `${enPin(word)}`),
   adds: (what: readonly string[]) => t(`Eksik olanlar da eklenir:\n${what.join('\n')}`, `What is missing is added too:\n${what.join('\n')}`),
   missingWire: (wires: readonly (readonly [string, string])[]) => t(`Eksik kablo: ${wires.map(([a, b]) => `${a} → ${b}`).join(', ')}.`, `Missing wire: ${wires.map(([a, b]) => `${a} → ${b}`).join(', ')}.`),
 };

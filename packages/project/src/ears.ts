@@ -120,6 +120,9 @@ function steady(rises: readonly number[]): number {
   return gaps.at(-1)!;
 }
 
+/** Whether people can hear it: a buzzer, a speaker, or a board with a speaker on it. */
+export const isHeard = (item: Item): boolean => item.category === 'sound' || !!item.aboard?.some((a) => a.works?.as === 'pin-speaker');
+
 /** The pins of a part that makes a sound, and the ear that listens to it. Undefined for all others. */
 export function earOf(item: Item): { plus: string; minus: string; ear: Ear } | undefined {
   const switched = item.works?.as === 'switched';

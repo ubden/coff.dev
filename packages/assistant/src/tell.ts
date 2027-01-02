@@ -2,6 +2,7 @@ import { controlSense, isOwn, LIMITS, limitOf, senseOf, titleOf, type Item, type
 import { checkProject, isKnob, tellCircuit, type Finding, type Items, type Project } from '@coff/project';
 import { boardOf, doesHere, isIdle, runsLinux, runsSketches, speaksChip, speaksPython } from '@coff/sketch';
 import { tellInstead, type Found, type Listed } from './find.ts';
+import { placesOn } from './hands.ts';
 import type { Report, Sight } from './work.ts';
 
 const figure = (n: number, lang: Lang) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumSignificantDigits: 4 });
@@ -23,7 +24,7 @@ export function tellItem(item: Item, lang: Lang): string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const lines = [`# ${item.brand === 'Generic' || item.name.startsWith(item.brand) ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
   const board = item.kind === 'board' ? boardOf(item) : undefined;
-  if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: ${runsLinux(item) ? 'Python 3' : `Arduino C++${speaksPython(item) ? ', MicroPython' : ''}${speaksChip(boardOf(item)) ? ', assembly' : ''}`}.`);
+  if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: ${runsLinux(item) ? 'Python 3' : `Arduino C++${speaksPython(item) ? ', MicroPython' : ''}${speaksChip(boardOf(item)) ? ', assembly' : ''}`}.${boardOf(item, 'python')?.chip.family === 'microbit' ? t(' Python programları from microbit import * ile başlar, machine içinde Pin yoktur.', ' Programs in Python begin with from microbit import *, and machine has no Pin.') : ''}`);
   if (isIdle(item)) lines.push(`${t('Simülatörde', 'In the simulator')}: ${doesHere(item)[lang]}`);
 
   const limits = (Object.keys(item.limits) as LimitName[]).flatMap((name) => {
@@ -59,6 +60,7 @@ export function tellItem(item: Item, lang: Lang): string {
   const senses = [...(item.senses ?? []).map(senseOf), ...(item.own?.controls ?? []).map(controlSense)].map((s) => `- ${s.id}: ${s.title[lang]}, ${'buttons' in s && s.buttons ? s.buttons.map((b, i) => `${i + 1} = ${typeof b === 'string' ? b : b[lang]}`).join(', ') : `${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}`}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
   if (item.varies) senses.push(`- ${t('0 ile 1 arasında bir sayı', 'a number from 0 to 1')} (${item.varies.what[lang]}): ${item.varies.steps.map((s, i, all) => `${figure(i / (all.length - 1), lang)} = ${s.label[lang]}, ${figure(s.ohms, lang)} Ω`).join('; ')}${item.varies.steps.some((s) => s.lux) ? t('. {"lux": 100} de olur', '. {"lux": 100} works too') : ''}`);
   else if (item.contacts && !item.pins.some((p) => p.kind === 'supply')) senses.push(isKnob(item) ? t('- 0 ile 1 arasında bir sayı çevirir', '- a number from 0 to 1 turns it') : t('- true basar ya da öbür yana alır, false bırakır', '- true presses or flips it, false lets go'));
+  for (const word of ['pressed', 'touched'] as const) for (const { pin, title } of placesOn(item, word)) senses.push(`- "${word}": ["${pin}"]${title ? `: ${title[lang]}` : ''}`);
   if (senses.length) lines.push('', `## ${t('Elle değiştirilebilenler', 'What hands can change')} (hold)`, ...senses);
   if (item.i2c) lines.push('', `I2C: ${item.i2c.addresses.join(', ') || t('adrese programı karar verir', 'its program decides about the address')}`);
   if (item.guide?.length) lines.push('', `## ${t('Nasıl bağlanır', 'How to wire it')}`, ...item.guide.map((g, i) => `${i + 1}. ${g.text[lang]}`));

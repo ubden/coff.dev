@@ -1,0 +1,36 @@
+{
+ "id": "microbit-radio",
+ "topic": "radio",
+ "order": 30,
+ "title": {
+  "tr": "Radyoyla gülümse",
+  "en": "A smile by radio"
+ },
+ "summary": {
+  "tr": "A düğmesine basınca bir mesaj gider, aynı programı çalıştıran öteki micro:bit gülümser. B düğmesi ekranı siler.",
+  "en": "Button A sends a message, and every other micro:bit with the same program smiles. Button B clears the display."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*",
+    "radio"
+   ],
+   "top": "GROUP = 7  # iki kartta da aynı sayı olmalı",
+   "setup": "radio.config(group=GROUP)\nradio.on()",
+   "loop": "if button_a.was_pressed():\n    radio.send(\"smile\")\nif button_b.was_pressed():\n    display.clear()\nif radio.receive() == \"smile\":\n    display.show(Image.HAPPY)"
+  },
+  "en": {
+   "include": [
+    "microbit.*",
+    "radio"
+   ],
+   "top": "GROUP = 7  # both boards need the same number",
+   "setup": "radio.config(group=GROUP)\nradio.on()",
+   "loop": "if button_a.was_pressed():\n    radio.send(\"smile\")\nif button_b.was_pressed():\n    display.clear()\nif radio.receive() == \"smile\":\n    display.show(Image.HAPPY)"
+  }
+ }
+}

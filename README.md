@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>604 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>610 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -129,7 +129,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - Machine code runs on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. The USB of the ATmega32U4 is missing, so `Serial` of a compiled Leonardo program stays silent and `Serial1` works. Assembly runs on its own, not within an Arduino program. [What the chip does and what not](docs/machine-code.md#what-does-not-work).
 - Tasks, queues, semaphores and timers of FreeRTOS run on the ESP32 (on both cores) and on the Uno. Nobody counts the bytes on the stack of a task, so a stack that is a little too small goes unnoticed.
 - A board can be the one that answers on I2C on every chip, on SPI only on boards with an AVR, an ESP32 or a chip of the Pico. CAN and RS-485 are not there yet.
-- MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
+- MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico. The BBC micro:bit V2 runs its own, with `from microbit import *`: [what works and what differs](docs/microbit.md).
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, and of the [drivers of ESP-IDF](docs/esp-idf.md) those for pins, PWM, analog inputs, I2C, serial lines and sound. `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` and the WiFi of ESP-IDF are not there yet.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
 - 1127 of the 1647 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
@@ -171,7 +171,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `firmware/` | What shows the pins of a real board: an Arduino library, and a Python file for the Raspberry Pi |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how [machine code](docs/machine-code.md) and programs for [ESP-IDF](docs/esp-idf.md) run, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how [machine code](docs/machine-code.md), programs for [ESP-IDF](docs/esp-idf.md) and the Python of the [micro:bit](docs/microbit.md) run, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

@@ -26,7 +26,7 @@ export abstract class Lean extends Registers {
   private leaned = 0;
   private turns: readonly number[] = [0, 0];
   /** Since when somebody shakes it, and the knocks that were counted. */
-  private shaken: number | undefined;
+  protected shaken: number | undefined;
   private knocks = 0;
 
   /** To be called first in `start`. */

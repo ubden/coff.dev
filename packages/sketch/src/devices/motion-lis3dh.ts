@@ -20,6 +20,9 @@ interface Alarm {
  */
 export class Lis3dh extends Lean {
   protected override readonly goes = 0x40;
+  /** For its relatives: the steps, and the name in hints. */
+  protected readonly finest: readonly number[] = FINEST;
+  protected readonly called: string = 'LIS3DH';
   private readonly taps = new Taps();
   private began = 0;
   private seen = 0;
@@ -68,7 +71,7 @@ export class Lis3dh extends Lean {
   private measure(): void {
     const { memory } = this;
     const coarse = memory[0x20]! & 8 ? 4 : memory[0x23]! & 8 ? 0 : 2;
-    const step = (FINEST[this.range]! / 1000) * 2 ** coarse;
+    const step = (this.finest[this.range]! / 1000) * 2 ** coarse;
     const most = 2048 >> coarse;
     this.pull().forEach((g, i) => {
       const v = Math.max(-most, Math.min(most - 1, Math.round(g / step)));
@@ -168,7 +171,7 @@ export class Lis3dh extends Lean {
       return found;
     }
     if (at >= 0x28 && at <= 0x2d && !again) {
-      if (!this.hertz) this.advice = { tr: 'LIS3DH açılınca ölçmez, bu yüzden hep 0 verir. 0x20 yazmacına 0x57 yaz, sonra saniyede 100 kez ölçer. Kütüphanede bunu begin() yapar.', en: 'The LIS3DH does not measure after switching on, so it always gives 0. Write 0x57 to its register 0x20 and it measures 100 times a second. In the library begin() does this.' };
+      if (!this.hertz) this.advice = { tr: `${this.called} açılınca ölçmez, bu yüzden hep 0 verir. 0x20 yazmacına 0x57 yaz, sonra saniyede 100 kez ölçer. Kütüphanede bunu begin() yapar.`, en: `The ${this.called} does not measure after switching on, so it always gives 0. Write 0x57 to its register 0x20 and it measures 100 times a second. In the library begin() does this.` };
       else if (fresh > 0) this.measure();
       this.seen = count;
       this.show();

@@ -9,6 +9,7 @@ import { TfLuna } from './motion-luna.ts';
 import { Vl6180x } from './motion-near.ts';
 import { Mpr121 } from './motion-touch.ts';
 import { Lis3dh } from './motion-lis3dh.ts';
+import { Lsm303agr } from './motion-lsm303agr.ts';
 import { Lsm6ds3 } from './motion-lsm6ds3.ts';
 import { Mpu9250 } from './motion-mpu9250.ts';
 
@@ -21,6 +22,7 @@ export const MOTION: Kinds = {
   qmc5883l: Qmc5883l,
   hmc5883l: Hmc5883l,
   lis3dh: Lis3dh,
+  lsm303agr: Lsm303agr,
   lsm6ds3: Lsm6ds3,
   vl53l1x: Vl53l1x,
   vl6180x: Vl6180x,

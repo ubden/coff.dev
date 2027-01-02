@@ -1,4 +1,5 @@
 import type { Text } from '@coff/catalog';
+import { elsewhereAtSchool } from './microbit/known.ts';
 
 /**
  * Names of the hardware modules that exist on another board, in another library or in Arduino, and what to write instead.
@@ -95,6 +96,7 @@ TABLE['machine']!['mem8'] = TABLE['machine']!['mem16'] = TABLE['machine']!['mem3
 
 /** `of`: the name of the class or the module. */
 export function elsewhere(of: string, name: string, family: string): Text | undefined {
+  if (family === 'microbit') return elsewhereAtSchool(of, name);
   const list = Object.hasOwn(TABLE, of) ? TABLE[of]! : undefined;
   const o = list && Object.hasOwn(list, name) ? list[name]! : undefined;
   return o && !o.not?.includes(family) ? { tr: o.tr, en: o.en } : undefined;

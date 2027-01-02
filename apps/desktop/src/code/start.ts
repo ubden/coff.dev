@@ -1,6 +1,15 @@
 import { colorLight, type Item } from '@coff/catalog';
 import { boardOf, type Language } from '@coff/sketch';
 
+/** The language of the first program on this board, where it is not that of an Arduino: schools use a micro:bit with its own Python. */
+export const startsIn = (item: Item): Language | undefined => (boardOf(item, 'python')?.chip.family === 'microbit' ? 'python' : undefined);
+
+/** What a micro:bit starts with: it already does something, and the button shows how to go on. */
+export const STARTER_MICROBIT = {
+  tr: 'from microbit import *\n\n# Buradaki komutlar yukarıdan aşağıya bir kez çalışır.\ndisplay.show(Image.HEART)\n\nwhile True:\n    # Buradakiler durmadan tekrarlanır.\n    if button_a.was_pressed():\n        display.scroll("Merhaba")\n        display.show(Image.HEART)\n    sleep(100)\n',
+  en: 'from microbit import *\n\n# These commands run once, from top to bottom.\ndisplay.show(Image.HEART)\n\nwhile True:\n    # These run again and again.\n    if button_a.was_pressed():\n        display.scroll("Hello")\n        display.show(Image.HEART)\n    sleep(100)\n',
+};
+
 /** A first program that blinks the light on the board itself, so nothing has to be wired. Undefined for a board without a light. */
 export function blinkFor(item: Item, language: Language): { tr: string; en: string } | undefined {
   const board = boardOf(item, language);
@@ -14,6 +23,26 @@ export function blinkFor(item: Item, language: Language): { tr: string; en: stri
   const { light: lamp, wakes } = board.chip;
   const power = at !== undefined && lamp?.data === at && (language === 'python' || !wakes?.includes(lamp.feeds)) ? lamp.feeds : undefined;
   const both = (write: (say: (tr: string, en: string) => string) => string) => ({ tr: write((tr) => tr), en: write((_, en) => en) });
+  // LED_BUILTIN of a micro:bit is a pin without a light. One of its 25 lights hangs between a row and a column.
+  if (startsIn(item))
+    return both(
+      (say) => `const int ROW_PIN = 21;  // ${say('ekranın ilk satırı', 'the first row of the display')}
+const int COL_PIN = 4;   // ${say('ilk sütun: ışık LOW olunca yanar', 'the first column: the light needs LOW here')}
+
+void setup() {
+  pinMode(ROW_PIN, OUTPUT);
+  pinMode(COL_PIN, OUTPUT);
+  digitalWrite(COL_PIN, LOW);
+}
+
+void loop() {
+  digitalWrite(ROW_PIN, HIGH);
+  delay(500);  // ${say('yarım saniye bekle', 'wait for half a second')}
+  digitalWrite(ROW_PIN, LOW);
+  delay(500);
+}
+`,
+    );
   if (language === 'arduino')
     return both((say) =>
       at !== undefined

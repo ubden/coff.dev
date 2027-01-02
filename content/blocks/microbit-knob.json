@@ -1,0 +1,48 @@
+{
+ "id": "microbit-knob",
+ "topic": "sense",
+ "order": 36,
+ "title": {
+  "tr": "Potansiyometreyi ekranda göster",
+  "en": "Show a knob on the display"
+ },
+ "summary": {
+  "tr": "Potansiyometreyi çevirdikçe ekrandaki sütunlar dolar: 0 boş, 1023 dolu.",
+  "en": "The columns of the display fill up as you turn the knob: 0 is empty, 1023 is full."
+ },
+ "parts": {
+  "ids": [
+   "generic/potentiometer"
+  ]
+ },
+ "slots": [
+  {
+   "name": "KNOB",
+   "title": {
+    "tr": "Potansiyometre",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "2"
+  }
+ ],
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "KNOB = {{KNOB}}",
+   "loop": "full = KNOB.read_analog() * 5 // 1000  # kaç sütun dolacak: 0 ile 5\nfor x in range(5):\n    for y in range(5):\n        display.set_pixel(x, y, 9 if x < full else 0)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "KNOB = {{KNOB}}",
+   "loop": "full = KNOB.read_analog() * 5 // 1000  # how many columns are full: 0 to 5\nfor x in range(5):\n    for y in range(5):\n        display.set_pixel(x, y, 9 if x < full else 0)"
+  }
+ }
+}

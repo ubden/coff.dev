@@ -233,7 +233,7 @@ export class TwoWire {
   }
 
   /** Bytes that fit into one message. */
-  static room = (m: Machine): number => ({ avr: 32, esp32: 128, esp8266: 128, rp2040: 256, linux: 255, other: 255 })[m.world.chip.family];
+  static room = (m: Machine): number => ({ avr: 32, esp32: 128, esp8266: 128, rp2040: 256, linux: 255, microbit: 255, other: 255 })[m.world.chip.family];
   room(m: Machine): number {
     return this.of(m).room ?? TwoWire.room(m);
   }

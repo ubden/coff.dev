@@ -1,6 +1,6 @@
 import type { DeviceName, Item, Pin, PropValues, SenseName, Text } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
-import type { OwnPins, Picture, PinHand, Swing } from '@coff/project';
+import type { OwnPins, Picture, PinHand, Sound, Swing } from '@coff/project';
 import type { Talk } from '../talk.ts';
 
 /** A pin of a part that understands messages. */
@@ -30,6 +30,8 @@ export interface Site {
   level(pin: string): number | undefined;
   /** Sets one of its outputs. `volts`: how high a 1 is. */
   drive(pin: string, hand: PinHand | undefined, volts?: number): void;
+  /** For a chip on a board: volts that it gives to a pin and that change all the time. */
+  gives?(pin: string, volts: () => number): void;
   /** Moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
   slide(share: number): void;
   /** One of its outputs makes waves from now on, with this many ohms behind it. Undefined: it stops. */
@@ -184,6 +186,12 @@ export abstract class Device {
   tapes?(): { legs: readonly string[]; pieces: Tape[] };
   /** A program changed the level of one of its pins. SPI libraries do so with the select pin around each exchange. */
   edge(_pin: string, _high: boolean): void {}
+  /** For what hangs directly on pins of a board: what the program does with one of them. */
+  handed?(pin: string, hand: PinHand | undefined): void;
+  /** The program of the board it is soldered on starts again and holds no pin yet. */
+  alone?(): void;
+  /** What it sounds like now, for speakers on a board. Parts on the desk are heard by their voltage. */
+  hum?(): Sound | undefined;
   /** What its display shows. Undefined: it is dark. */
   picture(): Picture | undefined {
     return undefined;

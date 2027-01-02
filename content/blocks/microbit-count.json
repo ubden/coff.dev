@@ -1,0 +1,32 @@
+{
+ "id": "microbit-count",
+ "topic": "sense",
+ "order": 30,
+ "title": {
+  "tr": "A say, B sıfırla",
+  "en": "A counts, B starts again"
+ },
+ "summary": {
+  "tr": "A düğmesine her basışta ekrandaki sayı bir artar, B düğmesi sayıyı sıfırlar. Dokuzdan sonra yine sıfır gelir.",
+  "en": "Each press of button A adds one to the number on the display, button B sets it back. After nine comes zero again."
+ },
+ "chips": [
+  "microbit"
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "count = 0",
+   "loop": "if button_a.was_pressed():\n    count = (count + 1) % 10  # ekrana tek rakam sığar\nif button_b.was_pressed():\n    count = 0\ndisplay.show(count)"
+  },
+  "en": {
+   "include": [
+    "microbit.*"
+   ],
+   "top": "count = 0",
+   "loop": "if button_a.was_pressed():\n    count = (count + 1) % 10  # the display has room for one digit\nif button_b.was_pressed():\n    count = 0\ndisplay.show(count)"
+  }
+ }
+}

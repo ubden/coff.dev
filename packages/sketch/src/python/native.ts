@@ -47,7 +47,7 @@
  * function as an interrupt does, `m.watchers.add(look)` calls `look` every 20 microseconds, and
  * `m.keep(key, make)` holds what belongs to this run of the program: it is new after every reset.
  */
-import { Bytes, Class, Field, Float, Instance, isInt, made, Native, OBJECT, raise, Raised, StaticMethod, TYPE_ERROR, typeOf, UNICODE_ERROR, VALUE_ERROR, whole, type Named, type Param, type Run, type Value, type Way } from './value.ts';
+import { Bytes, Class, era, Field, Float, Instance, isInt, made, Native, OBJECT, raise, Raised, StaticMethod, TYPE_ERROR, typeOf, UNICODE_ERROR, VALUE_ERROR, whole, type Named, type Param, type Run, type Value, type Way } from './value.ts';
 import { Later, type Steps } from './later.ts';
 import { rawBytes } from './operate.ts';
 import type { Runner } from './runner.ts';
@@ -153,8 +153,10 @@ export const field = <T>(get: (m: Runner, self: T) => unknown, set?: (m: Runner,
 export const LIBRARY = new Map<string, Library>();
 /** What it finds on a Raspberry Pi. Only what `computer` puts there: the modules of the small boards do not exist in Python 3. */
 export const COMPUTER = new Map<string, Library>();
+/** What it finds on a micro:bit, whose MicroPython has modules of its own and only a few of the usual ones. */
+export const SCHOOL = new Map<string, Library>();
 /** The libraries that boards of a family have, by their names. */
-export const libraries = (family: string | undefined): ReadonlyMap<string, Library> => (family === 'linux' ? COMPUTER : LIBRARY);
+export const libraries = (family: string | undefined): ReadonlyMap<string, Library> => (family === 'linux' ? COMPUTER : family === 'microbit' ? SCHOOL : LIBRARY);
 export interface Library {
   /** Its names, for a fresh start of a program. */
   open(m?: Runner): Map<string, Value>;
@@ -184,6 +186,13 @@ export function computer(names: string, table: Table | ((m: Runner | undefined) 
   for (const name of names.split(' ')) COMPUTER.set(name, { open, families: undefined, ...(source !== undefined && { source }) });
 }
 
+/** The same for a micro:bit. `source` as above. */
+export function school(names: string, table: Table | ((m: Runner | undefined) => Table), source?: string): void {
+  let ready: Map<string, Value> | undefined;
+  const open = (m?: Runner) => (typeof table === 'function' ? attrs(table(m), false) : (ready ??= attrs(table, false)));
+  for (const name of names.split(' ')) SCHOOL.set(name, { open, families: undefined, ...(source !== undefined && { source }) });
+}
+
 /**
  * Makes a module known that is a program in Python, as most libraries are on a real board. `extras` are names that the
  * program uses and that are written in TypeScript, such as for a note to the person.
@@ -200,10 +209,16 @@ function shape(w: Way): string {
   const method = w.params[0]?.name === 'self';
   const one = (v: Value): string => (v === null ? 'None' : v === true ? 'True' : v === false ? 'False' : typeof v === 'string' ? `'${v}'` : `${v instanceof Float ? v.v : Number(v)}`);
   const all = w.params.slice(method ? 1 : 0).map((p) => (p.needed || p.init === MISSING ? p.name : `${p.name}=${one(p.init)}`));
+  // Those behind the * are given by their names.
+  if (!w.more && w.positional < w.params.length) all.splice(w.positional - (method ? 1 : 0), 0, '*');
   return `${method ? '.' : ''}${w.name}(${[...all, ...(w.more ? ['...'] : [])].join(', ')})`;
 }
-function wrong(w: Way, words: string): never {
-  throw new Raised(made(TYPE_ERROR, [words], { about: shape(w) }));
+/** These count their values before they look at the names, on a micro:bit too. */
+const COUNTS = /^(?:say|pronounce|sing|open|NeoPixel)$/;
+/** `school`: the words of a micro:bit, whose functions say it in another way when they know names. */
+function wrong(w: Way, words: string, school = words): never {
+  const other = school !== words && era.school && w.unnamed < w.params.length;
+  throw new Raised(made(TYPE_ERROR, [other ? school : words], { about: shape(w), ...(other && { words }) }));
 }
 
 /** Puts the values of a call into the order in which a function written in TypeScript takes them. */
@@ -213,14 +228,14 @@ export function ordered(w: Way, args: readonly Value[], named: Named | undefined
   if (named?.size && !w.moreNamed && w.unnamed >= params.length) wrong(w, "function doesn't take keyword arguments");
   if (given > positional && !w.more) {
     const least = params.slice(0, positional).filter((p) => p.needed).length;
-    wrong(w, least === positional ? `function takes ${positional} positional arguments but ${given} were given` : `function expected at most ${positional} arguments, got ${given}`);
+    wrong(w, least === positional ? `function takes ${positional} positional arguments but ${given} were given` : `function expected at most ${positional} arguments, got ${given}`, 'extra positional arguments given');
   }
   const out: Value[] = [];
   let used = 0;
   for (let i = 0; i < params.length; i++) {
     const p = params[i]!;
     if (i < positional && i < given) {
-      if (named?.has(p.name) && i >= w.unnamed) wrong(w, `function got multiple values for argument '${p.name}'`);
+      if (named?.has(p.name) && i >= w.unnamed) wrong(w, `function got multiple values for argument '${p.name}'`, 'extra keyword arguments given');
       out.push(args[i]);
     } else if (named?.has(p.name) && i >= w.unnamed) {
       out.push(named.get(p.name));
@@ -229,13 +244,13 @@ export function ordered(w: Way, args: readonly Value[], named: Named | undefined
     else if (i >= positional || named?.size) wrong(w, `'${p.name}' argument required`);
     else {
       const least = params.slice(0, positional).filter((q) => q.needed).length;
-      wrong(w, least === positional && !w.more ? `function takes ${positional} positional arguments but ${given} were given` : `function missing ${least - given} required positional arguments`);
+      wrong(w, least === positional && !w.more ? `function takes ${positional} positional arguments but ${given} were given` : `function missing ${least - given} required positional arguments`, i < w.unnamed ? undefined : COUNTS.test(w.name) ? `function missing ${least - given} required positional arguments` : `'${p.name}' argument required`);
     }
   }
   if (w.more) out.push(args.slice(positional));
   if (w.moreNamed) out.push(new Map([...(named ?? [])].filter(([k]) => !params.some((p, i) => i >= w.unnamed && p.name === k))));
   else if (named && used < named.size) {
-    for (const k of named.keys()) if (!params.some((p, i) => i >= w.unnamed && p.name === k)) wrong(w, `unexpected keyword argument '${k}'`);
+    for (const k of named.keys()) if (!params.some((p, i) => i >= w.unnamed && p.name === k)) wrong(w, `unexpected keyword argument '${k}'`, 'extra keyword arguments given');
   }
   return out;
 }

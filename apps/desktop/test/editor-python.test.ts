@@ -4,6 +4,7 @@ import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
 import { PYTHON_KEYWORDS, wordsForPython } from '../../../packages/sketch/src/python/index.ts';
 import { strangers } from '../src/code/cm-repairs.ts';
+import { MICROBIT } from '../src/commands-microbit.ts';
 import { PI } from '../src/commands-pi.ts';
 import { COMMANDS, pythonCommand } from '../src/commands.ts';
 import { highlight } from '../src/highlight.ts';
@@ -116,8 +117,8 @@ describe('words of Python', () => {
     const all = [picoW, esp32].map((item) => wordsForPython(every, item).all);
     let count = 0;
     for (const name in COMMANDS) {
-      // Those of a Raspberry Pi are looked at in pi.test.tsx.
-      if (!name.startsWith('py ') || name.slice(3) in PI) continue;
+      // Those of a Raspberry Pi are looked at in pi.test.tsx, those of a micro:bit in editor-microbit.test.ts.
+      if (!name.startsWith('py ') || name.slice(3) in PI || name.slice(3) in MICROBIT) continue;
       count++;
       const { tr, en } = COMMANDS[name]!;
       expect(tr && en, name).toBeTruthy();
