@@ -85,7 +85,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 
 **Run**
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words. MicroPython has its prompt (`>>>`) too: stop the program with Ctrl+C and ask the board what is in its variables.
-- **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is added as a `.zip` or a folder.
+- **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is found by its name on the public lists of Arduino and MicroPython and comes with what it needs, or you add it as a `.zip` or a folder.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **ESP-IDF.** Programs for an ESP32 that begin with `app_main()` run as they are, with the [headers of the chip maker](docs/esp-idf.md) for pins, PWM, analog inputs, I2C, SPI, serial lines, displays, lights, motors, pulse counters, timers, touch, the memory that stays, WiFi, HTTP, MQTT, and files on a memory card or in the flash. Saved as a folder, such a program is a project that `idf.py build` takes.
 - **Machine code.** On an Uno, Nano, Mega, Leonardo or Digispark, compiled programs (`.hex`, `.elf`) and programs in [assembly](docs/machine-code.md) run instruction by instruction, exact to the cycle. Look into the registers, the memory and the stack while they do.

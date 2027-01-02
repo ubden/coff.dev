@@ -10,8 +10,10 @@ import { bringIn, forgetLibrary, hindrance, keepLibraries, keptLibraries, lineFo
 import type { OpenFile } from '../program.ts';
 import { app, edit, say, useApp, useText } from '../store.ts';
 import { FILES, LIBRARY_KIND } from '../texts-files.ts';
+import { SHOP } from '../texts-library.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
+import { FindLibrary } from './FindLibrary.tsx';
 import { Icon } from './Icon.tsx';
 import { SearchField } from './Shelf.tsx';
 
@@ -22,6 +24,8 @@ interface Props {
   language: Spoken;
   /** The program of the board as it stands in the editor. */
   source: string;
+  /** What to look for at once. */
+  first?: string;
   onWrite: (edit: Edit) => void;
   onOpen: (file: OpenFile, line?: number, col?: number) => void;
   /** Shows the ready blocks with these words in their search. */
@@ -37,11 +41,11 @@ const FEW = 4;
 const filled = (t: Text, ...words: string[]): Text => words.reduce((now, w) => ({ tr: now.tr.replace('{}', w), en: now.en.replace('{}', w) }), t);
 
 /** All libraries: those that are built in, and those that a person adds. */
-export function Libraries({ project, placed, item, language, source, onWrite, onOpen, onBlock, onClose }: Props) {
+export function Libraries({ project, placed, item, language, source, first = '', onWrite, onOpen, onBlock, onClose }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const box = useRef<HTMLDialogElement>(null);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(first);
   const [open, setOpen] = useState<string>();
   const [kept, setKept] = useState<OwnLibrary[]>([]);
   const [told, setTold] = useState<{ words: Text; wrong?: true }>();
@@ -62,7 +66,7 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
     setTold({ words: filled(change ? FILES.included : FILES.includedBefore, lineFor(head, language)) });
   };
   const keep = (l: OwnLibrary) => void keepLibraries([l]).then(keptLibraries).then(setKept);
-  const add = (all: readonly OwnLibrary[]) => {
+  const add = (all: readonly OwnLibrary[], lost: readonly string[] = []) => {
     const python = shelfOf(item, 'python');
     // A library that is built in whole would only take up room.
     const ready = all.filter((l) => headsOf(l).length > 0 && covered(l, python).length === headsOf(l).length);
@@ -79,8 +83,11 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
       ...(own.length ? [own.length === 1 ? filled(FILES.added, own[0]!.name) : filled(FILES.addedMany, String(own.length))] : []),
       ...(ready.length ? [filled(FILES.builtInUsed, ready.map((l) => l.name).join(', '))] : []),
       ...(partly.length ? [filled(FILES.builtInPartly, partly.join(', '))] : []),
+      ...(lost.length ? [filled(SHOP.lost, lost.join(', '))] : []),
     ];
-    setTold({ words: { tr: lines.map((l) => l.tr).join(' '), en: lines.map((l) => l.en).join(' ') } });
+    setTold({ words: { tr: lines.map((l) => l.tr).join(' '), en: lines.map((l) => l.en).join(' ') }, ...(lost.length && { wrong: true as const }) });
+    // The message stands at the top, and what was fetched comes from far below.
+    box.current?.scrollTo({ top: 0 });
   };
   const take = async (input: HTMLInputElement) => {
     if (!input.files?.length) return;
@@ -104,6 +111,33 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
       <span>{about}</span>
     </button>
   );
+  const ready = (
+    <section key="ready">
+      <div className="sheet-title">
+        <h3>{`${text(FILES.builtIn)} (${LANGUAGE[kind]})`}</h3>
+      </div>
+      {!found.length && <p className="quiet">{text(kind === 'arduino' || kind === 'python' ? SHOP.notBuiltIn : FILES.nothing)}</p>}
+      {LIBRARY_KINDS.map((kind) => {
+        const some = found.filter((l) => l.kind === kind);
+        return (
+          some.length > 0 && (
+            <section key={kind} aria-label={text(LIBRARY_KIND[kind])} className="library-kind">
+              <h4>{text(LIBRARY_KIND[kind])}</h4>
+              <ul className="library-list">
+                {some.map((l) => (
+                  <li key={l.name}>
+                    {row(l.name, l.name, text(l.about), l.heads.slice(0, 2).join(' '))}
+                    {open === l.name && <Ready library={l} item={item} language={language} onWrite={write} onBlock={(b) => onBlock(text(b.title))} />}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        );
+      })}
+    </section>
+  );
+  const internet = (kind === 'arduino' || kind === 'python') && <FindLibrary key="internet" query={wanted} kind={kind} here={here} onGot={add} />;
   return (
     <dialog ref={box} className="sheet libraries" aria-label={text(FILES.libraries)} onClose={onClose} onClick={(e) => e.target === box.current && box.current.close()}>
       <div className="sheet-body">
@@ -150,30 +184,8 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
             })}
           </ul>
         </section>
-        <section>
-          <div className="sheet-title">
-            <h3>{`${text(FILES.builtIn)} (${LANGUAGE[kind]})`}</h3>
-          </div>
-          {!found.length && <p className="quiet">{text(FILES.nothing)}</p>}
-          {LIBRARY_KINDS.map((kind) => {
-            const some = found.filter((l) => l.kind === kind);
-            return (
-              some.length > 0 && (
-                <section key={kind} aria-label={text(LIBRARY_KIND[kind])} className="library-kind">
-                  <h4>{text(LIBRARY_KIND[kind])}</h4>
-                  <ul className="library-list">
-                    {some.map((l) => (
-                      <li key={l.name}>
-                        {row(l.name, l.name, text(l.about), l.heads.slice(0, 2).join(' '))}
-                        {open === l.name && <Ready library={l} item={item} language={language} onWrite={write} onBlock={(b) => onBlock(text(b.title))} />}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )
-            );
-          })}
-        </section>
+        {/* Who looks for something sees first what is built in. */}
+        {wanted.trim() ? [ready, internet] : [internet, ready]}
       </div>
     </dialog>
   );

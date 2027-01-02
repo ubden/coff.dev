@@ -130,6 +130,8 @@ A class can be built on `Print` or `Stream`, as many libraries for displays do. 
 
 A library for MicroPython is a module such as `mfrc522.py` or a package, a folder with an `__init__.py`. On the board it lies in `lib`.
 
+The Libraries window also finds libraries by name. It asks nothing of the internet before you press **Fetch the list**. Then it reads the public list of Arduino (about 6 MB, `downloads.arduino.cc`) or that of MicroPython (`micropython.org`) and keeps it on the computer, so that looking for a name sends nothing. A library is fetched from the same address together with the ones it needs, and is only opened when its SHA-256 is the one on the list. In the project it is a library like those you add yourself: it is saved with the project and then works without the internet.
+
 ## The folder
 
 ```

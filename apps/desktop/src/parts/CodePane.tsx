@@ -7,7 +7,7 @@ import { aboutProgram } from '../assistant/asks.ts';
 import { useNoNext } from '../assistant/use-writes.ts';
 import { COMMANDS } from '../commands.ts';
 import { lineAt, startOfLine } from '../code/cm-edit.ts';
-import type { Finding } from '../code/cm-findings.ts';
+import { libraryIn, type Finding } from '../code/cm-findings.ts';
 import { keptAs, setRoom, useRoom } from '../code/cm-kept.ts';
 import { boardsOf } from '../boards-alone.ts';
 import { dockAt, LETTERS, USUAL } from '../code/cm-room.ts';
@@ -35,6 +35,7 @@ import { B } from '../texts-boards.ts';
 import { D } from '../texts-desk.ts';
 import { FEED } from '../texts-feed.ts';
 import { MACHINE } from '../texts-machine.ts';
+import { SHOP } from '../texts-library.ts';
 import { M } from '../texts-menu.ts';
 import { S } from '../texts-serial.ts';
 import { USB } from '../texts-usb.ts';
@@ -183,7 +184,8 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const idf = !python && !assembly && isApp(main, more);
   /** Offered as long as nothing was written. */
   const blink = file === undefined && !linux && value === (idf ? STARTER_IDF[lang] : starter(language)) ? (assembly ? blinkAssembly(item) : idf ? (blinkIdf(item) ?? countIdf) : blinkFor(item, language))?.[lang] : undefined;
-  const [shelf, setShelf] = useState(false);
+  /** The words that the window of the libraries begins with. */
+  const [shelf, setShelf] = useState<string>();
   /** Words for the search among the ready blocks. */
   const [sought, setSought] = useState('');
   const editor = useRef<EditorHandle>(null);
@@ -384,7 +386,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     'program.file': { run: () => tabs.current?.add() },
     'program.tree': { run: () => setPanels({ tree: !panels.tree }), on: panels.tree },
     'program.split': { run: () => split(two ? 'none' : others[0]), on: two, not: !others.length && TREE.needsTwo },
-    'program.libraries': { run: () => (editor.current?.flush(), setShelf(true)) },
+    'program.libraries': { run: () => (editor.current?.flush(), setShelf('')) },
     'program.blocks': { run: () => onBlocks(!blocks), on: blocks, not: linux && M.noPiece },
     'program.next': { run: () => acting()?.next(), not: noNext },
     'program.search': { run: () => acting()?.search() },
@@ -436,7 +438,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         bad={new Set(list.map((f) => f.file))}
         onOpen={show}
         onBring={(files) => show(bringFiles(uid, files, placed.code === undefined || main === starter(language), language, speaksChip(boardOf(item))))}
-        onLibraries={assembly ? undefined : () => (editor.current?.flush(), setShelf(true))}
+        onLibraries={assembly ? undefined : () => (editor.current?.flush(), setShelf(''))}
         onCompiled={speaksChip(boardOf(item)) ? (f) => void takeCompiled(f, item, openCompiled) : undefined}
         closed={closed}
         onCloseTab={closeTab}
@@ -586,7 +588,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           problems: list.length ? (
             <ul className="problems">
               {list.map((f) => (
-                <Problem key={`${f.file}${f.from}.${f.text.en}`} finding={f} line={lineAt(textIn(f.file), f.from)} onGo={() => go(f)} onFix={(change) => put(f.file, change, textIn(f.file).replace(/\r\n?/g, '\n'))} onShow={onShow} />
+                <Problem key={`${f.file}${f.from}.${f.text.en}`} finding={f} line={lineAt(textIn(f.file), f.from)} onGo={() => go(f)} onFix={(change) => put(f.file, change, textIn(f.file).replace(/\r\n?/g, '\n'))} onShow={onShow} onLook={(words) => (editor.current?.flush(), setShelf(words))} />
               ))}
             </ul>
           ) : (
@@ -597,7 +599,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           ),
         }}
       />
-      {shelf && !forChip(language) && (
+      {shelf !== undefined && !forChip(language) && (
         <Suspense fallback={null}>
           <Libraries
             project={project}
@@ -605,10 +607,11 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             item={item}
             language={python ? 'python' : 'arduino'}
             source={main}
-            onClose={() => setShelf(false)}
+            first={shelf}
+            onClose={() => setShelf(undefined)}
             onWrite={(change) => (put(undefined, change, main), editor.current?.flush())}
-            onOpen={(f, line, col) => (setShelf(false), show(f, line, col))}
-            onBlock={(words) => (setShelf(false), setSought(words), onBlocks(true))}
+            onOpen={(f, line, col) => (setShelf(undefined), show(f, line, col))}
+            onBlock={(words) => (setShelf(undefined), setSought(words), onBlocks(true))}
           />
         </Suspense>
       )}
@@ -616,10 +619,11 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   );
 }
 
-function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; line: number; onGo: () => void; onFix: (edit: Finding['fixes'][number]['edit']) => void; onShow: (ends: readonly End[]) => void }) {
+function Problem({ finding, line, onGo, onFix, onShow, onLook }: { onLook: (words: string) => void; finding: Finding; line: number; onGo: () => void; onFix: (edit: Finding['fixes'][number]['edit']) => void; onShow: (ends: readonly End[]) => void }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const { level, fixes, shows = [] } = finding;
+  const library = libraryIn(finding.text.en);
   return (
     <li className={level} onPointerEnter={() => shows.length && onShow(shows)} onPointerLeave={() => shows.length && onShow([])}>
       <button type="button" title={text(CODE.toLine)} onClick={onGo}>
@@ -632,6 +636,11 @@ function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; lin
           {text(f.label)}
         </button>
       ))}
+      {library && (
+        <button type="button" className="cm-fix" onClick={() => onLook(library)}>
+          {text(SHOP.search)}
+        </button>
+      )}
       {level === 'wrong' && <ChatAsk about={aboutProgram({ file: finding.file, line, text: finding.text })} />}
     </li>
   );

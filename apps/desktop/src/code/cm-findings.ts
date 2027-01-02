@@ -22,6 +22,9 @@ export interface Finding {
   file?: string;
 }
 
+/** The library that a message misses, as a person would look for it. */
+export const libraryIn = (says: string): string | undefined => /^(?:The library "([^"]+)" is not here yet|"([^"]+\.h)" was not found|There is no file "([^"]+\.h)"|No module called ([^\s.]+)\S* is known|The module (\S+) does not come with Coff|Coff has no module (\S+)\. A real board)/.exec(says)?.slice(1).find(Boolean);
+
 /** The program that an open file belongs to. */
 export interface Around {
   code: string;

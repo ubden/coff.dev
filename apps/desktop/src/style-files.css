@@ -73,6 +73,15 @@
 .library-more .button { min-height: 32px; font-size: 14px; }
 .library-no .button { color: var(--text); }
 .library-more .library-no { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--caution); }
+.library-first { display: grid; justify-items: start; gap: 10px; margin-top: 6px; }
+.library-coming { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 14px; }
+.library-coming progress { appearance: none; grid-row: 2; width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--edge); overflow: hidden; }
+.library-coming progress::-webkit-progress-bar { background: var(--edge); }
+.library-coming progress::-webkit-progress-value { background: var(--live); }
+.library-coming progress::-moz-progress-bar { background: var(--live); }
+.library-coming .button { grid-row: 1 / 3; grid-column: 2; }
+.libraries section > .library-no { margin-top: 10px; color: var(--caution); font-size: 14px; line-height: 1.45; }
+.library-version { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
 .library-heads { display: grid; gap: 6px; }
 .library-heads li, .library-examples li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .library-heads code { min-width: 0; padding: 6px 9px; overflow-x: auto; border-radius: 7px; background: var(--deep); font: 400 13px/1.5 var(--mono); white-space: nowrap; }

@@ -150,7 +150,8 @@ export function layoutOf(library: OwnLibrary): { root: string; headers: string[]
 
 /** What a program writes at its top to use a library: names of headers, or of modules. */
 export function headsOf(library: OwnLibrary): string[] {
-  if (library.language === 'python') return [...new Set(layoutOf(library).sources.filter((n) => !n.includes('/') || n.endsWith('/__init__.py')).map((n) => n.replace(/\/__init__\.py$|\.py$/, '').replaceAll('/', '.')))].filter((n) => !n.includes('.') || !library.files.some((f) => f.name === `${n.split('.')[0]}/__init__.py`)).sort();
+  // A folder without an `__init__.py` only holds modules, as `umqtt` does.
+  if (library.language === 'python') return [...new Set(layoutOf(library).sources.filter((n) => !n.includes('/') || n.endsWith('/__init__.py') || !library.files.some((f) => f.name === `${n.split('/')[0]}/__init__.py`)).map((n) => n.replace(/\/__init__\.py$|\.py$/, '').replaceAll('/', '.')))].filter((n) => !n.includes('.') || !library.files.some((f) => f.name === `${n.split('.')[0]}/__init__.py`)).sort();
   const { root, headers } = layoutOf(library);
   const { includes } = factsOf(library);
   const there = headers.map((h) => h.slice(root.length));

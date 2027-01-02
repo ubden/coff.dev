@@ -85,7 +85,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 
 **Çalıştır**
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
-- **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
+- **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane, Arduino’nun ve MicroPython’un açık listelerinde adıyla bulunur ve gerektirdikleriyle birlikte gelir; `.zip` ya da klasör olarak da eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
 - **ESP-IDF.** `app_main()` ile başlayan ESP32 programları olduğu gibi çalışır: pin, PWM, analog giriş, I2C, SPI, seri hat, ekran, ışık şeridi, motor, darbe sayacı, zamanlayıcı, dokunma, kalıcı bellek, WiFi, HTTP, MQTT ve hafıza kartındaki ya da kartın içindeki dosyalar için [çip yapımcısının başlıklarıyla](docs/esp-idf.md) (İngilizce). Klasör olarak kaydedilen program, `idf.py build` ile derlenen bir projedir.
 - **Makine kodu.** Uno, Nano, Mega, Leonardo ve Digispark'ta derlenmiş programlar (`.hex`, `.elf`) ve [assembly](docs/machine-code.md) (İngilizce) programları komut komut, saat vuruşuna kadar doğru çalışır. Çalışırken yazmaçlara, belleğe ve yığına bakarsın.
