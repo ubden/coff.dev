@@ -217,6 +217,16 @@ async function follows(page: Page, { program }: { program: string }): Promise<vo
   say('a circuit in a folder is opened and followed');
 }
 
+/** A circuit that a school lays down stands on the first page, and opens as a copy. See docs/schools.md. */
+async function ofClass(page: Page): Promise<void> {
+  await page.js(`location.hash = '#/'`);
+  await until('the circuits of the class', 30, () => page.js(`return document.querySelector('.class-circuits button')?.innerText.trim() === '1 Lamp'`));
+  await page.shot(`${os}-class`);
+  await page.js(`document.querySelector('.class-circuits button').click()`);
+  await until('a circuit of the class on the desk', 30, () => page.js(`return Object.values(localStorage).some((v) => v.includes('"Lamp"'))`));
+  say('a circuit of the class is opened');
+}
+
 /** Waits for the new version and presses the button. */
 async function update(page: Page): Promise<void> {
   await page.js(`location.hash = '#/about'`);
@@ -238,6 +248,10 @@ async function windows(): Promise<void> {
   };
   // Everything runs as administrator here. The web view then ignores the variable WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS.
   powershell(`$place = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $place -Force | Out-Null; Set-ItemProperty $place coff.exe '--remote-debugging-port=9222'`);
+  const files = circuits();
+  const place = 'C:\\ProgramData\\Coff.dev\\circuits';
+  mkdirSync(place, { recursive: true });
+  copyFileSync(files.lamp, join(place, '1 Lamp.coff'));
   say('installs');
   sh(made(OLD, '-setup.exe'), ['/S']);
   say(`installed ${version()}: ${readdirSync(home).join(', ')}`);
@@ -245,8 +259,8 @@ async function windows(): Promise<void> {
   let page = await start();
   await look(page, OLD);
   await lesson(page);
+  await ofClass(page);
   // The same as a double click, while the program is open and when it is not.
-  const files = circuits();
   powershell(`Start-Process '${files.lamp}'`);
   await tiedTo(page, 'lamp.coff');
   say('a circuit that is opened comes into the window that is there');
@@ -284,14 +298,16 @@ async function linux(): Promise<void> {
     return until('the window', 60, () => webkit({ 'webkitgtk:browserOptions': { binary, args } }));
   };
   try {
+    const files = circuits();
+    sh('sudo', ['install', '-D', '-m', '644', files.lamp, '/etc/coff.dev/circuits/1 Lamp.coff']);
     say('installs the package for Debian and Ubuntu');
     sh('sudo', ['apt-get', 'install', '-y', '-qq', made(OLD, '.deb')]);
     say(read('dpkg', ['-L', 'coff-dev']).split('\n').filter((f) => /bin|rules|mime|desktop$/.test(f)).join(', '));
     let page = await open('/usr/bin/coff');
     await look(page, OLD);
     await lesson(page);
+    await ofClass(page);
     await page.close();
-    const files = circuits();
     say(`the system takes lamp.coff for ${read('sh', ['-c', `xdg-mime query filetype '${files.lamp}' 2>&1 || true`])}, and opens it with ${read('sh', ['-c', 'xdg-mime query default application/x-coff-circuit+json 2>&1 || true'])}`);
     page = await open('/usr/bin/coff', files.blink);
     await follows(page, files);

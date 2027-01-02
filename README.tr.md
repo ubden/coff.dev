@@ -131,8 +131,9 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Çalışan devreyi kaydet:** en çok 30 saniye. Sonra oynat, istediğin yerde dur, o andaki voltajları oku.
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; programlar, malzeme listesi ve bağlantı tablosuyla. İçine kayıt koyarsan ışıklar, ekranlar ve motorlar sayfada da oynar.
 - **Başka yerlerden ve başka yerlere:** Wokwi projeleri programları, kütüphaneleri ve denemeleriyle açılır, seninki de Wokwi projesi olarak kaydedilir. GitHub'daki bir proje adresiyle açılır. Hafıza kartındaki dosyalar projeyle birlikte saklanır ya da kart görüntüsü (`.img`) olarak girip çıkar.
-- **git için klasör.** Projeyi [düz dosyalar](docs/project-format.md) olarak kaydet: devre, her program ve her kütüphane ayrı ayrı durur.
+- **git için klasör.** Projeyi [düz dosyalar](docs/project-format.md) olarak kaydet: devre, her program ve her kütüphane ayrı ayrı durur. İstersen klasörde çalış: dosyaları başka bir düzenleyicide yazdıkça masa onları izler.
 - **VS Code'da.** [Eklenti](docs/vscode.md) devreyi programının yanında açar, yanlışları VS Code'un Sorunlar listesine yazar.
+- **Okulda.** [Soru sormadan kur](docs/schools.md), sınıfın devrelerini açılış sayfasına koy, yapay zekâyı kilitle (kılavuz İngilizce).
 - **Penceresiz.** Devreleri [terminalde ya da GitHub'da çalıştırıp sına](docs/command-line.md), ya da Claude Code veya Codex senin için kurup çalıştırsın.
 
 <img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 40'ı">

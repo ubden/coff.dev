@@ -111,7 +111,7 @@ A locked assistant cannot be switched on. It is gone from the tools, and its pag
 
 **An address.** Open Coff.dev in the browser with `?assistant=off`, for example `https://…/?assistant=off`. Large and small letters are the same. From then on it is locked in this browser, also without those words in the address, and no address opens it again. Clearing the data of the browser does. Use it as the home page or the bookmark of a class: every start locks it anew. A window that is open already is locked at the same moment, and an answer that is on its way stops.
 
-**A file, for the installed program.** This one holds, because only an administrator can take it away. Put a file with this name on the computer; it may be empty:
+**A file, for the installed program.** The other steps for the computers of a class are in [schools.md](schools.md). This one holds, because only an administrator can take it away. Put a file with this name on the computer; it may be empty:
 
 | System | File |
 |---|---|

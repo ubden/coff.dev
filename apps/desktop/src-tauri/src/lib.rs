@@ -8,6 +8,7 @@ mod near;
 mod net;
 mod opened;
 mod serial;
+mod shared;
 mod update;
 
 use serde::Serialize;
@@ -27,21 +28,6 @@ struct About {
 #[tauri::command]
 fn about(app: tauri::AppHandle) -> About {
     About { version: app.package_info().version.to_string(), os: std::env::consts::OS, store: update::STORE }
-}
-
-/// An administrator lays down this file, empty or not, to keep the assistant away. See docs/assistant.md.
-const NO_ASSISTANT: &str = if cfg!(windows) {
-    r"C:\ProgramData\Coff.dev\assistant-off"
-} else if cfg!(target_os = "macos") {
-    "/Library/Application Support/Coff.dev/assistant-off"
-} else {
-    "/etc/coff.dev/assistant-off"
-};
-
-#[tauri::command]
-fn assistant_locked() -> bool {
-    // Something is there that this person may not even look at: that is a lock too.
-    std::path::Path::new(NO_ASSISTANT).try_exists().unwrap_or(true)
 }
 
 pub fn run() {
@@ -66,7 +52,6 @@ pub fn run() {
         .manage(update::Found::default())
         .invoke_handler(tauri::generate_handler![
             about,
-            assistant_locked,
             drives::board_drives,
             drives::board_copy,
             files::save_file,
@@ -98,6 +83,9 @@ pub fn run() {
             serial::serial_signals,
             serial::serial_speed,
             serial::serial_close,
+            shared::assistant_locked,
+            shared::shared_circuit,
+            shared::shared_circuits,
             update::update_check,
             update::update_fetch,
             update::update_install,

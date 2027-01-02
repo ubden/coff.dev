@@ -131,8 +131,9 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Record the running circuit** for up to 30 seconds. Play it back, stop anywhere and read the voltages of that moment.
 - **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with the programs, a parts list and a wiring table. With a recording in it, the lights, displays and motors move in the page too.
 - **To and from other places.** Projects of Wokwi open with their programs, libraries and tests, and yours can be saved as one. A project on GitHub opens by its address. The files of a memory card stay with the project, or come and go as a card image (`.img`).
-- **A folder for git.** Save a project as [plain files](docs/project-format.md): the circuit, each program and each library for itself.
+- **A folder for git.** Save a project as [plain files](docs/project-format.md): the circuit, each program and each library for itself. Or work in the folder: the desk follows the files while you write them in another editor.
 - **In VS Code.** The [extension](docs/vscode.md) opens a circuit next to your program and lists the mistakes with the others.
+- **In a school.** [Install it without questions](docs/schools.md), put circuits for the class on the first page, and lock the assistant.
 - **Without a window.** [Run and test circuits in a terminal or on GitHub](docs/command-line.md), or let Claude Code or Codex build and run them for you.
 
 <img src="docs/images/boards.webp" alt="40 of the boards in the catalogue">

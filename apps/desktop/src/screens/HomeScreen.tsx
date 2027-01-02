@@ -12,6 +12,7 @@ import { OpenFolder } from '../parts/FolderBox.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { Button } from '../parts/Button.tsx';
 import { SampleSource } from '../sample.ts';
+import { classCircuits, classFile, classTitle } from '../shared.ts';
 import { forget, go, newProject, openFile, openProject, say, useApp, useItem, useText } from '../store.ts';
 import { LOAD } from '../texts-load.ts';
 import { counted, SHARE } from '../texts-share.ts';
@@ -32,6 +33,11 @@ export function HomeScreen() {
   const hero = useItem(SHOWN);
   const [live] = useState(() => new SampleSource());
   useEffect(() => live.show(HERO, items), [live, hero]);
+  const [ofClass, setOfClass] = useState<string[]>([]);
+  useEffect(() => void classCircuits().then(setOfClass), []);
+  const take = async (f: File) => {
+    if (!(await openFile(f))) say(notAProject(f.name) ?? T.badFile);
+  };
   const when = useMemo(() => new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }), [lang]);
   const count = (kind: 'board' | 'part') => entries.filter((e) => e.kind === kind).length;
 
@@ -58,6 +64,19 @@ export function HomeScreen() {
             </button>
           ))}
         </div>
+        {ofClass.length > 0 && (
+          <div className="class-circuits">
+            <h2>{text(T.ofClass)}</h2>
+            <p className="quiet">{text(T.ofClassText)}</p>
+            <ul>
+              {ofClass.map((name) => (
+                <li key={name}>
+                  <Button look="soft" icon="open" label={classTitle(name)} onClick={() => void classFile(name).then(take, () => say(T.badFile))} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="recent">
           <header>
             <h2>{recent.length ? text(T.recent) : ''}</h2>
@@ -69,10 +88,10 @@ export function HomeScreen() {
               type="file"
               accept=".coff,.json,.zip,.html,.coffchip"
               hidden
-              onChange={async (e) => {
+              onChange={(e) => {
                 const [f] = e.target.files ?? [];
                 e.target.value = '';
-                if (f && !(await openFile(f))) say(notAProject(f.name) ?? T.badFile);
+                if (f) void take(f);
               }}
             />
           </header>

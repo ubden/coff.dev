@@ -20,6 +20,8 @@ export const T = {
   doorKitsText: t('Elindeki parçaları işaretle, neler yapabileceğini gör.', 'Tick the parts you own and see what you can make.'),
   doorOpen: t('Dosya aç (Coff.dev, Wokwi)', 'Open a file (Coff.dev, Wokwi)'),
   recent: t('Son projeler', 'Recent projects'),
+  ofClass: t('Sınıfın devreleri', 'Circuits of the class'),
+  ofClassText: t('Öğretmenin bu bilgisayara koyduğu devreler. Açtığın senin kopyandır, aslı değişmez.', 'Circuits that a teacher laid down on this computer. What you open is your own copy, and the first one stays as it is.'),
   showAll: t('Hepsini göster', 'Show all'),
   // Navigation
   home: t('Başlangıç', 'Start'),
