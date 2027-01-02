@@ -17,6 +17,9 @@ import type { Library } from './library.ts';
 import { FnRef, Machine, type Chip, type World } from './machine.ts';
 import { second, SMALL_TASKS } from './tasks.ts';
 import { Net } from './net.ts';
+import { appSetting, isApp } from './idf/app.ts';
+import { IDF, WITH_ARDUINO } from './idf/index.ts';
+import { markApp } from './idf/mode.ts';
 import { placeRouters, tendRouters } from './net-desk.ts';
 import { readPython, speaksPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
@@ -28,7 +31,7 @@ import type { Picture } from './view.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, ...IDF };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
@@ -42,7 +45,9 @@ export function build(source: string, item: Item, language: Language = 'arduino'
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
     if (language === 'assembly') return { program: readAssembly(source, item, board, more) };
     if (language === 'compiled') return { program: readCompiled(source, item, board) };
-    const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: more.now === undefined ? board.macros : { ...board.macros, ...stampOf(new Date(more.now * 1000), 'UTC') }, always: board.always, hints: board.hints }, more);
+    const app = language === 'arduino' && board.chip.family === 'esp32' && isApp(source, more) ? appSetting(source, more, board) : undefined;
+    const macros = { ...(app?.setting.macros ?? board.macros), ...(more.now !== undefined && stampOf(new Date(more.now * 1000), 'UTC')) };
+    const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, always: board.chip.family === 'esp32' ? [...board.always, { homes: WITH_ARDUINO }] : board.always, hints: board.hints, ...app?.setting, macros }, more);
     return {
       program: {
         language,
@@ -52,6 +57,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
         files,
         start: (world) => {
           const machine = new Machine(code, world, board.chip.kind);
+          if (app) markApp(machine, app.app);
           wakeUp(machine);
           // Programs for the Pico can have a second part for the other core.
           const [setup, loop] = ['setup1', 'loop1'].map((name) => code.functions.findIndex((f) => f.name === name && !f.params)).map((i) => (i < 0 ? undefined : new FnRef(i)));

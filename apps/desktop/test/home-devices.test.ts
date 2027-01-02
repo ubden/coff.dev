@@ -276,7 +276,8 @@ describe('what answers can be anything', () => {
     let sent = 0;
     const port = await server((_, a) => {
       a.writeHead(200);
-      const more = () => a.write('x'.repeat(65536), () => (sent++, a.destroyed || more()));
+      // Not again after an error: Node would call back at once, for ever.
+      const more = (): unknown => a.write('x'.repeat(65536), (error) => (sent++, error || a.destroyed || setImmediate(more)));
       more();
     });
     expect((await look('wled', (await reach(port)).reach).until((x) => !!x.trouble)).trouble).toBe('large');

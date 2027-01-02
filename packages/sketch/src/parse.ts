@@ -93,7 +93,7 @@ interface There {
 const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'WORD_ALIGNED_ATTR', 'DMA_ATTR', 'ISR_ATTR', 'EEMEM', 'explicit', 'noexcept', 'override', 'final', 'typename']);
 /** The name of the function it stands in, for messages. */
 const OWN_NAME = /^__(func__|FUNCTION__|PRETTY_FUNCTION__)$/;
-const NOT_YET = new Set(['try', 'throw', 'goto', 'decltype', 'concept', 'co_await']);
+const NOT_YET = new Set(['try', 'throw', 'decltype', 'concept', 'co_await']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
 const ASSIGN = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>=']);
@@ -1361,6 +1361,23 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     want('=');
     return n;
   };
+  /** `.flags.up = 1` in a list: a field of a field. All that go into the same one make a list together. */
+  const deeper = (items: Expr[], names: (string | undefined)[], at: Token): void => {
+    take();
+    const name = take().text;
+    const old = names.indexOf(name);
+    let inner = items[old];
+    if (inner?.k !== 'list') {
+      names[items.length] = name;
+      items.push((inner = { k: 'list', items: [], names: [], at }));
+    }
+    const fields = (inner.names ??= []);
+    if (is('.', 2)) return deeper(inner.items, fields, at);
+    take();
+    fields[inner.items.length] = take().text;
+    want('=');
+    inner.items.push(value());
+  };
   const list = (): Expr => {
     const at = want('{');
     const items: Expr[] = [];
@@ -1372,6 +1389,9 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       if (is('.') && peek().kind === 'name' && is('=', 2)) {
         names[items.length] = peek().text;
         i += 3;
+      } else if (is('.') && peek().kind === 'name' && is('.', 2)) {
+        deeper(items, names, at);
+        continue;
       }
       const place = is('[') ? slot() : undefined;
       if (place === undefined || place === items.length) items.push(value());
@@ -1908,6 +1928,12 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
           take();
           semicolon();
           return { k: at.text, at } as Stmt;
+        case 'goto': {
+          take();
+          const name = cur().kind === 'name' ? take().text : fail(cur(), '"goto" sözcüğünden sonra gidilecek yerin adı gelir: goto son;', 'After "goto" comes the name of the place to go to: goto done;');
+          semicolon();
+          return { k: 'goto', name, at };
+        }
         case 'return': {
           take();
           if (eat(';')) return { k: 'return', at };
@@ -1940,8 +1966,11 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         semicolon();
         return { k: 'decl', list, at };
       }
-      // `again:` is only there for a goto.
-      if (peek().text === ':' && !WORDS.has(at.text)) notYet({ ...at, text: 'goto' });
+      // `again:` is a place for a goto.
+      if (peek().text === ':' && !WORDS.has(at.text)) {
+        i += 2;
+        return { k: 'label', name: at.text, at };
+      }
       // Two names in a row: the first one was meant to be a type.
       if (peek().kind === 'name' && !WORDS.has(at.text) && peek().line === at.line) unknownType(at);
     }

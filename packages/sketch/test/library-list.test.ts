@@ -15,7 +15,7 @@ it('names every header and module that is built in once', () => {
   const heads = arduino.flatMap((l) => l.heads);
   expect(heads.filter((h, i) => heads.indexOf(h) !== i)).toEqual([]);
   expect(heads.filter((h) => !(h in LIBRARIES))).toEqual([]);
-  expect(Object.keys(LIBRARIES).filter((h) => h && !heads.includes(h) && !PIECES.test(h))).toEqual([]);
+  expect(Object.keys(LIBRARIES).filter((h) => h && !heads.includes(h) && !PIECES.test(h) && !LIBRARIES[h]!.lacks)).toEqual([]);
   for (const [language, there] of pythons) {
     const modules = BUILT_IN.filter((l) => l.language === language).flatMap((l) => l.heads);
     expect(modules.filter((h, i) => modules.indexOf(h) !== i)).toEqual([]);

@@ -5,6 +5,7 @@ import { SerialLine, WAYS } from './core.ts';
 import type { Language } from './engine.ts';
 import { ESP32, ESP8266 } from './esp.ts';
 import { RMT_HINTS, rmtMacros } from './esp-rmt.ts';
+import { idfMacros } from './idf/mode.ts';
 import { TASKS } from './tasks.ts';
 import { CLASSIC } from './libraries/store-fs.ts';
 import type { Library } from './library.ts';
@@ -876,10 +877,10 @@ function read(item: Item, python: boolean): Board | undefined {
   // The macro of the small boards gives a whole number, the function of the others does not.
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
   for (const word of BOARDS[item.id]?.split(' ') ?? []) macros[word] = '1';
-  if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' }, rmtMacros(modelOf(item.chip!)));
+  if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' }, rmtMacros(modelOf(item.chip!)), idfMacros(modelOf(item.chip!)));
   if (/^esp32(-s3|-p4)?$/.test(modelOf(item.chip!))) macros['SOC_SDMMC_HOST_SUPPORTED'] = '1';
   // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
-  if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1', CONFIG_IDF_TARGET_ESP32: '1' });
+  if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1' });
   // Bluetooth LE. The newer chips of Espressif bring NimBLE for it. The name of the board is read as words of C++, where 32s is none, so a number gets a _ in front.
   if (item.features?.some((f) => f.what === 'bluetooth-le')) Object.assign(macros, { COFF_HAS_BLE: item.id.replace(/\b(?=\d)/g, '_') }, family === 'esp32' && modelOf(item.chip!) !== 'esp32' && { CONFIG_BT_ENABLED: '1', CONFIG_BT_NIMBLE_ENABLED: '1', CONFIG_NIMBLE_ENABLED: '1' });
   if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64', ...(/^(espressif|generic|waveshare|wemos)\//.test(item.id) && { PIN_RGB_LED: String(rgb.pin) }) });

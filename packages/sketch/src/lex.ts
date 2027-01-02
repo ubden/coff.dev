@@ -205,7 +205,8 @@ export function lex(code: string, known: Record<string, string> = {}, shelf?: Sh
     scan(value, 0, body);
     // `bitSet(v, n)` takes values, `ESP32` does not.
     const [word, params] = name.split('(');
-    macros.set(word!, params ? { params: params.slice(0, -1).split(/, */), body } : { body });
+    const names = params?.slice(0, -1).split(/, */);
+    macros.set(word!, names ? { params: names.map((n) => (n === '...' ? '__VA_ARGS__' : n)), body, ...(names.includes('...') && { open: true }) } : { body });
   }
 
   const expand = (list: Token[], busy: ReadonlySet<string>): Token[] => {

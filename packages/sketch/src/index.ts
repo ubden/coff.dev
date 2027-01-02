@@ -36,6 +36,7 @@ export * from './lamps.ts';
 export { Disk as CardDisk, keepStored, lay, storedIn, type Files as StoredFiles } from './devices/store-files.ts';
 export * from './trial.ts';
 export * from './words.ts';
+export { isApp } from './idf/app.ts';
 export { boardsWith, BUILT_IN, builtIn, covered, LIBRARY_KINDS, PIECES, searchBuiltIn, type BuiltIn, type LibraryKind } from './library-list.ts';
 export { outline, outlineOfPython, type Named } from './outline.ts';
 export { ownItem, withChips, type OwnItem } from './own/item.ts';

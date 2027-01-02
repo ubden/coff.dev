@@ -1,5 +1,6 @@
 import type { Text } from '@coff/catalog';
 import type { End } from '@coff/project';
+import { isApp } from '@coff/sketch';
 import { deskOf, endsOf, hangText, onBus, spotText, type Hang, type Spot } from './links-desk.ts';
 import { hereAt, socketAt } from './links-here.ts';
 import { partOffers } from './links-parts.ts';
@@ -21,7 +22,7 @@ export function offersAt(source: string, at: number, place: Place, lang: 'tr' | 
   if (!sign && !socket) return null;
   if (sign === '@' && !socket) {
     // What a part can do is written into setup() and loop(), and those stand in the program itself.
-    if (place.file !== undefined) return null;
+    if (place.file !== undefined || (place.language !== 'python' && isApp(source))) return null;
     const read = readOf(here.blank, place);
     const offers = read ? partOffers(desk, read, here, lang, blocks) : [];
     return offers.length ? { from, to, offers } : null;

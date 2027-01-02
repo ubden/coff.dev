@@ -1,5 +1,5 @@
 import { itemScreens, jobOf, titleOf } from '@coff/catalog';
-import { decimals } from '../compile.ts';
+import { decimals } from '../decimals.ts';
 import { pulse, takes } from '../core.ts';
 import type { Device } from '../devices/device.ts';
 import { Panel } from '../devices/tft-panel.ts';

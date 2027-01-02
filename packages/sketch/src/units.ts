@@ -47,14 +47,14 @@ export const LIBRARY_FOLDER = 'libraries/';
 /** Where a word stands, as one number. */
 const spotOf = (t: Spot): number => t.line * 65536 + Math.min(65535, t.col);
 
-/** Reads a program with all its files. `builtIn`: headers that are there without them. `names` gets the names of the files as they come, so that a mistake can name its own. */
-export function join(code: string, more: More, macros: Record<string, string>, builtIn: (name: string) => boolean, names: string[] = []): Joined {
+/** Reads a program with all its files. `builtIn`: headers that are there without them. `names` gets the names of the files as they come, so that a mistake can name its own. `plain`: the program itself is C. `folders`: the files lie in main/ and components/, as in a project of ESP-IDF. */
+export function join(code: string, more: More, macros: Record<string, string>, builtIn: (name: string) => boolean, names: string[] = [], plain = false, folders = false): Joined {
   const own = [...(more.files ?? [])].filter((f) => kindOf(f.name) !== 'python').sort(byFileName);
   const libraries = (more.libraries ?? []).filter((l) => l.language !== 'python');
   names.push('');
   if (!own.length && !libraries.length) {
-    const lexed = lex(code, macros, { text: () => code, name: () => '', find: () => undefined, foreign: () => false, has: builtIn });
-    return { ...lexed, units: [{ file: 0, files: lexed.files, includes: lexed.includes, c: false }], names, foreign: 1 };
+    const lexed = lex(code, plain ? without(macros, '__cplusplus') : macros, { text: () => code, name: () => '', find: () => undefined, foreign: () => false, has: builtIn });
+    return { ...lexed, units: [{ file: 0, files: lexed.files, includes: lexed.includes, c: plain }], names, foreign: 1 };
   }
 
   const shelf: Shelved[] = [{ name: '', text: code }, ...own.slice(0, MOST_FILES - 1)];
@@ -93,6 +93,9 @@ export function join(code: string, more: More, macros: Record<string, string>, b
       const near = quoted ? reach(here, name) : undefined;
       const beside = near === undefined ? undefined : place.get(near);
       if (beside) return beside;
+      // ESP-IDF looks into main/ and into the folders that a component shows to others.
+      const part = folders ? own.findIndex((f) => /^(?:main\/(?:include\/)?|components\/[^/]+\/(?:include\/)?)/.exec(f.name)?.[0].length === f.name.length - name.length && f.name.endsWith(name)) : -1;
+      if (part >= 0) return part + 1;
       const inside = library && shown(library, name);
       if (inside !== undefined) return inside;
       if (builtIn(name)) return undefined;
@@ -112,7 +115,7 @@ export function join(code: string, more: More, macros: Record<string, string>, b
     },
   };
 
-  const compiled = (name: string): boolean => kindOf(name) === 'source' && (!name.includes('/') || name.startsWith('src/'));
+  const compiled = (name: string): boolean => kindOf(name) === 'source' && (!name.includes('/') || (folders ? /^(src|main|components)\//.test(name) : name.startsWith('src/')));
   const units: Unit[] = [];
   const tokens: Token[] = [];
   const known = new Set<string>();
@@ -123,7 +126,7 @@ export function join(code: string, more: More, macros: Record<string, string>, b
   let last: Token | undefined;
   const add = (first: number[]): void => {
     const file = first[0]!;
-    const c = /\.c$/i.test(shelf[file]!.name);
+    const c = file ? /\.c$/i.test(shelf[file]!.name) : plain;
     const lexed = lex(shelf[file]!.text, c ? without(macros, '__cplusplus') : macros, finder, first);
     const mine = new Set(first);
     const unit = units.push({ file, files: lexed.files, includes: lexed.includes, c }) - 1;

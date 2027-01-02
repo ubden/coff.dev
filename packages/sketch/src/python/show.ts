@@ -1,3 +1,4 @@
+import { evenly } from '../decimals.ts';
 import { Bound, Bytes, Class, Dict, DictView, digits, ELLIPSIS, era, Exc, Float, Fn, idOf, INDEX_ERROR, Instance, isInt, Iter, KEY_ERROR, MemoryView, Module, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OS_ERROR, PySet, raise, Range, RUNTIME_ERROR, Slice, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
 
 /** Calls a function of the program from inside of another job. Without an answer the object is shown in the plain way. Not there while nothing runs: then `machine` is the one whose values are looked at. */
@@ -204,7 +205,7 @@ function floatForm(v: number, type: string, digits: number, sharp: boolean): str
   let s: string;
   if (odd) s = odd;
   else if (type === '%') s = `${(v * 100).toFixed(digits)}%`;
-  else if (/f/i.test(type)) s = Math.abs(v) < 1e21 ? v.toFixed(digits) : `${BigInt(Math.round(v))}${digits ? `.${'0'.repeat(digits)}` : ''}`;
+  else if (/f/i.test(type)) s = Math.abs(v) < 1e21 ? (caller.family === 'linux' && digits <= 20 ? evenly(v, digits) : v.toFixed(digits)) : `${BigInt(Math.round(v))}${digits ? `.${'0'.repeat(digits)}` : ''}`;
   else if (/e/i.test(type)) s = exponent(...((m) => [m[1]!, Number(m[2])] as const)(/^(.*)e(.*)$/.exec(v.toExponential(digits))!));
   else s = general(v, digits, sharp);
   return big ? s.toUpperCase() : s;

@@ -49,6 +49,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
   light: [
     ['Adafruit NeoPixel', 'Adafruit_NeoPixel.h', 'Her LED ayrı renk alan ışık şeridi, halka ve panel (WS2812B)', 'Strips, rings and panels where each LED has its own color (WS2812B)'],
     ['FastLED', 'FastLED.h', 'Işık şeritleri için renkler, paletler ve hazır geçişler', 'Colors, palettes and smooth changes for LED strips'],
+    ['led_strip', 'led_strip.h', "ESP-IDF ile WS2812 ve SK6812 ışık şeritleri", 'Strips of WS2812 and SK6812 lights with ESP-IDF', ['esp32']],
     ['Adafruit DotStar', 'Adafruit_DotStar.h', 'Saat kablosu olan ışık şeridi (APA102)', 'LED strips with a clock wire (APA102)'],
     ['TM1637', 'TM1637Display.h', 'TM1637 çipli dört haneli gösterge', 'Display with four digits and the TM1637 chip'],
     ['TM1638plus', 'TM1638plus.h', 'Sekiz hane, sekiz LED ve sekiz düğmeli TM1638 kartı', 'TM1638 board with eight digits, eight LEDs and eight buttons'],
@@ -196,6 +197,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
   memory: [
     ['EEPROM', 'EEPROM.h', 'Elektrik kesilince silinmeyen küçük bellek', 'A small memory that stays without power'],
     ['avr/eeprom.h', 'avr/eeprom.h', 'Aynı bellek, çipin kendi komutlarıyla', 'The same memory with the commands of the chip', ['avr']],
+    ['NVS', 'nvs_flash.h nvs.h', "ESP-IDF ile ayarları adlarıyla saklar", 'Keeps settings by their names with ESP-IDF', ['esp32']],
     ['Preferences', 'Preferences.h', 'ESP32 üzerinde ayarları adlarıyla saklar', 'Keeps settings by their names on an ESP32', ['esp32']],
     ['SD_MMC', 'SD_MMC.h', 'ESP32 için hafıza kartı, SPI kullanmadan', 'Memory card for an ESP32, without SPI', ['esp32']],
     ['SD', 'SD.h', 'Hafıza kartındaki dosyalar', 'Files on a memory card'],
@@ -269,13 +271,15 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
   core: [
     ['Pico SDK', 'pico/stdlib.h hardware/pio.h hardware/pio_instructions.h hardware/pwm.h hardware/adc.h hardware/gpio.h hardware/irq.h hardware/timer.h hardware/clocks.h hardware/watchdog.h hardware/sync.h pico/multicore.h pico/time.h pico/sync.h pico/mutex.h pico/sem.h pico/critical_section.h pico/util/queue.h pico/rand.h', 'Pico çipinin kendi komutları: PIO, PWM, ikinci çekirdek', 'The commands of the Pico chip itself: PIO, PWM, the second core', ['rp2040']],
     ['C++', 'vector map string array algorithm functional memory queue deque list set unordered_map unordered_set stack forward_list optional numeric iterator utility limits atomic initializer_list', 'C++ dilinin listeleri, sözlükleri ve hazır işlemleri', 'Lists, maps and ready functions of the C++ language', NOT_AVR],
-    ['FreeRTOS', 'freertos/FreeRTOS.h freertos/task.h freertos/queue.h freertos/semphr.h freertos/timers.h freertos/event_groups.h', 'ESP32 üzerinde aynı anda çalışan görevler', 'Tasks that run at the same time on an ESP32', ['esp32']],
+    ['FreeRTOS', 'freertos/FreeRTOS.h freertos/task.h freertos/queue.h freertos/semphr.h freertos/timers.h freertos/event_groups.h freertos/stream_buffer.h freertos/message_buffer.h', 'ESP32 üzerinde aynı anda çalışan görevler', 'Tasks that run at the same time on an ESP32', ['esp32']],
     ['FreeRTOS (AVR)', 'Arduino_FreeRTOS.h task.h queue.h semphr.h timers.h event_groups.h', 'Uno ve Mega üzerinde aynı anda çalışan görevler', 'Tasks that run at the same time on an Uno or Mega', ['avr']],
     ['LowPower', 'LowPower.h', 'Uno ve benzerlerini uyutur, pil uzun gider', 'Lets an Uno sleep, so that a battery lasts', ['avr']],
     ['avr/sleep.h', 'avr/sleep.h avr/power.h avr/interrupt.h', 'Uyku ve kesmeler, çipin kendi komutlarıyla', 'Sleep and interrupts with the commands of the chip', ['avr']],
     ['avr/wdt.h', 'avr/wdt.h', 'Program takılınca kartı yeniden başlatır', 'Starts the board again when the program hangs', ['avr']],
     ['esp_sleep.h', 'esp_sleep.h driver/rtc_io.h', 'ESP32 için hafif ve derin uyku', 'Light and deep sleep for an ESP32', ['esp32']],
     ['esp_task_wdt.h', 'esp_task_wdt.h', 'Program takılınca ESP32 kartını yeniden başlatır', 'Starts an ESP32 again when the program hangs', ['esp32']],
+    ['ESP-IDF', 'esp_log.h esp_check.h esp_timer.h esp_mac.h esp_chip_info.h esp_idf_version.h esp_random.h esp_rom_sys.h esp_heap_caps.h esp_psram.h esp_flash.h esp_cpu.h esp_intr_alloc.h esp_pm.h', "ESP32 yapımcısının araçları: app_main() ile başlayan programlar, kayıt satırları, zamanlayıcılar", 'The kit of the maker of the ESP32: programs that begin with app_main(), log lines, timers', ['esp32']],
+    ['esp_adc', 'esp_adc/adc_oneshot.h esp_adc/adc_cali.h esp_adc/adc_cali_scheme.h esp_adc_cal.h', "ESP-IDF ile analog ölçüm, milivolt olarak", 'Analog inputs with ESP-IDF, in millivolts', ['esp32']],
     ['util/atomic.h', 'util/atomic.h util/delay.h', 'Kesmelerin bölmemesi gereken satırlar', 'Lines that no interrupt may cut', ['avr']],
     ['CoffLink', 'CoffLink.h', 'Gerçek kartın pinlerini çizimde canlı gösterir', 'Shows the pins of a real board live in the drawing'],
     ['CoffLinkWiFi', 'CoffLinkWiFi.h', 'Gerçek kartın pinlerini WiFi üzerinden çizimde canlı gösterir', 'Shows the pins of a real board live in the drawing, over WiFi', ['esp32', 'esp8266', 'rp2040']],
@@ -425,7 +429,7 @@ const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en
 export const boardsWith = ({ chips }: Pick<BuiltIn, 'chips'>): Text | undefined => chips && { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') };
 
 /** Names that a program may write too, but that nobody looks for as a library: pieces of the language, fonts, second names, drivers that only come with others, and headers whose message says what to take instead. */
-export const PIECES = /^(Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
+export const PIECES = /^((hal|rom|esp32)\/|(sdkconfig|esp_(attr|types|bit_defs|efuse|compiler|macros|rom_gpio|spi_flash|assert)|spi_flash_mmap)\.h$|freertos\/(portmacro|FreeRTOSConfig|idf_additions|portable)\.h$|Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
 
 /** The library behind a header or a module. */
 export const builtIn = (head: string, language: BuiltIn['language'] = 'arduino'): BuiltIn | undefined => BUILT_IN.find((l) => l.language === language && l.heads.includes(head));

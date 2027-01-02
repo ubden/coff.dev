@@ -204,7 +204,6 @@ export const ESP_HEADERS: Record<string, Library> = {
   ...Object.fromEntries(['esp32-hal.h', 'esp32-hal-rmt.h', 'esp32-hal-ledc.h'].map((name) => [name, own(name)])),
   ...Object.fromEntries(['driver/rmt.h', 'driver/rmt_tx.h', 'driver/rmt_rx.h'].map((name) => [name, own(name, PULSES)])),
   ...Object.fromEntries(['driver/mcpwm.h', 'driver/mcpwm_prelude.h'].map((name) => [name, own(name, MOTORS)])),
-  'driver/ledc.h': own('driver/ledc.h', { tr: 'PWM için ledcAttach ve ledcWrite kullan, #include istemezler.', en: 'Use ledcAttach and ledcWrite for PWM. They need no #include.' }),
 };
 
 const NEWER: Text = { tr: 'Bu, ESP32 çekirdeğinin 2.x sürümünden kalma. 3.x sürümünde pin numarasıyla çalışılır: rmtInit(PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, 10000000); ve rmtWrite(PIN, veri, uzunluk, RMT_WAIT_FOR_EVER);', en: 'This comes from version 2.x of the ESP32 core. Version 3.x works with the number of the pin: rmtInit(PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, 10000000); and rmtWrite(PIN, data, count, RMT_WAIT_FOR_EVER);' };

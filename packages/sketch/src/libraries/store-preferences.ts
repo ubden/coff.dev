@@ -10,7 +10,7 @@ const KINDS: Kind[] = ['I8', 'U8', 'I16', 'U16', 'I32', 'U32', 'I64', 'U64', 'ST
 /** Letters that fit into the name of a value and into the name of a group. */
 const LONGEST = 15;
 /** Places for values in the part of the flash that is meant for them: five pages of 126, each place with 32 bytes. */
-const PLACES = 630;
+export const PLACES = 630;
 const PLACE = 32;
 
 /** What programs call Preferences: values with a name that stay when the power is gone. */
@@ -98,7 +98,7 @@ class Preferences {
 }
 
 /** A number takes one place. Texts and lists take one for what they are and more for their bytes. */
-function placesOf({ type, value }: Kept): number {
+export function placesOf({ type, value }: Kept): number {
   if (type === 'STR') return 1 + Math.ceil(((value as string).length + 1) / PLACE);
   return type === 'BLOB' ? 2 + Math.ceil((value as number[]).length / PLACE) : 1;
 }

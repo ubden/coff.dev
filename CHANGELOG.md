@@ -10,12 +10,13 @@
 - Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
 - Pico’nun PIO’su ve ESP32’nin RMT’si çalışır.
 - Dijital ses (I2S): MAX98357A’ya gönderilen sesi bilgisayarının hoparlöründen duyarsın, INMP441 ve kartların üstündeki mikrofonlar da çalışır. `ESP_I2S.h`, `driver/i2s.h`, Pico’nun `I2S.h`’si, `PDM.h` ve MicroPython’da `machine.I2S`.
+- ESP-IDF programları: ESP32’de `app_main()` ile başlayan C programları çalışır. Pin, PWM, analog giriş, I2C, seri hat, ışık şeridi ve kalıcı bellek çip yapımcısının kendi başlıklarıyla.
 - Motorlar gerçeğe yakın davranır: kalkarken çok akım çeker, yük altında yavaşlar, iki ucu birbirine değince frenler. Robotların tekerlekleri yokuşta ve duvarda zorlanır.
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 602 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 604 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
@@ -34,12 +35,13 @@
 - Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.
 - The PIO of a Pico and the RMT of an ESP32 work.
 - Digital sound (I2S): you hear what a program sends to a MAX98357A on the speakers of your computer, and the INMP441 and the microphones on boards work too. With `ESP_I2S.h`, `driver/i2s.h`, the `I2S.h` of the Pico, `PDM.h`, and `machine.I2S` in MicroPython.
+- ESP-IDF: programs in C that begin with `app_main()` run on an ESP32, with the headers of the chip maker for pins, PWM, analog inputs, I2C, serial lines, lights and the memory that stays.
 - Motors behave close to real ones: they take much current when they start, slow down under a load and brake when their two wires touch. The wheels of a robot struggle uphill and at a wall.
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 602 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 604 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.

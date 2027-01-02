@@ -1,4 +1,5 @@
-import { charsText, decimals } from './compile.ts';
+import { charsText } from './compile.ts';
+import { decimals, evenly } from './decimals.ts';
 import { C } from './core-c.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { pulsesTo } from './devices/own.ts';
@@ -75,7 +76,7 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
       }
       if (v < 0) sign = '-';
       const a = Math.abs(v);
-      out = 'fF'.includes(kind) ? decimals(a, digits ?? 6) : 'eE'.includes(kind) ? a.toExponential(digits ?? 6).replace(/e([+-])(\d)$/, 'e$10$2') : String(Number(a.toPrecision(digits || 6)));
+      out = 'fF'.includes(kind) ? evenly(a, digits ?? 6) : 'eE'.includes(kind) ? a.toExponential(digits ?? 6).replace(/e([+-])(\d)$/, 'e$10$2') : String(Number(a.toPrecision(digits || 6)));
       if (kind === 'E' || kind === 'G') out = out.toUpperCase();
     } else {
       const whole = isNum(t) && t.float ? 0 : v;
@@ -247,6 +248,15 @@ export class SerialLine {
   }
 }
 
+/** Text for the computer from a chip that opens its first serial line on its own, as the ESP32 does with 115200. */
+export function toConsole(m: Machine, text: string): number {
+  const line = byName(m, SerialLine, (one) => one.baud > 0);
+  if (line) return line.write(m, text);
+  takes(m, 2 + text.length * 1.5);
+  m.world.print(text, 115_200);
+  return text.length;
+}
+
 /** Something that bytes come out of, one after the other. */
 interface Source {
   timeout: number;
@@ -322,7 +332,8 @@ interface PinMemory {
   /** The value for always on, and the waves in a second, where a program can choose them. */
   writeTop?: number;
   writeHertz?: number;
-  interrupts: Map<number, { fn: FnRef; mode: number; last: 0 | 1 }>;
+  /** `values`: what the function gets. `mode`: see `watch`. */
+  interrupts: Map<number, { fn: FnRef; values?: unknown[]; mode: number; last: 0 | 1 }>;
   tones: Map<number, number>;
   seed: number | undefined;
   /** Pins whose PWM a library took away for its own use, with the name of the library. */
@@ -574,11 +585,11 @@ export function watch(m: Machine): void {
   for (const [n, until] of k.tones) if (m.time >= until) noTone(m, n);
   for (const [n, i] of k.interrupts) {
     const now = m.world.level(n);
-    if (i.mode === 4 && !now && !m.asks) m.call(i.fn);
+    if (((i.mode === 4 && !now) || (i.mode === 5 && now)) && !m.asks) m.call(i.fn, ...(i.values ?? []));
     if (now === i.last) continue;
     i.last = now;
-    // 1: any change, 2: from 1 to 0, 3: from 0 to 1.
-    if (i.mode === 1 || (i.mode === 2 && !now) || (i.mode === 3 && now)) m.call(i.fn);
+    // 1: any change, 2: from 1 to 0, 3: from 0 to 1. 4 and 5 above: as long as it is 0, or 1.
+    if (i.mode === 1 || (i.mode === 2 && !now) || (i.mode === 3 && now)) m.call(i.fn, ...(i.values ?? []));
   }
   m.world.watching = k.interrupts.size > 0 || [...k.tones.values()].some((t) => t < Infinity);
 }
@@ -640,7 +651,7 @@ const random = (m: Machine): number => {
   return s;
 };
 
-const wait = (m: Machine, us: number): number => {
+export const wait = (m: Machine, us: number): number => {
   m.wait = { until: m.time + Math.max(0, us) };
   return 0;
 };

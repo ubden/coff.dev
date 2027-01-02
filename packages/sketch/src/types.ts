@@ -239,6 +239,7 @@ export type Stmt = { at: Token } & (
   | { k: 'each'; item: Decl; list: Expr; body: Stmt }
   | { k: 'switch'; of: Expr; cases: { test?: Expr; at: Token; body: Stmt[] }[] }
   | { k: 'break' }
+  | { k: 'goto' | 'label'; name: string }
   | { k: 'continue' }
   | { k: 'return'; e?: Expr }
   | { k: 'empty' }

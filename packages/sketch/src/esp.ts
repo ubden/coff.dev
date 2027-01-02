@@ -1,4 +1,5 @@
-import { analogRead, byName, colorWrite, format, memory, radioHas, SerialLine, takes, waves } from './core.ts';
+import { analogRead, colorWrite, format, memory, radioHas, takes, toConsole, waves } from './core.ts';
+import { CONSOLE, STREAMS } from './idf/console.ts';
 import { LEDC, LEDC_NAMES } from './esp-ledc.ts';
 import { RMT } from './esp-rmt.ts';
 import { chars } from './libraries/net-base.ts';
@@ -136,14 +137,8 @@ export const ESP32: Library = {
       return Math.round(Math.max(0, Math.min(chip.adcVolts, m.world.volts(pin) ?? 0.14)) * 1000);
     },
     // It goes to the first serial line, which the chip itself has opened with 115200 at the start.
-    'int printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => {
-      const text = format(m, pattern, values);
-      const line = byName(m, SerialLine, (one) => one.baud > 0);
-      if (line) return line.write(m, text);
-      takes(m, 2 + text.length * 1.5);
-      m.world.print(text, 115_200);
-      return text.length;
-    },
+    'int printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => toConsole(m, format(m, pattern, values)),
+    ...CONSOLE,
     'void analogSetAttenuation(int range)': () => 0,
     'void analogSetPinAttenuation(uint8_t pin, int range)': () => 0,
     ...LEDC,
@@ -196,6 +191,7 @@ export const ESP32: Library = {
   },
   objects: { ESP: ['EspClass', () => ({})] },
   constants: {
+    ...STREAMS,
     ADC_0db: 0,
     ADC_2_5db: 1,
     ADC_6db: 2,

@@ -392,7 +392,6 @@ describe('what cannot be read in a library', () => {
     const odd = (text: string) => library('Odd', { 'library.properties': 'name=Odd\n', 'src/Odd.h': '#pragma once\nint odd();\n', 'src/Odd.cpp': `#include "Odd.h"\n#include <Arduino.h>\nint odd() {\n${text}\n  return 1;\n}\n` });
     const say = (text: string) => wrong('#include <Odd.h>\nvoid setup() { odd(); }\nvoid loop() {}\n', {}, { libraries: [odd(text)] });
     expect(say('  asm volatile("sbi 5, 5");').slice(0, 2)).toEqual(['libraries/Odd/src/Odd.cpp:4', '"asm" works on a real board but not here yet.']);
-    expect(say('  int n = 0;\nagain:\n  if (n++ < 3) goto again;').slice(0, 2)).toEqual(['libraries/Odd/src/Odd.cpp:5', '"goto" works on a real board but not here yet.']);
   });
 });
 

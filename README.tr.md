@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 602 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 604 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -86,6 +86,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
 - **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
+- **ESP-IDF.** `app_main()` ile başlayan ESP32 programları olduğu gibi çalışır: pin, PWM, analog giriş, I2C, seri hat, ışık şeridi ve kalıcı bellek için [çip yapımcısının başlıklarıyla](docs/esp-idf.md) (İngilizce).
 - **Makine kodu.** Uno, Nano, Mega, Leonardo ve Digispark'ta derlenmiş programlar (`.hex`, `.elf`) ve [assembly](docs/machine-code.md) (İngilizce) programları komut komut, saat vuruşuna kadar doğru çalışır. Çalışırken yazmaçlara, belleğe ve yığına bakarsın.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır. Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
@@ -129,7 +130,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - Bir kart I2C'de her çiple cevap veren taraf olabilir, SPI'da yalnız AVR, ESP32 ya da Pico çipi taşıyan kartlarda. CAN ve RS-485 henüz yok.
 - MicroPython, 1.25 sürümü gibi davranır, 1.26'daki `machine.I2CTarget` da vardır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
-- Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır; ESP-IDF'nin `driver/rmt_tx.h` ve `driver/mcpwm.h` gibi sürücüleri çalışmaz.
+- Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır. [ESP-IDF sürücülerinden](docs/esp-idf.md) (İngilizce) pin, PWM, analog giriş, I2C, seri hat ve ses için olanlar da çalışır; `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` ve ESP-IDF'nin WiFi'ı henüz yoktur.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
 - 1647 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
@@ -170,7 +171,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `firmware/` | Gerçek kartın pinlerini gösterenler: bir Arduino kütüphanesi ve Raspberry Pi için bir Python dosyası |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [makine kodu](docs/machine-code.md) nasıl çalışır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, program [gerçek karta](docs/real-board.md) nasıl yüklenir, [ağ](docs/network.md) neler yapar, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
+| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [makine kodu](docs/machine-code.md) ve [ESP-IDF](docs/esp-idf.md) programları nasıl çalışır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, program [gerçek karta](docs/real-board.md) nasıl yüklenir, [ağ](docs/network.md) neler yapar, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |

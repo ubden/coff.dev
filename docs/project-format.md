@@ -46,7 +46,7 @@ A name has up to 8 parts with `/` between them, each of up to 63 letters, digits
 
 A library has the form of the Arduino libraries: a `library.properties` with the code in `src`, or headers and `.cpp` files in the folder itself and in `utility`. Its `examples` can be opened in the app. When a header is built into Coff.dev too, the built-in one is taken.
 
-A class can be built on `Print` or `Stream`, as many libraries for displays do. Not every library can be read: assembler, `goto` and classes built on other classes of a built-in library do not work. The Libraries window names the file, the line and the reason.
+A class can be built on `Print` or `Stream`, as many libraries for displays do. Not every library can be read: assembler and classes built on other classes of a built-in library do not work. The Libraries window names the file, the line and the reason.
 
 A library for MicroPython is a module such as `mfrc522.py` or a package, a folder with an `__init__.py`. On the board it lies in `lib`.
 

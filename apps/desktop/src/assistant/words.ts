@@ -285,5 +285,5 @@ function read(lines: readonly string[], live: boolean, depth: number): Block[] {
 export function wholeProgram(lang: string, text: string): 'arduino' | 'python' | undefined {
   if (/^(python|py|micropython|upy)$/.test(lang)) return /^[ \t]*(?:from|import)\s+\w/m.test(text) && /^(?:while|for|def|async|[\w.]+\s*(?:=|\())/m.test(text) ? 'python' : undefined;
   if (lang && !/^(c|cpp|c\+\+|cc|h|ino|arduino)$/.test(lang)) return undefined;
-  return /\bvoid\s+setup\s*\(/.test(text) && /\bvoid\s+loop\s*\(/.test(text) ? 'arduino' : undefined;
+  return (/\bvoid\s+setup\s*\(/.test(text) && /\bvoid\s+loop\s*\(/.test(text)) || /\bvoid\s+app_main\s*\(/.test(text) ? 'arduino' : undefined;
 }

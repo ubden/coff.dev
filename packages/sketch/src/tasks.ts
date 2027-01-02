@@ -1,4 +1,6 @@
 import { takes } from './core.ts';
+import { appOf } from './idf/mode.ts';
+import { bytesAt, putAt } from './libraries/store-bytes.ts';
 import { background, forget } from './libraries/tools-help.ts';
 import type { Functions, Library } from './library.ts';
 import { copy, FnRef, into, Ref, type Machine, type Strand } from './machine.ts';
@@ -52,9 +54,11 @@ class Crew {
     this.m = m;
     const { family, model } = m.world.chip;
     this.cores = family === 'rp2040' || ['esp32', 'esp32-s3', 'esp32-p4'].includes(model) ? 2 : 1;
-    this.tick = family === 'avr' ? 16_000 : 1000;
-    this.core = family === 'esp32' ? this.cores - 1 : 0;
-    this.now = new Task(family === 'avr' ? 'IDLE' : 'loopTask', 8192, family === 'avr' ? 0 : 1, this.core, blank());
+    const app = appOf(m);
+    this.tick = family === 'avr' ? 16_000 : 1e6 / (app?.hertz ?? 1000);
+    // ESP-IDF calls app_main() on the first core, Arduino its loop() on the second one.
+    this.core = family === 'esp32' && !app ? this.cores - 1 : 0;
+    this.now = new Task(family === 'avr' ? 'IDLE' : app ? 'main' : 'loopTask', app?.stack ?? 8192, family === 'avr' ? 0 : 1, this.core, blank());
     this.all.push(this.now);
     if (family !== 'avr') this.go();
     // On the Uno the tasks begin after setup().
@@ -197,7 +201,12 @@ const textOf = (v: unknown): string => {
 /** The task that a handle stands for. NULL: the one that asks. */
 const taskOf = (m: Machine, h: unknown): Task => (h instanceof Ref ? ((h.at[h.i] as unknown[])[0] as Task) : crew(m).now);
 /** So long a program waits for something. */
-const until = (m: Machine, ticks: number): number => (ticks >= EVER || (m.world.chip.family === 'avr' && ticks >= 65535) ? Infinity : m.time + ticks * crew(m).tick);
+const until = (m: Machine, ticks: number): number => {
+  if (ticks >= EVER || (m.world.chip.family === 'avr' && ticks >= 65535)) return Infinity;
+  const { tick } = crew(m);
+  // The first of the ticks is over at the next beat of the clock. With beats of a millisecond nobody sees that.
+  return appOf(m) ? (Math.floor(m.time / tick) + ticks) * tick : m.time + ticks * tick;
+};
 /** Waits until `test` gives something, at most for so many ticks. */
 function hold(m: Machine, ticks: number, test: () => number | undefined): number {
   takes(m, 4, 1);
@@ -242,6 +251,81 @@ const thing = <T extends object>(m: Machine, h: unknown, kind: abstract new (...
 };
 const lock = (m: Machine, h: unknown): Queue => thing(m, h, Queue, 'Kilit (semaphore)', 'The semaphore is not there yet: xSemaphoreCreate…() has to come first.');
 const queue = (m: Machine, h: unknown): Queue => thing(m, h, Queue, 'Kuyruk (queue)', 'The queue is not there yet: xQueueCreate(…) has to come first.');
+
+/** Bytes on their way from one task to another. In a message buffer they stay together as they were sent, each with four more bytes for the length. */
+class Stream {
+  bytes: number[] = [];
+  /** Length of each message. Undefined: a plain stream. */
+  parts: number[] | undefined;
+  readonly size: number;
+  trigger: number;
+  constructor(size: number, trigger: number, messages: boolean) {
+    [this.size, this.trigger] = [size, Math.max(1, trigger)];
+    if (messages) this.parts = [];
+  }
+  get free(): number {
+    return Math.max(0, this.size - this.bytes.length - 4 * (this.parts?.length ?? 0));
+  }
+}
+const stream = (m: Machine, h: unknown): Stream => thing(m, h, Stream, 'Akış tamponu (stream buffer)', 'The stream buffer is not there yet: xStreamBufferCreate(…) has to come first.');
+const pour = (m: Machine, h: unknown, from: unknown, t: Type, count: number, ticks = 0): number => {
+  const s = stream(m, h);
+  const bytes = bytesAt(m, from, t, count);
+  const { parts } = s;
+  if (parts && count + 4 > s.size) return m.world.note('message size', `${count} baytlık ileti, ${s.size} baytlık tampona sığmaz: her ileti uzunluğu için 4 bayt daha ister.`, `A message of ${count} bytes does not fit into a buffer of ${s.size} bytes: each one takes 4 bytes more for its length.`), 0;
+  return hold(m, ticks, () => {
+    // A message goes in as a whole, a stream takes what has room when the time is over.
+    const fits = parts ? (s.free >= count + 4 ? count : 0) : Math.min(count, s.free);
+    if (!fits || (!parts && fits < count && ticks && s.bytes.length)) return undefined;
+    s.bytes.push(...bytes.slice(0, fits));
+    parts?.push(fits);
+    tell(m);
+    return fits;
+  });
+};
+const drain = (m: Machine, h: unknown, to: unknown, t: Type, count: number, ticks = 0): number => {
+  const s = stream(m, h);
+  const end = until(m, ticks);
+  const out = (): number | undefined => {
+    const { parts } = s;
+    const n = parts ? (parts[0] ?? 0) : Math.min(count, s.bytes.length);
+    // It waits for as many bytes as were asked for when it was made, but gives what is there when the time is over.
+    if (!n || n > count || (!parts && ticks && s.bytes.length < Math.min(s.trigger, count) && m.time < end - 1000)) return undefined;
+    parts?.shift();
+    putAt(m, to, t, s.bytes.splice(0, n));
+    tell(m);
+    return n;
+  };
+  return hold(m, ticks, out);
+};
+const streams = (name: string, messages: boolean): Functions => ({
+  [messages ? 'MessageBufferHandle_t xMessageBufferCreate(size_t size)' : 'StreamBufferHandle_t xStreamBufferCreate(size_t size, size_t trigger)']: (_m: Machine, size: number, trigger = 1) => handleOf(new Stream(size, trigger, messages)),
+  [`size_t x${name}Send(StreamBufferHandle_t s, any data, size_t count, TickType_t ticks)`]: pour,
+  [`size_t x${name}SendFromISR(StreamBufferHandle_t s, any data, size_t count, int* woken)`]: (m: Machine, h: unknown, from: unknown, t: Type, count: number) => pour(m, h, from, t, count),
+  [`size_t x${name}Receive(StreamBufferHandle_t s, any to, size_t count, TickType_t ticks)`]: drain,
+  [`size_t x${name}ReceiveFromISR(StreamBufferHandle_t s, any to, size_t count, int* woken)`]: (m: Machine, h: unknown, to: unknown, t: Type, count: number) => drain(m, h, to, t, count),
+  [`size_t x${name}${messages ? 'SpaceAvailable' : 'SpacesAvailable'}(StreamBufferHandle_t s)`]: (m: Machine, h: unknown) => stream(m, h).free,
+  [`int x${name}IsEmpty(StreamBufferHandle_t s)`]: (m: Machine, h: unknown) => Number(!stream(m, h).bytes.length),
+  [`int x${name}IsFull(StreamBufferHandle_t s)`]: (m: Machine, h: unknown) => Number(!stream(m, h).free),
+  [`int x${name}Reset(StreamBufferHandle_t s)`]: (m: Machine, h: unknown) => {
+    const s = stream(m, h);
+    s.bytes = [];
+    if (s.parts) s.parts = [];
+    return 1;
+  },
+  [`void v${name}Delete(StreamBufferHandle_t s)`]: () => 0,
+});
+/** Something for a queue that the chip itself puts in, not the program. False: there was no room. */
+export const enqueue = (m: Machine, h: unknown, value: unknown): boolean => {
+  const q = queue(m, h);
+  if (q.items.length >= q.most) return false;
+  q.items.push([value]);
+  tell(m);
+  return true;
+};
+export const newQueue = (most: number, size: number): Ref => handleOf(new Queue(most, size));
+/** The moment at which so many ticks are over. */
+export const ticksOver = until;
 
 const locks = (most: number, free: number, mutex = false): Ref => {
   const q = new Queue(most, 0);
@@ -317,7 +401,7 @@ class Clock {
   }
   start(m: Machine, handle: unknown): number {
     this.stop(m);
-    let due = m.time + this.period * crew(m).tick;
+    let due = until(m, this.period);
     this.place = background(m, () => {
       if (m.time < due) return;
       due += this.period * crew(m).tick;
@@ -538,7 +622,7 @@ const NAMES = {
   eSetValueWithOverwrite: 3,
   eSetValueWithoutOverwrite: 4,
 };
-const TYPES = `struct tskTaskControlBlock { int id; }; typedef tskTaskControlBlock* TaskHandle_t; typedef void (*TaskFunction_t)(void *);
+const TYPES = `struct StreamBufferDef_t { int id; }; typedef StreamBufferDef_t* StreamBufferHandle_t; typedef StreamBufferDef_t* MessageBufferHandle_t; struct tskTaskControlBlock { int id; }; typedef tskTaskControlBlock* TaskHandle_t; typedef void (*TaskFunction_t)(void *);
 struct QueueDefinition { int id; }; typedef QueueDefinition* QueueHandle_t; typedef QueueDefinition* SemaphoreHandle_t; typedef QueueDefinition* xQueueHandle; typedef QueueDefinition* xSemaphoreHandle; typedef tskTaskControlBlock* xTaskHandle;
 struct EventGroupDef_t { int id; }; typedef EventGroupDef_t* EventGroupHandle_t; typedef uint32_t EventBits_t;
 struct tmrTimerControl { int id; }; typedef tmrTimerControl* TimerHandle_t; typedef void (*TimerCallbackFunction_t)(TimerHandle_t);
@@ -549,6 +633,8 @@ export const TASKS: Library = {
   functions: {
     ...COMMON,
     'int xTaskCreatePinnedToCore(TaskFunction_t run, const char* name, uint32_t stack, void* value, uint32_t priority, TaskHandle_t* handle, int core)': (m: Machine, run: FnRef, name: unknown, stack: number, value: unknown, prio: number, handle: Ref | 0, core: number) => create(m, run, name, stack, value, prio, handle, core > 1000 ? -1 : core),
+    ...streams('StreamBuffer', false),
+    ...streams('MessageBuffer', true),
     'uint32_t pdMS_TO_TICKS(uint32_t ms)': (_m: Machine, ms: number) => ms,
     'uint32_t pdTICKS_TO_MS(uint32_t ticks)': (_m: Machine, ticks: number) => ticks,
     'int xPortGetCoreID()': (m: Machine) => crew(m).core,

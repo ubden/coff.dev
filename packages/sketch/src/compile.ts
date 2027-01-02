@@ -1,4 +1,5 @@
 import type { Text } from '@coff/catalog';
+import { decimals } from './decimals.ts';
 import { isPrint, noStream, printTo, withBases } from './bases.ts';
 import { fileOf, placed } from './files.ts';
 import { fromBytes, lex, toBytes, type Lexed } from './lex.ts';
@@ -30,6 +31,14 @@ export interface Setting {
   hints?: Record<string, Text>;
   /** The function that such a program begins with, and ends with. Without it that is setup, and loop again and again. */
   entry?: string;
+  /** What comes after the end of that function. Without it the program is over. */
+  over?: Native;
+  /** Names that the libraries have but that such a program does not know, and what it has in their place. */
+  away?: Record<string, Text>;
+  /** The main file is written in C. */
+  plain?: boolean;
+  /** The files of the program lie in main/ and components/, as in a project of ESP-IDF. */
+  folders?: boolean;
 }
 
 export interface Compiled {
@@ -224,12 +233,6 @@ const unbundle: Native = (m: Machine) => {
   return one?.held ?? [];
 };
 
-export function decimals(v: number, digits: number): string {
-  if (Number.isNaN(v)) return 'nan';
-  if (!Number.isFinite(v)) return v < 0 ? '-inf' : 'inf';
-  return v.toFixed(Math.max(0, Math.min(20, digits)));
-}
-
 /** Real libraries that are not here yet and are called almost like one that is. Nobody who writes them has made a mistake. */
 const OTHERS = new Set(['Adafruit_GPS.h', 'ESPUI.h', 'MQTT.h', 'WebSocketServer.h']);
 
@@ -264,7 +267,7 @@ export function compile(source: string, setting: Setting, more: More = {}): Comp
 function compiled(source: string, setting: Setting, more: More, files: string[]): Compiled {
   const { sizes, libraries } = setting;
   const standard = { avr: '201103L', esp32: '202100L' }[setting.family as string] ?? '201703L';
-  const lexed = join(source, more, { __cplusplus: standard, ...setting.macros }, (name) => name in libraries, files);
+  const lexed = join(source, more, { __cplusplus: standard, ...setting.macros }, (name) => name in libraries, files, setting.plain, setting.folders);
 
   // The libraries
   const used: Library[] = [libraries['']!, ...(setting.always ?? [])];
@@ -436,6 +439,11 @@ class Compiler {
   private temps: Mortal[] = [];
   /** How many of them were there before each of the loops around. */
   private breakMarks: number[] = [];
+  /** Places in this function that a goto leads to, and those that want to go there. */
+  private marks = new Map<string, { to: number; alive: number }>();
+  private leaps: { name: string; at: Spot; from: number; alive: readonly Mortal[] }[] = [];
+  /** Variables that are there now, with the word of the program that begins them. */
+  private born_: { name: string; from: number; started: boolean }[] = [];
   private continueMarks: number[] = [];
   /** Jumps to the end of a function that has more to do there. */
   private last: number[] | undefined;
@@ -557,6 +565,7 @@ class Compiler {
       }
       this.emit(Op.JMP, again);
     }
+    if (this.setting.over) this.native(this.setting.over, 0, true);
     if (entry) this.emit(Op.END);
     let locals = this.most;
     // Functions of classes and lambdas join the list while others are written.
@@ -678,6 +687,10 @@ class Compiler {
   /** The unit that is being written, when there are several of them. */
   private get unit(): number | undefined {
     return this.split && this.here ? (this.here.unit ?? 0) : undefined;
+  }
+  /** Is this name of a library known here? */
+  private brings(name: string): boolean {
+    return this.sees(name) && !(this.here && this.setting.away && Object.hasOwn(this.setting.away, name));
   }
   /** Is this name known here? It has to stand in this unit before it is used, or in a header that the unit includes. */
   private sees(name: string): boolean {
@@ -916,6 +929,8 @@ class Compiler {
       const extra = isCall ? { tr: '', en: '' } : { tr: ' Başında static ya da const varsa öteki dosyalar onu göremez.', en: ' With static or const in front the other files cannot see it.' };
       fail(at, `"${name}" tanıtılmış ama hiçbir dosyada yazılmamış.${extra.tr}`, `"${name}" is announced, but no file defines it.${extra.en}`);
     }
+    const other = this.here && this.setting.away && Object.hasOwn(this.setting.away, name) ? this.setting.away[name] : undefined;
+    if (other) fail(at, other.tr, other.en);
     const far = missing(this.program, name, { ...at, unit: this.here?.unit ?? 0, n: this.here?.n ?? -1 }, [...new Set([...this.ways(name)])]);
     if (far) fail(at, far.tr, far.en);
     const core = this.split && !this.sees(name) && (this.libFunctions.has(name) || this.libNames.has(name));
@@ -937,6 +952,7 @@ class Compiler {
       for (const c of this.home ? line(this.home) : []) yield* [...c.fields, ...c.methods].map((f) => f.name);
       yield* ['if', 'while', 'for', 'true', 'false', 'return'];
     }.call(this);
+    if (name.startsWith('CONFIG_')) fail(at, `"${name}" projenin ayarlarından gelir (menuconfig). "sdkconfig.defaults" adında bir dosya ekle ve içine ${name}=5 gibi bir satır yaz. Metin tırnak içinde durur.`, `"${name}" comes from the settings of the project (menuconfig). Add a file "sdkconfig.defaults" with a line such as ${name}=5. A text stands in quotes.`);
     if (name === 'LED_BUILTIN') fail(at, 'Bu kartta LED_BUILTIN adı yok. Yakmak istediğin LED hangi pindeyse onun numarasını yaz, örneğin 2.', 'This board has no name LED_BUILTIN. Write the number of the pin your LED is on, for example 2.');
     const hint = this.setting.hints?.[name];
     if (hint) fail(at, hint.tr, hint.en);
@@ -1012,9 +1028,9 @@ class Compiler {
         if (own) return own.type;
         const fn = this.fnOf(e);
         if (fn) return { k: 'fn', ret: fn.ret, params: fn.params.map((p) => p.type), ...(fn.of && { self: fn.of }) };
-        const lib = this.sees(e.name) ? (this.libNames.get(e.name) ?? this.registers.get(e.name)) : undefined;
+        const lib = this.brings(e.name) ? (this.libNames.get(e.name) ?? this.registers.get(e.name)) : undefined;
         if (lib) return lib.type;
-        if (this.libFunctions.has(e.name) && this.sees(e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
+        if (this.libFunctions.has(e.name) && this.brings(e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
         return this.unknown(e.name, e.at, false);
       }
       case 'unary': {
@@ -1330,7 +1346,7 @@ class Compiler {
       if (this.field(e.name)) return undefined;
       const own = this.named(e.name)?.value;
       if (own !== undefined) return own;
-      const lib = this.sees(e.name) ? this.libNames.get(e.name)?.value : undefined;
+      const lib = this.brings(e.name) ? this.libNames.get(e.name)?.value : undefined;
       return typeof lib === 'number' ? lib : undefined;
     }
     // A text in quotes is a list of letters with a zero at its end, and no pointer yet.
@@ -2980,11 +2996,11 @@ class Compiler {
     const [list, drawn] = [this.mine(of.name), this.drawn(of.name)];
     if (list.length || drawn.length) {
       // The libraries may have one with this name for other values.
-      const lib = this.sees(of.name) ? this.libFunctions.get(of.name) : undefined;
+      const lib = this.brings(of.name) ? this.libFunctions.get(of.name) : undefined;
       const s = lib && !this.suits(list, drawn, args) ? this.pick(lib, args) : undefined;
       return s ? { k: 'lib', s } : own(list, drawn);
     }
-    const libs = this.sees(of.name) ? this.libFunctions.get(of.name) : undefined;
+    const libs = this.brings(of.name) ? this.libFunctions.get(of.name) : undefined;
     if (!libs) return this.unknown(of.name, of.at, true);
     const s = this.pick(libs, args);
     return s ? { k: 'lib', s } : this.wrongArgs(of.at, of.name, libs.map((x) => x.params.map((p) => p.name)), args);
@@ -3222,13 +3238,13 @@ class Compiler {
   private aside(fn: Fn): void {
     if (this.written.has(fn)) return;
     this.number(fn);
-    const { scopes, locals, most, breaks, continues, at, fn: outer, around, taken, mortals, temps, breakMarks, continueMarks, last } = this;
+    const { scopes, locals, most, breaks, continues, at, fn: outer, around, taken, mortals, temps, breakMarks, continueMarks, last, marks, leaps, born_ } = this;
     this.breaks = [];
     this.continues = [];
     const past = this.jump(Op.JMP);
     this.write(fn);
     this.land(past);
-    Object.assign(this, { scopes, locals, most, breaks, continues, at, fn: outer, around, taken, mortals, temps, breakMarks, continueMarks, last });
+    Object.assign(this, { scopes, locals, most, breaks, continues, at, fn: outer, around, taken, mortals, temps, breakMarks, continueMarks, last, marks, leaps, born_ });
   }
 
   /** `[](auto a, auto b) { … }`: it is written when somebody calls it. What it takes along is settled now. */
@@ -3325,6 +3341,9 @@ class Compiler {
     this.temps = [];
     this.breakMarks = [];
     this.continueMarks = [];
+    this.marks = new Map();
+    this.leaps = [];
+    this.born_ = [];
     this.last = fn.role === 'ender' ? [] : undefined;
     this.locals = this.most = 0;
     const scope = new Map<string, Var>();
@@ -3363,9 +3382,24 @@ class Compiler {
       }
       this.emit(Op.RET);
     }
+    this.leap();
     info.locals = this.most;
     this.fn = this.around = this.taken = undefined;
     this.scopes = [this.scopes[0]!];
+  }
+
+  /** `goto`: the way there is known when the whole function is written. What does not live at the other end goes first. */
+  private leap(): void {
+    for (const { name, at, from, alive } of this.leaps) {
+      const mark = this.marks.get(name);
+      if (!mark) {
+        const near = closest(name, this.marks.keys());
+        fail(at, `Bu fonksiyonda "${name}:" diye bir yer yok.${near ? ` "${near}" mi demek istedin?` : ''} "goto" yalnız kendi fonksiyonunun içinde bir yere gidebilir.`, `This function has no place "${name}:".${near ? ` Did you mean "${near}"?` : ''} "goto" only leads to a place in its own function.`);
+      }
+      this.land(from);
+      this.endFrom(alive, mark.alive);
+      this.emit(Op.JMP, mark.to);
+    }
   }
 
   /** What a constructor does before its own words: first the class below, then the fields. */
@@ -3462,10 +3496,11 @@ class Compiler {
 
   private block(list: Stmt[]): void {
     this.scopes.push(new Map());
-    const [before, from] = [this.locals, this.mortals.length];
+    const [before, from, born] = [this.locals, this.mortals.length, this.born_.length];
     for (const s of list) this.statement(s);
     this.finish(from);
     this.locals = before;
+    this.born_.length = born;
     this.scopes.pop();
   }
 
@@ -3551,6 +3586,19 @@ class Compiler {
         this.endFrom(this.mortals, this.continueMarks.at(-1)!);
         this.continues.at(-1)!.push(this.jump(Op.JMP));
         return;
+      case 'goto':
+        this.leaps.push({ name: s.name, at: s.at, from: this.jump(Op.JMP), alive: [...this.mortals] });
+        return;
+      case 'label': {
+        if (this.marks.has(s.name)) fail(s.at, `"${s.name}:" bu fonksiyonda iki kez var.`, `"${s.name}:" is twice in this function.`);
+        // Whoever comes here from above has not seen the variables in between, and in C++ they would be without a value.
+        for (const l of this.leaps) {
+          const missed = l.name === s.name && !this.setting.plain && this.born_.find((v) => v.started && v.from > l.from);
+          if (missed) fail(l.at, `Bu "goto", "${missed.name}" değişkeninin ilk değerinin üstünden atlıyor. Değişkeni "goto" satırından önce tanımla.`, `This "goto" jumps over the starting value of "${missed.name}". Declare the variable before the "goto".`);
+        }
+        this.marks.set(s.name, { to: this.ops.length, alive: this.mortals.length });
+        return;
+      }
       case 'return': {
         const { ret } = this.fn!;
         const { e } = s;
@@ -3614,6 +3662,7 @@ class Compiler {
       this.born = born;
       if (!hidden) scope.set(d.name, v);
       if (this.dies(v.type)) this.mortals.push({ slot: v.slot, type: v.type });
+      this.born_.push({ name: d.name, from: this.ops.length, started: !!(d.init || d.args) });
     });
   }
 
@@ -3806,6 +3855,7 @@ const baseText = (t: Num): Native => (_m: Machine, v: number, base: number) => (
 function ends(s: Stmt): boolean {
   switch (s.k) {
     case 'return': return true;
+    case 'goto': return true;
     case 'block': return s.list.some(ends);
     case 'if': return !!s.no && ends(s.yes) && ends(s.no);
     case 'while': return s.test.k === 'num' && !!s.test.value;

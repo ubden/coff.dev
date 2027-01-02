@@ -26,7 +26,7 @@ interface Ledc {
 }
 /** Channels, timers, and the bits a timer has. soc_caps.h of the ESP-IDF. */
 const CAPS: Record<string, { channels: number; bits: number }> = { esp32: { channels: 16, bits: 20 }, 'esp32-s2': { channels: 8, bits: 14 }, 'esp32-s3': { channels: 8, bits: 14 }, 'esp32-c3': { channels: 6, bits: 14 }, 'esp32-c6': { channels: 6, bits: 20 }, 'esp32-h2': { channels: 6, bits: 20 } };
-const capsOf = (m: Machine) => CAPS[m.world.chip.model] ?? CAPS['esp32']!;
+export const capsOf = (m: Machine) => CAPS[m.world.chip.model] ?? CAPS['esp32']!;
 /** Eight channels share four timers. */
 const TIMERS = 4;
 /** The clocks that the timers can go by. */
@@ -41,7 +41,7 @@ const FADE_STEP = 2000;
 const GAMMA = 2.8;
 
 const ledcs = new WeakMap<Machine, Ledc>();
-const ledc = (m: Machine): Ledc => {
+export const ledc = (m: Machine): Ledc => {
   let k = ledcs.get(m);
   if (!k) ledcs.set(m, (k = { channels: new Map(), legs: new Map(), fades: new Map(), clock: m.world.chip.model === 'esp32' ? SOURCES.LEDC_AUTO_CLK : SOURCES.LEDC_USE_XTAL_CLK, gamma: GAMMA }));
   return k;
@@ -51,7 +51,7 @@ const channelAt = (m: Machine, pin: number): Channel | undefined => {
   return channels.get(legs.get(pin)?.channel ?? -1);
 };
 /** Every pin of the channel gets its wave. */
-function show(m: Machine, channel: number): void {
+export function show(m: Machine, channel: number): void {
   const { channels, legs } = ledc(m);
   const c = channels.get(channel)!;
   const share = c.duty / 2 ** c.bits;
@@ -82,7 +82,7 @@ function write(m: Machine, pin: number, duty: number): number {
 }
 
 /** Can a timer of this chip do that? If not it says why. */
-function fits(m: Machine, hertz: number, bits: number): boolean {
+export function fits(m: Machine, hertz: number, bits: number): boolean {
   const most = capsOf(m).bits;
   const [slow, fast] = CLOCKS[ledc(m).clock]!;
   if (!hertz || !bits || bits > most) {
@@ -141,7 +141,7 @@ function detach(m: Machine, pin: number): number {
 }
 
 /** The brightness goes from one value to another while the program does something else. */
-function fade(m: Machine, pin: number, from: number, to: number, ms: number, done?: () => void, bend = 1): number {
+export function fade(m: Machine, pin: number, from: number, to: number, ms: number, done?: () => void, bend = 1): number {
   const { fades } = ledc(m);
   // The first ESP32 cannot stop a fade, so the core says no until it is over.
   if (m.world.chip.model === 'esp32' && fades.has(pin)) {
@@ -158,7 +158,7 @@ function fade(m: Machine, pin: number, from: number, to: number, ms: number, don
   return 1;
 }
 /** All fades as they stand now. */
-function proceed(m: Machine): void {
+export function proceed(m: Machine): void {
   const { fades, legs } = ledc(m);
   for (const [n, f] of fades) {
     const c = channelAt(m, n)!;

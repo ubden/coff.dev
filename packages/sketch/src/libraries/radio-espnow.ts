@@ -1,19 +1,15 @@
-import { chars } from './net-base.ts';
 import { takes } from '../core.ts';
+import { ERRORS } from '../idf/mode.ts';
+import { ERROR_CHECKS, errorName } from '../idf/system.ts';
 import type { Library } from '../library.ts';
 import { Ref, type FnRef, type Machine } from '../machine.ts';
 import { clockOf, type Host } from '../net.ts';
 import type { Type } from '../types.ts';
+import { chars } from './net-base.ts';
 import { bytesOf } from './radio-bytes.ts';
 import { background } from './tools-help.ts';
 
-/** What the functions give back, with the names of the ESP32. */
-const ERRORS = {
-  ESP_OK: 0, ESP_FAIL: -1, ESP_ERR_NO_MEM: 0x101, ESP_ERR_INVALID_ARG: 0x102, ESP_ERR_INVALID_STATE: 0x103, ESP_ERR_INVALID_SIZE: 0x104, ESP_ERR_NOT_FOUND: 0x105, ESP_ERR_NOT_SUPPORTED: 0x106, ESP_ERR_TIMEOUT: 0x107,
-  ...Object.fromEntries(['BASE', 'HANDLERS_FULL', 'HANDLER_EXISTS', 'INVALID_REQ', 'RESULT_TRUNC', 'RESP_HDR', 'RESP_SEND', 'ALLOC_MEM', 'TASK'].map((name, i) => [`ESP_ERR_HTTPD_${name}`, 0xb000 + i])),
-  ESP_ERR_ESPNOW_BASE: 0x3064, ESP_ERR_ESPNOW_NOT_INIT: 0x3065, ESP_ERR_ESPNOW_ARG: 0x3066, ESP_ERR_ESPNOW_NO_MEM: 0x3067, ESP_ERR_ESPNOW_FULL: 0x3068, ESP_ERR_ESPNOW_NOT_FOUND: 0x3069, ESP_ERR_ESPNOW_INTERNAL: 0x306a, ESP_ERR_ESPNOW_EXIST: 0x306b, ESP_ERR_ESPNOW_IF: 0x306c, ESP_ERR_ESPNOW_CHAN: 0x306d,
-} as const;
-const { ESP_OK, ESP_ERR_ESPNOW_NOT_INIT, ESP_ERR_ESPNOW_ARG, ESP_ERR_ESPNOW_NO_MEM, ESP_ERR_ESPNOW_FULL, ESP_ERR_ESPNOW_NOT_FOUND, ESP_ERR_ESPNOW_INTERNAL, ESP_ERR_ESPNOW_EXIST, ESP_ERR_ESPNOW_CHAN } = ERRORS;
+const { ESP_OK, ESP_ERR_ESPNOW_NOT_INIT, ESP_ERR_ESPNOW_ARG, ESP_ERR_ESPNOW_NO_MEM, ESP_ERR_ESPNOW_FULL, ESP_ERR_ESPNOW_NOT_FOUND, ESP_ERR_ESPNOW_INTERNAL, ESP_ERR_ESPNOW_EXIST, ESP_ERR_ESPNOW_CHAN, ESP_ERR_INVALID_ARG } = ERRORS;
 
 /** Bytes in one message at most, and boards that one board can know. */
 const [MOST, PEERS] = [250, 20];
@@ -223,7 +219,7 @@ const quit = (m: Machine): number => {
 export const ESP_ERR: Library = {
   code: 'typedef int esp_err_t;',
   constants: ERRORS,
-  functions: { 'const char* esp_err_to_name(int code)': (_m: Machine, code: number) => chars(Object.entries(ERRORS).find(([, v]) => v === code)?.[0] ?? 'UNKNOWN ERROR') },
+  functions: { 'const char* esp_err_to_name(int code)': (_m: Machine, code: number) => chars(errorName(code)), ...ERROR_CHECKS },
 };
 
 const BYTES: Type = { k: 'ptr', to: { k: 'num', name: 'uint8_t', size: 1, signed: false } };
@@ -316,7 +312,7 @@ export const ESP_WIFI: Library = {
       const host = radioOf(m);
       if (!host) return 0x3001;
       // A board that has joined a network has to stay on its channel.
-      if (channel < 1 || channel > 14 || host.link) return ERRORS.ESP_ERR_INVALID_ARG;
+      if (channel < 1 || channel > 14 || host.link) return ESP_ERR_INVALID_ARG;
       channels.set(host, channel);
       return ESP_OK;
     },

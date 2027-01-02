@@ -1,5 +1,5 @@
 import type { Text } from '@coff/catalog';
-import { LIBRARIES } from '@coff/sketch';
+import { isApp, LIBRARIES } from '@coff/sketch';
 import type { Change, Pieces } from './types.ts';
 
 /** Puts the pieces of a block into a program: each where it belongs, nothing twice, no name taken by two things. */
@@ -789,6 +789,7 @@ export function unreachable(code: string, pieces: Pieces, python: boolean): Text
     const inside = rows.some((row, i) => ENDLESS.test(row) && !/\b(?:break|return)\b/.test(rows.slice(i, belongs(rows, i) + 1).join('\n')));
     return inside || /\basyncio\b/.test(bare) ? { tr: 'Programının sonsuz döngüsü bir fonksiyonun içinde. Bu satırları oraya elle eklemen gerekir.', en: 'The endless loop of your program is inside a function. Add these lines there by hand.' } : undefined;
   }
+  if (isApp(code)) return { tr: 'Bu program app_main() ile başlıyor, yani ESP-IDF ile yazılmış. Hazır bloklar Arduino dilindedir ve setup() ile loop() ister.', en: 'This program begins with app_main(), so it is written for ESP-IDF. Ready blocks are in the Arduino language and need setup() and loop().' };
   const { setup, loop } = readSketch(code);
   for (const [i, body] of [setup, loop].entries()) {
     if (!body && new RegExp(`\\bvoid\\s+${i ? 'loop' : 'setup'}\\s*\\([^()]*\\)\\s*\\{`).test(bare)) return 'lost';

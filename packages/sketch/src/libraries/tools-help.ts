@@ -51,7 +51,7 @@ const wired = (m: Machine, pin: number, kind: Kind, output: string): boolean => 
 
 /** A part tells the program something with one of its outputs: calls what the program has attached to the pin at the other end. */
 export function signal(m: Machine, kind: Kind, output: string): void {
-  for (const [pin, { fn }] of memory(m).interrupts) if (wired(m, pin, kind, output)) m.call(fn);
+  for (const [pin, { fn, values }] of memory(m).interrupts) if (wired(m, pin, kind, output)) m.call(fn, ...(values ?? []));
 }
 const quiet = new WeakSet<object>();
 /**

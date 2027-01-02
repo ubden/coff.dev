@@ -1,0 +1,323 @@
+{
+ "id": "knob-fills-a-bar-esp-idf",
+ "order": 906,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF: düğmeyi çevir, çubuk dolsun",
+  "en": "ESP-IDF: turn the knob, fill the bar"
+ },
+ "summary": {
+  "tr": "İki görev bir kuyrukla anlaşır: biri düğmeyi okur, öteki sekiz ışıklı çubuğu yeşilden kırmızıya doldurur.",
+  "en": "Two tasks share a queue: one reads the knob, the other fills a bar of eight lights from green to red."
+ },
+ "project": {
+  "format": 1,
+  "name": "ESP-IDF: turn the knob, fill the bar",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     60.07,
+     7.71
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     90.57,
+     22.25
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "bar",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     130.38,
+     12.12
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO34"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bar",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bar",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bar",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Devre",
+    "en": "The circuit"
+   },
+   "text": {
+    "tr": "Düğmenin orta ucu GPIO34'tedir; bu pin ADC1 biriminin 6. kanalıdır. Çubuğun verisi 330 Ω dirençle GPIO27'den gelir, gücü 5V pininden: sekiz ışık tam beyazken 480 mA çeker, pin 500 mA verebilir.",
+    "en": "The middle pin of the knob goes to GPIO34, which is channel 6 of the unit ADC1. The data of the bar comes from GPIO27 through 330 Ω, its power from the pin 5V: eight lights take 480 mA at full white, and the pin can give 500."
+   }
+  },
+  {
+   "title": {
+    "tr": "Görev: düğmeyi oku",
+    "en": "The task that reads"
+   },
+   "text": {
+    "tr": "xTaskCreate yeni bir görev başlatır. adc_oneshot_read 0 ile 4095 arası bir sayı verir, program bunu 0 ile 8 arası ışığa çevirir. Sayı değişmedikçe kimseyi rahatsız etmez.",
+    "en": "xTaskCreate starts a new task. adc_oneshot_read gives a number from 0 to 4095, and the program turns it into 0 to 8 lights. As long as the number stays the same, it disturbs nobody."
+   }
+  },
+  {
+   "title": {
+    "tr": "Görev: çubuğu boya",
+    "en": "The task that paints"
+   },
+   "text": {
+    "tr": "app_main de bir görevdir. xQueueReceive yeni sayı gelene kadar onu uyutur. Sonra led_strip_set_pixel_hsv her ışığa rengini verir: 120 yeşil, 0 kırmızı. Işıklar ancak led_strip_refresh ile değişir.",
+    "en": "app_main is a task too. xQueueReceive lets it sleep until a new number comes. Then led_strip_set_pixel_hsv gives each light its colour: 120 is green, 0 is red. The lights only change with led_strip_refresh."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çevir",
+    "en": "Turn it"
+   },
+   "text": {
+    "tr": "Düğmeyi yavaşça çevir. Seri pencerede satırların başındaki sayı, kart açıldığından beri geçen milisaniyedir; ESP_LOGI bunu kendiliğinden ekler.",
+    "en": "Turn the knob slowly. The number at the start of each line in the serial window counts the milliseconds since the board came on. ESP_LOGI adds it by itself."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"freertos/queue.h\"\n#include \"esp_adc/adc_oneshot.h\"\n#include \"esp_log.h\"\n#include \"led_strip.h\"\n\n#define KNOB   ADC_CHANNEL_6   // GPIO34\n#define BAR    27\n#define LIGHTS 8\n\nstatic const char *TAG = \"çubuk\";\nstatic QueueHandle_t wishes;\n\nstatic void read_knob(void *arg) {\n  adc_oneshot_unit_handle_t adc;\n  adc_oneshot_unit_init_cfg_t unit = { .unit_id = ADC_UNIT_1 };\n  ESP_ERROR_CHECK(adc_oneshot_new_unit(&unit, &adc));\n  adc_oneshot_chan_cfg_t channel = {\n    .atten = ADC_ATTEN_DB_12,                    // 3,3 V'a kadar ölç\n    .bitwidth = ADC_BITWIDTH_DEFAULT,\n  };\n  ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, KNOB, &channel));\n\n  int before = -1;\n  while (1) {\n    int raw;\n    ESP_ERROR_CHECK(adc_oneshot_read(adc, KNOB, &raw));\n    int lights = (raw * LIGHTS + 2048) / 4095;\n    if (lights != before) {\n      before = lights;\n      xQueueSend(wishes, &lights, portMAX_DELAY);\n    }\n    vTaskDelay(pdMS_TO_TICKS(50));\n  }\n}\n\nvoid app_main(void) {\n  led_strip_handle_t bar;\n  led_strip_config_t strip = { .strip_gpio_num = BAR, .max_leds = LIGHTS };\n  led_strip_rmt_config_t rmt = { .resolution_hz = 10 * 1000 * 1000 };\n  ESP_ERROR_CHECK(led_strip_new_rmt_device(&strip, &rmt, &bar));\n\n  wishes = xQueueCreate(4, sizeof(int));\n  xTaskCreate(read_knob, \"knob\", 3072, NULL, 5, NULL);\n\n  int lights;\n  while (xQueueReceive(wishes, &lights, portMAX_DELAY)) {\n    for (int i = 0; i < LIGHTS; i++) {\n      if (i < lights) led_strip_set_pixel_hsv(bar, i, 120 - 120 * i / (LIGHTS - 1), 255, 60);\n      else led_strip_set_pixel(bar, i, 0, 0, 0);\n    }\n    led_strip_refresh(bar);\n    ESP_LOGI(TAG, \"%d / %d\", lights, LIGHTS);\n  }\n}\n",
+  "en": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"freertos/queue.h\"\n#include \"esp_adc/adc_oneshot.h\"\n#include \"esp_log.h\"\n#include \"led_strip.h\"\n\n#define KNOB   ADC_CHANNEL_6   // GPIO34\n#define BAR    27\n#define LIGHTS 8\n\nstatic const char *TAG = \"bar\";\nstatic QueueHandle_t wishes;\n\nstatic void read_knob(void *arg) {\n  adc_oneshot_unit_handle_t adc;\n  adc_oneshot_unit_init_cfg_t unit = { .unit_id = ADC_UNIT_1 };\n  ESP_ERROR_CHECK(adc_oneshot_new_unit(&unit, &adc));\n  adc_oneshot_chan_cfg_t channel = {\n    .atten = ADC_ATTEN_DB_12,                    // measure up to 3.3 V\n    .bitwidth = ADC_BITWIDTH_DEFAULT,\n  };\n  ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, KNOB, &channel));\n\n  int before = -1;\n  while (1) {\n    int raw;\n    ESP_ERROR_CHECK(adc_oneshot_read(adc, KNOB, &raw));\n    int lights = (raw * LIGHTS + 2048) / 4095;\n    if (lights != before) {\n      before = lights;\n      xQueueSend(wishes, &lights, portMAX_DELAY);\n    }\n    vTaskDelay(pdMS_TO_TICKS(50));\n  }\n}\n\nvoid app_main(void) {\n  led_strip_handle_t bar;\n  led_strip_config_t strip = { .strip_gpio_num = BAR, .max_leds = LIGHTS };\n  led_strip_rmt_config_t rmt = { .resolution_hz = 10 * 1000 * 1000 };\n  ESP_ERROR_CHECK(led_strip_new_rmt_device(&strip, &rmt, &bar));\n\n  wishes = xQueueCreate(4, sizeof(int));\n  xTaskCreate(read_knob, \"knob\", 3072, NULL, 5, NULL);\n\n  int lights;\n  while (xQueueReceive(wishes, &lights, portMAX_DELAY)) {\n    for (int i = 0; i < LIGHTS; i++) {\n      if (i < lights) led_strip_set_pixel_hsv(bar, i, 120 - 120 * i / (LIGHTS - 1), 255, 60);\n      else led_strip_set_pixel(bar, i, 0, 0, 0);\n    }\n    led_strip_refresh(bar);\n    ESP_LOGI(TAG, \"%d / %d\", lights, LIGHTS);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden iki görev? Tek döngü de yeterdi.",
+    "en": "Why two tasks? A single loop would do."
+   },
+   "answer": {
+    "tr": "Bu kadarında yeterdi. Ama çubuğu boyayan görev yavaş bir animasyon oynatmaya başlayınca bile düğme hep zamanında okunur. Kuyruk ikisini birbirinden ayırır.",
+    "en": "For this much it would. But even when the painting task begins to play a slow animation, the knob is still read on time. The queue keeps the two apart."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Gerçek kartta led_strip.h nereden gelir?",
+    "en": "Where does led_strip.h come from for a real board?"
+   },
+   "answer": {
+    "tr": "ESP-IDF ile birlikte gelmez. Projenin klasöründe idf.py add-dependency \"espressif/led_strip\" yaz; derlerken indirilir.",
+    "en": "It is not part of ESP-IDF. Type idf.py add-dependency \"espressif/led_strip\" in the folder of the project, and the next build downloads it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "said": "0 / 8",
+   "lit": {
+    "bar.0": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "said": "4 / 8",
+   "lit": {
+    "bar.0": true,
+    "bar.3": true,
+    "bar.4": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "said": "8 / 8",
+   "lit": {
+    "bar.7": true
+   }
+  }
+ ]
+}

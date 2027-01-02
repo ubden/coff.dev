@@ -290,7 +290,7 @@ export class TwoWire {
 }
 
 /** The other board holds the clock line: the program waits for it, as long as it has the patience. Undefined: the exchange went well at once. */
-const patient = (m: Machine, w: TwoWire, then: (bytes: number[] | undefined) => number): number | undefined => {
+export const patient = (m: Machine, w: TwoWire, then: (bytes: number[] | undefined) => number): number | undefined => {
   const { bus } = m.world;
   const { held = 0 } = bus;
   const s = w.of(m);

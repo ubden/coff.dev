@@ -232,7 +232,7 @@ function checkCode(program: Record<'tr' | 'en', string>, language: string | unde
     const code = program[lang] ?? '';
     if (assembly) {
       if (!/^\s*(?:\w+:\s*)?r?jmp\b/im.test(code)) bad(`the ${lang} program needs a round that it stays in, with rjmp`);
-    } else if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
+    } else if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)|void app_main\((?:void)?\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop(), or app_main() of ESP-IDF`);
   }
   const bare = (code: string) => (assembly ? stripAssembly(code) : strip(code, python));
   if (bare(program.tr) !== bare(program.en)) bad('the two programs differ in more than comments and texts');

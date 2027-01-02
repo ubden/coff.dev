@@ -1,6 +1,8 @@
 /** Things that have to be written out in place, because they change the variable they are given. */
 export const MACROS: Record<string, string> = {
   ARDUINO: '10819',
+  // inttypes.h: how printf writes numbers of these sizes.
+  ...Object.fromEntries([...'dioux', 'X'].flatMap((l) => [['8', ''], ['16', ''], ['32', 'l'], ['64', 'll'], ['PTR', '']].map(([bits, size]) => [`PRI${l}${bits}`, `"${size}${l}"`]))),
   // Types of avr/pgmspace.h, which other boards know too.
   PGM_P: 'const char *',
   PGM_VOID_P: 'const void *',

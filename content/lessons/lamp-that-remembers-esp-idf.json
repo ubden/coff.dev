@@ -1,0 +1,287 @@
+{
+ "id": "lamp-that-remembers-esp-idf",
+ "order": 905,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF ile hatırlayan lamba",
+  "en": "A lamp that remembers, in ESP-IDF"
+ },
+ "summary": {
+  "tr": "Bir düğmeyle dört parlaklık: program Arduino olmadan, çipin yapımcısının araçlarıyla yazılır ve son ayarı fiş çekilince de unutmaz.",
+  "en": "Four levels of light with one button. The program does without Arduino, uses the kit of the chip maker and keeps the last level when the plug is pulled."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that remembers, in ESP-IDF",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     70.25,
+     13.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     85.49,
+     27.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     94.62,
+     14.39
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "app_main",
+    "en": "app_main"
+   },
+   "text": {
+    "tr": "Bu programda setup() ve loop() yoktur. ESP-IDF, çipin yapımcısı Espressif'in kendi araç takımıdır ve app_main() ile başlar. Döngüyü kendin yazarsın: while (1). İçindeki vTaskDelay çipe başka işler için zaman bırakır.",
+    "en": "This program has no setup() and no loop(). ESP-IDF is the kit of the chip maker Espressif, and it begins with app_main(). You write the loop yourself: while (1). The vTaskDelay in it leaves the chip some time for other work."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce doldur, sonra ver",
+    "en": "Fill in, then hand over"
+   },
+   "text": {
+    "tr": "ESP-IDF'de her parça bir listeyle kurulur. ledc_timer_config_t ışığın hızını ve adım sayısını, ledc_channel_config_t pini söyler. Yazmadığın alan 0 kalır. ESP_ERROR_CHECK kurulum olmazsa programı durdurur ve nedenini yazar.",
+    "en": "In ESP-IDF each part is set up with a list. ledc_timer_config_t holds the speed of the light and its number of steps, ledc_channel_config_t the pin. What you leave out stays 0. ESP_ERROR_CHECK stops the program when something cannot be set up, and says why."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yumuşak geçiş",
+    "en": "A soft change"
+   },
+   "text": {
+    "tr": "Düğmeye bas. ledc_fade_start ışığı 400 milisaniyede yeni parlaklığa götürür. Bunu çip kendi yapar, program yalnız bitmesini bekler.",
+    "en": "Press the button. ledc_fade_start takes 400 milliseconds to bring the light to its new level. The chip does this on its own, the program only waits for the end."
+   }
+  },
+  {
+   "title": {
+    "tr": "Unutmayan bellek",
+    "en": "A memory that stays"
+   },
+   "text": {
+    "tr": "nvs_set_u8 sayıyı \"level\" adıyla yazar, nvs_commit onu kalıcı yapar. Lambayı bir basışla yak, sonra kartın EN düğmesine bas: program baştan başlar ama aynı parlaklıkla açılır.",
+    "en": "nvs_set_u8 writes the number under the name \"level\", nvs_commit makes it stay. Switch the lamp on with one press, then push the EN button of the board: the program starts from the beginning, and yet with the same light."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/ledc.h\"\n#include \"esp_log.h\"\n#include \"nvs_flash.h\"\n\n#define BUTTON GPIO_NUM_19\n#define LAMP   GPIO_NUM_18\n\nstatic const char *TAG = \"lamba\";\nstatic const uint32_t LEVELS[] = {0, 300, 2000, 8191};   // 0 ile 8191 arası parlaklık\nstatic nvs_handle_t memory;\n\nstatic void prepare_lamp(void) {\n  ledc_timer_config_t timer = {\n    .speed_mode = LEDC_LOW_SPEED_MODE,\n    .duty_resolution = LEDC_TIMER_13_BIT,\n    .timer_num = LEDC_TIMER_0,\n    .freq_hz = 4000,\n  };\n  ESP_ERROR_CHECK(ledc_timer_config(&timer));\n  ledc_channel_config_t channel = {\n    .gpio_num = LAMP,\n    .speed_mode = LEDC_LOW_SPEED_MODE,\n    .channel = LEDC_CHANNEL_0,\n    .timer_sel = LEDC_TIMER_0,\n  };\n  ESP_ERROR_CHECK(ledc_channel_config(&channel));\n  ESP_ERROR_CHECK(ledc_fade_func_install(0));\n}\n\nstatic void prepare_button(void) {\n  gpio_config_t config = {\n    .pin_bit_mask = 1ULL << BUTTON,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,                    // basılmayınca 1\n  };\n  ESP_ERROR_CHECK(gpio_config(&config));\n}\n\nstatic void go_to(int level) {\n  ESP_LOGI(TAG, \"Parlaklık %d\", level);\n  ledc_set_fade_with_time(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, LEVELS[level], 400);\n  ledc_fade_start(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, LEDC_FADE_WAIT_DONE);\n}\n\nvoid app_main(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(nvs_open(\"lamp\", NVS_READWRITE, &memory));\n  prepare_lamp();\n  prepare_button();\n\n  uint8_t level = 0;\n  esp_err_t found = nvs_get_u8(memory, \"level\", &level);\n  if (found == ESP_ERR_NVS_NOT_FOUND) ESP_LOGI(TAG, \"İlk açılış\");\n  go_to(level);\n\n  int before = 1;\n  while (1) {\n    int now = gpio_get_level(BUTTON);\n    if (before == 1 && now == 0) {\n      level = (level + 1) % 4;\n      go_to(level);\n      nvs_set_u8(memory, \"level\", level);\n      nvs_commit(memory);\n    }\n    before = now;\n    vTaskDelay(pdMS_TO_TICKS(20));\n  }\n}\n",
+  "en": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/ledc.h\"\n#include \"esp_log.h\"\n#include \"nvs_flash.h\"\n\n#define BUTTON GPIO_NUM_19\n#define LAMP   GPIO_NUM_18\n\nstatic const char *TAG = \"lamp\";\nstatic const uint32_t LEVELS[] = {0, 300, 2000, 8191};   // brightness from 0 to 8191\nstatic nvs_handle_t memory;\n\nstatic void prepare_lamp(void) {\n  ledc_timer_config_t timer = {\n    .speed_mode = LEDC_LOW_SPEED_MODE,\n    .duty_resolution = LEDC_TIMER_13_BIT,\n    .timer_num = LEDC_TIMER_0,\n    .freq_hz = 4000,\n  };\n  ESP_ERROR_CHECK(ledc_timer_config(&timer));\n  ledc_channel_config_t channel = {\n    .gpio_num = LAMP,\n    .speed_mode = LEDC_LOW_SPEED_MODE,\n    .channel = LEDC_CHANNEL_0,\n    .timer_sel = LEDC_TIMER_0,\n  };\n  ESP_ERROR_CHECK(ledc_channel_config(&channel));\n  ESP_ERROR_CHECK(ledc_fade_func_install(0));\n}\n\nstatic void prepare_button(void) {\n  gpio_config_t config = {\n    .pin_bit_mask = 1ULL << BUTTON,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,                    // 1 while nobody presses\n  };\n  ESP_ERROR_CHECK(gpio_config(&config));\n}\n\nstatic void go_to(int level) {\n  ESP_LOGI(TAG, \"Level %d\", level);\n  ledc_set_fade_with_time(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, LEVELS[level], 400);\n  ledc_fade_start(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, LEDC_FADE_WAIT_DONE);\n}\n\nvoid app_main(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(nvs_open(\"lamp\", NVS_READWRITE, &memory));\n  prepare_lamp();\n  prepare_button();\n\n  uint8_t level = 0;\n  esp_err_t found = nvs_get_u8(memory, \"level\", &level);\n  if (found == ESP_ERR_NVS_NOT_FOUND) ESP_LOGI(TAG, \"The first start\");\n  go_to(level);\n\n  int before = 1;\n  while (1) {\n    int now = gpio_get_level(BUTTON);\n    if (before == 1 && now == 0) {\n      level = (level + 1) % 4;\n      go_to(level);\n      nvs_set_u8(memory, \"level\", level);\n      nvs_commit(memory);\n    }\n    before = now;\n    vTaskDelay(pdMS_TO_TICKS(20));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı program Arduino IDE'de derlenir mi?",
+    "en": "Does the same program build in the Arduino IDE?"
+   },
+   "answer": {
+    "tr": "Hayır, orada app_main() çekirdeğin kendisine aittir. Gerçek kart için ESP-IDF kurulur ve idf.py build flash yazılır. app_main() yerine setup() yazıp döngüyü loop() içine alırsan aynı satırlar Arduino IDE'de de çalışır.",
+    "en": "No, there app_main() belongs to the core itself. For a real board ESP-IDF is installed and you type idf.py build flash. With setup() in place of app_main() and the loop inside loop(), the same lines work in the Arduino IDE too."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Neden her adımda nvs_commit var da döngünün her turunda yok?",
+    "en": "Why does nvs_commit come with each step and not in each round of the loop?"
+   },
+   "answer": {
+    "tr": "Bu bellek parçası yaklaşık 100.000 kez yazılabilir. Saniyede 50 kez yazan bir döngü onu aylar içinde, kötü ihtimalle günler içinde yorar. Yalnız bir şey değişince yazmak doğrusudur.",
+    "en": "This memory can be written about 100,000 times. A loop that writes 50 times a second would wear it out within months, at worst within days. The right way is to write only when something has changed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "said": "The first start",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Level 1"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Level 2"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Level 3"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Level 0"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.6,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}
