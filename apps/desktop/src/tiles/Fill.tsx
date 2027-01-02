@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { End } from '@coff/project';
-import type { Step } from '@coff/tiles';
+import type { Can, Step } from '@coff/tiles';
 import '../style-menu.css';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
@@ -23,6 +23,8 @@ interface Props {
   /** Opened with a finger: then the pad for numbers is there. */
   isTouch: boolean;
   pins: (can: NonNullable<Extract<Ask['blank'], { is: 'value' }>['pin']>) => readonly PinRow[];
+  /** The number behind the name of a constant is a pin, and this is what it has to be able to do. */
+  holds: Can | undefined;
   /** True: it was done. */
   onSteps: (steps: readonly Step[]) => boolean;
   /** A block instead of what can be typed. */
@@ -80,7 +82,7 @@ export function Fill(props: Props) {
     e.stopPropagation();
   };
   const { blank, around } = ask;
-  const pin = around?.blank.is === 'value' ? around.blank.pin : undefined;
+  const pin = (around?.blank.is === 'value' && around.blank.pin) || props.holds;
   const color = pin ? undefined : colorAsk(ask);
   const title = t(pin ? TILES.pins : color ? TILES.color : blank.is === 'typed' ? { number: TILES.number, text: lightsIn(ask.now) ? TILES.lights : TILES.text, letter: TILES.letter, code: TILES.codeField, note: TILES.note }[blank.as] : blank.is === 'choice' ? TILES.choose : TILES.name);
   const blockButton = onBlock && (
@@ -98,7 +100,7 @@ export function Fill(props: Props) {
       <>
         <div className="fill-list" role="listbox" aria-label={title}>
           {rows.map((r) => (
-            <button key={r.pin} type="button" role="option" className="fill-row" data-row aria-selected={r.word === text || r.pin === text} {...((r.word === text || r.pin === text) && { 'data-first': '' })} onPointerEnter={() => onShow(r.ends)} onFocus={() => onShow(r.ends)} onClick={() => set(r.word)}>
+            <button key={r.pin} type="button" role="option" className="fill-row" data-row aria-selected={r.word === text || r.pin === text} {...((r.word === text || r.pin === text) && { 'data-first': '' })} onPointerEnter={() => onShow(r.ends)} onFocus={() => onShow(r.ends)} onClick={() => set(props.holds ? r.pin : r.word)}>
               <b>{r.pin}</b>
               <span className={r.hangs ? '' : 'free'}>
                 {r.word !== r.pin && <em>{r.word}</em>} {t(r.hangs ?? TILES.nothingThere)}

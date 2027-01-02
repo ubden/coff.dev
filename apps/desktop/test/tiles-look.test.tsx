@@ -6,7 +6,7 @@ import type { Finding } from '../src/code/cm-findings.ts';
 import { partTiles } from '../src/code/part-tiles.ts';
 import { isElsewhere } from '../src/tiles/desk-kinds.ts';
 import { DRAWERS, drawerOf, search, shelvesOf } from '../src/tiles/drawers.ts';
-import { pinFor, pinRows } from '../src/tiles/pins.ts';
+import { pinAt, pinFor, pinRows, pinWords } from '../src/tiles/pins.ts';
 import { HELP, KEYS_HELP, TILES } from '../src/tiles/texts-tiles.ts';
 import { Alone, colorOf, lightsIn, Lines, NOTHING_TOLD, wordOf, type Look, type Told } from '../src/tiles/TileView.tsx';
 import { askView, readView, setView, speechOf, viewNow } from '../src/tiles/view-choice.ts';
@@ -70,6 +70,15 @@ it('lists the pins that can do it, those with something on them first', () => {
   expect(pinRows(code, DESK, 'analog').every((r) => /^A\d$/.test(r.pin))).toBe(true);
   // A new block that listens takes the pin that says something.
   expect(pinFor(code, DESK, 'digital', true)).toBe('8');
+});
+
+it('knows which constants hold a pin, and says behind the number what hangs there', () => {
+  const code = 'const int ARM_PIN = 4;\nconst int ECHO_PIN = 8;\nconst int TIMES = 4;\n#define KNOB A0\n\nvoid setup() {\n  pinMode(ARM_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int x = analogRead(KNOB) + digitalRead(ECHO_PIN) + TIMES;\n}\n';
+  const holds = (line: string, word: string) => pinAt(code, DESK, code.indexOf(line) + line.indexOf(word));
+  expect([holds('ARM_PIN = 4', '4'), holds('KNOB A0', 'A0'), holds('TIMES = 4', '4')]).toEqual(['digital', 'analog', undefined]);
+  const html = plain(drawn(code, 'arduino', NOTHING_TOLD, { ...look, pins: pinWords(code, DESK, 'en') }));
+  expect(html).toMatch(/ARM_PIN always stands for 4 \S.*whole number \) ECHO_PIN/);
+  expect(html).toMatch(/TIMES always stands for 4 \( whole number/);
 });
 
 // ---- The view

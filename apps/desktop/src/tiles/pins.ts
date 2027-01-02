@@ -35,6 +35,14 @@ export function pinRows(source: string, place: Place, can: Can): PinRow[] {
     });
 }
 
+/** What a pin has to be able to do whose number stands here, behind the name of a constant: `LED_PIN = 9`. Undefined: this number is no pin. */
+export function pinAt(source: string, place: Place, at: number): Can | undefined {
+  const read = readOf(source, place);
+  if (!read?.pins.names.some((n) => n.at === at)) return undefined;
+  const does = read.uses.filter((u) => u.written.at === at).flatMap((u) => u.asks.map((a) => a.how));
+  return does.some((d) => d.reads) ? 'analog' : does.some((d) => d.pulses) ? 'pwm' : does.some((d) => d.wakes) ? 'interrupt' : 'digital';
+}
+
 /** What hangs on a pin, by every word for it in this program: 13, A0, LED_PIN. */
 export function pinWords(source: string, place: Place, lang: 'tr' | 'en'): Map<string, string> {
   const out = new Map<string, string>();

@@ -141,12 +141,15 @@ function Says({ found, look }: { found: readonly Finding[]; look: Look }) {
 
 function Sentence({ tree, tile, kind, look }: { tree: Tree; tile: Tile; kind: Kind | undefined; look: Look }) {
   if (!kind) return <code>{tree.text.slice(tile.from, tile.to)}</code>;
+  // A constant that holds a pin says behind its number what hangs there, as the text does.
+  const made = Object.entries(kind.blanks ?? {}).find(([, b]) => b.is === 'new')?.[0];
+  const held = made === undefined ? undefined : look.pins.get(tile.fields[made]?.text ?? '');
   return sentence(kind, look.lang).map((piece, i): ReactNode => {
     if ('words' in piece) return piece.words;
     const field = tile.fields[piece.blank];
     const blank = kind.blanks?.[piece.blank];
     if (!field || !blank) return null;
-    if (field.tile) return <Value key={i} tree={tree} tile={field.tile} at={`:${piece.blank}`} blank={blank} look={look} />;
+    if (field.tile) return <Value key={i} tree={tree} tile={field.tile} at={`:${piece.blank}`} blank={blank} look={look} held={held} />;
     if (field.list)
       return (
         <span key={i} className="tl-list">
@@ -170,13 +173,13 @@ function Chip({ name, is, words, live }: { name: string; is: string; words: stri
   );
 }
 
-const Value = memo(function Value({ tree, tile, at, blank, look }: { tree: Tree; tile: Tile; at: string; blank: Blank | undefined; look: Look }) {
+const Value = memo(function Value({ tree, tile, at, blank, look, held }: { tree: Tree; tile: Tile; at: string; blank: Blank | undefined; look: Look; held?: string | undefined }) {
   const kind = tree.kinds.get(tile.kind);
   const plain = plainBlank(tree, tile);
   // A variable may hold anything: then it has the shape of its blank.
   const gives = kind?.gives && kind.gives !== 'any' ? kind.gives : blank?.is === 'value' ? blank.of : 'any';
   const letters = tree.text.slice(tile.from, tile.to);
-  const hangs = blank?.is === 'value' && blank.pin ? look.pins.get(letters) : undefined;
+  const hangs = blank?.is === 'value' && blank.pin ? look.pins.get(letters) : held !== undefined && look.pins.get(letters) === held ? held : undefined;
   const field = plain === undefined ? undefined : tile.fields[plain];
   const color = colorOf(letters);
   return (
@@ -192,7 +195,7 @@ const Value = memo(function Value({ tree, tile, at, blank, look }: { tree: Tree;
       {hangs && <i className="tl-pin">{hangs}</i>}
     </span>
   );
-}, (a, b) => a.at === b.at && a.look === b.look && a.blank === b.blank && a.tree.kinds === b.tree.kinds && wordOf(a.tile) === wordOf(b.tile) && a.tree.text.slice(a.tile.from, a.tile.to) === b.tree.text.slice(b.tile.from, b.tile.to));
+}, (a, b) => a.at === b.at && a.look === b.look && a.held === b.held && a.blank === b.blank && a.tree.kinds === b.tree.kinds && wordOf(a.tile) === wordOf(b.tile) && a.tree.text.slice(a.tile.from, a.tile.to) === b.tree.text.slice(b.tile.from, b.tile.to));
 
 /** A colour as programs write it: 0xFF8800 or "#ff8800". Undefined: it is none. */
 export function colorOf(code: string): string | undefined {

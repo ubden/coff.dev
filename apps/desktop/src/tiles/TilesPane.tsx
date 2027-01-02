@@ -19,7 +19,7 @@ import { Fill } from './Fill.tsx';
 import { Finder, Marks } from './finder.ts';
 import { hereOn, readyFor } from './here.ts';
 import { follow, isFull, newPiece, remember, setLoose, setMine, useLoose, useMine, type Mine } from './loose.ts';
-import { pinFor, pinRows, pinWords } from './pins.ts';
+import { pinAt, pinFor, pinRows, pinWords } from './pins.ts';
 import { NameField, Shelf } from './Shelf.tsx';
 import { TILES } from './texts-tiles.ts';
 import { troubleOn } from './sound.ts';
@@ -877,6 +877,7 @@ export function TilesPane(props: Props) {
           typed={fill.typed}
           isTouch={fill.isTouch}
           pins={(can) => pinRows(tree.text, place, can)}
+          holds={fill.ask.around && fill.ask.sheet.id === PROGRAM ? pinAt(tree.text, place, fill.ask.tile.from) : undefined}
           onSteps={fillSteps}
           onBlock={fill.ask.around ? () => (setFill(undefined), choose(spotOf({ sheet: fill.ask.sheet.id, tile: fill.ask.tile.id })), openShelf({ only: true })) : undefined}
           onForget={forget}
