@@ -39,6 +39,10 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/3d.webp" alt="A weather station in 3D with the values on its small display"><br><b>The same circuit in 3D</b><br>Turn it round and compare it with the one on your desk. Without a graphics card, the processor draws it.</td>
 </tr>
 <tr>
+<td width="50%"><img src="docs/images/blocks.webp" alt="A program for an Arduino Uno as blocks with whole sentences"><br><b>Blocks or text, as you like</b><br>Whole sentences with the names of your parts. It is the same program, so you go back and forth.</td>
+<td width="50%"><img src="docs/images/greenhouse.webp" alt="A small greenhouse in 3D with plants, a pump and a window in the roof"><br><b>Places from everyday life</b><br>A greenhouse, a garage, a lift or an aquarium: your circuit looks after it.</td>
+</tr>
+<tr>
 <td width="50%"><img src="docs/images/turret.webp" alt="A turret turns towards a moving target"><br><b>A turret that follows its target</b><br>Distance sensors see the target, two servos turn the head.</td>
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
@@ -66,6 +70,9 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 | Finds wiring mistakes and says why | Some do | Rarely | Rarely | Yes |
 | Pins show their limits and the source | Rarely | Rarely | Rarely | Yes |
 | Displays, sensors and motors answer | Yes | Rarely | Rarely | Yes |
+| Blocks and text are the same program | Some do | Rarely | No | Yes |
+| Runs the .hex file of an Arduino Uno | Some do | Rarely | Rarely | Yes |
+| WiFi, MQTT and Bluetooth as at home | Some do | Rarely | No | Yes |
 | Robots drive, walk and carry in 3D | Rarely | No | No | Yes |
 | Another board: wires and code follow | Rarely | Rarely | Rarely | Yes |
 | Loads the program onto your real board | Some do | Some do | Rarely | Written, untried |

@@ -39,6 +39,10 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/3d.tr.webp" alt="Değerleri küçük ekranında gösteren hava istasyonu, 3D"><br><b>Aynı devre, 3D</b><br>Çevirip masandakiyle karşılaştır. Ekran kartı yoksa işlemci çizer.</td>
 </tr>
 <tr>
+<td width="50%"><img src="docs/images/blocks.tr.webp" alt="Arduino Uno programı, tam cümleli bloklar halinde"><br><b>İstersen blok, istersen metin</b><br>Parçalarının adıyla kurulmuş tam cümleler. İkisi de aynı programdır, aralarında gidip gelirsin.</td>
+<td width="50%"><img src="docs/images/greenhouse.tr.webp" alt="Bitkili, pompalı ve çatı pencereli küçük sera, 3D"><br><b>Gündelik hayattan yerler</b><br>Sera, garaj, asansör ya da akvaryum: ona senin devren bakar.</td>
+</tr>
+<tr>
 <td width="50%"><img src="docs/images/turret.tr.webp" alt="Gezen hedefe dönen taret"><br><b>Hedefini izleyen taret</b><br>Mesafe sensörleri hedefi görür, iki servo başı çevirir.</td>
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
@@ -66,6 +70,9 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 | Kablo hatasını bulur, nedenini söyler | Bazıları | Nadiren | Nadiren | Evet |
 | Pinler sınırını ve kaynağını gösterir | Nadiren | Nadiren | Nadiren | Evet |
 | Ekran, sensör ve motor karşılık verir | Evet | Nadiren | Nadiren | Evet |
+| Bloklar ile metin aynı programdır | Bazıları | Nadiren | Yok | Evet |
+| Arduino Uno'nun .hex dosyası çalışır | Bazıları | Nadiren | Nadiren | Evet |
+| WiFi, MQTT ve Bluetooth evdeki gibi | Bazıları | Nadiren | Yok | Evet |
 | 3D robot yürür, tutar, taşır | Nadiren | Yok | Yok | Evet |
 | Kart değişince kablo ve kod da uyar | Nadiren | Nadiren | Nadiren | Evet |
 | Programı gerçek kartına yükler | Bazıları | Bazıları | Nadiren | Yazıldı, denenmedi |
