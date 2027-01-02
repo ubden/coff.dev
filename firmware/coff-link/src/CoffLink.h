@@ -46,6 +46,13 @@
 #define COFF_LINK_TOLD 12
 #endif
 
+// How many servos can be told. Each one takes five bytes on an Uno.
+#if defined(RAMEND) && RAMEND < 0x1000
+#define COFF_LINK_SERVOS 6
+#else
+#define COFF_LINK_SERVOS 16
+#endif
+
 class CoffLinkClass {
  public:
   // Call it in setup(), after Serial.begin(115200).
@@ -66,7 +73,25 @@ class CoffLinkClass {
   void (analogWrite)(uint8_t pin, int value);
   int (analogRead)(uint8_t pin, uint8_t bits = 10);
 
+  // No chip tells how long the pulses for a servo are. Call it once, after attach(), and the arm moves in the drawing too.
+  // Works with each library whose servos have attached() and readMicroseconds(), such as Servo and ESP32Servo.
+  template <class S>
+  void servo(uint8_t pin, S &arm) {
+#if defined(BOARD_HAS_PIN_REMAP) && !defined(BOARD_USES_HW_GPIO_NUMBERS)
+    // The Nano ESP32 has numbers of its own for its pins.
+    pin = digitalPinToGPIONumber(pin);
+#endif
+    watch(pin, &arm, [](void *s) -> int { return static_cast<S *>(s)->attached() ? static_cast<S *>(s)->readMicroseconds() : 0; });
+  }
+
  private:
+  // A servo that the program named, and how to ask it for the length of its pulses.
+  struct Arm {
+    uint8_t pin;
+    void *servo;
+    int (*length)(void *servo);
+  };
+  void watch(uint8_t pin, void *servo, int (*length)(void *servo));
   bool room(uint16_t now);
   void listen();
   void hello();
@@ -95,6 +120,8 @@ class CoffLinkClass {
   bool busy = false;
   // What was sent last of each pin, in short.
   uint8_t last[COFF_LINK_PINS];
+  Arm arms[COFF_LINK_SERVOS];
+  uint8_t armCount = 0;
 #if COFF_LINK_TOLD
   struct Told {
     uint8_t pin;

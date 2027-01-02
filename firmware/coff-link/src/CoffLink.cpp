@@ -604,7 +604,7 @@ class Frame {
     number(pin);
     add(l.letter);
     if (l.letter == 'P') hex(l.value, 2);
-    else if (l.letter == 'V') hex(l.value, 4);
+    else if (l.letter == 'V' || l.letter == 'S') hex(l.value, 4);
     else if (l.letter == 'A' || l.letter == 'E') hex(l.value > 0xFFF ? 0xFFF : l.value, 3);
   }
 
@@ -637,6 +637,8 @@ uint8_t shortOf(const Look &l) {
   switch (l.letter) {
     case 'P': return 16 + (l.value >> 1);
     case 'V': return 144 + (l.value > 5000 ? 100 : l.value / 50);
+    // About a degree of the arm.
+    case 'S': return 1 + (l.value > 3000 ? 250 : l.value / 12);
     case 'A':
     case 'E': return 144 + (l.value > 0xFFF ? 0xFFF : l.value) / 41;
     case 'O': return 0;
@@ -793,6 +795,11 @@ void CoffLinkClass::states() {
 #if COFF_LINK_TOLD
     if (const Told *known = told(n)) now = {known->letter, known->value};
 #endif
+    for (uint8_t i = 0; i < armCount; i++) {
+      if (arms[i].pin != n) continue;
+      const int length = arms[i].length(arms[i].servo);
+      now = {'S', uint16_t(length < 0 ? 0 : length)};
+    }
     const uint8_t code = shortOf(now);
     if (code == last[n] && (!due || code == NOTHING)) continue;
     last[n] = code;
@@ -845,6 +852,14 @@ int (CoffLinkClass::analogRead)(uint8_t pin, uint8_t bits) {
   (void)bits;
 #endif
   return read;
+}
+
+void CoffLinkClass::watch(uint8_t pin, void *servo, int (*length)(void *servo)) {
+  uint8_t i = 0;
+  while (i < armCount && arms[i].pin != pin) i++;
+  if (i == COFF_LINK_SERVOS) return;
+  if (i == armCount) armCount++;
+  arms[i] = {pin, servo, length};
 }
 
 #if COFF_LINK_TOLD

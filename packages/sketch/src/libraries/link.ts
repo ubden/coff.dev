@@ -2,9 +2,10 @@ import { isFlat, isPulse, type PinHand } from '@coff/project';
 import { charsText } from '../compile.ts';
 import { byName, CORE, memory, SERIAL_METHODS, SerialLine, takes } from '../core.ts';
 import type { Library } from '../library.ts';
-import type { Machine, Ref } from '../machine.ts';
+import { Ref, type Machine } from '../machine.ts';
 import { until } from './net-base.ts';
 import type { Client } from './net-client.ts';
+import { Servo } from './servo.ts';
 import { repeat } from './tools-help.ts';
 
 // The library that shows a real board in the drawing, spoken by a simulated one. firmware/coff-link/PROTOCOL.md
@@ -45,9 +46,11 @@ class Talk {
   private next = 0;
   private full = 0;
   private readonly said = new Map<number, string>();
+  private readonly arms: ReadonlyMap<number, Servo>;
 
-  constructor(line: SerialLine | Client) {
+  constructor(line: SerialLine | Client, arms: ReadonlyMap<number, Servo>) {
     this.line = line;
+    this.arms = arms;
   }
 
   /** STX, a question mark and the end of the line. Everything else belongs to the program. */
@@ -94,6 +97,8 @@ class Talk {
     const { world } = m;
     const main = world.chip.uarts[0];
     if (n === main?.rx || n === main?.tx) return undefined;
+    const arm = this.arms.get(n);
+    if (arm) return `S${hex(arm.pin < 0 ? 0 : arm.width, 4)}`;
     const avr = world.chip.kind === 'avr';
     const hand = (world as Told).hands?.get(id);
     if (isPulse(hand)) return `P${hex(hand.duty * 255, 2)}`;
@@ -152,10 +157,17 @@ class Talk {
 /** The object with the name CoffLink. It lives as long as the program, its conversations as long as one run. */
 class CoffLink {
   private readonly talks = new WeakMap<Machine, Talk>();
+  private readonly arms = new Map<number, Servo>();
   private ended = false;
 
   begin(m: Machine, line: SerialLine | Client | undefined = byName(m, SerialLine)): void {
-    if (line) this.talks.set(m, new Talk(line));
+    if (line) this.talks.set(m, new Talk(line, this.arms));
+  }
+
+  /** Names a servo, so that its pulses are told. Only an object that says how long they are is one. */
+  watch(pin: number, servo: unknown): void {
+    const arm = servo instanceof Ref ? servo.at[servo.i] : servo;
+    if (arm instanceof Servo) this.arms.set(pin, arm);
   }
 
   end(m: Machine): void {
@@ -198,6 +210,7 @@ export const LINK: Library = {
         'void delay(unsigned long ms)': (m: Machine, l: CoffLink, ms: number) => l.delay(m, ms),
         'void analogWrite(uint8_t pin, int value)': (m: Machine, _: CoffLink, pin: number, value: number) => write!(m, pin as never, value as never),
         'int analogRead(uint8_t pin, uint8_t bits = 10)': (m: Machine, _: CoffLink, pin: number) => read!(m, pin as never),
+        'void servo(uint8_t pin, any servo)': (_m: Machine, l: CoffLink, pin: number, servo: unknown) => l.watch(pin, servo),
       },
     },
   },

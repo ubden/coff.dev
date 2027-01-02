@@ -21,6 +21,7 @@ export const LINK = {
   codeTitle: t('Programına ekle ve karta yükle', 'Add it to your program and upload'),
   codeText: t('İşaretli satırları kendi programına yaz, sonra programı karta yükle.', 'Write the marked lines into your own program, then upload it to the board.'),
   codeWait: t('Programında delay() varsa yerine CoffLink.delay() yaz: aynı süre bekler, çizim de canlı kalır.', 'If your program has delay(), write CoffLink.delay() in its place: it waits just as long and the drawing stays live.'),
+  codeServo: t('Servon varsa attach satırının altına bir kez şunu yaz, kolu çizimde de oynasın: CoffLink.servo(9, kol); (9 pinin, kol servonun adı)', 'If you have a servo, write this once below its attach line, and its arm moves in the drawing too: CoffLink.servo(9, arm); (9 is your pin, arm the name of your servo)'),
   codeOwn: t('// senin programın', '// your program'),
   codeCopy: t('Satırları kopyala', 'Copy the lines'),
   portTitle: t('Bağlan', 'Connect'),

@@ -74,6 +74,7 @@ The payload is a list without any signs in between. Each item is the number of t
 | `U` `u` | Input with the resistor to plus inside the chip, 1 or 0 |
 | `X` `x` | 1 or 0, nobody knows whether it is an output |
 | `P` | Output that switches quickly (PWM). Two hexadecimal digits follow: `00` never on, `FF` always on. |
+| `S` | Output to a servo. Four hexadecimal digits follow: how long its pulses are, in microseconds, for example `05DC` for 1500. `0000`: it gets none. |
 | `N` | The program does not use this pin any more. |
 
 Large letters mean 1, small ones 0.

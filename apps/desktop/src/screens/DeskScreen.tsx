@@ -713,7 +713,7 @@ export function DeskScreen() {
             }}
           />
         )}
-        {linking && <LinkDialog usual={speedIn(project)} pi={project.items.some((i) => runsLinux(items.get(i.item)))} onClose={() => setLinking(false)} />}
+        {linking && <LinkDialog usual={speedIn(project)} pi={project.items.some((i) => runsLinux(items.get(i.item)))} servo={project.items.some((i) => items.get(i.item)?.works?.as.startsWith('servo'))} onClose={() => setLinking(false)} />}
         <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} onNew={fitSoon} power={power} linked={linked.open}>
           {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
           {own && <OwnWorldPanel {...own} id={id} real={linked.open} onLeave={() => (fit ? setDrive({ world: undefined }) : leaveRobot())} />}

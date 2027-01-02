@@ -86,6 +86,32 @@ describe('the library that shows a real board', () => {
     expect(parts(t.board.text).said.filter((s) => s.includes('9P40')).length).toBeGreaterThan(1);
   });
 
+  it('tells how long the pulses of a servo are, once the program has named it', () => {
+    const t = new Trial({ u: 'arduino/uno-r3' }, [], `
+#include <CoffLink.h>
+#include <Servo.h>
+Servo arm, other;
+void setup() {
+  Serial.begin(115200);
+  CoffLink.begin();
+  arm.attach(9);
+  other.attach(6);
+  CoffLink.servo(9, arm);
+  arm.writeMicroseconds(1500);
+  CoffLink.delay(1000);
+  arm.write(180);
+  CoffLink.delay(1000);
+  arm.detach();
+}
+void loop() { CoffLink.update(); }`);
+    t.board.inbox.push(...QUESTION);
+    t.run(2.5);
+    const { said } = parts(t.board.text);
+    expect([...new Set(said.flatMap((s) => s.match(/9S[\dA-F]{4}/g) ?? []))]).toEqual(['9S05DC', '9S0960', '9S0000']);
+    // The other one was not named. All that a board can say of it is how much of the time its pin is on.
+    expect(said.join(' ')).toMatch(/6P13/);
+  });
+
   it('leaves what the program should read', () => {
     const t = new Trial({ u: 'arduino/uno-r3' }, [], `
 #include <CoffLink.h>

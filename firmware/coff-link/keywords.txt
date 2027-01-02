@@ -6,3 +6,4 @@ update	KEYWORD2
 delay	KEYWORD2
 analogWrite	KEYWORD2
 analogRead	KEYWORD2
+servo	KEYWORD2

@@ -3,7 +3,7 @@ import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 
 /** What a program knows about its servo. The motor itself hangs on the pin and only sees the pulses. */
-class Servo {
+export class Servo {
   pin = -1;
   least = 544;
   most = 2400;

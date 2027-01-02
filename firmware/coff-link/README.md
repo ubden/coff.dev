@@ -78,12 +78,23 @@ The board writes its address to the serial monitor. In the installed Coff.dev op
 
 An ATtiny85 board such as the Digispark has no `Serial`, so it cannot be used.
 
+## Servos
+
+No chip tells how long the pulses for a servo are. Name the servo once, after `attach`, and its arm moves in the drawing and in 3D too:
+
+```cpp
+arm.attach(9);
+CoffLink.servo(9, arm);
+```
+
+This works with `Servo.h` and `ESP32Servo.h`, for 6 servos on an Uno and 16 on larger boards.
+
 ## It only looks
 
 - It never changes a pin. On chips where reading would change one, it leaves that pin alone.
 - The pins of the serial line, of USB and of the flash memory are skipped.
 - One call of `update()` is planned to take less than a millisecond on an Uno. This is counted from the instructions, not measured.
-- It needs about 45 bytes of memory on an Uno and about 95 on a Mega, and about 70 more for a moment while it sends. This is counted from the source, not measured.
+- It needs about 75 bytes of memory on an Uno and about 175 on a Mega, and about 70 more for a moment while it sends. This is counted from the source, not measured.
 - Please use 115200 baud. A usual program fills about 2 in 100 parts of the line then. When all pins of a Mega change without a pause, it is about 40 in 100. A slower line would be full, and your program would have to wait.
 
 ## Good to know
@@ -93,7 +104,7 @@ An ATtiny85 board such as the Digispark has no `Serial`, so it cannot be used.
 - The voltage of an analog pin is worked out from the supply of the board. At 4.7 V from USB in place of 5 V the numbers are a little too high.
 - After `analogReference(EXTERNAL)` no voltage is shown, because the library cannot know what is on AREF.
 - Connecting starts an Uno, Nano or Mega again from the beginning.
-- If your circuit is a robot or has a [world of its own](https://github.com/ubden/coff.dev/blob/main/docs/worlds.md), the pins move that in 3D too. Motors turn there as the pins say. Servos stay still, because the board does not tell how long their pulses are, and what a sensor would see there is only shown: nothing is sent into the board.
+- If your circuit is a robot or has a [world of its own](https://github.com/ubden/coff.dev/blob/main/docs/worlds.md), the pins move that in 3D too. Motors turn there as the pins say. Servos do that once you have named them with `CoffLink.servo`. What a sensor would see there is only shown: nothing is sent into the board.
 
 What goes over the line is written in [PROTOCOL.md](PROTOCOL.md).
 
@@ -115,7 +126,7 @@ ESP32, ESP8266 ve Raspberry Pi Pico W kablo olmadan, WiFi ile de konuşur. `Coff
 
 Aynı anda tek bilgisayar bağlanır. Parola havadan hiç gönderilmez ama pinlerin durumu şifrelenmez: bunu yalnız kendi ağında kullan. Raspberry Pi için aynı işi yapan [tek bir Python dosyası](https://github.com/ubden/coff.dev/tree/main/firmware/coff-link-pi) var.
 
-Devren bir robotsa ya da kendi dünyası varsa pinler 3D'de onu da oynatır. Motorlar pinlerin dediği gibi döner. Servolar yerinde kalır, çünkü kart darbelerinin uzunluğunu söylemez. Sensörlerin orada göreceği değerler yalnız ekranda yazar, karta hiçbir şey gönderilmez.
+Devren bir robotsa ya da kendi dünyası varsa pinler 3D'de onu da oynatır. Motorlar pinlerin dediği gibi döner. Servonun da oynaması için `attach` satırından sonra bir kez `CoffLink.servo(9, kol);` yaz. Sensörlerin orada göreceği değerler yalnız ekranda yazar, karta hiçbir şey gönderilmez.
 
 ## License
 

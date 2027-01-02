@@ -106,6 +106,23 @@ describe('a robot that a real board drives', () => {
     expect(life.life.robot.pose).toMatchObject({ x: 300, y: 300 });
   });
 
+  it('moves an arm with the servos that the program named', () => {
+    const arm = (JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../content/lessons/robot-arm.json'), 'utf8')) as Lesson).project;
+    const { items, source, board } = connected(arm);
+    const life = new LinkLife(arm, items, fitRobot(arm, items)!, source, () => source.driven);
+    board.hello();
+    const turnOf = (microseconds: number): number => {
+      board.pins(`9S${microseconds.toString(16).toUpperCase().padStart(4, '0')}`);
+      life.advance(1.5);
+      return life.source.turn!('base')!;
+    };
+    const [left, middle, right] = [turnOf(1000), turnOf(1500), turnOf(2000)];
+    expect(middle - left).toBeCloseTo(right - middle, 0);
+    expect(Math.abs(right - left)).toBeGreaterThan(60);
+    // Without pulses it stays where it is.
+    expect(turnOf(0)).toBeCloseTo(right, 0);
+  });
+
   it('falls over as the simulated one does, and is stood up again', () => {
     const heavy: Project = { ...CAR, drive: { place: 'room', start: [300, 750, 0], things: { walls: [], stripes: [], lamps: [], hills: [{ at: [900, 750], radius: 400, tall: 130 }] }, motion: { load: { grams: 900, high: 240, ahead: -40 } } } };
     const { items, source, board } = connected(heavy);

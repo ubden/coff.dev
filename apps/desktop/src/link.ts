@@ -41,11 +41,14 @@ export interface PinWord {
 
 export type Frame = { kind: 'hello'; words: ReadonlyMap<string, string> } | { kind: 'pins'; pins: PinWord[] };
 
-const DIGITS: Record<string, number> = { P: 2, A: 3, E: 3, V: 4 };
+/** Microseconds from one pulse for a servo to the next. */
+const SERVO_TURN = 20_000;
+
+const DIGITS: Record<string, number> = { P: 2, A: 3, E: 3, V: 4, S: 4 };
 
 function readPins(payload: string): PinWord[] {
   const pins: PinWord[] = [];
-  const item = /(\d{1,3})(?:([OoIiUuXxN])|(P)([\dA-F]{2})|([AE])([\dA-F]{3})|(V)([\dA-F]{4}))/y;
+  const item = /(\d{1,3})(?:([OoIiUuXxN])|(P)([\dA-F]{2})|([AE])([\dA-F]{3})|([VS])([\dA-F]{4}))/y;
   for (let m = item.exec(payload); m; m = item.exec(payload)) {
     const letter = m[2] ?? m[3] ?? m[5] ?? m[7]!;
     pins.push({ n: Number(m[1]), letter, value: DIGITS[letter] ? Number.parseInt(m[4] ?? m[6] ?? m[8]!, 16) : 0 });
@@ -479,6 +482,8 @@ export class LinkSource implements PinSource {
         return { on: false, volts: 0 };
       case 'P':
         return { on: value > 0, level: Math.sqrt(value / 255), ...(logic !== undefined && { volts: (logic * value) / 255 }) };
+      case 'S':
+        return { on: value > 0, level: Math.sqrt(value / SERVO_TURN), ...(logic !== undefined && { volts: (logic * value) / SERVO_TURN }) };
       case 'U':
         return { on: true };
       case 'u':
@@ -505,7 +510,7 @@ function handOf({ letter, value }: PinWord, item: Item, id: string): PinHand | u
   if (letter === 'O' || letter === 'X') return 'high';
   if (letter === 'o' || letter === 'x') return 'low';
   if (letter === 'U' || letter === 'u') return 'up';
-  const pulse: PinHand | undefined = letter === 'P' ? { duty: value / 255, hertz: pulseHertz(item, id) } : undefined;
+  const pulse: PinHand | undefined = letter === 'P' ? { duty: value / 255, hertz: pulseHertz(item, id) } : letter === 'S' ? { duty: value / SERVO_TURN, hertz: 1e6 / SERVO_TURN } : undefined;
   if (!isPulse(pulse)) return undefined;
   return pulse.duty <= 0 ? 'low' : pulse.duty >= 1 ? 'high' : pulse;
 }
