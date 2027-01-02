@@ -1,0 +1,233 @@
+{
+ "id": "lights-that-feel-light",
+ "order": 1241,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Karanlığı duyan ışıklar",
+  "en": "Lights that feel the dark"
+ },
+ "summary": {
+  "tr": "micro:bit'in 25 ışığı yalnız yanmaz, ortamın ne kadar aydınlık olduğunu da ölçer. Oda kararınca bağladığın lamba yanar.",
+  "en": "The 25 lights of a micro:bit do more than shine: they also measure how bright the room is. When it gets dark, your lamp comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights that feel the dark",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     9.12,
+     68
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     36.9,
+     56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "P1"
+    ],
+    "to": [
+     "r1",
+     "1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "r1",
+     "2"
+    ],
+    "to": [
+     "lamp",
+     "A"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lamp",
+     "K"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lambayı bağla",
+    "en": "Connect the lamp"
+   },
+   "text": {
+    "tr": "Timsah kablo yeter, breadboard'a gerek yok. Kartın 1 yazan halkası dirençten geçip LED'in uzun bacağına gider, kısa bacak GND halkasına. 1000 Ω ile LED'den yaklaşık 1,3 mA geçer; kartın bir pini en çok 2 mA versin.",
+    "en": "Crocodile clips are enough, you need no breadboard. The ring of the board with the 1 goes through the resistor to the long leg of the LED, and the short leg goes to the ring GND. With 1000 Ω about 1.3 mA flow; a pin of this board should give no more than 2 mA."
+   },
+   "pins": [
+    [
+     "board",
+     "P1"
+    ],
+    [
+     "board",
+     "GND"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıklar ölçüm de yapar",
+    "en": "Lights that measure"
+   },
+   "text": {
+    "tr": "Bir LED ışık alınca çok küçük bir elektrik üretir. Kart ışıklarını bir an söndürüp bunu ölçer ve 0 ile 255 arasında bir sayı verir: 0 karanlık, 255 çok aydınlık.",
+    "en": "An LED that gets light makes a tiny bit of electricity. The board switches its lights off for a moment, measures this and gives a number from 0 to 255: 0 is dark, 255 is very bright."
+   }
+  },
+  {
+   "title": {
+    "tr": "Karanlık yap",
+    "en": "Make it dark"
+   },
+   "text": {
+    "tr": "Çalıştır, sonra karta tıkla ve ışığı azalt. Sayı 20'nin altına inince lamba yanar. Ölçülen sayıları seri ekranda görürsün.",
+    "en": "Run it, then click the board and turn the light down. When the number falls below 20, the lamp comes on. You see the numbers in the serial monitor."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçeğini kurarken",
+    "en": "When you build it"
+   },
+   "text": {
+    "tr": "Lamba kartın önüne ışık verirse kart onu gündüz sanır ve lamba yanıp söner. Lambayı arkaya çevir. Evindeki karanlık kaç? Sayıya bak, 20 yerine onu yaz.",
+    "en": "If the lamp shines on the front of the board, the board takes it for daylight and the lamp flickers. Turn it to the back. What number is dark in your home? Look at it and write it in place of 20."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nwhile True:\n    brightness = display.read_light_level()\n    print(brightness)\n    if brightness < 20:\n        pin1.write_digital(1)\n    else:\n        pin1.write_digital(0)\n    sleep(200)\n",
+  "en": "from microbit import *\n\nwhile True:\n    brightness = display.read_light_level()\n    print(brightness)\n    if brightness < 20:\n        pin1.write_digital(1)\n    else:\n        pin1.write_digital(0)\n    sleep(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba hava kararmadan yansın istiyorsun. 20 sayısını büyütür müsün, küçültür müsün?",
+    "en": "You want the lamp to come on before it is really dark. Do you make the number 20 larger or smaller?"
+   },
+   "answer": {
+    "tr": "Büyütürsün. Örneğin 60 yazarsan ölçüm 60'ın altına iner inmez, yani oda daha biraz aydınlıkken lamba yanar.",
+    "en": "Larger. With 60, the lamp comes on as soon as the measurement falls below 60, while there is still some light in the room."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "lamp": false
+   },
+   "said": [
+    "77"
+   ]
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 30
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "lamp": true
+   },
+   "said": [
+    "8"
+   ],
+   "volts": {
+    "board.P1": [
+     3,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 150
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "lamp": false
+   },
+   "said": [
+    "38"
+   ]
+  }
+ ]
+}

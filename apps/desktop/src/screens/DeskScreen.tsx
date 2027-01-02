@@ -58,6 +58,7 @@ import { Fingers, keyOf, keyText, pressedBy } from '../keys.ts';
 import { link, speedIn } from '../link.ts';
 import { withFeed } from '../sources.ts';
 import { app, circuitIn, edit, loadItem, redoStep, say, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { useView } from '../tiles/view-choice.ts';
 import { markSaved } from '../tabs.ts';
 import { CODE } from '../texts-code.ts';
 import { FEED } from '../texts-feed.ts';
@@ -77,7 +78,7 @@ import { useRun } from '../use-run.ts';
 const Chat = lazy(() => import('../parts/Chat.tsx').then((m) => ({ default: m.Chat })));
 
 /** Places where the keys and the clipboard belong to the text. */
-const TYPED = 'input, textarea, select, dialog, .cm-editor';
+const TYPED = 'input, textarea, select, dialog, .cm-editor, .tiles';
 /** The key belongs to a field or to a window over the desk. There the page itself has the keyboard after a pressed button goes away. */
 const notForDesk = (e: Event): boolean => !!(e.target as Element | null)?.closest?.(TYPED) || !!document.querySelector('dialog:modal');
 
@@ -148,7 +149,9 @@ export function DeskScreen() {
   const [only, setOnly] = useState(() => panelsNow().side?.id === id && panelsNow().side!.only);
   /** Ready blocks stand beside the program. */
   const [blocks, setBlocks] = useState(false);
-  const plan = planOf(wide, room.share, blocks);
+  /** So do the blocks that a program is made of, with their shelf. */
+  const roomy = useView(id) !== 'code' || blocks;
+  const plan = planOf(wide, room.share, roomy);
   const tabs = coding && plan.shape === 'tabs';
   /** Where there is room for one of them only: the tab that is open. */
   const [front, setFront] = useState<'code' | 'drawing'>('drawing');
@@ -261,7 +264,7 @@ export function DeskScreen() {
   };
   // The drawing shows everything again when it gets more or less room. Twice, because it hears about its new size after the first picture.
   const refit = () => requestAnimationFrame(() => requestAnimationFrame(() => stage()?.fit()));
-  const shape = coding ? `${plan.shape}${whole}${blocks}` : '';
+  const shape = coding ? `${plan.shape}${whole}${roomy}` : '';
   const known = useRef(shape);
   useEffect(() => {
     setPinWords(null);
@@ -604,8 +607,8 @@ export function DeskScreen() {
             label={text(CODE.divider)}
             hint={text(CODE.dividerHint)}
             value={(plan.code / wide) * 100}
-            onDrag={(x) => setRoom({ share: shareAt(x, wide, blocks) })}
-            onStep={(way) => setRoom({ share: shareAt(plan.code + way * 24, wide, blocks) })}
+            onDrag={(x) => setRoom({ share: shareAt(x, wide, roomy) })}
+            onStep={(way) => setRoom({ share: shareAt(plan.code + way * 24, wide, roomy) })}
             onReset={() => setRoom({ share: USUAL.share })}
             onDone={refit}
           />

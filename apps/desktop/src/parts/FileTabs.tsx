@@ -161,8 +161,7 @@ function NameForm({ start, others, language, linux, onName, onBring, onCompiled,
   const take = async (files: readonly File[]) => {
     const made = onCompiled && files.find((f) => isCompiled(f.name));
     if (made) return onClose(), onCompiled(made);
-    const { found, lost } = await readPicked(files);
-    if (lost.length) say(filled(FILES.notText, lost.slice(0, 5).join(', ')));
+    const found = await takePicked(files);
     if (!found.length) return;
     onClose();
     onBring!(found);
@@ -220,6 +219,13 @@ export async function readPicked(files: readonly File[]): Promise<{ found: Progr
   }
   const good = asFiles(found);
   return { found: good, lost: [...lost, ...found.filter((f) => !good.some((g) => g.name === f.name)).map((f) => f.name)] };
+}
+
+/** The same, and says which ones cannot be used. */
+export async function takePicked(files: readonly File[]): Promise<ProgramFile[]> {
+  const { found, lost } = await readPicked(files);
+  if (lost.length) say(filled(FILES.notText, lost.slice(0, 5).join(', ')));
+  return found;
 }
 
 const MOST = 200;

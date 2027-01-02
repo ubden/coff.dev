@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>893 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>905 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -86,6 +86,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 **Run**
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words. MicroPython has its prompt (`>>>`) too: stop the program with Ctrl+C and ask the board what is in its variables.
 - **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is found by its name on the public lists of Arduino and MicroPython and comes with what it needs, or you add it as a `.zip` or a folder.
+- **Blocks, text, or both side by side.** Every Arduino and Python program can be opened as blocks: whole sentences with the names of the parts on your desk. [Blocks and text are the same program](docs/block-coding.md), so you go back and forth as you like.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **ESP-IDF.** Programs for an ESP32 that begin with `app_main()` run as they are, with the [headers of the chip maker](docs/esp-idf.md) for pins, PWM, analog inputs, I2C, SPI, serial lines, displays, lights, motors, pulse counters, timers, touch, the memory that stays, WiFi, HTTP, MQTT, and files on a memory card or in the flash. Saved as a folder, such a program is a project that `idf.py build` takes.
 - **Machine code.** On an Uno, Nano, Mega, Leonardo or Digispark, compiled programs (`.hex`, `.elf`) and programs in [assembly](docs/machine-code.md) run instruction by instruction, exact to the cycle. Look into the registers, the memory and the stack while they do.
@@ -183,6 +184,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino, MicroPython and Python 3 programs: reads them, runs them in the circuit |
+| `packages/tiles/` | Arduino and Python programs [as blocks](docs/block-coding.md): reads them and writes each step back into the text |
 | `packages/avr/` | The [AVR chips](docs/machine-code.md) of Arduino boards, instruction by instruction, with an assembler |
 | `packages/robot/` | Robots and everyday places: how they move and what sensors notice there |
 | `packages/assistant/` | The [assistant](docs/assistant.md): talks to a model and gives it tools for the circuit |

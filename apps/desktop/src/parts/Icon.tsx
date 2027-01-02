@@ -50,6 +50,7 @@ export const PATHS = {
   talk: 'M4 5h16v11H11l-4.5 4v-4H4zM8.5 10.5h7',
   link: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
   blocks: 'M4 5h9v6H4zM11 13h9v6h-9z',
+  tiles: 'M4 4h16v5H9v6h8v5H4z',
   letters: 'M3 18l4.5-11L12 18M4.6 14.2h5.8M14 18l3-7 3 7M15 15.8h4',
   wide: 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',
   narrow: 'M10 5v5H5M14 5v5h5M10 19v-5H5M14 19v-5h5M10 10L4 4M14 10l6-6M10 14l-6 6M14 14l6 6',

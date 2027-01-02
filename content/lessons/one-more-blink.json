@@ -1,0 +1,312 @@
+{
+ "id": "one-more-blink",
+ "order": 1244,
+ "minutes": 15,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Her seferinde bir fazla",
+  "en": "One more every time"
+ },
+ "summary": {
+  "tr": "Düğmeye ilk basışta ışık bir kez yanıp söner, ikincide iki kez, üçüncüde üç kez.",
+  "en": "The first press makes the light blink once, the second twice, the third three times."
+ },
+ "project": {
+  "format": 1,
+  "name": "One more every time",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı ve düğmeyi bağla",
+    "en": "Connect the light and the button"
+   },
+   "text": {
+    "tr": "D9 pini 220 Ω dirençten geçip LED'in uzun bacağına gider. Düğmenin bir ucu D2'ye, öbür ucu GND'ye bağlanır.",
+    "en": "Pin D9 goes through the 220 Ω resistor to the long leg of the LED. One end of the button goes to D2, the other one to GND."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "light",
+     "A"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı oku",
+    "en": "Read the program"
+   },
+   "text": {
+    "tr": "Program burada bloklarla açılır. Her blok bir cümledir ve yukarıdan aşağıya okunur. İki büyük blok vardır: birincisinin içindekiler açılışta bir kez, ikincisininkiler durmadan çalışır.",
+    "en": "The program opens as blocks here. Each block is a sentence, and you read them from top to bottom. There are two large blocks: what is inside the first one runs once at the start, what is inside the second one again and again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Çalıştır ve düğmeye kısa kısa bas. \"times\" bir değişkendir, yani kartın aklında tuttuğu bir sayı. Her basışta bir büyür ve tekrar bloğuna kaç tur döneceğini söyler.",
+    "en": "Run it and press the button for a moment. \"times\" is a variable, a number that the board keeps in mind. It grows by one with every press and tells the repeat block how many rounds to go."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir sayıyı değiştir",
+    "en": "Change a number"
+   },
+   "text": {
+    "tr": "Bekleme bloğundaki 200'e tıkla ve 50 yaz: ışık daha kısa yanar. \"Yan yana\" görünümünde metinde yalnız o satırın değiştiğini görürsün.",
+    "en": "Click the 200 in the wait block and type 50: the light stays on for a shorter time. In the view \"Side by side\" you see that only this line changes in the text."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int LIGHT_PIN = 9;\nconst int BUTTON_PIN = 2;\nint times = 0;  // düğmeye kaç kez basıldı\n\nvoid setup() {\n  pinMode(LIGHT_PIN, OUTPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    times = times + 1;\n    delay(500);  // parmağını çekecek zaman\n    for (int i = 0; i < times; i++) {\n      digitalWrite(LIGHT_PIN, HIGH);\n      delay(200);\n      digitalWrite(LIGHT_PIN, LOW);\n      delay(300);\n    }\n  }\n}\n",
+  "en": "const int LIGHT_PIN = 9;\nconst int BUTTON_PIN = 2;\nint times = 0;  // how often the button was pressed\n\nvoid setup() {\n  pinMode(LIGHT_PIN, OUTPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    times = times + 1;\n    delay(500);  // time to let go\n    for (int i = 0; i < times; i++) {\n      digitalWrite(LIGHT_PIN, HIGH);\n      delay(200);\n      digitalWrite(LIGHT_PIN, LOW);\n      delay(300);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı kapatıp açınca ışık ilk basışta kaç kez yanıp söner?",
+    "en": "You switch the board off and on again. How often does the light blink at the first press?"
+   },
+   "answer": {
+    "tr": "Bir kez. Değişkenler elektrik kesilince unutulur ve \"times\" yine 0'dan başlar.",
+    "en": "Once. Variables are forgotten when the power goes, and \"times\" starts at 0 again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "uno.D2": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "uno.D2": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     12,
+     15
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

@@ -71,7 +71,7 @@ export const fromBytes = (bytes: string): string => (/^[\x00-\x7f]*$/.test(bytes
 export const readable = (words: string): string => words.replace(/(?:[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3})+/g, fromBytes);
 
 /** Splits one line of code, or a whole program without directives. `line` counts on from the given number. */
-function scan(code: string, line: number, out: Token[], col0 = 1): void {
+export function scan(code: string, line: number, out: Token[], col0 = 1): void {
   let i = 0;
   let start = 0;
   const spot = (from: number, length: number): Spot => ({ line, col: from - start + (start ? 1 : col0), length: Math.max(1, length) });
@@ -94,7 +94,8 @@ function scan(code: string, line: number, out: Token[], col0 = 1): void {
       continue;
     }
     if (c === '/' && code[i + 1] === '/') {
-      while (i < code.length && code[i] !== '\n') i++;
+      // A backslash at its end takes the next line into the comment, as a real compiler does.
+      for (let from = i; i < code.length && (code[i] !== '\n' || GOES_ON.test(code.slice(from, i))); i++) if (code[i] === '\n') newLine((from = i));
       continue;
     }
     if (c === '/' && code[i + 1] === '*') {
@@ -444,8 +445,9 @@ function pasted(body: Token[]): Token[] {
   return out;
 }
 
-/** What ends the comment or the raw text that is open at the end of this line, or nothing. `open`: the same for the line before. */
-function stillOpen(line: string, open = ''): string {
+/** What ends the comment or the raw text that is open at the end of this line, or nothing. `open`: the same for the line before. A backslash: the comment goes on for one more line. */
+export function stillOpen(line: string, open = ''): string {
+  if (open === '\\') return GOES_ON.test(line) ? open : '';
   for (let at = 0; ; ) {
     if (open) {
       const end = line.indexOf(open, at);
@@ -454,12 +456,13 @@ function stillOpen(line: string, open = ''): string {
     }
     OPENS.lastIndex = at;
     let m: RegExpExecArray | null;
-    while ((m = OPENS.exec(line)) && m[1] === undefined && m[0] !== '/*');
+    while ((m = OPENS.exec(line)) && m[1] === undefined && m[0] !== '/*') if (m[0].startsWith('//')) return GOES_ON.test(m[0]) ? '\\' : '';
     if (!m) return '';
     open = m[1] === undefined ? '*/' : `)${m[1]}"`;
     at = OPENS.lastIndex;
   }
 }
+const GOES_ON = /\\[ \t]*\r?$/;
 const OPENS = /R"([^()\\ ]{0,16})\(|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/.*|\/\*/g;
 
 /** Finds a bracket without its partner. The indentation often shows where it is missing. */

@@ -18,7 +18,7 @@ import { mask, soundsLikePin, stepOf, weave } from './weave.ts';
 /** The list behind @: the parts on the desk, and what the program can do with each of them. */
 
 /** Everything that hangs on this board, in the order of its pins. What a transistor switches stands for the transistor. */
-function partsOn(desk: Desk): Part[] {
+export function partsOn(desk: Desk): Part[] {
   const parts = new Map<string, Part>();
   const buses = new Map(onBus(desk).map((b) => [b.placed.uid, b]));
   for (const spot of desk.spots.values())
@@ -43,7 +43,7 @@ function besides(desk: Desk, part: Part): Part[] {
 }
 
 /** Lights, buttons and chips of the board itself. */
-function ownParts(desk: Desk): Part[] {
+export function ownParts(desk: Desk): Part[] {
   if (desk.board.chip.family === 'microbit') return partsAboard(desk);
   const { board, item } = desk.place;
   return [...chipsOn(desk), ...[...desk.spots.values()].flatMap((spot): Part[] => {
@@ -78,7 +78,7 @@ function wouldDo(item: Item): { pin: string; does: Does; low: boolean }[] {
 const NEEDS: Partial<Record<Does, string[]>> = { analog: ['analog'], light: ['out', 'pwm'], servo: ['out', 'pwm'], sound: ['out'], drive: ['out'], trigger: ['out'], pixels: ['out'], button: ['out'], select: ['out'] };
 
 /** Parts whose signals have no wire yet, with pins that would suit them. */
-function looseParts(desk: Desk, there: ReadonlySet<string>, used: ReadonlySet<number>): (Part & { wires: [string, string][]; ends: End[] })[] {
+export function looseParts(desk: Desk, there: ReadonlySet<string>, used: ReadonlySet<number>): (Part & { wires: [string, string][]; ends: End[] })[] {
   const out: (Part & { wires: [string, string][]; ends: End[] })[] = [];
   for (const { placed, item } of desk.parts) {
     if (there.has(placed.uid)) continue;
@@ -221,7 +221,7 @@ const line = (a: Act, python: boolean): string => (a.code ?? (a.into ? (python ?
 
 /** Ready blocks for each part, without those that need more than the pin on its wire can do. They only change with the parts and wires. */
 const READY = new WeakMap<Desk, { from: readonly Block[]; of: Map<string, Block[]> }>();
-function readyFor(desk: Desk, part: Part & { wires?: unknown }, blocks: readonly Block[]): Block[] {
+export function readyFor(desk: Desk, part: Part & { wires?: unknown }, blocks: readonly Block[]): Block[] {
   if (part.own || !blocks.length) return [];
   let known = READY.get(desk);
   if (known?.from !== blocks) {
@@ -234,7 +234,7 @@ function readyFor(desk: Desk, part: Part & { wires?: unknown }, blocks: readonly
 }
 
 /** What else an object can do, without what stands in the list already. */
-function others(object: { name: string; of: string }, acts: readonly Act[], names: Names): Act[] {
+export function others(object: { name: string; of: string }, acts: readonly Act[], names: Names): Act[] {
   const used = new Set(acts.flatMap((a) => [...`${a.code ?? ''}${a.value ?? ''}`.matchAll(/\.(\w+)\(/g)].map((m) => m[1]!)));
   return (MORE[object.of] ?? []).filter(([code]) => !used.has(/\$\.(\w+)/.exec(code)![1]!)).slice(0, 8).map(([code, say, into]): Act => {
     const text = code.replaceAll('$', object.name);
@@ -252,7 +252,7 @@ function isAwake({ object, setup = '' }: Kit, bare: string): boolean {
 }
 
 /** The pieces of a kit that the program does not have. */
-function lacking(kit: Kit, read: Read): Pieces {
+export function lacking(kit: Kit, read: Read): Pieces {
   const bare = mask(read.source, read.python);
   const out: Pieces = {};
   const include = (kit.include ?? []).filter((h) => (read.python ? !hasModule(bare, h) : !new RegExp(`#\\s*include\\s*[<"]${h.replace(/[.+]/g, '\\$&')}[>"]`).test(read.source)));

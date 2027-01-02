@@ -1,0 +1,382 @@
+{
+ "id": "shy-flower",
+ "order": 1247,
+ "minutes": 25,
+ "topic": "motors",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Utangaç çiçek",
+  "en": "The shy flower"
+ },
+ "summary": {
+  "tr": "Kâğıttan bir çiçek dik durur. Ona yaklaştıkça başını eğer, uzaklaşınca yine kaldırır.",
+  "en": "A paper flower stands upright. The nearer you come the lower it bows, and when you go away it looks up again."
+ },
+ "project": {
+  "format": 1,
+  "name": "The shy flower",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     87.25,
+     -80.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "flower",
+    "item": "towerpro/sg90",
+    "at": [
+     179,
+     -78.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     12.965,
+     -54
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "eye",
+     "Trig"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "eye",
+     "Echo"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e3"
+    ],
+    "to": [
+     "bb",
+     "f3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "flower",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "flower",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "flower",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü bağla",
+    "en": "Connect the sensor"
+   },
+   "text": {
+    "tr": "Mesafe sensörü 5V ile çalışır. Trig D7'ye, Echo D8'e gider. Sensör duyulmayan bir ses çıkarır ve yankının ne zaman döndüğünü söyler.",
+    "en": "The distance sensor runs on 5V. Trig goes to D7 and Echo to D8. It makes a sound that nobody hears and tells when the echo comes back."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoyu bağla",
+    "en": "Connect the servo"
+   },
+   "text": {
+    "tr": "Turuncu kablo D9'a gider. Servo dönmeye başlarken çok akım çeker, bu yüzden gücünü pillerden alır. Pillerin eksi ucu ile kartın GND'si birleşir.",
+    "en": "The orange wire goes to D9. A servo draws a lot of current when it starts to turn, so the batteries feed it. Their minus and GND of the board are joined."
+   },
+   "pins": [
+    [
+     "flower",
+     "Signal"
+    ],
+    [
+     "flower",
+     "VCC"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çiçeği yap",
+    "en": "Make the flower"
+   },
+   "text": {
+    "tr": "Kâğıttan bir çiçeği pipete, pipeti de servonun koluna yapıştır. 90 derecede çiçek dik dursun.",
+    "en": "Glue a paper flower to a straw, and the straw to the arm of the servo. At 90 degrees the flower should stand upright."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uzaklık açı olur",
+    "en": "Distance becomes an angle"
+   },
+   "text": {
+    "tr": "Servo bloğunun içindeki blok 10 ile 60 cm arasını 10 ile 90 derece arasına çevirir. Bir önceki blok uzaklığı bu aralıkta tutar, yoksa çiçek arkaya devrilirdi.",
+    "en": "The block inside the servo block turns 10 to 60 cm into 10 to 90 degrees. The block before it keeps the distance in this range, or the flower would bend over backwards."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yaklaş",
+    "en": "Come nearer"
+   },
+   "text": {
+    "tr": "Çalıştır, sensöre tıkla ve uzaklığı değiştir. Çiçek yavaşça başını eğer.",
+    "en": "Run it, click the sensor and change the distance. The flower bows its head."
+   },
+   "pins": [
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int TRIG_PIN = 7;\nconst int ECHO_PIN = 8;\nconst int FLOWER_PIN = 9;\nServo flower;\n\nlong distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) / 58;  // yankının süresinden cm\n}\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  flower.attach(FLOWER_PIN);\n}\n\nvoid loop() {\n  int cm = distance();\n  if (cm == 0) {\n    cm = 60;  // yankı yok: kimse yok\n  }\n  cm = constrain(cm, 10, 60);\n  flower.write(map(cm, 10, 60, 10, 90));\n  delay(100);\n}\n",
+  "en": "#include <Servo.h>\n\nconst int TRIG_PIN = 7;\nconst int ECHO_PIN = 8;\nconst int FLOWER_PIN = 9;\nServo flower;\n\nlong distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) / 58;  // cm from the time of the echo\n}\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  flower.attach(FLOWER_PIN);\n}\n\nvoid loop() {\n  int cm = distance();\n  if (cm == 0) {\n    cm = 60;  // no echo: nobody is there\n  }\n  cm = constrain(cm, 10, 60);\n  flower.write(map(cm, 10, 60, 10, 90));\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çiçek utangaç değil meraklı olsun, yaklaşınca dikilsin istiyorsun. Servo bloğunun içinde neyi değiştirirsin?",
+    "en": "You want a curious flower that stands up when you come near. What do you change inside the servo block?"
+   },
+   "answer": {
+    "tr": "Son iki sayının yerini değiştirirsin: 90 ile 10. O zaman 10 cm'de 90, 60 cm'de 10 derece olur.",
+    "en": "Swap the last two numbers, 90 and 10. Then 10 cm gives 90 degrees and 60 cm gives 10."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "flower": [
+     84,
+     96
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 35
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "flower": [
+     44,
+     56
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "flower": [
+     4,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 100
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "flower": [
+     84,
+     96
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+import type { Text } from '@coff/catalog';
+
+/** What a person reads when a step would break the program. */
+export const WHY = {
+  gone: { tr: 'Program bu arada değişti. Bir daha dene.', en: 'The program has changed meanwhile. Try again.' },
+  top: { tr: 'Bu blok tek başına durur. Onu başka blokların arasına koyma, en dışa koy.', en: 'This block stands on its own. Put it outside, not between other blocks.' },
+  inside: { tr: 'Bu blok tek başına duramaz. Onu “Başlarken bir kez” gibi bir bloğun içine koy.', en: 'This block cannot stand on its own. Put it into a block such as “Once at the start”.' },
+  value: { tr: 'Bu bir değer. Onu başka bir bloğun boşluğuna koy.', en: 'This is a value. Put it into a blank of another block.' },
+  noValue: { tr: 'Bu boşluğa yalnız bir değer girer.', en: 'Only a value fits into this blank.' },
+  arm: { tr: 'Bu blok yalnız bir “eğer” bloğunun ya da “hangisi” bloğunun altına takılır.', en: 'This block only goes below an “if” block or a “which one” block.' },
+  otherArm: { tr: 'Bu blok buraya takılmaz.', en: 'This block does not go here.' },
+  oneElse: { tr: 'Burada zaten bir “değilse” var. İkincisi olmaz.', en: 'There is already an “else” here. There cannot be a second one.' },
+  oneDefault: { tr: 'Burada zaten bir “hiçbiri değilse” var. İkincisi olmaz.', en: 'There is already a “none of them” here. There cannot be a second one.' },
+  sameCase: { tr: 'Bu durum burada zaten var. Başka bir değer seç.', en: 'This case is already here. Choose another value.' },
+  armTry: { tr: 'Bu blok yalnız bir “dene” bloğunun altına takılır.', en: 'This block only goes below a “try” block.' },
+  oneArm: { tr: 'Burada bundan zaten bir tane var. İkincisi olmaz.', en: 'There is already one of these here. There cannot be a second one.' },
+  tryAlone: { tr: '“Dene” bloğunun altında “hata olursa” ya da “her durumda en sonda” kalmalı. İstersen bloğun hepsini sil.', en: 'A “try” block needs an “if it fails” or an “in any case” below it. You can remove the whole block.' },
+  waits: { tr: 'Bu blok yalnız “beklerken öteki işler sürer” yazan bir fonksiyonun içinde işe yarar.', en: 'This block only works in a function that says “other jobs go on while it waits”.' },
+  noteHere: { tr: 'Bu satırda birkaç blok var, aralarına açıklama girmez.', en: 'There are several blocks in this line, and no comment fits between them.' },
+  noMouth: { tr: 'Bu bloğun içine blok konmaz.', en: 'No blocks go into this block.' },
+  itself: { tr: 'Bir blok kendi içine taşınamaz.', en: 'A block cannot be moved into itself.' },
+  brackets: { tr: 'Böyle olunca bir parantez ya da tırnak açık kalır.', en: 'This would leave a bracket or a quote open.' },
+  noSense: { tr: 'Bu bir değer değil. Yazılışına bir daha bak.', en: 'This is not a value. Look again at how it is written.' },
+  number: { tr: 'Buraya bir sayı yaz. Örneğin 10 ya da 2.5', en: 'Write a number here, such as 10 or 2.5' },
+  letter: { tr: 'Buraya tek bir harf yaz.', en: 'Write a single letter here.' },
+  text: { tr: 'Buraya yazı gelmez. Bir sayı ya da koşul koy.', en: 'A text does not fit here. Put a number or a condition.' },
+  whole: { tr: 'Bu işlem yalnız tam sayılarla olur, ondalıklı sayılarla olmaz.', en: 'This only works with whole numbers, not with numbers that have a point.' },
+  list: { tr: 'Burada süslü parantez içinde bir liste var. Onu metin olarak değiştir.', en: 'There is a list in curly brackets here. Change it as text.' },
+  noCode: { tr: 'Önce satırı yaz.', en: 'Write the line first.' },
+  noField: { tr: 'Bu bloğun böyle bir boşluğu yok.', en: 'This block has no such blank.' },
+  choice: { tr: 'Burada yalnız listedekilerden biri seçilebilir.', en: 'Only one of the list can be chosen here.' },
+  language: { tr: 'Bu dildeki programlar henüz blok olarak değiştirilemiyor. Metin olarak değiştir.', en: 'Programs in this language cannot be changed as blocks yet. Change the text.' },
+  inClass: { tr: 'Bir sınıfın parçaları metinde değiştirilir.', en: 'The parts of a class are changed in the text.' },
+  member: { tr: 'Bu ad bir sınıfın içinde geçiyor. Onu metinde değiştir.', en: 'This name belongs to a class. Change it in the text.' },
+  novalue: { tr: 'Bu fonksiyon bir değer vermez, o yüzden bu blok buraya uymaz.', en: 'This function gives nothing back, so this block does not fit here.' },
+  someValue: { tr: 'Bu fonksiyon bir değer verir. Onu bitiren blok da bir değer vermeli.', en: 'This function gives a value back, so the block that ends it has to give one too.' },
+  /** `marks`: may it have letters such as ğ? Python knows them. */
+  name: (name: string, marks?: boolean): Text =>
+    /^[A-Za-z_]\w*$/.test(name)
+      ? { tr: `“${name}” bir ad olamaz, çünkü dilin kendi sözcüğü. Başka bir ad seç.`, en: `“${name}” cannot be a name, because it is a word of the language itself. Choose another one.` }
+      : marks
+        ? { tr: `“${name}” bir ad olamaz. Ad harfle başlar, içinde yalnız harf, rakam ve alt çizgi olur.`, en: `“${name}” cannot be a name. A name begins with a letter and has only letters, digits and underscores.` }
+        : { tr: `“${name}” bir ad olamaz. Ad harfle başlar, içinde boşluk ve Türkçe harf olmaz.`, en: `“${name}” cannot be a name. A name begins with a letter and has no spaces or letters with marks.` },
+  taken: (name: string, line: number): Text => ({ tr: `“${name}” adı zaten kullanılıyor (${line}. satır). Başka bir ad seç.`, en: `The name “${name}” is already used (line ${line}). Choose another one.` }),
+  known: (name: string): Text => ({ tr: `“${name}” adı zaten kullanılıyor. Başka bir ad seç.`, en: `The name “${name}” is already used. Choose another one.` }),
+  noObject: (type?: string): Text => ({ tr: `Bu blok için programda önce bir ${type ?? 'parça'} gerekir.`, en: `This block needs a ${type ?? 'part'} in the program first.` }),
+  otherObject: (name: string, type: string): Text => ({ tr: `“${name}” bu bloğa uymaz. Buraya bir ${type} gerekir.`, en: `“${name}” does not fit this block. It needs a ${type}.` }),
+  cannot: (name: string, method: string): Text => ({ tr: `“${name}” ${method}() işini yapamaz. Listeden başka bir şey seç.`, en: `“${name}” cannot do ${method}(). Choose something else from the list.` }),
+  unknown: (name: string): Text => ({ tr: `“${name}” adında bir şey yok.`, en: `There is nothing called “${name}”.` }),
+  fixed: (name: string): Text => ({ tr: `“${name}” değişmez, hep aynı kalır. Değiştirmek için bir değişken seç.`, en: `“${name}” always stays the same. Choose a variable to change.` }),
+  needed: (name: string, line: number): Text => ({ tr: `“${name}” ${line}. satırda kullanılıyor ve böyle olunca orada bilinmez. Önce orayı değiştir.`, en: `“${name}” is used in line ${line}, and it would not be known there any more. Change that place first.` }),
+  elsewhere: (name: string, line: number): Text => ({ tr: `“${name}” burada bilinmiyor: ${line}. satırda yapılıyor ve yalnız orada geçiyor. Bloğu onun yanına koy.`, en: `“${name}” is not known here: it is made in line ${line} and only counts there. Put the block next to it.` }),
+  twice: (name: string): Text => ({ tr: `“${name}” aynı yerde iki kez yapılmış olur. Birine başka bir ad ver.`, en: `“${name}” would be made twice in the same place. Give one of them another name.` }),
+  library: (lib: string, name: string, line: number): Text => ({ tr: `“${name}” (${line}. satır) ${lib} kütüphanesinden geliyor. Önce onu sil.`, en: `“${name}” (line ${line}) comes from the library ${lib}. Remove that first.` }),
+  above: (lib: string, name: string): Text => ({ tr: `“${name}” ${lib} kütüphanesinden geliyor, o yüzden onun altında durmalı.`, en: `“${name}” comes from the library ${lib}, so it has to stand below it.` }),
+  textAt: (line: number): Text => ({ tr: `${line}. satırda bir yazı işe yaramaz. Orada bir sayı ya da koşul gerekir.`, en: `A text does not work in line ${line}. A number or a condition is needed there.` }),
+  once: (name: string): Text => ({ tr: `Her programda bir tane ${name}() olur. Ne silinir ne de ikincisi eklenir.`, en: `Every program has one ${name}(). It cannot be removed, and there is no second one.` }),
+  brought: (name: string): Text => ({ tr: `“${name}” adı bir kütüphaneden geliyor, değiştirilemez.`, en: `The name “${name}” comes from a library and cannot be changed.` }),
+  outside: (word: string): Text => ({ tr: `“${word}” yalnız bir fonksiyonun içinde işe yarar.`, en: `“${word}” only works in a function.` }),
+  wrong: (why: Text): Text => ({ tr: `Bu, buraya uymaz. ${why.tr}`, en: `This does not fit here. ${why.en}` }),
+  loop: (word: string): Text => ({ tr: `“${word}” yalnız tekrarlayan bir bloğun içinde işe yarar.`, en: `“${word}” only works in a block that repeats.` }),
+} as const;

@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 893 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 905 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -86,6 +86,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 **Çalıştır**
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
 - **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane, Arduino’nun ve MicroPython’un açık listelerinde adıyla bulunur ve gerektirdikleriyle birlikte gelir; `.zip` ya da klasör olarak da eklenir.
+- **Blok, metin ya da ikisi yan yana.** Her Arduino ve Python programı blok olarak açılır: her blok, masandaki parçaların adını taşıyan bir cümledir. [Blok ile metin aynı programdır](docs/block-coding.md) (İngilizce), istediğin an birinden öbürüne geçersin.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
 - **ESP-IDF.** `app_main()` ile başlayan ESP32 programları olduğu gibi çalışır: pin, PWM, analog giriş, I2C, SPI, seri hat, ekran, ışık şeridi, motor, darbe sayacı, zamanlayıcı, dokunma, kalıcı bellek, WiFi, HTTP, MQTT ve hafıza kartındaki ya da kartın içindeki dosyalar için [çip yapımcısının başlıklarıyla](docs/esp-idf.md) (İngilizce). Klasör olarak kaydedilen program, `idf.py build` ile derlenen bir projedir.
 - **Makine kodu.** Uno, Nano, Mega, Leonardo ve Digispark'ta derlenmiş programlar (`.hex`, `.elf`) ve [assembly](docs/machine-code.md) (İngilizce) programları komut komut, saat vuruşuna kadar doğru çalışır. Çalışırken yazmaçlara, belleğe ve yığına bakarsın.
@@ -183,6 +184,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, örnekler, kitler |
 | `packages/sketch/` | Arduino, MicroPython ve Python 3 programları: okur, devrede çalıştırır |
+| `packages/tiles/` | Arduino ve Python programlarının [blok hali](docs/block-coding.md): okur, her adımı metne geri yazar (İngilizce) |
 | `packages/avr/` | Arduino kartlarının [AVR çipleri](docs/machine-code.md) komut komut, yanında bir assembler (İngilizce) |
 | `packages/robot/` | Robotlar ve gündelik yerler: nasıl hareket ettikleri, sensörlerin orada ne gördüğü |
 | `packages/assistant/` | [Yapay zekâ](docs/assistant.md): bir modelle konuşur, ona devre için araçlar verir (İngilizce) |

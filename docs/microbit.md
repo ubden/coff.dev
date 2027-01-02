@@ -27,6 +27,8 @@ This MicroPython is not the one of an ESP32 or a Pico. The pins are called `pin0
 
 The files of a program lie side by side on the board, and `open` reads and writes them. Folders, `os.rename` and a `boot.py` that runs by itself do not exist on a micro:bit.
 
+Programs for the micro:bit can be written [with blocks](block-coding.md) as well. The blocks stand on the shelf under the part of the board that they belong to: display, buttons, logo, motion, compass, microphone, speaker, radio. A picture for the display is drawn there by clicking its 25 lights.
+
 ## What is missing on the real board too
 
 The chip has little room, so its MicroPython is smaller than that of other boards. The simulator stops at the same places and names the way around.

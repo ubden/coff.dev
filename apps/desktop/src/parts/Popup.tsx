@@ -6,7 +6,7 @@ import type { IconName } from './Icon.tsx';
 
 /** A button that opens a small window below itself. It closes with Escape, with a click beside it and when the cursor leaves it. */
 export function Popup({ icon, label, disabled, className = '', children }: { icon: IconName; label: string; disabled?: boolean; className?: string; children: (close: () => void) => ReactNode }) {
-  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const [at, setAt] = useState<{ x: number; y: number; over: number } | null>(null);
   const button = useRef<HTMLSpanElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const close = (back = true) => {
@@ -18,6 +18,8 @@ export function Popup({ icon, label, disabled, className = '', children }: { ico
     if (!b || !at) return;
     // It stays inside of the window.
     b.style.left = `${Math.max(8, Math.min(at.x, window.innerWidth - b.offsetWidth - 8))}px`;
+    // The list of a button near the bottom stands above it.
+    if (at.y + b.offsetHeight > window.innerHeight - 8) b.style.top = `${Math.max(8, at.over - b.offsetHeight)}px`;
     b.querySelector<HTMLElement>('button:not(:disabled), input, select')?.focus();
   }, [at]);
   useEffect(() => {
@@ -35,7 +37,7 @@ export function Popup({ icon, label, disabled, className = '', children }: { ico
   const open = () => {
     const r = button.current!.querySelector('button')!.getBoundingClientRect();
     // Where there is no room for the button, the menu opens it. Then it stands below the two rows at the top.
-    setAt(r.width ? { x: r.left, y: r.bottom + 6 } : { x: 8, y: 104 });
+    setAt(r.width ? { x: r.left, y: r.bottom + 6, over: r.top - 6 } : { x: 8, y: 104, over: 104 });
   };
   return (
     <span ref={button} className={`popup-button ${className}`}>

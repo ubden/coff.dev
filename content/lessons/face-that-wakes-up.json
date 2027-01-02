@@ -1,0 +1,330 @@
+{
+ "id": "face-that-wakes-up",
+ "order": 1238,
+ "minutes": 20,
+ "topic": "displays",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Dokununca uyanan yüz",
+  "en": "A face that wakes up"
+ },
+ "summary": {
+  "tr": "Ekrandaki yüz uyur; parmağın dokunma sensöründeyken uyanır ve güler.",
+  "en": "The face on the display is asleep. While your finger is on the touch sensor it is awake and smiles."
+ },
+ "project": {
+  "format": 1,
+  "name": "A face that wakes up",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96.03,
+     13.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nose",
+    "item": "generic/ttp223-touch-module",
+    "at": [
+     132.47,
+     12.32
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "h20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı ve sensörü bağla",
+    "en": "Connect the display and the sensor"
+   },
+   "text": {
+    "tr": "İkisi de gücünü 5 V ve GND'den alır. Ekran iki kabloyla konuşur: SCL ve SDA. Dokunma sensörü D2'ye gider.",
+    "en": "Both take their power from 5 V and GND. The display talks over two wires, SCL and SDA. The touch sensor goes to D2."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "nose",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parça işini yanında getirir",
+    "en": "A part brings what it needs"
+   },
+   "text": {
+    "tr": "Ekranın kütüphaneye, bir ada ve bir başlangıca ihtiyacı vardır. Raftan bir ekran bloğu aldığında bunları senin yerine program yazar: en üste ve \"Başlarken bir kez\" bloğuna bak.",
+    "en": "The display needs a library, a name and a start. When you take a block of the display from the shelf, they are written for you: look at the very top and in the block \"Once at the start\"."
+   },
+   "pins": [
+    [
+     "screen",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüze dokun",
+    "en": "Touch the face"
+   },
+   "text": {
+    "tr": "Çalıştır ve parmağını sensörde tut. Önce ekran silinir, sonra yüz yazılır, en sonda \"çizilenleri göster\" bloğu hepsini ekrana çıkarır.",
+    "en": "Run it and keep your finger on the sensor. First the picture is wiped, then the face is written, and at the end the block \"show what was drawn\" brings it all to the glass."
+   },
+   "pins": [
+    [
+     "nose",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi yüzünü yaz",
+    "en": "Write your own face"
+   },
+   "text": {
+    "tr": "Tırnak içindeki işaretleri değiştir: O_O şaşırır, T_T ağlar, >_< kızar. Bu ekranın harfleri arasında ğ ve ş yoktur.",
+    "en": "Change the signs between the quotation marks: O_O is surprised, T_T cries, >_< is angry. This display has no letters such as ğ and ş."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int TOUCH_PIN = 2;\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\n\nvoid setup() {\n  pinMode(TOUCH_PIN, INPUT);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(4);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  screen.setCursor(28, 16);  // yüz ortada dursun\n  if (digitalRead(TOUCH_PIN) == HIGH) {\n    screen.print(\"^o^\");\n  } else {\n    screen.print(\"-_-\");\n  }\n  screen.display();\n  delay(100);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int TOUCH_PIN = 2;\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\n\nvoid setup() {\n  pinMode(TOUCH_PIN, INPUT);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(4);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  screen.setCursor(28, 16);  // the face is in the middle\n  if (digitalRead(TOUCH_PIN) == HIGH) {\n    screen.print(\"^o^\");\n  } else {\n    screen.print(\"-_-\");\n  }\n  screen.display();\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Çizilenleri göster\" bloğunu silersen ne olur?",
+    "en": "What happens when you remove the block \"show what was drawn\"?"
+   },
+   "answer": {
+    "tr": "Ekran boş kalır. Yazı yalnız kartın belleğine yazılır, o blok onu ekrana yollar.",
+    "en": "The display stays empty. The text is only written into the memory of the board, and that block sends it to the display."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "screen": [
+     2.8,
+     3.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "drawn": {
+    "screen": [
+     4.2,
+     4.4
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "drawn": {
+    "screen": [
+     2.8,
+     3.05
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

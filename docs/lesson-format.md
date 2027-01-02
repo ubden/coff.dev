@@ -13,6 +13,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `topic` | Left out, unless the app would sort it in wrongly: `light`, `sound`, `displays`, `sensors`, `motors`, `robots`, `wireless` or `power` |
 | `level` | The same for `first`, `middle` and `advanced` |
 | `added` | The day it was added, `2027-01-15`. "Newest first" goes by it. Lessons without it count as from the first day |
+| `view` | `blocks`: the program is shown as blocks when the lesson is put on the desk. Left out, the app shows it as the person had it last. See [block-coding.md](block-coding.md) |
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
 | `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
@@ -95,7 +96,7 @@ A check also fails when anything else goes wrong on the way: a short circuit, a 
 - a part is not connected. Boards alone need no wires: two of them can talk by radio, and the second one has its own `code` in the `project`;
 - the wiring check has a warning about the circuit;
 - the two programs differ in more than comments and texts on a screen;
-- `topic`, `level` or `added` has a value the app does not know;
+- `topic`, `level`, `added` or `view` has a value the app does not know;
 - there is a board but no program;
 - an Arduino program has no `setup()` or no `loop()`, a Python program no `while True:`. On a Raspberry Pi `pause()`, `app.run()` or `serve_forever()` will do as well.
 

@@ -114,8 +114,15 @@ export class Names {
 
   /** An object of a Python program: what stands before the `=` of a call with this pin. */
   made(by: RegExp, base: string, spots: readonly Spot[]): { name: string; of: string; there: boolean } {
-    const ask = this.read.pins.asks.find((a) => by.test(a.by) && a.object && a.pins.some((p) => spots.some((s) => s.n === p.pin)));
-    return ask ? { name: nameOf(ask, spots), of: ask.by, there: true } : { name: this.fresh(base), of: '', there: false };
+    const { source } = this.read;
+    // `matrix = Matrix8x8(SPI(0), Pin(17))`: what is made stands further out than the pin.
+    const maker = (at: number): string => /=\s*(?:\w+\.)*(\w+)\(/.exec(source.slice(source.lastIndexOf('\n', at) + 1, at))?.[1] ?? '';
+    const ask = this.read.pins.asks.find((a) => (by.test(a.by) || (a.by === 'Pin' && by.test(maker(a.at)))) && a.object && a.pins.some((p) => spots.some((s) => s.n === p.pin)));
+    if (!ask) return { name: this.fresh(base), of: '', there: false };
+    // `{"red": Pin(15)}`: its word calls it. `[Pin(15), Pin(14)]`: its place does.
+    const word = /(?:(["'])[^"'\n]*\1|(?<![\w.])\d+)(?=\s*:\s*(?:\w+\.)?$)/.exec(this.read.source.slice(0, ask.at))?.[0];
+    const same = this.read.pins.asks.filter((a) => a.object === ask.object && a.by === ask.by);
+    return { name: word ? `${ask.object!.replace(/\[.*/, '')}[${word}]` : same.length > 1 ? nameOf(ask, spots, same.indexOf(ask)) : nameOf(ask, spots), of: ask.by, there: true };
   }
 
   /** A function of the program that listens to this pin, written as a call. */
@@ -136,7 +143,7 @@ export class Names {
 }
 
 /** The object of a call. One of a list is called by its number: `arms[2]`. */
-const nameOf = (ask: Ask, spots: readonly Spot[]): string => ask.object!.replace(/\[\D*\]$/, `[${ask.pins.findIndex((p) => spots.some((s) => s.n === p.pin))}]`);
+const nameOf = (ask: Ask, spots: readonly Spot[], at = ask.pins.findIndex((p) => spots.some((s) => s.n === p.pin))): string => ask.object!.replace(/\[\D*\]$/, `[${at}]`);
 
 type ChipFamily = Board['chip']['family'];
 export const header = (name: string, family: ChipFamily): string => LIBRARIES[name]?.instead?.[family] || name;

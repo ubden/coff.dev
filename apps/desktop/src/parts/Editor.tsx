@@ -36,6 +36,10 @@ export interface EditorHandle {
   next: () => void;
   /** The last steps in words, so many in each direction. */
   told: (most?: number) => { past: Text[]; future: Text[] };
+  /** The program stops in front of this line, or no longer. */
+  stop: (line: number) => void;
+  /** Lights up the letters of a block that is chosen beside the program. */
+  light: (span: { from: number; to: number } | undefined) => void;
 }
 
 /** What was found out about a program, a moment after it was written. */
@@ -70,6 +74,8 @@ interface Props {
   onSteps: (undo: boolean, redo: boolean) => void;
   /** The line that is being written, until the person stops. */
   onBusy: (line: number | undefined) => void;
+  /** The letter where the cursor is. */
+  onCursor?: ((letter: number) => void) | undefined;
   handle: Ref<EditorHandle>;
 }
 
@@ -124,6 +130,7 @@ export default function Editor(props: Props) {
       steps: (undo, redo) => now().onSteps(undo, redo),
       busy: (line) => now().onBusy(line),
       ghost: ghostWriter(() => now().place),
+      at: (letter) => now().onCursor?.(letter),
     };
     const made = openEditor(host.current!, wants);
     pen.current = made;
@@ -149,6 +156,8 @@ export default function Editor(props: Props) {
     search: () => pen.current?.search(),
     next: () => pen.current?.next(),
     told: (most) => (pen.current ? textSteps(pen.current.view.state, most) : { past: [], future: [] }),
+    stop: (line) => pen.current?.stop(line),
+    light: (span) => pen.current?.light(span),
   }));
 
   return <div className="editor" ref={host} />;

@@ -134,6 +134,8 @@ describe('every lesson', () => {
       'first-light: was added on "2027-02-30", which is no day like 2027-01-15',
     ]);
     expect(validateLesson({ ...lesson, added: 'yesterday' }, items)).toHaveLength(1);
+    expect(validateLesson({ ...lesson, view: 'blocks' }, items)).toEqual([]);
+    expect(validateLesson({ ...lesson, view: 'text' as 'blocks' }, items)).toEqual(['first-light: has the unknown view "text"']);
   });
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
 });

@@ -397,7 +397,7 @@ const once = (type: Type, make: () => unknown): { type: Type; value: unknown } =
 };
 
 /** Has this library something with such a name? */
-const brings = (l: Library, name: string): boolean => !!(l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`))) || [l.classes, l.objects, l.constants].some((o) => o && name in o);
+export const brings = (l: Library, name: string): boolean => !!(l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`))) || [l.classes, l.objects, l.constants].some((o) => o && name in o);
 
 const canShow = (t: Type): boolean => isNum(t) || t.k === 'string' || (t.k === 'array' && canShow(t.of));
 
@@ -2616,9 +2616,10 @@ class Compiler {
     }
     if (t.k === 'string') return () => '';
     if (t.k === 'lib') {
-      const maker = this.makers.get(t.name)!.find((s) => s.params.every((p) => p.init !== undefined));
+      const list = this.makersOf(t.name, at);
+      const maker = list.find((s) => s.params.every((p) => p.init !== undefined));
       if (!maker) {
-        const s = this.makers.get(t.name)![0]!;
+        const s = list[0]!;
         fail(at, `"${t.name}" başlarken değer ister: ${t.name} ad${s.text}`, `"${t.name}" needs values to start with: ${t.name} name${s.text}`);
       }
       const make = maker.native as unknown as (m: Machine, ...v: unknown[]) => unknown;
@@ -2626,6 +2627,15 @@ class Compiler {
       return (m) => make(m, ...values);
     }
     return () => 0;
+  }
+
+  /** The ways to start an object of this class. Some classes have none: only the library itself makes them. */
+  private makersOf(name: string, at: Spot): Signature[] {
+    const list = this.makers.get(name) ?? [];
+    if (list.length) return list;
+    const [ready, another] = [...this.libNames].flatMap(([word, { type }]) => (type.k === 'lib' && type.name === name ? [word] : []));
+    if (ready && !another) return fail(at, `"${name}" nesnesi zaten hazır, adı ${ready}. Bu satırı sil, ${ready} adını kullan.`, `There is a "${name}" already, its name is ${ready}. Delete this line and use ${ready}.`);
+    return fail(at, `Bir "${name}" nesnesini program yapamaz. Onu kütüphanenin kendisi verir.`, `A program cannot make a "${name}". The library itself gives it to you.`);
   }
 
   /** Does something have to run when a value of this type is made? */
@@ -2701,7 +2711,7 @@ class Compiler {
       return this.emit(Op.CALL, this.number(maker));
     }
     if (t.k === 'lib') {
-      const list = this.makers.get(t.name)!;
+      const list = this.makersOf(t.name, at);
       const s = this.pick(list, args);
       if (!s) return fail(at, `"${t.name}" bu değerlerle başlatılamaz. Doğrusu: ${list.map((x) => t.name + x.text).join(' ya da ')}`, `"${t.name}" cannot start with these values. It is written: ${list.map((x) => t.name + x.text).join(' or ')}`);
       return this.callNative(s, args, false);

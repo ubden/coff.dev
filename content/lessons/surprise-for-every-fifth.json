@@ -1,0 +1,368 @@
+{
+ "id": "surprise-for-every-fifth",
+ "order": 1242,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Her beşinciye sürpriz",
+  "en": "A surprise for every fifth"
+ },
+ "summary": {
+  "tr": "Düğmeye her basışı sayar. Beşinci basışta ışık iki saniye yanar, sonra saymaya baştan başlar.",
+  "en": "It counts every press of the button. At the fifth one the light comes on for two seconds, and then the counting starts again."
+ },
+ "project": {
+  "format": 1,
+  "name": "A surprise for every fifth",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.19,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "bb",
+     "j38"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık ve düğme",
+    "en": "The light and the button"
+   },
+   "text": {
+    "tr": "GP15, 470 Ω dirençten geçip LED'e gider. Düğme GP16 ile GND arasındadır. Basılı değilken pin 1, basılıyken 0 okur; bunu pinin içindeki direnç sağlar.",
+    "en": "GP15 goes through 470 Ω to the LED. The button sits between GP16 and GND. The pin reads 1 while nobody presses and 0 while somebody does; the resistor inside the pin takes care of that."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayan kutu",
+    "en": "A box that counts"
+   },
+   "text": {
+    "tr": "Değişken, programın bir sayıyı aklında tuttuğu kutudur. “Artır” bloğu her basışta ona 1 ekler. Seri ekranda 1, 2, 3 diye yükseldiğini görürsün.",
+    "en": "A variable is a box in which the program keeps a number. The block “change” adds 1 to it at every press. In the serial monitor you see it climb: 1, 2, 3."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beşinci mi?",
+    "en": "Is it the fifth?"
+   },
+   "text": {
+    "tr": "“Eğer” bloğu kutuya bakar. İçinde 5 varsa ışık iki saniye yanar ve kutu yeniden 0 olur. Değilse içindeki bloklar atlanır.",
+    "en": "The block “if” looks into the box. If there is a 5 in it, the light comes on for two seconds and the box goes back to 0. If not, the blocks inside are skipped."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bırakmanı bekler",
+    "en": "It waits until you let go"
+   },
+   "text": {
+    "tr": "Kart saniyede binlerce kez bakar. “Olduğu sürece tekrarla” bloğu olmasa tek basışı yüzlerce kez sayardı. O, parmağını çekene kadar bekler.",
+    "en": "The board looks thousands of times a second. Without the block “repeat while” it would count one press hundreds of times. That block waits until you let go."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n",
+  "en": "from machine import Pin\nfrom time import sleep_ms\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\npresses = 0\n\nwhile True:\n    if button.value() == 0:\n        presses += 1\n        print(presses)\n        if presses == 5:\n            light.value(1)\n            sleep_ms(2000)\n            light.value(0)\n            presses = 0\n        while button.value() == 0:\n            sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sürpriz her onuncu basışta gelsin. Hangi sayıyı değiştirirsin?",
+    "en": "The surprise should come at every tenth press. Which number do you change?"
+   },
+   "answer": {
+    "tr": "Yalnız 5 sayısını 10 yap. Kutu o zaman 10 olunca ışık yanar ve sayma yine 0'dan başlar.",
+    "en": "Only the 5: make it 10. Then the light comes on when the box holds 10, and the counting starts again from 0."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "1"
+   ],
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "2"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "3"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "4"
+   ],
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "5"
+   ],
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.6,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "1"
+   ],
+   "unsaid": [
+    "6"
+   ],
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

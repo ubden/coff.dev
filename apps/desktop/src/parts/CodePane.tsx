@@ -1,12 +1,12 @@
 import '../style-code.css';
 import type { Item, Text } from '@coff/catalog';
-import { kindOf, mainOf, nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
+import { kindOf, mainOf, nameOf, type End, type Items, type Placed, type ProgramFile, type Project } from '@coff/project';
 import { boardOf, build, isApp, languageOf, LIBRARY_FOLDER, lineOf, optionsOf, placed as placeOf, runsLinux, runsSketches, speaksChip, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { aboutProgram } from '../assistant/asks.ts';
 import { useNoNext } from '../assistant/use-writes.ts';
 import { COMMANDS } from '../commands.ts';
-import { lineAt, startOfLine } from '../code/cm-edit.ts';
+import { lineAt, placeAt, startOfLine } from '../code/cm-edit.ts';
 import { libraryIn, type Finding } from '../code/cm-findings.ts';
 import { keptAs, setRoom, useRoom } from '../code/cm-kept.ts';
 import { boardsOf } from '../boards-alone.ts';
@@ -29,6 +29,10 @@ import { linesOf, moreOf, sameMore, textOf, whereIs, withText, type OpenFile } f
 import type { Loaded, Run } from '../run.ts';
 import { namesOf } from '../names.ts';
 import { app, edit, say, useApp, useText } from '../store.ts';
+import { TILES } from '../tiles/texts-tiles.ts';
+import type { TilesHandle } from '../tiles/TilesPane.tsx';
+import { setView, speechOf, useView } from '../tiles/view-choice.ts';
+import { ViewSwitch } from '../tiles/ViewSwitch.tsx';
 import { changedFiles, lastOpen, noteOpen, setClosed, useClosed } from '../tabs.ts';
 import { CODE } from '../texts-code.ts';
 import { B } from '../texts-boards.ts';
@@ -49,7 +53,7 @@ import { CodeLanguage } from './CodeLanguage.tsx';
 import { Divider } from './Divider.tsx';
 import type { EditorHandle } from './Editor.tsx';
 import { bringFiles } from './bring.ts';
-import { addFile, belongs, FileTabs, type TabsHandle } from './FileTabs.tsx';
+import { addFile, belongs, FileTabs, takePicked, type TabsHandle } from './FileTabs.tsx';
 import { FileTree } from './FileTree.tsx';
 import { Icon } from './Icon.tsx';
 import { BoardOptions } from './BoardOptions.tsx';
@@ -68,6 +72,7 @@ const Editor = lazy(() => import('./Editor.tsx'));
 const Libraries = lazy(() => import('./Libraries.tsx').then((m) => ({ default: m.Libraries })));
 const SplitCode = lazy(() => import('./SplitCode.tsx'));
 const Blocks = lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.Blocks })));
+const TilesPane = lazy(() => import('../tiles/TilesPane.tsx').then((m) => ({ default: m.TilesPane })));
 const Machine = lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Machine })));
 const ChipPanel = lazy(() => import('./ChipPanel.tsx').then((m) => ({ default: m.ChipPanel })));
 
@@ -182,6 +187,11 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const value = file === undefined ? main : textOf(file, more)!.replace(/\r\n?/g, '\n');
   /** A program for ESP-IDF, which begins with app_main(). */
   const idf = !python && !assembly && isApp(main, more);
+  /** Blocks, text or both. A file that has no blocks is shown as text. */
+  const speech = speechOf(item, language, file);
+  const wantedView = useView(id);
+  const view = speech ? wantedView : 'code';
+  const tiles = useRef<TilesHandle>(null);
   /** Offered as long as nothing was written. */
   const blink = file === undefined && !linux && value === (idf ? STARTER_IDF[lang] : starter(language)) ? (assembly ? blinkAssembly(item) : idf ? (blinkIdf(item) ?? countIdf) : blinkFor(item, language))?.[lang] : undefined;
   /** The words that the window of the libraries begins with. */
@@ -220,10 +230,10 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   /** Under this name the editor keeps the undo steps and stops of each file. */
   const keyOf = (f: OpenFile) => `${id}.${uid}${f === undefined ? '' : `/${f}`}`;
   const second = pair === undefined ? undefined : pair === null || textOf(pair, more) !== undefined ? { file: pair ?? undefined } : undefined;
-  const two = !!second && second.file !== file;
+  const two = !!second && second.file !== file && view === 'code';
   const names = (placed.files ?? []).map((f) => f.name).filter((n) => belongs(n, language));
   const closed = useClosed(`${id}.${uid}`);
-  const stacked = useStacked(body, two, panels.tree);
+  const stacked = useStacked(body, two || view === 'both', panels.tree);
   const stopsIn = (f: OpenFile) => (f === file ? stops : two && f === second.file ? sideStops : (keptAs(`${keyOf(f)}.${language}`)?.stops ?? NO_STOPS));
   // Line numbers belong to the program they were set in. The board may still run the one before.
   useEffect(() => {
@@ -253,6 +263,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
       setBusy(undefined);
       setFile(to);
     } else if (line !== undefined) editor.current?.go(line, col);
+    if (line !== undefined && view === 'tiles') requestAnimationFrame(() => tiles.current?.go(placeAt(textIn(to), line, col)));
   };
   useEffect(() => {
     if (editor.current) then.current?.(editor.current);
@@ -312,6 +323,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     if (run) run.start(uid, code, language, more);
     else onPower(true);
   };
+  const bring = (files: readonly ProgramFile[]): void => show(bringFiles(uid, files, placed.code === undefined || main === starter(language), language, speaksChip(boardOf(item))));
   const openCompiled = (saved: string, name: string) => {
     const { code } = latest();
     keepIn(`${id}.${uid}`, language, code);
@@ -329,6 +341,9 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const several = boardsOf(project, items).length > 1;
   const same = running && fresh && !hand?.stopped;
   const halted = same && (run!.paused || !!hand?.paused);
+  /** What the blocks say about mistakes, and what the variables hold. Both stay the same object as long as nothing has changed. */
+  const calm = useMemo(() => ({ source: checked.source, findings: checked.findings.filter((f) => lineAt(checked.source, f.from) !== busy) }), [checked, busy]);
+  const values = useMemo(() => (same && loaded.program ? () => loaded.program!.values(controller.machine, halted) : undefined), [same, loaded, controller, halted]);
   const over = same && controller.machine.over;
   /** The program waits, because its board is off. */
   const dark = useWhyOff(project, items, run, placed);
@@ -387,9 +402,12 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     'program.tree': { run: () => setPanels({ tree: !panels.tree }), on: panels.tree },
     'program.split': { run: () => split(two ? 'none' : others[0]), on: two, not: !others.length && TREE.needsTwo },
     'program.libraries': { run: () => (editor.current?.flush(), setShelf('')) },
-    'program.blocks': { run: () => onBlocks(!blocks), on: blocks, not: linux && M.noPiece },
-    'program.next': { run: () => acting()?.next(), not: noNext },
-    'program.search': { run: () => acting()?.search() },
+    'program.blocks': { run: () => (setView('code'), onBlocks(view !== 'code' || !blocks)), on: blocks && view === 'code', not: linux && M.noPiece },
+    'program.tiles': { run: () => setView('tiles'), on: view === 'tiles', not: !speech && TILES.noFile },
+    'program.text': { run: () => setView('code'), on: view === 'code' },
+    'program.beside': { run: () => setView('both'), on: view === 'both', not: !speech && TILES.noFile },
+    'program.next': { run: () => (view === 'tiles' && setView('both'), acting()?.next()), not: noNext },
+    'program.search': { run: () => (view === 'tiles' && setView('both'), acting()?.search()) },
     'program.find': { run: () => tabs.current?.find(), not: !names.length && TREE.needsTwo },
     'program.copy': { run: () => void navigator.clipboard.writeText(acting()?.flush() ?? value).then(() => say(T.copied), () => say(filledWith(M.noCopy, { tr: MOD, en: MOD }))) },
     'program.options': { run: () => document.querySelector<HTMLElement>('.code-pane .options-button button')?.click(), not: !options.length && M.noOptions },
@@ -401,7 +419,8 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         <Button look="plain" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(uid)} />
         {linux && <span className="quiet">Python 3</span>}
         <CodeLanguage item={item} language={language} idf={idf} name={`${id}.${uid}`} code={() => latest().code} starter={starter} onChange={(to, code) => (setFile(undefined), onLanguage(uid, to, code))} />
-        {!linux && !assembly && (
+        {!!speechOf(item, language) && <ViewSwitch view={view} not={speech ? undefined : TILES.noFile} />}
+        {!linux && !assembly && view === 'code' && (
           <button type="button" className="code-blocks-toggle" aria-pressed={blocks} title={text(CODE.blocksHint)} onClick={() => onBlocks(!blocks)}>
             <Icon name="blocks" />
             <span>{text(CODE.blocks)}</span>
@@ -417,14 +436,17 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             )}
           </Popup>
         )}
-        <label className="button plain code-letters" title={text(CODE.letters)}>
-          <Icon name="letters" />
-          <select aria-label={text(CODE.letters)} value={room.letters} onChange={(e) => setRoom({ letters: Number(e.target.value) })}>
-            {LETTERS.map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
-        </label>
+        {/* Blocks have a size of their own. */}
+        {view !== 'tiles' && (
+          <label className="button plain code-letters" title={text(CODE.letters)}>
+            <Icon name="letters" />
+            <select aria-label={text(CODE.letters)} value={room.letters} onChange={(e) => setRoom({ letters: Number(e.target.value) })}>
+              {LETTERS.map((n) => (
+                <option key={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+        )}
         {onOnly && <Button look="plain" icon={only ? 'narrow' : 'wide'} label={text(only ? CODE.narrow : CODE.wide)} aria-pressed={only} onClick={() => onOnly(!only)} />}
         <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
       </header>
@@ -437,7 +459,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         open={file}
         bad={new Set(list.map((f) => f.file))}
         onOpen={show}
-        onBring={(files) => show(bringFiles(uid, files, placed.code === undefined || main === starter(language), language, speaksChip(boardOf(item))))}
+        onBring={bring}
         onLibraries={assembly ? undefined : () => (editor.current?.flush(), setShelf(''))}
         onCompiled={speaksChip(boardOf(item)) ? (f) => void takeCompiled(f, item, openCompiled) : undefined}
         closed={closed}
@@ -452,8 +474,15 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
       <div
         ref={body}
         className={`code-body many ${stacked ? 'stacked' : ''}`}
+        data-view={view}
         style={{ '--split': `${panels.split * 100}fr`, '--split-rest': `${100 - panels.split * 100}fr` } as React.CSSProperties}
         {...dropCompiled((f) => void takeCompiled(f, item, openCompiled))}
+        onDrop={(e) => {
+          if (!e.dataTransfer.types.includes('Files')) return;
+          e.preventDefault();
+          // The editor writes a file where it lands. Between blocks there is no such place, so it comes as a file.
+          if ((e.target as Element).closest('.tiles')) void takePicked([...e.dataTransfer.files]).then((found) => found.length && bring(found));
+        }}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
           e.preventDefault();
@@ -502,8 +531,32 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             onRepaired={() => (hurry.current = true)}
             onSteps={(undo, redo) => setSteps({ undo, redo })}
             onBusy={setBusy}
+            onCursor={view === 'both' ? (letter) => tiles.current?.cursor(letter) : undefined}
           />
         </Suspense>
+        {speech && view !== 'code' && (
+          <Suspense fallback={<div className="tiles" aria-busy="true" />}>
+            <TilesPane
+              key={`${keyOf(file)}.${speech}`}
+              name={keyOf(file)}
+              value={value}
+              speech={speech}
+              place={place}
+              editor={editor}
+              handle={tiles}
+              checked={calm}
+              stops={stops}
+              settle={settleIn(file)}
+              here={hereIn(file)}
+              values={values}
+              starter={starter(language)}
+              onChange={writeIn(file)}
+              onShow={onShow}
+              isBeside={view === 'both'}
+              onText={(letter) => (view === 'tiles' && setView('both'), requestAnimationFrame(() => show(file, lineAt(value, letter), letter - startOfLine(value, letter) + 1)))}
+            />
+          </Suspense>
+        )}
         {two && (
           <Suspense fallback={<div className="code-side" aria-busy="true" />}>
             <SplitCode
@@ -527,7 +580,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             />
           </Suspense>
         )}
-        {blocks && !linux && !assembly && (
+        {blocks && !linux && !assembly && view === 'code' && (
           <Suspense fallback={null}>
             <Blocks key={sought} start={sought} place={file === undefined ? place : { ...place, file: undefined }} source={main} onEdit={(change) => put(undefined, change, main)} onShow={onShow} onClose={() => (onBlocks(false), setSought(''), onShow([]))} />
           </Suspense>
@@ -541,7 +594,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             </button>
             <p>{dark}</p>
           </>
-        ) : help ? (
+        ) : help && view !== 'tiles' ? (
           <p title={says}>
             <code>{help.way ?? help.name}</code> {says}
           </p>
@@ -552,7 +605,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
                 {text(idf && !blinkIdf(item) ? CODE.count : CODE.blink)}
               </button>
             )}
-            <p>{file === undefined ? text(assembly ? MACHINE.hint : CODE.hint) : kindOf(file) === 'other' ? text(CODE.hintText) : text(CODE.hintFile).replace('{}', mainOf(language, idf))}</p>
+            <p>{view !== 'code' ? text(TILES.hint) : file === undefined ? text(assembly ? MACHINE.hint : CODE.hint) : kindOf(file) === 'other' ? text(CODE.hintText) : text(CODE.hintFile).replace('{}', mainOf(language, idf))}</p>
           </>
         )}
       </div>
@@ -566,7 +619,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           </>
         )}
         <span className={`code-state ${wrong || dark ? 'wrong' : same && !over ? 'on' : ''}`} role="status">
-          {lineWords(text(crashed ? T.programStopped : wrong ? T.programWrong : dark ? (hand?.unplugged ? B.states.unplugged : CODE.noPower) : hand?.stopped ? B.states.stopped : over ? T.programOver : halted ? (run!.paused ? T.timeStopped : B.states.paused) : same ? T.programOn : running && !controller.machine.over ? T.programChanged : T.programReady), wrong ? lineAt(textIn(wrong.file), wrong.from) : (at?.line ?? controller?.machine.line ?? ''), crashed ? controller.problem!.file : wrong ? wrong.file : halted ? at?.file : undefined)}
+          {wrong && !crashed && view === 'tiles' && wrong.file === file ? text(TILES.wrong) : lineWords(text(crashed ? T.programStopped : wrong ? T.programWrong : dark ? (hand?.unplugged ? B.states.unplugged : CODE.noPower) : hand?.stopped ? B.states.stopped : over ? T.programOver : halted ? (run!.paused ? T.timeStopped : B.states.paused) : same ? T.programOn : running && !controller.machine.over ? T.programChanged : T.programReady), wrong ? lineAt(textIn(wrong.file), wrong.from) : (at?.line ?? controller?.machine.line ?? ''), crashed ? controller.problem!.file : wrong ? wrong.file : halted ? at?.file : undefined)}
         </span>
       </div>
       <Monitor

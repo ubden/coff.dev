@@ -1,0 +1,339 @@
+{
+ "id": "sign-for-your-door",
+ "order": 1246,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Kapına bir işaret",
+  "en": "A sign for your door"
+ },
+ "summary": {
+  "tr": "Yeşil: gel. Sarı: önce kapıyı çal. Kırmızı: şimdi olmaz. Düğme rengi değiştirir.",
+  "en": "Green: come in. Yellow: knock first. Red: not now. The button changes the colour."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sign for your door",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     105.27,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     130.67,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "sign",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     159.4,
+     75.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "sign",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+19"
+    ],
+    "to": [
+     "sign",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-15"
+    ],
+    "to": [
+     "sign",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkları bağla",
+    "en": "Connect the lights"
+   },
+   "text": {
+    "tr": "Sekiz ışık tek bir kabloyla yönetilir. D6 pini 330 Ω dirençten geçip DIN'e gider. 5V ve GND kartın pinlerinden gelir.",
+    "en": "A single wire controls eight lights. Pin D6 goes through a 330 Ω resistor to DIN. 5V and GND come from the board."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "sign",
+     "DIN"
+    ],
+    [
+     "sign",
+     "5V"
+    ],
+    [
+     "sign",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğmenin bir ucu D2'ye, öbür ucu GND'ye gider. Basınca D2 sıfır okur.",
+    "en": "One end of the button goes to D2, the other one to GND. When you press it, D2 reads zero."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renk üç sayıdır",
+    "en": "A colour is three numbers"
+   },
+   "text": {
+    "tr": "Kırmızı, yeşil ve mavi, her biri 0 ile 255 arasında. Kırmızı ile yeşil birlikte sarı olur. Bloktaki sayılardan birine tıklayınca renkler açılır, birini seç.",
+    "en": "Red, green and blue, each from 0 to 255. Red and green together make yellow. Click one of the numbers in the block, and colours open. Choose one."
+   },
+   "pins": [
+    [
+     "sign",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Her basış \"mood\" sayısını bir büyütür: 0 yeşil, 1 sarı, 2 kırmızı. 3 olunca yeniden 0 yapılır ve sıra baştan başlar.",
+    "en": "Every press makes the number \"mood\" larger by one: 0 is green, 1 is yellow, 2 is red. At 3 it becomes 0 again and the turn starts anew."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int SIGN_PIN = 6;\nconst int BUTTON_PIN = 2;\nAdafruit_NeoPixel sign(8, SIGN_PIN, NEO_GRB + NEO_KHZ800);\nint mood = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  sign.begin();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    mood = mood + 1;\n    delay(300);  // parmağını çekecek zaman\n  }\n  if (mood == 3) {\n    mood = 0;\n  }\n  if (mood == 0) {\n    sign.fill(sign.Color(0, 120, 0));  // gel\n  } else if (mood == 1) {\n    sign.fill(sign.Color(120, 80, 0));  // önce çal\n  } else {\n    sign.fill(sign.Color(120, 0, 0));  // şimdi olmaz\n  }\n  sign.show();\n  delay(20);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int SIGN_PIN = 6;\nconst int BUTTON_PIN = 2;\nAdafruit_NeoPixel sign(8, SIGN_PIN, NEO_GRB + NEO_KHZ800);\nint mood = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  sign.begin();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    mood = mood + 1;\n    delay(300);  // time to let go\n  }\n  if (mood == 3) {\n    mood = 0;\n  }\n  if (mood == 0) {\n    sign.fill(sign.Color(0, 120, 0));  // come in\n  } else if (mood == 1) {\n    sign.fill(sign.Color(120, 80, 0));  // knock first\n  } else {\n    sign.fill(sign.Color(120, 0, 0));  // not now\n  }\n  sign.show();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dördüncü bir renk eklemek istiyorsun, örneğin \"ders çalışıyorum\" için mavi. Hangi sayıyı da değiştirmen gerekir?",
+    "en": "You want a fourth colour, say blue for \"I am learning\". Which number has to change too?"
+   },
+   "answer": {
+    "tr": "Başa dönen 3'ü 4 yaparsın. Yoksa \"mood\" hiç 3 olarak kalmaz ve yeni renge sıra gelmez.",
+    "en": "The 3 that starts anew becomes 4. Otherwise \"mood\" never stays 3, and the new colour never gets its turn."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "sign.0": "#00ff00",
+    "sign.7": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "sign.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "sign.0": "#ffaa00",
+    "sign.7": "#ffaa00"
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "sign.0": "#ff0000",
+    "sign.7": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "sign.0": "#00ff00",
+    "sign.7": "#00ff00"
+   }
+  }
+ ]
+}

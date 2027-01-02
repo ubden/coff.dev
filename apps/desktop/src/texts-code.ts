@@ -3,7 +3,7 @@ import { t } from './texts.ts';
 
 /** Words of the code window. */
 export const CODE = {
-  blocks: t('Bloklar', 'Blocks'),
+  blocks: t('Hazır bloklar', 'Ready blocks'),
   blocksHint: t('Hazır kod parçalarını programına ekle', 'Add ready pieces of code to your program'),
   search: t('Programda ara', 'Search the program'),
   letters: t('Yazı boyutu', 'Text size'),

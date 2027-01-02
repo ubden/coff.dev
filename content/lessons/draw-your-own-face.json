@@ -1,0 +1,153 @@
+{
+ "id": "draw-your-own-face",
+ "order": 1240,
+ "minutes": 10,
+ "topic": "displays",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Kendi yüzünü çiz",
+  "en": "Draw your own face"
+ },
+ "summary": {
+  "tr": "Karelere tıklayarak 25 ışıkla bir yüz çizersin. Yüz göz kırpar, A düğmesine basınca da şaşırır.",
+  "en": "Click small squares and draw a face with 25 lights. It blinks its eyes, and button A surprises it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw your own face",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çalıştır ve izle",
+    "en": "Run it and watch"
+   },
+   "text": {
+    "tr": "Devreyi açınca program bloklarla gelir. Blokları yukarıdan aşağıya oku. Çalıştır: yüz ara sıra göz kırpar. Kabloya gerek yok, 25 ışık kartın üstünde.",
+    "en": "Open the circuit, and the program comes as blocks. Read them from top to bottom. Run it: the face blinks its eyes now and then. You need no wires, the 25 lights are on the board."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yüzü değiştir",
+    "en": "Change the face"
+   },
+   "text": {
+    "tr": "“Bu resmi göster” bloğundaki resme tıkla. Beş satır ve beş sütun kare açılır: her kare bir ışıktır. Işık her tıklamada sırayla parlak, soluk ve sönük olur. Yüzün bitince “Tamam”a bas ve yeniden çalıştır.",
+    "en": "Click the picture in the block “show this picture”. Five rows and five columns of squares open, and each square is one light. Each click makes the light bright, dim and dark in turn. When your face is finished, press “OK” and run it again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gözler nasıl kırpar?",
+    "en": "How do the eyes blink?"
+   },
+   "text": {
+    "tr": "Kart iki resmi sırayla gösterir: açık gözler 1,5 saniye, kapalı gözler 0,2 saniye durur. Çizgi filmler de böyle yapılır. A düğmesine bastığını kart aklında tutar ve göz kırptıktan sonra bakar.",
+    "en": "The board shows two pictures in turn: open eyes for 1.5 seconds, closed eyes for 0.2 seconds. Cartoons work the same way. The board remembers that you pressed button A and looks at it after the blink."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı program, iki görünüş",
+    "en": "One program, two views"
+   },
+   "text": {
+    "tr": "“Yan yana” görünümünü seç. Bloktaki resim metinde 09090 gibi beş satırdır: 9 parlak, 0 sönük demektir. Birini değiştirince öbürü de değişir.",
+    "en": "Choose the view “Side by side”. In the text, the picture of the block is five rows such as 09090: 9 is bright and 0 is dark. Change one, and the other changes too."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nwhile True:\n    display.show(Image(\"00000:09090:00000:90009:09990\"))\n    sleep(1500)\n    display.show(Image(\"00000:00000:00000:90009:09990\"))  # gözler kapalı\n    sleep(200)\n    if button_a.was_pressed():\n        display.show(Image(\"99099:99099:00000:00900:00900\"))\n        sleep(1000)\n",
+  "en": "from microbit import *\n\nwhile True:\n    display.show(Image(\"00000:09090:00000:90009:09990\"))\n    sleep(1500)\n    display.show(Image(\"00000:00000:00000:90009:09990\"))  # eyes closed\n    sleep(200)\n    if button_a.was_pressed():\n        display.show(Image(\"99099:99099:00000:00900:00900\"))\n        sleep(1000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yüz daha sık göz kırpsın istiyorsun. Hangi sayıyı küçültürsün?",
+    "en": "You want the face to blink more often. Which number do you make smaller?"
+   },
+   "answer": {
+    "tr": "1500 sayısını: gözlerin açık kaldığı süredir. 200 sayısını küçültürsen gözler aynı sıklıkta ama daha hızlı kırpılır.",
+    "en": "The number 1500: it says how long the eyes stay open. If you make 200 smaller, the eyes blink just as often but faster."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "board.1,1": true,
+    "board.1,3": true,
+    "board.1,2": false,
+    "board.3,0": true,
+    "board.0,0": false
+   }
+  },
+  {
+   "run": 0.6,
+   "lit": {
+    "board.1,1": false,
+    "board.1,3": false,
+    "board.3,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "board.0,0": true,
+    "board.1,4": true,
+    "board.3,2": true,
+    "board.3,0": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.2,
+   "lit": {
+    "board.0,0": false,
+    "board.1,1": true,
+    "board.3,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 1.9,
+   "lit": {
+    "board.0,0": false,
+    "board.1,1": true
+   }
+  }
+ ]
+}

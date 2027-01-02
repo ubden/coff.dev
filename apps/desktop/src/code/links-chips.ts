@@ -338,7 +338,7 @@ export const canvas: Maker = (part, names) => {
   const kind = GLASSES[part.item.works?.as ?? ''];
   const command = spotOf(part, 'dc');
   if (!kind || (!part.bus && !command)) return undefined;
-  const it = names.object(kind.of, kind.kept ? 'screen' : 'tft', part.bus && !command ? [] : [command!], part.bus?.address);
+  const it = names.object(kind.of, kind.kept ? 'screen' : 'tft', part.bus && !command ? [] : [(kind.bus && spotOf(part, 'rst')) || command!], part.bus?.address);
   const p = wiredOf(part, names, { cs: 'TFT_CS', dc: 'TFT_DC', rst: 'TFT_RST' });
   const { name } = it;
   const color = (c: string) => (kind.colors ? `${kind.colors}_${c}` : { BLACK: '0x0000', WHITE: '0xFFFF', YELLOW: '0xFFE0' }[c]!);
@@ -368,7 +368,11 @@ function paper(part: Part, names: Names): Kit | undefined {
   const [header, driver] = PAPERS[model(part.item)]!;
   if (['cs', 'dc'].some((k) => !spotOf(part, k))) return undefined;
   const p = wiredOf(part, names, {});
-  const it = names.object(header, 'paper', [spotOf(part, 'dc')!]);
+  // The object is made around its panel, and the panel is what gets the pins.
+  const { asks } = names.read.pins;
+  const panel = asks.find((a) => a.by.startsWith('GxEPD2_') && a.pins.some((x) => x.pin === spotOf(part, 'dc')!.n));
+  const [, of, word] = (panel && /(GxEPD2_\w+)<[^;]*>\s*(\w+)\s*\($/.exec(names.read.source.slice(names.read.source.lastIndexOf(';', panel.at) + 1, panel.at))) || [];
+  const it = word ? { name: word, of: of!, there: true } : names.object(header, 'paper', [spotOf(part, 'dc')!]);
   const { name } = it;
   const page = (draw: string) => `${name}.firstPage();\ndo {\n  ${name}.fillScreen(GxEPD_WHITE);${draw}\n} while (${name}.nextPage());`;
   return {

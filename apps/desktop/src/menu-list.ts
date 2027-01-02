@@ -14,6 +14,7 @@ import { S } from './texts-scene.ts';
 import { SHARE } from './texts-share.ts';
 import { SWAP } from './texts-swap.ts';
 import { T } from './texts.ts';
+import { TILES } from './tiles/texts-tiles.ts';
 
 /** One command of the app, as the menu and the search show it. What it does comes from the part of the app that can do it. */
 export interface Entry {
@@ -84,6 +85,7 @@ export const MENUS: readonly Menu[] = [
       [code('program.run', T.programRun, 'Mod+Enter'), code('program.stop', T.programStop), code('program.pause', M.pause), code('program.step', T.programStep)],
       [desk('program.all', M.runAll), desk('program.none', M.stopAll)],
       [code('program.file', M.newFile), code('program.tree', M.tree), code('program.split', M.split), code('program.libraries', FILES.libraries), code('program.blocks', CODE.blocks)],
+      [code('program.tiles', TILES.asTiles), code('program.text', TILES.asCode), code('program.beside', TILES.asBoth)],
       [code('program.next', GHOST.menu, 'Alt+Enter'), code('program.search', CODE.search, 'Mod+F'), code('program.find', FILES.findAll), code('program.copy', T.copyCode), code('program.options', M.options)],
     ],
   },

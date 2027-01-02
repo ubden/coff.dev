@@ -137,6 +137,8 @@ export interface Lesson {
   level?: Level;
   /** The day it was added, `2027-01-15`. Lessons without one count as from the first day. */
   added?: string;
+  /** The program is shown as blocks when the lesson is put on the desk. */
+  view?: 'blocks';
   project: Project;
   steps: LessonStep[];
   /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython) or `assembly` (for an AVR chip). */
@@ -181,6 +183,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   if (lesson.topic !== undefined && !TOPICS.includes(lesson.topic)) bad(`has the unknown topic "${lesson.topic}"`);
   if (lesson.level !== undefined && !LEVELS.includes(lesson.level)) bad(`has the unknown level "${lesson.level}"`);
   if (lesson.added !== undefined && !isDay(lesson.added)) bad(`was added on "${lesson.added}", which is no day like 2027-01-15`);
+  if (lesson.view !== undefined && lesson.view !== 'blocks') bad(`has the unknown view "${String(lesson.view)}"`);
   const pin = ([uid, id]: End) => {
     const placed = lesson.project.items.find((i) => i.uid === uid);
     return placed && items.get(placed.item)?.pins.some((p) => p.id === id);

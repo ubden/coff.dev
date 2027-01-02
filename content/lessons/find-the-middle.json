@@ -1,0 +1,378 @@
+{
+ "id": "find-the-middle",
+ "order": 1245,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Ortayı bul",
+  "en": "Find the middle"
+ },
+ "summary": {
+  "tr": "Gözlerini kapat ve düğmeyi tam ortaya çevir. Yeşil yanıyorsa buldun, kırmızı yanıyorsa bir daha dene.",
+  "en": "Close your eyes and turn the knob to the middle. If the light is green you have found it, if it is red, try again."
+ },
+ "project": {
+  "format": 1,
+  "name": "Find the middle",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     3.525
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     48.91,
+     17.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     69.25,
+     22.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     78.38,
+     6.71
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     92.11,
+     22.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     101.24,
+     6.71
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j36"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "f32"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "f41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı ve ayar düğmesini tak",
+    "en": "Plug in the board and the knob"
+   },
+   "text": {
+    "tr": "Ayar düğmesinin iki dış bacağı 5V ve GND'ye, orta bacağı A0'a gider. Çevirdikçe orta bacaktaki gerilim 0 ile 5 V arasında değişir, kart da onu 0 ile 1023 arasında bir sayı yapar.",
+    "en": "The two outer legs of the knob go to 5V and GND, the middle one to A0. As you turn, the voltage on the middle leg goes from 0 to 5 V, and the board makes a number from 0 to 1023 of it."
+   },
+   "pins": [
+    [
+     "nano",
+     "5V"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ışığı bağla",
+    "en": "Connect the two lights"
+   },
+   "text": {
+    "tr": "Yeşil D6'dan, kırmızı D5'ten beslenir. Her LED'in kendi 220 Ω direnci var.",
+    "en": "Green gets its current from D6, red from D5. Each LED has a 220 Ω resistor of its own."
+   },
+   "pins": [
+    [
+     "nano",
+     "D6"
+    ],
+    [
+     "nano",
+     "D5"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki koşul birden",
+    "en": "Two things at once"
+   },
+   "text": {
+    "tr": "Ortası 512 demektir. Eğer bloğu iki şey sorar: sayı 480'den büyük mü ve 544'ten küçük mü? İkisi de doğruysa üstteki bloklar çalışır, yoksa \"değilse\" altındakiler.",
+    "en": "The middle is 512. The if block asks two things: is the number larger than 480, and is it smaller than 544? If both are true the blocks above run, and otherwise those below \"else\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kolay mı geldi?",
+    "en": "Too easy?"
+   },
+   "text": {
+    "tr": "480 yerine 500, 544 yerine 524 yaz. Yeşil yer küçülür ve ortayı bulmak zorlaşır.",
+    "en": "Write 500 in place of 480 and 524 in place of 544. The green place gets smaller, and the middle is harder to find."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = A0;\nconst int RED_PIN = 5;\nconst int GREEN_PIN = 6;\n\nvoid setup() {\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);  // 0 ile 1023 arası\n  if (knob > 480 && knob < 544) {\n    digitalWrite(GREEN_PIN, HIGH);\n    digitalWrite(RED_PIN, LOW);\n  } else {\n    digitalWrite(GREEN_PIN, LOW);\n    digitalWrite(RED_PIN, HIGH);\n  }\n  delay(20);\n}\n",
+  "en": "const int KNOB_PIN = A0;\nconst int RED_PIN = 5;\nconst int GREEN_PIN = 6;\n\nvoid setup() {\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);  // 0 to 1023\n  if (knob > 480 && knob < 544) {\n    digitalWrite(GREEN_PIN, HIGH);\n    digitalWrite(RED_PIN, LOW);\n  } else {\n    digitalWrite(GREEN_PIN, LOW);\n    digitalWrite(RED_PIN, HIGH);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"ve\" yerine \"ya da\" seçersen ne olur?",
+    "en": "What happens if you choose \"or\" in place of \"and\"?"
+   },
+   "answer": {
+    "tr": "Yeşil hep yanar. Her sayı ya 480'den büyük ya da 544'ten küçüktür, yani ikisinden biri her zaman doğrudur.",
+    "en": "Green is always on. Every number is larger than 480 or smaller than 544, so one of the two is always true."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": true,
+    "red": false
+   },
+   "volts": {
+    "nano.A0": [
+     2.4,
+     2.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.45
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.48
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.52
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.55
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  }
+ ]
+}

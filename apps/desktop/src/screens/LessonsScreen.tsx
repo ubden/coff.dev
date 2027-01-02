@@ -17,7 +17,8 @@ import { LessonStage, useLessonProject } from '../parts/LessonStage.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { Pager } from '../parts/Pager.tsx';
 import { Instead, SearchField } from '../parts/Shelf.tsx';
-import { openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
+import { app, openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
+import { askView } from '../tiles/view-choice.ts';
 import { CHIPS } from '../texts-chips.ts';
 import { EX, FACET, LEVEL, SORT, TOPIC } from '../texts-examples.ts';
 import { MACHINE } from '../texts-machine.ts';
@@ -225,7 +226,7 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
           )}
           {/* The program finds its board only when the parts are there. */}
           <div className="actions">
-            <Button look="main" icon="wire" label={text(T.startLesson)} disabled={!ready} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
+            <Button look="main" icon="wire" label={text(T.startLesson)} disabled={!ready} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) }).then(() => lesson.view === 'blocks' && askView(app().id, 'tiles'))} />
             {code && <Button icon="swap" label={text(SWAP.lesson)} disabled={!ready} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
           </div>
           {ready && (

@@ -1,0 +1,304 @@
+{
+ "id": "doorbell-you-can-see",
+ "order": 1243,
+ "minutes": 25,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Gözle görülen zil",
+  "en": "A doorbell you can see"
+ },
+ "summary": {
+  "tr": "Kulaklık takana da iyi duymayana da uyar: biri düğmeye basınca lamba beş kez yanıp söner.",
+  "en": "For everybody who wears headphones or does not hear well: when somebody presses the button, the lamp flashes five times."
+ },
+ "project": {
+  "format": 1,
+  "name": "A doorbell you can see",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     19.27,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     28.4,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "bell",
+    "item": "generic/push-button-6mm",
+    "at": [
+     54.83,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lamba ve düğme",
+    "en": "The lamp and the button"
+   },
+   "text": {
+    "tr": "GPIO17, 470 Ω dirençten geçip LED'e gider: yaklaşık 3 mA akım geçer. Düğme GPIO27 ile GND arasındadır. Kabloları Pi kapalıyken tak.",
+    "en": "GPIO17 goes through 470 Ω to the LED: about 3 mA flow. The button sits between GPIO27 and GND. Connect the wires while the Pi is switched off."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GPIO27"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "bell",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basılana kadar bekle",
+    "en": "Wait for the press"
+   },
+   "text": {
+    "tr": "“Basılana kadar bekle” bloğu programı durdurur. Biri düğmeye bastığı anda program bir sonraki bloğa geçer.",
+    "en": "The block “wait until” holds the program. At the moment when somebody presses the button, the program goes on with the next block."
+   },
+   "pins": [
+    [
+     "bell",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş kez tekrarla",
+    "en": "Repeat it five times"
+   },
+   "text": {
+    "tr": "Yak, bekle, söndür, bekle. Bu dört bloğu beş kez alt alta koymak yerine “5 kez tekrarla” bloğunun içine koyarsın.",
+    "en": "On, wait, off, wait. You do not put these four blocks below each other five times: you put them into the block “repeat 5 times”."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendine göre yap",
+    "en": "Make it yours"
+   },
+   "text": {
+    "tr": "Uzaktan da fark edilsin istersen 5 yerine 10 yaz, ya da bekleme süresini 0,2 yerine 0,1 yap: lamba daha hızlı çakar.",
+    "en": "If people should notice it from further away, write 10 in place of 5, or make the wait 0.1 in place of 0.2: the lamp flashes faster."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from gpiozero import LED, Button\nfrom time import sleep\n\nlamp = LED(17)\nbell = Button(27)\n\nwhile True:\n    bell.wait_for_press()\n    print(\"Kapıda biri var\")\n    for i in range(5):\n        lamp.on()\n        sleep(0.2)\n        lamp.off()\n        sleep(0.2)\n",
+  "en": "from gpiozero import LED, Button\nfrom time import sleep\n\nlamp = LED(17)\nbell = Button(27)\n\nwhile True:\n    bell.wait_for_press()\n    print(\"Somebody is at the door\")\n    for i in range(5):\n        lamp.on()\n        sleep(0.2)\n        lamp.off()\n        sleep(0.2)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba yanıp sönerken düğmeye bir kez daha basıp bırakırsan ne olur?",
+    "en": "What happens if you press the button and let go once more while the lamp is still flashing?"
+   },
+   "answer": {
+    "tr": "Hiçbir şey. Program o sırada tekrarla bloğunun içindedir, düğmeye bakmaz. Bekleme bloğuna dönünce düğme çoktan bırakılmıştır.",
+    "en": "Nothing. At that moment the program is inside the block “repeat” and does not look at the button. When it comes back to the block that waits, you have let go long ago."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "lamp": false
+   },
+   "unsaid": [
+    "door"
+   ]
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "said": [
+    "Somebody is at the door"
+   ]
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 1.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "lamp": false
+   },
+   "unsaid": [
+    "door"
+   ]
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "said": [
+    "Somebody is at the door"
+   ]
+  }
+ ]
+}

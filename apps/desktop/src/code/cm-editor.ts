@@ -20,7 +20,8 @@ import type { Finding } from './cm-findings.ts';
 import { askGhost, ghost, type GhostWriter } from './cm-ghost.ts';
 import { keep, keptAs } from './cm-kept.ts';
 import { labels, setLabels, type Label } from './cm-labels.ts';
-import { calmDown, findings, margin, marks, setFindings, setHere, setStops, stopLines, talk } from './cm-marks.ts';
+import { lit as litPart, setLit } from './cm-lit.ts';
+import { calmDown, findings, margin, marks, setFindings, setHere, setStops, stopLines, talk, toggleStop } from './cm-marks.ts';
 import { paint } from './cm-paint.ts';
 import { searching } from './cm-search.ts';
 import { back, brace, colon, enter, semicolon, tab, type Stroke } from './cm-strokes.ts';
@@ -66,6 +67,8 @@ export interface Wants {
   ghost: GhostWriter;
   /** The line that is being written. Its mistakes are told when the person stops. */
   busy: (line: number | undefined) => void;
+  /** The letter where the cursor is, while a person works in the text. */
+  at: (letter: number) => void;
 }
 
 export interface Own {
@@ -93,6 +96,10 @@ export interface Pen {
   search: () => void;
   /** Asks a model for the next words at the cursor. */
   next: () => void;
+  /** The program stops in front of this line, or no longer. */
+  stop: (line: number) => void;
+  /** Lights up these letters: the block that is chosen beside the program. */
+  light: (span: { from: number; to: number } | undefined) => void;
   close: () => void;
 }
 
@@ -139,6 +146,7 @@ function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Ext
   return [
     margin(w.settle, text(CODE.stop)),
     marks,
+    litPart,
     foldGutter({
       markerDOM: (open) => {
         const s = document.createElement('span');
@@ -225,10 +233,12 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
     }
     return now;
   };
+  /** Whoever works with the blocks beside the program stays there with the keys. */
+  const grab = (): void => void (document.activeElement?.closest('.tiles') || view.focus());
   /** One undo step of its own, and the program is read again at once. */
   const repair = (edit: Edit): void => {
     put(view, edit, undefined, 'input.repair');
-    view.focus();
+    grab();
     w.repaired();
     flush();
   };
@@ -239,6 +249,7 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
     const source = state.doc.toString();
     const { head } = state.selection.main;
     w.help(w.own ? w.own.help(source, head) : helpAt(w.words(source), source, head, w.python));
+    if (view.hasFocus) w.at(head);
     const ends = shownBy(state) ?? (view.hasFocus ? w.pinAt(source, head) : []);
     // Lit up already: it would blink again with every letter.
     if (ends.join('|') === lit) return;
@@ -318,10 +329,15 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
       view.dispatch({ changes: { from, to, insert: words }, selection: { anchor: from + words.length }, userEvent: 'input.complete', scrollIntoView: true });
       view.focus();
     },
-    undo: () => (undo(view), view.focus()),
-    redo: () => (redo(view), view.focus()),
+    undo: () => (undo(view), grab()),
+    redo: () => (redo(view), grab()),
     search: () => void openSearchPanel(view),
     next: () => (view.focus(), void askGhost(view)),
+    stop: (line) => {
+      const at = view.state.doc.line(Math.max(1, Math.min(line, view.state.doc.lines))).from;
+      view.dispatch({ effects: toggleStop.of(at) });
+    },
+    light: (span) => view.dispatch({ effects: [setLit.of(span), ...(span && span.from <= view.state.doc.length ? [EditorView.scrollIntoView(span.from, { y: 'nearest', yMargin: 60 })] : [])] }),
     close: () => {
       flush();
       w.busy(undefined);

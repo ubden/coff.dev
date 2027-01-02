@@ -19,12 +19,14 @@ for (const type of ['int', 'float', 'bool', 'long', 'const', 'byte', 'char', 'St
 
 /** Reads a whole program. */
 export function parse(source: string, line = 1): Stat[] {
-  return new Parser(tokens(source, line)).program();
+  const parser = new Parser(tokens(source, line));
+  return parser.shallow(() => parser.program());
 }
 
 /** Reads one value, for `eval`. */
 export function parseValue(source: string): Expr {
-  return new Parser(tokens(source.trim())).alone();
+  const parser = new Parser(tokens(source.trim()));
+  return parser.shallow(() => parser.alone());
 }
 
 class Parser {
@@ -38,6 +40,16 @@ class Parser {
 
   constructor(list: Token[]) {
     this.list = list;
+  }
+
+  /** Thousands of brackets inside each other are too much for a board as well. */
+  shallow<T>(read: () => T): T {
+    try {
+      return read();
+    } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      return fail(this.now, 'Bu satırda iç içe çok fazla parantez ya da işlem var. Onu birkaç satıra böl.', 'This line has too many brackets or operations inside each other. Split it into several lines.');
+    }
   }
 
   // ---- small helpers

@@ -102,7 +102,7 @@ export function allFiles(code: string, more: More, python: boolean): { file: Ope
 
 /** Which names stand around a word: `left` in `left.go()`, and the file that a line brings in. */
 function wordAt(source: string, at: number): { word: string; owner?: string; path?: string } | undefined {
-  const from = source.lastIndexOf('\n', at - 1) + 1;
+  const from = at && source.lastIndexOf('\n', at - 1) + 1;
   const end = source.indexOf('\n', at);
   const line = source.slice(from, end < 0 ? undefined : end);
   const path = /^\s*#\s*include\s*[<"]([^>"]+)[>"]/.exec(line)?.[1];

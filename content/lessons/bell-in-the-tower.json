@@ -1,0 +1,360 @@
+{
+ "id": "bell-in-the-tower",
+ "order": 1239,
+ "minutes": 20,
+ "topic": "sound",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Kuledeki çan",
+  "en": "The bell in the tower"
+ },
+ "summary": {
+  "tr": "Saati bir düğmeyle ayarla, öbürüne bas: çan saat kaçsa o kadar çalar.",
+  "en": "Set the hour with a knob and press the button: the bell rings as often as the hour says."
+ },
+ "project": {
+  "format": 1,
+  "name": "The bell in the tower",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "bell",
+    "item": "generic/buzzer-passive",
+    "at": [
+     103.53,
+     16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hour",
+    "item": "generic/potentiometer",
+    "at": [
+     123.03,
+     19.7
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rope",
+    "item": "generic/push-button-6mm",
+    "at": [
+     145.91,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çan, saat ve ip",
+    "en": "The bell, the hour and the rope"
+   },
+   "text": {
+    "tr": "Buzzer çandır ve 220 Ω dirençle D8'e bağlanır. Potansiyometre saati seçer, düğme de çanın ipidir.",
+    "en": "The buzzer is the bell, with 220 Ω on the way from D8. The knob chooses the hour, and the button is the rope of the bell."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "bell",
+     "+"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "hour",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "rope",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi bloğunu yap",
+    "en": "Make a block of your own"
+   },
+   "text": {
+    "tr": "En üstteki blok bir fonksiyondur: içine koyduğun bloklara \"strike\" adını verir. Bu bloğu kullandığın her yerde içindekiler çalışır.",
+    "en": "The block at the top is a function. It gives the blocks in it one name, \"strike\". Wherever you use that block, those blocks run."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bloğuna bir sayı ver",
+    "en": "Give your block a number"
+   },
+   "text": {
+    "tr": "\"hour\" bloğuna verdiğin sayıdır. Tekrar bloğu o sayıya bakar ve çanı o kadar çalar. Aynı blok hem 1 hem 12 kez çalabilir.",
+    "en": "\"hour\" is the number that you give to your block. The repeat block looks at it and rings the bell that many times. One block can ring once or twelve times."
+   },
+   "pins": [
+    [
+     "hour",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat kaç?",
+    "en": "What is the time?"
+   },
+   "text": {
+    "tr": "Çalıştır, potansiyometreyi çevir, sonra düğmeye kısaca bas ve say. Basılı tutarsan çan yeniden başlar.",
+    "en": "Run it, turn the knob, press the button for a moment and count. If you keep it pressed, the bell starts again."
+   },
+   "pins": [
+    [
+     "rope",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BELL_PIN = 8;\nconst int HOUR_PIN = A0;\nconst int ROPE_PIN = 2;\n\n// Çanı o saat kadar çalar.\nvoid strike(int hour) {\n  for (int i = 0; i < hour; i++) {\n    tone(BELL_PIN, 523, 300);\n    delay(700);\n  }\n}\n\nvoid setup() {\n  pinMode(ROPE_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(ROPE_PIN) == LOW) {\n    strike(map(analogRead(HOUR_PIN), 0, 1023, 1, 12));  // saat 1 ile 12 arasında\n  }\n}\n",
+  "en": "const int BELL_PIN = 8;\nconst int HOUR_PIN = A0;\nconst int ROPE_PIN = 2;\n\n// Rings the bell as often as the hour says.\nvoid strike(int hour) {\n  for (int i = 0; i < hour; i++) {\n    tone(BELL_PIN, 523, 300);\n    delay(700);\n  }\n}\n\nvoid setup() {\n  pinMode(ROPE_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(ROPE_PIN) == LOW) {\n    strike(map(analogRead(HOUR_PIN), 0, 1023, 1, 12));  // an hour from 1 to 12\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"strike\" bloğunu bir kez daha altına koyarsan ne duyarsın?",
+    "en": "What do you hear when you put the block \"strike\" below it once more?"
+   },
+   "answer": {
+    "tr": "Çan saati iki kez çalar. İçindeki blokları yeniden yazmana gerek kalmaz.",
+    "en": "The bell rings the hour twice. You do not have to write the blocks in it again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hour": {
+     "turned": 0.22
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "bell": false
+   },
+   "volts": {
+    "uno.A0": [
+     1.05,
+     1.15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hour": {
+     "turned": 0.22
+    },
+    "rope": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "sounds": {
+    "bell": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hour": {
+     "turned": 0.22
+    },
+    "rope": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "bell": false
+   }
+  },
+  {
+   "run": 0.35,
+   "sounds": {
+    "bell": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "sounds": {
+    "bell": [
+     515,
+     531
+    ]
+   }
+  },
+  {
+   "run": 0.7,
+   "sounds": {
+    "bell": false
+   }
+  }
+ ]
+}

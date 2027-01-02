@@ -1,0 +1,357 @@
+{
+ "id": "lamp-you-turn-over",
+ "order": 1237,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Ters çevrilen lamba",
+  "en": "A lamp you turn over"
+ },
+ "summary": {
+  "tr": "Ayakta dururken sıcak renkte yanar, ters çevirince kısık mavi bir gece lambası olur.",
+  "en": "It shines in a warm colour while it stands, and turned over it is a dim blue night light."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp you turn over",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tilt",
+    "item": "generic/sw-520d",
+    "at": [
+     99.31,
+     -0.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     138.29,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-rgb-5mm",
+    "at": [
+     130.97,
+     16.36
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç renk, üç direnç",
+    "en": "Three colours, three resistors"
+   },
+   "text": {
+    "tr": "Bu LED'in içinde kırmızı, yeşil ve mavi üç ışık var. Her birinin kendi direnci ve kendi pini olur. En uzun bacak ortaktır ve GND'ye gider.",
+    "en": "There are three lights in this LED: red, green and blue. Each has a resistor and a pin of its own. The longest leg belongs to all of them and goes to GND."
+   },
+   "pins": [
+    [
+     "light",
+     "R"
+    ],
+    [
+     "light",
+     "G"
+    ],
+    [
+     "light",
+     "B"
+    ],
+    [
+     "light",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İçinde bilye olan anahtar",
+    "en": "A switch with a ball in it"
+   },
+   "text": {
+    "tr": "Ayakta dururken küçük bir bilye iki bacağı birleştirir ve akım geçer. Ters çevirince bilye uzaklaşır, akım kesilir.",
+    "en": "While it stands, a small ball joins the two legs and current flows. Turn it over, and the ball rolls away and the current stops."
+   },
+   "pins": [
+    [
+     "tilt",
+     "1"
+    ],
+    [
+     "tilt",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir soru, iki yol",
+    "en": "One question, two ways"
+   },
+   "text": {
+    "tr": "Eğim anahtarının bloğu bir soru sorar: akım geçiyor mu? Cevap evetse üstteki bloklar çalışır, hayırsa \"değilse\" altındakiler.",
+    "en": "The block of the tilt switch asks a question: is it closed? If the answer is yes, the upper blocks run, and if it is no, those below \"else\"."
+   },
+   "pins": [
+    [
+     "tilt",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renkleri sen seç",
+    "en": "Choose the colours"
+   },
+   "text": {
+    "tr": "Çalıştır ve eğim anahtarına bas, tut: lamba ayakta demektir. Bırakınca ters döner. Sonra sayıları değiştir: 255, 0, 80 pembe olur.",
+    "en": "Run it, then press the tilt switch and hold it: that is the lamp on its feet. Let go, and it is upside down. Then change the numbers: 255, 0, 80 makes pink."
+   },
+   "pins": [
+    [
+     "tilt",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int TILT_PIN = 2;\nconst int RED_PIN = 9;\nconst int GREEN_PIN = 10;\nconst int BLUE_PIN = 11;\n\nvoid setup() {\n  pinMode(TILT_PIN, INPUT_PULLUP);\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n  pinMode(BLUE_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(TILT_PIN) == LOW) {  // lamba ayakta\n    analogWrite(RED_PIN, 255);\n    analogWrite(GREEN_PIN, 80);\n    analogWrite(BLUE_PIN, 0);\n  } else {  // ters çevrildi\n    analogWrite(RED_PIN, 0);\n    analogWrite(GREEN_PIN, 0);\n    analogWrite(BLUE_PIN, 40);\n  }\n  delay(50);  // bilye yerine otursun\n}\n",
+  "en": "const int TILT_PIN = 2;\nconst int RED_PIN = 9;\nconst int GREEN_PIN = 10;\nconst int BLUE_PIN = 11;\n\nvoid setup() {\n  pinMode(TILT_PIN, INPUT_PULLUP);\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n  pinMode(BLUE_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(TILT_PIN) == LOW) {  // the lamp stands\n    analogWrite(RED_PIN, 255);\n    analogWrite(GREEN_PIN, 80);\n    analogWrite(BLUE_PIN, 0);\n  } else {  // it is upside down\n    analogWrite(RED_PIN, 0);\n    analogWrite(GREEN_PIN, 0);\n    analogWrite(BLUE_PIN, 40);\n  }\n  delay(50);  // time for the ball to settle\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Akım geçerken D2 neden 0 okur?",
+    "en": "Why does D2 read 0 while current flows?"
+   },
+   "answer": {
+    "tr": "Anahtar pini GND'ye bağlar. Açıkken pini kartın içindeki direnç 5 V'ta tutar, yani 1 okur.",
+    "en": "The switch joins the pin to GND. While it is open, a resistor in the board keeps the pin at 5 V, so it reads 1."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "light.R": false,
+    "light.G": false,
+    "light.B": true
+   },
+   "volts": {
+    "uno.D11": [
+     0.68,
+     0.82
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "light.R": true,
+    "light.G": true,
+    "light.B": false
+   },
+   "volts": {
+    "uno.D9": [
+     4.6,
+     5
+    ],
+    "uno.D10": [
+     1.45,
+     1.6
+    ],
+    "uno.D2": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "light.R": false,
+    "light.G": false,
+    "light.B": true
+   },
+   "volts": {
+    "uno.D2": [
+     4.9,
+     5.1
+    ]
+   }
+  }
+ ]
+}

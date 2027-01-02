@@ -558,7 +558,7 @@ function addressFor(block: Block, place: Place, source: string, uid?: string): s
 }
 
 /** Headers have other names on other chips: Servo.h is ESP32Servo.h on an ESP32. */
-function forChip(pieces: Pieces, board: Board): { pieces: Pieces; missing?: string } {
+export function forChip(pieces: Pieces, board: Board): { pieces: Pieces; missing?: string } {
   const swaps = new Map<string, string>();
   let missing: string | undefined;
   const include = (pieces.include ?? []).map((h) => {
@@ -595,16 +595,14 @@ const no = (wrong: Text): Plan => ({ edit: { changes: [], say: wrong }, puts: []
 
 const firstRight = ({ line, text }: Problem): Text => t(`Önce programındaki hatayı düzelt (${line}. satır): ${text.tr}`, `First put the mistake in your program right (line ${line}): ${text.en}`);
 
-/** Everything about adding a block: the edit, and the lines with their places for a preview. `uid`: the part that a person chose. */
-export function planBlock(source: string, block: Block, pins: Record<string, string>, place: Place, lang: 'tr' | 'en', uid?: string): Plan {
+/** The pieces of a block with the pins of this board in them, and how they are put into a program. */
+export function filledBlock(source: string, block: Block, pins: Record<string, string>, place: Place, lang: 'tr' | 'en', uid?: string): { pieces: Pieces; way: (code: string) => Way } | { wrong: Text } {
+  const no = (wrong: Text) => ({ wrong });
   const board = boardOf(place.item, place.language);
   const raw = piecesOf(block, place, lang);
   const python = place.language === 'python';
   if (!board || !raw) return no(python ? t('Bu blok yalnız Arduino programında var.', 'This block only exists for Arduino programs.') : t('Bu blok yalnız MicroPython programında var.', 'This block only exists for MicroPython programs.'));
-  if (raw.whole !== undefined) {
-    const say = t('Yeni program yazıldı. Eskisi için geri al düğmesine bas.', 'The new program is there. Undo brings the old one back.');
-    return { edit: { changes: source === raw.whole ? [] : [{ from: 0, to: source.length, insert: raw.whole }], say }, puts: source === raw.whole ? [] : [{ where: 'whole', text: raw.whole }] };
-  }
+  if (raw.whole !== undefined) return no(t('Bu, programın tamamı; bir parçası olarak eklenemez.', 'This is a whole program; it cannot be one part of another.'));
   const small = python && board.chip.family === 'esp8266';
   const { pieces: named, missing } = python ? { pieces: small ? forEsp8266(raw) : raw } : forChip(raw, board);
   if (missing) return no(t(`Bu kartta ${missing} çalışmaz.`, `${missing} does not work on this board.`));
@@ -627,8 +625,6 @@ export function planBlock(source: string, block: Block, pins: Record<string, str
   const { include, ...lines } = { ...named, ...(named.setup && !python && { setup: onWire(named.setup, block, chosen, place) }) };
   const filled: Pieces = { ...(include && { include: include.map(put) }), ...Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, put(v)])) };
 
-  const more = moreOf(place.project, place.board);
-  const before = source.trim() ? build(source, place.item, place.language, more) : undefined;
   const way = (code: string): Way => ({
     python,
     pins: written,
@@ -639,6 +635,22 @@ export function planBlock(source: string, block: Block, pins: Record<string, str
     own: block.own ?? [],
     first: block.first ?? false,
   });
+  return { pieces: filled, way };
+}
+
+/** Everything about adding a block: the edit, and the lines with their places for a preview. `uid`: the part that a person chose. */
+export function planBlock(source: string, block: Block, pins: Record<string, string>, place: Place, lang: 'tr' | 'en', uid?: string): Plan {
+  const whole = boardOf(place.item, place.language) && piecesOf(block, place, lang)?.whole;
+  if (typeof whole === 'string') {
+    const say = t('Yeni program yazıldı. Eskisi için geri al düğmesine bas.', 'The new program is there. Undo brings the old one back.');
+    return { edit: { changes: source === whole ? [] : [{ from: 0, to: source.length, insert: whole }], say }, puts: source === whole ? [] : [{ where: 'whole', text: whole }] };
+  }
+  const ready = filledBlock(source, block, pins, place, lang, uid);
+  if ('wrong' in ready) return no(ready.wrong);
+  const { pieces: filled, way } = ready;
+  const python = place.language === 'python';
+  const more = moreOf(place.project, place.board);
+  const before = source.trim() ? build(source, place.item, place.language, more) : undefined;
   const never = unreachable(source, filled, python);
   if (never === 'lost') return no(before?.problem ? firstRight(before.problem) : t('Programında setup() ya da loop() başka bir parçanın içinde kalmış. Süslü parantezlere bak.', 'In your program setup() or loop() stands inside something else. Look at the curly brackets.'));
   // The lines are shown all the same: somebody has to put them there by hand.

@@ -212,7 +212,9 @@ function hangs(c: Contact, k: Known, job: string, circuit: Circuit): Hang | unde
 
   // A light of its own, or one behind the resistor of a module.
   const lights = item.leds ?? (item.category === 'led' ? [['A', 'K'] as [string, string]] : []);
-  if (pin.kind !== 'supply' && pin.kind !== 'ground' && !(item.contacts && item.category !== 'switch') && !as) {
+  const touching = (item.contacts ?? []).some(([a, b]) => legsJoined(item, a).includes(pin.id) || legsJoined(item, b).includes(pin.id));
+  // The light of a switch module only shows what the switch does.
+  if (pin.kind !== 'supply' && pin.kind !== 'ground' && !(item.contacts && (item.category !== 'switch' || (touching && pin.kind === 'output'))) && !as) {
     if (lights.some(([a]) => legsOf(item, [a]).includes(pin.id))) return made(['light', 'drive']);
     if (lights.some(([, b]) => legsOf(item, [b]).includes(pin.id))) return made(['light', 'drive'], true);
   }
@@ -245,7 +247,6 @@ function hangs(c: Contact, k: Known, job: string, circuit: Circuit): Hang | unde
   if (job === 'heat-diode.cathode') return made(['analog']);
   // The two contacts of an encoder on a module have their resistors with them.
   if (as === 'encoder' && /\.[ab]$/.test(job) && item.pins.some((p) => p.kind === 'supply')) return made(['sense'], true);
-  const touching = (item.contacts ?? []).some(([a, b]) => legsJoined(item, a).includes(pin.id) || legsJoined(item, b).includes(pin.id));
   if (touching && item.props?.['ohms']) return made(['analog']);
   if (touching && (item.category === 'switch' || pin.kind === 'passive')) {
     if (item.category !== 'switch') return undefined;
@@ -257,7 +258,7 @@ function hangs(c: Contact, k: Known, job: string, circuit: Circuit): Hang | unde
   }
   if (item.category === 'motor' || (item.category === 'module' && as === 'motor')) return made(['motor', 'drive']);
   // Two legs whose resistance changes with light or heat.
-  if (item.category === 'sensor' && pin.kind === 'passive') return made(['analog']);
+  if (item.category === 'sensor' && pin.kind === 'passive') return item.pins.some((p) => p.kind === 'output') ? undefined : made(['analog']);
   if (item.category === 'passive') return undefined;
 
   const gives = item.works && 'gives' in item.works ? (item.works.gives as Record<string, { of?: string; at?: readonly (readonly [number, number])[] }>)[pin.id] : undefined;

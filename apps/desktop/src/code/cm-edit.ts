@@ -17,7 +17,8 @@ export function placeAt(source: string, line: number, col: number): number {
 /** The line of a place, counted from 1. */
 export const lineAt = (source: string, at: number): number => source.slice(0, at).split('\n').length;
 
-export const startOfLine = (source: string, at: number): number => source.lastIndexOf('\n', at - 1) + 1;
+// Searched from -1, a program that begins with an empty line would give the end of that one.
+export const startOfLine = (source: string, at: number): number => (at > 0 ? source.lastIndexOf('\n', at - 1) + 1 : 0);
 
 /** Brackets and the semicolon that close a statement stay with it: small words follow behind them. */
 export const behind = (source: string, at: number): number => at + /^[)\]}]*;?/.exec(source.slice(at, at + 12))![0].length;

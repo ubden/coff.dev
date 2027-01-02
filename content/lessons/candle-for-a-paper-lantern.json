@@ -1,0 +1,231 @@
+{
+ "id": "candle-for-a-paper-lantern",
+ "order": 1236,
+ "minutes": 15,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "view": "blocks",
+ "title": {
+  "tr": "Kâğıt fenere bir mum",
+  "en": "A candle for a paper lantern"
+ },
+ "summary": {
+  "tr": "Alev gibi titreyen bir ışık: kâğıdı yakmaz, üfleyince sönmez.",
+  "en": "A light that flickers like a flame: it does not burn the paper, and no wind blows it out."
+ },
+ "project": {
+  "format": 1,
+  "name": "A candle for a paper lantern",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "candle",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'i bağla",
+    "en": "Connect the LED"
+   },
+   "text": {
+    "tr": "D9 pini 220 Ω dirençten geçip LED'in uzun bacağına gider. Kısa bacak GND'ye bağlanır.",
+    "en": "Pin D9 goes through the 220 Ω resistor to the long leg of the LED. The short leg goes to GND."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "candle",
+     "A"
+    ],
+    [
+     "candle",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Blok içinde blok",
+    "en": "A block in a block"
+   },
+   "text": {
+    "tr": "Bir sayının yerine başka bir blok da koyabilirsin. Burada parlaklığı ve bekleme süresini \"rastgele sayı\" bloğu söyler: her turda başka bir sayı çıkar.",
+    "en": "In place of a number you can put another block. Here the block \"random number\" gives the brightness and the time to wait: each round brings other numbers."
+   },
+   "pins": [
+    [
+     "candle",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alevi izle",
+    "en": "Watch the flame"
+   },
+   "text": {
+    "tr": "Çalıştır. Parlaklık 255 iken ışık en güçlü hâlindedir. En az 60 olduğu için mum hiç sönmez.",
+    "en": "Run it. At 255 the light is as bright as it gets. It never goes below 60, so the candle never goes out."
+   }
+  },
+  {
+   "title": {
+    "tr": "Rüzgârı sen ayarla",
+    "en": "Make your own wind"
+   },
+   "text": {
+    "tr": "60 yerine 5, 160 yerine 80 yaz: rüzgârda titreyen bir alev olur. 60 yerine 200 yaz: kapalı odadaki sakin mum.",
+    "en": "Write 5 in place of 60 and 80 in place of 160: a flame in the wind. Write 200 in place of 60: a calm candle in a closed room."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int CANDLE_PIN = 9;\n\nvoid setup() {\n  pinMode(CANDLE_PIN, OUTPUT);\n}\n\nvoid loop() {\n  analogWrite(CANDLE_PIN, random(60, 256));  // alevin boyu\n  delay(random(40, 160));                    // sonraki titreyişe kadar\n}\n",
+  "en": "const int CANDLE_PIN = 9;\n\nvoid setup() {\n  pinMode(CANDLE_PIN, OUTPUT);\n}\n\nvoid loop() {\n  analogWrite(CANDLE_PIN, random(60, 256));  // how high the flame is\n  delay(random(40, 160));                    // until the next flicker\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Rastgele\" sayılar kartı her açtığında aynı sırayla gelir. Neden?",
+    "en": "The \"random\" numbers come in the same order each time you switch the board on. Why?"
+   },
+   "answer": {
+    "tr": "Kart zar atmaz, her sayıyı bir öncekinden hesaplar ve hep aynı sayıdan başlar.",
+    "en": "The board throws no dice. It works out each number from the one before, and it always begins with the same one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.08,
+   "lit": {
+    "candle": true
+   },
+   "volts": {
+    "uno.D9": [
+     3.7,
+     4.1
+    ]
+   }
+  },
+  {
+   "run": 0.12,
+   "lit": {
+    "candle": true
+   },
+   "volts": {
+    "uno.D9": [
+     4.3,
+     4.7
+    ]
+   }
+  },
+  {
+   "run": 0.09,
+   "lit": {
+    "candle": true
+   },
+   "volts": {
+    "uno.D9": [
+     2.65,
+     3
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "candle": true
+   },
+   "milliamps": {
+    "candle.A": [
+     2,
+     15
+    ]
+   }
+  }
+ ]
+}

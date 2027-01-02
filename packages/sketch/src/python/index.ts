@@ -1,4 +1,4 @@
-import type { Item } from '@coff/catalog';
+import type { Item, Text } from '@coff/catalog';
 import { boardOf } from '../board.ts';
 import type { Program } from '../engine.ts';
 import { placed } from '../files.ts';
@@ -11,6 +11,7 @@ import './linux/index.ts';
 import './microbit/index.ts';
 import { variables } from './check.ts';
 import { clean, filesOf, readAll } from './files.ts';
+import { parse } from './parse.ts';
 import { Runner } from './runner.ts';
 import { caller, repr, str } from './show.ts';
 import { Bound, Class, era, Fn, Module, Native, type Value } from './value.ts';
@@ -28,7 +29,7 @@ export const speaksPython = (item: Item): boolean => FAMILIES.has(boardOf(item, 
 const LONG = 200;
 
 /** Reads or looks at something as the Python of this chip does. */
-function as<T>(chip: Chip, work: () => T): T {
+function as<T>(chip: Pick<Chip, 'family'>, work: () => T): T {
   const { three, school } = era;
   era.three = chip.family === 'linux';
   era.school = chip.family === 'microbit';
@@ -41,6 +42,17 @@ function as<T>(chip: Chip, work: () => T): T {
 
 /** Reads a program for the chip of a board, in MicroPython or, for a Raspberry Pi, in Python 3. `more`: its modules and other files, and the libraries of the project. */
 export const readPython = (source: string, chip: Chip, more: More = {}): Program => as(chip, () => read(source, chip, more));
+
+/** What keeps this from being a program at all, whatever it asks of its board: a bracket too many, or an `else` without its `if`. `family`: of the chip, as each has its own Python. */
+export function misspelled(source: string, family: Chip['family']): Text | undefined {
+  try {
+    as({ family }, () => parse(clean(source)));
+  } catch (e) {
+    if (e instanceof SketchError) return e.problem.text;
+    throw e;
+  }
+  return undefined;
+}
 
 function read(source: string, chip: Chip, more: More): Program {
   source = clean(source);
