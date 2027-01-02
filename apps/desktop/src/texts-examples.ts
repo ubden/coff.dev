@@ -74,6 +74,7 @@ export const BRAIN: Record<Brain, Text> = {
 export const LANGUAGE: Record<(typeof LANGUAGES)[number], Text> = {
   arduino: t('Arduino (C++)', 'Arduino (C++)'),
   python: t('Python', 'Python'),
+  assembly: t('Assembly', 'Assembly'),
 };
 
 export const SPAN: Record<Span, Text> = {

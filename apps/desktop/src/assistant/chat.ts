@@ -89,6 +89,8 @@ export interface ChatParts {
   place: () => string;
   /** Who gets the questions. */
   to: () => string;
+  /** Opens the window for real boards, after the person said yes to it. */
+  board?: (card: Extract<Card, { kind: 'load' }>) => void;
   fetch?: typeof fetch;
 }
 
@@ -242,9 +244,11 @@ export class Chat {
     const { card } = this.now;
     if (card === undefined) return;
     this.draw();
+    const shown = this.reply?.parts.find((p) => p.kind === 'card' && p.id === card);
     this.change((parts) => parts.map((p) => (p.kind === 'card' && p.id === card ? { ...p, answer } : p)));
     this.set({ card: undefined });
     this.talk?.answer(answer);
+    if (answer.yes && shown?.kind === 'card' && shown.card.kind === 'load') this.parts.board?.(shown.card);
   }
 
   stop(): void {

@@ -3,6 +3,8 @@ import type { Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { askAddress } from '../arrivals.ts';
+import { openBoard } from '../board/door.ts';
+import { notAProject } from '../code/compiled.ts';
 import { hasFaults, hasKits, hasLessons } from '../content.ts';
 import { CircuitThumb } from '../parts/CircuitThumb.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
@@ -11,6 +13,7 @@ import { Icon, type IconName } from '../parts/Icon.tsx';
 import { Button } from '../parts/Button.tsx';
 import { SampleSource } from '../sample.ts';
 import { forget, go, newProject, openFile, openProject, say, useApp, useItem, useText } from '../store.ts';
+import { LOAD } from '../texts-load.ts';
 import { SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
 
@@ -36,6 +39,7 @@ export function HomeScreen() {
     { icon: 'wire', title: text(T.doorDesk), note: text(T.doorDeskText), open: () => void newProject(), main: true },
     ...(hasLessons ? [{ icon: 'book' as const, title: text(T.doorLessons), note: text(T.doorLessonsText), open: () => go({ screen: 'lessons' }) }] : []),
     ...(hasKits ? [{ icon: 'box' as const, title: text(T.doorKits), note: text(T.doorKitsText), open: () => go({ screen: 'kits' }) }] : []),
+    { icon: 'plug', title: text(LOAD.door), note: text(LOAD.doorText), open: () => openBoard({ what: 'look' }) },
     { icon: 'chip', title: text(T.doorParts), note: text(T.doorPartsText), open: () => go({ screen: 'parts' }) },
     ...(hasFaults ? [{ icon: 'bolt' as const, title: text(T.doorFaults), note: text(T.doorFaultsText), open: () => go({ screen: 'faults', query: '' }) }] : []),
   ];
@@ -68,7 +72,7 @@ export function HomeScreen() {
               onChange={async (e) => {
                 const [f] = e.target.files ?? [];
                 e.target.value = '';
-                if (f && !(await openFile(f))) say(T.badFile);
+                if (f && !(await openFile(f))) say(notAProject(f.name) ?? T.badFile);
               }}
             />
           </header>

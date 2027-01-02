@@ -132,7 +132,9 @@ export type PcbColor = 'black' | 'blue' | 'green' | 'red' | 'white' | 'purple' |
 /** A value the user can change on the placed item, for example the resistance. */
 export type Prop =
   | { type: 'number'; label: Text; unit: string; default: number; min: number; max: number }
-  | { type: 'choice'; label: Text; default: string; options: { value: string; label: Text }[] };
+  | { type: 'choice'; label: Text; default: string; options: { value: string; label: Text }[] }
+  /** Something to write, such as the name of a network. `least`: letters it needs. It may also be left empty, unless this is 1. `hint` says which ones are right. */
+  | { type: 'text'; label: Text; default: string; most: number; least?: number; hint?: Text };
 
 export type Category =
   | 'board'

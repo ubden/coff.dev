@@ -20,6 +20,7 @@ export const ROWS: readonly (readonly [Pair, readonly [Mark, Mark, Mark, Mark]])
   [['Ekran, sensör ve motor karşılık verir', 'Displays, sensors and motors answer'], ['yes', 'rarely', 'rarely', 'yes']],
   [['3D robot yürür, tutar, taşır', 'Robots drive, walk and carry in 3D'], ['rarely', 'no', 'no', 'yes']],
   [['Kart değişince kablo ve kod da uyar', 'Another board: wires and code follow'], ['rarely', 'rarely', 'rarely', 'yes']],
+  [['Programı gerçek kartına yükler', 'Loads the program onto your real board'], ['some', 'some', 'rarely', 'untried']],
   [['Gerçek kartın pinleri çizimde yanar', 'Pins of your real board light up'], ['rarely', 'rarely', 'rarely', 'untried']],
   [['Frekans ve gürültü analizi', 'Frequency and noise analysis'], ['rarely', 'rarely', 'yes', 'yes']],
   [['Baskı devre tasarımı', 'Printed circuit boards'], ['rarely', 'some', 'some', 'no']],

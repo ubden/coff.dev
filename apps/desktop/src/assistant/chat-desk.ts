@@ -3,6 +3,7 @@ import type { Item, Text } from '@coff/catalog';
 import { nameOf, withLanguage, type Placed } from '@coff/project';
 import { runsLinux, runsSketches, speaksPython } from '@coff/sketch';
 import { useSyncExternalStore } from 'react';
+import { openBoard } from '../board/door.ts';
 import { app, edit, say } from '../store.ts';
 import { C } from '../texts-chat.ts';
 import { T } from '../texts.ts';
@@ -38,6 +39,7 @@ export const chat = new Chat({
   role: () => (settings.now.role === 'find' && !app().history.now.items.length ? 'build' : settings.now.role),
   place: () => app().id,
   to: () => sendsTo(),
+  board: ({ board: uid, what }) => openBoard({ uid, what }),
 });
 
 /** Whom a question goes to now. */
@@ -92,7 +94,7 @@ export function putProgram(language: 'arduino' | 'python', code: string, picked:
   const board = boardFor(language, picked);
   if (!board) return;
   const { uid, code: old, language: spoke } = board.placed;
-  const write = (words: string | undefined, speaks: 'arduino' | 'python') => {
+  const write = (words: string | undefined, speaks: NonNullable<Placed['language']> | 'arduino') => {
     const { now } = app().history;
     edit({ ...now, items: now.items.map((p) => (p.uid === uid ? withLanguage(words === undefined ? without(p) : { ...p, code: words }, speaks) : p)) });
   };

@@ -3,7 +3,7 @@ import type { Machine } from '../machine.ts';
 import { ESP8266_HTTP_CLIENT, HTTP_CLIENT } from './net-ask.ts';
 import { ASYNC_TCP, ASYNC_WEB_SERVER, WEB_SOCKETS_SERVER } from './net-async.ts';
 import { ADDRESS } from './net-base.ts';
-import { WIFI_CLIENT, WIFI_SECURE, WIFI_UDP } from './net-client.ts';
+import { WIFI_CLIENT, WIFI_SECURE, WIFI_SSL, WIFI_UDP } from './net-client.ts';
 import { ARDUINO_JSON_VAR } from './net-json-var.ts';
 import { ARDUINO_JSON } from './net-json.ts';
 import { PUB_SUB } from './net-mqtt.ts';
@@ -39,6 +39,7 @@ const ALL: Record<string, Library> = {
   'ESP8266WiFiMulti.h': ESP8266_MULTI,
   'WiFiClient.h': WIFI_CLIENT,
   'WiFiClientSecure.h': WIFI_SECURE,
+  'WiFiSSLClient.h': WIFI_SSL,
   'WiFiUdp.h': WIFI_UDP,
   'Network.h': NETWORK,
   'NetworkClient.h': NETWORK,

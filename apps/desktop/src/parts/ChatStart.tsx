@@ -1,5 +1,5 @@
 import { checkProject, type Items, type Project } from '@coff/project';
-import { build, languageOf, runsSketches } from '@coff/sketch';
+import { build, languageOf, runsLinux, runsSketches } from '@coff/sketch';
 import type { Role } from '@coff/assistant';
 import type { Text } from '@coff/catalog';
 import { useMemo } from 'react';
@@ -40,7 +40,11 @@ function waysFor(project: Project, items: Items): Way[] {
     break;
   }
   if (!out.length) out.push({ icon: 'search', role: 'find', asks: C.notAsMeant });
-  return [...out, { icon: 'talk', role: 'ask', asks: C.whatDoes }, { icon: 'book', role: 'teach', asks: C.teachThis }];
+  const board = project.items.some((p) => {
+    const item = items.get(p.item);
+    return p.code?.trim() && item && runsSketches(item) && !runsLinux(item);
+  });
+  return [...out, { icon: 'talk', role: 'ask', asks: C.whatDoes }, { icon: 'book', role: 'teach', asks: C.teachThis }, ...(board ? [{ icon: 'load', role: 'load', asks: C.loadThis } as const] : [])];
 }
 
 /** An empty chat: what the role is for, and some ways to begin. Nothing here sends anything. */

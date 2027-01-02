@@ -34,6 +34,8 @@ export const NET = {
   open: t('Açılabilecek sayfalar', 'Pages you can open'),
   nowhere: t('Telefon hiçbir ağda değil. Yukarıdan bir ağ seç.', 'The phone is in no network. Choose one above.'),
   other: t('Bu ağda sayfa açan bir kart yok. Şu ağda var:', 'No board serves a page in this network. In this one there is:'),
+  welcome: t('Bu ağın bir karşılama sayfası var. Kabul etmeden kimse internete çıkamaz.', 'This network has a welcome page. Nobody gets to the internet before accepting it.'),
+  welcomeOpen: t('Karşılama sayfasını aç', 'Open the welcome page'),
   silent: t('Bu ağda sayfa açan bir kart yok. Program server.begin() satırına geldiğinde adresi burada görünür.', 'No board serves a page in this network. Its address appears here once the program has reached server.begin().'),
 
   paused: t('Devrenin zamanı duruyor. Sayfa bekliyor.', 'The time of the circuit stands still. The page is waiting.'),
@@ -42,7 +44,7 @@ export const NET = {
 
   badAddress: t('Bu bir adres değil. Adres şöyle görünür: 192.168.4.1 ya da lamba.local', 'This is no address. An address looks like this: 192.168.4.1 or lamp.local'),
   offline: t('Telefon hiçbir ağda değil. Önce bir ağa bağlan.', 'The phone is in no network. Connect it first.'),
-  internet: t('Bu laboratuvarda internet yok. Telefon yalnız masadaki kartların sayfalarını açar.', 'There is no internet in this lab. The phone only opens the pages of the boards on the desk.'),
+  internet: t('Bu telefon internete çıkmaz. Yalnız masadaki kartların sayfalarını açar.', 'This phone does not reach the internet. It only opens the pages of the boards on the desk.'),
   name: t('Bu adı kimse taşımıyor. Programda MDNS.begin("ad") var mı, kart telefonla aynı ağda mı?', 'Nobody has this name. Does the program have MDNS.begin("name"), and is the board in the same network as the phone?'),
   nobody: t('Bu adreste kimse yok. Kartın adresini seri ekrandan oku.', 'Nobody is at this address. Read the address of the board in the serial monitor.'),
   elsewhere: t('Bu adreste bir kart var, ama başka ağda: {name}. Önce o ağa bağlan.', 'A board has this address, but in another network: {name}. Connect to that one first.'),
@@ -63,7 +65,7 @@ export const NET = {
   letters: t('ğ, ş, ı gibi harfler bozuk görünüyor. Sayfanın başına <meta charset="utf-8"> yaz. Gerçek telefonda da böyle olur.', 'Letters such as ä and é look wrong. Write <meta charset="utf-8"> at the top of the page. A real phone does the same.'),
   stays: t('Kart sayfanın bittiğini söylemedi. Gerçek telefon burada yüklemeye devam eder. Sonunda client.stop() olmalı.', 'The board did not say that the page is complete. A real phone would go on loading. It needs client.stop() at the end.'),
   sync: t('Sayfa XMLHttpRequest’i false ile açıyor ve yanıtı beklerken donuyor. Bu telefon bunu yapamaz: true yaz ve onload kullan.', 'The page opens XMLHttpRequest with false and freezes until the answer comes. This phone cannot do that: write true and use onload.'),
-  missingFiles: t('Sayfa internetten bir şey istiyor. Bu laboratuvarda internet yok, o parça eksik kalır:', 'The page wants something from the internet. There is none in this lab, so that piece is missing:'),
+  missingFiles: t('Sayfa internetten bir şey istiyor. Bu telefon internete çıkmaz, o parça eksik kalır:', 'The page wants something from the internet. This phone does not reach it, so that piece is missing:'),
   status: t('Kart {code} numaralı yanıtı verdi.', 'The board answered with number {code}.'),
   status404: t('Kart 404 yanıtı verdi: programda bu adres için bir server.on(...) yok.', 'The board answered 404: the program has no server.on(...) for this address.'),
   status500: t('Kart {code} yanıtı verdi: programda bir şey ters gitti.', 'The board answered {code}: something went wrong in the program.'),

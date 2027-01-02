@@ -158,7 +158,7 @@ export function SwapDialog({ project, items, uid, onSwap, onClose }: { project: 
               look="main"
               icon="swap"
               label={text(SWAP.go)}
-              disabled={!plan || plan.silent === 'python'}
+              disabled={!plan || plan.silent === 'python' || plan.silent === 'chip'}
               onClick={() => {
                 onSwap(plan!.project);
                 box.current?.close();

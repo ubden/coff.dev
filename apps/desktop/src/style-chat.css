@@ -86,6 +86,7 @@ p.chat-did, .chat-did > summary { display: flex; align-items: flex-start; gap: 8
 .chat-card ol .quiet { font-size: 13.5px; }
 .chat-card > .actions { margin-top: 12px; }
 .chat-card > .chat-code { margin-top: 8px; }
+.chat-card > .quiet { margin-top: 8px; }
 .chat-card > .chat-code > p { font-size: 14px; }
 .chat-said { color: var(--soft); font-size: 13.5px; overflow-wrap: anywhere; }
 .chat-card > .chat-said { margin-top: 10px; }

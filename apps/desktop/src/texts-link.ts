@@ -56,6 +56,7 @@ export const LINK = {
     'The computer did not let you use this port. On Linux, type this in a terminal once, then log out and in again: sudo usermod -aG dialout $USER',
   ),
   gone: t('Kartın bağlantısı koptu. Kablo çıkmış olabilir.', 'The board is gone. The cable may be out.'),
+  goneAir: t('Cihazın bağlantısı koptu. Kapanmış ya da WiFi’den çıkmış olabilir. Yeniden bağlanmak için Ağ penceresini aç.', 'The device is gone. It may be off or out of reach of the WiFi. Open the Network window to connect again.'),
   again: t('Yeniden bağlan', 'Connect again'),
 
   waitingShort: t('Kart bekleniyor', 'Waiting for the board'),
@@ -84,6 +85,8 @@ export const LINK = {
   measured: t('Kartın pinleri gerçek kartından geliyor. Öteki parçaların ışığı ve tellerdeki akım bu pinlerden hesaplanıyor.', 'The pins of the board come from your real board. The light of other parts and the flow in the wires are worked out from these pins.'),
   silent: t('Karttan haber gelmiyor: son değerler duruyor', 'No news from the board: these are the last values'),
   silentText: t('Programda uzun bir delay() olabilir. Yerine CoffLink.delay() yaz: çizim beklerken de canlı kalır.', 'The program may be in a long delay(). Write CoffLink.delay() in its place: the drawing then stays live.'),
+  silentAir: t('Program uzun süre bekliyor olabilir, ya da sinyal zayıf.', 'The program may be waiting for long, or the signal is weak.'),
+  airText: t('WiFi üzerinden yalnız pinlerin durumu gelir. Programın Serial.print ile yazdıkları USB kablosunda kalır.', 'Only the pins come over WiFi. What the program writes with Serial.print stays on the USB cable.'),
   noSimulation: t('Gerçek kartın bağlı: çizim onun değerlerini gösteriyor. Elektriği burada vermek için önce bağlantıyı kes.', 'Your real board is connected and the drawing shows its values. Disconnect it first to switch the power on here.'),
 
   monitor: t('Terminal', 'Terminal'),

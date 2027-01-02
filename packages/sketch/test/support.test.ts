@@ -20,7 +20,8 @@ it('says of every part what the solver does with it', () => {
 }, 60_000);
 
 it('tells it in words', () => {
-  expect(doesHere(of('arduino/uno-r3')).en).toBe('Runs programs in Arduino C++.');
+  expect(doesHere(of('arduino/uno-r3')).en).toMatch(/Arduino C\+\+ and assembly/);
+  expect(doesHere(of('arduino/mkr-zero')).en).toBe('Runs programs in Arduino C++.');
   expect(doesHere(of('raspberry-pi/pico')).en).toMatch(/MicroPython/);
   expect(doesHere(of('generic/hc-sr04')).tr).toBe('Elektrik verince işini yapar.');
   expect(doesHere(of('generic/breadboard-400')).tr).toMatch(/Delikleri/);

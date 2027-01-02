@@ -63,6 +63,8 @@ export interface Check {
   /** The phone opens this address after joining the network, and `page` stands in the answer. */
   visit?: Visit;
   page?: string | string[];
+  /** Packets that went over the WiFi of the desk since the last check: a kind such as `DNS`, or words of what the list of packets says, in either language. */
+  packets?: string | string[];
   /** The phone uses Bluetooth LE: it connects to a device and stays connected in the steps after this one. */
   bluetooth?: Bluetooth;
   /** What stands in values of that device at the end, by their UUID: words, or a number as `[from, to]`. */
@@ -71,7 +73,8 @@ export interface Check {
 
 /** A page that the phone opens. Without a network it is in the one at home. */
 export interface Visit {
-  address: string;
+  /** Without one the phone only joins the network. */
+  address?: string;
   /** A network that a board opened. */
   network?: string;
   password?: string;
@@ -123,8 +126,8 @@ export interface Lesson {
   added?: string;
   project: Project;
   steps: LessonStep[];
-  /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython). */
-  language?: 'python';
+  /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython) or `assembly` (for an AVR chip). */
+  language?: 'python' | 'assembly';
   /** The program with comments in both languages. Left out where there is no board to run it. */
   code?: Record<'tr' | 'en', string>;
   /** Further files of the program, the same ones in both languages. Libraries of its own stand in the project. */
@@ -187,7 +190,9 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
     const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.clock !== undefined && !isMoment(c.clock)) bad(`check ${i + 1} has the clock "${c.clock}", which is no time such as "2027-03-14T09:30:00Z"`);
-    if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
+    // A phone that only joins a network looks at no page.
+    const joins = c.visit?.network !== undefined && c.visit.address === undefined && c.page === undefined;
+    if ((c.visit || c.page !== undefined) && !joins && !/^https?:\/\/\S+$/.test(c.visit?.address ?? '')) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
     if (c.bluetooth?.away !== undefined && !(c.bluetooth.away > 0)) bad(`check ${i + 1} puts the phone ${c.bluetooth.away} metres away`);
     for (const uuid of [c.bluetooth?.hear ?? [], Object.keys(c.bluetooth?.write ?? {}), Object.keys(c.values ?? {})].flat()) if (!isUuid(uuid)) bad(`check ${i + 1} names the value "${uuid}", which is no UUID such as "2a19"`);
     for (const name of named) if (!uids.has(name.split('.')[0]!)) bad(`check ${i + 1} looks at "${name}", which is not on the desk`);
@@ -206,11 +211,13 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
 
   // Every loose part has to be connected, and nothing may be wrong with the wiring. A board can do something alone.
   const nets = buildNets(lesson.project, items);
-  if (lesson.project.items.length > 1) for (const i of lesson.project.items) if (!items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
+  if (lesson.project.items.length > 1) for (const i of lesson.project.items) if (items.get(i.item)!.pins.length && !items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
   for (const f of checkProject(lesson.project, items)) if (f.level !== 'info') bad(`the circuit has the warning "${f.rule}": ${f.text.en}`);
   return problems;
 }
 
+/** The same in assembly: a comment begins with ; or //, or stands between two others. A line stays a line. */
+const stripAssembly = (code: string): string => code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)'|\/\*[\s\S]*?\*\/|(?:;|\/\/).*$/gm, (s) => (s[0] === '"' ? '""' : s[0] === "'" ? s : '')).split('\n').map((l) => l.trim().replace(/\s+/g, ' ')).filter(Boolean).join('\n');
 /** A program without its texts and comments. */
 const strip = (code: string, python = false): string =>
   // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment, as // in an address is none in C++.
@@ -219,13 +226,15 @@ const strip = (code: string, python = false): string =>
     : code.replace(/R"(\w*)\([\s\S]*?\)\1"|"(?:[^"\\]|\\.)*"|\/\/.*$/gm, (s) => (s[0] === '/' ? '' : '""')).replace(/\s+/g, ' ').trim();
 
 function checkCode(program: Record<'tr' | 'en', string>, language: string | undefined, bad: (what: string) => void, files?: Lesson['files']): void {
-  if (language && language !== 'python') bad(`has the unknown language "${language}"`);
-  const python = language === 'python';
+  if (language && !['python', 'assembly'].includes(language)) bad(`has the unknown language "${language}"`);
+  const [python, assembly] = [language === 'python', language === 'assembly'];
   for (const lang of ['tr', 'en'] as const) {
     const code = program[lang] ?? '';
-    if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
+    if (assembly) {
+      if (!/^\s*(?:\w+:\s*)?r?jmp\b/im.test(code)) bad(`the ${lang} program needs a round that it stays in, with rjmp`);
+    } else if (python ? !/^ *(?:while True:|pause\(\)|\w+\.(?:run|serve_forever)\()/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" (on a Raspberry Pi also "pause()", "app.run()" or "serve_forever()") and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
   }
-  const bare = (code: string) => strip(code, python);
+  const bare = (code: string) => (assembly ? stripAssembly(code) : strip(code, python));
   if (bare(program.tr) !== bare(program.en)) bad('the two programs differ in more than comments and texts');
   if (!files) return;
   const [tr, en] = [files.tr, files.en].map((list) => [...(list ?? [])].sort(byFileName)) as [ProgramFile[], ProgramFile[]];

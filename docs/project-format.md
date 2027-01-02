@@ -20,8 +20,8 @@ A board has these fields for its program:
 
 | Field | Meaning |
 |---|---|
-| `code` | The program itself: the sketch, or `main.py` |
-| `language` | Left out for an Arduino sketch, `python` for MicroPython |
+| `code` | The program itself: the sketch, `main.py`, `program.S`, or a compiled program |
+| `language` | Left out for an Arduino sketch, `python` for MicroPython, `assembly` or `compiled` for [machine code](machine-code.md) |
 | `files` | Further files, as `{ "name": "src/Lamp.h", "text": "..." }`. Left out when there are none |
 
 A memory card can begin with files:
@@ -35,6 +35,8 @@ What a program writes changes only the card on the desk. The project keeps it wh
 ### Files next to a program
 
 An Arduino sketch follows the rules of the Arduino IDE. Its `.ino` files are joined in the order of their names, behind the program itself. Every `.cpp` and `.c` file beside it and below `src` is read on its own, with the headers that it includes. Files of one's own are included with quotes, `#include "Lamp.h"`.
+
+A program in assembly takes its further files in with `.include "settings.inc"`. A compiled program is one file, `program.hex`: Intel HEX as every tool reads it. Lines in front that begin with `;` keep what an `.elf` file knew besides, such as the names of the functions.
 
 In MicroPython all files lie on the board. `boot.py` runs before the program, `import` finds modules and packages, and `open()` reads the others.
 
@@ -55,6 +57,7 @@ circuit.coff              the circuit; a board has "folder": "uno" in place of i
 uno/uno.ino               the program of a board, a folder that the Arduino IDE opens as it is
 uno/Lamp.h, uno/Lamp.cpp
 pico/main.py              the same in MicroPython
+digispark/program.S       the same in assembly, or program.hex for a compiled program
 libraries/Knob/...        libraries, one folder each
 chips/counter/chip.json   chips of one's own, with chip.c
 ```

@@ -3,6 +3,7 @@ import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Arrivals } from './parts/Arrivals.tsx';
 import { Button } from './parts/Button.tsx';
 import { Icon } from './parts/Icon.tsx';
+import { LoadDoor } from './parts/LoadDoor.tsx';
 import { Report } from './parts/Report.tsx';
 import { UpdateFlag } from './parts/UpdateBox.tsx';
 import { noteTrouble } from './report.ts';
@@ -106,6 +107,7 @@ export function App() {
         <Guard key={route.screen === 'compare' || (route.screen === 'lessons' && !route.id) ? route.screen : routeHash(route)}>{screen}</Guard>
       </main>
       <Arrivals />
+      <LoadDoor />
     </>
   );
 }

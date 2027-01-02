@@ -1,0 +1,324 @@
+{
+ "id": "clock-in-a-cafe",
+ "order": 831,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kafedeki saat",
+  "en": "A clock in a café"
+ },
+ "summary": {
+  "tr": "Kafenin ağı önce bir karşılama sayfası gösterir. Düğmeyle kabul edince saat internetten saati alır.",
+  "en": "The WiFi of the café shows a welcome page first. Accept it with the button and the clock gets the time from the internet."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock in a café",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "nodemcu/devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     -72,
+     26.325
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "seeed/grove-button",
+    "at": [
+     -52.1,
+     -5.775
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cafe",
+    "item": "generic/wifi-router",
+    "at": [
+     55.4,
+     -21.675
+    ],
+    "rot": 0,
+    "props": {
+     "name": "Coff-Cafe",
+     "password": "",
+     "portal": "yes"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "D1"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "display",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "display",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "button",
+     "SIG"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "3V3_3"
+    ],
+    "to": [
+     "button",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GND4"
+    ],
+    "to": [
+     "button",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Parolasız ağ",
+    "en": "A network without a password"
+   },
+   "text": {
+    "tr": "Modemde parola boş, karşılama sayfası açık. Kart ağa girer ama internete çıkamaz: hangi adresi sorarsa sorsun modem onu karşılama sayfasına yollar.",
+    "en": "The router has no password and its welcome page is on. The board gets into the network but not onto the internet: whatever address it asks for, the router sends it to the welcome page."
+   }
+  },
+  {
+   "title": {
+    "tr": "302 ne demek",
+    "en": "What 302 means"
+   },
+   "text": {
+    "tr": "Kart bilinen bir sayfayı ister. 200 gelirse internet var demektir. 302 \"başka adrese bak\" demektir ve adres Location satırında yazar. Telefonun da kafede bu sayfayı böyle bulur.",
+    "en": "The board asks for a page that it knows. 200 means that there is internet. 302 means \"look at another address\", and the line Location names it. Your phone finds the page of a café in the same way."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kararı insan verir",
+    "en": "A person decides"
+   },
+   "text": {
+    "tr": "Kuralları kabul etmek kartın işi değildir, bu yüzden düğmeyi bekler. Ekranda dört çizgi durur. Gerçek bir kafede sayfanın alanları başkadır: önce sayfayı aç, neye evet dediğini oku.",
+    "en": "Accepting rules is not up to the board, so it waits for the button. The display shows four dashes. In a real café the page has other fields: open it first and read what you say yes to."
+   },
+   "pins": [
+    [
+     "button",
+     "SIG"
+    ],
+    [
+     "button",
+     "VCC"
+    ],
+    [
+     "button",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat gelir",
+    "en": "The time arrives"
+   },
+   "text": {
+    "tr": "Düğmeye basınca kart formu yollar, sonra bir zaman sunucusuna sorar (NTP). Sunucu Greenwich saatini verir; HOURS_AHEAD senin ülkenin kaç saat ileride olduğudur, Türkiye için 3.",
+    "en": "When you press the button the board sends the form and then asks a time server (NTP). The server gives the time of Greenwich; HOURS_AHEAD says how many hours your country is ahead, 3 for Türkiye."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n#include <TM1637Display.h>\n#include <time.h>\n\nconst int BUTTON_PIN = D5;\nconst int HOURS_AHEAD = 3;\nconst uint8_t DASHES[] = {SEG_G, SEG_G, SEG_G, SEG_G};\n\nTM1637Display display(D1, D2);\nString welcomePage;                       // boşsa kabul edilecek bir şey yok\n\nvoid lookForInternet() {\n  WiFiClient line;\n  HTTPClient http;\n  const char* wanted[] = {\"Location\"};\n  http.begin(line, \"http://example.com/\");\n  http.collectHeaders(wanted, 1);\n  int answer = http.GET();\n  Serial.printf(\"Yanıt: %d\\n\", answer);\n  if (answer == 302) {\n    welcomePage = http.header(\"Location\");\n    Serial.println(\"Karşılama sayfası: \" + welcomePage);\n  }\n  http.end();\n}\n\nvoid acceptRules() {\n  WiFiClient line;\n  HTTPClient http;\n  http.begin(line, welcomePage + \"accept\");\n  http.addHeader(\"Content-Type\", \"application/x-www-form-urlencoded\");\n  http.POST(\"accept=yes\");                // sayfadaki düğmenin yolladığı\n  http.end();\n  welcomePage = \"\";\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  display.setBrightness(4);\n  display.setSegments(DASHES);\n  WiFi.begin(\"Coff-Cafe\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  lookForInternet();\n  if (welcomePage == \"\") configTime(HOURS_AHEAD * 3600, 0, \"pool.ntp.org\");\n}\n\nvoid loop() {\n  if (welcomePage != \"\" && digitalRead(BUTTON_PIN)) {\n    acceptRules();\n    configTime(HOURS_AHEAD * 3600, 0, \"pool.ntp.org\");\n  }\n\n  time_t now = time(nullptr);\n  if (now > 1000000000) {                 // saat gelmeden önce 1970 yazar\n    tm* local = localtime(&now);\n    display.showNumberDecEx(local->tm_hour * 100 + local->tm_min, 0b01000000, true);\n  }\n  delay(100);\n}\n",
+  "en": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n#include <TM1637Display.h>\n#include <time.h>\n\nconst int BUTTON_PIN = D5;\nconst int HOURS_AHEAD = 3;\nconst uint8_t DASHES[] = {SEG_G, SEG_G, SEG_G, SEG_G};\n\nTM1637Display display(D1, D2);\nString welcomePage;                       // empty: nothing to accept\n\nvoid lookForInternet() {\n  WiFiClient line;\n  HTTPClient http;\n  const char* wanted[] = {\"Location\"};\n  http.begin(line, \"http://example.com/\");\n  http.collectHeaders(wanted, 1);\n  int answer = http.GET();\n  Serial.printf(\"Answer: %d\\n\", answer);\n  if (answer == 302) {\n    welcomePage = http.header(\"Location\");\n    Serial.println(\"Welcome page: \" + welcomePage);\n  }\n  http.end();\n}\n\nvoid acceptRules() {\n  WiFiClient line;\n  HTTPClient http;\n  http.begin(line, welcomePage + \"accept\");\n  http.addHeader(\"Content-Type\", \"application/x-www-form-urlencoded\");\n  http.POST(\"accept=yes\");                // what the button of the page sends\n  http.end();\n  welcomePage = \"\";\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  display.setBrightness(4);\n  display.setSegments(DASHES);\n  WiFi.begin(\"Coff-Cafe\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  lookForInternet();\n  if (welcomePage == \"\") configTime(HOURS_AHEAD * 3600, 0, \"pool.ntp.org\");\n}\n\nvoid loop() {\n  if (welcomePage != \"\" && digitalRead(BUTTON_PIN)) {\n    acceptRules();\n    configTime(HOURS_AHEAD * 3600, 0, \"pool.ntp.org\");\n  }\n\n  time_t now = time(nullptr);\n  if (now > 1000000000) {                 // before the time arrives it says 1970\n    tm* local = localtime(&now);\n    display.showNumberDecEx(local->tm_hour * 100 + local->tm_min, 0b01000000, true);\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Modemin fişini çekersen saat durur mu?",
+    "en": "Does the clock stop when you unplug the router?"
+   },
+   "answer": {
+    "tr": "Hayır. Kart saati bir kez aldıktan sonra kendisi sayar, yalnız arada bir yeniden sorar. Günlerce sormazsa birkaç saniye kayar.",
+    "en": "No. Once it has the time the board counts by itself and only asks again now and then. Without asking for days it is a few seconds off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": [
+    "Answer: 302",
+    "Welcome page: http://192.168.1.1/"
+   ],
+   "packets": [
+    "DNS",
+    "HTTP"
+   ],
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": true,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": false,
+    "display.3b": false,
+    "display.3c": false,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "packets": [
+    "HTTP",
+    "NTP"
+   ],
+   "noted": "clock of your computer"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "lit": {
+    "display.0a": false,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  }
+ ]
+}

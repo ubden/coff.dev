@@ -19,7 +19,7 @@ interface Props {
   project: Project;
   placed: Placed;
   item: Item;
-  language: Language;
+  language: Spoken;
   /** The program of the board as it stands in the editor. */
   source: string;
   onWrite: (edit: Edit) => void;
@@ -29,6 +29,8 @@ interface Props {
   onClose: () => void;
 }
 
+/** Programs for the chip itself take no libraries. */
+type Spoken = Exclude<Language, 'assembly' | 'compiled'>;
 const LANGUAGE = { arduino: 'Arduino', python: 'MicroPython', linux: 'Python 3' } as const;
 /** More than this helps nobody to choose. */
 const FEW = 4;
@@ -176,7 +178,7 @@ export function Libraries({ project, placed, item, language, source, onWrite, on
   );
 }
 
-function Heads({ heads, language, onWrite }: { heads: readonly string[]; language: Language; onWrite: (head: string) => void }) {
+function Heads({ heads, language, onWrite }: { heads: readonly string[]; language: Spoken; onWrite: (head: string) => void }) {
   const text = useText();
   const list = (some: readonly string[]) => (
     <ul className="library-heads">
@@ -202,7 +204,7 @@ function Heads({ heads, language, onWrite }: { heads: readonly string[]; languag
 }
 
 /** A library that is built in: how a program gets it, on which boards, and where it can be seen at work. */
-function Ready({ library, item, language, onWrite, onBlock }: { library: BuiltIn; item: Item; language: Language; onWrite: (head: string) => void; onBlock: (block: Block) => void }) {
+function Ready({ library, item, language, onWrite, onBlock }: { library: BuiltIn; item: Item; language: Spoken; onWrite: (head: string) => void; onBlock: (block: Block) => void }) {
   const text = useText();
   const examples = useExamples();
   const blocks = useBlocks();
@@ -249,7 +251,7 @@ interface OwnProps {
   inside: boolean;
   project: Project;
   item: Item;
-  language: Language;
+  language: Spoken;
   onWrite: (head: string) => void;
   onOpen: Props['onOpen'];
   onExample: (example: LibraryExample) => void;

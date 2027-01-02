@@ -11,7 +11,7 @@ import { GFX } from './gfx.ts';
 import { GLOW } from './glow.ts';
 import { HEAT } from './heat.ts';
 import { LIGHTS } from './lights.ts';
-import { LINK } from './link.ts';
+import { LINK, LINK_WIFI } from './link.ts';
 import { MEASURE } from './measure.ts';
 import { MOTION } from './motion.ts';
 import { NET } from './net.ts';
@@ -38,6 +38,7 @@ export const HEADERS: Record<string, Library> = {
   'driver/spi_common.h': ESP_SPI_COMMON,
   'driver/spi_slave.h': ESP_SPI_SLAVE,
   'CoffLink.h': LINK,
+  'CoffLinkWiFi.h': LINK_WIFI,
   'Servo.h': SERVO,
   'ESP32Servo.h': ESP32_SERVO,
   'Adafruit_GFX.h': { ...GFX, classes: CANVASES },

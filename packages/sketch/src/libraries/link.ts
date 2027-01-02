@@ -1,7 +1,10 @@
 import { isFlat, isPulse, type PinHand } from '@coff/project';
+import { charsText } from '../compile.ts';
 import { byName, CORE, memory, SERIAL_METHODS, SerialLine, takes } from '../core.ts';
 import type { Library } from '../library.ts';
-import type { Machine } from '../machine.ts';
+import type { Machine, Ref } from '../machine.ts';
+import { until } from './net-base.ts';
+import type { Client } from './net-client.ts';
 import { repeat } from './tools-help.ts';
 
 // The library that shows a real board in the drawing, spoken by a simulated one. firmware/coff-link/PROTOCOL.md
@@ -36,20 +39,20 @@ interface Told {
 
 /** The state of one conversation. */
 class Talk {
-  readonly line: SerialLine;
+  readonly line: SerialLine | Client;
   asked = false;
   private count = 0;
   private next = 0;
   private full = 0;
   private readonly said = new Map<number, string>();
 
-  constructor(line: SerialLine) {
+  constructor(line: SerialLine | Client) {
     this.line = line;
   }
 
   /** STX, a question mark and the end of the line. Everything else belongs to the program. */
   hear(m: Machine): void {
-    const { inbox } = m.world;
+    const inbox = this.line.inbox(m);
     if (inbox[0] !== START.charCodeAt(0)) return;
     if (inbox.length < 3) return;
     const [, what, end] = inbox;
@@ -149,14 +152,21 @@ class Talk {
 /** The object with the name CoffLink. It lives as long as the program, its conversations as long as one run. */
 class CoffLink {
   private readonly talks = new WeakMap<Machine, Talk>();
+  private ended = false;
 
-  begin(m: Machine, line = byName(m, SerialLine)): void {
+  begin(m: Machine, line: SerialLine | Client | undefined = byName(m, SerialLine)): void {
     if (line) this.talks.set(m, new Talk(line));
+  }
+
+  end(m: Machine): void {
+    this.talks.delete(m);
+    this.ended = true;
   }
 
   update(m: Machine): void {
     const talk = this.talks.get(m);
     takes(m, 12, 1);
+    if (!talk && this.ended) return;
     if (!talk) return m.world.note('coff link', 'CoffLink.begin(); yazılmadığı için CoffLink bir şey yapmıyor. Onu setup içine yaz.', 'CoffLink does nothing because CoffLink.begin(); is missing. Write it into setup.');
     talk.hear(m);
     talk.tell(m);
@@ -182,7 +192,8 @@ export const LINK: Library = {
       make: {},
       methods: {
         'void begin()': (m: Machine, l: CoffLink) => l.begin(m),
-        'void begin(Stream line)': (m: Machine, l: CoffLink, line: SerialLine) => l.begin(m, line),
+        'void begin(Stream line)': (m: Machine, l: CoffLink, line: SerialLine | Client) => l.begin(m, line),
+        'void end()': (m: Machine, l: CoffLink) => l.end(m),
         'void update()': (m: Machine, l: CoffLink) => l.update(m),
         'void delay(unsigned long ms)': (m: Machine, l: CoffLink, ms: number) => l.delay(m, ms),
         'void analogWrite(uint8_t pin, int value)': (m: Machine, _: CoffLink, pin: number, value: number) => write!(m, pin as never, value as never),
@@ -191,4 +202,35 @@ export const LINK: Library = {
     },
   },
   objects: { CoffLink: ['CoffLinkClass', () => new CoffLink()] },
+};
+
+/**
+ * The same for boards with WiFi. A simulated board opens no door for it: nobody in the lab would knock there,
+ * and the drawing knows its pins already. So the program goes on, and a note says what it does on a real board.
+ */
+export const LINK_WIFI: Library = {
+  needs: ['CoffLink.h', 'WiFi.h'],
+  lacks: (macros) =>
+    macros.ESP32 || macros.ESP8266 || macros.ARDUINO_ARCH_RP2040
+      ? undefined
+      : { tr: 'CoffLinkWiFi ESP32, ESP8266 ve Pico W içindir. Bu kartta CoffLink.h kullan ve kartı USB kablosuyla bağla.', en: 'CoffLinkWiFi is for ESP32, ESP8266 and Pico W. Use CoffLink.h with this board and connect it with the USB cable.' },
+  classes: {
+    CoffLinkWiFiClass: {
+      make: {},
+      methods: {
+        'bool begin(const char* password, uint16_t port = 2633)': (m: Machine, _: unknown, password: Ref, port: number) => {
+          const size = charsText(m, password).length;
+          if (size < 8 || size > 64) {
+            m.world.note('coff link password', 'CoffLinkWiFi.begin(…) içindeki parola 8 ile 64 işaret arasında olmalı.', 'The password in CoffLinkWiFi.begin(…) needs 8 to 64 signs.');
+            return 0;
+          }
+          m.world.note('coff link wifi', `CoffLinkWiFi gerçek kart içindir: orada ${port} numaralı kapıyı açar ve pinlerini Coff.dev'e WiFi üzerinden anlatır. Buradaki kartın pinleri zaten canlı.`, `CoffLinkWiFi is for a real board: there it opens port ${port} and tells Coff.dev over WiFi what its pins do. The pins of the board here are live already.`);
+          return 1;
+        },
+        'void update()': (m: Machine) => takes(m, 12, 1),
+        'void delay(unsigned long ms)': (m: Machine, _: unknown, ms: number) => until(m, m.time / 1e6 + ms / 1000),
+      },
+    },
+  },
+  objects: { CoffLinkWiFi: ['CoffLinkWiFiClass', () => ({})] },
 };

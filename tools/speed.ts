@@ -32,11 +32,12 @@ function load(id: string): Item {
 const listed = (project: Project): Item[] => project.items.filter((i) => !isOwn(i.item)).map((i) => load(i.item));
 
 const GROUPS: Record<string, string> = { avr: 'Arduino (AVR)', esp32: 'ESP32', esp8266: 'ESP8266', rp2040: 'Raspberry Pi Pico', none: 'No board' };
-const groupOf = (project: Project, python: boolean): string => {
+const WRITTEN: Record<string, string> = { python: ', MicroPython', assembly: ', machine code' };
+const groupOf = (project: Project, language: string | undefined): string => {
   const boards = listed(project).filter((i) => i.kind === 'board');
   if (boards.length > 1) return 'Several boards';
   const family = boards[0] ? (boardOf(boards[0])?.chip.family ?? 'other') : 'none';
-  return `${GROUPS[family] ?? 'Other boards'}${python ? ', MicroPython' : ''}`;
+  return `${GROUPS[family] ?? 'Other boards'}${WRITTEN[language ?? ''] ?? ''}`;
 };
 
 interface Run {
@@ -52,7 +53,7 @@ function measure(id: string, lesson: Pick<Lesson, 'project' | 'code' | 'language
   trial.run(0.05);
   const [from, start] = [trial.rig.bench.time, performance.now()];
   trial.run(seconds);
-  return { id, group: groupOf(lesson.project, lesson.language === 'python'), speed: (trial.rig.bench.time - from) / ((performance.now() - start) / 1000) };
+  return { id, group: groupOf(lesson.project, lesson.language), speed: (trial.rig.bench.time - from) / ((performance.now() - start) / 1000) };
 }
 
 /** An Uno and a Blue Pill, each with a program, and a ladder of resistors and capacitors that gives 200 nets. */

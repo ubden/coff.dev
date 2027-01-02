@@ -1,7 +1,7 @@
 import type { Target } from '@coff/canvas';
 import { hasContacts, lessonProject, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
 import { fitRobot, type Fit } from '@coff/robot';
-import { speaksPython } from '@coff/sketch';
+import { boardOf, speaksChip, speaksPython } from '@coff/sketch';
 import type { Floor, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { holdWith } from '../grasp.ts';
@@ -19,7 +19,8 @@ import { SoundSwitch } from './SoundSwitch.tsx';
 
 function withProgram({ code, files, language }: Lesson, project: Project, lang: 'tr' | 'en', items: Items): Project {
   const board = project.items.find((i) => items.get(i.item)?.kind === 'board');
-  if (!code || (language && !(board && speaksPython(items.get(board.item)!)))) return project;
+  const item = board && items.get(board.item);
+  if (!code || (language && !(item && (language === 'assembly' ? speaksChip(boardOf(item)) : speaksPython(item))))) return project;
   return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(files && { files: files[lang] }), ...(language && { language }) } : i)) };
 }
 

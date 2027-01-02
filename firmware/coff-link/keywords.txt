@@ -1,5 +1,6 @@
 # Words that the Arduino IDE colours
 CoffLink	KEYWORD1
+CoffLinkWiFi	KEYWORD1
 begin	KEYWORD2
 update	KEYWORD2
 delay	KEYWORD2

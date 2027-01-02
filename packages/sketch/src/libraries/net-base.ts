@@ -3,9 +3,10 @@ import { paramsOf } from '../compile.ts';
 import { takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import { FnRef, Ref, type Machine, type World } from '../machine.ts';
-import { HOME_NAME, HOME_PASSWORD } from '../net.ts';
+import { rangeOf, rangeOfHost } from '../net-range.ts';
 import type { Host } from '../net-way.ts';
 import type { Type } from '../types.ts';
+import { wayOut } from './net-why.ts';
 
 /** Second of the circuit in which the program is. */
 export const clock = (m: Machine): number => (m.world as World & { at?: number }).at ?? m.time / 1e6;
@@ -42,20 +43,43 @@ export function inNetwork(m: Machine): boolean {
   const host = hostOf(m);
   net.tend(clock(m));
   if (host.networks.length) return true;
-  const wish = host.wish;
-  if (!wish) m.world.note('no network', `Kart henüz bir ağda değil. Önce WiFi.begin("${HOME_NAME}", "${HOME_PASSWORD}"); yaz ve bağlanmasını bekle.`, `The board is in no network yet. Write WiFi.begin("${HOME_NAME}", "${HOME_PASSWORD}"); first and wait until it has joined.`);
+  const { wish } = host;
+  const { words } = net;
+  if (!wish) m.world.note('no network', `Kart henüz bir ağda değil. Önce WiFi.begin("${words.name}", "${words.password}"); yaz ve bağlanmasını bekle.`, `The board is in no network yet. Write WiFi.begin("${words.name}", "${words.password}"); first and wait until it has joined.`);
   else if (wish.standing === 'trying') m.world.note('too early', 'Program WiFi bağlanmadan önce ağa bir şey gönderdi. Bağlanmasını bekle: while (WiFi.status() != WL_CONNECTED) delay(500);', 'The program sent something before the WiFi was connected. Wait for it: while (WiFi.status() != WL_CONNECTED) delay(500);');
   return false;
 }
 
 /** Tells once that an address leads out of this lab. */
-export const noInternet = (m: Machine, name: string): void =>
+export function noInternet(m: Machine, name: string): void {
+  const host = hostOf(m);
+  const { far } = m.world.net;
+  if (host.link && !wayOut(m.world, host, 'internet', name)) return;
+  // It has said itself why nothing went out.
+  if (far?.on) return;
+  if (far) return far.hint(host, `internet ${name}`, `"${name}" internette. Bu proje için internet kapalı, bu yüzden istek burada başarısız olur. Gerçek kartta çalışır. Açmak istersen Ağ penceresindeki "İnternet" düğmesine bas. Masadaki kartlara her zaman ulaşabilirsin.`, `"${name}" is on the internet, which is shut for this project, so the request fails here. It works on a real board. To open it press "Internet" in the Network window. Boards on the desk can always be reached.`);
   m.world.note(`internet ${name}`, `"${name}" internette. Bu laboratuvar internete çıkmaz ve cevap da uydurmaz, bu yüzden istek burada başarısız olur. Gerçek kartta çalışır. Masadaki kartlara ise ulaşabilirsin.`, `"${name}" is on the internet. This lab does not go there and makes up no answers, so the request fails here. It works on a real board. Boards on the desk can be reached.`);
+}
+
+/** What nobody here has may be the address of a device that the person really has, and that needs a yes. */
+export const orAtHome = (world: World, name: string): [tr: string, en: string] =>
+  world.net.far && rangeOf(name) === 'local' ? [' Evindeki gerçek bir cihazsa Ağ penceresinin "İnternet" bölümünde önce interneti aç, sonra listeden bu adrese izin ver.', ' If it is a real device in your home, first open the internet under "Internet" in the Network window, then allow this address in the list.'] : ['', ''];
+/** Says that nobody is at an address. */
+export function lostOne(world: World, host: Host, name: string, tr: string, en: string): void {
+  const [moreTr, moreEn] = orAtHome(world, name);
+  if (moreTr) world.net.far!.hint(host, `lost ${name}`, tr + moreTr, en + moreEn);
+  else world.note(`lost ${name}`, tr, en);
+}
 
 /** Why nobody answered at an address. */
 export function explain(m: Machine, why: 'lost' | 'refused', name: string, port: number): void {
+  const { net } = m.world;
+  const host = hostOf(m);
+  // About the internet, and about an address that no board here can have, the way out has spoken already.
+  if (net.open(host) && (net.far!.allows(name, port) || rangeOfHost(name) === 'public' || net.far!.isPretended(name) || (rangeOf(name) === 'local' && !net.near(host, name)))) return;
+  if (net.wayOut(host) === 'page' && !net.near(host, name)) return void wayOut(m.world, host, 'internet');
   if (why === 'refused') m.world.note(`refused ${name} ${port}`, `${name} adresinde bir kart var, ama ${port} numaralı kapıda dinlemiyor. O kartın programında server.begin(); var mı, kapı numarası aynı mı?`, `There is a board at ${name}, but it does not listen at port ${port}. Does its program have server.begin(); and the same port?`);
-  else m.world.note(`lost ${name}`, `Bu ağda ${name} adresinde kimse yok. Öteki kartın adresini Serial.println(WiFi.localIP()); ile öğren.`, `Nobody in this network has the address ${name}. Find the address of the other board with Serial.println(WiFi.localIP());`);
+  else lostOne(m.world, host, name, `Bu ağda ${name} adresinde kimse yok. Öteki kartın adresini Serial.println(WiFi.localIP()); ile öğren.`, `Nobody in this network has the address ${name}. Find the address of the other board with Serial.println(WiFi.localIP());`);
 }
 
 /** A text as the old kind: a list of letters with a zero at the end. */
@@ -141,6 +165,6 @@ export const ADDRESS: Library = {
       },
     },
   },
-  objects: { INADDR_NONE: ['IPAddress', () => new Ip(255, 255, 255, 255)] },
+  objects: { INADDR_NONE: ['IPAddress', () => new Ip(255, 255, 255, 255)], INADDR_ANY: ['IPAddress', () => new Ip()] },
   code: 'void net_turn_(NetTurn_* turn, void (*work)()) { turn->start_(); work(); turn->end_(); }',
 };

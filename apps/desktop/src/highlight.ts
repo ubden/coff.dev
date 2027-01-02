@@ -2,11 +2,14 @@ import { highlight, type Ink, type Piece } from '@coff/project';
 
 export { highlight, type Ink, type Piece };
 
-let last: { source: string; python: boolean; pieces: Piece[] } | undefined;
+/** What a program is written in, as far as its colours go. False: an Arduino sketch. */
+export type Written = Parameters<typeof highlight>[1];
+
+let last: { source: string; written: Written; pieces: Piece[] } | undefined;
 
 /** The same for the program that is being written: after each key several parts of the editor ask for it. */
-export function piecesOf(source: string, python: boolean): Piece[] {
-  if (last?.source !== source || last.python !== python) last = { source, python, pieces: highlight(source, python) };
+export function piecesOf(source: string, written: Written): Piece[] {
+  if (last?.source !== source || last.written !== written) last = { source, written, pieces: highlight(source, written) };
   return last.pieces;
 }
 

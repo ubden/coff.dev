@@ -102,6 +102,31 @@ The library only looks at the first byte that waits. When it is not `STX`, it be
 
 A program that reads everything itself can catch the question before the library does. Send it only when no hello came on its own.
 
+## Over WiFi
+
+`CoffLinkWiFi.h` and the file for a [Raspberry Pi](../coff-link-pi) send the same frames over the network. The board opens a door, TCP port `2633` unless the program chooses another one, and the computer calls it. Nobody searches for boards: the person types the address.
+
+First both sides show that they know the password. All of this is text, each line ends with `LF`, and a number is 16 random bytes as 32 small hexadecimal digits, new for every call.
+
+```
+board     CoffLink 1 <number of the board>
+computer  <number of the computer> <proof>
+board     ok <proof>
+```
+
+- The proof of the computer is HMAC-SHA256 with the password as the key over the text `computer <number of the board> <number of the computer>`, as 64 small hexadecimal digits. The proof of the board is the same over `board <number of the board> <number of the computer>`.
+- When the proof does not fit, the board says `no`, closes, and takes no other call for a second.
+- When another computer is connected already, the board says `CoffLink busy` in place of the first line and closes.
+- The computer checks the proof of the board as well. When it does not fit, it closes: somebody else may be waiting for passwords there.
+- A greeting that takes longer than 5 seconds is over.
+- A password has 8 to 64 bytes in UTF-8.
+
+Example with the password `coffcoff`, the numbers `00112233445566778899aabbccddeeff` of the board and `ffeeddccbbaa99887766554433221100` of the computer: the computer sends the proof `41addea01adc9e665a8419f7af036d9953775c8c08966809ecb4c66a26738651`, the board answers with `6c17988d07973a3abe119e2adeed8261d4c1afb07725321eeb59ab6d6dc54c04`.
+
+After that come the frames of this page and nothing else. What the program writes with `Serial.print` stays on the cable. The computer sends a single `LF` each second. When the board has heard nothing for 5 seconds, it hangs up, so that it does not wait for a computer that is gone.
+
+The password is never sent, but nothing is encrypted: whoever can read along in your network sees what the pins do. Nobody can switch anything over this line.
+
 ## Boards that Coff.dev plays
 
 A program with this library also runs on the simulated boards of Coff.dev. There it says nothing until somebody asks, because the drawing knows the pins already. As the name of the board it sends the one of the catalogue, for example `b=arduino/uno-r3`.

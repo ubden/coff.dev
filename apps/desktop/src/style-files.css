@@ -33,6 +33,11 @@
 .file-find li code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; font-family: var(--mono); }
 .file-find mark { border-radius: 3px; background: color-mix(in srgb, var(--caution) 34%, transparent); color: inherit; }
 
+/* Beside the button of the libraries there is room for the words of one of the two. */
+@container code-files (max-width: 560px) {
+  .open-compiled:has(~ .file-libraries) { padding: 0 7px; }
+  .open-compiled:has(~ .file-libraries) span { display: none; }
+}
 @container code-files (max-width: 430px) {
   .file-libraries span { display: none; }
   .file-libraries { padding: 0 7px; }

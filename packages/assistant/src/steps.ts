@@ -1,5 +1,5 @@
 import type { Lang } from '@coff/catalog';
-import { isMoment, isUuid, type Called, type Check, type Hands } from '@coff/project';
+import { isMoment, isUuid, type Called, type Check, type Hands, type Visit } from '@coff/project';
 import { handsOf } from './hands.ts';
 
 /** A step of a test: what hands do, how long it runs, and what can be seen then. */
@@ -15,7 +15,7 @@ const texts = (v: unknown): boolean => typeof v === 'string' || (Array.isArray(v
 const range = (v: unknown): boolean => Array.isArray(v) && v.length === 2 && v.every(number) && v[0]! <= v[1]!;
 
 const VISIT = ['address', 'network', 'password', 'method', 'body'];
-const isVisit = (v: unknown): boolean => typeof v === 'object' && v !== null && Object.entries(v).every(([key, x]) => VISIT.includes(key) && typeof x === 'string') && /^https?:\/\/\S+$/.test((v as { address?: string }).address ?? '');
+const isVisit = (v: unknown): boolean => typeof v === 'object' && v !== null && Object.entries(v).every(([key, x]) => VISIT.includes(key) && typeof x === 'string') && ((v as Visit).address === undefined ? !!(v as Visit).network : /^https?:\/\/\S+$/.test((v as Visit).address!));
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 /** What the phone can do with a device that has Bluetooth LE. */
@@ -52,8 +52,9 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   hides: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   drawn: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
   noted: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
-  visit: { fits: isVisit, names: 'none', as: ['{"address": "http://192.168.1.100/"} gibi bir nesne. Kartın kendi ağı için "network" ve "password", form için "method" ve "body" eklenir', 'an object such as {"address": "http://192.168.1.100/"}. Add "network" and "password" for a network of the board, "method" and "body" for a form'] },
+  visit: { fits: isVisit, names: 'none', as: ['{"address": "http://192.168.1.100/"} gibi bir nesne. Kartın kendi ağı için "network" ve "password", form için "method" ve "body" eklenir. "network" yazıp "address" yazmazsan telefon yalnız ağa girer', 'an object such as {"address": "http://192.168.1.100/"}. Add "network" and "password" for a network of the board, "method" and "body" for a form. With "network" and no "address" the phone only joins'] },
   page: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  packets: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi. Her biri "DNS" gibi bir paket türü ya da Ağ penceresinde yazan sözlerdir', 'a text or a list of texts. Each is a kind of packet such as "DNS", or words as the Network window shows them'] },
   bluetooth: { fits: isBluetooth, names: 'none', as: ['{"connect": "Lamba", "write": {"2a56": 1}} gibi bir nesne. "hear" değişiklikleri dinler, "leave" bağlantıyı keser, "away" telefonun kaç metre uzakta olduğunu söyler, "beacon" telefonu vericiye çevirir. Değerler UUID ile adlandırılır', 'an object such as {"connect": "Lamp", "write": {"2a56": 1}}. "hear" listens to changes, "leave" ends the connection, "away" says how many metres away the phone is, "beacon" lets the phone call out itself. Values go by their UUID'] },
   values: { fits: isValues, names: 'none', as: ['{"2a19": [80, 90]} gibi bir nesne: bir değerin UUID\'si ve [en az, en çok] ya da bir yazı', 'an object such as {"2a19": [80, 90]}: the UUID of a value with [least, most] or a text'] },
   looks: { fits: (v) => typeof v === 'string' && /\.png$/i.test(v), names: 'part', as: ['bir PNG dosyasının adı', 'the name of a PNG file'] },
@@ -100,7 +101,7 @@ export function readSteps(data: unknown, called: Called, lang: Lang): { steps: S
         else if (typeof does === 'string') bad(`${who}: ${does}`);
         else hands[uid!] = does!;
       }
-    if (words.page !== undefined && words.visit === undefined) bad(t('"page" için "visit" gerekir: telefon hangi adresi açacak', '"page" needs "visit": which address does the phone open'));
+    if (words.page !== undefined && (words.visit as Visit | undefined)?.address === undefined) bad(t('"page" için "visit" gerekir: telefon hangi adresi açacak', '"page" needs "visit": which address does the phone open'));
     if (changed !== undefined && !(Array.isArray(changed) && changed.every((x) => typeof x === 'string'))) bad(t('"changed" parça adlarından bir liste olmalı', '"changed" has to be a list of names of parts'));
     else for (const who of (changed ?? []) as string[]) if (called.part(who) === undefined) nobody(who);
     return {

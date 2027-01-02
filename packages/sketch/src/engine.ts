@@ -1,8 +1,9 @@
+import type { OtherLanguage } from '@coff/project';
 import type { World } from './machine.ts';
 import type { Problem } from './problem.ts';
 
-/** Languages in which a board can be programmed. */
-export type Language = 'arduino' | 'python';
+/** Languages in which a board can be programmed. The last two are for the chip itself: what a person writes in assembly, and what was compiled elsewhere. */
+export type Language = 'arduino' | OtherLanguage;
 
 /** A program at work on the chip of a board. */
 export interface Engine {

@@ -3,6 +3,7 @@ import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { STRING } from '../types.ts';
 import { chars, clock, hostOf, poll, until } from './net-base.ts';
+import { wayOut } from './net-why.ts';
 
 /** Seconds that a time server needs for its answer. */
 const ANSWER = 0.05;
@@ -26,11 +27,12 @@ interface Clock {
   /** The time since 1970 minus the time of the circuit. Undefined: nobody has told the board what time it is. */
   ahead: number | undefined;
   asked: boolean;
+  server: string;
 }
 const clocks = new WeakMap<Machine, Clock>();
 const clockIn = (m: Machine): Clock => {
   let c = clocks.get(m);
-  if (!c) clocks.set(m, (c = { zone: { offset: 0, name: 'GMT' }, ahead: undefined, asked: false }));
+  if (!c) clocks.set(m, (c = { zone: { offset: 0, name: 'GMT' }, ahead: undefined, asked: false, server: '' }));
   return c;
 };
 
@@ -39,8 +41,7 @@ export function timeServer(m: Machine): boolean {
   const { net } = m.world;
   net.tend(clock(m));
   const { link } = hostOf(m);
-  if (link && !net.atHome(link.to)) m.world.note('time home', 'Saat bilgisi yalnız ev ağından gelir. Başka bir kartın açtığı ağda internet saati olmaz.', 'The time only comes over the home network. The network of another board has no clock from the internet.');
-  if (!net.atHome(link?.to)) return false;
+  if (!link || !wayOut(m.world, hostOf(m), 'time', clockIn(m).server || 'pool.ntp.org')) return false;
   m.world.note('time from', 'Saat burada internetten değil, bilgisayarının saatinden gelir. Gerçek kartta internetteki bir saat sunucusundan gelir.', 'The time here comes from the clock of your computer, not from the internet. On a real board it comes from a time server on the internet.');
   return true;
 }
@@ -50,7 +51,7 @@ function now(m: Machine): number {
   const c = clockIn(m);
   const { link } = hostOf(m);
   // The board asks by itself again and again until it is in a network.
-  if (c.ahead === undefined && c.asked && link && clock(m) >= link.since + ANSWER && timeServer(m)) c.ahead = m.world.net.clock() - clock(m);
+  if (c.ahead === undefined && c.asked && link && clock(m) >= link.since + ANSWER && timeServer(m)) c.ahead = m.world.net.time(hostOf(m), c.server, clock(m) - ANSWER) - clock(m);
   return Math.floor(c.ahead === undefined ? m.time / 1e6 : c.ahead + clock(m));
 }
 
@@ -168,9 +169,9 @@ const shared = (m: Machine): Ref => {
   if (!r) kept.set(m, (r = new Ref([new Array<number>(9).fill(0)], 0)));
   return r;
 };
-const start = (m: Machine, zone: Zone): number => {
+const start = (m: Machine, zone: Zone, server: string): number => {
   const c = clockIn(m);
-  c.zone = zone;
+  Object.assign(c, { zone, server });
   c.asked = true;
   now(m);
   return 0;
@@ -183,9 +184,9 @@ export const TIME: Library = {
   code: `struct tm { int tm_sec; int tm_min; int tm_hour; int tm_mday; int tm_mon; int tm_year; int tm_wday; int tm_yday; int tm_isdst; };
 struct timeval { long tv_sec; long tv_usec; };`,
   functions: {
-    'void configTime(long offset, int summer, text server, text server2 = "", text server3 = "")': (m: Machine, offset: number, summer: number) => start(m, { offset: offset + summer, name: '' }),
-    'void configTime(text zone, text server, text server2 = "", text server3 = "")': (m: Machine, zone: string) => start(m, readZone(zone)),
-    'void configTzTime(text zone, text server, text server2 = "", text server3 = "")': (m: Machine, zone: string) => start(m, readZone(zone)),
+    'void configTime(long offset, int summer, text server, text server2 = "", text server3 = "")': (m: Machine, offset: number, summer: number, server: string) => start(m, { offset: offset + summer, name: '' }, server),
+    'void configTime(text zone, text server, text server2 = "", text server3 = "")': (m: Machine, zone: string, server: string) => start(m, readZone(zone), server),
+    'void configTzTime(text zone, text server, text server2 = "", text server3 = "")': (m: Machine, zone: string, server: string) => start(m, readZone(zone), server),
     'int setenv(text name, text value, int over)': (m: Machine, name: string, value: string) => {
       if (name === 'TZ') clockIn(m).zone = readZone(value);
       return 0;
@@ -258,9 +259,11 @@ class NtpClock {
   private ahead: number | undefined;
   private asked = -Infinity;
   begun = false;
-  constructor(offset = 0, every = 60000) {
+  server: string;
+  constructor(offset = 0, every = 60000, server = 'pool.ntp.org') {
     this.offset = offset;
     this.every = every / 1000;
+    this.server = server;
   }
   set(): number {
     return Number(this.ahead !== undefined);
@@ -279,7 +282,7 @@ class NtpClock {
     }
     this.asked = at;
     return until(m, at + ANSWER, () => {
-      this.ahead = m.world.net.clock() - clock(m);
+      this.ahead = m.world.net.time(hostOf(m), this.server, at) - clock(m);
       return 1;
     });
   }
@@ -296,9 +299,9 @@ export const NTP_CLIENT: Library = {
       make: {
         '(WiFiUDP udp)': () => new NtpClock(),
         '(WiFiUDP udp, long offset)': (_m: Machine, _u: unknown, offset: number) => new NtpClock(offset),
-        '(WiFiUDP udp, text server)': () => new NtpClock(),
-        '(WiFiUDP udp, text server, long offset)': (_m: Machine, _u: unknown, _s: string, offset: number) => new NtpClock(offset),
-        '(WiFiUDP udp, text server, long offset, unsigned long every)': (_m: Machine, _u: unknown, _s: string, offset: number, every: number) => new NtpClock(offset, every),
+        '(WiFiUDP udp, text server)': (_m: Machine, _u: unknown, s: string) => new NtpClock(0, 60000, s),
+        '(WiFiUDP udp, text server, long offset)': (_m: Machine, _u: unknown, s: string, offset: number) => new NtpClock(offset, 60000, s),
+        '(WiFiUDP udp, text server, long offset, unsigned long every)': (_m: Machine, _u: unknown, s: string, offset: number, every: number) => new NtpClock(offset, every, s),
       },
       methods: {
         'void begin()': (_m: Machine, c: NtpClock) => void (c.begun = true),
@@ -312,7 +315,7 @@ export const NTP_CLIENT: Library = {
         'int getSeconds()': part(0),
         'void setTimeOffset(int offset)': (_m: Machine, c: NtpClock, offset: number) => void (c.offset = offset),
         'void setUpdateInterval(unsigned long every)': (_m: Machine, c: NtpClock, every: number) => void (c.every = every / 1000),
-        'void setPoolServerName(text name)': () => 0,
+        'void setPoolServerName(text name)': (_m: Machine, c: NtpClock, name: string) => void (c.server = name),
         'String getFormattedTime()': (m: Machine, c: NtpClock) => writeTime('%T', parts(c.time(m), 0)),
         'unsigned long getEpochTime()': (m: Machine, c: NtpClock) => c.time(m),
         'void end()': (_m: Machine, c: NtpClock) => void (c.begun = false),

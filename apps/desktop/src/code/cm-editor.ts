@@ -9,6 +9,7 @@ import { drawSelection, dropCursor, EditorView, highlightActiveLine, highlightAc
 import type { Text } from '@coff/catalog';
 import type { End } from '@coff/project';
 import type { Words } from '@coff/sketch';
+import type { Written } from '../highlight.ts';
 import { CODE, PHRASES } from '../texts-code.ts';
 import { T } from '../texts.ts';
 import { helpAt, type Help } from '../writing.ts';
@@ -37,6 +38,8 @@ export interface Wants {
   key: string;
   value: string;
   python: boolean;
+  /** For a program that is neither a sketch nor Python: what reads, explains and offers in place of the usual. */
+  own?: Own | undefined;
   lang: 'tr' | 'en';
   place: () => Place;
   words: (source: string) => Words;
@@ -60,6 +63,13 @@ export interface Wants {
   steps: (undo: boolean, redo: boolean) => void;
   /** The line that is being written. Its mistakes are told when the person stops. */
   busy: (line: number | undefined) => void;
+}
+
+export interface Own {
+  written: Written;
+  extensions: Extension;
+  enter: (source: string, from: number, to: number) => Stroke;
+  help: (source: string, at: number) => Help | null;
 }
 
 export interface Pen {
@@ -113,11 +123,13 @@ const letters = (python: boolean) =>
   });
 
 function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Extension {
-  const { python, lang } = w;
+  const { python, lang, own } = w;
+  const wide = python || !!own;
   const text = (t: Text) => t[lang];
+  const newline = strokes((source, from, to) => (own?.enter(source, from, to) ?? enter(source, from, to, python)), 'input');
   const indent: Command = (view) => {
     if (view.state.selection.ranges.some((r) => !r.empty)) return indentMore(view);
-    return strokes((source, at) => ({ change: { from: at, to: at, insert: tab(source, at, python) }, cursor: at + tab(source, at, python).length }))(view);
+    return strokes((source, at) => ({ change: { from: at, to: at, insert: tab(source, at, wide) }, cursor: at + tab(source, at, wide).length }))(view);
   };
   return [
     margin(w.settle, text(CODE.stop)),
@@ -140,22 +152,21 @@ function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Ext
     highlightActiveLine(),
     highlightActiveLineGutter(),
     highlightSelectionMatches({ minSelectionLength: 2, highlightWordAroundCursor: false }),
-    python ? pythonLanguage : cppLanguage,
-    paint(python),
+    own ? own.extensions : python ? pythonLanguage : cppLanguage,
+    paint(own?.written ?? python),
     bracketMatching(),
     // A single quote in a sketch is mostly a letter: '\n'. It is written faster than a second one is taken away.
-    Prec.highest(EditorState.languageData.of(() => [{ closeBrackets: { brackets: python ? ['(', '[', '{', "'", '"', "'''", '"""'] : ['(', '[', '{', '"'], before: ')]}:;>,' } }])),
+    Prec.highest(EditorState.languageData.of(() => [{ closeBrackets: { brackets: own ? ['(', '"'] : python ? ['(', '[', '{', "'", '"', "'''", '"""'] : ['(', '[', '{', '"'], before: ')]}:;>,' } }])),
     closeBrackets(),
-    letters(python),
-    indentUnit.of(python ? '    ' : '  '),
-    EditorState.tabSize.of(python ? 4 : 2),
+    own ? [] : letters(python),
+    indentUnit.of(wide ? '    ' : '  '),
+    EditorState.tabSize.of(own ? 8 : python ? 4 : 2),
     EditorState.phrases.of(Object.fromEntries(Object.entries(PHRASES).map(([k, v]) => [k, v[lang]]))),
     EditorView.contentAttributes.of({ 'aria-label': text(T.program), autocapitalize: 'off', autocorrect: 'off' }),
     EditorView.cursorScrollMargin.of({ x: 24, y: 44 }),
     talk.of({ text, repair, shows: (f) => w.shows(f?.shows ?? []) }),
     labels(text, w.shows),
-    completion(helper),
-    tips(helper),
+    own ? [] : [completion(helper), tips(helper)],
     searching(text),
     Prec.high(
       EditorView.domEventHandlers({
@@ -170,7 +181,7 @@ function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Ext
     ),
     keymap.of([
       { key: 'F12', run: (view) => w.jump(view.state.doc.toString(), view.state.selection.main.head) },
-      { key: 'Enter', run: strokes((source, from, to) => enter(source, from, to, python), 'input'), shift: strokes((source, from, to) => enter(source, from, to, python), 'input') },
+      { key: 'Enter', run: newline, shift: newline },
       { key: 'Tab', run: indent, shift: indentLess },
       ...(python ? [{ key: 'Backspace', run: strokes((source, from, to) => (from === to ? back(source, from) : undefined), 'delete.backward') }] : []),
       // The window runs the program with this.
@@ -221,7 +232,7 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
     const { state } = view;
     const source = state.doc.toString();
     const { head } = state.selection.main;
-    w.help(helpAt(w.words(source), source, head, w.python));
+    w.help(w.own ? w.own.help(source, head) : helpAt(w.words(source), source, head, w.python));
     const ends = shownBy(state) ?? (view.hasFocus ? w.pinAt(source, head) : []);
     // Lit up already: it would blink again with every letter.
     if (ends.join('|') === lit) return;

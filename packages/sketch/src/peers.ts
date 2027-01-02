@@ -52,7 +52,7 @@ export interface Seat<Peer> {
 }
 
 /** The select pin of a board that listens to SPI says that it is meant. In the air it would say anything. */
-export function selected(m: Machine, pin: number | undefined): boolean {
+export function selected(m: Pick<Machine, 'world'>, pin: number | undefined): boolean {
   if (pin === undefined || pin < 0) return false;
   if (m.world.bus.wired(pin)) return m.world.level(pin) === 0;
   m.world.note('spi select', `Diğer kart SPI ile konuşuyor, ama bu kartın seçme pini (${pin}) boşta, bu yüzden dinlemiyor. Onu diğer kartın CS için kullandığı pine bağla.`, `The other board talks over SPI, but the select pin of this one (${pin}) is not connected, so it does not listen. Connect it to the pin that the other board uses for CS.`);

@@ -7,7 +7,7 @@ export type Way = 'key' | 'local' | 'program';
 export const SERVICES: readonly Service[] = ['claude', 'openai', 'local', 'other'];
 export const EFFORTS: readonly Effort[] = ['low', 'medium', 'high'];
 /** In the order in which they are offered. */
-export const ROLES: readonly Role[] = ['find', 'build', 'teach', 'ask'];
+export const ROLES: readonly Role[] = ['find', 'build', 'teach', 'load', 'ask'];
 export const WAYS: readonly Way[] = ['key', 'local', 'program'];
 
 export interface AssistantSettings {

@@ -2,7 +2,6 @@ import { takes } from '../core.ts';
 import { flashOf } from '../devices/store-files.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
-import { HOME_PASSWORD, HOME_NAME } from '../net.ts';
 import { readPairs, Reader, unescape_, writeMessage } from '../net-http.ts';
 import type { Server, Socket } from '../net-way.ts';
 import { chars, clock, hasWifi, hostOf, Ip, poll, tell } from './net-base.ts';
@@ -117,7 +116,8 @@ class Manager {
     this.chosen = undefined;
     this.ends = this.timeout ? clock(m) + this.timeout : Infinity;
     const lock = password ? { tr: `, parola "${password}"`, en: ` with the password "${password}"` } : { tr: '', en: '' };
-    m.world.note('portal', `Kart hangi WiFi ağına gireceğini bilmiyor, bu yüzden kendi ağını açtı. Telefonda "${this.title}" ağına gir${lock.tr}, http://${gateway} sayfasını aç ve ev ağını seç: burada adı "${HOME_NAME}", parolası "${HOME_PASSWORD}".`, `The board does not know which WiFi to join, so it opened a network of its own. Join "${this.title}" with the phone${lock.en}, open http://${gateway} and choose the home network: here it is called "${HOME_NAME}" and its password is "${HOME_PASSWORD}".`);
+    const { words } = m.world.net;
+    m.world.note('portal', `Kart hangi WiFi ağına gireceğini bilmiyor, bu yüzden kendi ağını açtı. Telefonda "${this.title}" ağına gir${lock.tr}, http://${gateway} sayfasını aç ve ev ağını seç: burada adı "${words.name}", parolası "${words.password}".`, `The board does not know which WiFi to join, so it opened a network of its own. Join "${this.title}" with the phone${lock.en}, open http://${gateway} and choose the home network: here it is called "${words.name}" and its password is "${words.password}".`);
     if (this.opened) tell(m, this.opened, new Ref([this], 0));
     return this.blocking ? poll(m, () => this.look(m)) : 0;
   }
@@ -173,7 +173,7 @@ class Manager {
       begin(m, this.chosen.name, this.chosen.password);
       return give(page(safe(this.title), `<p>Kart şimdi "${safe(this.chosen.name)}" ağını deniyor. Bu ağ kapanırsa bağlandı demektir.</p><p>The board tries "${safe(this.chosen.name)}" now. If this network closes, it worked.</p><p><a href="/">Yeniden dene / Try again</a></p>`));
     }
-    const near = m.world.net.points().filter((p) => p.host !== hostOf(m) && !p.hidden);
+    const near = m.world.net.found(hostOf(m)).map((f) => f.point).filter((p) => !p.hidden);
     const field = (name: string, label: string, value = '', more = ''): string => `<label>${label}<input name="${safe(name)}" value="${safe(value)}"${more}></label>`;
     return give(
       page(

@@ -1,6 +1,6 @@
 import { isOwn, OWN, titleOf, type Fault, type Item, type Lang, type Text } from '@coff/catalog';
-import { checkProject, type End, type Finding, type Lesson, type Placed, type Project } from '@coff/project';
-import { runsSketches, withChips } from '@coff/sketch';
+import { checkProject, nameOf, type End, type Finding, type Lesson, type Placed, type Project } from '@coff/project';
+import { runsLinux, runsSketches, withChips } from '@coff/sketch';
 import { change, type Change, type Stock } from './build.ts';
 import { changeChip, type ChipWish } from './chip.ts';
 import { chipText, guard, guardChip, programOf } from './clash.ts';
@@ -46,7 +46,9 @@ export interface PlanStep {
 export type Card =
   | { kind: 'plan'; title?: string; steps: PlanStep[] }
   /** `line`: what would change. `project`: the circuit with the repair, to show it. `left`: what the check still finds then. */
-  | { kind: 'repair'; title: string; why: string; line: Text; project: Project; left: Finding[] };
+  | { kind: 'repair'; title: string; why: string; line: Text; project: Project; left: Finding[] }
+  /** Opens the window for real boards at this board of the desk. Nothing is written by a yes: that takes a button in the window. `left`: what the check finds wrong. */
+  | { kind: 'load'; title: string; why: string; board: string; what: 'save' | 'once' | 'look'; left: Finding[] };
 
 /** What a tool may use while it works. */
 export interface Hold {
@@ -71,7 +73,7 @@ export interface Outcome {
   saw?: Project;
 }
 
-export type DeskToolName = SharedName | 'show_plan' | 'propose_repair';
+export type DeskToolName = SharedName | 'show_plan' | 'propose_repair' | 'prepare_loading';
 
 export interface DeskTool extends Spec<DeskToolName> {
   /** What the person reads while it works. */
@@ -285,6 +287,40 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
         // The desk may look different by now, so the change is worked out once more. The person said yes to what the card showed.
         const done = await put(wish, before);
         return { ...done, text: `The person took the repair.${said} ${done.text}`, agreed: true };
+      },
+    },
+    prepare_loading: {
+      name: 'prepare_loading',
+      title: 'Prepare the loading onto a real board',
+      description: 'Shows the person a card. With yes the program opens its window for real boards, with this board chosen. Nothing is written to a board by that: the person presses the button in the window. You never see the window or the real board. Use it when the circuit is checked and the program was run.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          board: { type: 'string', maxLength: 200, description: 'Short name of the board on the desk, such as uno. Can be left out if there is only one' },
+          what: { enum: ['save', 'once', 'look'], default: 'save', description: 'save: the program stays on the board. once: it runs without being stored, MicroPython only. look: only see what is on the board' },
+          why: { type: 'string', description: 'What goes onto the board and what gets lost there, in one or two simple sentences, in the language of the person' },
+        },
+        required: ['why'],
+        additionalProperties: false,
+      },
+      annotations: LOOKS,
+      busy: { tr: 'Yüklemeyi hazırlıyor', en: 'Preparing the loading' },
+      async run({ board, what, why }, { show }) {
+        const project = desk.project();
+        const items = withChips(await load(project.items.map((p) => p.item)), project);
+        const named = project.items.filter((p) => (board === undefined ? runsSketches(items.get(p.item) ?? { kind: 'part' }) : p.uid === board));
+        const [placed] = named;
+        const item = placed && items.get(placed.item);
+        if (!placed || !item) throw new Wrong(board === undefined ? 'there is no board with a program on the desk' : `there is no "${String(board)}" on the desk; read_circuit tells the short names`);
+        if (named.length > 1) throw new Wrong(`there are several boards on the desk, name one of them in "board": ${named.map((p) => p.uid).join(', ')}`);
+        if (runsLinux(item)) throw new Wrong('this board is a computer of its own, nothing is loaded onto it from here. The person copies the program and runs it on the board itself, for example with Thonny');
+        if (!runsSketches(item)) throw new Wrong(`${placed.uid} is no board that runs a program`);
+        const left = checkProject(project, items).filter((f) => f.level !== 'info');
+        const { yes, words } = await show({ kind: 'load', title: nameOf(placed, item)[desk.lang], why: why as string, board: placed.uid, what: (what as 'save' | undefined) ?? 'save', left });
+        const said = words?.trim() ? ` In the words of the person: ${words.trim()}` : '';
+        return yes
+          ? { text: `The window for real boards is open. Nothing is written yet, and you do not see what happens there. Tell in a few words what the person does in it, and ask for the words of the window if something goes wrong.${said}`, line: { tr: 'Karta yükleme penceresini açtın', en: 'You opened the window for real boards' }, agreed: true }
+          : { text: `The person did not open the window.${said || ' Ask what is missing.'}`, line: { tr: 'Karta yükleme penceresini açmadın', en: 'You did not open the window for real boards' } };
       },
     },
   };

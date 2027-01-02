@@ -1,7 +1,7 @@
 import { charsText } from '../compile.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
-import type { Exchange, Trouble } from '../net.ts';
+import type { Exchange, Lock, Trouble } from '../net.ts';
 import { clock, explain, hostOf, inNetwork, noInternet, poll } from './net-base.ts';
 import { bytesOf, Client } from './net-client.ts';
 import { basic } from './net-web.ts';
@@ -18,14 +18,28 @@ class Asker {
   private address = '';
   private headers: [string, string][] = [];
   private patience = 5;
-  private follow = false;
+  /** HTTPC_DISABLE, STRICT or FORCE. */
+  private follow = 0;
+  /** What it calls itself to the server, instead of the name of the library. */
+  agent: string | undefined;
+  most = 10;
+  /** Whether the line may stay open for the next question, and whether it talks HTTP 1.0. */
+  reuse = true;
+  old = false;
+  /** The lines of the answer that the library keeps. All others it throws away, as the real one does. */
+  kept: string[] | 'all' = [];
   private got: Exchange | undefined;
   /** The answer as something to read from. */
   private readonly stream = new Client();
+  /** The one that the program brought along. */
+  private client: Client | undefined;
+  private lock: Lock | undefined;
   private taken = false;
 
-  begin(m: Machine, address: string): number {
+  begin(m: Machine, address: string, client?: unknown, lock?: Lock): number {
     this.address = address;
+    this.client = client instanceof Client ? client : undefined;
+    this.lock = lock ?? this.always;
     this.headers = [];
     this.got = undefined;
     if (/^https?:\/\//i.test(address)) return 1;
@@ -33,14 +47,34 @@ class Asker {
     this.address = '';
     return 0;
   }
+  /** Set once for all questions. */
+  always: Lock | undefined;
   wait(ms: number): void {
     this.patience = ms / 1000;
   }
-  header(name: string, value: string): void {
-    this.headers.push([name, value]);
+  header(name: string, value: string, first = false, replace = true): void {
+    if (replace) this.headers = this.headers.filter(([n]) => n.toLowerCase() !== name.toLowerCase());
+    this.headers[first ? 'unshift' : 'push']([name, value]);
   }
-  setFollow(on: number): void {
-    this.follow = on > 0;
+  setFollow(how: number): void {
+    this.follow = how;
+  }
+  /** Whether it goes on to the other address by itself, and how it asks there. */
+  private next(m: Machine, status: number, method: string): string | undefined {
+    if (!this.follow) return undefined;
+    if (status === 302 || status === 303) return method === 'HEAD' ? method : 'GET';
+    // The same question again, so only one that changes nothing is repeated without HTTPC_FORCE_FOLLOW_REDIRECTS.
+    return (status === 301 || status === 307 || (status === 308 && !isOld(m))) && (this.follow === 2 || /^(GET|HEAD)$/.test(method)) ? method : undefined;
+  }
+
+  /** How this question makes sure who the server is. */
+  private lockFor(m: Machine, address: string): Lock | undefined {
+    if (this.client && address === this.address) return this.client.lock;
+    if (!/^https:/i.test(address)) return undefined;
+    if (this.client?.lock) return this.client.lock;
+    if (this.lock) return this.lock;
+    // Without a word about certificates the ESP32 looks at none. The Pico does not connect then.
+    return { trust: m.world.chip.family === 'rp2040' ? 'none' : 'any' };
   }
 
   /** The program goes on with the number of the answer, or with one below zero. */
@@ -50,13 +84,13 @@ class Asker {
       return -1;
     }
     if (!inNetwork(m)) return -1;
-    if (/^https:/i.test(this.address)) {
-      noInternet(m, /^https:\/\/([^/:?]+)/i.exec(this.address)?.[1] ?? this.address);
-      return -1;
-    }
     const { net } = m.world;
-    const agent = isOld(m) ? 'ESP8266HTTPClient' : 'ESP32HTTPClient';
-    const start = (address: string, how: string, text: string) => net.ask(hostOf(m), { address, method: how, body: text, patience: this.patience, headers: [['User-Agent', agent], ...this.headers] }, clock(m));
+    const agent = this.agent ?? (isOld(m) ? 'ESP8266HTTPClient' : 'ESP32HTTPClient');
+    // These lines the library writes itself. addHeader cannot change them.
+    const [stays, packs] = [['Connection', this.reuse ? 'keep-alive' : 'close'], ['Accept-Encoding', 'identity;q=1,chunked;q=0.1,*;q=0']] as const;
+    const first = this.old ? [stays] : isOld(m) ? [packs, stays] : [stays, packs];
+    const own = this.headers.filter(([name]) => !/^(user-agent|host|connection|accept-encoding)$/i.test(name));
+    const start = (address: string, how: string, text: string) => net.ask(hostOf(m), { address, method: how, body: text, patience: this.patience, lock: this.lockFor(m, address), headers: [['User-Agent', agent], ...first, ...own] }, clock(m));
     let x = start(this.address, method, body);
     let turns = 0;
     this.taken = false;
@@ -64,8 +98,11 @@ class Asker {
       x.look(clock(m));
       if (!x.done) return undefined;
       const to = x.reader.header('Location');
-      if (!x.trouble && this.follow && to && x.reader.status >= 301 && x.reader.status <= 308 && turns++ < 10) {
-        x = start(/^http/i.test(to) ? to : `http://${x.to!.host}:${x.to!.port}${to}`, 'GET', '');
+      const how = !x.trouble && to && turns < this.most ? this.next(m, x.reader.status, method) : undefined;
+      if (how) {
+        turns++;
+        if (how !== method) [method, body] = [how, ''];
+        x = start(/^https?:/i.test(to!) ? to! : `${x.to!.scheme}://${x.to!.host}:${x.to!.port}${to!.startsWith('/') ? '' : '/'}${to!}`, method, body);
         return undefined;
       }
       this.got = x;
@@ -92,6 +129,7 @@ class Asker {
       return '';
     }
     this.taken = true;
+    this.stream.box.length = 0;
     return this.got.reader.body;
   }
   reader(): Client {
@@ -103,6 +141,17 @@ class Asker {
   }
   value(name: string): string {
     return this.got?.reader.header(name) ?? '';
+  }
+  /** One line of the answer. Only those are there that the program wanted before it asked. */
+  line(m: Machine, name: string): string {
+    const text = this.value(name);
+    if (this.kept === 'all' || this.kept.some((k) => k.toLowerCase() === name.toLowerCase())) return text;
+    if (text) m.world.note(`collect ${name}`, `Cevapta "${name}" satırı var ama HTTPClient onu saklamadı. İstekten önce şunu yaz: const char* satirlar[] = {"${name}"}; http.collectHeaders(satirlar, 1);`, `The answer has a line "${name}", but HTTPClient did not keep it. Write this before the request: const char* lines[] = {"${name}"}; http.collectHeaders(lines, 1);`);
+    return '';
+  }
+  /** The names and values that it kept, in their order. */
+  lines(): (readonly [string, string])[] {
+    return this.kept === 'all' ? (this.got?.reader.headers ?? []) : this.kept.map((name) => [name, this.value(name)] as const);
   }
   has(): boolean {
     return this.got !== undefined && !this.got.trouble;
@@ -121,21 +170,31 @@ const CLASS: LibClass = {
   make: { '()': () => new Asker() },
   methods: {
     'bool begin(text address)': (m: Machine, a: Asker, address: string) => (old(m), a.begin(m, address)),
-    'bool begin(text address, const char* certificate)': (m: Machine, a: Asker, address: string) => (old(m), a.begin(m, address)),
+    'bool begin(text address, const char* certificate)': (m: Machine, a: Asker, address: string, text: unknown) => (old(m), a.begin(m, address, undefined, text instanceof Ref ? { trust: 'given', text: charsText(m, text) } : undefined)),
     'bool begin(text host, uint16_t port, text path = "/")': (m: Machine, a: Asker, host: string, port: number, path: string) => (old(m), a.begin(m, `http://${host}:${port}${path}`)),
-    'bool begin(WiFiClient client, text address)': (m: Machine, a: Asker, _c: unknown, address: string) => a.begin(m, address),
-    'bool begin(WiFiClient client, text host, uint16_t port, text path = "/")': (m: Machine, a: Asker, _c: unknown, host: string, port: number, path: string) => a.begin(m, `http://${host}:${port}${path}`),
+    'bool begin(WiFiClient client, text address)': (m: Machine, a: Asker, c: unknown, address: string) => a.begin(m, address, c),
+    'bool begin(WiFiClient client, text host, uint16_t port, text path = "/")': (m: Machine, a: Asker, c: unknown, host: string, port: number, path: string) => a.begin(m, `http${c instanceof Client && c.lock ? 's' : ''}://${host}:${port}${path}`, c),
+    'void setInsecure()': (m: Machine, a: Asker) => {
+      if (m.world.chip.family !== 'rp2040') m.stop('HTTPClient içinde setInsecure yalnız Pico kartlarında var. WiFiClientSecure client; client.setInsecure(); yaz, sonra http.begin(client, adres);', 'Only on the Pico boards HTTPClient has setInsecure. Write WiFiClientSecure client; client.setInsecure(); and then http.begin(client, address);');
+      a.always = { trust: 'any' };
+    },
     'void end()': (_m: Machine, a: Asker) => a.end(),
-    'bool connected()': () => 0,
-    'void addHeader(text name, text value, bool first = false, bool replace = true)': (_m: Machine, a: Asker, name: string, value: string) => a.header(name, value),
+    // This lab closes the line after every answer, so it is open as long as something is left to read.
+    'bool connected()': (_m: Machine, a: Asker) => a.reader().box.length > 0,
+    'void addHeader(text name, text value, bool first = false, bool replace = true)': (_m: Machine, a: Asker, name: string, value: string, first: number, replace: number) => a.header(name, value, first > 0, replace > 0),
     'void setAuthorization(text user, text password)': (_m: Machine, a: Asker, user: string, password: string) => a.header('Authorization', basic(user, password)),
     'void setTimeout(uint16_t ms)': (_m: Machine, a: Asker, ms: number) => a.wait(ms),
+    // A server here answers at once or not at all, and every question gets a line of its own.
     'void setConnectTimeout(int ms)': () => 0,
-    'void setReuse(bool on)': () => 0,
-    'void setUserAgent(text name)': () => 0,
-    'void useHTTP10(bool on = true)': () => 0,
+    'void setReuse(bool on)': (_m: Machine, a: Asker, on: number) => void (a.reuse = on > 0),
+    'void setUserAgent(text name)': (_m: Machine, a: Asker, name: string) => void (a.agent = name),
+    'void useHTTP10(bool on = true)': (_m: Machine, a: Asker, on: number) => void ((a.old = on > 0), (a.reuse = !a.old)),
     'void setFollowRedirects(int how)': (_m: Machine, a: Asker, how: number) => a.setFollow(how),
-    'void collectHeaders(const char** names, size_t count)': () => 0,
+    'void setRedirectLimit(uint16_t most)': (_m: Machine, a: Asker, most: number) => void (a.most = most),
+    'void collectHeaders(const char** names, size_t count)': (m: Machine, a: Asker, names: Ref, n: number) => void (a.kept = Array.from({ length: Math.min(n, 100) }, (_, i) => charsText(m, names.at[names.i + i]))),
+    'void collectAllHeaders(bool all = true)': (_m: Machine, a: Asker, all: number) => void (a.kept = all ? 'all' : []),
+    'int headers()': (_m: Machine, a: Asker) => a.lines().length,
+    'String headerName(size_t i)': (_m: Machine, a: Asker, i: number) => a.lines()[i]?.[0] ?? '',
     'int GET()': (m: Machine, a: Asker) => a.ask(m, 'GET'),
     'int DELETE()': (m: Machine, a: Asker) => a.ask(m, 'DELETE'),
     'int POST(text body)': (m: Machine, a: Asker, body: string) => a.ask(m, 'POST', body),
@@ -148,8 +207,9 @@ const CLASS: LibClass = {
     'WiFiClient getStream()': (_m: Machine, a: Asker) => a.reader(),
     'WiFiClient* getStreamPtr()': (_m: Machine, a: Asker) => new Ref([a.reader()], 0),
     'int writeToStream(Print to)': (m: Machine, a: Asker, to: { write(m: Machine, bytes: string): number }) => to.write(m, a.text(m)),
-    'String header(text name)': (_m: Machine, a: Asker, name: string) => a.value(name),
-    'bool hasHeader(text name)': (_m: Machine, a: Asker, name: string) => a.value(name) !== '',
+    'String header(size_t i)': (_m: Machine, a: Asker, i: number) => a.lines()[i]?.[1] ?? '',
+    'String header(text name)': (m: Machine, a: Asker, name: string) => a.line(m, name),
+    'bool hasHeader(text name)': (m: Machine, a: Asker, name: string) => a.line(m, name) !== '',
     'String getLocation()': (_m: Machine, a: Asker) => a.value('Location'),
     'String errorToString(int number)': words,
   },

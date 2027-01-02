@@ -3,7 +3,7 @@ import { readDrive, type Drive } from './drive.ts';
 import { FEEDS, type Feed } from './feed.ts';
 import { readChips, type ChipFiles } from './own-form.ts';
 import { readCard, type CardFile } from './card.ts';
-import { readFiles, readLibraries, type OwnLibrary, type ProgramFile } from './files.ts';
+import { OTHER_LANGUAGES, readFiles, readLibraries, type OtherLanguage, type OwnLibrary, type ProgramFile } from './files.ts';
 
 export type Turn = 0 | 90 | 180 | 270;
 
@@ -25,7 +25,7 @@ export interface Placed {
   /** Files that lie on this memory card when the power comes on. */
   stored?: CardFile[];
   /** Language of the program. Without it, it is an Arduino sketch. */
-  language?: 'python';
+  language?: OtherLanguage;
   /** What the USB socket of a board is plugged into. Without it the circuit decides: a board with a battery on its input has no cable. */
   feed?: Feed;
   /** Keys of the keyboard that press its buttons while the power is on, by the place a hand holds: { 'press:0': 'a' }. */
@@ -247,9 +247,9 @@ export function freshId(project: Project, prefix: string): string {
 export const painted = (project: Project, id: string, color: WireColor): Project => ({ ...project, wires: project.wires.map((w) => (w.id === id ? { ...w, color } : w)) });
 
 /** The same board with a program in this language. */
-export function withLanguage(placed: Placed, language: 'arduino' | 'python'): Placed {
+export function withLanguage(placed: Placed, language: 'arduino' | OtherLanguage): Placed {
   const { language: _, ...rest } = placed;
-  return language === 'python' ? { ...rest, language } : rest;
+  return language === 'arduino' ? rest : { ...rest, language };
 }
 
 /** More than anybody puts on a desk. A hostile file with more would hold the page for minutes, and a part further away, in millimetres, would never be found. */
@@ -267,7 +267,7 @@ export function readProject(text: string): Project {
     if (typeof i.uid !== 'string' || typeof i.item !== 'string' || !Array.isArray(i.at) || !number(i.at[0]) || !number(i.at[1])) throw new Error('structure');
     if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
     for (const words of [i.name, i.code]) if (words !== undefined && typeof words !== 'string') throw new Error('structure');
-    if (i.language !== undefined && i.language !== 'python') throw new Error('structure');
+    if (i.language !== undefined && !OTHER_LANGUAGES.includes(i.language)) throw new Error('structure');
     if (i.files !== undefined) i.files = readFiles(i.files);
     if (i.stored !== undefined) i.stored = readCard(i.stored);
     if (i.feed !== undefined && !FEEDS.includes(i.feed)) throw new Error('structure');

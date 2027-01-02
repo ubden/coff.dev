@@ -4,6 +4,7 @@ import { boardOf, build, LIBRARY_FOLDER, type Built, type Language, type More, t
 import { textOf, withFile, type OpenFile } from '../program.ts';
 import { applied, before, endOfLine, placeAt, startOfLine } from './cm-edit.ts';
 import { guesses, repair, strangers, type Fix } from './cm-repairs.ts';
+import { forChip } from './written.ts';
 import type { Change, Mismatch } from './types.ts';
 
 /** What is wrong in a program: each with its place in the text and, where it is clear, with what puts it right. */
@@ -56,6 +57,7 @@ function helps(text: string, now: Problem, next: string, then: Problem | undefin
 /** The program is read again after each clear repair, so that three misspelled words are three marks and not one after the other. */
 export function findingsIn(source: string, item: Item, language: Language, first?: Built, patience = PATIENCE, around: Around = { code: source, more: {}, file: undefined }): Finding[] {
   const python = language === 'python';
+  const chip = forChip(language);
   const out: Finding[] = [];
   const start = performance.now();
   let program = withFile(around, around.file, source);
@@ -84,7 +86,7 @@ export function findingsIn(source: string, item: Item, language: Language, first
     const now = problem;
     look(now.file);
     // What stands in a library is for its author. A button that changes it would only make things worse.
-    if (file?.startsWith(LIBRARY_FOLDER)) {
+    if (file?.startsWith(LIBRARY_FOLDER) || chip) {
       add('wrong', now.text, rangeOf(text, now), undefined);
       break;
     }
@@ -110,7 +112,7 @@ export function findingsIn(source: string, item: Item, language: Language, first
   for (const w of built.program?.warnings ?? []) {
     if (w.file?.startsWith(LIBRARY_FOLDER)) continue;
     look(w.file);
-    const { says = w.text, range = rangeOf(text, w), fix } = repair(text, w, python);
+    const { says = w.text, range = rangeOf(text, w), fix } = chip ? {} : repair(text, w, python);
     add('odd', says, range, fix);
   }
   if (python && built.program) for (const f of [undefined, ...(program.more.files ?? []).filter((x) => x.name.endsWith('.py')).map((x) => x.name)]) {

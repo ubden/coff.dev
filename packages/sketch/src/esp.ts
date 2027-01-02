@@ -244,6 +244,7 @@ export const ESP8266: Library = {
         'uint32_t getMaxFreeBlockSize()': () => 48_000,
         'String getResetReason()': (m: Machine) => (wokenBy(m) ? 'Deep-Sleep Wake' : 'External System'),
         'void reset()': (m: Machine) => m.world.restart(),
+        'uint32_t random()': (m: Machine) => Math.floor(m.world.chance() * 4294967296),
         'void wdtFeed()': () => 0,
         'void wdtEnable(uint32_t ms)': () => 0,
         'void wdtDisable()': forEver,

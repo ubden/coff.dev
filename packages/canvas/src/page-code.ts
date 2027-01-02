@@ -1,4 +1,4 @@
-import { highlight, languageOf, mainOf, namesOf, type Items, type Project } from '@coff/project';
+import { highlight, kindOf, languageOf, mainOf, namesOf, type Items, type Piece, type Project } from '@coff/project';
 
 type Say = (tr: string, en: string) => string;
 
@@ -8,12 +8,15 @@ export function pagePrograms(project: Project, items: Items, lang: 'tr' | 'en', 
   const names = namesOf(project, items, lang);
   const boards = project.items.filter((p) => p.code?.trim() && items.get(p.item)?.kind === 'board');
   if (!boards.length) return '';
-  const inks = (code: string, python: boolean) => highlight(code, python).map(([words, ink]) => (ink ? `<i class="${ink}">${esc(words)}</i>` : esc(words))).join('');
-  const one = (name: string, code: string, python: boolean) =>
-    `<div class="file"><h3>${esc(name)}</h3><button type="button" data-copy hidden aria-label="${esc(t(`${name} dosyasını kopyala`, `Copy ${name}`))}">${t('Kopyala', 'Copy')}</button><pre tabindex="0" aria-label="${esc(name)}"><code>${inks(code.replace(/\r\n?/g, '\n'), python)}</code></pre></div>`;
+  type Written = boolean | 'assembly' | 'compiled';
+  // A compiled program is a long row of numbers, so it gets no colors.
+  const inks = (code: string, written: Written) => (written === 'compiled' ? [[code] as Piece] : highlight(code, written)).map(([words, ink]) => (ink ? `<i class="${ink}">${esc(words)}</i>` : esc(words))).join('');
+  const one = (name: string, code: string, written: Written) =>
+    `<div class="file"><h3>${esc(name)}</h3><button type="button" data-copy hidden aria-label="${esc(t(`${name} dosyasını kopyala`, `Copy ${name}`))}">${t('Kopyala', 'Copy')}</button><pre tabindex="0" aria-label="${esc(name)}"><code>${inks(code.replace(/\r\n?/g, '\n'), written)}</code></pre></div>`;
   const list = boards.map((p, i) => {
     const language = languageOf(items.get(p.item), p.language);
-    const files = [one(mainOf(language), p.code!, language === 'python'), ...(p.files ?? []).map((f) => one(f.name, f.text, /\.py$/i.test(f.name)))];
+    const written = language === 'python' || (language !== 'arduino' && language);
+    const files = [one(mainOf(language), p.code!, written), ...(p.files ?? []).map((f) => one(f.name, f.text, /\.py$/i.test(f.name) || (kindOf(f.name) === 'assembly' && 'assembly')))];
     return `<details${i ? '' : ' open'}><summary>${esc(names.get(p.uid) ?? p.item)}</summary>${files.join('')}</details>`;
   });
   return `<section class="programs" aria-label="${t('Programlar', 'Programs')}"><h2>${boards.length > 1 ? t('Programlar', 'Programs') : t('Program', 'Program')}</h2>${list.join('')}</section>`;

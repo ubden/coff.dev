@@ -1,5 +1,6 @@
 import { Exchange, type Trouble } from '../../net-ask.ts';
-import type { Member } from '../../net.ts';
+import { Seat } from '../../net-seat.ts';
+import { wayOut } from '../../libraries/net-why.ts';
 import { apply, data, decode, field, float, int, kind, LIBRARY, register, text, type Table } from '../native.ts';
 import { call, wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
@@ -51,11 +52,11 @@ function give(m: Runner, x: Exchange, why: Trouble, address: string, waited: boo
   switch (why) {
     case 'offline':
       online(m);
-      return nowhere();
+      return nowhere(m);
     case 'internet':
     case 'name':
       unknown(m, name);
-      return nowhere(name);
+      return nowhere(m, name);
     case 'lost':
     case 'refused':
       return unreachable(m, why, netOf(m).resolve(host(m), name, at(m)) ?? name, port);
@@ -90,12 +91,12 @@ function* ask(m: Runner, method: string, url: Value, body: Value, thing: Value, 
   }
   for (let turn = 0; ; turn++) {
     const net = netOf(m);
-    const x = net.ask(host(m), { address, method: turn ? 'GET' : method, headers: all, body: turn ? '' : words, patience: timeout === null ? PATIENCE : float(timeout) }, at(m));
+    const x = net.ask(host(m), { address, method: turn ? 'GET' : method, headers: all, body: turn ? '' : words, patience: timeout === null ? PATIENCE : float(timeout), lock: /^https:/i.test(address) ? { trust: 'any' } : undefined }, at(m));
     yield* wait(Infinity, () => (x.look(at(m)).done ? true : undefined), 1000);
     if (x.trouble) give(m, x, x.trouble, address, timeout !== null);
     const to = x.reader.header('Location');
     if (to && x.reader.status >= 301 && x.reader.status <= 308 && turn < 5) {
-      address = /^http/i.test(to) ? to : `http://${x.to!.host}:${x.to!.port}${to}`;
+      address = /^http/i.test(to) ? to : `${x.to!.scheme}://${x.to!.host}:${x.to!.port}${to}`;
       continue;
     }
     m.take(x.reader.body.length);
@@ -133,8 +134,10 @@ class Client extends Instance {
   /** Whether it joins again by itself, as the client of umqtt.robust does. */
   readonly robust: boolean;
   run: Value = null;
-  member: Member | undefined;
+  member: Seat | undefined;
   will: { topic: string; words: string; kept: boolean } | undefined;
+  user: string | undefined;
+  password: string | undefined;
   /** Moment of the last sign of life. */
   last = 0;
   constructor(cls: Class, id: string, server: string, keepalive: number, robust: boolean) {
@@ -146,34 +149,44 @@ class Client extends Instance {
   }
 
   *join(m: Runner): Steps {
-    if (!online(m)) nowhere();
+    if (!online(m)) nowhere(m);
     const [net, me] = [netOf(m), host(m)];
     const near = net.near(me, this.server) || /\.local$/i.test(this.server);
-    if (!near && !net.atHome(me.link?.to)) {
-      m.world.note('mqtt home', 'MQTT sunucusuna yalnız ev ağından ulaşılır. Kart başka bir ağda.', 'The MQTT server can only be reached from the home network. The board is in another one.');
-      nowhere(this.server);
+    if (!near && !wayOut(m.world, me, 'mqtt', this.server)) nowhere(m, this.server);
+    const hello = { id: this.id, user: this.user, password: this.password, will: this.will, keep: this.keepalive };
+    this.member?.leave(at(m));
+    if (!near && net.open(me) && net.far!.broker(this.server)) {
+      const seat = (this.member = new Seat(net, me, this.server, hello, at(m)));
+      yield* wait(m.time + 15e6, () => (seat.state(at(m)) === 'opening' ? undefined : true), 1000);
+      if (seat.state(at(m)) !== 'on') {
+        this.member = undefined;
+        if (seat.code) return raise(MQTT, seat.code);
+        seat.leave(at(m));
+        return raise(OS_ERROR, -1);
+      }
+      seat.patience = this.keepalive ? this.keepalive * 1.5 : Infinity;
+      this.last = at(m);
+      return 0;
     }
     m.world.note('mqtt here', `Mesajlar "${this.server}" sunucusuna gitmez: bu laboratuvar sunucunun yerine geçer ve mesajlar bu masada kalır. Telefonun MQTT sekmesinde görünürler.`, `The messages do not go to the server "${this.server}": this lab stands in for it and they stay on this desk. You see them on the phone under MQTT.`);
     yield* wait(m.time + 50_000);
-    if (this.member?.on) net.broker.leave(this.member);
-    this.member = net.broker.join(me.uid, this.id, at(m));
+    this.member = new Seat(net, me, this.server, hello, at(m));
     this.member.patience = this.keepalive ? this.keepalive * 1.5 : Infinity;
-    this.member.will = this.will;
     this.last = at(m);
     return 0;
   }
 
   /** Still joined? The broker throws out who is silent for longer than it promised. */
-  *here(m: Runner): Steps<Member> {
-    const { broker } = netOf(m);
+  *here(m: Runner): Steps<Seat> {
     for (;;) {
       const { member } = this;
-      broker.look(at(m));
       if (member) {
+        const on = member.state(at(m)) === 'on';
         const silent = at(m) - this.last > member.patience;
-        if (silent && member.on) m.world.note('mqtt silent', `Program ${this.keepalive} saniyeden uzun süre sunucuya bir şey göndermedi, sunucu bağlantıyı kesti. Arada client.ping() çağır ya da keepalive sayısını büyüt.`, `The program sent nothing to the server for more than ${this.keepalive} seconds, so the server closed the connection. Call client.ping() in between or take a larger keepalive.`);
-        if (silent || !host(m).networks.length) broker.lose(member, at(m));
-        if (member.on) return member;
+        if (silent && on) m.world.note('mqtt silent', `Program ${this.keepalive} saniyeden uzun süre sunucuya bir şey göndermedi, sunucu bağlantıyı kesti. Arada client.ping() çağır ya da keepalive sayısını büyüt.`, `The program sent nothing to the server for more than ${this.keepalive} seconds, so the server closed the connection. Call client.ping() in between or take a larger keepalive.`);
+        const lost = silent || !host(m).networks.length;
+        if (lost) member.lose(at(m));
+        if (on && !lost) return member;
       } else m.world.note('mqtt connect', 'Önce client.connect() ile sunucuya bağlan.', 'Join the server first with client.connect().');
       if (!this.robust || !member) return raise(OS_ERROR, -1);
       yield* this.join(m);
@@ -186,17 +199,22 @@ const name = (v: Value): string => (typeof v === 'string' ? toChars(new TextEnco
 function* hand(m: Runner, c: Client, blocks: boolean): Steps {
   const member = yield* c.here(m);
   m.took(300);
-  const { inbox } = member;
-  if (blocks) yield* wait(Infinity, () => (inbox.here(at(m)).length || !member.on || !host(m).networks.length ? true : undefined), 1000);
-  const post = inbox.take(at(m));
-  if (!post) return blocks && !member.on ? raise(OS_ERROR, -1) : null;
+  const off = () => member.state(at(m)) !== 'on';
+  if (blocks) yield* wait(Infinity, () => (member.waits(at(m)) || off() || !host(m).networks.length ? true : undefined), 1000);
+  const post = member.take(at(m));
+  if (!post) return blocks && off() ? raise(OS_ERROR, -1) : null;
   yield* call(c.run, bytes(post.topic), bytes(post.words));
   return null;
 }
 const mqtt = (robust: boolean): Class =>
   kind(
     'MQTTClient(client_id, server, port=0, user=None, password=None, keepalive=0, ssl=None, ssl_params=None)',
-    (_: Runner, cls: Class, id: Value, server: Value, _port: Value, _user: Value, _password: Value, keepalive: Value) => new Client(cls, name(id), text(server), int(keepalive), robust),
+    (_: Runner, cls: Class, id: Value, server: Value, _port: Value, user: Value, password: Value, keepalive: Value) => {
+      const c = new Client(cls, name(id), text(server), int(keepalive), robust);
+      if (user !== null) c.user = name(user);
+      if (password !== null) c.password = name(password);
+      return c;
+    },
     {
       cb: field((_: Runner, c: Client) => c.run, (_, c, v) => void (c.run = v)),
       ...(robust && { DELAY: 2, DEBUG: false }),
@@ -209,21 +227,21 @@ const mqtt = (robust: boolean): Class =>
         },
       }),
       'disconnect()': (m: Runner, c: Client) => {
-        if (c.member?.on) netOf(m).broker.leave(c.member);
+        c.member?.leave(at(m));
         c.member = undefined;
       },
       *'ping()'(m: Runner, c: Client): Steps {
-        yield* c.here(m);
+        (yield* c.here(m)).ping(at(m));
         c.last = at(m);
         return null;
       },
       'set_callback(f)': (_: Runner, c: Client, f: Value) => void (c.run = f),
       'set_last_will(topic, msg, retain=False, qos=0)': (m: Runner, c: Client, topic: Value, words: Value, kept: Value) => void (c.will = { topic: name(topic), words: name(words), kept: m.truth(kept) }),
       *'publish(topic, msg, retain=False, qos=0)'(m: Runner, c: Client, topic: Value, words: Value, kept: Value): Steps {
-        yield* c.here(m);
+        const member = yield* c.here(m);
         m.took(500);
         c.last = at(m);
-        netOf(m).broker.post(host(m).uid, { topic: name(topic), words: name(words), kept: m.truth(kept) }, at(m));
+        member.publish({ topic: name(topic), words: name(words), kept: m.truth(kept) }, at(m));
         return null;
       },
       *'subscribe(topic, qos=0)'(m: Runner, c: Client, topic: Value): Steps {
@@ -231,7 +249,7 @@ const mqtt = (robust: boolean): Class =>
         const member = yield* c.here(m);
         yield* wait(m.time + 20_000);
         c.last = at(m);
-        netOf(m).broker.wish(member, name(topic), at(m));
+        member.subscribe(name(topic), at(m));
         return null;
       },
       *'check_msg()'(m: Runner, c: Client): Steps {
@@ -260,15 +278,13 @@ for (const robust of [false, true])
 
 const Y2K = 946_684_800;
 /** Seconds since 1970 from the clock of the computer. A real board gets them from a server on the internet. */
-function* askTime(m: Runner): Steps<number> {
-  if (!online(m)) nowhere();
-  const [net, { link }] = [netOf(m), host(m)];
-  if (!net.atHome(link?.to)) {
-    failed(m, 'ETIMEDOUT', 'Saat bilgisi yalnız ev ağından gelir. Başka bir kartın açtığı ağda internet saati olmaz.', 'The time only comes over the home network. The network of another board has no clock from the internet.');
-  }
+function* askTime(m: Runner, server = 'pool.ntp.org'): Steps<number> {
+  if (!online(m)) nowhere(m);
+  const net = netOf(m);
+  if (!wayOut(m.world, host(m), 'time', server)) failed(m, 'ETIMEDOUT', 'Saat sunucusuna ulaşılamadı: kart internete çıkan bir ağda değil.', 'The time server could not be reached: the board is in no network that leads to the internet.');
   m.world.note('time from', 'Saat burada internetten değil, bilgisayarının saatinden gelir. Gerçek kartta internetteki bir saat sunucusundan gelir.', 'The time here comes from the clock of your computer, not from the internet. On a real board it comes from a time server on the internet.');
   yield* wait(m.time + 50_000);
-  return Math.floor(net.clock());
+  return Math.floor(net.time(host(m), server, at(m) - 0.05));
 }
 register(
   'ntptime',

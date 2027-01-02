@@ -1,6 +1,7 @@
 import { isFeatureName } from './features.ts';
 import { isLimitName, type LimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
+import { fitsText } from './props.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
 import { BUS_FUNCTIONS, CAMERA_LINES, PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
@@ -314,6 +315,9 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
       for (const o of p.options) text(`prop ${name} option ${o.value}`, o.label);
     } else if (p.type === 'number') {
       if (p.default < p.min || p.default > p.max) bad(`prop ${name}`, 'the default is outside min and max');
+    } else if (p.type === 'text') {
+      if (!(p.most > 0) || !fitsText(p, p.default)) bad(`prop ${name}`, 'the default does not fit');
+      if (p.hint) text(`prop ${name} hint`, p.hint);
     } else bad(`prop ${name}`, 'unknown type');
   }
 

@@ -1,0 +1,300 @@
+{
+ "id": "page-for-the-greenhouse",
+ "order": 832,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Seranın sayfası",
+  "en": "A page for the greenhouse"
+ },
+ "summary": {
+  "tr": "Seradaki kart sıcaklığı ölçer, evdeki kart ondan sorup kendi sayfasında gösterir.",
+  "en": "The board in the greenhouse measures the temperature, the one indoors asks for it and shows it on its own page."
+ },
+ "project": {
+  "format": 1,
+  "name": "A page for the greenhouse",
+  "items": [
+   {
+    "uid": "home",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "seeed/grove-led",
+    "at": [
+     -46,
+     17.285
+    ],
+    "rot": 180,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     53.9,
+     -18.8
+    ],
+    "rot": 0,
+    "props": {
+     "name": "Coff-Home",
+     "password": "sunflower"
+    }
+   },
+   {
+    "uid": "green",
+    "item": "wemos/d1-mini",
+    "at": [
+     199.9,
+     2.05
+    ],
+    "rot": 0,
+    "code": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n#include <ESP8266mDNS.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nESP8266WebServer server(80);\nOneWire wire(D2);\nDallasTemperature sensor(&wire);\n\nvoid sendTemperature() {\n  sensor.requestTemperatures();\n  server.send(200, \"text/plain\", String(sensor.getTempCByIndex(0), 1));\n}\n\nvoid setup() {\n  sensor.begin();\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  MDNS.begin(\"greenhouse\");\n  server.on(\"/temperature\", sendTemperature);\n  server.begin();\n}\n\nvoid loop() {\n  MDNS.update();\n  server.handleClient();\n}\n"
+   },
+   {
+    "uid": "sensor",
+    "item": "joy-it/ky-001",
+    "at": [
+     257.05,
+     17.95
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "home",
+     "GPIO32"
+    ],
+    "to": [
+     "lamp",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "home",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "home",
+     "GND1"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "green",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "green",
+     "GND"
+    ],
+    "to": [
+     "sensor",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "green",
+     "D2"
+    ],
+    "to": [
+     "sensor",
+     "S"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Seradaki kart",
+    "en": "The board in the greenhouse"
+   },
+   "text": {
+    "tr": "D1 mini, DS18B20 ile sıcaklığı ölçer. /temperature adresini soran herkese tek bir sayı yollar. Programını, program listesinden bu kartı seçince görürsün.",
+    "en": "The D1 mini measures the temperature with a DS18B20. Whoever asks for /temperature gets a single number. Pick this board in the list of programs to read its program."
+   },
+   "pins": [
+    [
+     "green",
+     "D2"
+    ],
+    [
+     "sensor",
+     "S"
+    ],
+    [
+     "sensor",
+     "+"
+    ],
+    [
+     "sensor",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Numara yerine ad",
+    "en": "A name in place of numbers"
+   },
+   "text": {
+    "tr": "Modem kartlara her seferinde başka bir adres verebilir. Bu yüzden iki kart da kendine bir ad koyar: greenhouse.local ve home.local. Ağdaki herkese \"Bu ad kimin?\" diye soran yola mDNS denir.",
+    "en": "The router may give the boards another address each time. So both boards take a name: greenhouse.local and home.local. The way to ask everybody in the network \"Whose name is this?\" is called mDNS."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hem sorar hem yanıtlar",
+    "en": "It asks and it answers"
+   },
+   "text": {
+    "tr": "ESP32 iki saniyede bir seraya sorar, arada da telefonlara sayfa yollar. Telefon seradaki kartı hiç görmez. Telefonda http://home.local adresini aç.",
+    "en": "The ESP32 asks the greenhouse every two seconds and sends its page to phones in between. The phone never sees the board in the greenhouse. Open http://home.local on the phone."
+   },
+   "pins": [
+    [
+     "home",
+     "GPIO32"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Serayı ısıt",
+    "en": "Warm up the greenhouse"
+   },
+   "text": {
+    "tr": "Sensörün sıcaklığını 30 °C'nin üstüne çıkar: sayfadaki sayı değişir, kırmızı ışık yanar. Sensörü sökersen DS18B20 kütüphanesi -127 verir; bu bir sıcaklık değil, \"sensör yok\" demektir.",
+    "en": "Raise the temperature at the sensor above 30 °C: the number on the page changes and the red light comes on. Take the sensor off and its library gives -127. That is no temperature, it means \"no sensor\"."
+   },
+   "pins": [
+    [
+     "lamp",
+     "SIG"
+    ],
+    [
+     "sensor",
+     "S"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <HTTPClient.h>\n#include <ESPmDNS.h>\n\nconst int WARN_LED = 32;\nconst float TOO_WARM = 30;\n\nWebServer server(80);\nString celsius;                           // boşsa sera yanıt vermedi\nunsigned long lastAsked = 0;\n\nvoid askGreenhouse() {\n  HTTPClient http;\n  http.begin(\"http://greenhouse.local/temperature\");\n  celsius = http.GET() == 200 ? http.getString() : String();\n  http.end();\n  digitalWrite(WARN_LED, celsius.toFloat() > TOO_WARM);\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'><h1>Sera</h1>\";\n  if (celsius == \"\") page += \"<p>Sera yanıt vermiyor.</p>\";\n  else page += \"<p style='font-size:3em'>\" + celsius + \" °C</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  pinMode(WARN_LED, OUTPUT);\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  MDNS.begin(\"home\");                     // http://home.local\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - lastAsked > 2000) {\n    askGreenhouse();\n    lastAsked = millis();\n  }\n  delay(2);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <HTTPClient.h>\n#include <ESPmDNS.h>\n\nconst int WARN_LED = 32;\nconst float TOO_WARM = 30;\n\nWebServer server(80);\nString celsius;                           // empty: no answer from the greenhouse\nunsigned long lastAsked = 0;\n\nvoid askGreenhouse() {\n  HTTPClient http;\n  http.begin(\"http://greenhouse.local/temperature\");\n  celsius = http.GET() == 200 ? http.getString() : String();\n  http.end();\n  digitalWrite(WARN_LED, celsius.toFloat() > TOO_WARM);\n}\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'><h1>Greenhouse</h1>\";\n  if (celsius == \"\") page += \"<p>The greenhouse does not answer.</p>\";\n  else page += \"<p style='font-size:3em'>\" + celsius + \" °C</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  pinMode(WARN_LED, OUTPUT);\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  MDNS.begin(\"home\");                     // http://home.local\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (millis() - lastAsked > 2000) {\n    askGreenhouse();\n    lastAsked = millis();\n  }\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefon neden doğrudan seraya sormuyor?",
+    "en": "Why does the phone not ask the greenhouse itself?"
+   },
+   "answer": {
+    "tr": "Sorabilir. Ama evdeki kart sorunca ışığı da yakar ve on telefon baksa bile seraya iki saniyede bir soru gider.",
+    "en": "It could. But when the board indoors asks, it can switch the light as well, and the greenhouse gets one question every two seconds even when ten phones look."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "run": 9,
+   "lit": {
+    "lamp": false
+   },
+   "packets": [
+    "mDNS",
+    "HTTP Asks for /temperature"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "visit": {
+    "address": "http://home.local/"
+   },
+   "run": 1.5,
+   "page": "24.0 °C"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 34
+     }
+    }
+   },
+   "run": 4,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 34
+     }
+    }
+   },
+   "visit": {
+    "address": "http://home.local/"
+   },
+   "run": 1.5,
+   "page": "34.0 °C"
+  }
+ ]
+}

@@ -13,17 +13,23 @@ const last = new WeakMap<World, number[]>();
 const SIZES: [RegExp, number][] = [[/2560|1284/, 4096], [/4809/, 256], [/tiny85|168/, 512], [/ra4m1/, 8192]];
 
 /** On these boards the library works on a copy in the fast memory, and `commit` saves it. */
-const copies = (m: Machine): boolean => ['esp32', 'esp8266', 'rp2040'].includes(m.world.chip.family);
+const copies = (m: Pick<Machine, 'world'>): boolean => ['esp32', 'esp8266', 'rp2040'].includes(m.world.chip.family);
+
+/** The bytes that this board has kept. Whoever gets them writes into them. */
+export function eepromOf(world: World): number[] {
+  const { model } = world.chip;
+  const chips = memories.of(world, () => new Map());
+  let bytes = chips.get(model);
+  if (!bytes) chips.set(model, (bytes = new Array<number>(copies({ world }) ? 4096 : (SIZES.find(([chip]) => chip.test(model))?.[1] ?? 1024)).fill(255)));
+  return bytes;
+}
 
 /** The memory that keeps its contents without power. */
 class Eeprom {
   private readonly open = new WeakMap<Machine, number[]>();
 
   private saved(m: Machine): number[] {
-    const chips = memories.of(m.world, () => new Map());
-    let bytes = chips.get(m.world.chip.model);
-    if (!bytes) chips.set(m.world.chip.model, (bytes = new Array<number>(copies(m) ? 4096 : (SIZES.find(([chip]) => chip.test(m.world.chip.model))?.[1] ?? 1024)).fill(255)));
-    return bytes;
+    return eepromOf(m.world);
   }
 
   /** What the program works with. */

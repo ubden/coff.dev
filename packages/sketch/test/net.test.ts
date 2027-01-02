@@ -176,7 +176,7 @@ void loop() {}`,
   test('another name or password: the real number, and the note says what works here', () => {
     const d = put({ u: [ESP32, '#include <WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("Cof-WiFi", "coffcoff"); delay(4000); Serial.println(WiFi.status()); WiFi.begin("Coff-WiFi", "gizli123"); delay(4000); Serial.println(WiFi.status()); }\nvoid loop() {}'] });
     d.run(9);
-    expect(d.lines()).toEqual([String(1), String(4)]);
+    expect(d.lines()).toEqual([String(1), String(6)]);
     expect(d.notes()).toContain('Coff-WiFi');
     expect(d.notes()).toContain('coffcoff');
     const old = put({ u: [ESP8266, '#include <ESP8266WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("Coff-WiFi", "gizli123"); delay(4000); Serial.println(WiFi.status()); }\nvoid loop() {}'] });

@@ -62,6 +62,10 @@ export interface Bus {
   at(pin: number): readonly Contact[];
   /** Something hangs on the wire of a pin. */
   wired(pin: number): boolean;
+  /** A chip made of gates, such as a shift register, has its clock on the wire of a pin. It sees single bits and no messages. */
+  gates?(pin: number): boolean;
+  /** SPI: does this for those chips only. The parts that understand messages have got their bytes and must not count the edges too. */
+  alone?(work: () => void): void;
   /** Serial line: the pin listens from now on. `room`: bytes that wait for the program at most. */
   listen(pin: number, baud: number, room: number, format?: Format): Ear;
   /** Serial line: says so when a part hangs on these two pins the wrong way round. */
@@ -597,8 +601,10 @@ export class Wiring {
     }
   }
 
+  /** A pin moves for chips made of gates, see `Bus.alone`. */
+  single = false;
   /** A program does something with a pin. `quiet`: it did so before, nothing changes now. */
-  tell(uid: string, pin: string, hand: PinHand | undefined, quiet = false): void {
+  tell(uid: string, pin: string, hand: PinHand | undefined, quiet = this.single): void {
     for (const c of this.contacts(uid, pin)) {
       const entry = this.places.get(c.device.site.uid)!;
       const { told } = entry.place;
@@ -757,6 +763,28 @@ export class Lines implements Bus {
     this.carries.set(clock, 'SPI SCK').set(hears, 'SPI MOSI');
     if (speaks !== undefined) this.carries.set(speaks, 'SPI MISO');
     this.seat(this.wiring.clocked, this.names(clock), peer, { hears: this.names(hears), speaks: this.names(speaks), select: this.names(select) });
+  }
+
+  /** Pins with such a chip, as long as nobody changes the wires. */
+  private readonly gated = new Map<number, boolean>();
+  private gatedAt = -1;
+  gates(pin: number): boolean {
+    const { project, items, version } = this.wiring.bench;
+    if (version !== this.gatedAt) (this.gated.clear(), (this.gatedAt = version));
+    const known = this.gated.get(pin);
+    if (known !== undefined) return known;
+    const yes = this.ends(pin).some(([uid, id]) => {
+      const placed = project.items.find((p) => p.uid === uid);
+      const clock = placed && !this.wiring.part(uid) && items.get(placed.item)?.works?.pins?.['clock'];
+      return clock === id || (Array.isArray(clock) && clock.includes(id));
+    });
+    this.gated.set(pin, yes);
+    return yes;
+  }
+  alone(work: () => void): void {
+    this.wiring.single = true;
+    work();
+    this.wiring.single = false;
   }
 
   /** Everything on the wire of a pin. */

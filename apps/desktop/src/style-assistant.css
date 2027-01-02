@@ -75,7 +75,9 @@
 .assistant-detail { margin-top: 6px; font-size: 14px; overflow-wrap: anywhere; }
 .assistant-needs { margin: 0 0 8px; padding: 0; list-style: none; }
 
-.assistant-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.assistant-roles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.assistant-roles button { grid-column: span 2; }
+.assistant-roles button:nth-child(n + 4) { grid-column: span 3; }
 .assistant-roles button { display: grid; align-content: start; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--edge); text-align: left; }
 .assistant-roles button:hover { border-color: var(--edge-strong); }
 .assistant-roles button[aria-pressed='true'] { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
@@ -108,6 +110,8 @@
 }
 @media (max-width: 960px) {
   .assistant-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .assistant-roles button:nth-child(n) { grid-column: auto; }
+  .assistant-roles button:last-child { grid-column: 1 / -1; }
   /* The mark takes room, and the last buttons matter more than the name. */
   .toolbar:has(.follow) .title { display: none; }
 }

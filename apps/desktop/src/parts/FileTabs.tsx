@@ -1,20 +1,22 @@
 import '../style-files.css';
 import { FILE_ROOM, isZip, kindOf, mainOf, textOf as readText, unzip, withoutFolder, wrongName, type Placed, type ProgramFile } from '@coff/project';
-import { LIBRARY_FOLDER, type More } from '@coff/sketch';
+import { LIBRARY_FOLDER, type Language, type More } from '@coff/sketch';
 import type { Text } from '@coff/catalog';
-import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { allFiles, asFiles, findAll, firstLines, fullName, renamed, withMore, withoutFile, type OpenFile } from '../program.ts';
 import { MOD } from '../files.ts';
 import { app, edit, say, useText } from '../store.ts';
 import { CODE } from '../texts-code.ts';
+import { isCompiled } from '../code/compiled.ts';
 import { FILES } from '../texts-files.ts';
+import { MACHINE } from '../texts-machine.ts';
 import { T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 
 interface Props {
   placed: Placed;
-  python: boolean;
+  language: Language;
   /** A Raspberry Pi. It has no boot.py. */
   linux: boolean;
   code: string;
@@ -26,15 +28,20 @@ interface Props {
   onOpen: (file: OpenFile, line?: number, col?: number) => void;
   /** Files from the computer. While nothing was written, one of them becomes the program. */
   onBring: (files: ProgramFile[]) => void;
-  onLibraries: () => void;
+  /** Missing: no libraries go with this language. */
+  onLibraries: (() => void) | undefined;
+  /** Takes a compiled program. Missing: the board cannot run one. */
+  onCompiled: ((file: File) => void) | undefined;
+  /** Stands beside the button of the libraries. */
+  children?: ReactNode;
 }
 
 const filled = (t: Text, word: string): Text => ({ tr: t.tr.replace('{}', word), en: t.en.replace('{}', word) });
 /** Files of the other language stay with the board, but would only be in the way here. */
-const belongs = (name: string, python: boolean): boolean => (python ? !['sketch', 'source', 'header'].includes(kindOf(name)) : kindOf(name) !== 'python');
+const belongs = (name: string, language: Language): boolean => (language === 'python' ? !['sketch', 'source', 'header', 'assembly'].includes(kindOf(name)) : language === 'assembly' ? !['sketch', 'source', 'python'].includes(kindOf(name)) : kindOf(name) !== 'python');
 
 /** The files of a program in the order of the Arduino IDE, with what can be done to them. */
-export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen, onBring, onLibraries }: Props) {
+export function FileTabs({ placed, language, linux, code, more, open, bad, onOpen, onBring, onLibraries, onCompiled, children }: Props) {
   const text = useText();
   const { uid } = placed;
   const [asking, setAsking] = useState<'add' | 'rename'>();
@@ -42,7 +49,7 @@ export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen,
   const box = useRef<HTMLDivElement>(null);
   /** Whoever works with the keyboard goes on at the button that opened the form. */
   const back = (row: string) => box.current?.querySelector<HTMLElement>(`${row} > [aria-expanded="true"]`)?.focus();
-  const names = (placed.files ?? []).map((f) => f.name).filter((n) => belongs(n, python));
+  const names = (placed.files ?? []).map((f) => f.name).filter((n) => belongs(n, language));
   const foreign = open?.startsWith(LIBRARY_FOLDER) ? open : undefined;
   const own = open !== undefined && !foreign ? open : undefined;
 
@@ -74,7 +81,7 @@ export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen,
     <div className="code-files" ref={box}>
       <nav aria-label={text(FILES.files)}>
         <div className="file-row">
-          {tab(undefined, mainOf(python ? 'python' : undefined), text(FILES.main))}
+          {tab(undefined, mainOf(language), text(FILES.main))}
           {names.map((n) => tab(n, n))}
           {foreign && tab(foreign, foreign.slice(LIBRARY_FOLDER.length), text(FILES.library))}
           {foreign && <Button look="plain" icon="close" label={text(filled(FILES.closeFile, foreign.split('/').at(-1)!))} onClick={() => onOpen(undefined)} />}
@@ -83,20 +90,23 @@ export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen,
           <Button look="plain" icon="plus" label={text(FILES.add)} aria-expanded={asking === 'add'} onClick={() => setAsking(asking === 'add' ? undefined : 'add')} />
         </div>
         {names.length > 0 && <Button look="plain" icon="search" label={text(FILES.findAll)} aria-expanded={seeking} onClick={() => setSeeking(!seeking)} />}
-        <button type="button" className="file-libraries" title={text(FILES.librariesHint)} onClick={onLibraries}>
-          <Icon name="book" />
-          <span>{text(FILES.libraries)}</span>
-        </button>
+        {children}
+        {onLibraries && (
+          <button type="button" className="file-libraries" title={text(FILES.librariesHint)} onClick={onLibraries}>
+            <Icon name="book" />
+            <span>{text(FILES.libraries)}</span>
+          </button>
+        )}
       </nav>
       {asking && (asking === 'add' || own) && (
         <NameForm
           key={asking}
           start={asking === 'rename' ? own! : ''}
-          python={python}
           linux={linux}
           others={(placed.files ?? []).map((f) => f.name).filter((n) => asking === 'add' || n !== own)}
-          language={python ? 'python' : 'arduino'}
+          language={language}
           onBring={asking === 'add' ? onBring : undefined}
+          onCompiled={onCompiled}
           onClose={() => (back('.file-row'), setAsking(undefined))}
           onName={(name) => {
             back('.file-row');
@@ -112,17 +122,20 @@ export function FileTabs({ placed, python, linux, code, more, open, bad, onOpen,
           }}
         />
       )}
-      {seeking && <FindFiles code={code} more={more} python={python} onOpen={onOpen} onClose={() => (back('nav'), setSeeking(false))} />}
+      {seeking && <FindFiles code={code} more={language === 'assembly' ? { files: more.files } : more} language={language} onOpen={onOpen} onClose={() => (back('nav'), setSeeking(false))} />}
     </div>
   );
 }
 
-function NameForm({ start, others, language, python, linux, onName, onBring, onClose }: { start: string; others: readonly string[]; language: string | undefined; python: boolean; linux: boolean; onName: (name: string) => void; onBring: ((files: ProgramFile[]) => void) | undefined; onClose: () => void }) {
+function NameForm({ start, others, language, linux, onName, onBring, onCompiled, onClose }: { start: string; others: readonly string[]; language: Language; linux: boolean; onName: (name: string) => void; onBring: ((files: ProgramFile[]) => void) | undefined; onCompiled: Props['onCompiled']; onClose: () => void }) {
   const text = useText();
+  const [python, chip] = [language === 'python', language === 'assembly'];
   const [typed, setTyped] = useState(start);
   const [wrong, setWrong] = useState<Text>();
   const input = useRef<HTMLInputElement>(null);
   const take = async (files: readonly File[]) => {
+    const made = onCompiled && files.find((f) => isCompiled(f.name));
+    if (made) return onClose(), onCompiled(made);
     const { found, lost } = await readPicked(files);
     if (lost.length) say(filled(FILES.notText, lost.slice(0, 5).join(', ')));
     if (!found.length) return;
@@ -135,14 +148,14 @@ function NameForm({ start, others, language, python, linux, onName, onBring, onC
       onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}
       onSubmit={(e) => {
         e.preventDefault();
-        const name = fullName(typed, python);
+        const name = fullName(typed, python, chip ? '.S' : undefined);
         const bad = wrongName(name, language, others);
         setWrong(bad);
         if (!bad) onName(name);
       }}
     >
       <div>
-        <input autoFocus value={typed} aria-label={text(FILES.name)} aria-invalid={!!wrong} placeholder={python ? text(FILES.sample) : 'Lamp.h'} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={(e) => (setTyped(e.target.value), setWrong(undefined))} />
+        <input autoFocus value={typed} aria-label={text(FILES.name)} aria-invalid={!!wrong} placeholder={python ? text(FILES.sample) : chip ? 'music.S' : 'Lamp.h'} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={(e) => (setTyped(e.target.value), setWrong(undefined))} />
         <button type="submit" className="button main">
           <span>{text(start ? FILES.save : FILES.create)}</span>
         </button>
@@ -155,7 +168,7 @@ function NameForm({ start, others, language, python, linux, onName, onBring, onC
           {text(wrong)}
         </p>
       ) : (
-        <p>{start ? kindOf(start) === 'header' && text(FILES.renameHint) : `${text(linux ? FILES.addHintLinux : python ? FILES.addHintPython : FILES.addHint)} ${text(FILES.jumpHint).replace('{}', MOD.replace('+', ''))}`}</p>
+        <p>{start ? kindOf(start) === 'header' && text(FILES.renameHint) : `${text(linux ? FILES.addHintLinux : python ? FILES.addHintPython : chip ? MACHINE.addHint : FILES.addHint)} ${text(FILES.jumpHint).replace('{}', MOD.replace('+', ''))}`}</p>
       )}
     </form>
   );
@@ -170,7 +183,7 @@ export async function readPicked(files: readonly File[]): Promise<{ found: Progr
       if (f.size > FILE_ROOM.all) throw new Error('too big');
       const data = new Uint8Array(await f.arrayBuffer());
       // An archive of a sketch has its folder around it.
-      const loose = isZip(data) ? withoutFolder(await unzip(data, (n) => kindOf(n) !== 'other'), /\.(ino|py|h|cpp)$/i) : [{ name: f.name.normalize('NFC'), data }];
+      const loose = isZip(data) ? withoutFolder(await unzip(data, (n) => kindOf(n) !== 'other'), /\.(ino|py|h|cpp|s|asm)$/i) : [{ name: f.name.normalize('NFC'), data }];
       for (const l of loose) {
         const text = l.data.length <= FILE_ROOM.file * 3 ? readText(l.data, kindOf(l.name) !== 'other') : undefined;
         if (text === undefined || text.length > FILE_ROOM.file) lost.push(l.name);
@@ -187,14 +200,14 @@ export async function readPicked(files: readonly File[]): Promise<{ found: Progr
 const MOST = 200;
 
 /** Searches all files of the program at once. */
-function FindFiles({ code, more, python, onOpen, onClose }: { code: string; more: More; python: boolean; onOpen: Props['onOpen']; onClose: () => void }) {
+function FindFiles({ code, more, language, onOpen, onClose }: { code: string; more: More; language: Language; onOpen: Props['onOpen']; onClose: () => void }) {
   const text = useText();
   const [typed, setTyped] = useState(() => getSelection()?.toString().split('\n')[0]!.slice(0, 80) ?? '');
   const [exact, setExact] = useState(false);
   const words = useDeferredValue(typed);
-  const files = useMemo(() => allFiles(code, more, python).filter((f) => f.file === undefined || belongs(f.file, python)), [code, more.files, more.libraries, python]);
+  const files = useMemo(() => allFiles(code, more, language === 'python').filter((f) => f.file === undefined || belongs(f.file, language)), [code, more.files, more.libraries, language]);
   const hits = useMemo(() => findAll(files, words, exact, MOST), [files, words, exact]);
-  const name = (file: OpenFile) => file?.replace(LIBRARY_FOLDER, '') ?? mainOf(python ? 'python' : undefined);
+  const name = (file: OpenFile) => file?.replace(LIBRARY_FOLDER, '') ?? mainOf(language);
   return (
     <div className="file-find" role="search" onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}>
       <div>

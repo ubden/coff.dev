@@ -6,7 +6,7 @@ import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
 import { lampsOn } from './lamps.ts';
 import type { Exchange } from './net-ask.ts';
-import { HOME_NAME, HOME_PASSWORD } from './net.ts';
+import { Watch } from './net-watch.ts';
 import { withChips } from './own/item.ts';
 import { build, Rig } from './rig.ts';
 
@@ -66,8 +66,10 @@ export class Trial {
   private starts = STARTS;
   /** What was printed and no check has looked at. */
   private heard = '';
+  /** The last packet that a check has looked at. */
+  private packet = 0;
 
-  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
+  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others' | 'check'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
     this.lesson = lesson;
     this.hands = new Map(Object.entries(hands));
     if (clock !== undefined) this.starts = Date.parse(clock) / 1000;
@@ -80,6 +82,7 @@ export class Trial {
     this.supply = new Supply(project, items);
     this.rig = new Rig(new Bench(project, items, this.hands, undefined, { fed: this.supply.fed }));
     this.rig.net.clock = () => this.starts + this.rig.bench.time;
+    if (lesson.check?.some((c) => c.packets !== undefined)) this.rig.net.watch = new Watch(this.rig.net.clock);
     for (const placed of project.items) {
       const item = items.get(placed.item);
       const code = placed.code ?? lesson.code?.[lang];
@@ -223,17 +226,30 @@ export class Trial {
   }
 
   /** The phone joins a network and opens a page there. Gives the answer, once it is all there. */
-  private visit({ address, network = HOME_NAME, password = network === HOME_NAME ? HOME_PASSWORD : '', method, body }: Visit): Exchange {
+  private visit({ address, method, body, ...want }: Visit): Exchange | undefined {
     const { net, bench } = this.rig;
     const { phone } = net;
+    const network = want.network === undefined ? net.usual.name : toBytes(want.network);
+    const password = toBytes(want.password ?? '') || (net.points().find((p) => !p.host && p.name === network)?.password ?? '');
     if (net.standing(phone, bench.time) !== 'joined' || phone.wish?.name !== network) {
       net.joins(phone, network, password, bench.time, JOINING);
       // The board may still have to open its network.
       for (let i = 0; i < 20 && net.standing(phone, this.rig.bench.time) !== 'joined'; i++) this.pass(JOINING);
     }
+    if (address === undefined) return undefined;
     const x = net.ask(phone, { address, method, body: body && toBytes(body), ...(body !== undefined && { headers: [['Content-Type', 'application/x-www-form-urlencoded']] }) }, this.rig.bench.time);
     for (let i = 0; i < 1000 && !x.look(this.rig.bench.time).done && !this.late; i++) this.pass(COMES_IN);
     return x;
+  }
+
+  /** What went over the air since the last check. */
+  private packets(wanted: readonly string[], bad: (what: string) => void): void {
+    const { watch } = this.rig.net;
+    if (!watch) return;
+    const rows = watch.list.filter((p) => p.n > this.packet).map((p) => p.say().map((words) => `${p.kind} ${words}`));
+    this.packet = Math.max(this.packet, ...watch.list.map((p) => p.n));
+    const mine = [...new Set(rows.map(([tr, en]) => this.say(tr!, en!)))].slice(-12).join(' | ');
+    for (const words of wanted) if (!rows.some((row) => row.some((r) => r.includes(words)))) bad(this.say(`"${words}" paketi havada görülmedi. Görülenler: ${mine || 'hiçbiri'}`, `no packet "${words}" went over the air. There were: ${mine || 'none'}`));
   }
 
   private get handset(): Handset {
@@ -342,6 +358,7 @@ export class Trial {
     }
 
     for (const [uuid, want] of Object.entries(check.values ?? {})) this.value(uuid, want, bad);
+    this.packets(list(check.packets), bad);
 
     const said = waited?.said ?? this.heard + this.rig.controllers.map((c) => c.news()).join('');
     if (!waited) this.heard = '';

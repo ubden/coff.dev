@@ -102,6 +102,20 @@ Take the typical value. If the sheet has none, take the smallest one for a gain 
 
 A MOSFET between shut and open follows a square law: nothing flows below `thresholdVolts`, above it the current grows with the square of the rest. The curve is drawn through the one point that the sheet gives, `onOhms` at `turnOnVolts`. So an IRF520N with only 5 V at its gate carries part of the current, and some more voltage than `turnOnVolts` lowers the resistance a little further. This is good enough to see whether a motor turns or an LED lights up. The curves in the sheet are better close to the threshold.
 
+## Settings
+
+`props` lists what a person chooses for a placed part, such as the value of a resistor. There are three kinds:
+
+```json
+"props": {
+  "ohms": {"type": "number", "label": {"tr": "Direnç", "en": "Resistance"}, "unit": "Ω", "default": 220, "min": 0, "max": 10000000},
+  "color": {"type": "choice", "label": {"tr": "Renk", "en": "Colour"}, "default": "red", "options": [{"value": "red", "label": {"tr": "Kırmızı", "en": "Red"}}]},
+  "name": {"type": "text", "label": {"tr": "Ağın adı", "en": "Name of the network"}, "default": "Coff-WiFi", "least": 1, "most": 32}
+}
+```
+
+A `text` has at most `most` bytes, and `least` bytes or none at all; with `least` 1 it cannot be left empty. `hint` says under the field which words are right. A value that does not fit counts as the default.
+
 ## Behaviour
 
 `works` tells the circuit calculation what a chip does with its pins. A chip with it works in a circuit with power on: a 555 blinks, a counter counts, a driver turns its motor. Its `supplyVoltsMin` says when it switches off: `h-bridges` and `step-driver` watch their supply like the real ones and stop below 94 % of it, other chips stop below 82 %, and `amplifiers` get weaker below one half.

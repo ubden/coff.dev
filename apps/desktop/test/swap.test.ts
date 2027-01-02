@@ -102,7 +102,8 @@ const onlyThere = (name: string, from: Item): boolean => {
 };
 
 describe('the lessons on an ESP32', () => {
-  const moved = lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board)));
+  // Machine code belongs to one chip, see below.
+  const moved = lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board)) && !l.project.items.some((i) => i.language === 'assembly'));
   let calm = 0;
   for (const { id, uid, project, board } of moved)
     it(`${id} keeps its circuit and its program`, () => {
@@ -149,6 +150,14 @@ describe('the plan', () => {
     const plan = planSwap(sketch.project, items, sketch.uid, load('raspberry-pi/5'), 'en', RESISTOR);
     // It cannot run there, and the undo button brings it back.
     expect([plan.silent, plan.project.items.find((i) => i.uid === sketch.uid)!.code]).toEqual(['linux', undefined]);
+  });
+  it('moves machine code only to a board with the same chip', () => {
+    const { uid, project } = lessons.find((l) => l.id === 'two-note-siren')!;
+    const code = project.items.find((i) => i.uid === uid)!.code;
+    const to = (id: string) => planSwap(project, items, uid, load(id), 'en', RESISTOR);
+    const nano = to('arduino/nano');
+    expect([nano.silent, nano.problem, nano.project.items.find((i) => i.uid === uid)!.code]).toEqual([undefined, undefined, code]);
+    expect([to('espressif/esp32-devkitc-v4').silent, to('arduino/mega-2560-rev3').silent]).toEqual(['chip', 'chip']);
   });
   it('keeps the program from one Raspberry Pi to another', () => {
     const code = 'from gpiozero import LED\nLED(17).on()';

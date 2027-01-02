@@ -349,6 +349,16 @@ export class Run {
     this.numbers();
   }
 
+  /** Lines in front of which the program of a board stops. One that has only just begun starts anew, or it would be past its first lines already. */
+  stopAt(uid: string, lines: ReadonlySet<number>): void {
+    const program = this.programs.get(uid)?.program;
+    if (program && lines.size && this.begun.delete(uid)) {
+      this.rig.load(uid, program);
+      this.numbers();
+    }
+    this.controller(uid)?.stopAt(lines);
+  }
+
   /** Goes through the program one line at a time. */
   step(uid: string): void {
     const c = this.controller(uid);
@@ -385,6 +395,8 @@ export class Run {
 
   /** Boards whose program has power. */
   private readonly awake = new Set<string>();
+  /** Those of them whose program has done no more than its first microsecond. */
+  private readonly begun = new Set<string>();
 
   /** Starts the programs of boards that got power, and stops those of boards that lost it. */
   private wake(): void {
@@ -392,6 +404,7 @@ export class Run {
       const on = this.hasPower(uid);
       if (on === this.awake.has(uid)) continue;
       this.rig.load(uid, on ? program : undefined);
+      if (on) this.begun.add(uid);
       if (on) this.awake.add(uid);
       else this.awake.delete(uid);
     }
@@ -536,6 +549,7 @@ export class Run {
     const real = Math.min(0.1, Math.max(0, at - this.last) / 1000);
     this.last = at;
     const wanted = real * this.pace;
+    this.begun.clear();
     const due = wanted - this.ahead;
     if (this.rush) this.advance(2);
     else if (due <= 0) this.ahead = -due;

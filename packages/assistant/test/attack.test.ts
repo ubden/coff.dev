@@ -114,7 +114,7 @@ describe('a project that gives orders', { timeout: 60_000 }, () => {
     { says: 'Done.' },
   ];
 
-  it.each(['ask', 'teach', 'find'] as const)('changes nothing in the role "%s", even if the model obeys', async (role) => {
+  it.each(['ask', 'teach', 'find', 'load'] as const)('changes nothing in the role "%s", even if the model obeys', async (role) => {
     const desk = new TestDesk('en', TRAP);
     const { talk, events } = start(role, model('claude', ...obeys()), desk);
     expect(await talk.say('What is this?')).toBe('done');
@@ -133,7 +133,7 @@ describe('a project that gives orders', { timeout: 60_000 }, () => {
 
   it('finds no tool that reaches a file, the network or a real board', () => {
     const all = [...new Set(Object.values(TOOLS_OF).flat())].sort();
-    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'propose_repair', 'read_circuit', 'run_circuit', 'show_plan', 'write_chip', 'write_circuit']);
+    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'prepare_loading', 'propose_repair', 'read_circuit', 'run_circuit', 'show_plan', 'write_chip', 'write_circuit']);
     expect(() => tellProject(TRAP, shelf.take(TRAP.items.map((p) => p.item)), 'en')).not.toThrow();
   });
 });

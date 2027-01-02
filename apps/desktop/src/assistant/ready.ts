@@ -4,7 +4,7 @@ import { placeFor, thingsOf } from '@coff/robot';
 import type { Role } from './settings.ts';
 
 /** What a person can paste into Claude Code, Codex or any chat: one text for each role that does something, and one for the floor of a robot. */
-export type Ready = Exclude<Role, 'ask'> | 'world';
+export type Ready = Exclude<Role, 'ask' | 'load'> | 'world';
 export const READY: readonly Ready[] = ['find', 'build', 'teach', 'world'];
 
 /** A floor longer than this is told in numbers. */

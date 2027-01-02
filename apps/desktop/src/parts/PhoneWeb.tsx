@@ -26,7 +26,7 @@ const put = (text: string, all: Record<string, string | number>): string => text
 export function PhoneWeb({ run, uid }: { run: Run; uid?: string }) {
   const { net } = run;
   const mine = (who: string) => uid === undefined || who === uid;
-  const web = net.boards.some((h) => mine(h.uid) && (h.own || h.servers.size > 0));
+  const web = net.boards.some((h) => mine(h.uid) && (h.own || h.servers.size > 0)) || net.routers.some((r) => mine(r.uid) && r.wish.portal);
   const mqtt = [...net.broker.members].some((m) => mine(m.uid)) || [...net.broker.topics.values()].some((t) => t.from && mine(t.from));
   return web || mqtt ? <WebPhone run={run} web={web} mqtt={mqtt} /> : null;
 }
@@ -113,12 +113,12 @@ function Networks({ run, phone, asking, onJoin }: { run: Run; phone: Browser; as
         <ul aria-label={text(NET.networks)}>
           {net
             .points()
-            .filter((p) => !p.hidden && !p.like)
+            .filter((p) => (!p.hidden || phone.isIn(p)) && !p.like)
             .map((p) => {
-              const here = net.phone.link?.to === p;
+              const here = phone.isIn(p);
               const about = here ? NET.joined : refused?.full && refused.name === p.name ? NET.full : p === net.home ? NET.home : undefined;
               return (
-                <li key={`${p.name} ${p.host?.uid ?? ''}`}>
+                <li key={`${p.name} ${p.host?.uid ?? p.uid}`}>
                   <button type="button" className="phone-row" aria-current={here || undefined} onClick={() => (here ? setWanted(false) : join(p))}>
                     <span>{fromBytes(p.name)}</span>
                     {about && <em>{text(about)}</em>}
@@ -221,7 +221,7 @@ function Web({ run, phone, onChange, onJoin }: { run: Run; phone: Browser; onCha
         ) : phone.trouble ? (
           <Trouble run={run} phone={phone} />
         ) : (
-          !phone.page && (phone.busy ? <Blank>{put(text(NET.loading), { address: phone.address })}</Blank> : <Start run={run} pages={pages} onOpen={(to) => does(() => phone.open(to))} onJoin={onJoin} />)
+          !phone.page && (phone.busy ? <Blank>{put(text(NET.loading), { address: phone.address })}</Blank> : <Start run={run} pages={pages} welcome={phone.welcome} onOpen={(to) => does(() => phone.open(to))} onJoin={onJoin} />)
         )}
         {still && (
           <p className="phone-still" role="status">
@@ -238,7 +238,7 @@ function Web({ run, phone, onChange, onJoin }: { run: Run; phone: Browser; onCha
 const Blank = ({ children }: { children: ReactNode }) => <div className="phone-blank">{children}</div>;
 
 /** What the phone shows before a page is open: where one can go. */
-function Start({ run, pages, onOpen, onJoin }: { run: Run; pages: { uid: string; address: string }[]; onOpen: (address: string) => void; onJoin: (point: AccessPoint) => void }) {
+function Start({ run, pages, welcome, onOpen, onJoin }: { run: Run; pages: { uid: string; address: string }[]; welcome: string | undefined; onOpen: (address: string) => void; onJoin: (point: AccessPoint) => void }) {
   const text = useText();
   const { net } = run;
   const title = (uid: string) => {
@@ -246,9 +246,19 @@ function Start({ run, pages, onOpen, onJoin }: { run: Run; pages: { uid: string;
     const item = placed && run.items.get(placed.item);
     return item ? text(nameOf(placed, item)) : '';
   };
+  const greeting = welcome && (
+    <>
+      <p>{text(NET.welcome)}</p>
+      <button type="button" className="press phone-to" onClick={() => onOpen(welcome)}>
+        <strong>{text(NET.welcomeOpen)}</strong>
+        <span>{shortOf(welcome)}</span>
+      </button>
+    </>
+  );
   if (pages.length)
     return (
       <Blank>
+        {greeting}
         <p>{text(NET.open)}</p>
         {pages.map((p) => (
           <button key={p.address} type="button" className="press phone-to" onClick={() => onOpen(p.address)}>
@@ -262,6 +272,7 @@ function Start({ run, pages, onOpen, onJoin }: { run: Run; pages: { uid: string;
   const others = net.points().filter((p) => p.host && !p.hidden && p !== net.phone.link?.to && p.host.servers.size > 0);
   return (
     <Blank>
+      {greeting}
       <p>{text(others.length ? NET.other : net.phone.link ? NET.silent : NET.nowhere)}</p>
       {others.map((p) => (
         <button key={p.host!.uid} type="button" className="press phone-to" onClick={() => onJoin(p)}>

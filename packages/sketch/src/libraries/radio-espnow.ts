@@ -141,6 +141,7 @@ function sendTo(m: Machine, s: Station, to: string, bytes: number[]): number {
     plan(s, end, () => {
       const others = m.world.net.boards.filter((h) => h !== mine && channelOf(h) === channel && (all || h.mac === to || (h.own && ownPoint(h.mac) === to)));
       const done = all || others.length > 0;
+      m.world.net.watch?.espNow({ mac: s.mac, uid: mine.uid, name: mine.name }, all ? undefined : { mac: to, uid: others[0]?.uid ?? '', name: others[0]?.name ?? to }, String.fromCharCode(...bytes), start);
       if (!done && n < TRIES) return attempt(n + 1, end + ANSWER);
       for (const h of others) arrive(h, s, to, bytes, end, peer?.key);
       if (!done) explain(m, mine, to, channel);

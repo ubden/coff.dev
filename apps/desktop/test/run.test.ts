@@ -312,4 +312,20 @@ describe('a board with a program', () => {
     frames(60);
     expect([run.paused, c.machine.line]).toEqual([true, 9]);
   });
+
+  it('stops in front of the first line too, when the stops arrive after the start', () => {
+    const asm = '.global main\nmain:\n  sbi 0x04, 5\n  sbi 0x05, 5\n1: rjmp 1b\n';
+    const start: Project = { ...project, items: project.items.map((p) => (p.uid === 'u' ? { ...p, code: asm, language: 'assembly' } : p)) };
+    const run = new Run(start, items, new Map(), () => undefined);
+    run.stopAt('u', new Set([3]));
+    frames(3);
+    expect([run.paused, run.controller('u')!.machine.line]).toEqual([true, 3]);
+    // Later on a new stop does not send the program back to its start.
+    run.setPaused(false);
+    frames(3);
+    const c = run.controller('u')!;
+    run.stopAt('u', new Set([4]));
+    frames(3);
+    expect([run.paused, run.controller('u') === c, c.machine.line]).toEqual([false, true, 5]);
+  });
 });

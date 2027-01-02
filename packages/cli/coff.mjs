@@ -3,7 +3,7 @@
 // even where nobody ran `npm install`.
 import { registerHooks } from 'node:module';
 
-const OWN = /^@coff\/(assistant|catalog|project|robot|sketch)$/;
+const OWN = /^@coff\/(assistant|avr|catalog|project|robot|sketch)$/;
 registerHooks({
   resolve: (name, context, next) => (OWN.test(name) ? { url: new URL(`../${OWN.exec(name)[1]}/src/index.ts`, import.meta.url).href, format: 'module-typescript', shortCircuit: true } : next(name, context)),
 });

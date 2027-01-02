@@ -156,12 +156,10 @@
   },
   {
    "visit": {
-    "address": "http://192.168.4.1/",
     "network": "Home-Sweet-Home",
     "password": "comeoninside"
    },
    "run": 0.1,
-   "page": "Phones at home: 1",
    "said": "Welcome home!",
    "sounds": {
     "speaker": [

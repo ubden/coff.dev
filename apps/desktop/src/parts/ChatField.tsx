@@ -26,7 +26,7 @@ export async function takePhotos(files: readonly File[]): Promise<'read' | 'many
 
 interface Props {
   /** A card waits for an answer. */
-  asks: 'plan' | 'repair' | undefined;
+  asks: 'plan' | 'repair' | 'load' | undefined;
   /** Something is missing before anything can be sent. */
   off: boolean;
   onSend: () => void;
@@ -119,7 +119,7 @@ export function ChatField({ asks, off, onSend, says, onSays, picker, onFiles }: 
           rows={1}
           value={draft}
           aria-label={text(C.write)}
-          placeholder={text(asks === 'plan' ? C.hintCard : asks === 'repair' ? C.hintRepair : C.hint[role])}
+          placeholder={text(asks === 'plan' ? C.hintCard : asks === 'repair' ? C.hintRepair : asks === 'load' ? C.hintLoad : C.hint[role])}
           aria-autocomplete="list"
           {...(offers.length && { 'aria-controls': list, 'aria-activedescendant': `${list}${at}` })}
           onChange={(e) => (chat.write(e.target.value), setClosed(undefined), says && onSays(undefined))}

@@ -1,0 +1,279 @@
+{
+ "id": "inside-a-request",
+ "order": 833,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bir isteğin içi",
+  "en": "Inside a request"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca lambaya elle yazılmış bir istek gider. Havadan geçen her paketi sırayla gör.",
+  "en": "The button sends a request to the lamp that you wrote by hand. See every packet that goes through the air for it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Inside a request",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "seeed/grove-button",
+    "at": [
+     -48.1,
+     5.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     57.9,
+     -18.8
+    ],
+    "rot": 0,
+    "props": {
+     "name": "Coff-Home",
+     "password": "sunflower"
+    }
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     207.9,
+     1.05
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <LEAmDNS.h>\n\nconst int LAMP_PIN = 28;\nWiFiServer server(80);\nbool on = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  MDNS.begin(\"lamp\");\n  server.begin();\n}\n\nvoid loop() {\n  MDNS.update();\n  WiFiClient guest = server.accept();\n  if (!guest) return;\n  String first = guest.readStringUntil('\\n');\n  Serial.println(first);\n  String line = first;\n  while (line.length() > 1) line = guest.readStringUntil('\\n');  // the rest, until the empty line\n  bool known = first.startsWith(\"GET /toggle \");\n  if (known) on = !on;\n  digitalWrite(LAMP_PIN, on);\n  guest.print(known ? \"HTTP/1.1 200 OK\\r\\n\" : \"HTTP/1.1 404 Not Found\\r\\n\");\n  guest.print(\"Content-Type: text/plain\\r\\nConnection: close\\r\\n\\r\\n\");\n  guest.print(on ? \"lamp on\\n\" : \"lamp off\\n\");\n  guest.stop();\n}\n"
+   },
+   {
+    "uid": "lamp",
+    "item": "seeed/grove-led",
+    "at": [
+     254.9,
+     29.285
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO32"
+    ],
+    "to": [
+     "button",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "button",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "button",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pico",
+     "GP28"
+    ],
+    "to": [
+     "lamp",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pico",
+     "GND5"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İstek yalnızca yazıdır",
+    "en": "A request is only text"
+   },
+   "text": {
+    "tr": "HTTPClient bu satırları senin yerine yazar. Burada kendin yazıyorsun: ne istediğin, kimden istediğin, sonra boş bir satır. Boş satır \"sözüm bitti\" demektir; unutursan lamba sonsuza dek bekler.",
+    "en": "HTTPClient writes these lines for you. Here you write them yourself: what you want, from whom, then an empty line. The empty line means \"I am done\"; forget it and the lamp waits for ever."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO32"
+    ],
+    [
+     "button",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ağ penceresini aç",
+    "en": "Open the Network window"
+   },
+   "text": {
+    "tr": "Ağ penceresinde Paketler sayfasını seç ve düğmeye bas. Önce mDNS sorar: lamp.local kimde? ARP sorar: bu adres hangi kartta? Sonra TCP üç paketle el sıkışır (SYN, SYN ACK, ACK). İsteğin ancak ondan sonra gider.",
+    "en": "Choose Packets in the Network window and press the button. First mDNS asks: who is lamp.local? ARP asks: which board has this address? Then TCP shakes hands with three packets (SYN, SYN ACK, ACK). Only after that does your request leave."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yanıtı oku",
+    "en": "Read the answer"
+   },
+   "text": {
+    "tr": "HTTP paketine tıkla: yazdığın satırları harf harf görürsün. Aynı yazıyı seri ekranda da bulursun. 200 \"oldu\", 404 \"böyle bir şey yok\" demektir.",
+    "en": "Click an HTTP packet and you see the lines that you wrote, letter by letter. The same text is in the serial window. 200 means \"done\", 404 means \"there is no such thing\"."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP28"
+    ],
+    [
+     "lamp",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Herkes okuyabilir",
+    "en": "Everybody can read it"
+   },
+   "text": {
+    "tr": "HTTP kilitli değildir: ağdaki biri bu satırları okuyabilir. Bu yüzden parola yollarken HTTPS kullanılır. Paketleri .pcap dosyası olarak kaydedersen Wireshark programı da açar.",
+    "en": "HTTP is not locked: somebody in the network could read these lines. That is why passwords travel with HTTPS. Save the packets as a .pcap file and the program Wireshark opens them too."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n\nconst int BUTTON_PIN = 32;\nbool wasPressed = false;\n\nvoid askLamp() {\n  WiFiClient line;\n  if (!line.connect(\"lamp.local\", 80)) {\n    Serial.println(\"Lamba yanıt vermiyor\");\n    return;\n  }\n  line.print(\"GET /toggle HTTP/1.1\\r\\n\");   // ne istiyorum\n  line.print(\"Host: lamp.local\\r\\n\");       // kimden\n  line.print(\"Connection: close\\r\\n\");      // yanıttan sonra kapat\n  line.print(\"\\r\\n\");                       // boş satır: sözüm bitti\n\n  while (line.connected() || line.available()) {\n    if (line.available()) Serial.write(line.read());\n  }\n  line.stop();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  Serial.println(\"Hazır\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN);\n  if (pressed && !wasPressed) askLamp();\n  wasPressed = pressed;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n\nconst int BUTTON_PIN = 32;\nbool wasPressed = false;\n\nvoid askLamp() {\n  WiFiClient line;\n  if (!line.connect(\"lamp.local\", 80)) {\n    Serial.println(\"The lamp does not answer\");\n    return;\n  }\n  line.print(\"GET /toggle HTTP/1.1\\r\\n\");   // what I want\n  line.print(\"Host: lamp.local\\r\\n\");       // from whom\n  line.print(\"Connection: close\\r\\n\");      // hang up after the answer\n  line.print(\"\\r\\n\");                       // an empty line: I am done\n\n  while (line.connected() || line.available()) {\n    if (line.available()) Serial.write(line.read());\n  }\n  line.stop();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN);\n  if (pressed && !wasPressed) askLamp();\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İstekte /toggle yerine /on yazarsan ne olur?",
+    "en": "What happens when you ask for /on in place of /toggle?"
+   },
+   "answer": {
+    "tr": "Lambanın programı yalnız /toggle bilir. 404 Not Found yanıtı gelir ve lamba olduğu gibi kalır.",
+    "en": "The program of the lamp only knows /toggle. You get 404 Not Found and the lamp stays as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": "Ready",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "lamp": true
+   },
+   "said": [
+    "HTTP/1.1 200 OK",
+    "lamp on"
+   ],
+   "packets": [
+    "ARP",
+    "mDNS",
+    "TCP",
+    "HTTP Asks for /toggle"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "lamp": false
+   },
+   "said": "lamp off",
+   "packets": "HTTP"
+  }
+ ]
+}

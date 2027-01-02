@@ -65,9 +65,9 @@ export function renamed(project: Project, uid: string, from: string, to: string)
 }
 
 /** `Motor` becomes `Motor.ino`, as the Arduino IDE does it, and in MicroPython `Motor.py`. */
-export const fullName = (typed: string, python: boolean): string => {
+export const fullName = (typed: string, python: boolean, ending = python ? '.py' : '.ino'): string => {
   const name = typed.trim().replaceAll('\\', '/').normalize('NFC');
-  return /\.[^./]+$/.test(name) || !name ? name : `${name}${python ? '.py' : '.ino'}`;
+  return /\.[^./]+$/.test(name) || !name ? name : `${name}${ending}`;
 };
 
 /** What stands in a new file, so that nobody has to know its first lines by heart. */

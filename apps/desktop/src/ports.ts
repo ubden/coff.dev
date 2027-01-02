@@ -1,3 +1,4 @@
+import type { Signals, Usb } from '@coff/board-link';
 import { LineError, type Transport } from './link.ts';
 import { ask, channel } from './shell.ts';
 
@@ -25,6 +26,9 @@ const MAKERS: Readonly<Record<number, string>> = {
   0x303a: 'Espressif',
 };
 
+/** The maker behind the numbers of a port, as far as they tell one. */
+export const makerOf = ({ vid }: Usb): string => MAKERS[vid] ?? '';
+
 /** `Arduino Uno (COM5)`. Windows puts the port into the name itself. */
 export function portName({ path, name, vid }: Port): string {
   const short = path.replace(/^\/dev\//, '');
@@ -49,10 +53,14 @@ export class PortTransport implements Transport {
 
   async open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void> {
     [this.heard, this.gone] = [heard, gone];
-    await this.setSpeed(speed);
+    await this.begin(speed);
   }
 
-  async setSpeed(speed: number): Promise<void> {
+  setSpeed(speed: number): Promise<void> {
+    return this.begin(speed);
+  }
+
+  private async begin(speed: number): Promise<void> {
     const turn = ++this.turn;
     const line = channel<ArrayBuffer | number[]>((piece) => {
       if (turn !== this.turn) return;
@@ -69,6 +77,12 @@ export class PortTransport implements Transport {
 
   send(words: string): Promise<void> {
     return ask('serial_send', { words });
+  }
+  write(bytes: Uint8Array): Promise<void> {
+    return ask('serial_write', { bytes: Array.from(bytes) });
+  }
+  setSignals({ dtr, rts }: Signals): Promise<void> {
+    return ask('serial_signals', { dtr, rts });
   }
 
   async close(): Promise<void> {

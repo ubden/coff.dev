@@ -21,24 +21,24 @@ beforeEach(() => {
 });
 
 it('says when a file takes the place of another, and brings the old one back', () => {
-  expect(bringFiles('u', [{ name: 'Lamp.h', text: '// new' }], false, false)).toBe('Lamp.h');
+  expect(bringFiles('u', [{ name: 'Lamp.h', text: '// new' }], false, 'arduino')).toBe('Lamp.h');
   expect(said()).toContain('Lamp.h');
   expect(now().files).toEqual([{ name: 'Lamp.h', text: '// new' }]);
   press();
   expect(now().files).toEqual([LAMP]);
   // The same file again is nothing new.
-  bringFiles('u', [LAMP], false, false);
+  bringFiles('u', [LAMP], false, 'arduino');
   expect(said()).toBeUndefined();
 });
 
 it('says that a file of the other language does not fit, and takes the rest', () => {
-  expect(bringFiles('u', [{ name: 'lamp.py', text: 'x = 1' }, { name: 'Key.h', text: '// key' }], false, false)).toBe('Key.h');
+  expect(bringFiles('u', [{ name: 'lamp.py', text: 'x = 1' }, { name: 'Key.h', text: '// key' }], false, 'arduino')).toBe('Key.h');
   expect(said()).toMatch(/^lamp\.py: .*Arduino/);
   expect(now().files?.map((f) => f.name)).toEqual(['Key.h', 'Lamp.h']);
 });
 
 it('keeps the program when a main.py comes, and offers to change it', () => {
-  bringFiles('u', [{ name: 'main.py', text: 'print(1)' }], false, true);
+  bringFiles('u', [{ name: 'main.py', text: 'print(1)' }], false, 'python');
   expect([now().code, at.edits]).toEqual(['// mine', 0]);
   // In another project the button does nothing.
   const act = at.act as { run: () => void };
@@ -51,7 +51,7 @@ it('keeps the program when a main.py comes, and offers to change it', () => {
 });
 
 it('makes the first file the program while nothing was written yet', () => {
-  expect(bringFiles('u', [{ name: 'a.ino', text: 'int x;' }, { name: 'b.ino', text: 'void setup() {}\nvoid loop() {}' }], true, false)).toBeUndefined();
+  expect(bringFiles('u', [{ name: 'a.ino', text: 'int x;' }, { name: 'b.ino', text: 'void setup() {}\nvoid loop() {}' }], true, 'arduino')).toBeUndefined();
   expect(now()).toMatchObject({ code: 'void setup() {}\nvoid loop() {}' });
   expect(now().files?.map((f) => f.name)).toEqual(['Lamp.h', 'a.ino']);
 });

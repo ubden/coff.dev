@@ -12,8 +12,8 @@ const PHOTO = { type: 'image/jpeg', data: '/9j/' } as const;
 
 function open(stand: StandIn, { role = 'build' as Role, load = async () => undefined as void } = {}) {
   const desk = new TestDesk();
-  const at = { place: 'one', to: 'claude' };
-  const chat = new Chat({ load: async () => (await load(), { ...assistant, desk }), project: () => desk.now, restore: (p) => (desk.now = p), reach: async () => REACH.claude, role: () => role, place: () => at.place, to: () => at.to, fetch: stand.fetch });
+  const at = { place: 'one', to: 'claude', windows: [] as unknown[] };
+  const chat = new Chat({ load: async () => (await load(), { ...assistant, desk }), project: () => desk.now, restore: (p) => (desk.now = p), reach: async () => REACH.claude, role: () => role, place: () => at.place, to: () => at.to, board: ({ board, what }) => void at.windows.push([board, what]), fetch: stand.fetch });
   const send = (text: string) => {
     chat.write(text);
     return chat.send();
@@ -82,6 +82,29 @@ describe('the chat', { timeout: 60_000 }, () => {
     expect(cards.map((c) => c.answer)).toEqual([{ yes: false, words: 'without a resistor' }, { yes: true }]);
     expect(desk.now.items).toHaveLength(3);
     expect(stand.asked[0]!.body.messages[0].content[0].text).toContain('wants a plan first');
+  });
+
+  it('opens the window for real boards only after a yes, clicked or typed', async () => {
+    const prepare = (what: string) => ({ calls: [call('prepare_loading', { why: 'The lamp goes onto the Uno.', what })] });
+    const { chat, at, send, until } = open(model('claude', { calls: [call('write_circuit', LAMP)] }, { says: 'Built' }, prepare('save'), prepare('save'), prepare('look'), { says: 'It is open' }));
+    await send('a lamp');
+    const over = send('/load');
+    // A command alone only changes the role.
+    expect(await over).toBe('empty');
+    expect(chat.now.role).toBe('load');
+    const asked = send('onto my Uno');
+    const next = async (before?: string) => (await until(() => chat.now.card !== undefined && chat.now.card !== before), chat.now.card);
+    const first = await next();
+    expect(at.windows).toEqual([]);
+    chat.answer({ yes: false });
+    const second = await next(first);
+    expect(at.windows).toEqual([]);
+    await send('yes');
+    expect(at.windows).toEqual([['uno', 'save']]);
+    await next(second);
+    chat.answer({ yes: true });
+    await asked;
+    expect(at.windows).toEqual([['uno', 'save'], ['uno', 'look']]);
   });
 
   it('stops, with a card open too, and goes on', async () => {
@@ -267,7 +290,7 @@ it('keeps a key out of the copied conversation, whatever the service says about 
   await send('Hello');
   expect(last().trouble).toBeDefined();
   expect(JSON.stringify(chat.now)).not.toContain(KEY);
-  const words = { you: { tr: 'Sen', en: 'You' }, assistant: { tr: 'Yardımcı', en: 'Assistant' }, roles: { find: { tr: '', en: '' }, build: { tr: '', en: '' }, teach: { tr: '', en: '' }, ask: { tr: '', en: '' } } };
+  const words = { you: { tr: 'Sen', en: 'You' }, assistant: { tr: 'Yardımcı', en: 'Assistant' }, roles: { find: { tr: '', en: '' }, build: { tr: '', en: '' }, teach: { tr: '', en: '' }, load: { tr: '', en: '' }, ask: { tr: '', en: '' } } };
   expect(chatText(chat.now.entries, 'en', words)).not.toMatch(/key/);
 });
 
@@ -281,7 +304,7 @@ it('a wrong key is a trouble with a name', async () => {
 });
 
 it('the whole conversation can be copied', () => {
-  const roles = { ask: { tr: 's', en: 'Ask' }, find: { tr: 'h', en: 'Find' }, build: { tr: 'd', en: 'Build' }, teach: { tr: 'ö', en: 'Teach' } };
+  const roles = { ask: { tr: 's', en: 'Ask' }, find: { tr: 'h', en: 'Find' }, build: { tr: 'd', en: 'Build' }, teach: { tr: 'ö', en: 'Teach' }, load: { tr: 'y', en: 'Load' } };
   const tool = (tr: string, en: string): Part => ({ kind: 'tool', id: en, name: 'x', line: { tr, en }, state: 'done' });
   const text = chatText(
     [

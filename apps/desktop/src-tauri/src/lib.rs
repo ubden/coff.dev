@@ -1,8 +1,10 @@
 //! The window around the page. Everything that a page cannot do by itself is here:
 //! boards on USB, saving and following files, links to the browser, and updates.
 
+mod drives;
 mod files;
 mod follow;
+mod net;
 mod serial;
 mod update;
 
@@ -55,11 +57,14 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(follow::Chosen::default())
+        .manage(net::Wires::default())
         .manage(serial::Line::default())
         .manage(update::Found::default())
         .invoke_handler(tauri::generate_handler![
             about,
             assistant_locked,
+            drives::board_drives,
+            drives::board_copy,
             files::save_file,
             files::save_folder,
             files::open_link,
@@ -67,9 +72,21 @@ pub fn run() {
             follow::follow_new,
             follow::follow_read,
             follow::follow_write,
+            net::net_look,
+            net::net_open,
+            net::net_send,
+            net::net_hang,
+            net::net_allow,
+            net::net_serve,
+            net::net_unserve,
+            net::net_show,
+            net::net_rest,
             serial::serial_list,
             serial::serial_open,
             serial::serial_send,
+            serial::serial_write,
+            serial::serial_signals,
+            serial::serial_speed,
             serial::serial_close,
             update::update_check,
             update::update_fetch,

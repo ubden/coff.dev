@@ -55,7 +55,8 @@ export function toFolder(project: Project, itemOf: (id: string) => Item | undefi
   for (const p of project.items) {
     const folder = folders.get(p.uid);
     if (folder === undefined) continue;
-    files.set(`${folder}/${languageOf(itemOf(p.item), p.language) === 'python' ? mainOf('python') : `${folder}.ino`}`, p.code ?? '');
+    const language = languageOf(itemOf(p.item), p.language);
+    files.set(`${folder}/${language === 'arduino' ? `${folder}.ino` : mainOf(language)}`, p.code ?? '');
     for (const f of p.files ?? []) files.set(`${folder}/${f.name}`, f.text);
   }
   for (const l of libraries) for (const f of l.files) files.set(`${LIBRARIES}/${l.name}/${f.name}`, f.text);
@@ -114,7 +115,7 @@ export function fromFolder(loose: readonly Loose[]): Project {
     const all = below(folder);
     const sketches = all.filter((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/')).sort(byFileName);
     // Somebody may have given the folder or its program another name since then.
-    const main = (p.language === 'python' ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf('python'));
+    const main = (p.language ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf(p.language ?? 'python'));
     return withFiles({ ...placed, code: main?.text ?? '' }, all.filter((f) => f !== main));
   });
   const names = [...new Set(files.flatMap((f) => (f.name.startsWith(`${LIBRARIES}/`) && f.name.split('/').length > 2 ? [f.name.split('/')[1]!] : [])))].sort();

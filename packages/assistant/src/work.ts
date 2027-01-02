@@ -97,7 +97,7 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
   if (wrong.length) throw new Wrong(wrong.join('\n'));
 
   const began = performance.now();
-  const trial = new Trial({ project }, items, lang, { patience, hands });
+  const trial = new Trial({ project, check: steps.map((s) => s.check) }, items, lang, { patience, hands });
   const { rig } = trial;
   if (send !== undefined) {
     // The boards have no program before the power is on, and nobody would read it.

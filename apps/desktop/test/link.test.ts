@@ -536,7 +536,7 @@ describe('the drawing of a real board', () => {
 describe('the library as a file', () => {
   it('has everything the Arduino IDE needs, with the licences', () => {
     const files = libraryFiles();
-    expect([...files.keys()]).toEqual(['LICENSE-APACHE', 'LICENSE-MIT', 'PROTOCOL.md', 'README.md', 'examples/Blink/Blink.ino', 'examples/Sensor/Sensor.ino', 'keywords.txt', 'library.properties', 'src/CoffLink.cpp', 'src/CoffLink.h'].map((f) => `CoffLink/${f}`));
+    expect([...files.keys()]).toEqual(['LICENSE-APACHE', 'LICENSE-MIT', 'PROTOCOL.md', 'README.md', 'examples/Blink/Blink.ino', 'examples/Sensor/Sensor.ino', 'examples/WiFi/WiFi.ino', 'keywords.txt', 'library.properties', 'src/CoffLink.cpp', 'src/CoffLink.h', 'src/CoffLinkWiFi.h'].map((f) => `CoffLink/${f}`));
     expect(files.get('CoffLink/library.properties')).toMatch(/^name=CoffLink$/m);
     const version = /^version=(.+)$/m.exec(files.get('CoffLink/library.properties')!)![1];
     expect(files.get('CoffLink/src/CoffLink.h')).toContain(`#define COFF_LINK_VERSION "${version}"`);

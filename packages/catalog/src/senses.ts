@@ -90,6 +90,9 @@ export const SENSES = {
   load: { title: { tr: 'Mile binen yük, 100 mili durdurur', en: 'Load on the shaft, 100 stops it' }, unit: '%', min: 0, max: 100, start: 0, step: 1 },
   /** The small remote control that comes with most kits. */
   remote: { title: { tr: 'Kumandada basılan düğme', en: 'Button pressed on the remote' }, unit: '', min: 0, max: 21, start: 0, step: 1, buttons: ['CH−', 'CH', 'CH+', '|<<', '>>|', '>||', '−', '+', 'EQ', '0', '100+', '200+', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
+  /** For an access point: what the walls between it and the boards take away from its signal. A wall of brick takes 5 to 10. */
+  walls: { title: { tr: 'Aradaki duvarlar', en: 'Walls in between' }, unit: 'dB', min: 0, max: 60, start: 0, step: 1 },
+  unplugged: { title: { tr: 'Fişi çekili', en: 'It is unplugged' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   /** For readers of memory cards. 0: the card is in. */
   cardOut: { title: { tr: 'Hafıza kartını çıkar', en: 'Take the memory card out' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },

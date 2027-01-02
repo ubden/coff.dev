@@ -55,7 +55,7 @@ interface Source {
 const folderOf = (name: string): string => name.slice(0, name.lastIndexOf('/') + 1);
 const baseOf = (name: string): string => name.slice(name.lastIndexOf('/') + 1).replace(/\.[^.]*$/, '');
 /** What a program can include, beside itself. */
-const goesAlong = (name: string): boolean => isPath(name) && ['source', 'header', 'python', 'sketch'].includes(kindOf(name));
+const goesAlong = (name: string): boolean => isPath(name) && ['source', 'header', 'python', 'sketch', 'assembly'].includes(kindOf(name));
 /** Files that describe the project or are for its readers. */
 const ABOUT = /(^|\/)(diagram\.json|wokwi\.toml|wokwi-project\.txt|libraries\.txt|platformio\.ini|package(-lock)?\.json|[^/]*\.(ya?ml|chip\.json|lock)|(readme|licen[cs]e|copying|changelog)[^/]*)$/i;
 /** MicroPython has all files of the project on its disk, so a program there can open words.txt too. */

@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 592 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 601 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -68,6 +68,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 | Ekran, sensör ve motor karşılık verir | Evet | Nadiren | Nadiren | Evet |
 | 3D robot yürür, tutar, taşır | Nadiren | Yok | Yok | Evet |
 | Kart değişince kablo ve kod da uyar | Nadiren | Nadiren | Nadiren | Evet |
+| Programı gerçek kartına yükler | Bazıları | Bazıları | Nadiren | Yazıldı, denenmedi |
 | Gerçek kartın pinleri çizimde yanar | Nadiren | Nadiren | Nadiren | Yazıldı, denenmedi |
 | Frekans ve gürültü analizi | Nadiren | Nadiren | Evet | Evet |
 | Baskı devre tasarımı | Nadiren | Bazıları | Bazıları | Yok |
@@ -77,7 +78,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **213 kart ve 1646 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **213 kart ve 1647 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -85,11 +86,12 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
 - **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
+- **Makine kodu.** Uno, Nano, Mega, Leonardo ve Digispark'ta derlenmiş programlar (`.hex`, `.elf`) ve [assembly](docs/machine-code.md) (İngilizce) programları komut komut, saat vuruşuna kadar doğru çalışır. Çalışırken yazmaçlara, belleğe ve yığına bakarsın.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır. Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
 - **Kendi çiplerin.** Katalogda olmayan bir sensörü ya da çipi yaz: pinleri, sürgüleri ve C ile kısa bir program. Öteki parçalar gibi bağlanır ve denetlenir, projeyle birlikte gider. Wokwi için yazılmış [çipler](docs/custom-chips.md) de açılır.
 - **Robotlar:** tekerlekli, paletli, direksiyonlu ve yana da giden arabalar, iki, dört, altı ve sekiz bacaklılar, robot kolu, el, konveyör bandı, taretler, çizim makinesi ve dron; duvarlı, çizgili, lambalı, tozlu ve tepeli yerlerde.
-- **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
+- **Lab içinde WiFi.** Masaya modem koy, uzaklaş ve sinyalin zayıfladığını gör. Kartının sayfasını ekrandaki telefonda aç, her paketi oku, Wireshark için kaydet. Programların gerçek internete yalnız sen [yolu açınca](docs/network.md) (İngilizce) çıkar; başka bir proje açılınca yol yeniden kapanır.
 - **Kartlar birbiriyle konuşur:** I2C, SPI ve seri hattan; Arduino, MicroPython ya da yazmaçlarla. Mesaj listesi kimin kime ne dediğini gösterir. Hızlar farklıysa harfler bozulur ve bir ipucu iki hızı da yazar.
 - **Bluetooth Low Energy.** Aynı telefon kartını bulur, değerlerini okur ve yazar, Nordic UART servisi için terminal olur. İki kart da birbirini bulur.
 - **Sesin kendisi.** Dijital sesle (I2S) çalan bir programı bilgisayarının hoparlöründen duyarsın, mikrofonlar ve Arduino kartlarının üstündeki mikrofonlar da çalışır. Pin yanlışsa ya da ses kesiliyorsa ekran söyler.
@@ -101,8 +103,9 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Gerçek parça hiç tam değildir.** Üstünde 1 kΩ yazan direnç 950 Ω çıkabilir. Ölçü aleti sonucun ne kadar oynayabileceğini ve en çok hangi parçanın oynattığını üreticilerin sayılarıyla gösterir.
 
 **Kendi kartın**
+- **Program USB ile karta gider:** bütün dosyalarıyla MicroPython ya da Arduino IDE'nin derlediği dosya. AVR çipli Arduino kartları, ESP32 ailesi, ESP8266, Pico ve micro:bit içindir. Kartta ne olduğu önce gösterilir, istersen [yedeği alınır](docs/real-board.md) (İngilizce).
 - **Terminal:** hattın hızını kendi bulur.
-- **Canlı pinler.** Arduino programına iki satır ekle, kartının pinleri çizimde yansın. Kütüphanesi [firmware/coff-link](firmware/coff-link) klasöründe.
+- **Canlı pinler.** Arduino programına iki satır ekle, kartının pinleri çizimde yansın. Kütüphanesi [firmware/coff-link](firmware/coff-link) klasöründe. Kurulan program WiFi üzerinden de kart, Raspberry Pi ve WLED, Tasmota ya da ESPHome cihazı okur; [adresi sen yazarsın](docs/network.md#devices-that-you-have-at-home) (İngilizce).
 
 **Öğren ve paylaş**
 - **Örnekler ve kitler** Türkçe ve İngilizce, her biri adım adım anlatılmış. Konusuna, kartına ve zorluğuna göre süz. Yedi örnek kart da program da istemez.
@@ -122,18 +125,20 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 
 - Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` ve benzerleri AVR çipli küçük kartlar dışında her kartta çalışır; o kartların kendi derleyicisinde de yoktur. Hata yakalama (`try`), `std::thread`, `std::bind` ve akışlar (`std::cout`) henüz çalışmaz; program satırını söyler.
 - `PORTB`, `TCCR1A` ve `ISR(...)` gibi yazmaçlar ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. I2C, SPI ve seri hat yazmaçları ATmega328P, ATmega2560 ve ATmega32U4'te çalışır. EEPROM yazmaçları ile öteki çiplerin yazmaçları henüz yok. `setup()` ve `loop()` yerine kendi `main()` fonksiyonuyla yazılmış programlar da bu kartlarda çalışır.
+- Makine kodu ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. ATmega32U4'ün USB bölümü yoktur: derlenmiş bir Leonardo programında `Serial` ile yazılanlar gelmez, `Serial1` çalışır. Assembly tek başına çalışır, Arduino programının içinde çalışmaz. [Çip neyi yapar, neyi yapmaz](docs/machine-code.md#what-does-not-work) (İngilizce).
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - Bir kart I2C'de her çiple cevap veren taraf olabilir, SPI'da yalnız AVR, ESP32 ya da Pico çipi taşıyan kartlarda. CAN ve RS-485 henüz yok.
 - MicroPython, 1.25 sürümü gibi davranır, 1.26'daki `machine.I2CTarget` da vardır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır; ESP-IDF'nin `driver/rmt_tx.h` ve `driver/mcpwm.h` gibi sürücüleri çalışmaz.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
-- 1646 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 1647 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
 - Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Kart henüz Bluetooth klavye ya da fare olamaz; öteki üreticilerin nRF52 kartlarında ve micro:bit'te de henüz yok.
 - Dijital seste (I2S) devre her anın sesini tek bir ton olarak hesaplar; örneklerin kendisini yalnız bilgisayarının hoparlörü çalar. Mikrofon, sürgüyle ayarladığın yükseklikte 500 Hz'lik bir ton duyar.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
 - Yapay zekâ, Claude, OpenAI ve Ollama gibi yanıt veren kendi sunucumuzla denendi; hizmetlerin kendisiyle henüz denenmedi.
-- Coff.dev henüz gerçek karta program yükleyemiyor.
+- İnternete ve evdeki cihazlara açılan yollar bizim taklit ettiğimiz sunucu ve cihazlarla denendi, gerçekleriyle henüz denenmedi. Tarayıcı, izin vermeyen sitelerin yanıtını göstermez (CORS); kurulan programda bu sınır `https` için sürer. [Ne geçer, ne geçmez](docs/network.md) (İngilizce).
+- Gerçek karta yükleme, üreticilerin anlattığı gibi yanıt veren taklit kartlarla denendi, gerçek kartlarla henüz denenmedi. Coff.dev Arduino C++ programını kart için derlemez: dosyayı Arduino IDE oluşturur, Coff.dev karta yazar. Uno R4, Nano Every, SAMD, nRF52, STM32 ve Teensy kartlarına henüz yazılamıyor. [Hangi kartla ne çalışır](docs/real-board.md) (İngilizce).
 
 </details>
 
@@ -156,14 +161,16 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, örnekler, kitler |
 | `packages/sketch/` | Arduino, MicroPython ve Python 3 programları: okur, devrede çalıştırır |
+| `packages/avr/` | Arduino kartlarının [AVR çipleri](docs/machine-code.md) komut komut, yanında bir assembler (İngilizce) |
 | `packages/robot/` | Robotlar: nasıl hareket ettikleri, sensörlerinin ne gördüğü |
 | `packages/assistant/` | [Yapay zekâ](docs/assistant.md): bir modelle konuşur, ona devre için araçlar verir (İngilizce) |
+| `packages/board-link/` | [Gerçek kartlarla](docs/real-board.md) konuşur: üzerindekini okur, program yazar (İngilizce) |
 | `packages/cli/` | [Komut satırı](docs/command-line.md) ve yapay zekâ yardımcıları için sunucu |
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
-| `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
+| `firmware/` | Gerçek kartın pinlerini gösterenler: bir Arduino kütüphanesi ve Raspberry Pi için bir Python dosyası |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
+| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [makine kodu](docs/machine-code.md) nasıl çalışır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, program [gerçek karta](docs/real-board.md) nasıl yüklenir, [ağ](docs/network.md) neler yapar, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |

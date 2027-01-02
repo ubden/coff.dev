@@ -2,10 +2,10 @@ import { colorLight, limitOf, type Item, type Pin, type Text } from '@coff/catal
 import { buttonsOf, runsLinux } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
+import type { Language } from './engine.ts';
 import { ESP32, ESP8266 } from './esp.ts';
 import { RMT_HINTS, rmtMacros } from './esp-rmt.ts';
 import { TASKS } from './tasks.ts';
-import type { Language } from './engine.ts';
 import { CLASSIC } from './libraries/store-fs.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';

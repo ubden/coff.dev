@@ -1,0 +1,190 @@
+{
+ "id": "two-note-siren",
+ "order": 822,
+ "minutes": 20,
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "İki notalı siren",
+  "en": "A siren with two notes"
+ },
+ "summary": {
+  "tr": "Zamanlayıcı notayı çalar, program yalnız hangi nota olduğunu söyler.",
+  "en": "A timer plays the note. The program only says which one."
+ },
+ "project": {
+  "format": 1,
+  "name": "A siren with two notes",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     108.61,
+     13.46
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Buzzer'ı tak",
+    "en": "Put in the buzzer"
+   },
+   "text": {
+    "tr": "Pasif buzzer'ın artı bacağı dirençten gelen 8. sütuna, eksi bacağı GND'ye gider. Direnç, pinden çekilen akımı azaltır.",
+    "en": "The plus leg of the passive buzzer goes to column 8 behind the resistor, the minus leg to GND. The resistor keeps the current of the pin small."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Notayı hesapla",
+    "en": "Work out the note"
+   },
+   "text": {
+    "tr": "La notası saniyede 440 titreşimdir. Her titreşimde pin bir kez 1, bir kez 0 olur: saniyede 880 çevirme. Zamanlayıcı saniyede 2 milyon sayar, 2.272 sayıda bir pini çevirirse la çalar.",
+    "en": "The note A swings 440 times a second. In each swing the pin goes to 1 once and to 0 once, so it turns over 880 times a second. The timer counts 2 million times a second. If it turns the pin over every 2,272 counts, it plays an A."
+   }
+  },
+  {
+   "title": {
+    "tr": "Programı oku",
+    "en": "Read the program"
+   },
+   "text": {
+    "tr": "play sesi kendisi çıkarmaz. Notanın sayısını zamanlayıcıya verir ve yarım saniye bekler. Bu sırada sesi zamanlayıcı sürdürür.",
+    "en": "play does not make the sound itself. It hands the number of the note to the timer and waits for half a second. Meanwhile the timer keeps the sound going."
+   }
+  }
+ ],
+ "language": "assembly",
+ "code": {
+  "tr": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.equ NOTE_A, 1000000 / 440 - 1\n.equ NOTE_D, 1000000 / 587 - 1\n\n.global main\nmain:\n    sbi DDRB, 1                 ; D9 çıkış olsun\n    ldi r16, 1 << COM1A0        ; her dolduğunda D9'u çevir\n    sts TCCR1A, r16\n    ldi r16, 1 << WGM12 | 1 << CS11   ; başa dön, 8 vuruşta bir say\n    sts TCCR1B, r16\n\nloop:\n    ldi r24, lo8(NOTE_A)\n    ldi r25, hi8(NOTE_A)\n    rcall play\n    ldi r24, lo8(NOTE_D)\n    ldi r25, hi8(NOTE_D)\n    rcall play\n    rjmp loop\n\nplay:                           ; r25:r24 notasını yarım saniye çal\n    sts OCR1AH, r25\n    sts OCR1AL, r24\n    clr r16                     ; baştan say, yoksa yeni sınırı kaçırabilir\n    sts TCNT1H, r16\n    sts TCNT1L, r16\n\n    ldi r18, lo8(1600000)       ; 5 vuruşluk 1.600.000 tur\n    ldi r19, hi8(1600000)\n    ldi r20, hh8(1600000)\nwait:\n    subi r18, 1\n    sbci r19, 0\n    sbci r20, 0\n    brne wait\n    ret\n",
+  "en": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.equ NOTE_A, 1000000 / 440 - 1\n.equ NOTE_D, 1000000 / 587 - 1\n\n.global main\nmain:\n    sbi DDRB, 1                 ; D9 is an output\n    ldi r16, 1 << COM1A0        ; turn D9 over each time it is full\n    sts TCCR1A, r16\n    ldi r16, 1 << WGM12 | 1 << CS11   ; start again, count every 8 cycles\n    sts TCCR1B, r16\n\nloop:\n    ldi r24, lo8(NOTE_A)\n    ldi r25, hi8(NOTE_A)\n    rcall play\n    ldi r24, lo8(NOTE_D)\n    ldi r25, hi8(NOTE_D)\n    rcall play\n    rjmp loop\n\nplay:                           ; play the note in r25:r24 for half a second\n    sts OCR1AH, r25\n    sts OCR1AL, r24\n    clr r16                     ; count from 0, or it may miss the new limit\n    sts TCNT1H, r16\n    sts TCNT1L, r16\n\n    ldi r18, lo8(1600000)       ; 1,600,000 rounds of 5 cycles\n    ldi r19, hi8(1600000)\n    ldi r20, hh8(1600000)\nwait:\n    subi r18, 1\n    sbci r19, 0\n    sbci r20, 0\n    brne wait\n    ret\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki nota yerine üç nota çalsın istersen ne eklersin?",
+    "en": "What do you add for a third note?"
+   },
+   "answer": {
+    "tr": "Yeni bir .equ satırı ve loop içinde üç satır daha: notanın iki yarısını yükleyip play'i çağırırsın.",
+    "en": "One more .equ line and three more lines in loop: load the two halves of the note and call play."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "sounds": {
+    "buzzer": [
+     437,
+     443
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": [
+     584,
+     590
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": [
+     437,
+     443
+    ]
+   }
+  }
+ ]
+}

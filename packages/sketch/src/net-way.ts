@@ -33,6 +33,12 @@ export class Way<T> {
   }
 }
 
+/** Hears everything that goes over a connection. */
+export interface Tap {
+  sent(from: Socket, bytes: string, now: number): void;
+  shut(from: Socket, now: number): void;
+}
+
 /** One end of a connection that carries bytes: TCP. */
 export class Socket {
   /** The other end. */
@@ -44,6 +50,14 @@ export class Socket {
   readonly since: number;
   /** For servers that do not wait until the program asks: called as soon as the other end does something. */
   heard: ((now: number) => void) | undefined;
+  /** Called whenever somebody looks for bytes: the other end is a real server somewhere else, whose answer comes when it comes. */
+  stir: ((now: number) => void) | undefined;
+  /** What goes over it is locked. */
+  lock: unknown;
+  /** What became of it, when the other end was a server on the internet that could not be reached. */
+  fate: 'refused' | 'late' | undefined;
+  /** Somebody writes down what goes over the air. */
+  tap: Tap | undefined;
   private readonly way = new Way<string>();
   /** Bytes that are here and that nobody has read. */
   private box = '';
@@ -58,6 +72,7 @@ export class Socket {
   }
 
   private look(now: number): void {
+    this.stir?.(now);
     for (let b = this.way.take(now); b !== undefined; b = this.way.take(now)) this.box += b;
   }
 
@@ -82,6 +97,7 @@ export class Socket {
   /** Gives the number of bytes that left. */
   write(now: number, bytes: string): number {
     if (!this.open(now)) return 0;
+    this.tap?.sent(this, bytes, now);
     this.other.way.send(now, bytes, bytes.length);
     this.other.heard?.(now);
     return bytes.length;
@@ -94,7 +110,12 @@ export class Socket {
 
   /** The other end has closed and everything it sent is here. */
   over(now: number): boolean {
+    this.stir?.(now);
     return now >= this.ends;
+  }
+  /** The other end has closed, whether it is known here by now or not. */
+  get left(): boolean {
+    return this.ends < Infinity;
   }
 
   /** Moment at which everything that was sent to it is here. */
@@ -102,9 +123,15 @@ export class Socket {
     return this.way.end;
   }
 
+  /** The network is gone. The other end does not hear of it. */
+  drop(now: number): void {
+    this.closed = Math.min(this.closed, now);
+  }
+
   close(now: number): void {
     if (this.closed < Infinity) return;
     this.closed = now;
+    this.tap?.shut(this, now);
     // What is on its way still arrives first.
     this.other.ends = Math.min(this.other.ends, Math.max(now + ONE_WAY, this.other.way.end));
     this.other.heard?.(now);
@@ -153,6 +180,9 @@ export interface Packet {
   port: number;
 }
 
+/** The network that the lab plays answers with this number. */
+const HOME_MAC = '5A:1C:0F:00:01:00';
+
 /** A network that somebody opened. */
 export class AccessPoint {
   readonly name: string;
@@ -167,6 +197,10 @@ export class AccessPoint {
   readonly most: number;
   /** This is only another name for that one. Who joins either of them is in both. */
   readonly like: AccessPoint | undefined;
+  /** Its number, where it has one that no board stands for. */
+  mac = HOME_MAC;
+  /** Its name on the desk, where it stands there without being a board. */
+  uid = '';
   readonly guests: Map<Host, string>;
   /** Who comes again gets the same address again. */
   private readonly leases: Map<string, string>;
@@ -189,6 +223,11 @@ export class AccessPoint {
 
   get up(): boolean {
     return this.open;
+  }
+  /** The number of its radio. A board has one for the network of its own that is one higher. */
+  get bssid(): string {
+    const mac = this.host?.mac;
+    return mac ? mac.slice(0, 15) + ((parseInt(mac.slice(15), 16) + 1) & 255).toString(16).padStart(2, '0').toUpperCase() : this.mac;
   }
 
   /** Takes somebody in and gives the address. */
@@ -218,6 +257,8 @@ export class AccessPoint {
 
 /** Where somebody stands with the network it wants to join. */
 export type Standing = 'idle' | 'trying' | 'joined' | 'missing' | 'refused' | 'lost';
+/** Why a network said no: the password, no room left, or a list of those who may join. */
+export type Refusal = 'password' | 'full' | 'list';
 
 /** Somebody with a radio: a board or the phone. */
 export class Host {
@@ -228,12 +269,26 @@ export class Host {
   name: string;
   /** An address it wants to have instead of the one the network gives. */
   fixed: string | undefined;
+  /** What the program wrote with that address: where the way out is, and who knows names. Empty when it named nobody. */
+  ways: { gateway: string; names: string } | undefined;
   /** The network it is in, and its address there. */
-  link: { to: AccessPoint; ip: string; since: number } | undefined;
+  link: { to: AccessPoint; ip: string; since: number; /** Moment from which the access point cannot be heard any more. */ faint?: number | undefined } | undefined;
+  /** The one that it lost last. */
+  left: AccessPoint | undefined;
   /** The network it wants to be in. */
-  wish: { name: string; password: string; ready: number; standing: Standing; took: number } | undefined;
+  wish: { name: string; password: string; ready: number; standing: Standing; took: number; /** Only this one of several with the same name. */ only?: AccessPoint | undefined; why?: Refusal | undefined } | undefined;
+  /** Hears networks at 5 GHz as well. Small boards do not. */
+  five = false;
+  /** Takes the first one that it finds, channel by channel, even when another one with this name is stronger. So do programs for the ESP32 by themselves. */
+  hasty = false;
+  /** Tells the person something about the program of this board. */
+  say: ((key: string, tr: string, en: string) => void) | undefined;
+  /** Takes it back. */
+  unsay: ((key: string) => void) | undefined;
   /** Called when it joined, or could not join, or lost its network. */
   told: ((how: Standing, now: number) => void) | undefined;
+  /** Called when somebody came into its own network or left it. */
+  visited: (() => void) | undefined;
   /** The network it opened itself. */
   own: AccessPoint | undefined;
   readonly servers = new Map<number, Server>();

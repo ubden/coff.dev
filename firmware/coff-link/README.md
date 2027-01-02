@@ -33,6 +33,32 @@ Plug your board in, and its pins come alive in the drawing of [Coff.dev](https:/
 
 `delay(1000)` stops everything, also this library. Write `CoffLink.delay(1000)` in its place: it waits just as long and keeps the drawing live. On Uno, Nano, Mega, Leonardo and Micro the usual `delay()` works as well.
 
+## Without a cable
+
+An ESP32, an ESP8266 and a Raspberry Pi Pico W (core of Earle Philhower) can talk over WiFi. Write `CoffLinkWiFi` in place of `CoffLink`, after your board has joined your network:
+
+```cpp
+#include <CoffLinkWiFi.h>
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("name of your network", "its password");
+  while (WiFi.status() != WL_CONNECTED) delay(100);
+  CoffLinkWiFi.begin("");   // a password that you choose: 8 to 64 signs
+}
+
+void loop() {
+  CoffLinkWiFi.update();    // CoffLinkWiFi.delay(1000) in place of delay(1000)
+}
+```
+
+The board writes its address to the serial monitor. In the installed Coff.dev open **Network**, then **My device**, choose **My board**, and type the address and the password. A browser cannot do this: pages may not open such a line.
+
+- One computer at a time. After a wrong password the board waits for a second.
+- The password is never sent, but the states of the pins are not encrypted. Use it in your own network, and do not open port 2633 to the internet.
+- What your program writes with `Serial.print` stays on the USB cable.
+- For a Raspberry Pi there is [one Python file](https://github.com/ubden/coff.dev/tree/main/firmware/coff-link-pi) that does the same.
+
 ## What your board can tell
 
 | Board | On or off | Output or input | `analogWrite` | Voltage |
@@ -81,6 +107,12 @@ Kartını tak, pinleri Coff.dev'deki çizimde canlansın: hangisi açık, hangis
 3. Arduino IDE'nin Seri Port Ekranı'nı kapat, çünkü USB hattını aynı anda tek program kullanabilir. Coff.dev'de **Bağlan** de ve kartını seç.
 
 Programında `delay(1000)` varsa yerine `CoffLink.delay(1000)` yaz: aynı süre bekler, çizim de canlı kalır.
+
+### Kablosuz
+
+ESP32, ESP8266 ve Raspberry Pi Pico W kablo olmadan, WiFi ile de konuşur. `CoffLink.h` yerine `CoffLinkWiFi.h` ekle. Kart ağına katıldıktan sonra `CoffLinkWiFi.begin("");` yaz ve tırnakların arasına en az 8 harflik bir parola seç. `loop()` içine `CoffLinkWiFi.update();` yaz. Kart adresini seri monitöre yazar. Bilgisayarına kurduğun Coff.dev'de **Ağ** penceresini aç, **Ağdaki cihazım** bölümüne bu adresi ve parolayı yaz. Tarayıcıda açılan Coff.dev bunu yapamaz.
+
+Aynı anda tek bilgisayar bağlanır. Parola havadan hiç gönderilmez ama pinlerin durumu şifrelenmez: bunu yalnız kendi ağında kullan. Raspberry Pi için aynı işi yapan [tek bir Python dosyası](https://github.com/ubden/coff.dev/tree/main/firmware/coff-link-pi) var.
 
 ## License
 

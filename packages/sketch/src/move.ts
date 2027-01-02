@@ -1,6 +1,8 @@
 import type { Item, Text } from '@coff/catalog';
 import { buttonsOf, type PinUse } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
+import { portOf } from './chip/pins.ts';
+import type { Language } from './engine.ts';
 import { HEADERS } from './libraries/index.ts';
 import { standIn, type Library } from './library.ts';
 import { analogPin } from './machine.ts';
@@ -1022,11 +1024,14 @@ function buses(code: string): string[] {
   return [...(has(/\bWire\b/) ? ['I2C SDA', 'I2C SCL'] : []), ...(has(/\bSPI\b|<SPI\.h>|<SD\.h>|<MFRC522\.h>|<RF24\.h>|<LoRa\.h>/) ? ['SPI MOSI', 'SPI MISO', 'SPI SCK'] : [])];
 }
 
+/** In machine code pins are bits of registers, so nothing in the text names them. */
+const forChip = (language: string | undefined): boolean => language === 'assembly' || language === 'compiled';
+
 /** Which pins of its board a program uses, by their ids in the catalogue, and what for. */
-export function pinsUsed(code: string, item: Item, language?: 'python'): Map<string, PinUse> {
+export function pinsUsed(code: string, item: Item, language?: Language): Map<string, PinUse> {
   const board = boardOf(item, language);
   const out = new Map<string, PinUse>();
-  if (!board || !code.trim()) return out;
+  if (!board || !code.trim() || forChip(language)) return out;
   const { uses } = find(code, item, language === 'python');
   for (const [pin, how] of uses) for (const id of board.ids.get(pin) ?? []) if (item.pins.some((p) => p.id === id) || buttonsOf(item).some((b) => b.pin === id)) out.set(id, how);
   if (language !== 'python')
@@ -1035,8 +1040,8 @@ export function pinsUsed(code: string, item: Item, language?: 'python'): Map<str
 }
 
 /** What a program that may not be finished yet says about pins. */
-export function readPins(code: string, item: Item, language?: 'python'): PinsRead | undefined {
-  return boardOf(item) && find(code, item, language === 'python').read;
+export function readPins(code: string, item: Item, language?: Language): PinsRead | undefined {
+  return forChip(language) ? undefined : boardOf(item) && find(code, item, language === 'python').read;
 }
 
 /** How a program writes a pin of this board. */
@@ -1055,9 +1060,9 @@ function nameOf(board: Board, item: Item, pin: number, python: boolean): string 
  * Writes a program for another board: `pins` says which pin of the new board does the work of which old one.
  * What cannot be changed safely is not touched, but named in `left`.
  */
-export function moveProgram(code: string, from: Item, to: Item, pins: readonly (readonly [string, string])[], lang: 'tr' | 'en', language?: 'python'): Moved {
+export function moveProgram(code: string, from: Item, to: Item, pins: readonly (readonly [string, string])[], lang: 'tr' | 'en', language?: Language): Moved {
   const [old, next] = [boardOf(from, language), boardOf(to, language)];
-  if (!old || !next || !code.trim()) return { code, changes: 0, left: [] };
+  if (!old || !next || !code.trim() || forChip(language)) return { code, changes: 0, left: [] };
   const python = language === 'python';
   const { spots, loops, left, tokens } = find(code, from, python);
   const lineOf = (at: number) => code.slice(0, at).split('\n').length;
@@ -1156,8 +1161,9 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
 }
 
 /** How a program writes this pin of a board: `9`, `A0`, `D4`. Undefined when no program can reach it. */
-export function writtenPin(item: Item, id: string, language?: 'python'): string | undefined {
+export function writtenPin(item: Item, id: string, language?: Language): string | undefined {
   const board = boardOf(item, language);
   const pin = board?.numbers.get(id);
-  return board && pin !== undefined ? nameOf(board, item, pin, language === 'python') : undefined;
+  if (!board || pin === undefined) return undefined;
+  return forChip(language) ? portOf(board, pin) : nameOf(board, item, pin, language === 'python');
 }

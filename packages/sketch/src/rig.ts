@@ -3,6 +3,7 @@ import { isFlat, isPulse, resetsOf, type Bench, type ChipState, type PinHand } f
 import { wakeUp } from './avr.ts';
 import type { Beside } from './beside.ts';
 import { boardOf, stampOf, type Board } from './board.ts';
+import { readAssembly, readCompiled, strayAssembly } from './chip/program.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
 import type { Tape } from './devices/device.ts';
@@ -16,6 +17,7 @@ import type { Library } from './library.ts';
 import { FnRef, Machine, type Chip, type World } from './machine.ts';
 import { second, SMALL_TASKS } from './tasks.ts';
 import { Net } from './net.ts';
+import { placeRouters, tendRouters } from './net-desk.ts';
 import { readPython, speaksPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
 import type { Talk } from './talk.ts';
@@ -38,12 +40,14 @@ export function build(source: string, item: Item, language: Language = 'arduino'
     return { problem: { line: 1, col: 1, length: 1, text: { tr: `${item.name} MicroPython çalıştırmaz. Programı Arduino diliyle yaz ya da ESP32 veya Raspberry Pi Pico gibi MicroPython çalıştıran bir kart seç.`, en: `${item.name} does not run MicroPython. Write the program in the Arduino language, or take a board that runs MicroPython, such as an ESP32 or a Raspberry Pi Pico.` } } };
   try {
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
+    if (language === 'assembly') return { program: readAssembly(source, item, board, more) };
+    if (language === 'compiled') return { program: readCompiled(source, item, board) };
     const { code, warnings, lines, variables, files } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: more.now === undefined ? board.macros : { ...board.macros, ...stampOf(new Date(more.now * 1000), 'UTC') }, always: board.always, hints: board.hints }, more);
     return {
       program: {
         language,
         source,
-        warnings,
+        warnings: [...warnings, ...strayAssembly(more)],
         lines,
         files,
         start: (world) => {
@@ -425,6 +429,7 @@ export class Rig {
     this.bench = bench;
     this.wiring = new Wiring(bench, () => this.controllers, () => this.net.clock());
     this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
+    placeRouters(this.net, bench);
     for (const [uid, program] of programs) this.load(uid, program);
   }
 
@@ -457,6 +462,7 @@ export class Rig {
   move(bench: Bench): void {
     this.bench = bench;
     this.wiring.move(bench);
+    placeRouters(this.net, bench);
     const here = new Set(bench.project.items.map((p) => p.uid));
     for (const c of this.controllers) if (!here.has(c.uid)) c.leave();
     this.controllers = this.controllers.filter((c) => here.has(c.uid));
@@ -521,6 +527,7 @@ export class Rig {
       if (to > bench.time) bench.run(to - bench.time, Math.max(1, stop - performance.now()));
       this.wiring.tend();
       this.net.air.phone.tend(bench.time);
+      tendRouters(this.net, bench);
     }
     if (bench.short) this.off = true;
     return bench.time - begin;

@@ -1,0 +1,190 @@
+{
+ "id": "light-by-counted-cycles",
+ "order": 824,
+ "minutes": 30,
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Vuruş sayarak renk gönder",
+  "en": "Colors by counted cycles"
+ },
+ "summary": {
+  "tr": "NeoPixel'e kütüphane olmadan konuş: 0 için 6, 1 için 13 vuruş.",
+  "en": "Talk to a NeoPixel without a library: 6 cycles for a 0, 13 cycles for a 1."
+ },
+ "project": {
+  "format": 1,
+  "name": "Colors by counted cycles",
+  "items": [
+   {
+    "uid": "digi",
+    "item": "digistump/digispark",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "strip",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     54.5,
+     0.42
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "digi",
+     "P0"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "digi",
+     "5V"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "digi",
+     "GND"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç kabloyu bağla",
+    "en": "Connect three wires"
+   },
+   "text": {
+    "tr": "5V ile GND çubuğa güç verir. P0, DIN girişine gider. DOUT çıkıştır, ona bağlama.",
+    "en": "5V and GND power the stick. P0 goes to the input DIN. DOUT is the way out, leave it free."
+   },
+   "pins": [
+    [
+     "digi",
+     "P0"
+    ],
+    [
+     "strip",
+     "DIN"
+    ],
+    [
+     "digi",
+     "5V"
+    ],
+    [
+     "digi",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığın dilini öğren",
+    "en": "Learn the language of the lights"
+   },
+   "text": {
+    "tr": "Her bit kısa bir 1 ile başlar. 1 yaklaşık 0,4 mikrosaniye sürerse 0, yaklaşık 0,8 mikrosaniye sürerse 1 demektir. Bir ışık 24 bit ister: yeşil, kırmızı, mavi.",
+    "en": "Each bit starts with a short 1. If it lasts about 0.4 microseconds it means 0, if it lasts about 0.8 it means 1. A light wants 24 bits: green, red, blue."
+   }
+  },
+  {
+   "title": {
+    "tr": "Vuruşları say",
+    "en": "Count the cycles"
+   },
+   "text": {
+    "tr": "Digispark'ın saati saniyede 16,5 milyon kez vurur, bir vuruş 0,061 mikrosaniyedir. Yorumlardaki sayılar pinin yandığı andan beri geçen vuruşlardır: 6 vuruş 0,36, 13 vuruş 0,79 mikrosaniye eder. nop hiçbir şey yapmaz, yalnız bir vuruş bekler.",
+    "en": "The clock of a Digispark has 16.5 million cycles a second, so one cycle is 0.061 microseconds. The numbers in the comments are the cycles since the pin went up: 6 cycles are 0.36, 13 cycles are 0.79 microseconds. nop does nothing, it only lets one cycle pass."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çalıştır",
+    "en": "Run it"
+   },
+   "text": {
+    "tr": "Turuncu bir nokta çubuğun başından sonuna yürür ve baştan başlar.",
+    "en": "An orange dot walks from the start of the stick to its end and begins again."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  }
+ ],
+ "language": "assembly",
+ "code": {
+  "tr": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.equ PAUSE, 16500000 / 10 / 5   ; saniyenin onda biri, 5 vuruşluk turlarla\n\n.global main\nmain:\n    sbi DDRB, 0                 ; P0 çıkış olsun\n    ldi r18, 1                  ; P0 açık\n    clr r19                     ; P0 kapalı\n    clr r20                     ; noktanın yeri\nframe:\n    clr r21                     ; sıradaki ışık\nlight:\n    ldi r16, 12                 ; yeşil\n    rcall color\n    ldi r16, 60                 ; kırmızı\n    rcall color\n    ldi r16, 0                  ; mavi\n    rcall color\n    inc r21\n    cpi r21, 8\n    brlo light\n\n    ldi r24, lo8(PAUSE)         ; bekleyince ışıklar rengi gösterir\n    ldi r25, hi8(PAUSE)\n    ldi r26, hh8(PAUSE)\nwait:\n    subi r24, 1\n    sbci r25, 0\n    sbci r26, 0\n    brne wait\n\n    inc r20\n    andi r20, 7                 ; 7'den sonra 0\n    rjmp frame\n\ncolor:\n    cpse r21, r20               ; nokta burada değilse karanlık\n    clr r16\n    ldi r17, 8\nbit:\n    out PORTB, r18              ; 0. vuruş: pin 1 olur\n    nop\n    nop\n    nop\n    nop\n    sbrs r16, 7                 ; bit 1 ise sonraki satırı atla\n    out PORTB, r19              ; 6. vuruş: bu bir 0 idi\n    lsl r16                     ; sonraki biti öne al\n    nop\n    nop\n    nop\n    nop\n    nop\n    out PORTB, r19              ; 13. vuruş: bu bir 1 idi\n    nop\n    nop\n    nop\n    dec r17\n    brne bit                    ; 20. vuruş: sıradaki bit\n    ret\n",
+  "en": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.equ PAUSE, 16500000 / 10 / 5   ; a tenth of a second in rounds of 5 cycles\n\n.global main\nmain:\n    sbi DDRB, 0                 ; P0 is an output\n    ldi r18, 1                  ; P0 on\n    clr r19                     ; P0 off\n    clr r20                     ; the place of the dot\nframe:\n    clr r21                     ; the light whose turn it is\nlight:\n    ldi r16, 12                 ; green\n    rcall color\n    ldi r16, 60                 ; red\n    rcall color\n    ldi r16, 0                  ; blue\n    rcall color\n    inc r21\n    cpi r21, 8\n    brlo light\n\n    ldi r24, lo8(PAUSE)         ; the lights show their color during the pause\n    ldi r25, hi8(PAUSE)\n    ldi r26, hh8(PAUSE)\nwait:\n    subi r24, 1\n    sbci r25, 0\n    sbci r26, 0\n    brne wait\n\n    inc r20\n    andi r20, 7                 ; 0 comes after 7\n    rjmp frame\n\ncolor:\n    cpse r21, r20               ; dark if the dot is not here\n    clr r16\n    ldi r17, 8\nbit:\n    out PORTB, r18              ; cycle 0: the pin goes up\n    nop\n    nop\n    nop\n    nop\n    sbrs r16, 7                 ; skip the next line if the bit is 1\n    out PORTB, r19              ; cycle 6: it was a 0\n    lsl r16                     ; move the next bit to the front\n    nop\n    nop\n    nop\n    nop\n    nop\n    out PORTB, r19              ; cycle 13: it was a 1\n    nop\n    nop\n    nop\n    dec r17\n    brne bit                    ; cycle 20: the next bit\n    ret\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir bit giderken araya bir kesme girse ne olur?",
+    "en": "What if an interrupt comes in the middle of a bit?"
+   },
+   "answer": {
+    "tr": "Pin kesme bitene kadar yanık kalır. Kısa olması gereken 0, uzun bir 1 gibi okunur ve renk bozulur. Bu yüzden renkler giderken kesmeler kapalı durur.",
+    "en": "The pin stays up until the interrupt is over. A 0 that should be short is read as a long 1, and the color goes wrong. That is why interrupts stay off while colors are sent."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.05,
+   "lit": {
+    "strip.0": true,
+    "strip.1": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "strip.0": false,
+    "strip.1": true
+   }
+  },
+  {
+   "run": 0.6,
+   "lit": {
+    "strip.6": false,
+    "strip.7": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "strip.7": false,
+    "strip.0": true
+   }
+  }
+ ]
+}

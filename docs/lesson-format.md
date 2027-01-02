@@ -19,7 +19,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `files` | Further files of the program, once in Turkish and once in English like `code`: `{ "tr": [{ "name": "Lamp.h", "text": "..." }], "en": [...] }`. Libraries of its own stand in the `project`, under `libraries` |
 | `chips` | The programs of its own chips with Turkish comments, by the name of the chip: `{ "dice": "..." }`. The chips themselves stand in the `project` with English ones, see [custom-chips.md](custom-chips.md) |
 | `others` | The programs of further boards with Turkish comments and texts, by the name of the board in `items`: `{ "boat": "..." }`. The boards themselves have the English ones in their `code` in the `project`. Left out when such a program has nothing to translate |
-| `language` | Left out for an Arduino sketch, `python` for MicroPython and for the Python 3 of a Raspberry Pi |
+| `language` | Left out for an Arduino sketch, `python` for MicroPython and for the Python 3 of a Raspberry Pi, `assembly` for the [machine code](machine-code.md) of an AVR chip |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 | `check` | What the finished circuit does. The tests run it and look, see below. Every new lesson has one |
 
@@ -71,7 +71,8 @@ A list of moments, one after the other, without switching off in between. Each o
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
 | `shows`, `hides` | Texts on a display for letters; texts that do not stand there any more, or not yet |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
-| `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home. `method` and `body` send a form |
+| `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home, or in the network of the first router on the desk. `method` and `body` send a form. With a `network` and no `address` the phone only joins it |
+| `packets` | What went over the WiFi since the last look: a kind such as `"DNS"`, or words as the [Network window](network.md) shows them, `"HTTP Asks for /led"` |
 | `bluetooth` | The phone uses Bluetooth LE: `{ "connect": "Lamp", "hear": "2a19", "write": { "2a56": 1 } }`. It connects to the device that calls out under this name, listens to changes and writes values, all by their UUID. It stays connected in the next checks until one says `"leave": true`. `"away": 3` puts it three metres away (beyond about 60 the two lose each other), `"beacon": true` lets it call out itself as `Phone` |
 | `values` | What stands in Bluetooth values of that device, `{ "2a19": [80, 90] }`: a text, or a number as `[from, to]`. With `hear` it is the last one that came, without it the phone reads it |
 | `noted` | Words of a hint or a warning that belongs to this moment: a wire that was pulled off on purpose, a part that has to burn out. All others are mistakes |

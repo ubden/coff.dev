@@ -1,4 +1,4 @@
-import type { Item } from '@coff/catalog';
+import type { Item, Text } from '@coff/catalog';
 import { PYTHON_KEYWORDS, wordsForPython, type Word, type Words } from '@coff/sketch';
 import { COMMANDS, PYTHON_ORDER, pythonCommand } from './commands.ts';
 import { highlight, plainWay } from './highlight.ts';
@@ -16,6 +16,8 @@ export interface Help {
   way?: string | undefined;
   /** The program has made it itself, so nothing is known about it but how it is written. */
   own?: true;
+  /** What it means, where that does not stand among the commands. */
+  says?: Text;
 }
 
 /** A line of Python that brings names in. */

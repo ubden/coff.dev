@@ -52,6 +52,8 @@ class CoffLinkClass {
   void begin() { begin(Serial); }
   // For another line, for example Serial1. It has to be open already.
   void begin(Stream &line);
+  // Says nothing any more. The line itself stays open.
+  void end() { line = nullptr; }
 
   // Call it in loop(). It takes a moment at most and never changes a pin.
   void update();

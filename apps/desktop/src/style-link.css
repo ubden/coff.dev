@@ -67,6 +67,8 @@
   .stage .ribbon.real { font-size: 13px; }
 }
 @media (max-width: 1080px) { .toggle.link-toggle { font-size: 0; gap: 0; } }
+@media (max-width: 1420px) { .toggle.load-toggle { font-size: 0; gap: 0; } }
+@media (max-width: 1640px) { .toolbar:is(:has(.chat-toggle), :has(.switch button:nth-child(3))) .load-toggle { font-size: 0; gap: 0; } }
 @media (max-width: 820px) {
   .stage.linked { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .stage.linked .zoom, .stage.linked .ribbon.low { bottom: calc(50% + 12px); }

@@ -137,7 +137,7 @@ function limitRows(item: Item, lang: Lang): string[][] {
   const value = (n: LimitName, l: Limit) => {
     if (!l.by) return amount(n, l.value, lang);
     const prop = item.props?.[l.by.prop];
-    const word = (v: string) => (prop?.type === 'choice' ? (prop.options.find((o) => o.value === v)?.label[lang] ?? v) : `${v}${prop ? ` ${prop.unit}` : ''}`);
+    const word = (v: string) => (prop?.type === 'choice' ? (prop.options.find((o) => o.value === v)?.label[lang] ?? v) : `${v}${prop && 'unit' in prop ? ` ${prop.unit}` : ''}`);
     return Object.entries(l.by.values).map(([v, x]) => `${esc(word(v))}: ${amount(n, x, lang)}`).join('<br>');
   };
   const when = (l: Limit) => [l.when?.[lang], l.ofSupply === undefined ? '' : t(`beslemenin ${number(l.ofSupply, lang)} katı`, `${number(l.ofSupply, lang)} times the supply`)].filter(Boolean).map((s) => esc(s!)).join('. ');

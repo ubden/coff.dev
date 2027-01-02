@@ -243,7 +243,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
   net: [
     ['WiFi', 'WiFi.h WiFiClient.h WiFiClientSecure.h WiFiUdp.h IPAddress.h', 'ESP32 ve Pico W ile WiFi', 'WiFi with an ESP32 or Pico W', ['esp32', 'rp2040']],
     ['ESP8266WiFi', 'ESP8266WiFi.h WiFiEventHandler.h', 'ESP8266 ile WiFi', 'WiFi with an ESP8266', ['esp8266']],
-    ['WiFiS3', 'WiFiS3.h', 'UNO R4 WiFi ile WiFi', 'WiFi with the UNO R4 WiFi', ['other']],
+    ['WiFiS3', 'WiFiS3.h WiFiSSLClient.h', 'UNO R4 WiFi ile WiFi', 'WiFi with the UNO R4 WiFi', ['other']],
     ['WiFiNINA', 'WiFiNINA.h', 'NINA modüllü Arduino kartlarıyla WiFi', 'WiFi with Arduino boards that have a NINA module', ['rp2040', 'other']],
     ['WiFiMulti', 'WiFiMulti.h', 'Birkaç ağdan en güçlüsüne bağlanır', 'Joins the strongest of several networks', ['esp32', 'rp2040']],
     ['ESP8266WiFiMulti', 'ESP8266WiFiMulti.h', 'ESP8266 ile birkaç ağdan en güçlüsüne bağlanır', 'Joins the strongest of several networks with an ESP8266', ['esp8266']],
@@ -277,6 +277,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['esp_task_wdt.h', 'esp_task_wdt.h', 'Program takılınca ESP32 kartını yeniden başlatır', 'Starts an ESP32 again when the program hangs', ['esp32']],
     ['util/atomic.h', 'util/atomic.h util/delay.h', 'Kesmelerin bölmemesi gereken satırlar', 'Lines that no interrupt may cut', ['avr']],
     ['CoffLink', 'CoffLink.h', 'Gerçek kartın pinlerini çizimde canlı gösterir', 'Shows the pins of a real board live in the drawing'],
+    ['CoffLinkWiFi', 'CoffLinkWiFi.h', 'Gerçek kartın pinlerini WiFi üzerinden çizimde canlı gösterir', 'Shows the pins of a real board live in the drawing, over WiFi', ['esp32', 'esp8266', 'rp2040']],
   ],
 };
 

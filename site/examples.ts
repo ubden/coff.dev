@@ -60,7 +60,7 @@ ${seats.length ? table([t('Parça', 'Part'), t('Breadboard deliği', 'Hole in th
 ${wires.length ? table([t('Buradan', 'From'), t('Buraya', 'To'), t('Kablo', 'Wire')], wires.map((w) => [esc(w.from), esc(w.to), `<span class="wire ${w.color}"></span>${esc(WIRE_COLOR[w.color][lang])}`]), t('Kablolar', 'Wires')) : ''}</section>` : ''}
 <section><h2>${t('Adım adım', 'Step by step')}</h2>
 <ol class="steps">${l.steps.map((s) => `<li><strong>${esc(s.title[lang])}</strong> ${esc(s.text[lang])}</li>`).join('\n')}</ol></section>
-${l.code ? `<section><h2>${l.language === 'python' ? (family(l, lib) === 'Raspberry Pi' ? t('Python programı', 'The Python program') : t('MicroPython programı', 'The MicroPython program')) : t('Arduino programı', 'The Arduino program')}</h2>
+${l.code ? `<section><h2>${l.language === 'assembly' ? t('Assembly programı', 'The program in assembly') : l.language === 'python' ? (family(l, lib) === 'Raspberry Pi' ? t('Python programı', 'The Python program') : t('MicroPython programı', 'The MicroPython program')) : t('Arduino programı', 'The Arduino program')}</h2>
 ${more.length ? `<h3><code>${mainOf(l.language)}</code></h3>\n` : ''}<pre tabindex="0"><code>${esc(l.code[lang].trimEnd())}</code></pre>${files(more)}</section>` : ''}
 ${further.map((i) => `<section><h2>${esc(t(`Öteki kartın programı: ${names.get(i.uid)}`, `The program of the other board: ${names.get(i.uid)}`))}</h2>
 ${i.files?.length ? `<h3><code>${mainOf(i.language)}</code></h3>\n` : ''}<pre tabindex="0"><code>${esc(i.code!.trim())}</code></pre>${files(i.files ?? [])}</section>`).join('\n')}

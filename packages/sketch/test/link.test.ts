@@ -143,3 +143,32 @@ void loop() { analogRead(34); CoffLink.delay(50); }`);
     expect([...t.board.used].sort((a, b) => a - b)).toEqual([2, 9, 13, 14]);
   });
 });
+
+describe('the library for boards with WiFi', () => {
+  const program = (password: string) => `
+#include <CoffLinkWiFi.h>
+void setup() { Serial.begin(115200); WiFi.begin("Coff-WiFi", "coffcoff"); while (WiFi.status() != WL_CONNECTED) delay(50); Serial.println(CoffLinkWiFi.begin("${password}")); }
+void loop() { CoffLinkWiFi.update(); CoffLinkWiFi.delay(500); Serial.println("on"); }`;
+  it.each(['espressif/esp32-devkitc-v4', 'nodemcu/devkit-v1', 'raspberry-pi/pico-w'])('goes on in the lab of %s and says what it is for', (board) => {
+    const t = new Trial({ u: board }, [], program('coffcoff')).run(5);
+    expect(t.text.split('\n').slice(0, 3)).toEqual(['1', 'on', 'on']);
+    expect(t.notes).toEqual([expect.stringContaining('opens port 2633')]);
+  });
+  it('blinks with the example that comes along, and asks for the password that nobody has written yet', () => {
+    const example = readFileSync(new URL('../../../firmware/coff-link/examples/WiFi/WiFi.ino', import.meta.url), 'utf8');
+    const ready = example.replace('NETWORK[] = ""', 'NETWORK[] = "Coff-WiFi"').replace('NETWORK_PASSWORD[] = ""', 'NETWORK_PASSWORD[] = "coffcoff"').replaceAll(/digitalWrite\((\w+), \w+\);/g, '$& Serial.println(digitalRead($1));');
+    for (const board of ['espressif/esp32-devkitc-v4', 'wemos/d1-mini']) {
+      const t = new Trial({ u: board }, [], ready).run(6);
+      expect(t.notes, board).toEqual([expect.stringContaining('8 to 64')]);
+      expect(t.text, board).toContain('1\n0\n1\n0\n');
+    }
+  });
+  it('wants a password that the real one takes', () => {
+    const t = new Trial({ u: 'espressif/esp32-devkitc-v4' }, [], program('coff')).run(5);
+    expect(t.text.split('\n')[0]).toBe('0');
+    expect(t.notes).toEqual([expect.stringContaining('8 to 64')]);
+  });
+  it('says what other boards do in its place', () => {
+    expect(() => new Trial({ u: 'arduino/uno-r3' }, [], program('coffcoff'))).toThrow(/USB cable/);
+  });
+});

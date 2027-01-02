@@ -33,6 +33,7 @@ const WORDS = {
     unknown: (n: number) => `${n} parçanın akımı bilinmiyor`,
     program: 'Program',
     libraries: 'Projedeki kütüphaneler',
+    compiled: 'Derlenmiş program',
     chip: 'Kendi yaptığım çip',
     question: 'Sorum',
   },
@@ -57,6 +58,7 @@ const WORDS = {
     unknown: (n: number) => `the current of ${n} ${n === 1 ? 'part is' : 'parts is'} not known`,
     program: 'Program',
     libraries: 'Libraries in the project',
+    compiled: 'Compiled program',
     chip: 'A chip I made',
     question: 'My question',
   },
@@ -117,7 +119,13 @@ export function tellCircuit(project: Project, items: Items, lang: Lang, measured
     );
   if (measured) lines.push('', measured);
   for (const p of project.items) {
-    const mark = languageOf(items.get(p.item), p.language) === 'python' ? '```python' : '```cpp';
+    const language = languageOf(items.get(p.item), p.language);
+    const mark = language === 'python' ? '```python' : language === 'assembly' ? '```asm' : '```cpp';
+    if (language === 'compiled') {
+      // Numbers that only the chip reads say nothing here.
+      lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, `${w.compiled}${/^; file (.+)$/m.exec(p.code ?? '')?.[1]?.replace(/^(?=.)/, ': ') ?? ''}`);
+      continue;
+    }
     if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, mark, p.code.trim(), '```');
     for (const f of p.files ?? []) lines.push('', `### ${f.name}`, mark, f.text.trim(), '```');
   }

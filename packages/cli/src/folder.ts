@@ -1,6 +1,7 @@
 import { Wrong } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
-import { belongsToLibrary, belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, readLibraries, textOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
+import { belongsToLibrary, belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, readLibraries, textOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OtherLanguage, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
+import { FileFault, ownAssembly, savedFrom } from '@coff/sketch';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 
@@ -64,8 +65,12 @@ export function inWords(e: NodeJS.ErrnoException, lang: Lang): string {
 export interface Source {
   code: string;
   files: ProgramFile[];
-  python: boolean;
+  /** Without it: an Arduino sketch. */
+  language: OtherLanguage | undefined;
 }
+
+const COMPILED = /^\.(hex|ihx|elf|bin)$/i;
+const ASSEMBLY = /^\.(s|asm)$/i;
 
 /** A program: one file, or a folder with all that belongs to it. The Arduino IDE opens `Lamp/Lamp.ino` with everything else in `Lamp`, and so does this. */
 export function readSource(path: string, lang: Lang): Source {
@@ -74,23 +79,31 @@ export function readSource(path: string, lang: Lang): Source {
   const folder = isFolder(full);
   if (!folder && !statSync(full, { throwIfNoEntry: false })?.isFile()) throw new Wrong(t(`${path} okunamıyor`, `cannot read ${path}`));
   const [name, called] = [basename(full), extname(full)];
-  const python = called.toLowerCase() === '.py';
+  if (!folder && COMPILED.test(called)) {
+    try {
+      return { code: savedFrom(name, readFileSync(full)), files: [], language: 'compiled' };
+    } catch (e) {
+      throw e instanceof FileFault ? new Wrong(`${path}: ${e[lang]}`) : e;
+    }
+  }
+  const language = called.toLowerCase() === '.py' ? 'python' : ASSEMBLY.test(called) ? 'assembly' : undefined;
   // Any other file stands for itself.
   if (!folder && name !== 'main.py' && basename(dirname(full)) !== basename(full, called)) {
-    const code = textOf(readFileSync(full), true);
+    const code = textOf(readFileSync(full), true)?.replace(/^\uFEFF/, '');
     if (code === undefined) throw new Wrong(t(`${path} bir metin dosyası değil`, `${path} is no text file`));
-    return { code: code.replace(/^\uFEFF/, ''), files: [], python };
+    return { code: language === 'assembly' ? ownAssembly(name, code) : code, files: [], language };
   }
   const root = folder ? full : dirname(full);
   const all = textsOf(filesIn(root, lang));
   const top = all.filter((f) => !f.name.includes('/'));
-  const main = folder ? (top.find((f) => f.name === `${basename(root)}.ino`) ?? top.find((f) => kindOf(f.name) === 'sketch') ?? top.find((f) => f.name === 'main.py')) : top.find((f) => f.name === name);
-  if (!main) throw new Wrong(t(`${path} klasöründe .ino ya da main.py dosyası yok`, `the folder ${path} has no .ino file and no main.py`));
+  const main = folder ? (top.find((f) => f.name === `${basename(root)}.ino`) ?? top.find((f) => kindOf(f.name) === 'sketch') ?? top.find((f) => f.name === 'main.py') ?? top.find((f) => /\.(s|asm)$/i.test(f.name))) : top.find((f) => f.name === name);
+  if (!main) throw new Wrong(t(`${path} klasöründe .ino, main.py ya da .S dosyası yok`, `the folder ${path} has no .ino file, no main.py and no .S file`));
   const inPython = kindOf(main.name) === 'python';
   // The documents and pictures around a sketch are no part of it. MicroPython can open any file, so there they are.
   const files = all.filter((f) => f !== main && (inPython ? !['sketch', 'source', 'header'].includes(kindOf(f.name)) : !['python', 'other'].includes(kindOf(f.name))));
   if (files.length > FILE_ROOM.files) throw new Wrong(t(`${path} klasöründe ${files.length + 1} dosya var. Bir programda en çok ${FILE_ROOM.files} dosya olabilir`, `the folder ${path} has ${files.length + 1} files. A program can have up to ${FILE_ROOM.files}`));
-  return { code: main.text, files, python: inPython };
+  const own = ASSEMBLY.test(extname(main.name));
+  return { code: own ? ownAssembly(main.name, main.text) : main.text, files, language: inPython ? 'python' : own ? 'assembly' : undefined };
 }
 
 /** The libraries in a .zip file, in a folder or in a single .py file. */

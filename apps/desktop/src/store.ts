@@ -15,6 +15,7 @@ import { dressWindow } from './shell.ts';
 import { CHIPS } from './texts-chips.ts';
 import { SHARE } from './texts-share.ts';
 import { T } from './texts.ts';
+import { shutWays } from './ways.ts';
 
 export { routeHash, type Route };
 
@@ -303,6 +304,7 @@ window.addEventListener('storage', (e) => {
 /** `note` is shown once the desk is there, because a change of page clears the last one. */
 export async function openProject(project: Project, id = newId(), note?: Text): Promise<void> {
   saveNow();
+  shutWays();
   lastGroup = '';
   const wanted = [...new Set(project.items.map((i) => i.item))];
   const found = await Promise.all(wanted.map((i) => (isOwn(i) ? withChips(loaded, project).get(i) : loadItem(i))));

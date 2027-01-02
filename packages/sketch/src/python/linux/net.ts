@@ -1,8 +1,8 @@
 import type { Item } from '@coff/catalog';
-import { noInternet } from '../../libraries/net-base.ts';
+import { lostOne, noInternet, orAtHome } from '../../libraries/net-base.ts';
 import type { World } from '../../machine.ts';
-import { HOME_NAME, HOME_PASSWORD } from '../../net.ts';
 import type { Trouble } from '../../net-ask.ts';
+import { rangeOf, rangeOfHost } from '../../net-range.ts';
 import { ONE_WAY, type Socket as Line } from '../../net-way.ts';
 import { wait, type Steps } from '../later.ts';
 import { at, host, netOf, toBytes, toChars } from '../modules/air.ts';
@@ -44,7 +44,8 @@ export function joined(m: Runner): boolean {
       if (one.wish || !connects(all[i]!)) continue;
       // A second one with the same name gets a number, as avahi does it.
       one.name = one.local = i ? `${NAME}-${i + 1}` : NAME;
-      net.joins(one, HOME_NAME, HOME_PASSWORD, at(m), 0);
+      // Somebody has set it up for the network that is there.
+      net.joins(one, net.usual.name, net.usual.password, at(m), 0);
     }
     net.tend(at(m));
   }
@@ -117,13 +118,14 @@ function* dial(m: Runner, s: PiSock, ip: string, port: number): Steps<Line> {
   if (typeof line === 'string') {
     if (net.outside(me, ip) && !local) {
       noInternet(core(m), ip);
-      return system(ENETUNREACH, `${ip} internette. Bu laboratuvar internete çıkmaz.`, `${ip} is on the internet. This lab does not go there.`);
+      return system(ENETUNREACH, `${net.far?.nameOf(ip) ?? ip} internette, oraya gidilemedi. Nedeni mesajlarda yazıyor.`, `${net.far?.nameOf(ip) ?? ip} is on the internet and was not reached. The messages say why.`);
     }
     const limit = s.timeout ?? Infinity;
     yield* wait(m.time + Math.min(limit, line === 'lost' ? NOBODY : 2 * ONE_WAY) * 1e6);
     if (line === 'refused') return system(ECONNREFUSED, `${ip} adresinde biri var, ama ${port} numaralı kapıda dinlemiyor. Orada çalışan program bu kapıyı açıyor mu?`, `There is somebody at ${ip}, but nobody listens at port ${port}. Does the program there open this port?`);
-    if (limit < NOBODY) return hinted(TIMEOUT_ERROR, `Bu ağda ${ip} adresinde kimse yok.`, `Nobody in this network has the address ${ip}.`, 'timed out');
-    return system(EHOSTUNREACH, `Bu ağda ${ip} adresinde kimse yok. Öteki kartın adresini o kartın programı yazdırır.`, `Nobody in this network has the address ${ip}. The program of the other board can print its address.`);
+    const [tr, en] = orAtHome(core(m).world, ip);
+    if (limit < NOBODY) return hinted(TIMEOUT_ERROR, `Bu ağda ${ip} adresinde kimse yok.${tr}`, `Nobody in this network has the address ${ip}.${en}`, 'timed out');
+    return system(EHOSTUNREACH, `Bu ağda ${ip} adresinde kimse yok. Öteki kartın adresini o kartın programı yazdırır.${tr}`, `Nobody in this network has the address ${ip}. The program of the other board can print its address.${en}`);
   }
   yield* wait(m.time + Math.max(0, line.since - at(m)) * 1e6);
   return line;
@@ -292,7 +294,7 @@ def create_server(address, *, family=2, backlog=None, reuse_port=False):
 const WHY: Partial<Record<Trouble, [n: number, words: string]>> = { refused: [ECONNREFUSED, 'Connection refused'], lost: [EHOSTUNREACH, 'No route to host'], offline: [ENETUNREACH, 'Network is unreachable'], internet: [-3, 'Temporary failure in name resolution'], name: [-2, 'Name or service not known'] };
 /** One question to a web server: status, reason, headers and bytes, or the reason why there is no answer. */
 const ask: Table = {
-  *'_ask(method, url, headers, body, timeout)'(m: Runner, method: Value, url: Value, headers: Value, body: Value, timeout: Value): Steps {
+  *'_ask(method, url, headers, body, timeout, verify=True)'(m: Runner, method: Value, url: Value, headers: Value, body: Value, timeout: Value, verify: Value): Steps {
     const address = text(url);
     m.took(5000);
     joined(m);
@@ -303,14 +305,16 @@ const ask: Table = {
     // A server that only this Raspberry Pi reaches.
     const mine = /^(127\.|localhost)/.test(hostname) ? inside(m).get(Number(port) || 80) : undefined;
     if (mine) me.servers.set(mine.port, mine);
-    const x = net.ask(me, { address, method: text(method), headers: pairs, body: toChars(data(body)), patience: Math.min(patience, 1e9) }, at(m));
+    const x = net.ask(me, { address, method: text(method), headers: pairs, body: toChars(data(body)), patience: Math.min(patience, 1e9), lock: /^https:/i.test(address) ? { trust: m.truth(verify) ? 'system' : 'any' } : undefined }, at(m));
     if (mine) me.servers.delete(mine.port);
     const start = at(m);
     yield* wait(Infinity, () => (x.look(at(m)).done || (x.trouble === undefined && !x.reader.first && at(m) - start > NOBODY && net.route(me, hostname) === undefined && /^[\d.]+$/.test(hostname)) ? true : undefined), 1000);
     const trouble = x.trouble ?? (x.done ? undefined : 'lost');
+    const far = net.open(me) && (rangeOfHost(hostname) === 'public' || (rangeOf(hostname) === 'local' && !net.near(me, hostname)));
     if (trouble === 'internet') noInternet(core(m), hostname);
+    else if (far) void 0;
     else if (trouble === 'refused') m.world.note(`refused ${hostname} ${port}`, `${hostname} adresinde biri var, ama ${port || 80} numaralı kapıda dinlemiyor. Orada çalışan program bu kapıyı açıyor mu?`, `There is somebody at ${hostname}, but nobody listens at port ${port || 80}. Does the program there open this port?`);
-    else if (trouble === 'lost' || trouble === 'name') m.world.note(`lost ${hostname}`, `Bu ağda ${hostname} adresinde kimse yok.`, `Nobody in this network has the address ${hostname}.`);
+    else if (trouble === 'lost' || trouble === 'name') lostOne(core(m).world, me, hostname, `Bu ağda ${hostname} adresinde kimse yok.`, `Nobody in this network has the address ${hostname}.`);
     if (trouble) return new Tuple([trouble, ...(WHY[trouble] ?? [0, ''])]);
     const { reader } = x;
     const reason = /^HTTP\/\S+\s+\d+\s*(.*)$/.exec(reader.first ?? '')?.[1] ?? '';
@@ -402,7 +406,7 @@ def request(method, url, params=None, data=None, headers=None, cookies=None, fil
     limit = timeout[1] if isinstance(timeout, tuple) else timeout
     past = []
     for turn in range(31):
-        got = _ask(method.upper(), url, [(k, str(v)) for k, v in all.items()], body, limit)
+        got = _ask(method.upper(), url, [(k, str(v)) for k, v in all.items()], body, limit, verify)
         if len(got) == 3:
             _fail(url, *got, limit)
         r = Response(*got, url)
@@ -416,13 +420,14 @@ def request(method, url, params=None, data=None, headers=None, cookies=None, fil
     raise TooManyRedirects('Exceeded 30 redirects.')
 def _fail(url, why, number, words, limit):
     at = urlsplit(url)
-    pool = f'HTTPConnectionPool(host={at.hostname!r}, port={at.port or 80})'
+    secure = 'S' if at.scheme == 'https' else ''
+    pool = f"HTTP{secure}ConnectionPool(host={at.hostname!r}, port={at.port or (443 if secure else 80)})"
     if why == 'late':
         raise ReadTimeout(f'{pool}: Read timed out. (read timeout={limit})')
     if why in ('empty', 'broken'):
         raise ConnectionError("('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))")
     what = f'Failed to resolve {at.hostname!r}' if number < 0 else 'Failed to establish a new connection'
-    raise ConnectionError(f"{pool}: Max retries exceeded with url: {at.path or '/'} (Caused by {'NameResolutionError' if number < 0 else 'NewConnectionError'}(\"<HTTPConnection object at 0x7f8a2c10>: {what}: [Errno {number}] {words}\"))")
+    raise ConnectionError(f"{pool}: Max retries exceeded with url: {at.path or '/'} (Caused by {'NameResolutionError' if number < 0 else 'NewConnectionError'}(\"<HTTP{secure}Connection object at 0x7f8a2c10>: {what}: [Errno {number}] {words}\"))")
 def get(url, params=None, **kwargs):
     return request('get', url, params=params, **kwargs)
 def post(url, data=None, json=None, **kwargs):

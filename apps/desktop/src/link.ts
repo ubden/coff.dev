@@ -1,6 +1,7 @@
 import { itemLights, limitOf, type Item, type Pin } from '@coff/catalog';
 import { Bench, buildNets, isPulse, type AllHands, type Items, type Nets, type PinHand, type PinSource, type PinState, type Project, type Pulse, type Solved, withoutItems } from '@coff/project';
 import { boardOf } from '@coff/sketch';
+import type { Signals } from '@coff/board-link';
 import apache from '../../../LICENSE-APACHE?raw';
 import mit from '../../../LICENSE-MIT?raw';
 import { powerSource, pulseHertz } from './power.ts';
@@ -513,11 +514,16 @@ export class LineError extends Error {
 
 /** What carries the bytes: a USB port, or a board that a test plays. */
 export interface Transport {
+  /** There is no cable: no speed to choose, and only the pins come over it. */
+  readonly air?: true;
   /** Lets the person choose where there is a choice. `gone` is called when the line ends by itself. */
   open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void>;
   /** Goes on at another speed. The person does not have to choose again. */
   setSpeed(speed: number): Promise<void>;
   send(words: string): Promise<void>;
+  write(bytes: Uint8Array): Promise<void>;
+  /** The two wires with which a board starts again. */
+  setSignals(signals: Signals): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -526,8 +532,9 @@ export interface SerialPortLike {
   readonly readable: ReadableStream<Uint8Array> | null;
   readonly writable: WritableStream<Uint8Array> | null;
   open(how: { baudRate: number; bufferSize?: number }): Promise<void>;
-  setSignals(signals: { dataTerminalReady: boolean; requestToSend: boolean }): Promise<void>;
+  setSignals(signals: { dataTerminalReady?: boolean; requestToSend?: boolean }): Promise<void>;
   close(): Promise<void>;
+  getInfo?(): { usbVendorId?: number; usbProductId?: number };
 }
 export interface SerialLike {
   requestPort(): Promise<SerialPortLike>;
@@ -542,6 +549,15 @@ export function speedIn(project: Project): number {
 /** The serial ports of this browser. Undefined where it has none. */
 export const browserSerial = (): SerialLike | undefined => (globalThis.navigator as { serial?: SerialLike } | undefined)?.serial;
 
+/** The browser shows its list of ports, and the person chooses one. */
+export async function choosePort(serial: SerialLike): Promise<SerialPortLike> {
+  try {
+    return await serial.requestPort();
+  } catch (e) {
+    throw new LineError((e as Error).name === 'NotFoundError' ? 'cancelled' : 'blocked');
+  }
+}
+
 /** Damaged pieces one after the other before the line counts as gone. */
 const PATIENCE = 40;
 
@@ -550,33 +566,35 @@ export class UsbTransport implements Transport {
   private readonly serial: SerialLike;
   private port: SerialPortLike | undefined;
   private reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  private writer: WritableStreamDefaultWriter<Uint8Array> | undefined;
   private reading: Promise<void> | undefined;
   private closing = false;
   private heard: (bytes: Uint8Array) => void = () => undefined;
   private gone: () => void = () => undefined;
 
-  constructor(serial: SerialLike) {
-    this.serial = serial;
+  /** `port`: the person has chosen it already. */
+  constructor(serial: SerialLike, port?: SerialPortLike) {
+    [this.serial, this.port] = [serial, port];
   }
 
   async open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void> {
     [this.heard, this.gone] = [heard, gone];
-    let port: SerialPortLike;
-    try {
-      port = await this.serial.requestPort();
-    } catch (e) {
-      throw new LineError((e as Error).name === 'NotFoundError' ? 'cancelled' : 'blocked');
-    }
-    this.port = port;
-    await this.begin(port, speed);
+    this.port ??= await choosePort(this.serial);
+    this.closing = false;
+    await this.begin(this.port, speed);
   }
 
+  /** A browser has to open the port again for this. */
   async setSpeed(speed: number): Promise<void> {
     const { port } = this;
     if (!port || this.closing) return;
     await this.close();
     this.closing = false;
     await this.begin(port, speed);
+  }
+
+  async setSignals({ dtr, rts }: Signals): Promise<void> {
+    await this.port?.setSignals({ ...(dtr !== undefined && { dataTerminalReady: dtr }), ...(rts !== undefined && { requestToSend: rts }) });
   }
 
   private async begin(port: SerialPortLike, speed: number): Promise<void> {
@@ -612,10 +630,14 @@ export class UsbTransport implements Transport {
     }
   }
 
-  async send(words: string): Promise<void> {
-    const writer = this.port?.writable?.getWriter();
+  send(words: string): Promise<void> {
+    return this.write(new TextEncoder().encode(words));
+  }
+
+  async write(bytes: Uint8Array): Promise<void> {
+    const writer = (this.writer = this.port?.writable?.getWriter());
     try {
-      await writer?.write(new TextEncoder().encode(words));
+      await writer?.write(bytes);
     } finally {
       writer?.releaseLock();
     }
@@ -623,6 +645,9 @@ export class UsbTransport implements Transport {
 
   async close(): Promise<void> {
     this.closing = true;
+    // What the board did not take is thrown away. The browser closes no port while something still wants to go out.
+    await this.writer?.abort().catch(() => undefined);
+    this.writer?.releaseLock();
     await this.reader?.cancel().catch(() => undefined);
     await this.reading;
     await this.port?.close().catch(() => undefined);
@@ -650,6 +675,10 @@ export class PlayedTransport implements Transport {
   async send(words: string): Promise<void> {
     this.sent += words;
   }
+  async write(bytes: Uint8Array): Promise<void> {
+    this.sent += new TextDecoder().decode(bytes);
+  }
+  async setSignals(): Promise<void> {}
   async close(): Promise<void> {
     this.opened = false;
     this.heard = undefined;
@@ -697,6 +726,8 @@ export class Link {
   speed = BAUD;
   /** It tries one speed after the other. */
   seeking = false;
+  /** The board came over the network, not over the cable. */
+  air = false;
   /** The board on the desk that the person chose. */
   chosen: string | undefined;
   /** Another number after each change. */
@@ -728,6 +759,7 @@ export class Link {
   async connect(transport: Transport, speed = BAUD): Promise<void> {
     if (this.phase !== 'off') return;
     this.speed = speed;
+    this.air = !!transport.air;
     [this.phase, this.trouble, this.reason, this.silent, this.chosen, this.board] = ['opening', undefined, undefined, false, undefined, new RealBoard()];
     this.tell();
     this.transport = transport;

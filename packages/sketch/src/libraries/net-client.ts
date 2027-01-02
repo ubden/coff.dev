@@ -1,6 +1,8 @@
+import { charsText } from '../compile.ts';
 import { listed, SERIAL_METHODS, takes } from '../core.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import type { Lock } from '../net.ts';
 import { ONE_WAY, type Server, type Socket } from '../net-way.ts';
 import { clock, explain, hostOf, inNetwork, Ip, noInternet, until } from './net-base.ts';
 
@@ -11,6 +13,8 @@ const PATIENCE = { esp32: 3, esp8266: 5, avr: 10, rp2040: 5, linux: 10, other: 1
 export class Client {
   socket: Socket | undefined;
   timeout = 1000;
+  /** How it makes sure who the server is, when it talks behind a lock. */
+  lock: Lock | undefined;
   /** Bytes that came and wait for the program. */
   readonly box: number[] = [];
 
@@ -50,12 +54,12 @@ export class Client {
     const { net } = m.world;
     const [host, now] = [hostOf(m), clock(m)];
     const ip = net.resolve(host, name, now);
-    if (ip === undefined || net.outside(host, ip)) {
+    if (ip === undefined || net.beyond(host, ip)) {
       if (/\.local$/i.test(name)) m.world.note(`name ${name}`, `"${name}" adında bir kart bu ağda yok. O kartın programında MDNS.begin("${name.replace(/\.local$/i, '')}"); var mı?`, `No board in this network is called "${name}". Does its program have MDNS.begin("${name.replace(/\.local$/i, '')}");?`);
       else noInternet(m, name);
       return until(m, now + 2 * ONE_WAY);
     }
-    const found = net.connect(host, ip, port, now);
+    const found = net.connect(host, ip, port, now, this.lock);
     if (typeof found === 'string') {
       explain(m, found, name, port);
       return until(m, now + (found === 'lost' ? PATIENCE[m.world.chip.family] : 2 * ONE_WAY));
@@ -88,19 +92,44 @@ const METHODS: Functions = {
 
 const CLIENT: LibClass = { make: { '()': () => new Client() }, methods: METHODS };
 /** With a lock on the line. Only servers on the internet ask for that. */
+const locked = (trust: Lock['trust']) => (): Client => {
+  const c = new Client();
+  c.lock = { trust };
+  return c;
+};
+const given = (m: Machine, c: Client, text: unknown): number => {
+  c.lock = text instanceof Ref ? { trust: 'given', text: charsText(m, text) } : { trust: 'none' };
+  return 0;
+};
 const SECURE: LibClass = {
-  ...CLIENT,
+  make: { '()': locked('none') },
   methods: {
     ...METHODS,
     'WiFiClient as_WiFiClient()': (_m: Machine, c: Client) => c,
-    'void setInsecure()': () => 0,
-    'void setCACert(const char* text)': () => 0,
+    'void setInsecure()': (_m: Machine, c: Client) => void (c.lock = { trust: 'any' }),
+    'void setCACert(const char* text)': given,
+    // A list of the roots that browsers know comes with the core.
+    'void setCACertBundle(const uint8_t* bundle)': (_m: Machine, c: Client) => void (c.lock = { trust: 'system' }),
+    'void setCACertBundle(const uint8_t* bundle, size_t size)': (_m: Machine, c: Client) => void (c.lock = { trust: 'system' }),
+    'void setTrustAnchors(const X509List* list)': (m: Machine, c: Client, list: Ref) => void (c.lock = { trust: 'given', text: (list.at[list.i] as Roots).text || m.stop('Sertifika listesi boş.', 'The list of certificates is empty.') }),
+    'bool setFingerprint(const char* text)': (_m: Machine, c: Client) => ((c.lock = { trust: 'any' }), 1),
+    'bool setFingerprint(const uint8_t* bytes)': (_m: Machine, c: Client) => ((c.lock = { trust: 'any' }), 1),
+    'void setX509Time(time_t now)': () => 0,
     'void setCertificate(const char* text)': () => 0,
     'void setPrivateKey(const char* text)': () => 0,
     'void setHandshakeTimeout(unsigned long seconds)': () => 0,
     'void setBufferSizes(int in, int out)': () => 0,
   },
 };
+
+/** The one of the boards of Arduino: the radio brings the roots that browsers know. */
+const SSL: LibClass = { make: { '()': locked('system') }, methods: { ...METHODS, 'WiFiClient as_WiFiClient()': (_m: Machine, c: Client) => c, 'void setCACert()': (_m: Machine, c: Client) => void (c.lock = { trust: 'system' }), 'void setCACert(const char* text)': given } };
+/** Certificates as the ESP8266 and the Pico keep them. */
+class Roots {
+  text = '';
+}
+const roots = (m: Machine, text: unknown): Roots => Object.assign(new Roots(), { text: text instanceof Ref ? charsText(m, text) : '' });
+const ROOTS: LibClass = { make: { '()': () => new Roots(), '(const char* text)': roots }, methods: { 'bool append(const char* text)': (m: Machine, r: Roots, text: unknown) => ((r.text += charsText(m, text)), 1), 'size_t getCount()': (_m: Machine, r: Roots) => r.text.split('-----BEGIN CERTIFICATE-----').length - 1 } };
 
 /** What a program that waits for others holds. */
 class Listener {
@@ -232,6 +261,8 @@ const UDP: LibClass = {
 /** The bytes of a list as a text. */
 export const bytesOf = (r: unknown, n: number): string => (r instanceof Ref ? listed(r, n).map((c) => String.fromCharCode(c)).join('') : '');
 
-export const WIFI_CLIENT: Library = { needs: ['IPAddress.h'], classes: { WiFiClient: CLIENT, WiFiServer: SERVER } };
-export const WIFI_SECURE: Library = { needs: ['WiFiClient.h'], classes: { WiFiClientSecure: SECURE }, code: 'typedef WiFiClientSecure NetworkClientSecure;' };
+export const WIFI_CLIENT: Library = { needs: ['IPAddress.h'], classes: { WiFiClient: CLIENT, WiFiServer: SERVER, WiFiSSLClient: SSL } };
+export const WIFI_SECURE: Library = { needs: ['WiFiClient.h'], classes: { X509List: ROOTS, WiFiClientSecure: SECURE }, code: 'typedef WiFiClientSecure NetworkClientSecure;' };
+/** Comes along with WiFiS3.h and WiFiNINA.h as well. */
+export const WIFI_SSL: Library = { needs: ['WiFiClient.h'], instead: { avr: '', esp32: 'WiFiClientSecure.h', esp8266: 'WiFiClientSecure.h', rp2040: 'WiFiClientSecure.h' } };
 export const WIFI_UDP: Library = { needs: ['IPAddress.h'], classes: { WiFiUDP: UDP } };

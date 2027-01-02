@@ -2,8 +2,10 @@ import { charsText } from '../compile.ts';
 import { takes } from '../core.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
-import { AccessPoint, HOME_NAME, HOME_PASSWORD, type Standing } from '../net.ts';
-import { chars, clock, hasWifi, hostOf, Ip, poll, tell, until } from './net-base.ts';
+import { AccessPoint, type Host, type Standing } from '../net.ts';
+import type { Refusal } from '../net-way.ts';
+import { chars, clock, hasWifi, hostOf, inNetwork, Ip, noInternet, poll, tell, until } from './net-base.ts';
+import { explainJoin, wayOut } from './net-why.ts';
 import { background, forget } from './tools-help.ts';
 
 type Family = Machine['world']['chip']['family'];
@@ -19,9 +21,9 @@ const NO_SHIELD = 255;
 const STOPPED = 254;
 
 /** What happens to the radio, with the numbers of the ESP32. */
-const EVENT = { start: 110, connected: 112, disconnected: 113, ip: 115, apStart: 130, apStop: 131, apJoined: 132, apLeft: 133 };
+const EVENT = { scanned: 102, start: 110, stop: 111, connected: 112, disconnected: 113, ip: 115, apStart: 130, apStop: 131, apJoined: 132, apLeft: 133, apGave: 134 };
 /** Why there is no connection, with the numbers of the ESP32 and ESP8266. */
-const REASON: Partial<Record<Standing, number>> = { missing: 201, refused: 15, lost: 200 };
+const reasonOf = (how: Standing, why: Refusal = 'password'): number => (how === 'missing' ? 201 : how === 'lost' ? 200 : how === 'refused' ? { password: 15, full: 5, list: 202 }[why] : 8);
 
 /** What a program has told its radio. */
 class Radio {
@@ -29,13 +31,18 @@ class Radio {
   name = '';
   password = '';
   hostname: string | undefined;
+  /** In quarters of a dBm. */
+  power = 78;
   readonly listeners: { run: unknown; event: number }[] = [];
   /** The ones of the ESP8266: each asks for one thing. */
   readonly old: { run: unknown; what: 'ip' | 'lost' }[] = [];
   /** What the last search has found. Undefined: there was none. */
   found: { point: AccessPoint; rssi: number }[] | undefined;
   looking: number | undefined;
-  guests = 0;
+  /** Looks for the end of a search that the program does not wait for. */
+  searching: number | undefined;
+  /** Who was in the network of this board at the last look. */
+  guests: readonly Host[] = [];
 }
 const radios = new WeakMap<Machine, Radio>();
 const radio = (m: Machine): Radio => {
@@ -46,16 +53,23 @@ const radio = (m: Machine): Radio => {
 const family = (m: Machine): Family => m.world.chip.family;
 const isEsp = (m: Machine): boolean => family(m) === 'esp32' || family(m) === 'esp8266';
 
-/** How strong a network comes in: the one at home from the next room, the boards from the same desk. */
-const strength = (m: Machine, point: AccessPoint): number => Math.round((point.host ? -34 : -52) + (m.world.chance() - 0.5) * 6);
+/** How strong a network comes in. It is never the same twice. */
+const strength = (m: Machine, point: AccessPoint): number => Math.round(m.world.net.signal(hostOf(m), point) + (m.world.chance() - 0.5) * 6);
 
 /** Tells the functions that want to know. */
-function happened(m: Machine, event: number, reason = 0): void {
+function happened(m: Machine, event: number, reason = 0, guest?: Host): void {
   const r = radio(m);
-  const ip = hostOf(m).link?.ip ?? '';
-  for (const { run, event: only } of r.listeners) if (only < 0 || only === event) tell(m, run, event, [[reason], [[[Ip.of(ip).number]]]]);
+  const { link, own } = hostOf(m);
+  const number = (ip = '') => Ip.of(ip).number;
+  // In the order of WiFiEventInfo_t below. A fresh one for each, because a program may write into it.
+  const info = () => {
+    const name = [...Array.from(link?.to.name ?? '', (c) => c.charCodeAt(0)), ...new Array<number>(33).fill(0)].slice(0, 33);
+    const mac = () => bytesOf(guest?.mac ?? '');
+    return [[reason], [[[number(link?.ip)]]], [name, link?.to.name.length ?? 0, bytesOf(link?.to.bssid ?? ''), link?.to.channel ?? 0], [mac(), 1], [mac(), 1], [[number(guest && own?.guests.get(guest))]], [0, r.found?.length ?? 0]];
+  };
+  for (const { run, event: only } of r.listeners) if (only < 0 || only === event) tell(m, run, event, info());
   for (const { run, what } of r.old) {
-    if (what === 'ip' && event === EVENT.ip) tell(m, run, [Ip.of(ip), new Ip(255, 255, 255, 0), Ip.of(hostOf(m).link!.to.gateway)]);
+    if (what === 'ip' && event === EVENT.ip) tell(m, run, [Ip.of(link!.ip), new Ip(255, 255, 255, 0), Ip.of(link!.to.gateway)]);
     if (what === 'lost' && event === EVENT.disconnected) tell(m, run, [r.name, reason]);
   }
 }
@@ -64,33 +78,28 @@ function happened(m: Machine, event: number, reason = 0): void {
 function heard(m: Machine, how: Standing): void {
   const r = radio(m);
   const { world } = m;
+  explainJoin(world, hostOf(m), how, r.name);
   if (how === 'joined') {
-    const link = hostOf(m).link!;
-    if (link.to.like) world.note('adopted', `Bu laboratuvarın ev ağı, programın çalışsın diye "${r.name}" adını da kabul etti. Gerçek kartta yakında gerçekten bu adda bir ağ olmalı ve parolası da doğru yazılmalı.`, `The home network of this lab also took the name "${r.name}", so that your program runs. With a real board there has to be a network with this name nearby, and the password has to be right.`);
-    const base = link.to.gateway.replace(/\d+$/, '');
-    if (!link.ip.startsWith(base)) world.note('config', `${link.ip} adresi bu ağa uymuyor, karta kimse ulaşamaz. Buradaki adresler ${base}2 ile ${base}254 arasındadır.`, `The address ${link.ip} does not belong to this network, so nobody can reach the board. The addresses here go from ${base}2 to ${base}254.`);
     happened(m, EVENT.connected);
     happened(m, EVENT.ip);
     if (r.looking !== undefined) forget(m, r.looking);
     r.looking = undefined;
     return;
   }
-  const near = world.net.points().find((p) => p.name.toLowerCase() === r.name.toLowerCase());
-  if (how === 'missing' && near) world.note(`missing ${r.name}`, `"${r.name}" bulunamadı, ama "${near.name}" var. Büyük ve küçük harfler ağ adında farklıdır.`, `"${r.name}" was not found, but there is "${near.name}". Capital and small letters are different in the name of a network.`);
-  else if (how === 'missing') world.note(`missing ${r.name}`, `"${r.name}" adında bir ağ burada yok. Bu laboratuvar evindeki gerçek ağı bilmez. Burada ev ağının adı "${HOME_NAME}", parolası "${HOME_PASSWORD}". Gerçek karta yüklerken kendi ağının adını yaz.`, `There is no network called "${r.name}" here. This lab does not know the real one in your home. Here the home network is called "${HOME_NAME}" and its password is "${HOME_PASSWORD}". Write the name of your own network when you load the program onto a real board.`);
-  else if (how === 'refused' && near && near.guests.size >= near.most) world.note('full', `"${r.name}" ağında yer kalmadı: en çok ${near.most} cihaz girebilir.`, `There is no room left in the network "${r.name}": it takes ${near.most} devices.`);
-  else if (how === 'refused') world.note('password', near?.host ? `"${r.name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${r.name}" ağının parolası yanlış. Burada parola "${near?.password ?? HOME_PASSWORD}".`, near?.host ? `The password for the network "${r.name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${r.name}" is wrong. Here it is "${near?.password ?? HOME_PASSWORD}".`);
-  happened(m, EVENT.disconnected, REASON[how] ?? 8);
+  happened(m, EVENT.disconnected, reasonOf(how, hostOf(m).wish?.why));
   if (how === 'lost') keepLooking(m);
 }
 
-/** Lets the network catch up, and tells who joined the network of this board. */
-function stir(m: Machine): void {
+/** Lets the network catch up. */
+const stir = (m: Machine): void => m.world.net.tend(clock(m));
+/** Tells who came into the network of this board, and who left it. */
+function welcome(m: Machine): void {
   const r = radio(m);
-  m.world.net.tend(clock(m));
-  const guests = hostOf(m).own?.guests.size ?? 0;
-  if (guests !== r.guests) happened(m, guests > r.guests ? EVENT.apJoined : EVENT.apLeft);
+  const guests = [...(hostOf(m).own?.guests.keys() ?? [])];
+  const was = r.guests;
   r.guests = guests;
+  for (const h of was) if (!guests.includes(h)) happened(m, EVENT.apLeft, 0, h);
+  for (const h of guests) if (!was.includes(h)) (happened(m, EVENT.apJoined, 0, h), happened(m, EVENT.apGave, 0, h));
 }
 /** Somebody wants to hear about it at once, so the program looks while it does something else. */
 function keepLooking(m: Machine): void {
@@ -104,22 +113,27 @@ const statusOf = (m: Machine): number => {
   stir(m);
   const how = m.world.net.standing(hostOf(m), clock(m));
   if (how === 'idle' && family(m) === 'esp32') return radio(m).mode & 1 ? STATUS.trying : STOPPED;
+  // The ESP32 makes its number out of the reason: only AUTH_FAIL gives WL_CONNECT_FAILED, a wrong password stays WL_DISCONNECTED.
+  if (how === 'refused' && family(m) === 'esp32') return hostOf(m).wish?.why === 'list' ? STATUS.refused : STATUS.trying;
+  // On the ESP8266 only a wrong password has a number of its own.
+  if (how === 'refused' && (hostOf(m).wish?.why ?? 'password') !== 'password') return STATUS.refused;
   return (family(m) === 'esp8266' ? STATUS_ESP8266 : STATUS)[how];
 };
 
 /** Starts to join a network. That takes between one and three seconds, as at home. */
-export function begin(m: Machine, name: string, password: string): number {
+export function begin(m: Machine, name: string, password: string, bssid?: string): number {
   takes(m, 2000, 1000);
   if (!hasWifi(m)) return NO_SHIELD;
   const { net } = m.world;
   const [r, host, now] = [radio(m), hostOf(m), clock(m)];
   net.tend(now);
-  if (!(r.mode & 1)) r.mode |= 1;
+  const fresh = !(r.mode & 1);
+  r.mode |= 1;
   [r.name, r.password] = [name, password];
   if (host.link && host.link.to.name === name && host.link.to.password === password && family(m) === 'esp8266') return STATUS.joined;
   host.told = (how) => heard(m, how);
-  net.joins(host, name, password, now, 1 + 2 * m.world.chance());
-  happened(m, EVENT.start);
+  net.joins(host, name, password, now, 1 + 2 * m.world.chance(), bssid === undefined ? undefined : net.points().find((p) => p.bssid === bssid));
+  if (fresh) happened(m, EVENT.start);
   keepLooking(m);
   // The cores of the other boards wait right here until it is decided.
   if (!isEsp(m)) return poll(m, () => (net.standing(host, clock(m)) === 'trying' ? undefined : statusOf(m)));
@@ -139,9 +153,10 @@ export function openOwn(m: Machine, name: string, password: string, channel = 1,
   }
   const [r, host, now] = [radio(m), hostOf(m), clock(m)];
   if (!(r.mode & 2)) r.mode |= 2;
+  host.visited = () => welcome(m);
   const gateway = gateways.get(m) ?? (family(m) === 'rp2040' ? '192.168.42.1' : '192.168.4.1');
   m.world.net.opens(host, new AccessPoint(name, password, { channel, gateway, host, hidden: hidden !== 0, most }), now);
-  r.guests = 0;
+  r.guests = [];
   happened(m, EVENT.apStart);
   return 1;
 }
@@ -158,10 +173,12 @@ function leave(m: Machine, off = 0): number {
 export function setMode(m: Machine, mode: number): number {
   if (!hasWifi(m)) return 0;
   const { net } = m.world;
+  const was = radio(m).mode;
   radio(m).mode = mode;
   hostOf(m);
   if (!(mode & 1)) net.parts(hostOf(m));
   if (!(mode & 2)) net.shuts(hostOf(m), clock(m));
+  if ((was ^ mode) & 1) happened(m, mode & 1 ? EVENT.start : EVENT.stop);
   return 1;
 }
 const again = (m: Machine): number => {
@@ -172,18 +189,23 @@ const again = (m: Machine): number => {
 };
 
 /** Looks for networks on all channels. That takes about two seconds. */
-function scan(m: Machine, asynchronous: number): number {
+function scan(m: Machine, asynchronous: number, hidden: number): number {
   if (!hasWifi(m)) return 0;
   const r = radio(m);
   r.found = undefined;
   if (!(r.mode & 1)) r.mode |= 1;
   const look = () => {
     m.world.net.tend(clock(m));
-    r.found = m.world.net.points().filter((p) => p.host !== hostOf(m) && !p.hidden).map((point) => ({ point, rssi: strength(m, point) })).sort((a, b) => b.rssi - a.rssi);
+    const all = m.world.net.found(hostOf(m)).filter((f) => hidden || !f.point.hidden);
+    m.world.net.watch?.scanned(hostOf(m), all.map((f) => f.point), clock(m) - SCAN);
+    r.found = all.map(({ point }) => ({ point, rssi: strength(m, point) })).sort((a, b) => b.rssi - a.rssi);
+    happened(m, EVENT.scanned);
     return r.found.length;
   };
   if (asynchronous) {
     scans.set(m, { at: clock(m) + SCAN, look });
+    // Somebody waits to be told, so nobody will ask whether it is over.
+    if (r.listeners.length) r.searching ??= background(m, () => void scanned(m));
     return -1;
   }
   return until(m, clock(m) + SCAN, look);
@@ -192,9 +214,14 @@ const SCAN = 2.2;
 const scans = new WeakMap<Machine, { at: number; look: () => number }>();
 const scanned = (m: Machine): number => {
   const s = scans.get(m);
+  const r = radio(m);
   if (s && clock(m) >= s.at) {
     scans.delete(m);
     s.look();
+  }
+  if (!scans.has(m) && r.searching !== undefined) {
+    forget(m, r.searching);
+    r.searching = undefined;
   }
   return s && scans.has(m) ? -1 : (radio(m).found?.length ?? -2);
 };
@@ -206,15 +233,43 @@ const seen = (m: Machine, i: number) => {
 const macBytes = (m: Machine): number[] => hostOf(m).mac.split(':').map((x) => parseInt(x, 16));
 /** The network of its own has a number that is one higher. */
 const ownMac = (m: Machine): string => macBytes(m).map((b, i) => (i === 5 ? (b + 1) & 255 : b).toString(16).padStart(2, '0').toUpperCase()).join(':');
-const HOME_MAC = '5A:1C:0F:00:01:00';
-const macOf = (m: Machine, p: AccessPoint | undefined): string => (!p ? '' : p.host ? (p.host === hostOf(m) ? ownMac(m) : p.host.mac) : HOME_MAC);
+/** A number of a radio as six bytes. */
+const bytesOf = (mac: string): number[] => (mac || '0:0:0:0:0:0').split(':').map((x) => parseInt(x, 16));
+const bssidOf = (p: AccessPoint | undefined): Ref => new Ref(bytesOf(p?.bssid ?? ''), 0);
+const macText = (r: unknown): string | undefined => (r instanceof Ref ? (r.at.slice(r.i, r.i + 6) as number[]).map((b) => (b & 255).toString(16).padStart(2, '0').toUpperCase()).join(':') : undefined);
 
 const lock = (m: Machine, p: AccessPoint | undefined): number => (family(m) === 'esp32' ? (p?.password ? 3 : 0) : p?.password ? 4 : 7);
-const fixed = (m: Machine, ip: Ip, gateway: Ip): number => {
+/**
+ * `WiFi.config`. Arduino's own order is address, names, gateway, mask. The ESP boards begin with address, gateway, mask,
+ * and tell the two orders apart by a third one that starts with 255, as a mask does. So does the Pico W, unless there are four.
+ */
+const fixed = (m: Machine, ip: Ip, a = new Ip(), b?: Ip, c = new Ip()): number => {
   const host = hostOf(m);
-  host.fixed = ip.number ? ip.toText() : undefined;
-  if (gateway.number && ip.number && gateway.parts.slice(0, 3).join() !== ip.parts.slice(0, 3).join()) m.world.note('config order', 'WiFi.config sırası: kendi adresi, ağ geçidi, alt ağ maskesi. İlk iki adres aynı ağdan olmalı.', 'The order for WiFi.config is: its own address, the gateway, the subnet mask. The first two belong to the same network.');
+  // Zeros, and INADDR_NONE as older programs write it before setHostname, mean: take the address that the router gives.
+  if (ip.number === 0 || ip.number === 0xffffffff) return (host.fixed = host.ways = undefined), 1;
+  if (!b && family(m) === 'esp8266') m.stop('ESP8266 kartında WiFi.config en az üç adres ister: kendi adresi, ağ geçidi, alt ağ maskesi.', 'On an ESP8266 WiFi.config needs three addresses at least: its own, the gateway and the subnet mask.');
+  const first = new Ip(...(ip.parts.slice(0, 3) as [number, number, number]), 1);
+  const mask = b?.parts[0] === 255;
+  const arduinos = !isEsp(m) && !(family(m) === 'rp2040' && !c.number);
+  const [gateway, names] = !b ? [first, a.number ? a : first] : mask && !arduinos ? [a, c] : [b, a];
+  const word = (x: Ip) => (x.number ? x.toText() : '');
+  host.fixed = ip.toText();
+  host.ways = { gateway: word(gateway), names: word(names) || (host.link ? (host.ways?.names ?? host.link.to.gateway) : '') };
+  if (mask && arduinos) m.world.note('config order', 'Bu kartta WiFi.config sırası şöyledir: kendi adresi, DNS adresi, ağ geçidi, alt ağ maskesi. Programda üçüncü sırada maske var.', 'On this board the order for WiFi.config is: its own address, the DNS address, the gateway, the subnet mask. In the program the mask is the third one.');
+  else if (gateway.number && gateway.parts.slice(0, 3).join() !== ip.parts.slice(0, 3).join()) m.world.note('config order', 'WiFi.config içindeki ağ geçidi, kartın adresiyle aynı ağdan olmalı: ilk üç sayıları aynıdır.', 'The gateway in WiFi.config has to be in the same network as the address of the board: their first three numbers are the same.');
   return 1;
+};
+/** The servers for names that the program chose itself. */
+const named = (m: Machine, names: Ip): number => {
+  const host = hostOf(m);
+  // What the router says later takes the place of this.
+  if (host.link || host.fixed !== undefined) host.ways = { gateway: host.ways?.gateway ?? host.link!.to.gateway, names: names.number ? names.toText() : '' };
+  return 1;
+};
+/** The gateway or the server for names: what the program wrote, or else what the router said. */
+const told = (m: Machine, what: 'gateway' | 'names'): Ip => {
+  const { link, ways } = hostOf(m);
+  return Ip.of(link ? (ways?.[what] ?? link.to.gateway) : '');
 };
 const address = (m: Machine): Ip => {
   stir(m);
@@ -230,10 +285,12 @@ const rename = (m: Machine, name: string): number => {
 const METHODS: Functions = {
   'int begin(text name, text password = "")': (m: Machine, _w: unknown, name: string, password: string) => begin(m, name, password),
   'int begin(text name, text password, int channel)': (m: Machine, _w: unknown, name: string, password: string) => begin(m, name, password),
+  'int begin(text name, text password, int channel, const uint8_t* bssid, bool connect = true)': (m: Machine, _w: unknown, name: string, password: string, _channel: number, bssid: unknown) => begin(m, name, password, macText(bssid)),
   'int begin()': (m: Machine) => {
     const r = radio(m);
     if (r.name) return begin(m, r.name, r.password);
-    m.world.note('begin empty', `WiFi.begin(); boş yazılınca kart eskiden hatırladığı ağı arar, bu kart ise daha hiçbirini bilmiyor. WiFi.begin("${HOME_NAME}", "${HOME_PASSWORD}"); yaz.`, `With an empty WiFi.begin(); the board looks for a network that it remembers, but this one knows none yet. Write WiFi.begin("${HOME_NAME}", "${HOME_PASSWORD}");`);
+    const { words } = m.world.net;
+    m.world.note('begin empty', `WiFi.begin(); boş yazılınca kart eskiden hatırladığı ağı arar, bu kart ise daha hiçbirini bilmiyor. WiFi.begin("${words.name}", "${words.password}"); yaz.`, `With an empty WiFi.begin(); the board looks for a network that it remembers, but this one knows none yet. Write WiFi.begin("${words.name}", "${words.password}");`);
     return STATUS.trying;
   },
   'uint8_t status()': (m: Machine) => (takes(m, 50, 5), statusOf(m)),
@@ -245,20 +302,27 @@ const METHODS: Functions = {
   'bool mode(int mode)': (m: Machine, _w: unknown, mode: number) => setMode(m, mode),
   'int getMode()': (m: Machine) => radio(m).mode,
   'bool disconnect(bool off = false, bool erase = false)': (m: Machine, _w: unknown, off: number) => leave(m, off),
+  'bool disconnectAsync(bool off = false, bool erase = false)': (m: Machine, _w: unknown, off: number) => leave(m, off),
   'bool reconnect()': again,
   'void end()': (m: Machine) => void setMode(m, 0),
   'IPAddress localIP()': address,
-  'IPAddress gatewayIP()': (m: Machine) => Ip.of(hostOf(m).link?.to.gateway ?? ''),
-  'IPAddress dnsIP(uint8_t number = 0)': (m: Machine) => Ip.of(hostOf(m).link?.to.gateway ?? ''),
+  'IPAddress gatewayIP()': (m: Machine) => told(m, 'gateway'),
+  'IPAddress dnsIP(uint8_t number = 0)': (m: Machine, _w: unknown, n: number) => (n ? new Ip() : told(m, 'names')),
   'IPAddress subnetMask()': (m: Machine) => (hostOf(m).link ? new Ip(255, 255, 255, 0) : new Ip()),
   'IPAddress broadcastIP()': (m: Machine) => Ip.of((hostOf(m).link?.ip ?? '').replace(/\d+$/, '255')),
   'String macAddress()': (m: Machine) => hostOf(m).mac,
   'uint8_t* macAddress(uint8_t* to)': (m: Machine, _w: unknown, to: Ref) => (macBytes(m).forEach((b, i) => (to.at[to.i + i] = b)), to),
   'String SSID()': (m: Machine) => (stir(m), hostOf(m).link?.to.name ?? ''),
-  'String SSID(uint8_t number)': (m: Machine, _w: unknown, i: number) => seen(m, i)?.point.name ?? '',
+  'String SSID(uint8_t number)': (m: Machine, _w: unknown, i: number) => {
+    const point = seen(m, i)?.point;
+    return point && !point.hidden ? point.name : '';
+  },
   'String psk()': (m: Machine) => radio(m).password,
-  'String BSSIDstr()': (m: Machine) => macOf(m, hostOf(m).link?.to),
-  'String BSSIDstr(uint8_t number)': (m: Machine, _w: unknown, i: number) => macOf(m, seen(m, i)?.point),
+  'String BSSIDstr()': (m: Machine) => hostOf(m).link?.to.bssid ?? '',
+  'String BSSIDstr(uint8_t number)': (m: Machine, _w: unknown, i: number) => seen(m, i)?.point.bssid ?? '',
+  'uint8_t* BSSID()': (m: Machine) => bssidOf(hostOf(m).link?.to),
+  'uint8_t* BSSID(uint8_t* to)': (m: Machine, _w: unknown, to: Ref) => (bytesOf(hostOf(m).link?.to.bssid ?? '').forEach((b, i) => (to.at[to.i + i] = b)), to),
+  'uint8_t* BSSID(uint8_t number)': (m: Machine, _w: unknown, i: number) => bssidOf(seen(m, i)?.point),
   'int RSSI()': (m: Machine) => {
     stir(m);
     const { link } = hostOf(m);
@@ -268,8 +332,8 @@ const METHODS: Functions = {
   'int channel()': (m: Machine) => hostOf(m).link?.to.channel ?? hostOf(m).own?.channel ?? 1,
   'int channel(uint8_t number)': (m: Machine, _w: unknown, i: number) => seen(m, i)?.point.channel ?? 0,
   'int encryptionType(uint8_t number)': (m: Machine, _w: unknown, i: number) => lock(m, seen(m, i)?.point),
-  'bool isHidden(uint8_t number)': () => 0,
-  'int scanNetworks(bool async = false, bool hidden = false)': (m: Machine, _w: unknown, asynchronous: number) => scan(m, asynchronous),
+  'bool isHidden(uint8_t number)': (m: Machine, _w: unknown, i: number) => Number(seen(m, i)?.point.hidden ?? false),
+  'int scanNetworks(bool async = false, bool hidden = false)': (m: Machine, _w: unknown, asynchronous: number, hidden: number) => scan(m, asynchronous, hidden),
   'int scanComplete()': scanned,
   'void scanDelete()': (m: Machine) => {
     radio(m).found = undefined;
@@ -294,16 +358,18 @@ const METHODS: Functions = {
   },
   'String softAPmacAddress()': ownMac,
   'String softAPSSID()': (m: Machine) => hostOf(m).own?.name ?? '',
-  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask)': (m: Machine, _w: unknown, ip: Ip, gateway: Ip) => fixed(m, ip, gateway),
-  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask, IPAddress dns)': (m: Machine, _w: unknown, ip: Ip, gateway: Ip) => fixed(m, ip, gateway),
-  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask, IPAddress dns, IPAddress dns2)': (m: Machine, _w: unknown, ip: Ip, gateway: Ip) => fixed(m, ip, gateway),
+  'bool config(IPAddress ip)': (m: Machine, _w: unknown, ip: Ip) => fixed(m, ip),
+  'bool config(IPAddress ip, IPAddress dns)': (m: Machine, _w: unknown, ip: Ip, dns: Ip) => fixed(m, ip, dns),
+  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask)': (m: Machine, _w: unknown, ip: Ip, a: Ip, b: Ip) => fixed(m, ip, a, b),
+  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask, IPAddress dns)': (m: Machine, _w: unknown, ip: Ip, a: Ip, b: Ip, c: Ip) => fixed(m, ip, a, b, c),
+  'bool config(IPAddress ip, IPAddress gateway, IPAddress mask, IPAddress dns, IPAddress dns2)': (m: Machine, _w: unknown, ip: Ip, a: Ip, b: Ip, c: Ip) => fixed(m, ip, a, b, c),
   'bool setHostname(text name)': (m: Machine, _w: unknown, name: string) => rename(m, name),
   'bool hostname(text name)': (m: Machine, _w: unknown, name: string) => rename(m, name),
   'String hostname()': (m: Machine) => hostOf(m).name,
   'const char* getHostname()': (m: Machine) => chars(hostOf(m).name),
   'int hostByName(text name, IPAddress& to)': (m: Machine, _w: unknown, name: string, to: Ref) => {
     const ip = m.world.net.resolve(hostOf(m), name, clock(m));
-    if (ip === undefined) m.world.note(`internet ${name}`, `"${name}" internette. Bu laboratuvar internete çıkmaz, bu yüzden adresi bulunmaz. Gerçek kartta bulunur.`, `"${name}" is on the internet. This lab does not go there, so its address is not found. A real board finds it.`);
+    if (ip === undefined) noInternet(m, name);
     to.at[to.i] = Ip.of(ip ?? '');
     return until(m, clock(m) + 0.006, () => Number(ip !== undefined));
   },
@@ -318,14 +384,24 @@ const METHODS: Functions = {
   'void persistent(bool on)': () => 0,
   'bool setSleep(bool on)': () => 1,
   'bool setSleepMode(int mode)': () => 1,
-  'bool setTxPower(int power)': () => 1,
+  // Power for sending and the sleep of the radio change nothing that a program sees here.
+  'bool setTxPower(int power)': (m: Machine, _w: unknown, power: number) => ((radio(m).power = power), 1),
+  'int getTxPower()': (m: Machine) => radio(m).power,
+  'bool setDNS(IPAddress first)': (m: Machine, _w: unknown, first: Ip) => named(m, first),
+  'bool setDNS(IPAddress first, IPAddress second)': (m: Machine, _w: unknown, first: Ip) => named(m, first),
+  'bool setMinSecurity(int kind)': () => 1,
   'void setOutputPower(float power)': () => 0,
   'bool setPhyMode(int mode)': () => 1,
+  // Without this the ESP32 takes the first one with the right name, even when another one is stronger.
+  'void setScanMethod(int how)': (m: Machine, _w: unknown, how: number) => void (hostOf(m).hasty = how === 0),
+  'void setSortMethod(int how)': () => 0,
   'int onEvent(function run, int event = -1)': (m: Machine, _w: unknown, run: unknown, event: number) => {
     radio(m).listeners.push({ run, event });
     keepLooking(m);
     return radio(m).listeners.length;
   },
+  'const char* eventName(int event)': (_m: Machine, _w: unknown, event: number) => chars(EVENT_NAMES.find(([, n]) => n === event)?.[0].replace(/^(?=OFF|READY)/, 'WIFI_') ?? ''),
+  'const char* disconnectReasonName(int reason)': (_m: Machine, _w: unknown, reason: number) => chars(REASONS[reason] ?? ''),
   'void removeEvent(int number)': (m: Machine, _w: unknown, n: number) => {
     const one = radio(m).listeners[n - 1];
     if (one) one.run = undefined;
@@ -351,9 +427,10 @@ const MULTI: LibClass = {
         if (!chosen && clock(m) < start + SCAN) return undefined;
         if (!chosen) {
           chosen = true;
-          const known = net.points().filter((p) => p.host !== hostOf(m)).map((p) => w.list.find((x) => x.name === p.name)).find(Boolean) ?? w.list[0];
+          const best = net.found(hostOf(m)).find((f) => w.list.some((x) => x.name === f.point.name))?.point;
+          const known = w.list.find((x) => x.name === best?.name) ?? w.list[0];
           if (!known) return statusOf(m);
-          begin(m, known.name, known.password);
+          begin(m, known.name, known.password, best && net.routers.length ? best.bssid : undefined);
         }
         return net.standing(hostOf(m), clock(m)) === 'trying' && clock(m) < start + SCAN + ms / 1000 ? undefined : statusOf(m);
       });
@@ -361,37 +438,53 @@ const MULTI: LibClass = {
   },
 };
 
-/** The names of the events, each a number that the program compares with. The second ones are from older cores. */
-const EVENT_NAMES = (
-  [
-    ['STA_START', EVENT.start],
-    ['STA_STOP', 111],
-    ['STA_CONNECTED', EVENT.connected],
-    ['STA_DISCONNECTED', EVENT.disconnected],
-    ['STA_AUTHMODE_CHANGE', 114],
-    ['STA_GOT_IP', EVENT.ip],
-    ['STA_LOST_IP', 117],
-    ['AP_START', EVENT.apStart],
-    ['AP_STOP', EVENT.apStop],
-    ['AP_STACONNECTED', EVENT.apJoined],
-    ['AP_STADISCONNECTED', EVENT.apLeft],
-    ['AP_STAIPASSIGNED', 134],
-    ['AP_PROBEREQRECVED', 135],
-  ] as const
-).flatMap(([name, n]) => [`ARDUINO_EVENT_WIFI_${name} = ${n}`, `SYSTEM_EVENT_${name} = ${n}`]);
-const EVENTS = `enum WiFiEvent_t { ${EVENT_NAMES.join(', ')} };
+/** The names of the events, each a number that the program compares with. The second ones in the sketch are from older cores. */
+const EVENT_NAMES = [
+  ['OFF', 100],
+  ['READY', 101],
+  ['SCAN_DONE', EVENT.scanned],
+  ['STA_START', EVENT.start],
+  ['STA_STOP', EVENT.stop],
+  ['STA_CONNECTED', EVENT.connected],
+  ['STA_DISCONNECTED', EVENT.disconnected],
+  ['STA_AUTHMODE_CHANGE', 114],
+  ['STA_GOT_IP', EVENT.ip],
+  ['STA_GOT_IP6', 116],
+  ['STA_LOST_IP', 117],
+  ['AP_START', EVENT.apStart],
+  ['AP_STOP', EVENT.apStop],
+  ['AP_STACONNECTED', EVENT.apJoined],
+  ['AP_STADISCONNECTED', EVENT.apLeft],
+  ['AP_STAIPASSIGNED', EVENT.apGave],
+  ['AP_PROBEREQRECVED', 135],
+] as const;
+/** What disconnectReasonName says, by the numbers of ESP-IDF. */
+const REASONS: Record<number, string> = { 1: 'UNSPECIFIED', 2: 'AUTH_EXPIRE', 3: 'AUTH_LEAVE', 5: 'ASSOC_TOOMANY', 8: 'ASSOC_LEAVE', 9: 'ASSOC_NOT_AUTHED', 14: 'MIC_FAILURE', 15: '4WAY_HANDSHAKE_TIMEOUT', 200: 'BEACON_TIMEOUT', 201: 'NO_AP_FOUND', 202: 'AUTH_FAIL', 203: 'ASSOC_FAIL', 204: 'HANDSHAKE_TIMEOUT', 205: 'CONNECTION_FAIL' };
+const EVENTS = `enum WiFiEvent_t { ${EVENT_NAMES.flatMap(([name, n]) => [`ARDUINO_EVENT_WIFI_${name} = ${n}`, `SYSTEM_EVENT_${name} = ${n}`]).join(', ')} };
 struct net_reason_ { uint8_t reason; };
 struct net_number_ { uint32_t addr; };
 struct net_info_ { net_number_ ip; };
 struct net_address_ { net_info_ ip_info; };
-struct WiFiEventInfo_t { net_reason_ wifi_sta_disconnected; net_address_ got_ip; };
+struct net_joined_ { uint8_t ssid[33]; uint8_t ssid_len; uint8_t bssid[6]; uint8_t channel; };
+struct net_guest_ { uint8_t mac[6]; uint8_t aid; };
+struct net_given_ { net_number_ ip; };
+struct net_scan_ { uint32_t status; uint8_t number; };
+struct WiFiEventInfo_t { net_reason_ wifi_sta_disconnected; net_address_ got_ip; net_joined_ wifi_sta_connected; net_guest_ wifi_ap_staconnected; net_guest_ wifi_ap_stadisconnected; net_given_ wifi_ap_staipassigned; net_scan_ wifi_scan_done; };
 typedef WiFiEvent_t arduino_event_id_t;
+typedef WiFiEventInfo_t arduino_event_info_t;
+typedef size_t WiFiEventId_t;
+typedef size_t wifi_event_id_t;
+typedef size_t network_event_handle_t;
+typedef int wifi_err_reason_t;
 typedef int WiFiMode_t;
+typedef int wifi_mode_t;
 typedef int wl_status_t;
 typedef int wifi_auth_mode_t;`;
 
 const MODES = { WIFI_OFF: 0, WIFI_STA: 1, WIFI_AP: 2, WIFI_AP_STA: 3 };
 const COMMON = { WL_NO_SHIELD: NO_SHIELD, WL_IDLE_STATUS: 0, WL_NO_SSID_AVAIL: 1, WL_SCAN_COMPLETED: 2, WL_CONNECTED: 3, WL_CONNECT_FAILED: 4, WL_CONNECTION_LOST: 5 };
+/** For setTxPower, in quarters of a dBm. */
+const POWERS = { WIFI_POWER_19_5dBm: 78, WIFI_POWER_19dBm: 76, WIFI_POWER_18_5dBm: 74, WIFI_POWER_17dBm: 68, WIFI_POWER_15dBm: 60, WIFI_POWER_13dBm: 52, WIFI_POWER_11dBm: 44, WIFI_POWER_8_5dBm: 34, WIFI_POWER_7dBm: 28, WIFI_POWER_5dBm: 20, WIFI_POWER_2dBm: 8, WIFI_POWER_MINUS_1dBm: -4 };
 const SCANS = { WIFI_SCAN_RUNNING: -1, WIFI_SCAN_FAILED: -2 };
 const wifi = (more: Functions = {}): Pick<Library, 'classes' | 'objects'> => ({ classes: { WiFiClass: { make: {}, methods: { ...METHODS, ...more } } }, objects: { WiFi: ['WiFiClass', () => ({})] } });
 
@@ -403,6 +496,7 @@ export const WIFI: Library = {
     ...MODES,
     ...COMMON,
     ...SCANS,
+    ...POWERS,
     WL_STOPPED: STOPPED,
     WL_DISCONNECTED: STATUS.trying,
     WIFI_MODE_NULL: 0,
@@ -415,9 +509,24 @@ export const WIFI: Library = {
     WIFI_AUTH_WPA2_PSK: 3,
     WIFI_AUTH_WPA_WPA2_PSK: 4,
     WIFI_AUTH_WPA2_ENTERPRISE: 5,
+    WIFI_AUTH_ENTERPRISE: 5,
     WIFI_AUTH_WPA3_PSK: 6,
+    WIFI_AUTH_WPA2_WPA3_PSK: 7,
+    WIFI_AUTH_WAPI_PSK: 8,
+    WIFI_AUTH_OWE: 9,
+    WIFI_FAST_SCAN: 0,
+    WIFI_ALL_CHANNEL_SCAN: 1,
+    WIFI_CONNECT_AP_BY_SIGNAL: 0,
+    WIFI_CONNECT_AP_BY_SECURITY: 1,
+    WIFI_REASON_AUTH_EXPIRE: 2,
+    WIFI_REASON_ASSOC_TOOMANY: 5,
+    WIFI_REASON_ASSOC_LEAVE: 8,
+    WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT: 15,
+    WIFI_REASON_BEACON_TIMEOUT: 200,
     WIFI_REASON_NO_AP_FOUND: 201,
     WIFI_REASON_AUTH_FAIL: 202,
+    WIFI_REASON_ASSOC_FAIL: 203,
+    WIFI_REASON_HANDSHAKE_TIMEOUT: 204,
     ENC_TYPE_NONE: 7,
   },
   // From version 3 of the core on they are called this way, because a cable can carry them too.
@@ -449,21 +558,44 @@ struct WiFiEventStationModeDisconnected { String ssid; int reason; };`,
 export const WIFI_HANDLER: Library = { classes: { WiFiEventHandler: { make: { '()': () => ({}) }, methods: {} } } };
 export const ESP8266_MULTI: Library = { needs: ['ESP8266WiFi.h'], classes: { ESP8266WiFiMulti: MULTI }, instead: { avr: '', esp32: 'WiFiMulti.h', rp2040: 'WiFiMulti.h', other: 'WiFiS3.h' } };
 
+/** Asks somebody for a sign of life. Gives the milliseconds that it took, or a number below zero. */
+function ping(m: Machine, name: string): number {
+  if (!inNetwork(m)) return -4;
+  const { net } = m.world;
+  const [host, now] = [hostOf(m), clock(m)];
+  const ip = net.resolve(host, name, now);
+  const there = ip !== undefined && net.route(host, ip) !== undefined;
+  if (there) {
+    const ms = 4 + Math.round(6 * m.world.chance());
+    return until(m, now + ms / 1000, () => ms);
+  }
+  if (ip === undefined || net.outside(host, ip)) pingOut(m, name);
+  return until(m, now + (ip === undefined ? 0.1 : 5), () => (ip === undefined ? -3 : -2));
+}
+/** No ping leaves the computer, not even when the way to the internet is open. */
+function pingOut(m: Machine, name: string): void {
+  if (m.world.net.open(hostOf(m))) m.world.note(`ping ${name}`, `"${name}" internette. Bu laboratuvar internete ping göndermez, yalnız HTTP, HTTPS ve MQTT geçer. Masadaki kartlara ve modeme ping gider.`, `"${name}" is on the internet. This lab sends no ping there, only HTTP, HTTPS and MQTT pass. Boards and the router on the desk can be pinged.`);
+  else noInternet(m, name);
+}
+
 /** The boards of Arduino with a radio of their own. Both libraries have the same functions. */
 const arduino = (): Library => {
   const { classes, objects } = wifi({
     'const char* firmwareVersion()': () => chars('coff'),
+    'uint8_t encryptionType()': (m: Machine) => lock(m, hostOf(m).link?.to),
+    'int ping(text name, uint8_t hops = 128)': (m: Machine, _w: unknown, name: string) => ping(m, name),
+    'int ping(IPAddress ip, uint8_t hops = 128)': (m: Machine, _w: unknown, ip: Ip) => ping(m, ip.toText()),
     'uint8_t beginAP(text name)': (m: Machine, _w: unknown, name: string) => (openOwn(m, name, '') ? 7 : 9),
     'uint8_t beginAP(text name, text password, int channel = 1)': (m: Machine, _w: unknown, name: string, password: string, channel: number) => (openOwn(m, name, password, channel) ? 7 : 9),
     // The address of its own network counts as its address here.
     'IPAddress localIP()': (m: Machine) => Ip.of(hostOf(m).link?.ip ?? hostOf(m).own?.gateway ?? ''),
-    'unsigned long getTime()': (m: Machine) => (hostOf(m).link ? Math.floor(m.world.net.clock()) : 0),
+    'unsigned long getTime()': (m: Machine) => (hostOf(m).link && wayOut(m.world, hostOf(m), 'time') ? Math.floor(m.world.net.time(hostOf(m), 'pool.ntp.org', clock(m))) : 0),
   });
   return {
     classes: classes!,
     objects: objects!,
     needs: ['WiFiClient.h', 'WiFiUdp.h'],
-    constants: { ...COMMON, WL_NO_MODULE: NO_SHIELD, WL_DISCONNECTED: 6, WL_AP_LISTENING: 7, WL_AP_CONNECTED: 8, WL_AP_FAILED: 9, ENC_TYPE_WEP: 5, ENC_TYPE_TKIP: 2, ENC_TYPE_CCMP: 4, ENC_TYPE_NONE: 7 },
+    constants: { ...COMMON, WL_NO_MODULE: NO_SHIELD, WL_DISCONNECTED: 6, WL_AP_LISTENING: 7, WL_AP_CONNECTED: 8, WL_AP_FAILED: 9, WL_PING_DEST_UNREACHABLE: -1, WL_PING_TIMEOUT: -2, WL_PING_UNKNOWN_HOST: -3, WL_PING_ERROR: -4, ENC_TYPE_WEP: 5, ENC_TYPE_TKIP: 2, ENC_TYPE_CCMP: 4, ENC_TYPE_NONE: 7 },
     // Programs compare the two and only complain when they differ.
     code: 'const char* WIFI_FIRMWARE_LATEST_VERSION = "coff";',
     instead: { avr: '', esp32: 'WiFi.h', rp2040: 'WiFi.h', esp8266: 'ESP8266WiFi.h' },

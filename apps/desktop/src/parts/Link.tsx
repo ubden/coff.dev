@@ -45,7 +45,8 @@ export function useLink(id: string, project: Project, items: Items, again: () =>
   useEffect(() => {
     if (trouble !== 'gone' || told.has(board)) return;
     told.add(board);
-    say(LINK.gone, { label: LINK.again, run: () => (say(null), again()) });
+    if (link.air) say(LINK.goneAir);
+    else say(LINK.gone, { label: LINK.again, run: () => (say(null), again()) });
   }, [trouble, board]);
   return { open, source, boards, match };
 }
@@ -286,14 +287,14 @@ export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: 
           )
         ) : (
           <>
-            {silent && <Remark look="caution" icon="warn" words={LINK.silentText} />}
+            {silent && <Remark look="caution" icon="warn" words={link.air ? LINK.silentAir : LINK.silentText} />}
             <Which id={id} boards={boards} match={match} onTake={onTake} />
             {match && <p className="measured">{text(LINK.measured)}</p>}
           </>
         )}
         <p className="quiet">{text(LINK.untried)}</p>
       </div>
-      <Written words={board.text} />
+      {link.air ? <p className="monitor link-air quiet">{text(LINK.airText)}</p> : <Written words={board.text} />}
     </section>
   );
 }

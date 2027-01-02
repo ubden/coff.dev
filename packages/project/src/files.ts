@@ -21,13 +21,17 @@ export interface OwnLibrary {
 export const FILE_ROOM = { files: 120, parts: 400, libraries: 40, file: 1_500_000, all: 6_000_000, letters: 63, depth: 8 } as const;
 
 /** What the program of a board is called among its files. */
-export const MAIN_FILE = { arduino: 'program.ino', python: 'main.py' } as const;
-export const mainOf = (language: string | undefined): string => (language === 'python' ? MAIN_FILE.python : MAIN_FILE.arduino);
+export const MAIN_FILE = { arduino: 'program.ino', python: 'main.py', assembly: 'program.S', compiled: 'program.hex' } as const;
+export const mainOf = (language: string | undefined): string => (language !== undefined && Object.hasOwn(MAIN_FILE, language) ? MAIN_FILE[language as keyof typeof MAIN_FILE] : MAIN_FILE.arduino);
+
+/** What the program of a board is written in where it is no Arduino sketch. `assembly`: for the chip itself. `compiled`: machine code that was made elsewhere, as Intel HEX. */
+export const OTHER_LANGUAGES = ['python', 'assembly', 'compiled'] as const;
+export type OtherLanguage = (typeof OTHER_LANGUAGES)[number];
 
 /** Whether it is a computer with Linux: a Raspberry Pi. It runs Python 3 and no Arduino sketches. */
 export const runsLinux = (item: Pick<Item, 'kind' | 'chip'> | undefined): boolean => item?.kind === 'board' && /^(BCM|RP3A0)/.test(item.chip ?? '');
 /** The language of the program on a board. A Raspberry Pi knows Python only, so a project does not have to say it. */
-export const languageOf = (item: Pick<Item, 'kind' | 'chip'> | undefined, language: 'arduino' | 'python' | undefined): 'arduino' | 'python' => (runsLinux(item) ? 'python' : (language ?? 'arduino'));
+export const languageOf = (item: Pick<Item, 'kind' | 'chip'> | undefined, language: 'arduino' | OtherLanguage | undefined): 'arduino' | OtherLanguage => (runsLinux(item) ? 'python' : (language ?? 'arduino'));
 
 /** Names that Windows keeps for itself, whatever stands behind the point. */
 const TAKEN = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
@@ -37,8 +41,8 @@ const PART = /^[\p{L}\p{N}_][\p{L}\p{M}\p{N}_.+()@ -]*$/u;
 export const isPath = (name: unknown): name is string =>
   typeof name === 'string' && name.split('/').length <= FILE_ROOM.depth && name.split('/').every((p) => p.length <= FILE_ROOM.letters && PART.test(p) && !/[. ]$/.test(p) && !TAKEN.test(p));
 
-export type FileKind = 'sketch' | 'source' | 'header' | 'python' | 'other';
-export const kindOf = (name: string): FileKind => (/\.(ino|pde)$/i.test(name) ? 'sketch' : /\.(cpp|c)$/i.test(name) ? 'source' : /\.(h|hh|hpp|tpp|ipp)$/i.test(name) ? 'header' : /\.py$/i.test(name) ? 'python' : 'other');
+export type FileKind = 'sketch' | 'source' | 'header' | 'python' | 'assembly' | 'other';
+export const kindOf = (name: string): FileKind => (/\.(ino|pde)$/i.test(name) ? 'sketch' : /\.(cpp|c)$/i.test(name) ? 'source' : /\.(h|hh|hpp|tpp|ipp)$/i.test(name) ? 'header' : /\.py$/i.test(name) ? 'python' : /\.(s|asm|inc)$/i.test(name) ? 'assembly' : 'other');
 
 /** In the order in which the Arduino IDE shows and joins the files of a sketch. */
 export const byFileName = (a: { name: string }, b: { name: string }): number => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);

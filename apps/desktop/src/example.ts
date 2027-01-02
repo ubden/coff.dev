@@ -13,7 +13,7 @@ export interface Example {
   level?: Level;
   added?: string;
   /** Left out where there is no program. */
-  language?: 'arduino' | 'python';
+  language?: 'arduino' | 'python' | 'assembly';
   /** The floor its robot moves on. */
   place?: string;
   /** Every board and part once. */
@@ -27,8 +27,8 @@ export interface Example {
 /** Runs while the program is built, so that nobody has to load all lessons to see their names. */
 export function exampleOf({ id, order, title, summary, minutes, topic, level, added, language, code, files, project }: Lesson): Example {
   const program = [code?.en ?? '', ...(files?.en ?? []).map((f) => f.text)].join('\n');
-  const python = language === 'python';
-  const lines = program.split('\n').filter((l) => /\w/.test(l) && !(python ? /^\s*#/ : /^\s*\/\//).test(l)).length;
+  const note = language === 'python' ? /^\s*#/ : language === 'assembly' ? /^\s*(?:;|\/\/)/ : /^\s*\/\//;
+  const lines = program.split('\n').filter((l) => /\w/.test(l) && !note.test(l)).length;
   // What it brings along itself is no library that anybody knows.
   const own = new Set([...(files?.en ?? []), ...(project.libraries ?? []).flatMap((l) => l.files)].map((f) => f.name.split('/').at(-1)!.replace(/\.py$/, '')));
   const libraries = [...program.matchAll(/^\s*(?:#include\s*[<"]([^>"]+)|(?:import|from)\s+(\w+))/gm)].map((m) => (m[1] ?? m[2])!);
@@ -41,7 +41,7 @@ export function exampleOf({ id, order, title, summary, minutes, topic, level, ad
     ...(topic && { topic }),
     ...(level && { level }),
     ...(added && { added }),
-    ...(code && { language: python ? 'python' : 'arduino' }),
+    ...(code && { language: language ?? 'arduino' }),
     ...(project.drive && { place: project.drive.place }),
     parts: [...new Set(project.items.map((i) => i.item).filter((i) => !isOwn(i)))],
     wires: project.wires.length,

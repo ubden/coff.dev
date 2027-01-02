@@ -1,7 +1,7 @@
 import { libraryLines, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
 import { checkProject, tellCircuit, withFiles, type Finding, type OwnLibrary } from '@coff/project';
-import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, speaksPython } from '@coff/sketch';
+import { boardOf, covered, runsLinux, runsSketches, searchBuiltIn, speaksChip, speaksPython } from '@coff/sketch';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -22,7 +22,8 @@ const HELP = {
   coff check <circuit...>          looks for mistakes in the wiring
   coff run <circuit>               switches the power on and tells what happens
       --for <seconds>              how long it runs (1)
-      --program [board=]<file>     takes the program from an .ino or .py file, or from a folder with all its files
+      --program [board=]<file>     takes the program from an .ino or .py file, or from a folder with all its files;
+                                   for AVR boards also .S or .asm, and compiled .hex, .elf or .bin
       --library <zip or folder>    adds a library that is not built in (more than once is fine)
       --send <text>                types this into the serial window
       --expect <text>              fails unless the program prints this (more than once is fine)
@@ -51,7 +52,8 @@ Exit codes: 0 all right, 1 something is wrong with the circuit, 2 wrong use, 3 i
   coff check <devre...>            bağlantı hatalarını arar
   coff run <devre>                 güç verir ve ne olduğunu anlatır
       --for <saniye>               ne kadar çalışsın (1)
-      --program [kart=]<dosya>     programı bir .ino ya da .py dosyasından ya da bütün dosyalarıyla bir klasörden alır
+      --program [kart=]<dosya>     programı bir .ino ya da .py dosyasından ya da bütün dosyalarıyla bir klasörden alır;
+                                   AVR kartlarında .S, .asm ve derlenmiş .hex, .elf, .bin de olur
       --library <zip ya da klasör> hazır gelmeyen bir kütüphaneyi ekler (birden çok olabilir)
       --send <yazı>                seri porta bunu yazar
       --expect <yazı>              program bunu yazmazsa hata verir (birden çok olabilir)
@@ -126,9 +128,9 @@ function withPrograms(opened: Opened, files: readonly [board: string | undefined
     const board = word === undefined ? (boards.length === 1 ? boards[0] : undefined) : boards.find((p) => p.uid === word || p.name === word || p.item === word);
     if (!board) throw new Wrong(t(`program hangi karta? Kartlar: ${boards.map((b) => b.uid).join(', ') || 'yok'}`, `which board is the program for? Boards: ${boards.map((b) => b.uid).join(', ') || 'none'}`));
     const { language: _, ...rest } = board;
-    const { code, files, python } = readSource(path, lang);
-    if (runsLinux(opened.items.get(board.item)) && !python) throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ya da içinde main.py olan bir klasör ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3, or a folder with a main.py`));
-    return [board, withFiles({ ...rest, code, ...(python && { language: 'python' as const }) }, files)];
+    const { code, files, language } = readSource(path, lang);
+    if (runsLinux(opened.items.get(board.item)) && language !== 'python') throw new Wrong(t(`${board.item} Arduino programı çalıştırmaz. Python 3 ile yazılmış bir .py dosyası ya da içinde main.py olan bir klasör ver`, `${board.item} runs no Arduino programs. Give it a .py file with Python 3, or a folder with a main.py`));
+    return [board, withFiles({ ...rest, code, ...(language && { language }) }, files)];
   }));
   const ready = libraries.flatMap(covered);
   const notes = ready.length ? [...opened.notes, t(`hazır geldiği için hazır olanı kullanıldı: ${ready.join(', ')}`, `built in already, so the built-in one is used: ${ready.join(', ')}`)] : opened.notes;
@@ -299,8 +301,8 @@ export async function main(words: string[], say: (text: string) => void = (text)
       }
       case 'boards': {
         const boards = shelf.all.filter(runsSketches);
-        if (v.json) say(JSON.stringify(boards.map((i) => ({ id: i.id, chip: i.chip, family: boardOf(i)!.chip.family, python: speaksPython(i) })), null, 1));
-        else for (const i of boards) say(`${i.id}  ${i.chip}${runsLinux(i) ? ', Python 3' : speaksPython(i) ? ', MicroPython' : ''}`);
+        if (v.json) say(JSON.stringify(boards.map((i) => ({ id: i.id, chip: i.chip, family: boardOf(i)!.chip.family, python: speaksPython(i), assembly: speaksChip(boardOf(i)) })), null, 1));
+        else for (const i of boards) say(`${i.id}  ${i.chip}${runsLinux(i) ? ', Python 3' : speaksPython(i) ? ', MicroPython' : ''}${speaksChip(boardOf(i)) ? ', assembly' : ''}`);
         return EXIT.good;
       }
       case 'libraries': {

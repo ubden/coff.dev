@@ -106,11 +106,13 @@ export const A = {
   find: t('Hatayı bul', 'Find the fault'),
   build: t('Devre kur', 'Build a circuit'),
   teach: t('Bana öğret', 'Teach me'),
+  load: t('Gerçek karta yükle', 'Load onto the board'),
   ask: t('Soru sor', 'Ask a question'),
   world: t('Robota yer kur', 'Build a place for a robot'),
   findText: t('Devrenin neden çalışmadığını açıklar ve onarımı önerir.', 'It explains why the circuit does not work, and proposes the repair.'),
   buildText: t('İstediğin devreyi kurar, programını yazar. Her adımı geri alabilirsin.', 'It builds the circuit you want and writes its program. You can take back every step.'),
   teachText: t('Alıştırma verir ve yaptığını denetler. İşi senin yerine yapmaz.', 'It gives you exercises and checks what you did. It does not do the work for you.'),
+  loadText: t('Devreni denetler ve yükleme penceresini açar. Karta yazan düğmeye sen basarsın.', 'It checks your circuit and opens the window for loading. You press the button that writes.'),
   askText: t('Devrene bakıp yanıt verir, hiçbir şeyi değiştirmez.', 'It looks at your circuit and answers. It changes nothing.'),
 
   // Claude Code and Codex

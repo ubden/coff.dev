@@ -1,6 +1,6 @@
-import type { Item, Lang, PropValues } from '@coff/catalog';
+import { fitsText, type Item, type Lang, type PropValues } from '@coff/catalog';
 import { Called, deskBox, FILE_ROOM, GRID, mainOf, round, toDesk, WIRE_COLORS, withFiles, withoutItems, wrongName, type End, type Placed, type Project, type Turn, type WireColor } from '@coff/project';
-import { languageOf, runsLinux, runsSketches, speaksPython, withChips } from '@coff/sketch';
+import { boardOf, languageOf, runsLinux, runsSketches, speaksChip, speaksPython, withChips } from '@coff/sketch';
 import { Wrong } from './wrong.ts';
 
 /** What a change needs from the catalogue. The items it names have to be there already. */
@@ -20,7 +20,7 @@ export interface PartWish {
   program?: string;
   /** Further files of the program by their names. Null takes one away. */
   files?: Record<string, string | null>;
-  language?: 'arduino' | 'python';
+  language?: 'arduino' | 'python' | 'assembly';
   /** Millimetres on the desk. Without it a free place is found. */
   at?: [number, number];
   rot?: Turn;
@@ -126,9 +126,11 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     }
     for (const [key, value] of Object.entries(props ?? {})) {
       const known = item.props && Object.hasOwn(item.props, key) ? item.props[key] : undefined;
-      const says = known?.type === 'choice' ? known.options.map((o) => o.value).join(', ') : known && `${known.min}–${known.max} ${known.unit}`;
+      const says = known?.type === 'choice' ? known.options.map((o) => o.value).join(', ') : known?.type === 'text' ? (known.hint?.[lang] ?? t(`en çok ${known.most} harf`, `up to ${known.most} letters`)) : known && `${known.min}–${known.max} ${known.unit}`;
       if (!known) bad(t(`"${key}" diye bir ayarı yok${item.props ? `. Ayarları: ${Object.keys(item.props).join(', ')}` : ''}`, `there is no setting "${key}"${item.props ? `. Its settings: ${Object.keys(item.props).join(', ')}` : ''}`));
-      else if (known.type === 'choice' ? !known.options.some((o) => o.value === value) : typeof value !== 'number' || !(value >= known.min && value <= known.max)) bad(t(`"${key}" şunlardan olmalı: ${says}`, `"${key}" has to be one of ${says}`));
+      else if (known.type === 'text') {
+        if (!fitsText(known, value)) bad(t(`"${key}" bu metni almaz. ${says}`, `"${key}" does not take this text. ${says}`));
+      } else if (known.type === 'choice' ? !known.options.some((o) => o.value === value) : typeof value !== 'number' || !(value >= known.min && value <= known.max)) bad(t(`"${key}" şunlardan olmalı: ${says}`, `"${key}" has to be one of ${says}`));
     }
     if (program !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
     if (files !== undefined && !runsSketches(item)) bad(t(`${item.name} program çalıştırmaz`, `${item.name} runs no program`));
@@ -149,13 +151,16 @@ export function change(before: Project, wish: Change, stock: Stock, lang: Lang):
     if (files && more.length > FILE_ROOM.files) bad(t(`bir programın en çok ${FILE_ROOM.files} dosyası olur`, `a program has ${FILE_ROOM.files} files at most`));
     if (files && more.reduce((sum, f) => sum + f.text.length, 0) > FILE_ROOM.all) bad(t('dosyaların toplamı çok büyük', 'the files are too big together'));
     if (language === 'python' && !speaksPython(item)) bad(t(`${item.name} MicroPython çalıştırmaz`, `${item.name} does not run MicroPython`));
+    if (language === 'assembly' && !speaksChip(boardOf(item))) bad(t(`${item.name} assembly programı çalıştırmaz, yalnız AVR çipli kartlar çalıştırır`, `${item.name} runs no programs in assembly, only boards with an AVR chip do`));
     if (language === 'arduino' && runsLinux(item)) bad(t(`${item.name} Arduino programı çalıştırmaz, Python 3 ile programlanır`, `${item.name} runs no Arduino programs, it is programmed in Python 3`));
     if (rot !== undefined && ![0, 90, 180, 270].includes(rot)) bad(t('"rot" 0, 90, 180 ya da 270 olmalı', '"rot" has to be 0, 90, 180 or 270'));
     if (at !== undefined && !(Array.isArray(at) && at.length === 2 && at.every((n) => Number.isFinite(n) && Math.abs(n) <= FAR))) bad(t(`"at" en çok ${FAR} olan iki sayı olmalı`, `"at" has to be two numbers of ${FAR} at most`));
 
     const { language: _, ...rest } = old ?? { uid: word, item: item.id, at: [0, 0] as [number, number], rot: 0 as Turn };
-    const speaks = (program ?? old?.code) === undefined ? (language ?? old?.language) : languageOf(item, language ?? old?.language);
-    let placed: Placed = { ...rest, ...(name !== undefined && { name }), ...(props && { props: { ...old?.props, ...props } }), ...(program !== undefined && { code: program }), ...(speaks === 'python' && { language: 'python' as const }), ...(rot !== undefined && { rot }) };
+    // Nobody writes a compiled program by hand, so what takes its place is a sketch.
+    const spoke = program !== undefined && old?.language === 'compiled' ? undefined : old?.language;
+    const speaks = (program ?? old?.code) === undefined ? (language ?? spoke) : languageOf(item, language ?? spoke);
+    let placed: Placed = { ...rest, ...(name !== undefined && { name }), ...(props && { props: { ...old?.props, ...props } }), ...(program !== undefined && { code: program }), ...(speaks && speaks !== 'arduino' && { language: speaks }), ...(rot !== undefined && { rot }) };
     if (files) placed = withFiles(placed, more);
     if (at) placed = { ...placed, at };
     else if (seat !== undefined) {

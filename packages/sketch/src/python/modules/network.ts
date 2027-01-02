@@ -1,8 +1,11 @@
-import { AccessPoint, HOME_NAME, HOME_PASSWORD, type Standing } from '../../net.ts';
+import { fromBytes, toBytes } from '../../lex.ts';
+import { explainJoin } from '../../libraries/net-why.ts';
+import { AccessPoint, type Standing } from '../../net.ts';
 import { data, decode, int, kind, MISSING, register, text, type Table } from '../native.ts';
 import { wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
 import { Bytes, Class, hinted, Instance, OS_ERROR, raise, Tuple, TYPE_ERROR, VALUE_ERROR, type Value } from '../value.ts';
+import type { Refusal } from '../../net-way.ts';
 import { at, host, needsRadio, netOf } from './air.ts';
 import { each, failed, familyOf, given, macOf } from './board.ts';
 
@@ -17,6 +20,9 @@ const STAT: Record<Family, Record<string, number>> = {
   esp8266: { STAT_IDLE: 0, STAT_CONNECTING: 1, STAT_WRONG_PASSWORD: 2, STAT_NO_AP_FOUND: 3, STAT_CONNECT_FAIL: 4, STAT_GOT_IP: 5 },
 };
 const NAMES: Record<Standing, string> = { idle: 'STAT_IDLE', trying: 'STAT_CONNECTING', joined: 'STAT_GOT_IP', missing: 'STAT_NO_AP_FOUND', refused: 'STAT_WRONG_PASSWORD', lost: 'STAT_CONNECTING' };
+
+/** What they say when the password was not the reason. An ESP32 gives the number of its radio as it is. */
+const OTHER: Record<Family, Partial<Record<Refusal, number>>> = { rp2040: { full: -1, list: -1 }, esp32: { full: 5, list: 202 }, esp8266: { full: 4, list: 4 } };
 
 /** The number for "WPA2 with a password" on each board. */
 const LOCKED: Record<Family, number> = { rp2040: 0x00400004, esp32: 3, esp8266: 3 };
@@ -72,7 +78,7 @@ function open(m: Runner, w: Wlan): void {
   if (!w.on) return net.shuts(host(m), at(m));
   const locked = w.security !== undefined && w.security !== 0;
   if (w.password && !locked) m.world.note('ap open', `Parola yazılmış ama ağ parolasız açıldı: ESP32'de security de yazılır: ap.config(ssid="${w.name}", key="...", security=3)`, `There is a password, but the network is open: the ESP32 also needs security: ap.config(ssid="${w.name}", key="...", security=3)`);
-  const own = new AccessPoint(w.name, locked ? w.password : '', { channel: w.channel, gateway: w.gateway, host: host(m), hidden: w.hidden, most: w.most });
+  const own = new AccessPoint(toBytes(w.name), locked ? toBytes(w.password) : '', { channel: w.channel, gateway: w.gateway, host: host(m), hidden: w.hidden, most: w.most });
   net.opens(host(m), own, at(m));
 }
 
@@ -89,21 +95,6 @@ function active(m: Runner, w: Wlan, v: Value): Value {
   return familyOf(m) === 'rp2040' ? null : on;
 }
 
-/** The network says how the wish of the program ended. */
-function heard(m: Runner, how: Standing, name: string): void {
-  const { world } = m;
-  const net = netOf(m);
-  if (how === 'joined') {
-    if (host(m).link?.to.like) world.note('adopted', `Bu laboratuvarın ev ağı, programın çalışsın diye "${name}" adını da kabul etti. Gerçek kartta yakında gerçekten bu adda bir ağ olmalı ve parolası da doğru yazılmalı.`, `The home network of this lab also took the name "${name}", so that your program runs. With a real board there has to be a network with this name nearby, and the password has to be right.`);
-    return;
-  }
-  const near = net.points().find((p) => p.name.toLowerCase() === name.toLowerCase());
-  if (how === 'missing' && near) world.note(`missing ${name}`, `"${name}" bulunamadı, ama "${near.name}" var. Büyük ve küçük harfler ağ adında farklıdır.`, `"${name}" was not found, but there is "${near.name}". Capital and small letters are different in the name of a network.`);
-  else if (how === 'missing') world.note(`missing ${name}`, `"${name}" adında bir ağ burada yok. Bu laboratuvar evindeki gerçek ağı bilmez. Burada ev ağının adı "${HOME_NAME}", parolası "${HOME_PASSWORD}". Gerçek karta yüklerken kendi ağının adını yaz.`, `There is no network called "${name}" here. This lab does not know the real one in your home. Here the home network is called "${HOME_NAME}" and its password is "${HOME_PASSWORD}". Write the name of your own network when you load the program onto a real board.`);
-  else if (how === 'refused' && near && near.guests.size >= near.most) world.note('full', `"${name}" ağında yer kalmadı: en çok ${near.most} cihaz girebilir.`, `There is no room left in the network "${name}": it takes ${near.most} devices.`);
-  else if (how === 'refused') world.note('password', near?.host ? `"${name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${name}" ağının parolası yanlış. Burada parola "${near?.password ?? HOME_PASSWORD}".`, near?.host ? `The password for the network "${name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${name}" is wrong. Here it is "${near?.password ?? HOME_PASSWORD}".`);
-}
-
 const word = (v: Value): string => (typeof v === 'string' ? v : decode(data(v)));
 function connect(m: Runner, w: Wlan, name: Value, key: Value): Value {
   if (w.own) hinted(OS_ERROR, 'connect bir ağa girmek içindir. WLAN(network.STA_IF) ile çağrılır.', 'connect joins a network. It belongs to WLAN(network.STA_IF).', 'STA required');
@@ -113,20 +104,20 @@ function connect(m: Runner, w: Wlan, name: Value, key: Value): Value {
     failed(m, 'EPERM', tr, en);
   }
   const net = netOf(m);
-  if (!given(name)) hinted(TYPE_ERROR, `Ağın adını ve parolasını yaz: wlan.connect("${HOME_NAME}", "${HOME_PASSWORD}")`, `Write the name of the network and its password: wlan.connect("${HOME_NAME}", "${HOME_PASSWORD}")`, "'ssid' argument required");
-  const [ssid, password] = [word(name), given(key) ? word(key) : ''];
+  if (!given(name)) hinted(TYPE_ERROR, `Ağın adını ve parolasını yaz: wlan.connect("${net.words.name}", "${net.words.password}")`, `Write the name of the network and its password: wlan.connect("${net.words.name}", "${net.words.password}")`, "'ssid' argument required");
+  const [ssid, password] = [toBytes(word(name)), given(key) ? toBytes(word(key)) : ''];
   m.took(3000);
   const h = host(m);
   const now = at(m);
   net.tend(now);
-  h.told = (how) => heard(m, how, ssid);
+  h.told = (how) => explainJoin(m.world, h, how, ssid);
   // Finding the network and getting an address takes between one and three seconds, as at home.
   net.joins(h, ssid, password, now, 1 + 2 * m.world.chance());
   return null;
 }
 
-/** How strong a network comes in: the one at home from the next room, the boards from the same desk. */
-const strength = (m: Runner, point: AccessPoint): number => Math.round((point.host ? -34 : -52) + (m.world.chance() - 0.5) * 6);
+/** How strong a network comes in. It is never the same twice. */
+const strength = (m: Runner, point: AccessPoint): number => Math.round(netOf(m).signal(host(m), point) + (m.world.chance() - 0.5) * 6);
 
 function status(m: Runner, w: Wlan, what: Value): Value {
   const family = familyOf(m);
@@ -148,9 +139,9 @@ function status(m: Runner, w: Wlan, what: Value): Value {
   const how = netOf(m).standing(host(m), at(m));
   const list = STAT[family];
   if (w.own) return family === 'esp32' ? null : list[w.on ? 'STAT_GOT_IP' : 'STAT_IDLE']!;
-  // An ESP32 goes on trying and says so, unless the program has said how often it may.
-  if (family === 'esp32' && w.tries === undefined && (how === 'missing' || how === 'refused')) return list['STAT_CONNECTING']!;
-  return list[NAMES[how]]!;
+  // An ESP32 goes on trying after a wrong password and says only that, unless the program has said how often it may.
+  if (family === 'esp32' && w.tries === undefined && how === 'refused' && host(m).wish?.why !== 'list') return list['STAT_CONNECTING']!;
+  return (how === 'refused' && OTHER[family][host(m).wish?.why ?? 'password']) || list[NAMES[how]]!;
 }
 const joined = (m: Runner, w: Wlan): boolean => {
   m.took(5);
@@ -159,8 +150,6 @@ const joined = (m: Runner, w: Wlan): boolean => {
   return w.own ? (h.own?.guests.size ?? 0) > 0 : h.link !== undefined;
 };
 
-/** The network at home answers with this number of its own. */
-const HOME_MAC = '5A:1C:0F:00:01:00';
 const mac = (s: string): Bytes => new Bytes(Uint8Array.from(s.split(':'), (x) => parseInt(x, 16)));
 /** Seconds that the radio needs to listen on all channels. */
 const SCAN = 2.2;
@@ -169,12 +158,12 @@ function* scan(m: Runner, w: Wlan): Steps {
   yield* wait(m.time + SCAN * 1e6);
   const family = familyOf(m);
   netOf(m).tend(at(m));
-  return netOf(m)
-    .points()
-    .filter((p) => p.host !== host(m))
-    .map((p) => ({ p, rssi: strength(m, p) }))
+  const found = netOf(m).found(host(m));
+  netOf(m).watch?.scanned(host(m), found.map((f) => f.point), at(m) - SCAN);
+  return found
+    .map(({ point: p }) => ({ p, rssi: strength(m, p) }))
     .sort((a, b) => b.rssi - a.rssi)
-    .map(({ p, rssi }) => new Tuple([new Bytes(new TextEncoder().encode(p.hidden ? '' : p.name)), mac(p.host?.mac ?? HOME_MAC), p.channel, rssi, p.password ? (family === 'rp2040' ? 5 : 3) : 0, family === 'rp2040' ? 1 : family === 'esp32' ? false : 0]));
+    .map(({ p, rssi }) => new Tuple([new Bytes(Uint8Array.from(p.hidden ? '' : p.name, (c) => c.charCodeAt(0))), mac(p.bssid), p.channel, rssi, p.password ? (family === 'rp2040' ? 5 : 3) : 0, family === 'rp2040' ? 1 : family === 'esp32' ? false : 0]));
 }
 
 const NOWHERE = '0.0.0.0';
@@ -185,7 +174,7 @@ const where = (m: Runner, w: Wlan): [string, string, string, string] => {
   const h = host(m);
   if (w.own) return w.on ? [w.gateway, MASK, w.gateway, familyOf(m) === 'rp2040' ? '8.8.8.8' : NOWHERE] : [NOWHERE, NOWHERE, NOWHERE, NOWHERE];
   if (!h.link && h.wish?.standing === 'trying') m.world.note('early ip', 'Adres soruldu ama kart daha ağa girmedi, bu yüzden 0.0.0.0 çıkar. Önce bağlanmasını bekle: while not wlan.isconnected(): time.sleep(1)', 'The program asked for the address before the board had joined, so it is 0.0.0.0. Wait for it first: while not wlan.isconnected(): time.sleep(1)');
-  return h.link ? [h.link.ip, MASK, h.link.to.gateway, h.link.to.gateway] : [NOWHERE, NOWHERE, NOWHERE, NOWHERE];
+  return h.link ? [h.link.ip, MASK, h.ways?.gateway ?? h.link.to.gateway, h.ways ? h.ways.names || NOWHERE : h.link.to.gateway] : [NOWHERE, NOWHERE, NOWHERE, NOWHERE];
 };
 function settle(m: Runner, w: Wlan, ip: string | undefined): void {
   if (ip !== undefined && !/^\d+\.\d+\.\d+\.\d+$/.test(ip)) raise(VALUE_ERROR, 'invalid arguments');
@@ -196,6 +185,7 @@ function settle(m: Runner, w: Wlan, ip: string | undefined): void {
   }
   const h = host(m);
   h.fixed = ip;
+  h.ways = undefined;
   // A board that is in the network already changes its address there.
   if (h.link && ip !== undefined) {
     h.link.to.guests.set(h, ip);
@@ -208,6 +198,7 @@ const ifconfig = (m: Runner, w: Wlan, v: Value): Value => {
   const list = m.items(v);
   if (list?.length !== 4) hinted(VALUE_ERROR, 'Dört adres yazılır: ("192.168.1.80", "255.255.255.0", "192.168.1.1", "8.8.8.8")', 'Four addresses are needed: ("192.168.1.80", "255.255.255.0", "192.168.1.1", "8.8.8.8")', `requested length 4 but object has length ${list?.length ?? 0}`);
   settle(m, w, text(list![0]));
+  if (!w.own) host(m).ways = { gateway: text(list![2]), names: text(list![3]) };
   return null;
 };
 const ipconfig = (m: Runner, w: Wlan, what: Value, named: Map<string, Value>): Value => {
@@ -242,7 +233,7 @@ function config(m: Runner, w: Wlan, what: Value, named: Map<string, Value>): Val
       if (w.own) own[5] = (own[5]! + 1) & 255;
       return new Bytes(Uint8Array.from(own));
     }
-    if (k === 'ssid') return w.own ? w.name : (host(m).wish?.name ?? '');
+    if (k === 'ssid') return w.own ? w.name : fromBytes(host(m).wish?.name ?? '');
     if (k === 'channel') return w.own ? w.channel : (host(m).link?.to.channel ?? 0);
     if (k === 'hostname') return r.hostname;
     if (k === 'security') return w.security ?? 0;

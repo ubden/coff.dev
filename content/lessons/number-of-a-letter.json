@@ -1,0 +1,120 @@
+{
+ "id": "number-of-a-letter",
+ "order": 823,
+ "minutes": 25,
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Her harfin bir sayısı var",
+  "en": "Every letter has a number"
+ },
+ "summary": {
+  "tr": "Bir harf gönder, çip onun sayısını yazsın. Kütüphane yok, her baytı sen yollarsın.",
+  "en": "Send a letter and the chip answers with its number. No library, you send every byte yourself."
+ },
+ "project": {
+  "format": 1,
+  "name": "Every letter has a number",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı bilgisayara bağla",
+    "en": "Connect the board to the computer"
+   },
+   "text": {
+    "tr": "Başka parça gerekmez. Harfler USB kablosundan gider ve gelir.",
+    "en": "You need no other part. The letters come and go through the USB cable."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hızı hesapla",
+    "en": "Work out the speed"
+   },
+   "text": {
+    "tr": "Saniyede 9.600 bit istiyoruz. Çip her biti 16 kez yoklar: 16.000.000 / (16 × 9.600) yaklaşık 104. Çip 0'dan saydığı için UBRR0L yazmacına 103 yazılır.",
+    "en": "We want 9,600 bits a second. The chip looks at each bit 16 times: 16,000,000 / (16 × 9,600) is about 104. The chip counts from 0, so 103 goes into UBRR0L."
+   }
+  },
+  {
+   "title": {
+    "tr": "Programı oku",
+    "en": "Read the program"
+   },
+   "text": {
+    "tr": "send, çıkış kutusu boşalana kadar bekler ve harfi UDR0'a koyar. hex, 4 biti 0'dan F'ye bir işarete çevirir. Bir bayt iki işaret eder.",
+    "en": "send waits until the way out is free and puts the letter into UDR0. hex turns 4 bits into a sign from 0 to F. One byte makes two signs."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Seri ekranda A yaz ve gönder: A = 0x41 gelir. Bir de a dene: 0x61. Büyük ve küçük harf arasında yalnız bir bit değişir.",
+    "en": "Type A in the serial window and send it: A = 0x41 comes back. Then try a: 0x61. Only one bit differs between large and small letters."
+   }
+  }
+ ],
+ "language": "assembly",
+ "code": {
+  "tr": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.global main\nmain:\n    ldi r16, 16000000 / (16 * 9600) - 1\n    sts UBRR0L, r16\n    ldi r16, 1 << RXEN0 | 1 << TXEN0   ; alıcı ve verici açık\n    sts UCSR0B, r16\n\n    ldi ZL, lo8(hello)\n    ldi ZH, hi8(hello)\n    rcall text\n\nlisten:\n    lds r17, UCSR0A\n    sbrs r17, RXC0              ; harf geldi mi\n    rjmp listen\n    lds r20, UDR0\n    cpi r20, 33                 ; boşluk ve satır sonu sayılmaz\n    brlo listen\n\n    mov r16, r20\n    rcall send\n    ldi ZL, lo8(equals)\n    ldi ZH, hi8(equals)\n    rcall text\n    mov r16, r20\n    swap r16                    ; önce soldaki 4 bit\n    rcall hex\n    mov r16, r20\n    rcall hex\n    ldi r16, '\\n'\n    rcall send\n    rjmp listen\n\ntext:                           ; Z'deki yazıyı 0'a kadar gönder\n    lpm r16, Z+\n    tst r16\n    breq done\n    rcall send\n    rjmp text\ndone:\n    ret\n\nhex:                            ; r16'nın sağdaki 4 biti\n    andi r16, 0x0F\n    subi r16, -'0'\n    cpi r16, '9' + 1\n    brlo send\n    subi r16, -7                ; 9'dan sonra A gelsin\nsend:                           ; r16'yı gönder\n    lds r17, UCSR0A\n    sbrs r17, UDRE0             ; yer var mı\n    rjmp send\n    sts UDR0, r16\n    ret\n\nhello:\n    .asciz \"Bir harf yaz\\n\"\nequals:\n    .asciz \" = 0x\"\n",
+  "en": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.global main\nmain:\n    ldi r16, 16000000 / (16 * 9600) - 1\n    sts UBRR0L, r16\n    ldi r16, 1 << RXEN0 | 1 << TXEN0   ; receiver and sender on\n    sts UCSR0B, r16\n\n    ldi ZL, lo8(hello)\n    ldi ZH, hi8(hello)\n    rcall text\n\nlisten:\n    lds r17, UCSR0A\n    sbrs r17, RXC0              ; has a letter come\n    rjmp listen\n    lds r20, UDR0\n    cpi r20, 33                 ; blanks and ends of lines do not count\n    brlo listen\n\n    mov r16, r20\n    rcall send\n    ldi ZL, lo8(equals)\n    ldi ZH, hi8(equals)\n    rcall text\n    mov r16, r20\n    swap r16                    ; the left 4 bits first\n    rcall hex\n    mov r16, r20\n    rcall hex\n    ldi r16, '\\n'\n    rcall send\n    rjmp listen\n\ntext:                           ; send the text at Z up to the 0\n    lpm r16, Z+\n    tst r16\n    breq done\n    rcall send\n    rjmp text\ndone:\n    ret\n\nhex:                            ; the right 4 bits of r16\n    andi r16, 0x0F\n    subi r16, -'0'\n    cpi r16, '9' + 1\n    brlo send\n    subi r16, -7                ; A follows after 9\nsend:                           ; send r16\n    lds r17, UCSR0A\n    sbrs r17, UDRE0             ; is there room\n    rjmp send\n    sts UDR0, r16\n    ret\n\nhello:\n    .asciz \"Type a letter\\n\"\nequals:\n    .asciz \" = 0x\"\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uzun bir kelime gönderirsen neden bazı harfler kaybolur?",
+    "en": "Why do some letters get lost when you send a long word?"
+   },
+   "answer": {
+    "tr": "Bir harfin yanıtı 9 işarettir, gönderilmesi 9 kat uzun sürer. Bu sırada gelen harflerden yalnız birkaçı çipte bekleyebilir.",
+    "en": "The answer to one letter has 9 signs and takes 9 times as long. Of the letters that come in the meantime only a few can wait in the chip."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": [
+    "Type a letter"
+   ]
+  },
+  {
+   "send": "A\n",
+   "run": 0.1,
+   "said": [
+    "A = 0x41\n"
+   ]
+  },
+  {
+   "send": "z?",
+   "run": 0.1,
+   "said": [
+    "z = 0x7A\n",
+    "? = 0x3F\n"
+   ]
+  },
+  {
+   "send": " \n",
+   "run": 0.1,
+   "unsaid": [
+    "="
+   ]
+  }
+ ]
+}

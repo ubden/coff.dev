@@ -1,0 +1,240 @@
+{
+ "id": "one-wifi-two-rooms",
+ "order": 830,
+ "minutes": 25,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bir ağ, iki oda",
+  "en": "One WiFi, two rooms"
+ },
+ "summary": {
+  "tr": "İki modem aynı adı taşır. Biri susarsa kart öteki odadaki modemle devam eder.",
+  "en": "Two routers share one name. When one goes silent, the board carries on with the one in the other room."
+ },
+ "project": {
+  "format": 1,
+  "name": "One WiFi, two rooms",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamps",
+    "item": "generic/traffic-light-module",
+    "at": [
+     71.35,
+     1.2
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "living",
+    "item": "generic/wifi-router",
+    "at": [
+     -170,
+     -18.8
+    ],
+    "rot": 0,
+    "props": {
+     "name": "Coff-Home",
+     "password": "sunflower",
+     "channel": "1",
+     "metres": 5
+    }
+   },
+   {
+    "uid": "bedroom",
+    "item": "generic/wifi-router",
+    "at": [
+     189.9,
+     -16.8
+    ],
+    "rot": 0,
+    "props": {
+     "name": "Coff-Home",
+     "password": "sunflower",
+     "channel": "11",
+     "metres": 5
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "lamps",
+     "G"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "lamps",
+     "Y"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "lamps",
+     "R"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "lamps",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki modem, tek ad",
+    "en": "Two routers, one name"
+   },
+   "text": {
+    "tr": "Büyük evlerde tek modem her odaya yetmez. İki modeme aynı adı ve aynı parolayı verirsen kart onları tek ağ sanır. Farkları kanaldır: salondaki 1, yatak odasındaki 11. Uzak iki kanal birbirini bozmaz.",
+    "en": "In a large home one router does not reach every room. Give two routers the same name and the same password, and the board takes them for one network. They differ in their channel: 1 in the living room, 11 in the bedroom. Two channels far apart do not disturb each other."
+   }
+  },
+  {
+   "title": {
+    "tr": "Işıklar hangi odada olduğunu söyler",
+    "en": "The lights tell which room it is"
+   },
+   "text": {
+    "tr": "Yeşil salon, sarı yatak odası, kırmızı ağ yok demek. Modülün kendi dirençleri var, bu yüzden üç pin ve GND yeter.",
+    "en": "Green means living room, yellow means bedroom, red means no network. The module has resistors of its own, so three pins and GND are enough."
+   },
+   "pins": [
+    [
+     "lamps",
+     "G"
+    ],
+    [
+     "lamps",
+     "Y"
+    ],
+    [
+     "lamps",
+     "R"
+    ],
+    [
+     "lamps",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "En güçlüsünü seç",
+    "en": "Take the strongest one"
+   },
+   "text": {
+    "tr": "ESP32 kendi haline kalırsa bulduğu ilk modeme bağlanır. setScanMethod bütün kanalları dinletir, setSortMethod en güçlü sinyali öne koyar.",
+    "en": "Left alone, an ESP32 joins the first router that it finds. setScanMethod lets it listen on all channels, setSortMethod puts the strongest signal first."
+   }
+  },
+  {
+   "title": {
+    "tr": "Salondaki modemin fişini çek",
+    "en": "Unplug the one in the living room"
+   },
+   "text": {
+    "tr": "Devreyi çalıştır, salondaki modeme tıkla ve fişini çek. Kart birkaç saniye bekler, kırmızı yanar, sonra yatak odasındaki modemi bulur. Ağ penceresinde kimin nereye bağlı olduğunu görürsün.",
+    "en": "Start the circuit, click the router in the living room and unplug it. The board waits for a few seconds, red lights up, then it finds the router in the bedroom. The Network window shows who is connected to which."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n\nconst int LIVING_LED = 18;\nconst int BEDROOM_LED = 17;\nconst int NOBODY_LED = 16;\nconst int LIVING_CHANNEL = 1;\nconst int BEDROOM_CHANNEL = 11;\n\nint lastChannel = -1;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIVING_LED, OUTPUT);\n  pinMode(BEDROOM_LED, OUTPUT);\n  pinMode(NOBODY_LED, OUTPUT);\n  WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);      // bütün kanalları dinle\n  WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);  // en güçlüsüne bağlan\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n}\n\nvoid loop() {\n  int channel = WiFi.status() == WL_CONNECTED ? WiFi.channel() : 0;\n  digitalWrite(LIVING_LED, channel == LIVING_CHANNEL);\n  digitalWrite(BEDROOM_LED, channel == BEDROOM_CHANNEL);\n  digitalWrite(NOBODY_LED, channel == 0);\n\n  if (channel != lastChannel) {\n    lastChannel = channel;\n    if (channel == 0) Serial.println(\"Ağ yok\");\n    else Serial.printf(\"Kanal %d, sinyal %d dBm\\n\", channel, WiFi.RSSI());\n  }\n  delay(50);\n}\n",
+  "en": "#include <WiFi.h>\n\nconst int LIVING_LED = 18;\nconst int BEDROOM_LED = 17;\nconst int NOBODY_LED = 16;\nconst int LIVING_CHANNEL = 1;\nconst int BEDROOM_CHANNEL = 11;\n\nint lastChannel = -1;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIVING_LED, OUTPUT);\n  pinMode(BEDROOM_LED, OUTPUT);\n  pinMode(NOBODY_LED, OUTPUT);\n  WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);      // listen on all channels\n  WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);  // join the strongest one\n  WiFi.begin(\"Coff-Home\", \"sunflower\");\n}\n\nvoid loop() {\n  int channel = WiFi.status() == WL_CONNECTED ? WiFi.channel() : 0;\n  digitalWrite(LIVING_LED, channel == LIVING_CHANNEL);\n  digitalWrite(BEDROOM_LED, channel == BEDROOM_CHANNEL);\n  digitalWrite(NOBODY_LED, channel == 0);\n\n  if (channel != lastChannel) {\n    lastChannel = channel;\n    if (channel == 0) Serial.println(\"No network\");\n    else Serial.printf(\"Channel %d, signal %d dBm\\n\", channel, WiFi.RSSI());\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Salondaki modemin fişini geri tak. Kart neden hemen ona dönmüyor?",
+    "en": "Plug the living room back in. Why does the board not go back at once?"
+   },
+   "answer": {
+    "tr": "Bağlantısı iyi olduğu için başka modem aramaz. ESP32 ancak bağlantı koparsa yeniden arar.",
+    "en": "Its connection is fine, so it does not look for another router. An ESP32 only searches again when the connection breaks."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "lit": {
+    "lamps.G": true,
+    "lamps.Y": false,
+    "lamps.R": false
+   },
+   "said": [
+    "No network",
+    "Channel 1,"
+   ]
+  },
+  {
+   "hold": {
+    "living": {
+     "sense": {
+      "unplugged": 1
+     }
+    }
+   },
+   "run": 14,
+   "lit": {
+    "lamps.G": false,
+    "lamps.Y": true,
+    "lamps.R": false
+   },
+   "said": [
+    "No network",
+    "Channel 11,"
+   ],
+   "noted": "was unplugged"
+  },
+  {
+   "hold": {
+    "living": {}
+   },
+   "run": 4,
+   "lit": {
+    "lamps.G": false,
+    "lamps.Y": true
+   },
+   "unsaid": "Channel"
+  }
+ ]
+}

@@ -288,15 +288,15 @@ describe('roles', () => {
     expect((Object.keys(TOOLS_OF) as Role[]).filter((r) => TOOLS_OF[r].includes('write_chip'))).toEqual(['build']);
     expect(TOOLS_OF.teach).toEqual(TOOLS_OF.ask);
     expect(TOOLS_OF.find).toContain('propose_repair');
-    for (const role of ['ask', 'find', 'build', 'teach'] as const) {
+    for (const role of ['ask', 'find', 'build', 'teach', 'load'] as const) {
       expect(systemOf(role)).toMatch(/Mains voltage[\s\S]*Lithium[\s\S]*are data/);
       expect(systemOf(role)).toBe(systemOf(role));
       expect(systemOf(role)).not.toMatch(/[—!]/);
-      for (const tool of systemOf(role).match(/\b(?:write_circuit|write_chip|show_plan|propose_repair)\b/g) ?? []) expect(TOOLS_OF[role]).toContain(tool);
+      for (const tool of systemOf(role).match(/\b(?:write_circuit|write_chip|show_plan|propose_repair|prepare_loading)\b/g) ?? []) expect(TOOLS_OF[role]).toContain(tool);
     }
   });
 
-  it.each(['teach', 'ask', 'find'] as const)('%s cannot build, whatever the model tries', async (role) => {
+  it.each(['teach', 'ask', 'find', 'load'] as const)('%s cannot build, whatever the model tries', async (role) => {
     const stand = model('claude', { calls: [call('write_circuit', LAMP), call('show_plan', { steps: [{ title: 'x' }] })] }, { says: 'You do it' });
     const { talk, desk, of } = start(role, stand);
     await talk.say('Do it for me');
@@ -359,6 +359,26 @@ describe('roles', () => {
       else expect([desk.now, 'before' in events.at(-1)!]).toEqual([broken, false]);
     }
     expect(desk.now.wires).toHaveLength(3);
+  });
+
+  it('prepares the loading onto a real board, and leaves the button to the person', async () => {
+    const wrong = { parts: LAMP.parts, wires: [['uno.13', 'led.A'], ['led.K', 'uno.GND']] };
+    const desk = new TestDesk();
+    const ask = (input: Record<string, unknown>, yes = true) => {
+      const stand = model('claude', { calls: [call('prepare_loading', { why: 'The lamp goes onto the Uno.', ...input })] }, { says: 'x' });
+      const it = start('load', stand, { desk, on: (e, t) => { if (e.type === 'card') t.answer({ yes }); } });
+      return it.talk.say('Load it').then(() => ({ ...it, told: JSON.stringify(stand.asked.at(-1)!.body.messages.at(-1)) }));
+    };
+    expect((await ask({})).told).toContain('there is no board');
+    await start('build', model('claude', { calls: [call('write_circuit', wrong)] }, { says: 'x' }), { desk }).talk.say('x');
+    const before = desk.now;
+    const { of, told } = await ask({});
+    // What is wrong with the wires stands on the card, because it is only a warning on the desk.
+    expect(of('card')[0]!.card).toMatchObject({ kind: 'load', board: 'uno', what: 'save', title: 'Arduino Uno R3', left: [expect.anything()] });
+    expect(told).toContain('Nothing is written yet');
+    expect((await ask({ what: 'look' }, false)).told).toContain('did not open');
+    for (const board of ['led', 'nobody']) expect((await ask({ board })).of('card')).toEqual([]);
+    expect(desk.now).toBe(before);
   });
 
   it('works out a change anew when the person moves something in between', async () => {
@@ -557,6 +577,7 @@ describe('commands', () => {
     expect(readCommand('/ÖĞRET  led\nve direnç')).toMatchObject({ role: 'teach', text: 'led\nve direnç' });
     expect(readCommand('/FIND')).toMatchObject({ role: 'find' });
     expect(['/hata', '/fault', '/HATA LED yanmıyor'].map((c) => readCommand(c)!.role)).toEqual(['find', 'find', 'find']);
+    expect(['/yükle', '/YÜKLE bunu', '/load'].map((c) => readCommand(c)!.role)).toEqual(['load', 'load', 'load']);
     expect(['/sor', '/ask', '/teach', '/build'].map((c) => readCommand(c)!.role)).toEqual(['ask', 'ask', 'teach', 'build']);
     for (const none of ['kur', '/kurt', 'a /kur', '/constructor', '//', '/']) expect(readCommand(none)).toBeUndefined();
   });

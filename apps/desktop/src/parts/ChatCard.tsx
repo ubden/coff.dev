@@ -11,15 +11,15 @@ import { Icon } from './Icon.tsx';
 
 type CardPart = Extract<Part, { kind: 'card' }>;
 
-/** A plan or a repair. The assistant waits for what the person says to it. */
+/** A plan, a repair or the way to a real board. The assistant waits for what the person says to it. */
 export function ChatCard({ part, onOther }: { part: CardPart; onOther: () => void }) {
   const text = useText();
   const { card, answer } = part;
   const open = useChat((s) => s.card === part.id);
   const said = answer === 'gone' ? C.gone : answer && (answer.yes ? C.yes : C.no);
   return (
-    <section className={`chat-card ${card.kind} ${open ? 'open' : ''}`} aria-label={text(card.kind === 'plan' ? C.plan : C.repair)}>
-      <p className="chat-card-kind">{text(card.kind === 'plan' ? C.plan : C.repair)}</p>
+    <section className={`chat-card ${card.kind} ${open ? 'open' : ''}`} aria-label={text(C[card.kind])}>
+      <p className="chat-card-kind">{text(C[card.kind])}</p>
       {card.title && <h3><Names words={card.title} /></h3>}
       {card.kind === 'plan' ? (
         <ol>
@@ -34,14 +34,16 @@ export function ChatCard({ part, onOther }: { part: CardPart; onOther: () => voi
       ) : (
         <>
           <p><Names words={card.why} /></p>
-          <Repair part={part} />
+          {card.kind === 'repair' && <Repair part={part} />}
+          <Left card={card} />
+          {card.kind === 'load' && <p className="quiet">{text(C.loadHint)}</p>}
         </>
       )}
       {open ? (
         <div className="actions">
-          <Button look="main" icon="good" label={text(card.kind === 'plan' ? C.doIt : C.apply)} onClick={() => chat.answer({ yes: true })} />
+          <Button look="main" icon="good" label={text({ plan: C.doIt, repair: C.apply, load: C.openLoad }[card.kind])} onClick={() => chat.answer({ yes: true })} />
           {card.kind === 'plan' && <Button label={text(C.change)} onClick={onOther} />}
-          {card.kind === 'repair' && <Button label={text(C.noThanks)} onClick={() => chat.answer({ yes: false })} />}
+          {card.kind !== 'plan' && <Button label={text(C.noThanks)} onClick={() => chat.answer({ yes: false })} />}
         </div>
       ) : (
         said && (
@@ -85,19 +87,25 @@ function Repair({ part: { card, on } }: { part: CardPart }) {
           </pre>
         </div>
       ))}
-      {card.left.length > 0 && (
-        <div className="chat-left">
-          <p>{text(C.left)}</p>
-          <ul>
-            {card.left.map((f, i) => (
-              <li key={i}>
-                <Icon name={f.level === 'danger' ? 'danger' : 'warn'} />
-                {text(f.title)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </>
+  );
+}
+
+/** What the check finds wrong, now or after the repair. */
+function Left({ card }: { card: Extract<CardPart['card'], { kind: 'repair' | 'load' }> }) {
+  const text = useText();
+  if (!card.left.length) return null;
+  return (
+    <div className="chat-left">
+      <p>{text(card.kind === 'load' ? C.harm : C.left)}</p>
+      <ul>
+        {card.left.map((f, i) => (
+          <li key={i}>
+            <Icon name={f.level === 'danger' ? 'danger' : 'warn'} />
+            {text(f.title)}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { fromBytes, HOME_NAME, HOME_PASSWORD, readAddress, toBytes, type Exchange, type Line, type Net, type Question, type Trouble } from '@coff/sketch';
+import { fromBytes, readAddress, toBytes, type AccessPoint, type Exchange, type Line, type Net, type Question, type Trouble } from '@coff/sketch';
 import { addressOn, asPage, dressPage, framed, lettersOf, pictureAsPage, readEvents, readRefresh, shortOf, typedAddress } from './net-page.ts';
 
 /** A page in the frame. */
@@ -74,7 +74,9 @@ export class Browser {
   private readonly cookies = new Map<string, Map<string, string>>();
   private readonly logins = new Map<string, string>();
   private readonly kept = new Map<string, Record<string, string>>();
-  private readonly passwords = new Map<string, string>([[HOME_NAME, HOME_PASSWORD]]);
+  private readonly passwords = new Map<string, string>();
+  /** The network of this house. Another one when an access point comes to the desk. */
+  private house: AccessPoint | undefined;
   /** The network that did not let the phone in, because of the password or because it is full. */
   refused: { name: string; full: boolean } | undefined;
   private scroll = 0;
@@ -84,11 +86,32 @@ export class Browser {
   constructor(net: Net, clock: () => number) {
     this.net = net;
     this.clock = clock;
-    // A phone knows the network at home and goes into it by itself.
-    if (!net.phone.wish) net.joins(net.phone, HOME_NAME, HOME_PASSWORD, clock(), 1);
+    this.settle();
   }
 
   // Networks
+
+  /** A phone knows the network of its house and goes into it by itself, unless the person has chosen another one that is still there. */
+  private settle(): void {
+    const { net } = this;
+    const house = net.usual;
+    if (this.house === house) return;
+    const moved = this.house !== undefined;
+    this.house = house;
+    this.passwords.set(house.name, house.password);
+    const wish = net.phone.wish?.name;
+    if (wish === undefined ? !moved : !net.points().some((p) => p.name === wish)) net.joins(net.phone, house.name, house.password, this.clock(), 1);
+  }
+  /** The phone is in this network, or in another box of the same one. */
+  isIn(point: AccessPoint): boolean {
+    const to = this.net.phone.link?.to;
+    return !!to && (to === point || to.like === point);
+  }
+  /** Where the page is that stands between the phone and the internet. */
+  get welcome(): string | undefined {
+    const { phone } = this.net;
+    return this.net.wayOut(phone) === 'page' ? `http://${phone.link!.to.gateway}/` : undefined;
+  }
 
   /** The password is known or not needed. */
   knows(name: string): boolean {
@@ -294,6 +317,7 @@ export class Browser {
   look(): void {
     const now = this.clock();
     const { net } = this;
+    this.settle();
     const standing = net.standing(net.phone, now);
     if (standing === 'refused') {
       // It asks again instead of trying the same words for ever.

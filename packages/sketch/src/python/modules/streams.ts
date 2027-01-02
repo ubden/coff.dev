@@ -129,14 +129,14 @@ const MORE: Table = {
       return hall;
     });
   },
-  'open_connection(host, port, ssl=None, server_hostname=None)': (_: Runner, name: Value, port: Value) => {
+  'open_connection(host, port, ssl=None, server_hostname=None)': (r: Runner, name: Value, port: Value, lock: Value) => {
     let sock: Sock | undefined;
     let wrong: { why: 'lost' | 'refused'; ip: string; until: number } | undefined;
     return new Asking((m) => {
       if (!sock) {
         const ip = lookup(m, text(name));
         if (!online(m)) fail(m, 'EHOSTUNREACH');
-        const line = netOf(m).connect(host(m), ip, int(port), at(m));
+        const line = netOf(m).connect(host(m), ip, int(port), at(m), r.truth(lock) ? { trust: 'any' } : undefined);
         sock = new Sock(SOCKET, 1, typeof line === 'string' ? undefined : line);
         if (typeof line === 'string') wrong = { why: line, ip, until: at(m) + (line === 'lost' ? PATIENCE : 0.006) };
       }

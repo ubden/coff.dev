@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom';
 import { useLesson } from '../content.ts';
 import { known, useExamples } from '../examples.ts';
 import { FACETS, findLessons, SORTS, sortLessons, type Facet, type Listed, type Sort } from '../find-lessons.ts';
-import { highlight } from '../highlight.ts';
+import { highlight, type Written } from '../highlight.ts';
 import { EMPTY, isFiltered, pagesOf, PER, readView, withPer, withPick, writeView, type View } from '../lesson-pages.ts';
 import { namesOf } from '../names.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
@@ -20,6 +20,7 @@ import { Instead, SearchField } from '../parts/Shelf.tsx';
 import { openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
 import { CHIPS } from '../texts-chips.ts';
 import { EX, FACET, LEVEL, SORT, TOPIC } from '../texts-examples.ts';
+import { MACHINE } from '../texts-machine.ts';
 import { SWAP } from '../texts-swap.ts';
 import { T } from '../texts.ts';
 import '../style-examples.css';
@@ -153,14 +154,14 @@ function ExampleList({ examples, search }: { examples: Listed[]; search: string 
   );
 }
 
-function Program({ name, many, words, python }: { name: string; many: boolean; words: string; python: boolean }) {
+function Program({ name, many, words, written }: { name: string; many: boolean; words: string; written: Written }) {
   const text = useText();
   return (
     <>
       {many && <h3 className="file-name">{name}</h3>}
       <pre className="code">
         <code>
-          <Ink pieces={highlight(words, python)} />
+          <Ink pieces={highlight(words, written)} />
         </code>
       </pre>
       <CopyButton label={text(T.copyCode)} words={() => words} />
@@ -250,10 +251,10 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
                 {text(T.code)}
                 {main && `: ${names.get(main.uid)}`}
               </h2>
-              <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
-              <Program name={mainOf(lesson.language)} many={further.length > 0} words={code[lang]} python={lesson.language === 'python'} />
+              <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : lesson.language ? MACHINE.codeNote : T.codeNote)}</p>
+              <Program name={mainOf(lesson.language)} many={further.length > 0 || lesson.language === 'assembly'} words={code[lang]} written={lesson.language ?? false} />
               {further.map((f) => (
-                <Program key={f.name} name={f.name} many words={f.text} python={kindOf(f.name) === 'python'} />
+                <Program key={f.name} name={f.name} many words={f.text} written={kindOf(f.name) === 'python' ? 'python' : kindOf(f.name) === 'assembly' && 'assembly'} />
               ))}
             </>
           )}
@@ -262,7 +263,7 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
               <h2>{text(CHIPS.ofChip)}</h2>
               <p className="quiet">{text(CHIPS.ofChipText)}</p>
               {chips.map(([name, chip]) => (
-                <Program key={name} name={`${name}.chip.c`} many words={chip.program} python={false} />
+                <Program key={name} name={`${name}.chip.c`} many words={chip.program} written={false} />
               ))}
             </>
           )}
@@ -271,10 +272,10 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
               <h2>
                 {text(T.code)}: {names.get(i.uid)}
               </h2>
-              {i.language !== lesson.language && <p className="quiet">{text(i.language === 'python' ? T.codeNotePython : T.codeNote)}</p>}
+              {i.language !== lesson.language && <p className="quiet">{text(i.language === 'python' ? T.codeNotePython : i.language ? MACHINE.codeNote : T.codeNote)}</p>}
               <pre className="code">
                 <code>
-                  <Ink pieces={highlight(i.code!, i.language === 'python')} />
+                  <Ink pieces={highlight(i.code!, i.language === 'python' || i.language === 'assembly' ? i.language : false)} />
                 </code>
               </pre>
               <CopyButton label={text(T.copyCode)} words={() => i.code!} />

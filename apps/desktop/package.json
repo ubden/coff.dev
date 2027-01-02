@@ -21,6 +21,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.5",
     "@coff/assistant": "*",
+    "@coff/board-link": "*",
     "@coff/canvas": "*",
     "@coff/catalog": "*",
     "@coff/project": "*",

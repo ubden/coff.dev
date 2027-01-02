@@ -13,9 +13,10 @@ const build = { role: 'build', plan: false } as const;
 const plan = { role: 'build', plan: true } as const;
 const ask = { role: 'ask', plan: false } as const;
 const teach = { role: 'teach', plan: false } as const;
+const load = { role: 'load', plan: false } as const;
 const find = { role: 'find', plan: false } as const;
 /** Turkish and English work in both languages. */
-const COMMANDS = new Map<string, Omit<Command, 'text'>>([['kur', build], ['build', build], ['plan', plan], ['planla', plan], ['sor', ask], ['ask', ask], ['öğret', teach], ['ogret', teach], ['teach', teach], ['bul', find], ['find', find], ['hata', find], ['fault', find]]);
+const COMMANDS = new Map<string, Omit<Command, 'text'>>([['kur', build], ['build', build], ['plan', plan], ['planla', plan], ['sor', ask], ['ask', ask], ['öğret', teach], ['ogret', teach], ['teach', teach], ['yükle', load], ['yukle', load], ['load', load], ['bul', find], ['find', find], ['hata', find], ['fault', find]]);
 
 /** Reads "/kur bir gece lambası". Undefined: there is no command that we know. */
 export function readCommand(message: string): Command | undefined {

@@ -140,10 +140,37 @@ export class Spi {
 
 /** Sends bytes over any pins, the way that libraries do which move the pins themselves. */
 export function shift(m: Machine, lines: SpiLines, bytes: ArrayLike<number>, hertz: number): number[] {
-  const back = m.world.bus.swap(lines, bytes, hertz);
-  m.time += (bytes.length * 8e6) / hertz;
+  let back = m.world.bus.swap(lines, bytes, hertz);
+  if (m.world.bus.gates?.(lines.clock)) back = single(m, lines, bytes, hertz, back);
+  else m.time += (bytes.length * 8e6) / hertz;
   takes(m, 2 + bytes.length * 0.6, 0.4 + bytes.length * 0.02);
   return back;
+}
+
+/** Chips made of gates, such as a shift register, know nothing of bytes. For them the pins move bit by bit, as on a real board. `back`: what the other parts gave. */
+function single(m: Machine, { clock, out, in: input, mode = 0 }: SpiLines, bytes: ArrayLike<number>, hertz: number, back: readonly number[]): number[] {
+  const { world } = m;
+  const half = 5e5 / hertz;
+  const put = (pin: number | undefined, one: boolean): void => {
+    if (pin !== undefined) world.bus.alone!(() => world.drive(pin, one ? 'high' : 'low', m.time));
+  };
+  const idle = mode > 1;
+  const late = !!(mode & 1);
+  put(clock, idle);
+  return Array.from(bytes, (byte, i) => {
+    let got = back[i] ?? 255;
+    for (let bit = 128; bit; bit >>= 1) {
+      // With the modes 1 and 3 the first edge puts the bit there and the second one reads it, otherwise it is the other way round.
+      if (late) put(clock, !idle);
+      put(out, !!(byte & bit));
+      m.time += half;
+      if (input !== undefined && world.volts(input) !== undefined && !world.level(input)) got &= ~bit;
+      put(clock, idle === late);
+      m.time += half;
+      if (!late) put(clock, idle);
+    }
+    return got;
+  });
 }
 
 /** Makes the pins of a library outputs and sets the select pin high. */

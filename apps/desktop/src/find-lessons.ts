@@ -11,7 +11,7 @@ export type Brain = (typeof BRAINS)[number];
 /** Up to half an hour, up to an hour, longer. */
 export const SPANS = ['short', 'hour', 'long'] as const;
 export type Span = (typeof SPANS)[number];
-export const LANGUAGES = ['arduino', 'python'] as const;
+export const LANGUAGES = ['arduino', 'python', 'assembly'] as const;
 
 /** What the list can be filtered by, with the choices of each. A part is chosen from the catalogue. */
 export const CHOICES = { topic: TOPICS, robot: ['yes'], level: LEVELS, part: null, board: BRAINS, language: LANGUAGES, time: SPANS } as const;
@@ -108,7 +108,7 @@ const spoken = (l: Listed, entries: ReadonlyMap<string, Entry>, lang: Lang): str
       return e ? `${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}` : id;
     }),
     ...l.libraries,
-    l.language !== 'python' ? '' : l.brain === 'pi' ? 'Python 3' : 'MicroPython',
+    l.language === 'assembly' ? 'Assembly assembler makine kodu machine code AVR' : l.language !== 'python' ? '' : l.brain === 'pi' ? 'Python 3' : 'MicroPython',
   ].join(' ');
 
 export interface Found {

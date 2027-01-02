@@ -28,7 +28,9 @@ import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
 import { LinkScope } from '../parts/Linked.tsx';
 import { LinkDialog, LinkPane, LinkRibbon, LinkToggle, useLink } from '../parts/Link.tsx';
+import { LoadToggle } from '../parts/LoadDoor.tsx';
 import { LEADS, Meter } from '../parts/Meter.tsx';
+import { Network, NetworkToggle, useNetwork } from '../parts/Network.tsx';
 import { RobotPanel } from '../parts/RobotPanel.tsx';
 import { changed, RobotView, type RobotState } from '../parts/RobotView.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
@@ -55,6 +57,8 @@ const Chat = lazy(() => import('../parts/Chat.tsx').then((m) => ({ default: m.Ch
 
 /** Places where the keys and the clipboard belong to the text. */
 const TYPED = 'input, textarea, select, dialog, .cm-editor';
+/** The key belongs to a field or to a window over the desk. There the page itself has the keyboard after a pressed button goes away. */
+const notForDesk = (e: Event): boolean => !!(e.target as Element | null)?.closest?.(TYPED) || !!document.querySelector('dialog:modal');
 
 function useWidth(): number {
   const [width, setWidth] = useState(window.innerWidth);
@@ -162,6 +166,7 @@ export function DeskScreen() {
   // A real board and a simulated one never feed the drawing at the same time.
   const { run, rest } = useRun(id, on && !linked.open, project, items, hands);
   useEffect(() => remember(run), [run]);
+  const networking = useNetwork(run, metering || linked.open, () => setMetering(false));
   /** A recording that is shown in the place of the circuit. */
   const { open: filming, playing: film } = useFilms();
   const live = film ?? (linked.open ? linked.source : (run?.source ?? rest));
@@ -325,7 +330,7 @@ export function DeskScreen() {
       };
       if (mod && low === 's') return act(save);
       if (mod && e.key === 'Enter' && !e.defaultPrevented && !(e.target as HTMLElement).closest('dialog')) return act(() => (on ? switchOn(false) : undefined, switchOn(true)));
-      if ((e.target as HTMLElement).closest(TYPED)) return;
+      if (notForDesk(e)) return;
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
       const own = run && !film && keyOf(e);
@@ -361,7 +366,7 @@ export function DeskScreen() {
     };
     // The clipboard holds the text of a project, so parts can go to another window or into a message.
     const clip = (e: ClipboardEvent) => {
-      if ((e.target as Element | null)?.closest?.(TYPED)) return;
+      if (notForDesk(e)) return;
       if (e.type === 'paste') {
         const words = e.clipboardData?.getData('text/plain') ?? '';
         if (!words.trimStart().startsWith('{')) return;
@@ -457,7 +462,9 @@ export function DeskScreen() {
             {text(T.meter)}
           </button>
           {!linked.open && <FilmToggle />}
+          {!linked.open && <NetworkToggle />}
           <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
+          <LoadToggle />
           <ChatToggle />
         </div>
         {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
@@ -525,7 +532,7 @@ export function DeskScreen() {
             onBlocks={setBlocks}
           />
         )}
-        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : filming ? 'filming' : ''}`} onPointerLeave={() => setTip(null)}
+        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : filming ? 'filming' : networking ? 'networking' : ''}`} onPointerLeave={() => setTip(null)}
           onPointerDownCapture={(e) => {
             if ((e.target as Element).closest('.pin-words')) return;
             const box = e.currentTarget.getBoundingClientRect();
@@ -556,6 +563,7 @@ export function DeskScreen() {
           </div>
           {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
           {filming && !metering && !linked.open && <Films key={id} id={id} project={project} items={items} run={run} picked={current && 'uid' in current ? current.uid : undefined} onPower={() => (switchOn(true), hasSource(project, items))} />}
+          {networking && !metering && !filming && !linked.open && <Network project={project} items={items} run={run} onPower={() => switchOn(true)} onTake={(e) => void take(e, null)} />}
           {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
           {tip && view === 'flat' && !wiring && !pinWords && (
             <div className="tip" style={{ left: tip.x, top: tip.y }}>

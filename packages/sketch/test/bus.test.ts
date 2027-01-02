@@ -559,6 +559,26 @@ Serial.println(mcp.digitalRead(1)); Serial.println(mcp.digitalRead(2));`)).run(0
   });
 });
 
+describe('chips made of gates on SPI', () => {
+  it('a 74HC595 takes the bits of SPI.transfer', () => {
+    const t = new Trial({ u: UNO, s: 'texas-instruments/sn74hc595n', a: ohms(1000), b: ohms(1000) }, ['u:5V s:VCC', 's:SRCLR u:5V', 'u:GND1 s:GND', 's:OE u:GND2', 'u:D13 s:SRCLK', 'u:D11 s:SER', 'u:D10 s:RCLK', 's:QA a:1', 's:QH b:1', 'a:2 u:GND3', 'b:2 u:GND3'], once('#include <SPI.h>', 'SPI.begin(); digitalWrite(10, LOW); SPI.transfer(0x80); digitalWrite(10, HIGH);')).run(0.05);
+    expect(['a', 'b'].map((uid) => Math.abs(t.rig.bench.look().amps(uid, '1')) > 0.003)).toEqual([false, true]);
+  });
+  it('and a part that takes whole bytes on the same wires gets them once', () => {
+    const t = new Trial({ u: UNO, m: 'generic/max7219-8x8', s: 'texas-instruments/sn74hc595n', b: ohms(1000) }, ['u:5V m:VCC', 'u:GND1 m:GND', 'u:D11 m:DIN', 'u:D13 m:CLK', 'u:D9 m:CS', 'u:5V s:VCC', 's:SRCLR u:5V', 'u:GND1 s:GND', 's:OE u:GND2', 'u:D13 s:SRCLK', 'u:D11 s:SER', 'u:D10 s:RCLK', 's:QH b:1', 'b:2 u:GND3'], `#include <SPI.h>
+void send(byte place, byte value) { digitalWrite(9, LOW); SPI.transfer(place); SPI.transfer(value); digitalWrite(9, HIGH); }
+void setup() { pinMode(9, OUTPUT); digitalWrite(9, HIGH); SPI.begin(); send(0x0F, 0); send(0x0C, 1); send(0x0B, 7); send(0x0A, 15); for (int r = 1; r < 9; r++) send(r, 0); send(1, 0x80); digitalWrite(10, LOW); digitalWrite(10, HIGH); }
+void loop() {}`).run(0.1);
+    const on = Array.from({ length: 64 }, (_, i) => t.rig.wiring.device('m')!.light(`${i >> 3},${i & 7}`)?.level ?? 0).filter((v) => v > 0);
+    expect([on.length, Math.abs(t.rig.bench.look().amps('b', '1')) > 0.003]).toEqual([1, true]);
+  });
+  // It goes on with the rising edge, so in the modes 1 and 2 the first bit is gone before the board reads, as on a real one.
+  it.each([['MSBFIRST', 0, '10001101'], ['MSBFIRST', 3, '10001101'], ['LSBFIRST', 0, '10110001'], ['MSBFIRST', 1, '11010']])('a 74HC165 gives its inputs, %s in mode %i', (order, mode, text) => {
+    const t = new Trial({ u: UNO, s: 'texas-instruments/sn74hc165n' }, ['u:5V s:VCC', 'u:GND1 s:GND', 'u:D13 s:CLK', 'u:D12 s:QH', 'u:D10 s:SH/LD', 's:CLK INH u:GND2', 's:SER u:GND2', ...['A', 'C', 'D', 'H'].map((p) => `s:${p} s:VCC`), ...['B', 'E', 'F', 'G'].map((p) => `s:${p} s:GND`)], once('#include <SPI.h>', `SPI.begin(); SPI.beginTransaction(SPISettings(1000000, ${order}, SPI_MODE${mode})); digitalWrite(10, LOW); digitalWrite(10, HIGH); Serial.print(SPI.transfer(0), BIN);`)).run(0.05);
+    expect(t.text).toBe(text);
+  });
+});
+
 describe('potentiometers', () => {
   it('turns an MCP4131 with plain SPI', () => {
     const t = new Trial({ u: UNO, d: 'microchip/mcp4131-103e-p' }, ['u:5V d:VDD', 'u:GND1 d:VSS', 'u:D10 d:CS', 'u:D13 d:SCK', 'u:D11 d:SDI', 'u:5V d:P0A', 'u:GND1 d:P0B', 'd:P0W u:A0'], `#include <SPI.h>

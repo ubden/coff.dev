@@ -1,11 +1,13 @@
 import type { End } from '@coff/project';
-import { wordsFor, wordsForPython, type Words } from '@coff/sketch';
+import { boardOf, planOf, wordsFor, wordsForPython, type Words } from '@coff/sketch';
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react';
 import { leads } from '../code/blocks.ts';
+import { assemblyEditor } from '../code/cm-asm.ts';
 import { openEditor, type Pen, type Wants } from '../code/cm-editor.ts';
 import type { Finding } from '../code/cm-findings.ts';
 import type { Label } from '../code/cm-labels.ts';
 import { offersAt, pinAt } from '../code/links.ts';
+import { pinOfPort } from '../code/asm-pins.ts';
 import type { Block, Edit, Place } from '../code/types.ts';
 import { wholeOf } from '../code/whole.ts';
 import { useBlocks } from '../content.ts';
@@ -81,10 +83,12 @@ export default function Editor(props: Props) {
   useLayoutEffect(() => {
     let last: { source: string; project: Place['project']; words: Words } | undefined;
     const now = () => latest.current;
+    const plan = language === 'assembly' ? planOf(boardOf(place.item)?.chip.model ?? '') : undefined;
     const wants: Wants = {
       key: `${name}.${language}`,
       value: now().value,
       python,
+      own: plan && assemblyEditor(plan, lang, () => now().place.board.files ?? []),
       lang,
       place: () => now().place,
       words: (source) => {
@@ -95,8 +99,9 @@ export default function Editor(props: Props) {
         }
         return last.words;
       },
-      offers: (source, at) => offersAt(source, at, now().place, lang, ready.current),
+      offers: (source, at) => plan ? null : offersAt(source, at, now().place, lang, ready.current),
       pinAt: (source, at) => {
+        if (plan) return pinOfPort(source, at, now().place);
         const { text, start } = wholeOf(source, now().place);
         return pinAt(text, start + at, now().place);
       },
@@ -118,12 +123,12 @@ export default function Editor(props: Props) {
       made.close();
       pen.current = null;
     };
-  }, [name, python, lang]);
+  }, [name, language, lang]);
 
   // At once, and not after the next letter: what the editor told a moment ago comes back here.
   useLayoutEffect(() => pen.current?.set(value), [value]);
-  useEffect(() => pen.current?.mark(checked.source, checked.findings, checked.labels), [checked, name, python, lang]);
-  useEffect(() => pen.current?.here(here), [here, name, python, lang]);
+  useEffect(() => pen.current?.mark(checked.source, checked.findings, checked.labels), [checked, name, language, lang]);
+  useEffect(() => pen.current?.here(here), [here, name, language, lang]);
   useEffect(() => pen.current?.view.requestMeasure(), [letters]);
   useImperativeHandle(handle, () => ({
     go: (line, col) => pen.current?.go(line, col),

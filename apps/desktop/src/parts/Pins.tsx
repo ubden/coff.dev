@@ -1,10 +1,11 @@
-import { LIMITS, limitOf, type Item, type LimitName, type Pin, type Prop, type PropValues } from '@coff/catalog';
+import { LIMITS, limitOf, propOf, type Item, type LimitName, type Pin, type Prop, type PropValues } from '@coff/catalog';
 import { Fragment } from 'react';
 import { useText } from '../store.ts';
 import { FUNCTION_HELP, PIN_KIND, T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
 import { Linked } from './Linked.tsx';
 import { useNumber } from './numbers.ts';
+import { TextProp } from './TextProp.tsx';
 
 /** A number with its unit. Memory is written the way it stands on the box. */
 export function useAmount(): (value: number, unit: string) => string {
@@ -108,6 +109,8 @@ export function PropFields({ props, values, onChange }: { props: Record<string, 
                 </option>
               ))}
             </select>
+          ) : p.type === 'text' ? (
+            <TextProp key={`${name}${values[name] ?? p.default}`} prop={p} value={String(propOf({ props }, values, name))} onChange={(value) => onChange(name, value)} />
           ) : (
             <input
               key={`${name}${values[name] ?? p.default}`}

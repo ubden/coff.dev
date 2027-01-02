@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>592 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>601 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -68,6 +68,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 | Displays, sensors and motors answer | Yes | Rarely | Rarely | Yes |
 | Robots drive, walk and carry in 3D | Rarely | No | No | Yes |
 | Another board: wires and code follow | Rarely | Rarely | Rarely | Yes |
+| Loads the program onto your real board | Some do | Some do | Rarely | Written, untried |
 | Pins of your real board light up | Rarely | Rarely | Rarely | Written, untried |
 | Frequency and noise analysis | Rarely | Rarely | Yes | Yes |
 | Printed circuit boards | Rarely | Some do | Some do | No |
@@ -77,7 +78,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 ## What it can do
 
 **Build**
-- **213 boards and 1646 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
+- **213 boards and 1647 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
@@ -85,11 +86,12 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words. MicroPython has its prompt (`>>>`) too: stop the program with Ctrl+C and ask the board what is in its variables.
 - **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is added as a `.zip` or a folder.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
+- **Machine code.** On an Uno, Nano, Mega, Leonardo or Digispark, compiled programs (`.hex`, `.elf`) and programs in [assembly](docs/machine-code.md) run instruction by instruction, exact to the cycle. Look into the registers, the memory and the stack while they do.
 - **Real numbers.** Voltages and currents of the whole circuit are worked out. Slow the time down a thousand times and watch a capacitor fill.
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
 - **Chips of your own.** Write a sensor or a chip that is not in the catalogue: its pins, its sliders and a small program in C. It is wired and checked like every other part and travels with the project. [Custom chips](docs/custom-chips.md) written for Wokwi open too.
 - **Robots** on wheels, tracks, two, four, six and eight legs, a car that is steered, one that goes sideways, an arm, a hand, a conveyor belt, turrets, a drawing machine and a drone, in rooms with walls, lines, lamps, dust and hills.
-- **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
+- **WiFi inside of the lab.** Put routers on the desk, walk away from one and watch the signal fade. Open the page of your board on a phone on the screen, read every packet and save them for Wireshark. Your programs reach the real internet only if you [open the way](docs/network.md), and it is shut again with the next project.
 - **Boards talk to each other** over I2C, SPI and serial lines, with Arduino, MicroPython or registers. The list of messages shows who said what to whom, and different speeds give broken letters and a hint that names both.
 - **Bluetooth Low Energy.** The same phone finds your board, reads and writes its values, and is a terminal for the Nordic UART service. Two boards find each other too.
 - **The sound itself.** A program that plays digital sound (I2S) is heard on the speakers of your computer, and microphones work too, those on boards of Arduino among them. The screen tells you about a wrong pin or a sound with gaps.
@@ -101,8 +103,9 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Real parts are never exact.** A resistor marked 1 kΩ may have 950 Ω. The meter shows how far your result can move and which part moves it the most, with the numbers of the makers.
 
 **Your own board**
+- **Programs go onto it over USB:** MicroPython with all its files, or the file that the Arduino IDE builds, for Arduino boards with an AVR chip, the ESP32 family, the ESP8266, the Pico and the micro:bit. What is on the board now is shown first and can be [kept as a copy](docs/real-board.md).
 - **A terminal** that finds the speed of the line by itself.
-- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing. The library is in [firmware/coff-link](firmware/coff-link).
+- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing. The library is in [firmware/coff-link](firmware/coff-link). The installed program also reads boards over WiFi, a Raspberry Pi, and devices with WLED, Tasmota or ESPHome, by the [address that you type](docs/network.md#devices-that-you-have-at-home).
 
 **Learn and share**
 - **Examples and kits** in English and Turkish, each explained step by step. Filter them by what they are about, by board and by how hard they are. Seven need no board and no program.
@@ -122,18 +125,20 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 
 - Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` and their relatives work on all boards but the small ones with an AVR chip, whose own compiler has none of them either. Exceptions (`try`), `std::thread`, `std::bind` and streams (`std::cout`) do not work yet; the program tells you the line.
 - Registers such as `PORTB`, `TCCR1A` and `ISR(...)` work on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. Those for I2C, SPI and the serial line work on the ATmega328P, ATmega2560 and ATmega32U4. Those for the EEPROM, and the registers of all other chips, do not yet. A program with a `main()` of its own instead of `setup()` and `loop()` works on these boards too.
+- Machine code runs on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. The USB of the ATmega32U4 is missing, so `Serial` of a compiled Leonardo program stays silent and `Serial1` works. Assembly runs on its own, not within an Arduino program. [What the chip does and what not](docs/machine-code.md#what-does-not-work).
 - Tasks, queues, semaphores and timers of FreeRTOS run on the ESP32 (on both cores) and on the Uno. Nobody counts the bytes on the stack of a task, so a stack that is a little too small goes unnoticed.
 - A board can be the one that answers on I2C on every chip, on SPI only on boards with an AVR, an ESP32 or a chip of the Pico. CAN and RS-485 are not there yet.
 - MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, the drivers of ESP-IDF such as `driver/rmt_tx.h` and `driver/mcpwm.h` do not.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
-- 1127 of the 1646 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
+- 1127 of the 1647 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
 - With digital sound (I2S) the circuit takes each moment as one single tone; only the speakers of your computer play the samples themselves. A microphone hears a tone of 500 Hz, as loud as you set it with the slider.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - The assistant was tried with a server of our own that answers in the way of Claude, OpenAI and Ollama, not with the services themselves yet.
-- A program cannot be uploaded to a real board from Coff.dev yet.
+- The ways to the internet and to devices at home were tried with servers and devices that we play ourselves, not with real ones yet. A browser keeps back the answers of sites that do not agree (CORS), and the installed program has this limit with `https`. [What passes and what does not](docs/network.md).
+- Loading onto a real board was tried with pretended boards that answer as the makers describe it, not with real ones yet. Coff.dev does not compile Arduino C++ for a board: the Arduino IDE builds the file, and Coff.dev writes it. Uno R4, Nano Every, SAMD, nRF52, STM32 and Teensy cannot be written yet. [What works with which board](docs/real-board.md).
 
 </details>
 
@@ -156,14 +161,16 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino, MicroPython and Python 3 programs: reads them, runs them in the circuit |
+| `packages/avr/` | The [AVR chips](docs/machine-code.md) of Arduino boards, instruction by instruction, with an assembler |
 | `packages/robot/` | Robots: how they move and what their sensors notice |
 | `packages/assistant/` | The [assistant](docs/assistant.md): talks to a model and gives it tools for the circuit |
+| `packages/board-link/` | Speaks with [real boards](docs/real-board.md): reads what is on them and writes programs |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
-| `firmware/` | The Arduino library that shows the pins of a real board |
+| `firmware/` | What shows the pins of a real board: an Arduino library, and a Python file for the Raspberry Pi |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how the [assistant](docs/assistant.md) is set up or locked, how a [version](docs/releasing.md) is released |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how [machine code](docs/machine-code.md) runs, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

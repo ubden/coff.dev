@@ -1,9 +1,10 @@
 import { SERIAL_METHODS, takes } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
-import type { Member } from '../net.ts';
-import { chars, clock, hostOf, inNetwork, Ip, tell, until } from './net-base.ts';
+import { Seat } from '../net-seat.ts';
+import { chars, clock, hostOf, inNetwork, Ip, poll, tell, until } from './net-base.ts';
 import { bytesOf } from './net-client.ts';
+import { wayOut } from './net-why.ts';
 
 /** The numbers of state(). */
 const [TIMEOUT, LOST, FAILED, OFF, ON] = [-4, -3, -2, -1, 0];
@@ -14,7 +15,7 @@ class Mqtt {
   port = 1883;
   run: unknown;
   private state = OFF;
-  private member: Member | undefined;
+  private member: Seat | undefined;
   private patience = 15;
   private room = 256;
   /** Moments at which the program last looked for messages, and at which it joined. */
@@ -25,30 +26,45 @@ class Mqtt {
     [this.host, this.port] = [host, port];
   }
 
-  connect(m: Machine, id: string, will?: { topic: string; words: string; kept: boolean }): number {
+  connect(m: Machine, id: string, will?: { topic: string; words: string; kept: boolean }, user?: string, password?: string): number {
     const { net } = m.world;
     const host = hostOf(m);
     this.drop(m);
     if (!this.host) m.world.note('mqtt server', 'Önce hangi sunucu olduğunu söyle: client.setServer("broker.hivemq.com", 1883);', 'Say which server first: client.setServer("broker.hivemq.com", 1883);');
     if (!this.host || !inNetwork(m)) return (this.state = FAILED), 0;
     const near = net.near(host, this.host) || /\.local$/i.test(this.host);
-    if (!near && !net.atHome(host.link?.to)) {
-      m.world.note('mqtt home', 'MQTT sunucusuna yalnız ev ağından ulaşılır. Kart başka bir ağda.', 'The MQTT server can only be reached from the home network. The board is in another one.');
+    if (!near && !wayOut(m.world, host, 'mqtt', this.host)) {
       this.state = FAILED;
       return 0;
     }
+    const hello = { id, user, password, will, keep: this.patience };
+    if (!near && net.open(host) && net.far!.broker(this.host)) {
+      const [seat, start] = [new Seat(net, host, this.host, hello, clock(m)), clock(m)];
+      return poll(m, () => {
+        const how = seat.state(clock(m));
+        if (how === 'opening' && clock(m) < start + 15) return undefined;
+        if (how !== 'on') {
+          seat.leave(clock(m));
+          this.state = how === 'opening' ? TIMEOUT : seat.code || FAILED;
+          return 0;
+        }
+        this.member = seat;
+        this.looked = clock(m);
+        this.state = ON;
+        return 1;
+      });
+    }
     m.world.note('mqtt here', `Mesajlar "${this.host}" sunucusuna gitmez: bu laboratuvar sunucunun yerine geçer ve mesajlar bu masada kalır. Telefonun MQTT sekmesinde görünürler.`, `The messages do not go to the server "${this.host}": this lab stands in for it and they stay on this desk. You see them on the phone under MQTT.`);
     return until(m, clock(m) + 0.05, () => {
-      this.member = net.broker.join(host.uid, id, clock(m));
+      this.member = new Seat(net, host, this.host, hello, clock(m));
       this.member.patience = this.patience * 1.5;
-      if (will) this.member.will = will;
       this.looked = clock(m);
       this.state = ON;
       return 1;
     });
   }
   private drop(m: Machine): void {
-    if (this.member?.on) m.world.net.broker.leave(this.member);
+    this.member?.leave(clock(m));
     this.member = undefined;
   }
   leave(m: Machine): void {
@@ -60,12 +76,12 @@ class Mqtt {
   alive(m: Machine): boolean {
     const { member } = this;
     if (!member) return false;
-    const { broker } = m.world.net;
-    broker.look(clock(m));
+    const on = member.state(clock(m)) === 'on';
     const gone = clock(m) - this.looked > member.patience;
-    if (gone && member.on) m.world.note('mqtt loop', `Program ${this.patience} saniyeden uzun süre client.loop(); çağırmadı, sunucu bağlantıyı kesti. client.loop(); satırını loop() içine yaz ve uzun delay kullanma.`, `The program did not call client.loop(); for more than ${this.patience} seconds, so the server closed the connection. Write client.loop(); into loop() and use no long delay.`);
-    if (gone || !hostOf(m).networks.length) broker.lose(member, clock(m));
-    if (!member.on) {
+    if (gone && on) m.world.note('mqtt loop', `Program ${this.patience} saniyeden uzun süre client.loop(); çağırmadı, sunucu bağlantıyı kesti. client.loop(); satırını loop() içine yaz ve uzun delay kullanma.`, `The program did not call client.loop(); for more than ${this.patience} seconds, so the server closed the connection. Write client.loop(); into loop() and use no long delay.`);
+    const lost = gone || !hostOf(m).networks.length;
+    if (lost) member.lose(clock(m));
+    if (lost || !on) {
       this.member = undefined;
       this.state = LOST;
       return false;
@@ -77,7 +93,7 @@ class Mqtt {
     takes(m, 200, 20);
     if (!this.alive(m)) return 0;
     this.looked = clock(m);
-    const post = this.member!.inbox.take(clock(m));
+    const post = this.member!.take(clock(m));
     if (!post) return 1;
     if (post.words.length + post.topic.length + 7 > this.room) m.world.note('mqtt long in', `${post.topic} mesajı ${this.room} bayta sığmadı ve atıldı. setup içine client.setBufferSize(1024); yaz.`, `The message of ${post.topic} does not fit into ${this.room} bytes and was thrown away. Write client.setBufferSize(1024); in setup.`);
     else tell(m, this.run, chars(post.topic), chars(post.words), post.words.length);
@@ -94,17 +110,17 @@ class Mqtt {
       m.world.note('mqtt long', `Mesaj ${this.room} bayta sığmıyor, bu yüzden gönderilmedi. setup içine client.setBufferSize(1024); yaz.`, `The message does not fit into ${this.room} bytes, so it was not sent. Write client.setBufferSize(1024); in setup.`);
       return 0;
     }
-    m.world.net.broker.post(hostOf(m).uid, { topic, words, kept: kept > 0 }, clock(m));
+    this.member!.publish({ topic, words, kept: kept > 0 }, clock(m));
     return 1;
   }
   subscribe(m: Machine, topic: string): number {
     if (!this.alive(m)) return 0;
     if (!this.run) m.world.note('mqtt callback', 'Gelen mesajlar için bir fonksiyon verilmedi: client.setCallback(gelen);', 'There is no function for messages that come in: client.setCallback(received);');
-    m.world.net.broker.wish(this.member!, topic, clock(m));
+    this.member!.subscribe(topic, clock(m));
     return 1;
   }
   unsubscribe(m: Machine, topic: string): number {
-    return Number(this.alive(m) && this.member!.wishes.delete(topic));
+    return Number(this.alive(m) && this.member!.unsubscribe(topic, clock(m)));
   }
 
   /** A long message, written piece by piece. */
@@ -121,7 +137,7 @@ class Mqtt {
     const { long } = this;
     this.long = undefined;
     if (!long || !this.alive(m)) return 0;
-    m.world.net.broker.post(hostOf(m).uid, long, clock(m));
+    this.member!.publish(long, clock(m));
     return 1;
   }
   number(m: Machine): number {
@@ -171,9 +187,9 @@ const CLASS: LibClass = {
     'bool setBufferSize(uint16_t size)': (_m: Machine, c: Mqtt, n: number) => c.setRoom(n),
     'uint16_t getBufferSize()': (_m: Machine, c: Mqtt) => c.size,
     'bool connect(text id)': (m: Machine, c: Mqtt, id: string) => c.connect(m, id),
-    'bool connect(text id, text user, text password)': (m: Machine, c: Mqtt, id: string) => c.connect(m, id),
+    'bool connect(text id, text user, text password)': (m: Machine, c: Mqtt, id: string, user: string, password: string) => c.connect(m, id, undefined, user, password),
     'bool connect(text id, text topic, uint8_t qos, bool kept, text words)': (m: Machine, c: Mqtt, id: string, topic: string, _q: number, kept: number, words: string) => c.connect(m, id, will(topic, kept, words)),
-    'bool connect(text id, text user, text password, text topic, uint8_t qos, bool kept, text words)': (m: Machine, c: Mqtt, id: string, _u: string, _p: string, topic: string, _q: number, kept: number, words: string) => c.connect(m, id, will(topic, kept, words)),
+    'bool connect(text id, text user, text password, text topic, uint8_t qos, bool kept, text words)': (m: Machine, c: Mqtt, id: string, user: string, password: string, topic: string, _q: number, kept: number, words: string) => c.connect(m, id, will(topic, kept, words), user, password),
     'void disconnect()': (m: Machine, c: Mqtt) => c.leave(m),
     'bool publish(text topic, text words, bool kept = false)': (m: Machine, c: Mqtt, topic: string, words: string, kept: number) => c.publish(m, topic, words, kept),
     'bool publish(text topic, const uint8_t* words, unsigned int length, bool kept = false)': (m: Machine, c: Mqtt, topic: string, words: unknown, n: number, kept: number) => c.publish(m, topic, bytesOf(words, n), kept),

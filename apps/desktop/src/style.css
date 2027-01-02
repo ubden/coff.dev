@@ -157,6 +157,8 @@ a.button { color: inherit; text-decoration: none; }
 .home .lead { margin-top: 10px; font-size: 17px; }
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; margin: 34px 0 40px; }
 .door { display: grid; gap: 3px; align-content: start; padding: 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--edge); transition: border-color .15s, background .15s; }
+/* A door that would stand alone in its row takes all of it. */
+.door:last-child:nth-child(even) { grid-column: 1 / -1; }
 .door .icon { color: var(--gold); margin-bottom: 10px; }
 .door strong { font-size: 18px; font-weight: 600; }
 .door span { color: var(--soft); font-size: 14.5px; }

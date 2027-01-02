@@ -1,0 +1,268 @@
+{
+ "id": "button-wakes-chip",
+ "order": 821,
+ "minutes": 25,
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Düğmeyle uyanan çip",
+  "en": "A button wakes the chip"
+ },
+ "summary": {
+  "tr": "Çip derin uykuda. Düğmeye basınca uyanır, ışığı yakar, 2 saniye sonra söndürür.",
+  "en": "The chip is fast asleep. A button wakes it up, the light goes on and out again after 2 seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "A button wakes the chip",
+  "items": [
+   {
+    "uid": "digi",
+    "item": "digistump/digispark",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     42,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     56.73,
+     8.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     74.51,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     83.64,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "digi",
+     "P0"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "digi",
+     "P2"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "digi",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı bağla",
+    "en": "Connect the light"
+   },
+   "text": {
+    "tr": "P0 pini, 220 Ω dirençten geçip LED'in uzun bacağına gider. Kısa bacak GND'ye gider.",
+    "en": "Pin P0 goes through the 220 Ω resistor to the long leg of the LED. The short leg goes to GND."
+   },
+   "pins": [
+    [
+     "digi",
+     "P0"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğme P2 ile GND arasında durur. Ayrı direnç gerekmez: çip kendi içindeki dirençle pini 1'de tutar, düğme 0'a çeker.",
+    "en": "The button sits between P2 and GND. It needs no resistor: a resistor inside the chip holds the pin at 1, the button pulls it to 0."
+   },
+   "pins": [
+    [
+     "digi",
+     "P2"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı oku",
+    "en": "Read the program"
+   },
+   "text": {
+    "tr": "Ana program yalnız uyur. İşi iki kesme yapar: PCINT0_vect düğme değişince, WDT_vect iki saniye dolunca çalışır. reti komutu uykuya geri götürür.",
+    "en": "The main program only sleeps. Two interrupts do the work: PCINT0_vect runs when the button changes, WDT_vect when two seconds are over. reti leads back to sleep."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Düğmeye bas ve bırak. Işık hemen yanar, bıraktıktan 2 saniye sonra söner. Böyle uyuyan bir çip tek başına pille aylarca bekler. Kartın kendi güç ışığı ise hep yanar.",
+    "en": "Press the button and let go. The light comes on at once and goes out 2 seconds after you let go. A chip that sleeps like this can wait for months on a battery, as long as no board with a power light is around it."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "assembly",
+ "code": {
+  "tr": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.global main\nmain:\n    sbi DDRB, 0                 ; ışığın pini P0 çıkış olsun\n    sbi PORTB, 2                ; P2 boştayken 1 okunsun\n\n    ldi r16, 1 << PCINT2        ; P2 değişince uyandır\n    out PCMSK, r16\n    ldi r16, 1 << PCIE\n    out GIMSK, r16\n\n    ldi r16, 1 << WDCE | 1 << WDE     ; bekçinin kilidini aç\n    ldi r17, 1 << WDIE | 1 << WDP2 | 1 << WDP1 | 1 << WDP0   ; 2 saniye\n    out WDTCR, r16\n    out WDTCR, r17\n\n    ldi r16, 1 << SE | 1 << SM1       ; en derin uyku\n    out MCUCR, r16\n    sei                         ; kesmeler serbest\nasleep:\n    sleep\n    rjmp asleep\n\n.global PCINT0_vect\nPCINT0_vect:                    ; düğme değişti\n    wdr                         ; iki saniye baştan başlasın\n    sbi PORTB, 0\n    reti\n\n.global WDT_vect\nWDT_vect:                       ; iki saniye doldu\n    cbi PORTB, 0\n    reti\n",
+  "en": "#define __SFR_OFFSET 0\n#include <avr/io.h>\n\n.global main\nmain:\n    sbi DDRB, 0                 ; P0, the pin of the light, is an output\n    sbi PORTB, 2                ; P2 reads 1 while nobody presses\n\n    ldi r16, 1 << PCINT2        ; wake up when P2 changes\n    out PCMSK, r16\n    ldi r16, 1 << PCIE\n    out GIMSK, r16\n\n    ldi r16, 1 << WDCE | 1 << WDE     ; unlock the watchdog\n    ldi r17, 1 << WDIE | 1 << WDP2 | 1 << WDP1 | 1 << WDP0   ; 2 seconds\n    out WDTCR, r16\n    out WDTCR, r17\n\n    ldi r16, 1 << SE | 1 << SM1       ; the deepest sleep\n    out MCUCR, r16\n    sei                         ; interrupts may come\nasleep:\n    sleep\n    rjmp asleep\n\n.global PCINT0_vect\nPCINT0_vect:                    ; the button changed\n    wdr                         ; the two seconds start again\n    sbi PORTB, 0\n    reti\n\n.global WDT_vect\nWDT_vect:                       ; two seconds are over\n    cbi PORTB, 0\n    reti\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeyi basılı tutarsan ne olur?",
+    "en": "What happens if you hold the button down?"
+   },
+   "answer": {
+    "tr": "Işık iki saniye sonra söner. Kesme yalnız pin değişince gelir; basılı tutulan düğme değişmez.",
+    "en": "The light goes out after two seconds. The interrupt only comes when the pin changes, and a button that is held down does not change."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.8,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2.3,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}
