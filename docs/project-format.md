@@ -41,7 +41,7 @@ What a program writes changes only the card on the desk. The project keeps it wh
 | `keeps` | `true` at a board, a memory card, a memory chip or a clock: what the program saves there goes into the project by itself |
 | `kept` | What a board, a memory chip or a clock has saved so far, as files like those of a card and with the same limits. A card has its files under `stored` |
 
-The names in `kept` say where something lay: `eeprom/...` for the EEPROM, `values.json` for Preferences and NVS, `littlefs/log.csv`, `python/log.csv`, `memory/000000` for the bytes of a memory chip from this address on, and `clock.json` for the time of a clock and when it was read. Files that are too much for a project stay on the desk only, and the app says how many.
+The names in `kept` say where something lay: `eeprom/...` for the EEPROM, `values.json` for Preferences and NVS, `littlefs/log.csv`, `fat/LOG.CSV`, `python/log.csv`, `memory/000000` for the bytes of a memory chip from this address on, and `clock.json` for the time of a clock and when it was read. Files that are too much for a project stay on the desk only, and the app says how many.
 
 ### Wires in straight lines
 
@@ -137,6 +137,7 @@ circuit.coff              the circuit; a board has "folder": "uno" in place of i
 uno/uno.ino               the program of a board, a folder that the Arduino IDE opens as it is
 uno/Lamp.h, uno/Lamp.cpp
 pico/main.py              the same in MicroPython
+lamp/main/main.c          the same for ESP-IDF, with CMakeLists.txt and main/idf_component.yml: a folder for idf.py
 digispark/program.S       the same in assembly, or program.hex for a compiled program
 libraries/Knob/...        libraries, one folder each
 chips/counter/chip.json   chips of one's own, with chip.c, or model.lib for the model of a maker

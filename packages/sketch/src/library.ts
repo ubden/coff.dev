@@ -41,6 +41,8 @@ export interface Library {
   insteadOn?: Record<string, string>;
   /** Why a board cannot use it, by the macros of the board. `before`: the headers that stand above it. */
   lacks?: (macros: Record<string, string>, before?: ReadonlySet<string>) => { tr: string; en: string } | undefined;
+  /** The names that come from it. With `lacks`, a program that uses none of them may include it all the same. */
+  mine?: RegExp;
   /** For the core of a board: names that bring a header along, because `Arduino.h` includes it there. */
   homes?: Record<string, string>;
 }

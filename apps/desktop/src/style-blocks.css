@@ -24,6 +24,7 @@ button.blocks-row:hover { background: var(--raised); }
 .blocks-pin select { width: 100%; height: 30px; padding: 0 6px; }
 .blocks-pin b { padding: 0 7px; font-weight: 500; }
 .blocks-note { font-size: 13px; line-height: 1.42; color: var(--soft); }
+.blocks-list > .blocks-note { padding: 10px 14px 6px; }
 .blocks-note.warn { color: var(--caution); }
 .blocks-note.wrong { color: var(--danger); }
 .blocks-detail > .button { justify-self: start; min-height: 34px; margin-top: 2px; }

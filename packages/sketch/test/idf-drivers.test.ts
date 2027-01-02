@@ -243,7 +243,7 @@ void app_main(void)
   t.run(0.1);
   t.board.send('merhaba', '');
   t.run(0.2);
-  expect(t.text).toMatch(/^I \(1\d\d\) uart_events: \[UART DATA\]: 7\nmerhaba$/);
+  expect(t.text).toMatch(/^I \(0\) uart: queue free spaces: 20\r?\nI \(1\d\d\) uart_events: \[UART DATA\]: 7\r?\nmerhaba$/);
 });
 
 test('a second uart waits for its bytes, and gives up when the time is over', () => {

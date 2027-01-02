@@ -1,5 +1,5 @@
 import { takes } from '../core.ts';
-import { ERRORS } from '../idf/mode.ts';
+import { appOf, ERRORS } from '../idf/mode.ts';
 import { ERROR_CHECKS, errorName } from '../idf/system.ts';
 import type { Library } from '../library.ts';
 import { Ref, type FnRef, type Machine } from '../machine.ts';
@@ -80,6 +80,10 @@ export const ownPoint = (mac: string): string => macText(macBytes(mac).map((b, i
 function init(m: Machine): number {
   takes(m, 500, 500);
   const host = radioOf(m);
+  if (!host && appOf(m)) {
+    m.world.note('espnow wifi', 'ESP-NOW için önce telsiz açılmalı: esp_now_init satırından önce esp_wifi_init, esp_wifi_set_mode(WIFI_MODE_STA) ve esp_wifi_start yaz.', 'ESP-NOW needs the radio to be on: write esp_wifi_init, esp_wifi_set_mode(WIFI_MODE_STA) and esp_wifi_start before esp_now_init.');
+    return ESP_ERR_ESPNOW_INTERNAL;
+  }
   if (!host) {
     const name = m.world.chip.family === 'esp8266' ? 'ESP8266WiFi.h' : 'WiFi.h';
     m.world.note('espnow wifi', `ESP-NOW için önce telsiz açılmalı: #include <${name}> ve esp_now_init'ten önce WiFi.mode(WIFI_STA);`, `ESP-NOW needs the radio to be on: #include <${name}> and WiFi.mode(WIFI_STA); before esp_now_init.`);
@@ -311,14 +315,7 @@ export const ESPNOW_8266: Library = {
   instead: { avr: '', rp2040: '', other: '', esp32: 'esp_now.h' },
 };
 
-/** Names that both of the headers below use. */
-export const ESP_WIFI_TYPES: Library = {
-  code: 'typedef int wifi_interface_t;\ntypedef int wifi_second_chan_t;',
-  constants: { WIFI_IF_STA: 0, WIFI_IF_AP: 1, ESP_IF_WIFI_STA: 0, ESP_IF_WIFI_AP: 1, WIFI_SECOND_CHAN_NONE: 0, WIFI_SECOND_CHAN_ABOVE: 1, WIFI_SECOND_CHAN_BELOW: 2 },
-  needs: ['esp_err.h'],
-};
-
-/** The part of the ESP32 functions for WiFi that programs with ESP-NOW use. */
+/** The part of esp_wifi.h that programs with ESP-NOW use. The rest of that header is in idf/wifi.ts. */
 export const ESP_WIFI: Library = {
   functions: {
     'esp_err_t esp_wifi_get_mac(int interface, uint8_t* mac)': (m: Machine, point: number, to: Ref) => {
@@ -344,5 +341,4 @@ export const ESP_WIFI: Library = {
     },
     'esp_err_t esp_wifi_set_promiscuous(bool on)': () => ESP_OK,
   },
-  needs: ['esp_wifi_types.h'],
 };

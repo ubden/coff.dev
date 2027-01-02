@@ -1,3 +1,4 @@
+import { exactly, long } from '../exact.ts';
 import type { Functions } from '../library.ts';
 import { Ref, type Machine, type Native } from '../machine.ts';
 import { AVR, isNum, sizeOf, typeName, WIDE, type Num, type Type } from '../types.ts';
@@ -28,7 +29,7 @@ const unfit = (m: Machine, t: Type): never =>
 function put(m: Machine, to: DataView, at: number, v: unknown, t: Type): void {
   if (isNum(t)) {
     if (t.float) return t.size === 8 ? to.setFloat64(at, v as number, true) : to.setFloat32(at, v as number, true);
-    if (t.size === 8) return to.setBigInt64(at, BigInt(Math.trunc(v as number)), true);
+    if (t.size === 8) return to.setBigInt64(at, exactly(v as number) ?? BigInt(Math.trunc(v as number)), true);
     for (let i = 0; i < t.size; i++) to.setUint8(at + i, ((v as number) >> (8 * i)) & 255);
   } else if (t.k === 'array') (v as unknown[]).forEach((x, i) => put(m, to, at + i * lengthOf(m, t.of), x, t.of));
   else if (t.k === 'struct') for (const [i, place, type] of fields(m, t)) put(m, to, at + place, (v as unknown[])[i], type);
@@ -46,7 +47,7 @@ function take(m: Machine, from: DataView, at: number, t: Type, old: unknown): un
 }
 function number(from: DataView, at: number, t: Num): number {
   if (t.float) return t.size === 8 ? from.getFloat64(at, true) : from.getFloat32(at, true);
-  if (t.size === 8) return Number(t.signed ? from.getBigInt64(at, true) : from.getBigUint64(at, true));
+  if (t.size === 8) return long(t.signed ? from.getBigInt64(at, true) : from.getBigUint64(at, true));
   if (t.size === 4) return t.signed ? from.getInt32(at, true) : from.getUint32(at, true);
   if (t.size === 2) return t.signed ? from.getInt16(at, true) : from.getUint16(at, true);
   return t.signed ? from.getInt8(at) : from.getUint8(at);

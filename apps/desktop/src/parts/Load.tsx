@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { entries } from 'virtual:catalogue';
 import { loadCopies, useCopies, type Copy } from '../board/backups.ts';
 import type { Wish } from '../board/door.ts';
+import { targetOf } from '../board/idf-build.ts';
 import { watchLive } from '../board/live.ts';
 import { loading, namedBy, type Job, type Tab } from '../board/loading.ts';
 import { endsFor, placesIn, planFor, reachOf } from '../board/pick.ts';
@@ -14,9 +15,11 @@ import { browserSerial } from '../link.ts';
 import { app, useApp, useItem, useText } from '../store.ts';
 import '../style-link.css';
 import '../style-load.css';
+import { FILES } from '../texts-files.ts';
 import { fill, LOAD } from '../texts-load.ts';
 import { T } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
+import { packFolder } from './FolderBox.tsx';
 import { Icon, type IconName } from './Icon.tsx';
 import { Copies, FilesOnBoard, Talk } from './LoadTabs.tsx';
 
@@ -506,17 +509,22 @@ function PickFile({ ends, mine }: { ends: string; mine: DeskBoard | undefined })
   const text = useText();
   const { picked, job, way, target } = loading;
   const input = useRef<HTMLInputElement>(null);
+  const folder = useRef<HTMLInputElement>(null);
   const many = way.kind === 'esp';
+  /** ESP-IDF leaves its files in a folder, with a list of their places. */
+  const idf = way.kind === 'esp' && way.chip !== 'ESP8266' && (!mine || mine.idf !== undefined);
   const microbit = way.kind === 'drive' && way.takes === '.hex';
   const code = mine && app().history.now.items.find((i) => i.uid === mine.uid)?.code;
   const last = way.kind === 'avr' ? LOAD.how3hex : way.kind === 'esp' ? (way.chip === 'ESP8266' ? LOAD.how3bin8266 : LOAD.how3bin) : LOAD.how3uf2;
   return (
     <div className="load-pick">
-      {!microbit && <p>{text(mine?.built ? LOAD.builtHere : LOAD.cannotBuild)}</p>}
+      {!microbit && <p>{text(mine?.built ? LOAD.builtHere : mine?.idf !== undefined ? LOAD.cannotBuildIdf : LOAD.cannotBuild)}</p>}
       {mine?.built?.eeprom && <Remark look="caution" icon="warn" words={LOAD.noEeprom} />}
       <div className="actions">
         {mine?.built && <Button look={picked ? 'soft' : 'main'} icon="code" label={text(LOAD.takeDesk)} disabled={!!job} onClick={() => loading.pick([mine.built!.file])} />}
-        <Button look={picked || mine?.built ? 'soft' : 'main'} icon="open" label={text(picked ? LOAD.pickOther : fill(LOAD.pick, ends))} disabled={!!job} onClick={() => input.current?.click()} />
+        {mine?.idf !== undefined && <Button look={picked ? 'soft' : 'main'} icon="open" label={text(LOAD.pickBuild)} disabled={!!job} onClick={() => folder.current?.click()} />}
+        <Button look={picked || mine?.built || mine?.idf !== undefined ? 'soft' : 'main'} icon="open" label={text(picked ? LOAD.pickOther : fill(LOAD.pick, ends))} disabled={!!job} onClick={() => input.current?.click()} />
+        {idf && !mine && <Button look="soft" icon="open" label={text(LOAD.pickBuild)} disabled={!!job} onClick={() => folder.current?.click()} />}
         {!picked && <span className="quiet">{text(LOAD.pickDrop)}</span>}
       </div>
       <input
@@ -531,6 +539,19 @@ function PickFile({ ends, mine }: { ends: string; mine: DeskBoard | undefined })
           void loading.pickFiles(files);
         }}
       />
+      {idf && (
+        <input
+          ref={folder}
+          type="file"
+          webkitdirectory=""
+          hidden
+          onChange={(e) => {
+            const files = [...(e.target.files ?? [])];
+            e.target.value = '';
+            void loading.pickBuild(files);
+          }}
+        />
+      )}
       {picked && (
         <p className="load-picked">
           <Icon name="good" />
@@ -566,6 +587,8 @@ function PickFile({ ends, mine }: { ends: string; mine: DeskBoard | undefined })
       )}
       {microbit ? (
         <p className="quiet">{text(LOAD.microbitHow)}</p>
+      ) : mine?.idf !== undefined && way.kind === 'esp' ? (
+        <HowIdf folder={mine.idf} chip={way.chip} />
       ) : (
         <details className="load-how">
           <summary>{text(LOAD.how)}</summary>
@@ -578,6 +601,35 @@ function PickFile({ ends, mine }: { ends: string; mine: DeskBoard | undefined })
         </details>
       )}
     </div>
+  );
+}
+
+/** The way from the program on the desk to the files that ESP-IDF builds. */
+function HowIdf({ folder, chip }: { folder: string; chip: string }) {
+  const text = useText();
+  const project = useApp((s) => s.history.now);
+  const items = useApp((s) => s.items);
+  const line = (words: Text, command: string) => {
+    const [before, after] = text(words).split('{}');
+    return (
+      <li>
+        {before}
+        <code>{command}</code>
+        {after}
+      </li>
+    );
+  };
+  return (
+    <details className="load-how">
+      <summary>{text(LOAD.howIdf)}</summary>
+      <ol>
+        {line(LOAD.howIdf1, folder)}
+        {line(LOAD.howIdf2, `idf.py set-target ${targetOf(chip)}`)}
+        {line(LOAD.howIdf3, 'idf.py build')}
+        <li>{text(LOAD.howIdf4)}</li>
+      </ol>
+      <Button icon="save" label={text(FILES.saveZip)} onClick={() => packFolder(project, items, project.name || text(T.untitled))} />
+    </details>
   );
 }
 

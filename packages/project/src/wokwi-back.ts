@@ -2,6 +2,7 @@ import type { Item, PropValues, Text } from '@coff/catalog';
 import { cardBytes } from './card.ts';
 import { languageOf, mainOf } from './files.ts';
 import { programFolders } from './folder.ts';
+import { idfFiles, isIdf } from './idf-folder.ts';
 import { chipFiles } from './own-files.ts';
 import { isModelChip } from './spice-item.ts';
 import { wayOf } from './bends.ts';
@@ -203,9 +204,14 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
 
   files.set('diagram.json', `${JSON.stringify({ version: 1, author: '', editor: 'wokwi', parts, connections, dependencies: {} }, null, 2)}\n`);
 
+  const folders = programFolders(project);
   const boards = project.items.filter((p) => p.code !== undefined && ids.has(p.uid) && runs(items.get(p.item)!));
   boards.forEach((p, i) => {
     const folder = i ? `${ids.get(p.uid)!}/` : '';
+    if (!p.language && isIdf(p.code ?? '', p.files)) {
+      for (const [name, text] of idfFiles(folders.get(p.uid)!, p.code ?? '', p.files ?? [])) files.set(folder + name, text);
+      return;
+    }
     files.set(`${folder}${p.language ? mainOf(p.language) : i ? `${ids.get(p.uid)!}.ino` : 'sketch.ino'}`, p.code ?? '');
     for (const f of p.files ?? []) {
       let name = folder + f.name;
@@ -218,10 +224,13 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
   if (boards.length > 1) tell('O sayfada yalnız ilk kartın programı çalışır. Ötekilerin programları kendi adlarını taşıyan klasörlerde.', 'On that page only the program of the first board runs. Those of the others are in folders with their names.');
 
   const others = project.items.filter((p) => p.code?.trim() && !ids.has(p.uid));
-  const folders = programFolders(project);
   for (const p of others) {
     const folder = folders.get(p.uid)!;
     const language = languageOf(items.get(p.item), p.language);
+    if (language === 'arduino' && isIdf(p.code!, p.files)) {
+      for (const [name, text] of idfFiles(folder, p.code!, p.files ?? [])) files.set(`other-boards/${folder}/${name}`, text);
+      continue;
+    }
     files.set(`other-boards/${folder}/${language === 'arduino' ? `${folder}.ino` : mainOf(language)}`, p.code!);
     for (const f of p.files ?? []) files.set(`other-boards/${folder}/${f.name}`, f.text);
   }

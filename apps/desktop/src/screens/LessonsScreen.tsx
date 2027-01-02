@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { filesOf, kindOf, lessonChips, lessonProject, mainOf, needsOf, type Lesson } from '@coff/project';
+import { filesOf, isIdf, kindOf, lessonChips, lessonProject, mainOf, needsOf, type Lesson } from '@coff/project';
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLesson } from '../content.ts';
@@ -169,6 +169,9 @@ function Program({ name, many, words, written }: { name: string; many: boolean; 
   );
 }
 
+/** With which tool a program gets onto a real board. */
+const toolOf = (language: string | undefined, program: string) => (language === 'python' ? T.codeNotePython : language ? MACHINE.codeNote : /\bvoid\s+app_main\s*\(/.test(program) ? T.codeNoteIdf : T.codeNote);
+
 function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undefined }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
@@ -251,8 +254,8 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
                 {text(T.code)}
                 {main && `: ${names.get(main.uid)}`}
               </h2>
-              <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : lesson.language ? MACHINE.codeNote : T.codeNote)}</p>
-              <Program name={mainOf(lesson.language)} many={further.length > 0 || lesson.language === 'assembly'} words={code[lang]} written={lesson.language ?? false} />
+              <p className="quiet">{text(toolOf(lesson.language, code[lang]))}</p>
+              <Program name={mainOf(lesson.language, isIdf(code[lang]))} many={further.length > 0 || lesson.language === 'assembly'} words={code[lang]} written={lesson.language ?? false} />
               {further.map((f) => (
                 <Program key={f.name} name={f.name} many words={f.text} written={kindOf(f.name) === 'python' ? 'python' : kindOf(f.name) === 'assembly' && 'assembly'} />
               ))}
@@ -272,7 +275,7 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
               <h2>
                 {text(T.code)}: {names.get(i.uid)}
               </h2>
-              {i.language !== lesson.language && <p className="quiet">{text(i.language === 'python' ? T.codeNotePython : i.language ? MACHINE.codeNote : T.codeNote)}</p>}
+              {toolOf(i.language, i.code!) !== (code && toolOf(lesson.language, code[lang])) && <p className="quiet">{text(toolOf(i.language, i.code!))}</p>}
               <pre className="code">
                 <code>
                   <Ink pieces={highlight(i.code!, i.language === 'python' || i.language === 'assembly' ? i.language : false)} />

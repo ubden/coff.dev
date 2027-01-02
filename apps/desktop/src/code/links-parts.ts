@@ -1,11 +1,13 @@
 import { chipsBeside, fold, type Item, type Text } from '@coff/catalog';
 import { fitPart, type End } from '@coff/project';
+import { isApp } from '@coff/sketch';
 import { LIST, MORE } from '../texts-links-code.ts';
 import { addBlock, blocksFor, isHere, partsFor, slotsOf } from './blocks.ts';
 import { chipsOn, keyName, lightName, wordsFor } from './links-aboard.ts';
 import { kitFor } from './links-acts.ts';
 import { endsOf, freeFor, jobOf, onBus, pinName, plainly, shortName, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { hereAt, type Here } from './links-here.ts';
+import { idfCompose, idfKit } from './links-idf-parts.ts';
 import { Names, type Act, type Kit, type Part } from './links-kit.ts';
 import { partsAboard } from './links-microbit.ts';
 import { namesOf } from './links-pins.ts';
@@ -146,14 +148,15 @@ export function partOffers(desk: Desk, read: Read, here: Here, lang: 'tr' | 'en'
   // Ready blocks look for their pins themselves. With several parts of this name they would stand there once for each.
   const found = close.filter((p) => !p.own || p.own === 'chip');
   const alone = here.command && found.length === 1 ? found[0] : undefined;
+  const app = !read.python && isApp(read.source);
   const rows = close.flatMap((part): Offer[] => {
-    const kit = kitFor(part, read, lang);
+    const kit = app ? idfKit(part, read, lang) : kitFor(part, read, lang);
     const group: Text = part.own ? { tr: `${part.name.tr}, ${pinsText(part).tr}`, en: `${part.name.en}, ${pinsText(part).en}` } : { tr: `${part.name.tr}, ${part.wires ? LIST.notWired.tr : pinsText(part).tr}`, en: `${part.name.en}, ${part.wires ? LIST.notWired.en : pinsText(part).en}` };
     const shows = part.ends ?? showsOf(desk, part);
-    const missing = kit ? lacking(kit, read) : {};
+    const missing = kit ? (app ? kit : lacking(kit, read)) : {};
     const adds = [...(missing.include ?? []).map((h) => (read.python ? h.replace(/^(\w+)\.(\w+|\*)$/, 'from $1 import $2').replace(/^\w+$/, 'import $&') : `#include <${h}>`)), ...[missing.top, missing.setup, missing.below].flatMap((s) => s?.split('\n').filter((l) => /^\S/.test(l) && l !== '}') ?? [])].map((l) => l.replace(/\s*(?:\/\/|#(?!include)).*$/, '').replace(/ \{$/, ''));
     const info = [...(part.wires ? [LIST.missingWire(part.wires)] : []), ...(adds.length ? [LIST.adds(adds)] : [])].reduce<Text | undefined>((a, b) => (a ? joinText(a, b) : b), undefined);
-    const row = (act: Act, label: string, extra?: Text): Offer => ({ label: fitting(label, act.say[lang]), detail: act.say, ...(info && { info }), shows, group: extra ?? group, apply: (source, from, to) => compose(source, from, to, desk.place, missing, act) });
+    const row = (act: Act, label: string, extra?: Text): Offer => ({ label: fitting(label, act.say[lang]), detail: act.say, ...(info && { info }), shows, group: extra ?? group, apply: (source, from, to) => (app ? idfCompose(source, from, to, read.pins.bodies, missing, act) : compose(source, from, to, desk.place, missing, act)) });
     const acts = (kit?.acts ?? []).filter((a) => here.command || a.value !== undefined);
     // A value shows without its variable: the row is narrow, and what it means has to fit behind it.
     const offers = acts.map((a) => row(a, a.value ?? telling(a.code!, acts.flatMap((o) => (o !== a && o.code ? [o.code] : [])))));

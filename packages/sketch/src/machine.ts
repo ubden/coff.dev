@@ -344,6 +344,8 @@ export interface Wait {
   late?: unknown;
   /** The function that waits gives no value. */
   silent?: boolean;
+  /** It only lets the time go by and holds its core: a task below it gets no turn there. */
+  busy?: boolean;
 }
 
 /** Microseconds between two looks at pins that call a function when they change. */
@@ -456,6 +458,12 @@ export class Machine {
   rest(): void {
     this.turn = undefined;
     this.wait = { until: Infinity };
+  }
+
+  /** Goes round an empty loop for ever. Other tasks go on, but those below this one get no turn on its core. */
+  spin(): void {
+    if (this.turn) this.wait = { until: Infinity, busy: true };
+    else this.rest();
   }
 
   /** Goes on with another function that runs beside this one. Gives this one, to come back to it. */

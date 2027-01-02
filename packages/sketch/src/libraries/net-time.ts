@@ -1,6 +1,7 @@
 import { putChars } from '../core.ts';
 import type { Library } from '../library.ts';
-import { Ref, type Machine } from '../machine.ts';
+import { Ref, type Machine, type World } from '../machine.ts';
+import { askedFor, bornOf, wokenBy } from '../sleep.ts';
 import { STRING } from '../types.ts';
 import { chars, clock, hostOf, poll, until } from './net-base.ts';
 import { wayOut } from './net-why.ts';
@@ -28,32 +29,76 @@ interface Clock {
   ahead: number | undefined;
   asked: boolean;
   server: string;
+  /** adjtime(…): the seconds that are still to be made good, and since when. */
+  slew?: { from: number; rest: number };
 }
 const clocks = new WeakMap<Machine, Clock>();
+/** The clock goes on while the chip sleeps, and when the program starts the board again. */
+const nights = new WeakMap<World, { ahead: number; born: number }>();
+/** What the last program on this chip knew of the time. After the button or the plug nobody knows anything. */
+const carried = (m: Machine): number | undefined => {
+  const night = nights.get(m.world);
+  return (wokenBy(m) || askedFor(m)) && night?.born === bornOf(m) ? night.ahead : undefined;
+};
 const clockIn = (m: Machine): Clock => {
   let c = clocks.get(m);
-  if (!c) clocks.set(m, (c = { zone: { offset: 0, name: 'GMT' }, ahead: undefined, asked: false, server: '' }));
+  if (!c) clocks.set(m, (c = { zone: { offset: 0, name: 'GMT' }, ahead: carried(m), asked: false, server: '' }));
   return c;
 };
 
+/** Sets the clock of the board: seconds since 1970. */
+export function setClock(m: Machine, seconds: number): void {
+  const ahead = seconds - clock(m);
+  clockIn(m).ahead = ahead;
+  delete clockIn(m).slew;
+  nights.set(m.world, { ahead, born: bornOf(m) });
+}
+
+/** A clock that is set slowly gains or loses 1/64 second with each second. */
+const SLOWLY = 1 / 64;
+/** What adjtime(…) has done so far. Gives the seconds that are left. */
+function slewed(m: Machine): number {
+  const c = clockIn(m);
+  if (!c.slew) return 0;
+  const { from, rest } = c.slew;
+  const step = Math.min(Math.abs(rest), (clock(m) - from) * SLOWLY) * Math.sign(rest);
+  c.ahead = (c.ahead ?? 0) + step;
+  nights.set(m.world, { ahead: c.ahead, born: bornOf(m) });
+  c.slew = { from: clock(m), rest: rest - step };
+  if (Math.abs(c.slew.rest) < 1e-6) delete c.slew;
+  return c.slew?.rest ?? 0;
+}
+/** Sets the clock bit by bit, so that no moment comes twice and none is left out. False: that is too far. */
+export function slewClock(m: Machine, seconds: number): boolean {
+  if (Math.abs(Math.trunc(seconds)) > 2146) return false;
+  slewed(m);
+  const c = clockIn(m);
+  c.ahead ??= -bornOf(m);
+  c.slew = { from: clock(m), rest: seconds };
+  return true;
+}
+export const clockLeft = (m: Machine): number => slewed(m);
+
 /** Whether a time server can be reached: over the network at home, not over one that a board has opened. */
-export function timeServer(m: Machine): boolean {
+export function timeServer(m: Machine, server = clockIn(m).server): boolean {
   const { net } = m.world;
   net.tend(clock(m));
   const { link } = hostOf(m);
-  if (!link || !wayOut(m.world, hostOf(m), 'time', clockIn(m).server || 'pool.ntp.org')) return false;
+  if (!link || !wayOut(m.world, hostOf(m), 'time', server || 'pool.ntp.org')) return false;
   m.world.note('time from', 'Saat burada internetten değil, bilgisayarının saatinden gelir. Gerçek kartta internetteki bir saat sunucusundan gelir.', 'The time here comes from the clock of your computer, not from the internet. On a real board it comes from a time server on the internet.');
   return true;
 }
 
 /** Seconds since 1970, as the board has them. Without a time server it counts from its start. */
-function now(m: Machine): number {
+export function clockNow(m: Machine): number {
   const c = clockIn(m);
   const { link } = hostOf(m);
   // The board asks by itself again and again until it is in a network.
-  if (c.ahead === undefined && c.asked && link && clock(m) >= link.since + ANSWER && timeServer(m)) c.ahead = m.world.net.time(hostOf(m), c.server, clock(m) - ANSWER) - clock(m);
-  return Math.floor(c.ahead === undefined ? m.time / 1e6 : c.ahead + clock(m));
+  if (c.ahead === undefined && c.asked && link && clock(m) >= link.since + ANSWER && timeServer(m)) setClock(m, m.world.net.time(hostOf(m), c.server, clock(m) - ANSWER));
+  if (c.slew) slewed(m);
+  return (c.ahead ?? -bornOf(m)) + clock(m);
 }
+const now = (m: Machine): number => Math.floor(clockNow(m));
 
 const utc = (year: number, month: number, day: number): number => Date.UTC(year, month, day) / 1000;
 /** Moment of the turn in a year, by the clock on the wall. */
@@ -182,7 +227,11 @@ const known = (time: number): boolean => time > 1_451_606_400;
 /** The clock of the C language, set over the network. */
 export const TIME: Library = {
   code: `struct tm { int tm_sec; int tm_min; int tm_hour; int tm_mday; int tm_mon; int tm_year; int tm_wday; int tm_yday; int tm_isdst; };
-struct timeval { long tv_sec; long tv_usec; };`,
+#if CONFIG_ESP_MAIN_TASK_STACK_SIZE
+struct timeval { time_t tv_sec; long tv_usec; };
+#else
+struct timeval { long tv_sec; long tv_usec; };
+#endif`,
   functions: {
     'void configTime(long offset, int summer, text server, text server2 = "", text server3 = "")': (m: Machine, offset: number, summer: number, server: string) => start(m, { offset: offset + summer, name: '' }, server),
     'void configTime(text zone, text server, text server2 = "", text server3 = "")': (m: Machine, zone: string, server: string) => start(m, readZone(zone), server),
@@ -235,12 +284,21 @@ struct timeval { long tv_sec; long tv_usec; };`,
     'char* asctime(const tm* from)': (m: Machine, from: unknown) => chars(`${writeTime('%c', list(m, from))}\n`),
     'char* ctime(const time_t* time)': (m: Machine, r: Ref) => chars(`${writeTime('%c', here(m, r.at[r.i] as number))}\n`),
     'int gettimeofday(timeval* to, void* zone)': (m: Machine, to: Ref) => {
-      const time = now(m);
-      (to.at[to.i] as number[]).splice(0, 2, time, Math.floor(m.time % 1e6));
+      const time = clockNow(m);
+      (to.at[to.i] as number[]).splice(0, 2, Math.floor(time), Math.floor((time % 1) * 1e6));
       return 0;
     },
+    'int adjtime(const timeval* by, timeval* left)': (m: Machine, by: unknown, left: unknown) => {
+      if (left instanceof Ref) {
+        const rest = clockLeft(m);
+        Object.assign(left.at[left.i] as number[], [Math.trunc(rest), Math.round((rest % 1) * 1e6)]);
+      }
+      const [s, us] = by instanceof Ref ? (by.at[by.i] as number[]) : [];
+      return s === undefined || slewClock(m, s + us! / 1e6) ? 0 : -1;
+    },
     'int settimeofday(const timeval* from, void* zone)': (m: Machine, from: Ref) => {
-      clockIn(m).ahead = (from.at[from.i] as number[])[0]! - clock(m);
+      const [seconds, micros] = from.at[from.i] as [number, number];
+      setClock(m, seconds + micros / 1e6);
       return 0;
     },
   },

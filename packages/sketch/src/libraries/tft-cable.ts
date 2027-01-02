@@ -159,8 +159,8 @@ export class Cable {
     this.spend(m, 2 * count);
   }
 
-  /** Looks for the usual mistakes: wires on other pins than in the program, the library of another chip, no light. */
-  check(m: Machine, kind: string): void {
+  /** Looks for the usual mistakes: wires on other pins than in the program, the library of another chip, no light. `made`: what fits each chip. */
+  check(m: Machine, kind: string, made: Record<string, string> = MADE_FOR): void {
     const { bus, chip } = m.world;
     const { clock } = this.lines(m);
     const device = bus.at(clock).find((c) => c.device instanceof SpiScreen && c.device.ports[0]?.clock === c.pin)?.device;
@@ -182,8 +182,8 @@ export class Cable {
       else m.world.note(key, `${tr}: ${id} ucu ${name(now)} pinine bağlı, program ise ${name(n)} pinini kullanıyor.`, `${en}: its ${id} is connected to ${name(now)}, but the program uses pin ${name(n)}.`);
     }
     if (works.as !== kind) {
-      const right = MADE_FOR[works.as]!;
-      m.world.note(`screen ${uid} chip`, `${tr}: çipi ${works.as.toUpperCase()}, program ise ${kind.toUpperCase()} çipinin kütüphanesini kullanıyor. ${right} ile dene.`, `${en}: its chip is the ${works.as.toUpperCase()}, but the program uses the library for the ${kind.toUpperCase()}. Try it with ${right}.`);
+      const right = made[works.as];
+      m.world.note(`screen ${uid} chip`, `${tr}: çipi ${works.as.toUpperCase()}, program ise ${kind.toUpperCase()} çipinin kütüphanesini kullanıyor. ${right ? `${right} ile dene.` : 'Bu çip için burada bir sürücü yok, çipi uyan bir ekran seç.'}`, `${en}: its chip is the ${works.as.toUpperCase()}, but the program uses the library for the ${kind.toUpperCase()}. ${right ? `Try it with ${right}.` : 'There is no driver for this chip here, so choose a display whose chip fits.'}`);
     }
     const light = jobOf(works, 'light')[0];
     if (light !== undefined && device instanceof Panel && device.dark && leads(light) === undefined)

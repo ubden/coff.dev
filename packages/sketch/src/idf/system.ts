@@ -1,4 +1,5 @@
 import { format, takes, toConsole, wait } from '../core.ts';
+import { behind } from '../core-c.ts';
 import { chars } from '../libraries/net-base.ts';
 import { bytesAt, putAt } from '../libraries/store-bytes.ts';
 import { background, forget } from '../libraries/tools-help.ts';
@@ -6,8 +7,13 @@ import type { Functions, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
 import { memory as bytes } from '../memory.ts';
 import { extra, extraFree, extraSize, giveBack } from '../psram.ts';
+import { askedFor, startAgain, wokenBy } from '../sleep.ts';
+import { crew } from '../tasks.ts';
 import type { Type } from '../types.ts';
+import { megahertz } from './chips.ts';
+import { textIn } from './kit.ts';
 import { appOf, ERRORS, VERSION } from './mode.ts';
+import { FIXED_MAC } from './packets.ts';
 
 const { ESP_OK: OK, ESP_ERR_INVALID_ARG: WRONG, ESP_ERR_INVALID_STATE: STATE } = ERRORS;
 
@@ -45,7 +51,7 @@ function shown(m: Machine, tag: string, level: number): boolean {
   }
   return level <= app.most && level <= levelOf(m, tag);
 }
-const line = (level: number) => (m: Machine, tag: string, pattern: string, ...values: unknown[]): void => {
+export const line = (level: number) => (m: Machine, tag: string, pattern: string, ...values: unknown[]): void => {
   if (shown(m, tag, level)) say(m, `${LETTERS[level]} (${stamp(m)}) ${tag}: ${format(m, pattern, values)}\n`);
 };
 /** Bytes as a table: 16 in a line. */
@@ -68,6 +74,7 @@ export const LOG: Library = {
     'void ESP_LOG_LEVEL(int level, text tag, text pattern, ...)': (m: Machine, level: number, tag: string, pattern: string, ...values: unknown[]) => line(level)(m, tag, pattern, ...values),
     'void ESP_LOG_LEVEL_LOCAL(int level, text tag, text pattern, ...)': (m: Machine, level: number, tag: string, pattern: string, ...values: unknown[]) => line(level)(m, tag, pattern, ...values),
     'void esp_log_write(int level, text tag, text pattern, ...)': (m: Machine, level: number, tag: string, pattern: string, ...values: unknown[]) => void (shown(m, tag, level) && say(m, format(m, pattern, values))),
+    'void esp_log_writev(int level, text tag, text pattern, void* list)': (m: Machine, level: number, tag: string, pattern: string, list: unknown) => void (shown(m, tag, level) && say(m, format(m, pattern, behind(m, list)))),
     'void esp_log_level_set(text tag, int level)': (m: Machine, tag: string, level: number) => {
       const own = levels.get(m) ?? new Map<string, number>();
       // "*" is for everybody, also for those that had a level of their own.
@@ -102,6 +109,12 @@ const check = (stops: boolean) => (m: Machine, code: number): number => {
 export const ERROR_CHECKS: Functions = {
   'void ESP_ERROR_CHECK(int code)': check(true),
   'int ESP_ERROR_CHECK_WITHOUT_ABORT(int code)': check(false),
+  // The struct in which the thing at this address is a field.
+  'void* __holder(void* part)': (_m: Machine, part: unknown) => (part instanceof Ref ? new Ref([part.at], 0) : part),
+  'void __assert_func(text file, int line, text name, text what)': (m: Machine, file: string, at: number, name: string, what: string) => {
+    say(m, `\nassert failed: ${name} ${file}:${at} (${what})\n`);
+    return m.stop(`assert programı durdurdu: "${what}" doğru değil. Gerçek kart burada bunu yazar ve baştan başlar.`, `assert stopped the program: "${what}" is not true. A real board prints this here and starts again.`);
+  },
   'const char* esp_err_to_name_r(int code, char* to, size_t room)': (_m: Machine, code: number, to: Ref) => {
     [...errorName(code), ''].forEach((c, i) => (to.at[to.i + i] = c ? c.charCodeAt(0) : 0));
     return to;
@@ -118,18 +131,27 @@ class Alarm {
   every = 0;
   due = 0;
   place: number | undefined;
-  constructor(run: FnRef, value: unknown) {
+  /** What esp_timer_dump tells: how often it was started, how often it called, and how long the function took in all. */
+  armed = 0;
+  calls = 0;
+  took = 0;
+  readonly name: string;
+  constructor(run: FnRef, value: unknown, name: string) {
     this.run = run;
     this.value = value;
+    this.name = name;
   }
   start(m: Machine, us: number, every: number): number {
     if (this.place !== undefined) return STATE;
+    this.armed++;
     this.set(m, us, every);
     this.place = background(m, () => {
       if (m.time < this.due) return;
       if (this.every) this.due += this.every;
       else this.stop(m);
-      m.call(this.run, this.value);
+      this.calls++;
+      const from = m.time;
+      m.serve(this.run, [this.value], () => (this.took += m.time - from));
     });
     return OK;
   }
@@ -146,6 +168,27 @@ class Alarm {
     return OK;
   }
 }
+/** All of a program, until it deletes them. */
+const alarms = new WeakMap<Machine, Alarm[]>();
+const alarmsOf = (m: Machine): Alarm[] => {
+  let all = alarms.get(m);
+  if (!all) alarms.set(m, (all = []));
+  return all;
+};
+/** The list that esp_timer_dump writes. Without CONFIG_ESP_TIMER_PROFILING it has only those that run, and no names. */
+function dumped(m: Machine): string {
+  const all = alarmsOf(m);
+  const counts = !!appOf(m)?.set['CONFIG_ESP_TIMER_PROFILING'];
+  const on = all.filter((a) => a.place !== undefined).sort((a, b) => a.due - b.due);
+  const name = (a: Alarm): string => `timer@0x${(0x3ffb5000 + 48 * all.indexOf(a)).toString(16)}`;
+  const line = (...words: [text: unknown, width: number][]): string => `${words.map(([text, width]) => String(text).padEnd(width)).join('  ')}\n`;
+  const head = ['Period', 'Alarm', ...(counts ? ['Times_armed', 'Times_trigg', 'Times_skip', 'Cb_exec_time'] : [])];
+  const row = (a: Alarm): string => {
+    const due = a.place === undefined ? 0 : Math.floor(a.due);
+    return counts ? line([a.name.slice(0, 20) || name(a), 20], [a.every, 10], [due, 12], [a.armed, 12], [a.calls, 12], [0, 12], [Math.round(a.took), 12]) : line([name(a), 20], [a.every, 10], [due, 12]);
+  };
+  return `Timer stats:\n${line(['Name', 20], ...head.map((word, i): [string, number] => [word, i ? 12 : 10]))}${[...on, ...(counts ? all.filter((a) => a.place === undefined) : [])].map(row).join('')}`;
+}
 const alarmOf = (m: Machine, h: unknown): Alarm => {
   const it = h instanceof Ref ? (h.at[h.i] as unknown[])[0] : undefined;
   return it instanceof Alarm ? it : m.stop('Zamanlayıcı daha yok: önce esp_timer_create(…) yazılmalı.', 'The timer is not there yet: esp_timer_create(…) has to come first.');
@@ -157,10 +200,12 @@ const tell = (to: unknown, value: number): number => {
 
 export const TIMER: Library = {
   functions: {
-    'esp_err_t esp_timer_create(const esp_timer_create_args_t* args, esp_timer_handle_t* to)': (_m: Machine, args: Ref, to: Ref) => {
-      const [run, value] = args.at[args.i] as unknown[];
+    'esp_err_t esp_timer_create(const esp_timer_create_args_t* args, esp_timer_handle_t* to)': (m: Machine, args: Ref, to: Ref) => {
+      const [run, value, , name] = args.at[args.i] as unknown[];
       if (!(run instanceof FnRef)) return WRONG;
-      to.at[to.i] = new Ref([[new Alarm(run, value)]], 0);
+      const alarm = new Alarm(run, value, name instanceof Ref ? textIn(name.at.slice(name.i, name.i + 32)) : '');
+      alarmsOf(m).push(alarm);
+      to.at[to.i] = new Ref([[alarm]], 0);
       return OK;
     },
     'esp_err_t esp_timer_start_once(esp_timer_handle_t timer, uint64_t us)': (m: Machine, h: unknown, us: number) => alarmOf(m, h).start(m, us, 0),
@@ -170,7 +215,13 @@ export const TIMER: Library = {
       return a.place === undefined ? STATE : (a.set(m, us, a.every && us), OK);
     },
     'esp_err_t esp_timer_stop(esp_timer_handle_t timer)': (m: Machine, h: unknown) => alarmOf(m, h).stop(m),
-    'esp_err_t esp_timer_delete(esp_timer_handle_t timer)': (m: Machine, h: unknown) => (alarmOf(m, h).place === undefined ? OK : STATE),
+    'esp_err_t esp_timer_delete(esp_timer_handle_t timer)': (m: Machine, h: unknown) => {
+      const alarm = alarmOf(m, h);
+      if (alarm.place !== undefined) return STATE;
+      alarms.set(m, alarmsOf(m).filter((a) => a !== alarm));
+      return OK;
+    },
+    'esp_err_t esp_timer_dump(any stream)': (m: Machine, stream: unknown) => (stream && say(m, dumped(m)), OK),
     'bool esp_timer_is_active(esp_timer_handle_t timer)': (m: Machine, h: unknown) => Number(alarmOf(m, h).place !== undefined),
     'esp_err_t esp_timer_get_period(esp_timer_handle_t timer, uint64_t* to)': (m: Machine, h: unknown, to: Ref) => tell(to, alarmOf(m, h).every),
     'esp_err_t esp_timer_get_expiry_time(esp_timer_handle_t timer, uint64_t* to)': (m: Machine, h: unknown, to: Ref) => tell(to, Math.floor(alarmOf(m, h).due)),
@@ -186,6 +237,12 @@ struct esp_timer_create_args_t { esp_timer_cb_t callback; void *arg; esp_timer_d
 // ---- esp_system.h, esp_chip_info.h, esp_mac.h, esp_random.h, esp_heap_caps.h and others about the chip itself
 
 /** Number of a chip in esp_chip_info.h, and the version of its silicon that most boards have. */
+/** A delay that keeps the processor: tasks with a lower number wait as well. */
+const stand = (m: Machine, us: number): number => {
+  wait(m, us);
+  m.wait!.busy = true;
+  return 0;
+};
 const CHIPS: Record<string, [model: number, revision: number]> = { esp32: [1, 301], 'esp32-s2': [2, 0], 'esp32-s3': [9, 2], 'esp32-c3': [5, 4], 'esp32-c2': [12, 200], 'esp32-c6': [13, 1], 'esp32-h2': [16, 1], 'esp32-p4': [18, 100], 'esp32-c61': [20, 100], 'esp32-c5': [23, 100] };
 const WIFI = 2;
 const [BLE, CLASSIC, THREAD] = [16, 32, 64];
@@ -218,15 +275,31 @@ export const VERSIONS: Library = {
 /** esp_system.h */
 export const SYSTEM: Library = {
   functions: {
-    'int esp_reset_reason()': () => 1,
+    'int esp_reset_reason()': (m: Machine) => (wokenBy(m) ? 8 : askedFor(m) || 1),
     'uint32_t esp_get_free_heap_size()': (m: Machine) => room(m, 0),
     'uint32_t esp_get_free_internal_heap_size()': () => 290_000,
     'uint32_t esp_get_minimum_free_heap_size()': (m: Machine) => room(m, 0) - 5_000,
+    'void __start_again()': (m: Machine) => startAgain(m),
     'void esp_system_abort(text why)': (m: Machine, why: string) => m.stop(`Program burada durdu: ${why}`, `The program stopped here: ${why}`),
-    'esp_err_t esp_register_shutdown_handler(any run)': () => OK,
   },
   constants: Object.fromEntries(['UNKNOWN', 'POWERON', 'EXT', 'SW', 'PANIC', 'INT_WDT', 'TASK_WDT', 'WDT', 'DEEPSLEEP', 'BROWNOUT', 'SDIO'].map((name, i) => [`ESP_RST_${name}`, i])),
-  code: 'typedef int esp_reset_reason_t;',
+  code: `
+typedef int esp_reset_reason_t;
+typedef void (*shutdown_handler_t)(void);
+static shutdown_handler_t __last_words[5];
+esp_err_t esp_register_shutdown_handler(shutdown_handler_t run) {
+  for (int i = 0; i < 5; i++) if (__last_words[i] == run) return ESP_ERR_INVALID_STATE;
+  for (int i = 0; i < 5; i++) if (!__last_words[i]) { __last_words[i] = run; return ESP_OK; }
+  return ESP_ERR_NO_MEM;
+}
+esp_err_t esp_unregister_shutdown_handler(shutdown_handler_t run) {
+  for (int i = 0; i < 5; i++) if (__last_words[i] == run) { __last_words[i] = NULL; return ESP_OK; }
+  return ESP_ERR_INVALID_STATE;
+}
+void esp_restart(void) {
+  for (int i = 4; i >= 0; i--) if (__last_words[i]) __last_words[i]();
+  __start_again();
+}`,
   needs: ['esp_err.h', 'esp_idf_version.h'],
 };
 /** esp_chip_info.h */
@@ -247,11 +320,11 @@ export const CHIP_INFO: Library = {
 /** esp_mac.h */
 export const MAC: Library = {
   functions: {
-    'esp_err_t esp_read_mac(any to, int kind)': (m: Machine, to: unknown, t: Type, kind: number) => (kind < 0 || kind > 3 ? WRONG : (putAt(m, to, t, address(m, kind)), OK)),
+    'esp_err_t esp_read_mac(any to, int kind)': (m: Machine, to: unknown, t: Type, kind: number) => (kind < 0 || kind > 6 || kind === 4 ? WRONG : (putAt(m, to, t, address(m, kind > 3 ? 0 : kind)), OK)),
     ...Object.fromEntries(['esp_efuse_mac_get_default', 'esp_base_mac_addr_get'].map((name) => [`esp_err_t ${name}(any to)`, (m: Machine, to: unknown, t: Type) => (putAt(m, to, t, address(m, 0)), OK)])),
-    'esp_err_t esp_base_mac_addr_set(any from)': () => OK,
+    ...FIXED_MAC,
   },
-  constants: { ESP_MAC_WIFI_STA: 0, ESP_MAC_WIFI_SOFTAP: 1, ESP_MAC_BT: 2, ESP_MAC_ETH: 3 },
+  constants: { ESP_MAC_WIFI_STA: 0, ESP_MAC_WIFI_SOFTAP: 1, ESP_MAC_BT: 2, ESP_MAC_ETH: 3, ESP_MAC_IEEE802154: 4, ESP_MAC_BASE: 5, ESP_MAC_EFUSE_FACTORY: 6 },
   code: 'typedef int esp_mac_type_t;',
   needs: ['esp_err.h'],
 };
@@ -264,8 +337,8 @@ export const RANDOM: Library = {
 /** esp_rom_sys.h */
 export const ROM: Library = {
   functions: {
-    'void esp_rom_delay_us(uint32_t us)': (m: Machine, us: number) => wait(m, us),
-    'void ets_delay_us(uint32_t us)': (m: Machine, us: number) => wait(m, us),
+    'void esp_rom_delay_us(uint32_t us)': stand,
+    'void ets_delay_us(uint32_t us)': stand,
     'int esp_rom_printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => {
       const text = format(m, pattern, values);
       say(m, text);
@@ -298,17 +371,22 @@ export const PSRAM: Library = {
   },
   needs: ['esp_err.h'],
 };
+/** Megabytes of flash in the module. */
+const physical = (m: Machine): number => (m.world.chip.set?.flash ? m.world.chip.set.flash / 1_048_576 : m.world.chip.model === 'esp32-s3' ? 8 : 4);
 /** esp_flash.h */
 export const FLASH: Library = {
   functions: {
-    'esp_err_t esp_flash_get_size(void* chip, uint32_t* to)': (m: Machine, _chip: unknown, to: Ref) => tell(to, (m.world.chip.model === 'esp32-s3' ? 8 : 4) * 1_048_576),
+    // What the project counts on, which the program file tells the chip. A project that chose nothing has 2 MB, also on a module with more.
+    'esp_err_t esp_flash_get_size(void* chip, uint32_t* to)': (m: Machine, _chip: unknown, to: Ref) => tell(to, (appOf(m)?.flash ?? physical(m)) * 1_048_576),
+    'esp_err_t esp_flash_get_physical_size(void* chip, uint32_t* to)': (m: Machine, _chip: unknown, to: Ref) => tell(to, physical(m) * 1_048_576),
   },
   needs: ['esp_err.h'],
 };
 /** esp_cpu.h */
 export const CPU: Library = {
   functions: {
-    'uint32_t esp_cpu_get_cycle_count()': (m: Machine) => Math.floor(m.time * (/c3|c6|h2/.test(m.world.chip.model) ? 160 : 240)) % 4294967296,
+    'uint32_t esp_cpu_get_cycle_count()': (m: Machine) => Math.floor(m.time * megahertz(m)) % 4294967296,
+    'int esp_cpu_get_core_id()': (m: Machine) => crew(m).core,
   },
 };
 /** esp_intr_alloc.h */
@@ -317,4 +395,5 @@ export const INTERRUPTS: Library = {
     'int esp_intr_alloc(int source, int flags, any run, void* value, void* handle)': (m: Machine) => m.stop('esp_intr_alloc burada yok. Pinler için gpio_isr_handler_add, zaman için esp_timer kullan.', 'esp_intr_alloc is not here. Use gpio_isr_handler_add for pins and esp_timer for time.'),
   },
   constants: { ESP_INTR_FLAG_LEVEL1: 2, ESP_INTR_FLAG_LEVEL2: 4, ESP_INTR_FLAG_LEVEL3: 8, ESP_INTR_FLAG_SHARED: 256, ESP_INTR_FLAG_EDGE: 512, ESP_INTR_FLAG_IRAM: 1024, ESP_INTR_FLAG_LOWMED: 14 },
+  code: 'typedef void *intr_handle_t;',
 };

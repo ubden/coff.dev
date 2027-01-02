@@ -1,6 +1,8 @@
 import { memory, onlyListens, takes } from '../core.ts';
+import { hold, wakesAt } from '../esp.ts';
 import type { Functions, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
+import { refuse } from './help.ts';
 import { ERRORS } from './mode.ts';
 
 /** driver/gpio.h: the pins as ESP-IDF sees them. Names and numbers from hal/gpio_types.h. */
@@ -90,6 +92,22 @@ const pull = (m: Machine, n: number, up: boolean | undefined, down: boolean | un
   return OK;
 };
 
+/** For parts of the chip that drive pins by themselves: a pin keeps its resistors, and one with an open drain is only let go. */
+export function directs(m: Machine, n: number, into: boolean, out: boolean): void {
+  const leg = legOf(m, n);
+  if (!leg) return;
+  leg.mode = (into ? INPUT : 0) | (out ? OUTPUT : 0) | (leg.mode & DRAIN);
+  leg.level = 0;
+  show(m, n, leg);
+}
+export function drives(m: Machine, n: number, high: boolean): void {
+  const leg = pinsOf(m).legs.get(n);
+  if (!leg) return;
+  leg.level = high ? 1 : 0;
+  show(m, n, leg);
+}
+const change = (m: Machine, n: number, on: number, off: number): number => turn(m, n, ((legOf(m, n)?.mode ?? 0) | on) & ~off);
+
 /** Rising, falling and both as the rest of the core counts them. */
 const KINDS = [0, 3, 2, 1, 4, 5];
 /** Tells the core when to call the function of a pin. */
@@ -153,7 +171,13 @@ const PIN: Functions = {
   'esp_err_t gpio_pulldown_en(gpio_num_t pin)': (m: Machine, n: number) => pull(m, n, undefined, true),
   'esp_err_t gpio_pulldown_dis(gpio_num_t pin)': (m: Machine, n: number) => pull(m, n, undefined, false),
   'esp_err_t gpio_set_drive_capability(gpio_num_t pin, int strength)': () => OK,
-  ...Object.fromEntries(['gpio_hold_en', 'gpio_hold_dis', 'gpio_sleep_sel_dis', 'gpio_sleep_sel_en', 'gpio_wakeup_disable'].map((name) => [`esp_err_t ${name}(gpio_num_t pin)`, () => OK])),
+  ...Object.fromEntries([['gpio_hold_en', true] as const, ['gpio_hold_dis', false] as const].map(([name, on]) => [`esp_err_t ${name}(gpio_num_t pin)`, (m: Machine, n: number) => (hold(m, n, on), OK)])),
+  'esp_err_t gpio_wakeup_enable(gpio_num_t pin, int kind)': (m: Machine, n: number, kind: number) => {
+    if (kind !== 4 && kind !== 5) return refuse(m, 'gpio', 'gpio_wakeup_enable', `GPIO wakeup only supports level mode, but edge mode set. gpio_num:${n}`, WRONG, 'Uyandıran pin için GPIO_INTR_LOW_LEVEL ya da GPIO_INTR_HIGH_LEVEL yaz.', 'Write GPIO_INTR_LOW_LEVEL or GPIO_INTR_HIGH_LEVEL for a pin that wakes the chip.');
+    return wakesAt(m, n, kind === 5 ? 1 : 0), OK;
+  },
+  'esp_err_t gpio_wakeup_disable(gpio_num_t pin)': (m: Machine, n: number) => (wakesAt(m, n, undefined), OK),
+  ...Object.fromEntries(['gpio_sleep_sel_dis', 'gpio_sleep_sel_en'].map((name) => [`esp_err_t ${name}(gpio_num_t pin)`, () => OK])),
   'void gpio_deep_sleep_hold_en()': () => 0,
   'void gpio_deep_sleep_hold_dis()': () => 0,
 
@@ -227,6 +251,19 @@ export const GPIO: Library = {
   code: `typedef int gpio_mode_t; typedef int gpio_pullup_t; typedef int gpio_pulldown_t; typedef int gpio_int_type_t; typedef int gpio_pull_mode_t; typedef int gpio_drive_cap_t; typedef void (*gpio_isr_t)(void *);
 struct gpio_config_t { uint64_t pin_bit_mask; gpio_mode_t mode; gpio_pullup_t pull_up_en; gpio_pulldown_t pull_down_en; gpio_int_type_t intr_type; };`,
   needs: ['esp_err.h', 'esp_intr_alloc.h'],
+};
+
+/** esp_private/gpio.h: single switches of a pin, for drivers. */
+export const GPIO_PARTS: Library = {
+  functions: {
+    'esp_err_t gpio_func_sel(gpio_num_t pin, uint32_t what)': (m: Machine, n: number) => (legOf(m, n) ? OK : WRONG),
+    'esp_err_t gpio_output_enable(gpio_num_t pin)': (m: Machine, n: number) => change(m, n, OUTPUT, 0),
+    'esp_err_t gpio_output_disable(gpio_num_t pin)': (m: Machine, n: number) => change(m, n, 0, OUTPUT),
+    'esp_err_t gpio_od_enable(gpio_num_t pin)': (m: Machine, n: number) => change(m, n, DRAIN, 0),
+    'esp_err_t gpio_od_disable(gpio_num_t pin)': (m: Machine, n: number) => change(m, n, 0, DRAIN),
+  },
+  constants: { PIN_FUNC_GPIO: 2 },
+  needs: ['driver/gpio.h'],
 };
 
 /** Registers of the pins: soc/gpio_reg.h. `of` is 0 for the pins 0 to 31 and 32 for those behind them. */

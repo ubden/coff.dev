@@ -1,5 +1,6 @@
 import type { Item, Text } from '@coff/catalog';
 import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, MADE_BY_TOOLS, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
+import { idfFiles, idfMain, isIdf, MAIN, readIdf } from './idf-folder.ts';
 import { BrokenChip, isChipName, type ChipFiles } from './own-form.ts';
 import { isModelChip } from './spice-item.ts';
 import { readProject, writeProject, type Placed, type Project } from './project.ts';
@@ -10,6 +11,7 @@ import { textOf, withoutFolder, type Loose } from './zip.ts';
 //   circuit.coff            the circuit, with the name of the folder of each program
 //   uno/uno.ino, uno/Lamp.h the program of a board and its other files, a sketch folder for the Arduino IDE
 //   pico/main.py            the same in MicroPython
+//   esp32/main/main.c       a program for ESP-IDF, with the files that idf.py needs
 //   libraries/Knob/...      libraries of the project
 //   chips/counter/chip.c    chips of one's own, next to their chip.json
 //   chips/bc337/model.lib   the same for the model of a maker
@@ -87,6 +89,7 @@ export function aroundCircuit(circuit: string): Around {
 export function programName(p: Placed, folder: string, itemOf: (id: string) => Item | undefined, places: Places = new Map()): string {
   const language = languageOf(itemOf(p.item), p.language);
   if (language !== 'arduino') return mainOf(language);
+  if (isIdf(p.code ?? '', p.files)) return idfMain(p.code ?? '', p.files);
   const was = places.get(p.uid);
   // Python for a board that this version does not know, and nobody said in which language the program is.
   const kept = was?.folder === folder && (kindOf(was.main) === 'sketch' || (kindOf(was.main) === 'python' && was.language === p.language));
@@ -108,6 +111,10 @@ export function toFolder(project: Project, itemOf: (id: string) => Item | undefi
   for (const p of project.items) {
     const folder = folders.get(p.uid);
     if (folder === undefined) continue;
+    if (languageOf(itemOf(p.item), p.language) === 'arduino' && isIdf(p.code ?? '', p.files)) {
+      for (const [name, text] of idfFiles(folder, p.code ?? '', p.files ?? [])) files.set(`${folder}/${name}`, text);
+      continue;
+    }
     files.set(`${folder}/${programName(p, folder, itemOf, places)}`, p.code ?? '');
     for (const f of p.files ?? []) files.set(`${folder}/${f.name}`, f.text);
   }
@@ -148,10 +155,11 @@ export const textsOf = (files: readonly Loose[]): ProgramFile[] =>
     return text === undefined || text.length > FILE_ROOM.file ? [] : [{ name: f.name, text: text.replace(/^\uFEFF/, '') }];
   });
 
+const hasSketch = (all: readonly ProgramFile[]): boolean => all.some((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/'));
 /** The program among the files of its folder. Somebody may have given the folder or the program another name since it was written. */
 function mainIn(folder: string, all: readonly ProgramFile[], language: Placed['language']): ProgramFile | undefined {
   const sketches = all.filter((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/')).sort(byFileName);
-  return (language ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf(language ?? 'python'));
+  return (language ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? (!language && isIdf('', all) ? all.find((f) => MAIN.test(f.name)) : all.find((f) => f.name === mainOf(language ?? 'python')));
 }
 
 /** Where the programs of this circuit lie now. `files`: those of its folder, the circuit among them. */
@@ -167,8 +175,9 @@ function programsIn(files: Named): Map<string, { folder: string; main: string | 
     const { items } = JSON.parse(files.find(([name]) => name === CIRCUIT_FILE)?.[1] ?? '') as CircuitFile;
     for (const { uid, folder, language } of items) {
       if (!isPath(folder) || folder.includes('/')) continue;
-      const main = mainIn(folder, files.flatMap(([name, text]) => (name.startsWith(`${folder}/`) ? [{ name: name.slice(folder.length + 1), text }] : [])), language);
-      out.set(uid, { folder, main: main?.name, language });
+      const all = files.flatMap(([name, text]) => (name.startsWith(`${folder}/`) ? [{ name: name.slice(folder.length + 1), text }] : []));
+      // A program for ESP-IDF may have all of its files under names of its own.
+      out.set(uid, { folder, main: mainIn(folder, all, language)?.name ?? (!language && isIdf('', all) ? '' : undefined), language });
     }
   } catch {
     // No circuit, no places.
@@ -193,6 +202,8 @@ export function fromFolder(loose: readonly Loose[], broken?: Text[]): Project {
     const { folder, ...placed } = p;
     if (!isPath(folder) || folder.includes('/')) throw new Error('structure');
     const all = below(folder);
+    const idf = p.language || hasSketch(all) ? undefined : readIdf(folder, all);
+    if (idf) return withFiles({ ...placed, code: idf.code }, idf.files);
     const main = mainIn(folder, all, p.language);
     // Python that somebody wrote there by hand, without saying so in the circuit. A Raspberry Pi has no other language.
     const python = !p.language && main && kindOf(main.name) === 'python' && !/^raspberry-pi\/(?!pico)/.test(p.item);

@@ -76,7 +76,7 @@ export function pinOffers(desk: Desk, read: PinsRead, here: Here, socket: Socket
   const cost = (s: Spot) => (wants.some((w) => desk.board.chip.lines[w.can as 'sda'] === s.n) ? -1 : costOf(desk, s, analog));
   const rows = [...desk.spots.values()].flatMap((spot) => {
     const near = matches(desk, pins, spot, query);
-    if (!near || (spot.hidden && !spot.light && !spot.button)) return [];
+    if (!near || (spot.hidden && !spot.light && !spot.button) || (socket?.writes && !socket.writes(spot.n))) return [];
     const memory = forMemory(spot);
     const lacks = wants.map((w) => w.can).find((can) => can !== 'digital' && !able(desk, spot, can));
     const useful = (h: Hang) => wants.length === 0 || wants.every((w) => fits(w, h) || (!w.does.length && !w.job));
@@ -100,7 +100,7 @@ export function pinOffers(desk: Desk, read: PinsRead, here: Here, socket: Socket
     const what = text ?? (memory ? LIST.memory : gifts(desk, spot).length ? list(gifts(desk, spot)) : group === 3 ? LIST.plain : LIST.empty);
     const why = memory && text ? LIST.memory : lacks ? LIST.cannot(lacks)! : group === 4 && !memory ? undefined : risks.length ? LIST.careful : undefined;
     const notes = [...(name ? [LIST.named(name)] : []), ...(spot.pin.notes ?? []).filter((n) => risks.includes(n) || n.level === 'info').map((n) => n.text)];
-    const word = name ?? spot.word;
+    const word = name ?? socket?.writes?.(spot.n) ?? spot.word;
     const insert = socket?.wrap ? `${socket.wrap}(${word})` : word;
     const detail = why ? both(what, why) : what;
     return {

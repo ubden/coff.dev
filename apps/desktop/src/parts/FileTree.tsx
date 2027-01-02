@@ -55,7 +55,7 @@ export function FileTree({ placed, names, language, idf, open, bad, changed, onO
   const python = language === 'python';
   const ending = language === 'assembly' ? '.S' : '';
   const why = idf ? TREE.notBuiltIdf : TREE.notBuiltWhy;
-  const main: Row = { path: MAIN, name: mainOf(language), depth: 0, folder: false };
+  const main: Row = { path: MAIN, name: mainOf(language, idf), depth: 0, folder: false };
   const rows = [main, ...rowsOf(names, empty, shut)];
   const folders = useMemo(() => foldersOf(names, empty), [names, empty]);
   const row = rows.find((r) => r.path === at) ?? main;

@@ -2,6 +2,7 @@ import { fold, type Item, type Text } from '@coff/catalog';
 import { headsOf, type OwnLibrary } from '@coff/project';
 import { boardOf } from './board.ts';
 import type { Chip } from './machine.ts';
+import { IDF_DRIVERS } from './library-idf.ts';
 import { SCHOOL_MODULES } from './library-school.ts';
 import { LIBRARIES } from './rig.ts';
 
@@ -76,6 +77,8 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['DHT sensor library', 'DHT.h DHT_U.h', 'DHT11 ve DHT22 sıcaklık ve nem sensörü', 'Temperature and humidity with a DHT11 or DHT22'],
     ['DHT sensor library for ESPx', 'DHTesp.h', 'ESP kartlarında DHT11 ve DHT22', 'DHT11 and DHT22 on boards with an ESP chip', ['esp32', 'esp8266']],
     ['DallasTemperature', 'DallasTemperature.h', 'DS18B20 sıcaklık sensörü, aynı kabloda birden çoğu olabilir', 'DS18B20 temperature sensor, several of them on one wire'],
+    ['ds18b20', 'ds18b20.h', 'ESP-IDF ile DS18B20 sıcaklık sensörü', 'The thermometer DS18B20 with ESP-IDF', ['esp32']],
+    ['onewire_bus', 'onewire_bus.h onewire_device.h', 'ESP-IDF ile tek telde birden çok sensör', 'Several sensors on one wire with ESP-IDF', ['esp32']],
     ['OneWire', 'OneWire.h', 'Tek kablolu hat. DallasTemperature bununla çalışır', 'The bus with one wire. DallasTemperature works with it'],
     ['Adafruit BME280 Library', 'Adafruit_BME280.h', 'Sıcaklık, nem ve hava basıncı', 'Temperature, humidity and air pressure'],
     ['Adafruit BMP280 Library', 'Adafruit_BMP280.h', 'Sıcaklık ve hava basıncı', 'Temperature and air pressure'],
@@ -216,6 +219,11 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['EEPROM', 'EEPROM.h', 'Elektrik kesilince silinmeyen küçük bellek', 'A small memory that stays without power'],
     ['avr/eeprom.h', 'avr/eeprom.h', 'Aynı bellek, çipin kendi komutlarıyla', 'The same memory with the commands of the chip', ['avr']],
     ['NVS', 'nvs_flash.h nvs.h', "ESP-IDF ile ayarları adlarıyla saklar", 'Keeps settings by their names with ESP-IDF', ['esp32']],
+    ['esp_vfs', 'esp_vfs.h sys/stat.h dirent.h', "ESP-IDF'de dosyalar: fopen, fprintf, stat ve klasörler", 'Files in ESP-IDF: fopen, fprintf, stat and folders', ['esp32']],
+    ['esp_vfs_fat', 'esp_vfs_fat.h sdmmc_cmd.h wear_levelling.h', 'ESP-IDF ile hafıza kartındaki ve ESP32 içindeki dosyalar, bilgisayarların okuduğu biçimde', 'Files on a memory card and inside of an ESP32 with ESP-IDF, in the way that computers read', ['esp32']],
+    ['esp_spiffs', 'esp_spiffs.h', 'ESP-IDF ile ESP32 içindeki dosyalar, eski yol', 'Files inside of an ESP32 with ESP-IDF, the older way', ['esp32']],
+    ['esp_partition', 'esp_partition.h', 'ESP-IDF ile çipin belleğindeki bölümler ve içlerindeki baytlar', 'The parts of the flash and the bytes in them with ESP-IDF', ['esp32']],
+    ['esp_littlefs', 'esp_littlefs.h', 'ESP-IDF ile ESP32 içindeki dosyalar ve klasörler', 'Files and folders inside of an ESP32 with ESP-IDF', ['esp32']],
     ['Preferences', 'Preferences.h', 'ESP32 üzerinde ayarları adlarıyla saklar', 'Keeps settings by their names on an ESP32', ['esp32']],
     ['SD_MMC', 'SD_MMC.h', 'ESP32 için hafıza kartı, SPI kullanmadan', 'Memory card for an ESP32, without SPI', ['esp32']],
     ['SD', 'SD.h', 'Hafıza kartındaki dosyalar', 'Files on a memory card'],
@@ -255,7 +263,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['NimBLE-Arduino', 'NimBLEDevice.h NimBLEServer.h NimBLEUtils.h NimBLEScan.h NimBLEClient.h NimBLEAdvertising.h NimBLEAdvertisementData.h NimBLEAdvertisedDevice.h NimBLEBeacon.h NimBLEService.h NimBLECharacteristic.h NimBLEDescriptor.h NimBLE2904.h NimBLERemoteService.h NimBLERemoteCharacteristic.h NimBLERemoteDescriptor.h NimBLEAddress.h NimBLEUUID.h NimBLEAttValue.h NimBLEConnInfo.h', 'ESP32 ile Bluetooth LE, daha az bellekle', 'Bluetooth LE with an ESP32 that takes less memory', ['esp32']],
     ['ArduinoBLE', 'ArduinoBLE.h', 'Uno R4 WiFi, Nano 33 BLE ve ESP32 ile Bluetooth LE', 'Bluetooth LE with the Uno R4 WiFi, Nano 33 BLE and ESP32', ['esp32', 'other']],
     ['BluetoothSerial', 'BluetoothSerial.h', 'ESP32 ile telefon arasında Bluetooth seri hattı', 'A Bluetooth serial line between an ESP32 and a phone', ['esp32']],
-    ['ESP-NOW', 'esp_now.h esp_wifi.h esp_wifi_types.h esp_err.h', 'ESP32 kartları arasında internetsiz haberleşme', 'Messages between ESP32 boards without internet', ['esp32']],
+    ['ESP-NOW', 'esp_now.h esp_err.h', 'ESP32 kartları arasında internetsiz haberleşme', 'Messages between ESP32 boards without internet', ['esp32']],
     ['ESP-NOW (ESP8266)', 'espnow.h', 'ESP8266 kartları arasında internetsiz haberleşme', 'Messages between ESP8266 boards without internet', ['esp8266']],
     ['RF24', 'RF24.h nRF24L01.h RF24_config.h printf.h', 'nRF24L01 radyo modülü', 'nRF24L01 radio module'],
     ['LoRa', 'LoRa.h', 'Uzun menzilli LoRa radyosu', 'LoRa radio for long distances'],
@@ -279,6 +287,18 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['ESPAsyncWebServer', 'ESPAsyncWebServer.h AsyncTCP.h ESPAsyncTCP.h', 'Program beklemeden çalışan web sunucusu', 'A web server that never makes the program wait', WITH_WIFI],
     ['esp_http_server', 'esp_http_server.h', "ESP32'nin kendi web sunucusu: sayfa, canlı kamera yayını, WebSocket", 'The web server of the ESP32 itself: pages, live pictures of a camera, WebSockets', ['esp32']],
     ['WebSockets', 'WebSocketsServer.h', 'Sayfayla kart arasında açık kalan hat', 'A line between page and board that stays open', WITH_WIFI],
+    ['esp_wifi', 'esp_wifi.h esp_wifi_types.h esp_event.h esp_netif.h protocol_examples_common.h', 'ESP-IDF ile WiFi: bir ağa katılır ya da kendi ağını kurar', 'WiFi with ESP-IDF: joins a network or makes one of its own', ['esp32']],
+    ['esp_http_client', 'esp_http_client.h', 'ESP-IDF ile internetten veri alır ve gönderir', 'Gets and sends data on the internet with ESP-IDF', ['esp32']],
+    ['ESP-MQTT', 'mqtt_client.h', 'ESP-IDF ile MQTT iletileri', 'MQTT messages with ESP-IDF', ['esp32']],
+    ['lwIP', 'lwip/sockets.h sys/socket.h netinet/in.h netinet/tcp.h arpa/inet.h lwip/inet.h sys/select.h lwip/netdb.h netdb.h', 'Soketler: TCP ve UDP ile iki program arasında doğrudan bir hat', 'Sockets: a line straight between two programs, with TCP and UDP', ['esp32']],
+    ['ESP-TLS', 'esp_tls.h esp_crt_bundle.h', 'ESP-IDF ile https bağlantısı ve bilinen sertifikalar', 'Connections with https and the well known certificates, with ESP-IDF', ['esp32']],
+    ['esp_netif_sntp', 'esp_netif_sntp.h esp_sntp.h lwip/apps/sntp.h', 'ESP-IDF ile internetten saat', 'The time from the internet with ESP-IDF', ['esp32']],
+    ['mdns', 'mdns.h', 'ESP-IDF ile karta ağda bir ad verir: kartim.local', 'Gives the board a name in the network with ESP-IDF: myboard.local', ['esp32']],
+    ['esp_ping', 'ping/ping_sock.h', 'Ağdaki bir cihazın cevap verip vermediğine bakar', 'Looks whether something in the network answers', ['esp32']],
+    ['cJSON', 'cJSON.h', 'ESP-IDF ile JSON metni okur ve yazar', 'Reads and writes JSON with ESP-IDF', ['esp32']],
+    ['Mbed TLS', 'mbedtls/base64.h mbedtls/sha256.h mbedtls/sha1.h mbedtls/md5.h mbedtls/md.h mbedtls/error.h', 'SHA-256, MD5 ve Base64: bir metnin parmak izi ya da harflere çevrilmiş baytlar', 'SHA-256, MD5 and Base64: the fingerprint of a text, or bytes turned into letters', ['esp32']],
+    ['esp_crc', 'esp_crc.h esp_rom_crc.h esp_rom_md5.h', 'Bir iletinin yolda bozulup bozulmadığını gösteren sayılar', 'Numbers that show whether a message was damaged on its way', ['esp32']],
+    ['base64', 'base64.h', 'Arduino programında baytları harflere çevirir', 'Turns bytes into letters in an Arduino sketch', ['esp32']],
     ['HTTPClient', 'HTTPClient.h', 'İnternetten veri alır ve gönderir', 'Gets and sends data on the internet', ['esp32', 'rp2040']],
     ['ESP8266HTTPClient', 'ESP8266HTTPClient.h', 'ESP8266 ile internetten veri alır ve gönderir', 'Gets and sends data on the internet with an ESP8266', ['esp8266']],
     ['PubSubClient', 'PubSubClient.h', 'MQTT ile ileti gönderir ve alır', 'Sends and gets messages with MQTT'],
@@ -452,7 +472,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
 const read = (table: Partial<Record<LibraryKind, Row[]>>, language: BuiltIn['language']): BuiltIn[] =>
   LIBRARY_KINDS.flatMap((kind) => (table[kind] ?? []).map(([name, heads, tr, en, chips, only]): BuiltIn => ({ name, kind, heads: heads.split(' '), about: { tr, en }, language, ...(chips && { chips }), ...(only && { only }) })));
 
-export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const })), ...read(SCHOOL_MODULES, 'microbit').map((l) => ({ ...l, chips: ['microbit'] as const }))];
+export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(IDF_DRIVERS, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const })), ...read(SCHOOL_MODULES, 'microbit').map((l) => ({ ...l, chips: ['microbit'] as const }))];
 
 /** Under which language the libraries for programs of this board stand. */
 export const shelfOf = (item: Item, language: 'arduino' | 'python'): BuiltIn['language'] => {
@@ -471,7 +491,7 @@ const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en
 export const boardsWith = ({ chips, only }: Pick<BuiltIn, 'chips' | 'only'>): Text | undefined => only ?? (chips &&  { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') });
 
 /** Names that a program may write too, but that nobody looks for as a library: pieces of the language, fonts, second names, drivers that only come with others, and headers whose message says what to take instead. */
-export const PIECES = /^((hal|rom|esp32)\/|(sdkconfig|esp_(attr|types|bit_defs|efuse|compiler|macros|rom_gpio|spi_flash|assert)|spi_flash_mmap)\.h$|freertos\/(portmacro|FreeRTOSConfig|idf_additions|portable)\.h$|Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
+export const PIECES = /^((sys\/(types|param|cdefs|time|errno|unistd|fcntl|dirent|lock)|errno|unistd|fcntl|stdarg|memory|malloc|stdnoreturn|stdalign|iso646|assert|stdatomic|locale|strings|ff|protocol_examples_utils|addr_from_stdin|onewire_(types|cmd|crc|bus_impl_(rmt|uart))|ds18b20_types|sd_protocol_types|esp_(tls_crypto|vfs_dev|freertos_hooks|event_base|interface|tls_errors|netif_(types|ip_addr|defaults)|wifi_(types_generic|default|netif|ap_get_sta_list)))\.h$|lwip\/(err|sys|opt|init|tcpip|netif|def|dns|ip4?_addr)\.h$|(hal|rom|esp32|esp_private)\/|(sdkconfig|esp_(attr|types|bit_defs|efuse|compiler|macros|rom_gpio|spi_flash|assert)|spi_flash_mmap)\.h$|freertos\/(portmacro|FreeRTOSConfig|idf_additions|portable)\.h$|Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;
 
 /** The library behind a header or a module. */
 export const builtIn = (head: string, language: BuiltIn['language'] = 'arduino'): BuiltIn | undefined => BUILT_IN.find((l) => l.language === language && l.heads.includes(head));

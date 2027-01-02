@@ -1,3 +1,4 @@
+import { long } from './exact.ts';
 import { FILE, fileOf, lineIn } from './files.ts';
 import { fail, type Spot } from './problem.ts';
 
@@ -133,7 +134,7 @@ function scan(code: string, line: number, out: Token[], col0 = 1): void {
       const hex = /^0[xXbB]/.test(digits);
       const float = !hex && /[.eE]/.test(digits);
       const octal = !hex && !float && /^0[0-7]+$/.test(digits);
-      out.push({ kind: 'number', text: m[0], value: octal ? parseInt(digits, 8) : Number(digits), float, suffix: m[2]!.toLowerCase(), ...at });
+      out.push({ kind: 'number', text: m[0], value: octal ? parseInt(digits, 8) : !float && digits.length > 15 ? long(BigInt(digits)) : Number(digits), float, suffix: m[2]!.toLowerCase(), ...at });
       i += m[0].length;
       continue;
     }

@@ -16,6 +16,8 @@ export interface Thing {
   props?: Placed['props'];
   source?: string;
   language?: Language;
+  /** More files of its project. */
+  files?: { name: string; text: string }[];
 }
 
 /** Boards and access points on a desk. */
@@ -28,7 +30,7 @@ export class Lab {
     const programs = new Map<string, NonNullable<Built['program']>>();
     for (const [uid, t] of Object.entries(things)) {
       if (t.source === undefined) continue;
-      const built = build(t.source, items.get(t.item)!, t.language);
+      const built = build(t.source, items.get(t.item)!, t.language, t.files ? { files: t.files } : {});
       expect(built.problem?.text.en, uid).toBeUndefined();
       programs.set(uid, built.program!);
     }

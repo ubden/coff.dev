@@ -1,5 +1,5 @@
 import '../style-files.css';
-import { FILE_ROOM, isZip, kindOf, mainOf, textOf as readText, unzip, withoutFolder, wrongName, type Placed, type ProgramFile } from '@coff/project';
+import { FILE_ROOM, isIdf, isZip, kindOf, mainOf, textOf as readText, unzip, withoutFolder, wrongName, type Placed, type ProgramFile } from '@coff/project';
 import { LIBRARY_FOLDER, type Language, type More } from '@coff/sketch';
 import type { Text } from '@coff/catalog';
 import { useDeferredValue, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
@@ -102,7 +102,7 @@ export function FileTabs({ placed, language, linux, code, more, open, bad, onOpe
       <nav aria-label={text(FILES.files)}>
         {(names.length > 0 || tree) && <Button look="plain" icon="tree" label={text(tree ? TREE.hide : TREE.show)} aria-pressed={tree} onClick={() => onTree(!tree)} />}
         <div className="file-row">
-          {tab(undefined, mainOf(language), text(FILES.main))}
+          {tab(undefined, mainOf(language, isIdf(code, placed.files)), text(FILES.main))}
           {names.filter((n) => n === open || !closed.includes(n)).map((n) => tab(n, n))}
           {foreign && tab(foreign, foreign.slice(LIBRARY_FOLDER.length), text(FILES.library))}
           {own && !tree && <Button look="plain" icon="pen" label={`${text(FILES.rename)} (F2)`} aria-expanded={asking === 'rename'} onClick={() => setAsking(asking === 'rename' ? undefined : 'rename')} />}
@@ -232,7 +232,7 @@ function FindFiles({ code, more, language, onOpen, onClose }: { code: string; mo
   const words = useDeferredValue(typed);
   const files = useMemo(() => allFiles(code, more, language === 'python').filter((f) => f.file === undefined || belongs(f.file, language)), [code, more.files, more.libraries, language]);
   const hits = useMemo(() => findAll(files, words, exact, MOST), [files, words, exact]);
-  const name = (file: OpenFile) => file?.replace(LIBRARY_FOLDER, '') ?? mainOf(language);
+  const name = (file: OpenFile) => file?.replace(LIBRARY_FOLDER, '') ?? mainOf(language, isIdf(code, more.files));
   return (
     <div className="file-find" role="search" onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}>
       <div>

@@ -249,9 +249,12 @@ const BRIDGE = /^(espressif\/esp32-(c3-devkit|s2-).*|heltec\/.*)$/;
 
 const spot = { line: 1, col: 1, length: 1 };
 
-/** The board as it is set for this program. Throws a SketchError when it could not start like this. */
-export function setUp(item: Item, language: Language, { options, files }: Setup): Board | undefined {
-  const board = boardOf(item, language);
+/**
+ * The board as it is set for this program. Throws a SketchError when it could not start like this.
+ * `counts`: whose numbers the pins have. ESP-IDF counts them as the chip does, and so does MicroPython.
+ */
+export function setUp(item: Item, language: Language, { options, files }: Setup, counts = language): Board | undefined {
+  const board = boardOf(item, counts);
   const offered = language === 'arduino' ? optionsOf(item) : [];
   if (!board || !offered.length) return board;
   const { family, model } = board.chip;

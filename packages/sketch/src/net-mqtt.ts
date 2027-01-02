@@ -7,6 +7,8 @@ export interface Post {
   words: string;
   /** Kept for those who come later. */
   kept: boolean;
+  /** How sure it has to be that it arrives: 0, 1 or 2. */
+  quality?: number | undefined;
 }
 
 /** The last message of a topic, as the phone shows it. */
@@ -82,7 +84,7 @@ export class Broker {
   wish(m: Member, topic: string, now: number): void {
     m.wishes.add(topic);
     this.version++;
-    for (const t of this.topics.values()) if (t.kept && fitsTopic(t.topic, topic)) m.inbox.send(now, { topic: t.topic, words: t.words, kept: true }, t.words.length, 0.01);
+    for (const t of this.topics.values()) if (t.kept && fitsTopic(t.topic, topic)) m.inbox.send(now, { topic: t.topic, words: t.words, kept: true, quality: t.quality }, t.words.length, 0.01);
   }
 
   post(from: string, p: Post, now: number): void {

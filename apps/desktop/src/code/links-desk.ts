@@ -1,6 +1,6 @@
 import { colorLight, itemLights, titleOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buttonsOf, Circuit, legsOf, type Contact, type End, type Placed, type Project } from '@coff/project';
-import { boardOf, writtenPin, type Board } from '@coff/sketch';
+import { boardOf, isApp, writtenPin, type Board } from '@coff/sketch';
 import type { Place } from './types.ts';
 
 /** What the wires bring to the pins of a board: the parts behind resistors, transistors and level converters, and what a program does with each. */
@@ -65,12 +65,15 @@ export interface Desk {
 const t = (tr: string, en: string): Text => ({ tr, en });
 const same = (a: Placed, b: Placed): boolean => a === b || (a.uid === b.uid && a.item === b.item && a.at === b.at && a.rot === b.rot && a.props === b.props && a.name === b.name);
 
+/** Whose numbers the pins have. A program for ESP-IDF counts them as the chip does, and so does MicroPython. */
+const countsOf = ({ board, language }: Place): Place['language'] => (language !== 'python' && isApp(board.code ?? '') ? 'python' : language);
+
 let kept: { project: Project; desk: Desk | undefined }[] = [];
 
 /** The desk around a board. A new letter in the program changes the project, but not this. */
 export function deskOf(place: Place): Desk | undefined {
   const { project, items, board, language } = place;
-  const old = kept.find(({ project: p, desk }) => desk && desk.place.items === items && desk.place.board.uid === board.uid && desk.place.item === place.item && desk.place.language === language && p.wires === project.wires && p.items.length === project.items.length && p.items.every((x, i) => same(x, project.items[i]!)));
+  const old = kept.find(({ project: p, desk }) => desk && desk.place.items === items && desk.place.board.uid === board.uid && desk.place.item === place.item && countsOf(desk.place) === countsOf(place) && desk.place.language === language && p.wires === project.wires && p.items.length === project.items.length && p.items.every((x, i) => same(x, project.items[i]!)));
   if (old) return old.desk;
   const desk = look(place);
   kept = [{ project, desk }, ...kept].slice(0, 4);
@@ -79,7 +82,7 @@ export function deskOf(place: Place): Desk | undefined {
 
 function look(place: Place): Desk | undefined {
   const { project, items, item } = place;
-  const board = boardOf(item, place.language);
+  const board = boardOf(item, countsOf(place));
   if (!board) return undefined;
   const circuit = new Circuit(project, items);
   const parts = circuit.all.filter((x) => x.placed.uid !== place.board.uid);

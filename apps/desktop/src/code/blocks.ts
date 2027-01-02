@@ -601,6 +601,10 @@ export function planBlock(source: string, block: Block, pins: Record<string, str
   const raw = piecesOf(block, place, lang);
   const python = place.language === 'python';
   if (!board || !raw) return no(python ? t('Bu blok yalnız Arduino programında var.', 'This block only exists for Arduino programs.') : t('Bu blok yalnız MicroPython programında var.', 'This block only exists for MicroPython programs.'));
+  if (raw.whole !== undefined) {
+    const say = t('Yeni program yazıldı. Eskisi için geri al düğmesine bas.', 'The new program is there. Undo brings the old one back.');
+    return { edit: { changes: source === raw.whole ? [] : [{ from: 0, to: source.length, insert: raw.whole }], say }, puts: source === raw.whole ? [] : [{ where: 'whole', text: raw.whole }] };
+  }
   const small = python && board.chip.family === 'esp8266';
   const { pieces: named, missing } = python ? { pieces: small ? forEsp8266(raw) : raw } : forChip(raw, board);
   if (missing) return no(t(`Bu kartta ${missing} çalışmaz.`, `${missing} does not work on this board.`));

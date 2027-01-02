@@ -1,4 +1,5 @@
 import type { Text } from '@coff/catalog';
+import { IDF } from './commands-idf.ts';
 import { MICROBIT } from './commands-microbit.ts';
 import { PI } from './commands-pi.ts';
 
@@ -289,6 +290,7 @@ export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object
   pio_sm_get_blocking: t('Durum makinesinden bir sayı alır. Yoksa gelene kadar bekler.', 'Takes a number from a state machine. It waits until there is one.'),
   pwm_set_gpio_level: t('Pico’da pinin her turda kaç adım açık kalacağını ayarlar.', 'Sets for how many steps of each round a pin of the Pico stays on.'),
   multicore_launch_core1: t('Pico’nun ikinci çekirdeğinde bu fonksiyonu çalıştırır.', 'Runs this function on the second core of the Pico.'),
+  ...IDF,
   bitRead: t('Sayının tek bir basamağını (0 ya da 1) verir.', 'Gives a single bit (0 or 1) of a number.'),
   bitWrite: t('Sayının tek bir basamağını değiştirir.', 'Changes a single bit of a number.'),
   Wire: t('Kartın I2C hattı. Ekranlar ve birçok sensör iki kabloyla onun üzerinden konuşur: SDA ve SCL.', 'The I2C bus of the board. Displays and many sensors talk over its two wires, SDA and SCL.'),

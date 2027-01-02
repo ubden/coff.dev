@@ -1,0 +1,368 @@
+{
+ "id": "dial-moves-an-arm-esp-idf",
+ "order": 909,
+ "minutes": 45,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF: tık tık dönen kol",
+  "en": "ESP-IDF: an arm that clicks along"
+ },
+ "summary": {
+  "tr": "Döner kodlayıcının her tıkı servo kolunu 10 derece çevirir. Tıkları da servonun sinyalini de çipin kendi parçaları üstlenir.",
+  "en": "Each click of a rotary encoder turns the arm of a servo by 10 degrees. Parts inside the chip count the clicks and make the signal for the servo."
+ },
+ "project": {
+  "format": 1,
+  "name": "ESP-IDF: an arm that clicks along",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dial",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     -58,
+     25.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     82,
+     -85.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     44,
+     -79.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "dial",
+     "CLK"
+    ],
+    "to": [
+     "esp",
+     "GPIO25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "dial",
+     "DT"
+    ],
+    "to": [
+     "esp",
+     "GPIO26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "dial",
+     "SW"
+    ],
+    "to": [
+     "esp",
+     "GPIO27"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "dial",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "dial",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "servo",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "servo",
+     "Signal"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ayrı güç",
+    "en": "Two supplies"
+   },
+   "text": {
+    "tr": "Servo kalkarken 2 A kadar çekebilir, kartın 5V pini bunu veremez. Gücünü dört pilden alır. Pilin eksisi ile kartın GND pini aynı hatta birleşir, yoksa servo sinyali anlayamaz. Kodlayıcı az akım çeker, 3V3 pini ona yeter.",
+    "en": "A servo can take up to 2 A when it starts, more than the 5V pin of the board gives. Four batteries feed it. Their minus and the GND of the board meet on one rail, or the servo cannot read the signal. The encoder needs little, so 3V3 is enough for it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tıkları sayan parça",
+    "en": "The part that counts"
+   },
+   "text": {
+    "tr": "Her tıkta CLK ile DT sırayla iner ve çıkar: toplam 4 değişim. CLK önce değişirse sağa, DT önce değişirse sola dönüyorsun. pulse_cnt sürücüsü çipin sayacını buna göre kurar: biri kenarları sayar, öteki yönü söyler. Program başka iş yaparken bile tık kaçmaz.",
+    "en": "With each click CLK and DT go down and up, one after the other: 4 changes. If CLK changes first you turn right, if DT does you turn left. The driver pulse_cnt sets up a counter of the chip for that: one pin gives the edges, the other the direction. No click is lost, even while the program does something else."
+   }
+  },
+  {
+   "title": {
+    "tr": "Servonun sinyali",
+    "en": "The signal for the servo"
+   },
+   "text": {
+    "tr": "Servo her 20 milisaniyede bir darbe bekler. Darbenin uzunluğu açıyı söyler: 500 mikrosaniye 0 derece, 2400 mikrosaniye 180 derece. mcpwm zamanlayıcısı 0'dan 20000'e sayar; sayaç baştayken pin açılır, karşılaştırma sayısına gelince kapanır.",
+    "en": "A servo waits for a pulse every 20 milliseconds. Its length tells the angle: 500 microseconds are 0 degrees, 2400 are 180. The timer of mcpwm counts from 0 to 20000. At its start the pin goes high, and at the number to compare with it goes low."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çevir ve bas",
+    "en": "Turn and press"
+   },
+   "text": {
+    "tr": "Kodlayıcıyı sağa çevir: her tıkta kol 10 derece döner ve açı seri pencereye yazılır. Sona gelince kol durur, ters yöne ilk tıkta hemen döner. Düğmesine basınca kol ortaya gider.",
+    "en": "Turn the encoder to the right: with each click the arm moves by 10 degrees and the serial window shows the angle. At the end the arm stops, and the first click back moves it at once. Press the knob and the arm goes to the middle."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/mcpwm_prelude.h\"\n#include \"driver/pulse_cnt.h\"\n#include \"esp_log.h\"\n\n#define DIAL_CLK 25\n#define DIAL_DT  26\n#define DIAL_SW  27\n#define ARM      23\n\n#define COUNTS_PER_CLICK  4\n#define DEGREES_PER_CLICK 10\n#define SHORTEST_US       500      // 0 derece\n#define LONGEST_US        2400     // 180 derece\n\nstatic const char *TAG = \"kol\";\n\nstatic pcnt_unit_handle_t prepare_dial(void) {\n  gpio_config_t press = {\n    .pin_bit_mask = 1ULL << DIAL_SW,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,\n  };\n  ESP_ERROR_CHECK(gpio_config(&press));\n\n  pcnt_unit_handle_t counter = NULL;\n  pcnt_unit_config_t unit = { .high_limit = 30000, .low_limit = -30000 };\n  ESP_ERROR_CHECK(pcnt_new_unit(&unit, &counter));\n  pcnt_glitch_filter_config_t filter = { .max_glitch_ns = 1000 };   // daha kısa titremeyi sayma\n  ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(counter, &filter));\n\n  // Bir kanal CLK kenarlarını sayar, öbürü DT kenarlarını. Karşı pin yönü söyler.\n  pcnt_channel_handle_t on_clk = NULL, on_dt = NULL;\n  pcnt_chan_config_t clk = { .edge_gpio_num = DIAL_CLK, .level_gpio_num = DIAL_DT };\n  pcnt_chan_config_t dt = { .edge_gpio_num = DIAL_DT, .level_gpio_num = DIAL_CLK };\n  ESP_ERROR_CHECK(pcnt_new_channel(counter, &clk, &on_clk));\n  ESP_ERROR_CHECK(pcnt_new_channel(counter, &dt, &on_dt));\n  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(on_clk, PCNT_CHANNEL_EDGE_ACTION_DECREASE, PCNT_CHANNEL_EDGE_ACTION_INCREASE));\n  ESP_ERROR_CHECK(pcnt_channel_set_level_action(on_clk, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));\n  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(on_dt, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_DECREASE));\n  ESP_ERROR_CHECK(pcnt_channel_set_level_action(on_dt, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));\n\n  ESP_ERROR_CHECK(pcnt_unit_enable(counter));\n  ESP_ERROR_CHECK(pcnt_unit_clear_count(counter));\n  ESP_ERROR_CHECK(pcnt_unit_start(counter));\n  return counter;\n}\n\nstatic uint32_t pulse_for(int degrees) {\n  return SHORTEST_US + degrees * (LONGEST_US - SHORTEST_US) / 180;\n}\n\nstatic mcpwm_cmpr_handle_t prepare_arm(int degrees) {\n  mcpwm_timer_handle_t timer = NULL;\n  mcpwm_timer_config_t timer_config = {\n    .group_id = 0,\n    .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT,\n    .resolution_hz = 1000000,                       // bir adım 1 mikrosaniye\n    .period_ticks = 20000,\n    .count_mode = MCPWM_TIMER_COUNT_MODE_UP,\n  };\n  ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer));\n\n  mcpwm_oper_handle_t oper = NULL;\n  mcpwm_operator_config_t oper_config = { .group_id = 0 };\n  ESP_ERROR_CHECK(mcpwm_new_operator(&oper_config, &oper));\n  ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer));\n\n  mcpwm_cmpr_handle_t comparator = NULL;\n  mcpwm_comparator_config_t compare_config = { .flags.update_cmp_on_tez = true };\n  ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &compare_config, &comparator));\n  ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(comparator, pulse_for(degrees)));\n\n  mcpwm_gen_handle_t generator = NULL;\n  mcpwm_generator_config_t pin = { .gen_gpio_num = ARM };\n  ESP_ERROR_CHECK(mcpwm_new_generator(oper, &pin, &generator));\n  ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generator, MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH)));\n  ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generator, MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparator, MCPWM_GEN_ACTION_LOW)));\n\n  ESP_ERROR_CHECK(mcpwm_timer_enable(timer));\n  ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));\n  return comparator;\n}\n\nvoid app_main(void) {\n  int degrees = 90;\n  pcnt_unit_handle_t dial = prepare_dial();\n  mcpwm_cmpr_handle_t arm = prepare_arm(degrees);\n  ESP_LOGI(TAG, \"Başlangıç açısı %d\", degrees);\n\n  int seen = 0;\n  while (1) {\n    int count = 0;\n    ESP_ERROR_CHECK(pcnt_unit_get_count(dial, &count));\n    int clicks = (count - seen) / COUNTS_PER_CLICK;\n    seen += clicks * COUNTS_PER_CLICK;\n\n    int wanted = gpio_get_level(DIAL_SW) == 0 ? 90 : degrees + clicks * DEGREES_PER_CLICK;\n    if (wanted < 0) wanted = 0;\n    if (wanted > 180) wanted = 180;\n    if (wanted != degrees) {\n      degrees = wanted;\n      ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(arm, pulse_for(degrees)));\n      ESP_LOGI(TAG, \"Açı %d\", degrees);\n    }\n    vTaskDelay(pdMS_TO_TICKS(20));\n  }\n}\n",
+  "en": "#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/mcpwm_prelude.h\"\n#include \"driver/pulse_cnt.h\"\n#include \"esp_log.h\"\n\n#define DIAL_CLK 25\n#define DIAL_DT  26\n#define DIAL_SW  27\n#define ARM      23\n\n#define COUNTS_PER_CLICK  4\n#define DEGREES_PER_CLICK 10\n#define SHORTEST_US       500      // 0 degrees\n#define LONGEST_US        2400     // 180 degrees\n\nstatic const char *TAG = \"arm\";\n\nstatic pcnt_unit_handle_t prepare_dial(void) {\n  gpio_config_t press = {\n    .pin_bit_mask = 1ULL << DIAL_SW,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,\n  };\n  ESP_ERROR_CHECK(gpio_config(&press));\n\n  pcnt_unit_handle_t counter = NULL;\n  pcnt_unit_config_t unit = { .high_limit = 30000, .low_limit = -30000 };\n  ESP_ERROR_CHECK(pcnt_new_unit(&unit, &counter));\n  pcnt_glitch_filter_config_t filter = { .max_glitch_ns = 1000 };   // shorter flickers do not count\n  ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(counter, &filter));\n\n  // One channel counts the edges of CLK, the other those of DT. The pin across tells the direction.\n  pcnt_channel_handle_t on_clk = NULL, on_dt = NULL;\n  pcnt_chan_config_t clk = { .edge_gpio_num = DIAL_CLK, .level_gpio_num = DIAL_DT };\n  pcnt_chan_config_t dt = { .edge_gpio_num = DIAL_DT, .level_gpio_num = DIAL_CLK };\n  ESP_ERROR_CHECK(pcnt_new_channel(counter, &clk, &on_clk));\n  ESP_ERROR_CHECK(pcnt_new_channel(counter, &dt, &on_dt));\n  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(on_clk, PCNT_CHANNEL_EDGE_ACTION_DECREASE, PCNT_CHANNEL_EDGE_ACTION_INCREASE));\n  ESP_ERROR_CHECK(pcnt_channel_set_level_action(on_clk, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));\n  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(on_dt, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_DECREASE));\n  ESP_ERROR_CHECK(pcnt_channel_set_level_action(on_dt, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));\n\n  ESP_ERROR_CHECK(pcnt_unit_enable(counter));\n  ESP_ERROR_CHECK(pcnt_unit_clear_count(counter));\n  ESP_ERROR_CHECK(pcnt_unit_start(counter));\n  return counter;\n}\n\nstatic uint32_t pulse_for(int degrees) {\n  return SHORTEST_US + degrees * (LONGEST_US - SHORTEST_US) / 180;\n}\n\nstatic mcpwm_cmpr_handle_t prepare_arm(int degrees) {\n  mcpwm_timer_handle_t timer = NULL;\n  mcpwm_timer_config_t timer_config = {\n    .group_id = 0,\n    .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT,\n    .resolution_hz = 1000000,                       // one step is 1 microsecond\n    .period_ticks = 20000,\n    .count_mode = MCPWM_TIMER_COUNT_MODE_UP,\n  };\n  ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer));\n\n  mcpwm_oper_handle_t oper = NULL;\n  mcpwm_operator_config_t oper_config = { .group_id = 0 };\n  ESP_ERROR_CHECK(mcpwm_new_operator(&oper_config, &oper));\n  ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer));\n\n  mcpwm_cmpr_handle_t comparator = NULL;\n  mcpwm_comparator_config_t compare_config = { .flags.update_cmp_on_tez = true };\n  ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &compare_config, &comparator));\n  ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(comparator, pulse_for(degrees)));\n\n  mcpwm_gen_handle_t generator = NULL;\n  mcpwm_generator_config_t pin = { .gen_gpio_num = ARM };\n  ESP_ERROR_CHECK(mcpwm_new_generator(oper, &pin, &generator));\n  ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generator, MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH)));\n  ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generator, MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparator, MCPWM_GEN_ACTION_LOW)));\n\n  ESP_ERROR_CHECK(mcpwm_timer_enable(timer));\n  ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));\n  return comparator;\n}\n\nvoid app_main(void) {\n  int degrees = 90;\n  pcnt_unit_handle_t dial = prepare_dial();\n  mcpwm_cmpr_handle_t arm = prepare_arm(degrees);\n  ESP_LOGI(TAG, \"The arm starts at %d\", degrees);\n\n  int seen = 0;\n  while (1) {\n    int count = 0;\n    ESP_ERROR_CHECK(pcnt_unit_get_count(dial, &count));\n    int clicks = (count - seen) / COUNTS_PER_CLICK;\n    seen += clicks * COUNTS_PER_CLICK;\n\n    int wanted = gpio_get_level(DIAL_SW) == 0 ? 90 : degrees + clicks * DEGREES_PER_CLICK;\n    if (wanted < 0) wanted = 0;\n    if (wanted > 180) wanted = 180;\n    if (wanted != degrees) {\n      degrees = wanted;\n      ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(arm, pulse_for(degrees)));\n      ESP_LOGI(TAG, \"Angle %d\", degrees);\n    }\n    vTaskDelay(pdMS_TO_TICKS(20));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kol ters yöne dönerse hangi iki kabloyu değiştirirsin?",
+    "en": "The arm turns the wrong way. Which two wires do you swap?"
+   },
+   "answer": {
+    "tr": "CLK ile DT kablolarını. Sayaç yönü hangisinin önce değiştiğinden anlar, yer değiştirince artan sayı azalır.",
+    "en": "Those of CLK and DT. The counter tells the direction by which one changes first, so swapped wires make it count down in place of up."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Program her 20 milisaniyede bir bakıyor. Arada üç tık olursa ne olur?",
+    "en": "The program looks every 20 milliseconds. What if three clicks happen in between?"
+   },
+   "answer": {
+    "tr": "Sayaç çipin içinde çalıştığı için üçünü de sayar. Program baktığında fark 12 olur, 4'e bölünce 3 tık çıkar ve kol bir seferde 30 derece döner.",
+    "en": "The counter works inside the chip, so it counts all three. When the program looks, the difference is 12, which is 3 clicks when divided by 4, and the arm turns by 30 degrees in one go."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "said": "The arm starts at 90",
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 1,
+   "said": "Angle 120",
+   "degrees": {
+    "servo": [
+     118,
+     122
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": -2
+     }
+    }
+   },
+   "run": 1,
+   "said": "Angle 70",
+   "degrees": {
+    "servo": [
+     68,
+     72
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 12
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Angle 180",
+   "degrees": {
+    "servo": [
+     177,
+     181
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 11
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Angle 170",
+   "degrees": {
+    "servo": [
+     168,
+     172
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dial": {
+     "sense": {
+      "notches": 11
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 1,
+   "said": "Angle 90",
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   }
+  }
+ ]
+}

@@ -9,6 +9,9 @@ export function languagesOf(item: Item, now: Language, kept: boolean): Language[
   return ['arduino', ...(speaksPython(item) || now === 'python' ? (['python'] as const) : []), ...(speaksChip(boardOf(item)) ? (['assembly'] as const) : []), ...(now === 'compiled' || kept ? (['compiled'] as const) : [])];
 }
 
+/** What is kept: a language, or a program for ESP-IDF, which is C++ as well but has another shape than one for Arduino. */
+export type Written = Language | 'idf';
+
 /** For the chip itself: nothing in it is a sketch or Python, so much of what helps with those does not fit. */
 export const forChip = (language: Language): boolean => language === 'assembly' || language === 'compiled';
 
@@ -33,8 +36,8 @@ function store(words: string): boolean {
 }
 /** More than a few hundred programs are never changed in one sitting. */
 const MOST = 200;
-export const keptIn = (key: string, language: Language): string | undefined => before.get(`${key}.${language}`);
-export function keepIn(key: string, language: Language, code: string): void {
+export const keptIn = (key: string, language: Written): string | undefined => before.get(`${key}.${language}`);
+export function keepIn(key: string, language: Written, code: string): void {
   before.delete(`${key}.${language}`);
   before.set(`${key}.${language}`, code);
   if (before.size > MOST) before.delete(before.keys().next().value!);

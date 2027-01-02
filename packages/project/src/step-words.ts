@@ -1,6 +1,7 @@
 import type { Text } from '@coff/catalog';
 import type { Step } from './lanes.ts';
 import { mainOf } from './files.ts';
+import { isIdf } from './idf-folder.ts';
 import { tellFloor, tellScene } from './floor-words.ts';
 import { namesOf } from './list.ts';
 import type { Items, Placed, Project, Wire } from './project.ts';
@@ -44,7 +45,7 @@ function programWords(name: Text, a: Placed, b: Placed): Text | undefined {
   if (made.length) return did('Yeni dosya', 'New file', made.length > 1 ? both(`${made.length} dosya`, `${made.length} files`) : file(made[0]!));
   if (gone.length) return did('Silinen dosya', 'Deleted the file', gone.length > 1 ? both(`${gone.length} dosya`, `${gone.length} files`) : file(gone[0]!));
   const changed = [...now].filter(([n, text]) => old.get(n) !== text).map(([n]) => n);
-  if (a.code !== b.code) changed.unshift(mainOf(b.language));
+  if (a.code !== b.code) changed.unshift(mainOf(b.language, isIdf(b.code ?? '', b.files)));
   return changed.length ? did('Değişen dosya', 'Changed the file', changed.length > 1 ? both(`${changed.length} dosya`, `${changed.length} files`) : file(changed[0]!)) : undefined;
 }
 

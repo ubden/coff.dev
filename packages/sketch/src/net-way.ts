@@ -5,14 +5,21 @@ const EACH = 1e-6;
 
 /** Things on their way: each one arrives at its moment, in the order in which they were sent. */
 export class Way<T> {
+  /** Called when something is on its way, for somebody who sleeps until then. */
+  heard: (() => void) | undefined;
   private list: { at: number; what: T }[] = [];
   private last = 0;
 
   send(now: number, what: T, bytes: number, far = ONE_WAY): void {
     this.last = Math.max(this.last, now + far) + bytes * EACH;
     this.list.push({ at: this.last, what });
+    this.heard?.();
   }
 
+  /** Moment at which the next one arrives. */
+  get next(): number {
+    return this.list[0]?.at ?? Infinity;
+  }
   /** The next one that is there. It is taken away. */
   take(now: number): T | undefined {
     return this.list.length && this.list[0]!.at <= now ? this.list.shift()!.what : undefined;
@@ -260,6 +267,14 @@ export type Standing = 'idle' | 'trying' | 'joined' | 'missing' | 'refused' | 'l
 /** Why a network said no: the password, no room left, or a list of those who may join. */
 export type Refusal = 'password' | 'full' | 'list';
 
+/** Something that a device offers to others in its network: `_http`, `_tcp`, 80. */
+export interface Service {
+  name: string;
+  kind: string;
+  proto: string;
+  port: number;
+  texts: [key: string, value: string | undefined][];
+}
 /** Somebody with a radio: a board or the phone. */
 export class Host {
   /** The board on the desk. The phone has none. */
@@ -291,12 +306,16 @@ export class Host {
   visited: (() => void) | undefined;
   /** The network it opened itself. */
   own: AccessPoint | undefined;
+  /** Its radio is at work, also without a network. */
+  on = false;
   readonly servers = new Map<number, Server>();
   readonly ears = new Map<number, Way<Packet>>();
   /** Groups whose messages it wants to hear. */
   readonly groups = new Set<string>();
   /** The name before `.local`. */
   local: string | undefined;
+  /** What it says under that name about itself. */
+  readonly services: Service[] = [];
   /** It answers devices in its own network that ask for a name: `*` stands for all of them. */
   names: { name: string; ip: string } | undefined;
   readonly sockets = new Set<Socket>();

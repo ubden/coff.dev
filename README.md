@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>889 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>893 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -87,7 +87,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words. MicroPython has its prompt (`>>>`) too: stop the program with Ctrl+C and ask the board what is in its variables.
 - **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is added as a `.zip` or a folder.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
-- **ESP-IDF.** Programs for an ESP32 that begin with `app_main()` run as they are, with the [headers of the chip maker](docs/esp-idf.md) for pins, PWM, analog inputs, I2C, serial lines, lights and the memory that stays.
+- **ESP-IDF.** Programs for an ESP32 that begin with `app_main()` run as they are, with the [headers of the chip maker](docs/esp-idf.md) for pins, PWM, analog inputs, I2C, SPI, serial lines, displays, lights, motors, pulse counters, timers, touch, the memory that stays, WiFi, HTTP, MQTT, and files on a memory card or in the flash. Saved as a folder, such a program is a project that `idf.py build` takes.
 - **Machine code.** On an Uno, Nano, Mega, Leonardo or Digispark, compiled programs (`.hex`, `.elf`) and programs in [assembly](docs/machine-code.md) run instruction by instruction, exact to the cycle. Look into the registers, the memory and the stack while they do.
 - **Real numbers.** Voltages and currents of the whole circuit are worked out, and [compared with the formulas](docs/accuracy.md). Slow the time down a thousand times and watch a capacitor fill.
 - **One board by itself.** With several boards on the desk, stop, pause or restart one of them or pull its USB plug, while the others go on.
@@ -147,7 +147,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - Tasks, queues, semaphores and timers of FreeRTOS run on the ESP32 (on both cores) and on the Uno. Nobody counts the bytes on the stack of a task, so a stack that is a little too small goes unnoticed.
 - A board can be the one that answers on I2C on every chip, on SPI only on boards with an AVR, an ESP32 or a chip of the Pico. CAN and RS-485 are not there yet.
 - MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico. The BBC micro:bit V2 runs its own, with `from microbit import *`: [what works and what differs](docs/microbit.md).
-- On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, and of the [drivers of ESP-IDF](docs/esp-idf.md) those for pins, PWM, analog inputs, I2C, serial lines and sound. `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` and the WiFi of ESP-IDF are not there yet.
+- On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, and of the [drivers of ESP-IDF](docs/esp-idf.md) those for pins, PWM, motors, analog inputs and outputs, I2C, SPI, serial lines, pulses, touch, displays, sound, WiFi and files. LVGL, CAN and the small processor for deep sleep (ULP) are not there.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
 - 1176 of the 1720 parts have a chip, sensor or motor that does its work, with 173 different behaviours. 1499 parts carry the name of their maker, the others are sold without one. The screen names the parts that do not yet.
 - On 30 of the 213 boards something that sits on them does not work here yet: Ethernet, Zigbee, a motion sensor or a speaker. The page of the board says what.

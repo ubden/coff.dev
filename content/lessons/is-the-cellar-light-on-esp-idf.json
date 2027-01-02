@@ -1,0 +1,354 @@
+{
+ "id": "is-the-cellar-light-on-esp-idf",
+ "order": 907,
+ "minutes": 45,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF: bodrumun ışığı açık mı?",
+  "en": "ESP-IDF: is the cellar light on?"
+ },
+ "summary": {
+  "tr": "Bodrumdaki kart ışığı ölçer, merdivenin başındaki kart ona iki saniyede bir sorar. Kırmızı: ışık açık kalmış. Yeşil: kapalı. İkisi de sönük: cevap yok.",
+  "en": "The board in the cellar measures the light, and the one at the top of the stairs asks it every two seconds. Red: the light was left on. Green: it is off. Neither: no answer."
+ },
+ "project": {
+  "format": 1,
+  "name": "ESP-IDF: is the cellar light on?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     70.25,
+     27.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     79.38,
+     14.39
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     95.65,
+     27.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     104.78,
+     14.39
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "cellar",
+    "item": "wemos/c3-mini",
+    "at": [
+     171.9,
+     0.05
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <ESPmDNS.h>\n#include <WebServer.h>\n\nconst int LIGHT = 4;\nWebServer server(80);\n\nvoid answer() {\n  int lux = analogReadMilliVolts(LIGHT) / 1.5;   // the sensor gives 1.5 mV for each lux\n  server.send(200, \"text/plain\", String(lux));\n}\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  MDNS.begin(\"cellar\");                          // its name is cellar.local\n  server.on(\"/lux\", answer);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/als-pt19-light-sensor",
+    "at": [
+     181.54,
+     60.35
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "cellar",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "cellar",
+     "GND"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cellar",
+     "GPIO4"
+    ],
+    "to": [
+     "sensor",
+     "OUT"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kart",
+    "en": "Two boards"
+   },
+   "text": {
+    "tr": "Bodrumdaki küçük kartta bir ışık sensörü var. Merdivenin başındaki kartta 220 Ω dirençlerle bir kırmızı, bir yeşil LED var; her birinden yaklaşık 6 mA geçer. Kartlar arasında kablo yok, evin WiFi ağında buluşurlar.",
+    "en": "The small board in the cellar has a light sensor. The one at the top of the stairs has a red and a green LED with 220 Ω each, and about 6 mA go through each of them. There is no wire between the boards, they meet in the WiFi of the house."
+   },
+   "pins": [
+    [
+     "sensor",
+     "OUT"
+    ],
+    [
+     "cellar",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ağa gir",
+    "en": "Join the network"
+   },
+   "text": {
+    "tr": "ESP-IDF'de WiFi'ı parça parça kurarsın ve olanları on_network'e haber verir. Radyo hazır olunca ve ağ her koptuğunda program yeniden esp_wifi_connect der. Kart adresini alınca seri pencerede yazar.",
+    "en": "In ESP-IDF you set up WiFi piece by piece, and it reports to on_network. When the radio is ready, and each time the network is lost, the program calls esp_wifi_connect again. Once the board has an address, the serial window says so."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sor",
+    "en": "Ask"
+   },
+   "text": {
+    "tr": "esp_http_client_open isteği yollar, fetch_headers cevabın başını, read_response içindeki sayıyı okur. cellar.local bodrumdaki kartın adıdır; mdns_init olmadan kart bu adı bulamaz.",
+    "en": "esp_http_client_open sends the request, fetch_headers reads the head of the answer, read_response the number in it. cellar.local is the name of the board in the cellar, and without mdns_init the board could not find it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç cevap",
+    "en": "Three answers"
+   },
+   "text": {
+    "tr": "Sensöre dokun, ışığı 300 lükse çıkar: kırmızı yanar. 0'a indir: yeşil yanar. Sonra bodrumdaki kartın fişini çek. İkisi de söner, çünkü cevap gelmemesi \"ışık kapalı\" demek değildir. Bunu saklayan bir program seni yanıltır.",
+    "en": "Touch the sensor and raise the light to 300 lux: red comes on. Take it down to 0: green. Then pull the plug of the board in the cellar. Both go out, because no answer does not mean \"the light is off\". A program that hides this would fool you."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gerçek kartta",
+    "en": "On a real board"
+   },
+   "text": {
+    "tr": "mdns.h ayrı bir bileşendir, proje klasöründe bir kez idf.py add-dependency \"espressif/mdns\" yaz. Ağın adını ve parolasını da kendi ağınla değiştir.",
+    "en": "mdns.h is a component of its own: type idf.py add-dependency \"espressif/mdns\" once in the folder of the project. Put the name and the password of your own network in, too."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <stdlib.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"esp_event.h\"\n#include \"esp_http_client.h\"\n#include \"esp_log.h\"\n#include \"esp_wifi.h\"\n#include \"mdns.h\"\n#include \"nvs_flash.h\"\n\n#define RED    GPIO_NUM_19\n#define GREEN  GPIO_NUM_18\n#define BRIGHT 20                 // lüks; bundan fazlası: ışık açık\n\nstatic const char *TAG = \"merdiven\";\n\nstatic void on_network(void *arg, esp_event_base_t base, int32_t id, void *data) {\n  if (base == IP_EVENT) ESP_LOGI(TAG, \"Ağa girdi\");\n  else esp_wifi_connect();        // başta ve ağ her koptuğunda\n}\n\nstatic void join_network(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(esp_netif_init());\n  ESP_ERROR_CHECK(esp_event_loop_create_default());\n  esp_netif_create_default_wifi_sta();\n  wifi_init_config_t defaults = WIFI_INIT_CONFIG_DEFAULT();\n  ESP_ERROR_CHECK(esp_wifi_init(&defaults));\n\n  ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_START, on_network, NULL));\n  ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_network, NULL));\n  ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, on_network, NULL));\n\n  wifi_config_t home = {\n    .sta = { .ssid = \"Coff-WiFi\", .password = \"coffcoff\" },\n  };\n  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));\n  ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &home));\n  ESP_ERROR_CHECK(esp_wifi_start());\n}\n\n// Bodrumun ışığı, lüks. Cevap yoksa -1.\nstatic int ask_cellar(void) {\n  esp_http_client_config_t config = {\n    .url = \"http://cellar.local/lux\",\n    .timeout_ms = 1000,\n  };\n  esp_http_client_handle_t client = esp_http_client_init(&config);\n  char text[16] = \"\";\n  int lux = -1;\n  if (esp_http_client_open(client, 0) == ESP_OK) {\n    esp_http_client_fetch_headers(client);\n    int length = esp_http_client_read_response(client, text, sizeof(text) - 1);\n    if (length > 0 && esp_http_client_get_status_code(client) == 200) lux = atoi(text);\n  }\n  esp_http_client_cleanup(client);\n  return lux;\n}\n\nvoid app_main(void) {\n  gpio_set_direction(RED, GPIO_MODE_OUTPUT);\n  gpio_set_direction(GREEN, GPIO_MODE_OUTPUT);\n  join_network();\n  ESP_ERROR_CHECK(mdns_init());\n\n  while (1) {\n    vTaskDelay(pdMS_TO_TICKS(2000));\n    int lux = ask_cellar();\n    gpio_set_level(RED, lux > BRIGHT);\n    gpio_set_level(GREEN, lux >= 0 && lux <= BRIGHT);\n    if (lux < 0) ESP_LOGW(TAG, \"Bodrum cevap vermiyor\");\n    else ESP_LOGI(TAG, \"Bodrum: %d lüks\", lux);\n  }\n}\n",
+  "en": "#include <stdlib.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"esp_event.h\"\n#include \"esp_http_client.h\"\n#include \"esp_log.h\"\n#include \"esp_wifi.h\"\n#include \"mdns.h\"\n#include \"nvs_flash.h\"\n\n#define RED    GPIO_NUM_19\n#define GREEN  GPIO_NUM_18\n#define BRIGHT 20                 // lux; more than this: the light is on\n\nstatic const char *TAG = \"stairs\";\n\nstatic void on_network(void *arg, esp_event_base_t base, int32_t id, void *data) {\n  if (base == IP_EVENT) ESP_LOGI(TAG, \"In the network\");\n  else esp_wifi_connect();        // at the start, and after each loss\n}\n\nstatic void join_network(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(esp_netif_init());\n  ESP_ERROR_CHECK(esp_event_loop_create_default());\n  esp_netif_create_default_wifi_sta();\n  wifi_init_config_t defaults = WIFI_INIT_CONFIG_DEFAULT();\n  ESP_ERROR_CHECK(esp_wifi_init(&defaults));\n\n  ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_START, on_network, NULL));\n  ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_network, NULL));\n  ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, on_network, NULL));\n\n  wifi_config_t home = {\n    .sta = { .ssid = \"Coff-WiFi\", .password = \"coffcoff\" },\n  };\n  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));\n  ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &home));\n  ESP_ERROR_CHECK(esp_wifi_start());\n}\n\n// The light in the cellar in lux, or -1 without an answer.\nstatic int ask_cellar(void) {\n  esp_http_client_config_t config = {\n    .url = \"http://cellar.local/lux\",\n    .timeout_ms = 1000,\n  };\n  esp_http_client_handle_t client = esp_http_client_init(&config);\n  char text[16] = \"\";\n  int lux = -1;\n  if (esp_http_client_open(client, 0) == ESP_OK) {\n    esp_http_client_fetch_headers(client);\n    int length = esp_http_client_read_response(client, text, sizeof(text) - 1);\n    if (length > 0 && esp_http_client_get_status_code(client) == 200) lux = atoi(text);\n  }\n  esp_http_client_cleanup(client);\n  return lux;\n}\n\nvoid app_main(void) {\n  gpio_set_direction(RED, GPIO_MODE_OUTPUT);\n  gpio_set_direction(GREEN, GPIO_MODE_OUTPUT);\n  join_network();\n  ESP_ERROR_CHECK(mdns_init());\n\n  while (1) {\n    vTaskDelay(pdMS_TO_TICKS(2000));\n    int lux = ask_cellar();\n    gpio_set_level(RED, lux > BRIGHT);\n    gpio_set_level(GREEN, lux >= 0 && lux <= BRIGHT);\n    if (lux < 0) ESP_LOGW(TAG, \"No answer from the cellar\");\n    else ESP_LOGI(TAG, \"Cellar: %d lux\", lux);\n  }\n}\n"
+ },
+ "others": {
+  "cellar": "#include <WiFi.h>\n#include <ESPmDNS.h>\n#include <WebServer.h>\n\nconst int LIGHT = 4;\nWebServer server(80);\n\nvoid answer() {\n  int lux = analogReadMilliVolts(LIGHT) / 1.5;   // sensör her lüks için 1,5 mV verir\n  server.send(200, \"text/plain\", String(lux));\n}\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  MDNS.begin(\"cellar\");                          // adı cellar.local olur\n  server.on(\"/lux\", answer);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden bodrum haber vermiyor da merdivendeki kart soruyor?",
+    "en": "Why does the board on the stairs ask, and the cellar does not report?"
+   },
+   "answer": {
+    "tr": "İkisi de olur. Soran kart cevap gelmeyince bodrumun sustuğunu hemen anlar. Haber bekleyen kart ise \"değişen bir şey yok\" ile \"kart bozuldu\" arasındaki farkı göremez.",
+    "en": "Both would work. A board that asks notices at once when the cellar is silent. One that waits for a report cannot tell \"nothing has changed\" from \"the board is broken\"."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 7,
+   "said": [
+    "In the network",
+    "Cellar: 30"
+   ],
+   "unsaid": "No answer",
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "lux": 2
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "Cellar: ",
+   "lit": {
+    "red": false,
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "cellar": {
+     "unplugged": true
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "run": 6,
+   "said": "No answer from the cellar",
+   "noted": "cellar.local",
+   "lit": {
+    "red": false,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "cellar": {},
+    "sensor": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 8,
+   "said": "Cellar: 30",
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  }
+ ]
+}

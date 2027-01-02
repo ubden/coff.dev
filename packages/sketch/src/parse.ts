@@ -1,9 +1,10 @@
+import type { Text } from '@coff/catalog';
 import { kindOf } from '@coff/project';
 import { fileOf, lineIn } from './files.ts';
 import type { Lexed, Token } from './lex.ts';
 import { spread, type Pack } from './packs.ts';
 import { fail, SketchError, type Problem, type Spot } from './problem.ts';
-import { BOOL, basicTypes, CORE_FIELD, coreOf, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import { BOOL, basicTypes, CORE_FIELD, coreOf, isChars, isNum, isWhole, line, methodsOf, MORE, ownName, placed, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 import type { Joined, Unit } from './units.ts';
 
 /** A place where a name is written down for the first time in a file. */
@@ -94,6 +95,8 @@ const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM',
 /** The name of the function it stands in, for messages. */
 const OWN_NAME = /^__(func__|FUNCTION__|PRETTY_FUNCTION__)$/;
 const NOT_YET = new Set(['try', 'throw', 'decltype', 'concept', 'co_await']);
+/** Functions of a library that a program may write anew, as ESP-IDF allows it. */
+const WEAK = new Set(['sntp_sync_time']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
 const ASSIGN = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>=']);
@@ -121,8 +124,8 @@ const BUILT_IN = new Set(['void', 'bool', 'char', 'short', 'int', 'long', 'float
 /** Classes made from one template. More of them mean that it makes itself again and again. */
 const MOST = 500;
 
-/** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++, `homes` says which library has which name. */
-export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string>, before?: Lexed, homes: Map<string, Home[]> = new Map(), bases: ReadonlySet<string> = new Set()): Program {
+/** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++, `homes` says which library has which name. `strange`: names that the program itself does not know, and what it has in their place. */
+export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string>, before?: Lexed, homes: Map<string, Home[]> = new Map(), bases: ReadonlySet<string> = new Set(), strange: Record<string, Text> = {}): Program {
   const { units, names: fileNames, foreign } = 'units' in lexed ? lexed : { units: [], names: [''], foreign: Infinity };
   /** Several units: what one of them has for itself gets its number in front, `@1::speed`. */
   const split = units.length > 1;
@@ -220,6 +223,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       if (kindOf(file) === 'header') return fail(at, `"${file}" iki kez eklendi, bu yüzden "${name}" iki kez var. Dosyanın en üstüne #pragma once yaz.`, `"${file}" was included twice, so "${name}" is there twice. Write #pragma once at the top of the file.`);
       return fail(at, `"${file}" zaten programın bir parçası. #include ile bir kez daha ekleme, onun yerine başlığını (.h) ekle.`, `"${file}" is a part of the program already. Do not #include it once more, include its header (.h).`);
     }
+    if (!first.line && at.line) return fail(at, `"${name}" adı bir kütüphanede zaten var. Kendi yazdığına başka bir ad ver.`, `A library already brings the name "${name}". Give yours another name.`);
     const where = nth(at, first, fileNames);
     const other = (at.unit ?? 0) !== (first.unit ?? 0);
     return fail(at, `${tr} İlki ${where.tr}.${other ? ' Yalnız bu dosyada kullanılacaksa başına static yaz, değilse birini sil.' : ''}`, `${en} The first one is ${where.en}.${other ? ' Write static in front if only this file uses it, or delete one of them.' : ''}`);
@@ -873,13 +877,20 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     return fail(at, `"${at.text}" listesinin boyu belli değil. Köşeli parantezin içine kaç öğe olacağını yaz.`, `The length of the list "${at.text}" is unknown. Write the number of items between the square brackets.`);
   };
 
-  /** `free`: a lambda, whose values may be `auto`. */
-  const paramList = (free = false): Param[] => {
+  /** `free`: a lambda, whose values may be `auto`. `more`: it may end with "..." */
+  const paramList = (free = false, more = false): Param[] => {
     want('(');
     const list: Param[] = [];
     if (is('void') && is(')', 1)) take();
     while (!is(')')) {
       if (list.length) want(',');
+      if (is('...')) {
+        const at = cur();
+        if (!more || !list.length) fail(at, 'Kaç değer alacağı belli olmayan bir fonksiyon (…) burada yalnız kendi adıyla ve en az bir belli değerle yazılır: void yaz(const char *kalip, ...)', 'A function that takes any number of values (…) needs a name of its own here and at least one value in front: void say(const char *pattern, ...)');
+        take();
+        list.push({ name: MORE, type: { k: 'ptr', to: { k: 'void' } }, at });
+        break;
+      }
       if (!typeStart()) {
         const t = cur();
         if (t.kind === 'name' && peek().kind === 'name') unknownType(t);
@@ -933,6 +944,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
   };
 
   const unknownType = (t: Token): never => {
+    if (Object.hasOwn(strange, t.text)) return fail(t, strange[t.text]!.tr, strange[t.text]!.en);
     if (seek(shapes, t.text)) return fail(t, `"${t.text}" bir şablon, türü eksik: ${t.text}<int>`, `"${t.text}" is a template and lacks its type: ${t.text}<int>`);
     const away = types.has(t.text) || shapes.has(t.text) ? missing(program, t.text, t) : undefined;
     if (away) return fail(t, away.tr, away.en);
@@ -1193,7 +1205,9 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       if (eat('=')) init = value();
       else if (is('{')) init = list();
       // `static const int PINS[];` gets its length where its values are.
-      const t = isStatic && !init ? part : sized(part, init, d.at);
+      // `uint8_t data[];` at the end of a struct takes up whatever memory was asked for beyond it.
+      const rest = part.k === 'array' && part.n < 0 && !init && is(';') && is('}', 1);
+      const t = isStatic && !init ? part : rest ? { ...part, n: 0 } : sized(part, init, d.at);
       if (isStatic) {
         const shared: Decl = { name: d.at.text, type: t, at: d.at, ...(init && { init }), isStatic: false, isConst, space: me.name };
         note(shared);
@@ -1273,7 +1287,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
 
   /** From the bracket of the parameters to the end of a function. */
   const functionRest = (name: string, at: Token, ret: Type, of?: Struct): Fn => functionTail(functionHead(name, at, ret, of));
-  const functionHead = (name: string, at: Token, ret: Type, of?: Struct): Fn => ({ name, at, ret, params: paramList(), ...(of && { of }), ...space(of) });
+  const functionHead = (name: string, at: Token, ret: Type, of?: Struct): Fn => ({ name, at, ret, params: paramList(false, true), ...(of && { of }), ...space(of) });
   const functionTail = (fn: Fn): Fn => {
     const { at, of } = fn;
     while (is('const') || is('&') || cur().text === '__attribute__' || IGNORED.has(cur().text)) {
@@ -1353,18 +1367,23 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
 
   // Expressions
 
-  /** `['A'] = 0x77` in a list, as C knows it: the place that the value goes to. A lambda begins in the same way. */
-  const slot = (): number | undefined => {
+  const placeIn = (): number => {
+    const e = expression();
+    const n = fold(e);
+    if (n === undefined || n < 0 || n > 65535 || !Number.isInteger(n)) return fail(e.at, 'Listedeki yer önceden belli olan bir sayı olmalı.', 'The place in the list has to be a number that is known in advance.');
+    return n;
+  };
+  /** `['A'] = 0x77` in a list, as C knows it: the place that the value goes to. `[0 ... 3] = 1` gives it to several. A lambda begins in the same way. */
+  const slot = (): readonly [number, number] | undefined => {
     let k = 1;
     while (!is(']', k) && !is(',', k) && peek(k).kind !== 'end') k++;
     if (!is('=', k + 1)) return undefined;
     take();
-    const e = expression();
-    const n = fold(e);
-    if (n === undefined || n < 0 || n > 65535 || !Number.isInteger(n)) return fail(e.at, 'Listedeki yer önceden belli olan bir sayı olmalı.', 'The place in the list has to be a number that is known in advance.');
+    const from = placeIn();
+    const to = eat('...') ? placeIn() : from;
     want(']');
     want('=');
-    return n;
+    return [from, to];
   };
   /** `.flags.up = 1` in a list: a field of a field. All that go into the same one make a list together. */
   const deeper = (items: Expr[], names: (string | undefined)[], at: Token): void => {
@@ -1399,11 +1418,12 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         continue;
       }
       const place = is('[') ? slot() : undefined;
-      if (place === undefined || place === items.length) items.push(value());
+      const one = value();
+      if (!place || (place[0] === items.length && place[1] === place[0])) items.push(one);
       else {
         // Places that nobody names are 0.
-        while (items.length < place) items.push({ k: 'list', items: [], at });
-        items[place] = value();
+        while (items.length < place[0]) items.push({ k: 'list', items: [], at });
+        for (let n = place[0]; n <= place[1]; n++) items[n] = one;
       }
     }
     take();
@@ -1491,6 +1511,40 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         }
         return { k: 'cast', to: type, args: [unary()], at: t };
       }
+    }
+    if (t.text === 'offsetof' && t.kind === 'name' && is('(', 1)) {
+      take();
+      take();
+      let inside: Type = stars(base().type);
+      let at = 0;
+      want(',');
+      do {
+        const field = take();
+        const place = inside.k === 'struct' ? inside.fields.findIndex((f) => f.name === field.text) : -1;
+        if (inside.k !== 'struct' || place < 0) fail(field, `offsetof için böyle bir alan yok: "${field.text}". Önce yapının adı, sonra alanın adı yazılır.`, `There is no such field for offsetof: "${field.text}". First comes the name of the struct, then the name of the field.`);
+        at += placed(inside, sizes).spots[place]!.at;
+        inside = inside.fields[place]!.type;
+      } while (eat('.'));
+      want(')');
+      return { k: 'num', value: at, type: types.get('size_t') as Num, at: t };
+    }
+    // The second value only says where the open end begins: that is known here.
+    if (t.text === 'va_start' && t.kind === 'name' && is('(', 1)) {
+      take();
+      take();
+      const list = single();
+      if (eat(',')) single();
+      want(')');
+      return { k: 'call', of: { k: 'name', name: t.text, at: t }, args: [list, { k: 'name', name: MORE, at: t }], at: t };
+    }
+    if (t.text === 'va_arg' && t.kind === 'name' && is('(', 1)) {
+      take();
+      take();
+      const from = single();
+      want(',');
+      const type = stars(base().type);
+      want(')');
+      return postfix({ k: 'unary', op: '*', of: { k: 'cast', to: { k: 'ptr', to: type }, args: [{ k: 'call', of: { k: 'name', name: '__va_next', at: t }, args: [from], at: t }], at: t }, at: t });
     }
     if (t.text === 'sizeof' && t.kind === 'name') {
       take();
@@ -1621,7 +1675,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       take();
       const [value, s] = [t.value!, t.suffix ?? ''];
       if (t.float || (s === 'f' && !/^0x/i.test(t.text))) return { k: 'num', value: s.includes('f') || sizes.double === 4 ? Math.fround(value) : value, type: types.get(s.includes('f') ? 'float' : 'double') as Num, at: t };
-      const name = numberType(value, s, /^0[xXbB]?\d/.test(t.text) && t.text.length > 1);
+      const name = numberType(value, s, /^0[xXbB]?[\da-fA-F]/.test(t.text) && t.text.length > 1);
       return { k: 'num', value, type: types.get(name) as Num, at: t };
     }
     if (t.kind === 'char') {
@@ -1636,6 +1690,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     }
     if (t.text === '(') {
       take();
+      if (is('{')) fail(cur(), 'Parantezin içinde { } ile yazılan satırlar yalnız GCC\'ye özgüdür ve burada yok. Bu satırları bir fonksiyona koy.', 'Lines with { } inside of brackets only exist in GCC and are not here. Put these lines into a function.');
       const e = expression();
       if (!is(')')) fail(cur().after!, 'Kapatan parantez ")" eksik.', 'The closing bracket ")" is missing.');
       take();
@@ -1700,6 +1755,8 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         const args = braces ? (list() as Extract<Expr, { k: 'list' }>).items : callArgs();
         // word(high, low) puts two bytes together. Arduino.h makes `word(…)` a call of this function.
         if (t.text === 'word' && args.length === 2) return { k: 'call', of: { k: 'name', name: 'makeWord', at: t }, args, at: t };
+        // sys/stat.h has a struct and a function with one name. Only the function takes a path and an address.
+        if (t.text === 'stat' && args.length === 2 && type.k === 'struct' && type.fields.some((f) => f.name === 'st_size')) return { k: 'call', of: { k: 'name', name: 'stat', at: t }, args, at: t };
         return { k: 'cast', to: type, args, at: t, ...(braces && { braces }) };
       }
       // B00001111 is a number with its bits written out.
@@ -1887,10 +1944,12 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
   const condition = (what: string): Expr => {
     if (!is('(')) fail(cur(), `"${what}" sözcüğünden sonra parantez gelir: ${what} (…)`, `A bracket follows after "${what}": ${what} (…)`);
     take();
+    // Compilers take a second pair of brackets for "I mean it": `while ((entry = readdir(folder)))`.
+    const meant = is('(');
     const e = expression();
     if (!is(')')) fail(cur().after!, 'Kapatan parantez ")" eksik.', 'The closing bracket ")" is missing.');
     take();
-    if (e.k === 'assign' && !e.op) warn(e.at, 'Tek "=" değer verir, karşılaştırmaz. Karşılaştırmak için "==" yaz.', 'A single "=" sets a value. Write "==" to compare.');
+    if (e.k === 'assign' && !e.op && !meant) warn(e.at, 'Tek "=" değer verir, karşılaştırmaz. Karşılaştırmak için "==" yaz.', 'A single "=" sets a value. Write "==" to compare.');
     return e;
   };
   /** `if (x);` does nothing, which is nearly never wanted. */
@@ -1976,7 +2035,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
           take();
           while (['volatile', '__volatile__'].includes(cur().text)) take();
           // "nop" only lets a moment pass, and without words it only keeps the compiler from tidying up.
-          if (!is('(') || peek().kind !== 'text' || !/^(\s|nop|;)*$/.test(peek().bytes!)) notYet(at);
+          if (!is('(') || peek().kind !== 'text' || !/^(\s|nop|;)*$/i.test(peek().bytes!)) notYet(at);
           skipBrackets();
           semicolon();
           return { k: 'empty', at };
@@ -2083,10 +2142,11 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       if (is('case')) {
         take();
         const test = choose();
-        if (is('...')) notYet(cur());
+        // `case 1 ... 5:`, as GCC takes it.
+        const last = eat('...') ? choose() : undefined;
         if (!is(':')) fail(cur().after!, '"case" satırı iki noktayla biter: case 1:', 'A "case" line ends with a colon: case 1:');
         take();
-        cases.push({ test, at: t, body: [] });
+        cases.push({ test, ...(last && { last }), at: t, body: [] });
       } else if (is('default')) {
         take();
         want(':');
@@ -2131,8 +2191,8 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       name_(name, is('(') ? (is('*', 1) ? param(type).type : { k: 'fn', ret: type, params: paramList().map((p) => p.type) }) : dimension(type));
     } else {
       const { type } = base();
-      // `typedef struct Data { … } Data;` only says its name once more.
-      if (type.k === 'struct' && cur().text === type.name && is(';', 1)) take();
+      // `typedef struct Data { … } Data;` only says its name once more, and so do two headers that both name the same number.
+      if (is(';', 1) && cur().kind === 'name' && (type.k === 'struct' ? cur().text === type.name : look(cur().text) === type)) take();
       else {
         const d = declarator(stars(type));
         name_(d.at, d.type);
@@ -2251,7 +2311,8 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     const { type, isStatic, isConst, isExtern } = base();
     // The next thing starts in a new line right after a class.
     if (type.k === 'struct' && tokens[i - 1]!.text === '}' && cur().line !== tokens[i - 1]!.line && typeStart()) semicolon();
-    const stays = tokens.slice(begin, i).some((t) => /^RTC_\w+_ATTR$/.test(t.text));
+    const memory = tokens.slice(begin, i).find((t) => /^RTC_\w+_ATTR$/.test(t.text))?.text;
+    const stays = memory && (memory === 'RTC_NOINIT_ATTR' ? ('restart' as const) : ('sleep' as const));
     if (eat(';')) return;
     do {
       const whole = stars(type);
@@ -2313,14 +2374,15 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         const early = promised.get(key);
         if (early) inherit(early, fn);
         const twin = program.functions.find((f) => f.name === fn.name && f.body && sameParams(f, fn));
-        if (twin) twice(fn.at, twin.at, fn.name, `"${fn.name}" fonksiyonu iki kez yazılmış.`, `The function "${fn.name}" is written twice.`);
+        if (twin && !twin.at.line && fn.at.line && WEAK.has(fn.name)) program.functions.splice(program.functions.indexOf(twin), 1);
+        else if (twin) twice(fn.at, twin.at, fn.name, `"${fn.name}" fonksiyonu iki kez yazılmış.`, `The function "${fn.name}" is written twice.`);
         if (only) once(d.at, name, 'function');
         program.functions.push(fn);
         return;
       }
       if (is('(') && peek(1).kind === 'name' && peek(2).kind === 'name') unknownType(peek(1));
       let decl: Decl;
-      const more = { isStatic, isConst, stays, ...space() };
+      const more = { isStatic, isConst, ...(stays && { stays }), ...space() };
       // A constant is for its own unit too, unless a header says that all may use it. `const char* name` is no constant: it can point at another text.
       const fixed = isConst && (d.type.k !== 'ptr' && !(d.type.k === 'array' && d.type.of.k === 'ptr') || tokens[tokens.indexOf(d.at) - 1]?.text === 'const');
       if (!hidden && fixed && !isExtern && !(program.externs.has(long) && sees(long))) name = inner(long, d.at, true);
@@ -2352,7 +2414,13 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     semicolon();
   }
 
+  const libraries = before ? before.tokens.length - 1 : 0;
+  while (i < libraries) outside();
+  // The libraries need these types again afterwards.
+  const lost = Object.keys(strange).flatMap((name) => (types.has(name) ? [[name, types.get(name)!] as const] : []));
+  for (const [name] of lost) types.delete(name);
   while (cur().kind !== 'end') outside();
+  for (const [name, type] of lost) if (!types.has(name)) types.set(name, type);
   for (const { at, name, what } of split ? strong : []) {
     const file = fileOf(at.line);
     const both = kindOf(fileNames[file] ?? '') === 'header' ? units.filter((u) => u.files.has(file)) : [];

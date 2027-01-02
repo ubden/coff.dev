@@ -18,15 +18,23 @@ import { Button } from './Button.tsx';
 /** A file that goes on by itself is for nobody where the assistant is locked, and inside of an editor there is one already. */
 const useWork = (): boolean => useLock() === null && !host && canWork();
 
+const filesIn = (project: Project, items: Items) => [...toFolder(project, (id) => items.get(id))];
+const folderCalled = (title: string) => fileName(title).replace(/^\.+/, '') || 'coff';
+
+/** Hands over the folder of the open project as a .zip file. */
+export function packFolder(project: Project, items: Items, title: string): void {
+  const name = folderCalled(title);
+  markSaved(app().id, project);
+  handOver(new Blob([zip(new Map(filesIn(project, items).map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`);
+}
+
 /** The project as a folder of plain files: for git, and for other programs. `onTied`: the desk lives in a folder from now on. */
 export function FolderBox({ project, items, title, onTied }: { project: Project; items: Items; title: string; onTied: () => void }) {
   const text = useText();
   const [work, tied] = [useWork(), useFollowing()];
-  const name = fileName(title).replace(/^\.+/, '') || 'coff';
-  const files = () => [...toFolder(project, (id) => items.get(id))];
-  const pack = () => (markSaved(app().id, project), handOver(new Blob([zip(new Map(files().map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`));
+  const name = folderCalled(title);
   const save = () =>
-    void ask<boolean>('save_folder', { name, project: project.name, files: files() })
+    void ask<boolean>('save_folder', { name, project: project.name, files: filesIn(project, items) })
       .then((done) => done && (markSaved(app().id, project), say(FILES.folderSaved)))
       .catch((e: unknown) => say(e === 'busy' ? FILES.folderBusy : T.notWritten));
   return (
@@ -36,7 +44,7 @@ export function FolderBox({ project, items, title, onTied }: { project: Project;
         <div className="folder-ways">
           {work && !tied && <Button icon="open" label={text(FILES.workIn)} onClick={() => void workInFolder(name).then((tied) => tied && onTied())} />}
           {installed() && <Button icon="save" label={text(FILES.saveFolder)} onClick={save} />}
-          <Button icon="save" label={text(FILES.saveZip)} onClick={pack} />
+          <Button icon="save" label={text(FILES.saveZip)} onClick={() => packFolder(project, items, title)} />
         </div>
       </div>
       <p className="quiet">{text(FILES.folderText)}</p>

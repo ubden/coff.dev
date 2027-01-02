@@ -3,6 +3,7 @@ import { decimals, evenly } from './decimals.ts';
 import { C } from './core-c.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { pulsesTo } from './devices/own.ts';
+import { exactly, long } from './exact.ts';
 import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
 import { analogPin, FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
@@ -43,6 +44,24 @@ export function show(m: Machine, v: unknown, t: Type, base?: number): string {
 }
 
 /** Fills in a pattern such as "%02d:%02d". `values`: each one followed by its type. */
+/** Lists of a program lie nowhere, but `%p` has to show something: each one gets a number like those of the real memory. */
+const homes = new WeakMap<object, number>();
+let fresh = 0x3ffb2000;
+const placeOf = (m: Machine, v: unknown, t: Type): number => {
+  if (typeof v === 'number') return v;
+  if (v instanceof FnRef) return 0x400d6000 + v.fn * 32;
+  if (!(v instanceof Ref)) return 0;
+  const list = v.at as unknown as object;
+  let place = homes.get(list);
+  if (place === undefined) {
+    homes.set(list, (place = fresh));
+    fresh += 16 * Math.ceil((4 * Math.min((list as ArrayLike<unknown>).length || 1, 1024) + 8) / 16);
+    if (fresh > 0x3fff0000) fresh = 0x3ffb2000;
+  }
+  const at = place + v.i * (t.k === 'ptr' && isNum(t.to) ? t.to.size : 4);
+  return m.world.chip.kind === 'avr' ? 0x100 + ((at - 0x3ffb2000) % 0x700) : at;
+};
+
 export function format(m: Machine, pattern: string, values: unknown[]): string {
   let i = 0;
   const next = (): [unknown, Type] => {
@@ -50,7 +69,7 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
     i += 2;
     return [values[i - 2], values[i - 1] as Type];
   };
-  return pattern.replace(/%([-+ 0#]*)(\*|\d+)?(?:\.(\*|\d+))?(hh|h|ll|l|z|j|t|L)?([diuxXocsfFeEgGp%])|%/g, (all, flags: string | undefined, width: string | undefined, places: string | undefined, _size, kind: string | undefined) => {
+  return pattern.replace(/%([-+ 0#]*)(\*|\d+)?(?:\.(\*|\d+))?(hh|h|ll|l|z|j|t|L)?([diuxXocsfFeEgGp%])|%/g, (all, flags: string | undefined, width: string | undefined, places: string | undefined, size: string | undefined, kind: string | undefined) => {
     if (kind === undefined) return all;
     if (kind === '%') return '%';
     const wide = width === '*' ? Number(next()[0]) : Number(width ?? 0);
@@ -64,9 +83,10 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
       // `%.*s` takes so many letters and needs no zero behind them.
       const letters = digits === undefined || !(v instanceof Ref) ? undefined : (v.at.slice(v.i, v.i + digits) as number[]);
       if (letters && !letters.includes(0)) out = String.fromCharCode(...letters.map((c) => c & 255));
-      else out = show(m, v, t);
+      else out = v === 0 && m.world.chip.kind !== 'avr' ? '(null)' : show(m, v, t);
       if (digits !== undefined) out = out.slice(0, digits);
-    } else if (typeof v !== 'number') return m.stop(`"%${kind}" bir sayı ister.`, `"%${kind}" needs a number.`);
+    } else if (kind === 'p') out = `0x${placeOf(m, v, t).toString(16)}`;
+    else if (typeof v !== 'number') return m.stop(`"%${kind}" bir sayı ister.`, `"%${kind}" needs a number.`);
     else if (kind === 'c') out = String.fromCharCode(v & 255);
     else if ('fFeEgG'.includes(kind)) {
       // The small boards leave this out to save room.
@@ -83,10 +103,13 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
       out = 'fF'.includes(kind) ? evenly(a, digits ?? 6) : 'eE'.includes(kind) ? a.toExponential(digits ?? 6).replace(/e([+-])(\d)$/, 'e$10$2') : String(Number(a.toPrecision(digits || 6)));
       if (kind === 'E' || kind === 'G') out = out.toUpperCase();
     } else {
-      const whole = isNum(t) && t.float ? 0 : v;
+      // `hh` and `h` take one or two bytes of the number.
+      const cut = size === 'hh' ? 24 : size === 'h' ? 16 : 0;
+      const whole = isNum(t) && t.float ? 0 : !cut ? v : 'di'.includes(kind) ? (v << cut) >> cut : (v << cut) >>> cut;
       if (whole < 0 && 'di'.includes(kind)) sign = '-';
       const a = whole < 0 && !'di'.includes(kind) ? whole + 2 ** (Math.max(m.world.chip.kind === 'avr' ? 2 : 4, isNum(t) ? t.size : 4) * 8) : Math.abs(whole);
-      out = kind === 'x' ? a.toString(16) : kind === 'X' ? a.toString(16).toUpperCase() : kind === 'o' ? a.toString(8) : String(a);
+      const all = exactly(a) ?? a;
+      out = kind === 'x' ? all.toString(16) : kind === 'X' ? all.toString(16).toUpperCase() : kind === 'o' ? all.toString(8) : String(all);
       if (digits !== undefined) out = out.padStart(digits, '0');
       if (flags!.includes('#') && a) out = (kind === 'x' ? '0x' : kind === 'X' ? '0X' : kind === 'o' ? '0' : '') + out;
     }
@@ -261,11 +284,18 @@ export class SerialLine {
   }
 }
 
+/** When the last letter of such a chip has left. */
+const sent = new WeakMap<Machine, number>();
 /** Text for the computer from a chip that opens its first serial line on its own, as the ESP32 does with 115200. */
 export function toConsole(m: Machine, text: string): number {
   const line = byName(m, SerialLine, (one) => one.baud > 0);
   if (line) return line.write(m, text);
   takes(m, 2 + text.length * 1.5);
+  // 128 letters wait in the chip. For more than that the program stands still.
+  const each = (PLAIN.bits * 1e6) / 115_200;
+  const done = Math.max(sent.get(m) ?? 0, m.time) + text.length * each;
+  sent.set(m, done);
+  m.time = Math.max(m.time, done - 128 * each);
   m.world.print(text, 115_200);
   return text.length;
 }
@@ -766,7 +796,13 @@ export const CORE: Library = {
       m.same(m.time + ((now + 1) * 1000 - at) / (memory(m).clock?.pace ?? 1));
       return now >>> 0;
     },
-    'unsigned long micros()': (m: Machine) => (takes(m, 3.5, 0.2), (m.world.chip.kind === 'avr' ? Math.floor(counted(m) / 4) * 4 : Math.floor(m.time)) >>> 0),
+    'unsigned long micros()': (m: Machine) => {
+      takes(m, 3.5, 0.2);
+      if (m.world.chip.kind === 'avr') return (Math.floor(counted(m) / 4) * 4) >>> 0;
+      const now = Math.floor(m.time);
+      m.same(now + 1);
+      return now >>> 0;
+    },
     'void yield()': (m: Machine) => takes(m, 0.5, 0.5),
     'void tone(uint8_t pin, unsigned int hertz, unsigned long ms = 0)': tone,
     'void noTone(uint8_t pin)': noTone,
@@ -1008,10 +1044,25 @@ export const CORE: Library = {
     ULONG_MAX: ['unsigned long', 4294967295],
     LONG_MIN: ['long', -2147483648],
     LONG_MAX: ['long', 2147483647],
+    INT64_MIN: ['int64_t', -(2 ** 63)],
+    INT64_MAX: ['int64_t', long(2n ** 63n - 1n)],
+    UINT64_MAX: ['uint64_t', 2 ** 64],
+    LLONG_MIN: ['long long', -(2 ** 63)],
+    LLONG_MAX: ['long long', 2 ** 63],
+    ULLONG_MAX: ['unsigned long long', 2 ** 64],
+    SCHAR_MIN: -128,
+    SCHAR_MAX: 127,
+    UCHAR_MAX: 255,
+    SHRT_MIN: -32768,
+    SHRT_MAX: 32767,
+    USHRT_MAX: ['unsigned int', 65535],
+    SIZE_MAX: ['size_t', 4294967295],
     FLT_MAX: ['float', 3.4028234663852886e38],
     FLT_MIN: ['float', 1.1754943508222875e-38],
     FLT_EPSILON: ['float', 1.1920928955078125e-7],
     DBL_MAX: ['double', Number.MAX_VALUE],
+    DBL_MIN: ['double', 2.2250738585072014e-308],
+    DBL_EPSILON: ['double', Number.EPSILON],
   },
 };
 

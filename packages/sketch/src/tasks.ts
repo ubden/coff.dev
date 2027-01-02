@@ -14,7 +14,7 @@ const EVER = 4294967295;
 const TURN = 50;
 
 /** One function that runs beside the others. */
-class Task {
+export class Task {
   readonly name: string;
   readonly stack: number;
   /** The one with the highest number goes first. */
@@ -33,6 +33,8 @@ class Task {
   since = 0;
   look = 0;
   busy = 0;
+  /** Microseconds that it has worked for. */
+  ran = 0;
   constructor(name: string, stack: number, prio: number, core: number, strand: Strand) {
     [this.name, this.stack, this.prio, this.core, this.strand] = [name, stack, prio, core, strand];
     this.handle = new Ref([[this]], 0);
@@ -49,6 +51,16 @@ class Crew {
   /** The core that the one which runs now is on. */
   core: number;
   private readonly answer = { until: 0, idle: false };
+  /** Somebody would have had a turn, but the one that runs wants to be alone. */
+  missed = false;
+  /** For each core: the task on it, and when it had nothing to do for the last time. */
+  on: readonly (Task | undefined)[] = [];
+  readonly free = [0, 0];
+  /** For each core: the microseconds in which a task worked on it, counted up to `seen`. */
+  readonly ran = [0, 0];
+  private seen = 0;
+  /** The watchdog of a program for ESP-IDF, and when it looks the next time. */
+  dog: { due: number; asks: boolean; look: () => void } | undefined;
 
   constructor(m: Machine) {
     this.m = m;
@@ -101,34 +113,58 @@ class Crew {
     if (!w.silent) strand.stack[strand.sp++] = value ?? w.late ?? 0;
     strand.wait = undefined;
     if (t === this.now) m.change(strand);
-    t.busy = m.time;
+    // The next wait of this task has a time of its own.
+    t.look = 0;
+    if (!w.busy) t.busy = m.time;
     return true;
   }
 
   private turn(): { until: number; idle: boolean } {
-    const { m, all, cores, answer } = this;
+    const { m, all, cores, answer, free } = this;
+    const past = m.time - this.seen;
+    this.seen = m.time;
+    for (const c of [0, 1]) {
+      const t = this.on[c];
+      if (!t || (answer.idle && !this.waitOf(t)?.busy)) continue;
+      t.ran += past;
+      this.ran[c]! += past;
+    }
+    // While all of them waited, the time went on.
+    if (answer.idle) for (const c of [0, 1]) if (!this.on[c]) free[c] = m.time;
     answer.idle = false;
     answer.until = Infinity;
     // Nobody gets a turn in the middle of an interrupt.
-    if (m.masked) return answer;
+    if (m.masked) return (this.missed = true), answer;
     // Those with a high number get first what several wait for.
     const able = [...all].sort((a, b) => b.prio - a.prio).filter((t) => this.ready(t));
+    const held = all.filter((t) => !t.asleep && this.waitOf(t)?.busy);
     const chosen: (Task | undefined)[] = [];
+    const over: (Task | undefined)[] = [];
     for (let c = cores - 1; c >= 0; c--) {
       const mine = able.filter((t) => (t.core === c || t.core < 0) && !chosen.includes(t));
+      if (held.length) {
+        over[c] = held.find((t) => (t.core === c || t.core < 0) && !over.includes(t) && !(mine[0] && mine[0].prio >= t.prio));
+        if (over[c]) continue;
+      }
       const best = mine.filter((t) => t.prio === mine[0]!.prio);
       // Equal ones take turns with each tick.
       chosen[c] = best.find((t) => t === this.now && m.time - t.since < this.tick) ?? best.sort((a, b) => a.since - b.since || Number(a === this.now) - Number(b === this.now))[0];
     }
     const [a, b] = chosen;
+    this.on = [a ?? over[0], b ?? over[1]];
+    for (const c of [0, 1]) if (!this.on[c]) free[c] = m.time;
     const next = a && b ? (this.now === a ? b : a) : (a ?? b);
     if (m.world.chip.kind === 'fast') m.both = !!(a && b);
     for (const t of all) {
       const w = t.asleep ? undefined : this.waitOf(t);
       if (w) answer.until = Math.min(answer.until, w.until, w.test ? Math.max(m.time + 1, m.time + (w.each ?? 1000)) : Infinity);
     }
+    const { dog } = this;
+    if (dog && m.time >= dog.due) dog.look();
     if (!next) {
       answer.idle = true;
+      // Somebody has to say that it is well, and nobody else would look.
+      if (dog && (dog.asks || held.length)) answer.until = Math.min(answer.until, dog.due);
       return answer;
     }
     if (next !== this.now) {
@@ -140,8 +176,14 @@ class Crew {
     } else if (m.time - next.since >= this.tick) next.since = m.time;
     this.core = next === a ? 0 : 1;
     answer.until = Math.min(answer.until, m.time + (a && b ? TURN : Math.max(TURN, this.tick - (m.time - next.since))));
-    if (next.core === 0 && cores > 1 && m.world.chip.family === 'esp32' && m.time - next.busy > 5e6) m.world.note('task watchdog', `"${next.name}" görevi 5 saniyedir hiç beklemedi. Gerçek kartta bekçi (task watchdog) kartı yeniden başlatır. Döngünün içine vTaskDelay(1); yaz.`, `The task "${next.name}" has not rested for 5 seconds. On a real board the task watchdog starts the board again. Write vTaskDelay(1); into its loop.`);
+    if (next.core === 0 && cores > 1 && m.world.chip.family === 'esp32' && m.time - next.busy > 5e6 && !appOf(m)) m.world.note('task watchdog', `"${next.name}" görevi 5 saniyedir hiç beklemedi. Gerçek kartta bekçi (task watchdog) kartı yeniden başlatır. Döngünün içine vTaskDelay(1); yaz.`, `The task "${next.name}" has not rested for 5 seconds. On a real board the task watchdog starts the board again. Write vTaskDelay(1); into its loop.`);
     return answer;
+  }
+
+  /** A long step that lets the others have a turn in between, like the emptying of the flash. */
+  breathe(): void {
+    this.now.busy = this.m.time;
+    this.free.fill(this.m.time);
   }
 
   /** Takes a task away for good. */
@@ -162,6 +204,16 @@ export const crew = (m: Machine): Crew => {
   let c = crews.get(m);
   if (!c) crews.set(m, (c = new Crew(m)));
   return c;
+};
+
+/** From here on no interrupt and no other task comes in between. */
+export const alone = (m: Machine): void => void m.masked++;
+export const together = (m: Machine): void => {
+  m.masked = Math.max(0, m.masked - 1);
+  const c = crews.get(m);
+  if (m.masked || !c?.missed) return;
+  c.missed = false;
+  m.waits = true;
 };
 
 /** Runs a function beside the others, and after it another one again and again: `setup1()` and `loop1()` of the Pico. */
@@ -199,7 +251,7 @@ const textOf = (v: unknown): string => {
 };
 
 /** The task that a handle stands for. NULL: the one that asks. */
-const taskOf = (m: Machine, h: unknown): Task => (h instanceof Ref ? ((h.at[h.i] as unknown[])[0] as Task) : crew(m).now);
+export const taskOf = (m: Machine, h: unknown): Task => (h instanceof Ref ? ((h.at[h.i] as unknown[])[0] as Task) : crew(m).now);
 /** So long a program waits for something. */
 const until = (m: Machine, ticks: number): number => {
   if (ticks >= EVER || (m.world.chip.family === 'avr' && ticks >= 65535)) return Infinity;
@@ -500,8 +552,8 @@ const COMMON: Functions = {
   'void taskYIELD()': (m: Machine) => void (m.wait = { until: m.time }),
   'void portYIELD_FROM_ISR()': () => 0,
   'void portYIELD_FROM_ISR(int woken)': () => 0,
-  'void taskENTER_CRITICAL()': (m: Machine) => void m.masked++,
-  'void taskEXIT_CRITICAL()': (m: Machine) => void (m.masked = Math.max(0, m.masked - 1)),
+  'void taskENTER_CRITICAL()': (m: Machine) => alone(m),
+  'void taskEXIT_CRITICAL()': (m: Machine) => together(m),
 
   'QueueHandle_t xQueueCreate(uint32_t length, uint32_t size)': (_m: Machine, length: number, size: number) => handleOf(new Queue(length, size)),
   'void vQueueDelete(QueueHandle_t queue)': () => 0,

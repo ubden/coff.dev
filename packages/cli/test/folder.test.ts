@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { toFolder, writeProject, zip, type Project } from '@coff/project';
+import { fromFolder, toFolder, writeProject, zip, type Project } from '@coff/project';
 import { filesIn } from '../src/folder.ts';
 import { main } from '../src/main.ts';
 
@@ -123,5 +123,39 @@ describe('programs of several files on the command line', { timeout: 60_000 }, (
       // Not every computer lets a program make one.
     }
     expect(filesIn(path, 'en').map((f) => f.name)).toEqual(['a.h']);
+  });
+});
+
+describe('a program for ESP-IDF as a folder', { timeout: 60_000 }, () => {
+  const BLINK = '#include <stdio.h>\n#include "Level.h"\n#include "led_strip.h"\nvoid app_main(void) { printf("level %d\\n", level(20)); }\n';
+  const LEVEL = { 'Level.h': '#pragma once\nint level(int raw);\n', 'Level.c': '#include "Level.h"\nint level(int raw) { return raw * 2 + 1; }\n' };
+  const esp32: Project = { ...circuit('espressif/esp32-devkitc-v4'), items: [{ uid: 'b', item: 'espressif/esp32-devkitc-v4', at: [0, 0], rot: 0, code: BLINK, files: Object.entries(LEVEL).map(([name, text]) => ({ name, text })) }] };
+  const name = 'esp32-devkitc-v4';
+
+  it('has what idf.py needs, and is the same program when it is read again', async () => {
+    const files = toFolder(esp32);
+    expect([...files.keys()].sort()).toEqual(['circuit.coff', ...['CMakeLists.txt', 'main/CMakeLists.txt', 'main/Level.c', 'main/Level.h', 'main/idf_component.yml', 'main/main.c'].map((f) => `${name}/${f}`)].sort());
+    expect(files.get(`${name}/CMakeLists.txt`)).toContain(`project(${name})`);
+    expect(files.get(`${name}/main/idf_component.yml`)).toBe('dependencies:\n  espressif/led_strip: "^3.0.0"\n');
+    const again = fromFolder([...files].map(([file, text]) => ({ name: file, data: new TextEncoder().encode(text) })));
+    expect(again.items[0]!.code).toBe(BLINK);
+    expect(again.items[0]!.files!.map((f) => f.name)).toEqual(['main/Level.c', 'main/Level.h']);
+    expect(toFolder(again)).toEqual(files);
+    expect(await coff('run', folder('esp', Object.fromEntries(files)), '--expect', 'level 41')).toMatchObject({ code: 0 });
+  });
+  it('keeps the files that the person wrote', () => {
+    const own = [{ name: 'CMakeLists.txt', text: '# mine\n' }, { name: 'main/blink.c', text: BLINK }, { name: 'sdkconfig.defaults', text: 'CONFIG_A=y\n' }];
+    const files = toFolder({ ...esp32, items: [{ ...esp32.items[0]!, code: '', files: own }] });
+    expect(files.get(`${name}/CMakeLists.txt`)).toBe('# mine\n');
+    expect(files.has(`${name}/main/main.c`)).toBe(false);
+    const again = fromFolder([...files].map(([file, text]) => ({ name: file, data: new TextEncoder().encode(text) })));
+    expect(again.items[0]!.files).toEqual(own.toSorted((a, b) => (a.name < b.name ? -1 : 1)));
+  });
+  it('runs such a folder from the command line', async () => {
+    const board = join(root, 'esp.coff');
+    writeFileSync(board, writeProject(circuit('espressif/esp32-devkitc-v4')));
+    const one = folder('hello', { 'CMakeLists.txt': 'x\n', 'README.md': 'x\n', 'main/CMakeLists.txt': 'x\n', 'main/hello.c': BLINK, 'main/Level.h': LEVEL['Level.h'], 'main/Level.c': LEVEL['Level.c'] });
+    expect(await coff('run', board, '--program', one, '--expect', 'level 41')).toMatchObject({ code: 0 });
+    expect(await coff('run', board, '--program', folder('nothing', { 'main/a.c': 'int a;\n' }))).toMatchObject({ code: 2, out: expect.stringContaining('app_main()') });
   });
 });

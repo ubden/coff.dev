@@ -6,6 +6,8 @@ import { SketchError } from './problem.ts';
 export interface Partition {
   name: string;
   type: 'app' | 'data' | 'other';
+  /** The number of a type that is neither app nor data: 0x40. */
+  number?: number;
   /** In small letters: ota_0, nvs, spiffs. */
   sub: string;
   at: number;
@@ -110,7 +112,7 @@ export function readPartitions(text: string, flash: number): Partition[] {
     if (at + size > flash) wrong(`Tablo kartın belleğine sığmıyor: "${name}" ${hex(at + size)} adresinde bitiyor, kart ise ${flash / K / K} MB ile ayarlı, yani ${hex(flash)}. Gerçek kart açılışta durur. Kartta daha fazlası varsa ayarlarından "Flash bellek" değerini büyüt.`, `The table does not fit: "${name}" ends at ${hex(at + size)}, but the board is set to ${flash / K / K} MB of flash, which is ${hex(flash)}. A real board stops when it starts. If it has more, raise "Flash memory" in its options.`);
     if (type === 'data' && known === 'ota' && size !== 0x2000) wrong(`"${name}" bölümü (data, ota) tam 0x2000 bayt olmalı.`, `The partition "${name}" (data, ota) has to be exactly 0x2000 bytes.`);
     if (table.length >= MOST) wrong(`Bir tabloda en çok ${MOST} bölüm olur.`, `A table has at most ${MOST} partitions.`);
-    table.push({ name, type, sub: known, at, size });
+    table.push({ name, type, sub: known, at, size, ...(type === 'other' && { number: numberIn(typed)! }) });
     end = at + size;
   }
   words = '';

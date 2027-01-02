@@ -46,6 +46,7 @@ import { LINK } from '../texts-link.ts';
 import { fill, LOAD } from '../texts-load.ts';
 import { keepCopy, type Copy } from './backups.ts';
 import { listenTo, lookAvr, lookEsp, seenDrive, seenPython, type Seen } from './look.ts';
+import { readBuild } from './idf-build.ts';
 import { PICK_ROOM, readPicked, tooBig, type Picked } from './pick.ts';
 import { around as here, choosePlace, type Around, type Place } from './places.ts';
 
@@ -264,6 +265,19 @@ export class Loading {
       return this.tell();
     }
     if (files.length) this.pick(await Promise.all(files.slice(0, PICK_ROOM.files + 1).map(async (f) => ({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) }))));
+  }
+
+  /** Takes what ESP-IDF has built: the folder `build`, with the list of the places. */
+  async pickBuild(files: Parameters<typeof readBuild>[0]): Promise<void> {
+    if (!files.length || this.job) return;
+    try {
+      const { files: found, at } = await readBuild(files);
+      this.pick(found);
+      if (this.picked?.kind === 'esp') this.picked = { ...this.picked, at };
+    } catch (e) {
+      [this.picked, this.done, this.trouble] = [undefined, undefined, troubleOf(e)];
+    }
+    this.tell();
   }
 
   /** The person typed in where a file belongs. */

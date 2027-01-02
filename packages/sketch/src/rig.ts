@@ -20,7 +20,7 @@ import { second, SMALL_TASKS } from './tasks.ts';
 import { Net } from './net.ts';
 import { appSetting, isApp } from './idf/app.ts';
 import { IDF, WITH_ARDUINO } from './idf/index.ts';
-import { markApp } from './idf/mode.ts';
+import { startApp } from './idf/watchdog.ts';
 import { placeRouters, tendRouters } from './net-desk.ts';
 import { settle, setUp } from './options.ts';
 import { readPython, speaksPython } from './python/index.ts';
@@ -34,7 +34,7 @@ import type { Picture } from './view.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp32-hal-psram.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, ...IDF };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'stdarg.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp32-hal-psram.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, ...IDF };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
@@ -44,7 +44,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
   if (language === 'python' && !speaksPython(item))
     return { problem: { line: 1, col: 1, length: 1, text: { tr: `${item.name} MicroPython çalıştırmaz. Programı Arduino diliyle yaz ya da ESP32 veya Raspberry Pi Pico gibi MicroPython çalıştıran bir kart seç.`, en: `${item.name} does not run MicroPython. Write the program in the Arduino language, or take a board that runs MicroPython, such as an ESP32 or a Raspberry Pi Pico.` } } };
   try {
-    const board = setUp(item, language, more)!;
+    const board = setUp(item, language, more, language === 'arduino' && isApp(source, more) ? 'python' : language)!;
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
     if (language === 'assembly') return { program: readAssembly(source, item, board, more) };
     if (language === 'compiled') return { program: readCompiled(source, item, board) };
@@ -61,7 +61,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
         board,
         start: (world) => {
           const machine = new Machine(code, world, board.chip.kind);
-          if (app) markApp(machine, app.app);
+          if (app) startApp(machine, app.app);
           settle(machine);
           wakeUp(machine);
           // Programs for the Pico can have a second part for the other core.
@@ -503,7 +503,7 @@ export class Rig {
     // With a clock of its own everything is the same on every computer, wherever that stands.
     if (clock) Object.assign(this.net, { clock, ahead: () => 0 });
     this.wiring = new Wiring(bench, () => this.controllers, () => this.net.clock());
-    this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
+    this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect|WIFI_IF_AP/.test(c.program.source) && c.program.source.includes(name));
     placeRouters(this.net, bench);
     for (const [uid, program] of programs) this.load(uid, program);
   }

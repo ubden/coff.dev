@@ -32,8 +32,8 @@ it('says on which boards a library can be used', () => {
   for (const item of BOARDS) {
     const { family } = boardOf(item)!.chip;
     for (const l of arduino) {
-      // WiFiNINA and M5Stack belong to other boards of these families, and so do those that say it in words.
-      if (l.name === 'WiFiNINA' || l.name === 'M5Stack' || l.only || (l.chips && !l.chips.includes(family))) continue;
+      // WiFiNINA and M5Stack belong to other boards of these families, and so do those that say it in words. The first ESP32 has no thermometer and no dedicated pins.
+      if (['WiFiNINA', 'M5Stack', 'temperature_sensor', 'dedic_gpio'].includes(l.name) || l.only || (l.chips && !l.chips.includes(family))) continue;
       const head = l.heads.find((h) => !build(`#include <${h}>\nvoid setup() {}\nvoid loop() {}\n`, item, 'arduino').problem);
       if (head !== l.heads[0]) wrong.push(`${family}: ${l.name}`);
     }

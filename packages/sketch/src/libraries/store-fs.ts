@@ -207,7 +207,7 @@ function areaOf(m: Machine, kind: Kind, label = 'spiffs'): number | undefined {
   return (set?.files ?? (family(m) === 'esp8266' ? 2_072_576 : 1_048_576)) || undefined;
 }
 /** How the two libraries use such an area. SPIFFS keeps two blocks, and one page of every other block, for itself. */
-function shapeOf(m: Machine, kind: Kind, room: number): Shape {
+export function shapeOf(m: Machine, kind: Kind, room: number): Shape {
   const block = family(m) === 'esp8266' ? 8192 : 4096;
   if (kind === 'spiffs') return { room: ((room / block - 2) * (block / 256 - 1) + 1) * 251, block: 251, taken: 0, flat: true, longest: 30 };
   return { room, block, taken: 2, longest: family(m) === 'esp32' ? 63 : 31 };

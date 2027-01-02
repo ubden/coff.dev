@@ -1,6 +1,7 @@
 import { fold, type Item } from '@coff/catalog';
 import { readPins, type Ask, type PinsRead, type Written } from '@coff/sketch';
 import { deskOf, DRIVEN, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
+import { idfWant } from './links-idf.ts';
 import type { Change, Edit, Place } from './types.ts';
 import { stepOf } from './weave.ts';
 
@@ -203,6 +204,8 @@ export function wantOf(ask: Pick<Ask, 'by' | 'value' | 'mode'>): Want | undefine
     const mode = ask.mode?.text;
     return mode === undefined ? undefined : /OUT/.test(mode) ? want('out', [...DRIVEN], undefined, false) : /^IN|PULL/.test(mode) ? want('digital', [...IN, 'analog', 'dht', 'ir', 'tx', 'scan'], undefined, false) : undefined;
   }
+  const own = idfWant(ask);
+  if (own) return own;
   const found = CORE[ask.by] ?? LIBRARY.find(([by, value]) => by.test(ask.by) && value.test(ask.value ?? ''))?.[2];
   if (!found) {
     const common = ANY.find(([value]) => value.test(ask.value ?? ''))?.[1];

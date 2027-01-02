@@ -1240,7 +1240,9 @@ export class Lines implements Bus {
     if (asked) for (const { peer } of boards) peer.edge?.(false);
     // Many people first join MOSI and MISO, to see whether the board hears itself.
     const itself = !listeners.length && lines.out !== undefined && lines.in !== undefined && this.ends(lines.out).some(([uid, id]) => uid === this.uid && this.names(lines.in).includes(id));
-    const back = Array.from(bytes, (byte, i) => {
+    // Whole pictures for one display go in a single step.
+    const one = boards.length || listeners.length !== 1 || bytes.length < 32 ? undefined : listeners[0]!;
+    const back = one?.hears && one.device.gulp(bytes, one.port) ? new Array<number>(bytes.length).fill(255) : Array.from(bytes, (byte, i) => {
       let back = itself ? byte : 255;
       if (boards.length) {
         // The first edge of the clock comes after half a bit. Until then the other board can still change its byte.

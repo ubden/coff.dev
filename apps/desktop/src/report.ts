@@ -14,12 +14,14 @@ export const troublesSoFar = (): string => troubles.join('\n\n');
 const SECRET = /pass|psk|pwd|secret|token|api_?key|parola|sifre|şifre/i;
 const TEXT = String.raw`"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'`;
 
-/** Stars in place of what looks like a password: a text that is given to such a name, and the second one a network is joined with. */
+/** Stars in place of what looks like a password: a text that is given to such a name, the second one a network is joined with, and the name in front of an address. */
 export const hideSecrets = (code: string): string =>
   code
     .replace(new RegExp(String.raw`([\p{L}_][\p{L}\d_]*)(["']?\s*(?:\[\s*\d*\s*\])?\s*(?:=|:)\s*)(${TEXT})`, 'gu'), (all, name: string, between: string) => (SECRET.test(name) ? `${name}${between}"***"` : all))
     .replace(new RegExp(String.raw`(#define\s+)(\S+)(\s+)(${TEXT})`, 'gu'), (all, define: string, name: string, between: string) => (SECRET.test(name) ? `${define}${name}${between}"***"` : all))
-    .replace(new RegExp(String.raw`(\.(?:begin|connect|softAP|addAP|config)\s*\(\s*(?:[\p{L}\d_.]+|${TEXT})\s*,\s*)(${TEXT})`, 'gu'), '$1"***"');
+    .replace(new RegExp(String.raw`(\.(?:begin|connect|softAP|addAP|config)\s*\(\s*(?:[\p{L}\d_.]+|${TEXT})\s*,\s*)(${TEXT})`, 'gu'), '$1"***"')
+    // mqtt://name:password@broker
+    .replace(/(\b[a-z][a-z\d+.-]*:\/\/)[^\s"'/@]+@/gi, '$1***@');
 
 /** Passwords often stand in a file of their own, such as secrets.h. */
 const hidden = <T extends { files?: ProgramFile[] }>(of: T): T => (of.files ? { ...of, files: of.files.map((f) => ({ ...f, text: hideSecrets(f.text) })) } : of);

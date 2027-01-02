@@ -1,5 +1,7 @@
 import { charsText } from '../compile.ts';
 import { putChars, takes } from '../core.ts';
+import { log } from '../idf/kit.ts';
+import { appOf } from '../idf/mode.ts';
 import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { readPairs, Reader, writeMessage } from '../net-http.ts';
@@ -256,7 +258,7 @@ function register(m: Machine, handle: unknown, uri: Ref): number {
   if (!s || !uri) return INVALID_ARG;
   const route = [...(uri.at[uri.i] as unknown[])];
   const path = textOf(m, route[0]);
-  if (s.routes.some((r) => textOf(m, r[0]) === path && r[1] === route[1])) return EXISTS;
+  if (s.routes.some((r) => textOf(m, r[0]) === path && r[1] === route[1])) return log(m, 2, 'httpd_uri', `httpd_register_uri_handler: handler ${path} with method ${route[1]} already registered`), EXISTS;
   const most = s.of('max_uri_handlers');
   if (s.routes.length >= most) {
     m.world.note(
@@ -264,8 +266,11 @@ function register(m: Machine, handle: unknown, uri: Ref): number {
       `Sunucu en çok ${most} adres alır, "${path}" bu yüzden eklenmedi. httpd_start satırından önce config.max_uri_handlers = 16; yaz.`,
       `The server takes at most ${most} addresses, so "${path}" was not added. Write config.max_uri_handlers = 16; before httpd_start.`,
     );
+    log(m, 2, 'httpd_uri', 'httpd_register_uri_handler: no slots left for registering handler');
     return FULL;
   }
+  const set = appOf(m)?.set;
+  if (route[4] && set && !set['CONFIG_HTTPD_WS_SUPPORT']) m.world.note('httpd ws', 'Gerçek ESP-IDF projesinde WebSocket kapalı gelir ve .is_websocket satırı derlenmez. sdkconfig.defaults dosyasına CONFIG_HTTPD_WS_SUPPORT=y yaz.', 'In a real project of ESP-IDF WebSocket is off, and the line with .is_websocket does not compile. Write CONFIG_HTTPD_WS_SUPPORT=y into sdkconfig.defaults.');
   s.routes.push(route);
   if (route[4]) s.hub(m, route);
   return OK;
@@ -277,6 +282,7 @@ const unregister = (m: Machine, handle: unknown, uri: unknown, method?: number):
   const gone = s.routes.filter((r) => textOf(m, r[0]) === path && (method === undefined || r[1] === method));
   for (const r of gone) s.unhub(m, r);
   s.routes = s.routes.filter((r) => !gone.includes(r));
+  if (!gone.length) log(m, 2, 'httpd_uri', method === undefined ? `httpd_unregister_uri: no handler found for URI ${path}` : `httpd_unregister_uri_handler: handler ${path} with method ${method} not found`);
   return gone.length ? OK : NOT_FOUND;
 };
 
@@ -381,6 +387,7 @@ function sendError(m: Machine, r: unknown, code: number, words: unknown): number
   if (!v || !trouble) return INVALID_REQ;
   [v.status, v.type] = [chars(trouble[0]), 0];
   const body = words ? charsText(m, words) : trouble[1];
+  log(m, 2, 'httpd_txrx', `httpd_resp_send_err: ${trouble[0]} - ${body}`);
   return out(m, r, head(m, v, ['Content-Length', String(body.length)]) + body);
 }
 
@@ -463,24 +470,11 @@ export const ESP_HTTP_SERVER: Library = {
     HTTPD_SOCK_ERR_FAIL: -1,
     HTTPD_SOCK_ERR_INVALID: -2,
     HTTPD_SOCK_ERR_TIMEOUT: -3,
-    HTTPD_MAX_REQ_HDR_LEN: 1024,
-    HTTPD_MAX_URI_LEN: 512,
-    CONFIG_HTTPD_MAX_REQ_HDR_LEN: 1024,
-    CONFIG_HTTPD_MAX_URI_LEN: 512,
     CONFIG_HTTPD_WS_SUPPORT: 1,
     ESP_HTTPD_DEF_CTRL_PORT: 32768,
   },
-  code: `#define HTTPD_200 "200 OK"
-#define HTTPD_204 "204 No Content"
-#define HTTPD_207 "207 Multi-Status"
-#define HTTPD_400 "400 Bad Request"
-#define HTTPD_404 "404 Not Found"
-#define HTTPD_408 "408 Request Timeout"
-#define HTTPD_500 "500 Internal Server Error"
-#define HTTPD_TYPE_JSON "application/json"
-#define HTTPD_TYPE_TEXT "text/html"
-#define HTTPD_TYPE_OCTET "application/octet-stream"
-typedef void *httpd_handle_t; typedef int httpd_method_t; typedef int http_method;
+  // The words such as HTTPD_200 are macros, which a program has to see too: idf/macros.ts.
+  code: `typedef void *httpd_handle_t; typedef int httpd_method_t; typedef int http_method;
 typedef void (*httpd_free_ctx_fn_t)(void *ctx);
 typedef esp_err_t (*httpd_open_func_t)(httpd_handle_t hd, int sockfd);
 typedef void (*httpd_close_func_t)(httpd_handle_t hd, int sockfd);
@@ -511,8 +505,11 @@ esp_err_t __httpd_route(httpd_req_t *r, httpd_uri_t *u) {
     there = true;
     if (!__httpd_takes(u->method, r->method)) continue;
     r->user_ctx = u->user_ctx;
-    return u->handler(r);
+    if (u->handler(r) == ESP_OK) return ESP_OK;
+    __httpd_says(r->method, NULL);
+    return ESP_FAIL;
   }
+  __httpd_says(there ? r->method : -1, r->uri);
   return __httpd_fail(r, there ? HTTPD_405_METHOD_NOT_ALLOWED : HTTPD_404_NOT_FOUND);
 }
 void __httpd_run(void *s) {
@@ -547,6 +544,8 @@ esp_err_t httpd_resp_send_500(httpd_req_t *r) { return httpd_resp_send_err(r, HT
       s.stop(m);
       return OK;
     },
+    // What the log of ESP-IDF says about a question that nobody answers.
+    'void __httpd_says(int method, const char* uri)': (m: Machine, method: number, uri: unknown) => log(m, 2, 'httpd_uri', `httpd_uri: ${!(uri instanceof Ref) ? 'uri handler execution failed' : method < 0 ? `URI '${charsText(m, uri)}' not found` : `Method '${method}' not allowed for URI '${charsText(m, uri)}'`}`),
     'int __httpd_next(void* s, httpd_req_t* r, httpd_uri_t* u)': next,
     'void __httpd_done(void* s, httpd_req_t* r, int error)': done,
     'void __httpd_heard(httpd_req_t* r)': (_m: Machine, r: unknown) => {

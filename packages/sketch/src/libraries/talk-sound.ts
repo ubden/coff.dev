@@ -13,7 +13,7 @@ import { background, forget } from './tools-help.ts';
 const second = (m: Machine): number => m.time / 1e6;
 
 /** Bytes behind an address. Lists of whole numbers, which hold nearly every sound, go the quick way. */
-function taken(m: Machine, v: unknown, t: Type, count: number): Uint8Array {
+export function taken(m: Machine, v: unknown, t: Type, count: number): Uint8Array {
   if (t.k === 'ptr' && v instanceof Ref && isNum(t.to) && !t.to.float && t.to.size < 8 && v.i + Math.ceil(count / t.to.size) <= v.at.length) {
     const { size } = t.to;
     const bytes = new Uint8Array(count);
@@ -23,7 +23,7 @@ function taken(m: Machine, v: unknown, t: Type, count: number): Uint8Array {
   return Uint8Array.from(bytesAt(m, v, t, count));
 }
 /** Puts bytes behind an address, also the quick way where it goes. */
-function given(m: Machine, v: unknown, t: Type, bytes: Uint8Array): void {
+export function given(m: Machine, v: unknown, t: Type, bytes: Uint8Array): void {
   if (t.k === 'ptr' && v instanceof Ref && isNum(t.to) && !t.to.float && t.to.size < 8 && !(bytes.length % t.to.size) && v.i + bytes.length / t.to.size <= v.at.length) {
     const { size, signed } = t.to;
     const from = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

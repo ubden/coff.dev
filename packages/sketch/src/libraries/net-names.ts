@@ -3,6 +3,9 @@ import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { clock, hasWifi, hostOf, Ip, until } from './net-base.ts';
 
+/** The library puts the underscore in front by itself. */
+const scored = (name: string): string => name.replace(/^_?/, '_');
+const MOST = 10;
 /** Gives the board a name that works without knowing its address: lamba.local. */
 const NAMES: LibClass = {
   make: {},
@@ -26,8 +29,16 @@ const NAMES: LibClass = {
     },
     'void end()': (m: Machine) => void (hostOf(m).local = undefined),
     'bool update()': (m: Machine) => (takes(m, 100, 10), 1),
-    'bool addService(text service, text kind, uint16_t port)': () => 1,
-    'bool addServiceTxt(text service, text kind, text key, text value)': () => 1,
+    'bool addService(text service, text kind, uint16_t port)': (m: Machine, _d: unknown, service: string, kind: string, port: number) => {
+      const { local, services } = hostOf(m);
+      if (local !== undefined && services.length < MOST) services.unshift({ name: local, kind: scored(service), proto: scored(kind), port, texts: [] });
+      return Number(local !== undefined);
+    },
+    'bool addServiceTxt(text service, text kind, text key, text value)': (m: Machine, _d: unknown, service: string, kind: string, key: string, value: string) => {
+      const offer = hostOf(m).services.find((s) => s.kind === scored(service) && s.proto === scored(kind));
+      offer?.texts.unshift([key, value]);
+      return Number(!!offer);
+    },
     'void setInstanceName(text name)': () => 0,
     'IPAddress queryHost(text name, uint32_t ms = 2000)': (m: Machine, _d: unknown, name: string, ms: number) => {
       const ip = m.world.net.resolve(hostOf(m), `${name.replace(/\.local$/i, '')}.local`, clock(m));

@@ -22,7 +22,7 @@ import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { ESP32_SERVO, SERVO } from './servo.ts';
 import { SPI } from './spi.ts';
-import { ESP_SPI_COMMON, ESP_SPI_SLAVE, PICO_SPI_SLAVE } from './spi-slave.ts';
+import { ESP_SPI_SLAVE, PICO_SPI_SLAVE } from './spi-slave.ts';
 import { STD } from './std.ts';
 import { STORE } from './store.ts';
 import { TALK } from './talk.ts';
@@ -38,7 +38,6 @@ export const HEADERS: Record<string, Library> = {
   'Wire.h': WIRE,
   'SPI.h': SPI,
   'SPISlave.h': PICO_SPI_SLAVE,
-  'driver/spi_common.h': ESP_SPI_COMMON,
   'driver/spi_slave.h': ESP_SPI_SLAVE,
   'CoffLink.h': LINK,
   'CoffLinkWiFi.h': LINK_WIFI,

@@ -45,6 +45,7 @@ export { asText, lightsInFields, shownOn, type Shown } from './shown.ts';
 export * from './trial.ts';
 export * from './words.ts';
 export { isApp } from './idf/app.ts';
+export { idfWord } from './idf-pins.ts';
 export { boardsWith, BUILT_IN, builtIn, covered, LIBRARY_KINDS, PIECES, searchBuiltIn, shelfOf, type BuiltIn, type LibraryKind } from './library-list.ts';
 export { outline, outlineOfPython, type Named } from './outline.ts';
 export { ownItem, withChips, type OwnItem } from './own/item.ts';

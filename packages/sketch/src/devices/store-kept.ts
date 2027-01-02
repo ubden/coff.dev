@@ -14,7 +14,7 @@ import type { Device } from './device.ts';
 import { Disk, flashOf, stock, type Kept } from './store-files.ts';
 
 // What a program saves, as files of the project, so that it is there again after the project was closed. The names say where it lay:
-// `eeprom/ATmega328P`, `values.json`, `littlefs/log.csv`, `python/log.csv`, `memory/000000`, `clock.json`.
+// `eeprom/ATmega328P`, `values.json`, `littlefs/log.csv`, `fat/LOG.CSV`, `python/log.csv`, `memory/000000`, `clock.json`.
 
 type Board = Pick<World, 'net' | 'uid' | 'chip'>;
 type Loose = { name: string; data: Uint8Array };
@@ -130,7 +130,7 @@ export function stockBoard(board: Board, kept: readonly CardFile[] = []): void {
   const flash = flashOf(board);
   const values = parsed(kept, 'values.json');
   if (isObject(values)) for (const [group, all] of Object.entries(values)) if (isObject(all)) flash.groups.set(group, new Map(Object.entries(all).filter((e): e is [string, Kept] => isKept(e[1]))));
-  for (const format of ['littlefs', 'spiffs'] as const) {
+  for (const format of ['littlefs', 'spiffs', 'fat'] as const) {
     const files = under(kept, format);
     if (files.length) flash.parked = { format, files };
   }

@@ -3,6 +3,8 @@ import { buttonsOf, type PinUse } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
 import { portOf } from './chip/pins.ts';
 import type { Language } from './engine.ts';
+import { isApp } from './idf/app.ts';
+import { idfNumber, idfPin, idfPins, idfWord, type Kind } from './idf-pins.ts';
 import { HEADERS } from './libraries/index.ts';
 import { standIn, type Library } from './library.ts';
 import { analogPin } from './machine.ts';
@@ -47,6 +49,8 @@ export interface Ask {
   pins: Written[];
   /** Something is calculated or comes from somewhere else, so there may be more. */
   open?: true;
+  /** How a pin is written here when a plain number or name will not do: GPIO_NUM_4, ADC_CHANNEL_6. Undefined: it cannot stand here. */
+  writes?: (pin: number) => string | undefined;
 }
 
 /** An address of the I2C bus that a program calls. */
@@ -107,7 +111,7 @@ interface Loop {
 
 interface Found {
   /** Places where a pin is written, and which one. */
-  spots: Map<number, { at: number; length: number; pin: number; interrupt?: boolean; channel?: boolean }>;
+  spots: Map<number, { at: number; length: number; pin: number; interrupt?: boolean; channel?: boolean; idf?: Kind }>;
   uses: Map<number, PinUse>;
   loops: Loop[];
   left: Left[];
@@ -264,7 +268,8 @@ function classesOf(lib: Library): Map<string, Signatures> {
 
 /** Where pins stand in a program, and what it does with them. */
 function find(code: string, from: Item, python: boolean): Found {
-  const board = boardOf(from, python ? 'python' : undefined)!;
+  // ESP-IDF counts the pins as the chip does, and so does MicroPython.
+  const board = boardOf(from, python || isApp(code) ? 'python' : undefined)!;
   const tokens = read(code, python);
   const n = tokens.length;
   const is = (i: number, text: string) => tokens[i]?.t === text && tokens[i]!.k !== 'text';
@@ -337,6 +342,8 @@ function find(code: string, from: Item, python: boolean): Found {
   let calling = false;
   /** It counts the analog pins on their own: ADC(0) in Python. */
   let channels = false;
+  /** What a number counts in a program for ESP-IDF. */
+  let idf: Kind | undefined;
   const leave = (i: number, text: Text) => {
     if (ask) ask.open = true;
     if (calling) return;
@@ -444,12 +451,12 @@ function find(code: string, from: Item, python: boolean): Found {
   const place = (i: number, number: number, how: PinUse, interrupt = false): void => {
     const { at, t } = tokens[i]!;
     if (at < 0) return;
-    const pin = meant(number, how);
+    const pin = idf ? idfPin(board.chip.model, idf, number) : meant(number, how);
     // The sensor inside of the chip.
     if (pin === undefined) return;
     ask?.pins.push({ at, length: t.length, pin });
     if (calling || !board.ids.has(pin)) return;
-    spots.set(at, { at, length: t.length, pin, ...(interrupt && { interrupt }), ...(pin !== number && { channel: true }) });
+    spots.set(at, { at, length: t.length, pin, ...(interrupt && { interrupt }), ...(pin !== number && { channel: true }), ...(idf && { idf }) });
     use(pin, how);
   };
 
@@ -567,7 +574,7 @@ function find(code: string, from: Item, python: boolean): Found {
         const v = Number(first.t.replace(/[uUlL']+$/g, ''));
         if (Number.isInteger(v)) place(a, v, how);
       } else if (first.k === 'name') {
-        const v = first.t === 'LED_BUILTIN' ? undefined : board.names[first.t];
+        const v = first.t === 'LED_BUILTIN' ? undefined : board.names[first.t] ?? (board.chip.family === 'esp32' && !python ? idfNumber(first.t) : undefined);
         const own = python ? around(a) : undefined;
         if (v !== undefined) place(a, v, how);
         else if (own) given(own, own.names, own.from, own.to, first.t, how);
@@ -782,7 +789,7 @@ function find(code: string, from: Item, python: boolean): Found {
   };
 
   /** Looks for the pins that a call takes. */
-  const request = (i: number, by: string, [a, b]: [number, number], how: PinUse, more: Pick<Ask, 'object' | 'value' | 'mode'> = {}): Ask => {
+  const request = (i: number, by: string, [a, b]: [number, number], how: PinUse, more: Pick<Ask, 'object' | 'value' | 'mode' | 'writes'> = {}): Ask => {
     const from: Ask = { by, how, at: tokens[i]!.at, pins: [], ...more };
     ask = from;
     seen.clear();
@@ -1018,6 +1025,19 @@ function find(code: string, from: Item, python: boolean): Found {
     }
   }
 
+  if (board.chip.family === 'esp32')
+    for (const { i, by, value, arg, how, kind, mode, address } of idfPins({ code, tokens, is, closes, split, bracket, endOf })) {
+      if (address) {
+        call(i, by, undefined, arg);
+        continue;
+      }
+      idf = kind;
+      const way = mode === undefined ? undefined : tokens[mode];
+      const from = request(i, by, arg, how, { ...(value !== undefined && { value }), ...(way && { mode: { at: way.at, length: way.t.length, text: way.t } }) });
+      from.writes = (pin) => idfWord(board.chip.model, kind, pin, kind === 'gpio' ? '' : tokens[arg[0]]?.t);
+      idf = undefined;
+    }
+
   function library(cls: string, i: number, args: [number, number][], object?: string): void {
     const made = known.get(cls);
     if (!made) return;
@@ -1044,7 +1064,9 @@ function find(code: string, from: Item, python: boolean): Found {
     for (let i = 2; i < n; i++) {
       const [x, name] = [tokens[i]!, tokens[i - 2]!];
       if (!is(i - 1, '=') || name.k !== 'name' || x.at < 0 || functionAt(i) || bracket(i) !== undefined || endOf(i) !== i + 1) continue;
-      const pin = spots.get(x.at)?.pin ?? (x.k === 'number' ? Number(x.t.replace(/[uUlL']+$/g, '')) : x.k === 'name' ? board.names[x.t] : undefined);
+      const spot = spots.get(x.at);
+      if (spot?.idf && spot.idf !== 'gpio') continue;
+      const pin = spot?.pin ?? (x.k === 'number' ? Number(x.t.replace(/[uUlL']+$/g, '')) : x.k === 'name' ? board.names[x.t] ?? (board.chip.family === 'esp32' && !python ? idfNumber(x.t.replace(/^(?:ADC|DAC|TOUCH)_.*/, '')) : undefined) : undefined);
       if (pin === undefined || !board.ids.has(pin)) continue;
       if (got.has(x.at) || /pin/i.test(name.t)) names.push({ name: name.t, pin, at: x.at });
       // What changes later is not the number of a pin.
@@ -1073,7 +1095,7 @@ const forChip = (language: string | undefined): boolean => language === 'assembl
 
 /** Which pins of its board a program uses, by their ids in the catalogue, and what for. */
 export function pinsUsed(code: string, item: Item, language?: Language): Map<string, PinUse> {
-  const board = boardOf(item, language);
+  const board = boardOf(item, isApp(code) ? 'python' : language);
   const out = new Map<string, PinUse>();
   if (!board || !code.trim() || forChip(language)) return out;
   const { uses } = find(code, item, language === 'python');
@@ -1121,8 +1143,15 @@ export function moveProgram(code: string, from: Item, to: Item, pins: readonly (
   let notes = same ? left.filter((l) => l.text !== REASONS.register) : [...left];
   const leave = (at: number, text: Text) => void (notes.some((l) => l.line === lineOf(at)) || notes.push({ line: lineOf(at), text }));
 
-  for (const { at, length, pin, interrupt, channel } of spots.values()) {
+  for (const { at, length, pin, interrupt, channel, idf } of spots.values()) {
     const is = code.slice(at, at + length);
+    if (idf) {
+      const [now, family] = [map.get(pin), next.chip.family];
+      const text = now === undefined || family !== 'esp32' ? undefined : idfWord(next.chip.model, idf, now, is);
+      if (text === undefined) leave(at, REASONS.noPin);
+      else if (text !== is) edits.push({ at, length, text });
+      continue;
+    }
     const light = next.names['LED_BUILTIN'];
     // All headers with 40 pins are alike, and this program may write a pin in some other way.
     if (old.chip.family === 'linux' && map.get(pin) === pin) continue;

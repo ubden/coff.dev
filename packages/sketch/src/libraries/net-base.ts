@@ -1,5 +1,6 @@
 import type { Item } from '@coff/catalog';
 import { paramsOf } from '../compile.ts';
+import { appOf } from '../idf/mode.ts';
 import { takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import { FnRef, Ref, type Machine, type World } from '../machine.ts';
@@ -45,7 +46,10 @@ export function inNetwork(m: Machine): boolean {
   if (host.networks.length) return true;
   const { wish } = host;
   const { words } = net;
-  if (!wish) m.world.note('no network', `Kart henüz bir ağda değil. Önce WiFi.begin("${words.name}", "${words.password}"); yaz ve bağlanmasını bekle.`, `The board is in no network yet. Write WiFi.begin("${words.name}", "${words.password}"); first and wait until it has joined.`);
+  if (appOf(m)) {
+    if (!wish) m.world.note('no network', 'Kart henüz bir ağda değil. Önce esp_wifi_start() ve esp_wifi_connect() çalışmalı, sonra IP_EVENT_STA_GOT_IP olayı beklenmeli.', 'The board is in no network yet. esp_wifi_start() and esp_wifi_connect() come first, then the program waits for the event IP_EVENT_STA_GOT_IP.');
+    else m.world.note('too early', 'Program WiFi bağlanmadan önce ağa bir şey gönderdi. IP_EVENT_STA_GOT_IP olayını bekle, örneğin xEventGroupWaitBits ile.', 'The program sent something before the WiFi was connected. Wait for the event IP_EVENT_STA_GOT_IP, for example with xEventGroupWaitBits.');
+  } else if (!wish) m.world.note('no network', `Kart henüz bir ağda değil. Önce WiFi.begin("${words.name}", "${words.password}"); yaz ve bağlanmasını bekle.`, `The board is in no network yet. Write WiFi.begin("${words.name}", "${words.password}"); first and wait until it has joined.`);
   else if (wish.standing === 'trying') m.world.note('too early', 'Program WiFi bağlanmadan önce ağa bir şey gönderdi. Bağlanmasını bekle: while (WiFi.status() != WL_CONNECTED) delay(500);', 'The program sent something before the WiFi was connected. Wait for it: while (WiFi.status() != WL_CONNECTED) delay(500);');
   return false;
 }
@@ -78,7 +82,8 @@ export function explain(m: Machine, why: 'lost' | 'refused', name: string, port:
   // About the internet, and about an address that no board here can have, the way out has spoken already.
   if (net.open(host) && (net.far!.allows(name, port) || rangeOfHost(name) === 'public' || net.far!.isPretended(name) || (rangeOf(name) === 'local' && !net.near(host, name)))) return;
   if (net.wayOut(host) === 'page' && !net.near(host, name)) return void wayOut(m.world, host, 'internet');
-  if (why === 'refused') m.world.note(`refused ${name} ${port}`, `${name} adresinde bir kart var, ama ${port} numaralı kapıda dinlemiyor. O kartın programında server.begin(); var mı, kapı numarası aynı mı?`, `There is a board at ${name}, but it does not listen at port ${port}. Does its program have server.begin(); and the same port?`);
+  if (why === 'refused') m.world.note(`refused ${name} ${port}`, `${name} adresinde bir kart var, ama ${port} numaralı kapıda dinlemiyor. O kartın programında ${appOf(m) ? 'listen(…)' : 'server.begin();'} var mı, kapı numarası aynı mı?`, `There is a board at ${name}, but it does not listen at port ${port}. Does its program have ${appOf(m) ? 'listen(…)' : 'server.begin();'} and the same port?`);
+  else if (appOf(m)) lostOne(m.world, host, name, `Bu ağda ${name} adresinde kimse yok. Öteki kartın adresi, kendi programının "sta ip" ya da "got ip" satırında yazar.`, `Nobody in this network has the address ${name}. The address of the other board stands in the line "sta ip" or "got ip" of its own program.`);
   else lostOne(m.world, host, name, `Bu ağda ${name} adresinde kimse yok. Öteki kartın adresini Serial.println(WiFi.localIP()); ile öğren.`, `Nobody in this network has the address ${name}. Find the address of the other board with Serial.println(WiFi.localIP());`);
 }
 

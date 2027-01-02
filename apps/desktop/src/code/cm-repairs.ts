@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import { closest, LIBRARIES, wordsForPython, type More, type Problem } from '@coff/sketch';
+import { closest, isApp, LIBRARIES, wordsForPython, type More, type Problem } from '@coff/sketch';
 import { COMMANDS } from '../commands.ts';
 import { piecesOf } from '../highlight.ts';
 import { indentOfPartner } from '../writing.ts';
@@ -233,6 +233,7 @@ function betterWords(source: string, says: string, at: number, end: number, inst
   if (/^The sign "/.test(says)) return plainName(source, at);
   const name = /^(?:"(\w+)" is unknown|There is no function named "(\w+)")/.exec(says)?.slice(1).find(Boolean);
   if (!name) return undefined;
+  if (/^print(?:ln)?$/.test(name) && isApp(source)) return told(words('ESP-IDF’de seri ekrana printf ile yazılır: printf("%d\\n", x);', 'In ESP-IDF printf writes to the serial monitor: printf("%d\\n", x);'), instead('printf'));
   if (/^print(?:ln|f)?$/.test(name)) return told(words('Seri ekrana Serial.print ile yazılır.', 'Serial.print writes to the serial monitor.'), instead(name === 'println' ? 'Serial.println' : 'Serial.print'));
   if (/^D\d+$/.test(name)) return told(words(`Bu kartta pinler yalnız numarayla yazılır: ${name.slice(1)}`, `The pins of this board are written with their number alone: ${name.slice(1)}`), instead(name.slice(1)));
   if (/^A\d+$/.test(name)) return told(words(`Bu kartta ${name} adında bir pin yok.`, `This board has no pin called ${name}.`));

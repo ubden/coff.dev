@@ -1,0 +1,285 @@
+{
+ "id": "two-minutes-for-teeth-esp-idf",
+ "order": 910,
+ "minutes": 45,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF: dişlere iki dakika",
+  "en": "ESP-IDF: two minutes for your teeth"
+ },
+ "summary": {
+  "tr": "Yuvarlak ekranda 60 renkli nokta diş fırçalarken birer birer söner. Resimleri esp_lcd taşır.",
+  "en": "Sixty coloured dots on a round display go out one by one while you brush your teeth. esp_lcd carries the pictures."
+ },
+ "project": {
+  "format": 1,
+  "name": "ESP-IDF: two minutes for your teeth",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/gc9a01-round-128",
+    "at": [
+     46,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.63,
+     38.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "screen",
+     "SCL"
+    ],
+    "to": [
+     "esp",
+     "GPIO18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "SDA"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "RES"
+    ],
+    "to": [
+     "esp",
+     "GPIO19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "esp",
+     "GPIO21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "CS"
+    ],
+    "to": [
+     "esp",
+     "GPIO22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranın kabloları",
+    "en": "The wires of the display"
+   },
+   "text": {
+    "tr": "SCL saat, SDA veri hattıdır. CS ekranı seçer, DC gelenin komut mu resim mi olduğunu söyler, RES ekranı baştan başlatır. Ekran 3V3 pininden 42 mA çeker. Arka ışığın pini BLK boşta kalınca ışık açıktır.",
+    "en": "SCL is the clock and SDA the data. CS chooses the display, DC tells whether a command or a picture comes, and RES starts the display anew. It takes 42 mA from the pin 3V3. With nothing on BLK its light is on."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç kat",
+    "en": "Three layers"
+   },
+   "text": {
+    "tr": "esp_lcd işi üçe böler. SPI hattı baytları taşır. panel_io komut ile resmi ayırır. En üstteki panel, ekranın çipini tanır: esp_lcd_new_panel_gc9a01. Başka bir ekran takarsan yalnız bu son satır değişir.",
+    "en": "esp_lcd splits the work in three. The SPI bus carries bytes. The panel_io keeps commands and pictures apart. The panel on top knows the chip of the display: esp_lcd_new_panel_gc9a01. With another display only this last line changes."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gönder ve bekle",
+    "en": "Send and wait"
+   },
+   "text": {
+    "tr": "esp_lcd_panel_draw_bitmap bir dikdörtgeni yola çıkarır ve hemen döner. Resmi çip kendi gönderir. Bu sürede belleği boyarsan ekranda karışık renkler çıkar. Bu yüzden sent() her resmin sonunda haber verir ve program ondan sonra yeniden boyar.",
+    "en": "esp_lcd_panel_draw_bitmap sends a rectangle on its way and returns at once. The chip does the sending by itself. Paint over the memory meanwhile, and the display shows a mix of colours. That is why sent() gives a sign at the end of each picture, and only then the program paints again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fırçala",
+    "en": "Brush"
+   },
+   "text": {
+    "tr": "Düğmeye bas. Her iki saniyede bir nokta söner. Dört renk ağzının dört bölümüdür, her birine 30 saniye düşer: renk bitince öbür bölüme geç.",
+    "en": "Press the button. Every two seconds one dot goes out. The four colours are the four quarters of your mouth with 30 seconds each: when a colour is gone, go on to the next quarter."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <math.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/semphr.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/spi_master.h\"\n#include \"esp_heap_caps.h\"\n#include \"esp_lcd_gc9a01.h\"\n#include \"esp_lcd_panel_io.h\"\n#include \"esp_lcd_panel_ops.h\"\n#include \"esp_log.h\"\n#include \"esp_timer.h\"\n\n#define PIN_CLOCK   18\n#define PIN_DATA    23\n#define PIN_RESET   19\n#define PIN_COMMAND 21\n#define PIN_SELECT  22\n#define BUTTON      16\n\n#define SIZE     240\n#define DOTS     60\n#define DOT      10       // bir noktanın genişliği\n#define SECONDS  120\n#define ROWS     20       // bellekteki en büyük parça: 20 satır\n\n// Ekran önce üst baytı ister, çip ise alt baytı önce yazar.\n#define COLOR(r, g, b) __builtin_bswap16(((r) & 0xF8) << 8 | ((g) & 0xFC) << 3 | (b) >> 3)\n#define BLACK 0\n#define WHITE 0xFFFF\n\nstatic const char *TAG = \"diş\";\nstatic const uint16_t QUARTERS[] = { COLOR(255, 80, 80), COLOR(255, 200, 0), COLOR(60, 220, 100), COLOR(70, 150, 255) };\n\nstatic esp_lcd_panel_handle_t panel;\nstatic SemaphoreHandle_t free_to_paint;\nstatic uint16_t *paint;\n\nstatic bool sent(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *event, void *user) {\n  BaseType_t woken = pdFALSE;\n  xSemaphoreGiveFromISR(free_to_paint, &woken);\n  return woken == pdTRUE;\n}\n\nstatic void block(int x, int y, int w, int h, uint16_t color) {\n  xSemaphoreTake(free_to_paint, portMAX_DELAY);\n  for (int i = 0; i < w * h; i++) paint[i] = color;\n  ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, x, y, x + w, y + h, paint));\n}\n\nstatic void dot(int number, uint16_t color) {\n  float turn = (number + 0.5f) * 2 * M_PI / DOTS;\n  int x = SIZE / 2 + 112 * sinf(turn) - DOT / 2;\n  int y = SIZE / 2 - 112 * cosf(turn) - DOT / 2;\n  xSemaphoreTake(free_to_paint, portMAX_DELAY);\n  for (int i = 0; i < DOT * DOT; i++) {\n    int dx = 2 * (i % DOT) + 1 - DOT, dy = 2 * (i / DOT) + 1 - DOT;\n    paint[i] = dx * dx + dy * dy <= 81 ? color : BLACK;\n  }\n  ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, x, y, x + DOT, y + DOT, paint));\n}\n\n// esp_lcd yazı yazmaz. Her rakam yedi çubuktan oluşur.\nstatic const int BARS[7][4] = { {6, 0, 24, 6}, {30, 6, 6, 26}, {30, 38, 6, 26}, {6, 64, 24, 6}, {0, 38, 6, 26}, {0, 6, 6, 26}, {6, 32, 24, 6} };\nstatic const uint8_t DIGITS[10] = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };\n\nstatic void write_number(int number) {\n  for (int place = 2; place >= 0; place--) {\n    uint8_t lit = number || place == 2 ? DIGITS[number % 10] : 0;\n    for (int b = 0; b < 7; b++) block(56 + place * 46 + BARS[b][0], 85 + BARS[b][1], BARS[b][2], BARS[b][3], lit >> b & 1 ? WHITE : BLACK);\n    number /= 10;\n  }\n}\n\nstatic void prepare_screen(void) {\n  free_to_paint = xSemaphoreCreateBinary();\n  xSemaphoreGive(free_to_paint);\n  paint = heap_caps_malloc(SIZE * ROWS * sizeof(uint16_t), MALLOC_CAP_DMA);\n  assert(paint);\n\n  spi_bus_config_t bus = {\n    .sclk_io_num = PIN_CLOCK,\n    .mosi_io_num = PIN_DATA,\n    .miso_io_num = -1,\n    .quadwp_io_num = -1,\n    .quadhd_io_num = -1,\n    .max_transfer_sz = SIZE * ROWS * sizeof(uint16_t),\n  };\n  ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO));\n\n  esp_lcd_panel_io_handle_t io = NULL;\n  esp_lcd_panel_io_spi_config_t io_config = {\n    .cs_gpio_num = PIN_SELECT,\n    .dc_gpio_num = PIN_COMMAND,\n    .pclk_hz = 20 * 1000 * 1000,\n    .lcd_cmd_bits = 8,\n    .lcd_param_bits = 8,\n    .trans_queue_depth = 10,\n    .on_color_trans_done = sent,\n  };\n  ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI2_HOST, &io_config, &io));\n\n  esp_lcd_panel_dev_config_t panel_config = {\n    .reset_gpio_num = PIN_RESET,\n    .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR,\n    .bits_per_pixel = 16,\n  };\n  ESP_ERROR_CHECK(esp_lcd_new_panel_gc9a01(io, &panel_config, &panel));\n  ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));\n  ESP_ERROR_CHECK(esp_lcd_panel_init(panel));\n  // Bu ekranda renkler ve sağ ile sol ters gelir, ikisi de burada düzelir.\n  ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, true));\n  ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, false));\n  for (int y = 0; y < SIZE; y += ROWS) block(0, y, SIZE, ROWS, BLACK);\n  ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));\n}\n\nvoid app_main(void) {\n  prepare_screen();\n  gpio_config_t input = {\n    .pin_bit_mask = 1ULL << BUTTON,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,\n  };\n  ESP_ERROR_CHECK(gpio_config(&input));\n\n  while (1) {\n    for (int i = 0; i < DOTS; i++) dot(i, QUARTERS[i * 4 / DOTS]);\n    write_number(SECONDS);\n    ESP_LOGI(TAG, \"Başlamak için düğmeye bas\");\n    while (gpio_get_level(BUTTON) == 1) vTaskDelay(pdMS_TO_TICKS(20));\n\n    ESP_LOGI(TAG, \"Fırçala\");\n    int64_t start = esp_timer_get_time();\n    for (int done = 1; done <= SECONDS; done++) {\n      while (esp_timer_get_time() - start < done * 1000000LL) vTaskDelay(1);\n      write_number(SECONDS - done);\n      if (done % 2 == 0) dot(done / 2 - 1, BLACK);\n      if (done % 30 == 0) ESP_LOGI(TAG, \"Bölüm bitti: %d\", done / 30);\n    }\n    vTaskDelay(pdMS_TO_TICKS(3000));\n  }\n}\n",
+  "en": "#include <math.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/semphr.h\"\n#include \"freertos/task.h\"\n#include \"driver/gpio.h\"\n#include \"driver/spi_master.h\"\n#include \"esp_heap_caps.h\"\n#include \"esp_lcd_gc9a01.h\"\n#include \"esp_lcd_panel_io.h\"\n#include \"esp_lcd_panel_ops.h\"\n#include \"esp_log.h\"\n#include \"esp_timer.h\"\n\n#define PIN_CLOCK   18\n#define PIN_DATA    23\n#define PIN_RESET   19\n#define PIN_COMMAND 21\n#define PIN_SELECT  22\n#define BUTTON      16\n\n#define SIZE     240\n#define DOTS     60\n#define DOT      10       // width of one dot\n#define SECONDS  120\n#define ROWS     20       // the largest piece in memory: 20 rows\n\n// The display wants the high byte first, the chip writes the low one first.\n#define COLOR(r, g, b) __builtin_bswap16(((r) & 0xF8) << 8 | ((g) & 0xFC) << 3 | (b) >> 3)\n#define BLACK 0\n#define WHITE 0xFFFF\n\nstatic const char *TAG = \"teeth\";\nstatic const uint16_t QUARTERS[] = { COLOR(255, 80, 80), COLOR(255, 200, 0), COLOR(60, 220, 100), COLOR(70, 150, 255) };\n\nstatic esp_lcd_panel_handle_t panel;\nstatic SemaphoreHandle_t free_to_paint;\nstatic uint16_t *paint;\n\nstatic bool sent(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *event, void *user) {\n  BaseType_t woken = pdFALSE;\n  xSemaphoreGiveFromISR(free_to_paint, &woken);\n  return woken == pdTRUE;\n}\n\nstatic void block(int x, int y, int w, int h, uint16_t color) {\n  xSemaphoreTake(free_to_paint, portMAX_DELAY);\n  for (int i = 0; i < w * h; i++) paint[i] = color;\n  ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, x, y, x + w, y + h, paint));\n}\n\nstatic void dot(int number, uint16_t color) {\n  float turn = (number + 0.5f) * 2 * M_PI / DOTS;\n  int x = SIZE / 2 + 112 * sinf(turn) - DOT / 2;\n  int y = SIZE / 2 - 112 * cosf(turn) - DOT / 2;\n  xSemaphoreTake(free_to_paint, portMAX_DELAY);\n  for (int i = 0; i < DOT * DOT; i++) {\n    int dx = 2 * (i % DOT) + 1 - DOT, dy = 2 * (i / DOT) + 1 - DOT;\n    paint[i] = dx * dx + dy * dy <= 81 ? color : BLACK;\n  }\n  ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, x, y, x + DOT, y + DOT, paint));\n}\n\n// esp_lcd writes no text. Each digit is made of seven bars.\nstatic const int BARS[7][4] = { {6, 0, 24, 6}, {30, 6, 6, 26}, {30, 38, 6, 26}, {6, 64, 24, 6}, {0, 38, 6, 26}, {0, 6, 6, 26}, {6, 32, 24, 6} };\nstatic const uint8_t DIGITS[10] = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };\n\nstatic void write_number(int number) {\n  for (int place = 2; place >= 0; place--) {\n    uint8_t lit = number || place == 2 ? DIGITS[number % 10] : 0;\n    for (int b = 0; b < 7; b++) block(56 + place * 46 + BARS[b][0], 85 + BARS[b][1], BARS[b][2], BARS[b][3], lit >> b & 1 ? WHITE : BLACK);\n    number /= 10;\n  }\n}\n\nstatic void prepare_screen(void) {\n  free_to_paint = xSemaphoreCreateBinary();\n  xSemaphoreGive(free_to_paint);\n  paint = heap_caps_malloc(SIZE * ROWS * sizeof(uint16_t), MALLOC_CAP_DMA);\n  assert(paint);\n\n  spi_bus_config_t bus = {\n    .sclk_io_num = PIN_CLOCK,\n    .mosi_io_num = PIN_DATA,\n    .miso_io_num = -1,\n    .quadwp_io_num = -1,\n    .quadhd_io_num = -1,\n    .max_transfer_sz = SIZE * ROWS * sizeof(uint16_t),\n  };\n  ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO));\n\n  esp_lcd_panel_io_handle_t io = NULL;\n  esp_lcd_panel_io_spi_config_t io_config = {\n    .cs_gpio_num = PIN_SELECT,\n    .dc_gpio_num = PIN_COMMAND,\n    .pclk_hz = 20 * 1000 * 1000,\n    .lcd_cmd_bits = 8,\n    .lcd_param_bits = 8,\n    .trans_queue_depth = 10,\n    .on_color_trans_done = sent,\n  };\n  ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI2_HOST, &io_config, &io));\n\n  esp_lcd_panel_dev_config_t panel_config = {\n    .reset_gpio_num = PIN_RESET,\n    .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR,\n    .bits_per_pixel = 16,\n  };\n  ESP_ERROR_CHECK(esp_lcd_new_panel_gc9a01(io, &panel_config, &panel));\n  ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));\n  ESP_ERROR_CHECK(esp_lcd_panel_init(panel));\n  // This display swaps its colours and its left and right. Both are put right here.\n  ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, true));\n  ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, false));\n  for (int y = 0; y < SIZE; y += ROWS) block(0, y, SIZE, ROWS, BLACK);\n  ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));\n}\n\nvoid app_main(void) {\n  prepare_screen();\n  gpio_config_t input = {\n    .pin_bit_mask = 1ULL << BUTTON,\n    .mode = GPIO_MODE_INPUT,\n    .pull_up_en = GPIO_PULLUP_ENABLE,\n  };\n  ESP_ERROR_CHECK(gpio_config(&input));\n\n  while (1) {\n    for (int i = 0; i < DOTS; i++) dot(i, QUARTERS[i * 4 / DOTS]);\n    write_number(SECONDS);\n    ESP_LOGI(TAG, \"Press the button to start\");\n    while (gpio_get_level(BUTTON) == 1) vTaskDelay(pdMS_TO_TICKS(20));\n\n    ESP_LOGI(TAG, \"Brush\");\n    int64_t start = esp_timer_get_time();\n    for (int done = 1; done <= SECONDS; done++) {\n      while (esp_timer_get_time() - start < done * 1000000LL) vTaskDelay(1);\n      write_number(SECONDS - done);\n      if (done % 2 == 0) dot(done / 2 - 1, BLACK);\n      if (done % 30 == 0) ESP_LOGI(TAG, \"Quarter done: %d\", done / 30);\n    }\n    vTaskDelay(pdMS_TO_TICKS(3000));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün ekranı bir kerede göndermek için ne kadar bellek gerekir?",
+    "en": "How much memory would one picture of the whole display need?"
+   },
+   "answer": {
+    "tr": "240 × 240 nokta, her biri 2 bayt: 115.200 bayt. Çipin belleğinde bu kadar boş yer bulmak zor olabilir. Program 9.600 baytlık bir parçayla çalışır ve yalnız değişen yeri yeniden çizer.",
+    "en": "240 × 240 dots with 2 bytes each: 115,200 bytes. That much room in one piece is hard to find in the chip. The program works with a piece of 9,600 bytes and draws again only what has changed."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Süreyi neden vTaskDelay(1000) ile saymıyoruz?",
+    "en": "Why does the program not count the time with vTaskDelay(1000)?"
+   },
+   "answer": {
+    "tr": "Çizmek de zaman alır. Her saniyeye birkaç milisaniye eklenir ve saat geri kalır. esp_timer_get_time açılıştan beri geçen mikrosaniyeyi verir, program hep başlangıca göre hesaplar ve hata birikmez.",
+    "en": "Drawing takes time too. A few milliseconds would be added to each second and the clock would run late. esp_timer_get_time tells the microseconds since the start of the board, and the program always counts from the first moment, so no error adds up."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Press the button to start",
+   "drawn": {
+    "screen": [
+     30.8,
+     31.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Brush"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 20,
+   "changed": [
+    "screen"
+   ],
+   "drawn": {
+    "screen": [
+     30.1,
+     30.7
+    ]
+   }
+  }
+ ]
+}

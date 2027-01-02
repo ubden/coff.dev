@@ -1,5 +1,5 @@
 import '../style-tree.css';
-import { mainOf } from '@coff/project';
+import { isIdf, mainOf } from '@coff/project';
 import { LIBRARY_FOLDER, type Controller } from '@coff/sketch';
 import { useRef, type Ref } from 'react';
 import type { Place } from '../code/types.ts';
@@ -51,7 +51,7 @@ export default function SplitCode({ place, files, name, value, letters, loaded, 
         <select aria-label={text(TREE.second)} value={place.file ?? ''} onChange={(e) => onPick(e.target.value || undefined)}>
           {files.map((f) => (
             <option key={f ?? ''} value={f ?? ''}>
-              {f?.replace(LIBRARY_FOLDER, '') ?? mainOf(place.language)}
+              {f?.replace(LIBRARY_FOLDER, '') ?? mainOf(place.language, isIdf(place.board.code ?? '', place.board.files))}
             </option>
           ))}
         </select>

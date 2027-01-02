@@ -13,10 +13,12 @@ describe('a circuit for a report', () => {
     ['WiFi.begin(ssid, "hunter2", 6);', 'WiFi.begin(ssid, "***", 6);'],
     ["wlan.connect('My home', 'hunter2')", 'wlan.connect(\'My home\', "***")'],
     ['multi.addAP("a", "b");\nmulti.addAP("c", "d");', 'multi.addAP("a", "***");\nmulti.addAP("c", "***");'],
+    ['wifi_config_t c = { .sta = { .ssid = "Home", .password = "hunter2" } };', 'wifi_config_t c = { .sta = { .ssid = "Home", .password = "***" } };'],
+    ['.broker.address.uri = "mqtts://me:hunter2@broker.example:8883",', '.broker.address.uri = "mqtts://***@broker.example:8883",'],
     ["TOKEN = 'abc'\nname = 'lamp'", "TOKEN = \"***\"\nname = 'lamp'"],
   ])('hides what looks like a password in %s', (code, hidden) => expect(hideSecrets(code)).toBe(hidden));
 
-  it.each(['Serial.println("password");', 'lcd.print("a", "b");', 'const char* ssid = "My home";', 'if (key == \'#\') open();', 'Serial.begin(9600);', 'int pass = 3;'])('leaves %s alone', (code) =>
+  it.each(['Serial.println("password");', 'lcd.print("a", "b");', 'const char* ssid = "My home";', 'if (key == \'#\') open();', 'Serial.begin(9600);', 'int pass = 3;', 'GET("http://lamp.local/on?by=a@b");'])('leaves %s alone', (code) =>
     expect(hideSecrets(code)).toBe(code));
 
   it('leaves the circuit on the desk as it is', () => {

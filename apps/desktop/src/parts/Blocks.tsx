@@ -1,14 +1,17 @@
 import '../style-blocks.css';
 import { titleOf, type Text } from '@coff/catalog';
 import type { End, Placed } from '@coff/project';
+import { isApp } from '@coff/sketch';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { entries } from 'virtual:catalogue';
 import { applyEdit, blocksFor, busyPins, findBlocks, fixedPins, isHere, isIn, missingFor, partsFor, planBlock, slotsOf, TOPICS, whyNot } from '../code/blocks.ts';
 import { Ink } from '../code/Ink.tsx';
+import { startBlock } from '../code/start-idf.ts';
 import { shortName } from '../code/links-desk.ts';
 import type { Block, Edit, Kind, Place } from '../code/types.ts';
 import { useBlocks } from '../content.ts';
 import { highlight } from '../highlight.ts';
+import { moreOf } from '../program.ts';
 import { useApp, useText } from '../store.ts';
 import { BLOCKS, TOPIC, WHERE } from '../texts-blocks.ts';
 import { T } from '../texts.ts';
@@ -44,7 +47,7 @@ const partWords = (block: Block): string =>
 export function Blocks({ place, source, onEdit, onShow, onClose, start = '' }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
-  const all = useBlocks();
+  const ready = useBlocks();
   const [query, setQuery] = useState(start);
   const [topic, setTopic] = useState<Block['topic'] | ''>('');
   const [open, setOpen] = useState<string>();
@@ -54,6 +57,12 @@ export function Blocks({ place, source, onEdit, onShow, onClose, start = '' }: P
   const wanted = useDeferredValue(query);
   const later = useDeferredValue(source);
   const { project, item, language } = place;
+  /** The lines of the others need setup() and loop(). */
+  const idf = language !== 'python' && isApp(source, moreOf(project, place.board));
+  const all = useMemo(() => {
+    const own = language === 'python' ? undefined : startBlock(item);
+    return [...(idf ? [] : ready), ...(own && ready.length ? [own] : [])];
+  }, [ready, item, language, idf]);
 
   // Which blocks there are depends on the parts and wires, not on every letter of the program.
   const desk = JSON.stringify([project.items.map((p) => [p.uid, p.item, p.props]), project.wires.map((w) => [w.from, w.to])]);
@@ -130,6 +139,7 @@ export function Blocks({ place, source, onEdit, onShow, onClose, start = '' }: P
         )}
       </p>
       <div className="blocks-list">
+        {idf && <p className="blocks-note">{text(BLOCKS.idf)}</p>}
         {groups.map(({ name, blocks, dim }) =>
           blocks.length ? (
             <section key={name?.en ?? ''} className={dim ? 'dim' : ''}>
@@ -258,7 +268,7 @@ function Detail({ block, place, source, fresh, onAdd, onShow }: { block: Block; 
       <Button
         look="main"
         icon="plus"
-        label={text(BLOCKS.add)}
+        label={text(block.arduino?.[lang].whole === undefined ? BLOCKS.add : BLOCKS.begin)}
         disabled={!fresh || !plan.edit.changes.length}
         onClick={() => onAdd(plan.edit)}
       />

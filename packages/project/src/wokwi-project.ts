@@ -1,6 +1,7 @@
 import type { Item, Text } from '@coff/catalog';
 import { fitCard } from './card.ts';
 import { byFileName, FILE_ROOM, findLibraries, isPath, kindOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
+import { isIdf, readIdf } from './idf-folder.ts';
 import { CHIP_ROOM, chipItem, chipName, type ChipFiles } from './own-form.ts';
 import { fullChip } from './own-plain.ts';
 import type { Items, Placed } from './project.ts';
@@ -61,6 +62,9 @@ const ABOUT = /(^|\/)(diagram\.json|wokwi\.toml|wokwi-project\.txt|libraries\.tx
 /** MicroPython has all files of the project on its disk, so a program there can open words.txt too. */
 const onDisk = (name: string): boolean => isPath(name) && ['python', 'other'].includes(kindOf(name)) && !ABOUT.test(name) && !name.startsWith('sdcard/');
 
+/** A project of ESP-IDF keeps what its tools read: CMakeLists.txt, Kconfig and the list of the components. */
+const ofIdf = (name: string): boolean => isPath(name) && kindOf(name) !== 'python' && (!ABOUT.test(name) || /(^|\/)idf_component\.yml$/.test(name)) && !name.startsWith('sdcard/');
+
 /** Every program among the files, the main one first. */
 function sourcesIn(texts: readonly ProgramFile[], ids: ReadonlySet<string>): Source[] {
   const code = texts.filter((f) => !/(^|\/)(lib|libraries|examples?|tests?)\//i.test(f.name) && !/\.chip\.(c|json)$/i.test(f.name));
@@ -86,12 +90,16 @@ function sourcesIn(texts: readonly ProgramFile[], ids: ReadonlySet<string>): Sou
     if (main) out.push({ path: main.name, code: main.text, files: below(main).filter((f) => kindOf(f.name) !== 'python'), python: false });
     const python = here.find((f) => /(^|\/)main\.py$/i.test(f.name));
     if (python) out.push({ path: python.name, code: python.text, files: below(python, onDisk), python: true });
-    // The way of PlatformIO: the program is a main.cpp in `src`, and headers may lie in `include`.
+    // The way of PlatformIO: the program is a main.cpp in `src`, and headers may lie in `include`. That of ESP-IDF: it is in `main`.
     const cpp = here.find((f) => /(^|\/)main\.cpp$/i.test(f.name));
-    if (cpp && !main && /\bsetup\s*\(/.test(cpp.text)) {
-      const around = folderOf(folder.slice(0, -1));
+    const app = main || python ? undefined : here.find((f) => /\.(c|cpp)$/i.test(f.name) && isIdf(f.text));
+    const around = folderOf(folder.slice(0, -1));
+    if (app && /(^|\/)main\/$/.test(folder)) {
+      out.push({ path: app.name, ...readIdf('', code.filter((f) => f.name.startsWith(around)).map((f) => cut(f, around)).filter((f) => ofIdf(f.name)))!, python: false });
+    } else if (app || (cpp && !main && /\bsetup\s*\(/.test(cpp.text))) {
+      const begins = app ?? cpp!;
       const headers = /(^|\/)src\/$/.test(folder) ? code.filter((f) => f.name.startsWith(`${around}include/`)).map((f) => cut(f, `${around}include/`)) : [];
-      out.push({ path: cpp.name, code: cpp.text, files: [...below(cpp), ...headers.filter((h) => goesAlong(h.name))].filter((f) => kindOf(f.name) !== 'python'), python: false });
+      out.push({ path: begins.name, code: begins.text, files: [...below(begins), ...headers.filter((h) => goesAlong(h.name))].filter((f) => kindOf(f.name) !== 'python'), python: false });
     }
   }
   return out;
@@ -213,7 +221,6 @@ const CARD_ITEM = 'generic/microsd-module';
 function noProgram(texts: readonly ProgramFile[], files: readonly Loose[], tell: (tr: string, en: string) => void): void {
   const has = (re: RegExp) => texts.some((f) => re.test(f.name));
   if (has(/\.rs$/i)) tell('Program Rust ile yazılmış. Burada Arduino (C++) ve MicroPython programları çalışır.', 'The program is written in Rust. Here run programs in Arduino (C++) and MicroPython.');
-  else if (texts.some((f) => /\.c(pp)?$/i.test(f.name) && /\bapp_main\s*\(/.test(f.text))) tell('Program ESP-IDF için yazılmış. Burada setup() ve loop() olan Arduino programları ile MicroPython programları çalışır.', 'The program is written for ESP-IDF. Here run Arduino programs with setup() and loop(), and MicroPython programs.');
   else if (texts.some((f) => /\.c(pp)?$/i.test(f.name) && /pico\/stdlib\.h/.test(f.text))) tell('Program Pico SDK için yazılmış. Burada setup() ve loop() olan Arduino programları ile MicroPython programları çalışır.', 'The program is written for the Pico SDK. Here run Arduino programs with setup() and loop(), and MicroPython programs.');
   else if (files.some((f) => /\.(hex|elf|bin|uf2)$/i.test(f.name))) tell('Klasörde yalnızca derlenmiş bir program var. Burada programın kendisi çalışır: .ino ya da main.py dosyasını da ekle.', 'The folder has only a compiled program. Here the program itself runs: add its .ino or main.py too.');
   else if (has(/(^|\/)code\.py$/i)) tell('Program CircuitPython ile yazılmış. Burada MicroPython çalışır: programı ona göre değiştirip adını main.py yap.', 'The program is written in CircuitPython. Here runs MicroPython: change the program for it and name it main.py.');

@@ -1,6 +1,7 @@
 import { background, forget } from './libraries/tools-help.ts';
 import type { Functions, LibClass } from './library.ts';
 import { FnRef, Ref, type Machine } from './machine.ts';
+import { alone, together } from './tasks.ts';
 
 /** Ticks that go into the divider of a timer in a second. */
 const SOURCE = 80_000_000;
@@ -87,10 +88,8 @@ export const TIMERS: Functions = {
   'uint64_t timerReadMicros(hw_timer_t* timer)': ((m, t) => Math.floor(of(m, t).read(m) / of(m, t)['speed'])) as On,
   'uint64_t timerReadMilis(hw_timer_t* timer)': ((m, t) => Math.floor(of(m, t).read(m) / of(m, t)['speed'] / 1000)) as On,
   'void timerEnd(hw_timer_t* timer)': ((m, t) => of(m, t).off(m)) as On,
-  // Nothing else runs at the same moment here, so there is nothing to lock.
-  'void portENTER_CRITICAL(portMUX_TYPE* lock)': () => 0,
-  'void portEXIT_CRITICAL(portMUX_TYPE* lock)': () => 0,
-  'void portENTER_CRITICAL_ISR(portMUX_TYPE* lock)': () => 0,
-  'void portEXIT_CRITICAL_ISR(portMUX_TYPE* lock)': () => 0,
+  // No interrupt and no other task comes in between, whatever the lock is.
+  ...Object.fromEntries(['port', 'task'].flatMap((who) => ['', '_ISR', '_SAFE'].flatMap((end) => [[`void ${who}ENTER_CRITICAL${end}(portMUX_TYPE* lock)`, alone], [`void ${who}EXIT_CRITICAL${end}(portMUX_TYPE* lock)`, together]]))),
+  ...Object.fromEntries(['port', 'task'].flatMap((who) => [[`void ${who}DISABLE_INTERRUPTS()`, (m: Machine) => void (m.masked = Math.max(1, m.masked))], [`void ${who}ENABLE_INTERRUPTS()`, (m: Machine) => ((m.masked = Math.min(1, m.masked)), together(m))]])),
 };
 export const TIMER_CLASSES: Record<string, LibClass> = { hw_timer_t: { make: {}, methods: {} } };

@@ -1,6 +1,6 @@
 import '../style-share.css';
 import type { Lang, Text } from '@coff/catalog';
-import { BrokenChip, nameOf, testFolder, zip, type Project, type Scenario } from '@coff/project';
+import { BrokenChip, hasProgram, nameOf, testFolder, zip, type Project, type Scenario } from '@coff/project';
 import { Trial } from '@coff/sketch';
 import { useEffect, useRef, useState } from 'react';
 import { closeAddress, showReport, useArrivals, type Report } from '../arrivals.ts';
@@ -110,7 +110,7 @@ function AddressDialog({ words, asked }: { words: string; asked: boolean }) {
 }
 
 function sizeOf({ project, folder }: Arrival): { parts: number; wires: number; programs: number } {
-  if (project) return { parts: project.items.length, wires: project.wires.length, programs: project.items.filter((p) => p.code?.trim()).length };
+  if (project) return { parts: project.items.length, wires: project.wires.length, programs: project.items.filter(hasProgram).length };
   return { parts: folder?.diagram.parts.length ?? 0, wires: folder?.diagram.connections?.length ?? 0, programs: folder?.texts.filter((f) => /\.ino$|(^|\/)main\.(py|cpp)$/i.test(f.name)).length ?? 0 };
 }
 

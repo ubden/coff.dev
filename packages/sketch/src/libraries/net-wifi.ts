@@ -171,7 +171,7 @@ export function openOwn(m: Machine, name: string, password: string, channel = 1,
 }
 const gateways = new WeakMap<Machine, string>();
 
-function leave(m: Machine, off = 0): number {
+export function leave(m: Machine, off = 0): number {
   const r = radio(m);
   const was = hostOf(m).link;
   m.world.net.parts(hostOf(m));
@@ -190,7 +190,7 @@ export function setMode(m: Machine, mode: number): number {
   if ((was ^ mode) & 1) happened(m, mode & 1 ? EVENT.start : EVENT.stop);
   return 1;
 }
-const again = (m: Machine): number => {
+export const again = (m: Machine): number => {
   const r = radio(m);
   if (!r.name) return 0;
   begin(m, r.name, r.password);
@@ -573,7 +573,7 @@ function ping(m: Machine, name: string): number {
   const { net } = m.world;
   const [host, now] = [hostOf(m), clock(m)];
   const ip = net.resolve(host, name, now);
-  const there = ip !== undefined && net.route(host, ip) !== undefined;
+  const there = ip !== undefined && answers(m, ip);
   if (there) {
     const ms = 4 + Math.round(6 * m.world.chance());
     return until(m, now + ms / 1000, () => ms);
@@ -581,8 +581,13 @@ function ping(m: Machine, name: string): number {
   if (ip === undefined || net.outside(host, ip)) pingOut(m, name);
   return until(m, now + (ip === undefined ? 0.1 : 5), () => (ip === undefined ? -3 : -2));
 }
+/** Somebody in the same network has this address. The router answers as well when it does not stand on the desk. */
+export function answers(m: Machine, ip: string): boolean {
+  const host = hostOf(m);
+  return m.world.net.route(host, ip) !== undefined || (host.link?.faint === undefined && host.networks.some((n) => n.gateway === ip));
+}
 /** No ping leaves the computer, not even when the way to the internet is open. */
-function pingOut(m: Machine, name: string): void {
+export function pingOut(m: Machine, name: string): void {
   if (m.world.net.open(hostOf(m))) m.world.note(`ping ${name}`, `"${name}" internette. Bu laboratuvar internete ping göndermez, yalnız HTTP, HTTPS ve MQTT geçer. Masadaki kartlara ve modeme ping gider.`, `"${name}" is on the internet. This lab sends no ping there, only HTTP, HTTPS and MQTT pass. Boards and the router on the desk can be pinged.`);
   else noInternet(m, name);
 }

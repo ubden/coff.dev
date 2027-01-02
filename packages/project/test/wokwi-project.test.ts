@@ -90,6 +90,22 @@ describe('a folder of Wokwi', () => {
     expect(project.items[0]!.files!.map((f) => f.name)).toEqual(['config.h', 'motor.cpp']);
   });
 
+  it('reads a project of ESP-IDF, and one for it in PlatformIO', () => {
+    const esp = diagram([{ id: 'esp', type: 'board-esp32-devkit-c-v4' }]);
+    const app = '#include "pins.h"\nvoid app_main(void) { printf("out of a folder\\n"); }\n';
+    const lists = { 'CMakeLists.txt': 'project(lamp)\n', 'main/CMakeLists.txt': 'idf_component_register(SRCS "main.c" "motor.c" INCLUDE_DIRS "")\n', 'main/idf_component.yml': 'dependencies:\n  espressif/led_strip: "^3"\n' };
+    const idf = open({ 'diagram.json': esp, 'README.md': '# for people', ...lists, 'main/main.c': app, 'main/pins.h': '#define LED 2', 'main/motor.c': 'int m;', 'sdkconfig.defaults': 'CONFIG_X=y\n' });
+    expect(idf.project.items[0]).toMatchObject({ code: app });
+    expect(idf.project.items[0]!.files!.map((f) => f.name).sort()).toEqual(['CMakeLists.txt', 'main/CMakeLists.txt', 'main/idf_component.yml', 'main/motor.c', 'main/pins.h', 'sdkconfig.defaults']);
+    expect(idf.notes).toEqual([]);
+    const trial = new Trial({ project: idf.project }, new Map([[idf.project.items[0]!.item, load(idf.project.items[0]!.item)]]));
+    trial.check({ run: 0.5, said: 'out of a folder' });
+    expect(trial.problems).toEqual([]);
+
+    const pio = open({ 'diagram.json': esp, 'src/main.c': app, 'include/pins.h': '#define LED 2', 'platformio.ini': 'framework = espidf' });
+    expect(pio.project.items[0]).toMatchObject({ code: app, files: [{ name: 'pins.h' }] });
+  });
+
   it('lays the other files of a program in MicroPython on its disk', () => {
     const pico = diagram([{ id: 'pico', type: 'wokwi-pi-pico' }]);
     const { project } = open({ 'diagram.json': pico, 'main.py': 'print(open("words.txt").read())', 'words.txt': 'hello from a file', 'web/index.html': '<b>hi</b>', 'wokwi.toml': '[wokwi]\nversion = 1\n', 'README.md': '# for people', 'a.test.yaml': 'steps:\n  - delay: 1ms\n', 'picture.png': new Uint8Array([137, 80, 0]) });
@@ -103,7 +119,6 @@ describe('a folder of Wokwi', () => {
     const esp = diagram([{ id: 'esp', type: 'board-esp32-devkit-c-v4' }]);
     const note = (files: Record<string, string | Uint8Array>) => open({ 'diagram.json': esp, ...files }).notes.map((n) => n.en).join();
     expect(note({ 'src/main.rs': 'fn main() {}' })).toContain('Rust');
-    expect(note({ 'main/main.c': 'void app_main(void) {}' })).toContain('ESP-IDF');
     expect(note({ 'build/x.bin': new Uint8Array(9), 'x.hex': ':00' })).toContain('compiled');
     expect(note({ 'code.py': 'import board' })).toContain('CircuitPython');
     expect(note({})).toContain('no program');

@@ -145,6 +145,8 @@ export type Type =
   /** A type that a template leaves open. `of`: `Ring<T, 8>`, which is open in a part of it. */
   | { k: 'hole'; name: string; of?: object; args?: Arg[] };
 
+/** The name of the last parameter in `void say(const char* pattern, ...)`. It points at the values, each followed by its type. */
+export const MORE = '...';
 export interface Param {
   name: string;
   type: Type;
@@ -223,8 +225,8 @@ export interface Decl {
   args?: Expr[];
   isStatic?: boolean;
   isConst?: boolean;
-  /** It lies in the memory that stays awake while the chip sleeps: `RTC_DATA_ATTR int starts;`. */
-  stays?: boolean;
+  /** It lies in the memory that stays awake while the chip sleeps: `RTC_DATA_ATTR int starts;`. With RTC_NOINIT_ATTR it also outlives esp_restart(). */
+  stays?: 'sleep' | 'restart';
   /** The namespace it stands in. */
   space?: string;
   veil?: Veil;
@@ -241,7 +243,7 @@ export type Stmt = { at: Token } & (
   | { k: 'do'; test: Expr; body: Stmt }
   | { k: 'for'; first?: Stmt; test?: Expr; step?: Expr; body: Stmt }
   | { k: 'each'; item: Decl; list: Expr; body: Stmt }
-  | { k: 'switch'; of: Expr; cases: { test?: Expr; at: Token; body: Stmt[] }[] }
+  | { k: 'switch'; of: Expr; cases: { test?: Expr; last?: Expr; at: Token; body: Stmt[] }[] }
   | { k: 'break' }
   | { k: 'goto' | 'label'; name: string }
   | { k: 'continue' }
@@ -255,6 +257,8 @@ export interface Sizes {
   int: 2 | 4;
   double: 4 | 8;
   charSigned: boolean;
+  /** Since version 5 of ESP-IDF a time can be before 1970, and the difference of two times below zero. */
+  time?: 8;
 }
 
 export const AVR: Sizes = { int: 2, double: 4, charSigned: true };
@@ -279,6 +283,7 @@ export function basicTypes(s: Sizes): Map<string, Type> {
   const byte = whole('byte', 1, false);
   return new Map<string, Type>([
     ['void', VOID],
+    ['va_list', { k: 'ptr', to: VOID }],
     ['bool', BOOL],
     ['boolean', BOOL],
     ['char', whole('char', 1, s.charSigned)],
@@ -299,9 +304,26 @@ export function basicTypes(s: Sizes): Map<string, Type> {
     ['long', long],
     ['int32_t', long],
     ['ssize_t', int],
+    ['intptr_t', int],
+    ['uintptr_t', uint],
+    ['ptrdiff_t', int],
+    ['int_least8_t', whole('int8_t', 1, true)],
+    ['uint_least8_t', byte],
+    ['int_least16_t', whole('short', 2, true)],
+    ['uint_least16_t', whole('unsigned short', 2, false)],
+    ['int_least32_t', long],
+    ['uint_least32_t', ulong],
+    ['int_fast8_t', int],
+    ['uint_fast8_t', uint],
+    ['int_fast16_t', int],
+    ['uint_fast16_t', uint],
+    ['int_fast32_t', long],
+    ['uint_fast32_t', ulong],
+    ['intmax_t', whole('long long', 8, true)],
+    ['uintmax_t', whole('unsigned long long', 8, false)],
     ['unsigned long', ulong],
     ['uint32_t', ulong],
-    ['time_t', ulong],
+    ['time_t', s.time ? whole('long long', 8, true) : ulong],
     ['long long', whole('long long', 8, true)],
     ['int64_t', whole('long long', 8, true)],
     ['unsigned long long', whole('unsigned long long', 8, false)],
@@ -338,6 +360,12 @@ export function sizeOf(t: Type, s: Sizes): number {
   if (t.k === 'string') return t.flash ? s.int : s.int === 2 ? 6 : 16;
   if (t.k === 'void') return 1;
   return s.int;
+}
+
+/** A list without a length at the end of a struct, `uint8_t data[];`. `at`: where it starts, `each`: the bytes of an item. */
+export function tailOf(t: Type, s: Sizes): { of: Type; at: number; each: number } | undefined {
+  const last = t.k === 'struct' && !t.union ? t.fields.at(-1)?.type : undefined;
+  return last?.k === 'array' && !last.n && !last.hole ? { of: last.of, at: placed(t as Struct, s).spots.at(-1)!.at, each: sizeOf(last.of, s) } : undefined;
 }
 
 /** Where the fields of a struct lie, and how many bytes it takes. `bit`: the first bit of a field that has only a few. */

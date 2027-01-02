@@ -180,6 +180,10 @@ export abstract class Device {
   swap(_byte: number, _port: Port): number | undefined {
     return undefined;
   }
+  /** Many bytes over SPI at once, as in a picture. False: they have to come one by one. */
+  gulp(_bytes: ArrayLike<number>, _port: Port): boolean {
+    return false;
+  }
   /** Its SPI connections. A display with touch has two. */
   get ports(): Port[] {
     const { item } = this.site;

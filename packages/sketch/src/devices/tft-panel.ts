@@ -82,6 +82,8 @@ export class Panel extends SpiScreen {
   private asked = 0;
   /** Command 0xD9 of the ILI9341: the next answer starts at this byte. */
   private skip = 0;
+  /** Command 0xB0 of the ST7789: the lower byte of a color comes first. */
+  private low = false;
 
   override get ports(): Port[] {
     return this.doors;
@@ -99,7 +101,7 @@ export class Panel extends SpiScreen {
 
   protected restart(): void {
     const { wide, tall } = this.glass;
-    Object.assign(this, { command: 0, given: [], asleep: true, on: false, inverse: false, walk: 0, cross: 0, contrary: false, ends: 0, bits: 18, x0: 0, x1: wide - 1, y0: 0, y1: tall - 1, x: 0, y: 0, pieces: [], top: 0, rolling: tall, first: undefined, answer: () => 0, asked: 0, skip: 0 });
+    Object.assign(this, { command: 0, given: [], asleep: true, on: false, inverse: false, walk: 0, cross: 0, contrary: false, ends: 0, bits: 18, x0: 0, x1: wide - 1, y0: 0, y1: tall - 1, x: 0, y: 0, pieces: [], top: 0, rolling: tall, first: undefined, answer: () => 0, asked: 0, skip: 0, low: false });
     this.version++;
   }
 
@@ -130,6 +132,23 @@ export class Panel extends SpiScreen {
 
   override swap(byte: number, port: Port): number | undefined {
     return this.touch && port === this.touch.port ? this.touch.swap(byte) : super.swap(byte, port);
+  }
+
+  override gulp(bytes: ArrayLike<number>, port: Port): boolean {
+    if (this.held || this.bits !== 16 || (this.command !== 0x2c && this.command !== 0x3c) || this.touch?.port === port || !((this.site.level(this.job('command')!) ?? 0) > 0.5)) return false;
+    const { ram, low } = this;
+    const { base, stepX, stepY, limitX, limitY } = this.route();
+    let i = 0;
+    // The first half of a color has come before.
+    if (this.pieces.length) this.store(bytes[i++]!);
+    for (; i + 1 < bytes.length; i += 2) {
+      const [a, b] = [bytes[i]!, bytes[i + 1]!];
+      if (this.x < limitX && this.y < limitY) ram[base + this.x * stepX + this.y * stepY] = FULL[low ? b * 256 + a : a * 256 + b]!;
+      this.next();
+    }
+    if (i < bytes.length) this.store(bytes[i]!);
+    this.version++;
+    return true;
   }
 
   // Commands
@@ -181,6 +200,7 @@ export class Panel extends SpiScreen {
     else if (c === 0xc0 && count === 1 && this.kind === 'st7789') this.turnRound(a);
     else if (c === 0xb6 && count === 2 && this.kind === 'ili9341') this.ends = b;
     else if (c === 0x3a && count === 1) this.bits = (a & 7) === 5 ? 16 : (a & 7) === 3 ? 12 : 18;
+    else if (c === 0xb0 && count === 2 && this.kind === 'st7789') this.low = (b & 8) !== 0;
     else if (c === 0xd9 && count === 1 && this.kind === 'ili9341') this.skip = a & 0x10 ? a & 15 : 0;
     this.version++;
     return this.kind === 'ili9341' ? this.answer(this.asked++) : undefined;
@@ -199,7 +219,8 @@ export class Panel extends SpiScreen {
     pieces.push(byte);
     if (this.bits === 16) {
       if (pieces.length < 2) return;
-      this.flood(pieces[0]! * 256 + pieces[1]!, 1);
+      const [a, b] = pieces as [number, number];
+      this.flood(this.low ? b * 256 + a : a * 256 + b, 1);
     } else if (pieces.length < 3) return;
     else if (this.bits === 18) this.paint(wide(pieces[0]!, pieces[1]!, pieces[2]!), 1);
     else {

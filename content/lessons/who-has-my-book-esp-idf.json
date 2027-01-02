@@ -1,0 +1,300 @@
+{
+ "id": "who-has-my-book-esp-idf",
+ "order": 908,
+ "minutes": 50,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "ESP-IDF: kitabım kimde?",
+  "en": "ESP-IDF: who has my book?"
+ },
+ "summary": {
+  "tr": "Kitabı verdiğin kişiyi telefonundan yaz. Liste kartın içindeki bir dosyada durur, fiş çekilse de kalır. Lamba, dışarıda kitap oldukça yanar.",
+  "en": "Write on your phone who borrowed a book. The list is a file on the board and stays when the plug is pulled. The lamp is on as long as a book is away."
+ },
+ "project": {
+  "format": 1,
+  "name": "ESP-IDF: who has my book?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     -9.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     70.25,
+     27.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     79.38,
+     14.39
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dosyalara yer aç",
+    "en": "Make room for files"
+   },
+   "text": {
+    "tr": "Kartın belleğinde program ile dosyalar yan yana durur. partitions.csv kimin nerede duracağını söyler: son satır dosyalara 960 KB ayırır. sdkconfig.defaults bu tablonun kullanılmasını ister.",
+    "en": "In the memory of the board the program and the files lie side by side. partitions.csv says who lies where: its last line keeps 960 KB for files. sdkconfig.defaults asks for this table to be used."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bilgisayardaki gibi",
+    "en": "As on a computer"
+   },
+   "text": {
+    "tr": "esp_vfs_littlefs_register o yeri /data klasörü yapar. Sonrası C dilinin kendi işleridir: fopen açar, fprintf yazar, fgets bir satır okur, fclose kapatır. Aynı satırlar bilgisayarında da çalışır.",
+    "en": "esp_vfs_littlefs_register turns that room into the folder /data. From there on it is plain C: fopen opens, fprintf writes, fgets reads a line, fclose closes. The same lines work on your computer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dört adres",
+    "en": "Four addresses"
+   },
+   "text": {
+    "tr": "Her adresin bir işlevi vardır. / sayfayı, /list listeyi verir. /lent bir satır ekler, /back bir satırı siler. Sayfa bunları kendisi çağırır, sen yalnız dokunursun.",
+    "en": "Each address has a function. / gives the page and /list the list, /lent adds a line and /back takes one away. The page calls them on its own, you only touch it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Telefonu Books ağına al (parola bookworm), 192.168.4.1 adresini aç, kitabı ve adı yaz. Lamba yanar. Şimdi kartın EN düğmesine bas: program baştan başlar ama liste durur ve lamba yine yanar.",
+    "en": "Take the phone into the network Books (password bookworm), open 192.168.4.1 and write the book and the name. The lamp comes on. Now push the EN button of the board: the program starts again, but the list is still there and so is the light."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce yeni dosya",
+    "en": "The new file first"
+   },
+   "text": {
+    "tr": "Bir dosyanın ortasından satır silinmez. Program geri kalan satırları new.txt dosyasına yazar, sonra rename ona eski adı verir. Tam o anda fiş çekilse bile ya eski liste ya yeni liste bütündür.",
+    "en": "You cannot cut a line out of the middle of a file. The program writes the other lines into new.txt, and then rename gives it the old name. Even if the plug is pulled just then, either the old list or the new one is whole."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <stdio.h>\n#include <string.h>\n#include <sys/stat.h>\n#include \"driver/gpio.h\"\n#include \"esp_event.h\"\n#include \"esp_http_server.h\"\n#include \"esp_littlefs.h\"\n#include \"esp_log.h\"\n#include \"esp_wifi.h\"\n#include \"nvs_flash.h\"\n#include \"page.h\"\n\n#define LAMP    GPIO_NUM_19\n#define LIST    \"/data/list.txt\"\n#define NEW     \"/data/new.txt\"\n#define LONGEST 200               // bir satır en çok bu kadar bayt\n\nstatic const char *TAG = \"kitaplar\";\n\nstatic void show_lamp(void) {\n  struct stat info;\n  bool away = stat(LIST, &info) == 0 && info.st_size > 0;\n  gpio_set_level(LAMP, away);\n}\n\n// Telefonun yolladığı satırı alır\nstatic bool take_line(httpd_req_t *req, char *line) {\n  int length = req->content_len < LONGEST ? httpd_req_recv(req, line, LONGEST - 1) : 0;\n  line[length > 0 ? length : 0] = 0;\n  if (line[0] && !strchr(line, '\\n')) return true;\n  httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, \"Tek satır yaz\");\n  return false;\n}\n\nstatic esp_err_t give_page(httpd_req_t *req) {\n  return httpd_resp_sendstr(req, PAGE);\n}\n\nstatic esp_err_t give_list(httpd_req_t *req) {\n  char line[LONGEST + 1];\n  httpd_resp_set_type(req, \"text/plain; charset=utf-8\");\n  FILE *file = fopen(LIST, \"r\");\n  while (file && fgets(line, sizeof(line), file)) httpd_resp_sendstr_chunk(req, line);\n  if (file) fclose(file);\n  return httpd_resp_sendstr_chunk(req, NULL);\n}\n\nstatic esp_err_t lent(httpd_req_t *req) {\n  char line[LONGEST];\n  if (!take_line(req, line)) return ESP_FAIL;\n  FILE *file = fopen(LIST, \"a\");  // a: sonuna ekle\n  if (!file) return ESP_FAIL;\n  fprintf(file, \"%s\\n\", line);\n  fclose(file);\n  ESP_LOGI(TAG, \"Verildi: %s\", line);\n  show_lamp();\n  return httpd_resp_sendstr(req, \"ok\");\n}\n\nstatic esp_err_t back(httpd_req_t *req) {\n  char gone[LONGEST], line[LONGEST + 1];\n  if (!take_line(req, gone)) return ESP_FAIL;\n  FILE *from = fopen(LIST, \"r\");\n  FILE *to = fopen(NEW, \"w\");\n  while (from && to && fgets(line, sizeof(line), from)) {\n    line[strcspn(line, \"\\n\")] = 0;\n    if (strcmp(line, gone) != 0) fprintf(to, \"%s\\n\", line);\n  }\n  if (from) fclose(from);\n  if (to) fclose(to);\n  rename(NEW, LIST);\n  ESP_LOGI(TAG, \"Geri geldi: %s\", gone);\n  show_lamp();\n  return httpd_resp_sendstr(req, \"ok\");\n}\n\nstatic void prepare_files(void) {\n  esp_vfs_littlefs_conf_t config = {\n    .base_path = \"/data\",\n    .partition_label = \"storage\",\n    .format_if_mount_failed = true,   // ilk açılışta yeri hazırlar\n  };\n  ESP_ERROR_CHECK(esp_vfs_littlefs_register(&config));\n}\n\nstatic void make_network(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(esp_netif_init());\n  ESP_ERROR_CHECK(esp_event_loop_create_default());\n  esp_netif_create_default_wifi_ap();\n  wifi_init_config_t defaults = WIFI_INIT_CONFIG_DEFAULT();\n  ESP_ERROR_CHECK(esp_wifi_init(&defaults));\n  wifi_config_t own = {\n    .ap = { .ssid = \"Books\", .password = \"bookworm\", .max_connection = 4, .authmode = WIFI_AUTH_WPA2_PSK },\n  };\n  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));\n  ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &own));\n  ESP_ERROR_CHECK(esp_wifi_start());\n}\n\nvoid app_main(void) {\n  gpio_set_direction(LAMP, GPIO_MODE_OUTPUT);\n  prepare_files();\n  show_lamp();\n  make_network();\n\n  httpd_handle_t server = NULL;\n  httpd_config_t config = HTTPD_DEFAULT_CONFIG();\n  ESP_ERROR_CHECK(httpd_start(&server, &config));\n  httpd_uri_t addresses[] = {\n    { .uri = \"/\", .method = HTTP_GET, .handler = give_page },\n    { .uri = \"/list\", .method = HTTP_GET, .handler = give_list },\n    { .uri = \"/lent\", .method = HTTP_POST, .handler = lent },\n    { .uri = \"/back\", .method = HTTP_POST, .handler = back },\n  };\n  for (int i = 0; i < 4; i++) ESP_ERROR_CHECK(httpd_register_uri_handler(server, &addresses[i]));\n}\n",
+  "en": "#include <stdio.h>\n#include <string.h>\n#include <sys/stat.h>\n#include \"driver/gpio.h\"\n#include \"esp_event.h\"\n#include \"esp_http_server.h\"\n#include \"esp_littlefs.h\"\n#include \"esp_log.h\"\n#include \"esp_wifi.h\"\n#include \"nvs_flash.h\"\n#include \"page.h\"\n\n#define LAMP    GPIO_NUM_19\n#define LIST    \"/data/list.txt\"\n#define NEW     \"/data/new.txt\"\n#define LONGEST 200               // bytes in a line at most\n\nstatic const char *TAG = \"books\";\n\nstatic void show_lamp(void) {\n  struct stat info;\n  bool away = stat(LIST, &info) == 0 && info.st_size > 0;\n  gpio_set_level(LAMP, away);\n}\n\n// Takes the line that the phone sent\nstatic bool take_line(httpd_req_t *req, char *line) {\n  int length = req->content_len < LONGEST ? httpd_req_recv(req, line, LONGEST - 1) : 0;\n  line[length > 0 ? length : 0] = 0;\n  if (line[0] && !strchr(line, '\\n')) return true;\n  httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, \"Write one line\");\n  return false;\n}\n\nstatic esp_err_t give_page(httpd_req_t *req) {\n  return httpd_resp_sendstr(req, PAGE);\n}\n\nstatic esp_err_t give_list(httpd_req_t *req) {\n  char line[LONGEST + 1];\n  httpd_resp_set_type(req, \"text/plain; charset=utf-8\");\n  FILE *file = fopen(LIST, \"r\");\n  while (file && fgets(line, sizeof(line), file)) httpd_resp_sendstr_chunk(req, line);\n  if (file) fclose(file);\n  return httpd_resp_sendstr_chunk(req, NULL);\n}\n\nstatic esp_err_t lent(httpd_req_t *req) {\n  char line[LONGEST];\n  if (!take_line(req, line)) return ESP_FAIL;\n  FILE *file = fopen(LIST, \"a\");  // a: add at the end\n  if (!file) return ESP_FAIL;\n  fprintf(file, \"%s\\n\", line);\n  fclose(file);\n  ESP_LOGI(TAG, \"Lent: %s\", line);\n  show_lamp();\n  return httpd_resp_sendstr(req, \"ok\");\n}\n\nstatic esp_err_t back(httpd_req_t *req) {\n  char gone[LONGEST], line[LONGEST + 1];\n  if (!take_line(req, gone)) return ESP_FAIL;\n  FILE *from = fopen(LIST, \"r\");\n  FILE *to = fopen(NEW, \"w\");\n  while (from && to && fgets(line, sizeof(line), from)) {\n    line[strcspn(line, \"\\n\")] = 0;\n    if (strcmp(line, gone) != 0) fprintf(to, \"%s\\n\", line);\n  }\n  if (from) fclose(from);\n  if (to) fclose(to);\n  rename(NEW, LIST);\n  ESP_LOGI(TAG, \"Back: %s\", gone);\n  show_lamp();\n  return httpd_resp_sendstr(req, \"ok\");\n}\n\nstatic void prepare_files(void) {\n  esp_vfs_littlefs_conf_t config = {\n    .base_path = \"/data\",\n    .partition_label = \"storage\",\n    .format_if_mount_failed = true,   // prepares the room at the first start\n  };\n  ESP_ERROR_CHECK(esp_vfs_littlefs_register(&config));\n}\n\nstatic void make_network(void) {\n  ESP_ERROR_CHECK(nvs_flash_init());\n  ESP_ERROR_CHECK(esp_netif_init());\n  ESP_ERROR_CHECK(esp_event_loop_create_default());\n  esp_netif_create_default_wifi_ap();\n  wifi_init_config_t defaults = WIFI_INIT_CONFIG_DEFAULT();\n  ESP_ERROR_CHECK(esp_wifi_init(&defaults));\n  wifi_config_t own = {\n    .ap = { .ssid = \"Books\", .password = \"bookworm\", .max_connection = 4, .authmode = WIFI_AUTH_WPA2_PSK },\n  };\n  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));\n  ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &own));\n  ESP_ERROR_CHECK(esp_wifi_start());\n}\n\nvoid app_main(void) {\n  gpio_set_direction(LAMP, GPIO_MODE_OUTPUT);\n  prepare_files();\n  show_lamp();\n  make_network();\n\n  httpd_handle_t server = NULL;\n  httpd_config_t config = HTTPD_DEFAULT_CONFIG();\n  ESP_ERROR_CHECK(httpd_start(&server, &config));\n  httpd_uri_t addresses[] = {\n    { .uri = \"/\", .method = HTTP_GET, .handler = give_page },\n    { .uri = \"/list\", .method = HTTP_GET, .handler = give_list },\n    { .uri = \"/lent\", .method = HTTP_POST, .handler = lent },\n    { .uri = \"/back\", .method = HTTP_POST, .handler = back },\n  };\n  for (int i = 0; i < 4; i++) ESP_ERROR_CHECK(httpd_register_uri_handler(server, &addresses[i]));\n}\n"
+ },
+ "files": {
+  "tr": [
+   {
+    "name": "page.h",
+    "text": "static const char PAGE[] = R\"page(<!doctype html>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Kitabım kimde?</h1>\n<input id=\"line\" maxlength=\"60\" placeholder=\"Atlas, Deniz\">\n<button onclick=\"send('/lent', line.value)\">Yaz</button>\n<ul id=\"list\"></ul>\n<p>Kitap geri gelince satırına dokun.</p>\n<script>\nasync function send(address, text) {\n  await fetch(address, { method: 'POST', body: text });\n  line.value = '';\n  show();\n}\nasync function show() {\n  const text = await (await fetch('/list')).text();\n  list.replaceChildren(...text.split('\\n').filter(Boolean).map((one) => {\n    const row = document.createElement('li');\n    row.textContent = one;\n    row.onclick = () => send('/back', one);\n    return row;\n  }));\n}\nshow();\n</script>\n)page\";\n"
+   },
+   {
+    "name": "partitions.csv",
+    "text": "# Name,   Type, SubType,  Offset,  Size\nnvs,      data, nvs,      0x9000,  0x6000\nphy_init, data, phy,      0xf000,  0x1000\nfactory,  app,  factory,  0x10000, 1M\nstorage,  data, littlefs, ,        0xF0000\n"
+   },
+   {
+    "name": "sdkconfig.defaults",
+    "text": "CONFIG_PARTITION_TABLE_CUSTOM=y\n"
+   }
+  ],
+  "en": [
+   {
+    "name": "page.h",
+    "text": "static const char PAGE[] = R\"page(<!doctype html>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Who has my book?</h1>\n<input id=\"line\" maxlength=\"60\" placeholder=\"Atlas, Maya\">\n<button onclick=\"send('/lent', line.value)\">Write down</button>\n<ul id=\"list\"></ul>\n<p>When a book is back, touch its line.</p>\n<script>\nasync function send(address, text) {\n  await fetch(address, { method: 'POST', body: text });\n  line.value = '';\n  show();\n}\nasync function show() {\n  const text = await (await fetch('/list')).text();\n  list.replaceChildren(...text.split('\\n').filter(Boolean).map((one) => {\n    const row = document.createElement('li');\n    row.textContent = one;\n    row.onclick = () => send('/back', one);\n    return row;\n  }));\n}\nshow();\n</script>\n)page\";\n"
+   },
+   {
+    "name": "partitions.csv",
+    "text": "# Name,   Type, SubType,  Offset,  Size\nnvs,      data, nvs,      0x9000,  0x6000\nphy_init, data, phy,      0xf000,  0x1000\nfactory,  app,  factory,  0x10000, 1M\nstorage,  data, littlefs, ,        0xF0000\n"
+   },
+   {
+    "name": "sdkconfig.defaults",
+    "text": "CONFIG_PARTITION_TABLE_CUSTOM=y\n"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri kitabın adı yerine <h1> yazarsa sayfa bozulur mu?",
+    "en": "Does the page break when somebody writes <h1> instead of a book?"
+   },
+   "answer": {
+    "tr": "Hayır. Sayfa satırı textContent ile koyar, yani yazılan her şey yalnız yazı olarak kalır. innerHTML kullansaydı tarayıcı onu sayfanın bir parçası sayardı ve başkasının yazdığı bir program bile çalışabilirdi.",
+    "en": "No. The page puts the line in with textContent, so whatever somebody types stays text. With innerHTML the browser would take it for a part of the page, and even a program that somebody else wrote could run."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Books",
+    "password": "bookworm"
+   },
+   "run": 1,
+   "page": "Who has my book?",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/lent",
+    "network": "Books",
+    "password": "bookworm",
+    "method": "POST",
+    "body": "Atlas, Maya"
+   },
+   "run": 0.3,
+   "page": "ok",
+   "said": "Lent: Atlas, Maya",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/lent",
+    "network": "Books",
+    "password": "bookworm",
+    "method": "POST",
+    "body": "Chess for two, Leo"
+   },
+   "run": 0.3,
+   "page": "ok"
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/list",
+    "network": "Books",
+    "password": "bookworm"
+   },
+   "run": 0.5,
+   "page": [
+    "Atlas, Maya",
+    "Chess for two, Leo"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/back",
+    "network": "Books",
+    "password": "bookworm",
+    "method": "POST",
+    "body": "Atlas, Maya"
+   },
+   "run": 0.3,
+   "said": "Back: Atlas, Maya",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/back",
+    "network": "Books",
+    "password": "bookworm",
+    "method": "POST",
+    "body": "Chess for two, Leo"
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

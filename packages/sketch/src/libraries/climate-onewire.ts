@@ -29,8 +29,10 @@ interface Search {
 export class OneWire {
   readonly pin: number;
   private readonly runs = new WeakMap<Machine, Search>();
-  constructor(pin: number) {
-    this.pin = pin;
+  /** How the pin stands while the board sends nothing. */
+  private readonly rest: 'in' | 'up';
+  constructor(pin: number, rest: 'in' | 'up' = 'in') {
+    [this.pin, this.rest] = [pin, rest];
   }
 
   private of(m: Machine): Search {
@@ -47,7 +49,7 @@ export class OneWire {
   reset(m: Machine): number {
     const { world } = m;
     const s = this.of(m);
-    mode(m, this.pin, 'in');
+    mode(m, this.pin, this.rest);
     // Sensors can only pull the wire down. Without a resistor to plus it never goes up.
     s.held = (world.volts(this.pin) ?? 0) > world.chip.volts * 0.6;
     const there = this.sensors(m);
@@ -97,6 +99,10 @@ export class OneWire {
       return Array.from({ length: 8 }, (_, i) => this.readBit(m, there) << i).reduce((a, b) => a | b, 0);
     });
   }
+  /** Whether the wire stood at plus at the last reset. */
+  held = (m: Machine): boolean => this.of(m).held;
+  /** Whether the last search found the last sensor. */
+  last = (m: Machine): boolean => this.of(m).last;
   select = (m: Machine, number: readonly number[]): void => this.write(m, 0x55, ...number.slice(0, 8));
   skip = (m: Machine): void => this.write(m, 0xcc);
 

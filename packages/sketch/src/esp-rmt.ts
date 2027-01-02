@@ -188,22 +188,13 @@ export const rmtMacros = (model: string): Record<string, string> => {
   return { 'RMT_SYMBOLS_OF(x)': '(sizeof(x) / sizeof(rmt_data_t))', RMT_SYMBOLS_PER_CHANNEL_BLOCK: symbols, SOC_RMT_MEM_WORDS_PER_CHANNEL: symbols, SOC_RMT_SUPPORTED: '1' };
 };
 
-/** Headers of the ESP32 that `Arduino.h` brings anyway, and those of the chip maker that are not here. */
-const own = (name: string, more: Partial<Text> = {}): Library => ({
+/** Headers of the ESP32 that `Arduino.h` brings anyway. */
+const own = (name: string): Library => ({
   instead: { avr: '', esp8266: '', rp2040: '', other: '' },
-  lacks: (macros) =>
-    !macros['ESP32']
-      ? { tr: `"${name}" yalnızca ESP32 kartlarında çalışır.`, en: `"${name}" only works on boards with an ESP32.` }
-      : more.tr && more.en
-        ? { tr: `"${name}" burada henüz yok. ${more.tr}`, en: `"${name}" is not here yet. ${more.en}` }
-        : undefined,
+  lacks: (macros) => (macros['ESP32'] ? undefined : { tr: `"${name}" yalnızca ESP32 kartlarında çalışır.`, en: `"${name}" only works on boards with an ESP32.` }),
 });
-const PULSES: Text = { tr: 'Aynı iş için çekirdeğin kendi fonksiyonları var ve #include istemez: rmtInit, rmtWrite, rmtRead.', en: 'The core has functions of its own for this, without any #include: rmtInit, rmtWrite, rmtRead.' };
-const MOTORS: Text = { tr: 'Motorlar ve servolar için ledcAttach ve ledcWrite ya da ESP32Servo kütüphanesini kullan.', en: 'Use ledcAttach and ledcWrite, or the library ESP32Servo, for motors and servos.' };
 export const ESP_HEADERS: Record<string, Library> = {
   ...Object.fromEntries(['esp32-hal.h', 'esp32-hal-rmt.h', 'esp32-hal-ledc.h'].map((name) => [name, own(name)])),
-  ...Object.fromEntries(['driver/rmt.h', 'driver/rmt_tx.h', 'driver/rmt_rx.h'].map((name) => [name, own(name, PULSES)])),
-  ...Object.fromEntries(['driver/mcpwm.h', 'driver/mcpwm_prelude.h'].map((name) => [name, own(name, MOTORS)])),
 };
 
 const NEWER: Text = { tr: 'Bu, ESP32 çekirdeğinin 2.x sürümünden kalma. 3.x sürümünde pin numarasıyla çalışılır: rmtInit(PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, 10000000); ve rmtWrite(PIN, veri, uzunluk, RMT_WAIT_FOR_EVER);', en: 'This comes from version 2.x of the ESP32 core. Version 3.x works with the number of the pin: rmtInit(PIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, 10000000); and rmtWrite(PIN, data, count, RMT_WAIT_FOR_EVER);' };

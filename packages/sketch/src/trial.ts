@@ -1,5 +1,5 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Batteries, Bench, Called, giveUps, isFlat, isPulse, lasts, ledsOf, legsOf, lessonProject, litFrom, overloadText, pinKey, readLight, readSpice, Supply, waveOf, type Bluetooth, type Check, type End, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import { Batteries, Bench, Called, giveUps, hasProgram, isFlat, isPulse, lasts, ledsOf, legsOf, lessonProject, litFrom, overloadText, pinKey, readLight, readSpice, Supply, waveOf, type Bluetooth, type Check, type End, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
 import type { Char } from './ble.ts';
 import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
 import { Hd44780 } from './devices/text.ts';
@@ -98,9 +98,9 @@ export class Trial {
       const wrong = item?.own?.model && readSpice(item.own.code, item.own.model.name).mistakes.find((m) => !m.note);
       if (wrong) this.problems.push(t(`${this.called.name(placed.uid)} hesaplanamıyor. Modelinin ${wrong.line}. satırı: ${wrong.text.tr}`, `${this.called.name(placed.uid)} cannot be worked out. Line ${wrong.line} of its model: ${wrong.text.en}`));
       const code = placed.code ?? lesson.code?.[lang];
-      if (item?.kind !== 'board' || !code) continue;
+      if (item?.kind !== 'board' || (!code && !hasProgram(placed))) continue;
       const files = placed.code === undefined ? lesson.files?.[lang] : placed.files;
-      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries, now: this.starts, options: placed.options });
+      const { program, problem } = build(code ?? '', item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries, now: this.starts, options: placed.options });
       const name = this.called.name(placed.uid);
       if (problem) this.problems.push(t(`${name} programı kabul etmiyor. ${problem.file ? `${problem.file}, satır` : 'Satır'} ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. ${problem.file ? `${problem.file}, line` : 'Line'} ${problem.line}: ${problem.text.en}`));
       else this.programs.set(placed.uid, program);

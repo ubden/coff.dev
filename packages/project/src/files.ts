@@ -22,7 +22,8 @@ export const FILE_ROOM = { files: 120, parts: 400, libraries: 40, file: 1_500_00
 
 /** What the program of a board is called among its files. */
 export const MAIN_FILE = { arduino: 'program.ino', python: 'main.py', assembly: 'program.S', compiled: 'program.hex' } as const;
-export const mainOf = (language: string | undefined): string => (language !== undefined && Object.hasOwn(MAIN_FILE, language) ? MAIN_FILE[language as keyof typeof MAIN_FILE] : MAIN_FILE.arduino);
+/** `idf`: the program is one for ESP-IDF. */
+export const mainOf = (language: string | undefined, idf = false): string => (idf && !(language && language !== 'arduino') ? 'main.c' : language !== undefined && Object.hasOwn(MAIN_FILE, language) ? MAIN_FILE[language as keyof typeof MAIN_FILE] : MAIN_FILE.arduino);
 
 /** What the program of a board is written in where it is no Arduino sketch. `assembly`: for the chip itself. `compiled`: machine code that was made elsewhere, as Intel HEX. */
 export const OTHER_LANGUAGES = ['python', 'assembly', 'compiled'] as const;

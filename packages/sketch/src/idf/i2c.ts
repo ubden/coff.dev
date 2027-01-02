@@ -45,7 +45,7 @@ function read(m: Machine, wire: TwoWire, address: number, size: number, no: numb
 
 // ---- driver/i2c_master.h
 
-class Device {
+export class Device {
   readonly wire: TwoWire;
   address: number;
   readonly hertz: number;
@@ -69,6 +69,21 @@ const deviceOf = (m: Machine, h: unknown): Device => {
 const wide = (m: Machine, address: number): void => {
   if (address > 127 && address < 256) m.world.note(`i2c wide ${address}`, `0x${address.toString(16)} 8 bitlik bir adres. ESP-IDF 7 bitlik olanı ister: 0x${(address >> 1).toString(16)} yaz.`, `0x${address.toString(16)} is an address with 8 bits. ESP-IDF wants the one with 7 bits: write 0x${(address >> 1).toString(16)}.`);
 };
+
+// For displays, which stand on this driver
+
+/** A device on an open bus: one of i2c_master.h, or the number of an old one. */
+export const i2cDevice = (m: Machine, bus: unknown, address: number, hertz: number): Device | undefined => {
+  const wire = typeof bus === 'number' ? portOf(m, bus) : busOf(m, bus);
+  wide(m, address);
+  return wire && new Device(wire, address, hertz || wire.of(m).hertz);
+};
+export function i2cSend(m: Machine, d: Device, bytes: readonly number[]): number {
+  d.wire.of(m).hertz = d.hertz;
+  const answer = d.wire.send(m, d.address, bytes);
+  return answer === undefined ? LATE : answer ? STATE : OK;
+}
+export const i2cAsk = (m: Machine, d: Device, count: number): number[] => d.wire.ask(m, d.address, count) ?? [];
 
 const MASTER: Functions = {
   'esp_err_t i2c_new_master_bus(const i2c_master_bus_config_t* config, i2c_master_bus_handle_t* to)': (m: Machine, config: Ref, to: Ref) => {

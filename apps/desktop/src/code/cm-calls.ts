@@ -2,6 +2,7 @@ import { LIBRARIES, type Word, type Words } from '@coff/sketch';
 import { piecesOf } from '../highlight.ts';
 import { IMPORTS } from '../writing.ts';
 import { startOfLine } from './cm-edit.ts';
+import { IDF_VALUES, idfHeaders } from './cm-idf.ts';
 
 /** How commands are called: which values they take, which one comes now, and what the editor writes when one is picked. */
 
@@ -115,6 +116,7 @@ const KNOWN: Record<string, readonly string[]> = {
   'print.base': ['DEC', 'HEX', 'BIN'],
   'println.base': ['DEC', 'HEX', 'BIN'],
   'delay.ms': ['1000', '500', '100'],
+  ...IDF_VALUES,
 };
 const KNOWN_PYTHON: Record<string, readonly string[]> = {
   'Pin.mode': ['Pin.OUT', 'Pin.IN'],
@@ -182,10 +184,10 @@ export function headersAt(source: string, at: number, own: readonly string[] = [
   const m = /^\s*#\s*include\s*([<"]?)([\w./]*)$/.exec(line);
   if (!m) {
     const sign = /^\s*(#(\w*))$/.exec(line);
-    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: [...own, ...HEADERS.toSorted(byUse)], lead: '#include ' } : undefined;
+    return sign && 'include'.startsWith(sign[2]!) && /^\s*(?:\n|$)/.test(source.slice(at)) ? { from: at - sign[1]!.length, to: at, names: [...own, ...idfHeaders(source, HEADERS.toSorted(byUse), '')], lead: '#include ' } : undefined;
   }
   const typed = m[2]!.toLowerCase();
   const rest = /^[\w./]*[>"]?/.exec(source.slice(at))![0];
-  const names = [...own.filter((n) => n.toLowerCase().includes(typed)), ...HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || byUse(a, b))];
+  const names = [...own.filter((n) => n.toLowerCase().includes(typed)), ...idfHeaders(source, HEADERS.filter((n) => n.toLowerCase().includes(typed)).sort((a, b) => Number(b.toLowerCase().startsWith(typed)) - Number(a.toLowerCase().startsWith(typed)) || byUse(a, b)), typed)];
   return { from: at - m[2]!.length - m[1]!.length, to: at + rest.length, names, lead: '' };
 }

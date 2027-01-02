@@ -146,7 +146,7 @@ const [SMALL, LARGE] = [64, 4092];
 
 const VOID_PTR: Type = { k: 'ptr', to: { k: 'void' } };
 /** Places of the fields in the structs below. */
-const [BUS_MOSI, BUS_MISO, BUS_SCLK, BUS_MOST] = [0, 1, 2, 9];
+const [BUS_MOSI, BUS_MISO, BUS_SCLK, BUS_MOST] = [0, 1, 2, 10];
 const [DEV_CS, , DEV_QUEUE, DEV_MODE, DEV_SETUP, DEV_DONE] = [0, 1, 2, 3, 4, 5];
 const [T_LENGTH, T_GOT, T_TX, T_RX] = [1, 2, 3, 4];
 
@@ -256,16 +256,6 @@ const queue = (m: Machine, host: number, ref: Ref): number | undefined => {
   if (s.queue.length + s.done.length >= s.room) return undefined;
   s.add(ref);
   return OK;
-};
-
-export const ESP_SPI_COMMON: Library = {
-  // Where the header has unions with second names for four lines, only the usual name is here.
-  code: `struct spi_bus_config_t { int mosi_io_num; int miso_io_num; int sclk_io_num; int quadwp_io_num; int quadhd_io_num; int data4_io_num; int data5_io_num; int data6_io_num; int data7_io_num; int max_transfer_sz; uint32_t flags; int intr_flags; };
-typedef int spi_host_device_t;
-typedef int spi_dma_chan_t;`,
-  constants: { SPI1_HOST: 0, SPI2_HOST: 1, SPI3_HOST: 2, HSPI_HOST: 1, VSPI_HOST: 2, SPI_DMA_DISABLED: 0, SPI_DMA_CH1: 1, SPI_DMA_CH2: 2, SPI_DMA_CH_AUTO: 3 },
-  needs: ['esp_err.h'],
-  instead: { avr: '', rp2040: '', other: '', esp8266: '' },
 };
 
 export const ESP_SPI_SLAVE: Library = {

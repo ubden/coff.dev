@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 889 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 893 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -87,7 +87,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
 - **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
-- **ESP-IDF.** `app_main()` ile başlayan ESP32 programları olduğu gibi çalışır: pin, PWM, analog giriş, I2C, seri hat, ışık şeridi ve kalıcı bellek için [çip yapımcısının başlıklarıyla](docs/esp-idf.md) (İngilizce).
+- **ESP-IDF.** `app_main()` ile başlayan ESP32 programları olduğu gibi çalışır: pin, PWM, analog giriş, I2C, SPI, seri hat, ekran, ışık şeridi, motor, darbe sayacı, zamanlayıcı, dokunma, kalıcı bellek, WiFi, HTTP, MQTT ve hafıza kartındaki ya da kartın içindeki dosyalar için [çip yapımcısının başlıklarıyla](docs/esp-idf.md) (İngilizce). Klasör olarak kaydedilen program, `idf.py build` ile derlenen bir projedir.
 - **Makine kodu.** Uno, Nano, Mega, Leonardo ve Digispark'ta derlenmiş programlar (`.hex`, `.elf`) ve [assembly](docs/machine-code.md) (İngilizce) programları komut komut, saat vuruşuna kadar doğru çalışır. Çalışırken yazmaçlara, belleğe ve yığına bakarsın.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır ve [formüllerle karşılaştırılır](docs/accuracy.md). Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.
 - **Yalnız bir kart.** Masada birkaç kart varken birini durdur, beklet, yeniden başlat ya da USB kablosunu çek; ötekiler çalışmayı sürdürür.
@@ -147,7 +147,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - Bir kart I2C'de her çiple cevap veren taraf olabilir, SPI'da yalnız AVR, ESP32 ya da Pico çipi taşıyan kartlarda. CAN ve RS-485 henüz yok.
 - MicroPython, 1.25 sürümü gibi davranır, 1.26'daki `machine.I2CTarget` da vardır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır. BBC micro:bit V2'de ise kartın kendi MicroPython'u çalışır, `from microbit import *` ile: [neler çalışır, neler farklı](docs/microbit.md).
-- Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır. [ESP-IDF sürücülerinden](docs/esp-idf.md) (İngilizce) pin, PWM, analog giriş, I2C, seri hat ve ses için olanlar da çalışır; `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` ve ESP-IDF'nin WiFi'ı henüz yoktur.
+- Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır. [ESP-IDF sürücülerinden](docs/esp-idf.md) (İngilizce) pin, PWM, motor, analog giriş ve çıkış, I2C, SPI, seri hat, darbe, dokunma, ekran, ses, WiFi ve dosyalar için olanlar da çalışır; LVGL, CAN ve çip uyurken çalışan küçük işlemci (ULP) yoktur.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
 - 1720 parçanın 1176 tanesinde çip, sensör ya da motor işini yapar; bunların arkasında 173 ayrı davranış var. 1499 parça üreticisinin adını taşır, ötekiler markasız satılır. Henüz yapmayanları ekran yazar.
 - 213 kartın 30 tanesinde kartın üstündeki bir şey burada henüz çalışmaz: Ethernet, Zigbee, hareket sensörü ya da hoparlör. Ne olduğu kartın sayfasında yazar.

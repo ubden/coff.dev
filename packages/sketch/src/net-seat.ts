@@ -75,6 +75,15 @@ export class Seat {
     this.state(now);
     return (this.member?.inbox ?? this.inbox).here(now).length > 0;
   }
+  /** Calls `run` as soon as a message is on its way. */
+  set heard(run: () => void) {
+    (this.member?.inbox ?? this.inbox).heard = run;
+  }
+  /** Until when nothing will come. A real broker has to be asked from time to time. */
+  quiet(now: number): number {
+    this.state(now);
+    return Math.min((this.member?.inbox ?? this.inbox).next, this.far ? now + 0.05 : Infinity);
+  }
 
   /** Each of them counts as a sign of life. */
   publish(post: Post, now: number): void {

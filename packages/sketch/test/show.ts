@@ -9,9 +9,10 @@ type Parts = Parameters<typeof desk>[0];
 export class Trial {
   readonly rig: Rig;
   private hands = new Map<string, Hands>();
-  constructor(parts: Parts, wires: string[], source: string, language?: Language) {
+  /** `files`: more files of the project. */
+  constructor(parts: Parts, wires: string[], source: string, language?: Language, files: { name: string; text: string }[] = []) {
     const { project, items } = desk(parts, wires);
-    const built = build(source, items.get(project.items.find((p) => p.uid === 'u')!.item) as Item, language);
+    const built = build(source, items.get(project.items.find((p) => p.uid === 'u')!.item) as Item, language, { files });
     if (built.problem) throw new Error(`${built.problem.line}: ${built.problem.text.en}`);
     this.rig = new Rig(new Bench(project, items), new Map([['u', built.program]]));
   }

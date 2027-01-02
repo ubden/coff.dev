@@ -10,6 +10,7 @@ export { readImage, sizeOf as imageSize, writeImage, type CardImage } from './fa
 export * from './files.ts';
 export * from './folder.ts';
 export { joined } from './join.ts';
+export { hasProgram, isIdf, readIdf } from './idf-folder.ts';
 export * from './drive.ts';
 export * from './motion.ts';
 export * from './scene.ts';

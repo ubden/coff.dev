@@ -97,6 +97,15 @@ describe('the way back to Wokwi', () => {
     expect(fromWokwiFolder(folder, items, 'x', { runs: runsSketches }).project.items.map((i) => [i.item, i.code?.slice(0, 10), i.files])).toEqual([['arduino/uno-r3', 'void setup', undefined]]);
   });
 
+  it('gives a program for ESP-IDF as the folder that its tools build', () => {
+    const app = '#include "led_strip.h"\nvoid app_main(void) {}\n';
+    const project: Project = { ...alone('espressif/esp32-devkitc-v4'), items: [{ uid: 'u', item: 'espressif/esp32-devkitc-v4', at: [0, 0], rot: 0, code: app, files: [{ name: 'pins.h', text: '#define LED 2\n' }] }] };
+    const { files } = toWokwi(project, items, runsSketches);
+    expect([...files.keys()].sort()).toEqual(['CMakeLists.txt', 'diagram.json', 'main/CMakeLists.txt', 'main/idf_component.yml', 'main/main.c', 'main/pins.h']);
+    const folder = readWokwiFolder([...files].map(([name, text]) => ({ name, data: new TextEncoder().encode(text as string) })))!;
+    expect(fromWokwiFolder(folder, items, 'x', { runs: runsSketches }).project.items[0]).toMatchObject({ item: 'espressif/esp32-devkitc-v4', code: app, files: [{ name: 'CMakeLists.txt' }, { name: 'main/pins.h' }] });
+  });
+
   it('gives a file another name when theirs is called like that', () => {
     const project: Project = { ...alone('arduino/uno-r3'), items: [{ uid: 'u', item: 'arduino/uno-r3', at: [0, 0], rot: 0, code: '// main\n', files: [{ name: 'libraries.txt', text: 'mine' }, { name: 'sketch.ino', text: '// a tab\n' }] }] };
     const { files, notes } = toWokwi(project, items, runsSketches);

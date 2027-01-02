@@ -5,6 +5,7 @@ import { MACROS } from './macros.ts';
 import { outline } from './outline.ts';
 import { namedIn, reached, type Around, type Named } from './reach.ts';
 import { LIBRARIES } from './rig.ts';
+import { inner, plainC } from './words-c.ts';
 
 /** A name a program can use, for suggestions and help. */
 export interface Word {
@@ -180,6 +181,18 @@ export function wordsFor(item: Item, program: string, others: readonly string[] 
       methods.set(name, can);
       // For what belongs to the class itself: BLEDevice::init
       members.set(name, can);
+    }
+    const plain = plainC(lib.code ?? '');
+    for (const [name, way] of plain.functions) {
+      const known = all.get(name);
+      if (!known) all.set(name, { name, kind: 'function', ways: [way] });
+      else if (known.kind === 'function' && !known.ways.includes(way)) known.ways.push(way);
+    }
+    for (const [name, fields] of plain.structs) {
+      if (classes.has(name)) continue;
+      if (!name.includes('.') && !inner(name)) all.set(name, { name, kind: 'class', ways: [] });
+      methods.set(name, fields);
+      members.set(name, fields);
     }
     for (const [name, cls] of objects) {
       if (!classes.has(cls)) continue;

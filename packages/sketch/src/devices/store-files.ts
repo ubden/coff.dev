@@ -262,21 +262,24 @@ export interface Kept {
   text: string;
 }
 
+/** The ways in which the flash of a board can keep files. */
+export type Format = 'spiffs' | 'littlefs' | 'fat';
+
 /** The flash of a board. It survives a reset and also a new program. */
 export class Flash {
   /** Files, from the moment on at which a program asks for them. */
   disk: Disk | undefined;
   /** The way in which the files are kept. Undefined: nobody has formatted it yet. */
-  format: 'spiffs' | 'littlefs' | undefined;
+  format: Format | undefined;
   /** Values by name, in groups that have a name too. */
   readonly groups = new Map<string, Map<string, Kept>>();
   /** Files that another language keeps on this board, for example MicroPython. */
   other: Files | undefined;
   /** What the project kept. It lies there as soon as a program opens the area for files in the same way. */
-  parked: { format: 'spiffs' | 'littlefs'; files: { name: string; data: Uint8Array }[] } | undefined;
+  parked: { format: Format; files: { name: string; data: Uint8Array }[] } | undefined;
 
   /** The area for files, made ready in this way. */
-  prepare(format: 'spiffs' | 'littlefs', shape: Shape): Disk {
+  prepare(format: Format, shape: Shape): Disk {
     const { parked } = this;
     this.disk = new Disk(shape);
     this.format = format;

@@ -21,10 +21,10 @@ export function offersAt(source: string, at: number, place: Place, lang: 'tr' | 
   const socket = socketAt(source, here, place);
   if (!sign && !socket) return null;
   if (sign === '@' && !socket) {
-    // What a part can do is written into setup() and loop(), and those stand in the program itself.
-    if (place.file !== undefined || (place.language !== 'python' && isApp(source))) return null;
+    // What a part can do is written into setup() and loop() or into app_main(), and those stand in the program itself.
+    if (place.file !== undefined) return null;
     const read = readOf(here.blank, place);
-    const offers = read ? partOffers(desk, read, here, lang, blocks) : [];
+    const offers = read ? partOffers(desk, read, here, lang, !read.python && isApp(source) ? [] : blocks) : [];
     return offers.length ? { from, to, offers } : null;
   }
   const pins = socket ? withNames(desk, socket.pins) : readOf(here.blank, place)?.pins;

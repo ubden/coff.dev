@@ -23,8 +23,10 @@ export const BLOCKS = {
   noPart: t('Masanda bu iş için parça yok: {}. Blok yine de eklenir, parçayı sonra koyabilirsin.', 'The part for it is not on your desk: {}. You can add the block now and the part later.'),
   fixed: t('Bu kartta yeri değişmez.', 'It cannot be moved on this board.'),
   add: t('Programa ekle', 'Add to the program'),
+  begin: t('Bu programla başla', 'Start with this program'),
   lines: t('Eklenecek satırlar', 'Lines that will be added'),
   again: t('Bu blok programında var. Yeniden eklersen satırları ikinci kez yazılır.', 'Your program has this block already. Adding it again writes its lines a second time.'),
+  idf: t('Bu program ESP-IDF ile yazılmış, hazır bloklar ise Arduino dilinde. Programda @ yaz: kartına bağlı parçaların hazır satırları gelir.', 'This program is written for ESP-IDF, and the ready blocks are in the Arduino language. Type @ in the program to get ready lines for the parts on your board.'),
   nothingNew: t('Bu satırların hepsi programında var.', 'All these lines are in your program already.'),
 };
 
@@ -50,6 +52,7 @@ export const WHERE: Record<'arduino' | 'python', Record<keyof Pieces, Text>> = {
     setup: t('setup() içine, bir kez çalışır', 'Into setup(), it runs once'),
     loop: t('loop() içine, durmadan tekrarlanır', 'Into loop(), it repeats'),
     below: t('En alta, fonksiyon olarak', 'At the bottom, as a function'),
+    whole: t('Bütün program, şimdikinin yerine', 'The whole program, in place of the one you have'),
   },
   python: {
     include: t('En üste, kütüphanelere', 'At the top, with the libraries'),
@@ -57,5 +60,6 @@ export const WHERE: Record<'arduino' | 'python', Record<keyof Pieces, Text>> = {
     setup: t('Döngünün üstüne, bir kez çalışır', 'Above the loop, it runs once'),
     loop: t('while True: içine, durmadan tekrarlanır', 'Into while True:, it repeats'),
     below: t('Döngünün üstüne, fonksiyon olarak', 'Above the loop, as a function'),
+    whole: t('Bütün program, şimdikinin yerine', 'The whole program, in place of the one you have'),
   },
 };

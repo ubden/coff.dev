@@ -1,6 +1,6 @@
 import { Wrong } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
-import { belongsToLibrary, belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, readLibraries, textOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OtherLanguage, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
+import { belongsToLibrary, belongsToProject, byFileName, CIRCUIT_FILE, FILE_ROOM, findLibraries, goneFiles, isZip, kindOf, readIdf, readLibraries, textOf, textsOf, toFolder, unzip, writeProject, ZIP_ROOM, type Loose, type OtherLanguage, type OwnLibrary, type ProgramFile, type Project } from '@coff/project';
 import { FileFault, ownAssembly, savedFrom } from '@coff/sketch';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
@@ -97,11 +97,13 @@ export function readSource(path: string, lang: Lang): Source {
   const all = textsOf(filesIn(root, lang));
   const top = all.filter((f) => !f.name.includes('/'));
   const main = folder ? (top.find((f) => f.name === `${basename(root)}.ino`) ?? top.find((f) => kindOf(f.name) === 'sketch') ?? top.find((f) => f.name === 'main.py') ?? top.find((f) => /\.(s|asm)$/i.test(f.name))) : top.find((f) => f.name === name);
-  if (!main) throw new Wrong(t(`${path} klasöründe .ino, main.py ya da .S dosyası yok`, `the folder ${path} has no .ino file, no main.py and no .S file`));
-  const inPython = kindOf(main.name) === 'python';
+  const idf = folder && !main ? readIdf(basename(root), all.filter((f) => !['python', 'assembly'].includes(kindOf(f.name)))) : undefined;
+  if (!main && !idf) throw new Wrong(t(`${path} klasöründe .ino, main.py, .S ya da app_main() olan bir dosya yok`, `the folder ${path} has no .ino file, no main.py, no .S file and none with app_main()`));
+  const inPython = !!main && kindOf(main.name) === 'python';
   // The documents and pictures around a sketch are no part of it. MicroPython can open any file, so there they are.
-  const files = all.filter((f) => f !== main && (inPython ? !['sketch', 'source', 'header'].includes(kindOf(f.name)) : !['python', 'other'].includes(kindOf(f.name))));
+  const files = idf?.files ?? all.filter((f) => f !== main && (inPython ? !['sketch', 'source', 'header'].includes(kindOf(f.name)) : !['python', 'other'].includes(kindOf(f.name))));
   if (files.length > FILE_ROOM.files) throw new Wrong(t(`${path} klasöründe ${files.length + 1} dosya var. Bir programda en çok ${FILE_ROOM.files} dosya olabilir`, `the folder ${path} has ${files.length + 1} files. A program can have up to ${FILE_ROOM.files}`));
+  if (!main) return { code: idf!.code, files, language: undefined };
   const own = ASSEMBLY.test(extname(main.name));
   return { code: own ? ownAssembly(main.name, main.text) : main.text, files, language: inPython ? 'python' : own ? 'assembly' : undefined };
 }

@@ -68,6 +68,8 @@ export interface Socket {
   defines?: string;
   /** Here the pin goes into brackets of its own: `attachInterrupt(digitalPinToInterrupt(2)`. */
   wrap?: string;
+  /** How this place writes a pin, in programs for ESP-IDF. Undefined: this pin cannot stand here. */
+  writes?: (pin: number) => string | undefined;
   /** The program, read with a pin in this place. */
   pins: PinsRead;
 }
@@ -97,7 +99,8 @@ export function socketAt(source: string, here: Here, place: Place): Socket | und
     const pins = readPins(text, place.item, python ? 'python' : undefined);
     if (!pins) return undefined;
     const asks = pins.asks.filter((a) => a.pins.some((p) => p.at === from && !p.loop));
-    if (asks.length) return { wants: asks.flatMap((a) => wantOf(a) ?? []), ...(name && { defines: name }), pins };
+    const own = asks.find((a) => a.writes);
+    if (asks.length) return { wants: asks.flatMap((a) => wantOf(a) ?? []), ...(name && { defines: name }), ...(own && { writes: own.writes! }), pins };
     if (name && (here.sign === '#' || /(?:^|_)pin\d*$|[a-z\d]Pin\d*$/i.test(name))) return { wants: [], defines: name, pins };
     return undefined;
   };

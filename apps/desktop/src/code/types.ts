@@ -66,6 +66,8 @@ export interface Pieces {
   loop?: string;
   /** Functions of its own. */
   below?: string;
+  /** A whole program that takes the place of the one that is there. Nothing else stands beside it. */
+  whole?: string;
 }
 
 /** A ready piece of program that a person adds to the own one. Lives in content/blocks. */

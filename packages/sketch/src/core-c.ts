@@ -1,3 +1,4 @@
+import { bits } from './bits-c.ts';
 import { charsText } from './compile.ts';
 import { format, putChars, takes } from './core.ts';
 import { bytesInto, bytesOf, copyBytes } from './libraries/radio-bytes.ts';
@@ -59,8 +60,9 @@ function cut(m: Machine, text: unknown, rest: unknown, signs: string): [word: un
 const wideness = (m: Machine, size: string): number => (size === 'hh' ? 1 : size === 'h' ? 2 : size === 'l' ? 4 : size ? 8 : m.world.chip.kind === 'avr' ? 2 : 4);
 
 /** Takes a text apart after a pattern: `sscanf("12:30", "%d:%d", &h, &min)`. Gives the number of values that were found. */
-function scan(m: Machine, from: unknown, pattern: string, ...places: unknown[]): number {
-  const text = charsText(m, from);
+const scan = (m: Machine, from: unknown, pattern: string, ...places: unknown[]): number => scanned(m, charsText(m, from), pattern, places).found;
+/** The same, and how many letters of the text it took. */
+export function scanned(m: Machine, text: string, pattern: string, places: readonly unknown[]): { found: number; taken: number } {
   takes(m, 80 + text.length * 6, 2);
   let [at, count, next] = [0, 0, 0];
   const store = (value: number | string, size = ''): void => {
@@ -83,7 +85,7 @@ function scan(m: Machine, from: unknown, pattern: string, ...places: unknown[]):
       continue;
     }
     if (!kind && set === undefined) {
-      if (text[at] !== part) return count;
+      if (text[at] !== part) return { found: count, taken: at };
       at++;
       continue;
     }
@@ -94,12 +96,12 @@ function scan(m: Machine, from: unknown, pattern: string, ...places: unknown[]):
     }
     // Everything but %c and %[…] jumps over blanks first.
     if (kind && kind !== 'c') while (/\s/.test(text[at] ?? '')) at++;
-    if (at >= text.length) return count || -1;
+    if (at >= text.length) return { found: count || -1, taken: at };
     const rest = text.slice(at, width ? at + Number(width) : undefined);
     let found: string | undefined;
     let value: number | string = '';
     if (kind === '%') {
-      if (rest[0] !== '%') return count;
+      if (rest[0] !== '%') return { found: count, taken: at };
       at++;
       continue;
     }
@@ -112,7 +114,7 @@ function scan(m: Machine, from: unknown, pattern: string, ...places: unknown[]):
       // The small boards leave this out to save room, as they do in sprintf.
       if (m.world.chip.family === 'avr') {
         m.world.note('%f', 'Uno gibi küçük kartlarda sscanf ondalıklı sayı okuyamaz. Metni %s ile al, sonra atof ile sayıya çevir.', 'On small boards such as the Uno sscanf cannot read numbers with a decimal point. Take the text with %s and make a number of it with atof.');
-        return count;
+        return { found: count, taken: at };
       }
       found = REAL.exec(rest)?.[0];
       value = Number(found);
@@ -122,11 +124,11 @@ function scan(m: Machine, from: unknown, pattern: string, ...places: unknown[]):
       value = parseInt(found ?? '', system);
     }
     // Nothing of this kind stands here.
-    if (!found) return count;
+    if (!found) return { found: count, taken: at };
     at += found.length;
     if (!skip) store(value, kind && 'fFeEgG'.includes(kind) ? 'f' : kind === 'c' ? 'hh' : size);
   }
-  return count;
+  return { found: count, taken: at };
 }
 
 /** Functions that take one number. All of them exist a second time for float: `sinf`. */
@@ -180,6 +182,11 @@ function dice(m: Machine): number {
   return m.world.chip.kind === 'avr' ? next % 32768 : next;
 }
 
+/** How many letters at the front are among these signs, or are none of them. */
+function stretch(text: string, signs: string, among: boolean): number {
+  const i = Array.from(text).findIndex((c) => signs.includes(c) !== among);
+  return i < 0 ? text.length : i;
+}
 /** Changes every letter of a text where it lies. */
 function letters(m: Machine, r: unknown, how: (text: string) => string): unknown {
   putChars(m, r, how(charsText(m, r)));
@@ -194,13 +201,18 @@ function print(m: Machine, to: unknown, room: number, pattern: string, values: u
   putChars(m, to, text, room);
   return text.length;
 }
+/** The values that a list still has, each followed by its type. */
+export const behind = (m: Machine, list: unknown): unknown[] =>
+  list instanceof Ref && Array.isArray(list.at[0]) ? (list.at[0] as unknown[]).slice(list.at[1] as number) : m.stop('Bu va_list daha boş: önce va_start(liste, son_deger); yaz.', 'This va_list is still empty: write va_start(list, last_value); first.');
 const intoText = (m: Machine, to: unknown, pattern: string, ...values: unknown[]): number => print(m, to, Infinity, pattern, values);
 const intoRoom = (m: Machine, to: unknown, room: number, pattern: string, ...values: unknown[]): number => print(m, to, room, pattern, values);
 
 export const C: Functions = {
   ...mathematics,
+  ...bits,
   'long lround(double value)': (m: Machine, v: number) => (takes(m, 8, 0.1), Math.sign(v) * Math.round(Math.abs(v))),
   'long labs(long value)': (_m: Machine, v: number) => Math.abs(v),
+  'int64_t llabs(int64_t value)': (_m: Machine, v: bigint | number) => (v < 0 ? -v : v),
   'bool isfinite(double value)': (_m: Machine, v: number) => Number(Number.isFinite(v)),
   'int rand()': dice,
   'void srand(unsigned int seed)': (m: Machine, seed: number) => void seeds.set(m, seed % 2147483647 || 1),
@@ -240,6 +252,12 @@ export const C: Functions = {
     const i = Array.from(charsText(m, r)).findIndex((c) => wanted.includes(c));
     return i < 0 ? 0 : inside(r, i);
   },
+  'size_t strcspn(const char* text, const char* signs)': (m: Machine, r: unknown, signs: unknown) => stretch(charsText(m, r), charsText(m, signs), false),
+  'size_t strspn(const char* text, const char* signs)': (m: Machine, r: unknown, signs: unknown) => stretch(charsText(m, r), charsText(m, signs), true),
+  'char* strcasestr(const char* text, const char* part)': (m: Machine, r: Ref, part: unknown) => {
+    const i = charsText(m, r).toLowerCase().indexOf(charsText(m, part).toLowerCase());
+    return i < 0 ? 0 : inside(r, i);
+  },
   'unsigned int strnlen(const char* text, size_t most)': (m: Machine, r: unknown, most: number) => Math.min(charsText(m, r).length, most),
   'int strncasecmp(const char* a, const char* b, size_t count)': (m: Machine, a: unknown, b: unknown, n: number) => {
     const [x, y] = [charsText(m, a).slice(0, n).toLowerCase(), charsText(m, b).slice(0, n).toLowerCase()];
@@ -260,6 +278,7 @@ export const C: Functions = {
   'char* strupr(char* text)': (m: Machine, r: unknown) => letters(m, r, (text) => text.toUpperCase()),
   'char* strlwr(char* text)': (m: Machine, r: unknown) => letters(m, r, (text) => text.toLowerCase()),
   'char* strdup(const char* text)': (m: Machine, r: unknown) => new Ref([...Array.from(charsText(m, r), (c) => c.charCodeAt(0)), 0], 0),
+  'char* strndup(const char* text, size_t most)': (m: Machine, r: unknown, most: number) => new Ref([...Array.from(charsText(m, r).slice(0, most), (c) => c.charCodeAt(0)), 0], 0),
 
   // The bytes become letters or numbers with the type in front of it: `(char*)malloc(20)`.
   'void* malloc(size_t bytes)': (m: Machine, n: number) => (n > ROOM(m) ? extra(m, n, true) : memory(n)),
@@ -295,6 +314,18 @@ export const C: Functions = {
     const [x, y] = [charsText(m, a).slice(0, n), b.slice(0, n)];
     return x === y ? 0 : x < y ? -1 : 1;
   },
+  // The values behind "..." of a function of the program. A list of them is a place that moves on with every value.
+  'void va_start(void*& list, void* more)': (_m: Machine, to: Ref, more: Ref) => void (to.at[to.i] = new Ref([...more.at], 0)),
+  'void va_copy(void*& list, void* other)': (_m: Machine, to: Ref, other: Ref) => void (to.at[to.i] = new Ref([...other.at], 0)),
+  'void va_end(void*& list)': () => 0,
+  'void* __va_next(void* list)': (m: Machine, list: unknown) => {
+    const values = behind(m, list);
+    if (!values.length) m.stop('va_arg verilenden çok değer istiyor. Fonksiyona kaç değer verdiğini say.', 'va_arg asks for more values than there are. Count how many you gave to the function.');
+    (list as Ref).at[1] = ((list as Ref).at[1] as number) + 2;
+    return new Ref([values[0]], 0);
+  },
+  'int vsprintf(char* to, text pattern, void* list)': (m: Machine, to: unknown, pattern: string, list: unknown) => print(m, to, Infinity, pattern, behind(m, list)),
+  'int vsnprintf(char* to, size_t room, text pattern, void* list)': (m: Machine, to: unknown, room: number, pattern: string, list: unknown) => print(m, to, room, pattern, behind(m, list)),
   'int sprintf(char* to, text pattern, ...)': intoText,
   'int sprintf_P(char* to, text pattern, ...)': intoText,
   'int snprintf(char* to, size_t room, text pattern, ...)': intoRoom,

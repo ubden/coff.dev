@@ -4,8 +4,14 @@ import type { Setting } from '../compile.ts';
 import type { Library } from '../library.ts';
 import { crew, TASKS } from '../tasks.ts';
 import type { More } from '../units.ts';
+import { tableOf } from './areas.ts';
+import { embed } from './embed.ts';
 import { WITH_ARDUINO, WITH_TASKS } from './index.ts';
+import { PARAM_MACROS } from './macros.ts';
 import type { App } from './mode.ts';
+import { settingsOf } from './settings.ts';
+import { STATS, STATS_CONSTANTS, statsCode } from './task-stats.ts';
+import { WATCHDOG } from './watchdog.ts';
 
 const own = ({ files }: More): readonly { name: string; text: string }[] => files ?? [];
 const bare = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -16,42 +22,6 @@ export function isApp(source: string, more: More = {}): boolean {
   if (!source.includes('app_main') && !own(more).some((f) => f.text.includes('app_main'))) return false;
   const all = [source, ...own(more).filter((f) => /\.(c|cpp|cc|ino)$/i.test(f.name)).map((f) => f.text)];
   return all.some((t) => defines(t, 'app_main')) && !all.some((t) => defines(t, 'setup'));
-}
-
-/** What `Kconfig` files of the project offer, with the values that hold when nobody chooses: `config BLINK_GPIO`, and below it `default 8 if IDF_TARGET_ESP32C3`. */
-function offers(more: More, macros: Record<string, string>): Record<string, string> {
-  const found: Record<string, string> = {};
-  const holds = (rule: string): boolean => rule.split('||').some((any) => any.split('&&').every((word) => {
-    const [, no, name] = /^[\s(]*(!?)\s*(\w+)[\s)]*$/.exec(word) ?? [];
-    return !!name && !!no !== (`CONFIG_${name}` in macros || `CONFIG_${name}` in found);
-  }));
-  for (const { text } of own(more).filter((f) => /(^|\/)Kconfig(\.projbuild)?$/.test(f.name))) {
-    for (const block of text.split(/^[ \t]*(?=(?:config|choice|menu|endmenu|endchoice|if|endif)\b)/m)) {
-      const [, name] = /^config[ \t]+(\w+)/.exec(block) ?? [];
-      const need = /^[ \t]*depends on[ \t]+(.+?)[ \t]*$/m.exec(block)?.[1];
-      // A choice names the one of its entries that holds.
-      const first = block.startsWith('choice');
-      if ((!name && !first) || (need && !holds(need))) continue;
-      const value = [...block.matchAll(/^[ \t]*default[ \t]+("(?:[^"\\]|\\.)*"|\S+)(?:[ \t]+if[ \t]+(.+?))?[ \t]*$/gm)].find(([, , rule]) => !rule || holds(rule))?.[1];
-      if (value === undefined || value === 'n') continue;
-      if (first) found[`CONFIG_${value}`] = '1';
-      else found[`CONFIG_${name}`] = value === 'y' ? '1' : value;
-    }
-  }
-  return found;
-}
-
-/** The settings of a project: `sdkconfig` holds all of them, `sdkconfig.defaults` only those that somebody chose. */
-function choices(more: More, macros: Record<string, string>): Record<string, string> {
-  const found = offers(more, macros);
-  for (const name of ['sdkconfig.defaults', 'sdkconfig']) {
-    const text = own(more).find((f) => f.name === name)?.text ?? '';
-    for (const [, key, value] of text.matchAll(/^[ \t]*(CONFIG_\w+)[ \t]*=[ \t]*(.*?)[ \t]*$/gm)) {
-      if (value === 'n') delete found[key!];
-      else found[key!] = value === 'y' ? '1' : value!;
-    }
-  }
-  return found;
 }
 
 /** What these names of Arduino are in ESP-IDF. */
@@ -73,6 +43,16 @@ const INSTEAD: Record<string, string> = {
   ESP: 'esp_restart(); esp_get_free_heap_size()',
   Wire: 'i2c_master_transmit(device, data, size, -1);',
   SPI: 'spi_device_transmit(device, &transaction);',
+  WiFi: 'esp_wifi_connect();',
+  MDNS: 'mdns_hostname_set("coff");',
+  configTime: 'esp_netif_sntp_init(&config);',
+  LittleFS: 'fopen("/littlefs/a.txt", "r");',
+  SPIFFS: 'fopen("/spiffs/a.txt", "r");',
+  SD: 'fopen("/sdcard/a.txt", "r");',
+  byte: 'uint8_t',
+  word: 'uint16_t',
+  boolean: 'bool',
+  String: 'char text[32]; snprintf(text, sizeof(text), "%d", value);',
 };
 /** Names of Arduino for which there is nothing of the same kind. */
 const GONE = ['noTone', 'pulseIn', 'pulseInLong', 'shiftOut', 'shiftIn', 'digitalPinToInterrupt', 'randomSeed', 'map', 'constrain', 'radians', 'degrees', 'bitRead', 'lowByte', 'highByte', 'analogReadMilliVolts', 'analogReadResolution', 'analogWriteResolution', 'touchRead', 'dacWrite', 'rgbLedWrite', 'neopixelWrite', 'ledcAttach', 'ledcWrite', 'ledcSetup', 'ledcAttachPin', 'ledcFade', 'yield', 'Serial1', 'Serial2', 'HIGH', 'LOW', 'INPUT', 'OUTPUT', 'INPUT_PULLUP', 'LED_BUILTIN', 'BUILTIN_LED'];
@@ -83,41 +63,43 @@ const AWAY: Record<string, Text> = Object.fromEntries([
 ]);
 
 const LEVELS = ['NONE', 'ERROR', 'WARN', 'INFO', 'DEBUG', 'VERBOSE'];
-/** A level of messages out of the settings: as a number, or as the one that was chosen. */
-const levelIn = (set: Record<string, string>, which: 'DEFAULT' | 'MAXIMUM'): number | undefined => {
-  const named = LEVELS.findIndex((l) => set[`CONFIG_LOG_${which}_LEVEL_${l}`]);
-  const number = Number(set[`CONFIG_LOG_${which}_LEVEL`] ?? NaN);
-  return named >= 0 ? named : Number.isNaN(number) ? undefined : number;
-};
+/** What of the macros of a board a program without Arduino does not see: its names for pins, and the settings of the core. Those of the chip and of the components stay. */
+const ARDUINO = /^(ARDUINO|LED_BUILTIN$|BUILTIN_LED$|RGB_BUILTIN$|PIN_|CONFIG_(?!IDF_TARGET|EXAMPLE_|LITTLEFS_))/;
 
 /** How a program with app_main() is read, and what its settings say. */
-export function appSetting(source: string, more: More, { always, macros, hints }: Board): { app: App; setting: Pick<Setting, 'always' | 'entry' | 'over' | 'away' | 'macros' | 'names' | 'plain' | 'hints' | 'folders'> } {
-  const set = choices(more, macros);
+export function appSetting(source: string, more: More, { chip, sizes, always, macros, hints }: Board): { app: App; setting: Pick<Setting, 'sizes' | 'always' | 'entry' | 'over' | 'words' | 'away' | 'macros' | 'names' | 'plain' | 'hints' | 'folders'> } {
   const texts = [source, ...own(more).map((f) => f.text)];
-  const hertz = Math.max(1, Number(set['CONFIG_FREERTOS_HZ'] ?? 100) || 100);
-  const log = levelIn(set, 'DEFAULT') ?? 3;
+  const arduino = texts.some((t) => /^[ \t]*#[ \t]*include[ \t]*[<"]Arduino\.h[>"]/m.test(t));
+  const around = arduino ? macros : Object.fromEntries(Object.entries(macros).filter(([name]) => !ARDUINO.test(name)));
+  const { set, macros: settings } = settingsOf(own(more), around, chip.model);
+  const hertz = Math.max(1, Number(settings['CONFIG_FREERTOS_HZ']) || 100);
+  const [log, most] = [Number(settings['CONFIG_LOG_DEFAULT_LEVEL']) || 0, Number(settings['CONFIG_LOG_MAXIMUM_LEVEL']) || 0];
   // A file may ask for more messages before it includes esp_log.h.
   const wanted = texts.flatMap((t) => [...t.matchAll(/^[ \t]*#[ \t]*define[ \t]+LOG_LOCAL_LEVEL[ \t]+\(?(?:ESP_LOG_)?(\w+)/gm)].map(([, l]) => (LEVELS.includes(l!) ? LEVELS.indexOf(l!) : Number(l) || 0)));
-  const app: App = { hertz, log, most: Math.max(log, levelIn(set, 'MAXIMUM') ?? 0, ...wanted), stack: Number(set['CONFIG_ESP_MAIN_TASK_STACK_SIZE'] ?? 3584) || 3584 };
-  const arduino = texts.some((t) => /^[ \t]*#[ \t]*include[ \t]*[<"]Arduino\.h[>"]/m.test(t));
+  const app: App = { hertz, log, most: Math.max(log, most, ...wanted), stack: Number(settings['CONFIG_ESP_MAIN_TASK_STACK_SIZE']) || 3584, mhz: Number(settings['CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ']) || 160, flash: Number(/\d+/.exec(settings['CONFIG_ESPTOOLPY_FLASHSIZE'] ?? '')?.[0]) || 2, set, ...tableOf(set, own(more)) };
+  const yes = (name: string): boolean => settings[`CONFIG_ESP_TASK_WDT_${name}`] === '1';
+  if (yes('INIT')) app.dog = { ms: (Number(settings['CONFIG_ESP_TASK_WDT_TIMEOUT_S']) || 5) * 1000, cores: Number(yes('CHECK_IDLE_TASK_CPU0')) + 2 * Number(yes('CHECK_IDLE_TASK_CPU1')), panic: yes('PANIC') };
   const ticks: Library = {
     ...TASKS,
     homes: arduino ? WITH_ARDUINO : WITH_TASKS,
-    functions: { ...TASKS.functions, 'uint32_t pdMS_TO_TICKS(uint32_t ms)': (_m, ms: number) => Math.floor((ms * hertz) / 1000), 'uint32_t pdTICKS_TO_MS(uint32_t ticks)': (_m, n: number) => Math.floor((n * 1000) / hertz) },
-    constants: { ...TASKS.constants, configTICK_RATE_HZ: hertz, portTICK_PERIOD_MS: ['unsigned long', Math.floor(1000 / hertz)], portTICK_RATE_MS: ['unsigned long', Math.floor(1000 / hertz)] },
+    code: `${TASKS.code}\nstruct esp_task_wdt_user_handle_s { int id; }; typedef esp_task_wdt_user_handle_s* esp_task_wdt_user_handle_t;\n${statsCode(settings['CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID'] === '1')}`,
+    functions: { ...TASKS.functions, ...WATCHDOG, ...STATS, 'uint32_t pdMS_TO_TICKS(uint32_t ms)': (_m, ms: number) => Math.floor((ms * hertz) / 1000), 'uint32_t pdTICKS_TO_MS(uint32_t ticks)': (_m, n: number) => Math.floor((n * 1000) / hertz) },
+    constants: { ...TASKS.constants, ...STATS_CONSTANTS, configTICK_RATE_HZ: hertz, portTICK_PERIOD_MS: ['unsigned long', Math.floor(1000 / hertz)], portTICK_RATE_MS: ['unsigned long', Math.floor(1000 / hertz)] },
   };
   return {
     app,
     setting: {
+      sizes: { ...sizes, time: 8 },
       // The last one that brings a name wins.
       always: [...always.filter((l) => l !== TASKS), ticks],
       entry: 'app_main',
       // The others go on when app_main() is over.
       over: (m) => crew(m).end(crew(m).now),
       ...(!arduino && { away: AWAY, names: {} }),
-      macros: { ...(arduino ? macros : Object.fromEntries(Object.entries(macros).filter(([name]) => !/^(ARDUINO|LED_BUILTIN$|BUILTIN_LED$|RGB_BUILTIN$|PIN_)/.test(name)))), ...set },
+      macros: { ...PARAM_MACROS, ...around, __FILE__: '"./main/main.c"', ...(set['CONFIG_LWIP_DHCP_GET_NTP_SRV'] && { LWIP_DHCP_GET_NTP_SRV: '1' }), ...settings },
       hints,
       folders: true,
+      words: (tokens, say) => embed(tokens, own(more), say),
       plain: !texts.slice(0, 1).some((t) => /\bextern\s+"C"|\bstd::|\bclass\s+\w+|\bnullptr\b|\btemplate\s*<|\bnamespace\s/.test(bare(t))),
     },
   };

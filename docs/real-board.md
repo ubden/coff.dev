@@ -14,7 +14,7 @@ The button "Watch its pins live on the desk" leads to another window: there the 
 |---|---|---|---|---|
 | With MicroPython: ESP32, ESP8266, Pico | `main.py` and the other files of your project | Version, free room, all files | Yes, the files | Yes |
 | Uno, Nano, Mega 2560, Pro Mini, Leonardo, Micro and boards built like them | `.hex` | Chip, size of the program, texts in it | Yes, as `.hex` | Yes |
-| ESP32, S2, S3, C2, C3, C6, H2, P4 | One `.merged.bin`, or several `.bin` with their addresses | Chip, version, address in the network, size of the flash, the program and the day it was built | Yes, as `.bin` | Yes |
+| ESP32, S2, S3, C2, C3, C6, H2, P4 | One `.merged.bin`, several `.bin` with their addresses, or the folder `build` of ESP-IDF | Chip, version, address in the network, size of the flash, the program and the day it was built | Yes, as `.bin` | Yes |
 | ESP8266 | `.bin` | Chip, address in the network, size of the flash | No, this chip does not give back what is in it | Yes |
 | Pico, Pico W, Pico 2, Pico 2 W and others with an RP2040 or RP2350 | `.uf2` | Chip and loader, while the drive of the board is there | No | You copy the file yourself, the window tells how |
 | micro:bit | `.hex` | Version | No | You copy the file yourself |
@@ -52,6 +52,16 @@ A board without MicroPython needs it first. Download the file for your board fro
 | Pico | `name.ino.uf2` |
 
 A program in assembly on your desk, and a `.hex` that you opened there, are in the language of the chip already. For a board with an AVR chip the window offers to take them from the desk.
+
+## ESP-IDF
+
+A program that begins with `app_main()` is written for [ESP-IDF](esp-idf.md). The Arduino IDE cannot build it, and neither can Coff.dev. ESP-IDF does:
+
+1. Save the project as a folder. The window has a button for that. The folder of the program holds all that ESP-IDF needs: `CMakeLists.txt`, `main/main.c`, and the list of the components in `main/idf_component.yml`.
+2. Go into that folder in the terminal of ESP-IDF and type `idf.py set-target esp32s3`, with the name of your chip, then `idf.py build`.
+3. Press "Choose the folder build" in the window. It reads `flasher_args.json` there, the list of ESP-IDF with the files and their places in the memory, and takes those files and nothing else.
+
+`idf.py merge-bin` makes one file out of them, `merged-binary.bin`. The window takes that one with "Choose a .bin file". A project that encrypts its memory needs `idf.py flash`.
 
 ## What is checked before something is written
 
@@ -118,6 +128,8 @@ There are three: Web Serial in a browser (`apps/desktop/src/link.ts`), the seria
 | `avr-loaders.ts` | STK500 version 1 and 2, AVR109 | The application notes AVR061, AVR068 and AVR109 of Atmel |
 | `esp.ts`, `esp-image.ts` | The loader in the ROM of the chips of Espressif, and the head of their programs | [Serial Protocol](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/serial-protocol.html), [Firmware Image Format](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/firmware-image-format.html) |
 | `uf2.ts`, `drive.ts` | UF2, and boards that show themselves as a drive | [USB Flashing Format](https://github.com/microsoft/uf2) |
+
+The list of an ESP-IDF build is read in `apps/desktop/src/board/idf-build.ts`.
 
 `packages/board-link/test/played-*.ts` are the pretended boards. They keep to those papers, time limits included, and can lose bytes, send noise, have the wrong chip, stay silent, never stop talking, take no more bytes or have their cable pulled. **No test opens a real port.** A new way to load gets a pretended board first.
 

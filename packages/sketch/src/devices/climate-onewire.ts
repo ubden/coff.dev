@@ -1,12 +1,12 @@
 import { Device, pinWith } from './device.ts';
 
 /** The check byte of Dallas chips. */
-export const dallas = (bytes: readonly number[]): number =>
+export const dallas = (bytes: readonly number[], begin = 0): number =>
   bytes.reduce((sum, byte) => {
     let crc = sum ^ byte;
     for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >> 1) ^ 0x8c : crc >> 1;
     return crc;
-  }, 0);
+  }, begin);
 
 /** Every sensor has another number, which always stays the same for the same part. */
 function numberOf(uid: string): number[] {
@@ -57,6 +57,8 @@ export class Ds18b20 extends Device {
     if (this.next === undefined || this.site.now() < this.ready) return;
     this.pad[0] = this.next & 255;
     this.pad[1] = (this.next >> 8) & 255;
+    // After a measurement this byte is no longer the one from the start, so a program can tell a real 85 °C from none.
+    this.pad[6] = 0x10 - (this.next & 15);
     const whole = this.next >> 4;
     this.alarm = whole >= (this.pad[2]! << 24) >> 24 || whole <= (this.pad[3]! << 24) >> 24;
     this.next = undefined;

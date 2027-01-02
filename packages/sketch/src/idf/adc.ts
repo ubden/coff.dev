@@ -9,7 +9,7 @@ const { ESP_OK: OK, ESP_ERR_INVALID_ARG: WRONG, ESP_ERR_INVALID_STATE: STATE, ES
 
 const run = (from: number, count: number): number[] => Array.from({ length: count }, (_, i) => from + i);
 /** The pin of each channel, for both units. adc_channel.h of every chip. */
-const CHANNELS: Record<string, readonly [number[], number[]]> = {
+export const CHANNELS: Record<string, readonly [number[], number[]]> = {
   esp32: [[36, 37, 38, 39, 32, 33, 34, 35], [4, 0, 2, 15, 13, 12, 14, 27, 25, 26]],
   'esp32-s2': [run(1, 10), run(11, 10)],
   'esp32-s3': [run(1, 10), run(11, 10)],
@@ -21,10 +21,10 @@ const CHANNELS: Record<string, readonly [number[], number[]]> = {
   'esp32-h2': [run(1, 5), []],
   'esp32-p4': [run(16, 8), run(49, 6)],
 };
-const channelsOf = (m: Machine): readonly [number[], number[]] => CHANNELS[m.world.chip.model] ?? CHANNELS['esp32']!;
+export const channelsOf = (m: Machine): readonly [number[], number[]] => CHANNELS[m.world.chip.model] ?? CHANNELS['esp32']!;
 /** The largest voltage of each range, about. The last one goes up to all that a pin may get. */
 const RANGES = [1.1, 1.5, 2.2];
-const topOf = (m: Machine, range: number): number => RANGES[range] ?? m.world.chip.adcVolts;
+export const topOf = (m: Machine, range: number): number => RANGES[range] ?? m.world.chip.adcVolts;
 /** Bits of a result when the program does not say. */
 const usual = (m: Machine): number => (m.world.chip.model === 'esp32-s2' ? 13 : 12);
 
@@ -61,7 +61,7 @@ const tell = (to: unknown, v: number): number => {
   if (to instanceof Ref) to.at[to.i] = v;
   return OK;
 };
-const noChannel = (m: Machine, unit: number, channel: number): number => {
+export const noChannel = (m: Machine, unit: number, channel: number): number => {
   const pins = channelsOf(m)[unit] ?? [];
   m.world.note(`adc channel ${unit} ${channel}`, pins.length ? `Bu çipte ADC${unit + 1} biriminin ${pins.length} kanalı var: ADC_CHANNEL_0 (GPIO${pins[0]}) ile ADC_CHANNEL_${pins.length - 1} (GPIO${pins.at(-1)}) arası.` : `Bu çipte ADC${unit + 1} yok. ADC_UNIT_1 kullan.`, pins.length ? `ADC${unit + 1} of this chip has ${pins.length} channels: ADC_CHANNEL_0 (GPIO${pins[0]}) to ADC_CHANNEL_${pins.length - 1} (GPIO${pins.at(-1)}).` : `This chip has no ADC${unit + 1}. Use ADC_UNIT_1.`);
   return WRONG;

@@ -8,8 +8,9 @@ import { COMMANDS, pythonCommand } from '../commands.ts';
 import { plainWay } from '../highlight.ts';
 import { T } from '../texts.ts';
 import { ownerOf, suggest, wordStart } from '../writing.ts';
-import { headersAt, patternOf, signatureAt, valuesFor } from './cm-calls.ts';
+import { bareOf, headersAt, paramsOf, patternOf, signatureAt, valuesFor } from './cm-calls.ts';
 import { el } from './cm-dom.ts';
+import { fieldAt, kindAt } from './cm-idf.ts';
 import type { Edit, Offer, Place } from './types.ts';
 
 /** The list that opens while a program is written. */
@@ -103,7 +104,9 @@ export function values(source: string, at: number, python: boolean, words: Words
   const s = signatureAt(words, source, at, python);
   const param = s?.params[s.now];
   if (!s || !param) return undefined;
-  const names = valuesFor(s.name, param.name, python, source).filter((v) => all || !/^\d/.test(v));
+  const known = valuesFor(s.name, param.name, python, source);
+  const way = known.length || python || s.owner ? undefined : words.all.get(s.name)?.ways.find((w) => paramsOf(w, false).length > s.now);
+  const names = (way ? kindAt(way, s.now, words) : known).filter((v) => all || !/^\d/.test(v));
   const typed = source.slice(from, at).toLowerCase();
   const fitting = names.filter((v) => v.toLowerCase().startsWith(typed) || (typed && v.toLowerCase().includes(`.${typed}`)));
   // Between brackets of a call that stands inside of this place something else is meant.
@@ -152,6 +155,10 @@ export function completion(helper: Helper): Extension {
       const group = groups(found.offers, text);
       return { from: found.from, to: Math.max(found.to, at), options: found.offers.map((o) => offerItem(o, group(o), helper)), filter: false };
     }
+    // `.clk_src = ` inside of the braces of a struct.
+    const field = !python && /(?:^|[{,\n])[^\S\n]*\.[\w.]*(?:\s*=\s*\w*)?$/.test(source.slice(0, at)) ? fieldAt(bareOf(source, false), at, words(source)) : undefined;
+    if (field?.fields?.length) return { from: field.from, options: field.fields.map((f): Item => ({ label: f.name, detail: f.way, type: 'constant', value: true, apply: (view, _, from, to) => (put(view, from, to, f.name + (f.deep ? '.' : ' = ')), openPlace(view)) })), filter: false };
+    if (field?.values) return { from: field.from, options: field.values.map((name): Item => ({ label: name, value: true, apply: (view, _, from, to) => put(view, from, to, name) })), filter: false };
     const known = values(source, at, python, words(source), all);
     if (known) return { from: known.from, options: known.names.map((name): Item => ({ label: name, value: true, apply: (view, _, from, to) => put(view, from, to, name) })), filter: false };
     return null;

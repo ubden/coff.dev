@@ -30,6 +30,7 @@ describe('texts as lists of letters', () => {
     expect(run('char* end; long c = strtol("#ff8000" + 1, &end, 16); Serial.print(c); Serial.print(strtol("0x1F rest", &end, 0)); Serial.print(end); Serial.print(strtoul("101", NULL, 2)); Serial.print(strtod("2.5e1", NULL));').out).toBe('1674444831 rest525.00');
   });
   it('the other helpers', () => {
+    expect(run('char b[] = "one, two"; Serial.print(strcspn(b, " ,")); Serial.print(strcspn(b, "x")); Serial.print(strspn("00120", "0")); Serial.print(strcasestr(b, "TWO")); Serial.print(strndup(b, 3)); b[strcspn(b, ",")] = 0; Serial.print(b);').out).toBe('382twooneone');
     expect(run('char b[6]; int n = strlcpy(b, "abcdefgh", sizeof(b)); Serial.print(b); Serial.print(n); Serial.print(strrchr("a/b/c", \'/\')); strupr(b); Serial.print(b);').out).toBe('abcde8/cABCDE');
     expect(run('int a[] = {1, 2, 3}, b[] = {1, 2, 4}; Serial.print(memcmp(a, b, 4)); Serial.print(memcmp(a, b, 6) < 0); memmove(a + 1, a, 4); Serial.print(a[2]);').out).toBe('012');
     expect(run('char b[8]; strcpy_P(b, PSTR("ok")); Serial.print(b); Serial.print(strcmp_P(b, PSTR("ok"))); snprintf_P(b, 8, PSTR("%d%%"), 50); Serial.print(b);').out).toBe('ok050%');

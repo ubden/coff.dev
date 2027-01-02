@@ -170,10 +170,9 @@ void loop() {
     expect(t.notes).toEqual([expect.stringContaining('rmtInit gave false'), expect.stringContaining('got no PWM')]);
   });
 
-  it('takes the headers of the core, and names a way for those of ESP-IDF', () => {
+  it('takes the headers of the core and those of ESP-IDF', () => {
     expect(new Trial(setup('  Serial.println(ledcAttach(18, 1000, 8));', '#include "esp32-hal-ledc.h"\n#include "esp32-hal-rmt.h"')).run(0.02).lines).toEqual(['1']);
-    expect(() => new Trial(setup('', '#include "driver/rmt_tx.h"'))).toThrow('without any #include: rmtInit, rmtWrite, rmtRead');
-    expect(() => new Trial(setup('', '#include "driver/mcpwm.h"'))).toThrow('ledcAttach and ledcWrite, or the library ESP32Servo');
+    expect(new Trial(setup('  rmt_channel_handle_t c;\n  rmt_tx_channel_config_t config = { .gpio_num = GPIO_NUM_18, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = 1000000, .mem_block_symbols = 64, .trans_queue_depth = 4 };\n  Serial.println(rmt_new_tx_channel(&config, &c));\n  Serial.println(rmt_enable(c));', '#include "driver/rmt_tx.h"')).run(0.02).lines).toEqual(['0', '0']);
     expect(() => new Trial(setup('', '#include "driver/rmt_tx.h"'), { board: 'arduino/uno-r3' })).toThrow('ESP32');
   });
 });

@@ -15,6 +15,7 @@ import { Ink } from '../code/Ink.tsx';
 import { whereInAssembly } from '../code/asm-words.ts';
 import { dropCompiled } from '../code/compiled.ts';
 import { blinkAssembly, STARTER_ASSEMBLY } from '../code/start-asm.ts';
+import { blinkIdf, countIdf, STARTER_IDF } from '../code/start-idf.ts';
 import { blinkFor, STARTER_MICROBIT, startsIn } from '../code/start.ts';
 import { forChip, keepIn } from '../code/written.ts';
 import type { Edit, Place } from '../code/types.ts';
@@ -178,8 +179,10 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   const [wanted, setFile] = useState<OpenFile>(() => lastOpen(`${id}.${uid}`).file);
   const file = wanted !== undefined && textOf(wanted, more) === undefined ? undefined : wanted;
   const value = file === undefined ? main : textOf(file, more)!.replace(/\r\n?/g, '\n');
+  /** A program for ESP-IDF, which begins with app_main(). */
+  const idf = !python && !assembly && isApp(main, more);
   /** Offered as long as nothing was written. */
-  const blink = file === undefined && !linux && value === starter(language) ? (assembly ? blinkAssembly(item) : blinkFor(item, language))?.[lang] : undefined;
+  const blink = file === undefined && !linux && value === (idf ? STARTER_IDF[lang] : starter(language)) ? (assembly ? blinkAssembly(item) : idf ? (blinkIdf(item) ?? countIdf) : blinkFor(item, language))?.[lang] : undefined;
   const [shelf, setShelf] = useState(false);
   /** Words for the search among the ready blocks. */
   const [sought, setSought] = useState('');
@@ -335,7 +338,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
   }, [halted, at?.line, at?.file]);
   /** `Line 3`, and the file it is in when that is another one than the program itself. */
   /** The file is named when it is not the one that everybody thinks of: a further one, or the program itself while another is open. */
-  const lineWords = (words: string, line: number | '', f: OpenFile) => words.replace('{}', String(line)) + (line === '' || (f === undefined && (file === undefined || !words.includes('{}'))) ? '' : ` (${f?.replace('libraries/', '') ?? mainOf(language)})`);
+  const lineWords = (words: string, line: number | '', f: OpenFile) => words.replace('{}', String(line)) + (line === '' || (f === undefined && (file === undefined || !words.includes('{}'))) ? '' : ` (${f?.replace('libraries/', '') ?? mainOf(language, idf)})`);
   const writeIn = (f: OpenFile) => (code: string) => void (f === undefined ? write(code) : app().id === id && edit(withText(app().history.now, uid, f, code), `code.${uid}.${f}`));
   const sourceOf = (f: OpenFile) => (f === undefined ? main : (textOf(f, more) ?? '').replace(/\r\n?/g, '\n'));
   const jumpFrom = (f: OpenFile) => (source: string, at: number) => {
@@ -395,7 +398,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         {children}
         <Button look="plain" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(uid)} />
         {linux && <span className="quiet">Python 3</span>}
-        <CodeLanguage item={item} language={language} name={`${id}.${uid}`} code={() => latest().code} starter={starter} onChange={(to, code) => (setFile(undefined), onLanguage(uid, to, code))} />
+        <CodeLanguage item={item} language={language} idf={idf} name={`${id}.${uid}`} code={() => latest().code} starter={starter} onChange={(to, code) => (setFile(undefined), onLanguage(uid, to, code))} />
         {!linux && !assembly && (
           <button type="button" className="code-blocks-toggle" aria-pressed={blocks} title={text(CODE.blocksHint)} onClick={() => onBlocks(!blocks)}>
             <Icon name="blocks" />
@@ -460,7 +463,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
             placed={placed}
             names={names}
             language={language}
-            idf={!python && isApp(main, more)}
+            idf={idf}
             open={file}
             bad={new Set(list.map((f) => f.file))}
             changed={changed}
@@ -544,10 +547,10 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
           <>
             {blink && (
               <button type="button" className="cm-fix" title={text(assembly ? MACHINE.blinkHint : CODE.blinkHint)} onClick={() => (editor.current ? editor.current.put({ changes: [{ from: 0, to: value.length, insert: blink }] }, value) : write(blink))}>
-                {text(CODE.blink)}
+                {text(idf && !blinkIdf(item) ? CODE.count : CODE.blink)}
               </button>
             )}
-            <p>{file === undefined ? text(assembly ? MACHINE.hint : CODE.hint) : kindOf(file) === 'other' ? text(CODE.hintText) : text(CODE.hintFile).replace('{}', mainOf(language))}</p>
+            <p>{file === undefined ? text(assembly ? MACHINE.hint : CODE.hint) : kindOf(file) === 'other' ? text(CODE.hintText) : text(CODE.hintFile).replace('{}', mainOf(language, idf))}</p>
           </>
         )}
       </div>
@@ -569,6 +572,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         project={project}
         items={items}
         variables={fresh ? loaded : undefined}
+        idf={idf}
         halted={halted}
         language={language}
         terminal={linux}
@@ -646,7 +650,7 @@ export interface Dock {
 }
 
 /** What the program writes, what it is told, and the values of its variables. */
-export function Monitor({ controller, project, items, variables, halted = false, language = 'arduino', terminal = runsLinux(controller?.item), run, dock }: { controller: Controller | undefined; run?: Run | undefined; project: Project; items: Items; variables?: Loaded | undefined; halted?: boolean; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
+export function Monitor({ controller, project, items, variables, halted = false, language = 'arduino', idf = false, terminal = runsLinux(controller?.item), run, dock }: { controller: Controller | undefined; run?: Run | undefined; project: Project; items: Items; variables?: Loaded | undefined; halted?: boolean; idf?: boolean; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
   const text = useText();
   const room = useRoom();
   const folded = !!dock && room.folded;
@@ -731,7 +735,7 @@ export function Monitor({ controller, project, items, variables, halted = false,
               low.current = p.scrollTop + p.clientHeight > p.scrollHeight - 24;
             }}
           >
-            {words || <em>{text(line ? S.silent : language === 'python' ? T.monitorEmptyPython : chip ? MACHINE.silent : T.monitorEmpty)}</em>}
+            {words || <em>{text(line ? S.silent : language === 'python' ? T.monitorEmptyPython : idf ? T.monitorEmptyIdf : chip ? MACHINE.silent : T.monitorEmpty)}</em>}
           </pre>
           {line && <LineWords line={line} names={names} />}
           {line ? line.into && <SerialSend key={line.pin} controller={controller!} run={run} over={line} /> : controller && <SerialSend controller={controller} run={run} terminal={terminal} python={python} waits={python && (!!controller.problem || words.endsWith('>>> '))} />}

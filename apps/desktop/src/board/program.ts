@@ -1,6 +1,6 @@
 import { bytesOf, writeHex, type EspFile } from '@coff/board-link';
 import type { Item } from '@coff/catalog';
-import type { Items, Placed, Project } from '@coff/project';
+import { isIdf, programFolders, type Items, type Placed, type Project } from '@coff/project';
 import { boardOf, languageOf, pythonFiles, readAssembly, readCompiled, runsLinux, speaksPython, type Board } from '@coff/sketch';
 
 /** A board on the desk with its program, as the loading needs it. */
@@ -18,6 +18,8 @@ export interface DeskBoard {
   python: EspFile[] | undefined;
   /** Its program stands on the desk as machine code already: it was written in assembly, or compiled before it came here. */
   built: { file: EspFile; /** It wants something in the EEPROM too. */ eeprom: boolean } | undefined;
+  /** Its program begins with app_main(). The name of its folder, when the project is saved as one. */
+  idf?: string;
 }
 
 /** Undefined as well when the program has a mistake. The editor says which one. */
@@ -40,13 +42,16 @@ export function pythonOf(source: string, more: Parameters<typeof pythonFiles>[1]
 }
 
 /** The boards of a project that can have a program. */
-export const deskBoards = ({ items: placed, libraries }: Project, items: Items): DeskBoard[] =>
-  placed.flatMap((one) => {
+export function deskBoards(project: Project, items: Items): DeskBoard[] {
+  const { items: placed, libraries } = project;
+  return placed.flatMap((one) => {
     const { uid, item: id, code = '', files = [], language } = one;
     const item = items.get(id);
     const board = item?.kind === 'board' ? boardOf(item) : undefined;
     if (!item || !board) return [];
     const linux = runsLinux(item);
     const inPython = !linux && languageOf(item, language) === 'python' && !!code.trim();
-    return [{ uid, id, name: item.name, chip: item.chip ?? '', linux, speaks: !linux && speaksPython(item), python: inPython ? pythonOf(code, { files, libraries: libraries ?? [] }, board.chip.family) : undefined, built: builtOf(one, item, board) }];
+    const idf = !language && board.chip.family === 'esp32' && isIdf(code, files) ? programFolders(project).get(uid) : undefined;
+    return [{ uid, id, name: item.name, chip: item.chip ?? '', linux, speaks: !linux && speaksPython(item), python: inPython ? pythonOf(code, { files, libraries: libraries ?? [] }, board.chip.family) : undefined, built: builtOf(one, item, board), ...(idf !== undefined && { idf }) }];
   });
+}

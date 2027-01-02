@@ -24,6 +24,7 @@ export function mismatches(source: string, place: Place): Mismatch[] {
     if (said.has(from)) return;
     said.add(from);
     const start = source.lastIndexOf('\n', from - 1) + 1;
+    fixes = fixes.filter((f) => f.edit.changes.every((c) => c.insert || c.from === c.to));
     found.push({ from, to, line: source.slice(0, from).split('\n').length, col: from - start + 1, length: Math.max(1, to - from), text, ...(shows.length && { shows }), ...(fixes.length && { fixes }) });
   };
   const at = (use: Use, text: Text, fixes?: Fix[], shows?: End[]) => {
@@ -47,10 +48,15 @@ export function mismatches(source: string, place: Place): Mismatch[] {
 type At = (use: Use, text: Text, fixes?: Fix[], shows?: End[]) => void;
 type Say = (from: number, to: number, text: Text, fixes?: Fix[], shows?: End[]) => void;
 
-const put = (use: Use, text: string): Change => ({ from: use.written.at, to: use.written.at + use.written.length, insert: text });
-const write = (use: Use, spot: Spot): Fix => ({ label: CHECK.write(spot.word), edit: edit(put(use, spot.word)) });
+/** ESP-IDF writes GPIO_NUM_4 or ADC_CHANNEL_6. Empty: this pin cannot be written there, so there is no such repair. */
+const wordIn = ({ asks }: Use, { n, word }: Spot): string => {
+  const own = asks.find((a) => a.writes);
+  return own ? own.writes!(n) ?? '' : word;
+};
+const put = (use: Use, spot: Spot): Change => ({ from: use.written.at, to: use.written.at + use.written.length, insert: wordIn(use, spot) });
+const write = (use: Use, spot: Spot): Fix => ({ label: CHECK.write(wordIn(use, spot)), edit: edit(put(use, spot)) });
 /** A wrong pin mostly stands in several places. One repair puts all of them right. */
-const writeAll = (uses: readonly Use[], spot: Spot): Fix => ({ label: uses.length > 1 ? CHECK.writeAll(spot.word, uses.length) : CHECK.write(spot.word), edit: edit(...uses.map((u) => put(u, spot.word))) });
+const writeAll = (uses: readonly Use[], spot: Spot): Fix => ({ label: uses.length > 1 ? CHECK.writeAll(spot.word, uses.length) : CHECK.write(wordIn(uses[0]!, spot)), edit: edit(...uses.map((u) => put(u, spot))) });
 /** What the program does with a pin tells more than the mode it gave it, which may be the mistake. */
 function wantsOf({ source, python }: Read, { asks }: Use): Want[] {
   const [ask] = asks;
@@ -220,7 +226,7 @@ function places(read: Read, at: At): void {
     if (twin) {
       const [mine, other] = [twin.spot.hangs.find((h) => works(wants, h))!, spot.hangs.find((h) => works(twin.wants, h))!];
       const all = bad.filter((b) => (b.use === use || b.use === twin.use || b.spot === spot || b.spot === twin.spot) && !done.has(b.use));
-      const fix = { label: CHECK.swap(spot.word, twin.spot.word), edit: edit(...all.map((b) => put(b.use, b.spot === spot ? twin.spot.word : spot.word))) };
+      const fix = { label: CHECK.swap(spot.word, twin.spot.word), edit: edit(...all.map((b) => put(b.use, b.spot === spot ? twin.spot : spot))) };
       const able_ = !wide(wants, twin.spot, desk) && !wide(twin.wants, spot, desk);
       for (const b of all) {
         done.add(b.use);
@@ -301,7 +307,7 @@ function twice(read: Read, at: At): void {
       if (!wrongs.length) continue;
       told.add(spot);
       const labels = wrongs.length > 1 ? [CHECK.writeFirst, CHECK.writeSecond] : [CHECK.write];
-      at(wrongs.at(-1)!, CHECK.twice(spot.word, named(desk, left.hang), left.spot.word), wrongs.map((u, n) => ({ label: labels[n]!(left.spot.word), edit: edit(put(u, left.spot.word)) })), [...endsOf(desk, spot).slice(0, 1), ...endsOf(desk, left.spot)]);
+      at(wrongs.at(-1)!, CHECK.twice(spot.word, named(desk, left.hang), left.spot.word), wrongs.map((u, n) => ({ label: labels[n]!(left.spot.word), edit: edit(put(u, left.spot)) })), [...endsOf(desk, spot).slice(0, 1), ...endsOf(desk, left.spot)]);
       break;
     }
   }
@@ -334,7 +340,7 @@ function loose(desk: Desk, wants: readonly Want[]): { name: Text; pin: Text; end
 
 function abilities(read: Read, at: At): void {
   const { desk, source } = read;
-  const radio = desk.board.chip.family === 'esp32' && /\bWiFi\s*\.\s*(?:begin|softAP|mode)\b|\bnetwork\.WLAN\b/.test(source);
+  const radio = desk.board.chip.family === 'esp32' && /\bWiFi\s*\.\s*(?:begin|softAP|mode)\b|\bnetwork\.WLAN\b|\besp_wifi_start\b/.test(source);
   for (const use of read.uses) {
     const { spot } = use;
     if (!spot || use.written.loop) continue;
@@ -505,7 +511,7 @@ function addresses(read: Read, say: Say): void {
   const parts = onBus(desk).filter((p) => p.address !== undefined);
   const there = new Set(parts.map((p) => p.address));
   const asked = new Set(pins.called.map((c) => c.address));
-  const plain = (c: Called) => /^(?:TwoWire\.|readfrom|writeto|writevto)/.test(c.by);
+  const plain = (c: Called) => /^(?:TwoWire\.|readfrom|writeto|writevto|i2c_|esp_lcd)/.test(c.by);
   for (const c of pins.called) {
     if (there.has(c.address) || (c.spot && /^0+$/.test(source.slice(c.spot.at, c.spot.at + c.spot.length)))) continue;
     // The same object is told its address in another place.
@@ -532,7 +538,7 @@ function bus(read: Read, say: Say): void {
   const { desk, pins, source, python } = read;
   // With pins of its own the program is looked at like any other call.
   if (python || /\bWire1\b|\bSoftwareWire\b|\bTinyWire/.test(source) || !pins.objects.some((o) => o.of === 'TwoWire' && o.name === 'Wire') && !pins.called.length) return;
-  if (pins.asks.some((a) => /^TwoWire\./.test(a.by)) || /\bWire\s*\.\s*(?:setSDA|setSCL|setPins)\b/.test(source)) return;
+  if (pins.asks.some((a) => /^(?:TwoWire\.|i2c_)/.test(a.by)) || /\bWire\s*\.\s*(?:setSDA|setSCL|setPins)\b/.test(source)) return;
   const { lines, family } = desk.board.chip;
   const [sda, scl] = [desk.spots.get(lines.sda ?? -1), desk.spots.get(lines.scl ?? -1)];
   if (!sda || !scl) return;
