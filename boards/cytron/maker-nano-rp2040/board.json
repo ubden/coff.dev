@@ -199,6 +199,9 @@
   "features": [
     {"what": "usb-micro", "source": "datasheet", "where": "Table 1: Micro USB Port"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki buzzer", "en": "The buzzer on the board"}, "legs": {"IN": "GP22"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "datasheet", "where": "Board functions: piezo buzzer with mute switch on GP22"}}
+  ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de Pico kartlarının paketini (earlephilhower) kur ve Cytron Maker Nano RP2040 kartını seç.", "en": "In the Arduino IDE install the package for the Pico boards (earlephilhower) and choose the board Cytron Maker Nano RP2040."}},
     {"text": {"tr": "Hiç kablo bağlamadan başla: programda 2 ile 9 arası pinleri sırayla HIGH yap, mavi ışıklar arka arkaya yanar.", "en": "Start without any wires: set the pins 2 to 9 to HIGH one after another and the blue lights come on in a row."}},

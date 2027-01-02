@@ -37,6 +37,7 @@ export * from './wokwi.ts';
 export * from './called.ts';
 export * from './calc.ts';
 export * from './tell.ts';
+export { counts } from './chips.ts';
 export { SHAPES, signalsOf, type Setting, type Shape, type Swing } from './signal.ts';
 export { Circuit, givesPower, ledsOf, legsOf } from './circuit.ts';
 export { hasNames, lightKeys, litFrom, readLight } from './lights.ts';

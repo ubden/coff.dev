@@ -216,6 +216,11 @@ export interface Aboard {
   turned?: 90 | 180 | 270;
   /** It has power only while this pin of the board is at `at`. Until the program sets the pin there is none, or some with `starts`. */
   switched?: { by: string; at: 0 | 1; starts?: true };
+  /**
+   * For a chip that switches motors or a relay: where its leg VCC gets its current from. The first of `pins` with a wire
+   * feeds it, else the board itself with so many volts at `own`. Without `own` it then has no power.
+   */
+  supply?: { pins?: string[]; own?: number; source: string; where?: string };
 }
 
 /** The camera on a board, or the one that its socket is made for. */

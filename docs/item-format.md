@@ -239,6 +239,26 @@ The slot for a memory card on a board is such a chip too:
 - The sense `cardOut` lets a person take the card out. Its files show up in the app and stay with the board.
 - A board whose core knows other pins for the slot than the usual ones needs a line in `SLOTS` (for `SD_MMC.h`) or `CARD_LINES` (for `SD.h`) in [board.ts](../packages/sketch/src/board.ts).
 
+A chip that drives motors or relays on a board is one as well. It belongs to the circuit, and what it switches comes out at the screws of the board:
+
+```json
+"aboard": [{
+  "title": {"tr": "Karttaki motor sürücü", "en": "The motor driver on the board"},
+  "legs": {"GP8": "GP8", "GP9": "GP9", "M1A": "M1A", "M1B": "M1B"},
+  "works": {
+    "as": "h-bridges",
+    "gates": {".a1": ["not", "GP9"], ".b1": ["not", "GP8"]},
+    "pins": {"in": [".a1", ".b1"], "out": ["M1A", "M1B"], "power": "VCC"},
+    "levels": {"up": 2, "down": 0.8, "of": "volts"},
+    "source": "datasheet", "where": "Table 3: both inputs low brakes, both high lets the motor run free"
+  },
+  "supply": {"pins": ["VIN"], "own": 4.6, "source": "datasheet", "where": "Table 2: with USB only the motors get the voltage of the USB less 0.4 V"}
+}]
+```
+
+- `works` is the same as for a [part that switches](#behaviour), such as `h-bridges`, `half-bridges` and `relays`. `legs` also names the screws, and `VCC` and `GND` are always there.
+- `supply` says where `VCC` gets its current from: the first of `pins` that has a wire, else the board itself with the volts in `own`. Without `own` the motors stand still until a battery is connected.
+
 So is a digital microphone. It has a clock and a data line, and the slider of the board says how loud it is:
 
 ```json

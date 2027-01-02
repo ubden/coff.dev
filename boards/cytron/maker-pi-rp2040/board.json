@@ -411,6 +411,10 @@
     {"what": "usb-micro", "source": "datasheet", "where": "Table 1: Micro USB Port"},
     {"what": "battery-charger", "source": "datasheet", "where": "Table 1: LiPo Battery Connector, the battery is rechargeable via USB"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki motor sürücü", "en": "The motor driver on the board"}, "legs": {"GP8": "GP8", "GP9": "GP9", "M1A": "M1A", "M1B": "M1B", "GP10": "GP10", "GP11": "GP11", "M2A": "M2A", "M2B": "M2B"}, "works": {"as": "h-bridges", "gates": {".a1": ["not", "GP9"], ".b1": ["not", "GP8"], ".a2": ["not", "GP11"], ".b2": ["not", "GP10"]}, "pins": {"in": [".a1", ".b1", ".a2", ".b2"], "out": ["M1A", "M1B", "M2A", "M2B"], "power": "VCC"}, "levels": {"up": 2, "down": 0.8, "of": "volts"}, "drive": [{"supply": 6, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}], "source": "datasheet", "where": "Section 3, Table 3: both inputs low brakes, both high lets the motor run free. The volts that stay in the driver are not given; 0.1 V at 1 A is used"}, "supply": {"pins": ["VIN"], "own": 4.6, "source": "datasheet", "where": "Table 2, rows 5 to 8: with USB only the motors get the voltage of the USB less 0.4 V, with VIN that of VIN"}},
+    {"title": {"tr": "Karttaki buzzer", "en": "The buzzer on the board"}, "legs": {"IN": "GP22"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "datasheet", "where": "Table 1: piezo buzzer on GP22"}}
+  ],
   "guide": [
     {"text": {"tr": "USB kablosunu tak ve anahtarı ON konumuna getir. Arduino IDE'de Pico kartlarının paketini (earlephilhower) kur, Cytron Maker Pi RP2040 kartını seç.", "en": "Plug in the USB cable and move the switch to ON. In the Arduino IDE install the package for the Pico boards (earlephilhower) and choose the board Cytron Maker Pi RP2040."}},
     {"text": {"tr": "Hiç kablo bağlamadan başla: 0, 1, 2 ve 3 numaralı pinleri sırayla HIGH yap, beyaz kutudaki mavi ışıklar yanar.", "en": "Start without any wires: set the pins 0, 1, 2 and 3 to HIGH one after another and the blue lights in the white box come on."}},

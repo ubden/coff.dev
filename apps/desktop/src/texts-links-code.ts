@@ -168,6 +168,8 @@ export const ACTS = {
   forward: t('ileri dön', 'turn forwards'),
   backward: t('geri dön', 'turn backwards'),
   stop: t('dur', 'stop'),
+  relayOn: (n: number) => t(`${n}. röleyi çek`, `switch relay ${n} on`),
+  relayOff: (n: number) => t(`${n}. röleyi bırak`, `switch relay ${n} off`),
   key: t('basılan tuşu al', 'take the key that is pressed'),
   remote: t('kumandadan tuş gelince', 'when a key of the remote arrives'),
   hour: t('saati oku', 'read the time'),

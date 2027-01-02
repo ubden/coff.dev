@@ -260,7 +260,10 @@
     {"what": "battery-charger", "source": "manual", "where": "Features: LiPo charger"}
   ],
   "senses": [{"id": "cardOut"}],
-  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO2"}, "works": {"as": "sd-card", "source": "manual", "where": "MicroSD card working in 1-bit mode: pins 2, 14 and 15"}}],
+  "aboard": [
+    {"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO14", "MOSI": "GPIO15", "MISO": "GPIO2"}, "works": {"as": "sd-card", "source": "manual", "where": "MicroSD card working in 1-bit mode: pins 2, 14 and 15"}},
+    {"title": {"tr": "Karttaki iki röle", "en": "The two relays on the board"}, "legs": {"GPIO32": "GPIO32", "GPIO33": "GPIO33", "COM1": "COM1", "NC1": "NC1", "NO1": "NO1", "COM2": "COM2", "NC2": "NC2", "NO2": "NO2"}, "works": {"as": "relays", "pins": {"select": ["GPIO32", "GPIO33"], "common": ["COM1", "COM2"], "rest": ["NC1", "NC2"], "way": ["NO1", "NO2"]}, "levels": {"up": 2, "down": 0.8, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.1, 1000]], "low": [[0.1, 1000]]}], "source": "schematic", "where": "REL1 and REL2, switched by transistors on GPIO32 and GPIO33"}, "supply": {"own": 5, "source": "schematic", "where": "The coils hang on +5V"}}
+  ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bağla ve Arduino IDE'de OLIMEX ESP32-EVB kartını seç. İlk deneme: GPIO32'yi OUTPUT yap, HIGH ve LOW ver; röle 1 tıklar ve ışığı yanıp söner.", "en": "Connect the board with a micro USB cable and choose the board OLIMEX ESP32-EVB in the Arduino IDE. First test: set GPIO32 to OUTPUT and switch it HIGH and LOW; relay 1 clicks and its light goes on and off."}, "pins": ["GPIO32"]},
     {"text": {"tr": "Röleyle bir lambayı açmak için pilin artısını COM1'e, lambanın bir ucunu NO1'e bağla; lambanın öteki ucu pilin eksisine gider.", "en": "To switch a lamp with the relay, connect the plus of a battery to COM1 and one end of the lamp to NO1; the other end of the lamp goes to the minus of the battery."}, "pins": ["COM1", "NO1"]},

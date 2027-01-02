@@ -1,4 +1,4 @@
-import { chipsBeside, controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, slidersOf, type Item, type Pin, type Text } from '@coff/catalog';
+import { chipsBeside, controlValue, driversAboard, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, slidersOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildChip, type Chip, type Socket, type Turn } from './chips.ts';
 import { OwnPins } from './own.ts';
 import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf } from './circuit.ts';
@@ -964,6 +964,53 @@ export class Bench {
   /** The pin hangs on a wire, a leg in a breadboard or something else that conducts. */
   wired = (uid: string, pin: string): boolean => !!this.nets.of(uid, pin);
 
+  /** A chip on a board that drives motors or relays. Its legs are pins of the board, also those that end inside. */
+  private drives(placed: Placed, board: Item, ground: string, dead: boolean, wired: (id: string) => boolean): void {
+    const { uid } = placed;
+    for (const { item, legs, works, supply } of driversAboard(board)) {
+      const fed = supply?.pins?.find(wired);
+      const own = fed === undefined && !dead ? supply?.own : undefined;
+      const plus = fed ?? (own === undefined ? ground : `.${item.name}`);
+      if (own !== undefined) this.source(uid, plus, ground, own);
+      const at = (leg: string): string => (leg === 'VCC' ? plus : leg === 'GND' ? ground : (legs[leg] ?? leg));
+      // The pins of the program that lead to it have their drivers also without a wire.
+      if (!dead) for (const id of Object.values(legs)) if (!this.pins.has(pinKey(uid, id)) && (board.internal?.includes(id) || board.pins.some((p) => p.id === id && p.kind === 'io'))) this.pin(uid, id, ground, limitOf(board, 'logicVolts')?.value);
+      const chip = buildChip(works, {
+        ...this.socket(placed, item, (leg) => wired(at(leg))),
+        node: (leg) => this.nodeOf(uid, at(leg)),
+        add: (part) => this.add(Object.assign(part, { pins: part.pins.map((leg) => (leg === undefined ? leg : at(leg))) })),
+      });
+      if (chip) this.chips.push(chip);
+    }
+  }
+
+  /** What the builder of a chip gets to know about its surroundings. */
+  private socket({ uid, props }: Placed, item: Item, wired: (id: string) => boolean): Socket {
+    return {
+      uid,
+      item,
+      node: (pin) => this.nodeOf(uid, pin),
+      prop: (name) => propOf(item, props, name),
+      wired,
+      meets: (a, b) => this.roots[a] === this.roots[b],
+      add: this.add,
+      inner: () => (this.pulls.push(this.count), this.count++),
+      now: () => this.time,
+      sense: (id) => this.sense(uid, id),
+      held: (id) => this.fingers(uid, id),
+      warm: () => !!this.hands.get(uid)?.warm,
+      follow: (moved) => void this.follow.push(moved),
+      at: (node) => this.v[node]!,
+      holds: (node) => this.mask()[node] === 1,
+      touch: () => {
+        this.ground();
+        this.sudden = true;
+        this.still = false;
+      },
+      settle: () => void (this.sudden && !this.short && !this.lost && this.jump()),
+    };
+  }
+
   private build(placed: Placed, item: Item, wireEnds: ReadonlySet<string>, off: number): void {
     const { uid } = placed;
     const { line } = this;
@@ -1013,6 +1060,7 @@ export class Bench {
       }
       // A resistor on the board holds the reset pin at 1.
       for (const pin of resetsOf(item)) if (wired(pin) && !dead) line(uid, pin, ground.id, BUTTON_OHMS).volts = limit('logicVolts') ?? 3.3;
+      this.drives(placed, item, ground.id, dead, wired);
       if (over?.pin !== undefined && !dead) {
         // What the board and everything on its pins need comes in here.
         const load = { amps: over.amps };
@@ -1165,28 +1213,8 @@ export class Bench {
     }
     if (item.works && !(this.dead && item.works.as !== 'stepper' && item.works.as !== 'relays')) {
       const socket: Socket = {
-        uid,
-        item,
-        node: (pin) => this.nodeOf(uid, pin),
-        prop: (name) => propOf(item, placed.props, name),
-        wired,
-        meets: (a, b) => this.roots[a] === this.roots[b],
-        add: this.add,
+        ...this.socket(placed, item, wired),
         ...(lamps.length && { lit: (v: Float64Array) => shines(lamps)(lamps.flatMap((l) => l.nodes.map((n) => v[n]!))) }),
-        inner: () => (this.pulls.push(this.count), this.count++),
-        now: () => this.time,
-        sense: (id) => this.sense(uid, id),
-        held: (id) => this.fingers(uid, id),
-        warm: () => !!this.hands.get(uid)?.warm,
-        follow: (moved) => void this.follow.push(moved),
-        at: (node) => this.v[node]!,
-        holds: (node) => this.mask()[node] === 1,
-        touch: () => {
-          this.ground();
-          this.sudden = true;
-          this.still = false;
-        },
-        settle: () => void (this.sudden && !this.short && !this.lost && this.jump()),
       };
       let chip = buildChip(item.works, socket);
       if (item.own && ground) this.owns.set(uid, (chip = new OwnPins(socket, item.pins.find((p) => p.kind === 'supply' && wired(p.id))?.id, ground.id)));

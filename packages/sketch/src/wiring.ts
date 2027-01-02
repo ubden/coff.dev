@@ -1,4 +1,4 @@
-import { chipsAboard, chipsBeside, colorLight, limitOf, propOf, suppliesOf, titleOf, type Item, type Pin, type PropValues, type SenseName, type Text } from '@coff/catalog';
+import { chipsAboard, chipsBeside, colorLight, isDevice, limitOf, propOf, suppliesOf, titleOf, type Item, type Pin, type PropValues, type SenseName, type Text } from '@coff/catalog';
 import { isFlat, isPulse, nameOf, type Bench, type End, type Frame, type OwnPins, type Picture, type PinHand, type Placed, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
 import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
@@ -296,7 +296,8 @@ function ownsOf(board: Item): readonly Own[] {
       light: true,
       turned: 0,
     };
-    const chips = chipsAboard(board).map(({ item, legs, lights, switched, turned = 0 }) => ({
+    // Those that drive motors and relays are part of the circuit.
+    const chips = chipsAboard(board).filter((c) => isDevice(c.works)).map(({ item, legs, lights, switched, turned = 0 }) => ({
       item,
       legs: new Map([...Object.entries(legs).map(([leg, id]): [string, string] => [id, leg]), ...(switched ? [pin(switched.by)] : [])]),
       feeds: switched,

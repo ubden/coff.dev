@@ -148,6 +148,8 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
         together += value;
         check('pin', uid, value, limitOf(item, 'ioMilliampsMax', { pin: p })?.value ?? limitOf(item, 'ioMilliampsSafe', { pin: p })?.value, p.id);
       } else if (item.works && CARRIES.has(p.kind) && !p.functions?.includes('SINK')) check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value, p.id);
+      // The screws for motors. Starting up takes more for a moment, which the drivers stand.
+      if (item.kind === 'board' && p.kind === 'passive') check('switch', uid, Math.abs(solved.amps(uid, p.id)) * 1000, limitOf(item, 'switchMilliampsMax', { pin: p })?.value, p.id);
       if (item.works?.as === 'stepper' && item.works.pins?.coils?.includes(p.id)) check('coil', uid, milliamps(p.id), limitOf(item, 'supplyMilliamps', placed)?.value, p.id);
       if (p.functions?.includes('SINK') || (item.works?.as === 'thyristor' && p.id === item.works.pins?.anode) || (p.functions?.includes('BASE') && p.id === 'C')) check('switch', uid, milliamps(p.id), limitOf(item, 'switchMilliampsMax', placed)?.value, p.id);
     }

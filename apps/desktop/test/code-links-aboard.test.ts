@@ -18,6 +18,7 @@ const having = (as: string): string[] => BOARDS.filter((id) => chipsAboard(itemO
 const SCREENS = BOARDS.filter((id) => chipsAboard(itemOf(id)).some((c) => c.item.drawing.some((s) => s.use === 'screen')));
 const EMPTY = 'void setup() {\n}\n\nvoid loop() {\n  @\n}\n';
 const SNAKE = 'while True:\n    @\n';
+const BEGINS = 'void setup() {\n  @\n}\n\nvoid loop() {\n}\n';
 
 /** What the list has for these words, and the program after a choice. */
 function behind(place: Place, source: string, words = '@'): { offers: Offer[]; write: (o: Offer) => string } {
@@ -76,6 +77,33 @@ describe('the board itself behind @', () => {
       const labels = behind(desk(board, {}, []), EMPTY).offers.map((o) => `${o.label} ${o.group?.en}`.toLowerCase().replace(/-/g, ' ')).join('|');
       for (const { title } of chipsAboard(itemOf(board))) expect(labels, board).toContain(title.en.replace('The ', '').toLowerCase());
     }
+  });
+
+  it.each([
+    ['cytron/maker-pi-rp2040', '1', ['M1A', 'M1B'], undefined], ['cytron/maker-pi-rp2040', '2', ['M2A', 'M2B'], undefined], ['cytron/motion-2350-pro', '4', ['M4A', 'M4B'], undefined],
+    ['dfrobot/romeo-ble', '1', ['M1+', 'M1-'], 'M-VIN'], ['dfrobot/romeo-esp32-s3', '3', ['M3+', 'M3-'], 'VIN'],
+  ] as const)('turns motors on the screws of %s, motor %s', (board, n, [one, two], battery) => {
+    const parts = { m: 'generic/dc-motor-130', ...(battery && { b: 'generic/battery-9v' }) };
+    const wires: [string, string][] = [[`board.${one}`, 'm.M1'], [`board.${two}`, 'm.M2'], ...(battery ? [[`board.${battery}`, 'b.+'], [`board.${battery === 'VIN' ? 'VIN-' : 'M-GND'}`, 'b.-']] as [string, string][] : [])];
+    for (const language of ['arduino', 'python'] as const) {
+      const place = desk(board, parts, wires, language);
+      if (language === 'python' && build('', place.item, language).problem) continue;
+      const turns = ['turn forwards', 'turn backwards', 'stop'].map((act) => {
+        const row = rows(place, language === 'python' ? SNAKE : BEGINS).find((r) => /motor-driver/i.test(r))!;
+        const { offers, write } = behind(place, language === 'python' ? SNAKE : BEGINS, row);
+        const look = run(place, write(offers.find((o) => o.detail?.en === `Motor ${n}: ${act}`)!), 0.5).rig.bench.look();
+        return Math.sign(Math.round((look.volts('m', 'M1') ?? 0) - (look.volts('m', 'M2') ?? 0))) + 0;
+      });
+      expect(turns, language).toEqual([1, -1, 0]);
+    }
+  });
+
+  it('switches the relays of the Olimex ESP32-EVB', () => {
+    const place = desk('olimex/esp32-evb', {}, []);
+    const row = rows(place, BEGINS).find((r) => /relays/i.test(r))!;
+    const { offers, write } = behind(place, BEGINS, row);
+    expect(offers.map((o) => o.detail?.en)).toEqual(['switch relay 1 on', 'switch relay 1 off', 'switch relay 2 on', 'switch relay 2 off', 'only make it ready']);
+    expect(write(offers[2]!)).toContain('digitalWrite(RELAY2_PIN, HIGH);');
   });
 
   it.each(SCREENS)('lights the display of %s, the right way up', (board) => {

@@ -1,4 +1,5 @@
 import type { Aboard, Item, Pin } from './types.ts';
+import { isDevice } from './works.ts';
 
 /** What a leg with one of these names is for. With "T_" in front it belongs to the touch chip of a display. */
 const ROLES: Record<string, string> = { SDA: 'I2C SDA', SCL: 'I2C SCL', SCK: 'SPI SCK', MOSI: 'SPI MOSI', MISO: 'SPI MISO', CS: 'SPI CS' };
@@ -16,6 +17,9 @@ export function chipsAboard(board: Item): readonly OnBoard[] {
   if (!list) known.set(board, (list = (board.aboard ?? []).map((chip) => ({ ...chip, item: itemOf(board, chip) }))));
   return list;
 }
+
+/** Those that belong to the circuit: what they switch goes to the screws of the board. */
+export const driversAboard = (board: Item): readonly OnBoard[] => (board.aboard ? chipsAboard(board).filter((c) => !isDevice(c.works)) : []);
 
 function itemOf(board: Item, chip: Aboard): Item {
   const pin = (id: string, kind: Pin['kind'], functions?: string[]): Pin => ({ id, kind, at: [0, 0], ...(functions && { functions }) });

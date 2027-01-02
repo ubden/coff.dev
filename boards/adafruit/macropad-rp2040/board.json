@@ -16,7 +16,7 @@
     {"id": "3V3", "label": "3V", "at": [5.75, 13.03], "kind": "rail", "style": "flat", "side": "left", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Modüllerine buradan 3,3 V alırsın. Bu pine dışarıdan gerilim verme, kart bozulabilir.", "en": "You take 3.3 V for your modules from here. Do not put a voltage from outside on this pin, it can damage the board."}, "source": "schematic"}]},
     {"id": "GND", "at": [5.75, 14.03], "kind": "ground", "style": "flat", "side": "left"}
   ],
-  "internal": ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO11", "GPIO12", "GPIO13", "GPIO19", "GPIO22", "GPIO23", "GPIO24", "GPIO26", "GPIO27"],
+  "internal": ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO11", "GPIO12", "GPIO13", "GPIO14", "GPIO16", "GPIO19", "GPIO22", "GPIO23", "GPIO24", "GPIO26", "GPIO27"],
   "drawing": [
     {"use": "silk-frame", "at": [17.09, 37.35], "w": 18.45, "h": 18.35, "r": 1.7, "width": 0.2},
     {"use": "silk-frame", "at": [36.14, 37.35], "w": 18.45, "h": 18.35, "r": 1.7, "width": 0.2},
@@ -130,7 +130,8 @@
     {"what": "usb-c", "source": "guide", "where": "Pinouts page, USB C Connector"}
   ],
   "aboard": [
-    {"title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"}, "legs": {"SCK": "GPIO26", "MOSI": "GPIO27", "CS": "GPIO22", "DC": "GPIO24", "RST": "GPIO23"}, "works": {"as": "sh1106", "pins": {"command": "DC", "select": "CS", "reset": "RST"}, "source": "guide", "where": "OLED Display"}, "screen": "screen"}
+    {"title": {"tr": "Karttaki OLED ekran", "en": "The OLED display on the board"}, "legs": {"SCK": "GPIO26", "MOSI": "GPIO27", "CS": "GPIO22", "DC": "GPIO24", "RST": "GPIO23"}, "works": {"as": "sh1106", "pins": {"command": "DC", "select": "CS", "reset": "RST"}, "source": "guide", "where": "OLED Display"}, "screen": "screen"},
+    {"title": {"tr": "Karttaki hoparlör", "en": "The speaker on the board"}, "legs": {"IN": "GPIO16"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "guide", "where": "Pinouts, Speaker: PIN_SPEAKER on GPIO16, switched on by PIN_SPEAKER_ENABLE on GPIO14"}, "switched": {"by": "GPIO14", "at": 1}}
   ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de earlephilhower'ın Pico kart paketini kur, kartı USB-C kablosuyla bağla ve Adafruit MacroPad RP2040 kartını seç.", "en": "In the Arduino IDE install the Pico board package by earlephilhower, connect the board with a USB-C cable and choose the board Adafruit MacroPad RP2040."}},

@@ -428,6 +428,9 @@
     {"what": "usb-c", "source": "datasheet", "where": "Table 1: USB Type-C"},
     {"what": "battery-charger", "source": "datasheet", "where": "Table 1: LiPo / Li-Ion Battery Connector, the battery is rechargeable via USB"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki buzzer", "en": "The buzzer on the board"}, "legs": {"IN": "GP8"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "datasheet", "where": "Board functions: piezo buzzer with mute switch on GP8"}}
+  ],
   "guide": [
     {"text": {"tr": "Kabloyu tak ve anahtarı ON konumuna getir. Arduino IDE'de Pico kartlarının paketini (earlephilhower) kur, Cytron Maker Uno RP2040 kartını seç.", "en": "Plug in the cable and move the switch to ON. In the Arduino IDE install the package for the Pico boards (earlephilhower) and choose the board Cytron Maker Uno RP2040."}},
     {"text": {"tr": "Hiç kablo bağlamadan başla: programda 0 ile 7 arası pinleri sırayla HIGH yap, sağdaki mavi ışıklar yanar.", "en": "Start without any wires: set the pins 0 to 7 to HIGH one after another and the blue lights on the right come on."}},

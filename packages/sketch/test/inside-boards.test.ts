@@ -62,6 +62,7 @@ describe('the speaker on a board', () => {
 
   it('sounds with tone, with PWM and when a program switches its pin by hand', () => {
     expect(sound('m5stack/core-basic', 'tone(25, 440);')).toEqual({ hertz: 440, volume: 1 });
+    for (const [board, pin] of [['cytron/maker-pi-rp2040', 22], ['cytron/motion-2350-pro', 22], ['cytron/maker-nano-rp2040', 22], ['cytron/maker-uno-rp2040', 8]] as const) expect(sound(board, `tone(${pin}, 440);`)?.hertz, board).toBeCloseTo(440, 0);
     expect(sound('m5stack/stickc-plus2', 'ledcAttach(2, 2000, 8); ledcWrite(2, 128);')).toMatchObject({ hertz: 2000, volume: 1 });
     const own = sound('m5stack/stickc-plus2', 'pinMode(2, OUTPUT);', 'digitalWrite(2, HIGH); delay(1); digitalWrite(2, LOW); delay(1);');
     expect(own!.hertz).toBeGreaterThan(450);
@@ -75,6 +76,9 @@ describe('the speaker on a board', () => {
     // All the time on is no tone, only the click when it began.
     expect(heard(256)).toMatchObject({ hertz: undefined });
     expect(sound('m5stack/core-basic', 'tone(26, 440);')).toBeUndefined();
+    // The speaker of the MacroPad has a switch that a program must not forget.
+    expect(sound('adafruit/macropad-rp2040', 'tone(16, 440);')).toBeUndefined();
+    expect(sound('adafruit/macropad-rp2040', 'pinMode(14, OUTPUT); digitalWrite(14, HIGH); tone(16, 440);')?.hertz).toBeCloseTo(440, 0);
     expect(sound('m5stack/atoms3', 'tone(2, 440);')).toBeUndefined();
   });
 

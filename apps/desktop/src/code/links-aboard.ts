@@ -1,4 +1,5 @@
-import { chipsAboard, fold, itemScreens, tabOf, type Item, type OnBoard, type Text } from '@coff/catalog';
+import { chipsAboard, fold, itemScreens, jobOf as legsFor, tabOf, type Item, type OnBoard, type Text, type Works } from '@coff/catalog';
+import { counts } from '@coff/project';
 import { ACTS, LIST } from '../texts-links-code.ts';
 import { HELLO, inked, lettersFor, painted } from './links-chips.ts';
 import { jobOf, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
@@ -20,12 +21,14 @@ const WORDS: [RegExp, string][] = [
   [/^sd-card$/, 'kart hafiza dosya card memory file sd microsd'],
   [/(?:microphone|-mic)$/, 'ses mikrofon sound microphone mic'],
   [/^xpt2046$/, 'dokunma parmak touch finger'],
+  [/-bridges$/, 'motor surucu tekerlek motor driver wheel'],
+  [/^relays$/, 'role relay'],
 ];
 
 /** A chip on the board as a part with wires that nobody can pull out. */
 function partOf(desk: Desk, chip: OnBoard, name: Text, legs: [leg: string, pin: string][]): Part[] {
   const speaker = /speaker$/.test(chip.works.as);
-  const item: Item = speaker ? { ...chip.item, category: 'sound' } : chip.item;
+  const item: Item = speaker || chip.supply ? { ...chip.item, category: speaker ? 'sound' : 'driver' } : chip.item;
   const { board } = desk.place;
   const on = legs.flatMap(([leg, pin]) => {
     const spot = [...desk.spots.values()].find((s) => s.ids.includes(pin));
@@ -43,7 +46,9 @@ export function chipsOn(desk: Desk): Part[] {
   return chipsAboard(desk.place.item).flatMap((chip) => {
     // In a list the article in front only is in the way.
     const name = { tr: chip.title.tr, en: chip.title.en.replace(/^The (\w)/, (_, c: string) => c.toUpperCase()) };
-    const [touch, legs] = [Object.entries(chip.legs).filter(([l]) => l.startsWith('T_')), Object.entries(chip.legs).filter(([l]) => !l.startsWith('T_'))];
+    const [touch, all] = [Object.entries(chip.legs).filter(([l]) => l.startsWith('T_')), Object.entries(chip.legs).filter(([l]) => !l.startsWith('T_'))];
+    // The screws for a motor are no matter of the program.
+    const legs = chip.supply ? all.filter(([, pin]) => [...desk.spots.values()].some((s) => s.ids.includes(pin))) : all;
     return [...partOf(desk, chip, name, legs), ...(touch.length ? partOf(desk, chip, LIST.boardTouch, touch) : [])];
   });
 }
@@ -131,7 +136,7 @@ const leg = (part: Part, name: string): Spot | undefined => part.on.find((x) => 
 /** A pin by the name that the program has for it, by that of the board, or by a new one. */
 function called(names: Names, spot: Spot, base: string): string {
   const mine = constantFor(names.read, spot.n);
-  return mine ?? Object.entries(names.read.desk.board.macros).find(([name, n]) => n === String(spot.n) && /^(?:TFT_|OLED_|RST_|Vext$)/.test(name))?.[0] ?? names.pin(spot, base);
+  return mine ?? Object.entries(names.read.desk.board.macros).find(([name, n]) => n === String(spot.n) && /^(?:TFT_|OLED_|RST_|Vext$|(?:PIN_)?M\d)/.test(name))?.[0] ?? names.pin(spot, base);
 }
 /** Pins that give power to a display on a battery or the 5V pin. With a USB cable it has power without them, so that it is easy to forget them. */
 const FED: Record<string, string> = { 'lilygo/t-display-s3': 'GPIO15' };
@@ -235,10 +240,72 @@ const lamps: Maker = (_part, names) => {
   };
 };
 
+/** The legs behind an input of a chip, through its gates. */
+const behind = (works: Works, id: string): string[] => works.gates?.[id]?.slice(1).flatMap((from) => behind(works, from)) ?? [id];
+
+/** Motors on the screws of a board. Which pin gives the speed and which one the direction follows from the gates of the driver. */
+const motors: Maker = (part, names) => {
+  const { works } = part.chip!;
+  const { python } = names.read;
+  const [inputs, on, outs] = ['in', 'on', 'out'].map((job) => legsFor(works, job)) as [string[], string[], string[]];
+  const [acts, top, setup]: [Act[], string[], string[]] = [[], [], []];
+  for (let i = 0; i + 1 < inputs.length; i += 2) {
+    const [a, b, awake] = [inputs[i]!, inputs[i + 1]!, on[i]];
+    const pins = [...new Set([a, b, ...(awake === undefined ? [] : [awake])].flatMap((id) => behind(works, id)))];
+    const does = (high: ReadonlySet<string>): number => (awake !== undefined && !counts(works, awake, high) ? 0 : Number(counts(works, a, high)) - Number(counts(works, b, high)));
+    const ways = Array.from({ length: 2 ** pins.length }, (_, n) => new Set(pins.filter((_pin, k) => (n >> k) & 1)));
+    const [forward, backward] = [1, -1].map((way) => ways.find((high) => does(high) === way));
+    if (!forward || !backward || pins.some((id) => !leg(part, id))) continue;
+    // Without this pin the motor stands still, so it can give the speed.
+    const speed = new Set(pins.filter((id) => [forward, backward].some((way) => way.has(id) && !does(new Set([...way].filter((x) => x !== id))))));
+    const motor = /\d+/.exec(outs[i]!)?.[0] ?? String(i / 2 + 1);
+    const words = new Map(pins.map((id) => {
+      const spot = leg(part, id)!;
+      const base = speed.size === 2 ? (id === [...forward][0] ? 'A' : 'B') : speed.has(id) ? 'PWM' : 'DIR';
+      if (!python) {
+        const name = called(names, spot, `M${motor}_${base}_PIN`);
+        setup.push(`pinMode(${name}, OUTPUT);`);
+        return [id, name];
+      }
+      const it = names.made(speed.has(id) ? /^PWM/ : /^Pin$/, `m${motor}_${base.toLowerCase()}`, [spot]);
+      if (!it.there) top.push(speed.has(id) ? `${it.name} = PWM(Pin(${names.pin(spot, '')}), freq=1000)` : `${it.name} = Pin(${names.pin(spot, '')}, Pin.OUT)`);
+      return [id, it.name];
+    }));
+    const set = (high: ReadonlySet<string>) => [...pins].sort((x, y) => Number(speed.has(x)) - Number(speed.has(y))).map((id) => {
+      const [it, up] = [words.get(id)!, high.has(id)];
+      if (speed.has(id)) return python ? `${it}.duty_u16(${up ? 50000 : 0})` : `analogWrite(${it}, ${up ? 200 : 0});`;
+      return python ? `${it}.${up ? 'on' : 'off'}()` : `digitalWrite(${it}, ${up ? 'HIGH' : 'LOW'});`;
+    });
+    const rest = [...speed].map((id) => (python ? `${words.get(id)}.duty_u16(0)` : `analogWrite(${words.get(id)}, 0);`));
+    for (const [say, lines] of [[ACTS.forward, set(forward)], [ACTS.backward, set(backward)], [ACTS.stop, rest]] as const) acts.push({ say: ACTS.pin(`Motor ${motor}`, say), code: lines.join('\n') });
+  }
+  return { ...(python && { include: ['machine.Pin', 'machine.PWM'], top: top.join('\n') }), ...(setup.length && { setup: setup.join('\n') }), acts };
+};
+
+/** Relays on a board. */
+const relays: Maker = (part, names) => {
+  const { python } = names.read;
+  const [acts, top, setup]: [Act[], string[], string[]] = [[], [], []];
+  for (const [i, id] of legsFor(part.chip!.works, 'select').entries()) {
+    const spot = leg(part, id);
+    if (!spot) continue;
+    let it = python ? '' : names.pin(spot, `RELAY${i + 1}_PIN`);
+    if (python) {
+      const made = names.made(/^Pin$/, `relay${i + 1}`, [spot]);
+      if (!made.there) top.push(`${made.name} = Pin(${names.pin(spot, '')}, Pin.OUT)`);
+      it = made.name;
+    } else setup.push(`pinMode(${it}, OUTPUT);`);
+    acts.push({ say: ACTS.relayOn(i + 1), code: python ? `${it}.on()` : `digitalWrite(${it}, HIGH);` }, { say: ACTS.relayOff(i + 1), code: python ? `${it}.off()` : `digitalWrite(${it}, LOW);` });
+  }
+  return { ...(python && { include: ['machine.Pin'], top: top.join('\n') }), ...(setup.length && { setup: setup.join('\n') }), acts };
+};
+/** What a board drives through its screws, in every language. */
+const MOVES: Record<string, Maker> = { 'h-bridges': motors, 'half-bridges': motors, relays };
+
 const OTHERS: Record<string, Maker> = { ...SLOTS, xpt2046: touch, 'board-matrix': lamps, ssd1306: oled, sh1106: oled };
 /** A chip on the board, with the library that fits this board. */
 export const aboard: Maker = (part, names) => {
-  const own = m5(part, names);
+  const own = m5(part, names) ?? (part.own === 'chip' ? MOVES[kindOf(part)]?.(part, names) : undefined);
   if (own || part.own !== 'chip' || names.read.python) return own;
   return (OTHERS[kindOf(part)] ?? color)(part, names);
 };

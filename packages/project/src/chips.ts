@@ -164,6 +164,12 @@ const gate: Record<GateName, (x: boolean[]) => boolean> = {
   xnor: (x) => x.filter(Boolean).length % 2 === 0,
 };
 
+/** Whether this input of a chip, or the gate that leads to it, counts as 1 while only these of its legs do. */
+export function counts(works: Works, id: string, high: ReadonlySet<string>): boolean {
+  const way = works.gates?.[id];
+  return way ? gate[way[0] as GateName](way.slice(1).map((from) => counts(works, from, high))) : high.has(id);
+}
+
 /** Segments a to g of the digits 0 to 9, lowest bit is a. The CD4511 draws 6 and 9 without their tails. */
 const DIGITS = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67];
 const digit = (n: number, tails = false): number => (DIGITS[n] ?? 0) | (tails ? (n === 6 ? 1 : n === 9 ? 8 : 0) : 0);

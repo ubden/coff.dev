@@ -7,7 +7,7 @@ import { fitsText } from './props.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
 import { BUS_FUNCTIONS, CAMERA_LINES, PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
-import { checkWorks, jobOf } from './works.ts';
+import { checkWorks, isDevice, jobOf } from './works.ts';
 
 const KINDS = ['board', 'part'];
 const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'semiconductor', 'chip', 'power'];
@@ -16,7 +16,7 @@ const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'bridges', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'infrared', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'also', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
-const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'lights', 'turned', 'switched'];
+const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'lights', 'turned', 'switched', 'supply'];
 /** Chips aboard that need neither I2C nor SPI. */
 const BY_PINS = new Set(['light-grid', 'board-matrix', 'pin-speaker', 'pin-microphone', 'bit-microphone', 'i2s-mic', 'st7789-eight']);
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'cut', 'ownSupply'];
@@ -279,18 +279,26 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (item.kind !== 'board') bad(where, 'only a board has chips of its own');
     for (const key of Object.keys(chip)) if (!ABOARD_KEYS.includes(key)) bad(where, `unknown field "${key}"`);
     text(where, chip.title);
-    const there = (id: string) => item.internal?.includes(id) || item.pins.some((p) => p.id === id && p.kind === 'io');
+    // What switches motors also has legs at the screws.
+    const drives = !isDevice(chip.works);
+    const there = (id: string) => item.internal?.includes(id) || item.pins.some((p) => p.id === id && (drives || p.kind === 'io'));
     const legs = Object.entries(chip.legs ?? {});
     for (const [leg, id] of legs) if (!there(id)) bad(where, `"${leg}" is joined to "${id}", which is neither a pin nor in "internal"`);
     for (const [leg, id] of legs) if (legs.some(([other, same]) => other < leg && same === id)) bad(where, `two legs are joined to "${id}"`);
-    checkWorks(chip.works, new Set(Object.keys(chip.legs ?? {})), new Set(), (what) => bad(where, what));
+    checkWorks(chip.works, new Set([...Object.keys(chip.legs ?? {}), ...(drives ? ['VCC'] : [])]), new Set(), (what) => bad(where, what));
     cites(where, chip.works.source);
     for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
     if (chip.i2c) cites(where, chip.i2c.source);
-    if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'] && !BY_PINS.has(chip.works.as)) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
+    if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'] && !drives && !BY_PINS.has(chip.works.as)) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
     if (chip.screen !== undefined && !item.drawing.some((s) => (s.use === 'screen' || s.use === 'light-field') && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
     if (chip.lights !== undefined && !item.drawing.some((s) => s.use === 'light-field' && s.id === chip.lights)) bad(where, `there are no lights "${chip.lights}" in the drawing`);
     if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
+    if (drives !== !!chip.supply) bad(where, '"supply" belongs to a chip that switches motors or relays, and each of those needs it');
+    if (chip.supply) {
+      cites(where, chip.supply.source);
+      for (const id of chip.supply.pins ?? []) if (!item.pins.some((p) => p.id === id && p.kind === 'supply')) bad(where, `"${id}" in "supply" is no supply pin`);
+      if (!chip.supply.pins?.length && !(chip.supply.own! > 0)) bad(where, '"supply" needs "pins" or the volts of the board in "own"');
+    }
     if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');
   }
   if (item.camera) {
