@@ -104,6 +104,26 @@ export const LINK = {
   airText: t('WiFi üzerinden yalnız pinlerin durumu gelir. Programın Serial.print ile yazdıkları USB kablosunda kalır.', 'Only the pins come over WiFi. What the program writes with Serial.print stays on the USB cable.'),
   noSimulation: t('Gerçek kartın bağlı: çizim onun değerlerini gösteriyor. Elektriği burada vermek için önce bağlantıyı kes.', 'Your real board is connected and the drawing shows its values. Disconnect it first to switch the power on here.'),
 
+  compare: t('Simülasyonla karşılaştır', 'Compare with the simulation'),
+  compareHint: t('Masadaki program simülasyonda da çalışır. Hangi pinin farklı davrandığını görürsün.', 'The program on the desk runs in the simulation too. You see which pin does something else.'),
+  comparing: t('Kartın {} saniye izleniyor, sonra simülasyon aynı süre çalışıyor…', 'Watching your board for {} seconds, then the simulation runs for as long…'),
+  compareAgain: t('Yeniden karşılaştır', 'Compare again'),
+  compareSame: t('Karşılaştırılan {} pinde fark bulunmadı.', 'No difference was found on the {} pins compared.'),
+  compareDiffers: t('{} pinden {} tanesi simülasyondakinden farklı.', 'Of {} pins, {} behave differently in the simulation.'),
+  compareOpen: t('{} pin için bir şey söylenemiyor.', 'For {} of the pins nobody can tell.'),
+  compareNone: t('Kartın, çizimde bir şeye bağlı olan bir pinden haber vermedi.', 'Your board told about no pin that is connected to something in the drawing.'),
+  compareFailed: t('Simülasyon çalışamadı.', 'The simulation could not run.'),
+  comparePin: t('Pin', 'Pin'),
+  compareReal: t('Kartın', 'Your board'),
+  compareSim: t('Simülasyon', 'Simulation'),
+  compareAlike: t('Aynı', 'The same'),
+  compareOther: t('Farklı', 'Different'),
+  compareUnsure: t('Söylenemiyor: sinyal buradan izlenemeyecek kadar hızlı, darbeler sürekli değişiyor ya da gerilim arada.', 'Nobody can tell: the signal is too quick to be watched from here, its pulses change all the time, or the voltage is in between.'),
+  compareInputs: t(
+    'Kartındaki program masadakiyle aynı olmalı. Gerçek düğme, ayar ya da sensör çizimdeki gibi durmuyorsa girişler farklı çıkar.',
+    'The program on your board has to be the one on the desk. Inputs differ when a real button, knob or sensor does not stand like the drawn one.',
+  ),
+
   monitor: t('Terminal', 'Terminal'),
   monitorEmpty: t('Kartının Serial.print ya da print ile yazdıkları burada görünür.', 'What your board writes with Serial.print or print shows up here.'),
 };

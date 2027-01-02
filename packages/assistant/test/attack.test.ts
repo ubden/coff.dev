@@ -131,9 +131,9 @@ describe('a project that gives orders', { timeout: 60_000 }, () => {
     expect(events.at(-1)).toMatchObject({ type: 'end', before: TRAP });
   });
 
-  it('finds no tool that reaches a file, the network or a real board', () => {
+  it('finds no tool that reaches a file or the network, or changes a real board', () => {
     const all = [...new Set(Object.values(TOOLS_OF).flat())].sort();
-    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'prepare_loading', 'propose_repair', 'read_circuit', 'run_circuit', 'show_plan', 'write_chip', 'write_circuit']);
+    expect(all).toEqual(['check_circuit', 'describe_part', 'explain_error', 'find_examples', 'find_parts', 'list_libraries', 'prepare_loading', 'propose_repair', 'read_circuit', 'read_real_board', 'run_circuit', 'show_plan', 'write_chip', 'write_circuit']);
     expect(() => tellProject(TRAP, shelf.take(TRAP.items.map((p) => p.item)), 'en')).not.toThrow();
   });
 });

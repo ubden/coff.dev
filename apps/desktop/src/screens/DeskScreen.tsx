@@ -688,7 +688,7 @@ export function DeskScreen() {
           {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
           {filming && !metering && !linked.open && <Films key={id} id={id} project={project} items={items} run={run} picked={current && 'uid' in current ? current.uid : undefined} onPower={() => (switchOn(true), hasSource(project, items))} />}
           {networking && !metering && !filming && !linked.open && <Network project={project} items={items} run={run} onPower={() => switchOn(true)} onTake={(e) => void take(e, null)} />}
-          {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
+          {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} onShow={(t) => ((driving || place) && setView('flat'), setFlashed(t))} />}
           {tip && view === 'flat' && !wiring && !pinWords && (
             <div className="tip" style={{ left: tip.x, top: tip.y }}>
               <strong>{tip.title}</strong>

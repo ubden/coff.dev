@@ -43,7 +43,7 @@ export interface PinWord {
 export type Frame = { kind: 'hello'; words: ReadonlyMap<string, string> } | { kind: 'pins'; pins: PinWord[] };
 
 /** Microseconds from one pulse for a servo to the next. */
-const SERVO_TURN = 20_000;
+export const SERVO_TURN = 20_000;
 
 const DIGITS: Record<string, number> = { P: 2, A: 3, E: 3, V: 4, S: 4 };
 
@@ -374,6 +374,14 @@ const DRAW = 33;
 /** Milliseconds of computing for the PWM of one drawing. */
 const MOST_WORK = 10;
 
+/** A pin of the board on the desk, and what the real one says about it. */
+export interface Hung {
+  id: string;
+  label: string;
+  word: PinWord;
+  state: PinState;
+}
+
 /**
  * Feeds the drawing with the pins of one real board. Pins are what the board says. Lights of other parts and the
  * flow in the wires are worked out from the outputs of the board, because nobody measures them; no numbers are
@@ -386,6 +394,7 @@ export class LinkSource implements PinSource {
   private items: Items;
   private uid: string;
   private states = new Map<string, PinState>();
+  private hangs: Hung[] = [];
   private parts: PinSource | undefined;
   private nets!: Nets;
   private seen = -1;
@@ -465,6 +474,7 @@ export class LinkSource implements PinSource {
     this.seen = this.board.version;
     this.nets = buildNets(this.project, this.items);
     this.states = new Map();
+    this.hangs = [];
     const item = this.itemOf(this.uid);
     const { hello } = this.board;
     if (!item || !hello) return;
@@ -476,6 +486,7 @@ export class LinkSource implements PinSource {
         const wired = this.wired(id);
         const state = this.stateOf(word, item, id, wired || (word.letter.toUpperCase() === 'X' && lamps.has(id)));
         if (state) this.states.set(id, state);
+        if (state && wired && !this.hangs.some((h) => h.word === word)) this.hangs.push({ id, label: this.pinOf(id)?.label ?? id, word, state });
         const hand = wired && handOf(word, item, id);
         if (hand) hands[id] = hand;
       }
@@ -490,6 +501,23 @@ export class LinkSource implements PinSource {
     this.does = { hands: all, circuit: this.does && this.worked === this.project ? this.does.circuit : circuit };
     this.worked = this.project;
     this.parts = powerSource(circuit, this.items, all, this.flow(circuit, all, Object.values(hands).filter(isPulse)));
+  }
+
+  /** The pins with something on them, one for each number that the board tells about. */
+  get hung(): readonly Hung[] {
+    this.settle();
+    return this.hangs;
+  }
+
+  /** The circuit that the board is compared with, and which board in it this is. */
+  get desk(): { project: Project; items: Items; uid: string } {
+    return { project: this.project, items: this.items, uid: this.uid };
+  }
+
+  /** Volts of a high output. */
+  get logic(): number {
+    const item = this.itemOf(this.uid);
+    return (item && limitOf(item, 'logicVolts')?.value) ?? this.board.hello?.volts ?? 3.3;
   }
 
   /** The outputs of the board as hands on the circuit, for a robot that it drives. */

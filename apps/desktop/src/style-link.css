@@ -54,6 +54,18 @@
 .link-pane .monitor { grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; border-top: 0; border-left: 1px solid var(--edge); }
 .link-pane .monitor header strong { padding: 0 8px; color: var(--soft); font-size: 14px; font-weight: 500; }
 
+.link-beside { display: grid; justify-items: start; gap: 8px; width: 100%; }
+.link-beside table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.link-beside th, .link-beside td { padding: 4px 8px 4px 0; border-top: 1px solid var(--edge); font-weight: 400; text-align: left; vertical-align: baseline; }
+.link-beside thead th { border-top: 0; color: var(--soft); font-size: 13px; }
+.link-beside td { font-variant-numeric: tabular-nums; }
+.link-beside td:last-child { width: 24px; padding-right: 0; color: var(--ok); }
+.link-beside td:last-child .icon { vertical-align: -4px; }
+.link-beside tbody th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.link-beside tr.other td { font-weight: 600; }
+.link-beside tr.other td:last-child { color: var(--caution); }
+.link-beside tr.open td:last-child { color: var(--soft); }
+
 @container (max-width: 560px) {
   .link-pane { grid-template: auto fit-content(50%) minmax(0, 1fr) / minmax(0, 1fr); }
   /* The green band says the same. What the board writes needs the room. */

@@ -1,8 +1,10 @@
+import type { Target } from '@coff/canvas';
 import type { Text } from '@coff/catalog';
 import { zip, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { PortCable } from '../board/places.ts';
+import { feeds } from '../link-ask.ts';
 import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, type Match } from '../link.ts';
 import { listPorts, portName, PortTransport, usualPort, type Port } from '../ports.ts';
 import { handOver } from '../save.ts';
@@ -11,6 +13,7 @@ import { app, say, useText } from '../store.ts';
 import '../style-link.css';
 import { LINK } from '../texts-link.ts';
 import { T } from '../texts.ts';
+import { Beside } from './Beside.tsx';
 import { Button, CopyButton } from './Button.tsx';
 import { Icon, type IconName } from './Icon.tsx';
 
@@ -39,6 +42,7 @@ export function useLink(id: string, project: Project, items: Items, again: () =>
   const source = useMemo(() => (uid === undefined ? null : new LinkSource(board, project, items, uid)), [board, uid, id]);
   useEffect(() => source?.follow(project, items, uid!), [source, project, items, uid]);
   useEffect(() => (source ? link.listen(() => source.changed()) : undefined), [source]);
+  useEffect(() => (feeds(open ? source : null), () => feeds(null)), [source, open]);
   // What the desk said about it is not true any more.
   useEffect(() => {
     if (!open && app().notice?.text === LINK.noSimulation) say(null);
@@ -305,7 +309,7 @@ function Remark({ look, icon, words, alert }: { look: 'caution' | 'danger' | 'go
 }
 
 /** What the real board does and says, under the drawing. `onSteps`: shows the three steps again. */
-export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: Linked; onSteps: () => void; onTake: (entry: Entry) => void }) {
+export function LinkPane({ id, linked, onSteps, onTake, onShow }: { id: string; linked: Linked; onSteps: () => void; onTake: (entry: Entry) => void; onShow: (targets: Target[]) => void }) {
   const text = useText();
   useSyncExternalStore(link.subscribe, () => link.version);
   const { boards, match } = linked;
@@ -342,6 +346,7 @@ export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: 
             {link.empty && <Remark look="caution" icon="warn" words={LINK.pythonEmpty} />}
             <Which id={id} boards={boards} match={match} onTake={onTake} />
             {match && <p className="measured">{text(LINK.measured)}</p>}
+            {match && linked.source && <Beside source={linked.source} onShow={onShow} />}
           </>
         )}
         <p className="quiet">{text(LINK.untried)}</p>

@@ -84,6 +84,17 @@ Each message says what happened and what to do about it, and below it stands the
 | No drive of a Pico | Hold BOOTSEL while you plug it in. A cable that only charges shows no drive either |
 | No rights on Linux | Your user has to be in the group `dialout`, on some systems `uucp`. Then sign in again |
 
+## The real board beside the simulation
+
+With the board connected and its pins live on the desk, the panel under the drawing has the button "Compare with the simulation". Coff.dev watches the board for five seconds, then the program on the desk runs in the simulation for as long. A table shows pin by pin what both did, with the differences first. Click a pin to see it in the drawing.
+
+- The program on the board has to be the one on the desk. Coff.dev cannot tell if it is another one.
+- An input differs when the real button, knob or sensor does not stand like the drawn one.
+- A pin gets a question mark where nobody can tell: a data line that is quicker than the board reports, pulses that change all the time, a voltage halfway.
+- A pin that the drawing ties to ground or to a supply, and that reads something else on the board, means a wire that is missing, loose or in another place. Coff.dev names it.
+
+The [assistant](assistant.md) can do the same when you ask it why the real circuit behaves differently. It only looks.
+
 ## For whoever works on it
 
 `packages/board-link/` speaks with the boards. It knows nothing of the window, of a browser or of a port: it gets a `Cable`.

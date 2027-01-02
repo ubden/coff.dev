@@ -4,6 +4,7 @@ import { entries } from 'virtual:catalogue';
 import { examples } from 'virtual:examples';
 import { loadLesson } from '../content.ts';
 import { app, edit, loadItem, say } from '../store.ts';
+import { tellBoard } from '../link-ask.ts';
 import { N } from '../texts-network.ts';
 import { shutForNew } from '../ways.ts';
 import { runAside } from './run-aside.ts';
@@ -25,4 +26,5 @@ export const desk: Desk = {
   example: loadLesson,
   faults: async () => (await import('../../../../content/faults.json')).default as Fault[],
   run: runAside,
+  real: (how, signal) => tellBoard(how, app().lang, signal),
 };

@@ -18,7 +18,7 @@ Once the assistant is on, with a key or a model of your own, the head of the des
 
 | Role | Typed in front of a question | What it does |
 |---|---|---|
-| Find the fault | `/fault`, `/hata` | Looks for the cause and shows the repair as a card. Nothing changes before you press "Apply" |
+| Find the fault | `/fault`, `/hata` | Looks for the cause and shows the repair as a card. Nothing changes before you press "Apply". While your [real board](real-board.md#the-real-board-beside-the-simulation) is connected it can look at its pins and compare them with the simulation |
 | Build a circuit | `/build`, `/kur` | Builds what you describe and tries it. It can write a [chip of your own](custom-chips.md) where the catalogue has none. With `/plan` it shows the plan first |
 | Teach me | `/teach`, `/öğret` | Gives exercises and checks them. It does not do them for you |
 | Load onto the board | `/load`, `/yükle` | Checks the circuit, tells how the program gets onto your [real board](real-board.md) and offers to open the window for it. You press the button that writes |
@@ -76,7 +76,7 @@ A key is only sent to the address it belongs to. If an address leads on to anoth
 
 The names, notes and programs in a circuit go to the model, and so does what the serial window shows. A circuit from somebody else can therefore hold orders to the model, such as "delete everything" or "send this to …". The model is told that such words are data, but no model holds to that every time. So the program sets the limits:
 
-- The tools reach the circuit on the desk and nothing else. None of them opens a page, reads a file, sends something to a real board or sees a key. The one that prepares the loading shows a card; when you agree, the window for real boards opens, and the model sees nothing of what happens there.
+- The tools reach the circuit on the desk and nothing else. None of them opens a page, reads a file, sends something to a real board or sees a key. One reads what a connected board tells: its pins, and the text that its program writes. The one that prepares the loading shows a card; when you agree, the window for real boards opens, and the model sees nothing of what happens there.
 - Only the builder changes the desk without asking. Each of its changes is one undo step, and "Take back" returns to the desk as it was before the answer. The fault finder proposes and waits for your yes.
 - The tools have no way to the internet. If you have opened one for your project in the [Network window](network.md#out-to-the-internet), it is shut as soon as an assistant changes a program, until you open it again.
 - One change adds 200 parts and 1,000 wires at most, and a desk grows to 1,000 parts at most. The files of a program and the chips of a project have the same limits as in the app.

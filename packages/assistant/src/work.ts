@@ -234,6 +234,8 @@ export interface RunDone {
   sees?: Text | undefined;
   /** What the first displays show. */
   displays: Dots[];
+  /** The pins that somebody asked for, in that order. */
+  measured: Measured[];
 }
 
 /** Seconds that a circuit may run for an assistant. */
@@ -255,5 +257,6 @@ export function runCircuit({ project, items: list, check, hands, lang, seconds, 
     text: [tellReport(done, lang), ...(wrong.length ? ['', ...wrong] : [])].join('\n'),
     sees: glanceAt(done.sight),
     displays: displays.map(({ width, height, pixels }) => ({ width, height, pixels })),
+    measured: done.measured,
   };
 }

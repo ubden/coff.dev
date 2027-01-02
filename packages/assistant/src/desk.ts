@@ -28,6 +28,8 @@ export interface Desk {
   faults(): Promise<Fault[]>;
   /** Runs a circuit somewhere else, so that the page goes on. Without this it runs right here. */
   run?(job: RunJob, signal: AbortSignal): Promise<RunDone>;
+  /** Watches the real board on the cable. Nothing goes to the board. Without this there is none. */
+  real?(how: { seconds: number; compare: boolean }, signal: AbortSignal): Promise<{ text: string; line: Text }>;
 }
 
 /** What the person says to a card. */
@@ -73,7 +75,7 @@ export interface Outcome {
   saw?: Project;
 }
 
-export type DeskToolName = SharedName | 'show_plan' | 'propose_repair' | 'prepare_loading';
+export type DeskToolName = SharedName | 'read_real_board' | 'show_plan' | 'propose_repair' | 'prepare_loading';
 
 export interface DeskTool extends Spec<DeskToolName> {
   /** What the person reads while it works. */
@@ -231,6 +233,25 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
     }),
     explain_error: tool('explain_error', 'Hata sözlüğüne bakıyor', 'Looking the error up', async ({ message }) => ({ text: tellFaults(await desk.faults(), message as string, desk.lang), line: { tr: 'Hata sözlüğüne baktı', en: 'Looked the error up' } })),
     list_libraries: tool('list_libraries', 'Kütüphanelere bakıyor', 'Looking at the libraries', async ({ words }) => ({ text: tellLibraries(desk.parts, desk.lang, String(words ?? '').trim()), line: { tr: 'Kütüphanelere baktı', en: 'Looked at the libraries' } })),
+    read_real_board: {
+      name: 'read_real_board',
+      title: 'Look at the real board',
+      description: 'Watches the real board that the person has connected by cable or WiFi, and tells what its pins do: outputs, inputs, measured voltages, and what its program writes. It also names a wire that cannot be where the drawing has it. With compare the same program runs in the simulation beside it, and you learn pin by pin where the two differ. It only looks; nothing is sent to the board. Use it when the person says that the real circuit does not do what the one on the desk does, or after a program was loaded. Ask the person to press a button or turn a knob while you watch, if that matters',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          seconds: { type: 'number', minimum: 0, maximum: 20, default: 5, description: 'How long to watch' },
+          compare: { type: 'boolean', default: false, description: 'Run the program on the desk in the simulation for as long, and tell the differences' },
+        },
+        additionalProperties: false,
+      },
+      annotations: LOOKS,
+      busy: { tr: 'Gerçek kartına bakıyor', en: 'Looking at your real board' },
+      async run({ seconds, compare }, { signal }) {
+        if (!desk.real) return { text: 'No real board can be connected here.', line: { tr: 'Bağlı bir kart bulamadı', en: 'Found no connected board' } };
+        return desk.real({ seconds: (seconds as number | undefined) ?? 5, compare: compare === true }, signal);
+      },
+    },
     show_plan: {
       name: 'show_plan',
       title: 'Show a plan',
@@ -292,7 +313,7 @@ export function deskTools(desk: Desk): Record<DeskToolName, DeskTool> {
     prepare_loading: {
       name: 'prepare_loading',
       title: 'Prepare the loading onto a real board',
-      description: 'Shows the person a card. With yes the program opens its window for real boards, with this board chosen. Nothing is written to a board by that: the person presses the button in the window. You never see the window or the real board. Use it when the circuit is checked and the program was run.',
+      description: 'Shows the person a card. With yes the program opens its window for real boards, with this board chosen. Nothing is written to a board by that: the person presses the button in the window. You never see the window. Use it when the circuit is checked and the program was run.',
       inputSchema: {
         type: 'object',
         properties: {
