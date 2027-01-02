@@ -47,7 +47,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>905 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>907 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>

@@ -1,5 +1,5 @@
 import type { Sound } from '@coff/project';
-import { isFlat, isPulse, type PinHand } from '@coff/project';
+import { between, isFlat, isPulse, type PinHand } from '@coff/project';
 import { Device, type Glow, type Kinds } from './device.ts';
 
 /** Seconds over which the eye adds up the light of a lamp that goes on and off. */
@@ -166,5 +166,22 @@ export class PinMicrophone extends Device {
 }
 const MIDDLE = 1.65;
 
+/** A light cell or a resistor that changes with the heat, between the supply and a pin that measures. */
+export class PinSensor extends Device {
+  override feel(): void {
+    const out = this.job('out');
+    const gives = out && this.site.item.works?.gives?.[out];
+    if (!gives) return;
+    const supply = this.site.volts('VCC') ?? 3.3;
+    this.site.gives?.(out, () => {
+      const at = between(gives.at, this.site.sense(gives.of));
+      return Math.min(gives.share ? at * supply : at, supply - (gives.below ?? 0));
+    });
+  }
+  override alone(): void {
+    this.feel();
+  }
+}
+
 /** What is soldered on a board and has no chip of its own that understands messages. */
-export const ABOARD: Kinds = { 'light-grid': LightGrid, 'pin-speaker': PinSpeaker, 'pin-microphone': PinMicrophone };
+export const ABOARD: Kinds = { 'light-grid': LightGrid, 'pin-speaker': PinSpeaker, 'pin-microphone': PinMicrophone, 'pin-sensor': PinSensor };

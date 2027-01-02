@@ -5,6 +5,7 @@ import { AIR } from './air.ts';
 import { BLE } from './ble.ts';
 import { BUS } from './bus.ts';
 import { CAMERA } from './camera.ts';
+import { PLAYGROUND } from './circuit-playground.ts';
 import { CLIMATE } from './climate.ts';
 import { FONT_HEADERS } from './gfx-fonts.ts';
 import { GFX } from './gfx.ts';
@@ -70,4 +71,5 @@ export const HEADERS: Record<string, Library> = {
   ...ESP_HEADERS,
   ...PICO_HEADERS,
   ...USB_KEYS,
+  ...PLAYGROUND,
 };

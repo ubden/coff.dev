@@ -1,0 +1,175 @@
+{
+ "id": "seven-finger-piano",
+ "order": 1314,
+ "minutes": 15,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Parmakla çalınan piyano",
+  "en": "A piano for your fingertip"
+ },
+ "summary": {
+  "tr": "Kartın kenarındaki yedi altın halka birer tuş olur: dokununca nota çalar ve yanındaki ışık yanar.",
+  "en": "Seven gold rings on the edge of the board become keys: touch one and its note plays while the light next to it glows."
+ },
+ "project": {
+  "format": 1,
+  "name": "A piano for your fingertip",
+  "items": [
+   {
+    "uid": "cpx",
+    "item": "adafruit/circuit-playground-express",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "Not a single wire"
+   },
+   "text": {
+    "tr": "Hoparlör, on ışık ve yedi dokunma yeri kartın üstünde hazır durur. Kartı USB'ye tak, yeter. Hoparlör A0'a bağlıdır; A0 bu yüzden tuş olamaz.",
+    "en": "The speaker, ten lights and seven places to touch are already on the board. Plug it into USB and that is all. The speaker hangs on A0, so A0 cannot be a key."
+   }
+  },
+  {
+   "title": {
+    "tr": "Parmağı nasıl anlar?",
+    "en": "How does it feel a finger?"
+   },
+   "text": {
+    "tr": "Parmağın küçük bir depo gibi davranır: dokunduğun halkaya biraz daha çok elektrik sığar. Kartın çipi bunu ölçer ve readCap 0 ile 1023 arasında bir sayı verir. Parmak değince sayı büyür.",
+    "en": "Your finger acts like a small store: a ring that you touch holds a little more electricity. The chip measures this, and readCap gives a number from 0 to 1023. It grows when a finger comes."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sınırı kendin bul",
+    "en": "Find your own limit"
+   },
+   "text": {
+    "tr": "Burada boş halka 380, dokunulan 960 kadar verir; sınır ikisinin arasında, 600. Gerçek kartta sayılar masaya ve parmağa göre değişir: readCap(1) sonucunu Serial.println ile yazdır ve ortasını seç.",
+    "en": "Here a free ring gives about 380 and a touched one about 960; the limit of 600 lies between them. On a real board the numbers depend on the table and the finger: print readCap(1) with Serial.println and take the middle."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çal",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Sol alttaki A7'den başla ve üstten dolanarak sağa git: do, re, mi, fa, sol, la, si. Program aynı notayı yeniden başlatmaz, yalnız parmak yer değiştirince iş yapar.",
+    "en": "Start with A7 at the bottom left and go over the top to the right: C, D, E, F, G, A, B. The program does not start the same note again and again; it only acts when the finger moves on."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_CircuitPlayground.h>\n\nconst int PADS[] = {1, 0, 2, 3, 10, 9, 6};      // A7 A6 A5 A4 A3 A2 A1\nconst int LIGHTS[] = {4, 3, 1, 0, 9, 8, 6};     // halkaya en yakın ışık\nconst int NOTES[] = {262, 294, 330, 349, 392, 440, 494};\nconst int TOUCHED = 600;\n\nint playing = -1;                               // -1: ses yok\n\nint findFinger() {\n  for (int i = 0; i < 7; i++) {\n    if (CircuitPlayground.readCap(PADS[i]) > TOUCHED) return i;\n  }\n  return -1;\n}\n\nvoid setup() {\n  CircuitPlayground.begin();\n}\n\nvoid loop() {\n  int now = findFinger();\n  if (now == playing) return;\n\n  playing = now;\n  CircuitPlayground.clearPixels();\n  if (now < 0) {\n    noTone(A0);\n  } else {\n    tone(A0, NOTES[now]);\n    CircuitPlayground.setPixelColor(LIGHTS[now], CircuitPlayground.colorWheel(now * 36));\n  }\n}\n",
+  "en": "#include <Adafruit_CircuitPlayground.h>\n\nconst int PADS[] = {1, 0, 2, 3, 10, 9, 6};      // A7 A6 A5 A4 A3 A2 A1\nconst int LIGHTS[] = {4, 3, 1, 0, 9, 8, 6};     // the light next to the ring\nconst int NOTES[] = {262, 294, 330, 349, 392, 440, 494};\nconst int TOUCHED = 600;\n\nint playing = -1;                               // -1: silence\n\nint findFinger() {\n  for (int i = 0; i < 7; i++) {\n    if (CircuitPlayground.readCap(PADS[i]) > TOUCHED) return i;\n  }\n  return -1;\n}\n\nvoid setup() {\n  CircuitPlayground.begin();\n}\n\nvoid loop() {\n  int now = findFinger();\n  if (now == playing) return;\n\n  playing = now;\n  CircuitPlayground.clearPixels();\n  if (now < 0) {\n    noTone(A0);\n  } else {\n    tone(A0, NOTES[now]);\n    CircuitPlayground.setPixelColor(LIGHTS[now], CircuitPlayground.colorWheel(now * 36));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki halkaya birden dokunursam ne olur?",
+    "en": "What if I touch two rings at once?"
+   },
+   "answer": {
+    "tr": "Yalnız listede önce gelen çalar: findFinger ilk bulduğunda döner. tone() zaten aynı anda tek bir ses çıkarabilir.",
+    "en": "Only the one that stands first in the list plays: findFinger returns with the first it finds. And tone() can only make one sound at a time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "cpx": false
+   },
+   "lit": {
+    "cpx.4": false
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "touched": [
+      "A7"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "cpx": [
+     258,
+     266
+    ]
+   },
+   "lit": {
+    "cpx.4": true,
+    "cpx.3": false
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "touched": [
+      "A3"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "cpx": [
+     387,
+     397
+    ]
+   },
+   "lit": {
+    "cpx.9": true,
+    "cpx.4": false
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "touched": [
+      "A2",
+      "A1"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "cpx": [
+     434,
+     446
+    ]
+   },
+   "lit": {
+    "cpx.8": true,
+    "cpx.6": false
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "touched": []
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "cpx": false
+   },
+   "lit": {
+    "cpx.8": false
+   }
+  }
+ ]
+}

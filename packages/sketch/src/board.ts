@@ -64,8 +64,9 @@ const INSIDE: Record<string, Record<string, number>> = {
   'stmicroelectronics/nucleo-f767zi': { PB7: 73, PB14: 74, PC13: 75 },
   'sparkfun/redboard-turbo': { D44: 44 },
   'nice-keyboards/nice-nano-v2': { 'P0.13': 21, 'P0.15': 22 },
-  'adafruit/circuit-playground-express': { D4: 4, D5: 5, D8: 8, D13: 13 },
-  'adafruit/circuit-playground-bluefruit': { D4: 4, D5: 5, D8: 8, D13: 13 },
+  // variant.h and variant.cpp of Adafruit's cores: A8 is the light sensor, A9 the one for the heat, 11 switches the speaker on.
+  'adafruit/circuit-playground-express': { D4: 4, D5: 5, D7: 7, D8: 8, D11: 11, D13: 13, A8: 22, A9: 23, D27: 27, D28: 28, D29: 29, D34: 34, D35: 35 },
+  'adafruit/circuit-playground-bluefruit': { D4: 4, D5: 5, D7: 7, D8: 8, D11: 11, D13: 13, A8: 22, A9: 23, D24: 24, D25: 25, D26: 26, D27: 27, D28: 28 },
   'adafruit/trinket-m0': { D7: 7, D8: 8, D13: 13 },
   'adafruit/qt-py-m0': { D11: 11, D12: 12 },
   'adafruit/gemma-m0': { D3: 3, D4: 4, D13: 13 },
@@ -263,6 +264,8 @@ const LINES: Record<string, readonly (Lines[number] | undefined)[]> = {
 /** Pins of Wire1, as data and clock. The boards with a chip of Raspberry Pi have it on 26 and 27 when nothing else stands here. */
 const SECOND: Record<string, readonly [sda: number, scl: number]> = {
   'bbc/microbit-v2': [30, 31],
+  'adafruit/circuit-playground-express': [28, 29],
+  'adafruit/circuit-playground-bluefruit': [28, 26],
   'adafruit/feather-rp2040': [24, 25],
   'adafruit/itsybitsy-rp2040': [2, 3],
   'adafruit/kb2040': [2, 3],
@@ -325,6 +328,11 @@ const APART: Record<string, Record<string, number>> = {
 /** Contacts that two pins of the chip share. Programs measure with the second one. */
 const TWICE: Record<string, Record<string, number>> = {
   'm5stack/stickc-plus2': { GPIO25: 36 },
+};
+
+/** Contacts that the core counts twice, for programs of a sister of the board. */
+const AGAIN: Record<string, Record<string, number>> = {
+  'adafruit/circuit-playground-bluefruit': { D12: 14 },
 };
 
 /** Pin of the colour light as the Arduino core has it, and the number of pins of the chip. RGB_BUILTIN is the sum. */
@@ -476,8 +484,8 @@ const NAMES: Record<string, Record<string, string>> = {
   'adafruit/macropad-rp2040': { OLED_CS: '22', OLED_RST: '23', OLED_DC: '24', PIN_SWITCH: '0', PIN_SPEAKER_ENABLE: '14', PIN_SPEAKER: '16', PIN_ROTB: '17', PIN_ROTA: '18', PIN_NEOPIXEL: '19', NUM_NEOPIXEL: '12' },
   'adafruit/feather-rp2350': { PIN_NEOPIXEL: '21', NUM_NEOPIXEL: '1', SS: '21' },
   'adafruit/feather-rp2040-adalogger': { PIN_NEOPIXEL: '17', PIN_BUTTON: '7', PIN_SD_CLK: '18', PIN_SD_CMD_MOSI: '19', PIN_SD_DAT0_MISO: '20', PIN_SD_DAT3_CS: '23', PIN_CARD_DETECT: '16', SS: '13' },
-  'adafruit/circuit-playground-express': { PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', PIN_BUTTON1: '4', PIN_BUTTON2: '5', D4: '4', D5: '5', D7: '7', D8: '8', D11: '25', D12: '26', D13: '13' },
-  'adafruit/circuit-playground-bluefruit': { PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', LED_RED: '13', LED_BLUE: '13', PIN_BUTTON1: '4', PIN_BUTTON2: '5' },
+  'adafruit/circuit-playground-express': { CPLAY_BUZZER: '12', PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', PIN_BUTTON1: '4', PIN_BUTTON2: '5', D4: '4', D5: '5', D7: '7', D8: '8', D11: '25', D12: '26', D13: '13', A8: '22', A9: '23', DAC0: 'A0' },
+  'adafruit/circuit-playground-bluefruit': { CPLAY_BUZZER: '14', PIN_NEOPIXEL: '8', NEOPIXEL_NUM: '10', LED_RED: '13', LED_BLUE: '13', PIN_BUTTON1: '4', PIN_BUTTON2: '5', A0: '14', A8: '22', A9: '23', PIN_PDM_DIN: '24', PIN_PDM_CLK: '25' },
   'adafruit/trinket-m0': { PIN_DOTSTAR_DATA: '7', PIN_DOTSTAR_CLK: '8', SS: '5' },
   'adafruit/qt-py-m0': { PIN_NEOPIXEL: '11', SS: '0', ...row('A', [6, 7, 8, 9, 10]) },
   'adafruit/gemma-m0': { PIN_DOTSTAR_DATA: '3', PIN_DOTSTAR_CLK: '4' },
@@ -812,6 +820,10 @@ function read(item: Item, python: boolean): Board | undefined {
     ids.set(n, [id]);
     pins.set(n, { ...pins.get(numbers.get(id)!)!, analog: true, dac: false, touch: false });
   }
+  for (const [id, n] of Object.entries(AGAIN[item.id] ?? {})) {
+    ids.set(n, [id]);
+    pins.set(n, pins.get(numbers.get(id)!)!);
+  }
   const list = ORDER[item.id];
   if (list)
     for (const [i, leg] of inOrder(list).entries()) {
@@ -880,7 +892,9 @@ function read(item: Item, python: boolean): Board | undefined {
   if (family === 'rp2040' && spi1) lines.spi1 = spi1;
   for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as Lowercase<typeof word>] = names[word];
 
-  const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
+  // Adafruit's core for the nRF52 measures against 0.6 V inside the chip, six times made smaller. Seeed's core is a copy of it, and the one of Arduino measures against the supply.
+  const ranges = item.chip === 'nRF52840' && !item.id.startsWith('arduino/') ? ([3.6, 3.6, 3, 2.4, 1.8, 1.2, volts] as const) : undefined;
+  const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : (ranges?.[0] ?? volts);
   // The Digispark counts its analog pins in another order.
   const a0 = (family === 'avr' && !/^ATtiny/.test(item.chip!)) || family === 'esp8266' || /SAMD21/.test(item.chip!) ? names['A0'] : undefined;
   const macros: Record<string, string> = {
@@ -914,6 +928,7 @@ function read(item: Item, python: boolean): Board | undefined {
   const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
   for (const word of namesOfCore(item.id, item.chip!)) macros[word] = '1';
+  if (ranges) ['DEFAULT', 'INTERNAL', 'INTERNAL_3_0', 'INTERNAL_2_4', 'INTERNAL_1_8', 'INTERNAL_1_2', 'VDD4'].forEach((word, i) => (macros[`AR_${word}`] = `${i}`));
   // The Nano Every has a core of its own.
   if (macros['ARDUINO_ARCH_MEGAAVR']) delete macros['ARDUINO_ARCH_AVR'];
 
@@ -921,7 +936,7 @@ function read(item: Item, python: boolean): Board | undefined {
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
 
   return {
-    chip: { ...outside(item, numbers), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
+    chip: { ...outside(item, numbers), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(ranges && { ranges }), ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names: school ? SCHOOL_PINS : names,
     macros,

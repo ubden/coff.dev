@@ -54,6 +54,7 @@ export { cleanSvg, readDrawing, type Drawing } from './own-picture.ts';
 export type { Frame } from './scan.ts';
 export { OwnPins, type Brain, type OwnState } from './own.ts';
 export * from './grips.ts';
+export { between } from './movers.ts';
 export { Cone, isHeard, noteOf, type Sound } from './ears.ts';
 export * from './wave.ts';
 export type { Pull } from './pull.ts';

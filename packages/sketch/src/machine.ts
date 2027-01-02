@@ -154,6 +154,8 @@ export interface Chip {
   volts: number;
   adcBits: number;
   adcVolts: number;
+  /** What `analogReference` can choose on a board whose core has a list of its own, in volts. */
+  ranges?: readonly number[];
   /** The number of A0 on boards that also take a plain 0 for it. */
   a0?: number;
   /** Pins of I2C and SPI when the program names none. */

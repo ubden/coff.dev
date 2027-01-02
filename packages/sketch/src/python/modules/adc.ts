@@ -41,7 +41,7 @@ class Adc extends Instance {
     const esp32 = chip.family === 'esp32';
     m.took(esp32 ? 40 : 4);
     if (chip.model === 'esp32' && SECOND.has(this.n ?? -1) && net.boards.some((h) => h.uid === uid && h.networks.length > 0)) failed(m, 'ETIMEDOUT', `WiFi açıkken ${this.n} numaralı pinle ölçüm yapılamaz. 32 ile 39 arasından bir pin seç.`, `Pin ${this.n} cannot measure while WiFi is on. Choose a pin from 32 to 39.`);
-    const top = esp32 ? (this.range === 3 ? chip.adcVolts : RANGES[this.range]!) : chip.adcVolts;
+    const top = esp32 ? (this.range === 3 ? chip.adcVolts : RANGES[this.range]!) : chip.volts;
     const v = this.volts(m, top);
     if (esp32 && this.range < 3 && v > top + 0.05) m.world.note(`atten ${this.n}`, `${nameOf(m, this.n!)} pininde ${v.toFixed(1)} V var ama ADC şu anda en çok ${top} V ölçüyor, sonuç hep en büyük sayı oluyor. Şunu ekle: adc.atten(ADC.ATTN_11DB)`, `There are ${v.toFixed(1)} V on ${nameOf(m, this.n!)}, but the ADC measures only up to ${top} V now, so the result is always the largest number. Add adc.atten(ADC.ATTN_11DB).`);
     return Math.max(0, Math.min(2 ** bits - 1, Math.floor((v / top) * 2 ** bits)));

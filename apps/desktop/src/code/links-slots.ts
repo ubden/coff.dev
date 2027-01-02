@@ -79,6 +79,13 @@ const voltage: Maker = (part, names) => {
   return { setup: `pinMode(${on}, OUTPUT);\ndigitalWrite(${on}, HIGH);`, acts: [{ say: ACTS.loud, code: `int ${low} = 1023, ${high} = 0;\nfor (int i = 0; i < 200; i++) {\n  int ${value} = analogRead(${pin});\n  ${low} = min(${low}, ${value});\n  ${high} = max(${high}, ${value});\n}\nint ${loud} = ${high} - ${low};` }] };
 };
 
+/** A light or temperature sensor that only makes a voltage on a pin inside the board. */
+const plain: Maker = (part, names) => {
+  const out = leg(part, 'OUT');
+  if (!out) return undefined;
+  return { acts: [{ say: part.chip?.works.gives?.['OUT']?.of === 'celsius' ? ACTS.temperature : ACTS.light, value: `analogRead(${out.word})`, into: ['int', names.local('value')] }] };
+};
+
 /** The lights of the micro:bit. */
 const grid: Maker = (_part, names) => {
   const it = names.object('Adafruit_Microbit_Matrix', 'microbit');
@@ -98,4 +105,4 @@ const motion: Maker = (_part, names) => {
   return { include: ['Wire.h', 'LSM303AGR_ACC_Sensor.h'], object: it, top: `LSM303AGR_ACC_Sensor ${it.name}(&Wire1);`, setup: `Wire1.begin();\n${it.name}.begin();\n${it.name}.Enable();`, acts: [{ say: ACTS.motion, code: `int32_t ${axes}[3];\n${it.name}.GetAxes(${axes});` }] };
 };
 
-export const SLOTS: Record<string, Maker> = { 'sd-card': slot, 'i2s-mic': ear, 'pin-microphone': voltage, 'light-grid': grid, lsm303agr: motion };
+export const SLOTS: Record<string, Maker> = { 'sd-card': slot, 'i2s-mic': ear, 'pin-microphone': voltage, 'pin-sensor': plain, 'light-grid': grid, lsm303agr: motion };

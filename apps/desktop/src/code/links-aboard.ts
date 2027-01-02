@@ -4,6 +4,7 @@ import { ACTS, LIST } from '../texts-links-code.ts';
 import { HELLO, inked, lettersFor, painted } from './links-chips.ts';
 import { jobOf, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { constantFor } from './links-read.ts';
+import { playground } from './links-playground.ts';
 import { SLOTS } from './links-slots.ts';
 import { hex, wire, type Act, type Kit, type Maker, type Names, type Part } from './links-kit.ts';
 import { mask } from './weave.ts';
@@ -18,6 +19,7 @@ const WORDS: [RegExp, string][] = [
   [/^(?:mpu|bmi|lsm|qmi)/, 'hareket ivme egim sensor motion tilt imu gyro accelerometer'],
   [/^(?:pcf8563|ds)/, 'saat zaman clock time rtc'],
   [/speaker$/, 'ses hoparlor buzzer sound speaker'],
+  [/^pin-sensor$/, 'isik sicaklik isi sensor light heat temperature'],
   [/^sd-card$/, 'kart hafiza dosya card memory file sd microsd'],
   [/(?:microphone|-mic)$/, 'ses mikrofon sound microphone mic'],
   [/^xpt2046$/, 'dokunma parmak touch finger'],
@@ -69,8 +71,9 @@ const KEYS: Record<string, Record<number, string>> = {
   'm5stack/stamp-s3': { 0: 'BtnA' },
 };
 /** What a key on the board is called in a list. Where there are several, each one has its letter or its pin. */
-export function keyName({ place, spots }: Desk, { n, word }: Spot): Text {
-  if ([...spots.values()].filter((s) => s.button && !s.hangs.length).length < 2) return LIST.boardButton;
+export function keyName({ place, spots }: Desk, { n, word, button }: Spot): Text {
+  if (button?.stays) return LIST.boardSwitch;
+  if ([...spots.values()].filter((s) => s.button && !s.button.stays && !s.hangs.length).length < 2) return LIST.boardButton;
   const key = KEYS[place.item.id]?.[n]?.slice(3);
   return key === 'PWR' ? LIST.boardPower : LIST.boardKey(key ?? word);
 }
@@ -309,7 +312,7 @@ const MOVES: Record<string, Maker> = { 'h-bridges': motors, 'half-bridges': moto
 const OTHERS: Record<string, Maker> = { ...SLOTS, xpt2046: touch, 'board-matrix': lamps, ssd1306: oled, sh1106: oled };
 /** A chip on the board, with the library that fits this board. */
 export const aboard: Maker = (part, names) => {
-  const own = m5(part, names) ?? (part.own === 'chip' ? MOVES[kindOf(part)]?.(part, names) : undefined);
+  const own = m5(part, names) ?? playground(part, names) ?? (part.own === 'chip' ? MOVES[kindOf(part)]?.(part, names) : undefined);
   if (own || part.own !== 'chip' || names.read.python) return own;
   return (OTHERS[kindOf(part)] ?? color)(part, names);
 };

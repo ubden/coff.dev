@@ -125,17 +125,18 @@ export const pushButton = define<{ size?: number; capColor?: string }>({
   },
 });
 
-export const slideSwitch = define<{ w: number; h: number }>({
+/** `bare`: without its lever, for a switch whose lever is a shape of its own that a hand moves. */
+export const slideSwitch = define<{ w: number; h: number; bare?: boolean }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.2, 4);
     pen.block(-p.w / 2, -p.h / 2, p.w, p.h, '#c3c8cd', { r: 0.25, depth: 0.2 });
     pen.rect(-p.w * 0.3, -p.h * 0.28, p.w * 0.6, p.h * 0.56, { r: 0.2, fill: '#0e1012' });
-    pen.block(-p.w * 0.28, -p.h * 0.24, p.w * 0.26, p.h * 0.48, '#2b2f33', { r: 0.15 });
+    if (!p.bare) pen.block(-p.w * 0.28, -p.h * 0.24, p.w * 0.26, p.h * 0.48, '#2b2f33', { r: 0.15 });
   },
   solids: (p) => [
     { body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 3.5], material: 'metal' },
-    { body: 'box', at: [-p.w * 0.15, 0], size: [p.w * 0.24, p.h * 0.44], z: [3.5, 7], material: 'plastic-black' },
+    ...(p.bare ? [] : [{ body: 'box' as const, at: [-p.w * 0.15, 0] as [number, number], size: [p.w * 0.24, p.h * 0.44] as [number, number], z: [3.5, 7] as [number, number], material: 'plastic-black' as const }]),
   ],
 });
 

@@ -18,7 +18,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'bridges', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'infrared', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'also', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
 const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'lights', 'turned', 'switched', 'supply'];
 /** Chips aboard that need neither I2C nor SPI. */
-const BY_PINS = new Set(['light-grid', 'board-matrix', 'pin-speaker', 'pin-microphone', 'bit-microphone', 'i2s-mic', 'st7789-eight']);
+const BY_PINS = new Set(['light-grid', 'board-matrix', 'pin-speaker', 'pin-microphone', 'pin-sensor', 'bit-microphone', 'i2s-mic', 'st7789-eight']);
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'cut', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
@@ -285,7 +285,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     const legs = Object.entries(chip.legs ?? {});
     for (const [leg, id] of legs) if (!there(id)) bad(where, `"${leg}" is joined to "${id}", which is neither a pin nor in "internal"`);
     for (const [leg, id] of legs) if (legs.some(([other, same]) => other < leg && same === id)) bad(where, `two legs are joined to "${id}"`);
-    checkWorks(chip.works, new Set([...Object.keys(chip.legs ?? {}), ...(drives ? ['VCC'] : [])]), new Set(), (what) => bad(where, what));
+    checkWorks(chip.works, new Set([...Object.keys(chip.legs ?? {}), ...(drives ? ['VCC'] : [])]), new Set(item.senses?.map((s) => s.id)), (what) => bad(where, what));
     cites(where, chip.works.source);
     for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
     if (chip.i2c) cites(where, chip.i2c.source);
@@ -417,7 +417,7 @@ function checkHand(item: Item, shape: Shape, pins: ReadonlySet<string>, bad: (wh
   const senses = (item.senses ?? []).map((s): string => s.id);
   if ((does === 'press' || does === 'flip') && what !== undefined && /^\d+$/.test(what)) {
     if (Number(what) >= contacts) bad(`"hand" names contact ${what}, there are ${contacts}`);
-  } else if (does === 'press' && what !== undefined) {
+  } else if ((does === 'press' || does === 'flip') && what !== undefined) {
     if (item.kind !== 'board') bad('"hand" can only press a pin on a board; a part names one of its contacts');
     else if (!pins.has(what) && !item.internal?.includes(what)) bad(`"hand" presses the unknown pin "${what}"`);
   } else if (does === 'flip' && what === undefined) {

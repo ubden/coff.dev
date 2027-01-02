@@ -1119,7 +1119,7 @@ function nameOf(board: Board, item: Item, pin: number, python: boolean): string 
   const { family } = board.chip;
   if (family === 'esp32' && !/^(?:seeed|dfrobot|deneyap)/.test(item.id) && item.id !== 'arduino/nano-esp32') return String(pin);
   if (family === 'rp2040' && !/^seeed/.test(item.id)) return String(pin);
-  if (item.id === 'arduino/nano-esp32' || !/^(?:seeed|dfrobot|deneyap|wemos|nodemcu|stmicroelectronics)/.test(item.id)) return names.find((x) => /^(?:A\d+|P[A-H]\d+)$/.test(x)) ?? String(pin);
+  if (item.id === 'arduino/nano-esp32' || !/^(?:seeed|dfrobot|deneyap|wemos|nodemcu|stmicroelectronics)/.test(item.id)) return names.find((x) => /^(?:A\d+|P[A-H]\d+)$/.test(x)) ?? board.ids.get(pin)?.find((id) => /^A\d+$/.test(id) && board.macros[id] === `${pin}`) ?? String(pin);
   return names.find((x) => /^D\d+$/.test(x)) ?? names.find((x) => /^(?:A\d+|P[A-H]\d+)$/.test(x)) ?? String(pin);
 }
 

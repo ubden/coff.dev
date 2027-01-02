@@ -304,3 +304,34 @@ describe('an OLED on SPI', () => {
     expect(draws(small('arduino/uno-r3', 'arduino', other), EMPTY)).toContain('128, 64, MOSI_PIN, SCK_PIN,');
   });
 });
+
+describe.each(['adafruit/circuit-playground-express', 'adafruit/circuit-playground-bluefruit'])('%s behind @', (board) => {
+  const place = desk(board, {}, []);
+
+  it('has its own library for all that sits on it', () => {
+    const all = rows(place, EMPTY);
+    for (const name of ['@Switch-on-the-board', '@Button-4-on-the-board', '@The-light-sensor-on-the-board']) expect(all.join(' ')).toContain(name.replace('@The-light', '@Light').replace('4', '').split('-on')[0]!.replace('Button-', 'Button'));
+    const source = of(board, '@Light-sensor', 'read the light', BEGINS);
+    expect(source).toContain('#include <Adafruit_CircuitPlayground.h>');
+    expect(source).toContain('CircuitPlayground.begin();');
+  });
+  it.each([
+    ['@Light-sensor', 'read the light', { lux: 1000 }, /^(4[2-9]\d)\b/],
+    ['@Temperature-sensor', 'read the temperature', { celsius: 30 }, /^(2[5-9]|30)\./],
+    ['@Motion-sensor', 'read the acceleration', { roll: 180 }, undefined],
+    ['@Microphone', 'read how loud it is around the board', { loudness: 80 }, /^10\d\./],
+  ] as const)('%s: %s', (words, say, sense, text) => {
+    const made = of(board, words, say).replace('CircuitPlayground.begin();', 'CircuitPlayground.begin();\n  Serial.begin(115200);');
+    const [, name] = /(?:int|float) (\w+) = CircuitPlayground/.exec(made)!;
+    const t = run(place, made.replace(/\n\}\n$/, `\n  Serial.println(${name});\n}\n`), 0.1);
+    t.rig.bench.setHands(new Map([['board', { sense }]]));
+    t.rig.run(0.4);
+    if (text) expect(t.text().split('\n').at(-2)).toMatch(text);
+    expect(t.notes()).toEqual([]);
+  });
+  it('asks a program without the library in its own way', () => {
+    const source = of(board, '@Light-sensor', 'read the light', 'void setup() {\n}\n\nvoid loop() {\n  int a = analogRead(A1);\n  @\n}\n');
+    expect(source).toContain('analogRead(A8)');
+    expect(source).not.toContain('CircuitPlayground');
+  });
+});

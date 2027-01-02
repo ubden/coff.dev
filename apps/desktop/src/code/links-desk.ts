@@ -48,7 +48,8 @@ export interface Spot {
   hidden: boolean;
   /** Something that is part of the board itself. */
   light?: { low: boolean; color: boolean };
-  button?: { pulled: boolean; high: boolean };
+  /** `stays`: a switch with a lever, which keeps its side when nobody holds it. */
+  button?: { pulled: boolean; high: boolean; stays?: true };
 }
 
 export interface Desk {
@@ -106,7 +107,7 @@ function look(place: Place): Desk | undefined {
     const button = ids.map((id) => buttons.get(id)).find(Boolean);
     if (light) spot.light = light;
     if (button) {
-      spot.button = { pulled: button.pulled, high: button.high };
+      spot.button = { pulled: button.pulled, high: button.high, ...(button.stays && { stays: true }) };
       if (button.pulled) spot[button.high ? 'down' : 'up'] = true;
     }
     for (const id of ids) follow(spot, circuit.at(place.board, id), place.board.uid, circuit);
@@ -355,7 +356,7 @@ export function spotText(desk: Desk, spot: Spot): Text | undefined {
   const all = spot.hangs.map((h) => hangText(desk, h));
   if (all.length) return all.length > 3 ? t(`${all[0]!.tr} ve ${all.length - 1} parça daha`, `${all[0]!.en} and ${all.length - 1} more parts`) : t(all.map((x) => x.tr).join(' + '), all.map((x) => x.en).join(' + '));
   if (spot.light) return spot.light.color ? t('karttaki renkli ışık', 'colour light on the board') : t('karttaki ışık', 'light on the board');
-  if (spot.button) return t('karttaki düğme', 'button on the board');
+  if (spot.button) return spot.button.stays ? t('karttaki anahtar', 'switch on the board') : t('karttaki düğme', 'button on the board');
   return undefined;
 }
 

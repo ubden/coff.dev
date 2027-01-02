@@ -1,0 +1,157 @@
+{
+ "id": "four-degrees-too-cold",
+ "order": 1315,
+ "minutes": 15,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Termometre neden 4 derece soğuk?",
+  "en": "Why is it 4 degrees too cold?"
+ },
+ "summary": {
+  "tr": "Aynı sensör, aynı oda, iki ayrı sonuç: kartın anahtarı, ölçünün neye göre yapıldığını değiştirir.",
+  "en": "One sensor, one room, two answers: the switch on the board changes what the voltage is measured against."
+ },
+ "project": {
+  "format": 1,
+  "name": "Why is it 4 degrees too cold?",
+  "items": [
+   {
+    "uid": "cpb",
+    "item": "adafruit/circuit-playground-bluefruit",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yanlış sonucu gör",
+    "en": "See the wrong answer"
+   },
+   "text": {
+    "tr": "Kartı USB'ye tak ve programı başlat. Oda 25 derece iken seri ekran 20,7 yazar, dört kırmızı ışık yanar. Sensör bozuk değildir.",
+    "en": "Plug the board into USB and start the program. In a room of 25 degrees the serial window says 20.7 and four red lights glow. The sensor is not broken."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sensör bir oran verir",
+    "en": "The sensor gives a share"
+   },
+   "text": {
+    "tr": "Sıcaklık sensörü ile 10 kΩ bir direnç 3,3 V'u paylaşır. 25 derecede ikisi eşittir, A9'da yarısı, 1,65 V durur. Kütüphane bu yüzden \"okunan sayı tam ölçeğin yarısı mı?\" diye bakar.",
+    "en": "The temperature sensor and a 10 kΩ resistor share the 3.3 V. At 25 degrees both are equal, and half of it, 1.65 V, stands at A9. So the library asks: is the number half of the full scale?"
+   }
+  },
+  {
+   "title": {
+    "tr": "Ölçek başka",
+    "en": "The scale is another one"
+   },
+   "text": {
+    "tr": "Bu kartın çipi kendiliğinden 3,6 V'a göre ölçer. 1,65 V bu ölçekte yarı değil, yüzde 46'dır: 1024 yerine 469 okunur ve kütüphane daha soğuk bir oda hesaplar.",
+    "en": "On its own, the chip of this board measures against 3.6 V. On that scale 1.65 V is not half but 46 percent: the program reads 469 instead of 512, and the library works out a colder room."
+   }
+  },
+  {
+   "title": {
+    "tr": "Anahtarı it",
+    "en": "Push the switch"
+   },
+   "text": {
+    "tr": "Ortadaki küçük anahtarı sağa it. analogReference(AR_VDD4) ölçüyü kartın kendi 3,3 V'una göre yaptırır: sonuç 25,1 olur, sekiz yeşil ışık yanar. Kendi programında bu satırı setup() içine yaz.",
+    "en": "Push the small switch in the middle to the right. analogReference(AR_VDD4) measures against the 3.3 V of the board itself: the answer is 25.1 and eight green lights glow. In a program of your own, write this line in setup()."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_CircuitPlayground.h>\n\nconst int COLDEST = 17;              // ilk ışık 18 derecede yanar\n\nvoid setup() {\n  Serial.begin(115200);\n  CircuitPlayground.begin();\n}\n\nvoid loop() {\n  bool repaired = !CircuitPlayground.slideSwitch();\n  if (repaired) {\n    analogReference(AR_VDD4);        // 3,3 V'a göre, sensör gibi\n  } else {\n    analogReference(AR_DEFAULT);     // 3,6 V'a göre\n  }\n\n  float degrees = CircuitPlayground.temperature();\n  Serial.print(repaired ? \"3,3 V'a göre: \" : \"3,6 V'a göre: \");\n  Serial.println(degrees, 1);\n\n  int count = constrain(round(degrees) - COLDEST, 0, 10);\n  CircuitPlayground.clearPixels();\n  for (int i = 0; i < count; i++) {\n    CircuitPlayground.setPixelColor(i, repaired ? 0x00FF00 : 0xFF0000);\n  }\n  delay(500);\n}\n",
+  "en": "#include <Adafruit_CircuitPlayground.h>\n\nconst int COLDEST = 17;              // the first light glows at 18 degrees\n\nvoid setup() {\n  Serial.begin(115200);\n  CircuitPlayground.begin();\n}\n\nvoid loop() {\n  bool repaired = !CircuitPlayground.slideSwitch();\n  if (repaired) {\n    analogReference(AR_VDD4);        // against 3.3 V, like the sensor\n  } else {\n    analogReference(AR_DEFAULT);     // against 3.6 V\n  }\n\n  float degrees = CircuitPlayground.temperature();\n  Serial.print(repaired ? \"against 3.3 V: \" : \"against 3.6 V: \");\n  Serial.println(degrees, 1);\n\n  int count = constrain(round(degrees) - COLDEST, 0, 10);\n  CircuitPlayground.clearPixels();\n  for (int i = 0; i < count; i++) {\n    CircuitPlayground.setPixelColor(i, repaired ? 0x00FF00 : 0xFF0000);\n  }\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno'da da böyle olur mu?",
+    "en": "Does this happen on an Uno too?"
+   },
+   "answer": {
+    "tr": "Hayır. Uno kendi besleme gerilimine göre ölçer. Sensör de aynı gerilimden beslenirse oran hep doğru kalır, USB 4,8 V verse bile.",
+    "en": "No. An Uno measures against its own supply. If the sensor is fed from the same voltage, the share stays right, even when the USB gives only 4.8 V."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cpb": {
+     "sense": {
+      "celsius": 25
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "against 3.6 V: 20.7",
+   "lit": {
+    "cpb.3": "#ff0000",
+    "cpb.4": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D7"
+     ],
+     "sense": {
+      "celsius": 25
+     }
+    }
+   },
+   "run": 1,
+   "said": "against 3.3 V: 25.1",
+   "lit": {
+    "cpb.7": "#00ff00",
+    "cpb.8": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D7"
+     ],
+     "sense": {
+      "celsius": 21
+     }
+    }
+   },
+   "run": 1,
+   "said": "against 3.3 V: 21",
+   "lit": {
+    "cpb.3": "#00ff00",
+    "cpb.4": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [],
+     "sense": {
+      "celsius": 21
+     }
+    }
+   },
+   "run": 1,
+   "said": "against 3.6 V: 1",
+   "lit": {
+    "cpb.0": false
+   }
+  }
+ ]
+}

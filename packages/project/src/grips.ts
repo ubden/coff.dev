@@ -6,7 +6,7 @@ export interface Grip extends HandPlace {
   does: 'press' | 'flip' | 'turn' | 'stick' | 'feel' | 'touch' | 'finger' | 'reset';
   /** Place in the list of contacts. */
   contact?: number;
-  /** Pin of a board that a button on it connects to ground, or to the supply when it is `high`. With `touch` the pin that feels the finger. */
+  /** Pin of a board that a button or a lever on it connects to ground, or to the supply when it is `high`. With `touch` the pin that feels the finger. */
   pin?: string;
   sense?: SenseName;
   /** What the sense is while the finger is there, 1 unless it says so. */
@@ -23,7 +23,7 @@ export function itemGrips(item: Item, props: PropValues = {}): Grip[] {
 function readHand(hand: HandSpot): Pick<Grip, 'does' | 'contact' | 'pin' | 'sense' | 'level'> {
   const [does, what] = hand.split(/:(.*)/s) as [Grip['does'], string | undefined];
   if (does === 'press') return /^\d+$/.test(what!) ? { does, contact: Number(what) } : { does, pin: what! };
-  if (does === 'flip') return { does, contact: Number(what ?? 1) };
+  if (does === 'flip') return what === undefined || /^\d+$/.test(what) ? { does, contact: Number(what ?? 1) } : { does, pin: what };
   if (does === 'touch') return { does, pin: what! };
   const [sense, level] = what?.split('=') ?? [];
   return sense === undefined ? { does } : { does, sense: sense as SenseName, ...(level !== undefined && { level: Number(level) }) };
@@ -51,8 +51,12 @@ export function pressed(item: Item): number[] {
   return (item.contacts ?? []).flatMap(([a], i) => (turned.includes(a) ? [] : [i]));
 }
 
-/** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is the other way round. */
-export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ does, pin, pulled = false, high = false }) => (does !== 'press' || pin === undefined ? [] : [{ pin, pulled, high }]));
+/**
+ * Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is
+ * the other way round. `stays`: the lever of a switch, which a hand pushes to one end or to the other.
+ */
+export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean; stays?: true }[] =>
+  itemGrips(item).flatMap(({ does, pin, pulled = false, high = false }) => ((does !== 'press' && does !== 'flip') || pin === undefined ? [] : [{ pin, pulled, high, ...(does === 'flip' && { stays: true as const }) }]));
 
 /** Gold pads on a board that a finger can touch, and whether a resistor next to them pulls them up. */
 export const padsOf = (item: Item): { pin: string; pulled: boolean }[] => itemGrips(item).flatMap(({ does, pin, pulled = false }) => (does === 'touch' ? [{ pin: pin!, pulled }] : []));

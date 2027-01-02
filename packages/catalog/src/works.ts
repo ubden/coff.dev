@@ -46,7 +46,7 @@ export interface Works {
   open?: string[];
   /** Strength of the outputs at one supply voltage or at several. */
   drive?: Drive[];
-  /** For "sensor": what its output pins show. For "load-cell": how far `up` comes above `down`, as a share of its supply. */
+  /** For "sensor" and "pin-sensor": what its output pins show. For "load-cell": how far `up` comes above `down`, as a share of its supply. */
   gives?: Record<string, Gives>;
   /** For "sensor": plus and minus of the light that it looks at, where the item has one. Without it the sensor is dark, as if it felt its largest value. */
   lamp?: [plus: string, minus: string];
@@ -500,6 +500,8 @@ export const DEVICES = {
   'light-grid': { rows: 'many', columns: 'many' },
   /** A microphone that hears while `power` is 1. */
   'pin-microphone': { power: 'maybe', out: 'one' },
+  /** Only for `aboard`: a resistor or a light cell that gives a pin of the board its voltage, see `gives`. */
+  'pin-sensor': { out: 'one' },
   'fram-spi': { select: 'one', protect: 'maybe', hold: 'maybe' },
   /** Two inputs that are measured against the supply, with 10 bits and with 12. */
   mcp3002: { select: 'one', in: 'many' },
@@ -589,7 +591,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const id of works.open ?? []) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
   if (works.glass !== undefined && (works.glass !== 'ips' || works.as !== 'st7735')) bad('"glass" is "ips" and belongs to "st7735"');
   if (NEEDS_DRIVE.has(works.as) && !works.drive?.length) bad('"drive" is missing');
-  if (['sensor', 'load-cell'].includes(works.as) !== !!works.gives) bad('"gives" belongs to the behaviours "sensor" and "load-cell"');
+  if (['sensor', 'load-cell', 'pin-sensor'].includes(works.as) !== !!works.gives) bad('"gives" belongs to the behaviours "sensor", "load-cell" and "pin-sensor"');
   if (works.lamp && (works.as !== 'sensor' || works.lamp.length !== 2 || works.lamp.some((id) => !pins.has(id)))) bad('"lamp" belongs to a "sensor" and names two pins');
   if (works.as === 'load-cell' && (Object.keys(works.gives ?? {}).join() !== jobOf(works, 'up')[0] || !Object.values(works.gives ?? {}).every((g) => g.share))) bad('"gives" of a "load-cell" tells the share of the supply at the pin "up"');
   if (works.as === 'hx711' && (jobOf(works, 'cell').length % 2 || !!jobOf(works, 'cell').length !== !!jobOf(works, 'excite').length)) bad('"cell" has plus and minus of each input, and goes together with "excite"');

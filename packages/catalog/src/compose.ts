@@ -203,10 +203,10 @@ export function itemScreens(item: Item, values: PropValues = {}): (Screen & { ro
   });
 }
 
-/** The contact in "press:2" and "flip:2". */
-const contactOf = (hand: HandSpot | undefined): number | undefined => {
-  const n = /^(?:press|flip):(\d+)$/.exec(hand ?? '')?.[1];
-  return n === undefined ? undefined : Number(n);
+/** The contact in "press:2" and "flip:2", or the pin of a board in "flip:D7". */
+const contactOf = (hand: HandSpot | undefined): number | string | undefined => {
+  const what = /^(?:press|flip):(.+)$/.exec(hand ?? '')?.[1];
+  return what !== undefined && /^\d+$/.test(what) ? Number(what) : what;
 };
 
 /** A place on an item where a hand can do something. */

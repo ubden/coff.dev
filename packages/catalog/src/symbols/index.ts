@@ -95,14 +95,14 @@ type ParamsOf<K extends SymbolName> = (typeof SYMBOLS)[K] extends SymbolDef<infe
 /**
  * What a hand does at this place while the power is on:
  * - `press:0` holds the first contact closed, `press:GPIO0` connects this pin of a board to ground, `keys` has a contact for each key;
- * - `flip:0` changes a contact over, `flip` a switch with two ways;
+ * - `flip:0` changes a contact over, `flip` a switch with two ways; `flip:D7` is a lever on a board that stays where it is, and connects this pin to ground at its other end;
  * - `turn` turns the knob of a potentiometer, `turn:notches` one that a chip counts;
  * - `stick` pushes a stick to the side or down, `feel:touch` lays a finger on a sensor, `finger` one on a display;
  * - `feel:keys=3` is the third button of a chip that counts its buttons itself;
  * - `touch:P0` lays a finger on a gold pad of a board whose program feels for one;
  * - `reset` starts the program of the board again.
  */
-export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}` | `feel:${SenseName}=${number}` | `touch:${string}`;
+export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${string}` | `turn:${SenseName}` | `feel:${SenseName}` | `feel:${SenseName}=${number}` | `touch:${string}`;
 
 interface Placed {
   at: Point;

@@ -36,7 +36,7 @@ export interface Turning {
   draw(pen: Pen): void;
   solids: Solid[];
   /** It moves by this many millimetres when a contact changes over, as the lever of a switch does, or when a coil pulls: that is contact 0 of a solenoid. */
-  slides?: { by: [number, number]; contact: number };
+  slides?: { by: [number, number]; /** A place in the list of contacts, or the pin of a board. */ contact: number | string };
   /** It leans this many millimetres to every side, as a stick does. */
   leans?: number;
 }

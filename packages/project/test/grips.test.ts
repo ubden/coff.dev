@@ -29,6 +29,10 @@ describe('grips', () => {
     expect(itemGrips(part('generic/rotary-encoder-ky-040'))).toMatchObject([{ does: 'turn', sense: 'notches' }]);
     expect(itemGrips(part('generic/joystick-ky-023'))).toMatchObject([{ does: 'stick' }]);
     expect(itemGrips(part('generic/slide-switch'))).toMatchObject([{ does: 'flip', contact: 1 }]);
+    // The switch on a board joins a pin of its own with ground, and nobody has to hold it.
+    const round = board('adafruit/circuit-playground-express');
+    expect(itemGrips(round).filter((g) => g.does === 'flip')).toMatchObject([{ does: 'flip', pin: 'D7' }]);
+    expect(buttonsOf(round).filter((b) => b.stays).map((b) => b.pin)).toEqual(['D7']);
     expect(itemGrips(part('generic/resistor'))).toEqual([]);
   });
 

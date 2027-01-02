@@ -780,7 +780,8 @@ export const CORE: Library = {
     'int analogRead(uint8_t pin)': analogRead,
     'void analogWrite(uint8_t pin, int value)': analogWrite,
     'void analogReference(uint8_t mode)': (m: Machine, mode: number) => {
-      const { family, model } = m.world.chip;
+      const { family, model, ranges } = m.world.chip;
+      if (ranges) memory(m).against = ranges[mode];
       // The Mega has two voltages of its own, the others have one.
       if (family === 'avr') memory(m).against = mode === 0 ? 'pin' : mode === 1 ? undefined : mode === 2 || model !== 'atmega2560' ? (model === 'atmega32u4' ? 2.56 : 1.1) : 2.56;
     },

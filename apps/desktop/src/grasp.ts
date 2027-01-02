@@ -95,6 +95,11 @@ export function grasp({ run, uid, item, grip, at, keep, finger, hands, setHands 
       return press(!!mine?.touched?.includes(pin), (down) => setHands((all) => withTouched(all, uid, pin, down)));
     }
     case 'flip':
+      // The lever of a switch on a board stays where it is pushed.
+      if (grip.pin !== undefined) {
+        setHands((all) => withPressed(all, uid, grip.pin!, !mine?.pressed?.includes(grip.pin!)));
+        return NOTHING;
+      }
       setHands((all) => withContact(all, uid, grip.contact!, !mine?.closed?.includes(grip.contact!)));
       return NOTHING;
     case 'feel': {
