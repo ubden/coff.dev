@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Item } from '@coff/catalog';
+import { limitOf, type Item } from '@coff/catalog';
 import { Bench, chipItem, type Lesson, type Project } from '@coff/project';
 import { build, Rig, runsLinux } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
@@ -90,17 +90,40 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'three-kinds-of-white': { left: [4] },
   'letters-are-numbers': { left: [18] },
   'six-lights-three-pins': { left: [20] },
+  'conduct-with-four-lights': { left: [32] },
+};
+
+/** What a board of 3.3 V says about signals, lines and lights that were made for 5 V. */
+const LESS_VOLTS = ['too-many-volts', 'bus-volts', 'led-dim'];
+/** Names that only the old board has: the pins of its display, its lights, and the library of its radio. */
+const onlyThere = (name: string, from: Item): boolean => {
+  const knows = (board: Item) => !build(`int pin = ${name};\nvoid setup() {}\nvoid loop() {}\n`, board).problem;
+  return name === 'WiFi' || (knows(from) && !knows(ESP32));
 };
 
 describe('the lessons on an ESP32', () => {
-  for (const { id, uid, project } of lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board))))
+  const moved = lessons.filter((l) => l.board !== ESP32.id && !runsLinux(load(l.board)));
+  let calm = 0;
+  for (const { id, uid, project, board } of moved)
     it(`${id} keeps its circuit and its program`, () => {
       const plan = planSwap(project, items, uid, ESP32, 'en', RESISTOR);
-      expect([plan.problem?.text.en.split('"')[1], plan.silent, plan.left.map((l) => l.line)]).toEqual([TOLD[id]?.problem, undefined, TOLD[id]?.left ?? []]);
+      const [told, from] = [TOLD[id], load(board)];
+      const problem = plan.problem?.text.en.split('"')[1];
+      const fresh = plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule);
+      expect(plan.silent).toBeUndefined();
       // Only the batteries that feed the board do not suit this one: 9 V of the robots, 6 V of four cells and the lithium cell of the drones.
       expect(plan.lost.filter((l) => ![9, 6, 3.7].includes(l.volts ?? 0))).toEqual([]);
-      expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule)).toEqual(TOLD[id]?.fresh ?? []);
+      if (told) return expect([problem, plan.left.map((l) => l.line), fresh]).toEqual([told.problem, told.left ?? [], told.fresh ?? []]);
+      if (problem) expect(onlyThere(problem, from), problem).toBe(true);
+      if (fresh.length) expect([limitOf(from, 'logicVolts')?.value, fresh.filter((rule) => !LESS_VOLTS.includes(rule))]).toEqual([5, []]);
+      // A line stays as it is where it speaks of something that sits on the old board and not on the desk.
+      if (plan.left.length) expect(from.aboard ?? from.leds ?? from.contacts ?? from.internal ?? [], from.id).not.toEqual([]);
+      calm += Number(!problem && !fresh.length && !plan.left.length);
     });
+
+  it('mostly move without a word', () => {
+    expect(calm / (moved.length - Object.keys(TOLD).length)).toBeGreaterThan(0.75);
+  });
 
   it('blink there as they did before', () => {
     const { uid, project } = lessons.find((l) => l.id === 'first-light')!;

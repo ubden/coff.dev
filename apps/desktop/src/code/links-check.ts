@@ -531,15 +531,18 @@ function bus(read: Read, say: Say): void {
   const [sda, scl] = [desk.spots.get(lines.sda ?? -1), desk.spots.get(lines.scl ?? -1)];
   if (!sda || !scl) return;
   const all = onBus(desk).filter((p) => pins.called.some((c) => c.address === p.address || speaksTo(c.by, p.item)) || pins.objects.some((o) => speaksTo(o.of, p.item)));
-  const part = all.find((p) => p.sda !== sda || p.scl !== scl);
+  // On an STM32 one hole has two numbers.
+  const hole = (a: Spot, b: Spot) => a.ids[0] === b.ids[0];
+  const fine = (p: (typeof all)[number]) => hole(p.sda, sda) && hole(p.scl, scl);
+  const part = all.find((p) => !fine(p));
   // Some of them on the usual pins: then the wires of the others are wrong, and which ones only a person knows.
-  if (!part || all.some((p) => p.sda === sda && p.scl === scl)) return;
+  if (!part || all.some(fine)) return;
   const name = desk.names.get(part.placed.uid)!;
   const shows: End[] = [...endsOf(desk, part.sda), ...endsOf(desk, part.scl)];
   const begin = /\bWire\s*\.\s*begin\s*\(\s*\)/.exec(source);
   const at = begin?.index ?? pins.called[0]?.at ?? source.search(/\bWire\b/);
   const length = begin ? begin[0].length : /^\w*/.exec(source.slice(at))![0].length;
-  const swapped = part.sda === scl && part.scl === sda;
+  const swapped = hole(part.sda, scl) && hole(part.scl, sda);
   const free = (family === 'esp32' || family === 'esp8266' || family === 'rp2040') && able(desk, part.sda, 'sda') && able(desk, part.scl, 'scl');
   const lines_ = family === 'rp2040' ? [`Wire.setSDA(${part.sda.word});`, `Wire.setSCL(${part.scl.word});`, 'Wire.begin();'] : [`Wire.begin(${part.sda.word}, ${part.scl.word});`];
   const indent = begin ? /[^\S\n]*$/.exec(source.slice(0, begin.index))![0] : '';

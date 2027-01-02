@@ -3,6 +3,7 @@ import { build, readPins, Rig } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { fromMismatch, noted } from '../src/code/cm-findings.ts';
 import { mismatches } from '../src/code/links-check.ts';
+import { deskOf } from '../src/code/links-desk.ts';
 import type { Place } from '../src/code/types.ts';
 import { apply, desk, lesson, ownPlaces, LESSONS, rewired } from './code-links-place.ts';
 
@@ -32,6 +33,9 @@ function repaired(source: string, place: Place): string {
   return next;
 }
 
+/** Lessons that show what a mistake does, with a part of what is said about it. */
+const ON_PURPOSE: Record<string, string> = { 'not-every-pin-can-dim': 'Pin D3 cannot set how strong a signal is' };
+
 describe('programs of the lessons', () => {
   it('fit their circuits, in both languages and on every board', () => {
     let count = 0;
@@ -39,7 +43,9 @@ describe('programs of the lessons', () => {
       const { places, code } = lesson(id);
       for (const place of code ? places : []) for (const lang of ['tr', 'en'] as const) {
         count++;
-        expect(mismatches(code![lang], place).map((m) => `${id} ${m.line}: ${m.text.en}`)).toEqual([]);
+        const all = mismatches(code![lang], place).map((m) => `${id} ${m.line}: ${m.text.en}`);
+        if (ON_PURPOSE[id]) expect([all.length, all[0]]).toEqual([1, expect.stringContaining(ON_PURPOSE[id])]);
+        else expect(all).toEqual([]);
       }
     }
     expect(count).toBeGreaterThan(150);
@@ -271,8 +277,10 @@ describe('any number that is off by one', () => {
       const { place, code, more } = lesson(id);
       if (!code) continue;
       const good = code.en;
-      const written = new Map(readPins(good, place.item, place.language === 'python' ? 'python' : undefined)!.asks.flatMap((a) => a.pins).filter((p) => !p.loop).map((p) => [p.at, p.length]));
-      for (const [at, length] of written) {
+      const written = new Map(readPins(good, place.item, place.language === 'python' ? 'python' : undefined)!.asks.flatMap((a) => a.pins).filter((p) => !p.loop).map((p) => [p.at, p]));
+      for (const [at, { length, pin }] of written) {
+        // Only the wires on the desk tell what a pin is for.
+        if (!deskOf(place)!.spots.get(pin)?.hangs.length) continue;
         const word = good.slice(at, at + length);
         // Noise for random numbers comes from any open pin, so no number is wrong there.
         if (!/^A?\d+$/.test(word) || /randomSeed\s*\(\s*analogRead\s*\($/.test(good.slice(0, at))) continue;
