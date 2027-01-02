@@ -218,6 +218,17 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
     const made = m[4] ? (m[3] ? libraries.get(m[3])?.makes(m[4]) : classes.get(m[4])?.()) : start && can(start);
     if (made) members.set(m[1]!, made);
   }
+  // What a list is made of: `leds = [Pin(n, Pin.OUT) for n in PINS]`, `rooms.append(Room())`. It stands behind `leds[0].` and behind the name of `for led in leds:`.
+  // Only for what is offered: a list may hold other things too, so nothing is called wrong because of it.
+  const made = new Map<string, Members>();
+  const pieces = (of: (name: string) => Members | undefined, only?: ReadonlySet<string>): void => {
+    for (const m of bare.matchAll(/([\p{L}_][\p{L}\p{N}_]*)[ \t]*(?:=[ \t]*[[(]\s*|\.append\([ \t]*)(?:([\p{L}_][\p{L}\p{N}_]*)\.)?([\p{L}_][\p{L}\p{N}_]*)\(/gu)) {
+      const piece = m[2] ? libraries.get(m[2])?.makes(m[3]!) : of(m[3]!);
+      if (piece && (!only || only.has(m[3]!))) made.set(`${m[1]}[]`, piece);
+    }
+  };
+  pieces((name) => classes.get(name)?.());
+  for (const m of bare.matchAll(/([\p{L}_][\p{L}\p{N}_]*)[ \t]*=[ \t]*[[(]\s*["']/gu)) made.set(`${m[1]}[]`, can(V.STR));
   // `LAMP = pin0`: another name for something that is ready.
   if (school) for (const m of bare.matchAll(/^[ \t]*([\p{L}_][\p{L}\p{N}_]*)[ \t]*=[ \t]*(?:microbit\.)?(\w+)[ \t]*$/gmu)) if (!members.has(m[1]!) && members.has(m[2]!)) members.set(m[1]!, members.get(m[2]!)!);
   const file = school ? FEW_TEXTS : (librariesOf(chip?.family).get('io')!.open().get(three ? 'TextIOWrapper' : 'StringIO') as Class);
@@ -227,9 +238,29 @@ export function wordsForPython(source: string, item?: Item, more?: More): Words 
   for (const [name, w] of own.all) all.set(name, w);
   for (const [name, list] of own.members) members.set(name, list);
   if (own.classes.length === 1) members.set('self', own.makes.get(own.classes[0]!)!);
+  pieces((name) => own.makes.get(name), new Set(own.classes));
+  for (const m of bare.matchAll(/\bfor[ \t]+([\p{L}\p{N}_, \t]+?)[ \t]+in[ \t]+(?:(enumerate|zip)\([ \t]*)?((?:self\.)?[\p{L}_][\p{L}\p{N}_]*(?:[ \t]*,[ \t]*[\p{L}_][\p{L}\p{N}_]*)*)[ \t]*\)?[ \t]*(?::|\n|$|\])/gu)) {
+    const names = m[1]!.split(',').map((n) => n.trim());
+    const lists = m[3]!.split(',').map((n) => n.trim().replace('self.', ''));
+    if (m[2] === 'enumerate') names.shift();
+    for (const [i, name] of names.entries()) {
+      const list = lists[i] === undefined ? undefined : made.get(`${lists[i]}[]`);
+      if (list) made.set(name, list);
+    }
+  }
+  /** What stands in front of the dot: a piece of a list, or `self`. With several classes that is the one that the line stands in. */
+  const behind = (before: string): Members | undefined => {
+    const [, whole, at] = /([\p{L}_][\p{L}\p{N}_]*)(\[[^[\]]*\])?\.$/u.exec(before) ?? [];
+    if (!whole) return undefined;
+    if (at) return made.get(`${whole}[]`);
+    if (whole !== 'self') return members.has(whole) ? undefined : made.get(whole);
+    if (own.classes.length < 2) return undefined;
+    const name = [...before.matchAll(/^[ \t]*class[ \t]+([\p{L}\p{N}_]+)/gmu)].at(-1)?.[1];
+    return name === undefined ? undefined : own.makes.get(name);
+  };
   for (const [name] of [...mine, ...known]) if (!all.has(name)) all.set(name, { name, kind: 'object', ways: [`import ${name}`] });
   for (const [name] of bare.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)) if (!all.has(name) && !KEYWORDS.has(name)) all.set(name, { name, kind: 'own', ways: [] });
-  return { all, members, inside, loose };
+  return { all, members, inside, loose, behind };
 }
 
 /** Without comments, and with every text empty. */

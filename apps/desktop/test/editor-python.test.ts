@@ -69,6 +69,28 @@ describe('words of Python', () => {
     expect(offers('print("wh|")')).toEqual([]);
     expect(offers('# wh|')).toEqual([]);
   });
+  it('knows what a list is made of', () => {
+    const leds = 'from machine import Pin\nleds = [Pin(n, Pin.OUT) for n in (2, 3, 4)]\n';
+    const pin = ['value', 'on', 'off', 'high', 'low', 'toggle', 'irq', 'init'];
+    for (const line of ['leds[0].|', 'leds[i + 1].|', 'for led in leds:\n    led.|', 'for i, led in enumerate(leds):\n    led.|', 'if a: leds[-1].|']) expect(offers(leds + line), line).toEqual(pin);
+    expect(offers(`${leds}keys = [Pin(5), Pin(6)]\nfor led, key in zip(leds, keys):\n    key.to|`)).toEqual(['toggle']);
+    expect(offers('import machine\nlamps = []\nlamps.append(machine.Pin(3))\nlamps[0].to|')).toEqual(['toggle']);
+    expect(offers('names = ["a", "b"]\nnames[0].upp|')).toEqual(['upper']);
+    expect(offers('for name in ("a", "b"):\n    names.|')).toEqual([]);
+    expect(help(`${leds}leds[0].val|ue(1)`)).toMatchObject({ name: 'py Pin.value', way: 'value(x)' });
+    expect(help(`${leds}for led in leds:\n    led.val|ue(1)`)).toMatchObject({ name: 'py Pin.value', way: 'value(x)' });
+  });
+  it('calls nothing wrong in a list of different things', () => {
+    const source = 'from machine import Pin, PWM\nall = [Pin(2), PWM(Pin(3))]\nall[1].duty_u16(5)\nfor one in all:\n    one.freq(5)\n';
+    expect(strangers(source, pico)).toEqual([]);
+  });
+  it('knows which class self is', () => {
+    const two = 'class Lamp:\n    def __init__(self, pin): self.pin = pin\n    def light(self): pass\nclass Room:\n    def __init__(self):\n        self.lamps = [Lamp(1), Lamp(2)]\n    def all(self):\n        ';
+    expect(offers(`${two}self.|`).sort()).toEqual(['all', 'lamps']);
+    expect(offers(`${two}self.lamps[0].|`).sort()).toEqual(['light', 'pin']);
+    expect(offers(`${two}for lamp in self.lamps:\n            lamp.li|`)).toEqual(['light']);
+    expect(offers(two.replace('pass', 'self.|')).sort()).toEqual(['light', 'pin']);
+  });
   it('knows what the chip of the board has', () => {
     expect(offers('from machine import Pin\nled = Pin(2)\nled.hi|')).toEqual(['high']);
     expect(offers('from machine import Pin\nled = Pin(2)\nled.hi|', esp32)).toEqual([]);

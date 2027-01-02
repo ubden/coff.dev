@@ -61,11 +61,11 @@ export function callAt(source: string, at: number, python: boolean): Call | unde
     const c = bare[i]!;
     if (')]}'.includes(c)) depth++;
     else if (c === '(' && !depth) {
-      const m = /(?:([\p{L}_][\p{L}\p{N}_]*)\s*(?:\.|->)\s*|([\p{L}_][\p{L}\p{N}_]*)\s+)?([\p{L}_][\p{L}\p{N}_]*)\s*$/u.exec(bare.slice(startOfLine(bare, i), i));
+      const m = /(?:([\p{L}_][\p{L}\p{N}_]*(?:\[[^[\]]*\])?)\s*(?:\.|->)\s*|([\p{L}_][\p{L}\p{N}_]*)\s+)?([\p{L}_][\p{L}\p{N}_]*)\s*$/u.exec(bare.slice(startOfLine(bare, i), i));
       if (!m || NO_CALL.has(m[3]!) || m[2] === 'def') return undefined;
       const part = source.slice(bare.lastIndexOf(',', at - 1) > i && index ? bare.lastIndexOf(',', at - 1) + 1 : i + 1, at);
       const named = python ? /^\s*([\p{L}_][\p{L}\p{N}_]*)\s*=(?!=)/u.exec(part)?.[1] : undefined;
-      return { name: m[3]!, open: i, index, ...(m[1] && { owner: m[1] }), ...(m[2] && { type: m[2] }), ...(named && { named }) };
+      return { name: m[3]!, open: i, index, ...(m[1] && { owner: m[1].replace(/\[.*/, '[]') }), ...(m[2] && { type: m[2] }), ...(named && { named }) };
     } else if ('([{'.includes(c)) {
       if (!depth) index = 0;
       // A list as a value: go on outside of it. A block: there is no call around it.
@@ -91,14 +91,16 @@ export function signatureAt(words: Words, source: string, at: number, python: bo
   const call = callAt(source, at, python);
   if (!call) return undefined;
   const made = !python && call.type ? words.all.get(call.type) : undefined;
-  const word = made?.kind === 'class' ? made : call.owner ? words.members.get(call.owner)?.get(call.name) : words.all.get(call.name);
+  const name = source.slice(0, call.open).search(/[\p{L}\p{N}_]+\s*$/u);
+  const behind = name > 0 ? words.behind?.(source.slice(0, name))?.get(call.name) : undefined;
+  const word = made?.kind === 'class' ? made : behind ? behind : call.owner ? words.members.get(call.owner)?.get(call.name) : words.all.get(call.name);
   const ways = word?.ways.filter((w) => w.includes('(')).map((w) => paramsOf(w, python)) ?? [];
   if (!ways.length) return undefined;
   const params = ways.find((p) => p.length > call.index) ?? ways.toSorted((a, b) => b.length - a.length)[0]!;
   if (!params.length) return undefined;
   const open = params.findIndex((p) => p.name === '…');
   const now = call.named ? params.findIndex((p) => p.name === call.named) : call.index < params.length ? call.index : open;
-  return { name: word!.name, ...(call.owner && word !== made && { owner: call.owner }), params, now, open: call.open };
+  return { name: word!.name, ...(call.owner && !call.owner.endsWith('[]') && word !== made && { owner: call.owner }), params, now, open: call.open };
 }
 
 /** Values that belong to a place. The first is the usual one. */
@@ -163,7 +165,7 @@ const need = (params: Param[]): number => params.filter((p) => !p.spare).length;
 /** The command stands alone in its line and gives nothing back, so a semicolon follows. */
 function isStatement(word: Word, source: string, from: number, to: number, python: boolean): boolean {
   if (python || !word.ways.some((w) => /^(?:void|size_t) /.test(w) || w.startsWith('uint8_t attach('))) return false;
-  const before = source.slice(startOfLine(source, from), from).replace(/[\w.]*\.$|->$/, '');
+  const before = source.slice(startOfLine(source, from), from).replace(/(?:[\w.]|->|::|\[[^[\]]*\]|\([^()]*\))*(?:\.|->|::)$/, '');
   return /^\s*$/.test(before) && /^[ \t]*(?:\n|$|\/\/|\})/.test(source.slice(to));
 }
 

@@ -3,6 +3,7 @@ import { boardOf } from './board.ts';
 import type { Functions, Library } from './library.ts';
 import { MACROS } from './macros.ts';
 import { outline } from './outline.ts';
+import { namedIn, reached, type Around, type Named } from './reach.ts';
 import { LIBRARIES } from './rig.ts';
 
 /** A name a program can use, for suggestions and help. */
@@ -17,6 +18,8 @@ export interface Words {
   all: Map<string, Word>;
   /** What can stand behind the dot of an object. */
   members: Map<string, Map<string, Word>>;
+  /** What can stand behind the dot, the arrow or the `::` at the end of a text, when it is clear what stands in front of it: `lamps[2].`, `this->`. */
+  behind?: (before: string) => ReadonlyMap<string, Word> | undefined;
   /** What a module of Python brings, also one that the program does not import yet. */
   inside?: (module: string) => ReadonlyMap<string, Word> | undefined;
   /** Modules that make up names while the program runs, so that nobody can say that one is missing. */
@@ -26,8 +29,15 @@ export interface Words {
 const functions = (list: Functions | undefined, into: Map<string, Word>): Map<string, Word> => {
   for (const text of Object.keys(list ?? {})) {
     const name = /(\w+)\s*\(/.exec(text)?.[1];
-    // What ends in this way is only for the library itself.
-    if (!name || name.endsWith('_')) continue;
+    // What ends in this way is only for the library itself, and the others make a number or a text of an object without being called.
+    if (!name || name.endsWith('_') || name === 'truth' || /\bas_(?:[a-z]+|IPAddress|WiFiClient)\(\)$/.test(text)) continue;
+    // `doc["a"].as<JsonObject>()`
+    const turns = /^(\w+) (as|to|is)_(text|[A-Z]\w*)\(\)$|^(bool) (is)_([a-z]\w*)\(\)$/.exec(text);
+    if (turns && name !== 'is_ready') {
+      const to = `${turns[2] ?? turns[5]}<${(turns[3] ?? turns[6]!).replace('text', 'String')}>`;
+      into.set(to, { name: to, kind: 'function', ways: [`${turns[1] ?? turns[4]} ${to}()`] });
+      continue;
+    }
     const known = into.get(name);
     // Texts and functions have names of their own in the libraries here.
     const way = text.replace(/\btext\b/g, 'String').replace(/\bfunction\b/g, 'void (*)()').replace(/\bany\b/g, 'value').replace('value value', 'value');
@@ -48,9 +58,11 @@ function written(code: string): Written {
   let all = WRITTEN.get(code);
   if (all) return all;
   WRITTEN.set(code, (all = { classes: new Map(), objects: [...code.matchAll(/^(\w+) (\w*[A-Za-z\d]);$/gm)].map((m) => [m[2]!, m[1]!]), constants: [...code.matchAll(/^(?:#define|(?:static )?const \w+) (\w*[A-Za-z\d])\b(?!\()/gm)].map((m) => m[1]!) }));
-  for (const [, name, base, body] of code.matchAll(/^(?:template <[^>]*> )?class (\w+)(?: : public (\w+))?[^\n;]*\{\n([\s\S]*?)^\}/gm)) {
+  for (const [, name, base, body] of code.matchAll(/^(?:template <(?:[^<>]|<[^<>]*>)*> )?class (\w+)(?: : public (\w+))?[^\n;]*\{\n([\s\S]*?)^\}/gm)) {
     const can = new Map(all.classes.get(base ?? ''));
     for (const [, type, method, takes] of body!.matchAll(/^  (?:static |virtual )*(?!operator\b)([\w:<>][\w:<>,* &]*?[ *&])(\w*[A-Za-z\d])\(([^)]*)\)/gm)) {
+      // `explicit operator bool()` is no function to call.
+      if (/\boperator\b/.test(type!)) continue;
       const way = `${type}${method}(${takes})`;
       const known = can.get(method!);
       if (known?.kind === 'function' && !known.ways.includes(way)) can.set(method!, { ...known, ways: [...known.ways, way] });
@@ -80,6 +92,56 @@ function ownWords(sources: readonly string[], all: Map<string, Word>, methods: M
     const ways = kind === 'function' ? [...new Set([...(list.get(name)?.ways ?? []), way])] : [];
     list.set(name, { name, kind: 'own', ways });
   }
+}
+
+const NAMED = new Map<string, Named>();
+const named = (code: string): Named => {
+  let n = NAMED.get(code);
+  if (!n) NAMED.set(code, (n = namedIn(code)));
+  return n;
+};
+
+/** Finds what stands in front of a dot, and what it can do. */
+function behindOf(program: string, others: readonly string[], used: readonly Library[], all: ReadonlyMap<string, Word>, methods: ReadonlyMap<string, ReadonlyMap<string, Word>>): NonNullable<Words['behind']> {
+  let around: Around | undefined;
+  /** The type in front of the name, as it stands in the way it is written. */
+  const typeIn = (word: Word | undefined): string | undefined => {
+    const way = word?.ways.find((w) => w.includes('('));
+    const at = way?.search(new RegExp(`\\b${word!.name}\\(`)) ?? -1;
+    return at > 0 ? way!.slice(0, at).trim() : undefined;
+  };
+  const objects = (name: string): string | undefined => {
+    for (const lib of used) {
+      const cls = lib.objects?.[name]?.[0] ?? written(lib.code ?? '').objects.find(([n]) => n === name)?.[1];
+      if (cls) return cls;
+    }
+    return undefined;
+  };
+  return (before) => {
+    around ??= {
+      named: [...[program, ...others].map(namedIn), ...used.flatMap((lib) => (lib.code ? [named(lib.code)] : []))],
+      calls: (name) => typeIn(all.get(name)),
+      asks: (cls, name) => typeIn(methods.get(cls)?.get(name)),
+      object: objects,
+      isClass: (name) => methods.has(name) || all.get(name)?.kind === 'class',
+    };
+    const found = reached(before, around);
+    if (!found) return undefined;
+    const list = new Map<string, Word>();
+    let cls = found.cls;
+    for (let n = 0; cls !== undefined && n < 6; n++) {
+      const no = around.named.findIndex((a) => a.classes.has(cls!));
+      const made = around.named[no]?.classes.get(cls);
+      for (const [name, type] of made?.fields ?? []) {
+        if (name.endsWith('_') ? !found.inside : made!.closed.has(name) && !found.inside) continue;
+        if (!list.has(name)) list.set(name, { name, kind: no <= others.length ? 'own' : 'constant', ways: [`${type} ${name}`] });
+      }
+      for (const [name, word] of methods.get(cls) ?? []) if (!list.has(name) && name !== cls) list.set(name, word);
+      if (found.inside) for (const name of made?.closed ?? []) if (!list.has(name)) list.set(name, { name, kind: 'own', ways: [`${made!.gives.get(name) ?? ''} ${name}()`.trim()] });
+      cls = made?.from?.split('::').at(-1);
+    }
+    return list;
+  };
 }
 
 /** Names for a program that is being written. It does not have to be complete. `others`: the texts of its other files. */
@@ -142,5 +204,5 @@ export function wordsFor(item: Item, program: string, others: readonly string[] 
     const list = methods.get(m[1]!);
     if (list) members.set(m[2]!, list);
   }
-  return { all, members };
+  return { all, members, behind: behindOf(program, others, used, all, methods) };
 }

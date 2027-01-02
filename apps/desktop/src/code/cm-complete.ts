@@ -7,7 +7,7 @@ import type { Word, Words } from '@coff/sketch';
 import { COMMANDS, pythonCommand } from '../commands.ts';
 import { plainWay } from '../highlight.ts';
 import { T } from '../texts.ts';
-import { suggest, wordStart } from '../writing.ts';
+import { ownerOf, suggest, wordStart } from '../writing.ts';
 import { headersAt, patternOf, signatureAt, valuesFor } from './cm-calls.ts';
 import { el } from './cm-dom.ts';
 import type { Edit, Offer, Place } from './types.ts';
@@ -73,7 +73,7 @@ const offerItem = (o: Offer, section: CompletionSection | undefined, { text, put
 /** How a command is written and what it does. */
 export function explain(word: Word, source: string, owner: string | undefined, python: boolean, text: Helper['text']): HTMLElement | null {
   const says = COMMANDS[(word.kind === 'own' ? undefined : python ? pythonCommand(source, word.name, owner) : owner && Object.hasOwn(COMMANDS, `${owner}.${word.name}`) ? `${owner}.${word.name}` : word.name) ?? ' '];
-  const ways = [...new Set(word.ways.map((w) => (python ? w : plainWay(w))))].filter((w) => w.includes('('));
+  const ways = [...new Set(word.ways.map((w) => (python ? w : plainWay(w))))].filter((w) => w.includes('(') || (!python && /\W/.test(w)));
   if (!says && !ways.length) return null;
   return el('div', 'cm-explain', ...ways.slice(0, 3).map((w) => el('code', '', w)), ...(says ? [el('p', '', text(says))] : []));
 }
@@ -92,6 +92,8 @@ const shortWay = (w: Word, python: boolean): string => {
   if (!way) return '';
   // A module that the program does not have yet: `import time`.
   if (way.startsWith('import ')) return way;
+  // A field: its type.
+  if (!python && !way.includes('(')) return way.slice(0, way.lastIndexOf(w.name)).trim();
   return (python ? way.replace(/=[^,)]+/g, '').replace(/([(,] ?)\*, /g, '$1') : plainWay(way)).slice(w.name.length);
 };
 
@@ -117,7 +119,7 @@ export function completion(helper: Helper): Extension {
   const wordItems = (source: string, start: number, at: number): Item[] => {
     const { item, language } = place();
     const python = language === 'python';
-    const owner = source[start - 1] === '.' ? /([\p{L}\p{N}_]+)\.$/u.exec(source.slice(0, start))?.[1] : undefined;
+    const owner = ownerOf(source.slice(0, start), python);
     return suggest(words(source), source, start, at, python, item, MOST).map((w) => {
       const pattern = patternOf(w, source, start, at, python);
       return {

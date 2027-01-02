@@ -126,6 +126,8 @@
 .is-class .cm-completionLabel, .is-object .cm-completionLabel { color: var(--ink-type); }
 .is-constant .cm-completionLabel { color: var(--ink-fixed); }
 .code-pane .editor .cm-completionInfo { width: max-content; max-width: 320px; padding: 9px 12px; font: 400 14px/1.45 var(--sans); }
+/* On a phone it would lie over the list. The line below the editor explains the word that was picked. */
+.code-pane .editor :is(.cm-completionInfo-left-narrow, .cm-completionInfo-right-narrow) { display: none; }
 .cm-explain { display: grid; gap: 4px; }
 .cm-explain code { font: 500 12.5px/1.5 var(--mono); overflow-wrap: anywhere; }
 .cm-explain p { color: var(--soft); }

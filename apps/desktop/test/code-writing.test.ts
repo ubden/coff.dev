@@ -11,7 +11,7 @@ import { isWritten } from '../src/code/cm-complete.ts';
 import { applied, valueAt } from '../src/code/cm-edit.ts';
 import { marks, setFindings } from '../src/code/cm-marks.ts';
 import { back, brace, colon, enter, semicolon, tab, type Stroke } from '../src/code/cm-strokes.ts';
-import { helpAt } from '../src/writing.ts';
+import { helpAt, suggest, wordStart } from '../src/writing.ts';
 
 const board = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../boards', path, 'board.json'), 'utf8')) as Item;
 const uno = board('arduino/uno-r3');
@@ -173,6 +173,34 @@ describe('the values of a command', () => {
     expect(headersAt('int a;\n#\nint b;', 8)).toMatchObject({ from: 7, to: 8, lead: '#include ' });
     expect(headersAt('#inc', 4)!.names).toContain('Servo.h');
     expect(headersAt('#def', 4)).toBeUndefined();
+  });
+});
+
+describe('behind a dot', () => {
+  const head = '#include <vector>\nstruct Lamp { int pin; bool on; void light(int level, bool slowly = false) {} };\nstd::vector<Lamp> lamps;\nLamp row[3];\n';
+  const offers = (marked: string) => {
+    const at = marked.indexOf('|');
+    const source = head + marked.replace('|', '');
+    return suggest(wordsFor(uno, source), source, head.length + wordStart(marked, at), head.length + at, false, uno, 40).map((w) => w.name);
+  };
+  it('stands what the object there can do, also when it has no name', () => {
+    for (const line of ['lamps[2].|', 'lamps.front().|', 'auto l = row[1]; l.|', 'for (auto &l : lamps) l.|', 'for (auto &l : lamps) { if (l.|', 'Lamp *p = &row[0]; p->|']) expect(offers(`void setup() { ${line} }`).sort(), line).toEqual(['light', 'on', 'pin']);
+    expect(offers('void setup() { lamps[0].li| }')).toEqual(['light']);
+    expect(offers('void setup() { lamps.| }')).toContain('push_back');
+    // Of a number, and of something that nobody knows.
+    expect(offers('void setup() { row[0].pin.| }')).toEqual([]);
+    expect(offers('void setup() { nobody[0].| }')).toEqual([]);
+  });
+  it('is explained, and shows its values', () => {
+    const source = `${head}void setup() { lamps[0].light(1, |); }`;
+    const at = source.indexOf('|');
+    const clean = source.replace('|', '');
+    const words = wordsFor(uno, clean);
+    expect(signatureAt(words, clean, at, false)).toMatchObject({ name: 'light', now: 1, params: [{ name: 'level' }, { name: 'slowly', spare: true }] });
+    expect(helpAt(words, clean, at, false)).toMatchObject({ way: 'light(level, slowly)', own: true });
+    const light = words.behind!(clean.slice(0, clean.indexOf('light(1')))!.get('light')!;
+    for (const line of ['  lamps[0].', '  room.first().', '  p->', '  rooms[i].lamps[2].']) expect(patternOf(light, `{\n${line}\n}`, line.length + 2, line.length + 2, false), line).toBe('light(${level});${}');
+    expect(patternOf(light, '{\n  x = row[0].\n}', 15, 15, false)).toBe('light(${level})${}');
   });
 });
 

@@ -338,6 +338,10 @@ const KIN: Record<string, string> = { SSD1306_I2C: 'Screen', SSD1306_SPI: 'Scree
 /** The entry in COMMANDS for a word of a Python program. `owner` is what stands before its dot. */
 export function pythonCommand(source: string, name: string, owner?: string): string | undefined {
   const tries: string[] = [];
+  // `for led in leds:` and `leds[0].on()`: what the list is made of.
+  const list = owner?.endsWith('[]') ? owner.slice(0, -2) : owner && new RegExp(`\\bfor\\s+(?:\\w+\\s*,\\s*)?${owner}\\s+in\\s+(?:enumerate\\(\\s*)?([\\p{L}_][\\p{L}\\p{N}_]*)\\s*\\)?\\s*:`, 'u').exec(source)?.[1];
+  const piece = list && new RegExp(`(?<![\\p{L}\\p{N}_])${list}\\s*=\\s*[[(]\\s*(?:[\\p{L}\\p{N}_]+\\.)*([\\p{L}\\p{N}_]+)\\(`, 'u').exec(source)?.[1];
+  if (piece) tries.push(`${KIN[piece] ?? piece}.${name}`);
   if (owner) {
     // `led = Pin(15)`, `led = machine.Pin(15)`, `with open(...) as f`
     const it = `(?<![\\p{L}\\p{N}_])${owner}`;

@@ -14,4 +14,4 @@ export function piecesOf(source: string, written: Written): Piece[] {
 }
 
 /** `int analogRead(uint8_t pin)` as a person needs it: `analogRead(pin)`. */
-export const plainWay = (way: string): string => way.replace(/^(?:const )?[\w ]+?[ *&]+(?=\w+\()/, '').replace(/([(,]\s*)(?:const )?[\w ]+?[ *&]+(?=\w+\s*[,)=])/g, '$1').replace(/\s*=\s*[^,)]+/g, '');
+export const plainWay = (way: string): string => way.replace(/^(?:const )?[\w ]+?[ *&]+(?=\w+(?:<\w+>)?\()/, '').replace(/([(,]\s*)(?:const )?[\w ]+?[ *&]+(?=\w+\s*[,)=])/g, '$1').replace(/\s*=\s*[^,)]+/g, '');

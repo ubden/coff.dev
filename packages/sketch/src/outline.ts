@@ -17,7 +17,7 @@ export interface Named {
 }
 
 /** The same letters, but comments and texts are empty: whatever stands in them is no code. */
-const blank = (source: string, python: boolean): string =>
+export const blank = (source: string, python: boolean): string =>
   source.replace(python ? /("""|''')[\s\S]*?(?:\1|$)|#[^\n]*|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g : /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'/g, (t) => t.replace(/[^\n]/g, ' '));
 
 const NO_TYPE = /^(?:return|else|delete|new|case|goto|using|typedef|throw|if|for|while|switch|do)\b/;
@@ -48,7 +48,7 @@ export function outline(source: string): Named[] {
     let from = start;
     for (let m; (m = /^\s*(public|private|protected)\s*:(?!:)/.exec(bare.slice(from, end))); from += m[0].length) if (typeof o === 'object') o.closed = m[1] !== 'public';
     const words = bare.slice(from, end);
-    const lead = /^\s*(?:template\s*<[^>]*>\s*)?/.exec(words)![0].length;
+    const lead = /^\s*(?:template\s*<(?:[^<>]|<[^<>]*>)*>\s*)?/.exec(words)![0].length;
     const said = words.slice(lead);
     const at = from + lead;
     const cls = /^(class|struct|union)\s+(\w+)\s*(?:final\s*)?(?::\s*(?:public|private|protected)?\s*([\w:]+)[^]*)?$/.exec(said);
@@ -126,7 +126,7 @@ export function outline(source: string): Named[] {
 }
 
 /** Where the bracket at a place closes, or -1. */
-function closing(text: string, at: number): number {
+export function closing(text: string, at: number): number {
   let deep = 0;
   for (let i = at; i < text.length; i++) {
     if ('([{'.includes(text[i]!)) deep++;
@@ -136,7 +136,7 @@ function closing(text: string, at: number): number {
 }
 
 /** The parts between commas, without looking into brackets. */
-function parts(list: string): string[] {
+export function parts(list: string): string[] {
   const out = [''];
   let deep = 0;
   for (const c of list) {

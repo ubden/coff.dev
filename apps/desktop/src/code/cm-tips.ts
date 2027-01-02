@@ -2,6 +2,7 @@ import { completionStatus } from '@codemirror/autocomplete';
 import { Prec, StateEffect, StateField, type Extension, type Transaction } from '@codemirror/state';
 import { EditorView, hoverTooltip, keymap, showTooltip, type Tooltip } from '@codemirror/view';
 import { CODE, meaning } from '../texts-code.ts';
+import { ownerOf } from '../writing.ts';
 import { signatureAt, type Signature } from './cm-calls.ts';
 import { explain, type Helper } from './cm-complete.ts';
 import { el } from './cm-dom.ts';
@@ -66,9 +67,10 @@ export function tips(helper: Helper): Extension {
       if (to > from && !(from === pos && side < 0) && !(to === pos && side > 0)) {
         const source = state.doc.toString();
         const word = state.sliceDoc(from, to);
-        const owner = /([\p{L}\p{N}_]+)\.$/u.exec(line.text.slice(0, from - line.from))?.[1];
+        const owner = ownerOf(source.slice(0, from), python);
         const all = words(source);
-        const known = owner ? all.members.get(owner)?.get(word) : (all.all.get(word) ?? { name: word, kind: 'constant' as const, ways: [] });
+        const behind = all.behind?.(source.slice(0, from))?.get(word);
+        const known = behind ? behind : owner ? all.members.get(owner)?.get(word) : (all.all.get(word) ?? { name: word, kind: 'constant' as const, ways: [] });
         const inside = view.domAtPos(pos).node.parentElement?.closest('.ink-note, .ink-text');
         help = known && !inside ? explain(known, source, owner, python, text) : null;
       }

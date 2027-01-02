@@ -20,6 +20,13 @@ export interface Help {
   says?: Text;
 }
 
+/** The name in front of the dot at the end of a text. In C++ also `server->` and `BLEDevice::`, in Python also `leds[0].`, which is `leds[]`. */
+export function ownerOf(before: string, python: boolean): string | undefined {
+  const near = before.slice(before.lastIndexOf('\n') + 1);
+  const m = (python ? /([\p{L}_][\p{L}\p{N}_]*)(\[[^[\]]*\])?\.$/u : /([\p{L}_][\p{L}\p{N}_]*)(?:\.|->|::)$/u).exec(near);
+  return m?.[1] && m[1] + (m[2] ? '[]' : '');
+}
+
 /** A line of Python that brings names in. */
 export const IMPORTS = /(?:^|\n)[ \t]*(?:from[ \t]+([\w.]+)[ \t]+)?import[ \t]+[^\n#]*$/;
 
@@ -64,19 +71,19 @@ export function isPlain(value: string, at: number, python: boolean): boolean {
 export function suggest(words: Words, value: string, start: number, at: number, python: boolean, item: Item, most = 8): Word[] {
   if (!isPlain(value, at, python)) return [];
   const typed = value.slice(start, at);
-  // In C++ also `server->` and `BLEDevice::`.
-  const owner = (python ? /([\p{L}\p{N}_]+)\.$/u : /([\p{L}\p{N}_]+)(?:\.|->|::)$/u).exec(value.slice(Math.max(0, start - 60), start))?.[1];
-  if (value[start - 1] === '.' && !owner) return [];
+  const owner = ownerOf(value.slice(0, start), python);
+  const behind = words.behind?.(value.slice(0, start));
+  if (!behind && !owner && /(?:\.|->|::)$/.test(value.slice(0, start))) return [];
   // Behind `from machine import` only the names of that module make sense.
   const module = python && !owner ? IMPORTS.exec(value.slice(0, start))?.[1] : undefined;
   const modules = python && !owner && !module && /(?:^|\n)[ \t]*(?:from|import)[ \t]+[\w., \t]*$/.test(value.slice(0, start));
-  const from = owner ? words.members.get(owner)?.values() : module ? (words.inside?.(module) ?? wordsForPython(`import ${module}`, item).members.get(module.split('.')[0]!))?.values() : words.all.values();
-  if (!from || (!owner && !typed)) return [];
+  const from = behind ? behind.values() : owner ? words.members.get(owner)?.values() : module ? (words.inside?.(module) ?? wordsForPython(`import ${module}`, item).members.get(module.split('.')[0]!))?.values() : words.all.values();
+  if (!from || (!owner && !behind && !typed)) return [];
   const low = typed.toLowerCase();
   // The word that is being typed is no suggestion, unless it stands somewhere else too.
   const whole = typed + BEHIND.exec(value.slice(at))![0];
   const alone = value.split(new RegExp(`(?<![\\p{L}\\p{N}_])${whole}(?![\\p{L}\\p{N}_])`, 'u')).length <= 2;
-  const list = [...from, ...(owner || module || modules ? [] : (python ? [...PYTHON_KEYWORDS] : KEYWORDS).map((name): Word => ({ name, kind: 'constant', ways: [] })))];
+  const list = [...from, ...(owner || behind || module || modules ? [] : (python ? [...PYTHON_KEYWORDS] : KEYWORDS).map((name): Word => ({ name, kind: 'constant', ways: [] })))];
   const seen = new Set<string>();
   /** Where its explanation stands: what is used most is explained first. -1: nowhere. */
   const known = (w: Word): number => (python ? PYTHON_ORDER.indexOf(pythonCommand(value, w.name, owner ?? module) ?? '') : Object.hasOwn(COMMANDS, w.name) ? 0 : -1);
@@ -97,15 +104,16 @@ const rank = (w: Word, typed: string, known: boolean): number => (w.name.startsW
 /** The command at the cursor, or the one whose brackets it stands in. */
 export function helpAt(words: Words, value: string, caret: number, python: boolean): Help | null {
   const named = (name: string, end: number): Help | null => {
-    const owner = /([\p{L}\p{N}_]+)(?:\.|->|::)[\p{L}\p{N}_]*$/u.exec(value.slice(0, end))?.[1];
+    const before = value.slice(0, end).replace(BEFORE, '');
+    const [owner, behind] = [ownerOf(before, python), words.behind?.(before)?.get(name)];
     if (python) {
-      const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
+      const word = behind ? behind : owner ? words.members.get(owner)?.get(name) : words.all.get(name);
       // The program's own names mean what it has made of them.
       const known = word?.kind === 'own' ? undefined : pythonCommand(value, name, owner);
       if (!known && !word?.ways[0]) return null;
       return { name: known ?? name, way: word?.ways[0] ?? (owner ? `${owner}.${name}` : name) };
     }
-    const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
+    const word = behind ? behind : owner ? words.members.get(owner)?.get(name) : words.all.get(name);
     const full = owner ? `${owner}.${name}` : name;
     if (word?.kind === 'own' && word.ways[0]) return { name: full, way: plainWay(word.ways[0]), own: true };
     if (!word || (word.kind === 'own' && !(name in COMMANDS))) return !owner && Object.hasOwn(COMMANDS, name) ? { name } : null;
