@@ -99,10 +99,7 @@ class SocketLine implements FarLine {
   }
 }
 
-/**
- * In the installed program. Plain pages come over a line of its own, without the limits of a page, and it looks where a name leads.
- * For https it has no lock of its own, so the page asks, after the program has looked at the name.
- */
+/** In the installed program. Its own lines have none of the limits of a page, and it looks where a name leads. */
 export class ShellCarrier implements Carrier {
   private readonly wires: Wires;
   private readonly page: Carrier;
@@ -113,29 +110,22 @@ export class ShellCarrier implements Carrier {
   }
 
   ask(q: FarQuestion): FarWait {
-    return q.secure ? this.safe(q) : this.plain(q);
-  }
-
-  private safe(q: FarQuestion): FarWait {
-    if (q.byHand) return this.page.ask(q);
-    let asked: FarWait | undefined;
-    let trouble: FarWait['trouble'];
-    this.wires.look(q.host).then(
-      () => void (asked = trouble ? undefined : this.page.ask(q)),
-      (e: unknown) => void (trouble = why(e)),
-    );
+    // Many schools and offices only let browsers out, through a server in between. Where the name leads was looked at by then, and nothing was sent.
+    let wait = this.over(q, q.secure ? () => void (wait = this.page.ask(q)) : undefined);
     return {
       get answer() {
-        return asked?.answer;
+        return wait.answer;
       },
       get trouble() {
-        return trouble ?? asked?.trouble;
+        // Nobody knows whether the browser kept an answer back or whether there was none.
+        return wait.trouble === 'page' ? 'failed' : wait.trouble;
       },
-      stop: () => ((trouble = 'failed'), asked?.stop()),
+      stop: () => wait.stop(),
     };
   }
 
-  private plain(q: FarQuestion): FarWait {
+  /** `otherwise`: what to do when the line does not open at all. */
+  private over(q: FarQuestion, otherwise?: () => void): FarWait {
     const reader = new Reader(true, q.method === 'HEAD');
     let wire: Wire | undefined;
     let size = 0;
@@ -164,6 +154,7 @@ export class ShellCarrier implements Carrier {
           look();
         },
         () => (reader.end(), look()),
+        q.secure,
       )
       .then(
         (line) => {
@@ -171,7 +162,11 @@ export class ShellCarrier implements Carrier {
           if (wait.trouble) return line.close();
           line.send(writeMessage(`${q.method} ${q.path} HTTP/1.1`, [['Host', hostOf(q)], ...q.headers, ...(q.body || /^(?:POST|PUT|PATCH)$/.test(q.method) ? [['Content-Length', String(q.body.length)] as const] : []), ['Connection', 'close']], q.body));
         },
-        (e: unknown) => end({ trouble: why(e) }),
+        (e: unknown) => {
+          if (!otherwise || wait.trouble || !(e instanceof WireError) || e.why !== 'failed') return end({ trouble: why(e) });
+          clearTimeout(timer);
+          otherwise();
+        },
       );
     return wait;
   }
@@ -181,7 +176,7 @@ export class ShellCarrier implements Carrier {
   }
 }
 
-const why = (e: unknown): NonNullable<FarWait['trouble']> => (e instanceof WireError && (e.why === 'local' || e.why === 'door' || e.why === 'many') ? e.why : 'failed');
+const why = (e: unknown): NonNullable<FarWait['trouble']> => (e instanceof WireError && e.why !== 'name' ? e.why : 'failed');
 
 /** The carrier of this window. */
 export function carrier(): Carrier {

@@ -66,7 +66,6 @@ pub fn run() {
             near::near_read,
             near::near_write,
             near::near_remove,
-            net::net_look,
             net::net_open,
             net::net_send,
             net::net_hang,

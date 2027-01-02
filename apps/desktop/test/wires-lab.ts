@@ -57,9 +57,6 @@ export class LabWires implements Wires {
     while (this.now < line.since) await new Promise((go) => setTimeout(go, 2));
     return { send: (bytes) => void line.write(this.now, bytes), close: () => (this.lines.delete(look), line.close(this.now)) };
   }
-  async look(): Promise<void> {
-    throw new WireError('local');
-  }
   async allow(): Promise<boolean> {
     return true;
   }

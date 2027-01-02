@@ -5,6 +5,11 @@ import { WireError, wordsOf, type Door, type Wire, type Wires } from '../src/wir
 export class NodeWires implements Wires {
   /** Port on this computer by the address that is asked for: `example.com:80`. */
   readonly world = new Map<string, number>();
+  /** Addresses whose certificate nobody trusts, and those to which only browsers get through. */
+  readonly strange = new Set<string>();
+  readonly walled = new Set<string>();
+  /** Those that were opened with the lock of https. */
+  readonly safe: string[] = [];
   /** Names that lead into the home network. */
   readonly local = new Set<string>();
   readonly allowed = new Set<string>();
@@ -21,8 +26,11 @@ export class NodeWires implements Wires {
     if (to === undefined) throw new WireError('name');
     return to;
   }
-  async open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void): Promise<Wire> {
+  async open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void, safe = false): Promise<Wire> {
     const to = this.find(host, port, home);
+    if (this.walled.has(host)) throw new WireError('failed');
+    if (safe && this.strange.has(host)) throw new WireError('lock');
+    if (safe) this.safe.push(`${host}:${port}`);
     const { connect } = await import('node:net');
     const s = connect(to, '127.0.0.1');
     await new Promise<void>((ok, no) => (s.once('connect', ok), s.once('error', () => no(new WireError('failed')))));
@@ -31,9 +39,6 @@ export class NodeWires implements Wires {
     s.on('error', () => undefined);
     s.on('close', () => over || ((over = true), gone()));
     return { send: (bytes) => void s.write(bytes, 'latin1'), close: () => ((over = true), void s.destroy()) };
-  }
-  async look(host: string): Promise<void> {
-    if (this.local.has(host)) throw new WireError('local');
   }
   async allow(host: string, port: number): Promise<boolean> {
     if (this.yes) this.allowed.add(`${host}:${port}`);

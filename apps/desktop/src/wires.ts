@@ -12,8 +12,8 @@ export function wordsOf(bytes: Uint8Array): string {
   return out;
 }
 
-/** `local`: the address lies in the home network or on this computer, and nobody allowed it. `name`: nobody knows this name. `door`: this port is none for pages. */
-export type WireTrouble = 'local' | 'name' | 'door' | 'failed' | 'many';
+/** `local`: the address lies in the home network or on this computer, and nobody allowed it. `name`: nobody knows this name. `door`: this port is none for pages. `lock`: the system does not trust the certificate of this server. */
+export type WireTrouble = 'local' | 'name' | 'door' | 'failed' | 'many' | 'lock';
 export class WireError extends Error {
   readonly why: WireTrouble;
   constructor(why: WireTrouble) {
@@ -39,17 +39,15 @@ export interface Door {
 }
 
 export interface Wires {
-  /** Calls somebody. `home`: the person allowed this address, so it may lie in the home network. `gone` is called once, when the line ends by itself. */
-  open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void): Promise<Wire>;
-  /** Throws when the name leads into the home network, or nowhere. */
-  look(host: string): Promise<void>;
+  /** Calls somebody. `home`: the person allowed this address, so it may lie in the home network. `gone` is called once, when the line ends by itself. `safe`: with the lock of https. */
+  open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void, safe?: boolean): Promise<Wire>;
   /** The system asks the person whether this address may be used. */
   allow(host: string, port: number, turkish: boolean): Promise<boolean>;
   /** Opens a door for the browser of this computer, or after another question for the home network. No bytes: the line is over. */
   serve(lan: boolean, turkish: boolean, heard: (line: number, bytes: string) => void): Promise<Door | undefined>;
 }
 
-const troubles: readonly string[] = ['local', 'name', 'door', 'failed', 'many'] satisfies WireTrouble[];
+const troubles: readonly string[] = ['local', 'name', 'door', 'failed', 'many', 'lock'] satisfies WireTrouble[];
 const tell = async <T>(command: string, args: Record<string, unknown>): Promise<T> => {
   try {
     return await ask<T>(command, args);
@@ -65,12 +63,13 @@ function inTurn(): (next: () => Promise<unknown>) => void {
 }
 
 export class ShellWires implements Wires {
-  async open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void): Promise<Wire> {
+  async open(host: string, port: number, home: boolean, heard: (bytes: string) => void, gone: () => void, safe = false): Promise<Wire> {
     let over = false;
     const line = await tell<number>('net_open', {
       host,
       port,
       home,
+      safe,
       heard: channel<ArrayBuffer | number[]>((piece) => {
         if (over) return;
         const bytes = new Uint8Array(piece);
@@ -84,10 +83,6 @@ export class ShellWires implements Wires {
       send: (bytes) => next(() => ask('net_send', { line, bytes: Array.from(bytesOf(bytes)) })),
       close: () => ((over = true), next(() => ask('net_hang', { line }))),
     };
-  }
-
-  look(host: string): Promise<void> {
-    return tell('net_look', { host });
   }
 
   allow(host: string, port: number, turkish: boolean): Promise<boolean> {

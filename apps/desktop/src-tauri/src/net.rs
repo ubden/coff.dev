@@ -5,10 +5,14 @@ use std::collections::{HashMap, HashSet};
 use std::io::{ErrorKind, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, Shutdown, SocketAddr, TcpListener, TcpStream, ToSocketAddrs, UdpSocket};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
+use rustls::crypto::ring;
+use rustls::pki_types::ServerName;
+use rustls::{ClientConfig, ClientConnection};
+use rustls_platform_verifier::BuilderVerifierExt;
 use serde::Serialize;
 use tauri::ipc::{Channel, InvokeResponseBody};
 use tauri::{AppHandle, State};
@@ -34,7 +38,15 @@ pub struct Wires {
     count: Arc<AtomicU32>,
 }
 
-type Lines = Arc<Mutex<HashMap<u32, TcpStream>>>;
+type Lines = Arc<Mutex<HashMap<u32, Line>>>;
+
+struct Line {
+    to: TcpStream,
+    /// For https: nobody on the way can read or change what goes over the line.
+    lock: Option<Lock>,
+}
+
+type Lock = Arc<Mutex<ClientConnection>>;
 
 struct Open {
     over: Arc<AtomicBool>,
@@ -76,10 +88,13 @@ fn is_public(ip: IpAddr) -> bool {
     }
 }
 
+fn bare(host: &str) -> &str {
+    host.trim_start_matches('[').trim_end_matches(']')
+}
+
 /// Every address behind a name. `local`: one of them lies in a home, and nobody allowed that.
 fn find(host: &str, port: u16, by_hand: bool) -> Result<Vec<SocketAddr>, &'static str> {
-    let bare = host.trim_start_matches('[').trim_end_matches(']');
-    let all: Vec<SocketAddr> = (bare, port).to_socket_addrs().map_err(|_| "name")?.collect();
+    let all: Vec<SocketAddr> = (bare(host), port).to_socket_addrs().map_err(|_| "name")?.collect();
     if all.is_empty() {
         return Err("name");
     }
@@ -89,14 +104,91 @@ fn find(host: &str, port: u16, by_hand: bool) -> Result<Vec<SocketAddr>, &'stati
     Ok(all)
 }
 
+/// A line on which everything has to be said before the end, however slowly the pieces come.
+struct InTime<'a> {
+    to: &'a TcpStream,
+    end: Instant,
+}
+
+impl Read for InTime<'_> {
+    fn read(&mut self, bytes: &mut [u8]) -> std::io::Result<usize> {
+        let left = self.end.saturating_duration_since(Instant::now());
+        if left.is_zero() {
+            return Err(ErrorKind::TimedOut.into());
+        }
+        self.to.set_read_timeout(Some(left))?;
+        self.to.read(bytes)
+    }
+}
+
+impl Write for InTime<'_> {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.to.write(bytes)
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// Puts the lock of https on a line. Whom to trust is what the system says, as in its browsers. The error `lock`: it does not trust this server.
+fn locked(host: &str, to: &TcpStream) -> Result<Lock, &'static str> {
+    static TRUST: OnceLock<Option<Arc<ClientConfig>>> = OnceLock::new();
+    let trust = TRUST.get_or_init(|| {
+        let plan = ClientConfig::builder_with_provider(Arc::new(ring::default_provider())).with_safe_default_protocol_versions().ok()?;
+        Some(Arc::new(plan.with_platform_verifier().ok()?.with_no_client_auth()))
+    });
+    let name = ServerName::try_from(bare(host).to_string()).map_err(|_| "name")?;
+    let mut lock = ClientConnection::new(trust.clone().ok_or("failed")?, name).map_err(|_| "failed")?;
+    lock.complete_io(&mut InTime { to, end: Instant::now() + CALL }).map_err(|e| match e.get_ref().and_then(|e| e.downcast_ref::<rustls::Error>()) {
+        Some(rustls::Error::InvalidCertificate(_)) => "lock",
+        _ => "failed",
+    })?;
+    if lock.is_handshaking() || to.set_read_timeout(None).is_err() {
+        return Err("failed");
+    }
+    Ok(Arc::new(Mutex::new(lock)))
+}
+
+/// Sends what lies ready behind a lock.
+fn push(lock: &mut ClientConnection, mut to: &TcpStream) -> std::io::Result<()> {
+    while lock.wants_write() {
+        if lock.write_tls(&mut to)? == 0 {
+            return Err(ErrorKind::WriteZero.into());
+        }
+    }
+    Ok(())
+}
+
+/// What came over a line with a lock, in plain words, and whether the other side says that this was all. Nothing: somebody has changed it on the way.
+fn opened(lock: &Lock, to: &TcpStream, mut bytes: &[u8]) -> Option<(Vec<u8>, bool)> {
+    let mut lock = lock.lock().ok()?;
+    let mut plain = Vec::new();
+    let mut over = false;
+    while !bytes.is_empty() && !over {
+        over = lock.read_tls(&mut bytes).ok()? == 0;
+        let state = lock.process_new_packets().ok()?;
+        over = over || state.peer_has_closed();
+        let before = plain.len();
+        plain.resize(before + state.plaintext_bytes_to_read(), 0);
+        lock.reader().read_exact(&mut plain[before..]).ok()?;
+    }
+    // Both sides change their keys from time to time.
+    push(&mut lock, to).ok()?;
+    Some((plain, over))
+}
+
 /// Hands on what comes over a line until it ends. `tell` gets nothing when it is over, and says whether somebody still listens.
-fn listen(line: u32, mut from: TcpStream, lines: Lines, tell: impl Fn(&[u8]) -> bool + Send + 'static) {
+fn listen(line: u32, mut from: TcpStream, lock: Option<Lock>, lines: Lines, tell: impl Fn(&[u8]) -> bool + Send + 'static) {
     thread::spawn(move || {
         let mut bytes = [0u8; 16 * 1024];
         loop {
             match from.read(&mut bytes) {
                 Ok(n) if n > 0 => {
-                    if !tell(&bytes[..n]) {
+                    let more = match &lock {
+                        Some(lock) => opened(lock, &from, &bytes[..n]).is_some_and(|(plain, over)| (plain.is_empty() || tell(&plain)) && !over),
+                        None => tell(&bytes[..n]),
+                    };
+                    if !more {
                         break;
                     }
                     // Nobody fills the memory of the page faster than it can read.
@@ -114,16 +206,10 @@ fn listen(line: u32, mut from: TcpStream, lines: Lines, tell: impl Fn(&[u8]) -> 
     });
 }
 
-/// Looks where a name leads, for a question that the page asks itself.
-#[tauri::command(async)]
-pub fn net_look(host: String) -> Result<(), &'static str> {
-    find(&host, 443, false).map(|_| ())
-}
-
 /// Calls a server. `heard` gets its bytes, and an empty message when it has hung up. `home`: whoever asks may use what the person allowed.
-/// The error is `name`, `local`, `door` for a port that is none for pages, `many`, or `failed`.
+/// `safe`: with the lock of https. The error is `name`, `local`, `door` for a port that is none for pages, `many`, `lock`, or `failed`.
 #[tauri::command(async)]
-pub fn net_open(host: String, port: u16, home: bool, heard: Channel<InvokeResponseBody>, wires: State<'_, Wires>) -> Result<u32, &'static str> {
+pub fn net_open(host: String, port: u16, home: bool, safe: bool, heard: Channel<InvokeResponseBody>, wires: State<'_, Wires>) -> Result<u32, &'static str> {
     let by_hand = home && wires.allowed.lock().map_err(|_| "failed")?.contains(&(host.clone(), port));
     // Below are mail, printers and files of others.
     if !by_hand && !(port == 80 || port == 443 || port >= 1024) {
@@ -137,24 +223,44 @@ pub fn net_open(host: String, port: u16, home: bool, heard: Channel<InvokeRespon
     let to = all.iter().take(4).find_map(|a| TcpStream::connect_timeout(a, CALL).ok()).ok_or("failed")?;
     let _ = to.set_nodelay(true);
     let _ = to.set_write_timeout(Some(STUCK));
+    let lock = if safe { Some(locked(&host, &to)?) } else { None };
     let from = to.try_clone().map_err(|_| "failed")?;
     let line = wires.count.fetch_add(1, Ordering::Relaxed) + 1;
-    wires.lines.lock().map_err(|_| "failed")?.insert(line, to);
-    listen(line, from, wires.lines.clone(), move |bytes| heard.send(InvokeResponseBody::Raw(bytes.to_vec())).is_ok());
+    wires.lines.lock().map_err(|_| "failed")?.insert(line, Line { to, lock: lock.clone() });
+    listen(line, from, lock, wires.lines.clone(), move |bytes| heard.send(InvokeResponseBody::Raw(bytes.to_vec())).is_ok());
     Ok(line)
 }
 
 #[tauri::command(async)]
 pub fn net_send(line: u32, bytes: Vec<u8>, wires: State<'_, Wires>) -> Result<(), String> {
     // The others go on while this one waits.
-    let to = wires.lines.lock().map_err(|e| e.to_string())?.get(&line).ok_or("no line")?.try_clone();
-    to.and_then(|mut to| to.write_all(&bytes)).map_err(|e| e.to_string())
+    let (to, lock) = {
+        let all = wires.lines.lock().map_err(|e| e.to_string())?;
+        let line = all.get(&line).ok_or("no line")?;
+        (line.to.try_clone(), line.lock.clone())
+    };
+    to.and_then(|to| say(&to, lock.as_ref(), &bytes)).map_err(|e| e.to_string())
+}
+
+fn say(mut to: &TcpStream, lock: Option<&Lock>, bytes: &[u8]) -> std::io::Result<()> {
+    let Some(lock) = lock else { return to.write_all(bytes) };
+    let mut lock = lock.lock().map_err(|_| ErrorKind::BrokenPipe)?;
+    // The lock only holds so much at once.
+    for piece in bytes.chunks(16 * 1024) {
+        lock.writer().write_all(piece)?;
+        push(&mut lock, to)?;
+    }
+    Ok(())
 }
 
 /// Ends a line. The other side still gets what was sent before.
 #[tauri::command(async)]
 pub fn net_hang(line: u32, wires: State<'_, Wires>) {
-    if let Some(to) = wires.lines.lock().ok().and_then(|mut all| all.remove(&line)) {
+    if let Some(Line { to, lock }) = wires.lines.lock().ok().and_then(|mut all| all.remove(&line)) {
+        if let Some(mut lock) = lock.as_ref().and_then(|lock| lock.lock().ok()) {
+            lock.send_close_notify();
+            let _ = push(&mut lock, &to);
+        }
         let _ = to.shutdown(Shutdown::Write);
         thread::sleep(Duration::from_millis(100));
         let _ = to.shutdown(Shutdown::Both);
@@ -248,10 +354,10 @@ pub fn net_serve(app: AppHandle, lan: bool, turkish: bool, heard: Channel<Invoke
             let Ok(from) = to.try_clone() else { continue };
             let line = count.fetch_add(1, Ordering::Relaxed) + 1;
             if let Ok(mut all) = lines.lock() {
-                all.insert(line, to);
+                all.insert(line, Line { to, lock: None });
             }
             let heard = heard.clone();
-            listen(line, from, lines.clone(), move |bytes| {
+            listen(line, from, None, lines.clone(), move |bytes| {
                 let mut all = line.to_le_bytes().to_vec();
                 all.extend_from_slice(bytes);
                 heard.send(InvokeResponseBody::Raw(all)).is_ok()
@@ -284,8 +390,8 @@ pub fn net_rest(wires: State<'_, Wires>) {
         }
     }
     if let Ok(mut lines) = wires.lines.lock() {
-        for (_, to) in lines.drain() {
-            let _ = to.shutdown(Shutdown::Both);
+        for (_, line) in lines.drain() {
+            let _ = line.to.shutdown(Shutdown::Both);
         }
     }
 }
@@ -311,5 +417,15 @@ mod tests {
         assert_eq!(find("127.0.0.1", 80, false), Err("local"));
         assert_eq!(find("[::1]", 80, false), Err("local"));
         assert!(find("127.0.0.1", 80, true).is_ok());
+    }
+
+    #[test]
+    fn puts_no_lock_on_a_line_that_has_none() {
+        let door = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let to = TcpStream::connect(door.local_addr().unwrap()).unwrap();
+        let (mut other, _) = door.accept().unwrap();
+        other.write_all(b"HTTP/1.1 400 Bad Request\r\n\r\n").unwrap();
+        assert_eq!(locked("example.com", &to).err(), Some("failed"));
+        assert_eq!(locked("not a name", &to).err(), Some("name"));
     }
 }

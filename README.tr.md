@@ -158,7 +158,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Yerdeki nesneler yuvarlanır ve kayar, ama devrilmez ve üst üste durmaz; yalnız tekerlekli ve paletli robotların ağırlığı vardır. URDF robotun yüzeylerinde resim olmaz, `.dae` çizimleri okunmaz. 3D'yi gerçek kart sürerken bir servo ancak programda bir kez `CoffLink.servo` ile adı verilince oynar. Kendi dünyan yalnız uygulamada çalışır, terminalde çalışmaz.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
 - Yapay zekâ, Claude, OpenAI ve Ollama gibi yanıt veren kendi sunucumuzla denendi; hizmetlerin kendisiyle henüz denenmedi.
-- İnternete ve evdeki cihazlara açılan yollar bizim taklit ettiğimiz sunucu ve cihazlarla denendi, gerçekleriyle henüz denenmedi. Tarayıcı, izin vermeyen sitelerin yanıtını göstermez (CORS); kurulan programda bu sınır `https` için sürer. [Ne geçer, ne geçmez](docs/network.md) (İngilizce).
+- İnternete ve evdeki cihazlara açılan yollar bizim taklit ettiğimiz sunucu ve cihazlarla denendi, gerçekleriyle henüz denenmedi. Tarayıcı, izin vermeyen sitelerin yanıtını göstermez (CORS); kurulan programda bu sınır yoktur. [Ne geçer, ne geçmez](docs/network.md) (İngilizce).
 - Gerçek karta yükleme, üreticilerin anlattığı gibi yanıt veren taklit kartlarla denendi, gerçek kartlarla henüz denenmedi. Coff.dev Arduino C++ programını kart için derlemez: dosyayı Arduino IDE oluşturur, Coff.dev karta yazar. Uno R4, Nano Every, SAMD, nRF52, STM32 ve Teensy kartlarına henüz yazılamıyor. [Hangi kartla ne çalışır](docs/real-board.md) (İngilizce).
 
 </details>

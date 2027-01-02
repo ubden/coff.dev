@@ -6,7 +6,7 @@ Boards with WiFi, a Raspberry Pi and the phone on the desk share a network insid
 |---|---|---|
 | Routers, scans, packets, `.pcap` files | Yes | Yes |
 | The page of a board on the phone of the desk | Yes | Yes |
-| Requests to the real internet over `https` | If the site allows it (CORS) | If the site allows it (CORS) |
+| Requests to the real internet over `https` | If the site allows it (CORS) | Yes |
 | Requests to the real internet over `http` | Only from a page that was opened over `http` | Yes |
 | The time of the real day, public MQTT brokers | Yes | Yes |
 | The page of a board in the real browser | No | Yes |
@@ -68,9 +68,9 @@ Everything else is refused with a hint: other protocols, plain UDP, and every po
 
 **Your home stays shut.** Addresses in your network, this computer and special ranges are refused, also when a name on the internet leads there. A redirect is looked at again. If a program should reach a device of your own, press **Allow** beside its address in the list. That counts for this one address and port, until another project is opened. In a browser nobody can see where a name leads before it is asked; there the browser protects your network with rules of its own.
 
-**CORS.** A browser shows a page the answer of another site only if that site agrees. Many services for makers do, many others do not. The installed program asks over `http` by itself and has no such limit there. For `https` it uses the same engine as a browser, so the limit stays. A real board has none of this, and the hint says so.
+**CORS.** A browser shows a page the answer of another site only if that site agrees. Many services for makers do, many others do not. The installed program has lines of its own and no such limit. Only where a school or an office lets nothing but browsers out does it ask like one, and then the limit is there too. A real board has none of this, and the hint says so.
 
-**Certificates.** `setInsecure()` connects and a hint reminds you that nobody was checked. `setCACert(...)` needs a complete certificate. Your computer checks the server with the list that it has, not with your text, so a wrong but complete certificate is not noticed here. A `WiFiClientSecure` that was told nothing does not connect, as on the real board.
+**Certificates.** `setInsecure()` connects and a hint reminds you that nobody was checked. `setCACert(...)` needs a complete certificate. Your computer checks the server with the list that it has, not with your text, so a wrong but complete certificate is not noticed here. A server that your computer does not trust is not reached, not even with `setInsecure()`. A `WiFiClientSecure` that was told nothing does not connect, as on the real board.
 
 **The list of addresses** shows what the programs asked for and what became of it, also while the way is shut. So you can read what a foreign project wants before you let it out.
 

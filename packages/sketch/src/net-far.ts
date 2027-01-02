@@ -14,8 +14,9 @@ import type { Lock } from './net.ts';
  * Why nothing came back. `shut`: the person has not opened the way. `local`: the address leads into the home network or to this
  * computer. `many`: too many requests in a short time. `moved`: the server sends on to another address that cannot be looked at.
  * `page`: a browser may not read the answer, or may not ask at all. `plain`: a safe page may not ask over http.
+ * `lock`: this computer does not trust the certificate of the server.
  */
-export type FarTrouble = 'shut' | 'local' | 'many' | 'moved' | 'page' | 'plain' | 'large' | 'late' | 'failed' | 'door' | 'speech';
+export type FarTrouble = 'shut' | 'local' | 'many' | 'moved' | 'page' | 'plain' | 'large' | 'late' | 'failed' | 'lock' | 'door' | 'speech';
 
 export interface FarQuestion {
   secure: boolean;
@@ -245,7 +246,7 @@ export class Far {
     let wait: FarWait | undefined;
     let entry: Asked | undefined;
     const fail = (why: FarTrouble, now: number) => {
-      entry = this.note({ kind: kind(), host, port, by: from.uid, at: now, how: why === 'failed' || why === 'late' || why === 'moved' || why === 'page' || why === 'plain' || why === 'large' ? 'failed' : 'refused', why });
+      entry = this.note({ kind: kind(), host, port, by: from.uid, at: now, how: why === 'failed' || why === 'late' || why === 'moved' || why === 'page' || why === 'plain' || why === 'large' || why === 'lock' ? 'failed' : 'refused', why });
       this.tell(from, why, host, port);
       mine.fate = why === 'late' ? 'late' : 'refused';
       socket.heard = undefined;
@@ -410,6 +411,8 @@ export function reason(why: FarTrouble, host: string, port = 0): [tr: string, en
       return [`"${at}" ile giden ya da gelen veri çok büyük. Gönderilen en çok ${FAR.body / 1024} KB, gelen en çok ${FAR.answer / 1024} KB olabilir; gerçek kartın belleği daha da küçüktür.`, `Too much goes to or comes from "${at}". At most ${FAR.body / 1024} KB may go out and ${FAR.answer / 1024} KB come back; the memory of a real board is smaller still.`];
     case 'late':
       return [`"${at}" ${FAR.seconds} saniyede cevap vermedi.`, `"${at}" gave no answer within ${FAR.seconds} seconds.`];
+    case 'lock':
+      return [`"${at}" sunucusunun sertifikası güvenilir değil: süresi geçmiş, başka bir ada ait ya da sunucu onu kendisi yazmış. Bağlantı kurulmadı, tarayıcılar da burada uyarı verir.`, `The certificate of "${at}" cannot be trusted: it is out of date, belongs to another name, or the server wrote it itself. No connection was made, and browsers warn here too.`];
     case 'door':
       return [`${port} numaralı kapıya istek gitmez. İnternette yalnız 80, 443 ve 1024 ile sonrası kullanılabilir.`, `No request goes to port ${port}. On the internet only 80, 443 and the ports from 1024 on can be used.`];
     case 'speech':

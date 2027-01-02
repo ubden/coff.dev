@@ -72,7 +72,7 @@ describe('the installed program carries the questions', () => {
     });
     await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok));
     wires = new NodeWires();
-    wires.world.set('example.com:80', (server.address() as { port: number }).port);
+    for (const at of ['example.com:80', 'example.com:443', 'old.example.com:443', 'school.example.com:443']) wires.world.set(at, (server.address() as { port: number }).port);
   });
   afterEach(() => (server.closeAllConnections(), void server.close()));
 
@@ -97,7 +97,36 @@ describe('the installed program carries the questions', () => {
     expect((await until(c.ask(question({ host: 'trap.example.com', secure: true, port: 443 })))).trouble).toBe('local');
     expect(page.ask).not.toHaveBeenCalled();
     expect((await until(c.ask(question({ host: 'nowhere.example.com' })))).trouble).toBe('failed');
-    expect((await until(c.ask(question({ secure: true, port: 443 })))).answer?.body).toBe('from the page');
+    expect((await until(c.ask(question({ host: 'nowhere.example.com', secure: true, port: 443 })))).trouble).toBe('failed');
+    expect(page.ask).not.toHaveBeenCalled();
+  });
+
+  it('asks over https itself, and no wall of a browser stands in between', async () => {
+    const w = await until(new ShellCarrier(wires, page).ask(question({ path: '/safe', secure: true, port: 443 })));
+    expect(w.answer?.body).toBe('{"a":1}');
+    expect(heard[0]).toMatchObject({ line: 'GET /safe', headers: { host: 'example.com' } });
+    expect(wires.safe).toEqual(['example.com:443']);
+    expect(page.ask).not.toHaveBeenCalled();
+  });
+
+  it('tells of a certificate that nobody trusts, and does not ask the browser then', async () => {
+    wires.strange.add('old.example.com');
+    expect((await until(new ShellCarrier(wires, page).ask(question({ host: 'old.example.com', secure: true, port: 443 })))).trouble).toBe('lock');
+    expect(page.ask).not.toHaveBeenCalled();
+  });
+
+  it('lets the browser ask where only browsers get out', async () => {
+    wires.walled.add('school.example.com').add('example.com');
+    const c = new ShellCarrier(wires, page);
+    expect((await until(c.ask(question({ host: 'school.example.com', secure: true, port: 443 })))).answer?.body).toBe('from the page');
+    page.ask.mockImplementationOnce(() => ({ trouble: 'page', stop: () => undefined }) as never);
+    expect((await until(c.ask(question({ host: 'school.example.com', secure: true, port: 443 })))).trouble).toBe('failed');
+    // Without the lock it stays with the own line, and nobody is asked after a stop.
+    expect((await until(c.ask(question()))).trouble).toBe('failed');
+    const gone = c.ask(question({ host: 'school.example.com', secure: true, port: 443 }));
+    gone.stop();
+    await new Promise((go) => setTimeout(go, 20));
+    expect([gone.trouble, page.ask.mock.calls.length]).toEqual(['failed', 2]);
   });
 
   it('gives up on a server that never ends or never answers', async () => {
@@ -140,8 +169,9 @@ describe('the lines of the installed program', () => {
   it('tell why one did not open', async () => {
     answers['net_open'] = () => Promise.reject('local');
     await expect(new ShellWires().open('x', 80, false, () => undefined, () => undefined)).rejects.toEqual(new WireError('local'));
-    answers['net_look'] = () => Promise.reject(new Error('something else'));
-    await expect(new ShellWires().look('x')).rejects.toMatchObject({ why: 'failed' });
+    answers['net_open'] = () => Promise.reject(new Error('something else'));
+    await expect(new ShellWires().open('x', 443, false, () => undefined, () => undefined, true)).rejects.toMatchObject({ why: 'failed' });
+    expect(calls.map((c) => c.args['safe'])).toEqual([false, true]);
   });
 
   it('sort out who came through a door', async () => {
