@@ -733,7 +733,8 @@ export function Monitor({ controller, project, items, variables, halted = false,
           >
             {words || <em>{text(line ? S.silent : language === 'python' ? T.monitorEmptyPython : chip ? MACHINE.silent : T.monitorEmpty)}</em>}
           </pre>
-          {line ? <LineWords line={line} names={names} /> : controller && <SerialSend controller={controller} run={run} terminal={terminal} python={python} waits={python && (!!controller.problem || words.endsWith('>>> '))} />}
+          {line && <LineWords line={line} names={names} />}
+          {line ? line.into && <SerialSend key={line.pin} controller={controller!} run={run} over={line} /> : controller && <SerialSend controller={controller} run={run} terminal={terminal} python={python} waits={python && (!!controller.problem || words.endsWith('>>> '))} />}
         </>
       )}
     </div>

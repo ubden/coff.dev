@@ -46,12 +46,29 @@ const AAA = sized(AA, 0.462, [0.3, 0.9]);
 // Flat lithium cells with a guard of their own inside, which adds some ohms: PKCELL 503035 and 803860, 500 and 2000 mAh at a fifth of that in an hour.
 const FLAT = (mAh: number) => sized(LITHIUM, mAh / 2600, [0.15, 0.24]);
 
+// A coin cell: Ansmann CR2032, its curve at 15 kilo-ohms, 1200 hours there, 155 hours at 2 kilo-ohms, 12.5 hours in pulses
+// of 10 mA, all down to 2.0 V, and less than 15 ohms when new. The ohms at the end follow from those pulses.
+const COIN: CellKind = {
+  cells: 1,
+  capacity: [[0.19, 240], [1.4, 213], [10, 125]],
+  volts: [3.25, 2.99, 2.98, 2.97, 2.96, 2.935, 2.89, 2.82, 2.715, 2.56, 2],
+  ohms: [15, 50],
+};
+// Closed lead batteries: the chart of the NP series of Yuasa, for 7 Ah at the rate of 20 hours. The curve is the one at that
+// rate; the ohms are what the curves at one to three times the capacity lie below it, at their beginning and at their end.
+const LEAD: Omit<CellKind, 'cells'> = {
+  capacity: [[350, 7000], [700, 6650], [1400, 5460], [2800, 4940], [4200, 4200], [7000, 3730], [14000, 2820], [21000, 2260]],
+  volts: [2.122, 2.085, 2.067, 2.05, 2.033, 2.012, 1.983, 1.95, 1.917, 1.88, 1.77],
+  ohms: [0.0113, 0.031],
+};
+
 const KINDS: Readonly<Record<string, CellKind>> = {
   'generic/battery-9v': BLOCK,
   'generic/battery-aa-1': { ...AA, cells: 1 },
   'generic/battery-aa-2': { ...AA, cells: 2 },
   'generic/battery-aa-3': { ...AA, cells: 3 },
   'generic/battery-aa-4': { ...AA, cells: 4 },
+  'generic/battery-cr2032': COIN,
   'generic/battery-aaa-3': { ...AAA, cells: 3 },
   'generic/battery-aaa-4': { ...AAA, cells: 4 },
   'adafruit/1578-lipo-500mah': { ...FLAT(500), cells: 1 },
@@ -59,6 +76,8 @@ const KINDS: Readonly<Record<string, CellKind>> = {
   'sparkfun/lipo-7v4-1000mah': { ...FLAT(1000), cells: 2 },
   'generic/battery-holder-18650': { ...LITHIUM, cells: 1 },
   'generic/battery-holder-18650-2s': { ...LITHIUM, cells: 2 },
+  'yuasa/np7-12': { ...LEAD, cells: 6 },
+  'yuasa/np4-6': { ...sized(LEAD, 4 / 7, [0.0198, 0.054]), cells: 3 },
 };
 
 export const cellKind = (item: string): CellKind | undefined => (Object.hasOwn(KINDS, item) ? KINDS[item] : undefined);

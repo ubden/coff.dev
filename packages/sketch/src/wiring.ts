@@ -82,6 +82,8 @@ export interface Bus {
   crossed?(receive: number, send: number): void;
   /** Serial line: the pin does not listen any more. */
   leave(pin: number): void;
+  /** Serial line: somebody writes to the program by hand, over the line on which it sends with this pin. */
+  type?(send: string, bytes: string): void;
   /** Something next to the program reads this pin by itself, so it needs the levels and not only the bytes. */
   watch?(pin: number): void;
   /** Serial line: sends bytes over a pin, one after the other. The first one starts in `later` seconds. */
@@ -93,13 +95,36 @@ export interface Sent {
   /** The pin it left from. */
   pin: string;
   /** The last of it. */
-  bytes: string;
+  readonly bytes: string;
   baud: number;
-  /** Boards that listen at the other end. */
+  /** Boards and parts that listen at the other end. */
   to: readonly string[];
+  /** The pin of the same line on which the program listens, when nobody else sends there: whoever looks can write to it. */
+  into?: string | undefined;
 }
 /** Letters of a line that are kept. */
 const KEEP = 20_000;
+
+/** Keeps what a line has sent, without putting a long text together for every letter. */
+class Sending implements Sent {
+  readonly pin: string;
+  baud = 0;
+  to: readonly string[] = [];
+  /** One of them is a board. */
+  board = false;
+  private said = '';
+
+  constructor(pin: string) {
+    this.pin = pin;
+  }
+  get bytes(): string {
+    return this.said.slice(-KEEP);
+  }
+  add(bytes: string): void {
+    this.said += bytes;
+    if (this.said.length > 2 * KEEP) this.said = this.bytes;
+  }
+}
 
 /** Seconds that a board waits right away for the program of another one. After that both go on side by side. */
 const PATIENCE = 0.02;
@@ -326,7 +351,7 @@ export class Wiring {
   now = 0;
   /** Somebody who writes down what is said. */
   tap: Tap | undefined;
-  private readonly places = new Map<string, { place: Place; device: Device }>();
+  readonly places = new Map<string, { place: Place; device: Device }>();
   private readonly known = new Map<string, Contact[]>();
   /** What is soldered on each board: the names of its places. */
   private readonly aboard = new Map<string, string[]>();
@@ -526,7 +551,7 @@ export class Wiring {
   }
 
   /** Pins of boards that listen to a serial line. */
-  private readonly ears = new Map<string, Ear>();
+  readonly ears = new Map<string, Ear>();
 
   /** A pin of a board listens from now on. Undefined: it stops. */
   listen(uid: string, pin: string, ear: Ear | undefined): void {
@@ -549,8 +574,10 @@ export class Wiring {
   /** Programs that can be called over I2C, by their pins for SDA, and over SPI, by their pins for the clock. */
   readonly called = new Map<string, Seat<I2cPeer>>();
   readonly clocked = new Map<string, Seat<SpiPeer>>();
-  /** What the serial lines have sent to other boards, by the pin. */
-  readonly sent = new Map<string, Sent>();
+  /** What the serial lines have sent, by the pin. */
+  readonly sent = new Map<string, Sending>();
+  /** Pins on which programs listen, by the pins on which they send over the same line. */
+  readonly pairs = new Map<string, string>();
   /** Pins of the serial lines on which programs send. */
   readonly mouths = new Map<string, true>();
   /** The pin of another board that sends on the same wire. Both would pull at it, and nobody listens. */
@@ -607,14 +634,13 @@ export class Wiring {
   say(uid: string, pin: string, bytes: string, baud: number, at: number, format = PLAIN): void {
     this.mouths.set(`${uid} ${pin}`, true);
     const others = this.bench.reach(uid, pin);
-    const boards = [...new Set(others.flatMap(([other, id]) => (other !== uid && this.ears.has(`${other} ${id}`) ? [other] : [])))];
-    if (boards.length) {
-      const key = `${uid} ${pin}`;
-      const before = this.sent.get(key)?.bytes ?? '';
-      this.sent.set(key, { pin, bytes: `${before}${bytes}`.slice(-KEEP), baud, to: boards });
-    }
+    const to = [...new Set(others.filter(([other, id]) => other !== uid && (this.ears.has(`${other} ${id}`) || this.places.has(other))).map(([other]) => other))];
+    const key = `${uid} ${pin}`;
+    const sent = this.sent.get(key) ?? new Sending(pin);
+    this.sent.set(key, sent);
+    [sent.baud, sent.to, sent.board] = [baud, to, others.some(([other, id]) => other !== uid && this.ears.has(`${other} ${id}`))];
+    sent.add(bytes);
     if (this.tap && bytes) {
-      const to = [...new Set(others.filter(([other, id]) => other !== uid && (this.ears.has(`${other} ${id}`) || this.places.has(other))).map(([other]) => other))];
       const time = (format.bits * bytes.length) / baud;
       this.tap.add({ at, bus: 'uart', from: uid, pins: { TX: pin }, to, hertz: baud, ...(format.name !== PLAIN.name && { format }) }, Array.from(bytes, (c) => c.charCodeAt(0) & 255), [], 20 / baud, at + time);
     }
@@ -733,6 +759,7 @@ export class Lines implements Bus {
   }
 
   crossed(receive: number, send: number): void {
+    for (const id of this.board.ids.get(send) ?? []) this.wiring.pairs.set(`${this.uid} ${id}`, this.board.ids.get(receive)?.[0] ?? '');
     // From now on it holds this wire at 1, even while it says nothing.
     for (const id of this.board.ids.get(send) ?? []) {
       this.wiring.mouths.set(`${this.uid} ${id}`, true);
@@ -768,9 +795,27 @@ export class Lines implements Bus {
     }
   }
 
-  /** What this board has sent to other boards over its serial lines. */
+  /** What this board has sent over its serial lines. The one that the computer hears anyway only counts when another board listens too. */
   get sent(): Sent[] {
-    return [...this.wiring.sent].flatMap(([key, line]) => (key.startsWith(`${this.uid} `) ? [line] : []));
+    const { chip, ids } = this.board;
+    const main = ids.get(chip.uarts[chip.set?.monitor ?? 0]?.tx ?? -1) ?? [];
+    return [...this.wiring.sent].flatMap(([key, line]) =>
+      key.startsWith(`${this.uid} `) && (line.board || !main.includes(line.pin)) ? [{ pin: line.pin, bytes: line.bytes, baud: line.baud, to: line.to, into: this.into(line.pin) }] : [],
+    );
+  }
+  /** Where somebody could write to this line: its other pin, as long as nobody sends there. */
+  private into(send: string): string | undefined {
+    const { wiring, uid } = this;
+    const pin = wiring.pairs.get(`${uid} ${send}`);
+    if (!pin || !wiring.ears.has(`${uid} ${pin}`)) return undefined;
+    const taken = wiring.bench.reach(uid, pin).some(([other, id]) => other !== uid && (wiring.mouths.has(`${other} ${id}`) || wiring.ears.has(`${other} ${id}`) || wiring.places.has(other)));
+    return taken ? undefined : pin;
+  }
+  /** Somebody writes to the program over a line that nobody else uses, as with a cable between it and a computer. */
+  type(send: string, bytes: string): void {
+    const pin = this.into(send);
+    const ear = pin && this.wiring.ears.get(`${this.uid} ${pin}`);
+    if (ear) ear.hear(bytes, ear.baud, this.now(), ear.format);
   }
 
   // Boards that are called

@@ -80,3 +80,52 @@ Type "help()" for more information.
     expect(news(t)).toMatch(/object \[\] is of type list\n {2}append -- <bound_method>/);
   });
 });
+
+describe('the key Tab at the prompt', () => {
+  const program = 'from machine import Pin\nimport time\nlamp = Pin(15, Pin.OUT)\nlamps = [lamp]\nclass Door:\n    def __init__(self):\n        self.width = 3\n        self.lamp = lamp\n    def close(self):\n        pass\n    @property\n    def area(self):\n        print("nobody asked")\n        return lamp\ndoor = Door()\n';
+  const at = (line: string, t = on(program)) => (t.rig.run(0.2), t.board.goesOn(line));
+
+  it('ends a word, or shows what it could be', () => {
+    expect(at('doo')).toEqual({ line: 'door', choices: [] });
+    expect(at('la')).toEqual({ line: 'lamp', choices: [] });
+    expect(at('lamp')).toEqual({ line: 'lamp', choices: ['lamp', 'lamps'] });
+    expect(at('x = door.w')).toEqual({ line: 'x = door.width', choices: [] });
+    expect(at('door.')).toEqual({ line: 'door.', choices: ['area', 'close', 'lamp', 'width'] });
+    expect(at('print(time.sleep_')?.choices).toEqual(['sleep_ms', 'sleep_us']);
+    expect(at('door.lamp.va')).toEqual({ line: 'door.lamp.value', choices: [] });
+    expect(at('pri')).toEqual({ line: 'print', choices: [] });
+    expect(at('Pin.IRQ_F')).toEqual({ line: 'Pin.IRQ_FALLING', choices: [] });
+  });
+
+  it('knows the modules behind import', () => {
+    expect(at('import mac')).toEqual({ line: 'import machine', choices: [] });
+    expect(at('from rp')).toMatchObject({ line: expect.stringMatching(/^from rp2?$/) });
+    expect(at('from machine import Pin, AD')).toEqual({ line: 'from machine import Pin, ADC', choices: [] });
+  });
+
+  it('runs nothing and prints nothing for it', () => {
+    const t = on(program);
+    t.rig.run(0.2);
+    t.board.news();
+    expect(at('door.area.va', t)).toEqual({ line: 'door.area.va', choices: [] });
+    expect(at('door.nothing.', t)).toEqual({ line: 'door.nothing.', choices: [] });
+    expect(at('Door().w', t)).toEqual({ line: 'Door().w', choices: [] });
+    expect(at('lamps[0].v', t)).toEqual({ line: 'lamps[0].v', choices: [] });
+    expect(at('3.', t)).toEqual({ line: '3.', choices: [] });
+    expect(at('', t)).toEqual({ line: '', choices: [] });
+    expect(news(t)).toBe('');
+  });
+
+  it('knows the board that it is on', () => {
+    expect(at('from microbit import disp', on('', 'bbc/microbit-v2'))).toEqual({ line: 'from microbit import display', choices: [] });
+    expect(at('from microbit import disp')).toEqual({ line: 'from microbit import disp', choices: [] });
+    expect(at('import netw', on('', 'espressif/esp32-devkitc-v4'))).toEqual({ line: 'import network', choices: [] });
+  });
+
+  it('works after a mistake, and not while the program runs', () => {
+    const fell = on('lamp = 3\nnobody()');
+    expect(at('la', fell)).toEqual({ line: 'lamp', choices: [] });
+    expect(at('la', on('lamp = 3\nwhile True:\n    pass'))).toBeUndefined();
+    expect(at('la', on('lamp = 3\ninput()'))).toBeUndefined();
+  });
+});

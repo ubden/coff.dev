@@ -1,4 +1,4 @@
-import type { Engine } from '../engine.ts';
+import type { Engine, GoesOn } from '../engine.ts';
 import { FILE, lineIn } from '../files.ts';
 import { toBytes } from '../lex.ts';
 import type { World } from '../machine.ts';
@@ -12,6 +12,7 @@ import { andThen as then, call, Call, got, Later, Resume, Wait, type Steps } fro
 import { measure, reach, textsOf } from './memory.ts';
 import { lacks } from './microbit/core.ts';
 import { func, libraries, ordered, type Library } from './native.ts';
+import { goesOn } from './prompt-words.ts';
 import { binary, compare, contains, delItem, getItem, setItem, truth, unary, wide } from './operate.ts';
 import { parse } from './parse.ts';
 import { caller, format, repr, str, writing } from './show.ts';
@@ -370,6 +371,16 @@ export class Runner implements Engine {
     this.fell = false;
     this.problem = undefined;
     return true;
+  }
+  /** Ends a word at the prompt, as the key Tab does. */
+  goesOn(line: string): GoesOn | undefined {
+    return !this.three && (this.prompts || this.fell) ? goesOn(this, line) : undefined;
+  }
+  /** What can be imported: the modules of this board, and the files that lie next to the program. */
+  importable(): string[] {
+    const { family } = this.world.chip;
+    const own = (this.files?.paths ?? []).slice(1).flatMap((p) => /^(?:lib\/)?(\w+)(?:\.py|\/__init__\.py)$/.exec(p)?.[1] ?? []);
+    return [...own, ...[...this.libraries].filter(([, l]) => !l.families || l.families.includes(family)).map(([name]) => name)];
   }
   /** Goes on without the program. Somebody pressed Ctrl+C, or `pkill` did it. */
   private broken(): boolean {

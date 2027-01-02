@@ -47,6 +47,24 @@ describe('batteries against their data sheets', () => {
     // 3.7 V in the mean.
     near(k.volts.slice(0, -1).reduce((sum, v, i) => sum + (v + k.volts[i + 1]!) / 2, 0) / 10, 3.75, 0.02);
   });
+  it('a coin cell (Ansmann CR2032)', () => {
+    const k = kind('battery-cr2032');
+    // Down to 2.0 V: at least 1200 hours at 15 kilo-ohms, 1250 on the curve; 155 hours at 2 kilo-ohms; 12.5 hours at 10 mA.
+    near(hours(k, (v) => v / 15000, 2), 1250, 0.03);
+    near(hours(k, (v) => v / 2000, 2), 155, 0.03);
+    near(hours(k, () => 0.01, 2), 12.5, 0.1);
+    for (const [volts, h] of [[2.9, 690], [2.8, 860], [2.6, 1080], [2.4, 1180]] as const) near(hours(k, (v) => v / 15000, volts), h, 0.06);
+  });
+  it('batteries of lead (Yuasa NP)', () => {
+    const [big, small] = [cellKind('yuasa/np7-12')!, cellKind('yuasa/np4-6')!];
+    // The chart: by parts of the capacity, the hours until the line in dashes, and the volts of a 12 V battery there.
+    for (const [rate, h, volts] of [[0.05, 20, 10.6], [0.1, 9.5, 10.5], [0.2, 3.9, 10.25], [0.4, 1.77, 9.95], [0.6, 1, 9.6], [1, 0.533, 9.2], [2, 0.202, 8.15]] as const) {
+      near(hours(big, () => 7 * rate, volts), h, 0.05);
+      near(hours(small, () => 4 * rate, volts / 2), h, 0.05);
+    }
+    // At the rate of ten hours: 12.3 V after two hours, 12.06 V after four, 11.35 V after eight.
+    for (const [volts, h] of [[12.06, 4], [11.35, 8]] as const) near(hours(big, () => 0.7, volts), h, 0.1);
+  });
 });
 
 describe('how long a circuit runs', () => {

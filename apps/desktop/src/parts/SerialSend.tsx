@@ -1,6 +1,6 @@
 import '../style-serial.css';
 import { Lines, type Controller, type Sent } from '@coff/sketch';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { SPEEDS } from '../link.ts';
 import type { Run } from '../run.ts';
 import { hex, wordsOf } from '../signal.ts';
@@ -22,7 +22,7 @@ const KEPT = 50;
 /** The last choice holds for every board, as in the program from Arduino. */
 let usual: EndName = 'LF';
 
-/** Serial lines on which this board has written to other boards. */
+/** Serial lines on which this board has written, besides the one to the computer. */
 export const sentLines = (controller: Controller | undefined): Sent[] => (controller?.bus instanceof Lines ? controller.bus.sent : []);
 
 /** Bytes as words, or as numbers when they are no words. */
@@ -33,7 +33,7 @@ export function asText(bytes: string): string {
   return wordsOf(list.slice(Math.max(0, from))) ?? list.map((b, i) => hex(b) + (i % 16 === 15 ? '\n' : ' ')).join('');
 }
 
-/** Chooses between the line to the computer and those to other boards. */
+/** Chooses between the line to the computer and the others. */
 export function LineChoice({ lines, value, onChoose, names }: { lines: readonly Sent[]; value: string; onChoose: (pin: string) => void; names: ReadonlyMap<string, string> }) {
   const text = useText();
   return (
@@ -41,39 +41,56 @@ export function LineChoice({ lines, value, onChoose, names }: { lines: readonly 
       <option value="">{text(S.usb)}</option>
       {lines.map(({ pin, to }) => (
         <option key={pin} value={pin}>
-          {pin} → {to.map((uid) => names.get(uid)).join(', ')}
+          {to.length ? `${pin} → ${to.map((uid) => names.get(uid)).join(', ')}` : pin}
         </option>
       ))}
     </select>
   );
 }
 
-/** What a line between two boards is. */
-export function LineWords({ line: { pin, to, baud }, names }: { line: Sent; names: ReadonlyMap<string, string> }) {
+/** What a line between a board and something else is. */
+export function LineWords({ line: { pin, to, baud, into }, names }: { line: Sent; names: ReadonlyMap<string, string> }) {
   const text = useText();
   return (
     <p className="serial-note">
-      {text(S.between)
+      {[to.length ? S.between : S.alone, into ? S.into : S.watch]
+        .map(text)
+        .join(' ')
         .replace('{pin}', pin)
         .replace('{to}', to.map((uid) => names.get(uid)).join(', '))
-        .replace('{baud}', String(baud))}
+        .replace('{baud}', String(baud))
+        .replace('{into}', into ?? '')}
     </p>
   );
 }
 
 /**
  * Writes to the program: the line, what ends it, and the speed of the monitor.
- * `python`: the board has a prompt of its own. `waits`: that prompt waits for a line now.
+ * `python`: the board has a prompt of its own. `waits`: that prompt waits for a line now. `over`: writes to this line in place of the one to the computer.
  */
-export function SerialSend({ controller, run, terminal = false, python = false, waits = false }: { controller: Controller; run?: Run | undefined; terminal?: boolean; python?: boolean; waits?: boolean }) {
+export function SerialSend({ controller, run, terminal = false, python = false, waits = false, over }: { controller: Controller; run?: Run | undefined; terminal?: boolean; python?: boolean; waits?: boolean; over?: Sent | undefined }) {
   const text = useText();
   const [line, setLine] = useState('');
   /** Place in `sent` that the arrow keys have reached, counted from the newest. */
   const [back, setBack] = useState(0);
   // A board that stood still because of a mistake goes on with what comes now.
-  const tell = (words: string, ending: string) => (run ? run.act(() => controller.send(words, ending)) : controller.send(words, ending));
+  const give = (words: string, ending: string) => (over ? controller.sendOver(over.pin, words, ending) : controller.send(words, ending));
+  const tell = (words: string, ending: string) => (run ? run.act(() => give(words, ending)) : give(words, ending));
+  /** Words that the line could go on with, after Tab. */
+  const [choices, setChoices] = useState<readonly string[]>([]);
+  /** The line for which the board had nothing to add. Then the key goes on to the next button. */
+  const plain = useRef('');
+  const complete = (): boolean => {
+    const found = line.trim() && line !== plain.current ? controller.goesOn(line) : undefined;
+    if (!found) return false;
+    if (found.line === line && !found.choices.length) plain.current = line;
+    else setLine(found.line);
+    setChoices(found.choices);
+    return true;
+  };
   const look = (to: number) => {
     setBack(to);
+    setChoices([]);
     setLine(to ? sent[sent.length - to]! : '');
   };
   const [end, setEnd] = useState(usual);
@@ -90,17 +107,24 @@ export function SerialSend({ controller, run, terminal = false, python = false, 
         look(0);
       }}
     >
-      {rate !== undefined && window !== undefined && window !== rate && (
+      {!over && rate !== undefined && window !== undefined && window !== rate && (
         <p className="serial-note" role="status">
           <Icon name="warn" size={16} />
           {text(S.apart).replace('{program}', String(rate)).replace('{window}', String(window))}
         </p>
       )}
+      {choices.length > 0 && (
+        <p className="serial-choice" role="status">
+          {choices.join('  ')}
+        </p>
+      )}
       <input
         value={line}
+        autoCapitalize={python ? 'off' : undefined}
+        spellCheck={python ? false : undefined}
         aria-label={text(T.monitorSend)}
         placeholder={text(waits ? S.prompt : T.monitorSend)}
-        onChange={(e) => setLine(e.target.value)}
+        onChange={(e) => (setLine(e.target.value), setChoices([]))}
         onKeyDown={(e) => {
           const { selectionStart, selectionEnd } = e.currentTarget;
           const to = e.key === 'ArrowUp' ? Math.min(sent.length, back + 1) : e.key === 'ArrowDown' ? Math.max(0, back - 1) : back;
@@ -108,7 +132,7 @@ export function SerialSend({ controller, run, terminal = false, python = false, 
           // With words marked it copies them, as everywhere.
           else if ((terminal || python) && e.ctrlKey && e.key === 'c' && selectionStart === selectionEnd) tell(BREAK, '');
           else if (python && e.ctrlKey && e.key === 'd' && !line) tell(AGAIN, '');
-          else return;
+          else if (!python || e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.altKey || !complete()) return;
           e.preventDefault();
         }}
       />
@@ -122,7 +146,7 @@ export function SerialSend({ controller, run, terminal = false, python = false, 
               </option>
             ))}
           </select>
-          {rate !== undefined && (
+          {!over && rate !== undefined && (
             <select
               aria-label={text(S.speed)}
               title={text(S.speed)}

@@ -30,6 +30,14 @@ export interface Engine {
   rest(): void;
   /** After a mistake that ended the program, the board may still answer to what is typed. True: it does so now. */
   wake?(): boolean;
+  /** What the key Tab adds to a line that is typed. Undefined: the board does not wait for one. */
+  goesOn?(line: string): GoesOn | undefined;
+}
+
+/** How a line goes on that somebody types: the line with what was added to it, or the words that it could be. */
+export interface GoesOn {
+  line: string;
+  choices: string[];
 }
 
 /** A program that was read and can be started as often as one likes. */

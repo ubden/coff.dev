@@ -2,6 +2,7 @@ import type { DeskEvents, Target } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useSaving } from '../saving.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 
@@ -50,6 +51,7 @@ export function WorldView(props: Props) {
   useEffect(() => world?.setLive(live), [world, live]);
   useEffect(() => world?.pick(picked), [world, picked]);
   useEffect(() => world?.flash(flashed), [world, flashed]);
+  useSaving(world, !!live);
 
   return (
     <div className="drawing" ref={host}>

@@ -9,7 +9,7 @@ import { CORE, mode, watch, write } from './core.ts';
 import type { Tape } from './devices/device.ts';
 import { isStrip } from './devices/lights.ts';
 import { stockBoard } from './devices/store-kept.ts';
-import type { Engine, Language, Program } from './engine.ts';
+import type { Engine, GoesOn, Language, Program } from './engine.ts';
 import { placed } from './files.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
@@ -268,6 +268,16 @@ export class Controller implements World {
     }
     // 64 bytes fit into the board. What comes on top is lost.
     for (const c of this.across(toBytes(`${words}${end}`), this.window, this.rate)) if (this.inbox.length < (this.chip.kind === 'avr' ? 64 : 256)) this.inbox.push(c.charCodeAt(0));
+  }
+
+  /** A line that the person sends over another serial line than the one to the computer, see `Sent.into`. `pin`: the one on which the program sends. */
+  sendOver(pin: string, words: string, end = '\n'): void {
+    this.bus.type?.(pin, toBytes(`${words}${end}`));
+  }
+
+  /** What the key Tab adds to a line that somebody types at the prompt of MicroPython. Undefined: nobody waits for one. */
+  goesOn(line: string): GoesOn | undefined {
+    return this.machine.goesOn?.(line);
   }
 
   run(until: number, work: number): void {

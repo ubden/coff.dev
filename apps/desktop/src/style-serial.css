@@ -1,6 +1,8 @@
 /* The serial monitor: which line, how a line ends, and how fast it goes. */
 .monitor form { display: flex; flex-wrap: wrap; gap: 6px; }
 .monitor form input { flex: 1 1 180px; width: 0; text-overflow: ellipsis; }
+/* Words that a line could go on with, after Tab. They are shown sign by sign. */
+.serial-choice { flex: 1 0 100%; max-height: 66px; margin: 0; padding: 0 8px; overflow: auto; color: var(--soft); font: 400 12.5px/1.5 var(--mono); font-variant-ligatures: none; white-space: pre-wrap; }
 .serial-how { display: flex; gap: 6px; }
 .monitor form select, .monitor .serial-line { height: 32px; padding: 0 6px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .monitor .serial-line { height: 28px; min-width: 0; max-width: 55%; margin-left: auto; text-overflow: ellipsis; }
