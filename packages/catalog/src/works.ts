@@ -330,6 +330,9 @@ export const DEVICES = {
   gps: {},
   /** `previous`, `next`, `first` and `fifth`: pins for a button to GND. */
   dfplayer: { out: 'maybe', speaker: 'many', previous: 'maybe', next: 'maybe', first: 'maybe', fifth: 'maybe' },
+  // Digital sound (I2S). `gain`: how loud; `enable`: on, and which side; `side`: on which side a microphone speaks. Without `word` a microphone speaks PDM.
+  'i2s-amp': { clock: 'one', word: 'one', data: 'one', gain: 'maybe', enable: 'maybe', speaker: 'many' },
+  'i2s-mic': { clock: 'one', word: 'maybe', data: 'one', side: 'maybe' },
   // Radio
   nrf24l01: { enable: 'one', out: 'maybe' },
   sx1278: { reset: 'maybe', out: 'maybe' },

@@ -11,6 +11,9 @@ const files = (['boards', 'parts'] as const).flatMap((kind) =>
     .map((p) => ({ kind, folder: dirname(p), file: join(root, kind, p) })),
 );
 
+/** Their chips sit on the back, so nothing stands up from the side that shows. */
+const FLAT = new Set(['generic/inmp441-module']);
+
 describe('every item in the catalogue', () => {
   it('exists', () => expect(files.length).toBeGreaterThan(0));
 
@@ -18,7 +21,7 @@ describe('every item in the catalogue', () => {
     it(`${kind}/${folder} is complete and can be drawn`, () => {
       const item = JSON.parse(readFileSync(file, 'utf8')) as Item;
       expect(validateItem(item, folder)).toEqual([]);
-      expect(itemSolids(item).length).toBeGreaterThan(0);
+      if (!FLAT.has(item.id)) expect(itemSolids(item).length).toBeGreaterThan(0);
     });
   }
 });

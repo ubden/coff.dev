@@ -22,6 +22,14 @@ export interface SpiLines {
   mode?: number;
 }
 
+/** Pins that carry digital sound. Without `word` it is PDM, where a single line goes with the clock. */
+export interface SoundLines {
+  clock: number;
+  word?: number | undefined;
+  out?: number | undefined;
+  in?: number | undefined;
+}
+
 /** The parts that a program can talk to. Fast lines are not worked out as volts: the bytes go straight to the part. */
 export interface Bus {
   /** I2C: bytes for an address. 0: they arrived, 2: nobody answers, 3: the part refuses them. `hertz` is only for people who listen, here and below. */
@@ -46,6 +54,10 @@ export interface Bus {
   late?: (() => number[] | undefined) | undefined;
   /** SPI: this program listens to the clock of another board from now on. Undefined: not any more. */
   follow?(pins: SpiSeat, peer: SpiPeer | undefined): void;
+  /** Digital sound for the parts on these lines: samples from -1 to 1 for both sides. The first one starts in `later` seconds. */
+  sound?(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number): void;
+  /** What microphones on these lines gave, from `ago` seconds ago on. A side on which nobody speaks is missing. */
+  record?(lines: SoundLines, count: number, rate: number, ago: number): { left?: Float32Array; right?: Float32Array };
   /** Parts with power on the wire of a pin. */
   at(pin: number): readonly Contact[];
   /** Something hangs on the wire of a pin. */
@@ -492,8 +504,13 @@ export class Wiring {
     else this.ears.delete(`${uid} ${pin}`);
   }
 
+  /** Parts that play the sound of a board. */
+  readonly singers = new Map<string, Set<Device>>();
+
   /** The program of a board starts again and has not opened any line yet. */
   deafen(uid: string): void {
+    for (const device of this.singers.get(uid) ?? []) device.sing?.(new Float32Array(1), new Float32Array(1), 48_000, this.bench.time);
+    this.singers.delete(uid);
     for (const list of [this.ears, this.called, this.clocked, this.sent, this.mouths, this.watched]) for (const key of list.keys()) if (key.startsWith(`${uid} `)) list.delete(key);
   }
 
@@ -1029,6 +1046,70 @@ export class Lines implements Bus {
       this.listenTo(lines, [...listeners.filter((l) => l.hears || l.speaks).map((l) => l.device.site.uid), ...boards.map((b) => b.uid)], bytes, back, bytes.length, hertz);
     }
     return back;
+  }
+
+  sound(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number): void {
+    for (const device of this.voices(lines, 'hears')) {
+      device.sing?.(left, right, rate, this.now() + later);
+      let all = this.wiring.singers.get(this.uid);
+      if (!all) this.wiring.singers.set(this.uid, (all = new Set()));
+      all.add(device);
+    }
+  }
+
+  record(lines: SoundLines, count: number, rate: number, ago: number): { left?: Float32Array; right?: Float32Array } {
+    const sides: { left?: Float32Array; right?: Float32Array } = {};
+    for (const device of this.voices(lines, 'speaks')) {
+      const side = device.soundSide?.() ?? 'left';
+      if (sides[side]) this.note('sound twins', 'İki mikrofon aynı kanalda konuşuyor ve sesleri karışıyor. Birinin L/R ucunu GND, ötekininkini 3,3 V hattına bağla.', 'Two microphones speak on the same side, and their sounds get mixed up. Connect L/R of one to GND and of the other to 3.3 V.');
+      sides[side] = device.capture!(count, rate, this.now() - ago);
+    }
+    return sides;
+  }
+
+  /** Parts for digital sound that hang on all of these lines. Says what is wrong when there is none. */
+  private voices(lines: SoundLines, way: 'hears' | 'speaks'): Device[] {
+    this.wiring.now = this.now();
+    const data = way === 'hears' ? lines.out : lines.in;
+    const names = [[lines.clock, 'I2S SCK'], [lines.word, 'I2S WS'], [data, 'I2S SD']] as const;
+    for (const [n, name] of names) if (n !== undefined) this.carries.set(n, name);
+    if (data === undefined) return [];
+    const touches = (n: number, device: Device, pin: string) => this.reach(n).some((c) => c.device === device && c.pin === pin);
+    const found = this.reach(lines.clock).flatMap(({ device, pin }) => {
+      const { voice } = device;
+      const mine = voice?.[way];
+      if (!mine || voice.clock !== pin || !this.wiring.device(device.site.uid) || !touches(data, device, mine)) return [];
+      return voice.word === undefined ? (lines.word === undefined ? [device] : []) : lines.word !== undefined && touches(lines.word, device, voice.word) ? [device] : [];
+    });
+    if (!found.length) this.explainSound(lines, data, way);
+    return [...new Set(found)];
+  }
+
+  /** Says why nobody plays or hears, if there is a part that should. */
+  private explainSound(lines: SoundLines, data: number, way: 'hears' | 'speaks'): void {
+    const pinName = (n: number) => this.board.ids.get(n)?.[0] ?? String(n);
+    for (const { device, on } of this.wiring.all()) {
+      const { item, uid } = device.site;
+      const { voice } = device;
+      const own = voice?.[way];
+      if (!voice || !own) continue;
+      const mine = (id: string): string | undefined => this.wiring.ends(device, id).find(([u, p]) => u === this.uid && this.board.numbers.has(p))?.[1];
+      const key = `sound ${uid}`;
+      const { tr, en } = titleOf(item);
+      if ([voice.clock, voice.word, own].every((id) => id === undefined || mine(id) === undefined)) continue;
+      if (!on) return this.dark(key, device);
+      if ((voice.word === undefined) !== (lines.word === undefined))
+        return voice.word === undefined
+          ? this.note(key, `${tr} PDM konuşur, program ise I2S kullanıyor. PDM kipini seç.`, `${en} speaks PDM, but the program uses I2S. Choose the mode for PDM.`)
+          : this.note(key, `${tr} I2S konuşur, program ise PDM kullanıyor. Standart I2S kipini seç.`, `${en} speaks I2S, but the program uses PDM. Choose the standard mode of I2S.`);
+      for (const [id, number] of [[voice.clock, lines.clock], [voice.word, lines.word], [own, data]] as const) {
+        if (id === undefined || number === undefined || this.reach(number).some((c) => c.device === device && c.pin === id)) continue;
+        const now = mine(id);
+        return now === undefined
+          ? this.note(key, `${tr} ${way === 'hears' ? 'çalmıyor' : 'duymuyor'}: ${id} ucu kartın ${pinName(number)} pinine bağlı olmalı.`, `${en} does not ${way === 'hears' ? 'play' : 'hear'}: its ${id} belongs to pin ${pinName(number)} of the board.`)
+          : this.note(key, `${tr} ${way === 'hears' ? 'çalmıyor' : 'duymuyor'}: ${id} ucu ${now} pinine bağlı, program ise ${pinName(number)} pinini kullanıyor.`, `${en} does not ${way === 'hears' ? 'play' : 'hear'}: its ${id} is connected to ${now}, but the program uses ${pinName(number)}.`);
+      }
+    }
   }
 
   /** Two boards look at the line at opposite edges of the clock: in the modes 0 and 3 when it rises, in 1 and 2 when it falls. Each bit is read while it changes, so here it comes one place late. */

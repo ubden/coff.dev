@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "generic/inmp441-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "INMP441 module",
+  "title": {"tr": "I2S mikrofon modülü (INMP441)", "en": "I2S microphone module (INMP441)"},
+  "category": "sensor",
+  "summary": {"tr": "Sesi doğrudan sayı olarak veren, 14 mm'lik yuvarlak mikrofon. Ses kaydı, ses ölçer ve sesli komut projelerinde kullanılır. ESP32 ve Pico gibi I2S girişi olan kart ister, Arduino Uno R3 ile çalışmaz.", "en": "A round microphone of 14 mm that gives the sound as numbers. It is used to record sound, to measure loudness and for voice commands. It needs a board with an I2S input, such as an ESP32 or a Pico, and does not work with an Arduino Uno R3."},
+  "chip": "INMP441",
+  "aliases": ["INMP441", "I2S", "MEMS", "mikrofon", "dijital mikrofon", "ses", "ses kaydı", "sesli komut", "microphone", "mic", "digital microphone", "audio", "voice"],
+  "size": [14, 14],
+  "pcb": {"outline": {"shape": "path", "d": "M7 0A7 7 0 1 1 7 14A7 7 0 1 1 7 0z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [4.46, 3.19], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "VDD", "at": [7, 3.19], "kind": "supply", "side": "top", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. Modülde regülatör yoktur, 5 V çipi bozar.", "en": "Give it 3.3 V only. There is no regulator on the module, and 5 V destroys the chip."}, "source": "datasheet"}]},
+    {"id": "SD", "at": [9.54, 3.19], "kind": "output", "side": "top", "functions": ["I2S DOUT"], "notes": [{"level": "info", "text": {"tr": "Ses buradan çıkar, kartının veri girişine bağlanır. Programlarda DIN ya da DATA adıyla geçer.", "en": "The sound comes out here and goes to the data input of your board. Programs call it DIN or DATA."}, "source": "datasheet"}]},
+    {"id": "L/R", "at": [4.46, 10.81], "kind": "control", "side": "bottom", "functions": ["Channel"], "notes": [{"level": "info", "text": {"tr": "Mikrofonun hangi kanalda konuşacağını seçer: GND'ye bağlıysa sol, 3,3 V'a bağlıysa sağ. Böylece iki mikrofon aynı üç hattı paylaşır.", "en": "Chooses the channel the microphone speaks on: left with GND, right with 3.3 V. That way two microphones share the same three lines."}, "source": "datasheet"}]},
+    {"id": "WS", "at": [7, 10.81], "kind": "input", "side": "bottom", "functions": ["I2S LRC"], "notes": [{"level": "info", "text": {"tr": "Sıradaki sayının sol kanaldan mı sağ kanaldan mı isteneceğini söyler. LRC ya da LRCLK adıyla da geçer.", "en": "Tells whether the next number is wanted from the left or the right channel. Also called LRC or LRCLK."}, "source": "datasheet"}]},
+    {"id": "SCK", "at": [9.54, 10.81], "kind": "input", "side": "bottom", "functions": ["I2S BCLK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı. Her vuruşta SD pininden bir bit çıkar. BCLK adıyla da geçer.", "en": "The clock line. One bit leaves SD at every beat. Also called BCLK."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [7, 7], "w": 12.9, "h": 12.9, "r": 6.45, "width": 0.18},
+    {"use": "mounting-hole", "id": "port", "at": [7, 7], "d": 0.9, "ring": 0.75, "title": {"tr": "Ses deliği", "en": "Sound hole"}, "info": {"tr": "Ses, arkadaki mikrofona bu delikten girer. Üstünü bantla ya da kutunun duvarıyla kapatma.", "en": "Sound reaches the microphone on the back through this hole. Do not cover it with tape or the wall of a case."}},
+    {"use": "silk-text", "at": [4.1, 5.05], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [7, 5.05], "text": "VDD", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [9.75, 5.05], "text": "SD", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [4.2, 8.95], "text": "L/R", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [7, 8.95], "text": "WS", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [9.85, 8.95], "text": "SCK", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.62, "source": "datasheet", "where": "Table 1, Electrical Characteristics, Supply Voltage (VDD): min 1.62 V", "when": {"tr": "VDD pini için, çalışma aralığının alt ucu.", "en": "For the VDD pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.63, "source": "datasheet", "where": "Table 1, Electrical Characteristics, Supply Voltage (VDD): max 3.63 V; Table 4 gives the same number as the absolute limit", "when": {"tr": "VDD pini için, aynı zamanda kesin sınır.", "en": "For the VDD pin, and the absolute limit as well."}},
+    "supplyMilliamps": {"value": 2.2, "source": "datasheet", "where": "Table 1, Electrical Characteristics, Supply Current, VDD = 3.3 V, Normal Mode: typical 2.2 mA, max 2.5 mA", "when": {"tr": "3,3 V ile, saat çalışırken.", "en": "At 3.3 V, while the clock runs."}},
+    "ioVoltsMax": {"value": 3.63, "source": "datasheet", "where": "Table 4, Absolute Maximum Ratings, Digital Pin Input Voltage: VDD + 0.3 V or 3.63 V, whichever is less", "when": {"tr": "WS, SCK ve L/R için kesin sınır. 5 V ile çalışan kartın pinini doğrudan bağlama.", "en": "Absolute limit for WS, SCK and L/R. Do not connect a pin of a 5 V board directly."}}
+  },
+  "senses": [{"id": "loudness"}],
+  "works": {"as": "i2s-mic", "pins": {"clock": "SCK", "word": "WS", "data": "SD", "side": "L/R"}, "source": "datasheet", "where": "Table 1: Sensitivity -26 dBFS at 94 dB SPL, Maximum Acoustic Input 120 dB SPL, SNR 61 dBA; Pin Function Descriptions, L/R"},
+  "guide": [
+    {"text": {"tr": "VDD'yi kartının 3,3 V pinine, GND'yi GND'ye bağla. 5 V verme, modülü bozar.", "en": "Connect VDD to the 3.3 V pin of your board and GND to GND. Do not use 5 V, it destroys the module."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "SCK, WS ve SD pinlerini kartının üç pinine bağla, programda aynı üç numarayı yaz. Pico'da SCK ile WS yan yana iki pinde durmalı.", "en": "Connect SCK, WS and SD to three pins of your board and write the same three numbers in the program. On a Pico SCK and WS have to sit on two pins next to each other."}, "pins": ["SCK", "WS", "SD"]},
+    {"text": {"tr": "L/R pinini GND'ye bağla: mikrofon sol kanalda konuşur, tek kanallı programlar da sol kanalı okur. Boşta bırakırsan kanal belirsiz kalır.", "en": "Connect L/R to GND: the microphone speaks on the left channel, and programs with one channel read the left one. Left open, the channel is anybody's guess."}, "pins": ["L/R"]},
+    {"text": {"tr": "Değerler 24 bit olarak gelir ve 32 bitlik sayının üst kısmında durur. Programı 32 bitle aç, sonra sayıyı sağa kaydır.", "en": "The values have 24 bits and sit in the upper part of a 32-bit number. Open I2S with 32 bits in the program and shift the numbers to the right afterwards."}},
+    {"text": {"tr": "Mikrofonun deliğini açıkta bırak. Besleme verildikten sonraki ilk anda çıkan sayılar sıfırdır, onları atla.", "en": "Keep the hole of the microphone open. In the first moment after power-up the numbers are zero, so skip them."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "INMP441 Omnidirectional Microphone with Bottom Port and I2S Digital Output, DS-INMP441-00 rev. 1.1, InvenSense (copy at CERN)", "url": "https://microcontroller-course.web.cern.ch/Project_Material/resources/INMP441.pdf", "accessed": "2027-01-02"},
+    {"id": "size", "title": "Footprint INMP441_Module (round board, six holes), Olimex", "url": "https://github.com/OLIMEX/KiCAD", "accessed": "2027-01-02"},
+    {"id": "order", "title": "Footprint INMP441_breakout (names of the six pins), BottleNode", "url": "https://github.com/rehmi/BottleNode", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Round board of 14 mm and two rows of three holes, 7.62 mm apart, 2.54 mm between the holes: measures from the footprints of Olimex and BottleNode, which agree. Order of the pins: BottleNode. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The module is made by many small makers, so the colour of the board and the printed names differ. This side shows the sound hole; the chip, a capacitor and a resistor sit on the other side. Without a wire the pin L/R is read as the left channel here."}
+}

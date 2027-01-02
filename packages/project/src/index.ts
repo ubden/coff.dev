@@ -35,7 +35,7 @@ export { readJson, writeJson, type Mistake } from './own-json.ts';
 export { cleanSvg, readDrawing, type Drawing } from './own-picture.ts';
 export { OwnPins, type Brain, type OwnState } from './own.ts';
 export * from './grips.ts';
-export { noteOf, type Sound } from './ears.ts';
+export { Cone, noteOf, type Sound } from './ears.ts';
 export * from './wave.ts';
 export * from './spectrum.ts';
 export * from './vcd.ts';

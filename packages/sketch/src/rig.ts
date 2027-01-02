@@ -5,6 +5,7 @@ import type { Beside } from './beside.ts';
 import { boardOf, stampOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
+import type { Tape } from './devices/device.ts';
 import { isStrip } from './devices/lights.ts';
 import type { Engine, Language, Program } from './engine.ts';
 import { placed } from './files.ts';
@@ -466,6 +467,16 @@ export class Rig {
   get talks(): { uid: string; talk: Talk }[] {
     const parts = [...this.wiring.all()].flatMap(({ device, on }) => (on && device.phone ? [{ uid: device.site.uid, talk: device.phone }] : []));
     return [...parts, ...this.controllers.flatMap((c) => (c.problem ? [] : c.talks.map((talk) => ({ uid: c.uid, talk }))))];
+  }
+
+  /** What amplifiers with samples played since the last time, for every part that hangs on them. */
+  get music(): Map<string, Tape[]> {
+    const heard = new Map<string, Tape[]>();
+    for (const { device, on } of this.wiring.all()) {
+      const played = on ? device.tapes?.() : undefined;
+      if (played) for (const leg of played.legs) for (const [uid] of this.wiring.ends(device, leg)) if (uid !== device.site.uid) heard.set(uid, played.pieces);
+    }
+    return heard;
   }
 
   /** At least one program still runs. */

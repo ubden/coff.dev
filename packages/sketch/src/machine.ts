@@ -165,6 +165,8 @@ export interface Chip {
   slot?: { sck: number; mosi: number; miso: number; ss: number; as?: number };
   /** The camera of the board, or the one for its socket. `lamp`: the pin of a lamp beside it. */
   camera?: (Omit<Camera, 'source' | 'where' | 'lamp'> & { lamp?: number | undefined }) | undefined;
+  /** The digital microphone on the board: clock and data. */
+  mic?: { clock: number; in: number } | undefined;
   /** Pins between the chip and the memory of the board. A program that uses them stops the board. */
   flash?: readonly number[] | undefined;
   /** Pins that the core for this board makes high before setup, so that what hangs on them has power. */

@@ -3,12 +3,13 @@
 ## Türkçe
 
 - İlk önizleme: Windows, macOS ve Linux’a kurulan program. Kurulduktan sonra internetsiz çalışır.
-- 213 gerçek kart ve 1645 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
+- 213 gerçek kart ve 1646 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
 - Kartın üstündeki ekranlar da çalışır: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, “sarı ekran” kartı, MacroPad. Kameraları ve hafıza kartı yuvaları da: çizilmiş bir sahneye, kendi resmine ya da bilgisayarın kamerasına bakarlar.
 - Raspberry Pi 1–5 ve Zero, Python 3 programı çalıştırır: `gpiozero`, `RPi.GPIO`, Flask ile küçük web sayfası. Gerçek Raspberry Pi’de henüz denenmedi.
 - Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
 - Pico’nun PIO’su ve ESP32’nin RMT’si çalışır.
+- Dijital ses (I2S): MAX98357A’ya gönderilen sesi bilgisayarının hoparlöründen duyarsın, INMP441 ve kartların üstündeki mikrofonlar da çalışır. `ESP_I2S.h`, `driver/i2s.h`, Pico’nun `I2S.h`’si, `PDM.h` ve MicroPython’da `machine.I2S`.
 - Motorlar gerçeğe yakın davranır: kalkarken çok akım çeker, yük altında yavaşlar, iki ucu birbirine değince frenler. Robotların tekerlekleri yokuşta ve duvarda zorlanır.
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
@@ -23,12 +24,13 @@
 ## English
 
 - The first preview: a program for Windows, macOS and Linux. Once installed, it works without the internet.
-- 213 real boards and 1645 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
+- 213 real boards and 1646 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
 - Displays that are part of a board work too: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, the “cheap yellow display”, MacroPad. So do their cameras and card slots: a camera sees a drawn scene, your own picture or what the camera of the computer sees.
 - Raspberry Pi 1 to 5 and Zero run Python 3 programs: `gpiozero`, `RPi.GPIO`, a small web page with Flask. This has not been compared with a real Raspberry Pi yet.
 - Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.
 - The PIO of a Pico and the RMT of an ESP32 work.
+- Digital sound (I2S): you hear what a program sends to a MAX98357A on the speakers of your computer, and the INMP441 and the microphones on boards work too. With `ESP_I2S.h`, `driver/i2s.h`, the `I2S.h` of the Pico, `PDM.h`, and `machine.I2S` in MicroPython.
 - Motors behave close to real ones: they take much current when they start, slow down under a load and brake when their two wires touch. The wheels of a robot struggle uphill and at a wall.
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.

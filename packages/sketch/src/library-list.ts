@@ -235,6 +235,10 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['TinyGPSPlus', 'TinyGPSPlus.h TinyGPS++.h', 'GPS modülünden konum, hız ve saat', 'Place, speed and time from a GPS module'],
     ['TinyGPS', 'TinyGPS.h', 'GPS için eski ve küçük kütüphane', 'The older and smaller library for GPS'],
     ['DFRobotDFPlayerMini', 'DFRobotDFPlayerMini.h', 'Hafıza kartından ses çalan DFPlayer Mini', 'DFPlayer Mini, plays sound from a memory card'],
+    ['ESP_I2S', 'ESP_I2S.h', 'I2S ile sayısal ses: yükselteç ve mikrofon', 'Digital sound over I2S: amplifiers and microphones', ['esp32']],
+    ['driver/i2s', 'driver/i2s.h', 'I2S için eski sürücü; internetteki örneklerin çoğu bunu kullanır', 'The older driver for I2S, which most examples on the web use', ['esp32']],
+    ['I2S', 'I2S.h', "Pico'da I2S ile sayısal ses", 'Digital sound over I2S on a Pico', ['rp2040']],
+    ['PDM', 'PDM.h', 'Nano 33 BLE Sense ve Nano RP2040 Connect kartlarındaki mikrofon', 'The microphone on the Nano 33 BLE Sense and the Nano RP2040 Connect', ['rp2040', 'other']],
   ],
   net: [
     ['WiFi', 'WiFi.h WiFiClient.h WiFiClientSecure.h WiFiUdp.h IPAddress.h', 'ESP32 ve Pico W ile WiFi', 'WiFi with an ESP32 or Pico W', ['esp32', 'rp2040']],

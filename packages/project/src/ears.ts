@@ -59,7 +59,7 @@ class Beeper implements Ear {
 }
 
 /** A coil with a cone or a plate: it follows the voltage, so only changes make a sound. */
-class Cone implements Ear {
+export class Cone implements Ear {
   private high = 0;
   private low = 0;
   private up = false;

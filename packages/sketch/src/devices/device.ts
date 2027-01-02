@@ -61,6 +61,24 @@ export interface Port {
   mode?: number;
 }
 
+/** A piece of sound on its way to a speaker, from -1 to 1. */
+export interface Tape {
+  /** Second at which it begins. */
+  at: number;
+  rate: number;
+  samples: Float32Array;
+}
+
+/** The pins of a part for digital sound: I2S, or PDM, which has no line that tells left from right. */
+export interface Voice {
+  clock: string;
+  word?: string;
+  /** Takes samples. */
+  hears?: string;
+  /** Gives samples. */
+  speaks?: string;
+}
+
 /** A pair of I2C wires that goes on behind a part. */
 export interface Door {
   data: string;
@@ -153,6 +171,17 @@ export abstract class Device {
     const clock = pinWith(item, 'SPI SCK')?.id;
     return clock === undefined ? [] : [{ clock, hears: pinWith(item, 'SPI MOSI')?.id, speaks: pinWith(item, 'SPI MISO')?.id, select: this.job('select') ?? pinWith(item, 'SPI CS')?.id }];
   }
+  /** Its connection for digital sound. */
+  get voice(): Voice | undefined {
+    return undefined;
+  }
+  /** Samples from -1 to 1 for the left and the right side. The first one is heard at the second `at`. */
+  sing?(left: Float32Array, right: Float32Array, rate: number, at: number): void;
+  /** A microphone: what it heard from the second `at` on, and on which side it gives that. */
+  capture?(count: number, rate: number, at: number): Float32Array;
+  soundSide?(): 'left' | 'right';
+  /** An amplifier: its legs for a speaker, and what it played since the last time. */
+  tapes?(): { legs: readonly string[]; pieces: Tape[] };
   /** A program changed the level of one of its pins. SPI libraries do so with the select pin around each exchange. */
   edge(_pin: string, _high: boolean): void {}
   /** What its display shows. Undefined: it is dark. */

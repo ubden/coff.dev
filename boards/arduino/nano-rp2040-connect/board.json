@@ -42,7 +42,7 @@
     {"id": "D0", "label": "RX0", "at": [16.51, 38.3], "kind": "io", "side": "right", "functions": ["GPIO1", "UART RX", "PWM", "INT"], "notes": [{"level": "info", "text": {"tr": "USB'den ayrı bir seri hattır, programda Serial1 adıyla kullanılır. Serial ise USB'dir.", "en": "A serial line of its own, separate from USB. In the program it is called Serial1; Serial means USB."}, "source": "core"}]},
     {"id": "D1", "label": "TX1", "at": [16.51, 40.84], "kind": "io", "side": "right", "functions": ["GPIO0", "UART TX", "PWM", "INT"], "notes": [{"level": "info", "text": {"tr": "USB'den ayrı bir seri hattır, programda Serial1 adıyla kullanılır. Serial ise USB'dir.", "en": "A serial line of its own, separate from USB. In the program it is called Serial1; Serial means USB."}, "source": "core"}]}
   ],
-  "internal": ["LEDR", "LEDG", "LEDB"],
+  "internal": ["LEDR", "LEDG", "LEDB", "GPIO22", "GPIO23"],
   "joined": [
     ["GND1", "GND2"]
   ],
@@ -199,6 +199,10 @@
     {"what": "motion", "source": "specs", "where": "Sensors, IMU: LSM6DSOXTR"},
     {"what": "microphone", "source": "specs", "where": "Sensors, Microphone: MP34DT06JTR"},
     {"what": "usb-micro", "source": "specs", "where": "USB connector"}
+  ],
+  "senses": [{"id": "loudness"}],
+  "aboard": [
+    {"title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"}, "legs": {"CLK": "GPIO23", "DATA": "GPIO22"}, "works": {"as": "i2s-mic", "pins": {"clock": "CLK", "data": "DATA"}, "source": "core", "where": "PDM Interfaces: PIN_PDM_CLK 23 and PIN_PDM_DIN 22; variant.cpp joins them to p23 and p22"}}
   ],
   "guide": [
     {"text": {"tr": "Pin başlıkları lehimliyse kartı breadboard'un ortasındaki oluğun üstüne tak, sonra micro USB kablosuyla bilgisayara bağla. Başlıksız aldıysan önce başlıkları lehimle.", "en": "If the pin headers are soldered on, plug the board into a breadboard across the gap in the middle, then connect it to the computer with a micro USB cable. If you bought it without headers, solder them on first."}},

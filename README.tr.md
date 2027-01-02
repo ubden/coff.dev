@@ -77,7 +77,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **213 kart ve 1645 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **213 kart ve 1646 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -92,6 +92,8 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
 - **Kartlar birbiriyle konuşur:** I2C, SPI ve seri hattan; Arduino, MicroPython ya da yazmaçlarla. Mesaj listesi kimin kime ne dediğini gösterir. Hızlar farklıysa harfler bozulur ve bir ipucu iki hızı da yazar.
 - **Bluetooth Low Energy.** Aynı telefon kartını bulur, değerlerini okur ve yazar, Nordic UART servisi için terminal olur. İki kart da birbirini bulur.
+- **Sesin kendisi.** Dijital sesle (I2S) çalan bir programı bilgisayarının hoparlöründen duyarsın, mikrofonlar ve Arduino kartlarının üstündeki mikrofonlar da çalışır. Pin yanlışsa ya da ses kesiliyorsa ekran söyler.
+- **Kameralar ve hafıza kartları.** Kartın kamerası çizilmiş bir sahneye, kendi resmine ya da bilgisayarının kamerasına bakar. Çektiğini telefonda ya da hafıza kartının dosyalarında görürsün.
 - **PIO ve RMT.** Pico'nun içindeki küçük makineler, seninkinin yanında kendi programlarını çalıştırır; bunları `@asm_pio` ile ya da pioasm'la yazarsın. ESP32'nin RMT birimi de darbeleri böyle gönderir ve ölçer. Işık şeritleri, servolar ve kadranlar bunlarla adımı adımına çalışır.
 - **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı. Ölçü aleti gerilimi, etkin değeri, direnci ve kablodaki akımı okur, diyotun yönünü söyler; osiloskop tetik bekler, dalganın tayfını ve bozulmasını gösterir, kaydı CSV ya da VCD olarak indirir.
 - **Gerçek masadaki gibi.** Düğmelere fareyle ya da klavyenden seçtiğin tuşla bas. Bir kabloyu başka bir kablonun üstüne bırak, birleşsinler. Dirençsiz LED yanar, yerine yenisini takarsın.
@@ -125,10 +127,10 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - MicroPython, 1.25 sürümü gibi davranır, 1.26'daki `machine.I2CTarget` da vardır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır; ESP-IDF'nin `driver/rmt_tx.h` ve `driver/mcpwm.h` gibi sürücüleri çalışmaz.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
-- 1645 parçanın 1125 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 1646 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
 - Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Kart henüz Bluetooth klavye ya da fare olamaz; öteki üreticilerin nRF52 kartlarında ve micro:bit'te de henüz yok.
-- Kamera görüntüsü henüz yok.
+- Dijital seste (I2S) devre her anın sesini tek bir ton olarak hesaplar; örneklerin kendisini yalnız bilgisayarının hoparlörü çalar. Mikrofon, sürgüyle ayarladığın yükseklikte 500 Hz'lik bir ton duyar.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
 - Yapay zekâ, Claude, OpenAI ve Ollama gibi yanıt veren kendi sunucumuzla denendi; hizmetlerin kendisiyle henüz denenmedi.
 - Coff.dev henüz gerçek karta program yükleyemiyor.

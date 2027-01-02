@@ -1,11 +1,12 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
+import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Photo, type More, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 import { moreOf } from './program.ts';
+import type { Heard } from './sound.ts';
 import { canBurn, Wear } from './wear.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
@@ -48,9 +49,9 @@ export class Run {
   private readonly drawings = new Set<() => void>();
   private readonly numbers: () => void;
   /** What the buzzers and speakers sound like. At a slower pace their tones get lower, as those of a slow tape do. */
-  sounds: ReadonlyMap<string, Sound> = new Map();
+  sounds: ReadonlyMap<string, Heard> = new Map();
   /** Called whenever that may have changed. */
-  onSound: ((sounds: ReadonlyMap<string, Sound>) => void) | undefined;
+  onSound: ((sounds: ReadonlyMap<string, Heard>) => void) | undefined;
   private frame = 0;
   private last = 0;
   private drawn = 0;
@@ -498,10 +499,13 @@ export class Run {
   }
 
   private listen(silent = this.paused): void {
-    const heard = new Map<string, Sound>();
+    const heard = new Map<string, Heard>();
+    const music = this.rig.music;
     for (const uid of silent ? [] : this.bench.sounding) {
       const sound = this.bench.sound(uid);
-      if (sound) heard.set(uid, sound.hertz === undefined ? sound : { ...sound, hertz: sound.hertz * this.pace });
+      const tapes = music.get(uid)?.map((t) => ({ ...t, at: t.at / this.pace, rate: t.rate * this.pace }));
+      if (tapes) heard.set(uid, { hertz: 0, volume: 0, ...sound, tapes });
+      else if (sound) heard.set(uid, sound.hertz === undefined ? sound : { ...sound, hertz: sound.hertz * this.pace });
     }
     if (heard.size || this.sounds.size) this.onSound?.(heard);
     // A click is over at once.

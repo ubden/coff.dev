@@ -77,7 +77,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 ## What it can do
 
 **Build**
-- **213 boards and 1645 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
+- **213 boards and 1646 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
@@ -92,6 +92,8 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
 - **Boards talk to each other** over I2C, SPI and serial lines, with Arduino, MicroPython or registers. The list of messages shows who said what to whom, and different speeds give broken letters and a hint that names both.
 - **Bluetooth Low Energy.** The same phone finds your board, reads and writes its values, and is a terminal for the Nordic UART service. Two boards find each other too.
+- **The sound itself.** A program that plays digital sound (I2S) is heard on the speakers of your computer, and microphones work too, those on boards of Arduino among them. The screen tells you about a wrong pin or a sound with gaps.
+- **Cameras and memory cards.** The camera of a board sees a drawn scene, a picture of yours or what the camera of your computer sees. You look at its photos on the phone or among the files of the memory card.
 - **PIO and RMT.** The small machines inside a Pico run programs of their own next to yours, written with `@asm_pio` or made by pioasm. The RMT of an ESP32 sends and measures pulses in the same way. Light strips, servos and dials work with them, exact to the step.
 - **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit. The meter reads volts, RMS, ohms and the current in a wire and says which way a diode sits; the oscilloscope waits for a trigger, shows the spectrum and the distortion of a wave and saves recordings as CSV or VCD.
 - **As on a real desk.** Press buttons with the mouse or with a key of your keyboard. Drop a wire on another wire and they are joined. An LED without a resistor burns out, and you put in a new one.
@@ -125,10 +127,10 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, the drivers of ESP-IDF such as `driver/rmt_tx.h` and `driver/mcpwm.h` do not.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
-- 1125 of the 1645 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
+- 1127 of the 1646 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
-- Camera pictures are not there yet.
+- With digital sound (I2S) the circuit takes each moment as one single tone; only the speakers of your computer play the samples themselves. A microphone hears a tone of 500 Hz, as loud as you set it with the slider.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - The assistant was tried with a server of our own that answers in the way of Claude, OpenAI and Ollama, not with the services themselves yet.
 - A program cannot be uploaded to a real board from Coff.dev yet.

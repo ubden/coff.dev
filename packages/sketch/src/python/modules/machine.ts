@@ -10,6 +10,7 @@ import { i2cClass, softI2cClass } from './i2c.ts';
 import { i2cTargetClass } from './i2c-target.ts';
 import { pinClass, pinOf, SIGNAL } from './pins.ts';
 import { pwmClass } from './pwm.ts';
+import { I2S } from './sound.ts';
 import { softSpiClass, spiClass } from './spi.ts';
 import { lastingOf, restart, rtcClass, timerClass, wakeOf, WDT } from './timer.ts';
 import { uartClass } from './uart.ts';
@@ -176,7 +177,7 @@ register(
         for (let i = 0; i + 2 < d.length; i += 3) sendColor(core(r), n, d[i + 1]!, d[i]!, d[i + 2]!);
       },
       'bootloader(value=None, /)': nothing('bootloader()', 'bootloader()'),
-      'I2S(*args, **named)': nothing('I2S (ses)', 'I2S for sound'),
+      ...(family !== 'esp8266' && { I2S }),
       ...(family === 'esp32' && { SDCard: SD_CARD }),
       ...(m && family !== 'esp8266' && { I2CTarget: i2cTargetClass(m) }),
     };

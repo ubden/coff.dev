@@ -181,6 +181,17 @@ The slot for a memory card on a board is such a chip too:
 - The sense `cardOut` lets a person take the card out. Its files show up in the app and stay with the board.
 - A board whose core knows other pins for the slot than the usual ones needs a line in `SLOTS` (for `SD_MMC.h`) or `CARD_LINES` (for `SD.h`) in [board.ts](../packages/sketch/src/board.ts).
 
+So is a digital microphone. It has a clock and a data line, and the slider of the board says how loud it is:
+
+```json
+"senses": [{"id": "loudness"}],
+"aboard": [{
+  "title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"},
+  "legs": {"CLK": "GPIO42", "DATA": "GPIO41"},
+  "works": {"as": "i2s-mic", "pins": {"clock": "CLK", "data": "DATA"}, "source": "wiki", "where": "Usage of the microphone"}
+}]
+```
+
 A board with a camera, or with a socket for one, names it in `camera`:
 
 ```json

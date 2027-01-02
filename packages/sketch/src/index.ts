@@ -24,7 +24,7 @@ export * from './move.ts';
 export { Tap, type Message } from './tap.ts';
 export * from './wiring.ts';
 export { VIEWS, type Picture as Photo } from './view.ts';
-export { Device, type Glow, type Site } from './devices/device.ts';
+export { Device, type Glow, type Site, type Tape } from './devices/device.ts';
 export * from './lamps.ts';
 export { Disk as CardDisk, keepStored, lay, storedIn, type Files as StoredFiles } from './devices/store-files.ts';
 export * from './trial.ts';

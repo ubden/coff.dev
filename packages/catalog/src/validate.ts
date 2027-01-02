@@ -274,7 +274,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     cites(where, chip.works.source);
     for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
     if (chip.i2c) cites(where, chip.i2c.source);
-    if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK']) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
+    if (chip.works.as !== 'i2s-mic' && (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'])) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
     if (chip.screen !== undefined && !item.drawing.some((s) => s.use === 'screen' && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
     if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
     if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');

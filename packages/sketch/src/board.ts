@@ -45,7 +45,7 @@ const INSIDE: Record<string, Record<string, number>> = {
   'arduino/micro': { LED_BUILTIN_TX: 30 },
   'sparkfun/pro-micro-5v': { LED_BUILTIN_RX: 17, LED_BUILTIN_TX: 30 },
   'arduino/nano-33-ble': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25 },
-  'arduino/nano-33-ble-sense-rev2': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25 },
+  'arduino/nano-33-ble-sense-rev2': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25, 'P0.26': 28, 'P0.25': 29 },
   'arduino/nano-r4': { LED_BUILTIN: 22, LEDR: 23, LEDG: 24, LEDB: 25, QWIIC_SDA: 27, J4: 27, QWIIC_SCL: 26, J3: 26 },
   'arduino/nano-esp32': { GPIO45: 16 },
   // variant.cpp of the core for the Uno R4.
@@ -702,11 +702,13 @@ const CARD_LINES: Record<string, NonNullable<Chip['slot']>> = {
 };
 
 /** What belongs to the board and not to its chip: extra memory, a camera and the pins of SD_MMC that its core knows. */
-function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera' | 'sdmmc' | 'slot'> {
+function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera' | 'sdmmc' | 'slot' | 'mic'> {
+  const ear = item.aboard?.find((c) => c.works.as === 'i2s-mic');
+  const [clock, line] = ['clock', 'data'].map((job) => numbers.get(ear?.legs[ear.works.pins?.[job] as string] ?? ''));
   const sdmmc = SLOTS[item.id] ?? (item.chip && modelOf(item.chip) === 'esp32' ? CLASSIC : undefined);
   const psram = limitOf(item, 'psramKilobytes')?.value;
   const { sensor, pins, lamp, socket } = item.camera ?? {};
-  return { ...(psram && { psram: psram * 1024 }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line } }), ...(psram && { psram: psram * 1024 }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
 }
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */

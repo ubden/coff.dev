@@ -26,7 +26,7 @@
     {"id": "D8", "at": [16.51, 17.42], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO7", "PWM", "SPI SCK", "ADC1_CH6", "TOUCH7"], "notes": [{"level": "caution", "text": {"tr": "Üstteki microSD yuvası da bu hattı kullanır. Kart takılıyken buraya düğme ya da LED bağlama. Başka bir SPI parçası takabilirsin; ona ayrı bir CS pini ver.", "en": "The microSD slot on the upper board uses this line too. Do not connect a button or an LED here while a card is plugged in. Another SPI part is fine; give it its own CS pin."}, "source": "board"}]},
     {"id": "D7", "at": [16.61, 19.96], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO44", "PWM", "UART RX", "SPI CS", "U0RXD"], "notes": [{"level": "info", "text": {"tr": "Arduino'da SS adı da bu pini gösterir. Hafıza kartının CS hattı bu değildir; karttaki yuva GPIO21'i kullanır.", "en": "In Arduino the name SS also means this pin. It is not the CS line of the memory card; the slot on the board uses GPIO21."}, "source": "core"}]}
   ],
-  "internal": ["GPIO21", "GPIO0"],
+  "internal": ["GPIO21", "GPIO0", "GPIO41", "GPIO42"],
   "drawing": [
     {"use": "silk-text", "at": [1.12, 2.9], "text": "R", "size": 1.15, "weight": 700},
     {"use": "silk-text", "at": [16.62, 2.9], "text": "B", "size": 1.15, "weight": 700},
@@ -82,9 +82,10 @@
     {"what": "sd-card", "source": "board", "where": "Section 2.3.3, MicroSD Card Interface Module"},
     {"what": "battery-charger", "source": "board", "where": "Table 1-1, Battery Charging: built-in PMIC"}
   ],
-  "senses": [{"id": "view"}, {"id": "cardOut"}],
+  "senses": [{"id": "view"}, {"id": "cardOut"}, {"id": "loudness"}],
   "camera": {"sensor": "OV5640", "pins": {"PWDN": -1, "RESET": -1, "XCLK": 10, "SDA": 40, "SCL": 39, "D0": 15, "D1": 17, "D2": 18, "D3": 16, "D4": 14, "D5": 12, "D6": 11, "D7": 48, "VSYNC": 38, "HREF": 47, "PCLK": 13}, "source": "camera-pins", "where": "CAMERA_MODEL_XIAO_ESP32S3; Y2 to Y9 are the lines D0 to D7"},
-  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D8", "MOSI": "D10", "MISO": "D9", "CS": "GPIO21"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "wiki", "where": "Section 2.3.3, MicroSD Card Interface Module: SD.begin(21), and the pins D8, D9 and D10"}}],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "D8", "MOSI": "D10", "MISO": "D9", "CS": "GPIO21"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "wiki", "where": "Section 2.3.3, MicroSD Card Interface Module: SD.begin(21), and the pins D8, D9 and D10"}},
+    {"title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"}, "legs": {"CLK": "GPIO42", "DATA": "GPIO41"}, "works": {"as": "i2s-mic", "pins": {"clock": "CLK", "data": "DATA"}, "source": "micwiki", "where": "Recording: I2S.setPinsPdmRx(42, 41), clock on GPIO42 and data on GPIO41"}}],
   "guide": [
     {"text": {"tr": "Üst kartı ana karta düz bastırarak oturt. Kutudan çıkan anteni alttaki küçük yuvarlak sokete tak.", "en": "Press the upper board straight onto the main board. Clip the antenna from the box onto the small round socket below it."}},
     {"text": {"tr": "USB-C kablosunu tak. Arduino IDE'de XIAO_ESP32S3 kartını seç ve Araçlar menüsünde PSRAM'i OPI PSRAM yap; kamera buna ihtiyaç duyar.", "en": "Plug in the USB-C cable. In the Arduino IDE choose the board XIAO_ESP32S3 and set PSRAM to OPI PSRAM in the Tools menu; the camera needs it."}},
@@ -98,6 +99,7 @@
     {"id": "board", "title": "XIAO ESP32-S3 Series Datasheet, version 1.0, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf", "accessed": "2026-12-30"},
     {"id": "wiki", "title": "Getting Started with Seeed Studio XIAO ESP32-S3 Series, Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/", "accessed": "2026-12-30"},
     {"id": "camera", "title": "Camera usage of the XIAO ESP32S3 Sense (PSRAM setting, name of the camera model, SD.begin), Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/", "accessed": "2026-12-30"},
+    {"id": "micwiki", "title": "Microphone Usage for Sense Version (pins 42 and 41, I2S.setPinsPdmRx), Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/xiao_esp32s3_sense_mic/", "accessed": "2027-01-02"},
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP32: pins of the board \"XIAO_ESP32S3\", Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h", "accessed": "2026-12-30"},
     {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-30"},

@@ -64,6 +64,7 @@
     {"text": {"tr": "5 V ile 8 Ω'luk hoparlöre 1,8 W'a kadar güç gider. Hoparlörün daha küçükse, örneğin 0,5 W ise, sesi programdan kıs.", "en": "At 5 V up to 1.8 W goes into an 8 Ω speaker. If your speaker is smaller, for example 0.5 W, turn the volume down in the program."}, "pins": ["SPK-", "SPK+"]},
     {"text": {"tr": "Bu yükselteç yalnız I2S çıkışı olan bir kartla çalışır. ESP32 ve Pico'da I2S vardır, Arduino Uno R3'te yoktur.", "en": "This amplifier only works with a board that has an I2S output. An ESP32 and a Pico have I2S, an Arduino Uno R3 does not."}}
   ],
+  "works": {"as": "i2s-amp", "pins": {"clock": "BCLK", "word": "LRC", "data": "DIN", "gain": "GAIN", "enable": "SD", "speaker": ["SPK+", "SPK-"]}, "source": "datasheet", "where": "Tables Gain Selection and SD_MODE Control; Detailed Description, output signal level: 2.1 dB + gain above the input in dBFS"},
   "sources": [
     {"id": "product", "title": "Adafruit I2S 3W Class D Amplifier Breakout - MAX98357A, product 3006, Adafruit", "url": "https://www.adafruit.com/product/3006", "accessed": "2026-12-30"},
     {"id": "pinouts", "title": "Adafruit MAX98357 I2S Class-D Amps, Pinouts - Mono, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts", "accessed": "2026-12-30"},
