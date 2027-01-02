@@ -4,7 +4,7 @@ import { Bench, type Items, type Lesson, type Project } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, Rover } from '@coff/robot';
 import { afterEach, describe, expect, it } from 'vitest';
 import { load } from '../../../packages/project/test/desk.ts';
-import { LinkLife } from '../src/link-life.ts';
+import { LinkLife, LinkPlace } from '../src/link-life.ts';
 import { checksum, LinkSource, RealBoard } from '../src/link.ts';
 import { openFrame } from '../src/worlds/cell.ts';
 import { WorldLife } from '../src/worlds/world-life.ts';
@@ -135,6 +135,54 @@ describe('a robot that a real board drives', () => {
     board.pins('9o8o7o6o');
     life.carry({});
     expect(robot.tilt.lies).toBe(false);
+  });
+});
+
+describe('an everyday place that a real board brings to life', () => {
+  const placed = (id: string) => {
+    const { project } = JSON.parse(readFileSync(resolve(import.meta.dirname, `../../../content/lessons/${id}.json`), 'utf8')) as Lesson;
+    const all = connected(project);
+    return { ...all, life: new LinkPlace(project, all.items, all.source, () => all.source.driven) };
+  };
+  const says = ({ scene }: LinkPlace, fact: string) => scene.model.facts().find((f) => f.name.en === fact)!.value as number;
+
+  it('waits for its pins, and then opens and shuts the door of a garage', () => {
+    const { life, board } = placed('garage-door-knows-its-ends');
+    life.advance(1);
+    expect(says(life, 'Door open')).toBe(0);
+    board.hello();
+    board.pins('5O6o7O');
+    life.advance(1.5);
+    const open = says(life, 'Door open');
+    expect(open).toBeGreaterThan(40);
+    // Both halves of the driver on: it brakes.
+    board.pins('5O6O');
+    life.advance(0.5);
+    const stood = says(life, 'Door open');
+    life.advance(0.5);
+    expect(says(life, 'Door open')).toBe(stood);
+    board.pins('5o6O');
+    life.advance(3);
+    expect(says(life, 'Door open')).toBeLessThan(5);
+    // The magnet on the door, as the screen shows it. The board is not told.
+    expect(life.noticed('bottom')).toEqual({ closed: [0] });
+  });
+
+  it('lights the lamps of a street as bright as the pins are, and follows the hands on the screen', () => {
+    const { life, board, project, items } = placed('street-lamps-that-save');
+    board.hello();
+    board.pins('9PFF10P4011o');
+    life.advance(1);
+    const [one, two, three] = ['lamp1', 'lamp2', 'lamp3'].map((job) => life.scene.powers.get(job)!.share);
+    expect(one).toBeGreaterThan(0.9);
+    expect(two).toBeGreaterThan(0.1);
+    expect(two).toBeLessThan(0.6);
+    expect(three).toBe(0);
+    life.inScene(({ model }) => void (model.sky.hour = 23));
+    expect(says(life, 'Light of the sky')).toBeLessThan(10);
+    // Another change in the project leaves the evening as it is.
+    life.adopt({ ...project, scene: { ...project.scene!, weather: 'rain' } }, items);
+    expect(says(life, 'Light of the sky')).toBeLessThan(10);
   });
 });
 

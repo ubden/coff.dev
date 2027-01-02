@@ -1,7 +1,7 @@
 import type { Point } from '@coff/catalog';
 import { Bench, type AllHands, type Items, type PinSource, type Project } from '@coff/project';
-import { Life, LOOK, placeFor, type Fit, type Pose, type Reading } from '@coff/robot';
-import type { Driver } from './driver.ts';
+import { Life, LOOK, placeFor, SceneLife, type Fit, type Pose, type Reading } from '@coff/robot';
+import type { Driver, Player } from './driver.ts';
 
 /** Milliseconds of computing for one picture. */
 const WORK = 9;
@@ -14,18 +14,13 @@ export interface Outputs {
   circuit: Project;
 }
 
-/**
- * Moves the robot with the pins of a real board. The circuit behind the pins is worked out as always, so the motors run
- * as fast as their driver and their battery let them. What the robot notices stays on the screen: nobody can put it
- * into the real board.
- */
-export class LinkLife implements Driver {
-  life: Life;
+/** The circuit behind the pins of a real board. It is worked out as always, so motors run as fast as their driver and their battery let them. */
+abstract class Behind {
   readonly source: PinSource;
   private readonly told: () => Outputs | undefined;
   private readonly items: Items;
   private readonly drawings = new Set<() => void>();
-  private bench: Bench | undefined;
+  protected bench: Bench | undefined;
   private outputs: Outputs | undefined;
   private frame = 0;
   private last = 0;
@@ -33,9 +28,8 @@ export class LinkLife implements Driver {
   private ahead = 0;
 
   /** `told`: what the board says now. The same object as long as nothing has changed. */
-  constructor(project: Project, items: Items, fit: Fit, board: PinSource, told: () => Outputs | undefined, before?: LinkLife) {
+  constructor(items: Items, board: PinSource, told: () => Outputs | undefined) {
     [this.items, this.told] = [items, told];
-    this.life = new Life(fit, placeFor(project.drive), before?.life);
     this.source = {
       kind: board.kind,
       read: (uid, pin) => board.read(uid, pin),
@@ -83,7 +77,7 @@ export class LinkLife implements Driver {
     let done = 0;
     while (seconds - done > 1e-9 && goesOn()) {
       this.bench?.run(LOOK);
-      if (this.bench) this.life.follow(this.bench, LOOK);
+      if (this.bench) this.live(this.bench);
       done += LOOK;
     }
     return done;
@@ -97,6 +91,23 @@ export class LinkLife implements Driver {
     if (!now) this.bench = undefined;
     else if (this.bench && before?.circuit === now.circuit) this.bench.setHands(now.hands);
     else this.bench = new Bench(now.circuit, this.items, now.hands, this.bench);
+  }
+
+  /** One look of whatever the circuit moves. */
+  protected abstract live(bench: Bench): void;
+}
+
+/** Moves the robot with the pins of a real board. What the robot notices stays on the screen: nobody can put it into the real board. */
+export class LinkLife extends Behind implements Driver {
+  life: Life;
+
+  constructor(project: Project, items: Items, fit: Fit, board: PinSource, told: () => Outputs | undefined, before?: LinkLife) {
+    super(items, board, told);
+    this.life = new Life(fit, placeFor(project.drive), before?.life);
+  }
+
+  protected live(bench: Bench): void {
+    this.life.follow(bench, LOOK);
   }
 
   noticed = (uid: string): Reading | undefined => this.life.readings.get(uid);
@@ -126,5 +137,30 @@ export class LinkLife implements Driver {
   goHome(): void {
     this.life.robot.reset();
     this.life.feel();
+  }
+}
+
+/** Moves an everyday place with the pins of a real board. What its parts feel there stays on the screen too. */
+export class LinkPlace extends Behind implements Player {
+  scene: SceneLife;
+
+  constructor(project: Project, items: Items, board: PinSource, told: () => Outputs | undefined) {
+    super(items, board, told);
+    this.scene = new SceneLife(project, items);
+  }
+
+  /** The circuit or what the project knows about the place has changed. */
+  adopt(project: Project, items: Items): void {
+    this.scene = this.scene.adopt(project, items);
+  }
+
+  protected live(bench: Bench): void {
+    this.scene.follow(bench, LOOK);
+  }
+
+  noticed = (uid: string): Reading | undefined => this.scene.readings.get(uid);
+  inScene(does: (scene: SceneLife) => void): void {
+    does(this.scene);
+    this.scene.feel();
   }
 }

@@ -67,7 +67,7 @@ export const M = {
   // A real board
   real: t('Robotu gerçek kartın pinleri sürüyor.', 'The pins of the real board drive this robot.'),
   realSenses: t('Robotun gördükleri yalnız burada yazar. Gerçek karta gönderilemez; kartın okuduğu değerler kendi sensörlerinden gelir.', 'What the robot sees is only written here. It cannot be sent into the real board, which reads its own sensors.'),
-  realServos: t('Servolar yerinde kalır: kart, servoya giden darbenin uzunluğunu söylemez.', 'Servos stay where they are: the board does not tell how long the pulses for a servo are.'),
+  realServos: t('Arduino programında servolar, onları CoffLink.servo ile anlatırsan döner. MicroPython’da kendiliğinden dönerler.', 'In an Arduino program servos turn when you name them with CoffLink.servo. With MicroPython they turn by themselves.'),
   realWaits: t('Kart henüz bir şey söylemedi. Robot, pinleri gelince yürür.', 'The board has not said anything yet. The robot moves when its pins arrive.'),
   // A robot of one's own
   ownTitle: t('Kendi robotun', 'Your own robot'),

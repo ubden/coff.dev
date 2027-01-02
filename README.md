@@ -121,7 +121,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 **Your own board**
 - **Programs go onto it over USB:** MicroPython with all its files, or the file that the Arduino IDE builds, for Arduino boards with an AVR chip, the ESP32 family, the ESP8266, the Pico and the micro:bit. What is on the board now is shown first and can be [kept as a copy](docs/real-board.md).
 - **A terminal** that finds the speed of the line by itself.
-- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing and move the robot or the world in 3D. The library is in [firmware/coff-link](firmware/coff-link). The installed program also reads boards over WiFi, a Raspberry Pi, and devices with WLED, Tasmota or ESPHome, by the [address that you type](docs/network.md#devices-that-you-have-at-home).
+- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing and move the robot, an everyday place or a world of your own in 3D. The library is in [firmware/coff-link](firmware/coff-link). The installed program also reads boards over WiFi, a Raspberry Pi, and devices with WLED, Tasmota or ESPHome, by the [address that you type](docs/network.md#devices-that-you-have-at-home).
 
 **Learn and share**
 - **Examples and kits** in English and Turkish, each explained step by step. Filter them by what they are about, by board and by how hard they are. Seven need no board and no program.

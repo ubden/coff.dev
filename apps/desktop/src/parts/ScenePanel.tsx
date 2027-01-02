@@ -6,6 +6,7 @@ import { namesOf } from '../names.ts';
 import { hiredOf } from '../scene-jobs.ts';
 import { useText } from '../store.ts';
 import { S, SKILLS } from '../texts-scene.ts';
+import { useFresh } from '../use-link-life.ts';
 import { Button } from './Button.tsx';
 import { useNumber } from './numbers.ts';
 import { clockOf, SceneFacts } from './SceneFacts.tsx';
@@ -35,8 +36,9 @@ interface Props extends SceneState {
 
 /** Everything about an everyday place, next to the scene. */
 export function ScenePanel(props: Props) {
-  const { project, items, run, life, setScene, onLeave } = props;
+  const { project, items, run, life, setScene, onLeave, real } = props;
   const text = useText();
+  useFresh(!!real);
   const scene = project.scene!;
   const site = siteOf(scene.place);
   const { model } = life;
@@ -76,6 +78,7 @@ export function ScenePanel(props: Props) {
       </select>
       {site.id !== scene.place && <p role="status">{text(S.unknown).replace('{}', scene.place)}</p>}
       <p className="quiet">{text(site.tip)}</p>
+      {real && <p className="quiet">{text(S.real)}</p>}
       {run?.scene ? <SceneFacts life={run.scene} /> : <p className="quiet">{[S.first, ...(walkers ? [S.firstHand] : [])].map(text).join(' ')}</p>}
       {run?.scene && (
         <div className="presses" role="group" aria-label={text(S.happen)}>

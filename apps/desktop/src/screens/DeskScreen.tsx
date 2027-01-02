@@ -70,7 +70,7 @@ import { S } from '../texts-scene.ts';
 import { GRIPS, T } from '../texts.ts';
 import { firstWorld, OwnWorldEntry, OwnWorldPanel, OwnWorldView, useOwnWorld } from '../parts/OwnWorld.tsx';
 import { W } from '../texts-worlds.ts';
-import { useLinkLife } from '../use-link-life.ts';
+import { useLinkLife, useLinkPlace } from '../use-link-life.ts';
 import { useRun } from '../use-run.ts';
 
 // Loaded when somebody opens it for the first time.
@@ -233,7 +233,8 @@ export function DeskScreen() {
     const now = app().history.now;
     edit({ ...now, scene: sceneWith(now.scene, change) }, name);
   };
-  const place = useScene(project, items, run, setScene, view === 'scene' && !linked.open);
+  const linkPlace = useLinkPlace(view === 'scene' && linked.open ? linked.source : null, project, items);
+  const place = useScene(project, items, linked.open ? linkPlace : run, setScene, view === 'scene');
   /** What it was before it became a robot, or came into a place. */
   const aside = useRef<Parameters<typeof swapWorld>[2]>({});
   useEffect(() => void (aside.current = {}), [id]);
@@ -664,7 +665,7 @@ export function DeskScreen() {
           ) : own ? (
             <OwnWorldView {...own} beside={twin} onBeside={setTwin} />
           ) : place ? (
-            <SceneView key={id} {...place} picked={current} onPick={setPicked} onHold={hold} />
+            <SceneView key={id} {...place} real={linked.open} picked={current} onPick={setPicked} onHold={hold} />
           ) : solid ? (
             <WorldView world={world} project={project} items={items} pulled={pulled} picked={current} flashed={flashed} live={live} onPick={click} onHold={hold} />
           ) : (
@@ -727,8 +728,8 @@ export function DeskScreen() {
         <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} onNew={fitSoon} power={power} linked={linked.open}>
           {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
           {own && <OwnWorldPanel {...own} id={id} real={linked.open} onLeave={() => (fit ? setDrive({ world: undefined }) : leaveRobot())} />}
-          {place && <ScenePanel {...place} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
-          {(place || (driving && !linked.open)) && <OwnWorldEntry onStart={() => (edit({ ...swapWorld(project, items, aside.current, 'drive'), drive: { place: 'room', ...project.drive, world: { code: firstWorld(project, items, app().lang) } } }), setView('robot'))} />}
+          {place && <ScenePanel {...place} real={linked.open} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
+          {(driving || place) && !linked.open && <OwnWorldEntry onStart={() => (edit({ ...swapWorld(project, items, aside.current, 'drive'), drive: { place: 'room', ...project.drive, world: { code: firstWorld(project, items, app().lang) } } }), setView('robot'))} />}
         </Inspector>
         {chatting && (
           <Suspense fallback={<section className="chat" />}>

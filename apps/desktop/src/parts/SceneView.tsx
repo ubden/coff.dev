@@ -4,13 +4,14 @@ import type { Items, Project } from '@coff/project';
 import { SceneLife, siteOf, workersOf, type Job, type Worker } from '@coff/robot';
 import type { Diorama } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import type { Player } from '../driver.ts';
 import { holdWith } from '../grasp.ts';
-import type { Run } from '../run.ts';
 import { useSaving } from '../saving.ts';
 import { jobsWith, type SceneChange } from '../scene-jobs.ts';
 import { useApp, useText } from '../store.ts';
 import { S } from '../texts-scene.ts';
 import { T } from '../texts.ts';
+import { useFresh } from '../use-link-life.ts';
 import { Button } from './Button.tsx';
 import { SceneFacts } from './SceneFacts.tsx';
 import { SceneTools } from './SceneTools.tsx';
@@ -18,7 +19,9 @@ import { SceneTools } from './SceneTools.tsx';
 export interface SceneState {
   project: Project;
   items: Items;
-  run: Run | null;
+  run: Player | null;
+  /** The pins of a real board bring the place to life. */
+  real?: boolean;
   /** The place as it is now. Without power it only stands there. */
   life: SceneLife;
   /** Changes what the project knows about its place. Changes with the same name are undone together. */
@@ -28,7 +31,7 @@ export interface SceneState {
 }
 
 /** The place around a circuit, or nothing when it has none. */
-export function useScene(project: Project, items: Items, run: Run | null, setScene: SceneState['setScene'], on = true): SceneState | undefined {
+export function useScene(project: Project, items: Items, run: Player | null, setScene: SceneState['setScene'], on = true): SceneState | undefined {
   const diorama = useRef<Diorama | null>(null);
   const waiting = useMemo(() => (on && project.scene ? new SceneLife(project, items) : undefined), [on, project.scene, project.items, project.wires, items]);
   const life = run?.scene ?? waiting;
@@ -38,6 +41,7 @@ export function useScene(project: Project, items: Items, run: Run | null, setSce
 export function SceneView(props: SceneState & { picked: Target | null; onPick: (target: Target | null) => void; onHold: ReturnType<typeof holdWith>; /** Shows its numbers, and what can happen, in the scene. */ facts?: boolean }) {
   const { project, items, run, life } = props;
   const text = useText();
+  useFresh(!!props.real);
   const look = useApp((s) => s.look);
   const host = useRef<HTMLDivElement>(null);
   const [scene, setSceneOf] = useState<Diorama | null>(null);

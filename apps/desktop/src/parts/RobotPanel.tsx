@@ -7,6 +7,7 @@ import { ASSUMES, M } from '../texts-motion.ts';
 import { R } from '../texts-robot.ts';
 import { setPen, usePen } from '../floor/pen.ts';
 import { F } from '../texts-floor.ts';
+import { useFresh } from '../use-link-life.ts';
 import { Button } from './Button.tsx';
 import { FeltRows } from './FeltRows.tsx';
 import { FloorPanel } from './FloorPanel.tsx';
@@ -45,6 +46,7 @@ export function RobotPanel(props: Props) {
   const sunny = !!place.sun;
   const radar = turret && fit.joints.length === 1;
   const real = !!run && !(run instanceof Run);
+  useFresh(real);
   const seated = [...(STAYS.has(fit.body) || fit.body === 'car' ? fit.joints : []), ...(fit.pen ? [{ uid: fit.pen, role: 'pen' as const, flipped: undefined }] : [])];
   const suiting = placesFor(fit.body);
   const places = suiting.includes(ready) ? suiting : [ready, ...suiting];

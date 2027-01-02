@@ -6,6 +6,7 @@ export const S = {
   hint: t('Devreni garaj, sera ya da oda gibi bir yerde çalıştır', 'Let your circuit work in a place such as a garage, a greenhouse or a room'),
   place: t('Yer', 'Place'),
   unknown: t('Bu devrenin yeri ({}) bu sürümde yok. Yerine garaj gösteriliyor. Coff.dev’in yeni sürümünde dene ya da listeden bir yer seç.', 'The place of this circuit ({}) is not in this version. The garage is shown instead. Try a newer version of Coff.dev, or choose a place from the list.'),
+  real: t('Buradaki lambaları ve motorları gerçek kartının pinleri çalıştırıyor. Sensörlerin burada hissettikleri karta gönderilemez; kart kendi sensörlerini okur.', 'The pins of your real board work the lamps and motors here. What the sensors feel in this place cannot be sent into the board, which reads its own.'),
   first: t('Elektrik ver, sahne yaşamaya başlasın.', 'Switch the power on and the scene comes to life.'),
   /** Only where somebody is. */
   firstHand: t('Gezenleri tutup başka yere koyabilirsin.', 'You can take those who go around and put them somewhere else.'),

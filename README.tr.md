@@ -121,7 +121,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 **Kendi kartın**
 - **Program USB ile karta gider:** bütün dosyalarıyla MicroPython ya da Arduino IDE'nin derlediği dosya. AVR çipli Arduino kartları, ESP32 ailesi, ESP8266, Pico ve micro:bit içindir. Kartta ne olduğu önce gösterilir, istersen [yedeği alınır](docs/real-board.md) (İngilizce).
 - **Terminal:** hattın hızını kendi bulur.
-- **Canlı pinler.** Arduino programına iki satır ekle, kartının pinleri çizimde yansın, 3D'deki robotu ya da dünyayı oynatsın. Kütüphanesi [firmware/coff-link](firmware/coff-link) klasöründe. Kurulan program WiFi üzerinden de kart, Raspberry Pi ve WLED, Tasmota ya da ESPHome cihazı okur; [adresi sen yazarsın](docs/network.md#devices-that-you-have-at-home) (İngilizce).
+- **Canlı pinler.** Arduino programına iki satır ekle, kartının pinleri çizimde yansın; 3D'deki robotu, gündelik yeri ya da kendi dünyanı oynatsın. Kütüphanesi [firmware/coff-link](firmware/coff-link) klasöründe. Kurulan program WiFi üzerinden de kart, Raspberry Pi ve WLED, Tasmota ya da ESPHome cihazı okur; [adresi sen yazarsın](docs/network.md#devices-that-you-have-at-home) (İngilizce).
 
 **Öğren ve paylaş**
 - **Örnekler ve kitler** Türkçe ve İngilizce, her biri adım adım anlatılmış. Konusuna, kartına ve zorluğuna göre süz. Yedi örnek kart da program da istemez.
