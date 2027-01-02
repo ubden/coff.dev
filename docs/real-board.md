@@ -6,6 +6,8 @@ The window "Load onto the real board" writes a program to the board that is plug
 
 Nothing is written to a board before you press a button that says so. Looking at a board starts it again, so be ready for that if it drives a motor or a relay.
 
+The button "Watch its pins live on the desk" leads to another window: there the desk shows what the lights, buttons and voltages of the plugged board really do. Your program needs [a small library](../firmware/coff-link/README.md) for it.
+
 ## What works with which board
 
 | Board | What goes onto it | Look at it | A copy of what was there | In a browser |

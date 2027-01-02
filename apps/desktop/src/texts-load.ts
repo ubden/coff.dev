@@ -13,8 +13,11 @@ export const LOAD = {
   hint: t('Programını gerçek kartına yaz ya da kartta ne olduğuna bak', 'Write your program to your real board, or look at what is on it'),
   short: t('Karta yükle', 'Load'),
   door: t('Kartımı tak', 'Plug in my board'),
-  doorText: t('Kartında ne olduğuna bak, programını ona yaz.', 'See what is on your board and write your program to it.'),
+  doorText: t('Kartında ne olduğuna bak, pinlerini canlı izle, programını ona yaz.', 'See what is on your board, watch its pins live, write your program to it.'),
   untried: t('Bu bölüm yeni. Resmî protokol belgelerine göre yazıldı ve taklit kartlarla denendi, gerçek kartlarla henüz denenmedi. Önemli bir şey varsa önce yedeğini al.', 'This part is new. It was written after the official protocol papers and tried with pretended boards, but not with real ones yet. Make a copy first if the board holds something important.'),
+
+  live: t('Pinlerini masada canlı izle', 'Watch its pins live on the desk'),
+  liveHint: t('Kartın ne yapıyorsa çizimde o görünür: ışıklar, sayılar, gerilimler. Bunun için programına birkaç satır eklenir, sonraki pencere gösterir.', 'The drawing shows what your board really does: lights, numbers, voltages. Your program needs a few more lines for that, and the next window shows them.'),
 
   tabLoad: t('Yükle', 'Load'),
   tabFiles: t('Karttaki dosyalar', 'Files on the board'),

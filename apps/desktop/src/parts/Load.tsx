@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { entries } from 'virtual:catalogue';
 import { loadCopies, useCopies, type Copy } from '../board/backups.ts';
 import type { Wish } from '../board/door.ts';
+import { watchLive } from '../board/live.ts';
 import { loading, namedBy, type Job, type Tab } from '../board/loading.ts';
 import { endsFor, placesIn, planFor, reachOf } from '../board/pick.ts';
 import { meantPlace, type Place } from '../board/places.ts';
@@ -138,6 +139,11 @@ export function LoadWindow({ wish, onClose }: { wish: Wish; onClose: () => void 
   const close = () => {
     if (!loading.job || loading.running) box.current?.close();
   };
+  const live = () => {
+    // The desk needs the port that this window may hold.
+    box.current?.close();
+    void watchLive(mine?.uid, item?.id);
+  };
   const locked = !!job && !loading.running;
   useEffect(() => {
     if (!locked) return;
@@ -204,6 +210,12 @@ export function LoadWindow({ wish, onClose }: { wish: Wish; onClose: () => void 
                 {loading.target && !linux && (loading.target.speaks || loading.way.kind !== 'none') && <StepWhat mine={mine} python={python} />}
                 {loading.target && !linux && <StepWrite python={python} what={wish.what} />}
               </ol>
+              {!linux && (
+                <div className="load-live">
+                  <Button icon="wire" label={text(LOAD.live)} disabled={!!job} onClick={live} />
+                  <p className="quiet">{text(LOAD.liveHint)}</p>
+                </div>
+              )}
             </>
           )}
           {tab === 'files' && <FilesOnBoard python={python} own={mine?.python} />}

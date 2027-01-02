@@ -6,6 +6,7 @@ import { runsLinux, withChips } from '@coff/sketch';
 import type { Ground, Taken, World } from '@coff/world3d';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { firstHands } from '../arrivals.ts';
+import { onLive, takeLive } from '../board/live.ts';
 import { allTogether, pulledOut } from '../boards-alone.ts';
 import { chatReady } from '../assistant/chat-desk.ts';
 import { remember } from '../assistant/measured.ts';
@@ -172,6 +173,11 @@ export function DeskScreen() {
   useEffect(() => {
     const board = takeSwap() && project.items.find((i) => items.get(i.item)?.kind === 'board');
     if (board) setSwapping(board.uid);
+  }, [id]);
+  useEffect(() => {
+    const show = () => takeLive() && setLinking(true);
+    show();
+    return onLive(show);
   }, [id]);
   // A circuit that comes with a program shows it.
   useEffect(() => {
