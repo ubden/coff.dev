@@ -9,7 +9,7 @@ import type { Act, Maker, Names, Part } from './links-kit.ts';
 const leg = (part: Part, name: string): Spot | undefined => part.on.find((x) => x.hang.pin.id === name)?.spot;
 
 /** The library of the card, and how it finds the slot of this board. */
-function card(part: Part, names: Names): { file: string; of: string; name: string; setup: string } | undefined {
+function card(part: Part, names: Names): { file: string; of: string; name: string; setup: string; begins?: true } | undefined {
   const { chip, macros } = names.read.desk.board;
   const [sck, mosi, miso, cs] = ['SCK', 'MOSI', 'MISO', 'CS'].map((l) => leg(part, l)) as [Spot, Spot, Spot, Spot | undefined];
   if (chip.family === 'esp32') {
@@ -17,6 +17,8 @@ function card(part: Part, names: Names): { file: string; of: string; name: strin
     const own = sck.n === 14 && mosi.n === 15 && miso.n === 2;
     if (own || !cs) return { file: 'SD_MMC.h', of: 'SDMMCFS', name: 'SD_MMC', setup: `${own ? '' : `SD_MMC.setPins(${sck.word}, ${mosi.word}, ${miso.word});\n`}SD_MMC.begin("/sdcard", true);` };
   }
+  // The lines that a chip of ST has for a card. This library starts at the beginning of a file, where the others go to its end.
+  if (chip.sdio?.first[0] === sck.n) return { file: 'STM32SD.h', of: 'SDClass', name: 'SD', setup: 'SD.begin();', begins: true };
   if (!cs) return undefined;
   const sd = (setup: string) => ({ file: 'SD.h', of: 'SDClass', name: 'SD', setup });
   const ready = Object.keys(macros).find((m) => /^(?:BUILTIN_SDCARD|SDCARD_SS_PIN)$/.test(m));
@@ -33,12 +35,12 @@ function card(part: Part, names: Names): { file: string; of: string; name: strin
 const slot: Maker = (part, names) => {
   const how = card(part, names);
   if (!how) return undefined;
-  const { file, of, name, setup } = how;
+  const { file, of, name, setup, begins } = how;
   const page = names.local('file');
   return {
-    include: [...(name === 'SD' ? ['SPI.h'] : []), file], object: { name, of, there: true }, setup,
+    include: [...(file === 'SD.h' ? ['SPI.h'] : []), file], object: { name, of, there: true }, setup,
     acts: [
-      { say: ACTS.writeFile, code: `File ${page} = ${name}.open("/log.txt", FILE_WRITE);\n${page}.println("${HELLO[names.lang]}");\n${page}.close();` },
+      { say: ACTS.writeFile, code: `File ${page} = ${name}.open("/log.txt", FILE_WRITE);\n${begins ? `${page}.seek(${page}.size());\n` : ''}${page}.println("${HELLO[names.lang]}");\n${page}.close();` },
       { say: ACTS.readFile, code: `File ${page} = ${name}.open("/log.txt");\nwhile (${page}.available()) {\n  Serial.write(${page}.read());\n}\n${page}.close();` },
     ],
   };

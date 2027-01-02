@@ -161,4 +161,7 @@ export function wire({ read }: Names, bus: OnBus): string {
   if ((bus.sda.n === lines.sda && bus.scl.n === lines.scl) || family === 'avr') return 'Wire.begin();';
   return family === 'rp2040' ? `Wire.setSDA(${bus.sda.word});\nWire.setSCL(${bus.scl.word});\nWire.begin();` : `Wire.begin(${bus.sda.word}, ${bus.scl.word});`;
 }
+/** How a sketch switches on the resistor to ground inside a pin. An AVR, an ESP8266 and the chip of the UNO R4 have none. */
+export const pullsDown = ({ family, model }: Board['chip']): string | undefined => (/^(?:esp32|rp2040|other)$/.test(family) && !model.startsWith('ra4m1') ? 'INPUT_PULLDOWN' : undefined);
+
 export const hex = (n: number): string => `0x${n.toString(16).toUpperCase().padStart(2, '0')}`;

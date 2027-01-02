@@ -1,0 +1,130 @@
+{
+ "id": "when-did-the-power-go",
+ "order": 1318,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Elektrik ne zaman gitti?",
+  "en": "When did the power go?"
+ },
+ "summary": {
+  "tr": "Kart her saniye kaç saniyedir açık olduğunu hafıza kartına yazar. Fişi çekip taktığında son çalışmasının kaç saniye sürdüğünü günlüğüne ekler.",
+  "en": "Each second the board writes on its memory card how long it has been on. Pull the plug, put it back, and it adds to its diary how long the last run was."
+ },
+ "project": {
+  "format": 1,
+  "name": "When did the power go?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "generic/black-f407ve",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı yuvaya tak",
+    "en": "Put the card into its slot"
+   },
+   "text": {
+    "tr": "FAT32 biçimli bir microSD kartı üst kenardaki yuvaya it. Yuva çipe altı hatla bağlıdır ve SPI kullanmaz. Bu yüzden program SD.h yerine STM32SD.h ister.",
+    "en": "Push a microSD card with the format FAT32 into the slot at the top edge. Six lines join the slot to the chip, and none of them is SPI. That is why the program asks for STM32SD.h and not for SD.h."
+   }
+  },
+  {
+   "title": {
+    "tr": "Programı yükle",
+    "en": "Load the program"
+   },
+   "text": {
+    "tr": "Programı yükle ve seri ekranı aç. D2 ışığı her saniye yanıp sönerken kart süreyi now.txt dosyasına yazar.",
+    "en": "Load the program and open the serial window. While the light D2 blinks each second, the board writes the time into the file now.txt."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fişi çek",
+    "en": "Pull the plug"
+   },
+   "text": {
+    "tr": "Birkaç saniye sonra RESET düğmesine bas ya da fişi çekip yeniden tak. Kart açılır açılmaz son çalışmasının süresini diary.txt dosyasının sonuna ekler ve bütün günlüğü ekrana yazar.",
+    "en": "After some seconds press RESET, or pull the plug and put it back. As soon as the board starts, it adds the length of its last run to the end of diary.txt and prints the whole diary."
+   }
+  },
+  {
+   "title": {
+    "tr": "Baştan mı, sondan mı?",
+    "en": "At the start or at the end?"
+   },
+   "text": {
+    "tr": "İki dosya da FILE_WRITE ile açılır, ama bu kitaplık hep dosyanın başından yazar. now.txt için bu iyidir: yeni sayı eskisinin üstüne gelir. Günlük için seek(size()) ile önce sona gitmek gerekir, yoksa ilk satırlar ezilir.",
+    "en": "Both files open with FILE_WRITE, but this library always starts to write at the beginning of a file. That is fine for now.txt, where the new number replaces the old one. In the diary seek(size()) goes to the end first, or the first lines would be lost."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <STM32SD.h>\n\nconst int LAMP = PA6;                 // D2 ışığı, LOW ile yanar\nunsigned long written = 0;\n\nlong lastRun() {\n  File file = SD.open(\"now.txt\");\n  long seconds = file ? file.parseInt() : 0;\n  file.close();\n  return seconds;\n}\n\nvoid saveRun(unsigned long seconds) {\n  char text[9];\n  snprintf(text, sizeof(text), \"%08lu\", seconds);   // hep 8 hane, eskisi tam örtülsün\n  File file = SD.open(\"now.txt\", FILE_WRITE);       // baştan yazar\n  file.print(text);\n  file.close();\n}\n\nvoid addToDiary(long seconds) {\n  File file = SD.open(\"diary.txt\", FILE_WRITE);\n  file.seek(file.size());                           // sona git, eski satırlar kalsın\n  file.print(seconds);\n  file.println(\" saniye çalıştım, sonra elektrik gitti.\");\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP, OUTPUT);\n  while (!SD.begin()) {\n    Serial.println(\"Yuvada hafıza kartı yok.\");\n    delay(1000);\n  }\n\n  long seconds = lastRun();\n  if (seconds > 0) addToDiary(seconds);\n  saveRun(0);\n\n  Serial.println(\"Günlüğüm:\");\n  File file = SD.open(\"diary.txt\");\n  while (file && file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid loop() {\n  unsigned long seconds = millis() / 1000;\n  digitalWrite(LAMP, millis() % 1000 < 100 ? LOW : HIGH);\n  if (seconds != written) {\n    written = seconds;\n    saveRun(seconds);\n  }\n}\n",
+  "en": "#include <STM32SD.h>\n\nconst int LAMP = PA6;                 // the light D2, it glows on LOW\nunsigned long written = 0;\n\nlong lastRun() {\n  File file = SD.open(\"now.txt\");\n  long seconds = file ? file.parseInt() : 0;\n  file.close();\n  return seconds;\n}\n\nvoid saveRun(unsigned long seconds) {\n  char text[9];\n  snprintf(text, sizeof(text), \"%08lu\", seconds);   // always 8 digits, so the old number is covered\n  File file = SD.open(\"now.txt\", FILE_WRITE);       // writes from the start\n  file.print(text);\n  file.close();\n}\n\nvoid addToDiary(long seconds) {\n  File file = SD.open(\"diary.txt\", FILE_WRITE);\n  file.seek(file.size());                           // go to the end and keep the old lines\n  file.print(seconds);\n  file.println(\" seconds, then the power went.\");\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP, OUTPUT);\n  while (!SD.begin()) {\n    Serial.println(\"There is no memory card in the slot.\");\n    delay(1000);\n  }\n\n  long seconds = lastRun();\n  if (seconds > 0) addToDiary(seconds);\n  saveRun(0);\n\n  Serial.println(\"My diary:\");\n  File file = SD.open(\"diary.txt\");\n  while (file && file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid loop() {\n  unsigned long seconds = millis() / 1000;\n  digitalWrite(LAMP, millis() % 1000 < 100 ? LOW : HIGH);\n  if (seconds != written) {\n    written = seconds;\n    saveRun(seconds);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hafıza kartı bu kadar yazmaya dayanır mı?",
+    "en": "Can a memory card stand so much writing?"
+   },
+   "answer": {
+    "tr": "Saniyede bir yazmak günde 86.400 yazma demektir ve ucuz bir kartı yorar. Gerçek bir sayaçta dakikada bir yaz: en çok bir dakika yanılırsın, kart 60 kat daha az yıpranır.",
+    "en": "Once a second makes 86,400 times a day, which wears out a cheap card. In a real counter write once a minute: you are wrong by a minute at most, and the card is spared 60 times as much."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 4.5,
+   "said": "My diary:",
+   "unsaid": "the power went"
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 2.5,
+   "said": "4 seconds, then the power went."
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.5,
+   "said": "2 seconds, then the power went."
+  }
+ ]
+}

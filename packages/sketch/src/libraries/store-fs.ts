@@ -15,9 +15,9 @@ const FILE_APPEND = 0x100 | WRITE | APPEND | CREATE;
 const WORDS: Record<string, number> = { r: READ, w: WRITE | CREATE | EMPTY, a: WRITE | APPEND | CREATE, 'r+': READ | WRITE, 'w+': READ | WRITE | CREATE | EMPTY, 'a+': READ | WRITE | APPEND | CREATE };
 
 /** SD_MMC: the lines in the order of `setPins`, and the pins that the first ESP32 always uses for them. */
-const LANES = ['CLK', 'CMD', 'D0', 'D1', 'D2', 'D3'] as const;
+export const LANES = ['CLK', 'CMD', 'D0', 'D1', 'D2', 'D3'] as const;
 export const CLASSIC = [14, 15, 2, 4, 12, 13] as const;
-const lanesText = (pins: readonly number[]): string => pins.map((n, i) => `${LANES[i]} ${n}`).join(', ');
+const lanesText = (pins: readonly number[], name: (pin: number) => string = String): string => pins.map((n, i) => `${LANES[i]} ${name(n)}`).join(', ');
 const MOST_KILOHERTZ = 40_000;
 
 const family = (m: Machine): string => m.world.chip.family;
@@ -53,6 +53,10 @@ export class OpenFile {
   end: number;
   /** Something is written that the list of files does not know yet. */
   loose = false;
+  /** For a library that writes from the start of a file: called on closing when that has hurt lines that were there. */
+  over: ((m: Machine) => void) | undefined;
+  /** It has written over old text, and a new line was among it. */
+  private covers: { line: boolean } | undefined;
   /** Milliseconds that the small boards wait for more letters at the end. */
   timeout: number;
   private rest: Entry[] | undefined;
@@ -95,7 +99,7 @@ export class OpenFile {
   }
   name(m: Machine): string {
     if (!this.entry) return '';
-    if (small(m)) return this.fs!.disk(m)?.short(this.entry, this.path) ?? '';
+    if (this.fs!.brief(m)) return this.fs!.disk(m)?.short(this.entry, this.path) ?? '';
     return this.path === '/' ? '/' : this.path.slice(this.path.lastIndexOf('/') + 1);
   }
 
@@ -131,6 +135,7 @@ export class OpenFile {
     const count = disk.put(entry, this.at, Array.from(text, (c) => c.charCodeAt(0) & 255), this.end);
     if (count < text.length) m.world.note(`full ${this.fs.kind}`, `${this.fs.where.tr} yer kalmadı.`, `There is no room left ${this.fs.where.en}.`);
     this.fs.blocks(m, Math.floor((this.at + count) / 512) - Math.floor(this.at / 512));
+    if (this.over && this.at < this.end) this.covers = { line: !!this.covers?.line || text.includes('\n') };
     this.at += count;
     this.end = Math.max(this.end, this.at);
     if (count) this.loose = true;
@@ -152,6 +157,9 @@ export class OpenFile {
   }
   close(m: Machine): void {
     this.flush(m);
+    // A number that takes the place of the old one is meant so. A new line, or a rest of the old text, is not.
+    if (this.covers && (this.covers.line || this.at < this.end)) this.over!(m);
+    this.covers = undefined;
     this.entry = undefined;
   }
 
@@ -169,7 +177,7 @@ export class OpenFile {
     this.rest ??= disk.inside(this.entry);
     const entry = this.rest.shift();
     if (!entry) return new OpenFile();
-    return new OpenFile(m, this.fs, `${this.path === '/' ? '' : this.path}/${small(m) ? disk.short(entry, `${this.path}/${entry.name}`) : entry.name}`, entry, mode);
+    return new OpenFile(m, this.fs, `${this.path === '/' ? '' : this.path}/${this.fs!.brief(m) ? disk.short(entry, `${this.path}/${entry.name}`) : entry.name}`, entry, mode);
   }
   rewind(): void {
     this.rest = undefined;
@@ -213,7 +221,7 @@ export function shapeOf(m: Machine, kind: Kind, room: number): Shape {
   return { room, block, taken: 2, longest: family(m) === 'esp32' ? 63 : 31 };
 }
 
-interface Mounted {
+export interface Mounted {
   /** The files, as long as the program can reach them. */
   disk(): Disk | undefined;
   /** Bits in a second on the wires to a card. */
@@ -246,22 +254,22 @@ export function cardOverSpi(m: Machine, pins: { sck?: number | undefined; mosi?:
 }
 
 /** The same for a card without SPI: clock, command and one or four lines for data. `who` and `one`: what the program calls it, and how it asks for one line. */
-export function cardOnLanes(m: Machine, pins: readonly number[], { who, one }: { who: string; one: string }): (() => Disk | undefined) | undefined {
+export function cardOnLanes(m: Machine, pins: readonly number[], { who, one, name = String }: { who: string; one?: string; name?: (pin: number) => string }): (() => Disk | undefined) | undefined {
   outputs(m, undefined, pins[0], pins[1]);
   takes(m, 20_000);
   const at = (i: number): SdCard | undefined => m.world.bus.at(pins[i]!).find(({ device, pin }) => device instanceof SdCard && device.lane(LINES[i]!) === pin)?.device as SdCard | undefined;
   const card = at(0) ?? at(1);
   if (!card) {
-    if (!pins.some((n) => m.world.bus.wired(n))) m.world.note('sd card', `SD kart bulunamadı. ${who} kartı şu pinlerde arar: ${lanesText(pins)}.`, `No SD card was found. ${who} looks for it on these pins: ${lanesText(pins)}.`);
+    if (!pins.some((n) => m.world.bus.wired(n))) m.world.note('sd card', `SD kart bulunamadı. ${who} kartı şu pinlerde arar: ${lanesText(pins, name)}.`, `No SD card was found. ${who} looks for it on these pins: ${lanesText(pins, name)}.`);
     return undefined;
   }
   if (card.out) return noCard(m);
   const wrong = pins.findIndex((_, i) => at(i) !== card);
-  if (wrong > 2) m.world.note('sd single', `Bu hafıza kartı tek veri hattıyla bağlı. ${one} yaz.`, `This memory card is connected with one line for data. Write ${one}`);
-  else if (wrong >= 0) m.world.note('sd card', `SD kart cevap vermiyor: ${LANES[wrong]} ucu ${pins[wrong]} numaralı pine bağlı olmalı.`, `The SD card does not answer: its ${LANES[wrong]} belongs to pin ${pins[wrong]}.`);
+  if (wrong > 2 && one) m.world.note('sd single', `Bu hafıza kartı tek veri hattıyla bağlı. ${one} yaz.`, `This memory card is connected with one line for data. Write ${one}`);
+  else if (wrong >= 0) m.world.note('sd card', `SD kart cevap vermiyor: ${LANES[wrong]} ucu ${name === String ? `${pins[wrong]} numaralı pine` : `${name(pins[wrong]!)} pinine`} bağlı olmalı.`, `The SD card does not answer: its ${LANES[wrong]} belongs to pin ${name(pins[wrong]!)}.`);
   if (wrong >= 0) return undefined;
   const lamp = m.world.chip.camera?.lamp;
-  if (pins.length > 3 && lamp !== undefined && pins.includes(lamp)) m.world.note('sd lamp', `${lamp} numaralı pin hem hafıza kartına hem parlak lambaya gider, bu yüzden dosya okunurken lamba da yanar. ${one} yazarsan o pin boşta kalır.`, `Pin ${lamp} leads to the memory card and to the bright lamp, so the lamp lights up while files are read. With ${one} that pin stays free.`);
+  if (one && pins.length > 3 && lamp !== undefined && pins.includes(lamp)) m.world.note('sd lamp', `${lamp} numaralı pin hem hafıza kartına hem parlak lambaya gider, bu yüzden dosya okunurken lamba da yanar. ${one} yazarsan o pin boşta kalır.`, `Pin ${lamp} leads to the memory card and to the bright lamp, so the lamp lights up while files are read. With ${one} that pin stays free.`);
   return () => (at(0) === card && !card.out ? card.files : gone(m));
 }
 
@@ -285,11 +293,24 @@ export class FileSystem {
     return this.card ? { tr: 'SD kartta', en: 'on the SD card' } : { tr: `${NAMES[this.kind]} alanında`, en: `in the area of ${NAMES[this.kind]}` };
   }
 
+  /** What programs call it, for messages. */
+  protected get called(): string {
+    return NAMES[this.kind];
+  }
+  /** How a program opens it, for messages. */
+  protected opens(m: Machine): string {
+    return this.kind === 'sd' ? `${this.called}.begin(CS pini)` : this.kind === 'mmc' ? 'SD_MMC.begin("/sdcard", true)' : `${this.called}.begin(${family(m) === 'esp32' ? 'true' : ''})`;
+  }
+  /** Names have eight letters, a point and three, as in the library SD on the small boards. */
+  brief(m: Machine): boolean {
+    return small(m);
+  }
+
   /** The files, or undefined with a word about why there are none. */
   disk(m: Machine): Disk | undefined {
     const state = this.states.get(m);
-    const name = NAMES[this.kind];
-    const begin = this.kind === 'sd' ? 'SD.begin(CS pini)' : this.kind === 'mmc' ? 'SD_MMC.begin("/sdcard", true)' : `${name}.begin(${family(m) === 'esp32' ? 'true' : ''})`;
+    const name = this.called;
+    const begin = this.opens(m);
     if (state) return state.disk();
     if (state === undefined) m.world.note(`${name} begin`, `${begin}; yazılmadığı için dosyalara ulaşılamıyor.`, `The program cannot reach any files because ${begin.replace('CS pini', 'CS pin')}; is missing.`);
     else m.world.note(`${name} failed`, `${name}.begin başarısız oldu, bu yüzden dosyalara ulaşılamıyor. Program sonucuna bakmalı: if (!${begin}) { ... }`, `${name}.begin failed, so the program cannot reach any files. It should look at the result: if (!${begin.replace('CS pini', 'CS pin')}) { ... }`);
@@ -302,7 +323,7 @@ export class FileSystem {
     if (state && state.hertz && count > 0) m.time += (count * 516 * 8e6) / state.hertz;
   }
 
-  private mount(m: Machine, state: Mounted | undefined): number {
+  protected mount(m: Machine, state: Mounted | undefined): number {
     this.states.set(m, state ?? false);
     const disk = state?.disk();
     if (!disk) return 0;
@@ -407,8 +428,8 @@ export class FileSystem {
   }
 
   /** Is this a path that works on the board? */
-  private path(m: Machine, path: string): boolean {
-    if (small(m)) {
+  protected path(m: Machine, path: string): boolean {
+    if (this.brief(m)) {
       const bad = path.split('/').filter(Boolean).find((name) => !isShort(name));
       if (bad) m.world.note(`name ${path}`, `"${bad}" adı SD kütüphanesine uzun geliyor ya da kullanılamayan bir işaret içeriyor. Nokta öncesi en çok 8, sonrası en çok 3 harf olur: ornek.csv gibi.`, `The name "${bad}" is too long for the SD library or has a sign that does not work. There is room for 8 letters before the dot and 3 behind it, for example data.csv.`);
       return !bad;
@@ -454,7 +475,7 @@ export class FileSystem {
   private tidies = (m: Machine): boolean => this.kind === 'littlefs' && family(m) !== 'esp32';
   private explainMake(m: Machine, disk: Disk, path: string): void {
     const folder = path.slice(0, path.lastIndexOf('/'));
-    if (folder && !disk.shape.flat && !disk.find(folder)?.inside) m.world.note(`folder ${folder}`, `${path} açılamadı, çünkü ${folder} klasörü yok. Önce ${NAMES[this.kind]}.mkdir("${folder}"); yaz.`, `${path} could not be opened because there is no folder ${folder}. Write ${NAMES[this.kind]}.mkdir("${folder}"); first.`);
+    if (folder && !disk.shape.flat && !disk.find(folder)?.inside) m.world.note(`folder ${folder}`, `${path} açılamadı, çünkü ${folder} klasörü yok. Önce ${this.called}.mkdir("${folder}"); yaz.`, `${path} could not be opened because there is no folder ${folder}. Write ${this.called}.mkdir("${folder}"); first.`);
     else m.world.note(`long ${path}`, `"${path}" adı çok uzun. Burada en çok ${disk.shape.longest} harf olur.`, `The name "${path}" is too long. There is room for ${disk.shape.longest} letters here.`);
   }
 
@@ -518,7 +539,7 @@ function modeFor(m: Machine, mode: number): number {
   }
   return mode === FILE_WRITE ? WORDS['w']! : mode === FILE_APPEND ? WORDS['a']! : mode;
 }
-const openWith = (m: Machine, fs: FileSystem, path: string, mode: number, make = false): OpenFile => (mode ? fs.open(m, path, mode, make) : new OpenFile());
+export const openWith = (m: Machine, fs: FileSystem, path: string, mode: number, make = false): OpenFile => (mode ? fs.open(m, path, mode, make) : new OpenFile());
 
 /** At the end of a file the library of the small boards waits a second for more letters. */
 function finish<T>(m: Machine, f: OpenFile, value: T): T {
@@ -549,7 +570,7 @@ function fill(m: Machine, to: Ref, bytes: ArrayLike<number>): number {
   return bytes.length;
 }
 
-const file: Functions = {
+export const file: Functions = {
   'bool truth()': (_m: Machine, f: OpenFile) => Number(f.truth()),
   ...printing<OpenFile>((m, f, text) => f.write(m, text)),
   'int read()': (m: Machine, f: OpenFile) => f.read(m, 1)[0] ?? -1,
@@ -595,7 +616,7 @@ const mmc = (m: Machine, fs: FileSystem, name: string): void => only(m, fs.kind 
 const inFlash = (m: Machine, fs: FileSystem, name: string): void => only(m, !fs.card, name, 'SD kart burada biçimlendirilemez.', 'An SD card cannot be formatted here.');
 const totals = (m: Machine, name: string): void => only(m, family(m) === 'esp32', name, 'Yerine FSInfo bilgi; ve info(bilgi) kullan.', 'Use FSInfo info; and info(info) instead.');
 
-const place: Functions = {
+export const place: Functions = {
   'bool begin()': (m: Machine, fs: FileSystem) => (fs.kind === 'mmc' ? fs.beginLanes(m, false, MOST_KILOHERTZ) : fs.kind === 'sd' ? fs.beginCard(m, -1) : fs.beginFlash(m, family(m) !== 'esp32')),
   // For a card the number is the pin CS, in the flash it says whether the area may be prepared.
   'bool begin(int first)': (m: Machine, fs: FileSystem, first: number) => (fs.kind === 'sd' ? fs.beginCard(m, first) : fs.beginFlash(m, first !== 0 || family(m) !== 'esp32')),

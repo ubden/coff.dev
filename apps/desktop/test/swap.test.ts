@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { limitOf, type Item } from '@coff/catalog';
 import { Bench, chipItem, type Lesson, type Project } from '@coff/project';
-import { build, Rig, runsLinux } from '@coff/sketch';
+import { boardOf, build, LIBRARIES, Rig, runsLinux } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { planSwap } from '../src/swap.ts';
 
@@ -106,10 +106,11 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
 
 /** What a board of 3.3 V says about signals, lines and lights that were made for 5 V. */
 const LESS_VOLTS = ['too-many-volts', 'bus-volts', 'led-dim'];
-/** Names that only the old board has: the pins of its display, its lights, and the library of its radio. */
+/** Names that only the old board has: the pins of its display, its lights, and the library of its radio or of the lines in its chip. */
 const onlyThere = (name: string, from: Item): boolean => {
   const knows = (board: Item) => !build(`int pin = ${name};\nvoid setup() {}\nvoid loop() {}\n`, board).problem;
-  return name === 'WiFi' || (knows(from) && !knows(ESP32));
+  const lacks = (board: Item) => !!LIBRARIES[name]?.lacks?.(boardOf(board)!.macros);
+  return name === 'WiFi' || (knows(from) && !knows(ESP32)) || (!lacks(from) && lacks(ESP32));
 };
 
 /** The micro:bit has a Python of its own, which no other board understands. */

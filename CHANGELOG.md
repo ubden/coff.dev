@@ -23,7 +23,7 @@
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Bir klasörde çalış: masada değiştirdiğin dosyalara yazılır, başka bir düzenleyicinin yazdığı masaya gelir. Kurulan programda `.coff` dosyası çift tıklayınca açılır.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 909 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 910 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - VS Code eklentisi: devreyi programının yanında aç, `.ino` dosyanı VS Code’da yaz. Kablolarla uyuşmayan satırlar Sorunlar listesine düşer.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
@@ -56,7 +56,7 @@
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Work in a folder: what you change on the desk goes into its files, and what another editor writes there comes onto the desk. The installed program opens a `.coff` file with a double click.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 909 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 910 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - An extension for VS Code: open the circuit beside your program and write the `.ino` in VS Code. Lines that do not fit the wires stand in the list of problems.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.

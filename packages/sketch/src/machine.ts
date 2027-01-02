@@ -1,6 +1,7 @@
 import type { Camera } from '@coff/catalog';
 import type { PinHand } from '@coff/project';
 import type { Beside } from './beside.ts';
+import type { CardLanes } from './card-lanes.ts';
 import type { Net } from './net.ts';
 import type { Picture } from './view.ts';
 import type { Partition } from './partitions.ts';
@@ -168,6 +169,8 @@ export interface Chip {
   light?: { data: number; feeds: number } | undefined;
   /** Pins of SD_MMC that need no setPins: clock, command and data lines 0 to 3. */
   sdmmc?: readonly number[];
+  /** The pins for a memory card without SPI on a chip of ST. */
+  sdio?: CardLanes;
   /** The wires to the card slot where the SD library takes them instead of SPI. `as`: only when a program names this number as CS. */
   slot?: { sck: number; mosi: number; miso: number; ss: number; as?: number };
   /** The camera of the board, or the one for its socket. `lamp`: the pin of a lamp beside it. */

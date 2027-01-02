@@ -3,7 +3,7 @@ import type { End, Placed } from '@coff/project';
 import type { Ask, Called } from '@coff/sketch';
 import { CHECK } from '../texts-links-code.ts';
 import { able, DRIVEN, endsOf, forMemory, freeFor, HEARD, hangName, hangText, onBus, pinName, plainly, shortName, spotText, type Desk, type Hang, type Spot } from './links-desk.ts';
-import { hex } from './links-kit.ts';
+import { hex, pullsDown } from './links-kit.ts';
 import { constantFor, edit, fits, intoSetup, readOf, speaksTo, tells, wantOf, wordsOf, type Read, type Use, type Want } from './links-read.ts';
 import type { Change, Mismatch, Place } from './types.ts';
 import { mask } from './weave.ts';
@@ -410,7 +410,7 @@ function modes(read: Read, at: At, say: Say): void {
     }
 
     const inside = spot.pin.kind === 'io';
-    const { INPUT_PULLDOWN: down } = PULLS[desk.board.chip.family] ?? {};
+    const down = pullsDown(desk.board.chip);
     /** Another mode in every pinMode of this pin. */
     const instead = (mode: string): Fix => ({ label: CHECK.write(mode), edit: edit(...mine.map((a) => ({ from: a.mode!.at, to: a.mode!.at + a.mode!.length, insert: mode }))) });
 
@@ -455,7 +455,6 @@ function modes(read: Read, at: At, say: Say): void {
   }
 }
 
-const PULLS: Partial<Record<string, { INPUT_PULLDOWN?: string }>> = { esp32: { INPUT_PULLDOWN: 'INPUT_PULLDOWN' }, rp2040: { INPUT_PULLDOWN: 'INPUT_PULLDOWN' } };
 const join2 = (a: Text, b: Text): Text => ({ tr: a.tr + b.tr, en: a.en + b.en });
 
 function modesPython(read: Read, at: At): void {

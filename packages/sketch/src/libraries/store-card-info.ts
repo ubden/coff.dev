@@ -23,7 +23,7 @@ class Card {
 class Volume {
   card: Card | undefined;
 }
-class Listing {
+export class Listing {
   folder: OpenFile | undefined;
 
   list(m: Machine, flags: number, indent = 0): void {

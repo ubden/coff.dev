@@ -149,7 +149,7 @@
     {"use": "pads", "at": [11.45, 9.75], "cols": 2, "rows": 2, "pitch": [8.1, 5.5], "size": [2, 2.3], "tone": "tin"},
     {"use": "pads", "at": [11.45, 12.6], "cols": 5, "rows": 1, "pitch": [0.8, 1], "size": [0.45, 1.6], "tone": "tin"},
     {"use": "usb", "id": "usb", "at": [11.45, 7.2], "rot": 180, "type": "mini", "title": {"tr": "Mini USB girişi", "en": "Mini USB port"}, "info": {"tr": "Kartı besler. BT0 pinini 3V3'e bağlayıp kartı açarsan program da buradan yüklenir (DFU).", "en": "Powers the board. Join the pin BT0 to 3V3 and switch the board on, and programs are uploaded here too (DFU)."}},
-    {"use": "port", "id": "card", "at": [57.8, 10.5], "rot": 180, "type": "card", "w": 14.6, "h": 14.4, "height": 1.9, "title": {"tr": "Hafıza kartı yuvası (microSD)", "en": "Memory card slot (microSD)"}, "info": {"tr": "microSD kart üst kenardan girer. PC8, PC9, PC10, PC11, PC12 ve PD2 pinlerini kullanır.", "en": "A microSD card goes in from the top edge. It uses the pins PC8, PC9, PC10, PC11, PC12 and PD2."}},
+    {"use": "port", "id": "card", "at": [57.8, 10.5], "rot": 180, "type": "card", "w": 14.6, "h": 14.4, "height": 1.9, "title": {"tr": "Hafıza kartı yuvası (microSD)", "en": "Memory card slot (microSD)"}, "info": {"tr": "microSD kart üst kenardan girer. PC8, PC9, PC10, PC11, PC12 ve PD2 pinlerini kullanır. Arduino'da STM32SD kütüphanesiyle açılır: SD.begin();", "en": "A microSD card goes in from the top edge. It uses the pins PC8, PC9, PC10, PC11, PC12 and PD2. In Arduino the library STM32SD opens it: SD.begin();"}},
     {"use": "pads", "at": [59.6, 18.6], "cols": 9, "rows": 1, "pitch": [1.1, 1], "size": [0.6, 1.7], "tone": "tin"},
     {"use": "silk-frame", "at": [33, 14.2], "w": 26.6, "h": 6.9, "width": 0.15, "color": "#eef1f3"},
     {"use": "pads", "at": [33, 14.85], "cols": 10, "rows": 2, "pitch": [2.54, 2.54], "size": [1.7, 1.7], "tone": "tin"},
@@ -453,6 +453,7 @@
     {"what": "usb-mini", "source": "stm32base", "where": "USB connector properties: USB Mini"},
     {"what": "sd-card", "source": "stm32base", "where": "SD-card connector properties: microSD"}
   ],
+  "aboard": [{"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "PC12", "MOSI": "PD2", "MISO": "PC8", "D1": "PC9", "D2": "PC10", "CS": "PC11"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "stm32base", "where": "SD-card connector: PC8 to PC12 and PD2"}}],
   "guide": [
     {"text": {"tr": "Arduino IDE'ye STM32 kart paketini ekle. Kart olarak Generic STM32F4 series'i, parça numarası olarak Black F407VE'yi seç.", "en": "Add the STM32 board package to the Arduino IDE. Choose Generic STM32F4 series as the board and Black F407VE as the part number."}},
     {"text": {"tr": "USB'den yüklemek için BT0 köprüsünü çıkar, BT0'ı 3V3'e bağla ve RST'ye bas. Yükleme yöntemini STM32CubeProgrammer (DFU) yap.", "en": "To upload over USB take off the BT0 jumper, join BT0 to 3V3 and press RST. Set the upload method to STM32CubeProgrammer (DFU)."}, "pins": ["BT0", "3V3_6"]},

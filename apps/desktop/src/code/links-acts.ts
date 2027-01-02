@@ -4,7 +4,7 @@ import { aboard } from './links-aboard.ts';
 import { canvas, chip, radio, shifts, stranger } from './links-chips.ts';
 import type { Does, Hang, Spot } from './links-desk.ts';
 import { busPython, snake } from './links-python.ts';
-import { doing, fill, header, hex, jobOn, Names, upper, wire, type Act, type Kit, type Maker, type Part } from './links-kit.ts';
+import { doing, fill, header, hex, jobOn, Names, pullsDown, upper, wire, type Act, type Kit, type Maker, type Part } from './links-kit.ts';
 import { makersSchool } from './links-microbit.ts';
 import { makersPi } from './links-pi.ts';
 import type { Read } from './links-read.ts';
@@ -128,7 +128,7 @@ const button: Maker = (part, names) => {
     const pull = held || x.spot.pin.kind !== 'io' ? '' : `, Pin.PULL_${low ? 'UP' : 'DOWN'}`;
     return { include: ['machine.Pin'], object: key, top: `${key.name} = Pin(${pin}, Pin.IN${pull})`, acts: [{ say: ACTS.whenPressed, code: `if ${key.name}.value() == ${low ? 0 : 1}:\n    print("${names.lang === 'tr' ? 'Basıldı' : 'Pressed'}")$0` }, { say: ACTS.pressed, value: `${key.name}.value() == ${low ? 0 : 1}`, into: ['', names.local('pressed')] }] };
   }
-  const pull = held || x.spot.pin.kind !== 'io' ? 'INPUT' : low ? 'INPUT_PULLUP' : /^(?:esp32|rp2040)$/.test(desk.board.chip.family) ? 'INPUT_PULLDOWN' : 'INPUT';
+  const pull = held || x.spot.pin.kind !== 'io' ? 'INPUT' : low ? 'INPUT_PULLUP' : pullsDown(desk.board.chip) ?? 'INPUT';
   const pressed = `digitalRead(${pin}) == ${low ? 'LOW' : 'HIGH'}`;
   return { setup: `pinMode(${pin}, ${pull});`, acts: [{ say: ACTS.whenPressed, code: `if (${pressed}) {\n  $0\n}` }, { say: ACTS.pressed, value: pressed, into: ['bool', names.local('pressed')] }] };
 };

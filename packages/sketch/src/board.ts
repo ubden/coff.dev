@@ -1,6 +1,7 @@
 import { colorLight, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buttonsOf, padsOf, runsLinux } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
+import { cardLanes } from './card-lanes.ts';
 import { SerialLine, WAYS } from './core.ts';
 import type { Language } from './engine.ts';
 import { ESP32, ESP8266 } from './esp.ts';
@@ -729,13 +730,14 @@ const CARD_LINES: Record<string, NonNullable<Chip['slot']>> = {
 };
 
 /** What belongs to the board and not to its chip: a camera and the pins of SD_MMC that its core knows. */
-function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'camera' | 'sdmmc' | 'slot' | 'mic'> {
+function outside(item: Item, numbers: ReadonlyMap<string, number>, names: Record<string, number>): Pick<Chip, 'camera' | 'sdio' | 'sdmmc' | 'slot' | 'mic'> {
   const ear = item.aboard?.find((c) => c.works.as === 'i2s-mic');
   const [clock, line] = ['clock', 'data'].map((job) => numbers.get(ear?.legs[ear.works.pins?.[job] as string] ?? ''));
   const power = numbers.get(ear?.switched?.by ?? '');
   const sdmmc = SLOTS[item.id] ?? (item.chip && modelOf(item.chip) === 'esp32' ? CLASSIC : undefined);
+  const sdio = cardLanes(item.chip ?? '', (name) => numbers.get(name) ?? names[name], (n) => [...numbers].find(([, other]) => other === n)?.[0]);
   const { sensor, pins, lamp, socket } = item.camera ?? {};
-  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line, power } }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line, power } }), ...(sdmmc && { sdmmc }), ...(sdio && { sdio }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
 }
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */
@@ -920,6 +922,7 @@ function read(item: Item, python: boolean): Board | undefined {
   if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1' });
   // Bluetooth LE. The newer chips of Espressif bring NimBLE for it. The name of the board is read as words of C++, where 32s is none, so a number gets a _ in front.
   if (item.features?.some((f) => f.what === 'bluetooth-le')) Object.assign(macros, { COFF_HAS_BLE: item.id.replace(/\b(?=\d)/g, '_') }, family === 'esp32' && modelOf(item.chip!) !== 'esp32' && { CONFIG_BT_ENABLED: '1', CONFIG_BT_NIMBLE_ENABLED: '1', CONFIG_NIMBLE_ENABLED: '1' });
+  if (cardLanes(item.chip!, (name) => numbers.get(name) ?? names[name], () => undefined)) macros['COFF_HAS_SDIO'] = '1';
   if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64', ...(/^(espressif|generic|waveshare|wemos)\//.test(item.id) && { PIN_RGB_LED: String(rgb.pin) }) });
   // Programs for many boards ask `#ifndef LED_BUILTIN` before they take a pin of their own. The name stands for itself, so messages keep it.
   if (names['LED_BUILTIN'] !== undefined) macros['LED_BUILTIN'] = 'LED_BUILTIN';
@@ -939,7 +942,7 @@ function read(item: Item, python: boolean): Board | undefined {
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;
 
   return {
-    chip: { ...outside(item, numbers), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(ranges && { ranges }), ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
+    chip: { ...outside(item, numbers, names), kind: family === 'avr' ? 'avr' : 'fast', family, model: family === 'linux' ? item.id.replace(/.*\//, '') : modelOf(item.chip!), pins, named: pinNames(item.id), volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(ranges && { ranges }), ...(a0 && { a0 }), lines, uarts, rgb, flash, ...(data !== undefined && feeds !== undefined && { light: { data, feeds } }), ...(WAKES[item.id] && { wakes: WAKES[item.id]!.filter((n) => pins.has(n)) }) },
     sizes: family === 'avr' ? AVR : WIDE,
     names: school ? SCHOOL_PINS : names,
     macros,

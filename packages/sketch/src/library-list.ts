@@ -227,6 +227,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['esp_littlefs', 'esp_littlefs.h', 'ESP-IDF ile ESP32 içindeki dosyalar ve klasörler', 'Files and folders inside of an ESP32 with ESP-IDF', ['esp32']],
     ['Preferences', 'Preferences.h', 'ESP32 üzerinde ayarları adlarıyla saklar', 'Keeps settings by their names on an ESP32', ['esp32']],
     ['SD_MMC', 'SD_MMC.h', 'ESP32 için hafıza kartı, SPI kullanmadan', 'Memory card for an ESP32, without SPI', ['esp32']],
+    ['STM32duino STM32SD', 'STM32SD.h', 'STM32 kartlarında hafıza kartı, SPI kullanmadan: kart üstündeki yuvalar bununla açılır', 'Memory card on boards with an STM32, without SPI: the slots on these boards open with it', ['other'], { tr: 'STM32F4, F7 ve L4 kartları', en: 'boards with an STM32F4, F7 or L4' }],
     ['SD', 'SD.h', 'Hafıza kartındaki dosyalar', 'Files on a memory card'],
     ['LittleFS', 'LittleFS.h FS.h', 'Kartın kendi içindeki dosyalar', 'Files inside of the board', WITH_WIFI],
     ['SPIFFS', 'SPIFFS.h', 'ESP32 içindeki dosyalar, eski yol', 'Files inside of an ESP32, the older way', ['esp32']],
