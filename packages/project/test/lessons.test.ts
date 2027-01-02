@@ -47,7 +47,7 @@ describe('every lesson', () => {
             const item = items.get(id)!;
             // An output that a button, a sensor or a second pin works against is a mistake in the program, not in the circuit.
             // A sensor may also work against it through the resistors that make its voltage smaller.
-            const quiet = (c: Contact) => !c.item.contacts && c.pin.kind !== 'output' && c.pin.kind !== 'rail';
+            const quiet = (c: Contact) => !c.item.contacts && c.item.works?.as !== 'felt-contact' && c.pin.kind !== 'output' && c.pin.kind !== 'rail';
             const behind = (c: Contact) => (c.item.category === 'passive' ? c.item.pins.filter((p) => p.id !== c.pin.id).flatMap((p) => nets.of(c.placed.uid, p.id)?.contacts ?? []) : []);
             const free = item.pins.filter((p) => {
               const others = (nets.of(uid, p.id)?.contacts ?? []).filter((c) => c.placed.uid !== uid);

@@ -265,8 +265,8 @@
     "en": "Choose the colours"
    },
    "text": {
-    "tr": "Çalıştır ve eğim anahtarına bas, tut: lamba ayakta demektir. Bırakınca ters döner. Sonra sayıları değiştir: 255, 0, 80 pembe olur.",
-    "en": "Run it, then press the tilt switch and hold it: that is the lamp on its feet. Let go, and it is upside down. Then change the numbers: 255, 0, 80 makes pink."
+    "tr": "Çalıştır: lamba ayakta ve sıcak renkte yanar. Eğim anahtarını seç ve yana eğimini 180 dereceye kaydır: lamba ters döner. Sonra sayıları değiştir: 255, 0, 80 pembe olur.",
+    "en": "Run it: the lamp stands and shines in its warm colour. Choose the tilt switch and move its tilt to 180 degrees: the lamp is upside down. Then change the numbers: 255, 0, 80 makes pink."
    },
    "pins": [
     [
@@ -296,27 +296,6 @@
   {
    "run": 0.3,
    "lit": {
-    "light.R": false,
-    "light.G": false,
-    "light.B": true
-   },
-   "volts": {
-    "uno.D11": [
-     0.68,
-     0.82
-    ]
-   }
-  },
-  {
-   "hold": {
-    "tilt": {
-     "closed": [
-      0
-     ]
-    }
-   },
-   "run": 0.3,
-   "lit": {
     "light.R": true,
     "light.G": true,
     "light.B": false
@@ -338,7 +317,11 @@
   },
   {
    "hold": {
-    "tilt": {}
+    "tilt": {
+     "sense": {
+      "roll": 180
+     }
+    }
    },
    "run": 0.3,
    "lit": {
@@ -347,9 +330,42 @@
     "light.B": true
    },
    "volts": {
+    "uno.D11": [
+     0.68,
+     0.82
+    ],
     "uno.D2": [
      4.9,
      5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "light.R": true,
+    "light.G": true,
+    "light.B": false
+   },
+   "volts": {
+    "uno.D9": [
+     4.6,
+     5
+    ],
+    "uno.D10": [
+     1.45,
+     1.6
+    ],
+    "uno.D2": [
+     0,
+     0.1
     ]
    }
   }

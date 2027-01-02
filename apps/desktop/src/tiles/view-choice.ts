@@ -19,7 +19,7 @@ const tell = (): void => {
   for (const l of listeners) l();
 };
 
-export const viewNow = (id: string): View => (asked?.id === id ? asked.view : view);
+export const viewNow = (id: string): View => (asked && asked.id === id ? asked.view : view);
 
 /** What a person chooses counts from now on. */
 export function setView(to: View): void {
