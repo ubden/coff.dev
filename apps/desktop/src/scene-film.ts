@@ -1,7 +1,8 @@
 /** Whatever draws itself onto a canvas. */
 export interface Filmed {
   readonly canvas: HTMLCanvasElement;
-  renderNow(): void;
+  /** `fine`: for a picture that is saved. */
+  renderNow(fine?: boolean): void;
 }
 
 /** A film is never longer than this, in seconds. */
@@ -20,18 +21,20 @@ export const canFilm = (): boolean => !!kindOf();
 const behind = (): string => getComputedStyle(document.documentElement).getPropertyValue('--deep').trim() || '#14232a';
 
 /** Draws the scene and the page behind it onto another canvas. */
-function copy(scene: Filmed, to: HTMLCanvasElement): void {
+function copy(scene: Filmed, to: HTMLCanvasElement, fine = false): void {
   const ctx = to.getContext('2d')!;
   ctx.fillStyle = behind();
   ctx.fillRect(0, 0, to.width, to.height);
   // What a graphics card has drawn is only there until the end of this task.
-  scene.renderNow();
+  scene.renderNow(fine);
   ctx.drawImage(scene.canvas, 0, 0, to.width, to.height);
 }
 
 export function pictureOf(scene: Filmed): Promise<Blob | null> {
+  // Only now is it clear how many points it has.
+  scene.renderNow(true);
   const canvas = Object.assign(document.createElement('canvas'), { width: scene.canvas.width, height: scene.canvas.height });
-  copy(scene, canvas);
+  copy(scene, canvas, true);
   return new Promise((done) => canvas.toBlob(done, 'image/png'));
 }
 

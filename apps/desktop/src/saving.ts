@@ -8,11 +8,20 @@ import { M } from './texts-motion.ts';
 let saving: Saving = 0;
 /** The person wants everything back, however slow it is. */
 let all = false;
+/** It has been said that there is no graphics card. */
+let told = false;
 
 const fill = (words: { en: string; tr: string }, rate: number) => ({ en: words.en.replace('{}', String(Math.round(rate))), tr: words.tr.replace('{}', String(Math.round(rate))) });
 
 /** Makes the scene easier by itself when this computer draws it too slowly, and says so. */
-export function useSaving(scene: { setSaving(saving: Saving): void } | null, moves: boolean): void {
+export function useSaving(any: { setSaving(saving: Saving): void; readonly soft?: boolean } | null, moves: boolean): void {
+  // Without a graphics card the scene finds out by itself how much it can draw.
+  const scene = any?.soft ? null : any;
+  useEffect(() => {
+    if (!any?.soft || told) return;
+    told = true;
+    say(M.soft);
+  }, [any]);
   useEffect(() => scene?.setSaving(saving), [scene]);
   useEffect(() => {
     if (!scene || !moves || all) return;

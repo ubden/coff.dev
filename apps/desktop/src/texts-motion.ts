@@ -16,6 +16,7 @@ export const M = {
   filming: t('Çekiliyor: {} sn', 'Recording: {} s'),
   noFilm: t('Bu program burada film kaydedemiyor. Resim kaydedebilirsin.', 'No film can be recorded here. You can save a picture.'),
   sceneName: t('robot', 'robot'),
+  soft: t('Bu bilgisayarda 3D çizen bir ekran kartı bulunamadı. Sahneyi işlemci çiziyor; biraz yavaş ama eksiksiz.', 'No graphics card that draws in 3D was found here. The processor draws the scene: a little slower, but complete.'),
   slow: t('Çizim burada yavaş ({} kare/sn). Noktalar azaltıldı.', 'Drawing is slow here ({} pictures a second). There are fewer points now.'),
   slower: t('Çizim hâlâ yavaş ({} kare/sn). Gölgeler de kapatıldı.', 'Drawing is still slow ({} pictures a second). The shadows are off too.'),
   slowBack: t('Geri al', 'Undo'),

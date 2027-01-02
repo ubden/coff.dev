@@ -3,13 +3,24 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Materials } from './body.ts';
+import { SoftPainter } from './soft/painter.ts';
 
 /** How much is left out for a slow computer: nothing, every other point of a sharp screen, or the shadows too. */
 export type Saving = 0 | 1 | 2;
 
+/** The graphics card. Without one the processor draws, if the scene allows that: it is slower, but nothing is missing. */
+function painterFor(soft: boolean): THREE.WebGLRenderer | SoftPainter {
+  try {
+    return new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    if (!soft) throw e;
+    return new SoftPainter();
+  }
+}
+
 /** A room with light, a camera that a hand turns around, and pictures only when something changed. */
 export class Stage {
-  protected readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  protected readonly renderer: THREE.WebGLRenderer | SoftPainter;
   protected readonly scene = new THREE.Scene();
   protected readonly camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
   protected readonly controls: OrbitControls;
@@ -24,8 +35,10 @@ export class Stage {
   /** The picture had a size before. */
   private sized = false;
 
-  constructor(host: HTMLElement) {
+  /** `soft`: it may also be drawn without a graphics card. */
+  constructor(host: HTMLElement, soft = false) {
     this.host = host;
+    this.renderer = painterFor(soft);
     const { renderer, scene, camera, sun } = this;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 0.9;
@@ -78,6 +91,11 @@ export class Stage {
     this.invalidate();
   }
 
+  /** The processor draws it, because there is no graphics card. */
+  get soft(): boolean {
+    return this.renderer instanceof SoftPainter;
+  }
+
   /** What the scene is drawn on. Its picture is there until the end of the task that drew it. */
   get canvas(): HTMLCanvasElement {
     return this.renderer.domElement;
@@ -93,6 +111,7 @@ export class Stage {
 
   /** Reflections of a bright room, painted once by the graphics card. */
   private lightRoom(): void {
+    if (this.renderer instanceof SoftPainter) return;
     this.scene.environment?.dispose();
     const room = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -144,8 +163,10 @@ export class Stage {
     this.invalidate();
   }
 
-  renderNow(): void {
-    this.renderer.render(this.scene, this.camera);
+  /** `fine`: for a picture that is saved. */
+  renderNow(fine = false): void {
+    if (this.renderer instanceof SoftPainter) this.renderer.render(this.scene, this.camera, fine);
+    else this.renderer.render(this.scene, this.camera);
   }
 
   protected rayAt(clientX: number, clientY: number): THREE.Raycaster {
@@ -191,8 +212,9 @@ export class Stage {
   }
 
   protected invalidate(): void {
-    this.frame ||= requestAnimationFrame(() => {
+    this.frame ||= requestAnimationFrame((now) => {
       this.frame = 0;
+      if (this.renderer instanceof SoftPainter && now < this.renderer.free) return this.invalidate();
       // With damping the camera keeps moving a little; "change" asks for the next picture. One that sits on a robot is not theirs.
       if (this.controls.enabled) this.controls.update();
       this.renderNow();

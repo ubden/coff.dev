@@ -36,7 +36,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <table>
 <tr>
 <td width="50%"><img src="docs/images/touch.tr.webp" alt="ESP32’ye bağlı dokunmatik ekranda sekiz renkli çubuk"><br><b>Dokunabildiğin ekranlar</b><br>Yazı ekranı, renkli, dokunmatik ve e-kâğıt. Program ne gönderirse onu görürsün.</td>
-<td width="50%"><img src="docs/images/3d.tr.webp" alt="Değerleri küçük ekranında gösteren hava istasyonu, 3D"><br><b>Aynı devre, 3D</b><br>Çevirip masandakiyle karşılaştır.</td>
+<td width="50%"><img src="docs/images/3d.tr.webp" alt="Değerleri küçük ekranında gösteren hava istasyonu, 3D"><br><b>Aynı devre, 3D</b><br>Çevirip masandakiyle karşılaştır. Ekran kartı yoksa işlemci çizer.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/turret.tr.webp" alt="Gezen hedefe dönen taret"><br><b>Hedefini izleyen taret</b><br>Mesafe sensörleri hedefi görür, iki servo başı çevirir.</td>

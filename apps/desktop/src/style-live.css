@@ -6,9 +6,9 @@
 /* What the hand can move comes before the values of the pins. */
 .live .lesson-power { max-height: 32vh; }
 .live .lesson-power .now:has(.set-pins) { order: 1; }
-.screen.live-screen { grid-row: 1 / -1; overflow: hidden; }
+.screen.live-screen { grid-area: 1 / 1 / -1 / 2; overflow: hidden; }
 @media (max-width: 620px) {
   .live .corner > .toggle, .live-open { font-size: 0; gap: 0; padding: 0 8px; }
   .live .ride > .gauges { display: none; }
 }
-.notice:has(+ .live-screen) { grid-row: 1; align-self: start; z-index: 4; }
+.notice:has(+ .live-screen) { grid-area: 1 / 1; align-self: start; z-index: 4; }

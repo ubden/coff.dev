@@ -36,7 +36,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <table>
 <tr>
 <td width="50%"><img src="docs/images/touch.webp" alt="A touch display with eight coloured bars, wired to an ESP32"><br><b>Displays you can touch</b><br>Text, colour, touch and e-paper. What the program sends is what you see.</td>
-<td width="50%"><img src="docs/images/3d.webp" alt="A weather station in 3D with the values on its small display"><br><b>The same circuit in 3D</b><br>Turn it round and compare it with the one on your desk.</td>
+<td width="50%"><img src="docs/images/3d.webp" alt="A weather station in 3D with the values on its small display"><br><b>The same circuit in 3D</b><br>Turn it round and compare it with the one on your desk. Without a graphics card, the processor draws it.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/turret.webp" alt="A turret turns towards a moving target"><br><b>A turret that follows its target</b><br>Distance sensors see the target, two servos turn the head.</td>

@@ -69,7 +69,7 @@ export class Diorama extends Stage {
   private hand: { pointer: number; move(e: PointerEvent): void; up(e: PointerEvent): void } | undefined;
 
   constructor(host: HTMLElement, events: DioramaEvents) {
-    super(host);
+    super(host, true);
     this.events = events;
     this.camera.near = 10;
     this.camera.far = 9000;

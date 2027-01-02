@@ -39,7 +39,7 @@ export class World extends Stage {
   private picked: Target | null = null;
 
   constructor(host: HTMLElement, onPick: (target: Target | null) => void, onHold?: DeskEvents['hold']) {
-    super(host);
+    super(host, true);
     this.onPick = onPick;
     this.onHold = onHold;
     const { renderer, scene } = this;
