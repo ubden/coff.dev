@@ -62,9 +62,7 @@ fn drives() -> Vec<Drive> {
     places()
         .into_iter()
         .filter_map(|place| {
-            SIGNS.iter().find_map(|(sign, program)| {
-                Some(Drive { path: place.to_str()?.into(), info: words(&place.join(sign))?, fail: words(&place.join("FAIL.TXT")), program: place.join(program) })
-            })
+            SIGNS.iter().find_map(|(sign, program)| Some(Drive { path: place.to_str()?.into(), info: words(&place.join(sign))?, fail: words(&place.join("FAIL.TXT")), program: place.join(program) }))
         })
         .collect()
 }
