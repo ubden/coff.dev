@@ -61,7 +61,8 @@ export function buildMover(kit: Kit): boolean {
         const [o, up, down] = plus ? at : [at[0]!, 0, at[1]!];
         const volts = level(plus ? up! - down! : 0);
         const into = volts === undefined ? 0 : (o! - down! - volts) / (volts > 0 ? ohms : sinks);
-        // What it gives comes out of the supply, what it takes goes to ground.
+        // At 0 it is a way to ground in both directions. Otherwise what it gives comes out of the supply, and what it takes goes to ground.
+        if (plus && volts === 0) return [into, 0, -into];
         return plus ? [into, Math.max(0, -into), Math.min(0, -into)] : [into, -into];
       }),
     );

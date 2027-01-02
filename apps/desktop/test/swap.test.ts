@@ -60,9 +60,6 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'bluetooth-terminal': { problem: 'RGB_BUILTIN' },
   // The light is measured in time and not in volts, but the sensor can give any voltage.
   'is-the-old-camera-on-time': { fresh: ['not-analog', 'bus-volts'] },
-  // The adapter that came in at VSYS of the Pico comes in at the 5 V pin, where USB is joined too.
-  'mushrooms-need-air': { fresh: ['own-supply'] },
-  'thirty-two-snowflakes': { fresh: ['power-peak'] },
   'inside-the-wire-library': { problem: 'TWCR', left: [1, 36] },
   'one-uno-asks-another': { fresh: ['bus-volts'] },
   // The PIO is a part of the chip of the Pico.
