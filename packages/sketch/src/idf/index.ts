@@ -16,7 +16,7 @@ const empty = (...names: string[]): Record<string, Library> => Object.fromEntrie
 
 /** Parts of ESP-IDF that are not here yet, with what does the same in an Arduino sketch. */
 const LATER: [headers: string, tr: string, en: string][] = [
-  ['driver/spi_master.h driver/spi_common.h driver/sdspi_host.h driver/sdmmc_host.h', 'SPI.h', 'SPI.h'],
+  ['driver/spi_master.h driver/sdspi_host.h driver/sdmmc_host.h', 'SPI.h', 'SPI.h'],
   ['esp_event.h esp_netif.h esp_netif_ip_addr.h esp_eth.h protocol_examples_common.h wifi_provisioning/manager.h', 'WiFi.h', 'WiFi.h'],
   ['lwip/sockets.h lwip/netdb.h lwip/err.h lwip/sys.h lwip/inet.h lwip/ip_addr.h esp_tls.h', 'WiFiClient.h ya da WiFiUdp.h', 'WiFiClient.h or WiFiUdp.h'],
   ['esp_http_client.h esp_crt_bundle.h', 'HTTPClient.h', 'HTTPClient.h'],

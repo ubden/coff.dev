@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import type { Item } from '@coff/catalog';
 import { boardOf, boardsWith, BUILT_IN, build, builtIn, LIBRARIES, PIECES, searchBuiltIn } from '../src/index.ts';
+import { IDF } from '../src/idf/index.ts';
+import { HEADERS } from '../src/libraries/index.ts';
 import { COMPUTER, LIBRARY } from '../src/python/native.ts';
 
 const board = (id: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, `../../../boards/${id}/board.json`), 'utf8')) as Item;
@@ -60,4 +62,9 @@ it('finds the library behind a header', () => {
   expect(builtIn('Knob.h')).toBeUndefined();
   expect(searchBuiltIn('sıcaklık basınç bme280').map((l) => l.name)).toEqual(['Adafruit BME280 Library', 'bme280', 'Adafruit BME280']);
   expect(boardsWith(builtIn('Preferences.h')!)?.tr).toBe('ESP32');
+});
+
+it('has no header twice', () => {
+  // What stands in the list of ESP-IDF comes last, and would hide a library that is there.
+  expect(Object.keys(IDF).filter((h) => h in HEADERS)).toEqual([]);
 });
