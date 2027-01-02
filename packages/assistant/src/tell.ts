@@ -1,6 +1,6 @@
 import { controlSense, isOwn, LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName, type Text } from '@coff/catalog';
 import { checkProject, isKnob, tellCircuit, type Finding, type Items, type Project } from '@coff/project';
-import { boardOf, doesHere, isIdle, runsLinux, runsSketches, speaksChip, speaksPython } from '@coff/sketch';
+import { boardOf, doesHere, isIdle, missingOn, runsLinux, runsSketches, speaksChip, speaksPython } from '@coff/sketch';
 import { tellInstead, type Found, type Listed } from './find.ts';
 import { placesOn } from './hands.ts';
 import type { Report, Sight } from './work.ts';
@@ -25,7 +25,7 @@ export function tellItem(item: Item, lang: Lang): string {
   const lines = [`# ${item.brand === 'Generic' || item.name.startsWith(item.brand) ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
   const board = item.kind === 'board' ? boardOf(item) : undefined;
   if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: ${runsLinux(item) ? 'Python 3' : `Arduino C++${speaksPython(item) ? ', MicroPython' : ''}${speaksChip(boardOf(item)) ? ', assembly' : ''}`}.${boardOf(item, 'python')?.chip.family === 'microbit' ? t(' Python programları from microbit import * ile başlar, machine içinde Pin yoktur.', ' Programs in Python begin with from microbit import *, and machine has no Pin.') : ''}`);
-  if (isIdle(item)) lines.push(`${t('Simülatörde', 'In the simulator')}: ${doesHere(item)[lang]}`);
+  if (isIdle(item) || missingOn(item).length) lines.push(`${t('Simülatörde', 'In the simulator')}: ${doesHere(item)[lang]}`);
 
   const limits = (Object.keys(item.limits) as LimitName[]).flatMap((name) => {
     const limit = limitOf(item, name);

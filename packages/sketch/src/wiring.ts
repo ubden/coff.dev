@@ -290,8 +290,8 @@ function ownsOf(board: Item): readonly Own[] {
     const { i2c: _, contacts: __, aboard: ___, ...rest } = board;
     const pin = (id: string): [string, string] => [id, id];
     const lamp = light && {
-      item: { ...rest, drawing: [light.shape, ...board.drawing.filter((s) => s.use === 'rgb-led' && String((s as { light?: string }).light).startsWith('light:'))], works: { as: 'ws2812', pins: { data: light.data }, source: '', where: '' } } as Item,
-      legs: new Map([pin(light.data), ...(light.feeds === undefined ? [] : [pin(light.feeds)])]),
+      item: { ...rest, drawing: [light.shape, ...board.drawing.filter((s) => s.use === 'rgb-led' && String((s as { light?: string }).light).startsWith('light:'))], works: { as: light.clock === undefined ? 'ws2812' : 'apa102', pins: { data: light.data, ...(light.clock !== undefined && { clock: light.clock }) }, source: '', where: '' } } as Item,
+      legs: new Map([pin(light.data), ...(light.clock === undefined ? [] : [pin(light.clock)]), ...(light.feeds === undefined ? [] : [pin(light.feeds)])]),
       feeds: light.feeds === undefined ? undefined : ({ by: light.feeds, at: 1 } as const),
       light: true,
       turned: 0,

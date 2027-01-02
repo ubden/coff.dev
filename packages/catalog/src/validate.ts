@@ -358,7 +358,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         const pin = v.slice(v.indexOf(':') + 1);
         if (!pins.has(pin) && !item.internal?.includes(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
       }
-      if (s.use === 'rgb-led' && (key === 'data' || key === 'feeds') && !pins.has(String(v)) && !item.internal?.includes(String(v))) bad(where, `"${key}" names the unknown pin "${v}"`);
+      if (s.use === 'rgb-led' && (key === 'data' || key === 'clock' || key === 'feeds') && !pins.has(String(v)) && !item.internal?.includes(String(v))) bad(where, `"${key}" names the unknown pin "${v}"`);
     }
     const { colors, kind, pixels } = s as { colors?: [string, number][]; kind?: string; pixels?: number[] };
     if (s.use === 'screen' && colors) {

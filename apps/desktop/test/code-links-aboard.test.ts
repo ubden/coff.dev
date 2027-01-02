@@ -146,7 +146,7 @@ describe('the boards of M5Stack behind @', () => {
   const core = desk('m5stack/core-basic', {}, []);
 
   it('have keys with their letters', () => {
-    expect(rows(core, EMPTY)).toEqual(['@Colour-display-on-the-board', '@Speaker-on-the-board', '@Button-A-on-the-board', '@Button-B-on-the-board', '@Button-C-on-the-board']);
+    expect(rows(core, EMPTY)).toEqual(['@Colour-display-on-the-board', '@Speaker-on-the-board', '@Memory-card-slot-on-the-board', '@Button-A-on-the-board', '@Button-B-on-the-board', '@Button-C-on-the-board']);
     expect(rows(desk('m5stack/stickc-plus2', {}, []), EMPTY).slice(-3)).toEqual(['@Button-A-on-the-board', '@Button-B-on-the-board', '@Power-button-on-the-board']);
   });
 

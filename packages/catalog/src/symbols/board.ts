@@ -281,7 +281,8 @@ export const chipAntenna = define<{ w: number; h: number; tone?: string; height?
  * `feeds`: the pin that has to be high first because it gives the light its power. `order`: RGB for a light that
  * wants red first; most want green first.
  */
-export const rgbLed = define<{ size?: number; light?: LightSignal; data?: string; feeds?: string; order?: 'RGB' }>({
+/** `data`: the pin that its colour comes from. With `clock` it is one with two wires (APA102, DotStar), else a WS2812. */
+export const rgbLed = define<{ size?: number; light?: LightSignal; data?: string; clock?: string; feeds?: string; order?: 'RGB' }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;

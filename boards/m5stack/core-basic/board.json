@@ -219,7 +219,8 @@
   ],
   "aboard": [
     {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO23", "CS": "GPIO14", "DC": "GPIO27", "RST": "GPIO33", "BL": "GPIO32"}, "works": {"as": "ili9342", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "docs", "where": "PinMap, LCD Screen: ILI9342C, MOSI G23, CLK G18, CS G14, DC G27, RST G33, BL G32"}, "screen": "screen"},
-    {"title": {"tr": "Karttaki hoparlör", "en": "The speaker on the board"}, "legs": {"IN": "GPIO25"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "docs", "where": "PinMap, Buttons & Speaker: Speaker Pin G25"}}
+    {"title": {"tr": "Karttaki hoparlör", "en": "The speaker on the board"}, "legs": {"IN": "GPIO25"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "docs", "where": "PinMap, Buttons & Speaker: Speaker Pin G25"}},
+    {"title": {"tr": "Karttaki hafıza kartı yuvası", "en": "The memory card slot on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO23", "MISO": "GPIO19", "CS": "GPIO4"}, "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "docs", "where": "PinMap, LCD Screen & TF Card: MOSI G23, MISO G19, CLK G18, CS G4"}}
   ],
   "guide": [
     {"text": {"tr": "USB kablosunu tak. Arduino IDE'de M5Core kartını seç, M5Unified ve M5GFX kitaplıklarını kur.", "en": "Plug in the USB cable. In the Arduino IDE choose the board M5Core and install the libraries M5Unified and M5GFX."}},

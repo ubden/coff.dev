@@ -1,7 +1,7 @@
 import type { Target } from '@coff/canvas';
 import { brandOf, FEATURES, isFeatureName, titleOf, type Item, type PropValues } from '@coff/catalog';
 import { beside, fitPart, freshId, type End, type Placed, type Project } from '@coff/project';
-import { doesHere, isIdle } from '@coff/sketch';
+import { doesHere, isIdle, missingOn } from '@coff/sketch';
 import { useMemo, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { Button } from '../parts/Button.tsx';
@@ -38,6 +38,8 @@ function Page({ item }: { item: Item }) {
 
   const pin = picked?.type === 'pin' ? item.pins.find((p) => p.id === picked.pin) : undefined;
   const shape = picked?.type === 'symbol' ? item.drawing.find((s) => s.id === picked.id) : undefined;
+  /** Something of it does nothing in here yet. */
+  const idle = isIdle(item) || missingOn(item).length > 0;
   const compares = item.kind === 'part' && item.category !== 'breadboard';
   const tabs = TABS.filter((t) => (t === 'wiring' ? !!item.guide?.length : t === 'compat' ? compares : true));
 
@@ -56,8 +58,8 @@ function Page({ item }: { item: Item }) {
             <Linked words={item.summary} uid="x" />
           </p>
           {!!item.features?.length && <p className="features">{item.features.flatMap((f) => (isFeatureName(f.what) ? <span key={f.what}>{text(FEATURES[f.what])}</span> : []))}</p>}
-          <p className={`does ${isIdle(item) ? 'idle' : ''}`}>
-            <Icon name={isIdle(item) ? 'unknown' : 'good'} size={16} />
+          <p className={`does ${idle ? 'idle' : ''}`}>
+            <Icon name={idle ? 'unknown' : 'good'} size={16} />
             <span>
               <strong>{text(T.inSimulator)}:</strong> {text(doesHere(item))}
             </span>

@@ -24,6 +24,16 @@ describe('the colour light on a board', () => {
     expect(t.notes).toEqual([]);
   });
 
+  it('takes two wires on the small boards with a SAMD21', () => {
+    for (const board of ['adafruit/trinket-m0', 'adafruit/gemma-m0', 'adafruit/itsybitsy-m0-express']) {
+      const { t, color, level } = light(board, 'led.begin(); led.setPixelColor(0, 255, 0, 0); led.show();', 0.2, '#include <Adafruit_DotStar.h>\nAdafruit_DotStar led(1, PIN_DOTSTAR_DATA, PIN_DOTSTAR_CLK, DOTSTAR_BGR);');
+      expect([board, color, level > 0.5, t.notes]).toEqual([board, 0xff0000, true, []]);
+      // A NeoPixel listens to one wire only, and this is none.
+      const other = light(board, 'led.begin(); led.setPixelColor(0, 255, 0, 0); led.show();', 0.2, '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel led(1, PIN_DOTSTAR_DATA, NEO_GRB + NEO_KHZ800);');
+      expect([board, other.color]).toEqual([board, undefined]);
+    }
+  });
+
   it('says that the pin of the newer DevKitC is another one', () => {
     const { t, color } = light('espressif/esp32-s3-devkitc-1', 'rgbLedWrite(RGB_BUILTIN, 0, 64, 0);');
     expect(color).toBeUndefined();

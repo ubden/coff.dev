@@ -1,4 +1,4 @@
-import type { Item, Text } from '@coff/catalog';
+import { FEATURES, type FeatureName, type Item, type Text } from '@coff/catalog';
 import { boardOf, runsLinux, runsSketches } from './board.ts';
 import { speaksChip } from './chip/program.ts';
 import { speaksPython } from './python/index.ts';
@@ -9,8 +9,34 @@ export const isIdle = (item: Item): boolean =>
   !item.works &&
   (item.pins.some((p) => ['io', 'input', 'output'].includes(p.kind)) ? !item.contacts && item.category !== 'sound' : ['motor', 'sensor'].includes(item.category) && item.pins.length > 2);
 
+/** Chips aboard by what the list of a board calls them. */
+const SEEN: Partial<Record<FeatureName, RegExp>> = { microphone: /mic/, speaker: /speaker|amp/, motion: /^(mpu|lsm|lis|bmi|bno|adxl|icm|qmi)/, 'sd-card': /^sd-card$/ };
+
+/** What is on a board and does nothing in here yet, in the order of its list. */
+export function missingOn(item: Item): FeatureName[] {
+  if (item.kind !== 'board') return [];
+  const aboard = item.aboard ?? [];
+  const has = (what: FeatureName): boolean => {
+    if (what === 'zigbee') return false;
+    if (what === 'camera') return !!item.camera;
+    if (what === 'display') return aboard.some((c) => c.screen !== undefined || c.lights !== undefined || c.works.as === 'board-matrix');
+    // A Raspberry Pi starts from its card, and its programs reach the network through its cable.
+    if (what === 'ethernet' || what === 'sd-card') if (runsLinux(item)) return true;
+    return what === 'ethernet' ? false : !SEEN[what] || aboard.some((c) => SEEN[what]!.test(c.works.as));
+  };
+  return (item.features ?? []).map((f) => f.what as FeatureName).filter((what) => what in FEATURES && !has(what));
+}
+
 /** What a board or a part does in here while the power is on. */
 export function doesHere(item: Item): Text {
+  const missing = missingOn(item);
+  if (!missing.length) return does(item);
+  const { tr, en } = does(item);
+  const names = (lang: 'tr' | 'en') => missing.map((what) => FEATURES[what][lang]).join(', ');
+  return { tr: `${tr} Üstündekilerden burada henüz çalışmayan: ${names('tr')}.`, en: `${en} On it, this does not work here yet: ${names('en')}.` };
+}
+
+function does(item: Item): Text {
   if (item.kind === 'board') {
     if (runsLinux(item)) return { tr: 'Python 3 programı çalıştırır.', en: 'Runs programs in Python 3.' };
     const [sketch, python] = [runsSketches(item), speaksPython(item)];

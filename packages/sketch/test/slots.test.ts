@@ -46,6 +46,7 @@ const WAYS: Record<string, [head: string, begin: string, card: string]> = {
   'waveshare/esp32-c6-lcd-147': [SD, 'SPI.begin(7, 5, 6, 4);\n  if (!SD.begin(4)) { Serial.println("no card"); return; }', 'SD'],
   'waveshare/esp32-s3-lcd-147': [MMC, '(SD_MMC.setPins(14, 15, 16, 18, 17, 21) && SD_MMC.begin())', 'SD_MMC'],
   'espressif/esp32-p4-function-ev-board': [MMC, 'SD_MMC.begin()', 'SD_MMC'],
+  'm5stack/core-basic': [SD, 'SD.begin(4)', 'SD'],
   'arduino/mkr-zero': [SD, 'SD.begin(SDCARD_SS_PIN)', 'SD'],
   'pjrc/teensy-4-1': [SD, 'SD.begin(BUILTIN_SDCARD)', 'SD'],
 };
