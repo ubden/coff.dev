@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { wordsFor } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
+import { IDF } from '../src/commands-idf.ts';
 import { COMMANDS } from '../src/commands.ts';
 import { highlight, plainWay } from '../src/highlight.ts';
 
@@ -50,6 +51,8 @@ describe('words for the editor', () => {
     const language = ['setup', 'loop', 'sizeof', 'if', 'else', 'for', 'while', 'int', 'long', 'float', 'bool', 'byte', 'String', 'const', 'void'];
     for (const [name, text] of Object.entries(COMMANDS)) {
       expect(text.tr && text.en, name).toBeTruthy();
+      // Those of ESP-IDF have a test of their own: code-idf.test.ts.
+      if (name in IDF) continue;
       const [owner, member] = name.split('.');
       expect(member ? members.get(owner!)?.has(member) : words.has(name) || language.includes(name), name).toBe(true);
     }
