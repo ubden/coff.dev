@@ -130,11 +130,17 @@ impl Write for InTime<'_> {
     }
 }
 
+/// What the lock is made of. `ring` is called old because it has no keys that quantum computers cannot break. Servers still take those it has, and the program would have to carry a second library for the new ones.
+#[allow(deprecated)]
+fn keys() -> rustls::crypto::CryptoProvider {
+    ring::default_provider()
+}
+
 /// Puts the lock of https on a line. Whom to trust is what the system says, as in its browsers. The error `lock`: it does not trust this server.
 fn locked(host: &str, to: &TcpStream) -> Result<Lock, &'static str> {
     static TRUST: OnceLock<Option<Arc<ClientConfig>>> = OnceLock::new();
     let trust = TRUST.get_or_init(|| {
-        let plan = ClientConfig::builder_with_provider(Arc::new(ring::default_provider())).with_safe_default_protocol_versions().ok()?;
+        let plan = ClientConfig::builder_with_provider(Arc::new(keys())).with_safe_default_protocol_versions().ok()?;
         Some(Arc::new(plan.with_platform_verifier().ok()?.with_no_client_auth()))
     });
     let name = ServerName::try_from(bare(host).to_string()).map_err(|_| "name")?;
